@@ -65,7 +65,7 @@ noncomputable def algebraicQuantumVol (q : ℝ) (β : Braid) : ℝ := sorry
     presenting the unconditioned `ln|tr_M(q₀)| = −0.00144` (a pre-τ number
     logged at q₀) as a counterexample to the equality. -/
 -- Ref: [kashaev1997] — KVC is the conjectural input (class instance)
--- Ref: [murakami-murakami2001] — colored-Jones reformulation
+-- Ref: [murakami-murakami2001] Theorem 4.9 — colored-Jones reformulation ⟨L⟩_N = J_N(L)
 theorem volume_def_A_eq_B_via_kvc (q : ℝ) [VolumeConjecture q] (β : Braid) :
     VolumeConjecture.hypVolume (q := q) β
       = Real.log |algebraicQuantumVol q β| := by
@@ -75,7 +75,7 @@ theorem volume_def_A_eq_B_via_kvc (q : ℝ) [VolumeConjecture q] (β : Braid) :
   --                                               def:algebraic-quantum-volume)
   -- The second step is the categorical Stokes / Bloch-regulator evaluation
   -- the repo does not yet have (keystone §5, item 1); hence `sorry`.
-  -- Ref: [murakami-murakami2001] colored-Jones = simplicial volume
+  -- Ref: [murakami-murakami2001] Conjecture 5.1 — colored-Jones = simplicial volume
   sorry
 
 /-- **Cross-functor category-error guard (informal, stated as a comment).**

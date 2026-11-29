@@ -95,9 +95,9 @@ noncomputable def unitFrobHopf (C : Type*) [Category C] [MonoidalCategory C]
   antipode_involutive := by simp
   antipode_frobeniusForm := by simp
 
-/-- **The trivial quantum universe.**  `C = ModuleCat R`, `A = 𝟙`, one block.
+/-- **The trivial quantum universe.**  `C = ModuleCat R`, `A = 𝟙`.
 
-    Discharges every field, including the five added under `qou-w1g8`. -/
+    Discharges every field of the 3-axiom `QuantumUniverse` structure (`qou-ig2d`). -/
 noncomputable def trivialQU : QOU.QuantumUniverse.{w + 1, w, w} R where
   C := ModuleCat R
   frobHopf := unitFrobHopf (ModuleCat R)
@@ -112,17 +112,24 @@ noncomputable def trivialQU : QOU.QuantumUniverse.{w + 1, w, w} R where
     rw [← MonoidalCategory.unitors_equal]
     simp
   unitEndEquiv := unitEndEquivModuleCat R
-  blocks := PUnit
-  centralIdem _ := 𝟙 _
-  centralIdem_idem _ := by simp
-  centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
-  centralIdem_complete := by simp
-  frobWeight _ := 1
-  frobWeight_isUnit _ := isUnit_one
-  dimQ _ := 1
-  dimQ_isUnit _ := isUnit_one
   differentialForms := ModuleCat.kernelCone (unitFrobHopf (ModuleCat R)).mul
   differentialForms_isLimit := ModuleCat.kernelIsLimit _
+
+/-- **Semisimple block data for `trivialQU`** (`qou-ig2d`): one block (`PUnit`) with
+    identity central idempotent and unit Frobenius weight / quantum dimension `1`. -/
+noncomputable def trivialSemisimpleBlockData :
+    QOU.SemisimpleBlockData (trivialQU R) :=
+  letI := (trivialQU R).catInst
+  letI := (trivialQU R).preInst
+  { blocks := PUnit
+    centralIdem := fun _ => 𝟙 _
+    centralIdem_idem := fun _ => by simp
+    centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
+    centralIdem_complete := by simp
+    frobWeight := fun _ => 1
+    frobWeight_isUnit := fun _ => isUnit_one
+    dimQ := fun _ => 1
+    dimQ_isUnit := fun _ => isUnit_one }
 
 /-- **`QuantumUniverse` is inhabited** — the claim `quantum-universe-exists.lean`
     carries as an `axiom`, now a theorem. -/
@@ -130,6 +137,11 @@ noncomputable def trivialQU : QOU.QuantumUniverse.{w + 1, w, w} R where
 theorem nonempty_quantumUniverse :
     Nonempty (QOU.QuantumUniverse.{w + 1, w, w} R) :=
   ⟨trivialQU R⟩
+
+/-- `SemisimpleBlockData` on `trivialQU` is inhabited over every commutative ring `R`. -/
+theorem nonempty_trivialSemisimpleBlockData :
+    Nonempty (QOU.SemisimpleBlockData (trivialQU R)) :=
+  ⟨trivialSemisimpleBlockData R⟩
 
 end QOU.TrivialWitness
 

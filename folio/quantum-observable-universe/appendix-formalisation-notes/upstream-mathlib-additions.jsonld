@@ -26,7 +26,7 @@
     "lean-construction",
     "upstream-contribution"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.UpstreamAdditions.complexLiTwo",
+  "leanRef": "qou:QOU.Archimedean.UpstreamAdditions.complexLiTwo",
   "text": "upstream-mathlib-additions.md",
   "leanSource": "upstream-mathlib-additions.lean",
   "provenance": "authored"

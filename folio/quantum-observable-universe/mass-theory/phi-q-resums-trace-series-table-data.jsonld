@@ -13,7 +13,7 @@
   ],
   "label": "tbl:phi-q-resums-trace-series-table-data",
   "kind": "table",
-  "title": "Data table from rem:phi-q-resums-trace-series",
+  "title": "Markov-trace and Plancherel power-sum representations of the mass-tower terms",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-phi-q-resums-trace-series"
   ],

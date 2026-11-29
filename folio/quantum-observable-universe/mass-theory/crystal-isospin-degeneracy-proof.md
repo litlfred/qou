@@ -81,10 +81,7 @@ $$
   S_{\mathrm{crystal}}(\tilde\beta_T) \;=\; S_{\mathrm{crystal}}(\tilde\beta_{{}^3\mathrm{He}}),
 $$
 
-*matching the
-[recorded crystal computation](../../../computations/term7-alpha5-crystal-derivation.witness.json)
-which records both values to fifty decimal digits as
-$0.0020612874779541296$.*
+*matching the fifty-digit evaluation $0.0020612874779541296$ for both channels.*
 
 **Caveat — this corollary is *not* a statement about physical
 ${}^3\mathrm{H}$ vs. ${}^3\mathrm{He}$.** Under the canonical

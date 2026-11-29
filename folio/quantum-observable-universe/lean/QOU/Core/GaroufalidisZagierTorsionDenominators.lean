@@ -54,7 +54,7 @@ carry opaque composite denominators `108, 27, 21870, 729, 688905, 295245, 265720
      (`oeis_A301732_k2_cumulant_iff`).
 
 -- Ref: [garoufalidis2018] Garoufalidis, Quantum Topol. / arXiv:1201.3314 (OEIS A301732, A301733)
--- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315
+-- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315, §§1.2–1.3, Defn. 1.2, Conj. 1.8
 -- Ref: [garoufalidis-zagier2023] Garoufalidis & Zagier, Res. Math. Sci. 10 (2023)
 -/
 

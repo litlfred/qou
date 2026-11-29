@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Neutrino",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
   "tags": [
     "neutrino",
@@ -27,7 +28,7 @@
   "defines": [
     "neutrino-knot"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.Neutrino",
+  "leanRef": "qou:QOU.Archimedean.Neutrino",
   "text": "neutrino-knot.md",
   "leanSource": "neutrino-knot.lean",
   "provenance": "authored"

@@ -32,7 +32,7 @@
     "theorem-level",
     "analytic-number-theory-bridge"
   ],
-  "leanRef": "qou:BraidKnotOctonion.CyclotomicLValueDecomposition.beta_3_from_jonquiere",
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere",
   "text": "cyclotomic-l-value-decomposition.md",
   "provenance": "authored"
 }

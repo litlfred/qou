@@ -24,7 +24,7 @@
     "knot-volume",
     "quantum-planck"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.ArchimedeanMassFormula",
+  "leanRef": "qou:QOU.Torsion.ArchimedeanMassFormula",
   "text": "topological-mass-formula.md",
   "leanSource": "topological-mass-formula.lean",
   "provenance": "authored"

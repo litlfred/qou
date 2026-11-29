@@ -25,6 +25,7 @@ export default remark({
     "def:information-theoretic-time",
     "def:brings-surface",
     "thm:jones-markov-trace",
+    "rem:epistemic-status-of-calibrations",
   ],
   authorNotes: [
     {

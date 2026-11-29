@@ -15,7 +15,8 @@
   "title": "Knot-Centric Periodic Table with Beta Decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
-    "papers/quantum-observable-universe/blocks/prop-knot-particle-correspondence"
+    "papers/quantum-observable-universe/blocks/prop-knot-particle-correspondence",
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
   ],
   "tags": [
     "periodic-table",

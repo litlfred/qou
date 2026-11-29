@@ -5,7 +5,7 @@ export default definition({
   defines: ["algebraic-quantum-volume"],
   title: "Algebraic quantum volume $\\mathrm{Vol}_q(K)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume",
+    ref: "qou:AlgebraicQuantumVolume",
     validation: "not_checked",
   },
   authorNotes: [

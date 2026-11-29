@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:torus-ns-regular-table-data",
-  title: "Data table from ex:torus-ns-regular",
+  title: "Topological comparison of the two-torus and Bring's surface",
   uses: ["ex:torus-ns-regular"],
   tags: ["extracted-table"],
   authorNotes: [

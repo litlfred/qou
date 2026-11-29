@@ -1,8 +1,8 @@
-| Element | $Gx$ components | :refterm[LP-stable]{#lp-stable}? | Min$(Gx)$ |
-|---------|----------------|:----------:|----------:|
-| :refterm[Proton]{#categorical-proton} $(B_3 \cdot uud)$ | $(+0.44, +0.24, +1.10, +0.62, +0.13, +0.28)$ | **Yes** | $+0.13$ |
-| :refterm[Neutron]{#categorical-neutron} $(B_3 \cdot udd)$ | $(+0.32, +0.20, +1.01, +0.48, +0.08, +0.21)$ | **Yes** | $+0.08$ |
-| :refterm[Up quark]{#up-quark} $\sigma_0$ | $(+0.50, +1.10, +0.25, +0.12, +0.55, +0.28)$ | **Yes** | $+0.12$ |
-| :refterm[Down quark]{#down-quark} $\sigma_0^{-1}$ | $(+0.29, +1.00, +0.14, +0.07, +0.50, +0.25)$ | **Yes** | $+0.07$ |
-| $B_3$ sub-unit $\sigma_0\sigma_1^{-1}$ | $(+0.14, \mathbf{-0.11}, +0.50, +1.10, +0.16, +0.55)$ | **No** | $-0.11$ |
-| $\sigma_0^2$ (Hopf) | $(+1.10, +0.73, +0.55, +0.28, +0.36, +0.18)$ | **Yes** | $+0.18$ |
+| Element ($z = q^3/(q^2+1)$, $q = q_0$) | $Gx$ components $(\gamma, \sigma_0, \sigma_1, L_+, L_-, e^-)$ | $\min(Gx)$ | $\min(x)$ | :refterm[LP-stable]{#lp-stable}? |
+|---------|----------------|----------:|----------:|:----------:|
+| :refterm[Proton]{#categorical-proton} $(\mathcal{B}_3 \cdot \mathfrak{u}\mathfrak{u}\mathfrak{d})$ | $(+0.5444, +0.4064, +1.1304, +0.7057, +0.7735, +0.4930)$ | $+0.4064$ | $-0.0997$ | **Yes** |
+| :refterm[Neutron]{#categorical-neutron} $(\mathcal{B}_3 \cdot \mathfrak{u}\mathfrak{d}\mathfrak{d})$ | $(+0.4153, +0.2862, +1.0095, +0.6263, +0.6121, +0.3462)$ | $+0.2862$ | $-0.2017$ | **Yes** |
+| :refterm[Up quark]{#up-quark} $\sigma_0$ | $(+0.6127, +1.1281, +0.3754, +0.6912, +0.6912, +0.5199)$ | $+0.3754$ | $0.0000$ | **Yes** |
+| :refterm[Down quark]{#down-quark} $\sigma_0^{-1}$ | $(+0.4036, +1.0000, +0.2473, +0.6127, +0.6127, +0.3754)$ | $+0.2473$ | $-0.2091$ | **Yes** |
+| $\mathcal{B}_3$ sub-unit $\sigma_0\sigma_1^{-1}$ | $(+0.2473, +0.4553, +0.6127, +0.3754, +1.1281, +0.6912)$ | $+0.2473$ | $-0.2091$ | **Yes** |
+| Hopf link $\sigma_0^2$ | $(+1.1281, +0.8485, +0.6912, +0.5199, +0.5199, +0.7999)$ | $+0.5199$ | $0.0000$ | **Yes** |

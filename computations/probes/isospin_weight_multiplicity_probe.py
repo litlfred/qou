@@ -145,7 +145,8 @@ def main() -> int:
         wb.add_data("alpha_MeV", mp.nstr(alpha, 15))
         wb.add_data("table_3_4b_median_rel_pct", report)
         wb.add_data("samples", samples)
-        wb.save()
+        wb.save({"q0Anchor": "independent",
+            "q0AnchorReason": "reads measured AME beta-decay Q-values (named q0 in the code); no substrate q0 is read"})
     return 0 if ok else 1
 
 

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:lepton-tower-witness-table-data",
   "kind": "table",
-  "title": "Data table from rem:lepton-tower-witness",
+  "title": "Hecke normal-form coefficients $(a_n, b_n)$ and net weights of two-strand braids $T_{2,n}$ ($0 \\le n \\le 9$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-lepton-tower-witness"
   ],

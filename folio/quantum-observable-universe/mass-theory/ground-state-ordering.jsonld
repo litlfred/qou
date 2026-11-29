@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "The interleaved ordering does not minimise the dilogarithm volume",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-typed-crossing-operator"
+    "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
   ],
   "tags": [
     "ground-state",

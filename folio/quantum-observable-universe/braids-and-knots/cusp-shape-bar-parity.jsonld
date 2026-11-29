@@ -27,7 +27,7 @@
     "cyclotomic",
     "exceptional-divisor"
   ],
-  "leanRef": "qou:BraidKnotOctonion.CuspShapeBarParity.cusp_barParity_split",
+  "leanRef": "qou:QOU.Knot.CuspShapeBarParity.cusp_barParity_split",
   "text": "cusp-shape-bar-parity.md",
   "provenance": "authored"
 }

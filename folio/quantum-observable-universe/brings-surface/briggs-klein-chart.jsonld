@@ -24,7 +24,7 @@
   "defines": [
     "briggs-klein-chart"
   ],
-  "leanRef": "qou:QOU.BriggsKleinChart",
+  "leanRef": "qou:QOU.BringsSurface.BriggsKleinChart",
   "text": "briggs-klein-chart.md",
   "leanSource": "briggs-klein-chart.lean",
   "provenance": "authored"

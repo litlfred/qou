@@ -27,7 +27,7 @@
   "defines": [
     "frobenius-self-pairing-chirality"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.chiralityFactor",
+  "leanRef": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor",
   "text": "frobenius-self-pairing-chirality.md",
   "leanSource": "frobenius-self-pairing-chirality.lean",
   "provenance": "authored"

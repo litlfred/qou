@@ -29,7 +29,7 @@
     "fourier-transform",
     "spectral-geometric"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.explicit_formula",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.explicit_formula",
   "text": "explicit-formula.md",
   "leanSource": "explicit-formula.lean",
   "provenance": "authored"

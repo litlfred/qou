@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chevalley-weil1934",
+  "type": "article-journal",
+  "title": "Über das Verhalten der Integrale 1. Gattung bei Automorphismen des Funktionenkörpers",
+  "author": [
+    {
+      "family": "Chevalley",
+      "given": "Claude"
+    },
+    {
+      "family": "Weil",
+      "given": "André"
+    }
+  ],
+  "container-title": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
+  "volume": "10",
+  "issue": "1",
+  "page": "358-365",
+  "issued": {
+    "date-parts": [
+      [
+        1934
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02940687",
+  "URL": "https://doi.org/10.1007/BF02940687"
+}

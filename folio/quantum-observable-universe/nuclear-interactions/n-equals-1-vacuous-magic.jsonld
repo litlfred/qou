@@ -24,7 +24,7 @@
     "vacuous-truth",
     "proved"
   ],
-  "leanRef": "qou:QOU.Confinement.AlgebraicPrimality.one_isAlgebraicallyPrime",
+  "leanRef": "qou:QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime",
   "text": "n-equals-1-vacuous-magic.md",
   "leanSource": "n-equals-1-vacuous-magic.lean",
   "provenance": "authored"

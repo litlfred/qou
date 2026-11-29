@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "lickorish1993skeins",
+  "library": {
+    "docId": "pjm-v159-n2-p06-s",
+    "dir": "library/pjm-v159-n2-p06-s",
+    "pdf": "library/pjm-v159-n2-p06-s/pjm-v159-n2-p06-s.pdf",
+    "stage": "candidates",
+    "pages": 17,
+    "sections": 17
+  },
   "type": "article-journal",
   "title": "Skeins and handlebodies",
   "author": [
@@ -20,5 +28,6 @@
   "volume": "159",
   "issue": "2",
   "page": "337-349",
-  "note": "Upload pjm-v159-n2-p06-s.pdf. Ingested 2026-11-18 as library/pjm-v159-n2-p06-s/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from the cover and pages 337-349 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  "note": "Upload pjm-v159-n2-p06-s.pdf. Ingested 2026-11-18 and held at library/pjm-v159-n2-p06-s/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from the cover and pages 337-349 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed.",
+  "DOI": "10.2140/pjm.1993.159.337"
 }

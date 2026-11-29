@@ -41,7 +41,7 @@
     "reeb",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.OSReflectionPositivity",
+  "leanRef": "qou:QOU.AppendixSurreals.OSReflectionPositivity",
   "text": "os-reflection-positivity-from-reeb.md",
   "leanSource": "os-reflection-positivity-from-reeb.lean",
   "provenance": "authored"

@@ -9,6 +9,6 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot.unique_up_to_markov",
     validation: "not_checked",
   },
-  uses: ["prop:atom-knot-exists"],
+  uses: ["prop:atom-knot-exists", "thm:jones-markov-trace"],
   tags: ["uniqueness", "atom-knot", "markov-equivalence"],
 });

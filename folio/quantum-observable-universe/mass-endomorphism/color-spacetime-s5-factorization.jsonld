@@ -27,7 +27,7 @@
     "electromagnetism",
     "complex-volume"
   ],
-  "leanRef": "qou:QOU.MassTheory.MassEndomorphism.colorSpacetimeEmbed_injective",
+  "leanRef": "qou:QOU.MassEndomorphism.colorSpacetimeEmbed_injective",
   "text": "color-spacetime-s5-factorization.md",
   "leanSource": "color-spacetime-s5-factorization.lean",
   "provenance": "authored"

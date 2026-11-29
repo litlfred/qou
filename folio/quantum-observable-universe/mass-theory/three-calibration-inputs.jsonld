@@ -28,7 +28,7 @@
     "no-fitting",
     "predictive-content"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ThreeCalibrationFactorisation",
+  "leanRef": "qou:QOU.BraidKnot.ThreeCalibrationFactorisation",
   "text": "three-calibration-inputs.md",
   "provenance": "authored"
 }

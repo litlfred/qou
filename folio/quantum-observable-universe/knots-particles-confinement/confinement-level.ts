@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.BraidsAndKnots.ConfinementLevel",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["def:hecke-normal-form"],
   cites: [],
   tags: [
     "confinement",

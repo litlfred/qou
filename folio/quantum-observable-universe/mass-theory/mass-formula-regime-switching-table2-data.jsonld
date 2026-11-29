@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-formula-regime-switching-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:mass-formula-regime-switching",
+  "title": "Regime-switched binding residuals across the $A = 2 \\mid 3$ and $A = 4 \\mid 5$ pair-graph boundaries",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-mass-formula-regime-switching"
   ],

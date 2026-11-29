@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mueger-roberts-tuset2002",
+  "library": {
+    "docId": "arxiv-math-0203206v1",
+    "dir": "library/arxiv-math-0203206v1",
+    "pdf": "library/arxiv-math-0203206v1/0203206v1.pdf",
+    "stage": "candidates",
+    "pages": 43,
+    "sections": 18,
+    "arxiv": "math/0203206v1"
+  },
+  "type": "article",
+  "title": "Representations of algebraic quantum groups and reconstruction theorems for tensor categories",
+  "author": [
+    {
+      "family": "Mueger",
+      "given": "M."
+    },
+    {
+      "family": "Roberts",
+      "given": "J. E."
+    },
+    {
+      "family": "Tuset",
+      "given": "L."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0203206",
+  "note": "arXiv:math/0203206 [math.QA]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-math-0203206v1/. Rated supporting in the bean qou-jl8h library relevance triage (Tannaka-Krein for quantum groups)."
+}

@@ -1,0 +1,24 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "nist-1086-walls1995",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "cb92d232d5f3676c026c39648c6875c16e061a018d7aaa51ecc4dc0a1693636f",
+  "file": "nist-1086-walls1995.pdf"
+ },
+ "provenance": {
+  "title": "The quest to understand and reduce 1/f noise in amplifiers and BAW quartz oscillators",
+  "authors": "Fred L. Walls",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

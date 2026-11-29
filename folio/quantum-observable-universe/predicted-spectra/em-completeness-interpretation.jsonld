@@ -16,7 +16,8 @@
   "title": "Spectral completeness interpretation: nothing is missing from $\\alpha_{\\mathrm{EM}}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness",
-    "papers/quantum-observable-universe/blocks/prop-confinement-categorical"
+    "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
   "tags": [

@@ -1,12 +1,20 @@
 {
   "$schema": "folio-reference/v1",
   "id": "leitner2005",
+  "library": {
+    "docId": "leitner2005-thesis",
+    "dir": "library/leitner2005-thesis",
+    "stage": "candidates",
+    "pages": 73,
+    "sections": 22,
+    "handle": "10150/193802"
+  },
   "type": "thesis",
-  "title": "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
+  "title": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
   "author": [
     {
       "family": "Leitner",
-      "given": "Frederick"
+      "given": "Frederick Carl"
     }
   ],
   "genre": "PhD thesis",
@@ -18,6 +26,1410 @@
       ]
     ]
   },
-  "URL": "https://repository.arizona.edu/handle/10150/193802",
-  "note": "The owner identifies this thesis with arXiv:math/0602138 (leitner2006, held at library/arxiv-math-0602138v1/), uploaded 2026-11-21 as the thesis; cite leitner2006 for theorem numbers. Over a field of characteristic p, strongly filtered, strongly multiplicative Poisson structures on the splay of distribution algebras of commutative formal groups integrate to non-commutative formal groups. Until 2026-11-21 this note said strong multiplicativity preserves the comultiplication under lifting from characteristic p to characteristic 0; arXiv:math/0602138 contains no such lift. The thesis PDF itself is not held, so its text was not compared."
+  "URL": "http://hdl.handle.net/10150/193802",
+  "note": "Dissertation, Department of Mathematics, University of Arizona, 2005. Uploaded by the author on 2026-11-28 and ingested as library/leitner2005-thesis/ (the PDF is held in qou-private). The cover page says copyright is held by the author and reproduction needs the author's permission; the author's request to ingest and render it is that permission for this repository. Over a field of characteristic p, one-dimensional-factor (1-geometric) formal groups correspond to commutative products of one-dimensional formal groups with a skewed-Poisson structure (Theorem 1.0.1; Ch. 6); Dist(G) is a weak deformation of its commutative approximation and has a Gröbner-Shirshov presentation (Prop. 5.2.2). The folio leitner2005-formal-groups follows this text and its numbering. Until 2026-11-28 this entry carried the title 'Integration of Skewed-Poisson Structures on Non-commutative Formal Groups' and was identified with arXiv:math/0602138; that preprint is leitner2006, a separate work with its own numbering. ERRATA (82 recorded, 16 settled by the author's delegated ruling of 2026-11-29): each deviation of qou from the printed text, with its nature and reason, is listed in folio/leitner2005-formal-groups/errata/errata-list.md and in the errata field of this entry.",
+  "errata": [
+    {
+      "id": "E1.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Overview",
+        "anchor": "intro-setting",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: the thesis has \"may be though of\" for \"may be thought of\", and \"lie bracket\" for \"Lie bracket\". Corrected in the text above; nothing else changes.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E1.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "1-geometric formal groups and the data $\\pi_<$",
+        "anchor": "intro-one-geometric",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In FG1 and in FGL1 the thesis says \"$G$ is a … formal group over $G$\". It should read \"over $k$\": $G$ is the formal group being described and $k$ is the ground field; [Definition 6.1.4](#def:fgl1) repeats the slip. Typographical in the same passage: \"which will often denote\" for \"which we will often denote\", \"will we describe\" for \"we will describe\", \"the $x_i$ denotes\" for \"denote\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E1.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Theorem 1.0.1",
+        "anchor": "thm:main-equivalence",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The thesis gives no separate proof of Theorem 1.0.1. [Commutative Approximation](#chap:commutative-approximation) constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\\pi_<$ in [Proposition 6.2.13](#prop:integration) is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\\mathrm{Dist}(G)$ has the presentation of [Proposition 5.2.2](#prop:dist-presentation), but neither is written. **Settled 2026-11-29 (delegated by the author):** Theorem 1.0.1 is kept as the thesis states it. Its proof is marked incomplete: the two natural isomorphisms are not written, and qou does not count the theorem as proved until they are.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E1.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "The skewed version of the KKS bracket",
+        "anchor": "intro-skewed-bracket",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: the thesis writes the tensor algebra as \"$TG$\" in the symmetrization map; it is $T\\mathfrak{g}$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E1.5",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Multiplicativity and strong multiplicativity",
+        "anchor": "intro-strong-multiplicativity",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"and That is to say that\" for \"That is to say\", and \"automatically vanishes\" for \"vanish\". In (1.0.4) and in the multiplicativity equation the map $\\Delta\\otimes\\Delta$ (resp. $m\\otimes m$) is applied first; the thesis writes it without brackets, as here.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 2.1.1 (Deformations)",
+        "anchor": "def:deformation",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: 2.1.1.1 has \"If if $n = \\infty$\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 2.1.3 (The coboundary and the obstruction)",
+        "anchor": "rem:hochschild",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 2.1.3.1 the last term of $\\delta_\\cdot\\varphi(a,b,c)$ is printed $\\varphi(a,b)\\cdot b$; it is $\\varphi(a,b)\\cdot c$. In the general formula the first term is printed $a\\cdot\\varphi(a_2,\\dots)$; it is $a_1\\cdot\\varphi(a_2,\\dots,a_{n+1})$. Both follow from the general pattern, and the corrected forms are the ones used in 2.1.3.3 and in [Remark 2.2.1](#rem:kks-natural).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 2.1.3 (The coboundary and the obstruction)",
+        "anchor": "rem:hochschild",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 2.1.3.3 the associativity expression has an unbalanced parenthesis: it is $a\\star'_\\lambda(b\\star'_\\lambda c) - (a\\star'_\\lambda b)\\star'_\\lambda c$. The operation $f\\,\\bar\\circ\\,g$ is defined \"for $k$-linear maps $f, g\\colon A\\to A$\"; it needs $f, g \\colon A\\otimes A \\to A$, since both are applied to two arguments. With 2.1.3.1, one checks that the $\\lambda^{n+1}$-coefficient of the associator is $\\delta_\\cdot\\star_{n+1} - \\sum\\star_i\\bar\\circ\\star_j$, so (2.1.3.3.1) has the right sign.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 2.1.3 (The coboundary and the obstruction)",
+        "anchor": "rem:hochschild",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"it is a co-boundary if and only if $\\star'_\\lambda$ is associative\": the right hand side of (2.1.3.3.1) does not involve $\\star_{n+1}$. What is meant is that it is a co-boundary if and only if some $\\star_{n+1}$ makes $\\star'_\\lambda$ associative modulo $\\lambda^{n+2}$; (2.1.3.3.1) then says which $\\star_{n+1}$ do. Typographical: \"the the co-boundary map\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.5",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 2.1.5 (First order data)",
+        "anchor": "def:weak-deformation-data",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"with respect to $A$\" should be \"with respect to $\\mathcal{A}$\" (the basis of [Definition 2.1.4](#def:weak-deformation)), and the second product is printed $\\iota(a_2)\\star(a_1)$; it is $\\iota(a_2)\\star\\iota(a_1)$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.6",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 2.1.5 (First order data)",
+        "anchor": "def:weak-deformation-data",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "Since a weak deformation need not be flat, $B$ may have $\\lambda$-torsion, and then $\\frac1\\lambda(\\dots)$ is determined only up to elements $c$ with $\\lambda c = 0$, whose image $q(c)$ need not vanish. For example, $B = k[[\\lambda]]\\oplus k$ with $\\lambda$ acting by $0$ on the second summand, $A = k\\times k$, $a_1 = (1,0)$, $a_2 = (0,1)$, $\\iota(a_1) = (1,0)$, $\\iota(a_2) = (0,1)$ satisfies the three conditions of 2.1.4, is commutative, and $0 = \\lambda\\cdot 0 = \\lambda\\cdot(0,1)$ gives the two values $0$ and $a_2$ for $\\pi_\\iota(a_1, a_1)$. So $\\pi_\\iota$ is well defined when $B$ has no $\\lambda$-torsion (or, more weakly, when $\\lambda c = 0$ implies $c \\in \\lambda B$). The weak deformations used later ([Proposition 6.2.9](#prop:weak-deformation-family)) should be checked against this. **Settled 2026-11-29 (delegated by the author):** Definition 2.1.5 is read with the hypothesis that $B$ has no $\\lambda$-torsion (or, more weakly, that $\\lambda c = 0$ implies $c\\in\\lambda B$), so that $\\pi_\\iota$ is well defined. Later uses are read under the same hypothesis.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E2.7",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 2.2.1 (Why a Poisson bracket)",
+        "anchor": "rem:kks-natural",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 2.2.1.2 the third line is printed with $\\star_1(a, a\\cdot b)$; it is $\\star_1(c, a\\cdot b)$, the third term of $\\delta_\\cdot\\star_1(c,a,b)$. With that correction the sum of the three lines is the displayed last line: using skew-symmetry and commutativity, the terms $\\star_1(a,b\\cdot c) - \\star_1(a,c\\cdot b)$, $\\star_1(a\\cdot c,b) - \\star_1(c\\cdot a,b)$ and $c\\cdot\\star_1(a,b) - \\star_1(a,b)\\cdot c$ cancel, $\\star_1(a,c)\\cdot b - \\star_1(c,a)\\cdot b = 2\\star_1(a,c)\\cdot b$, and $\\star_1(c,a\\cdot b) = -\\star_1(a\\cdot b,c)$. (Checked by the editor.) The opening sentence lacks \"a\" before \"commutative $k$-algebra\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.8",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 2.2.4",
+        "anchor": "prf:skewed-cohomologous",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "corrected",
+      "description": "Gap: the check is left to the reader. The editor's check: $D := \\pi_< - \\frac12\\{\\ ,\\ \\}$ is a bi-derivation with $D(x_i, x_j) = -\\frac12[x_{\\min(i,j)}, x_{\\max(i,j)}]$ for $i\\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) = \\sum_{i,j} d_{ij}\\,\\partial_i a\\,\\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\\varphi = \\frac12\\sum_{i,j} d_{ij}\\partial_i\\partial_j$ one has $\\varphi(ab) = a\\varphi(b) + \\varphi(a)b + D(a,b)$, hence $\\delta_\\cdot\\varphi = -D = \\frac12\\{\\ ,\\ \\} - \\pi_<$ with the sign convention of [Remark 2.1.3](#rem:hochschild), and $\\varphi$ is exactly the map displayed above. So the claim holds, with \"the difference\" read as $\\frac12\\{\\ ,\\ \\} - \\pi_<$. Also, $\\varphi$ is a map $S\\mathfrak{g} \\to S\\mathfrak{g}$ (the thesis writes $A \\to A$), and \"$\\mathbb{Q}$-algebra\" in the statement can be weakened to \"$2$ invertible\", as the proof says.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E2.9",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proposition 2.2.5",
+        "anchor": "prop:cohomologous",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "corrected",
+      "description": "Gap: no proof is given. The standard argument: by [Lemma 2.2.4](#lem:skewed-cohomologous), $\\pi_< = \\frac12\\{\\ ,\\ \\} - \\delta_\\cdot\\varphi$, so $f = \\mathrm{id} + \\lambda\\varphi$ is an equivalence between the infinitesimal deformations $\\cdot + \\lambda\\pi_<$ and $\\cdot + \\lambda\\frac12\\{\\ ,\\ \\}$ (2.1.3.4), and transporting a deformation $\\star_\\lambda$ along $f$, $a\\,\\hat\\star_\\lambda\\, b := f(f^{-1}(a)\\star_\\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\\lambda]]$ because $f_0 = \\mathrm{id}$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 3.1.1 (Monomials, admissible systems, Gröbner–Shirshov bases)",
+        "anchor": "def:admissible-system",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 3.1.1.7 the bound is printed $\\mathrm{LM}(u_j\\cdot g_{\\gamma_j}\\cdot v_j) \\le \\mathrm{LM}(f)$; there is no $f$ in this definition, and it should be $\\le \\mathrm{LM}(h)$. In 3.1.1.4 \"a basis $\\mathcal{B}$ of an algebra $B$\" should be \"of the algebra $A$\". In 3.1.1.3 a \"$+$\" is missing before $\\cdots$. Typographical: \"an $k$-module\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 3.1.1 (Monomials, admissible systems, Gröbner–Shirshov bases)",
+        "anchor": "def:admissible-system",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "In 3.1.1.4(b), $b'$ is already a basis monomial, so $\\mathrm{LM}(b') = b'$ and the condition reads $b < b'$; this is presumably what is meant. In (a) the hypothesis \"$\\mathrm{LM}(r\\cdot b'\\cdot s) \\ne 0$\" is presumably \"$r\\cdot b'\\cdot s \\ne 0$\", and the conclusion compares leading monomials, $\\mathrm{LM}(r\\cdot b\\cdot s) < \\mathrm{LM}(r\\cdot b'\\cdot s)$, since $r\\cdot b\\cdot s$ need not be a basis element. The definition of a quasi-zero above (\"for all $b, c$ not both $1$, $bac = 0$\") is also as printed and may be meant with \"there exist\". Compare with \\cite{leitnerpawloski2004}. **Settled 2026-11-29 (delegated by the author):** The readings given above are adopted: $b < b'$ in (b), and in (a) the hypothesis $r\\cdot b'\\cdot s \\ne 0$ with the conclusion comparing leading monomials. The definition of a quasi-zero is kept as printed.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E3.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Theorem 3.1.2",
+        "anchor": "thm:division",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "\"monomials which do not occur as leading monomials of members of $G$\": for 1 and 2 to hold, $\\tilde O(G)$ must be spanned by the monomials not *divisible* (3.1.1.6) by any $\\mathrm{LM}(g)$, $g\\in G$; a monomial $u\\cdot\\mathrm{LM}(g)\\cdot v$ is not itself a leading monomial of a member of $G$ but is reducible. The normal words of [Corollary 3.2.2](#cor:pbw) are the ones avoiding the leading words as subwords, which is the divisibility reading. **Settled 2026-11-29 (delegated by the author):** The divisibility reading is adopted: $\\tilde O(G)$ is spanned by the monomials not divisible by any $\\mathrm{LM}(g)$, $g\\in G$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E3.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 3.1.4 (Free algebras and weights)",
+        "anchor": "rem:free-algebras",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"we may we impose\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.5",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proposition 3.2.1",
+        "anchor": "prop:jacobi-gs",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The section assumes \"$k$ is a field of zero characteristic\", while the proposition (and its proof, \"if $k$ is not a field\") is over a commutative ring with unity. The proposition holds as stated over any commutative ring, so the section's assumption should be read as not applying to it.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.6",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 3.2.1",
+        "anchor": "prf:jacobi-gs",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In the third line the first term is printed $-(x_ix_k + [x_k,x_i])x_k$; it is $-(x_ix_k + [x_k,x_i])x_j$, from $-x_kx_ix_j$ by one reduction. \"the S-polynomials vanish\" means \"have zero remainder\" (Theorem 3.1.3); the equalities are modulo reductions by $G$, the last step using that for $y\\in\\mathfrak{g}$, $yx_i - x_iy$ reduces to $[y, x_i]\\in\\mathfrak{g}$. The editor checked the remaining lines.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.7",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 3.2.1",
+        "anchor": "prf:jacobi-gs",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "corrected",
+      "description": "Gap: the \"only if\" direction is left implicit. It holds because the remainder is the Jacobiator, an element of $\\mathfrak{g}$, and elements of degree $\\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.8",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 3.2.3",
+        "anchor": "prf:ug-first-order",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "settled",
+      "description": "Gap in the induction: the step from the first to the second line expands $(x^R\\cdot x^{S'})\\star_\\lambda x^{\\epsilon_\\alpha} = x^{R+S'}\\star_\\lambda x^{\\epsilon_\\alpha}$, a product with $\\mathrm{len}(R+S') + 1 = m+1$, which the induction hypothesis (lengths $\\le m$) does not cover, and it is not one of the two cases ($\\mathrm{len}(R) = m+1$ or $\\mathrm{len}(S) = m+1$) said to be immediate. What is missing is the case $\\mathrm{len}(J) = 1$: $x^I\\star_\\lambda x_\\alpha \\equiv x^{I+\\epsilon_\\alpha} + \\lambda\\sum_{\\beta>\\alpha} I_\\beta\\, x^{I-\\epsilon_\\beta}\\cdot[x_\\beta, x_\\alpha] \\pmod{\\lambda^2}$, whose right side is $x^I\\cdot x_\\alpha + \\lambda\\pi_<(x^I, x_\\alpha)$ by (2.2.2). It follows by moving $x_\\alpha$ leftward past the letters $x_\\beta$, $\\beta > \\alpha$, of $x^I$, each move producing $\\lambda[x_\\beta, x_\\alpha]$ times a word that is already non-decreasing modulo $\\lambda$; with it the displayed induction goes through. The editor believes the proposition is true; the proof needs this case written out. **Settled 2026-11-29 (delegated by the author):** The proposition is kept. The case $\\mathrm{len}(J) = 1$ given above is taken as the missing step of the induction, and with it the proof is complete.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E3.9",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 3.2.4 (Filtered, strictly non-commutative, internal symmetry, strongly multiplicative, skewed)",
+        "anchor": "def:first-order-conditions",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "3.2.4.2 contradicts its own note. If $\\star_1 = 0$ then $\\star_1(a,b) = \\star_1(b,a)$ for all $a, b\\in X$, so the implication forces $a = b$ for all $a, b$, which fails as soon as $X$ has two elements: $\\star_1 = 0$ is *not* strictly non-commutative as defined. For the same reason the claim in [Remark 3.2.5](#rem:sg-conditions) that $\\pi_<$ is strictly non-commutative fails whenever two basis elements commute, e.g. for abelian $\\mathfrak{g}$. The thesis replaces the definition in [Definition 6.2.4](#def:skew-poisson), 6.2.4.2; that later form should be used. Typographical: \"inﬁntesimla\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.10",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 3.2.5 ($\\pi_<$ on $S\\mathfrak{g}$)",
+        "anchor": "rem:sg-conditions",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In the second computation the fourth line is printed with $\\pi_<(x_j, x_j)\\otimes 1\\cdot 1$; it is $\\pi_<(x_j, x_i)\\otimes 1\\cdot 1$ (that is the term giving $[x_j,x_i]\\otimes 1$), and in the second line \"$+\\otimes x_i$\" is $+\\,1\\otimes x_i$. In 3.2.5.1 \"pi<\" is $\\pi_<$. The second computation needs $i < j$, not $i\\le j$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E3.11",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 3.2.5 ($\\pi_<$ on $S\\mathfrak{g}$)",
+        "anchor": "rem:sg-conditions",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "3.2.5.3 checks the strong multiplicativity identity of [Definition 3.2.4](#def:first-order-conditions), 3.2.4.4, only on pairs of generators $(x_i, x_j)$. The identity is not determined by its values on generators: if $\\star_1$ is a bi-derivation and $\\Delta$ an algebra map, the left side is a bi-derivation in the sense $\\Delta\\star_1(ab,c) = \\Delta(a)\\,\\Delta\\star_1(b,c) + \\Delta\\star_1(a,c)\\,\\Delta(b)$, while the $\\star_1\\otimes\\star_1$ part of the right side is not (it acquires the cross terms $a'\\star_1(b',c')\\otimes\\star_1(a'',c'')b''$ and $\\star_1(a',c')b'\\otimes a''\\star_1(b'',c'')$). In fact the identity fails on all of $S\\mathfrak{g}$: for the two-dimensional Lie algebra $[x_2, x_1] = x_1$ and $a = x_2^2$, $b = x_1^2$, (2.2.2) gives $\\pi_<(x_2^2, x_1^2) = 4x_1^2x_2$, whose coproduct is homogeneous of degree $3$, while the right side has the degree-$2$ term $4\\,\\pi_<(x_2,x_1)\\otimes\\pi_<(x_2,x_1) = 4\\,x_1\\otimes x_1$ from $\\Delta(x_2^2)\\ni 2x_2\\otimes x_2$ and $\\Delta(x_1^2)\\ni 2x_1\\otimes x_1$, and nothing else in degree $2$. What 3.2.5.3 does establish is the identity on generators, which is what the descent argument of [Remark 6.2.7](#rem:strong-multiplicativity-descends) uses. So either 3.2.4.4 should be read on generators only, or \"$\\pi_<$ is strongly multiplicative\" is false as a statement about maps $S\\mathfrak{g}\\otimes S\\mathfrak{g}\\to S\\mathfrak{g}\\otimes S\\mathfrak{g}$. This affects how strong multiplicativity is used in [Commutative Approximation](#chap:commutative-approximation). **Settled 2026-11-29 (delegated by the author):** Strong multiplicativity, 3.2.4.4, is read on pairs of generators only. That is what 3.2.5.3 proves and what Remark 6.2.7 uses; on all of $S\\mathfrak{g}$ the identity is false.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E4.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 4.1.1 (Formal group laws)",
+        "anchor": "def:formal-group-law",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "4.1.1.3: the equation $F(\\varphi(x),\\varphi(y)) = \\varphi(G(x,y))$ makes $\\varphi$ a morphism *from $G$ to $F$* (it intertwines $G$ on the source with $F$ on the target), so \"a morphism of $F$ and $G$\" should be read in that direction; it also needs $\\varphi(0) = 0$, i.e. no constant terms, for the substitutions to make sense, and $\\varphi$ is an $m$-tuple when $F$ has dimension $m$ and $G$ dimension $n$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 4.1.1 (Formal group laws)",
+        "anchor": "def:formal-group-law",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "4.1.1.5: $\\mathrm{ev}\\circ F(x, \\mathrm{inv}(x)) = 0$ only says that $F(0,\\mathrm{inv}(0)) = \\mathrm{inv}(0) = 0$, which every power series without constant term satisfies. The intended condition is $F(x, \\mathrm{inv}(x)) = 0$ as power series (equivalently $F(\\mathrm{inv}(x), x) = 0$), which is what makes $\\mathrm{inv}$ exist and be unique as stated next.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 4.1.3",
+        "anchor": "rem:power-series-topology",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The sentence is printed \"We recall the fact the the ring of formal power series in n-indeterminates over $k[[x_1,\\dots,x_n]] =: k[[x]]$\"; the ring is $k[[x]]$ and the power series are over $k$, as above.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 4.1.4 (Formal varieties and group objects)",
+        "anchor": "def:group-object",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 4.1.4.3 the multiplication and unit are printed as $\\mu\\colon A\\times A\\to A$ and $e\\colon T\\to A$; the object is $G$ (as in the quadruple and in the diagrams), and the quadruple names the multiplication $m$ while the list names it $\\mu$. In 4.1.4.2 \"the completion of $\\mathbb{A}^n$ at the point $(x_1,\\dots,x_n)$\" means at the origin, the point where all $x_i$ vanish. The thesis's commutative diagrams are given here as equations (the editor's transcription). The cross-reference \"(Def. 4)\" is to this definition, 4.1.4.4. The section assumes $k$ is a field and this paragraph says \"commutative ground ring\"; both are as printed.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.5",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 4.1.6",
+        "anchor": "rem:reduced-and-completed",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"such $k$-algebras $A$ be singled out\" for \"can be singled out\", \"in the latter\" for \"in the sequel\", and \"a power series\" for \"a power series ring\". $V$, $W$ run over neighbourhoods of $0$ (open ideals).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.6",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 4.1.7 (Co-group objects)",
+        "anchor": "def:co-group-object",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 4.1.7.1 \"if $G$ is an object of $\\mathcal{C}$\" should be \"if $C$ is an object of $\\mathcal{C}$\"; in 4.1.7.2 the quadruple is written $(C, m, \\mathrm{inv}, e)$ against $(C, \\Delta, \\mathrm{inv}, \\eta)$ in 4.1.7.1, and \"the category of a reduced\" should be \"of reduced\". \"(Def. 3)\" refers to [Definition 4.1.4](#def:group-object), 4.1.4.3, and \"(Def. 4)\" to 4.1.4.4.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.7",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 4.1.8 (Coordinates give formal group laws)",
+        "anchor": "rem:coordinates-and-laws",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Def. 2)\" refers to [Definition 4.1.7](#def:co-group-object), 4.1.7.2 (the co-group description, which has a co-multiplication on $k[[G]]$), not to Definition 4.1.2; the two are equivalent, so nothing else changes.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.8",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Example 4.1.9 ($\\mathbb{G}_a$, $\\mathbb{G}_m$ and height)",
+        "anchor": "ex:additive-multiplicative",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Ex. 1)\" refers to 4.1.9.1. The quotient by $p$ in the last display is to be computed in $\\mathbb{Z}[x\\otimes 1, 1\\otimes x]$ (the coefficients $\\binom{p^h}{i}$, $0<i<p^h$, are divisible by $p$) and then reduced mod $p$. \"Under the coordinate choice above, $[p]_{\\mathbb{G}_m} = x^p$\": indeed $(1+x)^p - 1 = x^p$ in characteristic $p$ (checked). \"One-dimensional formal groups (which are necessarily commutative)\" holds over a reduced ring, in particular over a field, which is the case here.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.9",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 4.2.2 (Algebras, co-algebras, bialgebras)",
+        "anchor": "def:bialgebra",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 4.2.2.2 $\\eta\\colon A\\to k$ is the co-unit, not the \"unit\". In 4.2.2.3 the unit $e_2$ has domain $k$, not $T$ (there is no $T$ in this definition), and it is $e\\otimes e\\colon k = k\\otimes k\\to A\\otimes A$; \"the universal mapping property of products\" is presumably carried over from 4.1.4.3. \"(Def. 1)\" refers to 4.2.2.1. The diagrams of 4.2.2.1 are given here as equations (the editor's transcription).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.10",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 4.2.5",
+        "anchor": "rem:dist-filtration",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In the second equality of 4.2.5.1 the middle term $\\mathrm{Hom}_k(\\varprojlim_n\\dots, k)$ should be the *continuous* $\\mathrm{Hom}^c_k$; it is the continuity that turns the inverse limit into the direct limit. Typographical: \"of a formal group We\", \"the the unit\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.11",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 4.2.6 (Co-commutative; divided power sequence)",
+        "anchor": "def:dvps",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 4.2.6.1, $\\Delta\\circ\\tau = \\Delta$ should be $\\tau\\circ\\Delta = \\Delta$ ($\\tau$ acts on $C\\otimes C$, the target of $\\Delta$). In 4.2.6.2 the indexing set and the module are both called $A$; here the indexing set is written $\\mathcal{A}$. Typographical: \"We say that a $(C,\\Delta,\\eta)$, a $k$-co-algebra\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E4.12",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proposition 4.2.7 (Cartier duality)",
+        "anchor": "prop:cartier-duality",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The adjective \"co-commutative\" seems to be on the wrong side. A co-group object $k[[G]]$ in profinite algebras is co-commutative exactly when $G$ is commutative, while the theorem is used for non-commutative $G$ (Proposition 6.2.13); on the other side, the bialgebras $\\mathrm{Dist}(G)$ are always co-commutative, since $k[[G]]$ is commutative, and [Definition 4.2.6](#def:dvps) builds co-commutativity into DVPS-bialgebras. The intended statement is presumably: (co-commutative) bialgebras, i.e. group objects in co-commutative co-algebras, with a divided power sequence, versus co-group objects in reduced infinitesimal profinite $k$-algebras, the duality being $A\\mapsto A^{*c}$ (Remark 4.2.3.2). **Settled 2026-11-29 (delegated by the author):** The intended statement given above is adopted: co-commutative bialgebras with a divided power sequence correspond to co-group objects in reduced infinitesimal profinite $k$-algebras, by $A\\mapsto A^{*c}$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E5.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.1.1 (Products in the additive basis)",
+        "anchor": "rem:multiplicative-basis-setup",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In 5.1.1.3 the coefficient of $\\delta_{x_i^{p^{r+1}}}$ is printed $p!$. Iterating (5.1.1.1.2) gives $\\prod_{j=1}^{p-1}\\binom{(j+1)p^r}{p^r} = \\frac{(p^{r+1})!}{((p^r)!)^p}$, which is $p!$ only for $r = 0$. The conclusion is unaffected: the factor $j = p-1$ is $\\binom{p^{r+1}}{p^r}\\equiv\\binom{p}{1}\\equiv 0 \\pmod p$ by Lucas' theorem, so the coefficient vanishes in $k$ for every $r$. (Checked by the editor.)",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.1.1 (Products in the additive basis)",
+        "anchor": "rem:multiplicative-basis-setup",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The product formula is cited as \"(Eqn. 5.1.1.1.2)\" but carries no number in the thesis; it is numbered here. \"(Rmk. 4.2.9)\" is [Definition 4.2.9](#def:additive-basis); \"(Rmk. 2)\" is [Remark 4.1.8](#rem:coordinates-and-laws), 4.1.8.2; \"(Def. 1)\" is [Definition 4.1.1](#def:formal-group-law), condition (a). Typographical: \"if follows\". In 5.1.1.2 the dilation is of the coordinates of $k[[G]]$, not \"for $\\mathrm{Dist}(G)$\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.1.1 (Products in the additive basis)",
+        "anchor": "rem:multiplicative-basis-setup",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "5.1.1.4 is stated as following from (5.1.1.1.2) alone. It does, but needs one more line: for $I_i = \\sum_r I_i^r p^r$ ($0\\le I_i^r < p$), the product $\\prod_r\\delta_{x_i^{p^r}}^{I_i^r}$ has leading coefficient $I_i!/\\prod_r ((p^r)!)^{I_i^r}$, which by Lucas' theorem is congruent to $\\prod_r I_i^r!$, a unit; induction on the filtration then gives every $\\delta_{x^I}$. This is the content of [Proposition 5.1.3](#prop:change-of-basis).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 5.1.2 ($p$-factorial; multiplicative basis)",
+        "anchor": "def:multiplicative-basis",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The extension of $!_p$ to multi-indices, used in [Proposition 5.1.3](#prop:change-of-basis), is not stated in the thesis; it is added above in the evident way. \"again\" refers to no earlier $p$-adic expansion. Typographical: a \"$+$\" is missing before $I_i^kp^k$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.5",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proposition 5.1.3 (Change of basis)",
+        "anchor": "prop:change-of-basis",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "In line 4 the leading coefficient is divided by $I!_p$, the $p$-factorial of the *input*. For the subtraction in line 5 to remove the leading term $\\mathrm{LC}(f)\\,\\delta_{x^J}$ one must divide by the leading coefficient of $\\delta^J_<$ in the additive basis, which is $J!_p$ (up to the Lucas congruence of the erratum to 5.1.1.4), the $p$-factorial of the *current* leading monomial. The two agree in the first pass ($J = I$) and differ afterwards. The line should read $\\gamma^<_{I,J} := \\mathrm{LC}(f)/J!_p$. **Settled 2026-11-29 (delegated by the author):** Line 4 is corrected to $\\gamma^<_{I,J} := \\mathrm{LC}(f)/J!_p$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E5.6",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.1.4 (The embedding $\\iota_<$ and the two rules)",
+        "anchor": "rem:change-of-basis-remarks",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "5.1.4.2 should read \"if $G$ is commutative and $\\binom{I+J}{I}\\ne 0$ (in $k$), then …\": by Lucas' theorem the binomial is nonzero mod $p$ exactly when adding $I$ and $J$ digitwise produces no carries, and then the digits of $I+J$ are the sums of the digits, which with commutativity gives $\\delta^I_<\\cdot\\delta^J_< = \\delta^{I+J}_<$. The map $\\iota_<$ is an embedding of $k$-modules only, not of algebras.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.7",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.2.1 (The data $R_<$ and $\\pi_<$)",
+        "anchor": "rem:dist-quotient-setup",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Rmk. 2)\" is [Remark 5.1.4](#rem:change-of-basis-remarks), 5.1.4.2 (the two rules), and \"(Rmk. 4)\" is Remark 5.1.4, 5.1.4.1. The thesis draws $\\pi_<$ as a diagram $X\\times X\\to\\mathrm{Dist}(G)\\to TX$; it is written here as a case definition. Typographical: \"that Lie algebra\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.8",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 5.2.2",
+        "anchor": "prf:dist-presentation",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "corrected",
+      "description": "Gap: part 1 is called \"not new\", but nothing earlier states it. The argument the proof compresses is: the relations hold in $\\mathrm{Dist}(G)$ (they define $R_<$ and $\\pi_<$), so $X\\to\\mathrm{Dist}(G)$ induces a surjection $TX/I\\to\\mathrm{Dist}(G)$ (surjective by 5.1.1.4); $\\mathrm{LM}(F_\\eta) = \\eta^p$ and $\\mathrm{LM}(G_{\\eta,\\zeta}) = \\eta\\zeta$, because $R_<(\\eta)$ and $\\pi_<(\\eta,\\zeta)$ have lower degree (5.1.4.2) and $\\eta\\zeta > \\zeta\\eta$; so $TX/I$ is spanned by the words with non-decreasing letters and every exponent $< p$; these map to the multiplicative basis of [Proposition 5.1.3](#prop:change-of-basis), which is linearly independent; hence the surjection is injective, and no element of $I$ has a leading monomial outside the ideal generated by the $\\eta^p$ and $\\eta\\zeta$, which is the Gröbner–Shirshov property by Proposition 3.1.6. The phrase \"for otherwise we would not have our multiplicative basis\" is this last step.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.9",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.2.3 (The S-polynomials; homogenisation)",
+        "anchor": "rem:s-polynomials",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The first line of $S_2$ is printed $(\\eta\\zeta - \\zeta\\eta - \\pi_<(\\eta,\\zeta))\\zeta^{p-1} - (\\zeta^p - R(\\zeta))\\eta$. The overlap of the leading words $\\eta\\zeta$ and $\\zeta^p$ is $\\eta\\zeta^p$, so the S-polynomial is $G_{\\eta,\\zeta}\\zeta^{p-1} - \\eta F_\\zeta = (\\eta\\zeta - \\zeta\\eta - \\pi_<(\\eta,\\zeta))\\zeta^{p-1} - \\eta(\\zeta^p - R_<(\\zeta))$; the second line, $-\\zeta\\eta\\zeta^{p-1} - \\pi_<(\\eta,\\zeta)\\zeta^{p-1} + \\eta R_<(\\zeta)$, is what this corrected form gives, and the remaining lines follow. $S_1$ and $S_2'$ were checked by the editor and are correct. Typographical: \"we loose sight\" for \"lose\", \"$R(\\zeta)$\" for $R_<(\\zeta)$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E5.10",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 5.2.3 (The S-polynomials; homogenisation)",
+        "anchor": "rem:s-polynomials",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "corrected",
+      "description": "Gap: the two claims of 5.2.3.2 (the homogenised set stays a Gröbner–Shirshov basis; $\\Delta$ descends to the homogenised quotient) are stated with \"one checks\" and no argument.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Overview",
+        "anchor": "commutative-approximation-intro",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"too course\" for \"too coarse\". The thesis prints \"when $\\pi_{\\not<} = 0$\"; from the Introduction (\"non-commutative if $\\pi_< \\ne 0$\") the intended condition is $\\pi_< \\ne 0$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 6.1.1 (1-geometric formal groups)",
+        "anchor": "def:one-geometric",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The opening sentence names \"the three categories under consideration, FG1 and FGL1\" and lists two; SPL1 is the third ([Definition 6.1.5](#def:spl1)). Typographical: a stray parenthesis in \"1-geometric)\", \"Let $G$ is\", \"Let $x_<$ … is\", \"formal groups law\"; \"(Def. 1)\" is 6.1.1.1. The commutative diagram of 6.1.1.1 is given here in words (the editor's transcription); $\\varphi$ is an isomorphism of formal varieties only, not of formal groups.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.1.2",
+        "anchor": "rem:one-geometric-remarks",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The contradiction in 6.1.2.4 concludes $\\mathrm{Dist}(\\prod_i H_i) = \\mathrm{Dist}(G)$ as bialgebras, hence $G\\cong\\prod_i H_i$ by Cartier duality; the thesis leaves the last step implicit. Typographical: \"there exists commutative formal groups\", \"with positive characteristic setting\", \"the associated a $p$-Lie algebra\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 6.1.3 (The category FG1)",
+        "anchor": "def:fg1",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"such that such that\". The commutative square is given here in words.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.5",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 6.1.4 (The category FGL1)",
+        "anchor": "def:fgl1",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"over $G$\" should be \"over $k$\", as in the Introduction ([E1.2](#intro-one-geometric)). Typographical: \"formal group laws. where\", \"1-formal groups\" for \"1-geometric formal groups\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.6",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 6.1.4 (The category FGL1)",
+        "anchor": "def:fgl1",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The morphisms of FGL1 make no reference to the coordinate systems $x_<$ and $x'_{<'}$, so two objects differing only in their coordinates are isomorphic through the identity. That is consistent with [Proposition 6.3.1](#prop:change-of-coordinates) (a change of coordinates gives an isomorphism in SPL1) but means FGL1 is equivalent to the category of ordered objects of FG1; the author may want to say so. **Settled 2026-11-29 (delegated by the author):** Definition 6.1.4 is kept, with the added remark that FGL1 is equivalent to the category of ordered objects of FG1.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.7",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 6.1.5 (The category SPL1)",
+        "anchor": "def:spl1",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The cross-references are truncated: in item 1 \"(Def. 1)\" is [Definition 6.2.4](#def:skew-poisson), 6.2.4.1; in item 2 \"(Def. 1)\" is [Definition 3.2.4](#def:first-order-conditions), 3.2.4.1; in item 3 \"(Def. 2)\" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 \"(Def. 3)\" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in [Remark 6.2.7](#rem:strong-multiplicativity-descends), which is an identity on $X\\times X$ only. The index sets are $\\{1,\\dots,n\\}$ and $\\{1,\\dots,n'\\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of [Proposition 6.2.13](#prop:integration), which is how it is used in [Proposition 6.3.2](#prop:spl1-to-fg1).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.8",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.2.1 (No bi-derivation respects $p$-powers)",
+        "anchor": "rem:no-biderivation",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In (6.2.1.1.1) the bi-derivation law gives $p\\,\\eta^{p-1}\\pi(\\eta,\\zeta)$, not $p!\\,\\eta^{p-1}\\pi(\\eta,\\zeta)$, and the last term $\\pi(R_\\eta, g)$ should be $\\pi(R_\\eta,\\zeta)$. Both coefficients vanish in characteristic $p$, so the conclusion, $\\pi(R_\\eta,\\zeta) = 0$, is unchanged.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.9",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proposition 6.2.2 (The commutative algebra $C_x$)",
+        "anchor": "prop:commutative-model",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Rmk. 2)\" is [Remark 6.2.1](#rem:no-biderivation), 6.2.1.2.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.10",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.2.3",
+        "anchor": "rem:tensor-decomposition",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The thesis draws (6.2.3.1) as a diagram whose arrows did not survive typesetting; it is written here as a chain of isomorphisms, which is the editor's reading. \"(Rmk. 2)\" is Remark 6.2.1.2.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.11",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 6.2.4 (Skew Poisson; strictly non-commutative, redefined)",
+        "anchor": "def:skew-poisson",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Rmk. 1)\" is [Remark 6.2.1](#rem:no-biderivation), 6.2.1.1; \"(Def. 2)\" is [Definition 5.1.2](#def:multiplicative-basis), 5.1.2.2. With 6.2.4.2 the note \"$\\star_1 = 0$ is strictly non-commutative\" is now true, which repairs the contradiction in [Definition 3.2.4](#def:first-order-conditions), 3.2.4.2. Only the left-slot law is required in (6.2.4.1.1).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.12",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proposition 6.2.5 (The skew Poisson structure $\\pi_<$ on $C_x$)",
+        "anchor": "prop:skew-poisson-from-group",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"a $k$-linear map on $C$\" is on $C_x$; \"(Def. 2)\" is [Definition 6.2.4](#def:skew-poisson), 6.2.4.2. In the sum, $\\delta_<^{I-p^r\\epsilon_i}$ means the multiplicative basis element whose $r$-th $p$-adic digit in slot $i$ is lowered by one.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.13",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.2.5",
+        "anchor": "prf:skew-poisson-from-group",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "(6.2.4.1.1) is a law in the *left* slot, $\\star_1(\\delta^I\\cdot\\delta^J, \\delta^K)$, but the computation splits the *right* argument, $S = S' + \\epsilon_kp^t$, and proves $\\pi_<(\\delta^R, \\delta^{S'}\\cdot\\delta_{x_k^{p^t}}) = \\pi_<(\\delta^R,\\delta^{S'})\\,\\delta_{x_k^{p^t}} + \\delta^{S'}\\,\\pi_<(\\delta^R,\\delta_{x_k^{p^t}})$, the right-slot law. The left-slot law follows by the same computation with the roles of the two arguments exchanged, but that is not written. Also: the induction hypothesis is on $\\mathrm{len}(I)+\\mathrm{len}(J)$ while the step is about $\\mathrm{len}(R)+\\mathrm{len}(S)$; the step proves the law only for products $\\delta^{S'}\\cdot\\delta_{x_k^{p^t}}$ with $x_k^{p^t}$ at least every letter of $S'$, and the general case with $\\binom{I+J}{I}\\ne 0$ needs a further induction over such factorizations (no carries occur, so $\\delta^I\\cdot\\delta^J = \\delta^{I+J}$ factors this way). The editor believes the statement is true. **Settled 2026-11-29 (delegated by the author):** The proposition is kept. The left-slot law is taken to follow by the same computation with the arguments exchanged, together with the induction over factorizations described above.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.14",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 6.2.6",
+        "anchor": "prf:commutator-lemma",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"$r$ and $s$ are words of length $k+1$\" should be \"words with $\\mathrm{len}(r) + \\mathrm{len}(s) = k+1$\". The closing inequalities are reversed: the hypothesis is $\\min(r)\\ge\\max(s)$, and what is used is $\\min(r)\\ge\\max(s)\\ge\\max(s')$ and $\\min(r)\\ge\\max(s)\\ge\\eta$, so that the pairs $(r, s')$ and $(r,\\eta)$ again satisfy the hypothesis. The algebra of the display was checked by the editor.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.15",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 6.2.6",
+        "anchor": "prf:commutator-lemma",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "gap",
+      "status": "corrected",
+      "description": "Gap: when $\\mathrm{len}(s) = 1$, $s'$ is empty and the step uses $\\tilde\\pi_<(r,\\eta)\\equiv r\\eta - \\eta r$ with $\\mathrm{len}(r) + 1 = k+1$, which the induction hypothesis does not cover. That case needs the symmetric step, writing $r = \\theta r'$ and using the left-slot law $\\tilde\\pi_<(\\theta r', \\eta) = \\theta\\,\\tilde\\pi_<(r',\\eta) + \\tilde\\pi_<(\\theta,\\eta)\\,r'$; with it the induction closes.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.16",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.2.7 (Strong multiplicativity)",
+        "anchor": "rem:strong-multiplicativity-descends",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "(6.2.7.1) holds modulo $I\\otimes TX + TX\\otimes I$, not in $TX\\otimes TX$, since Lemma 6.2.6 is a congruence modulo $I$; and \"$\\cdot$\" in it is the product of $TX/I$ (equivalently of $C_x$ on words in a single $X_i$). The editor's reading of the computation the thesis leaves out: with $\\tilde\\Delta\\eta = \\sum\\omega\\otimes\\omega'$ and $\\tilde\\Delta\\zeta = \\sum\\theta\\otimes\\theta'$, every letter of $\\omega,\\omega'$ exceeds every letter of $\\theta,\\theta'$, so Lemma 6.2.6 gives $\\omega\\theta\\otimes\\omega'\\theta' - \\theta\\omega\\otimes\\theta'\\omega' \\equiv \\tilde\\pi_<(\\omega,\\theta)\\otimes\\theta'\\omega' + \\theta\\omega\\otimes\\tilde\\pi_<(\\omega',\\theta') + \\tilde\\pi_<(\\omega,\\theta)\\otimes\\tilde\\pi_<(\\omega',\\theta')$, and $\\tilde\\Delta(G_{\\eta,\\zeta})\\equiv 0$ is then (6.2.7.1) at $(\\eta,\\zeta)$. Typographical: \"must descends\", \"we now that\". Compare [Definition 3.2.4](#def:first-order-conditions), 3.2.4.4, which states the identity on all of $A\\otimes A$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.17",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.2.8 (The S-polynomials via $\\tilde\\pi_<$)",
+        "anchor": "rem:s-polynomials-revisited",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Rmk. 1)\" is [Remark 5.2.3](#rem:s-polynomials), 5.2.3.1. The two expressions agree with the last lines of $S_2$ (as corrected there) and $S_2'$ in Remark 5.2.3 after $\\eta R_<(\\zeta) - R_<(\\zeta)\\eta\\equiv\\tilde\\pi_<(\\eta, R_<(\\zeta))$ and $R_<(\\eta)\\zeta - \\zeta R_<(\\eta)\\equiv\\tilde\\pi_<(R_<(\\eta),\\zeta)$ by Lemma 6.2.6; the equalities are modulo $I$. For $i = j$ the vanishing is also modulo $I$ ($\\pi_<$ vanishes on $X_i\\times X_i$ and the letters of $X_i$ commute modulo $I$).",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.18",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.2.9",
+        "anchor": "prf:weak-deformation-family",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "Several notations slip in this proof. \"$\\star_1$ is assumed to be filtered\" refers to $\\pi_<$ (filtered by Proposition 6.2.5), \"$F_{\\eta,\\lambda}$\" is $F_\\eta$ (no $\\lambda$ enters the $p$-power relation), and $B_\\lambda$, $B_{\\lambda,<}$ are the same algebra. In the relation $G_{\\eta,\\zeta,\\lambda}$, $\\pi_<(\\eta,\\zeta)$ is the element $\\iota_<\\pi(\\eta,\\zeta)$ of $TX$ while in (2) $\\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: [Definition 2.1.4](#def:weak-deformation) asks for a $k[[\\lambda]]$-algebra and $B_\\lambda$ is a $k[\\lambda]$-algebra (one should complete), and since the proof cannot show that the $\\delta^I_<$ form a basis, $B_\\lambda$ may have $\\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to [Definition 2.1.5](#def:weak-deformation-data)). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. **Settled 2026-11-29 (delegated by the author):** The notational readings above are adopted, $B_\\lambda$ is completed to a $k[[\\lambda]]$-algebra, and the proposition is read under the no-$\\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.19",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.2.10 (Bialgebra and DVPS structure on $C_x$)",
+        "anchor": "rem:bialgebra-on-cx",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Rmk. 1)\" is [Remark 5.1.4](#rem:change-of-basis-remarks), 5.1.4.1. Typographical: \"(Eqn. 6.2.10.2.1) it is already expressed\". The step \"$\\Delta(\\delta_I) = \\sum_{A+B=I}\\delta_A\\otimes\\delta_B$ on $C_x$\" also uses that in $\\mathrm{Dist}(G)$ the additive basis element $\\delta_I$ is the ordered product $\\delta_{x_1^{I_1}}\\star\\dots\\star\\delta_{x_n^{I_n}}$, which holds because the coordinates come from the product map $\\prod_i H_i\\to G$ of [Definition 6.1.1](#def:one-geometric); the thesis does not say this.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.20",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 6.2.11",
+        "anchor": "prf:product-lemma",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The expansion is missing binomial coefficients: the first sum is $\\sum_{d_i+e_i=K_i}\\binom{K_i}{d_i}x_i^{d_i}\\otimes x_i^{e_i}$. Harmless: the only term used, $d_i = K_i$, $e_i = 0$ (or $d_i = 0$), has coefficient $1$, so the conclusion stands.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.21",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.2.13",
+        "anchor": "prf:integration",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"(Rmk. 2)\" is [Remark 6.2.10](#rem:bialgebra-on-cx), 6.2.10.2. \"The first part … is clear by the discussion above\" uses condition 6.2.4.1(a) of [Definition 6.2.4](#def:skew-poisson) (the Gröbner–Shirshov property), which is what gives the $k$-module isomorphism; the filtered property only identifies the leading monomials. The last step, from a DVPS-bialgebra to a formal group, is [Proposition 4.2.7](#prop:cartier-duality) (Cartier duality), not named in the proof. Typographical: \"we will engender\", \"the we have\", \"follows are\". The congruences are modulo $I\\otimes TX + TX\\otimes I$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.22",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.2.13",
+        "anchor": "prf:integration",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "For [Theorem 1.0.1](#thm:main-equivalence) one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\\mathrm{Dist}(H_i)\\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. **Settled 2026-11-29 (delegated by the author):** Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.23",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Overview",
+        "anchor": "morphisms-intro",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The thesis says \"$\\mathrm{Dist}(H_i)$ has a skewed-Poisson structure\"; it is $\\mathrm{Dist}(\\prod_i H_i)$, as in the next sentence.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.24",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.3.1",
+        "anchor": "prf:change-of-coordinates",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The second congruence of the last display should be $\\tilde\\pi_{y_<}(f(\\zeta), f(\\eta))\\equiv 0$ (the arguments are swapped as printed, which would contradict the first congruence). Typographical: an unclosed parenthesis in \"$\\mathrm{Dist}(H_{x_<}$ and\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.25",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.3.1",
+        "anchor": "prf:change-of-coordinates",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The coefficient formula reads $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i^m)\\rangle$. The transpose of the coordinate change pairs with powers of the new coordinate, $y_i^m = \\varphi_i(x_i)^m$, so the formula should presumably read $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i)^m\\rangle$. Also, $f$ is defined on $\\mathrm{Dist}(H_{x_<})$ but applied to products $\\eta\\star\\zeta$ in $\\mathrm{Dist}(G)$; the proof treats $f$ as the identity of $\\mathrm{Dist}(G)$ rewritten in the $y$-basis, which should be said. **Settled 2026-11-29 (delegated by the author):** The formula is corrected to $\\langle\\delta_{x_i^{p^r}}, \\varphi_i(x_i)^m\\rangle$, and $f$ is read as the identity of $\\mathrm{Dist}(G)$ written in the $y$-basis.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.26",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.3.2",
+        "anchor": "prf:spl1-to-fg1",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "\"$\\tilde F\\colon X_i\\to X'_{j_i}$\" should be $\\tilde F\\colon TX_i\\to TX'_{j_i}$: $\\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\\tilde F$ descends to an algebra map $D\\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.27",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 6.3.3",
+        "anchor": "prf:morphism-to-skew-poisson",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: a comma is missing in \"$(G'\\{H'_j\\})$\"; in $X_i$ the index is $s\\ge 0$, and in $Y$ the range is $1\\le j\\le n'$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.28",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Example 6.3.4 (Upper triangular matrices)",
+        "anchor": "ex:upper-triangular",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The two matrices given for $\\mathfrak{g}_c$ have determinant $(1+x)^2$ and $(1+x)^{-2}$, so they do not lie in $G$, and the example does not say how they arise or what they show. Matrices of the form $\\begin{pmatrix} u & y\\\\ 0 & u\\end{pmatrix}$ do form a commutative group, but in the coordinates $(x, y)$ its law is $y\\mapsto(1+x)\\otimes y + y\\otimes(1+x)$, which is not the product law of $\\mathbb{G}_m\\times\\mathbb{G}_a$ that $\\mathfrak{g}_c$ should carry. The intended content (presumably the commutative approximation for the two orderings, and how it differs) needs to be supplied by the author. **Settled 2026-11-29 (delegated by the author):** The example is kept as printed, and qou draws no claim from it. The two matrices given for $\\mathfrak{g}_c$ are not in $G$.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.29",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark 6.3.5 (Change of ordering)",
+        "anchor": "rem:change-of-ordering",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The two congruences do not show that the map is skew-Poisson in the sense of [Definition 6.1.5](#def:spl1), which asks $\\tilde\\star'_1\\circ(\\tilde F\\otimes\\tilde F) = \\tilde F\\circ\\tilde\\star_1$. With $F = \\mathrm{inv}$ on $H_i, H_{i+1}$, the first congruence gives $F\\circ\\tilde\\pi_<(\\eta,\\zeta) = \\tilde\\pi_{<_\\tau}(F\\zeta, F\\eta)$, with the arguments *swapped*, while the condition asks for $\\tilde\\pi_{<_\\tau}(F\\eta, F\\zeta)$, which by the second congruence's reasoning is $0$ (for $<_\\tau$, $\\eta$ is now the smaller letter). So, unless $\\pi_<(\\eta,\\zeta) = 0$, $F$ satisfies $F\\circ\\tilde\\pi_< = \\tilde\\pi_{<_\\tau}\\circ\\tau\\circ(F\\otimes F)$: it is an *anti*-skew-Poisson map, as one expects from an anti-automorphism. The conclusion (change of ordering is controlled by $\\mathrm{inv}$) seems right, but \"is skew-Poisson\" should be \"anti-skew-Poisson\", and the relation to SPL1 morphisms needs restating. Also unaddressed: the pairs $(\\eta, \\zeta)$ with one letter from $X_i\\cup X_{i+1}$ and the other from some $X_j$, $j\\notin\\{i,i+1\\}$, on which $F$ is the identity on one side and $\\mathrm{inv}$ on the other. This affects the \"second main result\" stated in the Introduction ([coordinates and orderings](#intro-coordinates)). **Settled 2026-11-29 (delegated by the author):** \"Is skew-Poisson\" is corrected to \"is anti-skew-Poisson\". The mixed pairs, with one letter in $X_i\\cup X_{i+1}$ and the other in some $X_j$ with $j\\notin\\{i,i+1\\}$, are recorded as not treated by the thesis.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "E6.30",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Generating families for $SL_2$",
+        "anchor": "ex:sl2-coordinates",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "$m(x)$ is missing the term $x\\otimes x$: the $(1,1)$ entry of a product is $(1+x)(1+x') + yz'$, so $m(x) = x\\otimes 1 + 1\\otimes x + x\\otimes x + y\\otimes z$. The editor checked that the omitted term cannot contribute to any of the pairings used in [the computation that follows](#ex:sl2-commutators) (in each, one tensor factor must be a pure power of a variable other than $x$), so the commutators listed there are unaffected. \"(Rmk. 6)\" is [Remark 6.1.2](#rem:one-geometric-remarks), 6.1.2.5. Typographical: \"For the first we the co-multiplication\".",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E6.31",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Commutators in $\\mathrm{Dist}(SL_2)$",
+        "anchor": "ex:sl2-commutators",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "In the first computation the factor $(1\\otimes x)^a$ should be $(x\\otimes 1)^a$ (the next expression has $x^a\\otimes 1$, which is right: the term of $m(x)$ used is $x\\otimes 1$). The last commutator is printed $[\\delta_{y^{p^s}}, \\delta_{x^{p^t}}]$; it is $[\\delta_{y^{p^s}}, \\delta_{z^{p^t}}]$. For $r < s$ the sum for $\\delta_{y^{p^s}}\\delta_{x^{p^r}}$ has only the term $k = 0$. Typographical: \"Now matter\" for \"No matter\", \"paring\" for \"pairing\", an unclosed brace in \"$\\min\\{p^s, p^t$\". The editor re-derived all three commutators from the corrected co-multiplication and they agree with the thesis.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E7.1",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Generalizations",
+        "anchor": "generalizations",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"we only made of the assumption\" for \"we only made use of the assumption\"; \"First, We\"; \"expect that\" for \"except that\"; \"the internal symmetry holds of $\\pi_<$ holds on $H_i$\" (one \"holds\" too many). The letter $k$ is used both for the ground ring and for the number of subgroups $H_i$ in \"$1\\le i\\le k$\"; the editor keeps the thesis's letter.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E7.2",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Examples over $\\mathbb{F}_p[\\epsilon]/\\epsilon^2$",
+        "anchor": "ex:non-commutative-one-dimensional",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "Typographical: \"the proceeding chapter\" for \"the preceding chapter\"; \"and in this case and the resulting commutative groups are\"; the closing question lacks its question mark.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E7.3",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Lifting to $\\mathbb{Z}_p$",
+        "anchor": "p-adic-lift",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "corrected",
+      "description": "The reference \"(c.f. [5, III.6.2],\" has an unbalanced parenthesis; it is closed here. \"if we formally adjoin … if we can now consider … such our\" is garbled; the editor's reading is given above.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "E7.4",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Lifting to $\\mathbb{Z}_p$",
+        "anchor": "p-adic-lift",
+        "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The coefficient $p!$ in $F'_\\eta$. Over $\\mathbb{Z}_p$ the product $\\delta_{x^{p^r}}^{\\,p}$ in the additive basis has leading coefficient $(p^{r+1})!/((p^r)!)^p$ (compare the erratum to [Remark 5.1.1](#rem:multiplicative-basis-setup)). By Legendre's formula this has $p$-adic valuation exactly $1$, as $p!$ has, so the two differ by a unit of $\\mathbb{Z}_p$; the relation is right \"of the form\" stated only after that unit is absorbed into $R_\\eta$. The height formula is quoted without proof and depends on the normalisation of the coordinate $x_i$; the editor has not checked it against Dieudonné III.6.2. **Settled 2026-11-29 (delegated by the author):** The unit is absorbed into $R_\\eta$, so the relation holds in the form stated. The height formula is kept as a citation of Dieudonné III.6.2 and is not checked here.",
+      "usedIn": [
+        "folio/leitner2005-formal-groups/errata/errata-list.md"
+      ],
+      "reportedToAuthors": true
+    }
+  ],
+  "errataSource": {
+    "rule": "owner ruling 2026-11-28, docs/coordination/owner-rulings.md",
+    "source": "folio/leitner2005-formal-groups/errata/errata-list.md",
+    "generatedBy": "scripts/sync-reference-errata.py",
+    "count": 82,
+    "suspected": 0,
+    "settled": 16
+  }
 }

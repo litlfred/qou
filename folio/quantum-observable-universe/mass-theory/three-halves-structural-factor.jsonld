@@ -25,7 +25,7 @@
     "phase-3",
     "lean-proved"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ThreeHalvesStructuralFactor.three_halves_factor_eq_q_brackets",
+  "leanRef": "qou:QOU.BraidKnot.ThreeHalvesStructuralFactor.three_halves_factor_eq_q_brackets",
   "text": "three-halves-structural-factor.md",
   "leanSource": "three-halves-structural-factor.lean",
   "provenance": "authored"

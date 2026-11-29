@@ -26,7 +26,7 @@
     "hecke-algebra",
     "fiber-functor"
   ],
-  "leanRef": "qou:QOU.InformationTheory.QGeometricLanglands.q_hecke_eigenvalue",
+  "leanRef": "qou:QOU.QGeometricLanglands.q_hecke_eigenvalue",
   "text": "q-hecke-eigenvalue.md",
   "provenance": "authored"
 }

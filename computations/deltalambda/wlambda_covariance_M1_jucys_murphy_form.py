@@ -288,7 +288,9 @@ def main():
                         tolerance=0,
                         source=f"group-algebra vs hook-formula n=3..{nmax}; Plancherel-growth "
                                f"formula == hook side n=3..{nmax}; single crossing n=3..{npg}")
-        print(f"Witness: {w.save()}")
+        anchor = {"q0Anchor": "independent",
+                  "q0AnchorReason": "exact Fraction / integer combinatorics of S_n characters; no substrate q0 is read"}
+        print(f"Witness: {w.save(anchor)}")
     except ImportError as e:
         print(f"(witness skipped — witness_base unavailable: {e})")
     return 0 if ok else 1

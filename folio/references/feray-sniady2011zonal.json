@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feray-sniady2011zonal",
+  "library": {
+    "docId": "hal-01215114",
+    "dir": "library/hal-01215114",
+    "pdf": "library/hal-01215114/hal-01215114.pdf",
+    "stage": "candidates",
+    "pages": 12,
+    "sections": 21
+  },
+  "type": "paper-conference",
+  "title": "Dual combinatorics of zonal polynomials",
+  "author": [
+    {
+      "family": "Féray",
+      "given": "Valentin"
+    },
+    {
+      "family": "Śniady",
+      "given": "Piotr"
+    }
+  ],
+  "container-title": "Discrete Mathematics and Theoretical Computer Science Proceedings (FPSAC 2011)",
+  "volume": "AO",
+  "page": "317-328",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://hal.science/hal-01215114",
+  "note": "Metadata verified from page 1 of held source. Held at library/hal-01215114/. Rated supporting in bean qou-xjfp non-arXiv library triage (combinatorial character / zonal spherical function asymptotics)."
+}

@@ -32,7 +32,7 @@
   "defines": [
     "classical-limit-obstruction"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction",
+  "leanRef": "qou:QOU.ClassicalLimitObstruction",
   "text": "classical-limit-obstruction.md",
   "leanSource": "classical-limit-obstruction.lean",
   "provenance": "authored"

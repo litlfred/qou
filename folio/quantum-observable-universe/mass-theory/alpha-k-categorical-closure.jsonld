@@ -35,7 +35,7 @@
     "open-conjecture",
     "open-rd-item-6"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AlphaKCategoricalClosure",
+  "leanRef": "qou:QOU.BraidKnot.AlphaKCategoricalClosure",
   "text": "alpha-k-categorical-closure.md",
   "leanSource": "alpha-k-categorical-closure.lean",
   "provenance": "authored"

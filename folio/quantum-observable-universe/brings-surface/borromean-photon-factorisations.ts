@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:borromean-photon-factorisations",
   title: "Linking neutrality selects the photon factorisation of the Borromean core",
-  lean: { ref: "qou:QOU.StandardModel.PhotonNeutralSelection.neutral_selects_corpus" },
+  lean: { ref: "qou:QOU.PhotonNeutralSelection.neutral_selects_corpus" },
   uses: ["def:photon", "prop:borromean-two-photon-factorisation"],
   cites: ["iwahori1964", "kassel2008"],
   tags: ["photon", "borromean", "gamma-gamma", "linking-neutrality", "hecke-algebra"],

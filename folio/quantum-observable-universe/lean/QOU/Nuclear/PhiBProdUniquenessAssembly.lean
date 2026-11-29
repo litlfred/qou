@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.FaddeevUniquenessBoundedCapstone
-import QCalculus.PhiBProd
+import QOU.Transcendental.QCalculus.PhiBProd
 
 /-!
 # Concrete-`Φ_b` Faddeev–Volkov uniqueness (the `phiBProd` assembly)

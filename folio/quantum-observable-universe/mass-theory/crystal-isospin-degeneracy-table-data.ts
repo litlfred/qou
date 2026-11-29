@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:crystal-isospin-degeneracy-table-data",
-  title: "Data table from prop:crystal-isospin-degeneracy",
+  title: "Two-row Wedderburn mass fractions for $\\mathfrak{p}$, $\\mathfrak{n}$, and $D$ at $q_0$",
   uses: ["prop:crystal-isospin-degeneracy"],
   tags: ["extracted-table"],
 });
