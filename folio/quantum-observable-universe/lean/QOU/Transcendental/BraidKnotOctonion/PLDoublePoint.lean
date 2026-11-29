@@ -35,7 +35,7 @@ namespace AmbientIsotopy
 /-- **Double points of a PL ambient isotopy are local.** If two points are carried to the same
 place at two times, they were at most `C` times the time gap apart. -/
 theorem exists_norm_sub_le_of_H_eq [FiniteDimensional ℝ E] (I : AmbientIsotopy L L')
-    (h : IsPL I.track) :
+    (h : IsPL ℝ I.track) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t₁ t₂ : unitInterval) (x y : E), I.H t₁ x = I.H t₂ y →
       ‖x - y‖ ≤ C * |(t₁ : ℝ) - t₂| := by
   obtain ⟨K, hK⟩ := h.lipschitz
