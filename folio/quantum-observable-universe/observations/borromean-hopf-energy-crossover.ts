@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration borromean_hopf_energy_crossover is a definition of the three-part claim as a proposition over a context with opaque $V_B$ and energy comparison; it is not proved." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:borromean-hopf-energy-crossover",

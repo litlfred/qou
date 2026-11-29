@@ -19,6 +19,7 @@ export default theorem({
     "categorical",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration descartes_kummer_root_levels proves that for $n \\ge 1$, $n \\mid -6$ exactly when $n \\in \\{1,2,3,6\\}$, the arithmetic content of item 2; the Euler class $e(\\xi) = -6$ of item 1, the identification of the root obstruction with $-6 \\bmod n \\in H^2(\\mathcal{S},\\mu_n)$, and the vanishing on one-dimensional loci of item 3 are not formalised." },
     {
       kind: "refined-framing",
       date: "2026-10-12",

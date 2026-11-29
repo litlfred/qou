@@ -19,11 +19,4 @@ The RHS is real ($\zeta(n) \in \mathbb{R}$).
  $\sum_k \mathrm{Cl}_n(2\pi k/N) = \mathrm{Im}((N^{1 - n} - 1)\,\zeta(n)) = 0$
  (since $\zeta(n) \in \mathbb{R}$).
 
-### Verifications
-
-Verified at 50 dps for $n \in \{2, 3, 4, 5\}$, $N \in \{3, 4, 5, 6, 7\}$
-(20 combinations), with maximum residual $8.0 \times 10^{-51}$.
-
-Sample values:
-
-See [Table 1](#tbl:cyclotomic-orbit-sum-all-depths-table1-data). $\square$
+Sample values are listed in [Table 1](#tbl:cyclotomic-orbit-sum-all-depths-table1-data). $\square$

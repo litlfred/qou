@@ -1,15 +1,15 @@
-Suppose $s \colon \mathbf{1} \to \mathrm{Ad}(A)$ is a non-zero
-invariant morphism.  The following diagram commutes:
+Suppose $s \colon \mathbf{1} \to \mathrm{Ad}(A)$ is a morphism.  By the
+$\mathrm{SU}(2)$ emergence theorem
+([$\mathrm{SU}(2)$ emergence](#thm:su2-emergence)) the reconstructed
+gauge group is $G \cong \mathrm{SU}(2)$, and $\mathrm{Ad}(A)$, the
+trace-free part of $A \otimes A^*$, carries the adjoint representation
+$\mathfrak{su}(2)$, which is simple of dimension $3$ and not isomorphic
+to the unit object $\mathbf{1}$.  A morphism between non-isomorphic simple
+objects is zero by Schur's lemma, so $s = 0$.  Hence
+$\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0$, and every
+categorical instanton $\nabla$ is irreducible.
 
-```tex
-\begin{tikzcd}[row sep=2.5em, column sep=3em]
-  \mathbf{1} \ar[r, "s"] \ar[dr, "0"']
-  & \mathrm{Ad}(A) \ar[d, "\int_A|_{\mathrm{Ad}}"] \\
-  & \mathbf{1}
-\end{tikzcd}
-```
-
-Since $\mathrm{Ad}(A)$ is the trace-free part of $A \otimes A^*$,
-the Frobenius form $\int_A$ vanishes on it:
-$\int_A \circ s = 0$.  But $\int_A$ is non-degenerate by the
-observability axiom, so $s = 0$.
+The Frobenius form plays no role in this step: $\int_A$ vanishes on
+every trace-free morphism, so its non-degeneracy on $A$ cannot by
+itself exclude a non-zero $s$; the exclusion comes from simplicity of
+the adjoint object.  $\square$

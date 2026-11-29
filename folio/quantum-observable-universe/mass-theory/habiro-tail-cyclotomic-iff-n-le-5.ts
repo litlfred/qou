@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:habiro-tail-cyclotomic-iff-n-le-5",
   title:
-    "The Habiro tail $D(n)$ is a cyclotomic product exactly for $n \\leq 5$",
+    "For $2 \\leq n \\leq 9$ the Habiro tail $D(n)$ is a cyclotomic product exactly for $n \\leq 5$",
   uses: [],
   cites: ["billeyswanson2023"],
   computation: {

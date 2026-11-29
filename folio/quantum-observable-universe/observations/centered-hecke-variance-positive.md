@@ -6,14 +6,14 @@ $$
   \;=\;
   \frac{q^4 + q^2 + 1}{(q^2+1)^2}
 $$
-*is strictly positive for every $q > 0$, attains its minimum $3/4$ at $q = 1$ and only there, and tends to $1$ at both ends. At $q_0$ it is $0.75270211325196540159$.*
+*is strictly positive for every $q > 0$, attains its minimum $3/4$ at $q = 1$ and only there, and tends to $1$ at both ends.*
 
 At $z = q^3/(q^2+1)$ the variance is a **Wenzl weight**. The closed form above equals
 $$
   y_{(3)} + y_{(2,1)}
   \;=\; \frac{[4]_q}{[2]_q^3} + \frac{1}{[2]_q^2},
 $$
-identically in $q$, which is the isospin-triplet weight $\mu_+$. So $\mathrm{Var}(\sigma_i) = \mu_+$, and its value at $q_0$ is the same $0.7527$ that sits $22.85\,\%$ above the interface ceiling $z = 0.61268803714646525160$. It is also the magnitude of the extreme eigenvalues of the Markov–Gram form on the bilinear pairing at $q_0$, $\pm 0.75270211$.
+identically in $q$, which is the isospin-triplet weight $\mu_+$. So $\mathrm{Var}(\sigma_i) = \mu_+$.
 
 See [Table: Centred Hecke variance at $q_0$](#tbl:centered-hecke-variance-positive-table-data). The variance is well-separated from zero.
 

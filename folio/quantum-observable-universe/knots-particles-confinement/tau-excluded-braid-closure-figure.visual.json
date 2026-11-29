@@ -1,0 +1,71 @@
+{
+  "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+  "figure": "fig:tau-excluded-braid-closure",
+  "need": {
+    "audience": "reader of the paper who knows braids but not this corpus",
+    "purpose": "owner 2026-11-29: keep the old τ candidates, each with why it was ruled out",
+    "point": "each earlier word fails linking number = 3 or the joint rule J, or both",
+    "placement": "directly after the τ candidates figure",
+    "medium": "PDF and HTML (vector)",
+    "kind": "six stacked three-panel braid / closure / diagram rows"
+  },
+  "spec": {
+    "parameters": {
+      "C0": "s0^2 s1^-1 s0 s1^-1",
+      "C1": "(s0 s1 s0)^5",
+      "C2b": "s0^6 s1",
+      "C3a": "s0^-2 s1 s0^3 s1",
+      "C3b": "s0^-1 s1 s0^-1 s1^4",
+      "C3c": "s0^-1 s1^2 s0^-1 s1^3"
+    },
+    "mustShow": [
+      {
+        "text": "C0 closure: components and linking number",
+        "witnessKey": "C0"
+      },
+      {
+        "text": "C1 closure: components and linking number",
+        "witnessKey": "C1"
+      },
+      {
+        "text": "C2b closure: components and linking number",
+        "witnessKey": "C2b"
+      },
+      {
+        "text": "C3a closure: components and linking number",
+        "witnessKey": "C3a"
+      },
+      {
+        "text": "C3b closure: components and linking number",
+        "witnessKey": "C3b"
+      },
+      {
+        "text": "C3c closure: components and linking number",
+        "witnessKey": "C3c"
+      },
+      {
+        "text": "link identifications and connector traces",
+        "witnessKey": "snappy"
+      },
+      {
+        "text": "rows labelled (a) to (f)"
+      }
+    ],
+    "labels": [
+      "(a) C0, the earlier tau word",
+      "(b) C1",
+      "(c) C2b",
+      "(d) C3a",
+      "(e) C3b",
+      "(f) C3c"
+    ]
+  },
+  "conventions": {
+    "group": "B3 = <s0, s1 | s0 s1 s0 = s1 s0 s1>, generators named σ₀, σ₁ as in the corpus",
+    "drawing": "A word is read left to right and drawn bottom to top. Strands are oriented upward. Positions are numbered 1, 2, 3 from the left; σ₀ crosses positions 1 and 2, σ₁ crosses positions 2 and 3. Each σᵢ is the positive (right-handed, writhe +1) crossing: the strand moving from bottom-left to top-right passes over. σᵢ⁻¹ is its mirror. Colour marks the component of the closed link, and each component keeps its colour in every panel: dark blue #1f4e9e, light orange #f0a03a, green #2a9d55 (they differ in lightness, so they stay distinct in greyscale). A one-component closure is drawn in purple #8e44ad. All lines are solid.",
+    "closure": "Top position j is joined to bottom position j by an arc to the right of the braid; the arcs are nested and do not cross.",
+    "sl2": "ρ: B3 → SL(2,ℤ), σ₀ ↦ R = [1 1; 0 1], σ₁ ↦ L⁻¹ = [1 0; −1 1] (ConnectorVol41Chain.lean). Under Birman–Hilden these are the positive Dehn twists T_a, T_b of the once-punctured torus, a of class (1,0), b of class (0,1). Twist convention: T_c(x) = x + î(c,x)·c with î(a,b) = +1; then T_a = [1 1; 0 1], T_b = [1 0; −1 1]. That the positive crossing matches the positive twist is part of the cited Birman–Hilden identification.",
+    "gluing": "M_A = F × [0,1] / (x,1) ∼ (A x, 0).",
+    "panels": "Each braid figure has three panels: (1) the braid word, (2) its closure drawn directly from the braid, (3) a simplified diagram of the same link: for e, μ and C2a the 2-strand torus closure after a Markov destabilisation (σ₁^{±1} removed), for V² the standard 4-crossing figure-eight, for g the round unknot. Panel 3 is drawn as a closed braid round a circle; its crossing signs, linking matrix and Jones polynomial are recomputed from the drawn curves (gen/simple.py, gen/test_simple.py)."
+  }
+}

@@ -272,6 +272,18 @@ impl<R: RingScalar> BokutShiaoHecke<R> {
         }
     }
 
+    /// Right-multiply a sparse permutation-basis combination by a word.
+    pub fn right_mul_word(
+        &self,
+        mut state: BTreeMap<Vec<u16>, R>,
+        word: &[usize],
+    ) -> BTreeMap<Vec<u16>, R> {
+        for &g in word {
+            state = self.right_mul_gen(state, g);
+        }
+        state
+    }
+
     /// Expand a word directly in the Coxeter permutation basis $\{T_p : p \in S_n\}$.
     pub fn word_to_perm_basis(&self, word: &[usize]) -> BTreeMap<Vec<u16>, R> {
         let id: Vec<u16> = (0..self.num_strands as u16).collect();

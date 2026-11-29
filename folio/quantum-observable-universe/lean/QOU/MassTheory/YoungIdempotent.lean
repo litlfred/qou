@@ -158,7 +158,7 @@ noncomputable def youngSymIdempotent2 (ρ : HeckeRep 2 d) :
     - q · T_w + (q−q⁻¹) · T_{s₀w} with ℓ(s₀w) = ℓ(w) − 1 (Hecke reduction)
 
     Summing over S₃ with q^{ℓ(w)} weights produces q · e_{(3)}. -/
--- Ref: [mathas1999] Theorem 3.2 (Young symmetrizer eigenvalue property)
+-- Ref: [mathas1999] Lemma 3.2 (m_μ T_w = q^ℓ(w) m_μ; proved general-n as `xComp_mul_Tw` in HeckeTemperleyLieb/MathasYoungEigen.lean)
 -- Ref: [leitner2026] https://doi.org/10.xxxx/qou
 
 /-- **Young-symmetric eigenvalue — typeclass (Pattern 4).**

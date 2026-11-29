@@ -1,3 +1,5 @@
+**Proof sketch.** Steps 1--3 prove that $\Phi_1, \Phi_2, \Phi_3$ are the stated extremal-block readouts of the transfer chain. They do not prove that the atomic mass equals the displayed combination: the weights $-2[3]_q$ and $h_{\mathrm{A}}^2$ in Step 4 are motivated (a pair count, a minimal even power) rather than derived from a mass functional, the scale $\alpha$ rests on a conjecture, and no argument shows that the mass equals the free constituent sum plus a linear combination of these three invariants.
+
 Work over $R = \mathbb{Z}[q^{\pm 1/2}]$ at generic $q$, passing to
 the fraction field where inverses are required; write
 $h_{\mathrm{A}} = q - q^{-1}$ for the Hecke parameter and

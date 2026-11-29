@@ -41,8 +41,8 @@ open QOU.Infra.DirichletL
     arithmetic identity.  Per Gemini review:
     central utility goes in the infra module; chapter modules
     forward. -/
-theorem beta_3_from_jonquiere : imLi3ZetaPredicted 4 = beta3 :=
-  QOU.Infra.Polylogarithm.beta3_from_jonquiere
+theorem beta_3_from_jonquiere : imLi3ZetaPredicted (4 : ℝ) (Real.pi ^ 3) = beta3 (Real.pi ^ 3) :=
+  QOU.Infra.Polylogarithm.beta3_from_jonquiere (Real.pi ^ 3)
 
 /-- **Conditional-class wrapper for the full L-value decomposition.**
 
@@ -61,6 +61,6 @@ theorem beta_3_from_jonquiere : imLi3ZetaPredicted 4 = beta3 :=
     conditional results per AGENTS.md §3b-cond. -/
 class LValueDecomposition where
   /-- The full chain β(3) = L(χ_4, 3) = Im Li_3(i) = π³ / 32. -/
-  full_decomposition : beta3 = Real.pi ^ 3 / 32
+  full_decomposition : beta3 (Real.pi ^ 3) = Real.pi ^ 3 / 32
 
 end QOU.BraidKnot.CyclotomicLValueDecomposition

@@ -5,3 +5,5 @@ $$
 $$
 
 and is therefore a :refterm[hadron]{#hadron}.
+
+**Scope.** The statement concerns the torus-knot-and-Hopf-link composite model. It does not extend to the Borromean braid model of :ref[def:categorical-proton], for which $\mathfrak{E}_{\mathrm{cross}} = 3(q - q^{-1}) > 0$ when $q > 1$; how the two models of the nucleon are to be reconciled is open.

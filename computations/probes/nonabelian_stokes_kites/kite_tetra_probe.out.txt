@@ -1,0 +1,33 @@
+hexagon_kite_boundary_holonomy_is_identity: True
+hecke_quadratic: True
+Delta2: Matrix([[1, 0], [0, 1]])
+tr e: 0
+det e: -1
+tr mu: -(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)/q**5
+det mu: -1
+tr tau: (q - 1)*(q + 1)*(q**8 - q**6 + q**4 - q**2 + 1)/q**5
+det tau: -1
+tr L: -(q**4 - q**2 + 1)/q**2
+det L: 1
+tr fig8=L^2: (q**8 - 2*q**6 + q**4 - 2*q**2 + 1)/q**4
+det fig8=L^2: 1
+tr g=mu e^-1: -(q**4 - q**2 + 1)/q**2
+det g=mu e^-1: 1
+tr(e mu): -(q**4 - q**2 + 1)/q**2
+tr[e,mu]: -(q**20 - 2*q**18 + 3*q**16 - 5*q**14 + 7*q**12 - 7*q**10 + 7*q**8 - 5*q**6 + 3*q**4 - 2*q**2 + 1)/q**10
+tr[e,mu]-2: -(q**2 - q + 1)*(q**2 + q + 1)*(q**8 - q**7 - q**6 + q**5 + q**4 - q**3 - q**2 + q + 1)*(q**8 + q**7 - q**6 - q**5 + q**4 + q**3 - q**2 - q + 1)/q**10
+tr[e,mu] h-series: -403*h**4 + 28*h**3 - 28*h**2 - 1
+Alexander(closure e) up to units: 1 - t
+Alexander(closure mu) up to units: -(t - 1)*(t**2 + 1)/t
+Alexander(closure tau) up to units: (t - 1)**3/t**2
+Alexander(closure L) up to units: 1/t
+Alexander(closure L^2) up to units: -(t**2 - 3*t + 1)/t**2
+Alexander(closure L^3) up to units: (t - 1)**4/t**3
+Alexander(closure g) up to units: 1/t
+4_1 shape: 1/2 + sqrt(3)*I/2
+shape z' = 1/(1-z) equals z: True
+shape z'' = 1-1/z equals z: True
+edge eq z^2 z' w^2 w' (w=z) = 1: True
+2 D(e^{i pi/3}) (80 dps): 2.029883212819307250042405108549040571883
+2 Cl2(pi/3)    (80 dps): 2.029883212819307250042405108549040571883
+|2D - 2Cl2|: 0.0

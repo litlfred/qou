@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration not_hecke_baer_star_generic_sketch proves that $2\\times 2$ matrices over $\\mathbb{Z}/2$ with the trivial involution do not form a Baer-*-ring, refuting an over-general sketch; that $H_n(q)$ with the bar involution is a Baer-*-ring for generic $q$ in characteristic $0$, and the failure-locus characterisation, are not formalised." },
     {
       kind: "status",
       date: "2026-11-20",

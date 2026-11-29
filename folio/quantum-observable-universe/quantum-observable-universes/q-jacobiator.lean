@@ -9,8 +9,8 @@ For horizontal vector fields U, V, W, the q-Jacobiator is:
   Jac_q(U,V,W) = -q⁻¹(1-q⁻¹) Σ_cyc dθ(V,W) ℒ_ξ U
 
 Since the Levi form L_θ = dθ|_{H×H} is non-degenerate, [·,·]_q
-violates the Jacobi identity for all q ≠ 1. Thus (𝔛(M), [·,·]_q)
-is a Leibniz algebra, not a Lie algebra.
+violates the Jacobi identity for all q ≠ 1. Since [·,·]_q is
+antisymmetric, (𝔛(M), [·,·]_q) is neither a Lie nor a Leibniz algebra.
 
 LaTeX label: `prop:q-jacobiator`
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+  "figure": "fig:braid-muon",
+  "need": {
+    "audience": "reader of the paper who knows braids but not this corpus",
+    "purpose": "illustrate a particle word and its closure (owner ruling 2026-11-29)",
+    "point": "show that the muon word closes to T(2,4)",
+    "placement": "after the knot-particle dictionary tables",
+    "medium": "PDF and HTML (vector)",
+    "kind": "three-panel braid / closure / simplified diagram"
+  },
+  "spec": {
+    "word": "σ₀⁴σ₁⁻¹",
+    "source": "knot-notation-convention-table1-data.md row 𝔎_μ",
+    "mustShow": [
+      "4 positive crossings between positions 1,2 then 1 negative crossing between positions 2,3",
+      "2 components: strand 1 alone; strands 2 and 3 joined by the σ₁⁻¹ kink"
+    ],
+    "expectedLink": "T(2,4) = L4a1, positive (parallel orientation)"
+  },
+  "conventions": {
+    "group": "B3 = <s0, s1 | s0 s1 s0 = s1 s0 s1>, generators named σ₀, σ₁ as in the corpus",
+    "drawing": "A word is read left to right and drawn bottom to top. Strands are oriented upward. Positions are numbered 1, 2, 3 from the left; σ₀ crosses positions 1 and 2, σ₁ crosses positions 2 and 3. Each σᵢ is the positive (right-handed, writhe +1) crossing: the strand moving from bottom-left to top-right passes over. σᵢ⁻¹ is its mirror. Colour marks the component of the closed link, and each component keeps its colour in every panel: dark blue #1f4e9e, light orange #f0a03a, green #2a9d55 (they differ in lightness, so they stay distinct in greyscale). A one-component closure is drawn in purple #8e44ad. All lines are solid.",
+    "closure": "Top position j is joined to bottom position j by an arc to the right of the braid; the arcs are nested and do not cross.",
+    "sl2": "ρ: B3 → SL(2,ℤ), σ₀ ↦ R = [1 1; 0 1], σ₁ ↦ L⁻¹ = [1 0; −1 1] (ConnectorVol41Chain.lean). Under Birman–Hilden these are the positive Dehn twists T_a, T_b of the once-punctured torus, a of class (1,0), b of class (0,1). Twist convention: T_c(x) = x + î(c,x)·c with î(a,b) = +1; then T_a = [1 1; 0 1], T_b = [1 0; −1 1]. That the positive crossing matches the positive twist is part of the cited Birman–Hilden identification.",
+    "gluing": "M_A = F × [0,1] / (x,1) ∼ (A x, 0).",
+    "panels": "Each braid figure has three panels: (1) the braid word, (2) its closure drawn directly from the braid, (3) a simplified diagram of the same link: for e, μ and C2a the 2-strand torus closure after a Markov destabilisation (σ₁^{±1} removed), for V² the standard 4-crossing figure-eight, for g the round unknot. Panel 3 is drawn as a closed braid round a circle; its crossing signs, linking matrix and Jones polynomial are recomputed from the drawn curves (gen/simple.py, gen/test_simple.py)."
+  }
+}

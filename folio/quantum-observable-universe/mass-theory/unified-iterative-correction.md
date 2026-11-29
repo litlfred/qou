@@ -19,7 +19,7 @@ $$
 
 *and the total unified correction is the sum of $B_\lambda(Z, N)$ over every enumerated $\lambda$.*
 
-Only multi-dimensional mixing partitions carry a non-zero $u_\lambda$: the subtrahend $1/[k]_q!$ is exactly $\min_\lambda (w_\lambda / d_\lambda)$, so it annihilates the two one-dimensional blocks $(k)$ and $(1^k)$ at every level and nothing else.
+Only multi-dimensional mixing partitions carry a non-zero $u_\lambda$: with $w_\lambda = \dim_q(\lambda)^2/[k]_q!$ and $q > 0$, one has $w_\lambda/d_\lambda \ge 1/[k]_q!$ for every $\lambda \vdash k$, with equality exactly when $d_\lambda = 1$, that is at $(k)$ and $(1^k)$. So $u_\lambda \ge 0$, and the subtrahend annihilates the two one-dimensional blocks at every level and nothing else.
 
 The formulation bypasses special-case branching entirely. Each atomic step computes an independent energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The process extracts the binding increment via identical algebraic mechanisms across all values of $A$.
 

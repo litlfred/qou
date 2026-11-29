@@ -50,7 +50,7 @@ export default proposition({
   renamedFrom: ["prop:lambda-scale-substrate-form"],
   lean: { ref: "qou:QOU.BraidKnot.lambdaA_qForm_eq_hForm" },
   title:
-    "Borromean baryon $\\lambda_{\\text{scale}}$ empirical form $5/2 - h^2 \\cdot G$",
+    "Borromean baryon $\\lambda_{\\text{scale}}$ exact form $5/2 + (3/4)\\,h^2$",
   uses: [
     // conj:borromean-baryon-mass-formula removed (qou-tm3c): the claim is the identity sum of dim_q V_lambda over lambda of 4 = 10 + 3h^2; no mass formula is used.
     "prop:plancherel-weight-boundedness",
@@ -71,6 +71,7 @@ export default proposition({
     "non-smooth-in-q",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration lambdaA_qForm_eq_hForm proves $(3q^2 + 4 + 3q^{-2})/4 = 5/2 + \\tfrac34 h^2$; that the left side equals $\\tfrac14 \\sum_{\\lambda \\vdash 4} \\dim_q V_\\lambda$ is not formalised." },
     {
       kind: "note",
       date: "2026-11-24",

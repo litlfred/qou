@@ -94,8 +94,8 @@ sign change in general. Example: $X = \sigma + 1$ is not homogeneous, and the
 product of the two ratios is
 $-(q+1)^2/(q-1)^2 \neq \pm 1$, so $\Phi_3 + \Phi_3 \circ S$ picks up
 $2\log\lvert (q_0+1)/(q_0-1) \rvert \neq 0$ from this factor.
-Numerically, one finds $\lvert\Phi_3 + \Phi_3 \circ S\rvert \lesssim 10^{-51}$ at the :refterm[proton]{#categorical-proton}
-pin (mpmath, 50 digits) on all seven of its chains.
+On the seven chains of the :refterm[proton]{#categorical-proton}, which are chains
+of nucleon crossings, the argument above applies and $\Phi_3 + \Phi_3 \circ S = 0$.
 
 **Functional $\Phi_1$.** Because the canonical Markov trace commutes with
 $S$, $S$ acts on $\Phi_1$ by inverting the evaluation point:

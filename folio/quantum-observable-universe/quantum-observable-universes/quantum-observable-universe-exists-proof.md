@@ -4,7 +4,8 @@ axioms of
 
 ### Construction
 
-For $q \in \mathbb{C}^{\times}$ not a non-trivial root of unity, take
+Here $\mathfrak{g} = \mathfrak{sl}_2$ and $G = \mathrm{SU}(2)$. For
+$q \in \mathbb{C}^{\times}$ not a non-trivial root of unity, take
 $\mathbf{C} := \mathbf{Rep}(U_{q}(\mathfrak{g}))$ — the rigid ribbon
 :refterm[braided monoidal category]{#braided-monoidal-category} of finite-dimensional type-I representations
 of the Drinfeld--Jimbo quantum group \cite{chari1994guide, kassel1995};

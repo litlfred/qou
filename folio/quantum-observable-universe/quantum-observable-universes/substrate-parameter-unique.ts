@@ -15,4 +15,11 @@ export default theorem({
   ],
   proofs: ["prf:aether-parameter-unique"],
   tags: ["uniqueness", "substrate", "deformation"],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration AetherParameter.unique returns equality of the two parameters from its hypothesis SameQouOrigin, which asserts that equality; the selection of $q$ from $\\{q, -q^{-1}\\}$ by the braiding spectrum and the positive dagger is not formalised.",
+    },
+  ],
 });

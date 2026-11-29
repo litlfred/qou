@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration nuclear_groebner_reduction is a proposition naming the existence of a reduced normal form of bounded length and is not proved; that G is a Gröbner–Shirshov basis of the ideal and that the normal form is unique are not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-20",

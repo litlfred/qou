@@ -1,3 +1,5 @@
+**Proof sketch.** The computation below does not establish the identity. In Step 4 the term $q^{-2}\nabla^2$, which equals $\tfrac{1}{2}q^{-2}F_\nabla$ by Step 3, and the term $-\hbar_q^2\nabla_\xi^2$ are replaced by the rough Laplacian $\nabla^*\nabla$ without an argument, the term $q^{-1}\hbar_q\,\mathcal{L}_\xi\nabla$ is dropped, and the reduction of $\mathrm{Ric}^q_\nabla$ to $\tfrac14\mathrm{Sc}_q$ on the self-dual background is asserted. A proof needs a Weitzenböck-type identity relating $\nabla^2$, $(\iota_\xi\nabla)^2$ and $\nabla^*\nabla$ for the categorical connection, and a definition of $\mathrm{Sc}_q$ independent of the identity being proved.
+
 The classical Lichnerowicz formula
 $D^2 = \nabla^*\nabla + R/4$ on a spin manifold goes through three
 ingredients: (i) Clifford-multiplication structure of the Dirac
