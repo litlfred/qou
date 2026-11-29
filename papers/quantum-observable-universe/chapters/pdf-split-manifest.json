@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1120,
+  "total_pages": 1119,
   "outputs": [
     {
       "slug": "introduction",
@@ -268,7 +268,7 @@
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
         1056,
-        1076
+        1075
       ],
       "path": "notation.pdf"
     },
@@ -276,8 +276,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        1077,
-        1079
+        1076,
+        1078
       ],
       "path": "glossary.pdf"
     },
@@ -285,8 +285,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, propositions, and conjectures",
       "pages": [
-        1080,
-        1085
+        1079,
+        1084
       ],
       "path": "index-of-definitions.pdf"
     },

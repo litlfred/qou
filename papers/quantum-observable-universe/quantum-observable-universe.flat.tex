@@ -3667,7 +3667,7 @@ $\mathcal{O}_q(G) \cong\allowbreak{} \bigoplus_{\lambda} V_\lambda^{*} \otimes V
 $V_\lambda^{*} \otimes V_\lambda \cong\allowbreak{} \mathrm{End}(V_\lambda)$ carries the
 invariant $\mathrm{id}_{V_\lambda}$, so the invariants of that coaction are
 the class functions, one for each $\lambda$, and are not zero modulo the
-unit. The previous version of this proof argued the opposite. $\square$
+unit. $\square$
 \end{proof}
 
 \begin{lemma}[{Axiom 3 — vanishing categorical Chern classes for the adjoint bundle}]
@@ -15940,13 +15940,13 @@ image $T_w$ in $H_n(q)$ therefore have the same Markov trace, and the trace
 of a braid is the invariant of its closure.
 
 \textbf{Scope.}
-The previous version of this proof concluded that the closures are isotopic,
-treating the Hecke quadratic relation $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$
-as a Reidemeister II move. It is not one: Reidemeister II is
-$\sigma_i \sigma_i^{-1} = 1$, which holds already in $B_n$, while the
-quadratic relation identifies braids that are not isotopic. Uniqueness of the
-normal form (Diamond Lemma, \hyperref[def:hecke-normal-form]{hecke normal form}) is a
-statement about $H_n(q)$, not about $B_n$. $\square$
+Concluding that the closures themselves are isotopic would treat the Hecke
+quadratic relation $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ as a Reidemeister II
+move. It is not one: Reidemeister II is $\sigma_i \sigma_i^{-1} = 1$, which
+holds already in $B_n$, while the quadratic relation identifies braids that are
+not isotopic. Uniqueness of the normal form (Diamond Lemma,
+\hyperref[def:hecke-normal-form]{hecke normal form}) is a statement about $H_n(q)$, not
+about $B_n$. $\square$
 \end{proof}
 
 \begin{definition}[{Isotope as a knot variant of fixed proton block}]
@@ -16164,7 +16164,7 @@ Whether $\sigma_{\mathrm{shell}}$ is in fact $\#$-invariant is not settled here.
 
 \emph{Equivalently, the shell-binding target $y_{\mathrm{target}}(A_{\mathrm{magic}})$ correlates to the cumulative β-decay chain reaching the magic anchor via the categorical trace. To formalize the full binding scale, one combines multiple β-decay Q-values along the isobar chain through the magic anchor.}
 
-\textbf{Scope.} The single magic-crossing Q-value identity above rests on the categorical trace. The compound-chain extension — combining Q-values along the isobar chain to isolate a shell-binding target — is exploratory: it subtracts model-predicted non-magic Q-values (a circular step) and carries an unresolved unit mismatch. It is therefore not a fit-free calibration and is not wired into any production shell-binding target.
+\textbf{Scope.} The single magic-crossing Q-value identity above rests on the categorical trace. The compound-chain extension — combining Q-values along the isobar chain to isolate a shell-binding target — is exploratory: it subtracts model-predicted non-magic Q-values (a circular step) and carries an unresolved unit mismatch. It is therefore not a fit-free calibration and does not enter any shell-binding derivation.
 \end{proposition}
 
 \phantomsection\label{rem:compound-beta-shell-calibration-key-distinction}\phantomsection\label{rem:compound-beta-shell-calibration-interpretation}\begin{table}[htbp]
@@ -26754,14 +26754,13 @@ $y_{(1^3)} = 0$ identically
 the formal derivation), whose
 weights are all non-zero and whose trace value on
 $\beta_{\mathrm{Bor}}$ \textbf{differs} from the closed form above
-(e.g. $0.91926$ vs $0.93917$ at $q = 1.3$; that witness
-records \texttt{lean\_\allowbreak{}form\_\allowbreak{}matches:\allowbreak{} false}).
+(e.g. $0.91926$ vs $0.93917$ at $q = 1.3$).
 \end{enumerate}
-An earlier revision of this section tabulated the bridge-convention
-budget $(5/128, -20/128, 15/128)$ without labelling the convention —
-those numbers decompose the \emph{bridge} trace, \textbf{not} the closed form
-above. Both budgets sum to zero (each trace separately has
-$h^2 = 0$), which masked the mismatch.
+Tabulating the bridge-convention budget $(5/128, -20/128, 15/128)$ without
+labelling the convention would conflate the two: those numbers decompose the
+\emph{bridge} trace, \textbf{not} the closed form above. Both budgets sum to zero (each
+trace separately has $h^2 = 0$), so only the per-partition breakdown
+distinguishes them.
 \end{quote}
 
 In the \textbf{Jones-closure convention used here}, the per-partition
@@ -35210,8 +35209,7 @@ $\log_q(x) =\allowbreak{} \sum_n (-1)^{n+1}(x-\allowbreak{}1)^n / [n]_q$ general
 classical $\log$. The proposed identity (R) is the natural
 q-deformation: $\log \to \log_q$.
 
-\textbf{Numerical evidence} at $q_0 \approx 1.110$ (recorded in the
-\href{https://github.com/litlfred/qou/blob/main/computations/pentagon-reduction-li2q.witness.json}{pentagon-reduction computation}):
+\textbf{Numerical evaluation} at $q_0 \approx 1.110$:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l r r r r}
@@ -35871,9 +35869,7 @@ depth-2 grouplike value predicted by
 \subparagraph{canonical witness (50-digit precision)}
 
 Computed via \texttt{exact algebraic structures.\allowbreak{}polylog} at \texttt{mp.\allowbreak{}dps = 50} (formalism
-the canonical formalism,
-computation record
-\href{https://github.com/litlfred/qou/blob/main/computations/gb-depth-period-bring-fig8.witness.json}{GB-depth period on Bring for the figure-eight}):
+the canonical formalism):
 
 \[
   2\,\mathrm{Cl}_2(\pi/3)
@@ -38136,8 +38132,7 @@ table row 4) and the cusp-seeding computation both count: it takes
 $n$ to be the number of tetrahedra and emits one algebraic seed per tetrahedron, eight
 for the eight-tetrahedron $\mathtt{L6a4}$. But the same symbol is the Hecke
 index and GB-depth $k_\star(T_w) = n$ in that carrier's own hypothesis, a free
-truncation order swept over $1, \dots, 4$ in
-\href{../../../computations/q-pochhammer-seed.witness.json}{q-pochhammer-seed.witness.json},
+truncation order swept over $1, \dots, 4$ in the partial-product seed computation,
 and unbounded in clause (2) below, which takes $n \to \infty$. For the
 figure-eight $4_1$ these disagree: the triangulation has \textbf{2} tetrahedra and
 \textbf{1} cusp, while the braid whose closure it is has Hecke index \textbf{3}. So
@@ -38299,24 +38294,22 @@ equals the imaginary part of the deformed volume, equivalently a deformed
 Chern–Simons phase, and the sign flip of $S$ forces an aether point with
 vanishing deformed Chern–Simons part.
 
-\paragraph{Witness}
+\paragraph{Numerical bracketing}
 
-Two witnesses bracket the matching, and neither is a SnapPy cusp solve
+Two numerical evaluations bracket the matching, and neither is a SnapPy cusp solve
 driven from the algebraic seeds.
 
-\href{../../../computations/q-pochhammer-seed.witness.json}{q-pochhammer-seed.witness.json}
-sweeps the partial-product order over $n = 1, \dots, 4$; at each order it
-extracts the $n$ denominator zeros $q_0^{-k}$, lifts them off the real line by a
-fixed imaginary perturbation, and drives Newton-Raphson from each seed onto the
-\textbf{colour-tube discriminant} $\Delta(z) = 0$ — not onto the Thurston gluing
-equations. Nine of its ten runs converge, in at most 11 iterations. Its own
-caveat records that it \emph{"does not yet drive a SnapPy Newton iteration"}.
+Sweeping the $q$-Pochhammer partial-product order over $n = 1, \dots, 4$, extracting
+at each order the $n$ denominator zeros $q_0^{-k}$, lifting them off the real line by a
+fixed imaginary perturbation, and driving Newton-Raphson from each seed onto the
+\textbf{colour-tube discriminant} $\Delta(z) = 0$ — rather than onto the Thurston gluing
+equations — converges in nine of ten runs within at most 11 iterations, without
+driving a SnapPy Newton iteration.
 
-\href{../../../computations/snappy-cusp-seeding.witness.json}{snappy-cusp-seeding.witness.json}
-is the SnapPy side. It compares the bare algebraic seeds against SnapPy's
+On the SnapPy side, comparing the bare algebraic seeds directly against SnapPy's
 converged tetrahedral shape parameters for the figure-eight $4_1$
 ($\mathtt{m004}$), its sister $\mathtt{m003}$, and the Borromean rings
-$\mathtt{L6a4}$, and reports the pairing distance; it seeds no solve.
+$\mathtt{L6a4}$ measures the pairing distance directly and seeds no solve.
 \end{conjecture}
 
 \begin{conjecture}[{Next Faddeev-WKB order: $S_1 = -\tfrac{1}{2}\log\det \mathfrak{D}_\nabla$ is the categorical Green's function}]
@@ -38455,11 +38448,9 @@ $O(\log\epsilon^{-1})$ steps needed when starting from a generic
 universal $z_q$. The Newton step also avoids local-minimum traps,
 because the algebraic poles are \textbf{isolated} in the cusp variety.
 
-The witness
-\href{../../../computations/q-pochhammer-seed.witness.json}{q-pochhammer-seed.witness.json}
-drives Newton–Raphson on the color-tube discriminant $\Delta(z) = 0$
-from each algebraic seed (perturbed by $0.1i$ to enter $\mathbb{C}$).
-At depths $n = 1, 2, 3$, all seeds converge to a complex critical
+Newton–Raphson on the color-tube discriminant $\Delta(z) = 0$
+from each algebraic seed (perturbed by $0.1i$ to enter $\mathbb{C}$)
+converges at depths $n = 1, 2, 3$ to a complex critical
 point with residual $\lesssim 10^{-13}$ in 9–11 iterations,
 empirically supporting the $O(1)$ claim.
 
@@ -38489,8 +38480,8 @@ that is \textbf{not known to hold}: the conjecture is open.
 
 What keeps the hypothesis from being satisfiable by fiat is that the cusp shape
 assignment $k \mapsto z_k$ is one of its parameters. Requiring a geometric
-shape, $\mathrm{Im}\, z > 0$, excludes real constants such as the
-"skeleton" $z = 2$ of an earlier revision, but a clause asserting only
+shape, $\mathrm{Im}\, z > 0$, excludes real constants such as $z = 2$,
+but a clause asserting only
 that \emph{some} geometric shape exists is discharged by $z = i$ for every $q$,
 $x$ and $n$, since that existential is unlinked to the root index. Binding
 the shape as a parameter is what makes the conjecture constrain the cusp
@@ -38498,26 +38489,24 @@ data supplied to it.
 
 The conjecture then yields one consequence directly: at a root index the
 matched shape has $\mathrm{Im}\, z_k > 0$, so $z_k$ is not real and in
-particular is not the bare algebraic seed $q_0^{-k}$. The SnapPy witness
-below reaches the same conclusion by measurement.
+particular is not the bare algebraic seed $q_0^{-k}$. The SnapPy evaluation
+below reaches the same conclusion numerically.
 
 \subparagraph{Empirical scope of the seeding pipeline}
 
-Two computational witnesses bracket the conjecture's strong form:
+Two numerical evaluations bracket the conjecture's strong form:
 
 \begin{itemize}
   \item \textbf{Color-tube cubic} (succeeds):
-\href{../../../computations/q-pochhammer-seed.witness.json}{q-pochhammer-seed.witness.json}
-drives Newton–Raphson on $\Delta(z) = 0$ from the algebraic seeds
-$q_0^{-k} + 0.1i$. At depths $n \leq 3$, Newton converges to
+Newton–Raphson on $\Delta(z) = 0$ from the algebraic seeds
+$q_0^{-k} + 0.1i$ at depths $n \leq 3$ converges to
 machine-precision residual ($\lesssim 10^{-13}$) in 9–11 iterations,
 empirically supporting the $O(1)$-steps-per-cusp prediction.
   \item \textbf{SnapPy Thurston gluing system} (bounds the strong form):
-\href{../../../computations/snappy-cusp-seeding.witness.json}{snappy-cusp-seeding.witness.json}
-measures the distance between the bare algebraic seeds and SnapPy's
+comparing the bare algebraic seeds against SnapPy's
 tetrahedral shape parameters for $\mathtt{m004}$, $\mathtt{m003}$,
-and the Borromean rings $\mathtt{L6a4}$. The bare seeds sit at
-distance $\approx 0.4$–$0.9$ from the recorded $z_k$, so the
+and the Borromean rings $\mathtt{L6a4}$ places the bare seeds at
+distance $\approx 0.4$–$0.9$ from the converged $z_k$, so the
 pole-to-shape correspondence is not the literal identity
 $q_0^{-k} = z_k$. Each seed is paired against
 the tetrahedral shape parameters, so what is measured is indexed by
@@ -39054,7 +39043,7 @@ The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by its
   \label{prop:lepton-bring-surface-h3-3channel}
   \blockannot[compiled]{prop:lepton-bring-surface-h3-3channel}{QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel}{quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.md}
   \uses{def:bar-involution, prop:per-braid-mass-tower}
-\emph{For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the preserved two-strand lepton backup tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:}
+\emph{For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the two-strand lepton torus-knot tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:}
 
 \[
   \hat V_\ell^{\mathrm{full}}
@@ -39077,13 +39066,13 @@ Evaluating the \refterm{electron-knot}{electron} $\sigma_1^3$ recovers the calib
   \label{conj:lepton-tower-h-n-plus-1-branching}
   \blockannot[spec]{conj:lepton-tower-h-n-plus-1-branching}{QOU.BraidKnot.LeptonTowerHnPlus1.lepton_xi}{quantum-observable-universe/mass-theory/conj-lepton-tower-h-n-plus-1-branching.md}
   \uses{prop:three-parameters-wedderburn, prop:three-halves-structural-factor}
-\emph{Let $K_\ell$ denote the generation-$m$ lepton carrier (\refterm{electron-knot}{electron} $m=1$, muon $m=2$, tau $m=3$, indexed on the preserved two-strand odd-winding backup tower $T(2,2m+1)$ alongside the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$). The conjectured mass-tower branching factor is}
+\emph{Let $K_\ell$ denote the generation-$m$ lepton carrier (\refterm{electron-knot}{electron} $m=1$, muon $m=2$, tau $m=3$, indexed on the two-strand odd-winding torus-knot tower $T(2,2m+1)$ alongside the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$). The conjectured mass-tower branching factor is}
 
 \[
   \xi_m \;=\; \frac{[2m-1]_q \cdot [m]_q}{[2m]_q}.
 \]
 
-The factor $(2m-1, m, 2m)$ exhibits strict symmetry in $h = q - q^{-1}$. The odd upper index contributes a bar-anti-symmetric upper-jet bracket. The even lower index contributes a bar-symmetric closing trace. This precise amphichiral reflection reflects the knot-operator equivalence structural directive.
+The factor $(2m-1, m, 2m)$ exhibits strict symmetry in $h = q - q^{-1}$. The odd upper index contributes a bar-anti-symmetric upper-jet bracket. The even lower index contributes a bar-symmetric closing trace. This precise amphichiral reflection expresses knot-operator equivalence.
 
 The predicted muon factor $[3]_q \cdot [2]_q / [4]_q$ matches the empirical requirement to within $0.001\%$. The tau factor $[5]_q \cdot [3]_q / [6]_q$ matches to within $0.79\%$. The full categorical derivation of this branching factor from the $H_{2m+1}$ \refterm{aether} remains open.
 \end{conjecture}
@@ -40030,9 +40019,9 @@ The product $T_v T_u$ expands in the \refterm{su2-basis}{standard basis} of $H_n
 
 \emph{Part 3.} Evaluation at a root of unity is a ring homomorphism on $\widehat{\mathbb{Z}[q]}$. If $z$ lay in $\widehat{\mathbb{Z}[q]}$, applying evaluation at $q = i$ to $(1+q^{2})z = q^{3}$ would give $0 = -i$.
 
-\paragraph{Inadequacy of the previous wording}
+\paragraph{Failure of a global $\mathbb{C}$-meromorphic continuation}
 
-Two specific failures of the "meromorphic on $\mathbb{C}$" picture:
+Two specific obstructions exclude a single meromorphic continuation across $S^1$:
 
 \begin{enumerate}
   \item \textbf{Density on $S^1$.} The set
@@ -40052,14 +40041,12 @@ $((q;q)_\bullet)$-topology by construction, and reduces
 modulo $(q;q)_m$ at every truncation order.
 \end{enumerate}
 
-This proposition replaces the earlier "meromorphic with poles at
-all primitive roots of unity" wording with the algebraically
-correct Habiro-ring statement; the residue spectral sum
-(\hyperref[prop:gb-residue-spectral-sum]{GB residue spectral sum}) is
-retained as the \textbf{symbolic feeding lemma} that produces the
-cyclotomic coefficients $a_m$ from the Wedderburn-stratum residues
-$r_n^{(j)}$, but is no longer claimed to define a global
-$\mathbb{C}$-meromorphic function. $\square$
+Accordingly, the residue spectral sum
+(\hyperref[prop:gb-residue-spectral-sum]{GB residue spectral sum}) serves as
+the \textbf{symbolic feeding lemma} that produces the cyclotomic
+coefficients $a_m$ from the Wedderburn-stratum residues
+$r_n^{(j)}$ inside the Habiro ring, without claiming a global
+$\mathbb{C}$-meromorphic function across $S^1$. $\square$
 \end{proof}
 
 \phantomsection\label{rem:full-pole-structure-mass-trace-interpretation}\begin{proof}[{Proof of Atomic-braid Habiro expansion: integrality and termination}]
@@ -40736,8 +40723,7 @@ $S_3(2\pi/5) = 4 \pi^3 / 125$.
 
 \subparagraph{canonical structural verification at 50 dps}
 
-Verified by the canonical formalism
-(\href{https://github.com/litlfred/qou/blob/main/computations/kummer-reflection-zeta5.witness.json}{witness JSON}):
+Verified to 50 decimal places under the canonical formalism:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.472\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
@@ -40822,8 +40808,7 @@ giving the boxed sum identity.
 
 \subparagraph{canonical structural verification at 50 dps}
 
-the canonical formalism,
-\href{https://github.com/litlfred/qou/blob/main/computations/cl3-zeta5-orbit-sum.witness.json}{witness}:
+the canonical formalism (evaluated to 50 decimal places):
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.634\linewidth}}
@@ -41364,8 +41349,7 @@ This is the special case $n = 3$ — recovers
 
 \subparagraph{canonical structural verification at 50 dps}
 
-the canonical formalism,
-\href{https://github.com/litlfred/qou/blob/main/computations/jonquiere-cyclotomic-general.witness.json}{witness}:
+the canonical formalism:
 
 Verified at $n \in \{2, 3, 4, 5\}$ and $K \in \{3, 4, 5, 6, 7\}$ —
 20 combinations.  Max residual $4.0 \times 10^{-51}$. $\square$
@@ -41439,8 +41423,7 @@ $\sum_k \mathrm{Cl}_n(2\pi k/N) =\allowbreak{} \mathrm{Im}((N^{1 - n} -\allowbre
 \subparagraph{Verifications}
 
 Verified at 50 dps for $n \in \{2, 3, 4, 5\}$, $N \in \{3, 4, 5, 6, 7\}$
-(20 combinations), max residual $8.0 \times 10^{-51}$. Computation record:
-\href{https://github.com/litlfred/qou/blob/main/computations/jonquiere-cyclotomic-general.witness.json}{general cyclotomic Jonquière check}.
+(20 combinations), with maximum residual $8.0 \times 10^{-51}$.
 
 Sample values:
 
@@ -43471,8 +43454,7 @@ $T_w \mapsto T_{w^{-1}}$ does preserve $\tau$, but it fixes every
 generator and so does not exchange $Z$ and $N$.
 
 \textbf{Empirical confirmation.}
-\href{../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json}{The $\alpha_5$ LP-dual crystal computation}
-verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
+Numerical evaluation of the $\alpha_5$ LP-dual crystal verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
 precision (= 570.6762 at $q_0$, = 26.8242 in ht=6 stratum, and
 exactly equal across the entire $q$-sweep).
 
@@ -44051,10 +44033,7 @@ Hoefsmit pole-order analysis:
 
 \begin{itemize}
   \item \textbf{Proton ($A = 1$, $H_3$):}
-the canonical formalism
-(witness:
-\href{../../../computations/per-irrep-pole-proton-h3.witness.json}{proton $H_3$ pole record})
-computes $\chi^\lambda_q(\mathcal{B}_p)$ for each $\lambda \vdash 3$
+the canonical formalism computes $\chi^\lambda_q(\mathcal{B}_p)$ for each $\lambda \vdash 3$
 via the Hoefsmit seminormal, sums
 $\mathrm{tr}_M(\mathcal{B}_p) =\allowbreak{} \sum_\lambda y_\lambda(q) \chi^\lambda_q(\mathcal{B}_p)$
 with the canonical Wenzl Jones-Markov weights, substitutes $q = u^2$
@@ -44063,16 +44042,10 @@ the canonical formalism)
 and reports $\mathrm{ord}_{u=0}(\mathrm{tr}_M(\mathcal{B}_p)) =\allowbreak{} 19$,
 matching $18 \cdot 1 + 21 \cdot 0 + 1$ exactly.
   \item \textbf{Deuteron ($A = 2$, $H_6$):}
-the canonical formalism
-(witness:
-\href{../../../computations/per-irrep-pole-deuteron-h6.witness.json}{deuteron $H_6$ pole record})
-uses three optimisations to make the symbolic $H_6$ analysis
+the canonical formalism uses three optimisations to make the symbolic $H_6$ analysis
 tractable: (a) cached symbolic $y_\lambda(q)$ from
 the symbolic Wenzl-bridge weights (skipping the >5 min
-symbolic solve at $n = 6$), (b) cached symbolic
-$\chi^\lambda_q(\beta_D)$ in
-\href{../../../computations/chi-deuteron-h6.witness.json}{the deuteron $H_6$ character record}
-(first-run \textasciitilde{}131 s, then <1 s), (c) per-term
+symbolic solve at $n = 6$), (b) symbolic $\chi^\lambda_q(\beta_D)$ evaluation in $H_6(q)$, (c) per-term
 $\mathrm{ord}_{u=0}(y_\lambda \cdot \chi^\lambda)$ analysis. The
 per-term maximum is \textbf{uniquely $40$ at $\lambda = (4, 1, 1)$}
 (next-highest $39$ at $(4, 2)$); since the maximum is unique,
@@ -44275,8 +44248,7 @@ proof predicts:
 Together with the empirical n-context shifts
 $\mathrm{shift}_{\mathrm{NF}}(\mathcal{B}_p \text{ in } H_{3A}) =\allowbreak{} 18$ and
 $\mathrm{shift}_{\mathrm{NF}}(\mathcal{B}_n \text{ in } H_{3A}) =\allowbreak{} 21$
-(stable for all $A = 2, \ldots, 6$ per
-\href{../../../computations/habiro-coefficients-extended.witness.json}{habiro-coefficients-extended.witness.json}),
+(stable across $A = 2, \ldots, 6$),
 the formula yields
 
 $\mathrm{shift}_{\mathrm{NF}}(\beta_{\mathrm{atomic}}(Z, N)) =\allowbreak{} 18Z +\allowbreak{} 21N +\allowbreak{} 1,$
@@ -46599,7 +46571,7 @@ Step & Implementation & Status \\
 4 ($M(\mathfrak{H}) =\allowbreak{} \nu_{\mathrm{SDP}} \cdot m(\mathfrak{H}) \in \mathbb{Q}(q)$) & algebraically trivial once 2 + 3 are in & partial \\
 5 (Archimedean realization at $q_0$ + $m_e$) & MPFR via SymPy/exact algebraic structures & ✓ \\
 6 (AME comparison) & mass-table-ppb witness + the canonical formalism & ✓ \\
-7 (methodology tag) & \href{https://github.com/litlfred/qou/blob/cat/cat-harness/fsh-guts/fsh-guts/deprecated/computations/methodology-deprecation.witness.json}{methodology-deprecation record} & ✓ \\
+7 (methodology tag) & explicit separation of algebraic vs archimedean stages & ✓ \\
 8 (post-Archimedean naming via volume conjecture) & borrowed; not in QOU derivation & ✓ as theorem \\
 \bottomrule
 \end{tabular}
@@ -48724,10 +48696,7 @@ Then}
   S_{\mathrm{crystal}}(\tilde\beta_T) \;=\; S_{\mathrm{crystal}}(\tilde\beta_{{}^3\mathrm{He}}),
 \]
 
-\emph{matching the
-\href{../../../computations/term7-alpha5-crystal-derivation.witness.json}{recorded crystal computation}
-which records both values to fifty decimal digits as
-$0.0020612874779541296$.}
+\emph{matching the fifty-digit evaluation $0.0020612874779541296$ for both channels.}
 
 \textbf{Caveat — this corollary is \emph{not} a statement about physical
 ${}^3\mathrm{H}$ vs. ${}^3\mathrm{He}$.} Under the canonical
@@ -49316,7 +49285,7 @@ consists of two content hypotheses, the winding-tower law and the light-doublet
 anchor; conditional on them, the
 charm block equals $\mathrm{contRatio}(5)$ times the up block.
 
-\textbf{Status: OPEN (primary conjecture).} No realisation of the two hypotheses is exhibited.
+\textbf{Open problem (primary conjecture).} No realisation of the two hypotheses is exhibited.
 Constructing the categorically-fixed functional $\mathfrak{M}$ — equivalently
 deriving $\mathrm{contRatio}$ and the block projections from the Frobenius
 pairing $\mathrm{tr}_M =\allowbreak{} \sum_\lambda y_\lambda \chi_\lambda$ — is the open
@@ -51030,7 +50999,7 @@ Closing spin together with isospin unlocks Wigner $\mathrm{SU}(4)$, the categori
 
 The combined symmetry $\mathrm{SU}(2)_S \times \mathrm{SU}(2)_I =\allowbreak{} \mathrm{SU}(4)$ acts on the four-dimensional internal space of each nucleon. The totally-antisymmetric tensor product of four nucleons fills the trivial representation $\mathbf{1}_{\mathrm{SU}(4)}$. This yields Wigner's 1937 supermultiplet theory. It explains the special status of $^{4}\!\mathrm{He}$ as a closed s-shell.
 
-The framework's nuclear-shell binding relies on a hard-coded \texttt{magic A·8\allowbreak{}G} rule for $^{4}\!\mathrm{He}$ and an $\alpha$-cluster recursion for $A \geq 8$. This conjecture identifies the magic $A\cdot 8G$ closure as the $\mathrm{SU}(4)$ supermultiplet structure. The magic $A\cdot 8G$ constant equals the $\mathrm{SU}(4)$-singlet projection coefficient of the saturated four-nucleon braid evaluated under the $\mathrm{SO}(3)$-fiber and bar-symmetric crystal functional.
+The framework's nuclear-shell binding relies on an explicit \texttt{magic A·8\allowbreak{}G} rule for $^{4}\!\mathrm{He}$ and an $\alpha$-cluster recursion for $A \geq 8$. This conjecture identifies the magic $A\cdot 8G$ closure as the $\mathrm{SU}(4)$ supermultiplet structure. The magic $A\cdot 8G$ constant equals the $\mathrm{SU}(4)$-singlet projection coefficient of the saturated four-nucleon braid evaluated under the $\mathrm{SO}(3)$-fiber and bar-symmetric crystal functional.
 \end{conjecture}
 
 \phantomsection\label{rem:alpha-wigner-supermultiplet-context}\begin{conjecture}[{Weinberg angle $\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors}]
@@ -51137,14 +51106,14 @@ For nuclei with $A > 4$, the NF computation scales polynomially via inductive Gr
 
 These are instances of the Hecke relation $\sigma_i^2 =\allowbreak{} h_{\mathrm{A}} \sigma_i +\allowbreak{} \mathbf{1}$ applied to typed crossings. They ensure that iterated same-type nucleon pairs do not increase the NF complexity beyond linear growth in the number of nucleons.
 
-\paragraph{Witness scope and multi-precision grid (\texttt{all-\allowbreak{}nuclides-\allowbreak{}sdp-\allowbreak{}admissibility-\allowbreak{}mp})}
+\paragraph{Multi-precision $(Z, N)$ grid evaluation}
 
-A multiprecision recomputation at 50 dps (+10 guard digits), with decimal-string transport into the linear-program solver, supersedes the legacy float64 sweep:
+Evaluating the linear program across heavy nuclides requires multiprecision arithmetic (50 decimal digits with 10 guard digits):
 
 \begin{itemize}
-  \item \textbf{Superseded float64 AME2020 sweep (\texttt{3,558} rows):} the native float64 normal-form construction overflowed on $1{,}337 / 3{,}558$ nuclides ($37.6\,\%$) for $A \ge 163$, leaving $0 / 43$ isotopes solvable at the magic proton number $Z = 82$ (e.g., ${}^{208}\mathrm{Pb}$ reaches $\mathrm{nf}_{\mathrm{net}} \approx\allowbreak{} -1.2483 \times 10^{499}$, \textasciitilde{}191 orders beyond IEEE 754 binary64).
-  \item \textbf{Multi-precision synthetic magic-$Z$-dense $(Z, N)$ grid (\texttt{4,932} rows):} evaluates $Z \in [0, 92]$, with full $N \in [0, 160]$ scans ($161 / 161$ rows solved) at every magic proton shell $Z \in \{2, 8, 20, 28, 50, 82\}$ and $47$ neutron-number points per non-magic $Z$ (including $93 / 93$ rows solved at every magic neutron shell $N \in \{2, 8, 20, 28, 50, 82, 126\}$), achieving \texttt{nf\_\allowbreak{}overflow\_\allowbreak{}count = 0} and \texttt{rows\_\allowbreak{}carrying\_\allowbreak{}mpfr\_\allowbreak{}dual = 4,932}.
-  \item \textbf{Population scope:} this witness covers the synthetic magic-$Z$-dense $(Z, N)$ grid up to $Z_{\max} = 92$, $N_{\max} = 160$ rather than the empirical AME2020 nuclide list; proton shell $Z = 126$ lies outside the $Z \le 92$ grid range (\texttt{0 /\allowbreak{} 0} rows), while neutron shell $N = 126$ is covered across all $93$ proton numbers.
+  \item \textbf{IEEE 754 binary64 dynamic-range ceiling (\texttt{3,558} AME2020 nuclides):} double-precision normal-form coefficients exceed the binary64 exponent bound on $1{,}337 / 3{,}558$ nuclides ($37.6\,\%$) for $A \ge 163$, leaving $0 / 43$ isotopes representable at the magic proton number $Z = 82$ (for example, ${}^{208}\mathrm{Pb}$ reaches $\mathrm{nf}_{\mathrm{net}} \approx\allowbreak{} -1.2483 \times 10^{499}$, roughly $191$ orders of magnitude beyond binary64).
+  \item \textbf{Multi-precision magic-$Z$-dense $(Z, N)$ grid (\texttt{4,932} nuclides):} covers $Z \in [0, 92]$, with full $N \in [0, 160]$ scans ($161 / 161$ nuclides solved) at every magic proton shell $Z \in \{2, 8, 20, 28, 50, 82\}$ and $47$ neutron-number points per non-magic $Z$ (including $93 / 93$ nuclides solved at every magic neutron shell $N \in \{2, 8, 20, 28, 50, 82, 126\}$), with zero normal-form overflows across all $4{,}932$ dual solutions.
+  \item \textbf{Grid domain:} the synthetic magic-$Z$-dense $(Z, N)$ grid extends to $Z_{\max} = 92$, $N_{\max} = 160$; proton shell $Z = 126$ lies outside the $Z \le 92$ range, while neutron shell $N = 126$ is covered across all $93$ proton numbers.
 \end{itemize}
 \end{proposition}
 
@@ -53164,9 +53133,9 @@ In the Borromean picture, $\mathfrak{m}(\nu) \approx 0$ since unknot mass is vac
 $n$ & Name & Type & Comp. & Genus & Physical role \\
 \midrule
 2 & Hopf link & Link & 2 & 0 & Gluon (color binding); also the closure of the \refterm{electron-knot}{electron} word $\sigma_0\sigma_1\sigma_0$ \\
-3 & Trefoil & Knot & 1 & 1 & Electron in the backup model (gen. 1) \\
+3 & Trefoil & Knot & 1 & 1 & Electron in the two-strand torus-knot model (gen. 1) \\
 4 & Solomon's & Link & 2 & 1 & $W$ boson? \\
-5 & Cinquefoil & Knot & 1 & 2 & Muon? (word not ruled) \\
+5 & Cinquefoil & Knot & 1 & 2 & Muon candidate (two-strand torus-knot model) \\
 6 & $T(2,6)$ & Link & 2 & 2 & $Z$ boson? \\
 7 & $T(2,7)$ & Knot & 1 & 3 & Tau? (word not ruled) \\
 8 & $T(2,8)$ & Link & 2 & 3 & Higgs? \\
@@ -55331,7 +55300,7 @@ The recurrence is exact in $\mathbb{Z}[q^{\pm 1}]$. The decimal values are evalu
 
 \paragraph{Structural content}
 
-Each additional factor of $\sigma_0^2$ in $T_{2,n+2}$ applies the Hecke relation once. This adds exactly $(q - q^{-1}) b_n$ to the $\sigma_0$ coefficient and shifts the identity coefficient by $b_n$. The braid powers $\sigma_0^n$ with odd $n$ form a discrete tower. This tower indexes the lepton generations only in the backup trefoil reading: the \hyperref[def:electron-knot]{electron} is $\sigma_0\sigma_1\sigma_0 \in B_3$, and the muon and tau words are not ruled. The inter-generation spacing is controlled by $h = q - q^{-1}$.
+Each additional factor of $\sigma_0^2$ in $T_{2,n+2}$ applies the Hecke relation once. This adds exactly $(q - q^{-1}) b_n$ to the $\sigma_0$ coefficient and shifts the identity coefficient by $b_n$. The braid powers $\sigma_0^n$ with odd $n$ form a discrete tower. This tower indexes the lepton generations only in the backup trefoil reading: the \hyperref[def:electron-knot]{electron} is $\sigma_0\sigma_1\sigma_0 \in B_3$, while the primary muon and tau carriers lie in $B_3$ rather than $B_2$. The inter-generation spacing is controlled by $h = q - q^{-1}$.
 \end{proof}
 
 \phantomsection\label{rem:lepton-continuant-recurrence-novelty}\phantomsection\label{rem:lepton-tower-witness}\begin{table}[htbp]
@@ -55412,7 +55381,7 @@ Lepton universality is the statement that the weak interaction couples equally t
   \uses{prop:tau-leptonic-universality}
 \textbf{Sketch.}
 
-The $T_{3,5}$ weak vertex acts as a \textbf{mediator} between the parent tau carrier $\mathfrak{K}_\tau$ (Whitehead closure $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$ in the primary three-strand ladder, or $T_{2,7}$ in the preserved two-strand torus-knot backup model) and the daughter lepton $\mathfrak{K}_\ell$ ($2^2_1 / 4^2_1$, or two-strand $T_{2,n_\ell}$). In the Iwahori--Hecke algebra $H_3(q)$, one may form the naive algebra product $\mathfrak{K}_\ell \cdot T_{3,5} \cdot \mathfrak{K}_\tau$ and reduce to normal form. However, the physical amplitude is \textbf{not} this composed-braid trace.
+The $T_{3,5}$ weak vertex acts as a \textbf{mediator} between the parent tau carrier $\mathfrak{K}_\tau$ (Whitehead closure $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$ in the primary three-strand ladder, or $T_{2,7}$ in the two-strand torus-knot model) and the daughter lepton $\mathfrak{K}_\ell$ ($2^2_1 / 4^2_1$, or two-strand $T_{2,n_\ell}$). In the Iwahori--Hecke algebra $H_3(q)$, one may form the naive algebra product $\mathfrak{K}_\ell \cdot T_{3,5} \cdot \mathfrak{K}_\tau$ and reduce to normal form. However, the physical amplitude is \textbf{not} this composed-braid trace.
 
 The key observation is that the weak vertex \textbf{creates} the daughter lepton (preserving the topological quantum number), rather than composing with it on the same strands. The $T_{3,5}$ braid mediates the crossing change, while the daughter lepton $\mathfrak{K}_\ell$ and the two neutrinos ($\nu = \mathbf{1}$) are produced as separate link components. Whether $\mathfrak{K}_\ell$ and $\mathfrak{K}_\tau$ are represented on the primary three-strand link ladder or on the two-strand $T_{2,n_\ell}$ backup ladder, the transition amplitude \textbf{factorises}:
 
@@ -56118,7 +56087,7 @@ $\sigma_i$.
 
 \paragraph{Shell $n$ from the $n$-th power}
 
-Shell $n$ of an atom is the $n$-th power of the transfer matrix at the electron-nucleus junction. Each power corresponds to one \textbf{R-I move} (Reidemeister I). This adds one curl to the diagram of the electron's closure, increasing the writhe by $1$ without altering the link type. (In the backup model the closure is the trefoil; under the electron ruling (\hyperref[def:electron-knot]{electron}) it is the Hopf link.)
+Shell $n$ of an atom is the $n$-th power of the transfer matrix at the electron-nucleus junction. Each power corresponds to one \textbf{R-I move} (Reidemeister I). This adds one curl to the diagram of the electron's closure, increasing the writhe by $1$ without altering the link type. (In the two-strand torus-knot model the closure is the trefoil; for the three-strand \hyperref[def:electron-knot]{electron} $\sigma_0\sigma_1\sigma_0$ it is the Hopf link.)
 
 Diagonalize $T_{\gamma e} = S \Lambda S^{-1}$:
 
@@ -56431,7 +56400,7 @@ Markov trace & $\mathrm{tr}(\mathcal{N}) =\allowbreak{} \prod_i \hat{V}_i$ & \te
 Trace sign structure & $\mathrm{sign}(\mathrm{tr})$ per \refterm{stable-nucleus}{nucleus} & Exact (Singular) \\
 Hecke step count & $\Delta(\text{R2 steps}) = -1$ universally & Computed \\
 Writhe change & $\Delta w = A - 1$ & Computed \\
-Emission topology & $L_0^{-} =\allowbreak{} T_{2,3} \sqcup T_{1,0}^{\sigma}$ ($\beta^-$: $e^- + \nu_e^{\sigma}$) & Backup model only (trefoil \refterm{electron-knot}{electron}; not re-derived for $e^- = \sigma_0\sigma_1\sigma_0$) \\
+Emission topology & $L_0^{-} =\allowbreak{} T_{2,3} \sqcup T_{1,0}^{\sigma}$ ($\beta^-$: $e^- + \nu_e^{\sigma}$) & Two-strand torus-knot model only (trefoil \refterm{electron-knot}{electron}; not re-derived for $e^- = \sigma_0\sigma_1\sigma_0$) \\
 Shell blocking & $e_i p_n = 0$ in TL (Jones--Wenzl kills smoothing) & Algebraic \\
 Nucleon masses & $m_\mathfrak{p} =\allowbreak{} \mathcal{S}_{\mathfrak{u}\mathfrak{u}} +\allowbreak{} 2\mathcal{S}_{\mathfrak{u}\mathfrak{d}}$ & Not predicted: the two dressed quark masses can reproduce any $(m_\mathfrak{p}, m_\mathfrak{n})$ \\
 Mass splitting & $m_n -\allowbreak{} m_p =\allowbreak{} [2]_q(\mu_\mathfrak{d} -\allowbreak{} \mu_\mathfrak{u})/(q^{1/2} +\allowbreak{} q^{-1/2})$ & Algebraic identity at $1/(q^{1/2}+q^{-1/2})$; the per-quark split itself is a fitted ansatz \\
@@ -57787,8 +57756,8 @@ Particle & Symbol & Knot formula & $g$ & Crossings \\
 \refterm{photon}{Photon} & $\gamma$ & $\mathbf{1}_{B_4}$ (4-strand id; closure $= 4 \cdot 0_1$) & $0$ & $0$ \\
 \refterm{neutrino-knot}{Neutrino} & $\nu$ & $T_{1,0} = 0_1$ (1-strand) & $0$ & $0$ \\
 \refterm{electron-knot}{Electron} & $e^-$ & $\sigma_0\sigma_1\sigma_0$, closure Hopf link $T_{2,2}$ (backup: $T_{2,3}$) & $0$ & $2$ \\
-Muon & $\mu^-$ & $T_{2,5}$ (backup model; word not ruled) & $2$ & $5$ \\
-Tau & $\tau^-$ & $T_{2,7}$ (backup model; word not ruled) & $3$ & $7$ \\
+Muon & $\mu^-$ & $T_{2,5}$ (two-strand torus-knot model; three-strand word $4^2_1$) & $2$ & $5$ \\
+Tau & $\tau^-$ & $T_{2,7}$ (two-strand torus-knot model; three-strand word $5^2_1$) & $3$ & $7$ \\
 \refterm{up-quark}{Up quark} & $\mathfrak{u}$ & unknot strand, $\sigma_i$ (partner $e^-$) & $0$ & $0$ \\
 \refterm{down-quark}{Down quark} & $\mathfrak{d}$ & unknot strand, $\sigma_i^{-1}$ (partner $e^+$) & $0$ & $0$ \\
 Strange quark & $\mathfrak{s}$ & unknot strand, $\sigma_i^{-1}$ (partner $T_{2,5}^{\sigma}$) & $0$ & $0$ \\
@@ -58016,7 +57985,7 @@ is the Vandermonde in the velocities. It spans the lowest-degree part of the $\m
 
 The integrand is $R$-rational up to the square root of the discriminant: $\lambda_{\mathrm{baryon}} =\allowbreak{} r(z)\, V_3(c_1, c_2, c_3)$ with $r \in R(z)$, and $V_3(c_1, c_2, c_3)^2 =\allowbreak{} \Delta(z) \in R[z]$. This purely algebraic statement holds over $R$ and does not use the archimedean fibre functor $\tau \colon R \to \mathbb{R}$.
 
-The $\mathrm{Alt}^3$ isotype is a \emph{genuinely non-trivial} sign line, not a channel indistinguishable from the trivial one. The monodromy of the color-tube cubic around its discriminant is the full $\mathrm{S}_3$ — computed exactly over $R = \mathbb{Q}[z]$ and cross-checked at $50$ digits (six simple branch points, each a transposition, together generating $\mathrm{S}_3$; \href{../../../computations/probes/bring-cubic-monodromy-probe.witness.json}{monodromy witness}) — so its sign character is surjective onto $\{\pm 1\}$. Fixing the baryon to this sign isotype therefore fixes the integrand up to a scalar.
+The $\mathrm{Alt}^3$ isotype is a \emph{genuinely non-trivial} sign line, not a channel indistinguishable from the trivial one. The monodromy of the color-tube cubic around its discriminant is the full $\mathrm{S}_3$ — computed exactly over $R = \mathbb{Q}[z]$ and cross-checked at $50$ digits (six simple branch points, each a transposition, together generating $\mathrm{S}_3$) — so its sign character is surjective onto $\{\pm 1\}$. Fixing the baryon to this sign isotype therefore fixes the integrand up to a scalar.
 \end{conjecture}
 
 \phantomsection\label{rem:baryon-product-from-alt-proof-sketch}\phantomsection\label{rem:golden-ratio-degeneration}\begin{proposition}[{Skew-dual golden node at $q = \varphi^2$ under the bar involution $q \leftrightarrow q^{-1}$}]
@@ -65054,7 +65023,7 @@ For (d), write $\omega = \vert \omega\vert \,\xi$. Then $\mathrm{curl}\,\omega =
 
 Then $\mathrm{curl}\,u = u$, so $\omega = u$ and $\xi = (\sin z, \cos z, 0)$. The advection term $(u\cdot\nabla)u = u_3\,\partial_z u$ vanishes, so with $p \equiv 0$ the field is an exact, global, smooth solution of the unforced equations. Its Levi scalar is $\xi\cdot\mathrm{curl}\,\xi = 1$ everywhere, so $\ker\varTheta$ is a contact structure on all of $\mathbb{T}^3$, and $\vert \omega\vert  = e^{-\nu t}$ stays bounded. This refutes the implication under the reading $\varTheta = f\,\xi^\flat$, with the explicit solution as the invariant. It does not address any reading the chapter has not stated.
 
-\textbf{The growth exponent is withdrawn with it.} The previous statement was a trichotomy on $\beta =\allowbreak{} \limsup_\kappa \log\mathcal{C}_L(\kappa)/\log\kappa$, where $\mathcal{C}_L$ is the Levi condition number along a root-of-unity ladder $q_\kappa \to 1$. In dimension $3$ the Levi form of a plane field is $1\times 1$, so $\mathcal{C}_L$, $\beta$ and the marginal window $0 < \beta < 1$ are undefined.
+\textbf{The growth exponent is withdrawn with it.} The companion trichotomy on $\beta =\allowbreak{} \limsup_\kappa \log\mathcal{C}_L(\kappa)/\log\kappa$, where $\mathcal{C}_L$ is the Levi condition number along a root-of-unity ladder $q_\kappa \to 1$. In dimension $3$ the Levi form of a plane field is $1\times 1$, so $\mathcal{C}_L$, $\beta$ and the marginal window $0 < \beta < 1$ are undefined.
 
 \textbf{What is true: a necessary condition for blow-up (standard, cited).} Let $u$ be a smooth solution of the unforced equations on $D\times[0, T^\ast)$, in the class of \cite{beiraodaveiga2002}. If $u$ blows up at $T^\ast$, then for every $\Omega > 0$ and $C \geq 0$ there are $t < T^\ast$ and $x, y \in H_\Omega(t)$ with
 
@@ -73881,7 +73850,7 @@ The statement is deliberately \emph{containment}, not isomorphism: the truncatio
 
 The per-factor evidence is uneven, and the conjecture must be read against a structural constraint the framework has already proved. By \hyperref[thm:su2-emergence]{the $\mathrm{SU}(2)$-emergence theorem}, the gauge group of tensor automorphisms of a \emph{single} \refterm{quantum-observable-universe}{quantum observable universe} fibre is exactly $\mathrm{SU}(2)$ (or its split real form). Consequently the embedding above cannot land in the gauge group of one fibre: any realisation of the $\mathrm{SU}(3)$ and $\mathrm{U}(1)$ factors must come from symmetry visible only at the groupoid level — multi-strand structure, framing data, and the interaction of distinct fibres — and a proposed realisation that places all three factors inside $\mathrm{Aut}^{\otimes}(\tau)$ of one fibre contradicts a proved theorem of the framework.
 
-Current per-factor status. The $\mathrm{SU}(2)$ factor is the proved fibre gauge group. For the $\mathrm{U}(1)$ factor, the framing phase supplies a derived charge — the Coulomb charge $Q = w/2$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, evaluated at the tower's lowest level, since the writhe is preserved by conjugation but shifted by $\pm 1$ under stabilisation; this charge is not the electric charge, because the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share the ruled nucleon word, of writhe $0$ — and the writhe ladder of the inter-nucleon arc matches the third isospin component $I_3$ across the nucleon doublet without a fitted scale (a comparison made at fixed strand number, so the level caveat does not weaken it); the hypercharge $Y$, however, is not obtained: the writhe map is falsified as a $Y$ assignment (the proton and neutron share $Y = +1$ while their writhes differ), and the precisely identified missing object is a second crossing invariant independent of the writhe. One candidate direction, recorded here without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number, and the helon model of Bilson-Thompson reads electric charge off ribbon twist in units of $e/3$ \cite{bilson-thompson2005}; whether a \refterm{strand-twist-datum}{per-strand framing datum} exists categorically in this framework, and whether it survives the Gell-Mann–Nishijima and hypercharge-spectrum consistency batteries, is untested. For the $\mathrm{SU}(3)$ factor no categorical derivation exists; what is available here is octonion and colour-complex-structure fragments consistent with a colour sector, but no construction of an $\mathrm{SU}(3)$ action from the three-strand structure. The electroweak isotypic decomposition proposed in \hyperref[conj:g-action-on-aether]{the $G$-action-on-aether conjecture} and the torus-link identifications of \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture} are themselves conjectural inputs, not support.
+Current per-factor status. The $\mathrm{SU}(2)$ factor is the proved fibre gauge group. For the $\mathrm{U}(1)$ factor, the framing phase supplies a derived charge — the Coulomb charge $Q = w/2$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, evaluated at the tower's lowest level, since the writhe is preserved by conjugation but shifted by $\pm 1$ under stabilisation; this charge is not the electric charge, because the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share the nucleon braid word, of writhe $0$ — and the writhe ladder of the inter-nucleon arc matches the third isospin component $I_3$ across the nucleon doublet without a fitted scale (a comparison made at fixed strand number, so the level caveat does not weaken it); the hypercharge $Y$, however, is not obtained: the writhe map is falsified as a $Y$ assignment (the proton and neutron share $Y = +1$ while their writhes differ), and the precisely identified missing object is a second crossing invariant independent of the writhe. One candidate direction, recorded here without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number, and the helon model of Bilson-Thompson reads electric charge off ribbon twist in units of $e/3$ \cite{bilson-thompson2005}; whether a \refterm{strand-twist-datum}{per-strand framing datum} exists categorically in this framework, and whether it survives the Gell-Mann–Nishijima and hypercharge-spectrum consistency batteries, is untested. For the $\mathrm{SU}(3)$ factor no categorical derivation exists; what is available here is octonion and colour-complex-structure fragments consistent with a colour sector, but no construction of an $\mathrm{SU}(3)$ action from the three-strand structure. The electroweak isotypic decomposition proposed in \hyperref[conj:g-action-on-aether]{the $G$-action-on-aether conjecture} and the torus-link identifications of \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture} are themselves conjectural inputs, not support.
 
 Finally, the truncation \emph{mechanism} — the suppression of high-action morphisms at observable scales that would reduce the full categorical symmetry to an effective finite-dimensional group — is a heuristic with no derivation. The conjecture as stated therefore asserts only the containment; it does not assert that the containment is induced by any particular freeze-out mechanism.
 \end{conjecture}
@@ -79427,7 +79396,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
   \item \textbf{$p$} = \refterm{brane} point (never \refterm{categorical-proton}{proton} number; proton number is $Z$).
   \item \textbf{$E$} alone = not used for an \refterm{exceptional-divisor}{exceptional divisor}, energy, or elliptic curve. One uses $\mathcal{S}_p$, $\mathfrak{E}$, or $\mathcal{E}_q$ respectively. $E_{\mathfrak{H}}$ (with \refterm{hadron} subscript) is allowed for \refterm{crossing-energy}{crossing energy}.
   \item \textbf{$\mathfrak{E}$} bare = the energy $\mathfrak{m}\,c_q^2$ of a braid class (\hyperref[prop:mass-energy]{mass--energy equivalence}). Every other energy carries a subscript: $\mathfrak{E}_{\mathrm{cross}}$ (crossing energy, which is a different quantity), $\mathfrak{E}_0$, $\mathfrak{E}_{\mathrm{bind}}$, $\mathfrak{E}_{\gamma}$, $\mathfrak{E}_{\mathrm{pole}}$. The Euler–Lagrange operator is $\mathrm{EL}$.
-  \item \textbf{$\mathfrak{E}_0$ vs $Q_\beta(n)$} — two distinct hadronic-sector scalars historically conflated in Python compute scripts. They are not interchangeable:
+  \item \textbf{$\mathfrak{E}_0$ vs $Q_\beta(n)$} — two distinct hadronic-sector scalars that must not be conflated. They are not interchangeable:
 \begin{itemize}
   \item $\mathfrak{E}_0$ = hadronic energy scale. One derives this as $\mathfrak{E}_0^{(N=0)} =\allowbreak{} m_e/(q_0(q_0-\allowbreak{}1)) \approx\allowbreak{} 4.186$ MeV (from $m_e$ and $q_0$ only). The tower-summed form is $\mathfrak{E}_0^{\text{full}} =\allowbreak{} \mathfrak{E}_0^{(N=0)}/(1-\allowbreak{}\hbar_q^2) \approx\allowbreak{} 4.228$ MeV. It sets the MeV-per-dimensionless-trace-unit conversion for hadronic predictions.
   \item $Q_\beta(n) = 0.78233341\,\text{MeV}$ = the free-neutron $\beta$-decay Q-value. One relates this to the bar-skew $\beta$-channel ($P_{\mathrm{skew}}^{\beta}$). One uses it as the binding-energy-scale multiplier in \href{../mass-endomorphism/categorical-mass-markov.md}{Categorical mass as Markov trace}'s explicit binding formula $B =\allowbreak{} Q_\beta(n) \cdot (\vert \mathrm{tr}_M(W_{\text{free}})\vert -\allowbreak{} \vert \mathrm{tr}_M(W_{\text{atom}})\vert )$.
@@ -79436,16 +79405,16 @@ The ratio is $\mathfrak{E}_0/Q_\beta(n) =\allowbreak{} 1/\vert \Delta(\mathrm{ne
   \item \textbf{$\gamma$} = three reserved meanings, all standard, disambiguated by context: (i) the \refterm{photon} (default reading in particle / QED contexts: pair production $\gamma\gamma \to e^+ e^-$, photonic channels, Breit–Wheeler vertices); (ii) the Euler–Mascheroni constant (only inside zeta-value identities, e.g. $\zeta'(0) = -\tfrac{1}{2}\log(2\pi)$, $\gamma = \lim(H_n - \log n)$); (iii) Dirac matrices $\gamma^\mu$ (always with an explicit Lorentz index). One never uses $\gamma$ for a vortex or closed cycle — the vortex morphism is $\varrho$.
   \item \textbf{$c_k$ vs $\mathrm{cl}_k$} — the letter $c$ carried \textbf{three} distinct coefficient families, two of them within \textasciitilde{}12\% of each other numerically, which is how they stayed conflated. One now splits them:
 \begin{itemize}
-  \item $c_k$ = \textbf{Q$_\beta$ precision-ladder} coefficients only, $Q_\beta =\allowbreak{} Q_{\text{base}}\prod_k(1 +\allowbreak{} c_k u^k)$ with $u = b\hbar_q^2$ — dimensionless, $c_2 = -1$, $c_3 = -2$ a near-match. (This register fixes the \emph{symbol}; each rung's epistemic tier and its convention scoping live in the c$_k$/d$_k$ canonical registry. The word \textbf{"proved"} previously appeared on $c_2$ here and is removed as a symbol-level claim — the identity re-reads the $N{=}2$ factor rather than deriving it. \textbf{"Taylor-exact" was NOT removed for being false}, and must not be: $c_2$ genuinely is the $u^2$ coefficient of the explicit-factor product $\prod_{k\ge2}(1 + c_k u^k)$. It is $\tilde c_2 = -9/8$ only for the normalised series with the cosine factor inside — so always say \emph{which series}. No tier is changed by this edit.)
+  \item $c_k$ = \textbf{Q$_\beta$ precision-ladder} coefficients only, $Q_\beta =\allowbreak{} Q_{\text{base}}\prod_k(1 +\allowbreak{} c_k u^k)$ with $u = b\hbar_q^2$ — dimensionless, $c_2 = -1$, $c_3 = -2$ a near-match. (This register fixes the \emph{symbol}; each rung's epistemic tier and its convention scoping live in the c$_k$/d$_k$ canonical registry. Here $c_2$ is Taylor-exact as the $u^2$ coefficient of the explicit-factor product $\prod_{k\ge2}(1 + c_k u^k)$, which re-reads the $N{=}2$ factor rather than deriving it independently; it is $\tilde c_2 = -9/8$ for the normalised series with the cosine factor inside — so always specify \emph{which series}.)
   \item $\tilde c_k$ = the \textbf{normalised-series} coefficients of the \emph{same} ladder model: the $u^k$ coefficients of $\Phi(u)/\Phi(0)$ rather than of the explicit factors. The tilde marks a \textbf{different normalisation of the same object} — deliberately \emph{not} justified by the old $w_\lambda$ / $\tilde w_\lambda$ pairing, which this same register retired in the entry below. The two families are \textbf{not} interchangeable: the model's cosine factor contributes at every order, and $\tilde c_2 = c_2 - 1/8$ exactly, independently of the phase $\alpha$, so the committed $c_2 = -1$ has $\tilde c_2 = -9/8$. \textbf{Both are correct} — one model at two normalisations. The $-1/8$ is contributed entirely by the half-argument in $\cos(\alpha - u/2)$.
   \item $c_k^{\mathrm{even}}$ = the \textbf{bar-even part} of the ladder data, exact in $\mathbb{Q}(\sqrt 3)$ — a third object, read as neither $c_k$ nor $\tilde c_k$.
   \item $\mathrm{cl}_k$ = \textbf{cluster / Ursell coefficients} of the many-body expansion — MeV-valued. $\mathrm{cl}_3 =\allowbreak{} -\mathfrak{E}_0\,\Delta^2 g$ is the three-body cluster coefficient of the $\mu_3$ door ($\mu_3 > 0 \iff \Delta^2 g < 0$), and the Borromean H$_9$ magnitude lift is the same family.
 One never writes a bare $c_k$ for a cluster coefficient, and never quotes a $c_k$ value without saying which of $c_k$ / $\tilde c_k$ / $c_k^{\mathrm{even}}$ it is — the three differ at the same $k$ ($-1$, $-9/8$, $\approx -7.4588$ at $k = 2$). Rationale for the roman two-letter tag rather than a new single letter: \textbf{every} single Roman letter is either register-claimed or produces a same-domain case-collision ($X_k$ vs the knot object $X_K$; $Y_k$ vs the Markov weight $y_\lambda$; $Z$ = proton number; $W_\lambda$ = geometric weight; $j$ vs the Jones polynomial $J_K(q)$). This follows the same resolution already used for $\mathrm{Sk}$ (Skein module, moved off $\mathcal{S}$) and $h_{\mathrm{A}}$ (Hecke amplitude, moved off bare $H_A$).
 \end{itemize}
   \item \textbf{$\chi_q$} = Lyapunov exponent (distinct from $\chi_\zeta(c)$, the character).
-  \item \textbf{Euler characteristic is $\chi_{\mathrm{eu}}$ — never a bare $\chi$.} The glyph $\chi$ is shared by three register-claimed families: the \textbf{characters} $\chi_\lambda$ (\refterm{frobenius-pairing}{Frobenius pairing} $\mathrm{tr}_M =\allowbreak{} \sum_\lambda y_\lambda \chi_\lambda$) and $\chi_\zeta(c)$; the Lyapunov exponent $\chi_q$ above; and the \textbf{Euler characteristic}, which keeps the standard glyph but always carries the roman subscript: $\chi_{\mathrm{eu}}$. A bare $\chi$ is a notation violation in all three senses. When a total and its strata both appear one subscripts further rather than overload: $\chi_{\mathrm{eu}}(M)$ for the whole moduli, $\chi_{\mathrm{eu},i}$ for the $i$-th Behrend stratum. The DT setting is where this bites — a Donaldson–Thomas count is a \emph{Behrend-weighted} Euler characteristic $\sum_i n_i\,\chi_{\mathrm{eu},i}$, whose unweighted total $\sum_i \chi_{\mathrm{eu},i} =\allowbreak{} \chi_{\mathrm{eu}}(M)$ is a different number. (Write $\chi_{\mathrm{eu}}$, not an uppercase "$\Chi$": there is no such KaTeX/LaTeX macro — uppercase Greek chi is glyph-identical to Latin X and has no control sequence, so it fails the render gate. The orbifold Euler \emph{number} of $\Sigma(2,3,5)$ keeps its own conventional symbol $e = -1/30$.)
-  \item \textbf{$-2$ vs $-6$ in the Stokes/DT sector} — two integers that are not the same object and must not be swapped. $\sum_{\lambda \vdash 3} \Delta_\lambda =\allowbreak{} -2$ is the QOU Wedderburn/Springer Euler characteristic and is the \emph{prefactor} of the GGM sandwich $A \cdot W_{-1} \cdot B \cdot W_{-1}^{\mathsf{T}} \cdot C =\allowbreak{} -2\,S^{+}(0)$. The sandwich $(0,1)$ entry is $-6 = (-2)\cdot 3$ — the prefactor times the Stokes/DT \textbf{count} $S^{+}(0)_{01} = 3$ — and is \emph{not} an Euler characteristic, notwithstanding the G3 directive's "Euler $= -6$" hint. Cite $-2$ for the Euler characteristic and $3$ for the count.
-  \item \textbf{$\mathrm{tr}(\mathrm{id}_A)$ names three different objects, and two claims about it are in direct conflict — resolve the symbol to its object before quoting a value.} \hyperref[prop:euler-char-stability]{Euler-characteristic stability} fixes one bridge, $\chi_{\mathrm{eu}}(A_n) :=\allowbreak{} \mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \chi_{\mathrm{eu}}(\mathcal{S}_n)$, the topological Euler characteristic of the total space. Three live sites then read it three ways. (i) \hyperref[lem:brings-euler-characteristic]{Bring's Euler characteristic} takes the generic fibre of $\mathcal{S}$ to be \refterm{brings-surface}{Bring's surface} $\Sigma_4$ and so reports $-6$. (ii) \hyperref[ex:quantum-characteristic-classes-su2]{Quantum characteristic classes for SU(2)} takes $\mathcal{S} =\allowbreak{} \mathrm{SU}(2)/\mathrm{U}(1) \cong\allowbreak{} \mathbb{CP}^1$ and so reports $\chi_{\mathrm{eu}}(\mathbb{CP}^1) =\allowbreak{} 2$. These are the \emph{same} bridge applied to \emph{different} $\mathcal{S}$, and the two disagree about the fibre — genus $4$ against genus $0$ — so at most one of them describes the state bundle of the Descartes universe. (iii) \hyperref[prf:knot-operator-selection]{Knot-operator selection} writes $\mathrm{tr}(\mathrm{id}_A) =\allowbreak{} [2]_q =\allowbreak{} q +\allowbreak{} q^{-1} \approx\allowbreak{} 2.0108968667$ at the proton $q_0$. That is $\dim_q$ of the \textbf{fundamental} $V_1$, not of the base algebra $A = \mathcal{O}_q(\mathrm{SU}(2))$ — a third object, sharing only the glyph. \textbf{The conflict is one of objects, not of notation.} \hyperref[rem:aether-line-bundle-base-not-fibre]{Aether line bundle: base not fibre} states that $\chi_{\mathrm{eu}}(A) =\allowbreak{} \mathrm{tr}(\mathrm{id}_A)$ is \emph{strictly independent of $q$}, while \hyperref[lem:brings-euler-characteristic]{Bring's Euler characteristic}'s own proof recovers the $-6$ as \emph{"the quantum dimension specialised at the Descartes \refterm{aether-parameter}{aether parameter} $q_0$"}. A quantity independent of $q$ does not need specialising at $q_0$, and reading (iii) is manifestly $q$-dependent. \textbf{Resolution — reading (iii) is the categorical trace: $\mathrm{tr}(\mathrm{id}_A) =\allowbreak{} \dim_q(A)$, the quantum dimension, i.e. the Euler characteristic of an object in the QOU category.} Three consequences follow. \textbf{(1) $\mathrm{tr}(\mathrm{id}_A)$ is $q$-DEPENDENT.} So \hyperref[rem:aether-line-bundle-base-not-fibre]{aether line bundle: base not fibre}'s bullet — \emph{"$\chi_{\mathrm{eu}}(A) =\allowbreak{} \mathrm{tr}(\mathrm{id}_A)$ is strictly independent of $q$"} — is \textbf{withdrawn}. Its four sibling bullets ($\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$, $c_1$, $c_2$, the Euler class $e(\xi)$) are untouched; only the trace bullet moves. \textbf{(2) The integers $-6$ and $2$ are TOPOLOGICAL Euler characteristics $\chi_{\mathrm{eu}}(\mathcal{S})$, a different object from the categorical trace.} They are therefore not competing values of one quantity, and neither is "wrong" — but \hyperref[prop:euler-char-stability]{Euler-characteristic stability}'s bridge $\mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \chi_{\mathrm{eu}}(\mathcal{S}_n)$ is now a \textbf{substantive claim relating two different things}, not a restatement: it equates a $q$-dependent quantity with a $q$-independent integer, so it can hold at most on a locus in $q$ unless a regularisation is supplied. Whether that locus contains $q_0$ is open. \textbf{(3) \hyperref[lem:brings-euler-characteristic]{Bring's Euler characteristic}'s proof is now in the right register, and the ruling FORCES a regularisation on it.} Its \emph{"the quantum dimension of $A$ specialises at $q_0$ to $-6$"} is the correct kind of statement under the ruling. Measured in exact arithmetic at 50 digits (8/8 checks): $\dim_q(V_n) = [n+1]_q$ is \textbf{positive and strictly increasing}, with infimum $[1]_q = 1$, so $-6$ is not the naive quantum dimension of any finite-dimensional irrep. But the sharper fact is about $A$ itself. $A = \mathcal{O}_q(\mathrm{SU}(2))$ is \textbf{not an irrep} — by Peter–Weyl it is $\bigoplus_n V_n \otimes V_n^{*}$, so its naive quantum dimension is $\sum_n [n+1]_q^2$, whose terms grow like $q^{2n}$. At $q_0 > 1$ that \textbf{diverges}: consecutive-term ratio $1.23205245417$ at $n = 120$, partial sum already $1.12 \times 10^{13}$. \textbf{So the naive $\dim_q(A)$ is not a real number at $q_0$ at all} — a regularisation is not an optional refinement of the $-6$ reading, it is \emph{required} before $\mathrm{tr}(\mathrm{id}_A)$ has a value, and the ruling is what forces that. Alternating sums over the same tower do reach negatives ($\sum_{k=0}^{3} (-1)^k [k+\allowbreak{}1]_q =\allowbreak{} -2.0769$), which is the shape a $-6$ would have to come from; that the value $-6$ arises \emph{that} way is \textbf{not} claimed. The divergence is forced by the consecutive-term ratio exceeding $1$, while the finite-sum evaluations are numerical checks at $q_0$. No proof settles any of it: elsewhere $\mathrm{tr}(\mathrm{id}) = -6$ is only assumed, over a Markov trace that is itself assumed, for every strand count and every parameter — assumption on assumption, which is not a derivation, and which under this ruling is now also \textbf{wrong in $q$-dependence}. Cite a value \textbf{with its object}, never a bare $\mathrm{tr}(\mathrm{id}_A)$. \textbf{Symbol separation (distinct symbols for distinct objects):} Four symbols, never interchanged: $\chi_{\mathrm{eu}}(M_0)$ is the topological Euler characteristic of the base curve (the $-6$; \hyperref[rem:three-euler-characteristics]{three Euler characteristics}); $\chi(M_0, V)$, always with two arguments, is the sheaf Euler characteristic $h^0 - h^1$ of a bundle on the base (Hirzebruch–Riemann–Roch; equals $\chi_{\mathrm{eu}}(M_0)$ only when $\mathrm{rk}\, V = 2$ and $\deg V = 0$); $\dim_q(X) =\allowbreak{} \mathrm{tr}(\mathrm{id}_X)$ is the rigid trace of an object of $\mathbf{C}$, so $\dim_q(V) = [2]_q$ for the \refterm{fundamental-object}{fundamental object} and $\dim_q(A)$ for the Frobenius–Hopf object is a \emph{regularised} quantity, written $\dim_q^{\zeta}(A)$ when the scheme matters, equal to $0 =\allowbreak{} \chi_{\mathrm{eu}}(\mathrm{SU}(2))$ under $\zeta$-regularisation (\hyperref[rem:euler-characteristic-of-the-regular-representation]{regular representation}); and $w(A)$ is the obstruction class of the \hyperref[conj:wigner-axiom]{Wigner axiom}, whose archimedean image is the Euler class $e(\xi)$. A bare $\chi(A)$ is retired. Collisions checked: the Hecke characters $\chi_\lambda$ carry a partition subscript, the Lyapunov exponent $\chi_q$ carries $q$, the motivic measure is $\chi_{\mathrm{top}}$ (its own entry), and the Euler characteristics carry roman $\mathrm{eu}$ or two arguments, so no two of these can be confused by glyph alone. Options that were considered and not taken: $\chi_{\mathrm{hol}}(V)$ or $\mathrm{ind}\,\bar\partial_V$ for the sheaf Euler characteristic (the two-argument form keeps the standard glyph and reads correctly to the audience), and $\mathrm{sdim}_q$ for the regularised trace (the superscript scheme is more honest, since the value depends on it).
+  \item \textbf{Euler characteristic is $\chi_{\mathrm{eu}}$ — never a bare $\chi$.} The glyph $\chi$ is shared by three register-claimed families: the \textbf{characters} $\chi_\lambda$ (\refterm{frobenius-pairing}{Frobenius pairing} $\mathrm{tr}_M =\allowbreak{} \sum_\lambda y_\lambda \chi_\lambda$) and $\chi_\zeta(c)$; the Lyapunov exponent $\chi_q$ above; and the \textbf{Euler characteristic}, which keeps the standard glyph but always carries the roman subscript: $\chi_{\mathrm{eu}}$. A bare $\chi$ is a notation violation in all three senses. When a total and its strata both appear one subscripts further rather than overload: $\chi_{\mathrm{eu}}(M)$ for the whole moduli, $\chi_{\mathrm{eu},i}$ for the $i$-th Behrend stratum. The DT setting is where this bites — a Donaldson–Thomas count is a \emph{Behrend-weighted} Euler characteristic $\sum_i n_i\,\chi_{\mathrm{eu},i}$, whose unweighted total $\sum_i \chi_{\mathrm{eu},i} =\allowbreak{} \chi_{\mathrm{eu}}(M)$ is a different number. (Write $\chi_{\mathrm{eu}}$, never a putative uppercase control sequence: uppercase Greek chi is glyph-identical to Latin X and has no standard LaTeX macro. The orbifold Euler \emph{number} of $\Sigma(2,3,5)$ keeps its own conventional symbol $e = -1/30$.)
+  \item \textbf{$-2$ vs $-6$ in the Stokes/DT sector} — two integers that are not the same object and must not be swapped. $\sum_{\lambda \vdash 3} \Delta_\lambda =\allowbreak{} -2$ is the QOU Wedderburn/Springer Euler characteristic and is the \emph{prefactor} of the GGM sandwich $A \cdot W_{-1} \cdot B \cdot W_{-1}^{\mathsf{T}} \cdot C =\allowbreak{} -2\,S^{+}(0)$. The sandwich $(0,1)$ entry is $-6 = (-2)\cdot 3$ — the prefactor times the Stokes/DT \textbf{count} $S^{+}(0)_{01} = 3$ — and is \emph{not} an Euler characteristic. Cite $-2$ for the Euler characteristic and $3$ for the count.
+  \item \textbf{$\mathrm{tr}(\mathrm{id}_A)$ names three different objects, and two claims about it are in direct conflict — resolve the symbol to its object before quoting a value.} \hyperref[prop:euler-char-stability]{Euler-characteristic stability} fixes one bridge, $\chi_{\mathrm{eu}}(A_n) :=\allowbreak{} \mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \chi_{\mathrm{eu}}(\mathcal{S}_n)$, the topological Euler characteristic of the total space. Three passages read it three ways. (i) \hyperref[lem:brings-euler-characteristic]{Bring's Euler characteristic} takes the generic fibre of $\mathcal{S}$ to be \refterm{brings-surface}{Bring's surface} $\Sigma_4$ and so reports $-6$. (ii) \hyperref[ex:quantum-characteristic-classes-su2]{Quantum characteristic classes for SU(2)} takes $\mathcal{S} =\allowbreak{} \mathrm{SU}(2)/\mathrm{U}(1) \cong\allowbreak{} \mathbb{CP}^1$ and so reports $\chi_{\mathrm{eu}}(\mathbb{CP}^1) =\allowbreak{} 2$. These are the \emph{same} bridge applied to \emph{different} $\mathcal{S}$, and the two disagree about the fibre — genus $4$ against genus $0$ — so at most one of them describes the state bundle of the Descartes universe. (iii) \hyperref[prf:knot-operator-selection]{Knot-operator selection} writes $\mathrm{tr}(\mathrm{id}_A) =\allowbreak{} [2]_q =\allowbreak{} q +\allowbreak{} q^{-1} \approx\allowbreak{} 2.0108968667$ at the proton $q_0$. That is $\dim_q$ of the \textbf{fundamental} $V_1$, not of the base algebra $A = \mathcal{O}_q(\mathrm{SU}(2))$ — a third object, sharing only the glyph. \textbf{The conflict is one of objects, not of notation.} \hyperref[rem:aether-line-bundle-base-not-fibre]{Aether line bundle: base not fibre} states that $\chi_{\mathrm{eu}}(A) =\allowbreak{} \mathrm{tr}(\mathrm{id}_A)$ is \emph{strictly independent of $q$}, while \hyperref[lem:brings-euler-characteristic]{Bring's Euler characteristic}'s own proof recovers the $-6$ as \emph{"the quantum dimension specialised at the Descartes \refterm{aether-parameter}{aether parameter} $q_0$"}. A quantity independent of $q$ does not need specialising at $q_0$, and reading (iii) is manifestly $q$-dependent. \textbf{Resolution — reading (iii) is the categorical trace: $\mathrm{tr}(\mathrm{id}_A) =\allowbreak{} \dim_q(A)$, the quantum dimension, i.e. the Euler characteristic of an object in the QOU category.} Three consequences follow. \textbf{(1) $\mathrm{tr}(\mathrm{id}_A)$ is $q$-DEPENDENT.} So \hyperref[rem:aether-line-bundle-base-not-fibre]{aether line bundle: base not fibre}'s bullet — \emph{"$\chi_{\mathrm{eu}}(A) =\allowbreak{} \mathrm{tr}(\mathrm{id}_A)$ is strictly independent of $q$"} — is \textbf{withdrawn}. Its four sibling bullets ($\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$, $c_1$, $c_2$, the Euler class $e(\xi)$) are untouched; only the trace bullet moves. \textbf{(2) The integers $-6$ and $2$ are TOPOLOGICAL Euler characteristics $\chi_{\mathrm{eu}}(\mathcal{S})$, a different object from the categorical trace.} They are therefore not competing values of one quantity, and neither is "wrong" — but \hyperref[prop:euler-char-stability]{Euler-characteristic stability}'s bridge $\mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \chi_{\mathrm{eu}}(\mathcal{S}_n)$ is now a \textbf{substantive claim relating two different things}, not a restatement: it equates a $q$-dependent quantity with a $q$-independent integer, so it can hold at most on a locus in $q$ unless a regularisation is supplied. Whether that locus contains $q_0$ is open. \textbf{(3) \hyperref[lem:brings-euler-characteristic]{Bring's Euler characteristic}'s proof requires an explicit regularisation.} Its statement \emph{"the quantum dimension of $A$ specialises at $q_0$ to $-6$"} sits in the categorical-trace convention. At $q_0 > 1$, $\dim_q(V_n) = [n+1]_q$ is \textbf{positive and strictly increasing} with infimum $[1]_q = 1$, so $-6$ is not the naive quantum dimension of any finite-dimensional irrep. Sharper still, $A = \mathcal{O}_q(\mathrm{SU}(2))$ is \textbf{not an irrep} — by Peter–Weyl it is $\bigoplus_n V_n \otimes V_n^{*}$, so its naive quantum dimension is $\sum_n [n+1]_q^2$, whose terms grow like $q^{2n}$. At $q_0 > 1$ that series \textbf{diverges}: consecutive-term ratio $1.23205245417$ at $n = 120$, partial sum already $1.12 \times 10^{13}$. \textbf{So the naive $\dim_q(A)$ is not a real number at $q_0$ at all} — a regularisation is \emph{required} before $\mathrm{tr}(\mathrm{id}_A)$ has a value. Alternating sums over the same tower do reach negatives ($\sum_{k=0}^{3} (-1)^k [k+\allowbreak{}1]_q =\allowbreak{} -2.0769$), which is the shape a $-6$ would have to come from; that the value $-6$ arises \emph{that} way is \textbf{not} claimed. Treating $\mathrm{tr}(\mathrm{id}) = -6$ as a constant across every strand count and parameter conflicts with the $q$-dependence of the categorical trace. Cite a value \textbf{with its object}, never a bare $\mathrm{tr}(\mathrm{id}_A)$. \textbf{Symbol separation (distinct symbols for distinct objects):} Four symbols, never interchanged: $\chi_{\mathrm{eu}}(M_0)$ is the topological Euler characteristic of the base curve (the $-6$; \hyperref[rem:three-euler-characteristics]{three Euler characteristics}); $\chi(M_0, V)$, always with two arguments, is the sheaf Euler characteristic $h^0 - h^1$ of a bundle on the base (Hirzebruch–Riemann–Roch; equals $\chi_{\mathrm{eu}}(M_0)$ only when $\mathrm{rk}\, V = 2$ and $\deg V = 0$); $\dim_q(X) =\allowbreak{} \mathrm{tr}(\mathrm{id}_X)$ is the rigid trace of an object of $\mathbf{C}$, so $\dim_q(V) = [2]_q$ for the \refterm{fundamental-object}{fundamental object} and $\dim_q(A)$ for the Frobenius–Hopf object is a \emph{regularised} quantity, written $\dim_q^{\zeta}(A)$ when the scheme matters, equal to $0 =\allowbreak{} \chi_{\mathrm{eu}}(\mathrm{SU}(2))$ under $\zeta$-regularisation (\hyperref[rem:euler-characteristic-of-the-regular-representation]{regular representation}); and $w(A)$ is the obstruction class of the \hyperref[conj:wigner-axiom]{Wigner axiom}, whose archimedean image is the Euler class $e(\xi)$. A bare $\chi(A)$ is retired. The Hecke characters $\chi_\lambda$ carry a partition subscript, the Lyapunov exponent $\chi_q$ carries $q$, the motivic measure is $\chi_{\mathrm{top}}$, and the Euler characteristics carry roman $\mathrm{eu}$ or two arguments, so no two of these can be confused by glyph alone. The two-argument notation $\chi(M_0, V)$ preserves the standard Hirzebruch–Riemann–Roch glyph, and the superscript $\dim_q^{\zeta}(A)$ makes the regularisation scheme explicit.
   \item \textbf{$\theta_p$ vs $\vartheta_K$} — two unrelated objects sharing a glyph. $\theta_p(w) =\allowbreak{} \sum_{n\in\mathbb{Z}} p^{-n(n+1)/2}w^{n}$ is the $q$-theta of a $q$-difference operator: a function of a complex variable, satisfying $\theta_p(pw) = w\,\theta_p(w)$, whose zero set is the orbit $-p^{\mathbb{Z}}$. $\vartheta_K$ is the \textbf{angular} deformation parameter of the volume channel $S_K =\allowbreak{} A_\omega\,\kappa\,(\ln^{2} q_0 -\allowbreak{} \vartheta_K^{2})$ — a real angle attached to a knot, not a function. Neither is a Newton-polygon slope; "theta order" in the slope register is a third, again unrelated, use of the word.
   \item \textbf{$\Omega_q$} = the \textbf{Reeb period} only. This is one object across two regimes: in the finite categorical model it is the smallest positive integer with $\xi_q^{\Omega_q} = \mathrm{id}_A$ (\href{../quantum-observable-universes/categorical-reeb-derivation.md}{Categorical Reeb derivation}; the divisibility $6 \mid \Omega_q$ is an integer-regime statement only), and at the \refterm{aether} it is the infinite surreal $\Omega_q \asymp \varepsilon^{-1} \asymp \omega$ (\href{../appendix-surreals/surreal-rate-calculus.md}{surreal rate calculus}). These are the same period lifted, not a collision. What is \textbf{not} $\Omega_q$: the $q$-deformed \textbf{Kerov limit-shape space} — the target of the Plancherel pushforwards $\iota_n$ — is $\mathcal{K}_q$ (calligraphic, per the space convention; was written $\Omega_q$ before, colliding with the period). A topological space is not a period; do not carry $6 \mid \Omega_q$ to $\mathcal{K}_q$ or to the surreal. The $q$-oper datum $\Omega^1_q$ (a differential, \texttt{q-\allowbreak{}geometric-\allowbreak{}langlands}) is a superscripted third use and unrelated; its tensor powers keep the superscript, $(\Omega^1_q)^{\otimes 2}$, never a bare $\Omega_q^{\otimes 2}$ (which reads as a power of the period). A fourth use is claimed and is disambiguated by its \textbf{argument}, in the manner of $\zeta(s)$ and $H_q(\lambda)$ above: $\Omega_q(\varrho)$ is the \textbf{$q$-holonomy residue} of a loop $\varrho$, an element of $\mathrm{End}(\tau(\mathcal{L}_q))$ fixed by $\mathcal{L}_q(\varrho) =\allowbreak{} \mathrm{id} +\allowbreak{} (q-\allowbreak{}1)\Omega_q(\varrho)$ (\href{../q-geometric-langlands/q-local-system.md}{$q$-Local system}). It is an endomorphism, not a number: the divisibility $6 \mid \Omega_q$ does not reach it either. Never write it without its loop argument.
   \item \textbf{$\zeta$} = three distinct uses, never bare. One uses $\zeta_n := e^{2\pi i/n}$ (primitive $n$-th root of unity, always with integer subscript — e.g. $\zeta_5$, $\zeta_6 = e^{i\pi/3}$); $\zeta(s)$ (Riemann zeta function, always parenthesised, e.g. $\zeta(2) = \pi^2/6$, $\zeta(3)$ — Apéry's constant); $\chi_\zeta(c)$ (character, always with $\chi$ prefix and argument). One does not use the bare token $\zeta$ alone.
@@ -79457,11 +79426,11 @@ One never writes a bare $c_k$ for a cluster coefficient, and never quotes a $c_k
 \begin{itemize}
   \item the Hopf antipode $S$ (plain $S$, or $S_q$ on the $q$-shuffle Hopf algebra);
   \item the q-entropy $S_q(U)$ (\texttt{quantum-\allowbreak{}temperature}, with $\partial S_q/\partial \mathfrak{E}_q =\allowbreak{} 1/T_q$) and the Bekenstein–Hawking entropy $S_{BH}$ — entropy is a distinct thermodynamic observable, never the action;
-  \item the Skein module $\mathrm{Sk}_q(\mathbf{C})$ — the $\mathbb{Z}[q^{\pm 1}]$-algebra of knot classes, with mass functional $\mathfrak{m}\colon \mathrm{Sk}_q \to\allowbreak{} \mathbb{R}_{\geq 0}$ (fraktur; the calligraphic $\mathcal{M}$ is reserved for the mass \emph{endomorphism} $\mathcal{M}(K)\in\mathrm{End}_{\mathbf{C}}(X_K)$ — see the $\mathcal{M}$ ruling below). One moved the Skein \emph{module} off calligraphic $\mathcal{S}$ (where it collided with the state bundle) to roman $\mathrm{Sk}$, since single-letter calligraphic was blocked: $\mathcal{S}$ = state bundle, $\mathcal{K}$ = knot.
+  \item the Skein module $\mathrm{Sk}_q(\mathbf{C})$ — the $\mathbb{Z}[q^{\pm 1}]$-algebra of knot classes, with mass functional $\mathfrak{m}\colon \mathrm{Sk}_q \to\allowbreak{} \mathbb{R}_{\geq 0}$ (fraktur; the calligraphic $\mathcal{M}$ is reserved for the mass \emph{endomorphism} $\mathcal{M}(K)\in\mathrm{End}_{\mathbf{C}}(X_K)$ — see the $\mathcal{M}$ convention below). One moved the Skein \emph{module} off calligraphic $\mathcal{S}$ (where it collided with the state bundle) to roman $\mathrm{Sk}$, since single-letter calligraphic was blocked: $\mathcal{S}$ = state bundle, $\mathcal{K}$ = knot.
 \end{itemize}
   \item \textbf{$\mathfrak{O}$} = observation / intent morphism — the section $(\mathfrak{O}, \epsilon)$ of $\mathrm{Ad}(J^1\mathcal{S})$ and its germ endomorphism $\mathfrak{O}_p$. One never uses this for an ideal. The genus-filtration ideal keeps $\mathfrak{I}$ ($\mathfrak{I}_4 = (u^5)$). One moved intent off $\mathfrak{I}$ to disambiguate the two.
   \item \textbf{$\mathfrak{W}$} = confinement observable / $q$-Wilson loop $\mathfrak{W}(\mathcal{K}, \mathcal{T})$. One never uses this for the observation morphism (now $\mathfrak{O}$). The abstract Wilson-loop functional is plain $W(\gamma)$. This is distinct from $\mathfrak{V}$ (below).
-  \item \textbf{$\mathbb{M}_{n,q}$} = the \textbf{$q$-Plancherel measure} on partitions of $n$, $\mathbb{M}_{n,q}(\lambda) =\allowbreak{} q^{n(\lambda)} f^\lambda / \prod_\square \{h(\square)\}_q$ with the \emph{asymmetric} $q$-integers $\{k\}_q = (q^k-1)/(q-1)$ (\href{../observations/q-plancherel-asymptotic-skeleton.md}{Asymptotic skeleton of the q-Plancherel measure $\mathbb{M}_{n,q}$}). Blackboard bold for the same reason as $\mathbb{V}$ above — it is the source literature's own symbol and both cheaper glyphs are taken: plain $M$ is the (deprecated) base manifold and appears as $\chi_{\mathrm{eu}}(M)$, and $\mathcal{M}$ is the mass endomorphism, which the $\mathcal{M}$ ruling below forbids overloading. \textbf{Three distinct things are NOT this measure and must not be written $\mathbb{M}$:} the Wedderburn weight $w_\lambda = \dim_q^2/[n]_q!$ (a different measure — it disagrees with $\mathbb{M}_{n,q^2}$ by a relative $978$ at $n=12$, and is not even normalised), the Markov weights $y_\lambda$, and the Markov trace $\mathrm{tr}_M$, whose subscript $M$ is Markov and is unrelated. Note also that $n(\lambda) = \sum_i (i-1)\lambda_i$ is Macdonald's statistic, not a function of the size $n$; the size is always the bare $n$. The Molien / fake-degree weight is this same measure at $Q = q^2$ — exactly, as verified by direct computation — so a claim proved for one holds for the other and neither transfers to $w_\lambda$.
+  \item \textbf{$\mathbb{M}_{n,q}$} = the \textbf{$q$-Plancherel measure} on partitions of $n$, $\mathbb{M}_{n,q}(\lambda) =\allowbreak{} q^{n(\lambda)} f^\lambda / \prod_\square \{h(\square)\}_q$ with the \emph{asymmetric} $q$-integers $\{k\}_q = (q^k-1)/(q-1)$ (\href{../observations/q-plancherel-asymptotic-skeleton.md}{Asymptotic skeleton of the q-Plancherel measure $\mathbb{M}_{n,q}$}). Blackboard bold for the same reason as $\mathbb{V}$ above — it is the source literature's own symbol and both cheaper glyphs are taken: plain $M$ is the (deprecated) base manifold and appears as $\chi_{\mathrm{eu}}(M)$, and $\mathcal{M}$ is the mass endomorphism, which the $\mathcal{M}$ convention below reserves exclusively. \textbf{Three distinct things are NOT this measure and must not be written $\mathbb{M}$:} the Wedderburn weight $w_\lambda = \dim_q^2/[n]_q!$ (a different measure — it disagrees with $\mathbb{M}_{n,q^2}$ by a relative $978$ at $n=12$, and is not even normalised), the Markov weights $y_\lambda$, and the Markov trace $\mathrm{tr}_M$, whose subscript $M$ is Markov and is unrelated. Note also that $n(\lambda) = \sum_i (i-1)\lambda_i$ is Macdonald's statistic, not a function of the size $n$; the size is always the bare $n$. The Molien / fake-degree weight is this same measure at $Q = q^2$ — exactly, as verified by direct computation — so a claim proved for one holds for the other and neither transfers to $w_\lambda$.
   \item \textbf{$\mathfrak{V}$} = the complex-volume observable (QOU analogue of the Neumann–Zagier complex volume $\mathbb{V}=\allowbreak{}\mathrm{Vol}+\allowbreak{}i\,\mathrm{CS}$): $\mathfrak{V}(K) =\allowbreak{} E_0\,\mathrm{tr}_M((\Pi_{\text{free}}-\allowbreak{}\mathbf{1})\circ\mathcal{M})$. Its real part is binding $\mathfrak{E}_{\mathrm{bind}} =\allowbreak{} \mathrm{Re}\mathfrak{V}$ (bar-even / $\cosh$) and its imaginary part is the $\beta$-decay Q-value $\mathfrak{Q}_\beta =\allowbreak{} \mathrm{Im}\mathfrak{V}$ (bar-odd / $\sinh$) (\href{../mass-endomorphism/binding-qbeta-complex-volume.md}{Complex-volume unification}). One does not use $\mathfrak{W}$ (Wilson loop) or $\mathbb{V}$ (the literal NZ symbol, used only as the analogy reference).
   \item \textbf{$\Pi_{\text{free}}$} = idempotent projector onto the factorized sub-object (parabolic/Young subalgebra; constituents un-linked). The "free" trace is $\mathrm{tr}_M\circ\Pi_{\text{free}}$.
   \item \textbf{$\mathfrak{Q}_\beta$ (fraktur)} = the $\beta$-decay Q-value as a \emph{trace-component} ($\mathrm{Im}\mathfrak{V}$, derived). One promoted this to fraktur (observable register) from the older roman $Q_\beta$. The measured/experimental value is $\mathfrak{Q}_\beta^{\,\mathrm{obs}}$ (CODATA).
@@ -79485,19 +79454,12 @@ It collides head-on with the \textbf{GB-depth} $k_\star(T_w) = n$ that the same
 conjecture's own hypothesis fixes, and with \textbf{transcendence depth} $n$
 above: for the figure-eight $4_1$ the triangulation has \textbf{2} tetrahedra
 and \textbf{1} cusp, while the braid whose closure it is,
-$(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Earlier passages \emph{assert} the
-first two are equal — \hyperref[sec:thurston-relaxation]{thurston-relaxation}
-calls it the "GB-PL bijection" — and names \textbf{no carrier at all} for it:
-that parenthetical is bare prose, with no label and no link of its own, so
-the assertion cannot be reached by grepping for any block. \textbf{Scope:} that line states that the identification is
-asserted rather than established and carries the tier of
-\hyperref[conj:algebraic-geometric-dilog-equivalence]{Algebraic-geometric dilogarithm equivalence}, whose clause (1) rests on it.
-Read the link that now appears there carefully — it points at the
-conjecture that \emph{depends} on the identification, not at a carrier \emph{for} it,
-so the absence this entry records is unchanged. No
-proposition in this paper states it: the label earlier records give for
-it resolves to no block. So the identification is currently unsupported
-rather than merely unproved — only the scope of the statement is fixed here, not the underlying mathematics.
+$(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Treating triangulation size
+and GB-depth as equal ("GB-PL bijection" in \hyperref[sec:thurston-relaxation]{thurston-relaxation})
+rests on no dedicated proposition: the link at that passage points to
+\hyperref[conj:algebraic-geometric-dilog-equivalence]{Algebraic-geometric dilogarithm equivalence},
+whose clause (1) \emph{depends} on the identification rather than establishing it.
+The identification is therefore an unproved premise, not a theorem.
 Never write a bare $n$ in this arc.
   \item \textbf{tower depth} $N$ — the brane-tower truncation index, as in $\mathfrak{E}_0^{(N)}$ and $N_v = 120\,q_0^{90}$. This is the one sense the register already carried, inside the energy row of the fraktur table, where nothing marked it as a claim on the word.
 \end{itemize}
@@ -79507,7 +79469,7 @@ Two further names are \emph{identified} with senses above by propositions rather
   \item $y_\lambda$ = Jones–Markov central coefficient ($\mathrm{tr}_M =\allowbreak{} \sum y_\lambda \chi_\lambda$, Wenzl hook–content closed form);
   \item $w_\lambda(1) =\allowbreak{} (\dim V_\lambda)^2 / n!$ = classical Plancherel probability measure, $\sum_\lambda w_\lambda(1) = 1$ exactly;
   \item $w_\lambda(q) =\allowbreak{} \dim_q^2(\lambda) / [n]_q!$ = q-deformed Wedderburn-block weight, $\sum w_\lambda(q)$ finite but $\neq 1$ at $q \neq 1$ (empirically $\approx 1.51$ at $q_0$, $n = 12$).
-\textbf{Convention.} $w_\lambda(q)$ \textbf{is} the $q$-deformed Wedderburn-block weight, and the classical Plancherel measure is its specialisation $w_\lambda(1)$ — not a separate symbol. The two are the same function at different points: $\dim_q(\lambda) \to \dim V_\lambda$ and $[n]_q! \to n!$ as $q \to 1$, verified per-partition for $n = 3, 4, 5$. Bare $w_\lambda$ means $w_\lambda(q)$ at the ambient $q$. The previous convention reserved bare $w_\lambda$ for the classical measure and marked the $q$-deformed one $\tilde w_\lambda$; that was followed by five content blocks and contradicted by eighteen, so the notation register adopts the bare symbol. \textbf{Never write a normalisation claim on bare $w_\lambda$} — $\sum_\lambda w_\lambda(1) = 1$ is exact, $\sum_\lambda w_\lambda(q)$ is not (0.987 at $n = 3$, 1.051 at $n = 8$). The Wenzl-bridge identity $y_\lambda = w_\lambda(q)$ holds on the self-conjugate stratum only (where $\kappa_\lambda = \sum_{x} c(x) = 0$).
+\textbf{Convention.} $w_\lambda(q)$ \textbf{is} the $q$-deformed Wedderburn-block weight, and the classical Plancherel measure is its specialisation $w_\lambda(1)$ — not a separate symbol. The two are the same function at different points: $\dim_q(\lambda) \to \dim V_\lambda$ and $[n]_q! \to n!$ as $q \to 1$, verified per-partition for $n = 3, 4, 5$. Bare $w_\lambda$ means $w_\lambda(q)$ at the ambient $q$; $\tilde w_\lambda$ is not used. \textbf{Never write a normalisation claim on bare $w_\lambda$} — $\sum_\lambda w_\lambda(1) = 1$ is exact, $\sum_\lambda w_\lambda(q)$ is not (0.987 at $n = 3$, 1.051 at $n = 8$). The Wenzl-bridge identity $y_\lambda = w_\lambda(q)$ holds on the self-conjugate stratum only (where $\kappa_\lambda = \sum_{x} c(x) = 0$).
 \end{itemize}
 One has a fourth scalar that does NOT belong to the weight family but is easy to misread as one because of the symbol $\mu_\lambda$:
 \begin{itemize}
@@ -79816,14 +79778,14 @@ disambiguates a parity claim; name the half instead.
 That last usage carries its own hazard: writing the bar involution as
 "$\sigma \colon q \mapsto q^{-1}$" states only the \textbf{coefficient half}, and a
 reader who takes it as the definition will compute the wrong parity for
-anything living inside $H_n(q)$. Three corpus claims have been caught by
-exactly this slip: the crossing-energy channels and the $V_\lambda
-\leftrightarrow V_{\lambda'}$ intertwiner (which is the sign twist $\sigma_i
-\mapsto -\sigma_i^{-1}$, not the bar involution) are corrected here, and the
-argument from bar-invariance for the Markov parameter $z$ is withdrawn — its
-bar-partner is $z - h$, not $z$, because M3 contains $\sigma_n$. (The Markov
-parameter $z = q^3/(q^2+1)$ is fixed independently by the Temperley--Lieb loop weight; see
-\href{../braids-and-knots/markov-axioms-primitive.md}{Primitive Markov-trace axioms}.)
+anything living inside $H_n(q)$. In particular, the crossing-energy channels
+require distinguishing coefficient and diagram halves, the $V_\lambda
+\leftrightarrow V_{\lambda'}$ intertwiner is the sign twist $\sigma_i
+\mapsto -\sigma_i^{-1}$ rather than the bar involution, and bar-invariance does
+not fix the Markov parameter $z$ because its bar-partner is $z - h$, not $z$
+(since M3 contains $\sigma_n$; the Markov parameter $z = q^3/(q^2+1)$ is fixed
+independently by the Temperley--Lieb loop weight — see
+\href{../braids-and-knots/markov-axioms-primitive.md}{Primitive Markov-trace axioms}).
 When the object being graded lies in the algebra, use both halves.
 
 \paragraph{QCD vocabulary: five words that mean something else here}
@@ -79831,14 +79793,13 @@ When the object being graded lies in the algebra, use both halves.
 Every collision above is \textbf{internal} — two objects inside this framework
 wearing one glyph. This section records a different hazard: five terms that
 carry a standard meaning in QCD and a \emph{different}, unrelated meaning in this
-corpus. The risk is not that an author confuses two of the paper's own objects, but
-that a reader searching the text for the QCD term finds hundreds of unrelated
-occurrences and concludes the topic is covered.
+paper. The risk is not that two of the paper's own objects are confused, but
+that a reader encountering a standard QCD noun misreads it in its continuum-scattering sense.
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.358\linewidth}>{\raggedright\arraybackslash}p{0.358\linewidth}}
 \toprule
-Term & Standard QCD meaning & What it means in this corpus \\
+Term & Standard QCD meaning & What it means in this paper \\
 \midrule
 \textbf{saturation} & small-$x$ gluon recombination; the saturation scale $Q_s(x)$ & three unrelated things: the \emph{genus} saturation of $T_{2,9}$; \textbf{nuclear saturation}, meaning the $B/A$ plateau (\href{../lean/QOU/MassTheory/CoordinationSaturation.lean}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Coordination\allowbreak{}Saturation}}); and "scales saturate" in the cosmological limits \\
 \textbf{shadowing} & nuclear shadowing; Gribov inelastic screening & \textbf{LP-dual shadow prices} $y_0^{\star}, y^{\star}$ — the binding-energy duals of \href{../mass-theory/operator-selection-lp.md}{Knot operator selection as linear program with LP duality}. Also "archimedean shadow" and the $a_1$ "parity shadow" \\
@@ -79849,20 +79810,14 @@ Term & Standard QCD meaning & What it means in this corpus \\
 \end{tabular}
 \end{adjustbox}
 
-\textbf{What this framework does not have, measured rather than inferred.} The
-following carry \textbf{zero} occurrences across this paper: \emph{parton}, \emph{Bjorken}, \emph{DGLAP}, \emph{deep inelastic},
-\emph{photoproduction}, \emph{nuclear shadowing}, \emph{Mandelstam}, \emph{impact parameter},
-\emph{transverse plane}, \emph{momentum space}. The framework evaluates its observables
-at a single aether modulus and produces knot invariants, not amplitudes
-differential in momentum transfer.
-
-\textbf{Why the list is stated as a rule and not as a search result.} Two of the
-five — $S$-matrix and Fourier transform — were about to be reported \emph{absent}
-from this corpus on the strength of a topic grep that returned nothing for the
-QCD sense. They are present in over a hundred files each, meaning something
-else entirely. A topic grep answers "does this word occur", never "does this
-concept occur", and the gap between those two questions is exactly where a
-false negative and a false positive can be produced from the same evidence.
+\textbf{Absent continuum-kinematics concepts.} Parton distributions, Bjorken scaling,
+DGLAP evolution, deep-inelastic scattering, photoproduction, Gribov nuclear
+shadowing, Mandelstam invariants, impact-parameter transforms, and transverse-momentum
+amplitudes do not appear in this framework: observables are evaluated at a single
+aether modulus as knot and link invariants rather than momentum-transfer amplitudes.
+By contrast, \emph{S-matrix} and \emph{Fourier transform} appear frequently throughout the
+paper, always in the modular-tensor-category and discrete/categorical/adelic senses
+tabulated above rather than the continuum-scattering senses.
 
 Related: the bare-$\sigma$ hazard above, and the three distinct partition-weight
 families in
@@ -79872,11 +79827,7 @@ what it denotes.
 
 \paragraph{"One-dimensional": four senses, and the spatial one is the rarest}
 
-A word collision rather than a glyph collision, and the reason it is recorded
-here is the reverse of the usual one: the text is mostly \emph{already}
-unambiguous, and the hazard is a superficial count suggesting otherwise.
-
-Four unrelated senses share the phrase.
+Four unrelated senses share the phrase \emph{one-dimensional}:
 
 \begin{itemize}
   \item \textbf{Representation dimension} — a Wedderburn block, irrep or character of
@@ -79890,27 +79841,12 @@ scalar.
 layout, the filament.
 \end{itemize}
 
-\textbf{Measured} (773 occurrences across the text):
-\textbf{526 carry a disambiguating noun immediately after the phrase} — \texttt{block},
-\texttt{channel}, \texttt{representation}, \texttt{character}, \texttt{irrep}, \texttt{Wedderburn} — and are not
-ambiguous to anyone. Of the 254 bare uses, the overwhelming majority are clear
-from their own sentence, and the genuinely \emph{spatial} bare uses number about
-\textbf{four}.
-
-\textbf{The authoring rule, which is about new writing rather than a sweep.} Write
-the spatial sense as $\dim M_k = d$, or qualify it in words as \emph{spatially
-one-dimensional} / \emph{one spatial dimension}. It is the rarest sense by more than
-an order of magnitude, so a bare "one-dimensional" in new prose will be read as
-one of the other three. The other senses need no change: they are already
-carried by the noun, and rewriting them would be churn.
-
-\textbf{Do not repeat the alarmist reading.} The 773 figure, and a classifier bucket
-labelled "unclassified", were both produced in this corpus and both invite the
-conclusion that the phrase is pervasively ambiguous. They do not support it —
-"unclassified" there means the classifier's regex had no marker, not that a
-reader cannot tell. Three separate samples of that bucket turned out to be
-plainly clear linear-algebraic and representation uses. A re-measurement should count
-the \textbf{bare} uses whose own sentence leaves the sense open; that number is small.
+In the first three senses, the disambiguating noun (\texttt{block}, \texttt{channel},
+\texttt{representation}, \texttt{character}, \texttt{irrep}, \texttt{Wedderburn}, \texttt{space}, \texttt{group}, \texttt{module})
+normally accompanies the adjective. Because the spatial sense is much rarer, write
+it explicitly as $\dim M_k = 1$ or qualify it in words as \emph{spatially
+one-dimensional} / \emph{one spatial dimension}; a bare \emph{one-dimensional} without
+spatial qualification denotes algebraic or representation dimension.
 
 \paragraph{Demand magnitude: always $\vert \mathrm{dem}\vert $, never $\vert \mathrm{def}\vert $}
 
@@ -79923,23 +79859,11 @@ normal form $\mathcal{A}(Z,N) =\allowbreak{} \sum_w c_w \cdot w$,
   |\mathrm{dem}| = \sum_{c_w < 0} |c_w| ,
 \]
 the sum of the negative normal-form coefficients. \textbf{That quantity has one
-name.} The spelling $\vert \mathrm{def}\vert $ ("deficit") carried the same meaning in two
-example blocks — \hyperref[ex:li6-derived-nf]{Li-6: post-magic operator transition} and \hyperref[ex:o16-derived-nf]{O-16: doubly magic at $Z = N = 8$}, where $\vert def\vert  = 0$
-was justified by \emph{"all coefficients positive"}, which is $\vert \mathrm{dem}\vert  = 0$
-under the definition above — while appearing in no definition anywhere. Both are
-migrated; use $\vert \mathrm{dem}\vert $.
-
-\textbf{The prose word "deficit" is not banned}, and the distinction matters when
-reading older blocks: \emph{deficit-free}, \emph{deficit closure} and \emph{the periodic table
-deficit conjecture} are English for the same condition. What
-is banned is the \textbf{symbol} $\vert \mathrm{def}\vert $, because a reader meeting it has no
-definition to resolve it against.
-
-Why it is recorded here rather than left as a one-token fix: the two spellings
-were not in competition. $\mathrm{dem}$ occurs in five content blocks, including the
-three \texttt{demand-\allowbreak{}*} blocks that define and consume it; $\mathrm{def}$ occurred in
-two, and \textbf{neither symbol appeared in the register}, so nothing would have
-caught a third spelling either.
+symbol: $\vert \mathrm{dem}\vert $.} In prose, \emph{deficit-free}, \emph{deficit closure}, and
+\emph{the periodic table deficit conjecture} describe the condition $\vert \mathrm{dem}\vert  = 0$
+(as in \hyperref[ex:li6-derived-nf]{Li-6: post-magic operator transition} and
+\hyperref[ex:o16-derived-nf]{O-16: doubly magic at $Z = N = 8$}), whereas the mathematical
+symbol is always $\vert \mathrm{dem}\vert $ and never $\vert \mathrm{def}\vert $.
 
 \phantomsection\label{prose:notation-sources}
 The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 21 of those places, grouped by volume, so the register and the chapters can be read together.
