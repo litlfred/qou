@@ -40460,14 +40460,29 @@
           "size": "22.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/FillInNoGo.lean",
+          "bytes": 5022,
+          "size": "4.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/GluedBallFacts.lean",
           "bytes": 9230,
           "size": "9.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/GluedKnotModels.lean",
+          "bytes": 5274,
+          "size": "5.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/GluedSphereKnotsTransfer.lean",
           "bytes": 16023,
           "size": "15.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/HermitianSquarePositivity.lean",
+          "bytes": 8159,
+          "size": "8.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/HqBiFiltration/BiFiltration.lean",
@@ -40560,6 +40575,11 @@
           "size": "2.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/PatchLocality.lean",
+          "bytes": 3011,
+          "size": "2.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/PlanckStepAtomicity.lean",
           "bytes": 14110,
           "size": "13.8 KB"
@@ -40640,6 +40660,11 @@
           "size": "3.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/SeminormalHermitian.lean",
+          "bytes": 7153,
+          "size": "7.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/SubstrateClockUniqueness.lean",
           "bytes": 16442,
           "size": "16.1 KB"
@@ -40663,6 +40688,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/TraceCochainObstructions.lean",
           "bytes": 5878,
           "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/TraceRelaxation.lean",
+          "bytes": 3607,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/TwistSignTorsor.lean",
