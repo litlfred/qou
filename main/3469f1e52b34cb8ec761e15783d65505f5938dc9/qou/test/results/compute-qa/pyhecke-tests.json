@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 62.1,
+  "output_sha256": "60a97d157c96345b89b255107beac3a8b35a912d3094aad9acbcd69124992048",
+  "output_head": "...........F...................................................sssssssss [ 26%]\n......................................................ssssssssssssssssss [ 53%]\nssssssssssssss...sssss..ss.............................................. [ 80%]\n.....................................................                    [100%]\n=================================== FAILURES ===================================\n___________ test_streaming_jsonl_mode_and_full_229_nuclide_rss_bound ___________\n\n    def test_streaming_jsonl_mode_and_full_229_nuclide_rss_bound():\n        \"\"\"Verify `--lp-batch-jsonl` streaming parity and `< 80 MB` peak RSS across all 229\n        distinct nuclide `A` values (`1..260`).\"\"\"\n        t_s = gram.tr_m_mp_strings(90)\n        G_s = gram.gram_matrix_mp_strings(90)\n    \n        # 1. Streaming JSONL check on 5 items",
+  "counts": {
+    "fail": 1
+  }
+}
