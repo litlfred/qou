@@ -49,6 +49,8 @@ export default chapter({
         "colour-relabel-remark",
         "colour-braid-commuting-singlet",
         "colour-braid-commuting-singlet-proof",
+        "quantum-weyl-colour-swap",
+        "quantum-weyl-colour-swap-proof",
         "colour-tube-monodromy-braided",
         "braid-base-field",
         "braid-lifting-compatibility",
