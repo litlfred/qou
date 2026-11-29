@@ -2329,3 +2329,10 @@ import QCalculus.FigureEightRotated3DIndexConvention
 import MathlibExt.HochschildChainComplexAndHKR
 import HeckeTemperleyLieb.FramedTangleAndReshetikhinTuraevFunctor
 import QOU.Nuclear.EpCanonicalB3HeckeObstruction
+import QOU.AppendixSurreals
+import QOU.GrothendieckChern
+import QOU.Interactions
+import QOU.MathlibExt.OctonionDerivations
+import QOU.MathlibExt.PL
+import QOU.MathlibInfra.ConfinementLayerTower
+import QOU.Photon
