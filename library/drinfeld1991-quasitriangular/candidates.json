@@ -16,31 +16,31 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 27,
+  "candidates": 28,
   "by_kind": {
    "definition": 1,
    "remark": 4,
-   "theorem": 2,
+   "theorem": 3,
    "lemma": 3,
    "proposition": 17
   },
-  "formalization_candidates": 23,
+  "formalization_candidates": 24,
   "by_domain": {
-   "math": 27
+   "math": 28
   },
   "by_evidence_kind": {
    "axiomatic-definition": 1,
    "explanatory": 4,
-   "deductive-proof": 22
+   "deductive-proof": 23
   },
   "by_evidence_location": {
-   "in-paper": 23,
+   "in-paper": 24,
    "elsewhere": 4
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 23
+   "doc-cited-in-lean-unlinked-claim": 24
   },
-  "needs_lean_proof": 23
+  "needs_lean_proof": 24
  },
  "candidates": [
   {
@@ -146,6 +146,33 @@
    "lean_decls": [
     "folio/quantum-observable-universe/lean/QOU/Mass/InfinitesimalPureBraid.lean:pairOp_add_left",
     "folio/quantum-observable-universe/lean/QOU/KZ/FuchsianFormal.lean:isFormalGauge_iff"
+   ],
+   "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "A''",
+   "name": null,
+   "statement": "There exists a Lie formal series P with coefficients in Q such that the \u03a6 of Theorem A can be taken as exp P(ht^{12}, ht^{23}).",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Stated in sections/page-003.md (p. 3-3; printed p. 832, \u00a71, \"THEOREM A\u2033\"); proved in \u00a75 (sections/page-011.md to page-014.md, via the GT(k)/GRT(k) action and Propositions 5.2-5.3)",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "section_file": "sections/page-003.md",
+   "section_title": "Page 3",
+   "pages": "3-3",
+   "formalization_candidate": true,
+   "formalization_note": "Deductive math claim (evidence: in-paper; statement p. 3 = printed p. 832, proof \u00a75). Source number is A\u2033 (double prime), written A'' here. Hypotheses, from the setting of Theorem A (sections/page-002.md): k a field of characteristic 0; g a deformation Lie algebra over k[[h]] (isomorphic to V[[h]] as a k[[h]]-module); t \u2208 g \u2297 g symmetric and g-invariant; A = Ug (h-adic completion) with the standard \u03b5 and \u0394 and R = e^{ht/2}; \u03a6 \u2208 A\u2297A\u2297A is to satisfy (1.1), (1.2), (1.4), (1.6). The strengthening asserts \u03a6 = exp P(ht^{12}, ht^{23}) with P a Lie (commutator) formal series in two variables with rational coefficients, universal in (g, t); Theorem A' (same page) is the Q-universal-formula form, unique up to twisting by a symmetric Q-universal F = F(t). The statement does not mention U_h(g) or Jimbo's R-matrix. Attribute to the source. Ingestion creates no Lean.",
+   "route_to": "formalizer",
+   "block_id": null,
+   "block_iri": null,
+   "claim_id": "drinfeld1991-quasitriangular#theorem:A''",
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/FormalBridgeA.lean:DrinfeldJimboConj"
    ],
    "needs_lean_proof": true
   },

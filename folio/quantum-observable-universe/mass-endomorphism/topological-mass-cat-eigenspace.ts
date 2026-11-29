@@ -13,6 +13,7 @@ export default lemma({
   ],
   proofs: ["prf:topological-mass-cat-eigenspace"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration cat_eigenspace_decomposition is a definition of a proposition and proves nothing, and it adds the two norms linearly rather than in quadrature as the statement does; the orthogonal decomposition of $\\alpha$ and the Pythagorean identity for $\\mathfrak{m}(\\varrho)^2$ are not formalised." },
     {
       kind: "note",
       date: "2026-08-08",

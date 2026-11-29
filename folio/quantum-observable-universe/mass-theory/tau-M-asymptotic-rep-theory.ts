@@ -41,6 +41,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration tau_M_asymptotic_rep_theory proves $c_0 = 0$, $c_1 = b_\\lambda$ and the vanishing of the first Jucys–Murphy power sum, each from fields of the hypothesis classes; the factorisation of $\\mathrm{tr}_M^{V_\\lambda}(\\beta)$ into the trace, the cosine factor and the ladder product is not formalised." },
     {
       kind: "note",
       date: "2026-11-24",

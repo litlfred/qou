@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration trace_collapse proves that the number of partitions in a SchurWeylDecomposition is at most $n/2 + 1$; the collapse of the path integral to a finite weighted sum over the summands $V_\\lambda \\otimes S_\\lambda$ is not formalised." },
     {
       kind: "note",
       date: "2026-08-08",

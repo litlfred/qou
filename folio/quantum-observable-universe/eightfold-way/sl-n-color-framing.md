@@ -27,7 +27,3 @@ $q^{2\,\mathrm{ct}(2,1^{N-1}) - 2\,\mathrm{ct}(1^N)} = q^{2}$. The braid has
 $2N$ crossings, so rescaling to $c\,\sigma_i$ multiplies the monodromy by
 $c^{2N}$. The condition $c^{2N} q^2 = 1$ with $c > 0$ forces $c = q^{-1/N}$.
 $\square$
-
-The value $q^2$ of the monodromy
-is computed on explicit Jimbo matrices for $N = 2, 3$ and from contents for all
-$N$.

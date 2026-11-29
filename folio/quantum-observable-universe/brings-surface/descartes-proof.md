@@ -1,3 +1,5 @@
+**Proof sketch.** On base curves the statement is proved: the unique $S_5$-equivariant isomorphism $\Sigma \to \Sigma_4$ of the statement supplies existence and uniqueness. What is missing is the extension of this base isomorphism to a QOU morphism, and its uniqueness at the level of QOU maps, since Tannaka--Krein reconstruction identifies fibre functors only up to isomorphism.
+
 *Existence.*
 By [QU-to-QOU lifting](#thm:qu-to-qou) and
 [genus-maximal :refterm[descent]{#descent}](#prop:genus-maximal-descent), the base curve is a smooth

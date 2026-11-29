@@ -1,0 +1,1 @@
+For a two-strand braid word of positive length whose :refterm[strand permutation]{#strand-permutation} is the identity, the :refterm[twisted band]{#twisted-band} is an :refterm[embedded realization]{#embedded-realization} of the :refterm[standard annulus]{#standard-annulus}.

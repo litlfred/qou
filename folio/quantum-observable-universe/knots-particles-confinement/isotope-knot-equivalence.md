@@ -1,3 +1,1 @@
-*Let $\sim$ be a relation on atom-knots with fixed $Z$, and assume that $\sim$ is reflexive, symmetric and transitive. Then $\sim$ is an equivalence relation.*
-
-*Whether the isotope relation of [the isotope-knot definition](#def:isotope-knot) satisfies these three properties is not part of this statement; they are hypotheses.*
+*The [isotope](#def:isotope-knot) relation $K_1 \sim K_2$, defined on atom-knots of fixed $Z$ by agreement of the proton-quark blocks $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$, is an equivalence relation.*

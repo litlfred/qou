@@ -12,6 +12,7 @@ export default theorem({
   ],
   proofs: ["prf:qu-to-qou"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qu_to_qou proves only that the Euler characteristic of the tower stays 2 − 2g, from the stability field of EulerCharStability; termination of descent, the Euler-class obstruction, Kummer persistence and the branch-point formula are not formalised." },
     {
       kind: "refined-framing",
       date: "2026-10-12",

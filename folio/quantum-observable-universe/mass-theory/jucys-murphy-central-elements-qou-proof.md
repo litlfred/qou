@@ -60,44 +60,4 @@ of shape $\lambda$.
 
 By Schur's lemma (each $V_\lambda$ is irreducible), this is
 the unique scalar action of the central element $P_\ell$ on
-$V_\lambda$.
-
-**Corollary (closed form for level-$\ell$ corrections).**
-The level-$\ell$ correction to the QOU mass formula is the
-$\tau$-extraction of $P_\ell$ restricted to height-$(\ell{+}1)$
-partitions:
-
-$$
-  T^{(\ell)}(\varrho)
-  \;=\; m_e \cdot \frac{
-    \sum_{\lambda \vdash 3A,\, \mathrm{ht}(\lambda) = \ell+1}
-      w_\lambda(q) \cdot c_\ell(\lambda)
-  }{[3A]_q!}
-$$
-
-where $w_\lambda(q) = \dim_q(\lambda)^2 / [n]_q!$ is the
-Wedderburn weight and $\mathrm{ht}(\lambda)$ is the number of
-non-zero parts.
-
-**Application: $\alpha_5$ derivation.** For
-$\ell = 5$, ht=6, this gives
-
-$$
-  \alpha_5 \;=\; m_e \cdot \frac{
-    \sum_{\lambda \vdash 3A,\, \mathrm{ht}(\lambda) = 6}
-      w_\lambda(q) \cdot c_5(\lambda)
-  }{[3A]_q!}
-$$
-
-a finite combinatorial sum over height-6 partitions of $3A$.
-This is the **simplest closed-form ansatz** consistent with the
-iterative LP-dual characterisation of the mass formula;
-it is *conjectural*, not implied by the central-element theorem.
-
-**Empirical status.** The companion numerical computation
-**refutes** this ansatz at $\ell = 5$: the relative spread of
-the normalised quantity across $A \in \{2, 3, 4\}$ is
-$\approx 482\%$ at $q_0$, and the spread is uniformly bad
-across the entire physical regime $|q| \in (1, \varphi)$.
-The structural framework (Murphy 1992 + LP-dual extraction) is
-intact; the simplest closed form is not. $\square$
+$V_\lambda$. $\square$

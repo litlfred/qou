@@ -4,8 +4,7 @@ $(a_D^{(0)}, a_D^{(1)})$. By
 [The Seiberg–Witten differential is the jet decomposition of the Archimedean realisation](#prop:jet-sw-tau-decomposition) the $n=0$
 period is the unprolonged Seiberg--Witten period, i.e. the :refterm[electron]{#electron-knot} period
 $a_D^{(e)}$; the calibration $a_D^{(0)} = m_e$ sets the leptonic scale (CAL-1).
-The base value is then $a_D^{(0)} = m_e$
-([CAL-1 ($m_e$) is the $n=0$ base period of the prolongation tower](#prop:electron-period-base)). Evaluating the recurrence at $n=0$,
+The base value is then $a_D^{(0)} = m_e$, by the CAL-1 normalisation, which is part of the definition of the tower. Evaluating the recurrence at $n=0$,
 $$
 a_D^{(2)} = \tau\,a_D^{(1)} - a_D^{(0)} = \tau\,a_D^{(1)} - m_e,
 $$

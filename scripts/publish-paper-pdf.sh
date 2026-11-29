@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # publish-paper-pdf.sh — build the paper PDF and publish it to gh-pages.
 #
-#   scripts/publish-paper-pdf.sh [--pdf FILE] [--no-push] [--paper SLUG]
+#   scripts/publish-paper-pdf.sh [--pdf FILE] [--no-push] [--paper SLUG] [--stage DIR]
+#
+# --stage DIR copies the files into DIR/<dest> instead of committing them, so a
+# caller that builds several papers publishes them all in ONE gh-pages commit
+# (paper-pdf.yml). One push per paper kept gh-pages moving for ten minutes and
+# made the site publish lose its own push race (2026-11-29).
 #
 # One command, the same in CI (.github/workflows/paper-pdf.yml, on every merge
 # to main) and in an agent session (when Actions billing blocks CI, an agent
@@ -32,12 +37,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PAPER="$DEFAULT_PAPER"
 PDF=""
 PUSH=true
+STAGE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --pdf)     PDF="$2"; shift 2 ;;
     --paper)   PAPER="$2"; shift 2 ;;
     --no-push) PUSH=false; shift ;;
-    -h|--help) sed -n 2,23p "$0"; exit 0 ;;
+    --stage)   STAGE="$2"; shift 2 ;;
+    -h|--help) sed -n 2,28p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -127,6 +134,13 @@ Built by scripts/publish-paper-pdf.sh from $SHA."
   "papers/$PAPER/$PAPER.json=$META"
   "papers/$PAPER/$PAPER.flat.tex=$FLAT"
   ${CHAPTERS[@]+"${CHAPTERS[@]}"})
+if [ -n "$STAGE" ]; then
+  for p in "${args[@]:2}"; do
+    mkdir -p "$STAGE/$(dirname "${p%%=*}")" && cp "${p#*=}" "$STAGE/${p%%=*}"
+  done
+  echo "    staged: papers/$PAPER/ -> $STAGE"
+  exit 0
+fi
 $PUSH || args=(--no-push "${args[@]}")
 res=$(bash "$ROOT/scripts/lib/gh-pages-put.sh" "${args[@]}")
 echo "    gh-pages commit: $res"

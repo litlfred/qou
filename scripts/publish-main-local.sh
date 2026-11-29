@@ -7,6 +7,7 @@
 # `publish-main` job of the platform's folio-staging.yml (which build.yml
 # calls), so the result is the same whichever route ran:
 #
+#   0a. beans remount   branch-store.ts mount --id beans: beans/ at its branch tip
 #   0. qa-gate          scripts/generate-accuracy-scorecard.py --check --qa-report
 #                       (fail-fast if ACCURACY.md drifted or an upstream witness failed)
 #   0b. qa-publish      scripts/qa-publish-local.sh: the QA writers qou.json
@@ -50,6 +51,18 @@ fi
 git fetch -q origin main
 if [ "$SHA" != "$(git rev-parse origin/main)" ]; then
   echo "publish-main-local: HEAD $SHA is not origin/main; pull first." >&2; exit 2
+fi
+
+# The work plan (beans/) is a state-branch MOUNT, not part of main's tree, so
+# a checkout's copy is only as fresh as its last mount. A publish from a stale
+# mount overwrites the newer /beans/ page Actions published (2026-11-29: a
+# 14:18 mount reverted the 15:53 page and dropped milestone qou-b86f). Remount
+# at the branch tip first; the mount refuses rather than discard unpushed edits.
+echo "== publish-main-local: remount beans/ at its state-branch tip"
+# Only the beans graph: `state:mount` exits 1 here while qou lacks some of the
+# other declared state branches (health, issue-marks, merge-reviews).
+if ! bun run "$PLAT/cat-harness-tools/scripts/branch-store.ts" mount --id beans; then
+  echo "publish-main-local: the beans remount failed; publishing now would ship a stale work plan." >&2; exit 2
 fi
 
 echo "== publish-main-local: accuracy scorecard pre-publish QA gate"

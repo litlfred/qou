@@ -24,6 +24,7 @@ export default proposition({
     requires: ["pyhecke"],
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalMassMarkov is a structure holding an additive endomorphism and a family of sections, with additivity and orbit lemmas only; the equality of single-level categorical mass with |∫_A ρ(β_K)| is not formalised." },
     {
       kind: "note",
       body:

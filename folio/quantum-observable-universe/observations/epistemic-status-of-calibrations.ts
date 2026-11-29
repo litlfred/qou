@@ -6,6 +6,7 @@ export default remark({
     "Epistemic status of CAL-1, CAL-2, CAL-3 — what is genuinely derived vs what is pinned",
   interprets: "def:three-calibration-discipline",
   uses: [
+    "rem:glossary-estimate-status",
     "conj:three-calibration-inputs",
     "def:three-calibration-discipline",
     "prop:self-dual-higgs-real-volume",

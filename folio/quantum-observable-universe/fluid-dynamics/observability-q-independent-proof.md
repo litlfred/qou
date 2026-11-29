@@ -1,13 +1,17 @@
 The space $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$
-is computed in the category $\mathbf{C}$, which is defined
-independently of $q$.  The :refterm[aether parameter]{#aether-parameter} $q$ determines
-only the differential $d_q$ on $\Omega^\bullet(A)$; it does
-not modify the objects, morphisms, tensor product, or braiding
-of $\mathbf{C}$.  The adjoint object $\mathrm{Ad}(A)$ is
-defined via the conjugation action
-$a \mapsto S(a_{(1)})xa_{(2)}$, which involves only the
-Hopf structure $(\mu, \Delta, S)$ — none of which depends on
-$q$.
+is computed in the category $\mathbf{C}$.  Over the
+[aether line bundle](#def:aether-line-bundle) the triple
+$(\mathbf{C}, A, \tau)$ is the base datum, held fixed, and a section
+$q \colon M \to \mathbb{G}_m$ determines only the differential $d_q$ on
+$\Omega^\bullet(A)$; varying the section does not modify the objects,
+morphisms, tensor product or braiding of $\mathbf{C}$.  The adjoint object
+$\mathrm{Ad}(A)$ is defined via the conjugation action
+$a \mapsto S(a_{(1)})xa_{(2)}$, which involves only the Hopf structure
+$(\mu, \Delta, S)$ of the fixed algebra $A$, and is therefore the same object
+for every section.  This is a statement about one fixed triple: when $A$ is
+itself a $q$-deformation such as $\mathcal{O}_{q'}(\mathrm{SU}(2))$, its
+deformation parameter $q'$ is part of the base datum and is not varied with
+the section $q$.
 
 The subscript $\mathbf{C}_q$ in the notation
 $\mathrm{Hom}_{\mathbf{C}_q}$ refers to the category equipped

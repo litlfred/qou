@@ -7,6 +7,7 @@ export default proposition({
   },
   title: "Abelianisation of the MI integral on exceptional divisors",
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mi_sw_abelianisation proves the equality of the two sequences only by projecting the field abelianises of the hypothesis class MISWAbelianisation, so it assumes the conclusion; the abelianisation of the multiplicative integral on the exceptional divisor is not formalised." },
     {
       kind: "note",
       date: "2026-11-28",

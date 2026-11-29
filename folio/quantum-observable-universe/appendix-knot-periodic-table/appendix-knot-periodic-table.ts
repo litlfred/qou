@@ -24,6 +24,7 @@ export default chapter({
         "knot-operator-basis-table-intro",
         "knot-operator-basis-table",
         "knot-operator-basis-table-table1-data",
+        "knot-operator-products-figure",
         "knot-operator-basis-table-table2-data",
         "knot-operator-basis-table-table3-data",
         "knot-operator-basis-table-table4-data",

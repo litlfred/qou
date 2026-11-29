@@ -1,3 +1,5 @@
+**Proof sketch.** The argument does not compute the $(2,2)$ $q$-hook product, and it does not connect that product to an energy: the step that each $np$ pair contributes $\hat{V}_{\mathrm{pn}}\cdot\alpha$ is asserted. The numerical value and its agreement with the empirical Wigner energy are comparisons with measurement, not consequences of the argument.
+
 The partition $(2,2)$ is self-conjugate ($\lambda = \lambda'$),
 with $q$-dimension $d_q((2,2)) = [2]_q$ and Wedderburn weight
 $w_{(2,2)} = [2]_q^2/[4]_q!$.
@@ -19,15 +21,4 @@ construction: at each nucleon addition, the pn crossings project
 onto the $(2,2)$ partition, accumulating the Wigner energy step
 by step from $A = 1$.  The Féray–Méliot $q$-Plancherel CLT
 \cite{feray-meliot2012} gives the asymptotic convergence rate
-$O(1/\sqrt{k})$ of the accumulator across Hecke levels.
-
-**Mass table improvement** (N=Z atoms):
-
-| Atom | Before | After | Change |
-|:-----|-------:|------:|-------:|
-| ${}^{10}$B | $+0.012\%$ | $+0.007\%$ | $43\%$ better |
-| ${}^{12}$C | $+0.010\%$ | $+0.006\%$ | $44\%$ better |
-| ${}^{16}$O | $+0.007\%$ | $+0.004\%$ | $47\%$ better |
-| ${}^{40}$Ca | $+0.002\%$ | $+0.001\%$ | $69\%$ better |
-
-$\square$
+$O(1/\sqrt{k})$ of the accumulator across Hecke levels. $\square$

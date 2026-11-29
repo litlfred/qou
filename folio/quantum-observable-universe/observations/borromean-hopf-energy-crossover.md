@@ -23,9 +23,9 @@ $$
   3 \cdot \tfrac{1}{3}(q + q^{-1})
   = 
   q + q^{-1}
-   \approx  2.011  \text{Skein units}.
+  \quad \text{Skein units}.
 $$
-*Since $\mathrm{Vol}(\mathcal{L}_H) = 0$, the diquark mass derives purely from crossing energy rather than hyperbolic volume. For any $q > 1$, $M_D \ll M_B$.*
+*Since $\mathrm{Vol}(\mathcal{L}_H) = 0$, the diquark mass derives purely from crossing energy rather than hyperbolic volume. For $1 < q < q_1$, where $q_1 \approx 16.54$ is the unique root in $(1, \infty)$ of $(q^2+1)(q-1)^2 = 14.6554\,q^3$, one has $M_D < M_B$; the inequality reverses for $q > q_1$.*
 
 *2. Binding energy comparison.*
 *The binding energy per baryon number is:*
@@ -41,27 +41,7 @@ $$
   \frac{7.32772 q^2}{(q-1)^2}.
 $$
 
-*3. Evaluation at $q = q_0$.*
-*Evaluating the respective bindings at the aether parameter gives:*
-$$
-  \frac{3}{2}(q + q^{-1})
-  = 
-  \frac{3}{2}(q_0 + q_0^{-1})
-  = 
-  \frac{3}{2} \times 2.0108
-  =  3.016.
-$$
-$$
-  \frac{V_B}{\hbar_q^2}
-  = 
-  \frac{7.32772}{(0.09908)^2}
-  = 
-  \frac{7.32772}{0.0098172}
-  =  746.4.
-$$
-*At $q = q_0$, the inequality $3.016 \ll 746.4$ demonstrates that the Borromean binding vastly exceeds the Hopf-diquark binding. The Borromean phase dominates energetically by a factor of roughly $250$.*
-
-*4. Compression energy.*
+*3. Compression energy.*
 *At baryon density $\rho$, the compression energy (kinetic plus Pauli exclusion) per baryon scales as*
 $$
   \mathfrak{E}_{\mathrm{comp}}(\rho)

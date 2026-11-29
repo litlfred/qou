@@ -13,6 +13,11 @@ export default proposition({
   tags: ["geometric-langlands", "yekutieli", "obstruction"],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration q_gl_obstruction_calc takes the Kummer bridge $\\kappa_0 \\bmod n = 0 \\iff \\chi(A) \\equiv 0 \\pmod n$ as a field of its context and derives items 1 and 3 from it; the hypotheses (H-HKR) and (H-tr) and the bridge itself are not formalised.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-11-15",
       body:
