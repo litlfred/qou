@@ -12,13 +12,13 @@
   }
  ],
  "current": {
-  "pages": 68959,
+  "pages": 69018,
   "counts": {
    "siteNav": 0,
-   "search": 59425,
-   "navbarRow": 59425,
-   "rail": 62067,
-   "translationMeta": 4787
+   "search": 59472,
+   "navbarRow": 59472,
+   "rail": 62118,
+   "translationMeta": 4798
   },
   "dirs": [
    "ar",
@@ -38,6 +38,7 @@
    "lean",
    "leitner2005-formal-groups",
    "ns",
+   "pl-knot-topology",
    "process",
    "qa",
    "quantum-observable-universe",
