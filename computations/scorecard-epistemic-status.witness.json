@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-29T10:17:14.543986+00:00",
-  "commitSha": "84c93f9fc7625c50e92a43f91feb37a0a3e76926",
+  "computedAt": "2026-11-29T12:51:11.536389+00:00",
+  "commitSha": "43272366e3c5f1b24588ec1e2a0c298afbe100c6",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "138af5b3c0d0",
-  "scriptCommitSha": "84c93f9fc7625c50e92a43f91feb37a0a3e76926",
+  "scriptHash": "faf7432e7dea",
+  "scriptCommitSha": "626436a5d5b6ffd70e58aa2ca386fba6337139a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -76,8 +76,8 @@
       "m_tau_over_m_e": {
         "status": "Conditional",
         "basis": "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json",
-        "basis_excerpt": "Koide",
-        "gloss": "conditional on KoideTopologicalProtectionHypothesis"
+        "basis_excerpt": "R2a_qou_bare_vol41",
+        "gloss": "conditional on KoideTopologicalProtectionHypothesis and on the muon-ratio relation m_mu/m_e = Vol(4_1)/hbar_q^2 (ruled a calibration, owner-rulings 2026-11-28), since the scored resolvent R2a takes its m_mu from that relation; no record says why R2a is scored over R1 (measured m_mu) or R2b; the +61 ppm Koide residual is there with measured m_mu too (R1)"
       },
       "mk_over_mpi": {
         "status": "Selected",
@@ -95,13 +95,13 @@
         "status": "Conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "m_p + m_e + Q_beta; Q_beta conditional on C1-C3"
+        "gloss": "m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
       },
       "delta_m_np": {
         "status": "Conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "inherits the conditional Q_beta (C1-C3)"
+        "gloss": "inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
       },
       "ka_rows": {
         "status": "Selected",
@@ -117,8 +117,8 @@
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
-        "basis": "ACCURACY.md",
-        "basis_excerpt": "1D Symbolic Hecke Chain",
+        "basis": "computations/mass-table-comprehensive.witness.json",
+        "basis_excerpt": "Comprehensive mass/binding table",
         "gloss": "no corpus artefact classifies this row yet"
       },
       "charge_Q": {
@@ -147,8 +147,8 @@
       },
       "alpha_legacy_cs": {
         "status": "Unclassified",
-        "basis": "ACCURACY.md",
-        "basis_excerpt": "legacy Witten",
+        "basis": "computations/master_atlas_jacobian_80dps.py",
+        "basis_excerpt": "obs[\"alpha_em_inv_cs\"]",
         "gloss": "legacy baseline; no corpus artefact classifies it"
       },
       "rydberg_form_b": {
@@ -165,27 +165,33 @@
       },
       "coulomb_3h_3he": {
         "status": "Unclassified",
-        "basis": "ACCURACY.md",
-        "basis_excerpt": "Bare topological",
+        "basis": "computations/charge_coulomb_tn3he_derived.py",
+        "basis_excerpt": "nuclear-geometry normalization",
         "gloss": "nuclear-geometry factor open; not yet classified"
       },
       "mirror_coulomb": {
         "status": "Unclassified",
-        "basis": "ACCURACY.md",
-        "basis_excerpt": "Mirror-nuclei Coulomb",
+        "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
+        "basis_excerpt": "the coefficient 1 on λ̄_π is a SELECTION",
         "gloss": "not yet classified"
       },
       "vsepr": {
         "status": "Unclassified",
         "basis": "computations/master_atlas_jacobian_80dps.py",
         "basis_excerpt": "mpf(\"458.9\")",
-        "gloss": "Table 3.3b rows; not yet classified. CH4, CO2 and H2S are the fixed angles arccos(-1/3), 180 and 90 degrees with no q (H2S uses 90 although H2O uses the q-weighted AX2E2 model); L_vap uses the empirical literal E_OH = 458.9 kJ/mol"
+        "gloss": "Table 3.3b rows other than H2S; not yet classified. CH4 and CO2 are the fixed angles arccos(-1/3) and 180 degrees with no q; L_vap uses the empirical literal E_OH = 458.9 kJ/mol"
+      },
+      "theta_h2s": {
+        "status": "Selected",
+        "basis": "computations/molecular_angle_master_table.py",
+        "basis_excerpt": "pure-p for 3rd-row",
+        "gloss": "fixed 90 degrees with no q: the pure-p base is chosen per molecule (s-channel excluded for the third row) while H2O uses the q-weighted AX2E2 model; where the sp3/pure-p switch sits is open (computations/hybridization_sp_gap_braid.py, STILL OPEN)"
       },
       "beta_tm_rows": {
         "status": "Unclassified",
-        "basis": "ACCURACY.md",
-        "basis_excerpt": "Bare monotone transfer-matrix",
-        "gloss": "zero-fit proxy; not yet classified"
+        "basis": "computations/spectral_decomposition_qvalue_d.py",
+        "basis_excerpt": "This producer evaluates the PUBLISHED formula",
+        "gloss": "zero-fit proxy; not yet classified. Form (a) |log_q(P_dau/P_par)| hbar_q m_e/3 is the one scored; form (b) |ln(P_dau/P_par)| m_e/3 is the deprecated normalisation; form (c), the q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"
       },
       "q_beta_free_neutron": {
         "status": "Conditional",
@@ -203,7 +209,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 1,
-      "Selected": 3,
+      "Selected": 4,
       "Conditional": 12,
       "Unclassified": 6
     }

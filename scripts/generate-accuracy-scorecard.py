@@ -520,6 +520,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mtau_pull_cod = _m(r2a["sigma_pull_vs_codata_2022"])
     mtau_rel_p24 = _m(r2a["rel_err_vs_pdg_2024"])
     mtau_pull_p24 = _m(r2a["sigma_pull_vs_pdg_2024"])
+    # R1 feeds the resolvent the measured m_mu: its residual shows the Koide offset is not the muon relation's.
+    mtau_rel_r1 = _m(g2["part_a_quadratic_resolvent"]["R1_codata_cal1_cal2"]["rel_err_vs_codata_2022"])
 
     def _elem_row(label: str, key: str, po_key: str | None, status_txt: str) -> str:
         o = obs[key]
@@ -555,14 +557,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')} (`KoideTopologicalProtectionHypothesis`, `< 1σ`) |"
+            f"No | {_st('m_tau_over_m_e')} on `KoideTopologicalProtectionHypothesis` (`< 1σ`) and on the muon-ratio relation "
+            f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`; no record says why `R2a` is "
+            f"scored over the measured-$m_\\mu$ resolvent `R1`, which shows the same Koide residual (`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$)"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`)"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -657,6 +661,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         b2_gg = -e0_ruled * mp.log(_m(r2_t3[0]["ratio"]))
         b3_gg = -e0_ruled * mp.log(_m(r3_t3[0]["ratio"]))
         b4_gg = -e0_ruled * mp.log(_m(r4_t3[0]["ratio"]))
+    # Chart-free test: any single energy chart cancels in B_A/B_2. UniversalScaleMinimax.no_scale_within_minimax
+    # bounds every chart at once: with required scales r_A = B_AME(A)/B_pred(A), no one scale brings 2H and 4He
+    # both within t = |r_4 - r_2|/(r_2 + r_4).
+    ruled_r3 = b3_gg / b2_gg if b2_gg else mpf(0)
+    ruled_r4 = b4_gg / b2_gg if b2_gg else mpf(0)
+    ame_r3h = b3h_ame / b2_ame
+    ame_r4 = b4_ame / b2_ame
+    if b2_gg and b4_gg:
+        req2, req4 = b2_ame / b2_gg, b4_ame / b4_gg
+        ruled_minimax = abs(req4 - req2) / (req2 + req4)
+    else:
+        ruled_minimax = mpf(0)
 
     fewbody_rows = [
         (
@@ -672,7 +688,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$, $p=n$ cell) | "
             f"{_fb_cell(b2_gg, b2_ame)} | {_fb_cell(b3_gg, b3h_ame)} | "
             f"{_fb_cell(b3_gg, b3he_ame)} | {_fb_cell(b4_gg, b4_ame)} | "
-            f"`{_fmt_fixed(b3_gg / b2_gg, 3)}` | `{_fmt_fixed(b4_gg / b2_gg, 3)}` |"
+            f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
+            f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
         (
             f"| 3D $K_A$ Plaquette Exact (`M3a`, $E_{{\\mathrm{{osc}}}}$) | {_fb_cell(b2_m3a, b2_ame)} | "
@@ -727,7 +744,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology `(1 - h_A^2 α)` loop factor are proved, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
+            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
@@ -778,7 +795,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("$\\theta(\\mathrm{NH_3})$", "$C_{3v}$ $AX_3E_1$ ($q$ bond vs $q^3$ lone pair)", "theta_nh3_deg", "°"),
         ("$\\theta(\\mathrm{H_2O})$", "$C_{2v}$ $AX_2E_2$ ($2\\times q$ vs $2\\times q^3$)", "theta_h2o_deg", "°"),
         ("$\\theta(\\mathrm{C_2H_4})$", "$C_{2v}$ planar $AX_3$ ($q^2$ double vs $q$ single)", "theta_c2h4_deg", "°"),
-        ("$\\theta(\\mathrm{H_2S})$", "Fixed $90°$, no $q$ (not the $AX_2E_2$ model used for $\\mathrm{H_2O}$)", "theta_h2s_deg", "°"),
+        ("$\\theta(\\mathrm{H_2S})$", f"{_st('theta_h2s')}: fixed $90°$, no $q$: the pure-$p$ base is chosen per molecule (not the $AX_2E_2$ model used for $\\mathrm{{H_2O}}$), and where the sp$^3$/pure-$p$ switch sits is open", "theta_h2s_deg", "°"),
         ("$L_{\\mathrm{vap}}(\\mathrm{H_2O})$", "$2h_A^2 E_{\\mathrm{OH}}$ ($h_A = q - q^{-1}$) with empirical $E_{\\mathrm{OH}} = 458.9\\;\\mathrm{kJ/mol}$", "L_h2o_kJmol", " kJ/mol"),
     ]
     mol_rows: list[str] = []
@@ -1034,7 +1051,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("alpha_legacy_cs", "CS $\\alpha_{\\mathrm{EM}}$", alpha_cs_pull),
         ("rydberg_form_b", "Form B $R_\\infty$", ry_fb_zcomb),
         ("rydberg_form_c", "Form C $R_\\infty$", ry_fc_zcomb),
-    ] + [("vsepr", "VSEPR", mpf(0))] * mol_1s
+    ] + [("vsepr", "VSEPR", mpf(0))] * mol_1s + [("theta_h2s", "$\\theta(\\mathrm{H_2S})$", None)]
     cat4_pairs = [("v_weak", "$v_{\\mathrm{weak}}$", vew_pull)] + [
         ("q_beta_free_neutron" if k == "q_beta_base_MeV" else "beta_tm_rows", k, _m(obs[k]["pull_exp"]))
         for _l, _f, k, _s in beta_bench_specs
@@ -1061,7 +1078,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `0 / {len(nuclide_records)}` | `0 / {len(nuclide_records)}` | "
             f"**`~99.4%` bulk accuracy** (constituent $Z m_p + N m_n$); `~0.57%` residual from binding | "
-            f"**Not at `1 ppQ`** (`~5.8e12 ppQ`) | Principled 1D Q-CLT proxy |"
+            f"**Not at `1 ppQ`** (`~5.8e12 ppQ`) | {_status('hecke_1d_chain')} (1D Q-CLT proxy) |"
         ),
         (
             f"| **2. Binding Energy** ($A = 2\\text{{--}}4$ & $A \\ge 2$) | 3D $K_A$ plaquette ($A \\le 4$) & 1D Q-CLT ($A \\ge 2$) | "
@@ -1076,8 +1093,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`0` ($Q$), `-0.365 ppb` (Form B) / `-0.024 ppb` (Form C), `+0.725 ppb` ($R_\\infty$) | `0.20%` (across non-exact) | "
             f"`0` ($Q$), `{_fmt_ppq(alpha_fc_ppb / TEN_9)}` (Form C), `{_fmt_ppq(alpha_fb_ppb / TEN_9)}` (Form B) | "
             f"`{3 + mol_1s} / 22` ($Q$, Form C $\\alpha_{{\\mathrm{{EM}}}}$, Form C $R_\\infty$, $\\mathrm{{CH_4, CO_2}}$) | `{5 + mol_3s} / 22` (+ Form B $\\alpha_{{\\mathrm{{EM}}}} \\& R_\\infty$) | "
-            f"**Exact** $Q$; **cond. Form B** (`-2.38σ`, 4-topo loop factor proved), **cond. Form C** (`-0.16σ`), **Seifert CS** (`-24.5 ppb`), **$R_\\infty$** (`+0.725 ppb`) | "
-            f"$Q$ exact (`0 ppQ`); Form B `3.65e5 ppQ`, Form C `2.41e4 ppQ` | {_group(cat3_pairs)}; 1-loop $h_A^2$ factor proved |"
+            f"**Exact** $Q$; **cond. Form B** (`-2.38σ`, vertex-pair scalar $-h^2$ proved, $h = q - q^{{-1}}$), **cond. Form C** (`-0.16σ`), **Seifert CS** (`-24.5 ppb`), **$R_\\infty$** (`+0.725 ppb`) | "
+            f"$Q$ exact (`0 ppQ`); Form B `3.65e5 ppQ`, Form C `2.41e4 ppQ` | {_group(cat3_pairs)}; vertex-pair scalar $-h_A^2$ proved (`barOdd_eq`), its use as the loop factor ruled |"
         ),
         (
             f"| **4. Weak $\\beta$-Decay & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$ ($N_v$), free $n$, `6` TM skein, `{len(beta_records) - 1}` composite $\\beta^-$ | `{len(beta_records) + 1}` | "
@@ -1157,6 +1174,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
+        "RULED_R3": _fmt_fixed(ruled_r3, 3),
+        "RULED_R4": _fmt_fixed(ruled_r4, 3),
+        "AME_R3H": _fmt_fixed(ame_r3h, 3),
+        "AME_R4": _fmt_fixed(ame_r4, 3),
+        "RULED_MINIMAX_PCT": _fmt_fixed(ruled_minimax * HUNDRED, 1),
         "M3A_B4_B2": _fmt_fixed(_m(m3a["scaling_ratios_exact_vs_A2"]["A4_over_A2"]), 3),
         "M3A_B4_MEV": _fmt_fixed(b4_m3a, 3),
         "CHARGE_EM_ROWS": "\n".join(charge_rows),

@@ -54,6 +54,13 @@ U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
+MOL_TABLE = "computations/molecular_angle_master_table.py"
+MASS_TABLE = "computations/mass-table-comprehensive.witness.json"
+COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
+MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
+QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
+# Generated outputs may not be a basis: a label checked against the page it labels is circular.
+GENERATED = ("ACCURACY.md",)
 
 # row id -> (status, basis file, verbatim excerpt that must occur in the basis file, gloss)
 ROWS: dict[str, tuple[str, str, str, str]] = {
@@ -67,24 +74,29 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
              "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
              "identity's residual (the 12 would need to be 11.99955)"),
-    "m_tau_over_m_e": ("Conditional", KOIDE, "Koide",
-                       "conditional on KoideTopologicalProtectionHypothesis"),
+    "m_tau_over_m_e": ("Conditional", KOIDE, "R2a_qou_bare_vol41",
+                       "conditional on KoideTopologicalProtectionHypothesis and on the muon-ratio relation "
+                       "m_mu/m_e = Vol(4_1)/hbar_q^2 (ruled a calibration, owner-rulings 2026-11-28), since the "
+                       "scored resolvent R2a takes its m_mu from that relation; no record says why R2a is scored "
+                       "over R1 (measured m_mu) or R2b; the +61 ppm Koide residual is there with measured m_mu too (R1)"),
     "mk_over_mpi": ("Selected", MK_AUDIT, "selected",
                     "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived "
                     "from meson braid words"),
     "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
                     "m_K/m_pi error; inherits the selection"),
     "m_n": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
-            "m_p + m_e + Q_beta; Q_beta conditional on C1-C3"),
+            "m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation "
+            "|tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"),
     "delta_m_np": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
-                   "inherits the conditional Q_beta (C1-C3)"),
+                   "inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation "
+                   "|tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"),
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
-    "hecke_1d_chain": ("Unclassified", "ACCURACY.md", "1D Symbolic Hecke Chain",
+    "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "no corpus artefact classifies this row yet"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
@@ -103,7 +115,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
     "alpha_seifert": ("Conditional", SEIFERT, "Conditional/unproved",
                       "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open"),
-    "alpha_legacy_cs": ("Unclassified", "ACCURACY.md", "legacy Witten",
+    "alpha_legacy_cs": ("Unclassified", MASTER_ATLAS, 'obs["alpha_em_inv_cs"]',
                         "legacy baseline; no corpus artefact classifies it"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
@@ -111,17 +123,26 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
-    "coulomb_3h_3he": ("Unclassified", "ACCURACY.md", "Bare topological",
+    "coulomb_3h_3he": ("Unclassified", COULOMB_3H, "nuclear-geometry normalization",
                        "nuclear-geometry factor open; not yet classified"),
-    "mirror_coulomb": ("Unclassified", "ACCURACY.md", "Mirror-nuclei Coulomb",
+    "mirror_coulomb": ("Unclassified", MIRROR, "the coefficient 1 on λ̄_π is a SELECTION",
                        "not yet classified"),
     "vsepr": ("Unclassified", MASTER_ATLAS, 'mpf("458.9")',
-              "Table 3.3b rows; not yet classified. CH4, CO2 and H2S are the fixed angles arccos(-1/3), "
-              "180 and 90 degrees with no q (H2S uses 90 although H2O uses the q-weighted AX2E2 model); "
-              "L_vap uses the empirical literal E_OH = 458.9 kJ/mol"),
+              "Table 3.3b rows other than H2S; not yet classified. CH4 and CO2 are the fixed angles "
+              "arccos(-1/3) and 180 degrees with no q; L_vap uses the empirical literal E_OH = 458.9 kJ/mol"),
+    # 2026-11-29 (owner card "Add all to PR #10308"): the H2S 90 degrees is the per-case pure-p base,
+    # chosen per molecule; the sp3/pure-p switch at n = 2->3 is open (hybridization_sp_gap_braid.py,
+    # "STILL OPEN"), so the row is a selection, not a derivation.
+    "theta_h2s": ("Selected", MOL_TABLE, "pure-p for 3rd-row",
+                  "fixed 90 degrees with no q: the pure-p base is chosen per molecule (s-channel excluded for "
+                  "the third row) while H2O uses the q-weighted AX2E2 model; where the sp3/pure-p switch sits "
+                  "is open (computations/hybridization_sp_gap_braid.py, STILL OPEN)"),
     # Table 3.4a
-    "beta_tm_rows": ("Unclassified", "ACCURACY.md", "Bare monotone transfer-matrix",
-                     "zero-fit proxy; not yet classified"),
+    "beta_tm_rows": ("Unclassified", QVALUE_D, "This producer evaluates the PUBLISHED formula",
+                     "zero-fit proxy; not yet classified. Form (a) |log_q(P_dau/P_par)| hbar_q m_e/3 is the one "
+                     "scored; form (b) |ln(P_dau/P_par)| m_e/3 is the deprecated normalisation; form (c), the "
+                     "q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The "
+                     "scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "T^3 weight-trace split on V^3; conditional on C1-C3"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
@@ -136,7 +157,9 @@ def main() -> int:
         if status not in STATUSES:
             failures.append(f"{rid}: unknown status {status!r}")
         p = REPO / basis
-        if not p.is_file():
+        if basis in GENERATED:
+            failures.append(f"{rid}: basis {basis} is a generated output (circular)")
+        elif not p.is_file():
             failures.append(f"{rid}: basis file missing: {basis}")
         elif excerpt not in p.read_text(encoding="utf-8"):
             failures.append(f"{rid}: basis {basis} no longer contains {excerpt!r}")
