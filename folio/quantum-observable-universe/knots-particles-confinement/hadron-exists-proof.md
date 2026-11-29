@@ -1,1 +1,15 @@
-The proton $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ ([categorical proton](#def:categorical-proton)) provides a witness :refterm[hadron]{#hadron}. Its :refterm[crossing energy]{#crossing-energy} is negative at the :refterm[aether]{#aether} value $q_0$. LP-stability analysis on the Hecke basis confirms this. The Borromean braid $\mathcal{B}_3$ combined with gluon stabilization ensures $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. Similar constructions yield the :refterm[neutron]{#categorical-neutron} $\mathfrak{n}$ and other hadrons. $\square$
+A witness suffices. Let $\mathfrak{H}_p$ be the composite of two unknots
+$K_1 = K_2 = 0_1$ linked by the negative Hopf link, with braid word
+$\beta = \sigma_1^{-2} \in B_2$; its closure is the Hopf link, whose two
+components are unknots. Both crossings of $\beta$ are negative, so by
+[the crossing energy](#def:crossing-energy)
+
+$$
+  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1}.
+$$
+
+In the archimedean realisation the :refterm[aether parameter]{#aether-parameter}
+is real with $q > 0$ ([aether parameter](#thm:aether-parameter-exists)),
+so $-2q^{-1} < 0$ and $\mathfrak{H}_p$ satisfies the stability condition.
+More generally every composite whose braid word has only negative
+crossings has $\mathfrak{E}_{\mathrm{cross}} = -n_-\,q^{-1} < 0$. $\square$

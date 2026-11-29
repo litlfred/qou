@@ -639,3 +639,16 @@ so a single pair argument is ill-typed even once ascribed. Same for helper lemma
 Also: an 81-case `fin_cases <;> simp` over `Fin 3 × Fin 3` matrix products hit the 200k heartbeat
 cap; at `q = qi = 1` `rCheckN` is the flip matrix, and `(flip * M) a b = M a.swap b` closes the
 identity for a GENERIC `x` in 3 s with no case split (`QOU/IwahoriHecke/JimboClassicalLimit.lean`).
+
+## TRAP — `simp [Matrix.mul_apply]` on a product of `!![..]` literals yields `Matrix.vecMul` junk (2026-11-29)
+
+Evidence: `QOU/Confinement/PhotonPairPolygon.lean`, first version. `simp` rewrote `!![a,b;c,d] * M`
+with `cons_mul` into `vecMul ![a,b] M 0` before `mul_apply` fired, and the goals stayed unsolved.
+**Fix:** `rw [defs, Matrix.mul_fin_two, Matrix.one_fin_two]` first, then
+`ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring`. Prove an explicit-entries
+lemma (`V_eq`) once and derive the algebraic corollaries (cubic, inverse, `qNormal²`) from the
+quadratic relation with `rw` + `module`, not by expanding entries again. Whole file: 7.6 s wall.
+Central scalars in a noncommutative `[Ring S] [Algebra R S]`: rewrite `algebraMap r * Y` to
+`r • Y` (`Algebra.algebraMap_eq_smul_one`, `← Algebra.smul_def`) and close with `module`;
+`simp [Algebra.left_comm]` hits maxRecDepth. `rw [pow_two]` with no argument rewrites `h ^ 2` (a
+scalar) before `V ^ 2`, so pass the base explicitly (`pow_two (V q)`).

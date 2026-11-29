@@ -1,4 +1,4 @@
-*The strict derived mass formula*
+*The strict derived mass formula is*
 
 $$
 \begin{aligned}
@@ -8,7 +8,7 @@ $$
 \end{aligned}
 $$
 
-*with each term derived (no fitting):*
+*where each term is taken from an earlier block, with no fitted parameter:*
 
 - *$\alpha = m_e \cdot 8G$ (Borromean prefactor;
  [binding scale](#conj:binding-scale-catalan));*
@@ -23,8 +23,7 @@ $$
  partition $(2,2) \vdash 4$ and the same $1/A$ normalisation, with
  $n_{pp} = Z(Z{-}1)/2$ and $n_{nn} = N(N{-}1)/2$);*
 
-*reproduces the atomic masses of all :refterm[isotopes]{#isotope-knot} from $\mathfrak{p}$
-through $^7$Li to sub-percent accuracy.*
+*Its comparison with the measured atomic masses of the :refterm[isotopes]{#isotope-knot} from $\mathfrak{p}$ through $^7$Li is given in [the comparison remark](#rem:derived-mass-formula-light-isotopes-comparison).*
 
 The categorical scorecard, the proton-neutron mass splitting, and the
 binding under-prediction pattern are collected in

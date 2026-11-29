@@ -4,7 +4,7 @@ import Mathlib.Topology.Algebra.Order.Field
 import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
-# QOU.BraidsKnots.nsi_q_deformed_kernel
+# QOU.BraidsAndKnots.nsi_q_deformed_kernel
 
 Content block
 [`lem:nsi-q-deformed-kernel`](../../../quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.md):
@@ -57,7 +57,7 @@ the lemma into its two honest parts:
 The resolving declaration `nsi_q_deformed_kernel` conjoins the two.
 -/
 
-namespace QOU.BraidsKnots
+namespace QOU.BraidsAndKnots
 
 open Filter Topology
 
@@ -184,7 +184,7 @@ theorem nsi_q_kernel_identification {E : Type*} [NormedAddCommGroup E]
 /-- **`q`-deformed commutator replaces `1/r²` with a hard kernel at
     `r = ℏ_q`** ([`lem:nsi-q-deformed-kernel`]) — the resolving
     declaration for `lean.ref`
-    `qou:QOU.BraidsKnots.nsi_q_deformed_kernel`.
+    `qou:QOU.BraidsAndKnots.nsi_q_deformed_kernel`.
 
     Conjoins the two parts of the manuscript lemma: (1) the
     identification of the inherited trace-side kernel with
@@ -256,4 +256,4 @@ theorem canonical_nsi_q_deformed_kernel (s t : ℝ) :
     (by show (2 : ℝ) ≠ 0; norm_num)
     (by show (2 : ℝ) ≠ 1; norm_num)
 
-end QOU.BraidsKnots
+end QOU.BraidsAndKnots

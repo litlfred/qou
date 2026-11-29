@@ -1,0 +1,231 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-29T03:21:10.095032+00:00",
+  "commitSha": "cc9494b800ab4d9240c00d915cdd3ab8ee771576",
+  "assertions": [
+    {
+      "name": "boo_4pt_connected_wick_matches_poissonized_plancherel",
+      "computed": "5.73047710332e-80",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-72",
+      "source": "BOO discrete-Bessel 4-pt connected Wick cumulant vs Poissonized partition sum at theta=1/1000 (95 dps)"
+    },
+    {
+      "name": "deliverable_1b_linear_response_zero_sum_but_sign_insufficient",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "Linear-response conditioning restores sum_v = 0 (<1e-90) while matching 5/8 signs at n=8 and 8/10 at n=10"
+    },
+    {
+      "name": "boo_rational_theta_series_depoissonization_exact_n3_to_n10",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact Q[[theta]] gauge-reduced BOO Bessel kernel + depoissCoeff == Plancherel nu_v(n) over Q for n=3..10"
+    },
+    {
+      "name": "boo_cauchy_contour_depoissonization_95dps_n4_to_n10",
+      "computed": "4.64216128693e-82",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "50-node complex Cauchy contour quadrature on |theta|=1/2 recovers exact rational nu_v(n) for n=4..10 (95 dps)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "boo-bessel-dpp-depoissonization",
+  "scriptFile": "boo_bessel_dpp_depoissonization_probe.py",
+  "scriptHash": "f45ce24073ac",
+  "scriptCommitSha": "cc9494b800ab4d9240c00d915cdd3ab8ee771576",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-75"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/boo_bessel_dpp_depoissonization_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/boo_bessel_dpp_depoissonization_probe.py"
+  },
+  "description": "Advances qou-g0n2 (Deliverables 1b & 2) at 85 dps + exact Fraction (0 float64), paired with HeckeTemperleyLieb/DeterminantalMayaBesselDepoissonization.lean. (1) Connected 4-point Maya particle-hole Wick cumulant of the Borodin\u2013Okounkov\u2013Olshanski discrete-Bessel kernel matches Poissonized Plancherel to < 1e-72 at theta = 1e-3. (2) Deliverable 1b: Gaussian linear-response conditioning on |lambda| at theta = n restores Sigma_v = 0 (< 1e-80) but fails to recover the fixed-n interior sign alternations of nu_v(n) = Cov_{Planch_n}(N_v, omega_3) (5/8 signs at n=8, 8/10 signs -+-----+++ vs -+-+-+-+++ at n=10), due to uncancelled quadratic |lambda|^2 fluctuation bias plus width-sqrt(n) Poisson smearing. (3) Deliverable 2: exact Q[[theta]] Nielsen-Bessel gauge series + binomial Cauchy depoissonization reproduces fixed-n Plancherel nu_v(n) with 0 rational error for n = 3..10 (without touching partitions or hook lengths), and 85-dps complex Cauchy contour quadrature on |theta| = 1/2 recovers n = 4..10 to < 1e-75 (10/10 signs at n=10). Open conjecture Cov_{Planch_n}(ln f^lambda, omega_3) < 0 for all n >= 4 remains open; no fit; nothing wired; q0-independent.",
+  "auditOnly": "docs/audits/2026-11-28-covariance-kernel-A1b-bessel-depoissonization.md",
+  "parameters": {
+    "compute_dps": 95,
+    "output_dps": 85
+  },
+  "data": {
+    "wick_4pt_theta_1e_minus_3_max_err": "5.730477103323609095010188033869679879192110801841295457371240558231590531842777930731e-80",
+    "linear_response_vs_exact_rows": [
+      {
+        "n": 4,
+        "poissonized_all_positive": true,
+        "var_L_minus_theta_abs": "1.44829e-12",
+        "sum_cov_lr_abs": "2.52257e-96",
+        "exact_nu_signs": "0-0+",
+        "linear_response_signs": "----",
+        "sign_matches": "1/4"
+      },
+      {
+        "n": 6,
+        "poissonized_all_positive": true,
+        "var_L_minus_theta_abs": "6.30577e-12",
+        "sum_cov_lr_abs": "4.80104e-95",
+        "exact_nu_signs": "-+-+-+",
+        "linear_response_signs": "-+---+",
+        "sign_matches": "5/6"
+      },
+      {
+        "n": 8,
+        "poissonized_all_positive": true,
+        "var_L_minus_theta_abs": "6.89546e-12",
+        "sum_cov_lr_abs": "1.10263e-94",
+        "exact_nu_signs": "--+-+-++",
+        "linear_response_signs": "-+----++",
+        "sign_matches": "5/8"
+      },
+      {
+        "n": 10,
+        "poissonized_all_positive": true,
+        "var_L_minus_theta_abs": "3.59413e-12",
+        "sum_cov_lr_abs": "1.41306e-94",
+        "exact_nu_signs": "-+-+-+-+++",
+        "linear_response_signs": "-+-----+++",
+        "sign_matches": "8/10"
+      }
+    ],
+    "exact_rational_boo_depoissonization_rows": [
+      {
+        "n": 3,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-2/3",
+          "2": "2/3",
+          "3": "0"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 4,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "0",
+          "2": "-2/3",
+          "3": "0",
+          "4": "2/3"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 5,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-1/3",
+          "2": "0",
+          "3": "0",
+          "4": "-4/3",
+          "5": "5/3"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 6,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-4/3",
+          "2": "7/3",
+          "3": "-7/3",
+          "4": "2/3",
+          "5": "-5/3",
+          "6": "7/3"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 7,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-1",
+          "2": "5/6",
+          "3": "1/6",
+          "4": "-4/3",
+          "5": "-5/6",
+          "6": "-1/6",
+          "7": "7/3"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 8,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-9/20",
+          "2": "-53/60",
+          "3": "139/60",
+          "4": "-29/10",
+          "5": "5/12",
+          "6": "-139/60",
+          "7": "119/60",
+          "8": "11/6"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 9,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-1063/1080",
+          "2": "113/135",
+          "3": "-149/360",
+          "4": "-8/135",
+          "5": "-385/216",
+          "6": "-7/9",
+          "7": "-343/270",
+          "8": "88/27",
+          "9": "143/120"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      },
+      {
+        "n": 10,
+        "nu_exact_from_boo_bessel_series": {
+          "1": "-2461/1260",
+          "2": "667/189",
+          "3": "-32/9",
+          "4": "587/270",
+          "5": "-617/189",
+          "6": "809/2520",
+          "7": "-581/216",
+          "8": "583/378",
+          "9": "2717/840",
+          "10": "143/216"
+        },
+        "sum_nu": "0",
+        "matches_plancherel_partitions_identically": true
+      }
+    ],
+    "cauchy_contour_max_err_n4_to_n10": "4.642161286925314538141205800403703542518557146667014898597863580964591301991304145769e-82",
+    "n10_exact_nu_signs": "-+-+-+-+++",
+    "n10_contour_nu_signs": "-+-+-+-+++"
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure symmetric-group Plancherel combinatorics and Borodin-Okounkov-Olshanski discrete-Bessel determinantal point process; no substrate q0 pin is read."
+}

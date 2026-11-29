@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "conj:diagrammatic-double-magic-lr-fusion",
-    "prop:torus-knot-shell-binding",
+    "rem:torus-knot-shell-binding",
   ],
   computation: {
     engine: "python",

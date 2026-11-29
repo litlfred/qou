@@ -61,9 +61,17 @@ For even $N$, the middle term $k = N/2$ gives
 $\mathrm{Cl}_3(\pi) = \sum_{j \geq 1} \cos(j\pi)/j^3 =
 \sum_{j \geq 1} (-1)^j/j^3 = -\frac{3}{4}\zeta(3)$ (alternating
 Dirichlet series for $\zeta(3)$), and the other $(N - 2)/2$
-pairs contribute symmetrically.  The closed form then takes the
-form recorded above ($N = 2$ in the table below verifies
-$-\frac{3}{4}\zeta(3)$ directly).
+pairs contribute symmetrically, so
+
+$$
+  \sum_{k = 1}^{N/2 - 1} \mathrm{Cl}_3(2\pi k/N)
+  \;=\;
+  \frac{1}{2}\Bigl( -\frac{N^2 - 1}{N^2} + \frac{3}{4} \Bigr) \zeta(3)
+  \;=\;
+  \frac{4 - N^2}{8 N^2}\, \zeta(3)
+$$
+
+(at $N = 4$ this is $\mathrm{Cl}_3(\pi/2) = -\frac{3}{32}\zeta(3)$).
 
 ### Verifications at small $N$
 
@@ -95,7 +103,7 @@ $$
   -\zeta(3),
 $$
 
-approaching from below.  The fractional remainder $\frac{1}{N^2}\zeta(3)$
+approaching from above, since $-\frac{N^2-1}{N^2}\zeta(3) = -\zeta(3) + \frac{\zeta(3)}{N^2}$.  The fractional remainder $\frac{1}{N^2}\zeta(3)$
 captures how close to "saturating" $\zeta(3)$ the orbit sum is.  This
 reflects the Riemann-sum interpretation:
 

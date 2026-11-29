@@ -561,7 +561,9 @@ compiles Mathlib from source; it's just slower.
 
 ```bash
 # After Steps 1-2 above (clone + insteadOf):
-nohup lake build QOU > /tmp/lake-build.log 2>&1 &
+# Launch with the Bash tool's run_in_background, not nohup/setsid (bean qou-6cm9:
+# detached jobs die at session boundaries).
+lake build QOU > /tmp/lake-build.log 2>&1
 # Monitor:
 tail -f /tmp/lake-build.log
 # Or sample progress:
@@ -839,8 +841,9 @@ ls .lake/packages/mathlib/Mathlib/Data/Real/Basic.lean   # mathlib SOURCE usuall
 
 # 1. Build a SINGLE module (its dep cone only), NOT all of QOU — far less to compile.
 #    Use -R: a stale "compiled configuration is invalid" error means reconfigure.
-ELAN_NO_OVERRIDE_NOTICE=1 nohup lake build -R QOU.Mass.MassVolDensity \
-  > /tmp/lake.log 2>&1 &
+#    Launch with the Bash tool's run_in_background, not nohup (bean qou-6cm9).
+ELAN_NO_OVERRIDE_NOTICE=1 lake build -R QOU.Mass.MassVolDensity \
+  > /tmp/lake.log 2>&1
 # 2. Watch for completion with a backgrounded until-loop (NOT foreground tail):
 ( while pgrep -f "lake build -R" >/dev/null; do sleep 30; done; tail -25 /tmp/lake.log ) &
 ```

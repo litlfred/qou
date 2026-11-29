@@ -70,8 +70,7 @@ $$
 where $c(x)$ and $h(x)$ are the content and hook length of the cell
 $x$ and $z_{-} = z - (q - q^{-1})$ is the negative-crossing loop
 value ([Markov axioms](#rem:markov-axioms-primitive)). This is the
-Ocneanu weight formula at framing ratio $a^2 = z/z_{-}$, verified
-exactly as a rational identity in $(q, z)$ for every $\lambda \vdash n \leq 5$.
+Ocneanu weight formula at framing ratio $a^2 = z/z_{-}$ \cite{jones1987}.
 
 A numerator factor vanishes exactly when $z/z_{-} = q^{-2c(x)}$. The
 argument that this fails at generic $q$ is a statement about generic
@@ -211,15 +210,40 @@ $z$, so the $n = 3$ system already pins the parameter for the whole
 tower, and the Ocneanu formula then returns
 $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$.
 
-*Status.* The elimination above is proved division-free, over a
-commutative domain, together with the spurious branch and the
-fibre-side antecedent. The
-general-$n$ closed form is *not* proved by induction: what is
-proved is the recursion $[m+2]_q + [m]_q = [2]_q [m+1]_q$ behind it
- plus fixed-$n$
-instances at $n = 3, 4$; the closed form itself is verified against
-every partition of $n \leq 7$ to a worst residual of
-$1.34 \times 10^{-51}$.
+*The closed form for general $n$.* The elimination above is
+division-free and holds over any commutative domain, as does the
+exclusion of the spurious branch. For general $n$ the weights follow
+from the Ocneanu formula of Step 2, whose value is the weight of a
+minimal idempotent of the block $\lambda$ (at $n = 3$ it returns
+$y_{(2,1)} = 1/[2]_q^2$, in agreement with the elimination). At
+$z = q^{3}/(q^{2}+1)$ the numerator factor is
+
+$$
+  z\,q^{c} - z_{-}\,q^{-c}
+  \;=\; \frac{q^{c+3} - q^{-c-1}}{q^{2}+1}
+  \;=\; \frac{q}{q^{2}+1}\,\bigl(q^{c+2} - q^{-c-2}\bigr)
+  \;=\; \frac{(q - q^{-1})\,[c+2]_q}{[2]_q},
+$$
+
+and the denominator factor is $q^{h} - q^{-h} = (q - q^{-1})[h]_q$, so
+
+$$
+  y_\lambda \;=\; [2]_q^{-n} \prod_{x \in \lambda} \frac{[c(x)+2]_q}{[h(x)]_q}.
+$$
+
+For $\lambda = (n-k, k)$ the first-row contents are $0, \dots, n-k-1$
+and the second-row contents are $-1, \dots, k-2$, so
+$\prod_x [c(x)+2]_q = [n-k+1]_q!\,[k]_q!$. The hook lengths are
+$n-k+1, \dots, n-2k+2$ followed by $n-2k, \dots, 1$ in the first row,
+and $k, \dots, 1$ in the second, so
+$\prod_x [h(x)]_q = [n-k+1]_q!\,[k]_q!\,/\,[n-2k+1]_q$. Hence
+
+$$
+  y_{(n-k,k)} \;=\; \frac{[\,n-2k+1\,]_q}{[2]_q^{\,n}}
+$$
+
+for every $n$ and every $0 \leq k \leq n/2$, and $y_\lambda = 0$ for
+$\ell(\lambda) \geq 3$ by Step 2.
 
 **Step 4: block-wise identification and selection.**
 Since $\tau = \mathrm{tr}_M$ as functionals, the uniqueness of the

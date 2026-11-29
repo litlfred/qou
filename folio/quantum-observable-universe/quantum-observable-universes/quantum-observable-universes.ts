@@ -246,7 +246,6 @@ export default chapter({
       blocks: [
         "algebraic-substrate-intro",
         "substrate-preamble",
-        "frobenius-hopf-substrate",
         "frobenius-hopf-substrate-remark",
         "brings-coordinate-ring",
         "brings-coordinate-ring-remark",
@@ -412,8 +411,6 @@ export default chapter({
         "categorical-instanton-remark",
         "categorical-instanton-exists",
         "categorical-instanton-exists-proof",
-        "categorical-instanton-unique",
-        "categorical-instanton-unique-proof",
         "categorical-irreducible",
         "categorical-irreducible-proof",
         "categorical-self-duality",

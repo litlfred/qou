@@ -18,4 +18,7 @@ export default proposition({
     "graded-mikusinski",
     "theorem-level",
   ],
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration depth_2_identification proves only that a map and an inverse supplied by the context structure Depth2IdentificationContext are mutually inverse, by projecting the structure's fields; the identification of the depth-2 quotient with $K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q}$ via the Bloch group and Suslin's isomorphism is not formalised." },
+  ],
 });

@@ -7,6 +7,7 @@ export default proposition({
     "Generation dictionary: leptons vs mesons at $H_3$",
   uses: ["def:categorical-meson"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration lepton_meson_crossing_match proves only the label arithmetic that each row's lepton index equals its meson label sum minus 3; the identification of the leptons, quarks and mesons with the stated braid words and torus knots is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-21",

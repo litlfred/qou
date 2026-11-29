@@ -2,6 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:weak-equiv-invariance",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration weak_equiv_invariance returns the invariance $\\tau_n = \\tau_m$ under weak equivalence from fields of the context class WeakEquivInvarianceContext, so it assumes the conclusion; a derivation from the cosimplicial crossed groupoid structure is not formalised." },
+  ],
   lean: { ref: "qou:QOU.LiftingDescent.weak_equiv_invariance",
     validation: "not_checked",
   },

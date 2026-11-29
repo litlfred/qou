@@ -10,6 +10,7 @@ export default lemma({
   uses: ["def:hadron"],
   proofs: ["prf:skein-mass-from-linking"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration skein_mass_from_linking is a definition of the decomposition as a proposition, from which only the torus-knot specialisation is derived; the evaluation of $\\mathfrak{m}$ on the terminal skein resolution is not formalised." },
     {
       kind: "note",
       date: "2026-11-28",

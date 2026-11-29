@@ -61,6 +61,10 @@
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
+#   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
+#              a page plus facts.json, the values it needs read from the
+#              library entry's tables (scripts/build-double-slit-sim.py); and
+#              the photon double-slit simulator, /en/simulations/photon-double-slit/.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
@@ -287,6 +291,21 @@ repo-files)
   mkdir -p "$DIR/contributing"
   cp LICENSE "$DIR/LICENSE.txt"
   python3 -I scripts/site-extras.py --contributing CONTRIBUTING.md --out "$DIR/contributing/index.html"
+  ;;
+simulations)
+  # The double-slit simulation, /en/simulations/double-slit/ (owner, 2026-11-28:
+  # "i only want sumulation ... we should not represent the paper - only what we
+  # need from the KG of ingested paper"). The page reads facts.json, which holds
+  # only the values the model needs, each with its row in the library entry's
+  # tables (library/arxiv-1210.6243v1/tables/). No paper page is built for it.
+  # Owner, later the same day: "Reference the buck paper and show the extracted
+  # figures side by side with predicted figures", so the page also carries the
+  # citation, the entry's extracted figures and a measured-vs-predicted table.
+  python3 -I scripts/build-double-slit-sim.py --out "$DIR/en/simulations/double-slit"
+  # The photon double-slit simulator (owner, 2026-11-28: "I want the the double
+  # slit quantum photon simulator"), sim:double-slit-analytical, copied as is.
+  mkdir -p "$DIR/en/simulations/photon-double-slit"
+  cp simulators/double_slit_simulator.html "$DIR/en/simulations/photon-double-slit/index.html"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

@@ -651,15 +651,6 @@ noncomputable def z2QOU [Nontrivial R] (h2 : IsUnit (2 : R)) :
   fibreFunctor := Action.forget (FreeFinModuleCat R) G ⋙ (isFreeFin R).ι
   frobenius_symmetric := frobenius_symmetric_A
   unitEndEquiv := unitEndEquivZ2
-  blocks := PUnit
-  centralIdem _ := 𝟙 _
-  centralIdem_idem _ := by simp
-  centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
-  centralIdem_complete := by simp
-  frobWeight _ := 1
-  frobWeight_isUnit _ := isUnit_one
-  dimQ _ := 1
-  dimQ_isUnit _ := isUnit_one
   differentialForms := kernelForkA
   differentialForms_isLimit := kernelForkA_isLimit
   adjointObj := Sgn
@@ -680,6 +671,21 @@ noncomputable def z2QOU [Nontrivial R] (h2 : IsUnit (2 : R)) :
     show 𝟙 Vf = (1 : R) • 𝟙 Vf
     rw [one_smul]
   exteriorSquare_antisym := detA_antisym
+
+/-- Companion `SemisimpleBlockData` witness for `z2QOU` (`qou-ig2d`). -/
+noncomputable def z2SemisimpleBlockData [Nontrivial R] (h2 : IsUnit (2 : R)) :
+    QOU.SemisimpleBlockData (z2QOU (R := R) h2).toQuantumUniverse :=
+  letI := (z2QOU (R := R) h2).catInst
+  letI := (z2QOU (R := R) h2).preInst
+  { blocks := PUnit
+    centralIdem := fun _ => 𝟙 _
+    centralIdem_idem := fun _ => by simp
+    centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
+    centralIdem_complete := by simp
+    frobWeight := fun _ => 1
+    frobWeight_isUnit := fun _ => isUnit_one
+    dimQ := fun _ => 1
+    dimQ_isUnit := fun _ => isUnit_one }
 
 theorem nonempty_qou_z2 [Nontrivial R] (h2 : IsUnit (2 : R)) :
     Nonempty (QOU.QuantumObservableUniverse.{w + 1, w, w} R) := ⟨z2QOU h2⟩
