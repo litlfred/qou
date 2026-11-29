@@ -117,8 +117,16 @@ def y_lambda_at(
     n: int,
     q_val: sp.Expr | float | None = None,
     workers: int | None = None,
+    *,
+    exact: bool = False,
 ) -> dict[tuple, sp.Expr]:
     """Jones-Markov y_λ(q) at H_n — registry convention **D** since 2026-08-09.
+
+    `exact=True` (opt-in, bean `qou-g1gz`): for an exact rational `q_val`
+    (`sympy.Rational`/`Integer`, `int`, `fractions.Fraction`) return y_λ as
+    exact `sympy.Rational`s from `y_lambda_su_n_symbolic`, instead of the
+    default 50-digit `sympy.Float`s. The default is unchanged, so no witness
+    moves. A float `q_val` with `exact=True` raises: it has no exact value.
 
     OWNER RULING: convention C excised. Every path below returned C
     (`y_λ(3,q₀) = (0.4153958, 0.2809296, 0.0227449)`, `z = 1/(√q+1/√q)`); this
@@ -172,6 +180,22 @@ def y_lambda_at(
     # symbol. (bean `qou-j320`; needed by the symbolic trace in
     # `computations/substrate/bar_involution_is_isospin_probe.py`.)
     _symbolic = bool(getattr(q_val, "free_symbols", None))
+    if exact and q_val is not None and not _symbolic:
+        # The numeric branch below returns sp.Float even for exact input, so a
+        # bare `== 0` on its output depends on the normalisation used
+        # (simplify vs nsimplify disagree on Float(0.0)). The hook-content
+        # formula is rational in q, so evaluate it exactly at the rational q.
+        from fractions import Fraction as _Fr
+        if isinstance(q_val, _Fr):
+            q_val = sp.Rational(q_val.numerator, q_val.denominator)
+        q_exact = sp.sympify(q_val)
+        if not q_exact.is_Rational:
+            raise TypeError(
+                f"y_lambda_at(exact=True) needs an exact rational q, got "
+                f"{type(q_val).__name__}; pass sympy.Rational, int or Fraction"
+            )
+        from y_lambda_su_n import y_lambda_su_n_symbolic as _y_su_n_sym
+        return {sh: sp.Rational(v) for sh, v in _y_su_n_sym(n, q_exact, 2).items()}
     if q_val is not None and not _symbolic:
         _y = _y_su_n(n, _mp.mpf(str(q_val)), 2)
         # 50, not 30. The `30` here was the binding L1 precision constraint on
