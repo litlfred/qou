@@ -19,28 +19,18 @@ operator-selection-LP machinery:
      a partition `λ` lies in the LP active set iff its primal
      constraint is tight.
 
-These are the two `sorry`s in
-`content/.../braids-and-knots/confinement-nf-partial-proof.lean`
-(theorems `strong_duality` + `complementary_slackness`).  Per
-AGENTS.md §3b-cond, axiomatising them as a class lets the two
-theorems be derived as `class.field` references rather than
-free-standing `sorry`s — the proper conditional-class locale for
-LP-theory inputs that aren't yet wired in Mathlib.
+The class `HasFiniteLPDuality lp` is purely a §3b-cond hypothesis carrier over the
+constraint-carrying structure `OperatorSelectionLP` (finite index `Λ`, primal/dual
+feasibility predicates `PrimalFeasible` / `DualFeasible`, proved `weak_duality`).
+No universal instance, `axiom`, or `sorry` is declared in this file: strong duality
+(`dualityGapZero` on a feasible primal-dual pair) is supplied per concrete LP
+certificate, while `complementary_slackness` and `theorem_1_via_class` are proved
+unconditionally below from feasibility + zero duality gap.
 
-The class is purely a hypothesis carrier; the trivial model fills
-both fields via the LP-theory citations (single `sorry` per
-field, with explicit `-- Ref: [schrijver1986theory]` per AGENTS.md
-§1).  When Mathlib gets a finite-dim LP-duality library
-(`Mathlib.Analysis.Convex.LinearProgramming` or similar), the
-trivial-model sorrys can be discharged unconditionally without
-touching the consumer side of the class.
-
-Bridge to `prop:confinement-nf-partial-proof`: a future refactor
-can add `[lpDuality : HasFiniteLPDuality lp]` to the hypotheses of
-`theorem_3_strong_duality` and `theorem_1_maximizer_in_active_set`,
-deriving them from `lpDuality.dualityGapZero` and
-`lpDuality.complementarySlackness` respectively — no `sorry`s in
-the consumer file, only in the trivial model.
+Bridge to `prop:confinement-nf-partial-proof`: consumers add
+`[hyp : HasFiniteLPDuality lp]` and derive zero duality gap via `theorem_3_via_class`
+and active-set tightness via `complementary_slackness` / `theorem_1_via_class`
+with zero `sorry`s and zero `axiom`s.
 
 LaTeX: `\label{def:lp-duality-hypothesis-class}`
 
@@ -248,11 +238,10 @@ every `lp`, via two false axioms. Removed, not completed: a caller must now
 supply the instance for their own LP, which is where the real LP-theory
 obligation belongs.
 
-Follow-up (bean `qou-7t1n`): to state Schrijver honestly, `OperatorSelectionLP`
-needs its constraint data plus feasibility/boundedness/optimality predicates,
-and the duality result should be conditional on those. That is a genuine
-modelling task, not a transcription fix, and is deliberately not attempted
-inside an unsoundness repair. -/
+Resolved (bean `qou-7t1n`, 2026-11-20): `OperatorSelectionLP` above now carries
+the full constraint data (`t`, `G`, `nTarget`, `M`), primal/dual feasibility
+predicates (`PrimalFeasible`, `DualFeasible`), proved `weak_duality`, and proved
+`complementary_slackness` conditional on `[HasFiniteLPDuality lp]`. -/
 
 /-- Theorem 3 of `prop:confinement-nf-partial-proof`: the certified optimal
     pair has zero duality gap (a projection: this *is* the hypothesis). -/

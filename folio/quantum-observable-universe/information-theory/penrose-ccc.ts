@@ -8,6 +8,6 @@ export default remark({
     "aeon", "jet-horizon",
   ],
   interprets: "def:aeon",
-  uses: [],
+  uses: ["def:big-bang-state"],
   cites: ["penrose2010"],
 });

@@ -20,6 +20,11 @@
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+  "cites": [
+    "references/huygens1673",
+    "references/huygens1690",
+    "references/abel1823"
+  ],
   "tags": [
     "wavefront",
     "dirac",

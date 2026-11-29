@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"
   ],
   "tags": [
     "electromagnetic",
@@ -30,7 +31,7 @@
     "descent-decomposition",
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.isEmCoupling_iff",
+  "leanRef": "qou:QOU.Archimedean.isEmCoupling_iff",
   "text": "em-coupling-projection.md",
   "provenance": "authored"
 }

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:topology-geometry-boundary-table-data",
   "kind": "table",
-  "title": "Data table from rem:topology-geometry-boundary",
+  "title": "Classification of observables into purely $q$-algebraic quantities and geometric period inputs",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-topology-geometry-boundary"
   ],

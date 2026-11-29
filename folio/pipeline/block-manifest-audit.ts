@@ -93,7 +93,7 @@
  * was bounded to one chapter. That miss is why `--diff` now warns on an
  * unlisted block and not only an unloadable one.
  *
- * `fred2005-formal-groups`, `bach2013-double-slit` and `visualizer` are clean
+ * `leitner2005-formal-groups`, `bach2013-double-slit` and `visualizer` are clean
  * on both levels. `unital-groebner-bases` carries a whole second generation of
  * itself — 2 of its 3 chapter directories
  * (`introduction`, `buchberger-and-pbw`, 8 blocks) are absent from the paper
@@ -149,7 +149,7 @@ async function classify(mdPath: string): Promise<Offender | null> {
 
 function listMarkdown(): string[] {
   return execSync(
-    `find ${REPO}/content -name '*.md' -not -path '*/.lake/*' -not -path '*/node_modules/*'`,
+    `find ${REPO}/folio -name '*.md' -not -path '*/.lake/*' -not -path '*/node_modules/*'`,
     { encoding: "utf8", maxBuffer: 1 << 28 },
   )
     .trim()
@@ -190,7 +190,7 @@ function blocksOnDisk(chapterDir: string, chapterName: string): string[] {
 }
 
 async function orphanSurvey(quiet: boolean): Promise<number> {
-  const contentDir = `${REPO}/content`;
+  const contentDir = `${REPO}/folio`;
   const papers = readdirSync(contentDir).filter(
     (d) => statSync(join(contentDir, d)).isDirectory() && existsSync(join(contentDir, d, `${d}.ts`)),
   );

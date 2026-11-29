@@ -13,7 +13,7 @@
   ],
   "label": "tbl:bar-involution-table7-data",
   "kind": "table",
-  "title": "Data table 7 from def:bar-involution",
+  "title": "Geometric action of the bar involution across structural layers",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],

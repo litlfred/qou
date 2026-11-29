@@ -1,6 +1,6 @@
 *The three preceding conjectures organize into a single ladder indexed by the deformation parameter $q$:*
 
-| $q$ regime | Aether state | Observation image |
+| $q$ regime | :refterm[Aether]{#aether} state | Observation image |
 |---|---|---|
 | Generic $q$ | Abelian anyons in $H_n(R, q)$ | Topological braiding matrices |
 | $q = e^{2\pi i / k}$ | Non-abelian anyons in $\mathrm{MTC}_k$ | Finite fusion / $F$- and $R$-matrices |

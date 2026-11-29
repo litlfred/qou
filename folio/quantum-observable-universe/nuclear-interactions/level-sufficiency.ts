@@ -2,6 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:level-sufficiency",
+  uses: [
+    "prop:confinement-topological",
+    "prop:confinement-sdp",
+    "def:confined-particle",
+  ],
   title:
     "Level sufficiency: Markov trace computable in the coarsest confinement algebra",
   lean: { ref: "qou:QOU.BraidsAndKnots.LevelSufficiency",

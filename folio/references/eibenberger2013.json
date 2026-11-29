@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "eibenberger2013",
+  "type": "article-journal",
+  "title": "Matter–wave interference of particles selected from a molecular library with masses exceeding 10 000 amu",
+  "author": [
+    {
+      "family": "Eibenberger",
+      "given": "Sandra"
+    },
+    {
+      "family": "Gerlich",
+      "given": "Stefan"
+    },
+    {
+      "family": "Arndt",
+      "given": "Markus"
+    },
+    {
+      "family": "Mayor",
+      "given": "Marcel"
+    },
+    {
+      "family": "Tüxen",
+      "given": "Jens"
+    }
+  ],
+  "container-title": "Physical Chemistry Chemical Physics",
+  "volume": "15",
+  "issue": "35",
+  "page": "14696-14700",
+  "issued": {
+    "date-parts": [
+      [
+        2013,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.1039/C3CP51500A",
+  "URL": "https://arxiv.org/abs/1310.8343",
+  "note": "Phys. Chem. Chem. Phys. 15 (2013), no. 35, 14696-14700 (arXiv:1310.8343). Kapitza-Dirac-Talbot-Lau near-field matter-wave interferometry of functionalized oligoporphyrin molecules exceeding 10,000 u (810 atoms). Verified via OpenAlex & arXiv APIs (2026-11-28)."
+}

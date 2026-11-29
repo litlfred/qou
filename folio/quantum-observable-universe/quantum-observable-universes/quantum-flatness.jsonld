@@ -27,7 +27,7 @@
   "defines": [
     "quantum-flatness"
   ],
-  "leanRef": "qou:QOU.Core.QuantumObservableUniverse.IsQuantumFlat",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.IsQuantumFlat",
   "text": "quantum-flatness.md",
   "leanSource": "quantum-flatness.lean",
   "provenance": "authored"

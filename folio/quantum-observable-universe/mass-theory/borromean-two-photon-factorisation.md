@@ -63,5 +63,5 @@ $(\sigma_0\sigma_1^{-1})^3$.
 is a product of two photons, each reduced to its vertex term, with weights set by the two eigenvalues
 $q$ and $-q^{-1}$ of $\sigma_i$. It does not select $\beta_{\mathrm{Bor}}$: products of
 two such photons reach almost every element of $H_3(q)$. It changes no number. Because the two
-factors commute, the order of the photons cannot distinguish the proton from the
-neutron.
+factors commute, the order of the photons cannot distinguish the :refterm[proton]{#categorical-proton} from the
+:refterm[neutron]{#categorical-neutron}.

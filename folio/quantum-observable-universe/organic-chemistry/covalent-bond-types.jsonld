@@ -27,6 +27,9 @@
     "electron",
     "molecular"
   ],
+  "defines": [
+    "covalent-bond-types"
+  ],
   "leanRef": "qou:QOU.Organic.CovalentBond",
   "text": "covalent-bond-types.md",
   "leanSource": "covalent-bond-types.lean",

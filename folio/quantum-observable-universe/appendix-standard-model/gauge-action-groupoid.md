@@ -1,4 +1,4 @@
-Let $R$ be an additive abelian group of action values. A **gauge action groupoid** over $R$ is a groupoid $\mathbf{G}$ — objects the *topological states* (knot and braid configurations), morphisms the *gauge transformations* (reversible deformations, braiding operations, cobordism moves) — equipped with an action functional
+Let $R$ be an additive abelian group of action values. A **:defterm[gauge action groupoid]{#gauge-action-groupoid}** over $R$ is a groupoid $\mathbf{G}$ — objects the *topological states* (knot and braid configurations), morphisms the *gauge transformations* (reversible deformations, braiding operations, cobordism moves) — equipped with an action functional
 
 $$
   \mathrm{act} \colon \mathrm{Hom}_{\mathbf{G}}(X, Y) \to R

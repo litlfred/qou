@@ -26,6 +26,9 @@
     "jet-bundle",
     "frobenius-hopf"
   ],
+  "defines": [
+    "recursive-brane-tower"
+  ],
   "leanRef": "qou:QOU.RecursiveBraneTower",
   "text": "recursive-brane-tower.md",
   "leanSource": "recursive-brane-tower.lean",

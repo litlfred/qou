@@ -13,7 +13,7 @@
   ],
   "label": "prf:strangelet-crossing-energy",
   "kind": "proof",
-  "title": "Proof of strangelet crossing energy",
+  "title": "Proof of Crossing energy of strange quark matter is purely strong",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-strangelet-crossing-energy"
   ],

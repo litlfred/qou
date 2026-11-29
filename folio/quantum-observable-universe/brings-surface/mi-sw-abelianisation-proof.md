@@ -3,7 +3,7 @@ The proof proceeds in three steps.
 *Step 1: Abelianisation of the connection.*
 By
 ([Cartan reduction recovers the SW differential](#lem:mi-sw-abelianisation-cartan)),
-the connection on the exceptional divisor $\mathcal{S}_c$ reduces to its
+the connection on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c$ reduces to its
 Cartan component $A^0 = X\, dz = \lambda_{\mathrm{SW}}$.
 
 *Step 2: :refterm[Quantum flatness]{#quantum-flatness} and the $2$-form datum.*
@@ -22,11 +22,11 @@ yields the absolute value of the period.
 *Step 3: Jet prolongation and vertical degree.*
 At vertical degree $n = 0$ the Killing-form projection onto $J^0$
 recovers the base differential $\lambda_{\mathrm{SW}}^{(0)} = X\, dz$
-and the electron period $a_D^{(e)}$.  At vertical degree $n \geq 1$ the
+and the :refterm[electron]{#electron-knot} period $a_D^{(e)}$.  At vertical degree $n \geq 1$ the
 ([jet prolongation](#prop:jet-prolongation)) lifts the
 connection to $J^n E$, replacing $X\, dz$ with the $n$-th prolonged
 differential $\lambda_{\mathrm{SW}}^{(n)}$: the $1$-jet component is
-$dX$ (the implicit derivative of the color tube
+$dX$ (the implicit derivative of the :refterm[color tube]{#color-tube-fibers}
 cubic), and higher jets follow by induction.
 The MI integral at jet level $n$ is the abelian integral of
 $\lambda_{\mathrm{SW}}^{(n)}$ over $\mathcal{S}_c$ by the same argument as

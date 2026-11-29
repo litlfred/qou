@@ -1,4 +1,4 @@
-The **classical Riemann zeta function** $\zeta(s)$ is the convergent Dirichlet series and Euler product
+The **:defterm[classical Riemann zeta function]{#classical-riemann-zeta}** $\zeta(s)$ is the convergent Dirichlet series and Euler product
 
 $$
 \zeta(s) = \prod_{p \text{ prime}} \frac{1}{1 - p^{-s}}

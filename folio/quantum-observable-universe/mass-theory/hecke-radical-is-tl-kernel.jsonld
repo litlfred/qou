@@ -29,7 +29,7 @@
     "trace-convention",
     "hecke"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TLKernelEquality.mem_tlKernelPulled_iff",
+  "leanRef": "qou:QOU.IwahoriHecke.TLKernelEquality.mem_tlKernelPulled_iff",
   "text": "hecke-radical-is-tl-kernel.md",
   "provenance": "authored"
 }

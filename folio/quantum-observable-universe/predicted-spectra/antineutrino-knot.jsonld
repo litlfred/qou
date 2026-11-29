@@ -23,7 +23,10 @@
     "fermion",
     "beta-decay"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.Antineutrino",
+  "defines": [
+    "antineutrino-knot"
+  ],
+  "leanRef": "qou:QOU.Archimedean.Antineutrino",
   "text": "antineutrino-knot.md",
   "leanSource": "antineutrino-knot.lean",
   "provenance": "authored"

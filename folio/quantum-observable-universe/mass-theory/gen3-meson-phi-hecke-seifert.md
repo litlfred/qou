@@ -1,4 +1,4 @@
-*The third-generation meson built on the torus knot $T(2,7)$ has mass ratio:*
+*The third-generation :refterm[meson]{#categorical-meson} built on the torus knot $T(2,7)$ has mass ratio:*
 
 $$
   \frac{\mathfrak{m}_X}{\mathfrak{m}_\pi}

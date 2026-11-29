@@ -1,0 +1,54 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "jackson1905",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 507,
+      "entry": {
+        "id": "jackson1905",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1112/plms/s2-2.1.192"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:07:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via OpenAlex API (DOI 10.1112/plms/s2-2.1.192, Proc. London Math. Soc. s2-2(1), 192-220, 1905).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Primary source introducing Jackson first- and second-kind basic (q-)Bessel power series and contiguity relations.",
+          "keyResults": [
+            {
+              "locator": "Sections 1-4 (pp. 192-206)",
+              "statement": "Defines basic Bessel functions J_nu^{(1)}(x; q) and J_nu^{(2)}(x; q) and derives their basic recurrence relations.",
+              "useForFolio": "Primary mathematical reference for prop:jackson-q-bessel-contiguity-recurrence and rem:brings-q-hyperbolic-geometry.",
+              "targets": [
+                "prop:jackson-q-bessel-contiguity-recurrence",
+                "rem:brings-q-hyperbolic-geometry"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks / Lean formalization."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:07:00Z"
+        }
+      }
+    }
+  ]
+}

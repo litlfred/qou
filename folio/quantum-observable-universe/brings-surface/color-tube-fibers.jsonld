@@ -21,6 +21,9 @@
     "brings-surface",
     "color-tube"
   ],
+  "defines": [
+    "color-tube-fibers"
+  ],
   "leanRef": "qou:QOU.Confinement.ColorTubeFibers",
   "text": "color-tube-fibers.md",
   "leanSource": "color-tube-fibers.lean",

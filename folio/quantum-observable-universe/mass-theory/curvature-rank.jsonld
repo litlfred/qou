@@ -27,6 +27,9 @@
     "hecke",
     "reduction"
   ],
+  "defines": [
+    "curvature-rank"
+  ],
   "leanRef": "qou:QOU.WedderburnMass.curvatureRank",
   "text": "curvature-rank.md",
   "leanSource": "curvature-rank.lean",

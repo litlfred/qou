@@ -13,7 +13,7 @@
   ],
   "label": "prf:exterior-square-borromean",
   "kind": "proof",
-  "title": "Proof of exterior square borromean",
+  "title": "Proof of $45 = \\dim_q \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean"
   ],

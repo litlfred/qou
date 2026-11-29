@@ -26,6 +26,7 @@ how every session tracks its work-plan and how agents hand off across sessions.
 - [`pending-show.md`](pending-show.md) — read-only "what is this session
   working on?" display.
 - [`idle-backlog.md`](idle-backlog.md) — pull right-scoped beans while idle.
+- [`epic-continuity-and-stall-handover.md`](epic-continuity-and-stall-handover.md) — write-ahead epic checkpointing at dispatch time (`checkpoint:` / `handover:` / `triage:` / `reentry:` notes on `origin/cat/cat-harness/beans`, never mutating claimed child beans) + 5-step non-destructive stall takeover and returning-agent re-entry via `scripts/swarm-handover-snapshot.py`.
 - [`prepare-merge-auto.md`](prepare-merge-auto.md) & [`integration-watcher.md`](integration-watcher.md) §5g.6 — post-merge bean reconciliation onto `origin/cat/cat-harness/beans`.
 
 **Install the CLI:** [`scripts/install-beans.sh`](../../scripts/install-beans.sh)

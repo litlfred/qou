@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jonsson1961",
+  "type": "article-journal",
+  "title": "Elektroneninterferenzen an mehreren künstlich hergestellten Feinspalten",
+  "author": [
+    {
+      "family": "Jönsson",
+      "given": "Claus"
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "161",
+  "issue": "4",
+  "page": "454-474",
+  "issued": {
+    "date-parts": [
+      [
+        1961,
+        8
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01342460",
+  "URL": "https://doi.org/10.1007/BF01342460",
+  "note": "Zeitschrift für Physik 161 (1961), no. 4, 454-474. First experimental demonstration of free-electron Fraunhofer diffraction through micro-fabricated copper double and multiple slits (50 keV electron beam). Verified via Crossref & OpenAlex APIs (2026-11-28)."
+}

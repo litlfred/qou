@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quantum-pressure",
+  defines: ["quantum-pressure"],
   title: "Quantum pressure",
   tags: [
     "pressure",

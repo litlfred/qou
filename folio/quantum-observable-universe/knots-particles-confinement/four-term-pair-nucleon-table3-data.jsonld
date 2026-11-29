@@ -13,7 +13,7 @@
   ],
   "label": "tbl:four-term-pair-nucleon-table3-data",
   "kind": "table",
-  "title": "Data table 3 from conj:four-term-pair-nucleon",
+  "title": "Normal-form basis expansion of the neutron state from four-term photon pair production",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-four-term-pair-nucleon"
   ],

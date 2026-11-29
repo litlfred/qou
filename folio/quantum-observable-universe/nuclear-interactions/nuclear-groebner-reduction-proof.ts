@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:nuclear-groebner-reduction",
-  title: "Proof of nuclear groebner reduction",
+  title: "Proof of Unique nuclear normal form via Gröbner reduction in $H_n(q)$",
   uses: ["prop:nuclear-groebner-reduction", "def:hecke-normal-form"],
   cites: ["bokut2001", "bergman1978"],
   authorNotes: [

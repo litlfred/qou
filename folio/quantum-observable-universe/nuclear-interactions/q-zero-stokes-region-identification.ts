@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Aether $q_0$ identification via Stokes region of the generating function (over $\\mathbb{Z}[q, q^{-1}]$)",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification",
+    ref: "qou:QOU.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification",
     validation: "not_checked",
   },
   uses: ["prop:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],

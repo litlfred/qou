@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nenciu1993",
+  "type": "article-journal",
+  "title": "Linear adiabatic theory. Exponential estimates",
+  "author": [
+    {
+      "family": "Nenciu",
+      "given": "Gheorghe"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "152",
+  "issue": "3",
+  "page": "479-496",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02096616",
+  "URL": "https://doi.org/10.1007/BF02096616"
+}

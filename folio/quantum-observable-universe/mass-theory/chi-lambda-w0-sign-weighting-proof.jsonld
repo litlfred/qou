@@ -13,7 +13,7 @@
   ],
   "label": "prf:chi-lambda-w0-sign-weighting",
   "kind": "proof",
-  "title": "Proof of chi lambda w0 sign weighting",
+  "title": "Proof of Long-element $\\chi_\\lambda(w_0)$ sign-character weighting of the $c_k$ chain at $H_3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chi-lambda-w0-sign-weighting"
   ],

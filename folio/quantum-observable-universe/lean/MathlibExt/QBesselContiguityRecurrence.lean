@@ -112,6 +112,40 @@ theorem qbessel_second_order_recurrence (q a : K) (c : ℕ → K)
   rw [qbessel_second_order_factor]
   linear_combination hrec k
 
+/-- **Finite `q`-Pochhammer symbol** `(x; q)_k = ∏_{j<k} (1 - x q^j)`. -/
+def qPochhammer (x q : K) (k : ℕ) : K :=
+  ∏ j ∈ Finset.range k, (1 - x * q ^ j)
+
+@[simp] theorem qPochhammer_zero (x q : K) : qPochhammer x q 0 = 1 := by
+  simp [qPochhammer]
+
+theorem qPochhammer_succ (x q : K) (k : ℕ) :
+    qPochhammer x q (k + 1) = qPochhammer x q k * (1 - x * q ^ k) := by
+  simp [qPochhammer, Finset.prod_range_succ]
+
+/-- Explicit power-series coefficient of Jackson's first-kind `q`-Bessel function
+`J_ν^{(1)}(x; q)` (with `a = q^ν`): `A_k = (-1)^k / ((q; q)_k (a q; q)_k)`. -/
+def jacksonFirstCoeff (q a : K) (k : ℕ) : K :=
+  (-1 : K) ^ k / (qPochhammer q q k * qPochhammer (a * q) q k)
+
+/-- **Forward first-kind Jackson `q`-Bessel contiguity in index `k`.**
+The explicit `q`-Pochhammer power-series coefficients `jacksonFirstCoeff q a k` satisfy the
+first-order `q`-holonomic recurrence `A_{k+1} (1 - q^{k+1})(1 - a q^{k+1}) = -A_k`. -/
+theorem jacksonFirstCoeff_recurrence (q a : K) (k : ℕ)
+    (hD : (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0) :
+    jacksonFirstCoeff q a (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
+      = -jacksonFirstCoeff q a k := by
+  unfold jacksonFirstCoeff
+  rw [qPochhammer_succ, qPochhammer_succ]
+  have hden :
+      (qPochhammer q q k * (1 - q * q ^ k)) * (qPochhammer (a * q) q k * (1 - a * q * q ^ k))
+        = (qPochhammer q q k * qPochhammer (a * q) q k)
+          * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))) := by
+    rw [show q * q ^ k = q ^ (k + 1) by rw [← pow_succ'],
+      show a * q * q ^ k = a * q ^ (k + 1) by rw [mul_assoc, ← pow_succ']]
+    ring
+  rw [hden, ← div_div, div_mul_cancel₀ _ hD, pow_succ, mul_neg_one, neg_div]
+
 /-- **Jackson's First Kind q-Bessel coefficient ratio.**
 Associated with the quantum hyperbolic plane `SU_q(1,1)`, its ratio is
 `r_k = -1 / [(1-q^{k+1})(1-a q^{k+1})]` (with `a = q^ν`).
@@ -128,6 +162,35 @@ theorem qbessel_first_kind_coeff_closed_form (q a : K) (c : ℕ → K)
   refine first_order_solution (qbesselFirstKindRatio q a) c (fun n => ?_) k
   rw [qbesselFirstKindRatio, div_mul_eq_mul_div, eq_div_iff (hD n)]
   linear_combination hrec n
+
+/-- Explicit power-series coefficient of Jackson's second-kind `q`-Bessel function
+`J_ν^{(2)}(x; q)` (with `a = q^ν`, so `a^k q^{k²} = q^{k(k+ν)}`):
+`B_k = (-1)^k a^k q^{k²} / ((q; q)_k (a q; q)_k)`. -/
+def jacksonSecondCoeff (q a : K) (k : ℕ) : K :=
+  ((-1 : K) ^ k * a ^ k * q ^ (k ^ 2)) / (qPochhammer q q k * qPochhammer (a * q) q k)
+
+/-- **Forward second-kind Jackson `q`-Bessel contiguity in index `k`.**
+The explicit `q`-Pochhammer power-series coefficients `jacksonSecondCoeff q a k` satisfy the
+first-order `q`-holonomic recurrence `B_{k+1} (1 - q^{k+1})(1 - a q^{k+1}) = -(a q^{2k+1}) B_k`. -/
+theorem jacksonSecondCoeff_recurrence (q a : K) (k : ℕ)
+    (hD : (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0) :
+    jacksonSecondCoeff q a (k + 1) * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)))
+      = -(a * q ^ (2 * k + 1)) * jacksonSecondCoeff q a k := by
+  unfold jacksonSecondCoeff
+  rw [qPochhammer_succ, qPochhammer_succ]
+  have hden :
+      (qPochhammer q q k * (1 - q * q ^ k)) * (qPochhammer (a * q) q k * (1 - a * q * q ^ k))
+        = (qPochhammer q q k * qPochhammer (a * q) q k)
+          * ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))) := by
+    rw [show q * q ^ k = q ^ (k + 1) by rw [← pow_succ'],
+      show a * q * q ^ k = a * q ^ (k + 1) by rw [mul_assoc, ← pow_succ']]
+    ring
+  have hnum :
+      (-1 : K) ^ (k + 1) * a ^ (k + 1) * q ^ ((k + 1) ^ 2)
+        = -(a * q ^ (2 * k + 1)) * ((-1 : K) ^ k * a ^ k * q ^ (k ^ 2)) := by
+    rw [show (k + 1) ^ 2 = k ^ 2 + (2 * k + 1) by ring, pow_add, pow_succ, pow_succ]
+    ring
+  rw [hden, hnum, ← div_div, div_mul_cancel₀ _ hD, mul_div_assoc]
 
 /-- **Jackson's Second Kind q-Bessel coefficient ratio.**
 Also associated with `SU_q(1,1)`, its ratio is
@@ -184,3 +247,16 @@ theorem lever1_habiro_closed_form (q a : K) (D : ℕ → K)
   exact qbessel_coeff_closed_form q a D hD hrec k
 
 end QOU.QBeta
+
+namespace QOU.Nuclear.QBeta
+export QOU.QBeta (
+  first_order_solution qbesselRatio qbessel_coeff_closed_form
+  geometric_of_constant_ratio qbessel_second_order_factor qbessel_second_order_recurrence
+  qPochhammer qPochhammer_zero qPochhammer_succ
+  jacksonFirstCoeff jacksonFirstCoeff_recurrence
+  qbesselFirstKindRatio qbessel_first_kind_coeff_closed_form
+  jacksonSecondCoeff jacksonSecondCoeff_recurrence
+  qbesselSecondKindRatio qbessel_second_kind_coeff_closed_form
+  lever1HabiroRatio lever1_habiro_closed_form
+)
+end QOU.Nuclear.QBeta

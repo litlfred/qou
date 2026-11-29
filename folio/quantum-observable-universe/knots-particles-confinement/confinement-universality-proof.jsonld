@@ -13,7 +13,7 @@
   ],
   "label": "prf:confinement-universality",
   "kind": "proof",
-  "title": "Proof of confinement universality",
+  "title": "Proof of Confinement universality: the confinement stage depends only on the flavours",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-universality"
   ],

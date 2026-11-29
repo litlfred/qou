@@ -1,4 +1,4 @@
-These examples work the complete transfer matrix computation for small nuclei by hand. The light nuclei are small enough that the abstract construction can be verified by eye. Walking through them makes the $\binom{A}{2}$ cost concrete: one transfer-matrix multiplication per nucleon pair.
+These examples work the complete :refterm[transfer matrix]{#transfer-matrix-operator} computation for small nuclei by hand. The light nuclei are small enough that the abstract construction can be verified by eye. Walking through them makes the $\binom{A}{2}$ cost concrete: one transfer-matrix multiplication per nucleon pair.
 
 Throughout these symbolic formulas, $z = q^3/(q^2+1) = q^2/[2]_q$ denotes the Markov trace weight ($z(q_0^{(p)}) \approx 0.612688$). Because both $z(q)$ and the transfer matrices $T(c, d) \in \mathrm{M}_2(\mathbb{Z}[\tfrac{1}{2}][q^{\pm 1}])$ are rational functions of integer powers of $q$, every factor $\hat{V}_i(q)$ and nuclear Skein polynomial $P_{\mathcal{N}}(q)$ lies in $\mathbb{Q}(q)$ with no half-integer powers $q^{1/2}$.
 

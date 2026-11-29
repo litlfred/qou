@@ -24,7 +24,7 @@
     "wedderburn",
     "categorical"
   ],
-  "leanRef": "qou:QOU.Core.QBetaEnergyDictionary.boltzmann_energyOf",
+  "leanRef": "qou:QOU.Thermo.boltzmann_energyOf",
   "text": "beta-eq-ln-q-dictionary.md",
   "provenance": "authored"
 }

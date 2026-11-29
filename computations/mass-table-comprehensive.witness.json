@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T15:19:21.743346+00:00",
-  "commitSha": "e8c9a97154c2256e71fa925f668e7aa5b99d5c17",
+  "computedAt": "2026-11-28T22:40:59.092622+00:00",
+  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "assertions": [
     {
       "name": "all_A_leq_4_masses_computed",
@@ -22,16 +22,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2718,
+  "durationMs": 4906,
   "computation": "mass-table-comprehensive",
   "scriptFile": "mass_table_comprehensive.py",
-  "scriptHash": "1463da1a0dd6",
-  "scriptCommitSha": "edf4d8dfb26231d0719251d08c6f45306204ef94",
+  "scriptHash": "9a30331ce5f1",
+  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
+    "compute_dps": 95,
+    "output_dps": 85,
     "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-85"
   },
   "environment": {
     "python": "3.13.12",
@@ -42,7 +42,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -23090,7 +23090,7 @@
         "A": 54,
         "m_approx_MeV": "50561.947888",
         "m_symbolic_MeV": "50561.947888",
-        "m_observed_MeV": "50231.142140",
+        "m_observed_MeV": "50231.142139",
         "m_err_pct_approx": "0.6586",
         "m_err_pct_sym": "0.6586",
         "B_pred_MeV": "128.165062",
@@ -404303,21 +404303,21 @@
       "binding_computed": 14970,
       "gated_on_phase2": 14968,
       "nucleon_path": "family_a",
-      "linking_weight_family_a": "2.53277965639939149205151450175804123232616047053512958177696",
+      "linking_weight_family_a": "2.532779656399391492051514501758041232326160470535129581776963097641467710276703426773",
       "vol_density_borromean_q": null,
       "delta_m_over_M_N": null,
-      "m_p_pred_MeV": "938.272089427324247363940000000000000000000000000000000000000",
-      "m_n_pred_MeV": "939.108522306748939071231000000000000000000000000000000000000",
+      "m_p_pred_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_n_pred_MeV": "939.1085223067489390712310000000000000000000000000000000000000000000000000000000000000",
       "production_tier": "VolDensity(𝓑₃, q) via PROVED Family A linking_weight + flavor-split (PROVED) — PR #1080 canonical framing",
       "research_tier_not_used": "Strategy I linking_weight = Family A − G·h² (conjectural bijection, PURGED 2026-05-24 per PR #985)"
     },
     "q3f7_colour_weight_offset_reconciliation": {
-      "historical_h3_mixture_d_ln_V": "0.000211454964219843047061891874522288110554455481489800948938778",
-      "single_crossing_d_ln_fpn": "0.000141484651637392967578882242168129842283269126163650228036066",
-      "exact_historical_ratio_dlnV_over_dlnfpn": "1.49454348420615279665954592239893050161273935831333495612159",
-      "historical_dB_qCLT_MeV": "-0.000791784583415598874566421477451212325096883905198523874182944",
+      "historical_h3_mixture_d_ln_V": "0.0002114549642198430470618918745222881105544554814898009489387779232757311397726115352489",
+      "single_crossing_d_ln_fpn": "0.0001414846516373929675788822421681298422832691261636502280360660166030008607721507530539",
+      "exact_historical_ratio_dlnV_over_dlnfpn": "1.494543484206152796659545922398930501612739358313334956121585167108457647218557676550",
+      "historical_dB_qCLT_MeV": "-0.0007917845834155988745664214774512123250968839051985238741829438620196969331501995385427",
       "historical_dB_qCLT_6dp": "-0.000792",
-      "live_markov_dB_qCLT_MeV": "-0.000529783570557109671806506934136665622728677035888464902595890",
+      "live_markov_dB_qCLT_MeV": "-0.0005297835705571096718065069341366656227286770358884649025958903246445501772630416542284",
       "live_ratio_dlnV_over_dlnfpn": "1",
       "explanation": "Reconciles bean qou-q3f7: at 543e30adfd (2026-08-26), atom_per_generator_volumes evaluated the H_3 mixture w_sym*(q+d) + w_std*(z+d) + w_alt*(-q^-1+d), giving d(ln V_mix)/d(ln f_pn) = 1.494543484206153 (distinct from 3/2) and -alpha*d(ln V_mix) = -0.000791784583416 MeV (-0.000792 MeV at 6 dp, whose 6-dp quotient yielded 1.4949). Under the 2026-11-18 Markov-trace volume V_full = z*a + b = f_pn, the live ratio is 1."
     },
@@ -404361,5 +404361,6 @@
     "H_3 vs H_{3A}: the per-generator Wedderburn volumes feeding the q-CLT column use H_3 weights at every A. For A > 1 the atomic braid lives in H_{3A}(q), so the weights are systematically wrong (audit 2026-05-25-h3-vs-h3a-legacy-bug-audit.md). The correct sum over partitions of 3A is infeasible beyond A ≈ 12 — p(36) ≈ 18,000 and p(120) ≈ 1.8e9 — so no substitution can fix these rows; treat A > 12 as a coarse diagnostic. Measured shape: B_pred/B_AME falls to a plateau of ≈ 0.28 for A ≥ 12, i.e. the model gives ≈ 2.5 MeV per nucleon where nature gives ≈ 8."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "proton-ratio substrate pin q_at(95) for comprehensive mass table"
 }

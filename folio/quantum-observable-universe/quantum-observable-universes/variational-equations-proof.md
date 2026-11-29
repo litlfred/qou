@@ -23,7 +23,7 @@ integration by parts (via non-degeneracy of $\int_A$) yields
 $\nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla] = J_\psi$.
 The commutator term $q \cdot [F_\nabla, \star_q F_\nabla]$ arises from
 the non-commutativity of the $q$-deformed wedge product; it vanishes
-when $q = 1$ (the abelian/classical limit).
+when $q = 1$ (the abelian/:refterm[classical limit]{#classical-limit-functor}).
 
 *Item (3): Vary $\psi$.*
 The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is linear

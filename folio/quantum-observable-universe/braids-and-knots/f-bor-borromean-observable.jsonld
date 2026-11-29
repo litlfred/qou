@@ -32,6 +32,9 @@
     "lean-proved-building-blocks",
     "h-expansion-rational"
   ],
+  "defines": [
+    "f-bor-borromean-observable"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.F_Bor",
   "text": "f-bor-borromean-observable.md",
   "leanSource": "f-bor-borromean-observable.lean",

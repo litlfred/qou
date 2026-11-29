@@ -30,7 +30,7 @@
     "bar-invariance",
     "leibniz-propagation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.c5_decomposition_via_quantum_two",
+  "leanRef": "qou:QOU.BraidKnot.c5_decomposition_via_quantum_two",
   "text": "c5-involution-leibniz-decomposition.md",
   "leanSource": "c5-involution-leibniz-decomposition.lean",
   "provenance": "authored"

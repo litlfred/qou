@@ -1,4 +1,4 @@
-Let a molecule be assembled from $k$ sub-units carrying strand counts $n_1,\dots,n_k$. The **molecular strand-partition** is the composition
+Let a molecule be assembled from $k$ sub-units carrying strand counts $n_1,\dots,n_k$. The **:defterm[molecular strand-partition]{#molecular-strand-partition}** is the composition
 
 $$
   \lambda = (n_1,\dots,n_k), \qquad |\lambda| = \sum_{i=1}^{k} n_i = N,

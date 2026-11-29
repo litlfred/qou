@@ -1,7 +1,7 @@
-An atom $\mathcal{A}(p,n)$ constitutes a noble gas if and only if its electron cloud $p \cdot e^-$ decomposes into a disjoint union of closed sub-Hopf links. Every shell has no free linking site.
+An atom $\mathcal{A}(p,n)$ constitutes a noble gas if and only if its :refterm[electron]{#electron-knot} cloud $p \cdot e^-$ decomposes into a disjoint union of closed sub-Hopf links. Every shell has no free linking site.
 
 **Statement.**
-Let $\mathcal{A}(p,n)$ be a stable atom with electron cloud $\mathcal{E} = p \cdot e^-$. The atom $\mathcal{A}$ is chemically inert (noble) if and only if a partition
+Let $\mathcal{A}(p,n)$ be a :refterm[stable atom]{#stable-atom} with electron cloud $\mathcal{E} = p \cdot e^-$. The atom $\mathcal{A}$ is chemically inert (noble) if and only if a partition
 
 $$
   \mathcal{E} = S_1 \sqcup S_2 \sqcup \cdots \sqcup S_k

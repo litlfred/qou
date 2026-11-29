@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kogut-susskind1975",
+  "type": "article-journal",
+  "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+  "author": [
+    {
+      "family": "Kogut",
+      "given": "John"
+    },
+    {
+      "family": "Susskind",
+      "given": "Leonard"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "11",
+  "issue": "2",
+  "page": "395-408",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.11.395",
+  "URL": "https://doi.org/10.1103/PhysRevD.11.395"
+}

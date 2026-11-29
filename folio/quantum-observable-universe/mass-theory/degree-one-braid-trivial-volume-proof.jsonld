@@ -13,7 +13,7 @@
   ],
   "label": "prf:degree-one-braid-trivial-volume",
   "kind": "proof",
-  "title": "Proof of degree one braid trivial volume",
+  "title": "Proof of Braid words of a degree-one element have non-hyperbolic closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume"
   ],

@@ -1,6 +1,6 @@
-The cosmic microwave background records the initial state of an aeon. One models this as the boundary jet data surviving at a big bang state.
+The cosmic microwave background records the initial state of an :refterm[aeon]{#aeon}. One models this as the boundary jet data surviving at a :refterm[big bang state]{#big-bang-state}.
 
-Let $\mathcal{S}_0$ be a big bang state  in an affine chart $U$. Let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the associated brane tower . The **cosmic microwave background** (CMB) of $\mathcal{S}_0$ is the boundary datum
+Let $\mathcal{S}_0$ be a big bang state  in an affine chart $U$. Let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the associated :refterm[brane]{#brane} tower . The **:defterm[cosmic microwave background]{#cmb-boundary-datum}** (CMB) of $\mathcal{S}_0$ is the boundary datum
 
 $$
   \mathrm{CMB}(\mathcal{S}_0)
@@ -23,7 +23,7 @@ The jet degrees dictate the physical content.
 
 | Degree | Jet data | Physical content |
 |:---:|:---|:---|
-| $1$ | $A_1/A_0$: linear transport | Photon polarization modes ($\sigma_0, \sigma_1$), winding numbers, first-order correlations |
+| $1$ | $A_1/A_0$: linear transport | :refterm[Photon]{#photon} polarization modes ($\sigma_0, \sigma_1$), winding numbers, first-order correlations |
 | $2$ | $A_2/A_0$: curvature | Hopf-link cross-terms ($L_{\pm}$), linking numbers, power spectrum |
 
 Because degree-$0$ data ($A_0$) vanishes at the boundary, the CMB lacks photon identity $\mathbf{1}$, particle labels, and knot types. It is strictly thermal. It carries only the **color content** $(\varphi_0, \varphi_1)$ of the boundary photons .

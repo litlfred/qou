@@ -13,7 +13,7 @@
   ],
   "label": "tbl:shell-closure-nf-term-count-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:shell-closure-nf-term-count",
+  "title": "Hecke normal-form term counts and shell-closure regimes across $Z$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-shell-closure-nf-term-count"
   ],

@@ -8,4 +8,4 @@ The symmetric double-bond configuration $(k_1, k_2) = (2, 2)$ wins over asymmetr
 
 - Each double bond contributes 4 attractive crossings.
 - The symmetric arrangement minimises $O_1$-$O_2$ repulsion (protons are maximally separated).
-- The asymmetric $(3, 1)$ configuration wastes one of oxygen's valence sites and places more electron density on one side, increasing $e$-$e$ repulsion.
+- The asymmetric $(3, 1)$ configuration wastes one of oxygen's valence sites and places more :refterm[electron]{#electron-knot} density on one side, increasing $e$-$e$ repulsion.

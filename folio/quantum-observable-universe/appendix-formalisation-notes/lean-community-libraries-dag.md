@@ -1,31 +1,33 @@
-The Tier-B pure-mathematics layer decomposes into six standalone Lean 4 packages suitable for independent publication on the Lean Reservoir index. Every package is parameterized over generic commutative or ordered rings from Mathlib4 and is completely free of physical constants or empirical data.
+The Tier-B pure-mathematics layer decomposes into six standalone `[[lean_lib]]` targets (`1,465` `.lean` modules in `lakefile.toml`, sharing `srcDir = "."` alongside `MathlibExt` and cross-paper `ugb`) engineered for independent publication on the Lean Reservoir index. Every package compiles with `autoImplicit = false`, depends exclusively on `Mathlib4` and preceding pure-mathematics targets, and carries zero upward imports into `QOU.*`:
 
 ```mermaid
 flowchart TD
-  M["Mathlib4 + Tier-A Upstreaming (LaurentUnits, Cl_2, PLPolygonalLink)"]
-  L1["1. HeckeTemperleyLieb (H_n(q), Kang-Lee-Lee-Oh GS, Markov Radical, Young-Hoefsmit)"]
-  L2["2. TwistedFrobeniusHopf (Nakayama Twist F3, StarFrobeniusPositiveData, Woronowicz Calculus)"]
-  L3["3. ToricConicOpt (Ordered-Ring LP/Conic Duality, SymmetryReducedDualCertificate, ChamberGS)"]
-  L4["4. CompactQuantumMetrics (Ordered-Field Rieffel Lipschitz Seminorms & Kantorovich Duality)"]
-  L5["5. QCalculus (Thomae-Jackson q-Integrals, q-Pochhammer/Habiro Products, Gamow Bounds)"]
-  L6["6. BraidKnotOctonion (Artin Braid Towers, Bring Sigma_4 S_5/A_5 Action, Octonion G_2/SU(3))"]
+  M0["Mathlib4 + ugb (HeckeGS, 47 modules)"]
+  MA["Tier-A: MathlibExt (295 modules: LaurentUnits, CategoricalPolyJets, DividedPowerHurwitzRing, MotivicPeriodFiltration, PagedSpectralSequence, HomotopyLifting, CechGerbe, StackGerbe)"]
+  L5["QCalculus (75 modules: Thomae-Jackson q-Calculus, Habiro Cyclotomic Rings, Faddeev Modular Double)"]
+  L2["TwistedFrobeniusHopf (24 modules: Nakayama Twist, Sweedler H_4 & Jet Iso, Star-Frobenius Cones)"]
+  L3["ToricConicOpt (19 modules: Ordered-Field LP/SDP Duality, SymmetryReducedDualCertificate, NuclearChamberGS)"]
+  L4["CompactQuantumMetrics (37 modules: Finite Rieffel Metrics, O_q(SU(2)) Haar/Little-q-Jacobi, Block SDP Rank)"]
+  L1["HeckeTemperleyLieb (532 modules: H_n(q) Rewriting, Markov Radical & TL_n, Integral Jucys-Murphy & Hoefsmit)"]
+  L6["BraidKnotOctonion (778 modules: Artin Braids, q-Zeilberger Bar Parity, Vassiliev 4T, Bring Sigma_4, Octonion G_2/SU(3))"]
 
-  M --> L1
-  M --> L2
-  M --> L3
-  M --> L4
-  M --> L5
-  L1 --> L2
-  L1 --> L3
+  M0 --> MA
+  MA --> L5
+  MA --> L2
+  MA --> L3
+  L3 --> L4
+  L2 --> L1
+  L4 --> L1
+  L5 --> L6
+  L4 --> L6
   L1 --> L6
-  L2 --> L4
 ```
 
-| Reservoir package | Primary source namespaces | Core mathematical scope | Ground-ring generality |
-|---|---|---|---|
-| **HeckeTemperleyLieb** | *HeckeAlgebra*, *IwahoriHecke*, *BraidsAndKnots* | Type-$A_{n-1}$ Iwahori--Hecke algebras, Kang--Lee--Lee--Oh Gröbner--Shirshov completion, Markov trace radical, Temperley--Lieb quotient, Young--Hoefsmit seminormal matrices | Commutative ring $R$, $q \in R^\times$ (field for seminormal blocks) |
-| **TwistedFrobeniusHopf** | *QuantumUniverse*, *AlgebraicAether*, *FrobeniusHopfData* | Ambidextrous Nakayama-twisted Frobenius algebras ($F_3$), Sweedler $H_4$ and Taft $T_n(\zeta)$ models, $\ast$-Frobenius positive cones, Woronowicz bicovariant calculus obstructions | Commutative / $\ast$-ordered ring $R$ |
-| **ToricConicOpt** | *MathlibInfra*, *Optimization* | Exact Farkas and conic LP duality over ordered fields, group-averaged symmetry reduction, complementary-slackness uniqueness, Sturmfels--Thomas toric Gröbner / chamber bases | Linearly ordered field $\mathbb{F}$ |
-| **CompactQuantumMetrics** | *Geometry*, *InformationTheory*, *MathlibInfra* | Finite-dimensional Rieffel compact quantum metric spaces, scalar-kernel Lipschitz seminorms, Kantorovich--Rubinstein state-space metric duality | Linearly ordered field $\mathbb{F}$ |
-| **QCalculus** | *MathlibInfra*, *Nuclear*, *Habiro* | Thomae--Jackson $q$-integrals, $q$-fundamental theorem of calculus, $q$-Pochhammer and Habiro cyclotomic expansions, discrete Jackson--Gamow barrier bounds | Commutative / ordered ring $R$, $q \neq 1$ |
-| **BraidKnotOctonion** | *BraidKnot*, *BringsSurface*, *EightfoldWay*, *Torsion* | Artin braid group towers, Markov conjugacy classes, Bring's genus-$4$ curve ($\chi_{\mathrm{eu}} = -6$, $S_5/A_5$ action), octonionic $G_2$ and $\mathrm{SU}(3)$ stabilizer algebra | Commutative ring $R$ |
+| Reservoir `[[lean_lib]]` target | Modules | Root namespace & key sub-namespaces | Core mathematical scope | Ground-ring generality |
+|---|---:|---|---|---|
+| **HeckeTemperleyLieb** | $532$ | `HeckeTemperleyLieb.*` (*Mathlib*, *BraidKnot*) | Type-$A_{n-1}$ Iwahori--Hecke algebras, Kang--Lee--Lee--Oh Gröbner--Shirshov normal forms, Markov trace radical and $TL_n(q)$ Catalan quotient, integral Jucys--Murphy symmetric centers, Young--Hoefsmit seminormal matrices and $q$-factorial Schur products | `[CommRing R]`, $q \in R^\times$ (field for seminormal blocks) |
+| **TwistedFrobeniusHopf** | $24$ | `TwistedFrobeniusHopf.*` | Nakayama-twisted ambidextrous Frobenius adjunctions, Sweedler $H_4$ Frobenius and jet isomorphisms, splay bialgebras, positive $\ast$-Frobenius Gram cones | `[CommRing R]` / $\ast$-ordered ring $R$ |
+| **ToricConicOpt** | $19$ | `ToricConicOpt.*` | Exact Farkas, LP, and SDP weak/strong duality over ordered fields, group-averaged symmetry-reduced dual certificates, hyperbolic angle-structure polytopes, Sturmfels--Thomas toric/chamber Gröbner bases | `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` & `ℕ^k` |
+| **CompactQuantumMetrics** | $37$ | `CompactQuantumMetrics.*` | Finite Rieffel compact quantum metric spaces, GNS radical quotients, Woronowicz $O_q(\mathrm{SU}(2))$ PBW basis, Haar state positivity, Hankel moment kernels, little-$q$-Jacobi orthogonal polynomials, ordered-field SDP rank equality | `[CommRing R]` & ordered fields |
+| **QCalculus** | $75$ | `QCalculus.*` (*BraidKnot*) | Thomae--Jackson $q$-derivatives and $q$-integrals, Gaussian binomials, Habiro cyclotomic ring homomorphisms and Newton ladders, Faddeev modular-double quantum dilogarithm uniqueness and cyclic $\zeta(4)$ ring bridges | `[CommRing R]` / ordered rings, $q \neq 1$ |
+| **BraidKnotOctonion** | $778$ | `BraidKnotOctonion.*` (*Vassiliev*, *AlphaShiftTorus*) | Artin braid towers, $A$-polynomial and $q$-Zeilberger bar-parity recurrences, Vassiliev chord diagrams and Bar-Natan four-term ($4T$) weight systems, Bring's genus-$4$ curve $\Sigma_4$ ($\chi_{\mathrm{eu}} = -6$, $S_5/A_5$), octonionic $G_2 / \mathrm{SU}(3)$ stabilizer algebra | `[CommRing R]` |

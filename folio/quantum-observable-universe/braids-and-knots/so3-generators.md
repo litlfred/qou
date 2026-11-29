@@ -1,4 +1,4 @@
-Under the adjoint map to $\mathrm{SO}(3)$, the generators of $\mathrm{Dic}_3$ have images:
+Under the adjoint map to $\mathrm{SO}(3)$, the generators of $\mathrm{Dic}_3$ have :defterm[images]{#so3-generators}:
 ```tex
 \begin{equation}\label{eq:so3-generators}
   R_\alpha

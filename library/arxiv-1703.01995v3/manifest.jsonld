@@ -1,0 +1,72 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1703.01995v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1703.01995v3",
+  "contains": [
+    "library/arxiv-1703.01995v3/sections/sec-front-matter",
+    "library/arxiv-1703.01995v3/sections/sec-000",
+    "library/arxiv-1703.01995v3/sections/sec-001",
+    "library/arxiv-1703.01995v3/sections/sec-002",
+    "library/arxiv-1703.01995v3/sections/sec-003",
+    "library/arxiv-1703.01995v3/sections/sec-004",
+    "library/arxiv-1703.01995v3/sections/sec-005",
+    "library/arxiv-1703.01995v3/sections/sec-006",
+    "library/arxiv-1703.01995v3/sections/sec-007",
+    "library/arxiv-1703.01995v3/sections/sec-008",
+    "library/arxiv-1703.01995v3/sections/sec-009",
+    "library/arxiv-1703.01995v3/sections/sec-010",
+    "library/arxiv-1703.01995v3/sections/sec-011",
+    "library/arxiv-1703.01995v3/sections/sec-012",
+    "library/arxiv-1703.01995v3/sections/sec-013",
+    "library/arxiv-1703.01995v3/sections/sec-014",
+    "library/arxiv-1703.01995v3/sections/sec-015",
+    "library/arxiv-1703.01995v3/sections/sec-016",
+    "library/arxiv-1703.01995v3/sections/sec-017",
+    "library/arxiv-1703.01995v3/sections/sec-018",
+    "library/arxiv-1703.01995v3/sections/sec-019",
+    "library/arxiv-1703.01995v3/sections/sec-020",
+    "library/arxiv-1703.01995v3/sections/sec-021",
+    "library/arxiv-1703.01995v3/sections/sec-022",
+    "library/arxiv-1703.01995v3/sections/sec-023",
+    "library/arxiv-1703.01995v3/sections/sec-024",
+    "library/arxiv-1703.01995v3/sections/sec-025",
+    "library/arxiv-1703.01995v3/sections/sec-026",
+    "library/arxiv-1703.01995v3/sections/sec-027",
+    "library/arxiv-1703.01995v3/sections/sec-028",
+    "library/arxiv-1703.01995v3/sections/sec-029",
+    "library/arxiv-1703.01995v3/sections/sec-030",
+    "library/arxiv-1703.01995v3/sections/sec-031",
+    "library/arxiv-1703.01995v3/sections/sec-032",
+    "library/arxiv-1703.01995v3/sections/sec-033",
+    "library/arxiv-1703.01995v3/sections/sec-034",
+    "library/arxiv-1703.01995v3/sections/sec-035"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "TRANSSERIES AS GERMS OF SURREAL FUNCTIONS — We show that Écalle’s transseries and their variants (LE and EL- series) can be interpreted as functions from positive inﬁnite surreal numbers to surreal\n\n**TRANSSERIES AS GERMS OF SURREAL FUNCTIONS**\n\n*ALESSANDRO BERARDUCCI AND VINCENZO MANTOVA*\n\n45 pp, 37 sections.\n\n**Abstract.** We show that Écalle’s transseries and their variants (LE and EL- series) can be interpreted as functions from positive inﬁnite surreal numbers to surreal numbers. The same holds for a much larger class of formal series, here called omega-series. Omega-series are the smallest subﬁeld of the surreal numbers containing the reals, the ordinal omega, and closed under the exp and log functions and all possible inﬁnite sums. They form a proper class, can be composed and diﬀerentiated, and are surreal analytic. The surreal numbers themselves can be interpreted as a large ﬁeld of transseries containing the omega-series, but, unlike omega-series, they lack a composition operator compatible with the derivation introduced by the authors in an earlier paper.\n\n**Outline.** Front matter; 1 Introduction; 2 Preliminaries; 2.1 Hahn fields; 2.2 Surreal numbers; 2.3 Summability; 2.4 Hahn fields embedded in No; 3 Surreal analytic functions; 3.1 Products and powers of summable families; 3.2 Sums of power series; 3.3 Composition of power series; 4 Transseries; 4.1 Log-atomic numbers; 4.2 Omega-series, LE-series, EL-series; 4.3 Isomorphism with classical LE-series; 4.4 Adding more log-atomic numbers; 4.5 Inductive generation of transseries fields; 5 Substitutions\n\n**Extracted claims (proposals, not verified).**\n- Theorem 6.3: There is a (unique) composition ◦: R⟪ω⟫× No>R →No.\n- Theorem 7.14: Every f ∈R⟪ω⟫is surreal analytic, namely for every x ∈No>R\n- Theorem 8.4: The simplest derivation ∂: No →No of [BM] cannot be compatible\n- Theorem 4.11: R((ω))LE is a ﬁeld of transseries and it is isomorphic to the ﬁeld\n- Theorem 4.11: then follows at once by Propositions 4.19 and 4.18.\n- Theorem 5.22: Any pre-substitution c0 : ∆→No extends uniquely to a substitu-",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-1703.01995v3",
+    "source_file": "1703.01995v3.pdf",
+    "source_sha256": "e18a00c3f58c395afa21e9f224677972dd7ec2c0c9cdd60e014ae52f0a1f6ba4",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

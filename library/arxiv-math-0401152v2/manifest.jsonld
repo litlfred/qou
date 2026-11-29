@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0401152v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-math-0401152v2",
+  "contains": [
+    "library/arxiv-math-0401152v2/sections/sec-front-matter",
+    "library/arxiv-math-0401152v2/sections/sec-000",
+    "library/arxiv-math-0401152v2/sections/sec-001",
+    "library/arxiv-math-0401152v2/sections/sec-002",
+    "library/arxiv-math-0401152v2/sections/sec-003",
+    "library/arxiv-math-0401152v2/sections/sec-004",
+    "library/arxiv-math-0401152v2/sections/sec-005",
+    "library/arxiv-math-0401152v2/sections/sec-006",
+    "library/arxiv-math-0401152v2/sections/sec-007"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Classification des variétés approximativement kähleriennes homogènes — 9 sections: Front matter; Introduction; Préliminaires\n\n**Classification des variétés approximativement kähleriennes homogènes**\n\n*Jean-Baptiste Butruillef*\n\n22 pp, 9 sections.\n\n**Outline.** Front matter; 1 Introduction; 2 Préliminaires; 3 Le groupe de Lie S3 S3; 4 Espaces homogènes quotients de groupes produ; 5 L'espace des drapeaux; 6 L'espace projectif complexe de dimension 3; 7 La sphère de dimension six; Références\n\n**Extracted claims (proposals, not verified).**\n- Proposition 2.4: Soit M = G/H un espace homogène riemannien de dimension 6,\n- Proposition 2.5: Soit G/H un espace homogène SNK de dimension 6. Le groupe H\n- Proposition 3.1: Soit (g,J) une structure presque hermitienne invariante telle que\n- Proposition 3.6: Soit une variété presque hermitienne de dimension 6, (M, g, J) munie\n- Proposition 3.8: Soit w une 2-forme différentielle sur S° x SŸ vérifiant l'équation\n- Proposition 4.1: Soit M = G/H un espace homogène NK simplement connexe de",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-math-0401152v2",
+    "source_file": "0401152v2.pdf",
+    "source_sha256": "7cac3fb9925c754a7049fce5d922c9d82be65839ac8b1f81f6ecd4eea22070db",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

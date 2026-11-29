@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garoufalidis-kashaev2017",
+  "type": "article-journal",
+  "title": "From State Integrals to q-Series",
+  "author": [
+    {
+      "family": "Garoufalidis",
+      "given": "Stavros"
+    },
+    {
+      "family": "Kashaev",
+      "given": "Rinat M."
+    }
+  ],
+  "container-title": "Mathematical Research Letters",
+  "volume": "24",
+  "issue": "3",
+  "page": "781-801",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.4310/MRL.2017.v24.n3.a8",
+  "URL": "https://arxiv.org/abs/1304.2705",
+  "note": "Math. Res. Lett. 24(3) (2017), 781-801; DOI 10.4310/MRL.2017.v24.n3.a8; arXiv:1304.2705 (2013/2014 preprint; companion to garoufalidis-kashaev2015, CNTP 9(3) 2015, arXiv:1411.6062). Evaluates 1D Faddeev $\\Phi_b$ state integrals — including the figure-eight knot $4_1$ — by closing the integration contour and summing double-pole residues at $q^{-m}$ to obtain bilinear sums of $q$-hypergeometric / Hahn–Exton $q$-Bessel holomorphic blocks $G_0(q) g_0(\\tilde{q}) - b^{-2} g_0(q) G_0(\\tilde{q})$."
+}

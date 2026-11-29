@@ -16,7 +16,8 @@
   "title": "Borromean baryon",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
-    "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition"
+    "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition",
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
   "tags": [
     "borromean",
@@ -25,7 +26,10 @@
     "color-confinement",
     "link"
   ],
-  "leanRef": "qou:QOU.Braiding.BorromeanBaryon",
+  "defines": [
+    "borromean-baryon"
+  ],
+  "leanRef": "qou:QOU.Archimedean.BorromeanBaryon",
   "text": "borromean-baryon.md",
   "leanSource": "borromean-baryon.lean",
   "provenance": "authored"

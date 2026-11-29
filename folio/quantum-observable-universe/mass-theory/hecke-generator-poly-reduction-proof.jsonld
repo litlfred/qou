@@ -13,7 +13,7 @@
   ],
   "label": "prf:hecke-generator-poly-reduction",
   "kind": "proof",
-  "title": "Proof of hecke generator poly reduction",
+  "title": "Proof of Single-generator Hecke polynomial reduction",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-generator-poly-reduction"
   ],

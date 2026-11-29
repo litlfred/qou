@@ -13,7 +13,7 @@
   ],
   "label": "rem:hadron-fibre-embedding-remark",
   "kind": "remark",
-  "title": "Why hadrons embed in the geometric fibre",
+  "title": "Embedding of hadrons in the geometric fibre",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron-fibre-embedding"
   ],

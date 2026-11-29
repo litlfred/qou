@@ -31,6 +31,9 @@
     "exterior-derivative",
     "deformation"
   ],
+  "defines": [
+    "categorical-q-ext-deriv"
+  ],
   "leanRef": "qou:QOU.CategoricalQExtDeriv",
   "text": "categorical-q-ext-deriv.md",
   "leanSource": "categorical-q-ext-deriv.lean",

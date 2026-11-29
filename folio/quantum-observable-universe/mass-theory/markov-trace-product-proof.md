@@ -20,7 +20,7 @@ $$
 
 Induction from $\mathrm{tr}_M(x_{-1}) = \mathrm{tr}_M(1) = 1$ up to
 $k = n-2$ gives the product formula. A cyclic rotation of $\beta$ has
-the same trace because $\mathrm{tr}_M$ is a trace. $\square$
+the same trace because $\mathrm{tr}_M$ is a trace.
 
 ## Scope: monotone words and their rotations only
 
@@ -44,4 +44,4 @@ trace of a *different* element, the monotone reordering.
   $(hz + 1)^2$. The difference is
   $z^2 - hz - 1 = -(q^4 + q^2 + 1)/(q^2 + 1)^2 \neq 0$. The same value
   follows from the Wedderburn weights $y_{(3)}$, $y_{(2,1)}$ and the
-  seminormal $(2,1)$ representation.
+  seminormal $(2,1)$ representation. $\square$

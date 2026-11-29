@@ -1,4 +1,4 @@
-The Białynicki-Birula stratification of the brane tower
+The Białynicki-Birula stratification of the :refterm[brane]{#brane} tower
 ([recursive-brane-tower](#def:recursive-brane-tower),
 [brane-tower-levels](#ex:brane-tower-levels)) under the :refterm[descent]{#descent}
 involution $\hat\tau$

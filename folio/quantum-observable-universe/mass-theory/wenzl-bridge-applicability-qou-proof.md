@@ -1,7 +1,7 @@
 *Proof.*
 
 *Step 1 (Schur--Weyl setup).*  Self-duality of $A$ and rigidity of
-$\mathbf{C}$ give a braided monoidal action of the braid group $B_n$
+$\mathbf{C}$ give a braided monoidal action of the :refterm[braid group]{#braid-group} $B_n$
 on $V^{\otimes n}$.  Tannaka--Krein reconstruction realises
 $\mathbf{C} \simeq \mathbf{Rep}(H)$, so the centraliser of the
 diagonal $H$-action on $V^{\otimes n}$ is the Hecke algebra of type
@@ -46,7 +46,7 @@ on $g$-Hecke at $z_{\mathrm{GL}} = Q^r(1 - Q)/(1 - Q^r)$ has
 weights $\omega_\lambda(Q) = s_{\lambda, r}(Q)$ given by the
 principal Schur specialisation, where $Q = q^2$.  Combining Steps
 1--3 with this formula yields the Wenzl-bridge closed form
-([prop:y-lambda-closed-form-wenzl-bridge](#prop:y-lambda-closed-form-wenzl-bridge)):
+([Wenzl's hook-content closed form for $y_\lambda$](#prop:y-lambda-closed-form-wenzl-bridge)):
 
 $$
   y_\lambda \;=\;
@@ -55,8 +55,7 @@ $$
 $$
 
 The trace is *forced*, not assumed: every step is dictated by the
-QOU aether axioms plus the Chlouveraki HDR uniqueness theorem.
-$\square$
+QOU :refterm[aether]{#aether} axioms plus the Chlouveraki HDR uniqueness theorem.
 
 ## Satisfaction of the hypotheses by the QOU aether
 
@@ -67,3 +66,5 @@ $\square$
 | Fibre functor                                                         | [$\tau \colon \mathbf{C} \to R\text{-mod}$](#prop:fibre-functor-atlas) realising the state bundle                                |
 | Tannaka--Krein Hopf algebra                                           | $H = U_q(\mathfrak{sl}_2)$ in the running QOU example                                                                             |
 | $V = \tau(A)$ has $q$-dimension $[2]_q = q + q^{-1}$ ($r = 2$)        | direct from $A$ being the spin-$\tfrac{1}{2}$ representation, fixing $z = q^2/[2]_q = q^3/(q^2 + 1)$                            |
+
+$\square$

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "levendorskii-soibelman1991",
+  "type": "article-journal",
+  "title": "Algebras of functions on compact quantum groups, Schubert cells and quantum tori",
+  "author": [
+    {
+      "family": "Levendorskii",
+      "given": "Serge"
+    },
+    {
+      "family": "Soibelman",
+      "given": "Yan"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "139",
+  "issue": "1",
+  "page": "141-170",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02102732",
+  "URL": "https://doi.org/10.1007/BF02102732",
+  "note": "Independent proof of the quantum Weyl group PBW root-vector ordering, Levendorskii–Soibelman convexity/commutation formula, and multiplicative q-divided-power exponential formula for the universal R-matrix (Pillar 3, bean qou-oaex). Closed-access Springer / anti-bot HTML-gated on Project Euclid; CSL-only per anti-bot policy."
+}

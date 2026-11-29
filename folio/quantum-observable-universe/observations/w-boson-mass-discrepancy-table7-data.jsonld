@@ -13,7 +13,7 @@
   ],
   "label": "tbl:w-boson-mass-discrepancy-table7-data",
   "kind": "table",
-  "title": "Data table 7 from rem:w-boson-mass-discrepancy",
+  "title": "Summary of calibration inputs and Bring-surface geometric invariants in the electroweak $\\delta q$ model",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy"
   ],

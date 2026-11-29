@@ -1,11 +1,11 @@
 This appendix develops Conway's surreal numbers $\mathbf{No}$ as a
-realisation of the Quantum Observable Universe alongside $\mathbb{R}$
+realisation of the :refterm[Quantum Observable Universe]{#quantum-observable-universe} alongside $\mathbb{R}$
 (or $\mathbb{C}$). $\mathbf{No}$ is the unique proper-class
 real-closed field containing every ordered-field extension of
 $\mathbb{R}$, including the hyperreals $^{*}\mathbb{R}$, the ordinals
 $\mathrm{Ord}$, and all Hahn series $\mathbb{R}((t^{G}))$ \cite{conway1976,ehrlich2012}.
 
-**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The structure each use needs is graded in Lean. Infinitesimals, standard part and limit transfer need only an ordered field containing $\mathbb{R}$ with an element above every natural number (`SurrealBase`, of which the hyperreals $^{*}\mathbb{R}$ are an instance). Birthday bounds add a birthday function (`BirthdayField`). Statements that use Conway simplicity need the full Conway structure (`SurrealField`), whose intended model is $\mathbf{No}$. The claims here are either **remarks** interpreting existing blocks, **conjectures** pending further development, or **definitions** of new auxiliary structures.
+**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending $\mathbb{R}$ (such as the hyperreals $^{*}\mathbb{R}$); birthday bounds adjoin an ordinal-valued :refterm[birthday grading]{#birthday-grading}; and statements invoking Conway simplicity use the full surreal field structure modelled by $\mathbf{No}$. The claims here are either **remarks** interpreting existing blocks, **conjectures** pending further development, or **definitions** of new auxiliary structures.
 
 ## Motivation for the surreal lift
 
@@ -80,10 +80,15 @@ This appendix does **not**:
 
 ## Structure of the appendix
 
-Section 1 states the algebraic core that survives unchanged;
-Section 2 lists the analytic obstructions; Section 3 shows what
-survives of calculus up to infinitesimals. Sections 4--5 construct
+The [Archimedean specialisation](#sec:surreals-archimedean-algebraic) states the
+algebraic core that survives unchanged and lists the analytic
+obstructions; the [depth-correspondence status](#sec:surreal-b1-status)
+shows what survives of calculus up to infinitesimals. The
+[construction and grading](#sec:surreal-construction-grading) and
+[standard-part](#sec:standard-part-classical-limits) sections construct
 the birthday and sign-sequence gradings and the standard-part
-functor. Section 6 relaxes the strict QOU axioms. Section 7 gives
-two speculative reformulations: the aether as a Hahn series,
-and Kashaev's conjecture as a standard-part identity.
+functor. [Relaxing strict equalities](#sec:relaxing-strict-equalities)
+relaxes the strict QOU axioms. The
+[speculative reformulations](#sec:surreal-speculative) give two:
+the aether as a Hahn series, and Kashaev's conjecture as a
+standard-part identity.

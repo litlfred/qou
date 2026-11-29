@@ -13,7 +13,7 @@
   ],
   "label": "prf:jackson-q-bessel-contiguity",
   "kind": "proof",
-  "leanRef": "qou:QOU.Nuclear.QBeta.qbessel_first_kind_coeff_closed_form",
+  "leanRef": "qou:QOU.QBeta.qbessel_first_kind_coeff_closed_form",
   "text": "jackson-q-bessel-contiguity.md",
   "provenance": "authored"
 }

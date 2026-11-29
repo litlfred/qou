@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berthelot1974",
+  "type": "book",
+  "title": "Cohomologie Cristalline des Schémas de Caractéristique $p > 0$",
+  "author": [
+    {
+      "family": "Berthelot",
+      "given": "Pierre"
+    }
+  ],
+  "publisher": "Springer",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": "407",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "DOI": "10.1007/BFb0068636",
+  "URL": "https://doi.org/10.1007/BFb0068636"
+}

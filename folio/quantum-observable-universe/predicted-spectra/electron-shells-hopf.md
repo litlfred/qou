@@ -2,7 +2,7 @@ The electron configuration of atoms is derived from the **closed sub-Hopf link s
 
 **The electron link.**
 
-A neutral atom with $Z$ protons binds $Z$ electrons, each the word $e^- = \sigma_0\sigma_1\sigma_0$. The stable atom takes the form:
+A neutral atom with $Z$ protons binds $Z$ electrons, each the word $e^- = \sigma_0\sigma_1\sigma_0$. The :refterm[stable atom]{#stable-atom} takes the form:
 
 $$
   \mathcal{A}(p, n)
@@ -22,7 +22,7 @@ Topological closure makes helium a noble gas. A third electron (lithium) forces 
 
 **Shell capacities from sub-link closure.**
 
-The conjecture is that the maximum number of electrons in a closed sub-Hopf link at level $n$ fixes the shell capacity at $2n^2$. A rigorous derivation remains open:
+The conjecture is that the maximum number of electrons in a closed sub-Hopf link at level $n$ fixes the :refterm[shell capacity]{#electron-shell-braid-capacity} at $2n^2$. A rigorous derivation remains open:
 
 | Shell $n$ | Capacity $2n^2$ | Cumulative | Pure-$2n^2$ closure | Closed sub-link |
 |----------:|----------------:|-----------:|---------------------|----------------|
@@ -48,7 +48,7 @@ Curls that preserve the topological type of the remaining sub-links dictate the 
 
 **Maximal shell number from stability.**
 
-The stability of the electron–hadron interaction bounds the number of electron shells. The outermost electron must remain Hopf-linked to the nucleus. Fluid dynamics models this via the vortex capture radius.
+The stability of the electron–:refterm[hadron]{#hadron} interaction bounds the number of electron shells. The outermost electron must remain Hopf-linked to the :refterm[nucleus]{#stable-nucleus}. Fluid dynamics models this via the vortex capture radius.
 
 The ionization energy of the outermost electron scales as:
 
@@ -62,7 +62,7 @@ where $n$ denotes the shell number. The atom ionizes when $E_{\mathrm{ion}}$ dro
 **Open problems.**
 
 1. **Shell capacity derivation**: Prove that the maximum number of electrons in a closed sub-Hopf link at level $n$ strictly equals $2n^2$.
-2. **Photon energy**: Derive the photon energy $E = h\nu$ from the categorical action. The wavefront equation supplies propagation. The frequency $\nu$ should match the winding number of the wavefront around the Reeb flow.
+2. **Photon energy**: Derive the photon energy $E = h\nu$ from the :refterm[categorical action]{#categorical-action}. The wavefront equation supplies propagation. The frequency $\nu$ should match the winding number of the wavefront around the Reeb flow.
 3. **Selection rules**: Identify the permitted Skein operations on the electron link. These recover the dipole selection rules $\Delta \ell = \pm 1$.
 4. **Orbital shapes**: Match electron orbitals to the topological types of the sub-Hopf link. The angular momentum quantum number $\ell$ acts as the Seifert surface genus.
-5. **Noble gas stability**: Prove that atoms whose electron cloud decomposes into a union of closed sub-links achieve maximal ionization energy in each period. The crossing energy of a complete sub-link must represent a local maximum.
+5. **Noble gas stability**: Prove that atoms whose electron cloud decomposes into a union of closed sub-links achieve maximal ionization energy in each period. The :refterm[crossing energy]{#crossing-energy} of a complete sub-link must represent a local maximum.

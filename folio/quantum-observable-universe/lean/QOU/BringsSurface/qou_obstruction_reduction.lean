@@ -1,8 +1,10 @@
 -- Repair note (2026-06-13): this stub was a never-compiled leaf — it
 -- had no imports, so ℕ/ℤ/ℝ were unresolved.  Surfaced when
 -- QOU.BraidKnot.MassGapObstruction became its first importer.
-import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+import QOU.Core.UqSl2HochschildComplex
 
 /-!
 # QOU.AlgebraicSubstrate.qou_obstruction_reduction
@@ -232,4 +234,42 @@ theorem su2_qou_obstruction_reduction (χ₀ : ℤ) :
   letI := su2QouObstructionReductionContext χ₀
   exact qou_obstruction_reduction
 
+/-- Bridge theorem connecting `QouObstructionReductionContext` to the genuine `[CommRing R]`
+    4-term Chouhy–Solotar `U_q(sl₂)` Hochschild cochain complex in
+    `QOU.Core.UqSl2HochschildComplex` (`b9gl`):
+    1. Both cochain differentials satisfy `d¹ ∘ d⁰ = 0` and `d² ∘ d¹ = 0` on the 3-dimensional
+       spin-1 adjoint module `V₂`,
+    2. QOU observability `ker d⁰ = ⊥` (`HH⁰(U_q, V₂) = 0`) holds whenever `q + q⁻¹` is regular,
+    3. The Hopf-compatible weight-0 `HH²` deformation slice is rank-1 (`hopfDeformationEquiv R`). -/
+theorem uqSl2_hochschild_bridge {R : Type*} [CommRing R] (q qInv : R) (hq : q * qInv = 1)
+    (hreg : ∀ x : R, (q + qInv) * x = 0 → x = 0) :
+    (QOU.Core.UqSl2HochschildComplex.d1
+        (QOU.Core.UqSl2HochschildComplex.spinOneModuleData q qInv hq)).comp
+      (QOU.Core.UqSl2HochschildComplex.d0
+        (QOU.Core.UqSl2HochschildComplex.spinOneModuleData q qInv hq)) = 0 ∧
+    (QOU.Core.UqSl2HochschildComplex.d2
+        (QOU.Core.UqSl2HochschildComplex.spinOneModuleData q qInv hq)).comp
+      (QOU.Core.UqSl2HochschildComplex.d1
+        (QOU.Core.UqSl2HochschildComplex.spinOneModuleData q qInv hq)) = 0 ∧
+    LinearMap.ker
+      (QOU.Core.UqSl2HochschildComplex.d0
+        (QOU.Core.UqSl2HochschildComplex.spinOneModuleData q qInv hq)) = ⊥ ∧
+    Nonempty (QOU.Core.UqSl2HochschildComplex.hopfDeformationSubmodule R ≃ₗ[R] R) :=
+  ⟨QOU.Core.UqSl2HochschildComplex.d1_comp_d0 _,
+   QOU.Core.UqSl2HochschildComplex.d2_comp_d1 _,
+   QOU.Core.UqSl2HochschildComplex.spinOne_ker_d0_eq_bot q qInv hq hreg,
+   ⟨QOU.Core.UqSl2HochschildComplex.hopfDeformationEquiv R⟩⟩
+
 end QOU.AlgebraicSubstrate
+
+namespace QOU.BringsSurface
+
+/-- Canonical alias resolving `lean.ref` `"qou:QOU.BringsSurface.qou_obstruction_reduction"`
+    (`folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.ts`). -/
+theorem qou_obstruction_reduction [ctx : QOU.AlgebraicSubstrate.QouObstructionReductionContext] :
+    ctx.hhCohDim 2 = 1 ∧
+    ctx.phi_1_image = (ctx.chi_A : ℝ) ∧
+    ∀ n : ℕ, 1 ≤ n → (ctx.kappa_vanishes n ↔ (n : ℤ) ∣ ctx.chi_A) :=
+  QOU.AlgebraicSubstrate.qou_obstruction_reduction
+
+end QOU.BringsSurface

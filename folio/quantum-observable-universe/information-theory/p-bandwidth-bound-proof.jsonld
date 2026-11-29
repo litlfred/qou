@@ -13,7 +13,7 @@
   ],
   "label": "prf:p-bandwidth-bound",
   "kind": "proof",
-  "title": "Proof of p bandwidth bound",
+  "title": "Proof of Sub-horizon bandwidth characterization of polynomial skein extraction",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound"
   ],

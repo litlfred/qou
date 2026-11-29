@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:aeon-adjacency",
+  defines: ["aeon-adjacency"],
   title: "Aeon adjacency",
   tags: [
     "aeon", "jet-horizon", "adjacency",

@@ -13,7 +13,7 @@ $$
 This is well-defined because
 $\mathrm{tr}(\sigma(\rho)) = 1 - \tfrac{1}{2} \cdot 2 = 0$.
 The set of such projectors is precisely
-$\mathbb{P}(V) = G/T$, the quotient by the maximal torus.
+$\mathbb{P}(V) = G/T$, the quotient by the :refterm[maximal torus]{#maximal-torus}.
 
 *(2) The involution.*
 Under the positive-definite involutive structure $\dagger$

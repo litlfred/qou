@@ -13,7 +13,7 @@
   ],
   "label": "prf:meson-scale-independence",
   "kind": "proof",
-  "title": "Proof of meson scale independence",
+  "title": "Proof of the meson mass scale $m_\\pi$ is independent of $(m_\\mathfrak{e}, q_0)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-meson-scale-independence"
   ],

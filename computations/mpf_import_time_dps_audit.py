@@ -279,10 +279,19 @@ def scan_file(path: Path) -> list[dict]:
                 continue
             _collect(st, rel_out)
 
+    # An import whose module raises dps at its own module scope raises it
+    # here, from that line on (the MEASURED LIMITATION in the module docstring;
+    # resolved through _dps_import_raise, which under-reports when it cannot
+    # resolve an import, so this can only remove false positives).
+    try:
+        from _dps_import_raise import import_raise_lines
+        import_raises = import_raise_lines(path, tree)
+    except Exception:  # noqa: BLE001 — never let the helper hide a finding
+        import_raises = {}
     for stmt in tree.body:                      # module scope only, in order
         if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             continue
-        if _raises_dps(stmt):
+        if _raises_dps(stmt) or stmt.lineno in import_raises:
             break                               # everything after is fine
         # `with mp.workdps(...)` at module scope is the correct pattern
         if isinstance(stmt, ast.With) and "workdps" in ast.dump(stmt):

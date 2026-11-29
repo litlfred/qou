@@ -25,26 +25,66 @@
 #              the LaTeX PDF (scripts/build-paper-pdf.sh; pandoc PDF is not
 #              used for this paper, see that script's header) and the Word
 #              .docx (document-export.ts docx), plus an index.html listing them.
-#   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /accuracy/.
+#   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
+#              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
 #   beans      (site) the work plan, /beans/ (cat-harness-tools beans-board.ts).
 #   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
-#              (owner, 2026-11-24, "separate qou, UGB and Fred2005 into own
-#              lean sub-KGs"): /lean/qou/, /lean/ugb/, /lean/fred2005/, and
-#              /lean/ a page listing them. Each is folio-assistant-sci
+#              (owner, 2026-11-24, "separate qou, UGB and Leitner2005 into own
+#              lean sub-KGs"): /en/lean/qou/, /en/lean/ugb/, /en/lean/leitner2005/,
+#              and /en/lean/ a page listing them, under the language prefix
+#              like the papers (owner, 2026-11-28: "should be localized under
+#              en/"). The old /lean/ addresses are gone, with no redirect
+#              (owner, 2026-11-28: "Breaking changes are okay. Clean
+#              break"). Each declaration links back to the blocks it
+#              formalizes in the rendered paper (--content-root, --paper-base). Each is folio-assistant-sci
 #              lean-kg-publish --from-kg over the Lean store mounted at lean/
 #              (qou.json `lean-docs`), so the site never builds Lean. With
 #              QOU_LEAN_RENDERER=verso, the Verso tool once it exists (owner
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
 #   papers     (site) /papers/<slug>/ -> the paper's page en/<slug>/, keeping
 #              ?query#fragment. Files already on gh-pages under papers/ are
-#              not this build's to touch.
+#              not this build's to touch: papers/ is in site.build.keep
+#              (index.config.json), because paper-pdf.yml publishes the PDF
+#              there. So these redirects reach gh-pages only for a paper whose
+#              papers/<slug>/ is not there yet.
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
+#   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
+#              a page plus facts.json, the values it needs read from the
+#              library entry's tables (scripts/build-double-slit-sim.py); and
+#              the photon double-slit simulator, /en/simulations/photon-double-slit/.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
+#   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
+#              branch into test/results/ (qa-store fetch --ref main), so the
+#              QA pages report the published results instead of "QA: not
+#              published ... was not fetched" (owner, 2026-11-28: "no QA??????").
+#              Never overwrites a committed file; a miss is said, not fatal.
 set -euo pipefail
-STEP=${1:?step}; DIR=${2:?site or source dir}
+STEP=${1:?step}
+if [ "$STEP" = qa-fetch ]; then
+  ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  . scripts/lib/platform-root.sh
+  PLAT=$(qou_platform_root "$ROOT") || { echo "::warning::site-step qa-fetch: no platform mounted; QA pages will say not published"; exit 0; }
+  TMP=$(mktemp -d)
+  if bun "$PLAT/cat-harness-tools/scripts/qa-store.ts" fetch --ref main --into "$TMP"; then
+    # The entries name the instance (qou/test/results/**) or not (test/results/**).
+    src="$TMP/qou/test/results"; [ -d "$src" ] || src="$TMP/test/results"
+    if [ -d "$src" ]; then
+      mkdir -p test/results
+      cp -rn "$src/." test/results/ 2>/dev/null || true
+      echo "== site-step qa-fetch: $(find "$src" -type f | wc -l) QA result file(s) from qa-reports into test/results/ (committed files kept)"
+    else
+      echo "::warning::site-step qa-fetch: the qa-reports entry holds no test/results/; QA pages will say not published"
+    fi
+  else
+    echo "::warning::site-step qa-fetch: qa-store fetch --ref main did not hit; QA pages will say not published"
+  fi
+  rm -rf "$TMP"
+  exit 0
+fi
+DIR=${2:?site or source dir}
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 . scripts/lib/platform-root.sh
@@ -52,9 +92,9 @@ PLAT=$(qou_platform_root "$ROOT") || { echo "site-step: no platform (mount the l
 TOOLS="$PLAT/cat-harness-tools/scripts"
 mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
-LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases fred2005:fred2005-formal-groups"
+LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
 
-# Stage the Lean sub-KGs under $1/lean/<package>/ from the mounted Lean store.
+# Stage the Lean sub-KGs under $1/en/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.
 lean_subkgs() {
   local dest=$1 kg="$PLAT/folio-assistant-sci/adapters/paper/lean/lean-kg-publish.ts"
@@ -64,6 +104,7 @@ lean_subkgs() {
     return 1
   fi
   grep -q -- '--from-kg' "$kg" || { echo "site-step: $kg has no --from-kg (re-pin folio-assistant-sci)" >&2; exit 2; }
+  grep -q -- '--paper-base' "$kg" || { echo "site-step: $kg has no --paper-base (re-pin folio-assistant-sci)" >&2; exit 2; }
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
@@ -75,9 +116,9 @@ lean_subkgs() {
       o=${other%%:*}; [ "$o" = "$pkg" ] && continue
       sib+=(--sibling "$(python3 -I scripts/site-extras.py --lean-roots "folio/${other#*:}/lean/lakefile.toml" | tr , '\n' | sed "s#^#$o/#" | paste -sd,)")
     done
-    bun run "$kg" --from-kg lean --site "$dest" --route "lean/$pkg" --modules "$roots" "${sib[@]}" \
-      --repo "$repo" --ref "$ref" --content-prefix folio/ --no-rail | grep -v 'NOT railed' || true
-    [ -f "$dest/lean/$pkg/data/index.json" ] || { echo "site-step: the $pkg sub-KG was not written" >&2; exit 1; }
+    bun run "$kg" --from-kg lean --site "$dest" --route "en/lean/$pkg" --modules "$roots" "${sib[@]}" \
+      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ --no-rail | grep -v 'NOT railed' || true
+    [ -f "$dest/en/lean/$pkg/data/index.json" ] || { echo "site-step: the $pkg sub-KG was not written" >&2; exit 1; }
   done
 }
 
@@ -153,7 +194,10 @@ accuracy)
   # Owner ruling 2026-11-27: no red gates except JSON-LD KG publication. The page is
   # rendered from the current witnesses; the strict --check (ACCURACY.md drift,
   # stale witnesses) is reported to QA and never stops the publish.
-  python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/accuracy/index.html"
+  # Under en/ like every other page of the site (owner, 2026-11-28: "accuracy/
+  # should also have an en/ version an be properly harnessed"). No redirect from
+  # the old /accuracy/ (owner, 2026-11-28: "Breaking changes are okay. Clean break").
+  python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/en/accuracy/index.html"
   python3 scripts/generate-accuracy-scorecard.py --check --qa-report \
     || echo "::warning::site-step accuracy: --check failed (reported, not gated; see test/results/compute-qa/accuracy-scorecard.json)"
   ;;
@@ -181,26 +225,26 @@ lean)
   store)
     # The sub-KGs site:document staged; staged here when it did not run.
     STAGE="$(dirname "$DIR")/lean-subkg"
-    if [ ! -f "$STAGE/lean/qou/data/index.json" ]; then
+    if [ ! -f "$STAGE/en/lean/qou/data/index.json" ]; then
       rm -rf "$STAGE"
       lean_subkgs "$STAGE" || { echo "== site-step lean SKIPPED: no sub-KGs"; exit 0; }
     fi
-    mkdir -p "$DIR/lean"
+    mkdir -p "$DIR/en/lean"
     LIST=""
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
-      rm -rf "$DIR/lean/$pkg"; mv "$STAGE/lean/$pkg" "$DIR/lean/$pkg"
-      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/lean/$pkg/data/index.json")
+      rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
+      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
-      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../en/$paper/\">its paper</a>; $n</li>"
-      echo "== site-step lean: sub-KG $pkg -> /lean/$pkg/ ($n)"
+      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
+      echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
     done
     rm -rf "$STAGE"
-    cat > "$DIR/lean/index.html" <<HTML
+    cat > "$DIR/en/lean/index.html" <<HTML
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
 <body><main><h1>Lean</h1>
-<p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph.</p>
+<p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul></main></body></html>
 HTML
     ;;
@@ -222,6 +266,21 @@ repo-files)
   mkdir -p "$DIR/contributing"
   cp LICENSE "$DIR/LICENSE.txt"
   python3 -I scripts/site-extras.py --contributing CONTRIBUTING.md --out "$DIR/contributing/index.html"
+  ;;
+simulations)
+  # The double-slit simulation, /en/simulations/double-slit/ (owner, 2026-11-28:
+  # "i only want sumulation ... we should not represent the paper - only what we
+  # need from the KG of ingested paper"). The page reads facts.json, which holds
+  # only the values the model needs, each with its row in the library entry's
+  # tables (library/arxiv-1210.6243v1/tables/). No paper page is built for it.
+  # Owner, later the same day: "Reference the buck paper and show the extracted
+  # figures side by side with predicted figures", so the page also carries the
+  # citation, the entry's extracted figures and a measured-vs-predicted table.
+  python3 -I scripts/build-double-slit-sim.py --out "$DIR/en/simulations/double-slit"
+  # The photon double-slit simulator (owner, 2026-11-28: "I want the the double
+  # slit quantum photon simulator"), sim:double-slit-analytical, copied as is.
+  mkdir -p "$DIR/en/simulations/photon-double-slit"
+  cp simulators/double_slit_simulator.html "$DIR/en/simulations/photon-double-slit/index.html"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

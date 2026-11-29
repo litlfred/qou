@@ -30,7 +30,7 @@
     "q-logarithm",
     "log-squared-correction"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.QRogersAnalyticContinuation",
+  "leanRef": "qou:QOU.BraidKnot.QRogersAnalyticContinuation",
   "text": "q-rogers-pentagon-archimedean.md",
   "provenance": "authored"
 }

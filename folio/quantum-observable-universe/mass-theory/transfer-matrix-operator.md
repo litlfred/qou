@@ -1,4 +1,4 @@
-Every particle interaction in the Descartes universe encodes as a transfer matrix $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
+Every particle interaction in the Descartes universe encodes as a :defterm[transfer matrix]{#transfer-matrix-operator} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
 
 Let $K_1, K_2$ be two building block knots meeting at a
 crossing in a braid word $\beta \in B_n$.  The **transfer
@@ -13,7 +13,7 @@ $$
   \end{pmatrix}
 $$
 
-where the **crossing coefficients** $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
+where the **:refterm[crossing coefficients]{#chebyshev-torus-coefficients}** $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
 are determined by the knot types:
 
 $$

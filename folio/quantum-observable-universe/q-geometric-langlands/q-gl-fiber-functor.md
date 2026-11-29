@@ -17,7 +17,7 @@ functor $V_\lambda^{(q)} \mapsto
 \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
 \mathcal{L}_q(V_\lambda^{(q)})_x^*$ encoding all Hecke eigenvalue
 data simultaneously. Evaluated at a single dominant weight
-$\lambda$, the right-hand side is the Hom-set into
+$\lambda$, the right-hand side is the :refterm[Hom-set]{#hom-set} into
 $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
 \mathcal{L}_q(V_\lambda^{(q)})_x^*$ — the Hecke eigenvalue datum at
 that one $\lambda$; letting $\lambda$ range over all dominant

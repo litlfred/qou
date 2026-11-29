@@ -53,7 +53,7 @@ const REPO = "/home/user/qou";
 const LAKE_ROOTS: Record<string, string> = {
   qou: "folio/quantum-observable-universe/lean",
   ugb: "folio/unital-groebner-bases/lean",
-  fred2005: "folio/fred2005-formal-groups/lean",
+  leitner2005: "folio/leitner2005-formal-groups/lean",
 };
 const PAPER = join(REPO, "folio/quantum-observable-universe");
 const witnessPath = process.argv.slice(2).find((a) => !a.startsWith("--")) ??

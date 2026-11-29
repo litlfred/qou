@@ -59,7 +59,7 @@ $$
 $$
 
 per partition.  Summing against the (sign-independent) Plancherel
-weight $w_\lambda(q = 1) = (f^\lambda)^2 / (3A)!$ yields the claim.  $\square$
+weight $w_\lambda(q = 1) = (f^\lambda)^2 / (3A)!$ yields the claim.
 
 **Conditional corollary (legacy disjoint-product convention).**
 *Suppose tritium and helium-3 are presented by the simplified
@@ -81,10 +81,7 @@ $$
   S_{\mathrm{crystal}}(\tilde\beta_T) \;=\; S_{\mathrm{crystal}}(\tilde\beta_{{}^3\mathrm{He}}),
 $$
 
-*matching the
-[recorded crystal computation](../../../computations/term7-alpha5-crystal-derivation.witness.json)
-which records both values to fifty decimal digits as
-$0.0020612874779541296$.*
+*matching the fifty-digit evaluation $0.0020612874779541296$ for both channels.*
 
 **Caveat — this corollary is *not* a statement about physical
 ${}^3\mathrm{H}$ vs. ${}^3\mathrm{He}$.** Under the canonical
@@ -95,4 +92,4 @@ while ${}^3\mathrm{He}$ has $(pp{=}\sigma,\;pn{=}\bowtie_K)$ — the
 words differ in *interface type*, not just generator signs, so the
 sign-flip proposition does not apply directly.  The legacy
 disjoint-product computation
-artificially erases this isospin asymmetry.
+artificially erases this isospin asymmetry. $\square$

@@ -28,7 +28,7 @@
     "volume-additivity",
     "open-conjecture"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.LinearJSJVolume.JSJ_volume_additivity",
+  "leanRef": "qou:QOU.BraidsKnots.JSJ_volume_additivity",
   "text": "jsj-decomposition-linearity.md",
   "provenance": "authored"
 }

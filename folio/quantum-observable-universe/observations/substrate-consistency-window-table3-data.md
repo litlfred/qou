@@ -3,8 +3,8 @@
 | Particle | QOU (MeV) | Observed (MeV) | Sig figs | Status |
 |----------|-----------|----------------|----------|--------|
 | $\mu^-$ | $105.658$ | $105.658$ | 6 | $\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ comparison |
-| Proton | $938.272^{\dagger}$ | $938.272$ | 6 | CAL-2 numerical $q_0$ pin; $\rho_K^{\mathrm{LO}}$ input |
-| Neutron | $939.565^{\dagger}$ | $939.565$ | 6 | $\rho_K^{\mathrm{LO}}$ empirical input (not ab initio) |
+| :refterm[Proton]{#categorical-proton} | $938.272^{\dagger}$ | $938.272$ | 6 | CAL-2 numerical $q_0$ pin; $\rho_K^{\mathrm{LO}}$ input |
+| :refterm[Neutron]{#categorical-neutron} | $939.565^{\dagger}$ | $939.565$ | 6 | $\rho_K^{\mathrm{LO}}$ empirical input (not ab initio) |
 | $n$--$p$ splitting | $1.293^{\dagger}$ | $1.293$ | 4 | $\rho_K^{\mathrm{LO}}$ input difference (not ab initio) |
 | $\pi^{\pm}$ | $139.570^{\ddagger}$ | $139.570$ | 6 | CAL-3 calibration input |
 | $K^{\pm}$ | $493.677$ | $493.677$ | 6 | Derived $m_K/m_\pi$ ratio |

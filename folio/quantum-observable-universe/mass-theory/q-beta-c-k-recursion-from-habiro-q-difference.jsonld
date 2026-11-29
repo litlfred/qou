@@ -20,6 +20,10 @@
     "papers/quantum-observable-universe/blocks/prop-alpha-em-habiro-bar-involution",
     "papers/quantum-observable-universe/blocks/rem-markov-trace-inductive-limit"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite",
+    "papers/quantum-observable-universe/blocks/prf-q-bessel-second-order-qdifference"
+  ],
   "cites": [
     "references/jones1987",
     "references/wenzl1988",
@@ -36,7 +40,7 @@
     "scaffolding",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.CKRecursion.CKRecursion",
+  "leanRef": "qou:QOU.QBeta.CKRecursion.CKRecursion",
   "text": "q-beta-c-k-recursion-from-habiro-q-difference.md",
   "leanSource": "q-beta-c-k-recursion-from-habiro-q-difference.lean",
   "provenance": "authored"

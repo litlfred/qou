@@ -1,4 +1,4 @@
-Beta decay rearranges the crossing orientation partition of the [Borromean baryon](#def:borromean-baryon) (e.g., $[u,d,d] \to [u,u,d]$). It relies on internal composite structure rearranged via R-I moves.
+:refterm[Beta decay]{#beta-decay-skein} rearranges the crossing orientation partition of the [Borromean baryon](#def:borromean-baryon) (e.g., $[u,d,d] \to [u,u,d]$). It relies on internal composite structure rearranged via R-I moves.
 
 ## Stability of the electron against beta decay
 

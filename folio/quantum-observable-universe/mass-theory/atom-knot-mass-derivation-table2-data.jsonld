@@ -13,7 +13,7 @@
   ],
   "label": "tbl:atom-knot-mass-derivation-table2-data",
   "kind": "table",
-  "title": "Data table 2 from conj:atom-knot-mass-derivation",
+  "title": "Verification stages of the atomic binding-energy derivation pipeline",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation"
   ],

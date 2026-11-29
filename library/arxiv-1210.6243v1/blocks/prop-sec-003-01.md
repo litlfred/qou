@@ -1,0 +1,1 @@
+In the build-up of figure 3, with 2, 7, 209, 1004 and 6235 electrons (a-e), the hits in a-c appear completely random, a pattern can be discerned in d, and it is clearly visible in e. The final build-up took about 2 hours.

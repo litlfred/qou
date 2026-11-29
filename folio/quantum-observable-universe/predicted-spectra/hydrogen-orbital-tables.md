@@ -14,8 +14,8 @@
 | $m$ | Magnetic | $-\ell, \ldots, +\ell$ | Projection onto Reeb axis |
 | $s$ | Spin | $\pm \tfrac{1}{2}$ | Crossing orientation in Hopf link |
 
-- **$n$**: The level. The level-$n$ word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ carries $n - 1$ strand-adding curls beyond the electron $\sigma_0\sigma_1\sigma_0$, so $w = n + 2$ ([shell--writhe correspondence](#conj:hydrogen-shell-writhe)). In the backup trefoil reading $w = 2n + 1$.
-- **$\ell$**: Not re-derived for the ruled electron. In the backup trefoil reading it is the Fourier mode of the curl distribution on the trefoil's torus, oscillating around the $(2,3)$ winding.
+- **$n$**: The level. The level-$n$ word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ carries $n - 1$ strand-adding curls beyond the :refterm[electron]{#electron-knot} $\sigma_0\sigma_1\sigma_0$, so $w = n + 2$ ([shell--writhe correspondence](#conj:hydrogen-shell-writhe)). In the backup trefoil reading $w = 2n + 1$.
+- **$\ell$**: Not re-derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$. In the backup trefoil reading it is the Fourier mode of the curl distribution on the trefoil's torus, oscillating around the $(2,3)$ winding.
 - **$m$**: The projection of that oscillation onto the Reeb flow direction. This determines the spatial orientation.
 - **$s$**: The two crossing orientations within the Hopf link (exchanged by the fiber adjoint involution), corresponding to spin up and spin down.
 
@@ -32,14 +32,14 @@ For hydrogen (one electron), only the $n = 1, \ell = 0$ orbital is occupied in t
 
 **Origin of $1/n^2$ energy levels.**
 
-At shell $n$, the Seifert surface of the Hopf link between electron and proton is an $n$-fold covering of the base surface, scaling in area as $n^2$. In the backup trefoil reading the R-I curls distribute over this surface, so the crossing energy per curl scales as $1/n^2$. This scaling has not been re-derived for the ruled electron:
+At shell $n$, the Seifert surface of the Hopf link between electron and :refterm[proton]{#categorical-proton} is an $n$-fold covering of the base surface, scaling in area as $n^2$. In the backup trefoil reading the R-I curls distribute over this surface, so the :refterm[crossing energy]{#crossing-energy} per curl scales as $1/n^2$. This scaling has not been re-derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$:
 
 $$
   E_n =  -\frac{E_{\mathrm{ion}}}{n^2}
   =  -\frac{13.6 \text{ eV}}{n^2}.
 $$
 
-In the backup reading this recovers the Rydberg formula from the R-I crossing energy on the Hopf link Seifert surface.
+In the backup reading this is a heuristic for the Rydberg formula from the R-I crossing energy on the Hopf link Seifert surface, not a derivation; the 13.6 eV scale is a measured input used only at comparison.
 
 **Hydrogen spectral series as level transitions.**
 

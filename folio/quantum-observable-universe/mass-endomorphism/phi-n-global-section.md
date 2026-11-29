@@ -1,11 +1,11 @@
-In the algebraic refactor of the magic-number / shell-closure
-framework, the categorical mass endomorphism $\Phi_n$ acts globally, not
+In the homological formulation of shell closure,
+the categorical mass endomorphism $\Phi_n$ acts globally, not
 locally. It is not built per-vortex and combined by tensor product.
 Instead $\Phi_n$ forms the global section of the categorical mass
 functor over the rigid :refterm[braided monoidal category]{#braided-monoidal-category} $\mathbf{C}$, in
 the strict sense of monoidal-category global sections:
 $\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})$ is determined
-by its compatibility with the Frobenius-Hopf aether axioms across
+by its compatibility with the Frobenius-Hopf :refterm[aether]{#aether} axioms across
 every sub-tensor-factor of $A^{\otimes n}$, not by an additive
 combination of local pieces.
 
@@ -72,5 +72,5 @@ This remark interprets the [mass endomorphism conjecture](#conj:mass-endomorphis
 new logical claim. The mathematical content resides in the
 saturated-shell
 and [shell-condensation](./homological-shell-condensation.md)
-conjectures, which are themselves conditional on the algebraic
-refactor.
+conjectures, which are themselves conditional on this global-section
+formulation.

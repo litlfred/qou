@@ -13,16 +13,13 @@
   ],
   "label": "cor:pbw",
   "kind": "corollary",
-  "title": "Poincaré--Birkhoff--Witt theorem over commutative rings",
+  "title": "Corollary 9 (PBW)",
   "uses": [
-    "papers/unital-groebner-bases/blocks/thm-unital-groebner-decomposition",
+    "papers/unital-groebner-bases/blocks/thm-ugb-main",
     "papers/unital-groebner-bases/blocks/thm-buchberger"
   ],
   "proofs": [
     "papers/unital-groebner-bases/blocks/prf-pbw"
-  ],
-  "cites": [
-    "references/bokutchen2015pbw"
   ],
   "tags": [
     "pbw",
@@ -30,8 +27,11 @@
     "lie-algebra",
     "groebner-basis"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.pbw_corollary",
   "text": "pbw-corollary.md",
-  "leanSource": "pbw-corollary.lean",
+  "meta": {
+    "paperNumber": "9",
+    "paperLocation": "§2, p. 9",
+    "formalStatus": "none"
+  },
   "provenance": "authored"
 }

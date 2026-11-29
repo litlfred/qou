@@ -1,10 +1,10 @@
-The QOU asserts that universal computation is native to the aether. Cardona, Miranda, Peralta-Salas, and Presas prove a corresponding classical result for steady Euler flows on closed Riemannian 3-manifolds.
+The QOU asserts that universal computation is native to the :refterm[aether]{#aether}. Cardona, Miranda, Peralta-Salas, and Presas prove a corresponding classical result for steady Euler flows on closed Riemannian 3-manifolds.
 
 **The classical result.**
 A conformal change of metric maps any non-vanishing steady Euler field to the Reeb vector field $R_\alpha$ of a contact form. Cardona et al. construct a Reeb field whose first-return map simulates an arbitrary Turing machine, rendering its long-term trajectory problem strictly undecidable.
 
 **Translation to the QOU.**
-The categorical Reeb derivation $\xi_q$ generates a flow whose horizontal projection yields exactly this contact Reeb vector field. This flow guarantees universal computation via three structural identifications. 
+The :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $\xi_q$ generates a flow whose horizontal projection yields exactly this contact Reeb vector field. This flow guarantees universal computation via three structural identifications. 
 
 First, Reeb flow acts as the internal clock. The clock driving the universe is simultaneously a universal computer.
 Second, the first-return map functions as a Toffoli action. The horizontal distribution carries the computational tape, and one Reeb period implements exactly one Toffoli gate.

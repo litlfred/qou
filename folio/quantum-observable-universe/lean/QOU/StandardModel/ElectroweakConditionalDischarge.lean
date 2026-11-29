@@ -16,6 +16,7 @@ import QOU.MassTheory.EmPhotonJoinRules
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakVevGaps
+import QOU.StandardModel.OqSU2HaarYukawaAndPodlesHiggs
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
@@ -694,7 +695,7 @@ class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
       treeK q 1 +
       perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
       signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-        α_v * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * α_v)
+        α_v * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * α_v)
 
 /-- **Master Conditional Reduction Theorem (`MinimalElectroweakVevBridgeClass` ⇒ all 3 EW classes):**
 Under `[MinimalElectroweakVevBridgeClass q Nv α_v]`, `EwVevReducedHypotheses`, `EwVevHypotheses`,
@@ -705,11 +706,11 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
     EwVevReducedHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
       (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      ((ewHbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
+      ((hbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
     EwVevHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
       (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      ((ewHbarQ q) ^ 2) α_v ∧
+      ((hbarQ q) ^ 2) α_v ∧
     ElectroweakVevFixedPointClass q α_v ∧
     ewFixedPointCubic q α_v = 0 := by
   have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
@@ -719,7 +720,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
       EwVevReducedHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
         (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        ((ewHbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
+        ((hbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
     { Nv_pos := inst.Nv_pos
       assembly := by rw [← hg4]; exact inst.su2_vev_assembly
       tree := rfl
@@ -733,7 +734,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
       EwVevHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
         (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        ((ewHbarQ q) ^ 2) α_v :=
+        ((hbarQ q) ^ 2) α_v :=
     @ewVevReduced_imp_hypotheses _ _ _ _ _ _ _ _ 1 hred
   have hcls : ElectroweakVevFixedPointClass q α_v :=
     @ewVevHypotheses_imp_class _ _ _ _ _ _ _ hhyp
@@ -769,7 +770,7 @@ noncomputable def trivialModelMinimalEwBridge :
     rw [hH_z']
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
-    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (ewHbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (hbarQ q)) hHT
   have hα_pos : 0 < α_v := hα_in.1
   have hα_ne : α_v ≠ 0 := ne_of_gt hα_pos
   have hfp : IsElectroweakVevFixedPoint q α_v := by
@@ -787,6 +788,207 @@ noncomputable def trivialModelMinimalEwBridge :
   linarith
 
 end MinimalBridgeReduction
+
+/-! ## Section 7: `O_q(SU(2))` Haar–Yukawa Discharge of `ElectroweakDressingFactor` & Single-Premise `BringZeroModeScaleIdentification` (`qou-vewd`) -/
+
+section HaarDressingAndSinglePremiseReduction
+
+open QOU.AlgebraicSubstrate (OqSU2)
+open QOU.QInteger (qIntBal)
+open QOU.Archimedean.BringSchwingerNormalizationDerivation (qIntBal_two_eq_add_inv)
+open QOU.StandardModel.OqSU2HaarYukawaAndPodlesHiggs
+  (haar_eq_jimbo_yukawa_weights_and_variance podlesProj podlesProj_idem_and_resid)
+
+/-- At `n = 2`, `qBalU q 2 = q + q⁻¹` over any commutative ring `R`. -/
+theorem qBalU_two {R : Type*} [CommRing R] (q : Rˣ) :
+    qBalU q 2 = (q : R) + (↑q⁻¹ : R) :=
+  (qBalU_ew_chebyshev_factors q).1
+
+/-- **`[CommRing R]` Woronowicz Haar Discharge of the Electroweak `[2]_q / 2` Dressing (`qou-vewd`):**
+For any `[CommRing R]`, units `q, u, qTwo : Rˣ` with `(u : R) = 1 + q²` and `(qTwo : R) = q + q⁻¹`,
+and any normalized Woronowicz Haar functional `h : OqSU2 R q →ₗ[R] R` (`h 1 = 1`,
+`(1 + q²) h(βγ) = -q h(1)`):
+1. `(qBalU q 2)² · (h(δα) · h(αδ)) = 1` (locking `([2]_q / 2)²` to the normalized inverse Haar KMS
+   variance `(4 h(δα) h(αδ))⁻¹`);
+2. `(twoEwTreeU q)² · (h(δα) · h(αδ)) = (q · [4]_q · [6]_q · [8]_q)²` (locking the squared dressed
+   electroweak tree `4 (N_v^tree(q))²` directly to the bare crossing product over Haar variance);
+3. The shared Podleś `q`-monopole Higgs condensate `podlesProj q` is a single idempotent projector
+   (`podlesProj q * podlesProj q = podlesProj q`), fixing one vacuum condensate across `{W, Z, H}`. -/
+theorem oqsu2_haar_discharges_ew_dressing_commRing {R : Type*} [CommRing R]
+    (q u qTwo : Rˣ)
+    (hu : (u : R) = 1 + (q : R) ^ 2)
+    (hq2 : (qTwo : R) = (q : R) + ↑q⁻¹)
+    (h : OqSU2 R q →ₗ[R] R)
+    (h1 : h 1 = 1)
+    (hbg : (1 + (q : R) ^ 2) * h (OqSU2.β q * OqSU2.γ q) = -(q : R) * h 1) :
+    (qBalU q 2) ^ 2 * (h (OqSU2.δ q * OqSU2.α q) * h (OqSU2.α q * OqSU2.δ q)) = 1 ∧
+    (twoEwTreeU q) ^ 2 * (h (OqSU2.δ q * OqSU2.α q) * h (OqSU2.α q * OqSU2.δ q)) =
+      ((q : R) * qBalU q 4 * qBalU q 6 * qBalU q 8) ^ 2 ∧
+    podlesProj (R := R) q * podlesProj q = podlesProj q := by
+  have hvar :=
+    (haar_eq_jimbo_yukawa_weights_and_variance q u qTwo hu hq2 h h1 hbg).2.2.2.2
+  have hb2 : qBalU q 2 = (qTwo : R) := by rw [qBalU_two, hq2]
+  have hvar' : (qBalU q 2) ^ 2 * (h (OqSU2.δ q * OqSU2.α q) * h (OqSU2.α q * OqSU2.δ q)) = 1 := by
+    rw [hb2]; exact hvar
+  refine ⟨hvar', ?_, (podlesProj_idem_and_resid (R := R) q).1⟩
+  unfold twoEwTreeU
+  linear_combination ((q : R) * qBalU q 4 * qBalU q 6 * qBalU q 8) ^ 2 * hvar'
+
+/-- **Cleared `O_q(SU(2))` Haar RMS Dressing Specification (`ElectroweakDressingFactor`):**
+`D ≥ 0` satisfies `4 D² q² = (1 + q²)²`, i.e. `D² = (4 · (q²/(1+q²)) · (1/(1+q²)))⁻¹ = (4 p_+ p_-)⁻¹`,
+the normalized inverse KMS variance of a single Woronowicz Haar Higgs condensate. -/
+def ElectroweakDressingFactor (q D : ℝ) : Prop :=
+  0 ≤ D ∧ 4 * D ^ 2 * q ^ 2 = (1 + q ^ 2) ^ 2
+
+/-- **Unconditional Discharge & Uniqueness of `ElectroweakDressingFactor` (`qou-vewd`):**
+For every `q > 1`, `ElectroweakDressingFactor q D` holds **if and only if** `D = [2]_q / 2`,
+uniquely forcing the `k = 1` linear-mass dressing `ewBareCrossingComplexity q * D = ewDressedTreeComplexity q`. -/
+theorem electroweakDressingFactor_iff_half_qInt2 (q : ℝ) (hq : 1 < q) (D : ℝ) :
+    ElectroweakDressingFactor q D ↔ D = qIntBal q 2 / 2 := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hq_ne : q ≠ 0 := ne_of_gt hq0
+  have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq_ne
+  have hqsub : q - q⁻¹ ≠ 0 := by
+    intro heq
+    have hm : q * (q - q⁻¹) = 0 := by rw [heq, mul_zero]
+    have hexp : q * (q - q⁻¹) = q ^ 2 - q * q⁻¹ := by ring
+    rw [hexp, hqinv] at hm
+    nlinarith
+  have hb2 : qIntBal q 2 = q + q⁻¹ := qIntBal_two_eq_add_inv q hqsub
+  have hqq : q * (q + q⁻¹) = 1 + q ^ 2 := by linear_combination hqinv
+  constructor
+  · rintro ⟨hD0, hDsq⟩
+    have hfac : (2 * q * D - (1 + q ^ 2)) * (2 * q * D + (1 + q ^ 2)) = 0 := by
+      linear_combination hDsq
+    have hpos_sum : 2 * q * D + (1 + q ^ 2) ≠ 0 := by nlinarith
+    have hlin : 2 * q * D - (1 + q ^ 2) = 0 := by
+      rcases mul_eq_zero.mp hfac with h1 | h2
+      · exact h1
+      · exact absurd h2 hpos_sum
+    have htarget : 2 * q * (qIntBal q 2 / 2) = 1 + q ^ 2 := by
+      rw [hb2]; linear_combination hqq
+    have hdiff : (2 * q) * (D - qIntBal q 2 / 2) = 0 := by
+      linear_combination hlin - htarget
+    have h2q_ne : 2 * q ≠ 0 := by linarith
+    rcases mul_eq_zero.mp hdiff with h1 | h2
+    · exact absurd h1 h2q_ne
+    · linarith
+  · rintro rfl
+    refine ⟨?_, ?_⟩
+    · rw [hb2]
+      have hqi_pos : 0 < q⁻¹ := inv_pos.mpr hq0
+      linarith
+    · rw [hb2]
+      calc
+        4 * ((q + q⁻¹) / 2) ^ 2 * q ^ 2 = (q * (q + q⁻¹)) ^ 2 := by ring
+        _ = (1 + q ^ 2) ^ 2 := by rw [hqq]
+
+/-- Unconditional existence-and-uniqueness corollary for `ElectroweakDressingFactor`. -/
+theorem electroweakDressingFactor_existsUnique (q : ℝ) (hq : 1 < q) :
+    ∃! D : ℝ, ElectroweakDressingFactor q D ∧
+      ewBareCrossingComplexity q * D = ewDressedTreeComplexity q := by
+  refine ⟨qIntBal q 2 / 2, ⟨?_, rfl⟩, ?_⟩
+  · exact (electroweakDressingFactor_iff_half_qInt2 q hq (qIntBal q 2 / 2)).mpr rfl
+  · rintro D ⟨hD, _⟩
+    exact (electroweakDressingFactor_iff_half_qInt2 q hq D).mp hD
+
+/-- **Single Remaining Geometric Premise (`BringZeroModeScaleIdentification`, `§3b-cond`, NO global instance):**
+With `ElectroweakDressingFactor` discharged unconditionally by Woronowicz's normalized Haar variance
+on `O_q(SU(2))` (`electroweakDressingFactor_iff_half_qInt2`), the entire electroweak weak-scale
+conditional chain reduces to this single geometric scale-identification premise (`qou-vewd`). -/
+class BringZeroModeScaleIdentification (q Nv : ℝ) : Prop where
+  /-- Substrate deformation parameter lies in `1 < q`. -/
+  one_lt_q : 1 < q
+  /-- Weak-to-proton crossing scale `N_v = v_weak / m_p` is strictly positive. -/
+  Nv_pos : 0 < Nv
+  /-- For the unique `O_q(SU(2))` Haar RMS dressing `D`, `N_v` satisfies the `SU(2)_L`
+      Bring zero-mode self-consistency fixed point at `α_v = 1 / N_v`. -/
+  scale_fixed_point :
+    ∀ D : ℝ, ElectroweakDressingFactor q D →
+      Nv =
+        ewBareCrossingComplexity q * D +
+        perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
+        signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
+          (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv))
+
+/-- **Master Single-Premise Reduction (`BringZeroModeScaleIdentification` ⇒ all EW VEV classes):**
+Under the single premise `[BringZeroModeScaleIdentification q Nv]`, `ElectroweakDressingFactor`
+is uniquely satisfied by `[2]_q / 2`, and `MinimalElectroweakVevBridgeClass q Nv (1 / Nv)`,
+`EwVevReducedHypotheses`, `EwVevHypotheses`, `ElectroweakVevFixedPointClass q (1 / Nv)`, and
+`ewFixedPointCubic q (1 / Nv) = 0` all hold unconditionally (`0 sorry`). -/
+theorem bringZeroModeScale_discharges_all_ew_classes (q Nv : ℝ)
+    [inst : BringZeroModeScaleIdentification q Nv] :
+    ElectroweakDressingFactor q (qIntBal q 2 / 2) ∧
+    MinimalElectroweakVevBridgeClass q Nv (1 / Nv) ∧
+    ElectroweakVevFixedPointClass q (1 / Nv) ∧
+    ewFixedPointCubic q (1 / Nv) = 0 := by
+  have hdress : ElectroweakDressingFactor q (qIntBal q 2 / 2) :=
+    (electroweakDressingFactor_iff_half_qInt2 q inst.one_lt_q (qIntBal q 2 / 2)).mpr rfl
+  have hNv_ne : Nv ≠ 0 := ne_of_gt inst.Nv_pos
+  have hsc : (1 / Nv) * Nv = 1 := one_div_mul_cancel hNv_ne
+  have hasm :
+      Nv =
+        treeK q 1 +
+        perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
+        signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
+          (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv)) := by
+    rw [treeK_one]
+    exact inst.scale_fixed_point (qIntBal q 2 / 2) hdress
+  have hmin : MinimalElectroweakVevBridgeClass q Nv (1 / Nv) :=
+    { Nv_pos := inst.Nv_pos
+      duality_self_consistency := hsc
+      su2_vev_assembly := hasm }
+  have hall := @minimalEwBridge_discharges_legacy_classes q Nv (1 / Nv) hmin
+  exact ⟨hdress, hmin, hall.2.2.1, hall.2.2.2⟩
+
+/-- **Non-vacuity / consistency witness (`def`, NEVER `instance` — `lean-generation` §5):**
+Constructs `(q = 2, Nv)` satisfying `BringZeroModeScaleIdentification q Nv`. -/
+noncomputable def trivialModelBringZeroModeScale :
+    ∃ (q Nv : ℝ), BringZeroModeScaleIdentification q Nv := by
+  let q : ℝ := 2
+  have hq1 : 1 < q := by dsimp only [q]; norm_num
+  have hq_pos : 0 < q := by linarith
+  have hqsub : q - q⁻¹ ≠ 0 := by dsimp only [q]; norm_num
+  have hhab_eq : habiroNorm q = ewHabiroNorm q := habiroNorm_eq_ewHabiroNorm q hqsub
+  have hH_pos : 0 < ewHabiroNorm q := by rw [← hhab_eq]; exact habiroNorm_pos hq_pos
+  have hH_z : ewHabiroNorm q = ((q + q⁻¹) / 8) * ewBringZeroMode := by
+    rw [← hhab_eq]; exact (habiroNorm_eq_rational_mul_zeroModes q).2
+  have hH_z' : ewHabiroNorm q = (5 / 16) * ewBringZeroMode := by
+    rw [hH_z]; dsimp only [q]; norm_num
+  have htree_pos : 10 < ewDressedTreeComplexity q := by
+    unfold ewDressedTreeComplexity ewBareCrossingComplexity
+    rw [QOU.QInteger.qIntBal_def, QOU.QInteger.qIntBal_def,
+        QOU.QInteger.qIntBal_def, QOU.QInteger.qIntBal_def]
+    dsimp only [q]
+    norm_num
+  have hT_pos : 0 < ewFixedPointConst q := by
+    unfold ewFixedPointConst; linarith
+  have hHT : 4 * ewHabiroNorm q < (ewFixedPointConst q) ^ 2 := by
+    unfold ewFixedPointConst
+    rw [hH_z']
+    nlinarith
+  obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
+    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (hbarQ q)) hHT
+  have hα_pos : 0 < α_v := hα_in.1
+  have hα_ne : α_v ≠ 0 := ne_of_gt hα_pos
+  have hfp : IsElectroweakVevFixedPoint q α_v := by
+    rw [ewFixedPoint_iff_cubic q α_v hα_ne, ewFixedPointCubic_eq_shape]
+    exact hα_root
+  let Nv : ℝ := 1 / α_v
+  have hNv_pos : 0 < Nv := one_div_pos.mpr hα_pos
+  have hinv_Nv : 1 / Nv = α_v := one_div_one_div α_v
+  have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
+    rw [bringMapBettiOne_eq_eight_and_genus_four.2]; norm_num
+  refine ⟨q, Nv, { one_lt_q := hq1, Nv_pos := hNv_pos, scale_fixed_point := ?_ }⟩
+  intro D hD
+  have hDeq : D = qIntBal q 2 / 2 :=
+    (electroweakDressingFactor_iff_half_qInt2 q hq1 D).mp hD
+  rw [hDeq, hg4, perCarrier_ew, signRule_su2, hinv_Nv]
+  unfold IsElectroweakVevFixedPoint ewFixedPointConst ewDressedTreeComplexity at hfp
+  dsimp only [Nv]
+  linarith
+
+end HaarDressingAndSinglePremiseReduction
 
 end ElectroweakConditionalDischarge
 end QOU.StandardModel

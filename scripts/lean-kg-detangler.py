@@ -5,7 +5,7 @@ Implements Stage 1 (`qou-kgdt`) + Stage 2 readiness (`qou-mlib`) of Epic `qou-ln
 following `cat-harness/processes/kg/graph-detanglement.bpmn` (`Process_GraphDetanglement`):
 
   1. Declare in place (`Task_Declare`): maps every `.lean` module in `folio/quantum-observable-universe/`
-     (library + content-block siblings + cross-paper `UGB`/`Fred2005` targets) to a deterministic
+     (library + content-block siblings + cross-paper `UGB`/`Leitner2005` targets) to a deterministic
      target partition with ZERO unassigned modules.
   2. Measure (`Task_Measure`, unassigned column FIRST): parses header-only `import` edges,
      namespaces, declaration counts, `sorry` (§3b-cond class-body vs body), `axiom` declarations,
@@ -47,7 +47,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_QOU_ROOT = REPO_ROOT / "folio" / "quantum-observable-universe"
 DEFAULT_UGB_LEAN = REPO_ROOT / "folio" / "unital-groebner-bases" / "lean"
-DEFAULT_FRED_LEAN = REPO_ROOT / "folio" / "fred2005-formal-groups" / "lean"
+DEFAULT_FRED_LEAN = REPO_ROOT / "folio" / "leitner2005-formal-groups" / "lean"
 
 TIER_B_PACKAGES: tuple[str, ...] = (
     "HeckeTemperleyLieb",
@@ -132,7 +132,7 @@ CANONICAL_QOU_SUBGRAPHS: tuple[str, ...] = (
 LAYER_RANK: dict[str, int] = {
     "External.Mathlib": 0,
     "External.UGB": 1,
-    "External.Fred2005": 1,
+    "External.Leitner2005": 1,
     "TierA.MathlibExt": 1,
     "TierB.QCalculus": 2,
     "TierB.TwistedFrobeniusHopf": 3,
@@ -791,7 +791,7 @@ def analyze_corpus(qou_root: Path = DEFAULT_QOU_ROOT) -> dict[str, Any]:
     lean_root = qou_root / "lean"
     qou_dir = lean_root / "QOU"
 
-    # Discover UGB and Fred2005 modules so cross-paper imports are resolved cleanly
+    # Discover UGB and Leitner2005 modules so cross-paper imports are resolved cleanly
     ugb_modules: set[str] = set()
     if DEFAULT_UGB_LEAN.exists():
         for p in sorted(DEFAULT_UGB_LEAN.rglob("*.lean")):
@@ -1000,8 +1000,8 @@ def analyze_corpus(qou_root: Path = DEFAULT_QOU_ROOT) -> dict[str, Any]:
                 edge_accounting["external_lean_core_ecosystem"] += 1
             elif imp in ugb_modules or imp.startswith("UGB"):
                 edge_accounting["external_ugb"] += 1
-            elif imp in fred_modules or imp.startswith("Fred2005"):
-                edge_accounting["external_fred2005"] += 1
+            elif imp in fred_modules or imp.startswith("Leitner2005"):
+                edge_accounting["external_leitner2005"] += 1
             else:
                 edge_accounting["unresolved_dangling"] += 1
                 unresolved_imports.append({"module": m, "import": imp})
@@ -1697,7 +1697,7 @@ def analyze_corpus(qou_root: Path = DEFAULT_QOU_ROOT) -> dict[str, Any]:
             "qou_loose_root_files": sum(1 for m in qou_library_mods if modules[m]["subdir"] == "<QOU-root-loose>"),
             "content_block_sibling_lean_files": len(siblings),
             "sibling_paper_ugb_lean_files": len(ugb_modules),
-            "sibling_paper_fred2005_lean_files": len(fred_modules),
+            "sibling_paper_leitner2005_lean_files": len(fred_modules),
             "ts_blocks_with_lean_ref": len(ts_lean_refs),
             "library_declarations_total": sum(modules[m]["decl_total"] for m in qou_library_mods),
             "library_theorems_and_lemmas": sum(modules[m]["decl_theorem_lemma"] for m in qou_library_mods),
@@ -1800,7 +1800,7 @@ def render_markdown_report(audit: dict[str, Any]) -> str:
     w("")
     w("| Gate / Metric | Measured Value | Status / Interpretation |")
     w("|---|---:|---|")
-    w(f"| Total `.lean` files in `folio/quantum-observable-universe/` | **{ct['qou_paper_total_lean_files']:,}** | `{ct['qou_lean_dir_files']:,}` in `lean/` + `{ct['content_block_sibling_lean_files']:,}` content-block siblings (`+{ct['sibling_paper_ugb_lean_files']}` `UGB`, `+{ct['sibling_paper_fred2005_lean_files']}` `Fred2005`) |")
+    w(f"| Total `.lean` files in `folio/quantum-observable-universe/` | **{ct['qou_paper_total_lean_files']:,}** | `{ct['qou_lean_dir_files']:,}` in `lean/` + `{ct['content_block_sibling_lean_files']:,}` content-block siblings (`+{ct['sibling_paper_ugb_lean_files']}` `UGB`, `+{ct['sibling_paper_leitner2005_lean_files']}` `Leitner2005`) |")
     w(f"| Fragmented `lean/QOU/*` subdirectories + loose root files | **{ct['qou_subdirs_count']} dirs + {ct['qou_loose_root_files']} loose** | Grew from `78` to `83` ad-hoc dirs under `QOU/` (`{ct['qou_library_modules_excluding_root_and_scratch']:,}` library modules, `{ct['library_declarations_total']:,}` decls) |")
     w(f"| `Task_Declare` — Unassigned library modules | **{pg['Task_Declare']['unassigned_library_modules']}** | `declared` (100% of `{ct['qou_library_modules_excluding_root_and_scratch']:,}` modules mapped to Tier-A, 6 Tier-B, or 12 `QOU.*` subgraphs) |")
     w(f"| `Task_Measure` — Unassigned resolved `import` edges | **{pg['GW_Detangled']['unassigned_resolved_edges']}** | `{audit['edge_accounting'].get('qou_internal_resolved', 0):,}` internal `QOU` + `{audit['edge_accounting'].get('external_mathlib', 0):,}` `Mathlib` + `{audit['edge_accounting'].get('external_ugb', 0):,}` `UGB` (`{pg['GW_Detangled']['unresolved_dangling_imports']}` dangling) |")

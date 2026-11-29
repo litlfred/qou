@@ -181,7 +181,9 @@ def main():
         w.add_data("per_nu_negative_covariance", nu_rows)
         w.add_assertion("m1_newest_box_form", computed=str(int(ok)), expected="1", tolerance=0,
                         source=f"identities n=4..{nid}; SC + lower half + upper tail n=4..{nsc}")
-        print(f"Witness: {w.save()}")
+        anchor = {"q0Anchor": "independent",
+                  "q0AnchorReason": "exact Fraction / integer combinatorics of S_n characters; no substrate q0 is read"}
+        print(f"Witness: {w.save(anchor)}")
     except ImportError as e:
         print(f"(witness skipped — witness_base unavailable: {e})")
     return 0 if ok else 1

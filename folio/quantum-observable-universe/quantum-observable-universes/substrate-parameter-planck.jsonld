@@ -22,7 +22,10 @@
     "planck-constant",
     "q-deformation"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.AetherParameterPlanck",
+  "defines": [
+    "aether-parameter-planck"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.AetherParameterPlanck",
   "text": "substrate-parameter-planck.md",
   "leanSource": "substrate-parameter-planck.lean",
   "provenance": "authored"

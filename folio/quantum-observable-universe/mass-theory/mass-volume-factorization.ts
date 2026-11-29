@@ -23,6 +23,7 @@ export default conjecture({
   // the relation in the direction that is true.
   uses: [
     "prop:thurston-volume-additivity",
+    "rem:kashaev-volume-density",
   ],
   cites: ["thurston1978", "murakami-murakami2001"],
   computation: {

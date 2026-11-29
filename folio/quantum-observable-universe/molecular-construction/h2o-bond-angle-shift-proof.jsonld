@@ -13,7 +13,7 @@
   ],
   "label": "prf:h2o-bond-angle-shift",
   "kind": "proof",
-  "title": "Proof of h2o bond angle shift",
+  "title": "Proof of Bent angle as a quadratic-well shift",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift"
   ],

@@ -12,16 +12,16 @@ $$
 
 The atomic graded expansion evaluates nuclear mass by adding constituent nucleon masses to binding-energy corrections. Leptons lack nucleon constituents. The isolated lepton mass requires a separate canonical formula.
 
-The operative Skein formula evaluates the $m_\mu / m_e$ ratio using the Kashaev limit $\mathrm{Vol}(4_1)/\hbar_q^2$. That formula is the CAL-2 calibration relation, the equation solved for $q_0$, not a derivation. The direct operator-level Markov-trace ratio yields $\sim 0.27$, falsifying the Skein formula as a direct pre-limit identity. The canonical $\mathcal{F}_\ell(q)$ must supply the missing magnitude at the finite aether $q_0$.
+The operative period relation evaluates $m_\mu / m_e$ using the Kashaev limit $\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ of the Higgs coupling knot $4_1$ (a $+211.21\;\mathrm{ppb}$ forward prediction at proton-pinned $q_0$, with the ideal-layer CAL-2 muon-ratio pin held on hold). On both the primary three-strand link ladder ($e^- = \sigma_0\sigma_1\sigma_0 \to 2^2_1$, $\mu^- = \sigma_0^4\sigma_1^{-1} \to 4^2_1$, $\tau^- = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$) and the preserved two-strand torus-knot backup ladder ($T(2,3), T(2,5), T(2,7)$), direct operator-level Markov-trace ratios remain $O(1)$ ($\sim 0.27\text{--}4.07$), falsifying bare pre-limit trace ratios without period or resolvent dressing. The canonical $\mathcal{F}_\ell(q)$ must supply the missing magnitude at finite $q_0$.
 
 **Two-constraint obstruction.**
 Any working $\mathcal{F}_\ell(q)$ must satisfy two constraints simultaneously. 
-1. **Nonzero on torus knots.** The electron $T(2,3)$ and tau $T(2,7)$ are torus knots. Their hyperbolic volume vanishes identically. The Skein formula fails to predict $m_\tau / m_e$ entirely. 
-2. **$O(10^2)$ mass ratios.** If $\xi_\ell(q)$ is a universal scalar, it cancels in inter-lepton ratios. The symmetric $\mathrm{Li}_2^q$ tower yields $O(1)$ ratios, missing CODATA values by factors of $30$ to $130$. 
+1. **Nonzero on zero-volume torus closures.** In the primary three-strand ladder, $e^- \to T(2,2)$ and $\mu^- \to T(2,4)$ are zero-volume torus links while $\tau^- \to 5^2_1$ has $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$ (giving $\mathrm{Vol}(5^2_1)/\hbar_{q_0}^2 \approx 373.2 \neq 3477.23$); in the two-strand backup ladder ($T(2,3), T(2,5), T(2,7)$), all three hyperbolic volumes vanish identically. Bare link/knot volume alone therefore fails to reproduce the lepton hierarchy. 
+2. **$O(10^2\text{--}10^3)$ mass ratios.** If $\xi_\ell(q)$ is a universal scalar, it cancels in inter-lepton ratios. The symmetric $\mathrm{Li}_2^q$ tower yields $O(1)$ ratios, missing CODATA values by factors of $30$ to $130$. 
 
 The symmetric $\mathrm{Li}_2^q$ tower lacks the $1/\hbar$ Kashaev blow-up required to supply the $O(10^2)$ magnitude.
 
 **Faddeev $\Phi_q$ probe.**
-Substituting the Faddeev quantum dilogarithm $\Phi_q$ injects the required $1/\hbar$ enhancement but fails to reproduce CODATA. The muon $4_1$ evaluation diverges severely near the $\Phi_q$ convergence radius. The $T(2,5)$ evaluation undershoots. The muon knot-ID split ($4_1$ vs $T(2,5)$) governs the divergence behavior entirely.
+Substituting the Faddeev quantum dilogarithm $\Phi_q$ injects the required $1/\hbar$ enhancement but fails to reproduce CODATA on isolated single-knot inputs: the $4_1$ evaluation diverges near the $\Phi_q$ convergence radius, while the two-strand backup $T(2,5)$ evaluation undershoots.
 
-The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios. The mass generation requires the $4_1$ Higgs coupling mechanism.
+The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by itself; generation scaling requires the $4_1$ Higgs period coupling (for $m_\mu$) and the conditional $Q = 2/3$ Koide singlet--doublet equipartition resolvent (for $m_\tau$).

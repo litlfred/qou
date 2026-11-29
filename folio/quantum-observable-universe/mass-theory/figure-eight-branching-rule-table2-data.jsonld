@@ -13,7 +13,7 @@
   ],
   "label": "tbl:figure-eight-branching-rule-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:figure-eight-branching-rule",
+  "title": "Young-lattice branching multiplicities $f^{\\lambda/[2,1]}$ and Bethe–Weizsäcker mass channels",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-figure-eight-branching-rule"
   ],

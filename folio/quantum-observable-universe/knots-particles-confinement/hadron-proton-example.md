@@ -1,7 +1,7 @@
-The proton is a hadron. Its three constituents link in a Borromean configuration.
+The :refterm[proton]{#categorical-proton} is a :refterm[hadron]{#hadron}. Its three constituents link in a Borromean configuration.
 
 **Constituent quarks as unknots.**
-Quarks are unknots $K_{0_1}$ distinguished by their crossing orientation within the Borromean link. The up quark $\mathfrak{u}$ carries positive crossing orientation. The down quark $\mathfrak{d}$ carries negative crossing orientation. The proton $\mathfrak{p}$ comprises two up quarks and one down quark:
+Quarks are unknots $K_{0_1}$ distinguished by their crossing orientation within the Borromean link. The :refterm[up quark]{#up-quark} $\mathfrak{u}$ carries positive crossing orientation. The :refterm[down quark]{#down-quark} $\mathfrak{d}$ carries negative crossing orientation. The proton $\mathfrak{p}$ comprises two up quarks and one down quark:
 
 $$
   \mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_{\mathrm{Bor}},
@@ -27,7 +27,7 @@ $$
 
 The binding energy $\mathfrak{E}_{\mathrm{bind}}$ originates from the Borromean linking. Because the individual quark masses $\mathfrak{m}(\mathfrak{u})$ and $\mathfrak{m}(\mathfrak{d})$ are small, the binding energy dominates. The mass of the proton arises overwhelmingly from topological complexity.
 
-One computes the binding energy from the crossing energy of the linking braid word $\beta_{\mathrm{Bor}} \in B_3$. The Borromean link admits the braid representation $\beta_{\mathrm{Bor}} = (\sigma_0^{-1}\sigma_1)^3$. This geometry yields mutual crossings that ensure $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. At the aether parameter $q \approx 1.110$, this evaluates to:
+One computes the binding energy from the :refterm[crossing energy]{#crossing-energy} of the linking braid word $\beta_{\mathrm{Bor}} \in B_3$. The Borromean link admits the braid representation $\beta_{\mathrm{Bor}} = (\sigma_0^{-1}\sigma_1)^3$. This geometry yields mutual crossings that ensure $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. At the :refterm[aether parameter]{#aether-parameter} $q \approx 1.110$, this evaluates to:
 
 $$
   \mathfrak{m}_{\mathfrak{p}}(q) \approx {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV} \text{MeV}.

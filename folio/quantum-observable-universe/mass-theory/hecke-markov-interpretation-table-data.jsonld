@@ -13,7 +13,7 @@
   ],
   "label": "tbl:hecke-markov-interpretation-table-data",
   "kind": "table",
-  "title": "Data table from rem:hecke-markov-interpretation",
+  "title": "Correspondence between Iwahori–Hecke algebraic objects and Markov transition operators",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hecke-markov-interpretation"
   ],

@@ -1,8 +1,8 @@
 {
   "engine": "python-mpmath-50dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T22:49:08.941823+00:00",
-  "commitSha": "ad7f4b273b486cca2f29f3f7fac8c053fa0b75d4",
+  "computedAt": "2026-11-28T21:34:27.495952+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
   "assertions": [
     {
       "name": "qinv_series_coefficients",
@@ -17,8 +17,8 @@
   "durationMs": 2,
   "computation": "wlambda-covariance-qinv-series-coefficients",
   "scriptFile": "wlambda_covariance_qinv_series_coefficients.py",
-  "scriptHash": "4e1e8ae1af32",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8cb6c96cddf4",
+  "scriptCommitSha": "5e5d68afb918a5097a8760dd953624ab357dd5bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -339,5 +340,7 @@
         "kernel_eq_minus_N_plus_P": true
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "coefficients of a formal series in q^-1; no substrate q0 is read"
 }

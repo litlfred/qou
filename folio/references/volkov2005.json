@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "volkov2005",
+  "library": {
+    "docId": "arxiv-math-0312084v1",
+    "dir": "library/arxiv-math-0312084v1",
+    "pdf": "library/arxiv-math-0312084v1/0312084v1.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 11,
+    "arxiv": "math/0312084v1"
+  },
+  "type": "article-journal",
+  "title": "Noncommutative Hypergeometry",
+  "author": [
+    {
+      "family": "Volkov",
+      "given": "Alexandre Yu."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "258",
+  "issue": "2",
+  "page": "257-273",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-005-1342-5",
+  "URL": "https://doi.org/10.1007/s00220-005-1342-5",
+  "note": "Ingested 2026-11-28 (bean qou-qyms) from arXiv:math/0312084v1 into library/arxiv-math-0312084v1/ (14 pp., 11 sections); Crossref-verified publication record Commun. Math. Phys. 258(2), 257-273 (2005), DOI 10.1007/s00220-005-1342-5. Section 1 ('Two equations', eq. (2), pp. 259-260; sec-001-1-two-equations.md) proves that the non-compact quantum dilogarithm γ(z) is the unique common meromorphic solution of the dual shift equations γ(z+τ)/γ(z) = 1 − e^{−2iπz} and γ(z+1)/γ(z) = 1 − e^{−2iπz/τ} up to multiplication by a (1, τ)-elliptic function, pinned down uniquely once sector/strip asymptotics γ(z) → 1 exclude non-constant elliptic multipliers; §2 ('Reflection formula', eq. (5), p. 261) applies the same elliptic-ratio Liouville argument."
+}

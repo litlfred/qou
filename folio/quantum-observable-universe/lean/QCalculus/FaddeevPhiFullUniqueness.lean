@@ -21,10 +21,13 @@ single-class interface: `FaddeevPhiPhysical` packages the three requirements
   but instantiating it for a second solution IS the remaining analytic content.
 
 * **`instStripGrowth` (physical content):** the strip-growth bound
-  `‖Φ₁ z‖ ≤ C · ‖phiBProd b z‖` is the physical asymptotic condition that
-  Faddeev and Kashaev use to single out `Φ_b` among solutions of the shift
-  equations. It excludes elliptic multipliers (which grow in the strip). This
-  is a standard and physically motivated uniqueness input.
+  `‖Φ₁ z‖ ≤ C · ‖phiBProd b z‖` is the asymptotic condition that Volkov
+  (`[volkov2005]`, §1, eq. (2)) and Ruijsenaars (`[ruijsenaars1997]`, §II.A
+  Thm. II.1 & §III.A) use to single out the non-compact quantum dilogarithm
+  `Φ_b` (equivalently the hyperbolic gamma function) among common meromorphic
+  solutions of the dual shift equations. It excludes `(1, τ)`-elliptic
+  multipliers (which grow in the strip). This is a standard and physically
+  motivated uniqueness input.
 
 * **`hNF` (Lean technicality):** `MeromorphicNFOn Φ₁ Set.univ` says the
   total-function encoding of `Φ₁` has value 0 at poles (Mathlib's convention
@@ -42,9 +45,20 @@ single-class interface: `FaddeevPhiPhysical` packages the three requirements
 
 -- Ref: [faddeev1995] Faddeev 1995 — the integral solution s(P) of the shift
 --      equation s(P+p)/s(P) = 1/(1 + e^{iPq/ħ}) and its factorisation into
---      the θ and −1/θ halves. The source states no uniqueness theorem; the
---      strip-growth condition used here to single out Φ_b is not taken from
---      a held source.
+--      the θ and −1/θ halves (supplies the solution and functional equation;
+--      uniqueness under strip asymptotics is supplied by [volkov2005] and
+--      [ruijsenaars1997] below).
+-- Ref: [volkov2005] Volkov 2005, §1 ("Two equations", eq. (2), pp. 259–260;
+--      held copy, library/arxiv-math-0312084v1/sections/sec-001-1-two-equations.md)
+--      and §2 ("Reflection formula", eq. (5), p. 261) — the non-compact quantum
+--      dilogarithm γ(z) is the only common meromorphic solution of the dual
+--      shift equations up to multiplication by a (1, τ)-elliptic function,
+--      uniquely pinned down once sector/strip asymptotics exclude non-constant
+--      elliptic multipliers.
+-- Ref: [ruijsenaars1997] Ruijsenaars 1997, §II.A (Thm. II.1) & §III.A —
+--      uniqueness of minimal meromorphic solutions of first-order analytic
+--      difference equations and of the hyperbolic gamma function G(a_+, a_-; z)
+--      under strip growth bounds.
 -- Ref: docs/coordination/delta-lambda-magnitude-derivation.md — T1/T2
 -/
 
@@ -58,8 +72,9 @@ namespace QOU.QBeta.FaddeevPhiFullUniqueness
 Extends `FaddeevPhi` with the two regularity conditions that the uniqueness
 chain needs. Both are **carried axioms** (open inputs packaged as class fields):
 
-- **strip-growth comparability** to `phiBProd` — the physical asymptotic
-  condition (Faddeev–Kashaev) excluding elliptic multipliers.
+- **strip-growth comparability** to `phiBProd` — the asymptotic condition
+  (`[volkov2005]` §1, `[ruijsenaars1997]` §II.A & §III.A) excluding elliptic
+  multipliers.
 - **meromorphic normal form** on `ℂ` — a Lean technicality (total-function
   values at poles are 0); holds by construction for quotients of entire
   functions.

@@ -1,4 +1,4 @@
-Bring's surface $\Sigma_4$ possesses an $S_5$ automorphism group. This $5$-fold symmetry drives the crystallographic obstruction, defines the five sheets of $\Sigma_4$ (and the associated golden ratio phase transition), and determines the five-fold symmetry of the affine charts governing the generation partition.
+:refterm[Bring's surface]{#brings-surface} $\Sigma_4$ possesses an $S_5$ automorphism group. This $5$-fold symmetry drives the crystallographic obstruction, defines the five sheets of $\Sigma_4$ (and the associated golden ratio phase transition), and determines the five-fold symmetry of the affine charts governing the generation partition.
 
 See [Table 2](#tbl:fivefold-symmetry-table2-data).
 

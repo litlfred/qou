@@ -1,4 +1,4 @@
-For $\mathrm{SU}(2)$, the weight decomposition is constructed explicitly via torus averaging. The maximal torus $T = \mathrm{U}(1)$ acts on the coordinate ring $A = \mathcal{O}(\mathrm{SU}(2))$ by left translation. On the matrix generators $\alpha, \beta, \bar\alpha, \bar\beta$, the action is diagonal, rescaling each generator by a phase.
+For $\mathrm{SU}(2)$, the :refterm[weight decomposition]{#weight-decomposition} is constructed explicitly via torus averaging. The :refterm[maximal torus]{#maximal-torus} $T = \mathrm{U}(1)$ acts on the coordinate ring $A = \mathcal{O}(\mathrm{SU}(2))$ by left translation. On the matrix generators $\alpha, \beta, \bar\alpha, \bar\beta$, the action is diagonal, rescaling each generator by a phase.
 
 For any integer weight $m \in \mathbb{Z}$, the isotypic projector is the Fourier integral:
 

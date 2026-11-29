@@ -320,4 +320,70 @@ theorem sup_ghatBot_frame_certificate {ι : Type*} [Fintype ι]
     linarith
   exact le_trans hframe hsum
 
+/-- **Simultaneous multi-row frame certificate (`simultaneous_ghatBot_frame_bound` + `box_mul_sub_le`).**
+Bounds the true simultaneous multi-row excess (where every row moves to `b0 i + u i` preserving
+order `b0 j + u j ≤ b0 a + u a` for `b0 j < b0 a`, counting each distinct-height pair once) by the
+supergradient box certificate at reference `w`. -/
+theorem sup_simultaneous_ghatBot_frame_certificate {ι : Type*} [Fintype ι]
+    {e δ fi : ℕ → ℝ}
+    (hfi : ∀ m, fi (m + 1) - fi m = e (m + 1))
+    (he : Antitone e)
+    (hstep : ∀ m, e m - e (m + 1) = δ m)
+    (hδ : Antitone δ)
+    (b0 u : ι → ℕ) (w lo hi : ι → ℝ)
+    (hord : ∀ j a, b0 j < b0 a → b0 j + u j ≤ b0 a + u a)
+    (hlo : ∀ a, lo a ≤ (u a : ℝ))
+    (hhi : ∀ a, (u a : ℝ) ≤ hi a) :
+    (∑ a : ι, (fi (b0 a + u a) - fi (b0 a)))
+      + (∑ p ∈ QOU.BraidKnot.SearchCoercivity.orderedFramePairs b0,
+          (e (b0 p.2 - b0 p.1) - e ((b0 p.2 + u p.2) - (b0 p.1 + u p.1))))
+      ≤ (∑ a : ι, w a * QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a)
+        + ∑ a : ι,
+            if 0 ≤ QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a then
+              QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a * (hi a - w a)
+            else
+              QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a * (lo a - w a) := by
+  have hframe :=
+    QOU.BraidKnot.SearchCoercivity.simultaneous_ghatBot_frame_bound hfi he hstep hδ b0 u hord
+  have hsum :
+      (∑ a : ι, (u a : ℝ) * QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a)
+        ≤ (∑ a : ι, w a * QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a)
+          + ∑ a : ι,
+              if 0 ≤ QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a then
+                QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a * (hi a - w a)
+              else
+                QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a * (lo a - w a) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun a _ => ?_
+    have hbox := box_mul_sub_le (QOU.BraidKnot.SearchCoercivity.ghatBot e δ b0 a)
+      (w a) (lo a) (hi a) (u a : ℝ) (hlo a) (hhi a)
+    linarith
+  exact le_trans hframe hsum
+
+/-- **All-`T` geometric-tail certificate extension (`sum_charge_extend_le` + `geom_tail_sum_le`).**
+When `M` padded coordinates past row `J` carry box charges bounded by a geometrically decaying
+sequence `c` (`c (j + 1) ≤ r * c j` for `j ≥ J`, `r ∈ [0, 1)`), the extended supergradient box
+sum over `ι ⊕ Fin M` exceeds the base sum over `ι` by at most `c J * tailConst r`, uniformly in
+the padded block length `M`. -/
+theorem sum_charge_extend_geom_tail_le {ι : Type*} [Fintype ι] {J M : ℕ}
+    (g lo hi w : ι ⊕ Fin M → ℝ) (c : ℕ → ℝ) (r : ℝ)
+    (hcJ : 0 ≤ c J) (hr0 : 0 ≤ r) (hr1 : r < 1)
+    (hdecay : ∀ j, J ≤ j → c (j + 1) ≤ r * c j)
+    (hpad : ∀ k : Fin M,
+      (if 0 ≤ g (Sum.inr k) then g (Sum.inr k) * (hi (Sum.inr k) - w (Sum.inr k))
+       else g (Sum.inr k) * (lo (Sum.inr k) - w (Sum.inr k))) ≤ c (J + 1 + k.1)) :
+    (∑ x, if 0 ≤ g x then g x * (hi x - w x) else g x * (lo x - w x))
+      ≤ (∑ a : ι, (if 0 ≤ g (Sum.inl a) then g (Sum.inl a) * (hi (Sum.inl a) - w (Sum.inl a))
+                   else g (Sum.inl a) * (lo (Sum.inl a) - w (Sum.inl a))))
+        + c J * QOU.BraidKnot.SearchCoercivity.tailConst r := by
+  refine sum_charge_extend_le g lo hi w (c J * QOU.BraidKnot.SearchCoercivity.tailConst r) ?_
+  have hfin :
+      (∑ k : Fin M,
+        if 0 ≤ g (Sum.inr k) then g (Sum.inr k) * (hi (Sum.inr k) - w (Sum.inr k))
+        else g (Sum.inr k) * (lo (Sum.inr k) - w (Sum.inr k)))
+        ≤ ∑ k : Fin M, c (J + 1 + k.1) :=
+    Finset.sum_le_sum fun k _ => hpad k
+  rw [Fin.sum_univ_eq_sum_range (fun k => c (J + 1 + k))] at hfin
+  exact le_trans hfin (QOU.BraidKnot.SearchCoercivity.geom_tail_sum_le hcJ hr0 hr1 hdecay M)
+
 end QOU.BraidKnot.SupergradientCertificate

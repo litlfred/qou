@@ -13,7 +13,7 @@
   ],
   "label": "rem:hecke-blitvic-pair-partition-mechanism",
   "kind": "remark",
-  "title": "Why the Markov-trace moments are not a pair-partition sum",
+  "title": "Obstruction to a pair-partition expansion of Markov-trace moments",
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis",
   "tags": [
     "hecke",

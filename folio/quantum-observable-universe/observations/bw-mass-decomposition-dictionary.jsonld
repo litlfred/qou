@@ -15,7 +15,11 @@
   "kind": "remark",
   "title": "Empirical Bethe–Weizsäcker terms as Schur–Weyl strata",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/prop-wigner-2-coefficient",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum",
+    "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
+    "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition",
   "tags": [

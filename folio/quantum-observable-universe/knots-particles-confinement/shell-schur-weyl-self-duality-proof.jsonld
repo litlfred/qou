@@ -13,7 +13,7 @@
   ],
   "label": "prf:shell-schur-weyl-self-duality",
   "kind": "proof",
-  "title": "Proof of shell schur weyl self duality",
+  "title": "Proof of Schur-Weyl justification of shell-operator self-duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],

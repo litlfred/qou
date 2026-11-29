@@ -1,0 +1,52 @@
+name: lint-report
+
+# Runs scripts/lint-gates.sh: every language's linter as one REPORT-ONLY
+# ratchet against scripts/lint-baseline.json (bean qou-p52r).
+#
+# DISPATCH ONLY, on purpose. Owner ruling 2026-11-27
+# (docs/coordination/owner-rulings.md): the only red gate before a merge is
+# the JSON-LD KG publication check, and all other QA runs after the merge, by
+# an agent. The agent-run post-merge sweep is the primary route
+# (`bash scripts/lint-gates.sh` on main); this workflow is the Actions route
+# to the same script when someone wants it on a runner. Do not add a push or
+# pull_request trigger.
+#
+# Lean rows: the runner has no warm .lake, so the runLinter rows are skipped
+# with a note. The best-practices, sorry and axiom rows are plain Python and
+# do run. The eslint row is skipped unless the platform layers are mounted.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ruff and actionlint
+        run: |
+          set -euo pipefail
+          pip install --quiet ruff
+          curl -sSfL -o /tmp/actionlint.tgz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          tar -xzf /tmp/actionlint.tgz -C /usr/local/bin actionlint
+          actionlint --version
+
+      - name: Install the Rust toolchain with clippy and rustfmt
+        run: rustup component add clippy rustfmt
+
+      - name: Run lint-gates.sh
+        run: bash scripts/lint-gates.sh --json lint-counts.json
+
+      - name: Upload the counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-counts
+          path: lint-counts.json
+          if-no-files-found: ignore

@@ -16,7 +16,7 @@ $$
 $$
 
 The cross-talk at order $u_0^2$ remains; modulo $u_0^2$, the
-bias-corrected value equals $c_k^{\mathrm{alg}}$. $\blacksquare$
+bias-corrected value equals $c_k^{\mathrm{alg}}$.
 
 ## canonical confirmation at $q_0$
 
@@ -32,4 +32,4 @@ $q_0$:
 The bias correction recovers the canonical $c_2 = -1$ to $7\,\mathrm{ppm}$ and
 the empirical near-match $c_3 = -2 = J_{\mathrm{Hopf}}(q=1)$ to $3\,\mathrm{ppm}$
 — both within the $O(u_0^2)$ residual predicted by this proposition
-(with $u_0 \approx 0.00852$, $u_0^2 \approx 7.3 \times 10^{-5}$).
+(with $u_0 \approx 0.00852$, $u_0^2 \approx 7.3 \times 10^{-5}$). $\blacksquare$

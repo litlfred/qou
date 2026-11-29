@@ -24,6 +24,9 @@
     "vanishing-ideal",
     "information-barrier"
   ],
+  "defines": [
+    "jet-horizon"
+  ],
   "leanRef": "qou:QOU.InformationTheory.JetHorizon",
   "text": "jet-horizon.md",
   "provenance": "authored"

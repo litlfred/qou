@@ -24,6 +24,9 @@
     "q-exponential",
     "reeb-flow"
   ],
+  "defines": [
+    "q-exponential"
+  ],
   "leanRef": "qou:QOU.QExponential",
   "text": "q-exponential.md",
   "leanSource": "q-exponential.lean",

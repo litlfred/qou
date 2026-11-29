@@ -293,9 +293,17 @@ def builder_names(tree: ast.AST) -> set[str]:
         #   WitnessBuilder.wrap_legacy(stem,…) — 229 call sites, and missing it
         #                                        put 300+ witnesses in
         #                                        NOT_A_PRODUCER on the first cut.
+        # Either may be reached through a module alias (`bc.WitnessBuilder(…)`,
+        # `bc.WitnessBuilder.wrap_legacy(…)`): a producer that imports a sibling
+        # probe as `bc` and builds through it was a false NOT_A_PRODUCER.
         if isinstance(f, ast.Attribute):
-            owner = getattr(f.value, "id", "")
-            if not (owner == "WitnessBuilder" and f.attr == "wrap_legacy"):
+            if f.attr == "WitnessBuilder":
+                pass                                    # mod.WitnessBuilder(...)
+            elif f.attr == "wrap_legacy" and (
+                    getattr(f.value, "id", "") == "WitnessBuilder"
+                    or getattr(f.value, "attr", "") == "WitnessBuilder"):
+                pass                                    # [mod.]WitnessBuilder.wrap_legacy(...)
+            else:
                 continue
         elif getattr(f, "id", "") != "WitnessBuilder":
             continue
@@ -468,6 +476,12 @@ CASES = [
     ("name from a variable: unknowable, so UNCONFIRMED",
      'WitnessBuilder(nm)', "anything.witness.json", "UNCONFIRMED"),
     ("unrelated attribute call", 'x.some_method("foo-bar")', "foo-bar.witness.json", "NOT_A_PRODUCER"),
+    ("builder through a module alias", 'bc.WitnessBuilder("foo-bar", engine="mpmath")',
+     "foo-bar.witness.json", "WRITES"),
+    ("wrap_legacy through a module alias", 'bc.WitnessBuilder.wrap_legacy("foo-bar", p)',
+     "foo-bar.witness.json", "WRITES"),
+    ("module-alias builder for a DIFFERENT witness", 'bc.WitnessBuilder("other")',
+     "orphan.witness.json", "NOT_A_PRODUCER"),
     # The exact shape that fooled the original triage: the filename is present,
     # but only as an input the script READS.
     ("reads it as an input", '{"chi_witness": "chi-proton-h3.witness.json"}',

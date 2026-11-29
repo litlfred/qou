@@ -237,6 +237,7 @@ export default chapter({
         "q-casimir-unique-proof",
         "r-matrix-braiding-structure",
         "r-matrix-braiding",
+        "divided-power-and-q-exponential-tangent-dictionary",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],

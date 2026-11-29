@@ -13,7 +13,7 @@
   ],
   "label": "prf:wedderburn-mass-formula",
   "kind": "proof",
-  "title": "Proof of wedderburn mass formula",
+  "title": "Proof of Three-invariant atomic mass formula",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],

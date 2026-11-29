@@ -2,7 +2,7 @@ Step 5 proves the identity: dividing (4) by 3 gives it, and it holds for every n
 
 *Step 1 (Pair-Skein difference, exact).*
 
-Apply [Pair Skein mass and crossing-by-crossing recursion](pair-skein-mass-formula.md) to the Borromean baryon braids of the proton ($\mathfrak{u}\mathfrak{u}\mathfrak{d}$) and neutron ($\mathfrak{u}\mathfrak{d}\mathfrak{d}$). This gives the exact relation:
+Apply [Pair Skein mass and crossing-by-crossing recursion](pair-skein-mass-formula.md) to the :refterm[Borromean baryon]{#borromean-baryon} braids of the :refterm[proton]{#categorical-proton} ($\mathfrak{u}\mathfrak{u}\mathfrak{d}$) and :refterm[neutron]{#categorical-neutron} ($\mathfrak{u}\mathfrak{d}\mathfrak{d}$). This gives the exact relation:
 
 $$
   m_n - m_p
@@ -21,7 +21,7 @@ $$
   \frac{\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}}{\mu_{\text{avg}}}. \tag{1}
 $$
 
-*Step 2 (Aether ansatz for the per-quark split).*
+*Step 2 (:refterm[Aether]{#aether} ansatz for the per-quark split).*
 
 The aether prescription for $(\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}})/\mu_{\text{avg}}$ is:
 
@@ -36,8 +36,8 @@ $$
 $$
 
 This is the minimal aether-atom combination satisfying three conditions:
-(a) Bar-involution antisymmetry under $q \mapsto q^{-1}$ (consistent with the antisymmetry of the splitting under flavor exchange $\mathfrak{u} \leftrightarrow \mathfrak{d}$).
-(b) Leading order $(q-1)^3$ at the classical limit.
+(a) :refterm[Bar-involution]{#bar-involution} antisymmetry under $q \mapsto q^{-1}$ (consistent with the antisymmetry of the splitting under flavor exchange $\mathfrak{u} \leftrightarrow \mathfrak{d}$).
+(b) Leading order $(q-1)^3$ at the :refterm[classical limit]{#classical-limit-functor}.
 (c) Numerical agreement to $-0.13\%$ at the proton-anchored $q = q_0$.
 
 **Scope of Step 2.** Equation (2) is a phenomenological ansatz rather than a derived identity: Condition (c) chooses the form because it agrees with experiment, which is selection against the target. Conditions (a) and (b) do not single it out:
