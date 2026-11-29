@@ -1,13 +1,13 @@
 ---
 # qou-6cm9
 title: Long computes launched with setsid/nohup DIE at session boundaries; the harness's own run_in_background survives — 3 losses traced to this
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T06:02:23Z
-updated_at: 2026-11-29T10:16:05Z
+updated_at: 2026-11-29T10:19:20Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,7 @@ gap" is measured; "survives a resume" is not.
 
 ## 2026-11-29 — fix in PR #10299 (Stability drain)
 Rule added to compute-audit §Long-compute; two nohup recipes in lean-environment-setup replaced. https://github.com/litlfred/qou/pull/10299
+
+
+
+## 2026-11-29 — merged in PR #10299
