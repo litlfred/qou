@@ -22,7 +22,7 @@
     "bloch-wigner",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.HyperbolicVolumeIndependence",
+  "leanRef": "qou:QOU.Archimedean.HyperbolicVolumeIndependence",
   "text": "hyperbolic-volume-transcendence.md",
   "provenance": "authored"
 }

@@ -197,7 +197,7 @@ theorem derive_substrate_q (q : ℝ) (hq : q > 1) :
   -- This is a quadratic in q whose unique root > 1 is q ≈ 1.1097.
   -- Full numerical verification requires interval arithmetic (Mathlib.Tactic.Polyrith)
   -- or a certified polynomial witness, which exceeds current tactic automation.
-  -- Ref: [kronheimer2004] https://doi.org/10.2140/gt.2004.8.295
+  -- Ref: [leitner2026] Conjecture 4.25 (CAL-2 muon-to-electron topological mass calibration; [kronheimer2004] Property P was miscited here)
   have hsq := planck_sq_from_mass_eq q hq h_eq
   -- From the mass equation: (1-1/q)² = vol/ratio, and since q > 1
   -- we get 1-1/q = v with v² = vol/ratio, hence q = 1/(1-v).

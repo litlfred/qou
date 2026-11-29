@@ -1,6 +1,6 @@
 **Axiom 3 — Vanishing categorical Chern classes for the adjoint bundle.**
 
-Under the structural hypothesis that the classical principal bundle $P$ satisfies $c_1(\mathrm{Ad}(P)) = c_2(\mathrm{Ad}(P)) = 0$, the corresponding categorical Chern classes of the adjoint bundle in the quantum observable universe must also vanish:
+Under the structural hypothesis that the classical principal bundle $P$ satisfies $c_1(\mathrm{Ad}(P)) = c_2(\mathrm{Ad}(P)) = 0$, the corresponding categorical Chern classes of the adjoint bundle in the :refterm[quantum observable universe]{#quantum-observable-universe} must also vanish:
 $$
   c_i(\mathrm{Ad}(A)) := c_i(\tau(\mathrm{Ad}(A))) = 0 \quad \text{for } i \in \{1, 2\}.
 $$

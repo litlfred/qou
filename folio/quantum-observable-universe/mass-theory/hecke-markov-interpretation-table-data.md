@@ -8,5 +8,5 @@
 | Product $\prod_i \hat{V}_i$ | Product of independent random variables |
 | Jones polynomial $J_L(q)$ | Partition function of the chain |
 | Log-partition function $\log J_L = \sum_i \log\lvert\hat{V}_i\rvert$ | Free energy of the path |
-| Transfer matrix eigenvalues $q$, $-q^{-1}$ | Boltzmann weights at each lattice site |
+| :refterm[Transfer matrix]{#transfer-matrix-operator} eigenvalues $q$, $-q^{-1}$ | Boltzmann weights at each lattice site |
 | Markov trace weights $w_\lambda$ | Probability measure on irreducible representations |

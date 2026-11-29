@@ -22,7 +22,7 @@ $$
 
 Thus $Q_+$ and $Q_-$ are the two Galois orbits.
 
-The bar involution $\iota$ maps $\varphi \mapsto 1/\varphi \in Q_-$. Since $\varphi \cdot 1/\varphi = 1$ and $(-\varphi) \cdot (-1/\varphi) = 1$, $\iota$ exchanges $Q_+$ and $Q_-$.
+The :refterm[bar involution]{#bar-involution} $\iota$ maps $\varphi \mapsto 1/\varphi \in Q_-$. Since $\varphi \cdot 1/\varphi = 1$ and $(-\varphi) \cdot (-1/\varphi) = 1$, $\iota$ exchanges $Q_+$ and $Q_-$.
 
 The product action of $G$ on $Q$ generates the orbit $G \cdot \varphi = Q$:
 
@@ -37,7 +37,7 @@ Since all four elements appear and $|G| = 4 = |Q|$, the action is transitive.
 
 **Eliminating $\zeta_5$ Galois arithmetic.**
 
-Previous arguments invoke the Galois action of $\mathrm{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q}) \cong \mathbb{Z}/4$ to track $S_5$-equivariance on Bring's surface coordinates. When this action restricts to the real values $\varphi$ and $1/\varphi$, the relevant group is the order-2 quotient $\mathrm{Gal}(\mathbb{Q}(\sqrt{5})/\mathbb{Q})$. Here, $\mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5) = \mathbb{Q}(\zeta_{10})$ is the maximal real subfield.
+Previous arguments invoke the Galois action of $\mathrm{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q}) \cong \mathbb{Z}/4$ to track $S_5$-equivariance on :refterm[Bring's surface]{#brings-surface} coordinates. When this action restricts to the real values $\varphi$ and $1/\varphi$, the relevant group is the order-2 quotient $\mathrm{Gal}(\mathbb{Q}(\sqrt{5})/\mathbb{Q})$. Here, $\mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5) = \mathbb{Q}(\zeta_{10})$ is the maximal real subfield.
 
 The quartet orbit simplifies these arguments by eliminating $\zeta_5$. Rather than fixing $\varphi$ as a real combination under the $\zeta_5$-action, identify the golden quartet $Q$ as closed under the $G$-action, with $\varphi$ serving as an orbit representative. This avoids unnecessary roots-of-unity bookkeeping.
 

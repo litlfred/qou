@@ -23,7 +23,7 @@
     "braid-word",
     "lean-proved"
   ],
-  "leanRef": "qou:QOU.MassTheory.BorromeanWordForcing.minimal_pure_zeroLinking",
+  "leanRef": "qou:QOU.Mass.BorromeanWordForcing.minimal_pure_zeroLinking",
   "text": "borromean-word-minimal.md",
   "provenance": "authored"
 }

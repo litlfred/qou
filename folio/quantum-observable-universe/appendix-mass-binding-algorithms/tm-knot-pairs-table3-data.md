@@ -1,4 +1,4 @@
-The $2\times 2$ transfer matrix for the knot pair, with entries in $q$; its diagonal entries are opposite in sign, so the trace vanishes.
+The $2\times 2$ :refterm[transfer matrix]{#transfer-matrix-operator} for the knot pair, with entries in $q$; its diagonal entries are opposite in sign, so the trace vanishes.
 
 | Entry | Formula |
 |:-----:|---------|

@@ -1,4 +1,4 @@
-The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale $m_e$ (CAL-1), the neutron $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (CAL-2), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (CAL-3). Their numerical proxies are $m_e$, the ratio $m_\mu/m_e$ (which pins $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the first cohomology $H^1(\mathrm{Bring}) = 2W$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the CAL-2 proxy, validating the framework-derived hadronic energy scale $\mathfrak{E}_0$.
+The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale $m_e$ (CAL-1), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (CAL-2), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (CAL-3). Their numerical proxies are $m_e$, the ratio $m_\mu/m_e$ (which pins $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the first cohomology $H^1(\mathrm{Bring}) = 2W$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the CAL-2 proxy, validating the framework-derived hadronic energy scale $\mathfrak{E}_0$.
 
 ## The three inputs
 
@@ -32,7 +32,7 @@ $$
 \frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
 $$
 
-This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under CAL-2. It comes from an earlier assignment of the muon to the knot $4_1$. Under the current lepton words the muon is $T(2,4)$ and $4_1$ is the neutral word, and no result in the corpus derives the relation (owner ruling 2026-11-28).
+This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under CAL-2. It comes from an earlier assignment of the muon to the knot $4_1$. Under the current lepton words the muon is $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
 
 Here
 $\mathrm{Vol}(4_1) \approx 2.0299$ is the topological constant

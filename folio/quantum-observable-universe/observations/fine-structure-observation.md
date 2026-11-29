@@ -1,4 +1,4 @@
-The electromagnetic coupling ([EM coupling projection](#prop:em-coupling-projection)) predicts $\alpha_{\mathrm{EM}}$ directly from the aether parameter $q$. It requires zero free parameters.
+The electromagnetic coupling ([EM coupling projection](#prop:em-coupling-projection)) predicts $\alpha_{\mathrm{EM}}$ directly from the :refterm[aether parameter]{#aether-parameter} $q$. It requires zero free parameters.
 
 **Bare formula.**
 $$
@@ -11,7 +11,7 @@ $$
 The force-carrier generators $T_{2,9}$ and $T_{3,5}$ ([force identification](#rem:force-knot-identification)) dictate the crossing numbers $9$ and $10$. The Descartes aether parameter fixes the $q$-integers.
 
 **Derived correction.**
-The leading correction to the bare formula is additive. It derives from the photon infrared zero-mode on Bring's surface ([photon IR zero-mode](#prop:photon-ir-zero-mode-bring)):
+The leading correction to the bare formula is additive. It derives from the :refterm[photon]{#photon} infrared zero-mode on :refterm[Bring's surface]{#brings-surface} ([photon IR zero-mode](#prop:photon-ir-zero-mode-bring)):
 
 $$
   \alpha_{\mathrm{EM}}^{-1}(q) = q \cdot [9]_q \cdot [10]_q + \frac{2}{3\pi},
@@ -22,7 +22,7 @@ $$
 The genus-$4$ topology fixes $b_1 = 2g = 8$ and the Gauss–Bonnet area. The corrected value is $137.0354$. This leaves a $-4.2\;\mathrm{ppm}$ residual against the CODATA value of $137.035999$. This additive correction improves the bare form by a factor of $370$.
 
 **Self-energy correction.**
-The remaining $-4.2\;\mathrm{ppm}$ is a Schwinger-type self-energy effect, and its coefficient is not an unknown: it is $H = [2]_q/(8\pi)$, whose denominator $8\pi = \pi\,b_1$ is fixed by the same genus-$4$ topology as the zero mode. Because $[2]_q/2 = 1.00545$ at the aether value, $H$ is the $q$-deformation of the classical Schwinger coefficient $1/(4\pi)$, exceeding it by $0.545\%$. Retaining it, together with the cubic factor $(1 - h^2\alpha)$ where $h = q - q^{-1}$ is the Hecke structure constant, gives
+The remaining $-4.2\;\mathrm{ppm}$ is a Schwinger-type self-energy effect, and its coefficient is not an unknown: it is $H = [2]_q/(8\pi)$, whose denominator $8\pi = \pi\,b_1$ is fixed by the same genus-$4$ topology as the zero mode. Because $[2]_q/2 = 1.00545$ at the :refterm[aether]{#aether} value, $H$ is the $q$-deformation of the classical Schwinger coefficient $1/(4\pi)$, exceeding it by $0.545\%$. Retaining it, together with the cubic factor $(1 - h^2\alpha)$ where $h = q - q^{-1}$ is the Hecke structure constant, gives
 
 $$
   \alpha_{\mathrm{EM}}^{-1}(q)
@@ -45,7 +45,7 @@ $$
 
 The inversion must be run on the full form above; inverting the additive form alone returns $1.11023$, which is $226\;\mathrm{ppm}$ away and reflects the missing self-energy term rather than any property of the aether.
 
-Against the aether parameter $q_0 = 1.109978582751\ldots$ pinned on the proton ratio, $q_\alpha$ sits $0.245$ parts per billion away; against the muon pin it sits $11.8$ ppb away. The electromagnetic sector therefore agrees with the proton anchor to sub-ppb and identifies the muon as the outlier, which is the same muon–proton aether tension that appears in the mass sector, seen here in a third independent observable ([half-life as $q$-probe](#rem:half-life-as-q-probe)). The agreement is a genuine cross-check rather than a fit: no coefficient was adjusted, only $q$ solved for.
+Against the aether parameter $q_0 = 1.109978582751\ldots$ pinned on the :refterm[proton]{#categorical-proton} ratio, $q_\alpha$ sits $0.245$ parts per billion away; against the muon pin it sits $11.8$ ppb away. The electromagnetic sector therefore agrees with the proton anchor to sub-ppb and identifies the muon as the outlier, which is the same muon–proton aether tension that appears in the mass sector, seen here in a third independent observable ([half-life as $q$-probe](#rem:half-life-as-q-probe)). The agreement is a genuine cross-check rather than a fit: no coefficient was adjusted, only $q$ solved for.
 
 **Sensitivity.**
 The coupling depends steeply on $q$:

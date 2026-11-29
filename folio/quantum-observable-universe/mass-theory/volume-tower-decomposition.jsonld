@@ -24,7 +24,7 @@
     "quantum-dilogarithm",
     "spectral-sequence"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.VolumeTowerDecomposition",
+  "leanRef": "qou:QOU.Archimedean.VolumeTowerDecomposition",
   "text": "volume-tower-decomposition.md",
   "provenance": "authored"
 }

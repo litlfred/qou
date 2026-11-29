@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "The aether parameter $q$ as $1 + \\varepsilon$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-reeb-epsilon"
+    "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "tags": [
     "substrate-parameter",
@@ -23,6 +24,9 @@
     "categorical-primitive",
     "q-expansion",
     "classical-limit"
+  ],
+  "defines": [
+    "q-from-epsilon"
   ],
   "leanRef": "qou:QOU.BringsSurface.QFromEpsilon",
   "text": "q-from-epsilon.md",

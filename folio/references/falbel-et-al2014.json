@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "falbel-et-al2014",
+  "library": {
+    "docId": "arxiv-1412.4711v1",
+    "dir": "library/arxiv-1412.4711v1",
+    "pdf": "library/arxiv-1412.4711v1/1412.4711v1.pdf",
+    "stage": "candidates",
+    "pages": 29,
+    "sections": 25,
+    "arxiv": "1412.4711v1"
+  },
+  "type": "article",
+  "title": "Character varieties for SL(3,C): the figure eight knot",
+  "author": [
+    {
+      "family": "Falbel",
+      "given": "Elisha"
+    },
+    {
+      "family": "Guilloux",
+      "given": "Antonin"
+    },
+    {
+      "family": "Koseleff",
+      "given": "Pierre-Vincent"
+    },
+    {
+      "family": "Rouillier",
+      "given": "Fabrice"
+    },
+    {
+      "family": "Thistlethwaite",
+      "given": "Morwen"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1412.4711",
+  "note": "arXiv:1412.4711 [math.GT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1412.4711v1/. Rated supporting in the bean qou-jl8h library relevance triage (SL(3,C) character varieties of the figure-eight knot complement (4_1 is the muon anchor))."
+}

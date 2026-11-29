@@ -26,6 +26,9 @@
     "reeb-flow",
     "julia-set"
   ],
+  "defines": [
+    "information-theoretic-time"
+  ],
   "leanRef": "qou:QOU.informationTheoreticTime",
   "text": "information-theoretic-time.md",
   "leanSource": "information-theoretic-time.lean",

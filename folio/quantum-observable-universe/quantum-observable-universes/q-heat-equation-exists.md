@@ -1,1 +1,1 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a quantum observable universe with initial data $u_0 \colon \mathcal{S} \to \mathbf{1}_{\mathbf{C}}$. There exists a formal solution $u(t)$ of the $q$-heat equation $\partial_t u = -\Delta_q u$ with $u(0) = u_0$.
+Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with initial data $u_0 \colon \mathcal{S} \to \mathbf{1}_{\mathbf{C}}$. There exists a formal solution $u(t)$ of the $q$-heat equation $\partial_t u = -\Delta_q u$ with $u(0) = u_0$.

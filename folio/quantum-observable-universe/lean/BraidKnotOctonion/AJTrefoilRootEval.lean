@@ -397,15 +397,15 @@ private theorem sum_bridge {w : K} (hw : w ≠ 0)
     (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) (m : ℕ) :
     w ^ 2 * (w ^ 2 - (w ^ 2)⁻¹)
       * ∑ j ∈ range (m + 1),
-          (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qInt (w ^ 2) (2 * j + 1)
+          (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qIntBal (w ^ 2) (2 * j + 1)
       = rS1 w m - rS2 w m := by
   unfold rS1 rS2
   rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   show w ^ 2 * (w ^ 2 - (w ^ 2)⁻¹)
-      * ((-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qInt (w ^ 2) (2 * j + 1))
+      * ((-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qIntBal (w ^ 2) (2 * j + 1))
     = rf1 w j - rf2 w j
-  unfold qInt
+  unfold qIntBal
   have hY : ((w : K) ^ 2) ^ (2 * j + 1) = w ^ (4 * j + 2) := by
     rw [← pow_mul]; congr 1; ring
   have hYne : (w : K) ^ (4 * j + 2) ≠ 0 := pow_ne_zero _ hw
@@ -436,10 +436,10 @@ private theorem sum_bridge {w : K} (hw : w ≠ 0)
 private theorem rhs_expand {w : K} (hw : w ≠ 0)
     (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) (m : ℕ) :
     w ^ 2 * (w ^ 2 - (w ^ 2)⁻¹)
-      * ((-1 : K) ^ m * w ^ (6 * (m * (m + 2))) * qInt (w ^ 2) (m + 1))
+      * ((-1 : K) ^ m * w ^ (6 * (m * (m + 2))) * qIntBal (w ^ 2) (m + 1))
       = (-1 : K) ^ m
         * (w ^ (6 * (m * m) + 14 * m + 4) - w ^ (6 * (m * m) + 10 * m)) := by
-  unfold qInt
+  unfold qIntBal
   have hY : ((w : K) ^ 2) ^ (m + 1) = w ^ (2 * m + 2) := by
     rw [← pow_mul]
     congr 1
@@ -564,8 +564,8 @@ private theorem s1_sub_s2_offset {w : K} (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0)
 theorem trP_sum_at_root_self {w : K} (hw : w ≠ 0)
     (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) {M : ℕ} (hroot : (w ^ 4) ^ M = 1) :
     ∑ j ∈ range (M + 1),
-        (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qInt (w ^ 2) (2 * j + 1)
-      = (-1 : K) ^ M * w ^ (6 * (M * (M + 2))) * qInt (w ^ 2) (M + 1) := by
+        (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qIntBal (w ^ 2) (2 * j + 1)
+      = (-1 : K) ^ M * w ^ (6 * (M * (M + 2))) * qIntBal (w ^ 2) (M + 1) := by
   have hA : (w : K) ^ 2 * (w ^ 2 - (w ^ 2)⁻¹) ≠ 0 :=
     mul_ne_zero (pow_ne_zero _ hw) hv
   apply mul_left_cancel₀ hA
@@ -578,8 +578,8 @@ theorem trP_sum_at_root_self {w : K} (hw : w ≠ 0)
 theorem trP_sum_at_root_offset {w : K} (hw : w ≠ 0)
     (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) {n : ℕ} (hroot : (w ^ 4) ^ (n + 2) = 1) :
     ∑ j ∈ range (n + 1),
-        (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qInt (w ^ 2) (2 * j + 1)
-      = (-1 : K) ^ n * w ^ (6 * (n * (n + 2))) * qInt (w ^ 2) (n + 1) := by
+        (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qIntBal (w ^ 2) (2 * j + 1)
+      = (-1 : K) ^ n * w ^ (6 * (n * (n + 2))) * qIntBal (w ^ 2) (n + 1) := by
   have hA : (w : K) ^ 2 * (w ^ 2 - (w ^ 2)⁻¹) ≠ 0 :=
     mul_ne_zero (pow_ne_zero _ hw) hv
   apply mul_left_cancel₀ hA

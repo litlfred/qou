@@ -13,7 +13,7 @@
   ],
   "label": "tbl:eos-borromean-cfl-table-data",
   "kind": "table",
-  "title": "Data table from prop:eos-borromean-cfl",
+  "title": "Equation-of-state stiffness comparison between Borromean hadronic matter and colour-flavour-locked quark matter",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-eos-borromean-cfl"
   ],

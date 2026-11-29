@@ -29,7 +29,7 @@
     "falsifiability",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.InformationTheory.DispersionSuppressionScale.dispersion_suppression_scale",
+  "leanRef": "qou:QOU.Information.DispersionSuppressionScale.dispersion_suppression_scale",
   "text": "dispersion-suppression-scale.md",
   "provenance": "authored"
 }

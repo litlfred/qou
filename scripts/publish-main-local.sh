@@ -55,13 +55,14 @@ fi
 echo "== publish-main-local: accuracy scorecard pre-publish QA gate"
 python3 scripts/generate-accuracy-scorecard.py --check --qa-report
 
+export PLATFORM_DIR=$PLAT
 if [ "$DEPLOY" = 1 ]; then bash scripts/qa-publish-local.sh; else bash scripts/qa-publish-local.sh --no-publish; fi
 
 rm -rf "$SITE"
 SITE_DIR="$SITE" bash scripts/build-site.sh
 
 git worktree remove --force "$PAGES" 2>/dev/null || true
-git fetch -q --depth 1 origin gh-pages
+git fetch -q --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
 git worktree add -q -B gh-pages "$PAGES" origin/gh-pages
 
 python3 scripts/site-extras.py --keep-old-root "$PAGES"

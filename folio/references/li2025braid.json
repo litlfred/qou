@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "li2025braid",
+  "library": {
+    "docId": "li-braid-closures",
+    "dir": "library/li-braid-closures",
+    "pdf": "library/li-braid-closures/Li-braid-closures.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 12
+  },
+  "type": "article",
+  "title": "Knot polynomials on braid closures",
+  "author": [
+    {
+      "family": "Li",
+      "given": "Eddy"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "note": "Metadata verified from page 1 of held source. Held at library/li-braid-closures/. Rated supporting in bean qou-xjfp non-arXiv library triage (Jones and Alexander polynomial evaluations on 3-braid closures)."
+}

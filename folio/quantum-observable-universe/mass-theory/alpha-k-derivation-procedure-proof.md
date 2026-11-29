@@ -6,12 +6,12 @@ generic $q$, so the $\chi$-matrix is invertible — the system has a
 unique solution.  $\square$
 
 **Closed-form available via Wenzl-bridge.**
-*By [prop:y-lambda-closed-form-wenzl-bridge](#prop:y-lambda-closed-form-wenzl-bridge),
+*By [Wenzl's hook-content closed form for $y_\lambda$](#prop:y-lambda-closed-form-wenzl-bridge),
 $y_\lambda(q)$ has the explicit q-rational expression
 $y_\lambda = s_{\lambda, r}(Q) / \sum_\mu d_\mu s_{\mu, r}(Q)$ with
 $Q = q^2$ and $r = 2$ ($X = Q^2 = q^4$), in
 $O(p(n) \cdot \max\text{hooks})$ time.  The recipe is detailed in
-[prop:y-lambda-recipe-from-partition](#prop:y-lambda-recipe-from-partition).
+[the partition-to-$y_\lambda(q)$ rational recipe](#prop:y-lambda-recipe-from-partition).
 The 4-step linear-system algorithm below remains valid as an
 alternative derivation, and was historically the first method used in
 this paper.*
@@ -60,7 +60,7 @@ reduced word of length $\geq k$).*
 *Jones–Markov weights $y_\lambda$ for $n \in \{2, 3, \ldots, 12\}$
 are tabulated by the formal derivation.  Each table records:*
 
-- *partition $\lambda \vdash n$ and curvature-rank
+- *partition $\lambda \vdash n$ and :refterm[curvature-rank]{#curvature-rank}
   $\mathrm{depth}(\lambda)$;*
 - *Jones–Markov weight $y_\lambda$: at $z = q^{3}/(q^{2}+1)$ it vanishes on
   every shape with three or more rows and equals
@@ -160,4 +160,4 @@ Markov pairing $\langle \mathrm{tr}_M, r_k \rangle$ via the
 witnessed $y_\lambda$.  Step (i) is the open work; step (ii) is
 mechanical once (i) is fixed.*
 
-Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the Quantum Observable Universe.
+Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the :refterm[Quantum Observable Universe]{#quantum-observable-universe}.

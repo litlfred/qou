@@ -2,6 +2,8 @@
  "producer": "cyclotomic_boundary_cumulant_integrality.py",
  "block": "conj:cyclotomic-boundary-at-keystone",
  "source": "Billey-Swanson arXiv:2305.07620 Cor. 43",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read",
  "results": {
   "4": {
    "q_minus_1_multiplicity": 2,

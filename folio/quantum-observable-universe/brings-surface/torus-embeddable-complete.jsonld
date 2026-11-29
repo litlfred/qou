@@ -36,7 +36,7 @@
     "seifert-genus",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.torus_embeddable_complete",
+  "leanRef": "qou:QOU.Archimedean.torus_embeddable_complete",
   "text": "torus-embeddable-complete.md",
   "leanSource": "torus-embeddable-complete.lean",
   "provenance": "authored"

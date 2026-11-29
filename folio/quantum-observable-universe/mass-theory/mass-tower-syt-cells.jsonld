@@ -14,6 +14,10 @@
   "label": "rem:mass-tower-syt-cells",
   "kind": "remark",
   "title": "SYT / Jucys–Murphy reindexing of the mass tower pair set",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower",
   "tags": [
     "mass-tower",

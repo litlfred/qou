@@ -20,7 +20,7 @@
     "plancherel",
     "mass-formula"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.hecke_convergence_bound",
+  "leanRef": "qou:QOU.BraidKnot.hecke_convergence_bound",
   "text": "hecke-convergence-bound.md",
   "leanSource": "hecke-convergence-bound.lean",
   "provenance": "authored"

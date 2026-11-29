@@ -33,7 +33,7 @@ $z = -q^{-1}$.*
 trace ([Hecke Markov-trace functional](#prop:markov-trace-hecke-functional)), so the bond from nucleon $0$
 into nucleon $1$ acts on a four-strand tail: the receiving block's word on $\sigma_1, \sigma_2$,
 followed by $V^3_0 = (\sigma_0\sigma_1^{-1})^3$. The words $p$ and $n$ above are the production
-proton and neutron blocks on that tail.
+:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} blocks on that tail.
 
 **Consequence.** At $h = 0$ both free traces equal $z$. Dividing the bond terms by the free
 traces, the relative change starts at order $h^4$ for a bond into a proton, with coefficient

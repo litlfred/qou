@@ -25,6 +25,9 @@
     "hecke",
     "infrastructure"
   ],
+  "defines": [
+    "canonical-braid-interface-composition"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.InterfaceComposition",
   "text": "canonical-braid-interface-composition.md",
   "provenance": "authored"

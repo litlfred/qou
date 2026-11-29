@@ -1,4 +1,4 @@
-Iterating functorial column promotion produces a five-layer physical tower $\mathcal{L}_0 \to \mathcal{L}_1 \to \mathcal{L}_2 \to \mathcal{L}_3 \to \mathcal{L}_4$ governed at each step by a single dimensionless adiabatic ratio $\eta_k = \|V_{k+1}\| / \Delta_k$ evaluated from $(m_e, q_0)$ without fitted counterterms:
+Iterating :refterm[functorial column promotion]{#iterated-confinement-layer} produces a five-layer physical tower $\mathcal{L}_0 \to \mathcal{L}_1 \to \mathcal{L}_2 \to \mathcal{L}_3 \to \mathcal{L}_4$ governed at each step by a single dimensionless adiabatic ratio $\eta_k = \|V_{k+1}\| / \Delta_k$ evaluated from $(m_e, q_0)$ without fitted counterterms:
 
 | Transition | Confined motifs promoted | Unperturbed gap $\Delta_k$ | Next-layer coupling $\|V_{k+1}\|$ | Adiabatic ratio $\eta_k$ | Physical regime |
 |:-----------|:-------------------------|:---------------------------|:----------------------------------|:-------------------------|:----------------|

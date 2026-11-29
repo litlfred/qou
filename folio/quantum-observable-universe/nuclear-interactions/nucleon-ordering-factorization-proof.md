@@ -12,7 +12,7 @@ The product of scalars commutes, so $S(\pi)$ and $A(\pi)$ are
 permutation-invariant.
 
 **(ii)** On the standard representation, the crossing acts by
-the $2 \times 2$ transfer matrix
+the $2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator}
 $T^{\mathrm{std}}(c, d) = \bigl(\begin{smallmatrix}
 c(q - q^{-1}) + d & c \\ c & d
 \end{smallmatrix}\bigr)$.
@@ -37,7 +37,7 @@ level:
 - Descended $\times$ descended = intra-nucleon reductions (cached)
 - Transient = inter-nucleon crossings (simple $2 \times 2$ matrices)
 - Mixed = cross-terms (resolved by the final pass of Algorithm 3
-  in [jet-stratified-reduction](#unital-groebner-bases:prop:jet-stratified-reduction))
+  in [jet-stratified-reduction](#def:jet-stratified-reduction))
 
 The inter-nucleon crossing matrices follow from the crossing
 conventions:

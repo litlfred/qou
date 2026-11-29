@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:phi-q-aj-machinery-identification-details",
   title:
-    "$\\Phi_q$/AJ identification — full AJ statement, significance, and Lean structure",
+    "Quantum A-polynomial saddle regimes and the $\\Phi_q$--$\\mathrm{Li}_2^q$ correspondence",
   interprets: "prop:phi-q-aj-machinery-identification",
   uses: [
     "prop:phi-q-aj-machinery-identification",

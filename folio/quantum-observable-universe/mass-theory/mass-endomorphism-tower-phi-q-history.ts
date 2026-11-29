@@ -6,7 +6,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:mass-endomorphism-tower-phi-q-history",
-  title: "Why $\\mathrm{Li}_2^q$ replaced the Faddeev $\\Phi_q$ form in the mass tower",
+  title: "Replacement of the Faddeev $\\Phi_q$ form by $\\mathrm{Li}_2^q$ in the mass tower",
   interprets: "prop:mass-endomorphism-tower",
   uses: ["prop:mass-endomorphism-tower"],
   authorNotes: [

@@ -25,6 +25,9 @@
     "descent",
     "retraction"
   ],
+  "defines": [
+    "ccg-cosimplicial-identities"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.ccg_cosimplicial_identities",
   "text": "ccg-cosimplicial-identities.md",
   "leanSource": "ccg-cosimplicial-identities.lean",

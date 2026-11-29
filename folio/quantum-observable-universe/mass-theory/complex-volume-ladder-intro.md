@@ -1,4 +1,4 @@
-The bar-involution parity split of the preceding subsection identifies the $\beta$-decay $Q$-value with the bar-odd imaginary component of the complex volume, $\mathfrak{Q}_\beta = \operatorname{Im}\mathfrak{V}$, paired with the bar-even binding energy $\mathfrak{E}_{\mathrm{bind}} = \operatorname{Re}\mathfrak{V}$. Expanding $\mathfrak{V}(q)$ in powers of the expansion variable $u = b(q)\,\hbar_q^2$ yields the multiplicative precision ladder
+The :refterm[bar-involution]{#bar-involution} parity split of the preceding subsection identifies the $\beta$-decay $Q$-value with the bar-odd imaginary component of the complex volume, $\mathfrak{Q}_\beta = \operatorname{Im}\mathfrak{V}$, paired with the bar-even binding energy $\mathfrak{E}_{\mathrm{bind}} = \operatorname{Re}\mathfrak{V}$. Expanding $\mathfrak{V}(q)$ in powers of the expansion variable $u = b(q)\,\hbar_q^2$ yields the multiplicative precision ladder
 $$
 \mathfrak{Q}_\beta \;=\; \mathfrak{Q}_{\mathrm{base}}\prod_{k \ge 2}(1 + c_k u^k),
 $$

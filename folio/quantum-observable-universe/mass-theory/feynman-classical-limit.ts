@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:feynman-classical-limit",
-  lean: { ref: "qou:QOU.StandardModel.FeynmanPathIntegrals.ClassicalLimitDegeneration",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration",
     validation: "not_checked",
   },
   title: "Classical limit: recovery of the symmetric path integral",
@@ -11,6 +11,7 @@ export default proposition({
     "prop:feynman-categorical-trace",
     "def:q-energy",
     "conj:classical-limit-stpart",
+    "rem:hecke-algebra-from-braiding",
   ],
   proofs: [],
   authorNotes: [

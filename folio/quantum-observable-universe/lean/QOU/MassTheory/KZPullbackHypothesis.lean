@@ -32,11 +32,12 @@ over `q ↦ 1`. The tower is over a commutative ring `R` with `q : Rˣ`, matchin
 
 **What is not claimed.** That the substrate connection *is* the pulled-back KZ connection is the
 open hypothesis this class names; no instance is provided, and none should be until the
-connection is constructed (option C's remaining work). Kohno 1987 and Drinfeld 1985 are cited but
-not held in `library/`.
+connection is constructed (option C's remaining work). Kohno 1987 is held in
+`library/kohno1987-aif/` (NUMDAM open access); Drinfeld 1985 and 1990 are cited-only.
 
--- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987) — KZ monodromy factors through `H_n(q)`.
--- Ref: [drinfeld1985] Drinfeld — quasi-Hopf / R-matrix side of the Kohno–Drinfeld theorem.
+-- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), Theorem 1.2.8, eq. (1.2.9), and Remark 1.3.14 (pp. 145–150) — KZ monodromy factors through `H_n(q)`; held copy, `library/kohno1987-aif`.
+-- Ref: [drinfeld1990] Drinfeld, Leningrad Math. J. 1 (1990), 1419–1457 — quasi-Hopf KZ-associator side of the Drinfeld–Kohno theorem (cited-only).
+-- Ref: [drinfeld1985] Drinfeld, Soviet Math. Dokl. 32 (1985), 254–258 — Hopf-algebra / quantum Yang–Baxter R-matrix foundations (cited-only).
 -- Ref: [leitner2026] computations/probes/colour_cubic_braid_monodromy_probe.py
 -/
 

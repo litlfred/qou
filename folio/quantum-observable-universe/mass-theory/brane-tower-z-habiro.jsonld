@@ -32,7 +32,7 @@
     "phase-3-leverage-15-users",
     "algebraic-cauchy-limit-half-open"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.BraneTowerZHabiro",
+  "leanRef": "qou:QOU.BraidKnot.BraneTowerZHabiro",
   "text": "brane-tower-z-habiro.md",
   "leanSource": "brane-tower-z-habiro.lean",
   "provenance": "authored"

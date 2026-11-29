@@ -28,6 +28,9 @@
     "root-of-unity",
     "anyons"
   ],
+  "defines": [
+    "observable-mtc"
+  ],
   "leanRef": "qou:QOU.ObservableMTC",
   "text": "observable-mtc.md",
   "leanSource": "observable-mtc.lean",

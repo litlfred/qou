@@ -21,6 +21,9 @@ instantiation — an 8-dimensional colour algebra needs `finrank V ≥ 3`
 
 Base ring ℚ throughout (the colour algebra and state space are exact
 rational objects on the substrate side of the wall; nothing archimedean).
+
+-- Ref: [furey2016] Furey (2016), Standard model physics from an algebra?, arXiv:1611.09182v1, §§6.2, 6.7–6.8 — SU(3)_c × U(1)_em as the C ⊗ O minimal-left-ideal symmetry subgroup of G₂ fixing an imaginary octonionic unit
+-- Ref: [dubois-violette-todorov2018] Dubois-Violette & Todorov (2018), Exceptional quantum geometry and particle physics II, Nucl. Phys. B 938, 751–761 — 1 ⊕ 3 decomposition of O under the colour stabilizer su(3) = ker(ev_e)
 -/
 
 namespace QOU.StandardModel

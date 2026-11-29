@@ -28,18 +28,18 @@ ratio $b_n / b_{n-2}$ of the Morgan–Voyce tower — the same tower whose
 divisibility $b_a \mid b_n \Leftrightarrow a \mid n$ fixes which windings are
 generations. So the second-generation (charm) block is *determined* by the
 first-generation block, with no free per-flavour parameter; the light-doublet
-splitting $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$, which the aether already
+splitting $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$, which the :refterm[aether]{#aether} already
 fixes, is the single calibrated anchor.
 
 **Falsifiability.** Both the Chern–Simons invariant and the composite braid are
-rigid — zero free parameters once the hadron's quark content fixes the braid —
+rigid — zero free parameters once the :refterm[hadron]{#hadron}'s quark content fixes the braid —
 so the conjecture predicts the strange / charm splitting with nothing left to
 tune. The conjecture
 consists of two content hypotheses, the winding-tower law and the light-doublet
 anchor; conditional on them, the
 charm block equals $\mathrm{contRatio}(5)$ times the up block.
 
-**Status: OPEN (primary conjecture).** No realisation of the two hypotheses is exhibited.
+**Open problem (primary conjecture).** No realisation of the two hypotheses is exhibited.
 Constructing the categorically-fixed functional $\mathfrak{M}$ — equivalently
 deriving $\mathrm{contRatio}$ and the block projections from the Frobenius
 pairing $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$ — is the open

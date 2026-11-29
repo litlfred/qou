@@ -1,6 +1,6 @@
 This category serves as the categorical counterpart of the Feynman path integral. Rather than integrating over all field configurations, the construction follows a single deterministic flow on a finite bundle. A configuration is a fixed collection of knots pinned to base points in the projective fibres. The content of the theory is the trajectory that configuration traces as the torsion flow carries it forward.
 
-The bundle initial conditions and the torsion-driven knot flow define a category $\mathrm{Bun}(\mathbb{P}(V))$:
+The :refterm[bundle initial conditions]{#bundle-initial-conditions} and the :refterm[torsion-driven knot flow]{#torsion-knot-flow} define a category $\mathrm{Bun}(\mathbb{P}(V))$:
 
 - **Objects**: Bundle initial conditions $\mathcal{S}_0 = \{(p_i, K_i)\}$.
 - **Morphisms**: Pairs $(\sigma, \{\phi_i\})$ consisting of a permutation $\sigma \in S_N$ and a family of ambient isotopies $\phi_i \colon K_{\sigma(i)} \simeq K_{\sigma(i)}'$ in the respective fibres. Morphisms preserve total knot content.

@@ -26,7 +26,7 @@
     "EW-interface-knot",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.KnotIndexedConvolutionGrid.placement_depth",
+  "leanRef": "qou:QOU.BraidKnot.KnotIndexedConvolutionGrid.placement_depth",
   "text": "knot-indexed-convolution-grid.md",
   "leanSource": "knot-indexed-convolution-grid.lean",
   "provenance": "authored"

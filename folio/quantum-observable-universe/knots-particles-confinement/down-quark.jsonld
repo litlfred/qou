@@ -26,7 +26,10 @@
     "fermion",
     "color-tube"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.DownQuark",
+  "defines": [
+    "down-quark"
+  ],
+  "leanRef": "qou:QOU.Archimedean.DownQuark",
   "text": "down-quark.md",
   "leanSource": "down-quark.lean",
   "provenance": "authored"

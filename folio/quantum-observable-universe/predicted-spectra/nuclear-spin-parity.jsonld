@@ -14,6 +14,9 @@
   "label": "prop:nuclear-spin-parity",
   "kind": "proposition",
   "title": "Nuclear spin is integral for even $A$ and half-integral for odd $A$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+  ],
   "tags": [
     "nuclear-spin",
     "angular-momentum",

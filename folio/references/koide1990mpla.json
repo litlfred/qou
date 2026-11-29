@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koide1990mpla",
+  "type": "article-journal",
+  "title": "Charged lepton mass sum rule from $U(3)$-family Higgs potential model",
+  "author": [
+    {
+      "family": "Koide",
+      "given": "Yoshio"
+    }
+  ],
+  "container-title": "Modern Physics Letters A",
+  "volume": "5",
+  "issue": "28",
+  "page": "2319-2323",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0217732390002663",
+  "URL": "https://doi.org/10.1142/S0217732390002663"
+}

@@ -12,7 +12,7 @@ See [Table 1](#tbl:bloch-wigner-mathlib-filler-table1-data).
 
 See [Table 2](#tbl:bloch-wigner-mathlib-filler-table2-data) for added Lean carriers.
 
-The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in Bring's surface has unit-circle shape parameters. The general extension $D : \mathbb{C} \setminus \{0,1\} \to \mathbb{R}$ remains an open Mathlib gap.
+The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in :refterm[Bring's surface]{#brings-surface} has unit-circle shape parameters. The general extension $D : \mathbb{C} \setminus \{0,1\} \to \mathbb{R}$ remains an open Mathlib gap.
 
 See [Table 3](#tbl:bloch-wigner-mathlib-filler-table3-data) for remaining blocked components.
 

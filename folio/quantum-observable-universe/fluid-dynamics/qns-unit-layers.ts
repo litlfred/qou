@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:qns-unit-layers",
+  defines: ["qns-unit-layers"],
   lean: { ref: "qou:QOU.FluidDynamics.qns_unit_layers" },
   title:
     "Unit layers of the $q$-NS classical limit: aether (vanishing $\\nu_q$) and physical ($c_q$-rescaled, $\\nu_{\\mathrm{phys}} = 1/(2q)$)",

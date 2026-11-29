@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "funaba-ohara2014",
+  "library": {
+    "docId": "funaba-2014-j-phys-conf-ser-544-012019",
+    "dir": "library/funaba-2014-j-phys-conf-ser-544-012019",
+    "pdf": "library/funaba-2014-j-phys-conf-ser-544-012019/Funaba_2014_J._Phys.__Conf._Ser._544_012019.pdf",
+    "stage": "candidates",
+    "pages": 13,
+    "sections": 13
+  },
+  "type": "paper-conference",
+  "title": "Möbius invariant energy of tori of revolution",
+  "author": [
+    {
+      "family": "Funaba",
+      "given": "H."
+    },
+    {
+      "family": "O'Hara",
+      "given": "Jun"
+    }
+  ],
+  "container-title": "Journal of Physics: Conference Series",
+  "volume": "544",
+  "page": "012019",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1088/1742-6596/544/1/012019",
+  "URL": "https://doi.org/10.1088/1742-6596/544/1/012019",
+  "note": "Verified DOI 10.1088/1742-6596/544/1/012019. Held at library/funaba-2014-j-phys-conf-ser-544-012019/. Rated supporting in bean qou-xjfp non-arXiv library triage (Möbius-invariant conformal surface and knot energies)."
+}

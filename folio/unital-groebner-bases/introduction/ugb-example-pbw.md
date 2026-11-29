@@ -1,14 +1,19 @@
-If $\mathfrak{g}$ is a Lie algebra with Lie bracket $[\,,\,]_{\mathfrak{g}}$ over a
-field $k$, one forms the universal enveloping algebra $U\mathfrak{g}$ as the quotient
-of the tensor algebra $T\mathfrak{g}$ by the two-sided ideal:
+If $\mathfrak{g}$ is a Lie algebra with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$
+over $k$ then one forms the universal enveloping algebra
+$\mathfrak{U}\mathfrak{g}$ as the quotient of the tensor or free algebra
+$T\mathfrak{g}$ on $\mathfrak{g}$ by the two sided ideal $J$:
 
-$$J = (xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g})$$
+$$
+J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)
+$$
 
-Choosing a total ordering on the index set $I$ for a $k$-basis
-$\mathfrak{g} = k\langle x_i \mid i \in I \rangle$, a Gröbner--Shirshov basis argument \cite{bergman1978} yields the
-Poincaré–Birkhoff–Witt theorem: $U\mathfrak{g}$ has a basis of non-decreasing words.
+If one chooses a total ordering $<$ on the index set $I$ for a $k$-basis
+$\mathfrak{g} = k\langle x_i \mid i \in I \rangle$ then a Gröbner basis argument
+yields the Poincaré–Birkhoff–Witt (PBW) theorem which says that
+$\mathfrak{U}\mathfrak{g}$ has a basis of non-decreasing words
+\cite{mora1994} \cite{degraaf2000}.
 
-If we replace $k$ by an arbitrary commutative ring $R$, one cannot make use of
-classical Gröbner--Shirshov basis techniques — one must prove this by ad-hoc methods.
-We view this inability as an unsatisfactory state of affairs that the notion of
-a unital Gröbner--Shirshov basis resolves.
+*Editorial note.* The source writes "lie algebra", "lie bracket" and
+"Poincare-Birkhoff-Witt(PBW)"; capitalisation, accent and spacing are
+corrected. It writes the basis as $k<x_i \mid i \in I>$, with less-than and
+greater-than signs; angle brackets are used here.

@@ -26,7 +26,7 @@
     "s3-galois",
     "boundary-disc"
   ],
-  "leanRef": "qou:BraidKnotOctonion.RamifiedDiscFusion.resolvent_agreement",
+  "leanRef": "qou:QOU.BraidsKnots.resolvent_agreement",
   "text": "ramified-disc-fusion.md",
   "provenance": "authored"
 }

@@ -30,7 +30,7 @@
     "graded-mikusinski",
     "conditional"
   ],
-  "leanRef": "qou:QOU.BringsSurface.TwoFiltrationBridgeGeneral.bridge_map_general",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
   "text": "two-filtration-bridge-general.md",
   "provenance": "authored"
 }

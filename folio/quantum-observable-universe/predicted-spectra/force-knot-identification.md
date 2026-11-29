@@ -1,9 +1,9 @@
-The three Standard Model forces arise from three distinct layers of the torus knot architecture on Bring's surface. The saturating genus-$4$ generators $T_{2,9}$ and $T_{3,5}$ carry the strong and weak forces. Electromagnetism is not a knot. It is the involutive structure of the category itself.
+The three Standard Model forces arise from three distinct layers of the torus knot architecture on :refterm[Bring's surface]{#brings-surface}. The saturating genus-$4$ generators $T_{2,9}$ and $T_{3,5}$ carry the strong and weak forces. Electromagnetism is not a knot. It is the :refterm[involutive structure]{#involutive-structure} of the category itself.
 
 **I. Electromagnetism.**
 Electromagnetism requires no dedicated torus knot generator. It exists in the $\dagger$-structure on $\mathbf{C}$ and the crossing-sign decomposition of the Skein algebra.
 
-The crossing energy at each site decomposes into symmetric and antisymmetric channels:
+The :refterm[crossing energy]{#crossing-energy} at each site decomposes into symmetric and antisymmetric channels:
 
 $$
   \mathfrak{E}_{\mathrm{cross}} = 
@@ -23,7 +23,7 @@ This involution descends from three interlocking structures on Bring's surface:
 
 1. **The $\dagger$-involution** on $\mathbf{C}$. The positive-definite contravariant endofunctor $f \mapsto f^{\dagger}$ defines observability. Every morphism carries a sign under $\dagger$. The electromagnetic coupling is the component of the Skein pairing that is odd under this involution.
 2. **The complex structure** on the color elliptic curve $\mathcal{E}_z$. The embedding $\Sigma_4 \hookrightarrow \mathbb{P}^4$ induces a Kähler structure on Bring's surface. The complex structure $J$ satisfies $J^2 = -1$ and determines the phase of the crossing energy. Electromagnetic charge is the winding number of this phase around the $\mathrm{U}(1)$ fiber of the Hopf map $\mathrm{SU}(2) \to \mathbb{CP}^1$.
-3. **The symplectic pairing** on the color tube coordinates. The T-duality involution $\iota \colon (X, z) \mapsto (z, X)$ on the symmetric cubic $F(X, z) = F(z, X)$ exchanges color and spacetime degrees of freedom. The symplectic form $\omega = dX \wedge dz$ is invariant under $\iota$. The Coulomb interaction is the component of the crossing energy that transforms as a $(1,1)$-form under the complex structure.
+3. **The symplectic pairing** on the :refterm[color tube coordinates]{#color-tube-coordinates}. The T-duality involution $\iota \colon (X, z) \mapsto (z, X)$ on the symmetric cubic $F(X, z) = F(z, X)$ exchanges color and spacetime degrees of freedom. The symplectic form $\omega = dX \wedge dz$ is invariant under $\iota$. The Coulomb interaction is the component of the crossing energy that transforms as a $(1,1)$-form under the complex structure.
 
 Electromagnetism is intrinsic to any knot. Every charged particle (knot with nonzero antisymmetric crossing energy) automatically couples electromagnetically. This structure yields three consequences:
 - **Universality**. All charged particles interact, regardless of knot type or genus.
@@ -37,7 +37,7 @@ The knot $T_{2,9}$, the three-fold cover of the trefoil, carries the strong inte
 |----------|-------|---------------------|
 | Winding | $9 = 3 \times 3$ | Interpolates 3 color copies of $T_{2,3}$ |
 | Genus | $4$ (saturating) | Maximal topological complexity |
-| Crossings | $9$ (all same sign) | Three crossing triples, one per color tube |
+| Crossings | $9$ (all same sign) | Three crossing triples, one per :refterm[color tube]{#color-tube-fibers} |
 | Hyperbolic volume | $0$ | Massless carrier (gluon) |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 

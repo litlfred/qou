@@ -14,6 +14,10 @@
   "label": "prop:ilp-covalent-bond",
   "kind": "proposition",
   "title": "The $H_2$ bond word among the powers of $V_s$ is $V_s^3$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-molecular-braid",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
   "tags": [
     "covalent-bond",
     "gamma-gamma",

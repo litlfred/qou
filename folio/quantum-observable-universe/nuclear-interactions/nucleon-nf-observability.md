@@ -1,4 +1,4 @@
-The Gröbner--Shirshov normal form of each nucleon in $H_3(q)$ has exactly six terms. With typed crossings, the sign pattern differs between neutron and proton. Classify each term by word length $\ell$ and observability.
+The Gröbner--Shirshov normal form of each nucleon in $H_3(q)$ has exactly six terms. With typed crossings, the sign pattern differs between :refterm[neutron]{#categorical-neutron} and :refterm[proton]{#categorical-proton}. Classify each term by word length $\ell$ and observability.
 
 ## Sign patterns
 

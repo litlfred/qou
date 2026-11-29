@@ -35,7 +35,7 @@
     "unification",
     "fibre-level"
   ],
-  "leanRef": "qou:QOU.MassTheory.MassEndomorphism.ComplexVolumeMatch",
+  "leanRef": "qou:QOU.MassEndomorphism.ComplexVolumeMatch",
   "text": "binding-qbeta-complex-volume.md",
   "leanSource": "binding-qbeta-complex-volume.lean",
   "provenance": "authored"

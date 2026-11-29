@@ -1,4 +1,4 @@
-**Step 1: Frobenius pairing.** The Markov trace
+**Step 1: :refterm[Frobenius pairing]{#frobenius-pairing}.** The Markov trace
 $\tau : H_n(R,q) \to R$ satisfies
 $\tau(ab) = \tau(ba)$ for all $a,b \in H_n$, and
 $\tau = \sum_\lambda y_\lambda \chi_\lambda$ by the

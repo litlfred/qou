@@ -1,6 +1,6 @@
 **The picture.**
 
-Hydrogen couples an electron to a small Borromean proton. The proton occupies the center as a compact $\mathcal{B}_3$ formed of three unknots with $\mathrm{Vol} \approx 7.328$. The electron is the word $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ ([electron knot](#def:electron-knot)), whose closure is the Hopf link. It loops around the proton and Hopf-links to it.
+Hydrogen couples an electron to a small Borromean :refterm[proton]{#categorical-proton}. The proton occupies the center as a compact $\mathcal{B}_3$ formed of three unknots with $\mathrm{Vol} \approx 7.328$. The electron is the word $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ ([electron knot](#def:electron-knot)), whose closure is the Hopf link. It loops around the proton and Hopf-links to it.
 
 ```tex
 \begin{tikzcd}[row sep=4em, column sep=5em]
@@ -16,7 +16,7 @@ The Borromean volume pins the massive proton in place. The Hopf link has no hype
 
 **Shell transitions as strand-adding curls.**
 
-The ground state is $e_1 = e^- = \sigma_0\sigma_1\sigma_0$, with writhe $w = 3$. Photon absorption is the strand-adding curl: it appends the next generator,
+The ground state is $e_1 = e^- = \sigma_0\sigma_1\sigma_0$, with writhe $w = 3$. :refterm[Photon]{#photon} absorption is the strand-adding curl: it appends the next generator,
 
 $$
   e_n = \sigma_0\sigma_1\sigma_0\,\sigma_2\cdots\sigma_n \in B_{n+2}
@@ -35,13 +35,13 @@ $$
   \quad\text{for}\quad w = 3, 4, 5, \ldots
 $$
 
-This is item 1 of [the shell--writhe correspondence](#conj:hydrogen-shell-writhe). Where the added curls sit in the brane tower is not re-derived for the ruled electron.
+This is item 1 of [the shell--writhe correspondence](#conj:hydrogen-shell-writhe). Where the added curls sit in the :refterm[brane]{#brane} tower is not re-derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$.
 
 **Backup reading.** If the electron is the trefoil $\sigma_0^3 \in B_2$, a level step adds two Reidemeister I curls on the same strand, $w \to w + 2$, and $n = (w - 1)/2$. That reading puts the ground state ($w = 3$) in the base space $\mathcal{S}_0$ and the extra curls of $w = 5$ in the blow-up $\mathcal{S}_1$. The sub-shell count below is also built on it.
 
 **Sub-shells from resonance modes (backup reading).**
 
-This count has not been re-derived for the ruled electron. Its closure has two components, and no counterpart of the trefoil normal-bundle construction below is on record for it.
+This count has not been re-derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$. Its closure has two components, and no counterpart of the trefoil normal-bundle construction below is on record for it.
 
 The embedded backup trefoil $T_{2,3}$ vibrates transversely within its normal bundle $N_{T_{2,3}}$ in the Bring surface. Laplacian eigenvalues on the trefoil curve govern the resonance frequencies. The mode integers $\ell = 0, 1, 2, \ldots$ label the standing-wave patterns:
 
@@ -62,7 +62,7 @@ This sum reproduces the observed capacity for all $n$.
 
 The sum $\sum(2\ell + 1) = n^2$ matches standard quantum mechanics. The backup trefoil model identifies $\ell$ with trefoil resonance modes and $n$ with the writhe framing number. The remaining step requires a proof:
 
-*The space of sections of the normal bundle $N_{T_{2,3}}$ of the trefoil in the Bring's surface, at total framing twist $k = 2(n-1)$, has dimension $n^2$.*
+*The space of sections of the normal bundle $N_{T_{2,3}}$ of the trefoil in the :refterm[Bring's surface]{#brings-surface}, at total framing twist $k = 2(n-1)$, has dimension $n^2$.*
 
 This is stated as [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle) in the Bring's-surface chapter.
 

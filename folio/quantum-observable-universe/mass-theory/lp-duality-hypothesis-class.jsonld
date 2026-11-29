@@ -13,7 +13,7 @@
   ],
   "label": "def:lp-duality-hypothesis-class",
   "kind": "definition",
-  "title": "Finite LP strong-duality + complementary-slackness hypothesis class (§3b-cond)",
+  "title": "Finite LP strong-duality and complementary-slackness hypothesis class",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
@@ -29,7 +29,10 @@
     "schrijver",
     "infrastructure"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HasFiniteLPDuality",
+  "defines": [
+    "lp-duality-hypothesis-class"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.HasFiniteLPDuality",
   "text": "lp-duality-hypothesis-class.md",
   "provenance": "authored"
 }

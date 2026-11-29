@@ -13,7 +13,7 @@
   ],
   "label": "tbl:lp-dual-stability-table-data",
   "kind": "table",
-  "title": "Data table from prop:lp-dual-stability",
+  "title": "Frobenius Gram-product vectors $Gx$ and LP-stability margins for nucleons and quarks at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lp-dual-stability"
   ],

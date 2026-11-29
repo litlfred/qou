@@ -1,4 +1,4 @@
-**Step 1 — Frobenius pairing is σ-symmetric.**
+**Step 1 — :refterm[Frobenius pairing]{#frobenius-pairing} is σ-symmetric.**
 The Frobenius pairing $\langle a, b \rangle_\tau := \tau(ab)$
 satisfies, for all $a, b \in A$:
 
@@ -94,7 +94,7 @@ at $q_0$ these are $0.6127$ and $0.4036$. Moreover $\sigma_i \mapsto
 \sigma_i^{-1}$ does not preserve the Hecke relation over $R$: the
 image satisfies $(\sigma_i^{-1} - q^{-1})(\sigma_i^{-1} + q) = 0$, the
 relation at $q^{-1}$. It is an algebra map only together with
-$q \mapsto q^{-1}$, i.e. the bar involution, and $\tau$ is
+$q \mapsto q^{-1}$, i.e. the :refterm[bar involution]{#bar-involution}, and $\tau$ is
 bar-*equivariant*, $\tau(\bar x) = \overline{\tau(x)}$, not invariant.
 So the hypothesis $\tau \circ \sigma = \tau$ of the proposition is not
 met by the Markov trace with this $\sigma$, and $y_0^*(Z, N) =
@@ -103,19 +103,18 @@ $T_w \mapsto T_{w^{-1}}$ does preserve $\tau$, but it fixes every
 generator and so does not exchange $Z$ and $N$.
 
 **Empirical confirmation.**
-[The $\alpha_5$ LP-dual crystal computation](../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json)
-verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
+Numerical evaluation of the $\alpha_5$ LP-dual crystal verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
 precision (= 570.6762 at $q_0$, = 26.8242 in ht=6 stratum, and
 exactly equal across the entire $q$-sweep).
 
 **Corollary (pair-knot operator $Z \leftrightarrow N$ symmetry).**
 *For $A = H_n(R, q)$ as above, let $\sigma_{pp} = \sigma_{i_1}
 \sigma_{i_2} \sigma_{i_3} \sigma_{i_4}$ be the proton-pair sub-braid
-at the $Z=2$ closed proton shell of $({}^3\mathrm{He}, {}^4\mathrm{He})$
+at the $Z=2$ closed :refterm[proton]{#categorical-proton} shell of $({}^3\mathrm{He}, {}^4\mathrm{He})$
 (intra-strand generator product at positions $\{0,1,3,4\}$ in
 the canonical formalism)
 and $\sigma_{nn}$ the analogous neutron-pair sub-braid at the $N=2$
-closed neutron shell of $({}^3\mathrm{H}, {}^4\mathrm{He})$
+closed :refterm[neutron]{#categorical-neutron} shell of $({}^3\mathrm{H}, {}^4\mathrm{He})$
 (positions $\{3Z, 3Z+1, 3(Z+1), 3(Z+1)+1\}$). Then*
 
 $$
@@ -170,5 +169,5 @@ EXACTLY at magic-shell atoms ($Z=2$ activates $\sigma_{pp}$, $N=2$
 activates $\sigma_{nn}$, doubly magic ${}^{4}$He activates both) — see
 [brane-tower-z-habiro §"Pair-knot magic-shell canonical evaluation"](#conj:brane-tower-z-habiro).
 This is the operator-level signature of $Z=2$/$N=2$ closed-shell
-structure in the aether algebra; the spin-involution corollary
+structure in the :refterm[aether]{#aether} algebra; the spin-involution corollary
 gives the structural symmetry that pins it down. $\square$

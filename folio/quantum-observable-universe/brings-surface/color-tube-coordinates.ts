@@ -2,7 +2,8 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:color-tube-coordinates",
-  lean: { ref: "qou:QOU.ColorTubeCoordinates", validation: "not_checked" },
+  defines: ["color-tube-coordinates"],
+  lean: { ref: "qou:QOU.BringsSurface.ColorTubeCoordinates", validation: "not_checked" },
   title: "Color tube coordinates",
   tags: ["brings-surface", "color-tube"],
   uses: ["rem:braid-group-action"],

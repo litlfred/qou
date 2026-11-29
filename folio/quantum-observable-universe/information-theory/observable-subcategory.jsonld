@@ -25,6 +25,9 @@
     "degree-zero",
     "frobenius-pairing"
   ],
+  "defines": [
+    "observable-subcategory"
+  ],
   "leanRef": "qou:QOU.Core.ObservableSubcategory",
   "text": "observable-subcategory.md",
   "leanSource": "observable-subcategory.lean",

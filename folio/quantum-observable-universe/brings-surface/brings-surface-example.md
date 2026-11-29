@@ -1,4 +1,4 @@
-Bring's surface $\Sigma_4$ is the projective curve in $\mathbb{CP}^4$ defined by three equations:
+:refterm[Bring's surface]{#brings-surface} $\Sigma_4$ is the projective curve in $\mathbb{CP}^4$ defined by three equations:
 
 $$
   x_1 + x_2 + x_3 + x_4 + x_5 = 0

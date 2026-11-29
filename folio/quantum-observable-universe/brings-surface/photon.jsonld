@@ -26,7 +26,7 @@
     "bare-photon",
     "colour-weights"
   ],
-  "leanRef": "qou:QOU.StandardModel.Photon.photon",
+  "leanRef": "qou:QOU.Photon.photon",
   "text": "photon.md",
   "provenance": "authored"
 }

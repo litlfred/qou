@@ -28,7 +28,7 @@
     "hartree-energy",
     "wedderburn"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.bondEnergy",
+  "leanRef": "qou:QOU.BraidKnot.bondEnergy",
   "text": "molecular-bond-binding-from-trefoil-insertion.md",
   "leanSource": "molecular-bond-binding-from-trefoil-insertion.lean",
   "provenance": "authored"

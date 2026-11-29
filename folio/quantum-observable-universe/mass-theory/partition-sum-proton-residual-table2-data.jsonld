@@ -13,7 +13,7 @@
   ],
   "label": "tbl:partition-sum-proton-residual-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:partition-sum-proton-residual",
+  "title": "Per-partition contributions $1/\\dim_q(\\lambda)$ to the $n = 3$ inverse-dimension sum",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual"
   ],

@@ -32,7 +32,7 @@
     "lean-formalised",
     "draft"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TorusKnotPages.curvature_floor",
+  "leanRef": "qou:QOU.Mass.TorusKnotPages.curvature_floor",
   "sorryFree": true,
   "text": "canonical-closure-torus-chain.md",
   "provenance": "authored"

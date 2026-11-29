@@ -25,7 +25,7 @@
     "binding",
     "alpha-shift"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.binding_unique_via_alpha_shift",
+  "leanRef": "qou:QOU.BraidKnot.binding_unique_via_alpha_shift",
   "text": "binding-alpha-shift-extension.md",
   "leanSource": "binding-alpha-shift-extension.lean",
   "provenance": "authored"

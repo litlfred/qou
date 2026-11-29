@@ -23,6 +23,9 @@
     "q-logarithm",
     "adjoint"
   ],
+  "defines": [
+    "q-logarithm"
+  ],
   "leanRef": "qou:QOU.QLogarithm",
   "text": "q-logarithm.md",
   "leanSource": "q-logarithm.lean",

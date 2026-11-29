@@ -1,6 +1,6 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a QOU, let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the exceptional divisor at a brane point $p$, and let $\mathcal{R}_p$ be the Reeb bundle over $\mathcal{S}_p$.
+Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a QOU, let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a :refterm[brane]{#brane} point $p$, and let $\mathcal{R}_p$ be the :refterm[Reeb bundle]{#reeb-bundle} over $\mathcal{S}_p$.
 
-The **vertex operator algebra** at $p$ is the triple $(V, Y, |0\rangle)$. The $\mathbb{Z}_{\geq 0}$-graded state space is the brane tower:
+The **:defterm[vertex operator algebra]{#vertex-operator}** at $p$ is the triple $(V, Y, |0\rangle)$. The $\mathbb{Z}_{\geq 0}$-graded state space is the brane tower:
 
 $$
   V = \bigoplus_{n \geq 0} V_n, \qquad V_n = A_n = J^n(A_0),

@@ -29,7 +29,7 @@
     "localized-knot",
     "spectral-filter"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.embeddability_closure",
+  "leanRef": "qou:QOU.Torsion.embeddability_closure",
   "text": "embeddability-closure.md",
   "leanSource": "embeddability-closure.lean",
   "provenance": "authored"

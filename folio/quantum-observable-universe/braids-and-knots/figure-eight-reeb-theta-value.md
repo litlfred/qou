@@ -1,10 +1,10 @@
-Evaluating the $q$-Reeb rotation angle $\theta(q) = \arg\lambda_{4_1}$, where $2\cos\theta = \mathrm{tr}M_{4_1}$, at the aether modulus $q_0$ gives a definite value. Building the $2\times 2$ Hoefsmit seminormal block of $\sigma_1,\sigma_2$ on $V_{(2,1)}$ explicitly — $\sigma_1 = \mathrm{diag}(q, -q^{-1})$, with $\sigma_2$ fixed by the braid and Hecke relations — the trace of $M_{4_1} = (\sigma_1\sigma_2^{-1})^2$ is the Laurent polynomial
+Evaluating the $q$-Reeb rotation angle $\theta(q) = \arg\lambda_{4_1}$, where $2\cos\theta = \mathrm{tr}M_{4_1}$, at the :refterm[aether]{#aether} modulus $q_0$ gives a definite value. Building the $2\times 2$ Hoefsmit seminormal block of $\sigma_1,\sigma_2$ on $V_{(2,1)}$ explicitly — $\sigma_1 = \mathrm{diag}(q, -q^{-1})$, with $\sigma_2$ fixed by the braid and Hecke relations — the trace of $M_{4_1} = (\sigma_1\sigma_2^{-1})^2$ is the Laurent polynomial
 
 $$
   \mathrm{tr}M_{4_1}(q) \;=\; q^4 - 2q^2 + 1 - 2q^{-2} + q^{-4}.
 $$
 
-(The write-up uses the $1$-based braid generators $\sigma_1, \sigma_2$ of $B_3$; the companion probe script uses the $0$-based indexing $\sigma_0, \sigma_1$ of the `Braid` type over $\mathrm{Fin}(n-1)$, so its operator $(\sigma_0\sigma_1^{-1})^2$ is the same object.)
+(Here the braid generators of $B_3$ are written $1$-indexed as $\sigma_1, \sigma_2$; under $0$-indexed numbering $\sigma_0, \sigma_1$, the same figure-eight word reads $(\sigma_0\sigma_1^{-1})^2$.)
 
 At the classical point $q=1$ this trace is $-1$, so $|\mathrm{tr}| = 1 < 2$ and the eigenvalue is a primitive cube root of unity: the classical $q$-Reeb angle is $\theta(1) = 2\pi/3 = 120^\circ$ exactly. This is the amphichiral anchor of the figure-eight knot, where the Chern–Simons invariant vanishes.
 

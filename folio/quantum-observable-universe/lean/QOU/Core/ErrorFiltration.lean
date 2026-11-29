@@ -41,7 +41,7 @@ When the error ideal is presented by words (a two-sided ideal of a free algebra)
 Gröbner–Shirshov basis of `I + F (N + 1)` for an admissible order compatible with the
 weight decides `x − y ∈ F n` by normal form, and its leading word gives the exact error
 order. S-polynomials and their iterates are the completion; jet-stratified completion
-(`UGB.GrobnerShirshov.jet_stratified_gs_criterion`) checks only the new pairs at each
+(`QOU.GrobnerShirshov.jet_stratified_gs_criterion`) checks only the new pairs at each
 level. That package is separate (`ugb`), so the bridge is a follow-up.
 
 No `sorry`, no axiom beyond Lean's three, no empirical value.
