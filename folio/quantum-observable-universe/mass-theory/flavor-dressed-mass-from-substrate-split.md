@@ -1,6 +1,6 @@
 **Conditional on [the aether flavor split conjecture](#conj:flavor-split-aether-mass).**
 
-*Let $\mu \colon \mathbf{Flavor} \to \mathbb{R}_{>0}$ be the :refterm[flavor dressing functor]{#flavor-dressing-functor}. Let $m_{\mathfrak{p}}, m_{\mathfrak{n}}$ be the nucleon masses, $M_N = (m_{\mathfrak{p}} + m_{\mathfrak{n}})/2$, and $q > 1$ the :refterm[aether parameter]{#aether-parameter}. The down-up dressed mass splitting is exactly determined by the :refterm[aether]{#aether} flavor formula:*
+*Let $\mu \colon \mathbf{Flavor} \to \mathbb{R}_{>0}$ be the :refterm[flavor dressing functor]{#flavor-dressing-functor}. Let $m_{\mathfrak{p}}, m_{\mathfrak{n}}$ be the nucleon masses, $M_N = (m_{\mathfrak{p}} + m_{\mathfrak{n}})/2$, and $q > 1$ the :refterm[aether deformation parameter]{#aether-parameter}. The down-up dressed mass splitting is exactly determined by the :refterm[aether]{#aether} flavor formula:*
 
 $$
   \mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}

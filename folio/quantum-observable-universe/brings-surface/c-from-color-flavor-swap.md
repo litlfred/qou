@@ -49,7 +49,7 @@ The matter/antimatter sheet structure on Bring's quintic surface ([Color tube fi
 
 ## Numerical evaluation and open inputs
 
-At the 50-digit aether parameter $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant across all sixteen nucleon pairs in $\{p, n, \bar p, \bar n\}$, in both the diagonal two-dimensional Hecke representation and a non-diagonal conjugate of it, with the $\epsilon$ and $W$ tensors invariant entry by entry under the uniform specialization $W = 1/9$ while the closed form of $W$ remains open.
+At the 50-digit aether deformation parameter $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant across all sixteen nucleon pairs in $\{p, n, \bar p, \bar n\}$, in both the diagonal two-dimensional Hecke representation and a non-diagonal conjugate of it, with the $\epsilon$ and $W$ tensors invariant entry by entry under the uniform specialization $W = 1/9$ while the closed form of $W$ remains open.
 
 The statement is conjectural only for as long as [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) and the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture remain open; establishing both makes it unconditional.
 

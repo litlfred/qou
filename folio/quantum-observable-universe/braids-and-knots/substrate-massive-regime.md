@@ -12,7 +12,7 @@ Two features of the statement matter more than its difficulty.
 
 First, the hypothesis is *only* $q \neq 1$. No calibration input enters, and no parameter is available to adjust: the conclusion is forced by the :refterm[aether]{#aether} being a genuine deformation rather than the classical point. Writing $q = e^{\lambda}$ gives $\Delta = \cosh \lambda$, so the inequality is the statement that a real deformation parameter cannot produce $|\Delta| < 1$.
 
-Second, the value $\Delta = 1$ is a phase boundary rather than an arbitrary threshold. The regime $\Delta > 1$ is the massive, Ising-like phase of the chain; the regime $|\Delta| < 1$ is the massless phase, reached only on $|q| = 1$. The contrapositive is recorded alongside the proposition: an anisotropy at or below unity forces $q = 1$, so the massless phase is unreachable from a real :refterm[aether parameter]{#aether-parameter}.
+Second, the value $\Delta = 1$ is a phase boundary rather than an arbitrary threshold. The regime $\Delta > 1$ is the massive, Ising-like phase of the chain; the regime $|\Delta| < 1$ is the massless phase, reached only on $|q| = 1$. The contrapositive is recorded alongside the proposition: an anisotropy at or below unity forces $q = 1$, so the massless phase is unreachable from a real :refterm[aether deformation parameter]{#aether-parameter}.
 
 ## Algebraic structure
 

@@ -35,7 +35,7 @@ fraction and its reciprocal rather than two competing scales.
 **Archimedean specialisation.** What follows sits on the archimedean side of the
 algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
 physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the aether parameter $q_0$. Any generic categorical or
+evaluation at the aether deformation parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. At
 $q_0 = 1.10997858275138080759$ the Reeb share is

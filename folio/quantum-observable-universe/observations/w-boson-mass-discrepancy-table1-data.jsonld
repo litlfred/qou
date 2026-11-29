@@ -13,7 +13,7 @@
   ],
   "label": "tbl:w-boson-mass-discrepancy-table1-data",
   "kind": "table",
-  "title": "Coupling constants and aether-parameter inputs for electroweak vertex $\\delta q$ shifts",
+  "title": "Coupling constants and aether-deformation-parameter inputs for electroweak vertex $\\delta q$ shifts",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy"
   ],

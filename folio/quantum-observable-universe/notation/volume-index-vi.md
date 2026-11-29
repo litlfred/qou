@@ -41,7 +41,7 @@ This volume covers [Gravity and Spacetime Emergence](#chap:gravity-spacetime-eme
 | [def:skein-resolution-obstruction](#def:skein-resolution-obstruction) | Skein resolution obstruction $\kappa_c^{\mathrm{comp}}(L, q)$ | Stochastic Mechanics | `QOU.BraidsAndKnots.SkeinResolutionObstruction` |
 | [def:information-speed-of-light](#def:information-speed-of-light) | Speed of light as Lieb--Robinson velocity | Information-Theoretic Perspectives | `QOU.Information.speedOfLight` |
 | [def:aether-line-bundle](#def:aether-line-bundle) | The aether line bundle and the $\mathbb{G}_m$-family of differentials | Fluid Dynamics of the Brane | `QOU.FluidDynamics.SubstrateLineBundle` |
-| [def:q-from-epsilon](#def:q-from-epsilon) | The aether parameter $q$ as $1 + \varepsilon$ | Stochastic Mechanics | `QOU.BringsSurface.QFromEpsilon` |
+| [def:q-from-epsilon](#def:q-from-epsilon) | The aether deformation parameter $q$ as $1 + \varepsilon$ | Stochastic Mechanics | `QOU.BringsSurface.QFromEpsilon` |
 | [def:classical-limit-functor](#def:classical-limit-functor) | The classical limit functor $q \to 1$ | Stochastic Mechanics | `QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor` |
 | [def:classical-limit-obstruction](#def:classical-limit-obstruction) | The classical limit obstruction of a quantum universe | Stochastic Mechanics | `QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction` |
 | [def:van-der-waals-hopf-channel](#def:van-der-waals-hopf-channel) | The Hopf symmetric block $e_+$ — retained cosh carrier (not van der Waals) | Information-Theoretic Perspectives | `QOU.VanDerWaals.vdwSymmetricBlock` |

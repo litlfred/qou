@@ -1,6 +1,6 @@
 The space $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$
 is computed in the category $\mathbf{C}$, which is defined
-independently of $q$.  The :refterm[aether parameter]{#aether-parameter} $q$ determines
+independently of $q$.  The :refterm[aether deformation parameter]{#aether-parameter} $q$ determines
 only the differential $d_q$ on $\Omega^\bullet(A)$; it does
 not modify the objects, morphisms, tensor product, or braiding
 of $\mathbf{C}$.  The adjoint object $\mathrm{Ad}(A)$ is

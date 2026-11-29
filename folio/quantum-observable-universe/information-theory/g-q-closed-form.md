@@ -1,4 +1,4 @@
-**Question.** Does the universal-residue prefactor $\alpha = m_e \cdot 8 G$ ([gravity spectral prefactor](#prop:gravity-spectral-prefactor)) fix $G$ as a numerical constant, or does $G$ inherit a closed $q$-rational form from the :refterm[aether parameter]{#aether-parameter} $q$? Both faces admit a sharp answer.
+**Question.** Does the universal-residue prefactor $\alpha = m_e \cdot 8 G$ ([gravity spectral prefactor](#prop:gravity-spectral-prefactor)) fix $G$ as a numerical constant, or does $G$ inherit a closed $q$-rational form from the :refterm[aether deformation parameter]{#aether-parameter} $q$? Both faces admit a sharp answer.
 
 **Closed $q$-rational form (information face).**
 

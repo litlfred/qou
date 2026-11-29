@@ -7,7 +7,7 @@ The contact-geometric machinery of the QOU framework aligns structurally with th
 | **ADM 3+1 foliation** | contact affine chart $H = \ker \varTheta_A$ as spatial slice; Reeb flow $\phi_t = \exp(t\xi)$ as canonical lapse-and-shift |
 | **Wheeler–DeWitt** | Variational minimum $\delta \mathfrak{S}_q / \delta \nabla = 0 \Rightarrow \star_q F_\nabla = F_\nabla$ on adelic states |
 | **Ashtekar connection** | Categorical Dirac $\mathfrak{D}_\nabla = q^{-1}\nabla + \hbar_q \iota_\xi \nabla$; $\hbar_q \iota_\xi \nabla$ plays the role of $\gamma K$ |
-| **Barbero–Immirzi parameter** | Aether parameter $q_0 \approx 1.11$, categorically extracted (not a free parameter) |
+| **Barbero–Immirzi parameter** | Aether deformation parameter $q_0 \approx 1.11$, categorically extracted (not a free parameter) |
 | **Horizon entropy** | Archimedean limit of the $q$-dimension partition function |
 | **Horizon Hilbert subspaces** | Wedderburn blocks $M_{d_\lambda}(\mathbb{Q}(q))$ |
 | **Densitised triad** | Bring-curve coordinates under the $S_5$ action |

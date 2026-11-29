@@ -41,7 +41,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2529
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/three-calibration-discipline
-msgid "**Definition (calibrated aether parameter).** Let $r = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$, where $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation"
+msgid "**Definition (calibrated aether deformation parameter).** Let $r = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$, where $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:909
@@ -128,7 +128,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:81
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/algebraic-primality
-msgid "*Fix an aether parameter $q > 1$. For each strand count $n \\geq 1$, the confinement SDP selects a canonical state $\\psi_n(q)$. Say that $n$ is **algebraically prime at $q$** if $\\psi_n(q)$ is not contained in the closed span of any non-trivial tensor product*"
+msgid "*Fix an aether deformation parameter $q > 1$. For each strand count $n \\geq 1$, the confinement SDP selects a canonical state $\\psi_n(q)$. Say that $n$ is **algebraically prime at $q$** if $\\psi_n(q)$ is not contained in the closed span of any non-trivial tensor product*"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2448
@@ -183,7 +183,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1368
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/knot-operator-energy
-msgid "*Let $H_n(R, q)$ be the Hecke algebra at aether parameter $q$. For each Wedderburn block indexed by a partition $\\lambda \\vdash k$ ($k = 2, \\ldots, k_{\\max}(K, q)$, where $k_{\\max}(K, q)$ is the per-atom truncation determined by the interaction-strand requirement of $K$ — see [confinement level](#def:confinement-level)), the **knot operator energy** of $\\lambda$ at $q$ is the magnitude of its Kantorovich--Fenchel LP-dual reduced cost (shadow price) relative to the attaining minimum sector of the [categorical Hamiltonian](#def:categorical-hamiltonian) in dimensionless per-irrep units:*"
+msgid "*Let $H_n(R, q)$ be the Hecke algebra at aether deformation parameter $q$. For each Wedderburn block indexed by a partition $\\lambda \\vdash k$ ($k = 2, \\ldots, k_{\\max}(K, q)$, where $k_{\\max}(K, q)$ is the per-atom truncation determined by the interaction-strand requirement of $K$ — see [confinement level](#def:confinement-level)), the **knot operator energy** of $\\lambda$ at $q$ is the magnitude of its Kantorovich--Fenchel LP-dual reduced cost (shadow price) relative to the attaining minimum sector of the [categorical Hamiltonian](#def:categorical-hamiltonian) in dimensionless per-irrep units:*"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1629
@@ -198,7 +198,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1503
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/magic-shell-coupling-kappa
-msgid "*Let $q$ be an aether parameter and $m_e$ a mass scale. The **expression $\\kappa_{\\mathrm{closed}}$** is*"
+msgid "*Let $q$ be an aether deformation parameter and $m_e$ a mass scale. The **expression $\\kappa_{\\mathrm{closed}}$** is*"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:855
@@ -645,12 +645,12 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:63
 #. Glossary term label: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/aether-parameter
-msgid "aether parameter"
+msgid "aether deformation parameter"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1953
 #. Glossary term label: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-from-epsilon
-msgid "aether parameter associated to $\\varepsilon$"
+msgid "aether deformation parameter associated to $\\varepsilon$"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:297
@@ -1012,7 +1012,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2529
 #. Glossary term label: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/three-calibration-discipline
-msgid "Definition (calibrated aether parameter)."
+msgid "Definition (calibrated aether deformation parameter)."
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:846
@@ -1357,12 +1357,12 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2106
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-yang-mills-levi
-msgid "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be an archimedean quantum observable universe with instanton connection $A$ and aether parameter $q$. The **$q$-weighted curvature–Levi functional** is"
+msgid "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be an archimedean quantum observable universe with instanton connection $A$ and aether deformation parameter $q$. The **$q$-weighted curvature–Levi functional** is"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:900
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/direct-limit-algebra
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with aether parameter $q$ and [recursive brane tower](#def:recursive-brane-tower) $\\{A_n\\}_{n \\geq 0}$. The **direct limit algebra** of the quantum observable universe is the colimit in the category of $R$-algebras: $$ \\mathcal{A}_\\infty = \\varinjlim_{n} \\mathrm{End}_{\\mathbf{C}}(A_n), $$ taken over the tower of endomorphism algebras with transition maps induced by the canonical embeddings $A_n \\hookrightarrow A_{n+1}$."
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with aether deformation parameter $q$ and [recursive brane tower](#def:recursive-brane-tower) $\\{A_n\\}_{n \\geq 0}$. The **direct limit algebra** of the quantum observable universe is the colimit in the category of $R$-algebras: $$ \\mathcal{A}_\\infty = \\varinjlim_{n} \\mathrm{End}_{\\mathbf{C}}(A_n), $$ taken over the tower of endomorphism algebras with transition maps induced by the canonical embeddings $A_n \\hookrightarrow A_{n+1}$."
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1224
@@ -1392,7 +1392,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:369
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-dirac-operator
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe equipped with connection $\\nabla$, aether parameter $q$, and Reeb derivation $\\xi$. The categorical Dirac operator is the morphism"
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe equipped with connection $\\nabla$, aether deformation parameter $q$, and Reeb derivation $\\xi$. The categorical Dirac operator is the morphism"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:270
@@ -1412,17 +1412,17 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2016
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-local-system
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q \\in \\mathbb{G}_m^{\\mathrm{nt}}(k)$ ([aether parameter](#def:aether-parameter)), and let $X$ be a brane curve. A **$q$-local system** on $X$ with structure group $G_q$ is a functor"
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether deformation parameter $q \\in \\mathbb{G}_m^{\\mathrm{nt}}(k)$ ([aether deformation parameter](#def:aether-parameter)), and let $X$ be a brane curve. A **$q$-local system** on $X$ with structure group $G_q$ is a functor"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2214
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-temperature
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$ and Planck time $t_P(q) = q/(q-1) = 1/\\hbar_q$. The **quantum temperature** of a region $U \\subset M$ is $$ T_q(U) = \\hbar_q = \\frac{q - 1}{q}, $$ and the **inverse temperature** is $\\beta_q = 1/T_q = t_P(q)$."
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether deformation parameter $q$ and Planck time $t_P(q) = q/(q-1) = 1/\\hbar_q$. The **quantum temperature** of a region $U \\subset M$ is $$ T_q(U) = \\hbar_q = \\frac{q - 1}{q}, $$ and the **inverse temperature** is $\\beta_q = 1/T_q = t_P(q)$."
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2151
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-entropy
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$, and let $U \\subset M$ be a region. The **quantum entropy** of $U$ is the non-abelian surface integral $$ S_q(U) = -\\,\\mathrm{tr}_{\\mathrm{Ad}} \\!\\oint_{\\partial U} \\omega_{\\mathcal{F}} \\,\\wedge\\, *\\eta_q, $$ where $\\mathcal{F} = \\mathrm{Ad}(A)$ is the adjoint bundle, $\\omega_{\\mathcal{F}}$ is the adjoint connection, $\\eta_q = (2q-1)/q^3$ is the operational entropy density, and $*$ is the Hodge star on $\\partial U$."
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether deformation parameter $q$, and let $U \\subset M$ be a region. The **quantum entropy** of $U$ is the non-abelian surface integral $$ S_q(U) = -\\,\\mathrm{tr}_{\\mathrm{Ad}} \\!\\oint_{\\partial U} \\omega_{\\mathcal{F}} \\,\\wedge\\, *\\eta_q, $$ where $\\mathcal{F} = \\mathrm{Ad}(A)$ is the adjoint bundle, $\\omega_{\\mathcal{F}}$ is the adjoint connection, $\\eta_q = (2q-1)/q^3$ is the operational entropy density, and $*$ is the Hodge star on $\\partial U$."
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1989
@@ -1462,7 +1462,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2745
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/yekutieli-triple
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with recursive brane tower $\\{A_n\\}_{n \\geq 0}$ ([recursive brane tower](#def:recursive-brane-tower)) and aether parameter $q$. Let $\\{U_i\\}$ be a covering of the underlying site $\\mathcal{S}$ trivialising every level of the tower. The **Yekutieli lifting triple** at level $n$ over an intersection $U_i \\cap U_j$ is the datum $(x_{ij}^{(n)}, g_{ij}^{(n)}, a_{ij}^{(n)})$, where:"
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with recursive brane tower $\\{A_n\\}_{n \\geq 0}$ ([recursive brane tower](#def:recursive-brane-tower)) and aether deformation parameter $q$. Let $\\{U_i\\}$ be a covering of the underlying site $\\mathcal{S}$ trivialising every level of the tower. The **Yekutieli lifting triple** at level $n$ over an intersection $U_i \\cap U_j$ is the datum $(x_{ij}^{(n)}, g_{ij}^{(n)}, a_{ij}^{(n)})$, where:"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2232
@@ -1507,7 +1507,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:621
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/classical-limit-obstruction
-msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group"
+msgid "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether deformation parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:468
@@ -1552,7 +1552,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1899
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-deformed-commutator
-msgid "Let $\\hat{X}, \\hat{P}$ be the position and momentum observables on the fibre $\\mathbb{P}^1(\\mathbb{C})$. Let $J \\colon H \\to H$ be the complex structure on the Levi distribution ($J^2 = -\\mathrm{Id}$). Let $q \\in \\mathrm{End}(\\mathbf{1})$ be the aether parameter. The **$q$-deformed commutator** of $\\hat{X}$ and $\\hat{P}$ at a point $p \\in M$ is"
+msgid "Let $\\hat{X}, \\hat{P}$ be the position and momentum observables on the fibre $\\mathbb{P}^1(\\mathbb{C})$. Let $J \\colon H \\to H$ be the complex structure on the Levi distribution ($J^2 = -\\mathrm{Id}$). Let $q \\in \\mathrm{End}(\\mathbf{1})$ be the aether deformation parameter. The **$q$-deformed commutator** of $\\hat{X}$ and $\\hat{P}$ at a point $p \\in M$ is"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1755
@@ -1727,7 +1727,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1953
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-from-epsilon
-msgid "Let $\\varepsilon \\in \\mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **aether parameter associated to $\\varepsilon$** is"
+msgid "Let $\\varepsilon \\in \\mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **aether deformation parameter associated to $\\varepsilon$** is"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2079
@@ -1757,7 +1757,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1746
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/operational-entropy
-msgid "Let $f_q(z) = z^2 + c_q$ be the quadratic iteration on the exceptional divisor $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ ([Julia set of Reeb flow](#rem:julia-set-reeb)). Let $\\mu_q$ be the measure of maximal entropy on the Julia set $J(f_q)$. One defines the **operational entropy** of the Reeb dynamics at aether parameter $q$ as:"
+msgid "Let $f_q(z) = z^2 + c_q$ be the quadratic iteration on the exceptional divisor $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ ([Julia set of Reeb flow](#rem:julia-set-reeb)). Let $\\mu_q$ be the measure of maximal entropy on the Julia set $J(f_q)$. One defines the **operational entropy** of the Reeb dynamics at aether deformation parameter $q$ as:"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:819
@@ -1807,7 +1807,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1800
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/planck-time
-msgid "Let $q \\in k^\\times \\setminus \\{1\\}$ denote the aether parameter ([aether parameter](#def:aether-parameter)). Let $\\hbar_q = 1 - q^{-1}$ denote the quantum Planck constant ([quantum Planck constant](#def:quantum-planck-constant)). One defines the **Planck time** as"
+msgid "Let $q \\in k^\\times \\setminus \\{1\\}$ denote the aether deformation parameter ([aether deformation parameter](#def:aether-parameter)). Let $\\hbar_q = 1 - q^{-1}$ denote the quantum Planck constant ([quantum Planck constant](#def:quantum-planck-constant)). One defines the **Planck time** as"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2205
@@ -2356,7 +2356,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1926
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-energy
-msgid "The **$q$-energy** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless aether action/mass chart ($\\ell_P = \\hbar_q\\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\\mathbf{C}, A, \\tau)$ and the aether parameter $q$."
+msgid "The **$q$-energy** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless aether action/mass chart ($\\ell_P = \\hbar_q\\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\\mathbf{C}, A, \\tau)$ and the aether deformation parameter $q$."
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1998
@@ -2371,12 +2371,12 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:72
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/aether-parameter-planck
-msgid "The **aether parameter** $q \\in \\mathbb{C}^*$ is the deformation parameter of the Frobenius--Hopf algebra $A$. The **quantum Planck constant** associated to $q$ is"
+msgid "The **aether deformation parameter** $q \\in \\mathbb{C}^*$ is the deformation parameter of the Frobenius--Hopf algebra $A$. The **quantum Planck constant** associated to $q$ is"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:63
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/aether-parameter
-msgid "The **aether parameter** $q \\in \\mathrm{End}(\\mathbf{1})$ is the unique value for which $d_q$ acts as $q^{-1}d$ on horizontal forms and as $d$ on vertical forms."
+msgid "The **aether deformation parameter** $q \\in \\mathrm{End}(\\mathbf{1})$ is the unique value for which $d_q$ acts as $q^{-1}d$ on horizontal forms and as $d$ on vertical forms."
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:99
@@ -2441,7 +2441,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1125
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/gravitational-constant
-msgid "The **gravitational constant** at aether parameter $q$ is"
+msgid "The **gravitational constant** at aether deformation parameter $q$ is"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1134
@@ -2476,7 +2476,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1305
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time
-msgid "The **information-theoretic time** at aether parameter $q$ is the cumulative Reeb operation count:"
+msgid "The **information-theoretic time** at aether deformation parameter $q$ is the cumulative Reeb operation count:"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1377
@@ -2551,7 +2551,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:1296
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-speed-of-light
-msgid "The **speed of light** at aether parameter $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):"
+msgid "The **speed of light** at aether deformation parameter $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2457
@@ -2756,7 +2756,7 @@ msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:675
 #. Glossary term definition: https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/color-sector-coords
-msgid "With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether parameter $q$ ([aether parameter](#def:aether-parameter)) and set $\\phi \\in [0,\\pi]$, $\\psi \\in [0, 2\\pi/3]$. Define the **color sector coordinates** — the **red**, **green**, and **blue** sector embeddings — by"
+msgid "With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether deformation parameter $q$ ([aether deformation parameter](#def:aether-parameter)) and set $\\phi \\in [0,\\pi]$, $\\psi \\in [0, 2\\pi/3]$. Define the **color sector coordinates** — the **red**, **green**, and **blue** sector embeddings — by"
 msgstr ""
 
 #: glossary/paper-quantum-observable-universe.glossary.json:2727

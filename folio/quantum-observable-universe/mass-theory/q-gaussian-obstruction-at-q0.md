@@ -1,4 +1,4 @@
-*At the :refterm[aether parameter]{#aether-parameter} $q_0 \approx 1.10998 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments*
+*At the :refterm[aether deformation parameter]{#aether-parameter} $q_0 \approx 1.10998 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments*
 
 $$
   T_n(q_0) = \sum_{\pi} q_0^{\,\mathrm{cr}(\pi)}

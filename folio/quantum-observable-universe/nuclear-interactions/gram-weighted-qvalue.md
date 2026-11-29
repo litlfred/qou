@@ -55,7 +55,7 @@
 
  *where $\lVert \cdot \rVert_F$ is the Frobenius norm induced by the Gram matrix.*
 
-**Inputs.** The :refterm[aether parameter]{#aether-parameter} $q$ and the :refterm[electron]{#electron-knot} mass $m_e$. There are no other parameters.
+**Inputs.** The :refterm[aether deformation parameter]{#aether-parameter} $q$ and the :refterm[electron]{#electron-knot} mass $m_e$. There are no other parameters.
 
 ## Structure of the formula
 

@@ -1,5 +1,5 @@
 **Key property: the QOU structure is the base, not the fibre.**
-The triple $(\mathbf{C}, A, \tau)$ and the QOU axioms belong to the **base** of the family, while the :refterm[aether parameter]{#aether-parameter} $q$ is the coordinate on the **fibre** $\mathbb{G}_m$.
+The triple $(\mathbf{C}, A, \tau)$ and the QOU axioms belong to the **base** of the family, while the :refterm[aether deformation parameter]{#aether-parameter} $q$ is the coordinate on the **fibre** $\mathbb{G}_m$.
 
 Consequently:
 

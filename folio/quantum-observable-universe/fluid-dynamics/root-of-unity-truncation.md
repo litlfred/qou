@@ -7,7 +7,7 @@
 and
 [Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario](#conj:regularity-breakdown).**
 
-Let $(\mathbf{C}, A, \tau)$ be a QOU with aether parameter $q$ not a root of unity ([QOU axiom](#def:aether-parameter)). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
+Let $(\mathbf{C}, A, \tau)$ be a QOU with aether deformation parameter $q$ not a root of unity ([QOU axiom](#def:aether-parameter)). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
 
 $$
   \boxed{
@@ -72,4 +72,4 @@ The conditional [vorticity lower bound](#conj:vorticity-lower-bound) requires un
 
 *Geometric scope of $\kappa(t)$.* The core aspect ratio $\kappa(t)$ measures the cross-sectional core shape only and cannot be identified with a Levi-form condition number $\lambda_{\max}/\lambda_{\min}$. On the three-dimensional flow domain the Levi datum of the vorticity plane field is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ ([core Levi form](#prop:core-levi-form)), so there is no eigenvalue pair and no condition number, and any direct blow-up implication from non-degenerate Levi data is refuted by steady Beltrami solutions ([Levi degeneracy conjecture](#conj:levi-degeneracy)).
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic-to-archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic-to-archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether deformation parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

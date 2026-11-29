@@ -60,7 +60,7 @@
       "slug": "aether-parameter",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Aether deformation parameter",
       "block": "def:aether-parameter",
       "kind": "definition",
       "lean": "qou:QOU.AetherParameter"
@@ -708,7 +708,7 @@
       "slug": "commutative-qou",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Aether deformation parameter",
       "block": "def:commutative-qou",
       "kind": "definition",
       "lean": "qou:QOU.CommutativeQOU"
@@ -996,7 +996,7 @@
       "slug": "exceptional-divisor",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Aether deformation parameter",
       "block": "def:exceptional-divisor",
       "kind": "definition",
       "lean": "qou:QOU.ExceptionalDivisor"
@@ -1995,7 +1995,7 @@
       "slug": "q-hodge-star",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Aether deformation parameter",
       "block": "def:q-hodge-star",
       "kind": "definition",
       "lean": "qou:QOU.QHodgeStar"
@@ -2166,7 +2166,7 @@
       "slug": "quantum-gauge-group",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Aether deformation parameter",
       "block": "def:quantum-gauge-group",
       "kind": "definition",
       "lean": "qou:QOU.QuantumGaugeGroup"
@@ -2184,7 +2184,7 @@
       "slug": "quantum-planck-constant",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Aether deformation parameter",
       "block": "def:quantum-planck-constant",
       "kind": "definition",
       "lean": "qou:QOU.quantumPlanckConstant"

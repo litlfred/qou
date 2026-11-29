@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether parameter]{#aether-parameter} $q$, and let $U \subset M$ be a region. The **:defterm[quantum entropy]{#quantum-entropy}** of $U$ is the non-abelian surface integral
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether deformation parameter]{#aether-parameter} $q$, and let $U \subset M$ be a region. The **:defterm[quantum entropy]{#quantum-entropy}** of $U$ is the non-abelian surface integral
 $$
   S_q(U) = -\,\mathrm{tr}_{\mathrm{Ad}} \!\oint_{\partial U} \omega_{\mathcal{F}} \,\wedge\, *\eta_q,
 $$

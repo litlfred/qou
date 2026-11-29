@@ -32,7 +32,7 @@ with electromagnetic vertex projection reducing the electronic tail further to $
 
 **Parameters**:
 
-- $q$ --- :refterm[aether parameter]{#aether-parameter} ($q = 1$ in exterior vacuum; slider explores illustrative $q > 1$ deformations)
+- $q$ --- :refterm[aether deformation parameter]{#aether-parameter} ($q = 1$ in exterior vacuum; slider explores illustrative $q > 1$ deformations)
 - $a$ --- slit width
 - $d$ --- slit separation
 - $\lambda$ --- de Broglie wavelength

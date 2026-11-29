@@ -1,5 +1,5 @@
 **Conditional on the Faddeev shift-class and its strip-growth characterization.**
-*Fix the :refterm[aether parameter]{#aether-parameter} $b = b(t)$ on the product-supported branch $\mathrm{Im} b^2 > 0$
+*Fix the :refterm[aether deformation parameter]{#aether-parameter} $b = b(t)$ on the product-supported branch $\mathrm{Im} b^2 > 0$
 (in particular the physical map $b(t) = \sqrt{t/2\pi}\,e^{i\pi/4}$ with $t = \ln q_0 > 0$).
 Let $\Phi_1$ be any solution of the two modular-double $q$-difference equations of the
 non-compact quantum dilogarithm at $b$ that is (i) comparable in modulus to the canonical

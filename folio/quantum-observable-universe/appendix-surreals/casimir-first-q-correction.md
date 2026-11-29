@@ -13,6 +13,6 @@ $$
 $$
 The coefficient $3/4$ is forced by the identity.
 
-The :refterm[aether parameter]{#aether-parameter} $q_0$ is fixed through $\mathrm{Vol}(4_1)$. The knot defining the one calibrated deformation parameter also carries the vacuum's first aether correction.
+The :refterm[aether deformation parameter]{#aether-parameter} $q_0$ is fixed through $\mathrm{Vol}(4_1)$. The knot defining the one calibrated deformation parameter also carries the vacuum's first aether correction.
 
 The conjecture requires the interacting-mode mode-sum. The $1/d^6$ power is an expectation, not a derivation. The absolute magnitude is suppressed by $\sim \alpha \lambda_C/d$, below current precision. Falsification requires showing the first non-vanishing aether correction is not weighted by $J_{4_1}$.

@@ -1,4 +1,4 @@
-*Let $(\mathbf{C}, A, \tau)$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} over $\mathbb{R}$ with :refterm[aether parameter]{#aether-parameter} $q > 1$ and causal-cone speed $c_q = 1/(q-1)$ ([speed of light](#def:information-speed-of-light)). For every braid class $\beta$, the kinematic inertia $m_{\mathrm{in}}(\beta)$ that $\beta$ carries as a worldline under a boost along the causal cone equals its Frobenius--Hopf holonomy mass ([mass identity](#def:mass-identity)):*
+*Let $(\mathbf{C}, A, \tau)$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} over $\mathbb{R}$ with :refterm[aether deformation parameter]{#aether-parameter} $q > 1$ and causal-cone speed $c_q = 1/(q-1)$ ([speed of light](#def:information-speed-of-light)). For every braid class $\beta$, the kinematic inertia $m_{\mathrm{in}}(\beta)$ that $\beta$ carries as a worldline under a boost along the causal cone equals its Frobenius--Hopf holonomy mass ([mass identity](#def:mass-identity)):*
 
 $$
   m_{\mathrm{in}}(\beta) = \mathfrak{m}(\beta).

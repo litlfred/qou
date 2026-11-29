@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[instanton]{#categorical-instanton} connection $A$ and :refterm[aether parameter]{#aether-parameter} $q$. The **:defterm[$q$-weighted curvature–Levi functional]{#q-yang-mills-levi}** is
+Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[instanton]{#categorical-instanton} connection $A$ and :refterm[aether deformation parameter]{#aether-parameter} $q$. The **:defterm[$q$-weighted curvature–Levi functional]{#q-yang-mills-levi}** is
 
 $$
   \mathfrak{S}_q[A, \varTheta]

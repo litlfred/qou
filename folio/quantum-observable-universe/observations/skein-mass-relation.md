@@ -15,7 +15,7 @@ would force $\mathfrak{m}(4_1) = 0$, while $\mathrm{Vol}(4_1) \approx 2.0299 > 0
 For $\mathfrak{m} = |\mathrm{tr}_M(\cdot)|$ the absolute value also breaks
 linearity, so no skein relation descends from the one the trace satisfies.
 
-Evaluating the lepton mass ratio $m_{\mu}/m_{e}$ determines the local :refterm[aether parameter]{#aether-parameter} $q$:
+Evaluating the lepton mass ratio $m_{\mu}/m_{e}$ determines the local :refterm[aether deformation parameter]{#aether-parameter} $q$:
 
 $$
 \frac{m_{\mu}}{m_{e}} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}

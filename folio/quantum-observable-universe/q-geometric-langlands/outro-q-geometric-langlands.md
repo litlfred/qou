@@ -1,5 +1,5 @@
 The $q$-geometric Langlands correspondence assembled here yields a
-single functorial statement: the :refterm[aether parameter]{#aether-parameter} $q$ controls
+single functorial statement: the :refterm[aether deformation parameter]{#aether-parameter} $q$ controls
 both the categorical structure of $\mathbf{C}$ and the spectral
 distribution of its associated $L$-functions.  This closes the main
 argument of the paper, packaging the :refterm[aether]{#aether} arithmetic —

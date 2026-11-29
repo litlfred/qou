@@ -1,4 +1,4 @@
-Let $q = |q|e^{i\theta}$ be a complex :refterm[aether parameter]{#aether-parameter} with $|q| > 1$ and $\theta \in (-\pi, \pi]$ ([complex aether interpretation](#rem:complex-aether-interpretation)).
+Let $q = |q|e^{i\theta}$ be a complex :refterm[aether deformation parameter]{#aether-parameter} with $|q| > 1$ and $\theta \in (-\pi, \pi]$ ([complex aether interpretation](#rem:complex-aether-interpretation)).
 
 In the pre-observable sector (before the dagger positive-definiteness axiom), the phase $\theta$ controls the particle-antiparticle distinction:
 

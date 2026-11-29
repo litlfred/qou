@@ -2,11 +2,11 @@
 //! Convention-D Wenzl `<= 2`-row channel weights & level energies, knot/particle registries,
 //! and caller-supplied deterministic PRNGs (`SplitMix64`, `Xoshiro256StarStar`).
 
-/// Exact 80-dps decimal string for the active proton-pinned aether parameter `q_0^{(p)}`.
+/// Exact 80-dps decimal string for the active proton-pinned aether deformation parameter `q_0^{(p)}`.
 pub const Q0_PROTON_80DPS_STR: &str =
     "1.10997858275138080759166909561076887987449912187357873607281424267070900516131836";
 
-/// Active proton-pinned aether parameter `q_0^{(p)}` (`f64` IEEE-754 realization for 60 fps UI).
+/// Active proton-pinned aether deformation parameter `q_0^{(p)}` (`f64` IEEE-754 realization for 60 fps UI).
 pub const Q0_PROTON: f64 = 1.109_978_582_751_380_8;
 
 /// Held legacy muon-pinned value (`on_hold` per `2026-11-28` owner ruling; comparison only).

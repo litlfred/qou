@@ -1,4 +1,4 @@
-**Archimedean specialisation.** This survey justifies the central move: the :refterm[aether parameter]{#aether-parameter} $q \in \mathbf{No}$ may be taken in the infinitesimal neighbourhood of $1$, without disturbing any algebraic machinery of this paper. The bulk of the formal structure is **purely algebraic**. It depends only on the ground ring being a field (typically of characteristic zero), independent of any analytic or topological property of $\mathbb{R}$ or $\mathbb{C}$.
+**Archimedean specialisation.** This survey justifies the central move: the :refterm[aether deformation parameter]{#aether-parameter} $q \in \mathbf{No}$ may be taken in the infinitesimal neighbourhood of $1$, without disturbing any algebraic machinery of this paper. The bulk of the formal structure is **purely algebraic**. It depends only on the ground ring being a field (typically of characteristic zero), independent of any analytic or topological property of $\mathbb{R}$ or $\mathbb{C}$.
 
 ## Blocks that lift verbatim
 

@@ -17,7 +17,7 @@ The numerator $q^{4}+1$ and the denominator $q(q^{2}+1)$ are both strictly posit
 for $q > 0$, so $2z - h > 0$ identically. Dividing by the common positive denominator
 restores the inequality on the scalars.
 
-Nothing in the computation is specific to the aether parameter, and nothing is
+Nothing in the computation is specific to the aether deformation parameter, and nothing is
 approximate: the quantity whose sign is at issue has been written as a ratio of
 positives, which is the strongest form the claim admits.
 

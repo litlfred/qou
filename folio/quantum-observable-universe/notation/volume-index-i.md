@@ -15,8 +15,8 @@ This volume covers [Quantum Universes](#chap:qu), [Quantum Observable Universes]
 | [def:q-logarithm](#def:q-logarithm) | $q$-Logarithm (categorical adjoint) | Quantum Observable Universes | `QOU.QLogarithm` |
 | [def:q-resolvent](#def:q-resolvent) | $q$-Resolvent (categorical) | Quantum Observable Universes | `QOU.QResolvent` |
 | [def:q-yang-mills-levi](#def:q-yang-mills-levi) | $q$-Weighted curvature--Levi functional | Models of QOUs | `QOU.QYangMillsLevi` |
-| [def:aether-parameter](#def:aether-parameter) | Aether parameter | Quantum Observable Universes | `QOU.AetherParameter` |
-| [def:aether-parameter-planck](#def:aether-parameter-planck) | Aether parameter and quantum Planck constant | Quantum Observable Universes | `QOU.Core.AlgebraicSubstrate.AetherParameterPlanck` |
+| [def:aether-parameter](#def:aether-parameter) | Aether deformation parameter | Quantum Observable Universes | `QOU.AetherParameter` |
+| [def:aether-parameter-planck](#def:aether-parameter-planck) | Aether deformation parameter and quantum Planck constant | Quantum Observable Universes | `QOU.Core.AlgebraicSubstrate.AetherParameterPlanck` |
 | [def:arc-space](#def:arc-space) | Arc space $\mathcal{L}(X)$ of the brane tower | Lifting and Descent | `QOU.LiftingDescent.LiftingDescentRoot.ArcSpace` |
 | [def:birthday-grading](#def:birthday-grading) | Birthday grading on a surreal-coefficient category | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | `QOU.Observations.BirthdayGrading` |
 | [def:categorical-q-connection](#def:categorical-q-connection) | Categorical $q$-deformed connection | Quantum Observable Universes | `QOU.CategoricalQConnection` |

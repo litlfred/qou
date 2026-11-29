@@ -13,7 +13,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Aether parameter conventions and cross-paper references",
+      title: "Aether deformation parameter conventions and cross-paper references",
       label: "sec:aether-parameter",
       blocks: [
         "aether-parameter-conventions",

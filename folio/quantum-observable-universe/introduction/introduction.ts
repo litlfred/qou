@@ -33,7 +33,7 @@ export default chapter({
       ],
       subsections: [
         section({
-          title: "The aether parameter",
+          title: "The aether deformation parameter",
           label: "sec:introduction-aether-parameter",
           renamedFrom: ["sec:introduction-substrate-parameter"],
           blocks: [

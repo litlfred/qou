@@ -27,7 +27,7 @@ indexed by non-vertex integral points $p \in \dot{\mathcal{T}}_n(\mathbb{Z})$, w
 
 ## Quantum torus Weyl algebras and $q$-binomial mutation
 
-Symplectic orthogonality of the generalized Neumann--Zagier rows permits division-free quantization of the cross-ratio algebra over any commutative ring $R$ carrying an invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$ (with :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$) by Chekhov--Fock--Kashaev quantum torus pairs satisfying the $q$-Weyl commutation law \cite{faddeev_kashaev1994,kashaev1997,dimofte-garoufalidis-2013,andersen-kashaev2014}
+Symplectic orthogonality of the generalized Neumann--Zagier rows permits division-free quantization of the cross-ratio algebra over any commutative ring $R$ carrying an invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ (with :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$) by Chekhov--Fock--Kashaev quantum torus pairs satisfying the $q$-Weyl commutation law \cite{faddeev_kashaev1994,kashaev1997,dimofte-garoufalidis-2013,andersen-kashaev2014}
 
 $$
 U V = q^2 V U.

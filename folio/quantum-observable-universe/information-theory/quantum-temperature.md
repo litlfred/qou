@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether parameter]{#aether-parameter} $q$ and :refterm[Planck time]{#planck-time} $t_P(q) = q/(q-1) = 1/\hbar_q$. The **:defterm[quantum temperature]{#quantum-temperature}** of a region $U \subset M$ is
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether deformation parameter]{#aether-parameter} $q$ and :refterm[Planck time]{#planck-time} $t_P(q) = q/(q-1) = 1/\hbar_q$. The **:defterm[quantum temperature]{#quantum-temperature}** of a region $U \subset M$ is
 $$
   T_q(U) = \hbar_q = \frac{q - 1}{q},
 $$

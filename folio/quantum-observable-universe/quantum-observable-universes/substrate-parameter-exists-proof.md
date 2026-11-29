@@ -1,5 +1,5 @@
 The braiding $c_{V,V} \colon V \otimes V \to V \otimes V$ of the QOU
-provides the :refterm[aether parameter]{#aether-parameter} categorically — no external choice is
+provides the :refterm[aether deformation parameter]{#aether-parameter} categorically — no external choice is
 needed.
 
 **Step 1 (spectral decomposition).** The volume constraint

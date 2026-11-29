@@ -5378,7 +5378,7 @@ new authoring should use `authorNotes` from the start.
 | Old usage | New term | Meaning |
 |---|---|---|
 | substrate (the medium, Frobenius–Hopf algebra `A`) | **aether** | the categorical medium, no state of motion |
-| substrate parameter `q ∈ End(𝟙)` | **aether parameter** | the fibre coordinate `q` |
+| substrate parameter `q ∈ End(𝟙)` | **aether deformation parameter** | the fibre coordinate `q` |
 | substrate-derived / -pure / -only | **aether-derived / -pure / -only** | built from `q` and `(C, A, τ)` alone, no empirical input |
 | substrate layer, substrate→archimedean wall (§7c) | **algebraic layer**, **algebraic→archimedean wall** | statements over a generic ring `R` |
 | adelic / motivic / Hahn substrate | **adelic / motivic / Hahn base ring** | a coefficient ring |
