@@ -118,3 +118,49 @@ Reading: the two-particle dual is clean (unique μ*, ILP optimum metastable, a
 period-3 ladder per particle), but the dual height alone cannot separate the
 integer optimum from the relaxation's unconfined support. A separating height
 needs a term beyond the LP dual, e.g. a cutting plane or the SDP (Lasserre) lift.
+
+## Round 4: two particles under reading 2, solved in MPFR (owner card, 2026-11-28)
+
+Owner card "Test reading 2 on 2 particles first", then the ruling *"NO FLOAT"*
+(owner-rulings.md, 2026-11-28): the solver itself must run in MPFR, not only the
+certification. Solver: the `litlfred/clarabel.rs` fork, MPFR scalar with native
+LAPACK kernels (PR litlfred/Clarabel.rs#8 adds the `sdp-system` feature, fixes the
+Jacobi SVD stopping test, and makes `MpfrFloat` own its value; the earlier arena
+handle leaked ~300 MB/s and got this solve killed). 400 bits, tolerance 1e-45.
+At 280 bits the solve stalls near sqrt(eps) and ends AlmostSolved.
+
+Same 108-state H_6 system as round 3 but with k_i in 0..6 (147 states). Reading 2:
+the symmetric part of ρ_λ(w) is PSD on every live block of the bonded group, and
+on the (2,1) block of each particle alone. Blocks (6), (5,1), (4,2), (3,3), with
+dimensions 1, 5, 9, 5.
+
+- **The matrix test moves the bond.** Reading 3 confines 27 states, reading 2
+  confines 9: every bond power m = 1 and m = 3 fails (min eigenvalue of the
+  (5,1) symmetric part ≈ -1.24 at (3,3;1), ≈ -1.88 at (3,3;3)), m = 2 passes
+  (≈ +0.65 at (3,3;2)). Under reading 2 the bonded pair is (k_0, k_1; 2).
+- **Dual value.** Certified g* = 13.0959920295968576018011513061010555923, equal
+  to the primal mixture value to 4.3e-45. The single-particle multipliers vanish
+  (≈ 1e-47): the matrix multipliers Y_λ carry everything, with traces 0, 3.983,
+  3.049, 0.576 on (6), (5,1), (4,2), (3,3).
+- **Integer optimum is on the dual value.** (3,3;2), cost 20, has H = g*. The
+  mixture also carries unconfined states, (1,1;1) with weight 0.423 the largest,
+  so the complementary-slackness tie of round 3 persists under the SDP.
+- **Metastable confined states**, (state, cost, H): (0,0;2) 8, 1.0528;
+  (0,3;2) 14, 7.0371; (3,0;2) 14, 7.1100; (0,6;2) 20, 13.0376; (3,3;2) 20,
+  13.0960; (6,0;2) 20, 13.1834; (3,6;2) 26, 19.0983; (6,3;2) 26, 19.1713;
+  (6,6;2) 32, 25.1753. All nine reading-2 confined states are metastable, and each
+  added V^3 raises H by ≈ 6.0.
+- **Unconfined minima drop from five to two**: (5,0;1) and (5,3;1). A minimum at
+  (2,3;1) seen in a float solve of the same SDP was a float artifact and is gone
+  in MPFR.
+
+Reading: the SDP height separates better than the LP height (two unconfined
+minima instead of five, the full period-3 ladder metastable), but the tie between
+the integer optimum and unconfined mixture support remains at the bottom level.
+
+**Not yet redone without float.** The LP values of rounds 2 and 3 were located by
+scipy and then certified at 80 dps. They are certified, but the locator was float,
+which the 2026-11-28 ruling excludes; re-running them through the MPFR solver is
+pending. The three-particle reading-2 SDP (n 2501, m 4444, 4.7M nonzeros) did not
+finish one interior-point iteration in the generic MPFR solver after 15 minutes at
+5 GB; how to solve it without float is an open owner decision.
