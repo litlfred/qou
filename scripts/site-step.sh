@@ -156,7 +156,12 @@ document)
   rm -rf "$STAGE"
   LEAN_INDEX=()
   if lean_subkgs "$STAGE"; then LEAN_INDEX=(--lean-docs-index "$STAGE"); fi
-  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters "${LEAN_INDEX[@]}" --out "$DIR"
+  # Each \cite links to its reference's own page, which the bibliography step
+  # publishes at en/folio-assistant-core/bibliography/references/<key>/; a
+  # paper's page is en/<slug>/, so the base is one level up. Without the flag
+  # every citation was plain author-year text (owner, 2026-11-29: "lots of
+  # ugly unlinked citatiosn").
+  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"
