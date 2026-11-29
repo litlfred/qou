@@ -103,7 +103,7 @@ theorem hasSum_telescope (n : ℕ) :
   simpa using (tendsto_const_nhds.sub hS).div_const (((n : ℝ) + 1) ^ 2)
 
 /-- Grouping a double series of `ℝ≥0∞` by antidiagonals. -/
-private theorem tsum_prod_eq_tsum_antidiagonal (F : ℕ × ℕ → ℝ≥0∞) :
+theorem tsum_prod_eq_tsum_antidiagonal (F : ℕ × ℕ → ℝ≥0∞) :
     ∑' p, F p = ∑' j, ∑ p ∈ antidiagonal j, F p := by
   rw [← (Finset.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq, ENNReal.tsum_sigma']
   congr 1
