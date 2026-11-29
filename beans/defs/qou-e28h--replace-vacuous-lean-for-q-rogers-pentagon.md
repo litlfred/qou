@@ -1,0 +1,15 @@
+---
+# qou-e28h
+title: Replace vacuous Lean for q-Rogers pentagon
+status: todo
+type: task
+tags:
+    - narrative-proof
+created_at: 2026-11-29T16:33:50Z
+updated_at: 2026-11-29T16:33:50Z
+parent: qou-uisz
+---
+
+prop:q-rogers-pentagon-archimedean is now proved in the narrative (O((q-1)^2) for real q>0 from the classical five-term identity, since 1/[n]_q is even in log q). The Lean ref QOU.BraidKnot.QRogersAnalyticContinuation is a class with an unspecified predicate. Formalise at least the termwise bound |1/[n]_q - 1/n| <= C n (log q)^2, or the full estimate, over R with -- Ref: [rogers1907] for the classical identity.
+
+From the narrative-proof owner-items pass, 2026-11-29.

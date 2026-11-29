@@ -1,0 +1,15 @@
+---
+# qou-wzjf
+title: Re-home Corollary / Practical consequence of prf:spectral-sequence-collapse as a remark
+status: todo
+type: task
+tags:
+    - narrative-proof
+created_at: 2026-11-29T16:33:46Z
+updated_at: 2026-11-29T16:33:46Z
+parent: qou-uisz
+---
+
+The q-deformed Wedderburn-weighted centre-projection Corollary and the Practical-consequence paragraph were removed from the proof of prop:spectral-sequence-collapse (they are not part of the proposition). Recover them from git history of mass-theory/spectral-sequence-collapse-proof.md, drop the refuted duality paragraph, and add a remark block interpreting prop:spectral-sequence-collapse. rem:spectral-sequence-collapse-strata already refers to the projection without pointing at the proof.
+
+From the narrative-proof owner-items pass, 2026-11-29.

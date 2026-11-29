@@ -7,7 +7,7 @@ priority: high
 tags:
     - narrative-proof
 created_at: 2026-11-29T14:51:08Z
-updated_at: 2026-11-29T16:15:40Z
+updated_at: 2026-11-29T16:35:58Z
 ---
 
 305 of 804 provables (theorem/lemma/proposition/corollary) have no narrative Markdown proof. Detected by the platform rule provable-narrative-proof (litlfred/folio-assistant-sci#252, warning level). Inventory: /mnt/project-files/narrative-proofs-2026-11-29/report.md and gaps.tsv. Rule: no empirical or numerical claim may enter a proof; a provable whose only support is a comparison with measurement is reclassified, not given a proof. A Lean proof does not stand in for the narrative one. Requested by litlfred 2026-11-29.
@@ -44,3 +44,5 @@ Excluded: lake build (evicts cache), Lean in batch 2, proof .md in batch 3. Leas
 
 
 ## Checkpoint 2026-11-29 16:40Z: first pass complete. Merged #10349 voice, #10356 maths, #10358 non-proofs, #10361 Lean alignment; sci #252 rule. Open: owner items in qou-yj9l (104 total). No leases held.
+
+2026-11-29: owner-items pass merged in #10370 (68 salvaged, 24 restated, 7 left for rulings, 1 retired, 1 conjecture, 3 not-an-issue); 46 follow-up beans filed as children.
