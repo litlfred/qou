@@ -4001,8 +4001,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts",
-          "bytes": 4437,
-          "size": "4.3 KB"
+          "bytes": 4474,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.jsonld",
@@ -4280,6 +4280,21 @@
           "size": "1.6 KB"
         },
         {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.jsonld",
+          "bytes": 990,
+          "size": "990 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md",
+          "bytes": 3039,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts",
+          "bytes": 1710,
+          "size": "1.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/lp-sdp-bootstrap-prior-art.jsonld",
           "bytes": 1661,
           "size": "1.6 KB"
@@ -4336,8 +4351,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.md",
-          "bytes": 2435,
-          "size": "2.4 KB"
+          "bytes": 2960,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.qa.json",
@@ -8636,18 +8651,18 @@
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.jsonld",
-          "bytes": 451,
-          "size": "451 B"
+          "bytes": 545,
+          "size": "545 B"
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.md",
-          "bytes": 3050,
-          "size": "3.0 KB"
+          "bytes": 4844,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.ts",
-          "bytes": 429,
-          "size": "429 B"
+          "bytes": 471,
+          "size": "471 B"
         },
         {
           "path": "quantum-observable-universe/authors-note/authors-note-authoring.jsonld",
@@ -29910,11 +29925,6 @@
           "size": "7.3 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/BraidKnotOctonion/CheckAbs.lean",
-          "bytes": 51,
-          "size": "51 B"
-        },
-        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Chi21GarsideZero.lean",
           "bytes": 7059,
           "size": "6.9 KB"
@@ -36230,11 +36240,6 @@
           "size": "3.1 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/MathlibExt/BorelSingularity.lean",
-          "bytes": 3928,
-          "size": "3.8 KB"
-        },
-        {
           "path": "quantum-observable-universe/lean/MathlibExt/BorelStateIntegralSummability.lean",
           "bytes": 9720,
           "size": "9.5 KB"
@@ -36530,11 +36535,6 @@
           "size": "28.7 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/MathlibExt/FiveTwoAbelFiveTerm.lean",
-          "bytes": 23411,
-          "size": "22.9 KB"
-        },
-        {
           "path": "quantum-observable-universe/lean/MathlibExt/FiveTwoFiveTermArguments.lean",
           "bytes": 14226,
           "size": "13.9 KB"
@@ -36548,11 +36548,6 @@
           "path": "quantum-observable-universe/lean/MathlibExt/FiveTwoRogersExtend.lean",
           "bytes": 6706,
           "size": "6.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/MathlibExt/FiveTwoRogersReflection.lean",
-          "bytes": 4311,
-          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/FiveTwoSaddleSumRule.lean",
@@ -38036,8 +38031,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 134042,
-          "size": "130.9 KB"
+          "bytes": 134124,
+          "size": "131.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -40825,6 +40820,11 @@
           "size": "13.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/KIndependenceNearOne.lean",
+          "bytes": 5488,
+          "size": "5.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Confinement/LRFusion.lean",
           "bytes": 12886,
           "size": "12.6 KB"
@@ -42093,11 +42093,6 @@
           "path": "quantum-observable-universe/lean/QOU/Core/qou_canonical_action.lean",
           "bytes": 3863,
           "size": "3.8 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Core/scratch_matrix.lean",
-          "bytes": 900,
-          "size": "900 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/substrate_radial_coordinate.lean",
@@ -44241,7 +44236,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BringSchwingerNormalizationDerivation.lean",
-          "bytes": 15621,
+          "bytes": 15701,
           "size": "15.3 KB"
         },
         {
@@ -45823,6 +45818,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/PairOddFails.lean",
           "bytes": 9382,
           "size": "9.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/PairOddWindow.lean",
+          "bytes": 6948,
+          "size": "6.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/PairSkeinMassConventionD.lean",
@@ -52240,6 +52240,11 @@
           "size": "17.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelSingularity.lean",
+          "bytes": 3928,
+          "size": "3.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatson.lean",
           "bytes": 5825,
           "size": "5.7 KB"
@@ -52375,6 +52380,16 @@
           "size": "12.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoAbelFiveTerm.lean",
+          "bytes": 23430,
+          "size": "22.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoRogersReflection.lean",
+          "bytes": 4311,
+          "size": "4.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HadamardFactorization.lean",
           "bytes": 20599,
           "size": "20.1 KB"
@@ -52491,7 +52506,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DilogTheoryArchimedean.lean",
-          "bytes": 3653,
+          "bytes": 3672,
           "size": "3.6 KB"
         },
         {
@@ -52541,7 +52556,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoExtendIdentification.lean",
-          "bytes": 13176,
+          "bytes": 13195,
           "size": "12.9 KB"
         },
         {
@@ -52551,7 +52566,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoLevelSevenAssembly.lean",
-          "bytes": 5891,
+          "bytes": 5910,
           "size": "5.8 KB"
         },
         {
@@ -52791,7 +52806,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean",
-          "bytes": 96623,
+          "bytes": 96642,
           "size": "94.4 KB"
         },
         {
@@ -53133,11 +53148,6 @@
           "path": "quantum-observable-universe/lean/lean-toolchain",
           "bytes": 25,
           "size": "25 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/scratch_lean.lean",
-          "bytes": 882,
-          "size": "882 B"
         },
         {
           "path": "quantum-observable-universe/lean/scripts/atomic_mass_data.json",
@@ -80516,8 +80526,8 @@
         },
         {
           "path": "quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md",
-          "bytes": 3731,
-          "size": "3.6 KB"
+          "bytes": 4027,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.qa.json",
@@ -81945,6 +81955,21 @@
           "size": "674 B"
         },
         {
+          "path": "quantum-observable-universe/notation/glossary-estimate-status.jsonld",
+          "bytes": 970,
+          "size": "970 B"
+        },
+        {
+          "path": "quantum-observable-universe/notation/glossary-estimate-status.md",
+          "bytes": 2920,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/notation/glossary-estimate-status.ts",
+          "bytes": 1308,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/notation/glossary-exact-pairing.jsonld",
           "bytes": 638,
           "size": "638 B"
@@ -82681,7 +82706,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation.ts",
-          "bytes": 3465,
+          "bytes": 3501,
           "size": "3.4 KB"
         },
         {
@@ -88461,13 +88486,13 @@
         },
         {
           "path": "quantum-observable-universe/observations/epistemic-status-of-calibrations.jsonld",
-          "bytes": 1224,
-          "size": "1.2 KB"
+          "bytes": 1302,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/observations/epistemic-status-of-calibrations.md",
-          "bytes": 9593,
-          "size": "9.4 KB"
+          "bytes": 9907,
+          "size": "9.7 KB"
         },
         {
           "path": "quantum-observable-universe/observations/epistemic-status-of-calibrations.qa.json",
@@ -88476,7 +88501,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
-          "bytes": 6827,
+          "bytes": 6863,
           "size": "6.7 KB"
         },
         {
@@ -94431,13 +94456,13 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/em-coupling-fixed-point.lean",
-          "bytes": 8122,
-          "size": "7.9 KB"
+          "bytes": 8600,
+          "size": "8.4 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/em-coupling-fixed-point.md",
-          "bytes": 860,
-          "size": "860 B"
+          "bytes": 857,
+          "size": "857 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/em-coupling-fixed-point.qa.json",

@@ -46,19 +46,6 @@
     "text": "There are uniquely determined polynomials Zθ = Zθ(X) for θ ∈CS∗ C(X)} of degree at most n −3 and a formal power series Z0 = Z0(X) ∈x−1 2 C[[x−1]] giving the full asymptotic expansion in the Poincare sense eZk(X) ∼k→∞ X θ∈CSC(X) e2πikθ Zθ(k). (3) The series Z0 is a normalization of the Ohtsuki series of X (see Equation (18)) whose Borel transform B(Z0) is the resurgent function B(Z0)(ζ) = κ πi√ζ G ",
     "truncated": true,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1811.05376v4/theorem-2.png",
-    "page": 2,
-    "width": 944,
-    "height": 476,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": false
    }
   }
  ]
