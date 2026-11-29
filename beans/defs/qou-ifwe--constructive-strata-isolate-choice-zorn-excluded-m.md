@@ -1,0 +1,35 @@
+---
+# qou-ifwe
+$schema: bean/1.0.0
+title: 'Constructive strata: isolate choice, Zorn, excluded middle and noncomputable defs'
+status: in-progress
+type: milestone
+priority: high
+tags:
+    - constructive
+    - axioms
+created_at: 2026-11-29T17:05:00Z
+updated_at: 2026-11-29T17:05:00Z
+---
+
+Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
+
+Sibling of qou-dk7p (analytic / transcendental strangulation) and qou-b86f (divided powers over a commutative ring R). That pair removes analysis and factorial denominators. This one removes LOGICAL strength: every declaration gets a stratum, S0 no axioms, S1 propext and Quot.sound only, S2 Classical.choice, S3 Zorn. Then the cheap S3 and S2 users are moved down.
+
+## Baseline (2026-11-29, main b5e77eea4, 6,968 of 7,062 built library modules, 79,060 declarations)
+- S0 8,539 (10.8%), S1 8,631 (10.9%), S2 45,141 (57.1%), S3 16,732 (21.2%). 17 depend on one of 9 project axioms. None reaches sorryAx.
+- qou sources never use Zorn directly. 15,836 of the S3 declarations also touch ℝ or ℂ (Real.measureSpace, intervalIntegral); 896 do not (Module.finrank, Nat.card, instIsSimpleModule, Module.Free.of_divisionRing).
+- 27,420 S2 declarations avoid ℝ and ℂ and get choice only from inside Mathlib's own proofs (Fin.fintype, Finset.range). 722 name a classical constant in their own term.
+- 4,074 noncomputable defs: 2,280 touch ℝ or ℂ, 1,794 do not.
+Report and per-declaration CSV: /mnt/project-files/constructive-strata-2026-11-29/report.md (and decls.csv.gz beside it). BASELINE: re-measure before quoting.
+
+## Children
+1. qou-a4r0 Strata census as a re-runnable report and ratchet (cheap).
+2. qou-wb99 Isolate Zorn on the algebraic side: the 896 S3 declarations without ℝ or ℂ (cheap to medium).
+3. qou-4ljd Remove local classical use: the 722 declarations whose own term is classical (cheap, mechanical).
+4. qou-b18u Choice inside proofs versus choice in data: a stratum that is honest about Mathlib's floor (research).
+5. qou-8h7w Noncomputable defs that do not touch ℝ or ℂ: the 1,794 (medium).
+6. qou-zfhp The 9 project axioms that sit outside every stratum (medium; overlaps the b9cj ledger).
+The ℝ side of S3 (15,836) goes away with qou-dk7p items 1, 4 and 5, not here.
+
+Nothing here is a ruling on content. Each child that edits an existing file waits on the owner's go (ASK-FIRST rule 2026-09-07).
