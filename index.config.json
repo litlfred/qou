@@ -71,7 +71,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "879118ab0be13d964716eb8019a6b1c1bcb5df27",
+          "ref": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -96,7 +96,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "879118ab0be13d964716eb8019a6b1c1bcb5df27",
+              "ref": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 15: re-pin to current mains."
             }
           }
