@@ -80,3 +80,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-29 round 2
 Jordan route is a scope-(a) negative (branch @ dca422b13e6; report /mnt/project-files/gap-drain-2026-11-29/qou-pc7n/report-round2.md): unit part sign varies across conjugates and non-unit spectrum has unit-modulus eigenvalues. N=3 is exact: λ^m+λ^{-m}−2−2m² with λ+1/λ=5. Next: dominance bound; small Lean target = positivity of that N=3 formula for all m.
+
+
+2026-11-29 round 3: N=3 unit-part reduction PROVED sorry-free (QOU.BraidsAndKnots.two_add_two_sq_le_lucas5, strict for m>=1, bridge over generic Field). Merged #10354 (22c9561a97). Full 8_18/10_123 positivity still OPEN; next: lift beyond N=3 (dominance bound) or Habiro regrouping.
