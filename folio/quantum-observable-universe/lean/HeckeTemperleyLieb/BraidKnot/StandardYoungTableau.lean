@@ -94,14 +94,19 @@ This is the dimension `f^μ = dim V_μ` of the irreducible `S_{|μ|}`-representa
 indexed by `μ` (program brick 1 / phase P2). Well-defined because
 `StandardYoungTableau μ` is finite (the `zero_off` normalisation pins entries off
 the diagram, so an SYT is determined by its finitely many on-cell values).
-Noncomputable: it counts an unbundled structure via `Nat.card`, which is a genuine count
-here because `StandardYoungTableau.instFinite` (above) proves the type finite.
+Noncomputable: it is `Fintype.card` over the `Fintype` that `Fintype.ofFinite` takes from
+`StandardYoungTableau.instFinite` (above). `Nat.card` would give the same number but goes
+through `Cardinal`, whose order uses Zorn's lemma; `numSYT_eq_natCard` is the bridge.
 
 The brick-1 FRT identity is **proved** downstream as
 `QOU.BraidKnot.HookProductHLF.numSYT_mul_hookProduct` (see the note at the end of this
 file for why it cannot be stated here). The `Finite` instance and the base case
 `numSYT ⊥ = 1` — `numSYT_bot` — are proved here. -/
-noncomputable def numSYT (μ : YoungDiagram) : ℕ := Nat.card (StandardYoungTableau μ)
+noncomputable def numSYT (μ : YoungDiagram) : ℕ :=
+  @Fintype.card (StandardYoungTableau μ) (Fintype.ofFinite _)
+
+theorem numSYT_eq_natCard (μ : YoungDiagram) : numSYT μ = Nat.card (StandardYoungTableau μ) :=
+  (@Nat.card_eq_fintype_card _ (Fintype.ofFinite _)).symm
 
 /-- Base case: the empty diagram has a single standard tableau (the empty filling),
 so `numSYT ⊥ = 1`. This also confirms the `zero_off` normalisation makes `numSYT`
@@ -121,7 +126,7 @@ theorem numSYT_bot : numSYT (⊥ : YoungDiagram) = 1 := by
         ext i j
         simp [t.zero_off i j (hempty i j)] }
   haveI := huniq
-  rw [numSYT]
+  rw [numSYT_eq_natCard]
   exact Nat.card_unique
 
 /-- The **hook length** of cell `(i, j)` in `μ`: arm (cells strictly to the right in

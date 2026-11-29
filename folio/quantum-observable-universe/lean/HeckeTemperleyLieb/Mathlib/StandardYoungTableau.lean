@@ -99,11 +99,17 @@ instance instFinite : Finite (StandardYoungTableau μ) :=
 
 end StandardYoungTableau
 
-/-- **`#SYT(μ)`** — the number of standard Young tableaux of shape `μ`, as `Nat.card` (total; no
-`Fintype` instance required to define it).  This is the combinatorial dimension `dim(μ)` whose
-square-sum is `n!` (RSK) and whose hook-length closed form is `n!/∏h_c` — both tracked as the
-next infra steps. -/
+/-- **`#SYT(μ)`** — the number of standard Young tableaux of shape `μ`, as `Fintype.card` over
+the `Fintype` that `Fintype.ofFinite` takes from `instFinite` (no other `Fintype` instance is
+needed to define it).  `Nat.card` would give the same number but goes through `Cardinal`, whose
+order uses Zorn's lemma; `numStandardYoungTableaux_eq_natCard` is the bridge.  This is the
+combinatorial dimension `dim(μ)` whose square-sum is `n!` (RSK) and whose hook-length closed
+form is `n!/∏h_c`. -/
 noncomputable def numStandardYoungTableaux (μ : YoungDiagram) : ℕ :=
-  Nat.card (StandardYoungTableau μ)
+  @Fintype.card (StandardYoungTableau μ) (Fintype.ofFinite _)
+
+theorem numStandardYoungTableaux_eq_natCard (μ : YoungDiagram) :
+    numStandardYoungTableaux μ = Nat.card (StandardYoungTableau μ) :=
+  (@Nat.card_eq_fintype_card _ (Fintype.ofFinite _)).symm
 
 end QOU.Mathlib

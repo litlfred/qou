@@ -144,7 +144,7 @@ theorem numStandardYoungTableaux_le_numSYT (μ : YoungDiagram) :
     QOU.Mathlib.numStandardYoungTableaux μ ≤ numSYT μ := by
   haveI : Finite (QOU.BraidKnot.StandardYoungTableau μ) :=
     Finite.of_injective _ QOU.BraidKnot.StandardYoungTableau.encode_injective
-  unfold QOU.Mathlib.numStandardYoungTableaux numSYT
+  simp only [QOU.Mathlib.numStandardYoungTableaux_eq_natCard, numSYT_eq_natCard]
   exact Nat.card_le_card_of_injective _ toBraidKnot_injective
 
 /-- Zero-subtracted gap between the 1-indexed and 0-indexed standard tableau counts vanishes. -/

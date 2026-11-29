@@ -87,7 +87,7 @@ theorem numStandardYoungTableaux_branching (hμ : 0 < μ.cells.card) :
       = ∑ c : {c : ℕ × ℕ // IsCornerCell μ c}, numStandardYoungTableaux (eraseCorner μ c.1 c.2) := by
   have hbij : Function.Bijective (branchInv (μ := μ)) :=
     ⟨branchInv_injective, branchInv_surjective hμ⟩
-  unfold numStandardYoungTableaux
+  simp only [numStandardYoungTableaux_eq_natCard]
   rw [← Nat.card_congr (Equiv.ofBijective _ hbij), Nat.card_sigma]
 
 end QOU.Mathlib

@@ -508,7 +508,7 @@ theorem finrank_traceQuot_eq_range_sum {q : K} (hq0 : q ≠ 0)
     omega
   have hnum : numStandardYoungTableaux (partitionShape lam.1)
       = Fintype.card (StandardYoungTableau (partitionShape lam.1)) :=
-    Nat.card_eq_fintype_card
+    (QOU.Mathlib.numStandardYoungTableaux_eq_natCard _).trans Nat.card_eq_fintype_card
   rw [twoRowIdxEquiv_apply, twoRowDim_eq hle, hshape, hnum, sq]
 
 /-! ### Two-row tableau count = ballot number (field-free; copied from `TwoRowSYTBallot`) -/

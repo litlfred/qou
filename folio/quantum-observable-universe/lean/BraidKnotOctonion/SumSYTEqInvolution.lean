@@ -77,7 +77,7 @@ instance : Nonempty (StandardYoungTableau (⊥ : YoungDiagram)) :=
 
 /-- `#SYT(∅) = 1`. -/
 theorem numStandardYoungTableaux_bot : numStandardYoungTableaux (⊥ : YoungDiagram) = 1 := by
-  unfold numStandardYoungTableaux
+  simp only [numStandardYoungTableaux_eq_natCard]
   exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
 
 /-- A diagram with no cells is the empty diagram. -/
