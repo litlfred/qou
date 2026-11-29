@@ -13,8 +13,12 @@
   ],
   "label": "prf:generator-choice",
   "kind": "proof",
+  "title": "Proof of Lemma 6",
   "uses": [
-    "papers/unital-groebner-bases/blocks/lem-generator-choice"
+    "papers/unital-groebner-bases/blocks/lem-generator-choice",
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
+    "papers/unital-groebner-bases/blocks/def-unital",
+    "papers/unital-groebner-bases/blocks/def-s-polynomial"
   ],
   "text": "generator-choice-lemma-proof.md",
   "provenance": "authored"

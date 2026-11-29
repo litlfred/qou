@@ -13,7 +13,7 @@
   ],
   "label": "rem:eigenbasis-structural-lemmas",
   "kind": "remark",
-  "title": "Content/twist eigenbasis: structural lemmas behind the Wedderburn characters (Lean)",
+  "title": "Content–twist eigenbasis: parity, conjugation duality, and framing rationality of Wedderburn characters",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-categorical"
   ],

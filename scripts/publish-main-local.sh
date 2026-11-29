@@ -55,6 +55,7 @@ fi
 echo "== publish-main-local: accuracy scorecard pre-publish QA gate"
 python3 scripts/generate-accuracy-scorecard.py --check --qa-report
 
+export PLATFORM_DIR=$PLAT
 if [ "$DEPLOY" = 1 ]; then bash scripts/qa-publish-local.sh; else bash scripts/qa-publish-local.sh --no-publish; fi
 
 rm -rf "$SITE"

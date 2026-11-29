@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.FaddeevUniquenessBoundedCapstone
-import QCalculus.FaddeevPhiStripGrowth
+import QOU.Transcendental.QCalculus.PhiBProd
 import MathlibExt.MeromorphicPuncturedBounded
 
 /-!

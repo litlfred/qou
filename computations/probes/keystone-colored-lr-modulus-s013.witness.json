@@ -17,7 +17,7 @@
   "durationMs": 15,
   "computation": "keystone-colored-lr-modulus-s013",
   "scriptFile": "keystone_colored_lr_modulus_s013.py",
-  "scriptHash": "6375e270f16f",
+  "scriptHash": "3770c109cbd7",
   "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
   "precisionMetadata": {
     "compute_dps": 70,

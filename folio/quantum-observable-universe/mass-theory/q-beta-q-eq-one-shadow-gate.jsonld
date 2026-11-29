@@ -33,7 +33,7 @@
     "kernel-invariant",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors",
+  "leanRef": "qou:QOU.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors",
   "text": "q-beta-q-eq-one-shadow-gate.md",
   "leanSource": "q-beta-q-eq-one-shadow-gate.lean",
   "provenance": "authored"

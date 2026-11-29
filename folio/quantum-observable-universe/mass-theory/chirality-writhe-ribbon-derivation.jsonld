@@ -25,7 +25,7 @@
     "derivation",
     "term-5"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ChiralityWritheRibbon.chirality_writhe_ribbon",
+  "leanRef": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
   "text": "chirality-writhe-ribbon-derivation.md",
   "provenance": "authored"
 }

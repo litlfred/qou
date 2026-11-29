@@ -38,7 +38,7 @@
     "derivation-roadmap",
     "conjecture"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.EHartreeCategoricalDerivation",
+  "leanRef": "qou:QOU.Archimedean.EHartreeCategoricalDerivation",
   "text": "e-hartree-categorical-derivation.md",
   "leanSource": "e-hartree-categorical-derivation.lean",
   "provenance": "authored"

@@ -37,7 +37,7 @@
     "derivation-of-axiom",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity",
+  "leanRef": "qou:QOU.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity",
   "text": "wenzl-positivity-implies-substrate-positivity.md",
   "leanSource": "wenzl-positivity-implies-substrate-positivity.lean",
   "provenance": "authored"

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:linking-relations-table-table4-data",
   "kind": "table",
-  "title": "Data table 4 from rem:linking-relations-table",
+  "title": "Connected sums $K_1 \\# K_2$ of low-crossing knots, Seifert genera, and hyperbolic volumes",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-linking-relations-table"
   ],

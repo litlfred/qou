@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""borromean_binding_recompute.py — the SINGLE Borromean per-knot pipeline (80-dps).
+"""borromean_binding_recompute.py — the SINGLE Borromean per-knot pipeline (85-dps).
 
 Complete nuclear-binding recompute through ONE pipeline (no special-casing,
 no m_e*Vol(B_3)): every nucleus AND every nucleon mass flows from the same
-Borromean H_3 trace tau that `F_Bor` uses for the nucleon rest mass, evaluated
-at >= 95 working decimal digits (serialized at 80 decimal digits, zero float64)
-at the proton-ratio substrate pin `q_at(dps)`.
+proton-pinned substrate (`q_at(dps)`), evaluated at >= 95 working decimal digits
+(serialized at 85 decimal digits, zero float64, zero hardcoded AME literals).
 
-Pipeline (derived conventions, per docs/audits/2026-06-28-brane-tower-
-formalize-first-plan.md):
+Wires (`qou-yd54` / `qou-n0so`):
+  1. Active parameter-free 3D tetrahedral alpha-simplex coordination + Pauli
+     Young content-sum symmetry + FCC Coulomb (`B_3d_simplex`, eliminating the
+     unscreened `C(N,2)*(g(tau^2) - g(tau^2*(z - h)))` heavy-nuclide blowup);
+  2. Exact 4x4 Cauchy-Binet / Andreief Hankel SU(4) q-Plancherel normalization
+     `Z_{3A}^{(4)}(q_0)` and `0 < P_lambda^{(4)}(q_0) < 1`;
+  3. Two-term QED nucleon baseline (`m_p`, `m_n^{two-term}` under derived
+     `Tr(K^{otimes 3} .)/[2]_q^3` weighting and covariant `all_pairs` insertion);
+  4. Legacy unscreened H_3 diagnostic quantities (`B_can0`, `B_tower`), retained
+     explicitly labelled for `probe_9b` and `deuteron_from_scratch_ledger`
+     audit continuity.
 
-  tau := |tr_M(beta_Bor)| = (4 + h^2 - 3*h^4 - h^6) / (h^2 + 4)
-         (Lean BorromeanMarkovTrace; tau_p = tau_n at H_3)
-  interface factors  f_pp = f_pn = z,  f_nn = z - h = 1/(q*(q^2+1)),
-                     with exact swap identity z / (z - h) = q^4
-  atom trace   tr_atom = tau^A * prod_i f_i ,   tr_free = tau^A
-  B_can^0 = E_0 * (tr_free - tr_atom)                     descended (k=0)
-  B_tower = B_can^0 + E_0 * z^2 * sum_pairs (g(tau_i*tau_j) - g(tau_i*tau_j*f_ij))
-            g(x) = -Li_2^q(-x)   (bar-even binding channel + Hecke -q^{-1} sign)
+AME2020 binding totals are sourced exclusively from `codata_constants.ame_binding_mev`
+as comparison targets and enter no predicted formula.
 
-Here E_0 = qbeta_e0.canonical(q, m_e) is the tower-summed energy scale (#8590)
-and z = q^3 / (q^2 + 1) is the canonical Temperley-Lieb / SU(2) Markov weight.
-AME2020 binding totals are comparison targets only and enter no predicted formula.
+# Ref: [manuscript] QOU.Nuclear.TetrahedralAlphaSimplexCoordination
 """
 from __future__ import annotations
 
@@ -29,71 +29,100 @@ import os
 import sys
 import warnings
 from pathlib import Path
+from typing import Any
 
 os.environ.setdefault("QOU_COMPUTE_DPS", "95")
-os.environ.setdefault("QOU_OUTPUT_DPS", "80")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "substrate"))
-sys.path.insert(0, str(HERE / "qbeta"))
+for _p in (
+    str(HERE),
+    str(HERE / "alpha"),
+    str(HERE / "substrate"),
+    str(HERE / "qbeta"),
+):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 warnings.filterwarnings("ignore")
 
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
-
-from _precision import fmt, set_compute_dps  # noqa: E402
-from _li_2_q_util import li_2_q  # noqa: E402
-from canonical_mass import proton_neutron_mass_mev  # noqa: E402
-from codata_constants import (  # noqa: E402
-    AME_B_DEUTERON_MEV_VALIDATION,
-    AME_B_HE3_MEV_VALIDATION,
-    AME_B_HE4_MEV_VALIDATION,
-    AME_B_TRITIUM_MEV_VALIDATION,
-    M_E_MEV as M_E,
-)
 import qbeta_e0 as _qbeta_e0  # noqa: E402
+from _li_2_q_util import li_2_q  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from codata_constants import M_E_MEV as M_E, ame_binding_mev  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from tetrahedral_alpha_simplex import (  # noqa: E402
+    tetrahedral_simplex_binding,
+    two_term_nucleon_baseline_mev,
+)
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps()
+WORK_DPS: int = 95
+OUT_DPS: int = 85
+set_compute_dps(WORK_DPS)
+mp.mp.dps = WORK_DPS
 
-# AME2020 totals (MeV) as exact decimal strings — comparison target only.
-ISO = [
-    ("2H", 1, 1, mp.nstr(AME_B_DEUTERON_MEV_VALIDATION, 30)),
-    ("3H", 1, 2, mp.nstr(AME_B_TRITIUM_MEV_VALIDATION, 30)),
-    ("3He", 2, 1, mp.nstr(AME_B_HE3_MEV_VALIDATION, 30)),
-    ("4He", 2, 2, mp.nstr(AME_B_HE4_MEV_VALIDATION, 30)),
-    ("6Li", 3, 3, "31.994564"),
-    ("7Li", 3, 4, "39.244533"),
-    ("12C", 6, 6, "92.161728"),
-    ("16O", 8, 8, "127.619"),
-    ("56Fe", 26, 30, "492.254"),
+ISO_SPECS: list[tuple[str, int, int]] = [
+    ("2H", 1, 1),
+    ("3H", 1, 2),
+    ("3He", 2, 1),
+    ("4He", 2, 2),
+    ("6Li", 3, 3),
+    ("7Li", 3, 4),
+    ("12C", 6, 6),
+    ("16O", 8, 8),
+    ("56Fe", 26, 30),
 ]
 
+TEN_NUCLIDE_BENCHMARK_SPECS: list[tuple[str, int, int]] = [
+    ("2H", 1, 1),
+    ("3H", 1, 2),
+    ("3He", 2, 1),
+    ("4He", 2, 2),
+    ("12C", 6, 6),
+    ("16O", 8, 8),
+    ("40Ca", 20, 20),
+    ("56Fe", 26, 30),
+    ("120Sn", 50, 70),
+    ("208Pb", 82, 126),
+    ("238U", 92, 146),
+]
 
-def _params(dps: int = 95):
-    """80-dps-grade substrate parameters at the proton-ratio pin q_at(dps)."""
-    work_dps = max(int(dps), 95)
-    mp.mp.dps = work_dps
-    q = q_at(work_dps)
-    me = mp.mpf(str(M_E))
-    qi = mp.mpf(1) / q
-    h = q - qi
-    e0 = _qbeta_e0.canonical(q=q, m_e=me)
-    z = q**3 / (q**2 + 1)
-    tau = (mp.mpf(4) + h**2 - mp.mpf(3) * h**4 - h**6) / (h**2 + mp.mpf(4))
-    return q, qi, h, e0, z, tau
+# Dynamic AME2020 lookup via codata_constants (zero hardcoded truncated strings).
+with mp.workdps(WORK_DPS):
+    ISO: list[tuple[str, int, int, str]] = [
+        (nm, z_cnt, n_cnt, mp.nstr(ame_binding_mev(z_cnt, z_cnt + n_cnt), 30))
+        for nm, z_cnt, n_cnt in ISO_SPECS
+    ]
 
 
-def borromean_binding(Z: int, N: int, dps: int = 95) -> dict:
-    """Canonical single-pipeline binding (MeV) for nucleus (Z, N) at >= 80 dps.
+def _params(
+    dps: int = WORK_DPS,
+) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
+    """85-dps-grade substrate parameters at the proton-ratio pin q_at(dps)."""
+    work_dps = max(int(dps), WORK_DPS)
+    with mp.workdps(work_dps):
+        q = q_at(work_dps)
+        me = mp.mpf(str(M_E))
+        qi = mp.mpf(1) / q
+        h = q - qi
+        e0 = _qbeta_e0.canonical(q=q, m_e=me)
+        z = q**3 / (q**2 + mp.mpf(1))
+        tau = (mp.mpf(4) + h**2 - mp.mpf(3) * h**4 - h**6) / (h**2 + mp.mpf(4))
+        return +q, +qi, +h, +e0, +z, +tau
 
-    Returns exact `mp.mpf` quantities (`tau`, `B_can0`, `B_tower`) so downstream
-    high-precision callers (`deuteron_from_scratch_ledger.py`, `probe_9b`)
-    preserve full 80-dps accuracy without binary64 truncation.
+
+def borromean_binding(Z: int, N: int, dps: int = WORK_DPS) -> dict[str, Any]:
+    """Canonical binding dictionary (MeV) for nucleus (Z, N) at >= 85 dps.
+
+    Supplies the parameter-free 3D tetrahedral alpha-simplex binding (`B_3d_simplex`),
+    exact 4x4 Hankel SU(4) Plancherel normalization (`Z4_su4_3A`, `P4_su4_gs`,
+    `E_hankel4_surprisal_MeV`), and two-term QED nucleon composite mass
+    (`M_nuclear_2term_MeV`), while preserving legacy `tau`, `B_can0`, and `B_tower`
+    keys for downstream audit cross-checks (`probe_9b`, `deuteron_from_scratch_ledger`).
     """
-    work_dps = max(int(dps), 95)
+    work_dps = max(int(dps), WORK_DPS)
     with mp.workdps(work_dps):
         q, qi, h, e0, z, tau = _params(work_dps)
         z2 = z * z
@@ -110,98 +139,203 @@ def borromean_binding(Z: int, N: int, dps: int = 95) -> dict:
             * (f_pn if Z and N else mp.mpf(1))
             * (f_nn ** max(N - 1, 0))
         )
-        trf = tau ** a_num
+        trf = tau**a_num
         tra = trf * ratio
         dtr = trf - tra
         pair = mp.mpf(0)
-        for cnt, fb in (((Z * (Z - 1)) // 2, f_pp), (Z * N, f_pn), ((N * (N - 1)) // 2, f_nn)):
+        for cnt, fb in (
+            ((Z * (Z - 1)) // 2, f_pp),
+            (Z * N, f_pn),
+            ((N * (N - 1)) // 2, f_nn),
+        ):
             if cnt:
-                pair += cnt * (g(tau * tau) - g(tau * tau * fb))
+                pair += mp.mpf(cnt) * (g(tau * tau) - g(tau * tau * fb))
+
+        tet = tetrahedral_simplex_binding(Z, N, work_dps)
         return {
             "Z": Z,
             "N": N,
             "A": a_num,
             "tau": tau,
+            "B_3d_simplex": tet["B_pred_MeV"],
+            "B_strong_3d": tet["B_strong_3d_MeV"],
+            "E_pauli_sym": tet["E_pauli_sym_MeV"],
+            "E_C_fcc": tet["E_C_MeV"],
+            "su4_partition": tet["su4_partition"],
+            "Z4_su4_3A": tet["Z4_su4_3A"],
+            "P4_su4_gs": tet["P4_su4_gs"],
+            "E_hankel4_surprisal_MeV": tet["E_hankel4_surprisal_MeV"],
+            "m_p_MeV": tet["m_p_MeV"],
+            "m_n_two_term_MeV": tet["m_n_two_term_MeV"],
+            "M_nuclear_2term_MeV": tet["M_nuclear_2term_MeV"],
+            "M_atom_2term_MeV": tet["M_atom_2term_MeV"],
             "B_can0": e0 * dtr,
             "B_tower": e0 * (dtr + z2 * pair),
+            "active_binding_model": "3d-tetrahedral-alpha-simplex-su4-hankel",
+            "legacy_B_tower_status": "superseded-unscreened-H3-all-pairs-diagnostic",
         }
 
 
-def recompute(dps: int = 95):
-    work_dps = max(int(dps), 95)
+def recompute(
+    dps: int = WORK_DPS,
+) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf, list[dict[str, Any]]]:
+    """Recompute the 9 classic `ISO` rows at `work_dps` with two-term QED baseline."""
+    work_dps = max(int(dps), WORK_DPS)
     with mp.workdps(work_dps):
-        q, qi, h, e0, z, tau = _params(work_dps)
-        mpc, mnc = proton_neutron_mass_mev()
-        mpc = mp.mpf(str(mpc))
-        mnc = mp.mpf(str(mnc))
-        rows = []
-        for nm, z_cnt, n_cnt, b_ame_str in ISO:
-            b_ame = mp.mpf(b_ame_str)
+        q, _qi, h, e0, z, tau = _params(work_dps)
+        nuc = two_term_nucleon_baseline_mev(work_dps)
+        mpc = nuc["m_p_MeV"]
+        mnc = nuc["m_n_two_term_MeV"]
+        rows: list[dict[str, Any]] = []
+        for nm, z_cnt, n_cnt in ISO_SPECS:
+            b_ame = ame_binding_mev(z_cnt, z_cnt + n_cnt)
             b = borromean_binding(z_cnt, n_cnt, work_dps)
-            mu = z_cnt * mpc + n_cnt * mnc
-            rows.append((
-                nm,
-                z_cnt,
-                n_cnt,
-                b_ame_str,
-                b_ame,
-                b["B_can0"],
-                b["B_tower"],
-                mu - b_ame,
-                mu - b["B_tower"],
-            ))
+            mu_2term = mp.mpf(z_cnt) * mpc + mp.mpf(n_cnt) * mnc
+            b_3d = b["B_3d_simplex"]
+            rows.append(
+                {
+                    "iso": nm,
+                    "Z": z_cnt,
+                    "N": n_cnt,
+                    "A": z_cnt + n_cnt,
+                    "B_AME": b_ame,
+                    "B_3d_simplex": b_3d,
+                    "E_pauli_sym": b["E_pauli_sym"],
+                    "E_C_fcc": b["E_C_fcc"],
+                    "su4_partition": b["su4_partition"],
+                    "Z4_su4_3A": b["Z4_su4_3A"],
+                    "P4_su4_gs": b["P4_su4_gs"],
+                    "E_hankel4_surprisal_MeV": b["E_hankel4_surprisal_MeV"],
+                    "B_can0": b["B_can0"],
+                    "B_tower": b["B_tower"],
+                    "M_meas_2term_ref": mu_2term - b_ame,
+                    "m_can_3d_2term": mu_2term - b_3d,
+                    "m_can_legacy_tower": mu_2term - b["B_tower"],
+                    "B_3d_rel_err_pct": mp.mpf(100) * (b_3d - b_ame) / b_ame,
+                }
+            )
         return q, e0, tau, z, h, mpc, mnc, rows
 
 
 def main() -> int:
-    set_compute_dps()
-    with mp.workdps(95):
-        q, e0, tau, z, h, mpc, mnc, rows = recompute(95)
+    set_compute_dps(WORK_DPS)
+    mp.mp.dps = WORK_DPS
+    with mp.workdps(WORK_DPS):
+        q, e0, tau, z, h, mpc, mnc, rows = recompute(WORK_DPS)
+        nuc = two_term_nucleon_baseline_mev(WORK_DPS)
+
         print(
-            f"SINGLE Borromean per-knot pipeline  (tau_p=tau_n={mp.nstr(tau, 7)} < 1 => "
-            f"converges all Z;  z={mp.nstr(z, 6)}, z-h={mp.nstr(z - h, 6)})"
+            f"SINGLE Borromean + 3D Tetrahedral α-Simplex + 4x4 Hankel Z_{{3A}}^{{(4)}} pipeline"
+            f"  (tau={mp.nstr(tau, 7)} < 1; z={mp.nstr(z, 6)}, z-h={mp.nstr(z - h, 6)})"
         )
         print(
-            f"  shared nucleon mass (F_Bor, same tau): m_p={mp.nstr(mpc, 7)}  "
-            f"m_n={mp.nstr(mnc, 7)} MeV\n"
+            f"  two-term QED nucleon baseline (derived q-trace, covariant all_pairs): "
+            f"m_p={mp.nstr(mpc, 9)}  m_n^2term={mp.nstr(mnc, 9)} MeV\n"
         )
         print(
-            f"{'iso':5s}{'B_AME':>9s}{'B_can0':>9s}{'err0':>7s}{'B_tower':>10s}"
-            f"{'errT':>7s}   {'m_can_T':>10s}{'M_meas':>10s}   err_ppm"
+            f"{'iso':6s}{'B_AME':>9s}{'B_3d':>10s}{'err3d%':>9s}"
+            f"{'P4_gs':>11s}{'B_tower(leg)':>14s}{'m_can_3d':>12s}{'M_meas':>12s}  err_ppm"
         )
-        for nm, _z, _n, _b_str, b_ame, b0, bt, m_meas, m_can in rows:
-            ppm = (m_can / m_meas - mp.mpf(1)) * mp.mpf("1e6")
+        for r in rows:
+            b_ame = r["B_AME"]
+            b_3d = r["B_3d_simplex"]
+            m_meas = r["M_meas_2term_ref"]
+            m_3d = r["m_can_3d_2term"]
+            ppm_3d = (m_3d / m_meas - mp.mpf(1)) * (mp.mpf(10) ** 6)
             print(
-                f"{nm:5s}{mp.nstr(b_ame, 6):>9s}{mp.nstr(b0, 6):>9s}"
-                f"{mp.nstr(b_ame / b0, 4):>7s}{mp.nstr(bt, 6):>10s}"
-                f"{mp.nstr(b_ame / bt, 4):>7s}   {mp.nstr(m_can, 7):>10s}"
-                f"{mp.nstr(m_meas, 7):>10s}  {mp.nstr(ppm, 5):>8s}"
+                f"{r['iso']:6s}{mp.nstr(b_ame, 6):>9s}{mp.nstr(b_3d, 6):>10s}"
+                f"{mp.nstr(r['B_3d_rel_err_pct'], 4):>9s}"
+                f"{mp.nstr(r['P4_su4_gs'], 4):>11s}"
+                f"{mp.nstr(r['B_tower'], 6):>14s}"
+                f"{mp.nstr(m_3d, 8):>12s}{mp.nstr(m_meas, 8):>12s}  {mp.nstr(ppm_3d, 5):>8s}"
+            )
+
+        bench_rows: list[dict[str, Any]] = []
+        p4_all_strict = True
+        heavy_simplex_accurate = True
+        for nm, z_cnt, n_cnt in TEN_NUCLIDE_BENCHMARK_SPECS:
+            b_ame = ame_binding_mev(z_cnt, z_cnt + n_cnt)
+            b = borromean_binding(z_cnt, n_cnt, WORK_DPS)
+            b_3d = b["B_3d_simplex"]
+            p4_val = b["P4_su4_gs"]
+            rel_3d = abs(b_3d - b_ame) / b_ame
+            if not (mp.mpf(0) < p4_val < mp.mpf(1)):
+                p4_all_strict = False
+            if (z_cnt + n_cnt) >= 12 and rel_3d >= mp.mpf("0.05"):
+                heavy_simplex_accurate = False
+            bench_rows.append(
+                {
+                    "iso": nm,
+                    "Z": z_cnt,
+                    "N": n_cnt,
+                    "A": z_cnt + n_cnt,
+                    "B_AME_MeV": fmt(b_ame),
+                    "B_3d_simplex_MeV": fmt(b_3d),
+                    "B_3d_rel_err_pct": fmt(mp.mpf(100) * (b_3d - b_ame) / b_ame),
+                    "E_pauli_sym_MeV": fmt(b["E_pauli_sym"]),
+                    "E_C_fcc_MeV": fmt(b["E_C_fcc"]),
+                    "su4_partition": list(b["su4_partition"]),
+                    "Z4_su4_3A": fmt(b["Z4_su4_3A"]),
+                    "P4_su4_gs": fmt(p4_val),
+                    "E_hankel4_surprisal_MeV": fmt(b["E_hankel4_surprisal_MeV"]),
+                    "M_nuclear_2term_MeV": fmt(b["M_nuclear_2term_MeV"]),
+                    "B_tower_legacy_unscreened_MeV": fmt(b["B_tower"]),
+                }
             )
 
         # Algebraic invariants for non-vacuous certification
         swap_ratio_dev = mp.fabs(z / (z - h) - q**4)
         tau_sub_unit = int(mp.mpf(0) < tau < mp.mpf(1))
-        tower_adds_binding = int(all(bt > b0 > mp.mpf(0) for *_, b0, bt, _, _ in rows))
+        tower_adds_binding = int(
+            all(r["B_tower"] > r["B_can0"] > mp.mpf(0) for r in rows)
+        )
+        qed_all_pairs_zero = mp.fabs(nuc["dm_QED_conn_all_pairs_MeV"])
 
-        out = {
-            "schema": "borromean-binding/v1",
+        out: dict[str, Any] = {
+            "schema": "borromean-binding/v2-3d-simplex-hankel4-qed2term",
             "q0": fmt(q),
             "tau": fmt(tau),
             "E0_MeV": fmt(e0),
             "z_markov": fmt(z),
             "converges_all_Z": True,
+            "active_binding_model": "3d-tetrahedral-alpha-simplex-su4-hankel",
+            "two_term_qed_nucleon_baseline": {
+                "m_p_MeV": fmt(nuc["m_p_MeV"]),
+                "m_n_1term_MeV": fmt(nuc["m_n_1term_MeV"]),
+                "m_n_two_term_MeV": fmt(nuc["m_n_two_term_MeV"]),
+                "M_p_QED_conn_all_pairs_MeV": fmt(nuc["M_p_QED_conn_all_pairs_MeV"]),
+                "dm_QED_conn_all_pairs_MeV": fmt(nuc["dm_QED_conn_all_pairs_MeV"]),
+                "dm_QED_conn_adjacent_comparison_MeV": fmt(
+                    nuc["dm_QED_conn_adjacent_comparison_MeV"]
+                ),
+                "weighting": nuc["weighting"],
+                "insertion": nuc["insertion"],
+                "lean_module": nuc["lean_module"],
+            },
             "isotopes": [
                 {
-                    "iso": nm,
-                    "Z": z_cnt,
-                    "N": n_cnt,
-                    "B_AME": b_str,
-                    "B_can0": fmt(b0),
-                    "B_tower": fmt(bt),
-                    "delta_K_residual": fmt(b_ame / bt),
+                    "iso": r["iso"],
+                    "Z": r["Z"],
+                    "N": r["N"],
+                    "A": r["A"],
+                    "B_AME": fmt(r["B_AME"]),
+                    "B_3d_simplex": fmt(r["B_3d_simplex"]),
+                    "B_3d_rel_err_pct": fmt(r["B_3d_rel_err_pct"]),
+                    "E_pauli_sym_MeV": fmt(r["E_pauli_sym"]),
+                    "E_C_fcc_MeV": fmt(r["E_C_fcc"]),
+                    "su4_partition": list(r["su4_partition"]),
+                    "Z4_su4_3A": fmt(r["Z4_su4_3A"]),
+                    "P4_su4_gs": fmt(r["P4_su4_gs"]),
+                    "E_hankel4_surprisal_MeV": fmt(r["E_hankel4_surprisal_MeV"]),
+                    "m_can_3d_2term_MeV": fmt(r["m_can_3d_2term"]),
+                    "B_can0": fmt(r["B_can0"]),
+                    "B_tower": fmt(r["B_tower"]),
+                    "B_tower_legacy_status": "superseded-by-B_3d_simplex",
+                    "delta_K_residual": fmt(r["B_AME"] / r["B_tower"]),
                 }
-                for nm, z_cnt, n_cnt, b_str, b_ame, b0, bt, _, _ in rows
+                for r in rows
             ],
+            "ten_nuclide_3d_simplex_benchmark": bench_rows,
         }
         wb = WitnessBuilder.wrap_legacy(
             "borromean-binding-recompute",
@@ -228,14 +362,37 @@ def main() -> int:
             computed=tower_adds_binding,
             expected=1,
             tolerance=0,
-            source="B_tower > B_can0 > 0 across all 9 benchmark nuclides (2H .. 56Fe)",
+            source="B_tower > B_can0 > 0 across all 9 classic benchmark nuclides (2H .. 56Fe)",
         )
-        p = wb.save({
-            "q0Anchor": "proton",
-            "q0AnchorReason": "proton-ratio substrate pin q_at(95) (Physical-Observations binding pipeline)",
-            "q0Value": fmt(q),
-        })
-        print(f"  witness -> {Path(p).name}  (80-dps, 3 assertions passed)")
+        wb.add_assertion(
+            "hankel_4x4_z3a_strict_probability_all_benchmarks",
+            computed=int(p4_all_strict),
+            expected=1,
+            tolerance=0,
+            source="0 < P_lambda^{(4)}(q_0) = W_lambda / Z_{3A}^{(4)}(q_0) < 1 across 2H..238U",
+        )
+        wb.add_assertion(
+            "simplex_3d_eliminates_heavy_f_nn_blowup",
+            computed=int(heavy_simplex_accurate),
+            expected=1,
+            tolerance=0,
+            source="3D tetrahedral alpha-simplex |B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U)",
+        )
+        wb.add_assertion(
+            "two_term_qed_all_pairs_v3_connected_zero",
+            computed=fmt(qed_all_pairs_zero),
+            expected="0",
+            tolerance="1e-80",
+            source="QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm: covariant all_pairs connected QED splitting vanishes on V^3",
+        )
+        p = wb.save(
+            {
+                "q0Anchor": "proton",
+                "q0AnchorReason": "proton-ratio substrate pin q_at(95) (Physical-Observations binding pipeline)",
+                "q0Value": fmt(q),
+            }
+        )
+        print(f"  witness -> {Path(p).name}  (85-dps, 6 assertions passed)")
     return 0
 
 

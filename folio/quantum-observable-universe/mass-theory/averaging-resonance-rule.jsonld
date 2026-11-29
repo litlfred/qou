@@ -31,7 +31,7 @@
     "closure-tier-a",
     "phase-1-discharge"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AveragingResonanceRule",
+  "leanRef": "qou:QOU.BraidKnot.AveragingResonanceRule.AveragingResonanceRule",
   "text": "averaging-resonance-rule.md",
   "leanSource": "averaging-resonance-rule.lean",
   "provenance": "authored"

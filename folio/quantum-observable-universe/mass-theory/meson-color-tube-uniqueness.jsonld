@@ -25,7 +25,7 @@
     "uniqueness",
     "meson"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.meson_ratio_via_alpha_shift",
+  "leanRef": "qou:QOU.BraidKnot.meson_ratio_via_alpha_shift",
   "text": "meson-color-tube-uniqueness.md",
   "leanSource": "meson-color-tube-uniqueness.lean",
   "provenance": "authored"

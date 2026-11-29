@@ -15,8 +15,8 @@ two distinct filtrations:*
   unestablished).*
 
 *Terminology.* The statistic $\max_\square h(\square) =
-\lambda_1+\lambda'_1-1$ used in this block is now called the **max-hook
-depth**. The corpus fixes "GB-depth" to mean Lusztig's $a$-function
+\lambda_1+\lambda'_1-1$ used above is called the **max-hook
+depth**, whereas "GB-depth" denotes Lusztig's $a$-function
 $a(\lambda)=\sum_i\binom{\lambda_i}{2}$; see
 [Cell-depth filtration of $Z(H_n(q))$](#prop:cellular-depth-filtration), which also
 shows that either choice gives a filtration of $Z(H_n(q))$ by ideals, not a

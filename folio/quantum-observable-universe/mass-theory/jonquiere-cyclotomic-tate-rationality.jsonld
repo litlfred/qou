@@ -32,7 +32,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:BraidKnotOctonion.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality",
+  "leanRef": "qou:QOU.BraidKnot.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality",
   "text": "jonquiere-cyclotomic-tate-rationality.md",
   "provenance": "authored"
 }

@@ -181,7 +181,7 @@ theorem markovReversal_zD {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 noncomputable def baselineX (q : R) : R := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarOf (q : R) : R := 1 - q⁻¹
+noncomputable def hbarQ (q : R) : R := 1 - q⁻¹
 
 section CharZeroSection
 
@@ -191,20 +191,20 @@ variable [CharZero R]
 This is the identity that locates the block's formula at `k = 2`, against its
 narrative's `k = 3`. -/
 theorem baselineX_eq_hbarSq_symValue_div_three {q : R} (hq : q ≠ 0) :
-    baselineX q = hbarOf q ^ 2 * symValue q / 3 := by
-  unfold baselineX hbarOf symValue
+    baselineX q = hbarQ q ^ 2 * symValue q / 3 := by
+  unfold baselineX hbarQ symValue
   field_simp
 
 /-- **The block's displayed baseline is exactly the augmentation's Markov
 trace**, dressed by the block's own `ℏ_q²/3`. -/
 theorem baselineX_eq_augmentation_trace {q : R} (hq : q ≠ 0) :
-    baselineX q = hbarOf q ^ 2 * markovReversal (hOf q) q / 3 := by
+    baselineX q = hbarQ q ^ 2 * markovReversal (hOf q) q / 3 := by
   rw [markovReversal_augmentation hq, baselineX_eq_hbarSq_symValue_div_three hq]
 
 /-- **Under the canonical `z_D` the same construction gives `α` times the
 baseline** — a model flavour split scaled by `α`, which is `< 1`. -/
 theorem zD_trace_eq_alpha_mul_baseline {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    hbarOf q ^ 2 * markovReversal (hOf q) (zD q) / 3 = alphaOf q * baselineX q := by
+    hbarQ q ^ 2 * markovReversal (hOf q) (zD q) / 3 = alphaOf q * baselineX q := by
   rw [markovReversal_zD hq hq2, baselineX_eq_hbarSq_symValue_div_three hq]
   ring
 

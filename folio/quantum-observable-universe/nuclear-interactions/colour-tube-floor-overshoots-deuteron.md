@@ -28,8 +28,7 @@ adjustment of the weights repairs it.
 
 Independently of the above, the family the rule generates has been scanned for the
 $pn$ binding it would predict. **The figures in this paragraph are provisional: they
-are recorded from an exploratory scan and are not yet reproduced by a committed
-producer, so no witness backs them.** Scanning the mixing parameter on a hundredth
+come from an exploratory grid scan without a certified symbolic witness.** Scanning the mixing parameter on a hundredth
 grid across the six colour alignments at thirty digits gives a family *floor* of
 $B_{pn} = 2.29580\ \mathrm{MeV}$, against the measured
 $B_{\mathrm{AME}}({}^2\mathrm{H}) = 2.224566\ \mathrm{MeV}$ --- an overshoot of

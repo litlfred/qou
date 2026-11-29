@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Nucleon-as-unit justification from LP confinement proof",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-topological"
+    "papers/quantum-observable-universe/blocks/prop-confinement-topological",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-lp",
   "tags": [

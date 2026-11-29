@@ -16,7 +16,7 @@ ring** `K` and **any** `q, qi : K`:
   `1 + (a − c(q − qi))σ₀ + bσ₁ + cσ₀σ₁`.
 
 The six words are exactly the irreducible words of the Gröbner–Shirshov basis
-`UGB.GrobnerShirshov.Hecke.heckeTwo_irreducible_iff` (branch
+`QOU.GrobnerShirshov.Hecke.heckeTwo_irreducible_iff` (branch
 `claude/hecke-gs-three-2026-11-22`); this file is the linear-independence half
 that the rewriting framework there does not reach, done directly by a
 representation instead.

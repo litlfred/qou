@@ -1,4 +1,4 @@
-**Status: surreal-order relabelling, not a proof.** Evaluating the rational expression $\Delta_q = \tfrac{1}{2}(q - q^{-1})(q - 1)^2$ at $q = 1 + \varepsilon$ for a positive infinitesimal $\varepsilon \in \mathbb{R}(\varepsilon) \subset \mathbf{No}$ \cite{conway1976} gives
+**Surreal-order relabelling (not a proof).** Evaluating the rational expression $\Delta_q = \tfrac{1}{2}(q - q^{-1})(q - 1)^2$ at $q = 1 + \varepsilon$ for a positive infinitesimal $\varepsilon \in \mathbb{R}(\varepsilon) \subset \mathbf{No}$ \cite{conway1976} gives
 
 $$
   \Delta_q = \varepsilon^3 - \tfrac{1}{2}\varepsilon^4 + \cdots \asymp \varepsilon^3 > 0

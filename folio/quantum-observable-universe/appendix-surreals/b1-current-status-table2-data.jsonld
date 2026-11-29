@@ -13,7 +13,7 @@
   ],
   "label": "tbl:b1-current-status-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:b1-current-status",
+  "title": "High-precision polylogarithm and Clausen identity residuals",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-b1-current-status"
   ],

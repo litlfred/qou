@@ -25,7 +25,7 @@
     "tritium",
     "helium-3"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.knot_factor_amphicheiral",
+  "leanRef": "qou:QOU.BraidKnot.knot_factor_amphicheiral",
   "text": "knot-factor-amphicheiral.md",
   "provenance": "authored"
 }

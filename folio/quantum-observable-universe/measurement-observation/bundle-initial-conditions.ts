@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.BundleInitialConditions",
     validation: "not_checked",
   },
-  uses: ["def:hadron"],
+  uses: ["def:hadron", "def:localized-knot"],
 });

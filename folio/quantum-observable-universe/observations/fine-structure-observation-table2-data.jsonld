@@ -13,7 +13,7 @@
   ],
   "label": "tbl:fine-structure-observation-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:fine-structure-observation",
+  "title": "Summary of $q_0$-derived electromagnetic, nucleon-mass, and half-life comparisons",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-fine-structure-observation"
   ],

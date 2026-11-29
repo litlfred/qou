@@ -13,7 +13,7 @@
   ],
   "label": "tbl:hydrogen-knot-structure-table2-data",
   "kind": "table",
-  "title": "Data table 2 from ex:hydrogen-knot-structure",
+  "title": "Hyperbolic-volume and crossing contributions to the hydrogen mass budget",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-hydrogen-knot-structure"
   ],

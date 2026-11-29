@@ -30,7 +30,7 @@
     "conditional-on-class",
     "g3-keystone"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.aomega_fourOne_dt_count",
+  "leanRef": "qou:QOU.QBeta.aomega_fourOne_dt_count",
   "text": "aomega-fourone-dt-count.md",
   "provenance": "authored"
 }

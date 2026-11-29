@@ -20,7 +20,7 @@
   "defines": [
     "atomic-braid"
   ],
-  "leanRef": "qou:QOU.AtomicBraid.NeutralAtom",
+  "leanRef": "qou:NeutralAtom",
   "text": "atomic-braid.md",
   "leanSource": "atomic-braid.lean",
   "provenance": "authored"

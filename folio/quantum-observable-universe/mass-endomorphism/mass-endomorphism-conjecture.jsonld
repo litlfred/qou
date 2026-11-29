@@ -34,7 +34,7 @@
     "habiro-ring",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.MassEndomorphism.MassEndomorphism",
+  "leanRef": "qou:QOU.MassEndomorphism.MassEndomorphism",
   "text": "mass-endomorphism-conjecture.md",
   "leanSource": "mass-endomorphism-conjecture.lean",
   "provenance": "authored"

@@ -25,7 +25,7 @@
     "obstruction",
     "brane-tower"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.CSEvaluationFaithful",
+  "leanRef": "qou:QOU.Archimedean.CSEvaluationFaithful",
   "text": "cs-evaluation-faithfulness.md",
   "provenance": "authored"
 }

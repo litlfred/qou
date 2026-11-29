@@ -1,0 +1,7 @@
+We wish to describe a few generalizations of the above result, as well as indicate areas of future work. In the preceding chapter, we only made use of the assumption that $k$ is a field for two purposes: to guarantee that the one-parameter subgroups $H_i$ were commutative ([Definition 6.1.1](#def:one-geometric)); and to assert in [Proposition 5.2.2](#prop:dist-presentation) that we had a Gröbner–Shirshov basis for the ideal $I$. This gives two immediate possibilities for generalization.
+
+First, we could more generally assume that there are some commutative formal subgroups $H_i$, $1\le i\le k$, which generate $G$ and such that $\sum_i\dim(H_i) = \dim(G)$. The analysis for this situation would proceed almost identically to the 1-geometric case, except that the orderings would need to preserve the $H_i$, and that the internal symmetry of $\pi_<$ holds on each $H_i$.
+
+The second generalization would be to drop the assumption that $k$ is a field and assert that the $H_i$ are commutative. Then one would only need to prove that the Gröbner–Shirshov basis of [Proposition 5.2.2](#prop:dist-presentation) remains so.
+
+> **Erratum E7.1.** Typographical: "we only made of the assumption" for "we only made use of the assumption"; "First, We"; "expect that" for "except that"; "the internal symmetry holds of $\pi_<$ holds on $H_i$" (one "holds" too many). The letter $k$ is used both for the ground ring and for the number of subgroups $H_i$ in "$1\le i\le k$"; the editor keeps the thesis's letter.

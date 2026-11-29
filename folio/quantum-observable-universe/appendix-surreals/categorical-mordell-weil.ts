@@ -4,7 +4,7 @@ export default definition({
   label: "def:categorical-mordell-weil",
   defines: ["categorical-mordell-weil"],
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.CategoricalMordellWeil",
+    ref: "qou:QOU.CategoricalMordellWeil",
     validation: "not_checked",
   },
   title:

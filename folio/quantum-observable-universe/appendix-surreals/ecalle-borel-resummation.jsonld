@@ -30,7 +30,7 @@
   "defines": [
     "ecalle-borel-resummation"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.EcalleBorelResummation.borelCoeff",
+  "leanRef": "qou:QOU.Mathlib.Borel.borelCoeff",
   "text": "ecalle-borel-resummation.md",
   "leanSource": "ecalle-borel-resummation.lean",
   "provenance": "authored"

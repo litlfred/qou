@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blatt-vorderobermeier2019",
+  "library": {
+    "docId": "s00526-018-1443-6",
+    "dir": "library/s00526-018-1443-6",
+    "pdf": "library/s00526-018-1443-6/s00526-018-1443-6.pdf",
+    "stage": "candidates",
+    "pages": 28,
+    "sections": 16
+  },
+  "type": "article-journal",
+  "title": "On the analyticity of critical points of the Möbius energy",
+  "author": [
+    {
+      "family": "Blatt",
+      "given": "Simon"
+    },
+    {
+      "family": "Vorderobermeier",
+      "given": "Nicole"
+    }
+  ],
+  "container-title": "Calculus of Variations and Partial Differential Equations",
+  "volume": "58",
+  "issue": "1",
+  "page": "16",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00526-018-1443-6",
+  "URL": "https://doi.org/10.1007/s00526-018-1443-6",
+  "note": "Verified DOI 10.1007/s00526-018-1443-6. Held at library/s00526-018-1443-6/. Rated supporting in bean qou-xjfp non-arXiv library triage (real-analyticity of smooth critical knots of O'Hara's Möbius energy)."
+}

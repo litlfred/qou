@@ -31,7 +31,7 @@
     "radical",
     "quantum-metric"
   ],
-  "leanRef": "qou:BraidKnotOctonion.JimboKernelGeneric.traceQuotTLEquivComplex",
+  "leanRef": "qou:QOU.SchurWeyl.JimboKernelGeneric.traceQuotTLEquivComplex",
   "text": "rieffel-quotient-temperley-lieb.md",
   "provenance": "authored"
 }

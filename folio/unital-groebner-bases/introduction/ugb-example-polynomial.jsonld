@@ -13,11 +13,15 @@
   ],
   "label": "ex:ugb-polynomial-quotient",
   "kind": "example",
-  "title": "Polynomial quotient",
+  "title": "Example 1.1",
   "tags": [
     "groebner-basis",
     "motivating-example"
   ],
   "text": "ugb-example-polynomial.md",
+  "meta": {
+    "paperNumber": "1.1",
+    "paperLocation": "§1, p. 1"
+  },
   "provenance": "authored"
 }

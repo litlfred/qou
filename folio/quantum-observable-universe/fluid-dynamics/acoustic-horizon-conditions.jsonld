@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Acoustic horizon formation and gravitational emergence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-navier-stokes"
+    "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
+    "papers/quantum-observable-universe/blocks/rem-gr-aether-geometry"
   ],
   "tags": [
     "acoustic-metric",

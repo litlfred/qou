@@ -103,8 +103,7 @@ $T_w \mapsto T_{w^{-1}}$ does preserve $\tau$, but it fixes every
 generator and so does not exchange $Z$ and $N$.
 
 **Empirical confirmation.**
-[The $\alpha_5$ LP-dual crystal computation](../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json)
-verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
+Numerical evaluation of the $\alpha_5$ LP-dual crystal verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
 precision (= 570.6762 at $q_0$, = 26.8242 in ht=6 stratum, and
 exactly equal across the entire $q$-sweep).
 

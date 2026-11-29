@@ -27,7 +27,7 @@
     "1ppQ",
     "draft"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.CyclotomicStrandDoubling.cyclotomic_8_eq_cyclotomic_4_comp_X_sq",
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicStrandDoubling.cyclotomic_8_eq_cyclotomic_4_comp_X_sq",
   "text": "cyclotomic-strand-doubling.md",
   "leanSource": "cyclotomic-strand-doubling.lean",
   "provenance": "authored"

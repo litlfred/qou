@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction"
+    "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "cites": [
     "references/murphy1992",
@@ -32,7 +33,7 @@
     "elementary-symmetric-polynomial",
     "derived-coefficient"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.jm_esymm_central",
+  "leanRef": "qou:QOU.BraidKnot.jm_esymm_central",
   "text": "jucys-murphy-central-elements-qou.md",
   "leanSource": "jucys-murphy-central-elements-qou.lean",
   "provenance": "authored"

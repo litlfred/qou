@@ -1,4 +1,5 @@
 import MathlibExt.Polylogarithm
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Axiomatic Clausen function infrastructure

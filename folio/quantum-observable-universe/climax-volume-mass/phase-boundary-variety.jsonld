@@ -23,7 +23,7 @@
     "measure-zero",
     "shadow-price"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.PhaseBoundaryVariety",
+  "leanRef": "qou:QOU.BraidKnot.PhaseBoundaryVariety",
   "text": "phase-boundary-variety.md",
   "leanSource": "phase-boundary-variety.lean",
   "provenance": "authored"

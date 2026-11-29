@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mn-classical-parity-blind-table-data",
   "kind": "table",
-  "title": "Data table from rem:mn-classical-parity-blind",
+  "title": "Classical $q = 1$ Murnaghan–Nakayama character sums demonstrating proton–neutron parity blindness",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mn-classical-parity-blind"
   ],
