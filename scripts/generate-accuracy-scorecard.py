@@ -83,6 +83,11 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+def _split_md_row(row: str) -> list[str]:
+    """Split a Markdown table row on unescaped pipes; `\\|` is a literal `|`."""
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
+
+
 def _m(val: Any) -> mpf:
     """Convert a JSON string or integer/decimal token to 80-dps mpf via str."""
     return mpf(str(val))
@@ -1368,7 +1373,7 @@ def markdown_to_standalone_html(md_text: str) -> str:
             i += 1
             continue
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip()):
-            headers = [c.strip() for c in stripped.strip("|").split("|")]
+            headers = _split_md_row(stripped)
             aligns_raw = [c.strip() for c in lines[i + 1].strip().strip("|").split("|")]
             aligns = [
                 "right" if a.endswith(":") and not a.startswith(":")
@@ -1383,7 +1388,7 @@ def markdown_to_standalone_html(md_text: str) -> str:
                 out.append(f'<th style="text-align:{al}">{_inline_md_to_html(h_cell)}</th>')
             out.append("</tr></thead><tbody>")
             while i < n and lines[i].strip().startswith("|"):
-                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                cells = _split_md_row(lines[i].strip())
                 out.append("<tr>")
                 for col_i, c_val in enumerate(cells):
                     al = aligns[col_i] if col_i < len(aligns) else "left"
