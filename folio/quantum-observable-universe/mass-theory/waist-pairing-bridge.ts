@@ -13,7 +13,7 @@ export default remark({
       body:
         "Bean `qou-g2ph`; owner cards 2026-11-29 (\"Bridge subsection before ILP\", \"Beside it, say they differ\"). " +
         "Lean: `QOU/BringsSurface/HermitianSquarePositivity.lean`, `SeminormalHermitian.lean`, `TraceRelaxation.lean`, " +
-        "`GramConeMismatch.lean`, `PatchLocality.lean`, `PachnerInvariantCounts.lean`, `GluedKnotModels.lean`. " +
+        "`GramConeMismatch.lean`, `BlockConeIdempotents.lean`, `PatchLocality.lean`, `PachnerInvariantCounts.lean`, `GluedKnotModels.lean`. " +
         "Probe `computations/probes/icosahedral_volume/gram_vs_block_cone.py` (selection under both cones at q0); " +
         "`seminormal_symmetrizer.py` (symmetrizer for all shapes n <= 7). The global symmetrizer is proved in `GlobalSymmetrizer.lean` (`gsym_symmetrizes`, `gsym_pos`, `seminormal_word_pos'`). " +
         "Constraint comparison: `atoms_block_cone.py` (nucleons and Z = 1..20 under the three cones; stability counts 8, 16, 10 of 20). " +
