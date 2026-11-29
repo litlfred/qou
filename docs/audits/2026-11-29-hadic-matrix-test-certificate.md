@@ -70,22 +70,38 @@ always (6,3) or (5,4), and the trivial block (9) certifies at K ≤ 3.
 7. **Alone conditions.** These use the scalar ladder from the polytope thread on the
    content-stripped polynomial q^{2k+2}χ_(2,1)(V^k).
 
-## Named hypotheses and what is not proved here
+## Named hypotheses: status after the follow-up (same day)
 
-- **H-TL (block identification).** The link-pattern module (9−k,k) is isomorphic to the
-  seminormal block (9−k,k) that the corpus uses. Evidence: exact equality of all
-  243 × 5 basis traces at q0 (polytope thread, `tlcheck.py`), and here the identical
-  27-state pass set. This is the standard Temperley–Lieb quotient of H_n on two-row
-  blocks, but this run does not prove it.
-- **Uniqueness of the invariant form up to a positive scalar** (Schur's lemma for an
-  absolutely irreducible block). This makes the meander-form test equal to the
-  orthogonal-form test, given that G is positive definite at q0, which is checked exactly.
-- **The 27-word expansion** relies on the cubic relation and on commuting windows. Both
-  are proved in the polytope thread (qou PR 10243).
-- All verdicts are at the 50-digit rational q0, not at the real number it pins.
-- The tail bound is a priori: it uses only absolute values of basis-level coefficients,
-  never the exact value at q0. A sharper bound that uses state-level coefficients would
-  lower the orders, but it has not been tried.
+- **H-TL (block identification): proved at q0 by an exact identity.**
+  `tl_seminormal_iso.py` constructs, for each of the five blocks, an invertible U over ℚ with
+  σ_g^TL U = U σ_g^SN for g = 1..8 at the rational q0. Here σ^SN is the corpus's natural
+  seminormal form; the script checks it against `seminormal_matrices_qrat` on (9), (8,1) and
+  (7,2). The script also checks that Uᵀ G U is diagonal, positive and σ^SN-invariant, so
+  Uᵀ(G W + Wᵀ G)U = G' W_SN + W_SNᵀ G' with G' the diagonal metric that conjugates the
+  natural form into the orthogonal one. The meander-form test and the orthogonal-form test
+  are therefore congruent block by block.
+- **Uniqueness of the invariant form (Schur): no longer needed.** The exact check on Uᵀ G U
+  replaces it.
+- **Descartes eigenvalue count: replaced by certificates.** `certify_ldl.py` re-certifies
+  every recorded verdict without counting eigenvalues:
+  - a pass is certified by an exact factorisation Y − mI = L diag(D) Lᵀ with L unit
+    lower triangular and every D_i > 0 (Lean: `qf_pos_of_ldl`);
+  - a fail is certified by an exact rational vector w with wᵀ(Y + mI)w < 0 (the hypothesis
+    of `neg_of_margin`).
+
+  The margin m is rounded up to a 2⁻⁶⁴ grid, which is conservative for both kinds of
+  certificate. Result over all 3087 states:
+  - 15 435 exact-truth block verdicts (3195 pass, 12 240 fail) and 1771 order-K verdicts
+    (1539 pass, 232 fail) all produce a checked certificate;
+  - none is missing and none disagrees.
+- **The 27-word expansion** still rests on the cubic relation and on commuting windows, both
+  proved in the polytope thread (qou PR 10243).
+- **Scope, not a hypothesis.** All verdicts are at the 50-digit rational q0, not at the real
+  number it pins.
+
+What is left outside Lean is exact integer and rational arithmetic in Python: the
+factorisation identities, the pivot signs, the witness forms and the intertwining identities.
+It is all computation; no further hypothesis remains.
 
 ## Files
 
@@ -99,6 +115,9 @@ All under `computations/hadic_matrix_test/` (python-flint, no floating point).
   4 cores). Resumes from `ladder_K30.jsonl`.
 - `ladder_K30.jsonl`: per state, the alone orders and, per block, the certification
   order, verdict, exact verdict and ladder history.
+- `tl_seminormal_iso.py`: the H-TL intertwiners (seconds).
+- `certify_ldl.py`: the LDLᵀ / witness certificates (≈ 1.5 h on 4 cores); output
+  `ldl_certificates.jsonl`.
 - `analyze.py [reading2-full-pass-states-A3.json]`: the summary above; the optional argument
   is the collisions thread's MPFR pass list to compare against.
 
@@ -106,7 +125,8 @@ The certificate logic is formalised, sorry-free, in
 `QOU/Confinement/MatrixTestCertificate.lean`: `pos_of_margin` and `neg_of_margin`
 (soundness of the pass and fail certificates), and `qf_sum_smul_le`,
 `qf_abs_le_rowSum`, `qf_abs_le_of_frobenius` (assembly of τ). The exact eigenvalue count
-at t0 and H-TL are not formalised.
+at t0 is done by `certify_ldl.py` (exact arithmetic), and `qf_pos_of_ldl` turns its
+factorisations into positive definiteness.
 
 ## Per-block certification orders of the 27 passes
 

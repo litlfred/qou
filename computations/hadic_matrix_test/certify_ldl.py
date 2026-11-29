@@ -63,6 +63,9 @@ def certify(Xnum, den, tau, want):
     d = Xnum.nrows()
     Y, scale, err = H.round_mat(Xnum, den)
     m = tau * scale + err
+    # replace m by an upper bound with a 2^64 denominator; a larger margin is conservative for
+    # both the pass and the fail certificate, and it keeps the elimination's fractions small
+    m = fmpq(-((-m.p * (1 << 64)) // m.q), 1 << 64)
     Yi = [[fmpq(int(Y[i, j])) for j in range(d)] for i in range(d)]
     if want == 1:
         A = [[Yi[i][j] - (m if i == j else 0) for j in range(d)] for i in range(d)]
