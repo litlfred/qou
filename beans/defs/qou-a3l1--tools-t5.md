@@ -1,14 +1,14 @@
 ---
 # qou-a3l1
 title: '[TOOLS T5] Wrap the 170 content-wired producers as Tool nodes (downstream = witness)'
-status: completed
+status: todo
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-11-29T10:19:20Z
+updated_at: 2026-11-29T10:19:38Z
 parent: qou-k3er
 ---
 
@@ -89,3 +89,6 @@ https://github.com/litlfred/qou/pull/10299
 
 
 ## 2026-11-29 — merged in PR #10299
+
+
+Correction: only the regeneration landed. The coverage check (every content-wired producer has a Tool) and the producer-to-witness edge check are still open.
