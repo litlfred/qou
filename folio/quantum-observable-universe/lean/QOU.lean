@@ -2199,6 +2199,12 @@ import QOU.Nuclear.CoulombIsospinChannel
 import QOU.Nuclear.CoulombRingLedger
 import QOU.Nuclear.CoulombRingMu
 import QOU.Nuclear.CoulombBlockSize
+import QOU.Nuclear.T3BondCountStrandReuse
+import QOU.Nuclear.ClosedShellOscillatorIdentity
+import QOU.Nuclear.IsospinCountLogShape
+import QOU.Nuclear.CoulombPairCountRho
+import QOU.Nuclear.TransferMatrixNoSurfaceTerm
+import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.IsobaricBetaWritheCoulombStep
 import QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand
 import QOU.StandardModel.ElectroweakConditionalDischarge
