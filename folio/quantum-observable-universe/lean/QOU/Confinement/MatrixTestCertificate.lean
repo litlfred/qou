@@ -22,9 +22,13 @@
   maximum absolute row sum when symmetric (`qf_abs_le_rowSum`) or by any
   `N ≥ 0` with `N² ≥ Σ Aᵢⱼ²` (`qf_abs_le_of_frobenius`).
 
-  Everything is over a generic ordered field.  The computation that checks
-  the hypotheses at `t₀` (an exact characteristic-polynomial sign count)
-  is not formalised here; it supplies the hypotheses of these lemmas.
+  The positivity hypothesis of `pos_of_margin` is discharged by an exact `L D Lᵀ`
+  factorisation with positive pivots (`qf_pos_of_ldl`).
+
+  Everything is over a generic ordered field.  The exact arithmetic that
+  checks the hypotheses at `t₀` (the factorisation identity, the pivot
+  signs, a witness vector's quadratic form) is done by
+  `computations/hadic_matrix_test/certify_ldl.py`, not in Lean.
 
   General mathematics only: no measured number enters any statement.
 
@@ -34,6 +38,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.Linarith
 
 namespace QOU.Confinement.MatrixTestCertificate
@@ -180,5 +185,66 @@ theorem qf_abs_le_rowSum (A : Matrix n n R) (hsym : ∀ i j, A i j = A j i)
         Finset.sum_le_sum fun i _ =>
           mul_le_mul_of_nonneg_right (hr i) (mul_self_nonneg (v i))
     _ = r * lenSq v := by rw [lenSq, Finset.mul_sum]
+
+/-! ### Exact positivity certificate: an `L D Lᵀ` factorisation
+
+These replace the eigenvalue count.  The computation exhibits `Y - m I = L diag(D) Lᵀ`
+with `L` unit lower triangular and every `D r > 0`, checked entry by entry in exact
+arithmetic; `qf_pos_of_ldl` turns that into positive definiteness, which is the
+hypothesis `hX` of `pos_of_margin`.  A failure is certified by one rational vector, the
+hypothesis of `neg_of_margin`. -/
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- The quadratic form of `L diag(D) Lᵀ` is `Σ_r D_r ((Lᵀ v)_r)²`. -/
+theorem qf_eq_ldl (A L : Matrix n n R) (D : n → R)
+    (hA : ∀ i j, A i j = ∑ r, L i r * D r * L j r) (v : n → R) :
+    qf A v = ∑ r, D r * (∑ i, L i r * v i) ^ 2 := by
+  have e : ∀ r, D r * (∑ i, L i r * v i) ^ 2 = ∑ i, ∑ j, v i * (L i r * D r * L j r) * v j := by
+    intro r
+    rw [pow_two, Finset.sum_mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  simp only [e, qf, hA, Finset.mul_sum, Finset.sum_mul]
+  exact (Finset.sum_congr rfl fun i _ => Finset.sum_comm).trans Finset.sum_comm
+
+/-- **Sylvester-free positivity.** A unit lower-triangular `L D Lᵀ` factorisation
+with positive pivots gives a positive definite quadratic form. -/
+theorem qf_pos_of_ldl {d : ℕ} (A L : Matrix (Fin d) (Fin d) R) (D : Fin d → R)
+    (hA : ∀ i j, A i j = ∑ r, L i r * D r * L j r)
+    (hlow : ∀ i j, i < j → L i j = 0) (hone : ∀ i, L i i = 1)
+    (hD : ∀ r, 0 < D r) : ∀ v, v ≠ 0 → 0 < qf A v := by
+  intro v hv
+  rw [qf_eq_ldl A L D hA v]
+  have hne : (Finset.univ.filter fun i => v i ≠ 0).Nonempty := by
+    by_contra h
+    apply hv
+    funext i
+    by_contra hi
+    exact h ⟨i, by simpa using hi⟩
+  set r := (Finset.univ.filter fun i => v i ≠ 0).max' hne with hr
+  have hvr : v r ≠ 0 := by
+    have := Finset.max'_mem _ hne
+    simpa using this
+  have hbig : ∀ i, r < i → v i = 0 := by
+    intro i hi
+    by_contra h
+    have : i ≤ r := Finset.le_max' _ i (by simp [h])
+    exact absurd hi (not_lt.mpr this)
+  have hw : ∑ i, L i r * v i = v r := by
+    rw [Finset.sum_eq_single r]
+    · rw [hone, one_mul]
+    · intro i _ hir
+      rcases lt_or_gt_of_ne hir with h | h
+      · rw [hlow i r h, zero_mul]
+      · rw [hbig i h, mul_zero]
+    · simp
+  have hterm : 0 < D r * (∑ i, L i r * v i) ^ 2 := by
+    rw [hw]; exact mul_pos (hD r) (by positivity)
+  calc (0 : R) < D r * (∑ i, L i r * v i) ^ 2 := hterm
+    _ ≤ ∑ s, D s * (∑ i, L i s * v i) ^ 2 :=
+        Finset.single_le_sum (f := fun s => D s * (∑ i, L i s * v i) ^ 2)
+          (fun s _ => mul_nonneg (hD s).le (sq_nonneg _)) (Finset.mem_univ r)
 
 end QOU.Confinement.MatrixTestCertificate
