@@ -57,6 +57,8 @@ Level one (unconditional):
   on it. `hpos` at the Jones parameter `ε = 1/δ` is Jones' positivity theorem (positive for
   `δ ≥ 2` or `δ = 2cos(π/k)`); for other `δ` the trace is not positive at some level, and by
   `exists_law_iff` no representing law exists there whenever `hann` holds.
+  For `δ = q + q⁻¹ ≥ 2`, `ε = 1/δ`, `QCltMarkovJonesPositivity` proves `hpos` and gives the
+  Kolmogorov bound for a law built on the spin chain, without `hann`.
   -- Ref: [jones1983]; [wenzl1988] (locators not checked here)
 * `TreeGraphBound T` and `FMNCorollary30` are hypotheses, as in their own files.
 * At `ε = 0`, `v = 0`, so `lawS_kolmogorov` does not apply (its `hv` fails).
