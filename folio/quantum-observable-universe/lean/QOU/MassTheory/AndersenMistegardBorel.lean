@@ -75,6 +75,26 @@ definition of `Z₀` and with its proof. The pole set (5) does not depend on the
   `w = 0` (the branch point `ζ = 0`) is excluded. "The Ohtsuki series" clause is not modelled:
   the normalisation of Ohtsuki's series is not available; `Z₀` is the series of clause 1.
 
+## Errata (departures from the source)
+
+Every place this file departs from the printed source is listed here, and is marked
+`-- Erratum (x)` at the declaration that uses it.
+**Status of every entry: unconfirmed reading.** The owner ruled on 2026-11-29 that these are
+flagged as unconfirmed until the source PDF is checked. A statement here that rests on an
+entry is the source's result *under that reading*, not the result as printed.
+
+(a) *Eq. (4), the constant on the right.* Printed: `iκ/(4π)`. Used: `κ/(4πi)`, the constant
+given by the paper's own definition of `Z₀` (`WRTSeifert.tex` l. 43) and its eq. (BORELLO); the
+printed middle expression is a further factor `−16` off (`borel_constant_mismatch`, proved).
+Used in `BorelClause` (clause 2). Clause 3, the pole set, does not depend on it.
+
+## Provenance
+
+Source: Andersen–Mistegård, arXiv:1811.05376v4, from the TeX source held at
+`library/arxiv-1811.05376v4/source/` (`files/Intro.tex` l. 87–103, `WRTSeifert.tex`). The
+statement follows that text. Every change from it is the erratum above or a reading under
+"Other readings". Added 2026-11-29.
+
 ## Base ring (§7c)
 
 `ℂ`: WRT invariants, Chern–Simons values and the Borel plane are complex in the source.
@@ -368,6 +388,7 @@ def HasAsymptoticExpansion (Z : X.csStar → Polynomial ℂ) (c : ℕ → ℂ) :
         - ∑ l ∈ range N, c l * (k : ℂ) ^ (-((l : ℂ) + 1 / 2)))
       =O[atTop] fun k : ℕ => (k : ℝ) ^ (-((N : ℝ) + 1 / 2))
 
+-- Erratum (a): constant `κ/(4πi)`, not the printed `iκ/(4π)` of eq. (4).
 /-- Clause 2 for coefficients `c`: near `0`, with `s = √ζ`,
 `s · B(Z₀)(ζ) = Σ_l c_l s^{2l}/Γ(l+½) = (κ/(4πi)) ∏ sinh(κs/p_j) / sinh(κs)^{n−2}`
 (constant corrected as in the module docstring). -/
@@ -385,6 +406,7 @@ def PoleClause : Prop :=
 end SeifertWRTData
 
 open SeifertWRTData in
+-- Erratum (a) applies to clause 2 (`BorelClause`); clauses 1 and 3 are as printed.
 /-- **Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree
 `≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel
 transform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is
