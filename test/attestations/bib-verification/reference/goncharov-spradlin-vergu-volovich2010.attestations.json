@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "goncharov-spradlin-vergu-volovich2010",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 521,
+      "entry": {
+        "id": "goncharov-spradlin-vergu-volovich2010",
+        "source": {
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1006.5703"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Bibliographic metadata checked through the web-search route (see folio/references/goncharov-spradlin-vergu-volovich2010.json note). Full text NOT read and NOT ingested: arxiv.org, export.arxiv.org, doi.org and publisher hosts return 403 from the agent proxy (2026-11-29). Locators below are from abstract pages or rendered-HTML excerpts; confirm against the PDF before citing a theorem number.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "The symbol is the map from an iterated integral to its word of letters (the maximal coproduct iterate); it is the standard 'invariant attached to a word' and the integrability condition is a closure condition on adjacent letters.",
+          "keyResults": [
+            {
+              "locator": "\u00a7III.2 eqs. (10)-(14), (16); \u00a7III.3 eq. (17)",
+              "statement": "The symbol of a weight-k iterated integral of dlog R_i is R_1\u2297\u2026\u2297R_k; S(Li_k(z)) = -(1-z)\u2297z\u2297\u2026\u2297z.",
+              "useForFolio": "Mapping note for the owner question on a higher analogue of S-polynomials/Gr\u00f6bner bases intermediating with polylogarithms and path-ordered exponentials (gs-polylog mapping.md, 2026-11-29).",
+              "targets": [
+                "QOU.MathlibExt (MagnusChenAndAssociatorConjugation.lean)",
+                "QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA (PR #10310)"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "PDF needed in uploads/ (host blocked from sandbox).",
+              "target": "library/"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}
