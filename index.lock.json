@@ -1,6 +1,6 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-11-29T17:27:09Z",
+  "pinnedAt": "2026-11-29T17:54:52Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
@@ -10,7 +10,7 @@
     {
       "harness": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "ref": "2233fb3d5e82e74841c04a2170d2734c1868c2b1"
+      "ref": "02d74a923e7d46a159ccb060572355078204ae71"
     },
     {
       "harness": "cat-harness",
@@ -20,7 +20,7 @@
     {
       "harness": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "ref": "a4f19c4c09fd4e4152c755277248ec2c8d9de3cb"
+      "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401"
     },
     {
       "harness": "bootstrap",
@@ -136,7 +136,7 @@
     {
       "instance": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "sha": "a4f19c4c09fd4e4152c755277248ec2c8d9de3cb",
+      "sha": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
       "upstreamRoot": "",
       "path": "cat-harness-tools",
       "via": "cat-harness-tools",
@@ -158,14 +158,14 @@
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-11-29",
-        "ref": "a4f19c4c09fd4e4152c755277248ec2c8d9de3cb",
+        "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
         "approver": "declared"
       }
     },
     {
       "instance": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "sha": "2233fb3d5e82e74841c04a2170d2734c1868c2b1",
+      "sha": "02d74a923e7d46a159ccb060572355078204ae71",
       "upstreamRoot": "",
       "path": "folio-assistant-core",
       "via": "folio-assistant-core",
@@ -179,8 +179,8 @@
           "id": "*",
           "path": "folio-assistant-core",
           "upstreamPath": ".",
-          "treeDigest": "ea93a33735bb106eba9bc799890ba12111bc878911d04400b5eb35c8a96a71ec",
-          "files": 1621,
+          "treeDigest": "69fcdfb5d6af314676fa5ab758986d54c0363642dfd09d800a20dd3bbc3b394a",
+          "files": 1623,
           "except": [
             "board",
             "collab",
@@ -194,7 +194,7 @@
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-11-29",
-        "ref": "2233fb3d5e82e74841c04a2170d2734c1868c2b1",
+        "ref": "02d74a923e7d46a159ccb060572355078204ae71",
         "approver": "declared"
       }
     },
