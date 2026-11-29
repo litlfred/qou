@@ -181,7 +181,7 @@ addEventListener("DOMContentLoaded", () => {
 <div class="fa-front-main">
 <div class="fa-front">
 <p class="fa-authors">Frederick Carl Leitner</p>
-<p class="fa-date">2026-11-29 <span class="fa-date-commit">(commit <code>68921114cf8</code>)</span></p>
+<p class="fa-date">2026-11-29 <span class="fa-date-commit">(commit <code>d8e2f262e61</code>)</span></p>
 <section class="fa-abstract" aria-label="摘要"><p class="fa-abstract-title">摘要</p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -3389,8 +3389,8 @@ cancels. What remains is the action computed with <code class="language-math mat
 </li>
 <li>
 <p><strong>Gauge (vary <code class="language-math math-inline">\nabla</code>)</strong>: <code class="language-math math-inline">\delta\mathfrak{S}_q / \delta\nabla = 0</code> yields the <em>categorical Yang--Mills equation</em>:</p>
-<pre><code class="language-math math-display">  \nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla] =  J_\psi,</code></pre>
-<p>where <code class="language-math math-inline">J_\psi = \psi^* \otimes D_\nabla\psi - D_\nabla\psi^* \otimes \psi</code> is the matter current.</p>
+<pre><code class="language-math math-display">  d_\nabla \star_q F_\nabla =  \star_q J_\psi,</code></pre>
+<p>an equation between <code class="language-math math-inline">\mathrm{End}(A)</code>-valued <code class="language-math math-inline">(n-1)</code>-forms, where <code class="language-math math-inline">d_\nabla</code> is the covariant exterior derivative and the matter current <code class="language-math math-inline">J_\psi \in \Omega^1(A)</code> is defined by <code class="language-math math-inline">\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi) = \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)</code>. In the abelian case it is <code class="language-math math-inline">d \star F = \star J</code>, the Ampère--Maxwell law.</p>
 </li>
 <li>
 <p><strong>Matter (vary <code class="language-math math-inline">\psi</code>)</strong>: <code class="language-math math-inline">\delta\mathfrak{S}_q / \delta\psi = 0</code> yields the <em><a class="refterm" href="#term-categorical-transport">categorical transport equation</a></em>:</p>
@@ -3419,13 +3419,19 @@ which any admissible stress-energy endomorphism must satisfy.</p>
 <p><em>Item (2): Vary <code class="language-math math-inline">\nabla</code>.</em>
 The gauge term
 <code class="language-math math-inline">\int_A \circ \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)</code>
-depends on <code class="language-math math-inline">\nabla</code> through <code class="language-math math-inline">F_\nabla = \nabla^2</code>.  A standard
-computation using <code class="language-math math-inline">\delta F_\nabla = \nabla(\delta\nabla)</code> and
-integration by parts (via non-degeneracy of <code class="language-math math-inline">\int_A</code>) yields
-<code class="language-math math-inline">\nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla] = J_\psi</code>.
-The commutator term <code class="language-math math-inline">q \cdot [F_\nabla, \star_q F_\nabla]</code> arises from
-the non-commutativity of the <code class="language-math math-inline">q</code>-deformed wedge product; it vanishes
-when <code class="language-math math-inline">q = 1</code> (the abelian/<a class="refterm" href="#term-classical-limit-functor">classical limit</a>).</p>
+depends on <code class="language-math math-inline">\nabla</code> through <code class="language-math math-inline">F_\nabla = \nabla^2</code>, with
+<code class="language-math math-inline">\delta F_\nabla = d_\nabla(\delta\nabla)</code>.  Integrating by parts
+(via non-degeneracy of <code class="language-math math-inline">\int_A</code>) moves <code class="language-math math-inline">d_\nabla</code> onto
+<code class="language-math math-inline">\star_q F_\nabla</code>, and the matter term contributes
+<code class="language-math math-inline">\int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)</code> by the
+definition of <code class="language-math math-inline">J_\psi</code>.  Requiring the sum to vanish for every
+<code class="language-math math-inline">\delta\nabla</code> gives <code class="language-math math-inline">d_\nabla \star_q F_\nabla = \star_q J_\psi</code>.
+Both sides are <code class="language-math math-inline">(n-1)</code>-forms, as <code class="language-math math-inline">\star_q</code> maps <code class="language-math math-inline">k</code>-forms to
+<code class="language-math math-inline">(n-k)</code>-forms.  In the abelian case on a finite cochain complex this
+step is <code>QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange</code>.
+Whether a <code class="language-math math-inline">q</code>-correction of degree <code class="language-math math-inline">n-1</code> is added for <code class="language-math math-inline">q \neq 1</code> is
+open: it would come from the failure of <code class="language-math math-inline">\wedge_q</code> to be graded
+commutative, and <code class="language-math math-inline">\wedge_q</code> is not defined in this setting.</p>
 <p><em>Item (3): Vary <code class="language-math math-inline">\psi</code>.</em>
 The matter term <code class="language-math math-inline">\int_A(\psi^* \cdot D_\nabla\psi)</code> is quadratic
 in the field: linear in <code class="language-math math-inline">\psi</code> and linear in <code class="language-math math-inline">\psi^*</code>.  Treating

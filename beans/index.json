@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1739,
+      "count": 1743,
       "unit": "open beans"
     }
   },
@@ -10571,7 +10571,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:40:00Z",
-      "updatedAt": "2026-11-29T18:21:00Z",
+      "updatedAt": "2026-11-29T19:40:00Z",
       "preview": "PR #10404 proves one step (`StellarRefinement.stellar_exact`) and order-independence of two eliminations over a ring (`NonabelianKron.elim_comm`). Missing: Kron reduction onto S' of the Kron reduction onto S equals Kron onto S' (field version, nested subtypes), hence one refinement of every triangle at once is undone exactly; then apply to the (2,4,5) barycentric triangulation of Bring's {5,4} map",
       "file": "beans/defs/qou-1bh0--iterate-the-kennelly-stellar-refinement-over.md"
     },
@@ -16385,6 +16385,20 @@
       "updatedAt": "2026-11-29T10:23:45Z",
       "preview": "`computations/delta_lambda_full_variance_phase5e_1.py:321` emits a numpy matrix:\n\n    builder.add_data(\"gram_inverse_H3\", gram_inv.tolist())\n    builder.add_data(\"gram_inverse_condition_number\", float(np.linalg.cond(gram_inv)))\n\nBoth sit inside a `try/except` whose handler prints *\"Gram inverse load failed\"*.\nIn the committed witness **both fields are absent** — the load was failing. In\nthis conta",
       "file": "beans/defs/qou-4fj6--delta-lambda-full-variance-phase5e-1-emits-a-numpy.md"
+    },
+    {
+      "id": "qou-4fpv",
+      "title": "Open: a degree-(n−1) q-correction to the categorical Yang–Mills equation d_∇⋆_qF = ⋆_qJ_ψ",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-ddmn",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T19:35:48Z",
+      "updatedAt": "2026-11-29T19:35:48Z",
+      "preview": "Owner ruling 2026-11-29 (card 'Apply, keep a q-term as open'): prop:variational-equations item (2) is now d_∇⋆_qF_∇ = ⋆_qJ_ψ, and the old q·[F,⋆_qF] term (an n-form) is dropped. Open: whether, for q ≠ 1, the variation of ∫_A tr_A(F ∧_q ⋆_q F) contributes an extra (n−1)-form term because ∧_q fails to be graded commutative. First step: give ∧_q a definition on Ω(A) in this setting (it is used but no",
+      "file": "beans/defs/qou-4fpv--open-a-degree-n1-q-correction-to-the-categorical-y.md"
     },
     {
       "id": "qou-4fqg",
@@ -41895,6 +41909,20 @@
       "file": "beans/defs/qou-g1zx--add-reference-for-171004865v2pdf-at-conjthree-knot.md"
     },
     {
+      "id": "qou-g2ph",
+      "title": "Two-photon model: chiral and anti-chiral q-tetrahedra glued on a shared face",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T19:45:00Z",
+      "updatedAt": "2026-11-29T19:46:00Z",
+      "preview": "Write-up: docs/audits/2026-11-29-bring-icosahedral-volume-options.md section 6. Lean: QOU/BraidsAndKnots/QTetrahedronChirality.lean. Proved: oriented face gluing forces chiral against anti-chiral; photon face selection {0,2,4} with 9 two-to-two channels; quantum integers are bar-invariant, so the 6j weight is blind to chirality and the twist is not; the 2-3 move keeps the boundary but changes the ",
+      "file": "beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md"
+    },
+    {
       "id": "qou-g2wr",
       "title": "Read GGM 2012.00062 / GGMW 2111.04763 for the REAL part of the 5₂ sum rule",
       "status": "completed",
@@ -64517,7 +64545,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T12:00:00Z",
-      "updatedAt": "2026-11-29T19:10:35Z",
+      "updatedAt": "2026-11-29T19:37:52Z",
       "preview": "Mirror of issue #10323 (owner pick A + B + D, \"lean all you can\", 2026-11-29). Branch claude/project-thread-z2x41a.\n\n- A: Lean, cumulants of S_n = sum(e_i - eps) under a Markov trace on the TL tower are affine in n. File QOU/Observations/QCltMarkovCumulants.lean (kappa3 = n(delta-2eps)v; kappa4 = n(mu4 - 2 delta eps v - 3v^2) + 2 delta eps v).\n- B: ingest FMN mod-phi II (1705.10485), Brandao-Crame",
       "file": "beans/defs/qou-qc3e--error-controlled-averaging-for-trm-cumulant-linea.md"
     },
@@ -70046,6 +70074,20 @@
       "updatedAt": "2026-11-21T15:11:04Z",
       "preview": "Cross-check the folio's colored Jones / Markov-trace values for (sigma_1 sigma_2^{-1})^2 and (sigma_1 sigma_2^{-1})^3 against the arc-graph state-sum this paper computes for 3-braid closures. A disagreement would be a real finding; an agreement is a corroboration only.\n\nSource: `library/arxiv-2209.06973v1/On_the_geometry_of_two_state_models_for_the_colore.pdf` — no `references.ts` entry yet\nReleva",
       "file": "beans/defs/qou-spds--cross-check-on-the-geometry-of-two-state-models-fo.md"
+    },
+    {
+      "id": "qou-spr1",
+      "title": "Sprint cycles: swarm manager, merge train, handover and a near-final build per sprint",
+      "status": "todo",
+      "type": "feature",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T19:40:00Z",
+      "updatedAt": "2026-11-29T19:40:00Z",
+      "preview": "Owner, 2026-11-29 19:38Z: \"keep merging and i want a near final build on currnent sprint (add bean to create srpint cycles w/ swmar mananger, handover, etc.)\". Also: \"just make sure abrupt shutfowns are coming\" — sessions end without warning when budget runs out.\n\nMake the 2026-11-29 merge-train day a repeatable cycle:\n1. **Sprint open**: a swarm manager names the sprint goal, the threads, and one",
+      "file": "beans/defs/qou-spr1--sprint-cycles-with-swarm-manager-and-handover.md"
     },
     {
       "id": "qou-sptw",
@@ -78226,6 +78268,20 @@
       "updatedAt": "2026-11-29T18:55:00Z",
       "preview": "896 S3 declarations touch neither ℝ nor ℂ. They reach Zorn only through Mathlib linear algebra: Module.finrank, Nat.card, instIsSimpleModule, Module.Free.of_divisionRing and Module.instFiniteDimensionalOfIsReflexive. Biggest groups: BraidKnotOctonion 261, HeckeTemperleyLieb 165, QOU.Hecke 98, QOU.BraidKnot 76, MathlibExt 56. Options per site: (A) Fintype.card of an explicit basis instead of finran",
       "file": "beans/defs/qou-wb99--isolate-zorn-on-the-algebraic-side.md"
+    },
+    {
+      "id": "qou-wb9b",
+      "title": "Slice B of qou-wb99: clear the finrank uses that sit only inside proofs",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-wb99",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T19:40:00Z",
+      "updatedAt": "2026-11-29T19:40:00Z",
+      "preview": "The owner chose option A on 2026-11-29 (\"A... but keep going on analysis and derivation\").\n\nMathlib defines `Module.finrank` through `Cardinal`, so any declaration whose statement names `finrank` reaches Zorn whatever its proof does. Of the 184 algebraic Zorn roots through `Module.finrank`, 134 name it in the statement. Leave those as they are: restating them with basis counts is option B and need",
+      "file": "beans/defs/qou-wb9b--finrank-proof-only-zorn-users.md"
     },
     {
       "id": "qou-wbtz",
@@ -91452,14 +91508,14 @@
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
         "status": "in-progress",
         "epics": 6,
-        "total": 7,
+        "total": 8,
         "closed": 1,
-        "open": 6,
+        "open": 7,
         "inProgress": 1,
-        "todo": 5,
+        "todo": 6,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.14285714285714285
+        "share": 0.125
       },
       {
         "id": "qou-b86f",
@@ -91512,14 +91568,14 @@
         "file": "beans/defs/b9cj--open-conjecture-class-lean-carriers-ledger-epic.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 516,
+        "total": 517,
         "closed": 165,
-        "open": 343,
-        "inProgress": 7,
+        "open": 344,
+        "inProgress": 8,
         "todo": 335,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3248031496062992
+        "share": 0.3241650294695481
       },
       {
         "id": "qou-0uga",
@@ -91527,14 +91583,14 @@
         "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
         "status": "in-progress",
         "epics": 10,
-        "total": 272,
+        "total": 273,
         "closed": 90,
-        "open": 182,
+        "open": 183,
         "inProgress": 5,
-        "todo": 177,
+        "todo": 178,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.33088235294117646
+        "share": 0.32967032967032966
       },
       {
         "id": "qou-5vkl",
@@ -91552,9 +91608,9 @@
         "share": 0.6587155963302752
       }
     ],
-    "orphanOpen": 6,
-    "openTotal": 1739,
-    "coveredOpen": 1724,
+    "orphanOpen": 7,
+    "openTotal": 1743,
+    "coveredOpen": 1727,
     "duplicateIds": 0
   }
 }

@@ -36558,6 +36558,11 @@
           "size": "6.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarAll.lean",
+          "bytes": 8929,
+          "size": "8.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarMany.lean",
           "bytes": 5742,
           "size": "5.6 KB"
@@ -36566,6 +36571,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarRefinement.lean",
           "bytes": 4255,
           "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarTower.lean",
+          "bytes": 9109,
+          "size": "8.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/VoltageLaw.lean",
@@ -39478,6 +39488,11 @@
           "size": "4.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QTetrahedronChirality.lean",
+          "bytes": 9099,
+          "size": "8.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QuantumIntBarSymmetric.lean",
           "bytes": 6231,
           "size": "6.1 KB"
@@ -40231,6 +40246,21 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLatticeSpanFiniteQuotient.lean",
           "bytes": 5855,
           "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftedGreen.lean",
+          "bytes": 9615,
+          "size": "9.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftedStellar.lean",
+          "bytes": 6948,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftedTower.lean",
+          "bytes": 1878,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftedTriangulation.lean",
@@ -42239,8 +42269,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/variational_equations.lean",
-          "bytes": 3947,
-          "size": "3.9 KB"
+          "bytes": 4134,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/volume_from_rigidity.lean",
@@ -45238,6 +45268,11 @@
           "size": "13.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/HeckePairTraces.lean",
+          "bytes": 12542,
+          "size": "12.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/HeckeRep.lean",
           "bytes": 14278,
           "size": "13.9 KB"
@@ -45266,6 +45301,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/HodgeWeilRealStructure.lean",
           "bytes": 7831,
           "size": "7.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/HoefsmitOrth42.lean",
+          "bytes": 114763,
+          "size": "112.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/HolonomyConnectionSplit.lean",
@@ -47006,6 +47046,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/YoungIdempotent.lean",
           "bytes": 6878,
           "size": "6.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/YoungTL6.lean",
+          "bytes": 61946,
+          "size": "60.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ZHabiroCauchy.lean",
@@ -49599,13 +49644,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenKolmogorov.lean",
-          "bytes": 9100,
-          "size": "8.9 KB"
+          "bytes": 9372,
+          "size": "9.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenMarkov.lean",
-          "bytes": 10351,
-          "size": "10.1 KB"
+          "bytes": 10445,
+          "size": "10.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenSharp.lean",
+          "bytes": 26028,
+          "size": "25.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenSharpFourier.lean",
+          "bytes": 7208,
+          "size": "7.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenSharpKernel.lean",
+          "bytes": 11831,
+          "size": "11.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenSharpMarkov.lean",
+          "bytes": 10174,
+          "size": "9.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenSmoothing.lean",
@@ -49691,6 +49756,11 @@
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovSpectralMeasure.lean",
           "bytes": 23514,
           "size": "23.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTopWindow.lean",
+          "bytes": 6785,
+          "size": "6.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTreeBound.lean",
@@ -107544,8 +107614,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations-proof.md",
-          "bytes": 2156,
-          "size": "2.1 KB"
+          "bytes": 2490,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations-proof.qa.json",
@@ -107564,13 +107634,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations.lean",
-          "bytes": 3893,
+          "bytes": 3930,
           "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations.md",
-          "bytes": 1030,
-          "size": "1.0 KB"
+          "bytes": 1264,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations.qa.json",
