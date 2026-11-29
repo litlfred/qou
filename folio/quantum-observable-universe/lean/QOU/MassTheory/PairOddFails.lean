@@ -127,12 +127,13 @@ theorem eventually_neg_even (a b c : ℝ) (hμ : μ < -1) (hν : |ν| ≤ 1) (hb
 /-! ### The `(4,2)` block of the pair `(3,3,m)` -/
 
 /-- `χ₁, χ₂, χ₃` of the `(4,2)` block, polynomials in `x` (exact interpolation, see module doc). -/
-def chi42_1 (x : ℝ) : ℝ := -x ^ 4 - 6 * x ^ 3 - 8 * x ^ 2 - 2 * x + 1
+def chi42_1 {R : Type*} [CommRing R] (x : R) : R :=
+  -x ^ 4 - 6 * x ^ 3 - 8 * x ^ 2 - 2 * x + 1
 
-def chi42_2 (x : ℝ) : ℝ :=
+def chi42_2 {R : Type*} [CommRing R] (x : R) : R :=
   x ^ 7 + 8 * x ^ 6 + 20 * x ^ 5 + 15 * x ^ 4 - 10 * x ^ 3 - 12 * x ^ 2 + 8 * x + 9
 
-def chi42_3 (x : ℝ) : ℝ :=
+def chi42_3 {R : Type*} [CommRing R] (x : R) : R :=
   -x ^ 8 - 9 * x ^ 7 - 27 * x ^ 6 - 30 * x ^ 5 - 3 * x ^ 4 + 2 * x ^ 3 - 24 * x ^ 2 - 18 * x + 1
 
 /-- The `μ`-mode of the `(4,2)` pair character is negative at every `x > 0`. -/
