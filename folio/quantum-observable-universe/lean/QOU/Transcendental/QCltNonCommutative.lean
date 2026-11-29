@@ -19,6 +19,14 @@ The conjecture states that the centred braid-generator sum
 under `tr_M`, to a non-commutative q-Gaussian process at parameter
 `q ∈ (0, ∞)` in the Wenzl positivity regime.
 
+**Refuted for `q ≠ 1` (2026-11-27).** Under `tr_M` the normalised fourth moment
+tends to the classical value `3 v²` (exact probe at `q = 11/10, 3/2, 2`,
+`docs/audits/2026-11-27-qclt-fourth-moment-classical.md`), and
+`QCltCut.not_qCltCut_of_classical_fourth` shows that a classical fourth moment
+admits no q-Gaussian instance at `q ≠ 1`. The fluctuation limit is classical;
+the classical CLT for `tr_M` (`ClassicalClt`) is open (bean `qou-e1uf`), and
+the second moment is proved (`QCltMarkovSecondMoment.tau_S_sq`).
+
 Resolves issue #649 §1 (q-CLT proof / derivation).
 
 **Transcendental subgraph (moved 2026-11-27, bean `qou-e1uf`).** This class

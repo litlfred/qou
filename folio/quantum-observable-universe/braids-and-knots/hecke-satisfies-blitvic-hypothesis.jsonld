@@ -13,7 +13,7 @@
   ],
   "label": "prop:hecke-satisfies-blitvic-hypothesis",
   "kind": "proposition",
-  "title": "The Hecke generators under the Markov trace do not satisfy Blitvić's pair-partition hypothesis",
+  "title": "The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
