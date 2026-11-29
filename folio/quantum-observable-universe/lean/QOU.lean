@@ -2134,6 +2134,7 @@ import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.BondRuleGeneralN
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ThreeStrandLadderCharacter
+import QOU.Confinement.KIndependenceNearOne
 import QOU.Confinement.PhotonVertexCubic
 import QOU.Confinement.PhotonVertexSiteRule
 import QOU.Confinement.ElectronHalfTwistDressing
