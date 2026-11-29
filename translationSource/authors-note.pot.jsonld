@@ -6,8 +6,8 @@
     {
       "@id": "https://litlfred.github.io/qou/translationSource/authors-note.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
-      "title": "authors-note (authors-note.pot, template)",
-      "description": "The gettext template of the strings authors-note holds, extracted for the authors-note.pot locale: what can be translated.",
+      "title": "authors-note (template)",
+      "description": "The shared gettext template of the strings authors-note holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/authors-note.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"

@@ -14988,6 +14988,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
         }
       ],
       "extendsNames": [],
@@ -15046,6 +15057,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -15502,6 +15524,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -16010,6 +16043,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
         }
       ],
       "extendsNames": [],
@@ -16101,6 +16145,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -16504,6 +16559,17 @@
           "utype": "boolean",
           "links": {
             "boolean": "https://zod.dev/api#booleans"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
           }
         }
       ],
@@ -94182,6 +94248,17 @@
           }
         },
         {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Subject-matter audience role ids for this chapter, inherited by sections"
+        },
+        {
           "name": "sections",
           "type": "(Section | SectionRef)[]",
           "optional": false,
@@ -94247,6 +94324,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Optional Part banner emitted before this chapter in the rendered"
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Subject-matter audience role ids for this chapter reference, inherited by"
         }
       ],
       "extendsNames": [],
@@ -94784,6 +94872,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default subject-matter audience role ids inherited by chapters and blocks."
         },
         {
           "name": "chapters",
@@ -95333,6 +95432,17 @@
           "doc": "Paper abstract (plain text or markdown)."
         },
         {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default subject-matter audience role ids for this paper, inherited by"
+        },
+        {
           "name": "chapters",
           "type": "ChapterRef[]",
           "optional": false,
@@ -95455,6 +95565,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Tags for filtering on the landing page."
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default subject-matter audience role ids for this paper entry."
         },
         {
           "name": "url",
@@ -95835,6 +95956,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Ordered list of block root names (resolved to .ts files in section/chapter dir)."
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Subject-matter audience role ids inherited by blocks in this section when a"
         },
         {
           "name": "subsections",
