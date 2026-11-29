@@ -1,13 +1,13 @@
 ---
 # qou-n93b
 title: 'Local Hamiltonian: is tr_M a sum of local projector terms that reproduces the per-generator volumes?'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T22:54:38Z
-updated_at: 2026-11-29T22:54:38Z
+updated_at: 2026-11-29T23:49:48Z
 parent: qou-tpzf
 ---
 
@@ -88,3 +88,12 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
   - averaged_letter: the pn letter is u·g + v·g⁻¹ with u + v = 1, and its trace is z − hv. With v = ½ − δ/4 that trace is 0.508, not 0. This corrects a pasted claim that the pn letter is traceless.
 - **Still numerical only.** The two-row TL weight formula w_k = [n−2k+1]_t/δⁿ used by closed_alpha_probe.py; it is checked to 7e-18 for n = 3–6. The commutation P·Y = Y·P (far commutation) is taken as a hypothesis.
 - **Owner, 23:42Z.** The owner forwarded advice to hold off on any model change, such as spin labels or α blocks. The open card recommends A: record and close.
+
+## Correction 2026-11-29 23:58Z (#10485 merged): the paper's tower uses Li₂^q, not Φ_q
+- prop:mass-endomorphism-tower, and the default term="tower_term" of mass_from_tower_safe, use T(x) = −Li₂^q(−x). The 0.98 clip belongs to the historical Φ_q form (term="phi_q") only.
+- The earlier entries here ("the clip sets the tower binding", and the Jensen test's "clip sets the sums") are about the historical Φ_q form. They are not about the paper's tower.
+- On the Li₂^q tower, the binding (free minus atom) per nucleon on A ≤ 12 is finite and uses no clip. It runs from 0.75 (²H) to 4.65 (¹²C) and grows with A through the all-pairs cross sum. ³H (1.28) is above ³He (1.09), which is the mirror order. There is no ⁴He spike. Spearman +0.755, which tracks A.
+
+## Closed 2026-11-29: owner "Ok both" (record and close; draft the paper remark for OK)
+- Record: Lean #10472, #10477, #10479, #10482, #10484; probes #10478, #10481, #10483, #10485. Summary in the entries above.
+- A remark on the tower is drafted for the owner's OK before it enters the paper.

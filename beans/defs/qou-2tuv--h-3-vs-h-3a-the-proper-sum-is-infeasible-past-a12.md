@@ -1720,3 +1720,4 @@ Key points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The rul
 ## Cross-reference 2026-11-29 (from qou-n93b, #10481)
 - In the full-cross tower on A ≤ 12, the clipped binding is about 1e7 per nucleon. It comes from z²Φ_q(|V̂_pole·V̂_j|), which reaches the clip whenever the partner slot has V̂ = 1, as it does at every interface of the free word. So the tower binding is set by the 0.98 clip.
 - The exact alternatives are pole-free: ⟨P₋,ᵢ⟩ lies in [0.19, 0.31] for all Z ≤ 118. The O(A) evaluator is exact_atom_trace.py, and the Lean is #10479, #10482 and #10484.
+- **Correction (same day, #10485).** The clip finding above concerns the historical Φ_q form only. The paper's tower uses −Li₂^q(−x), which has no clip; on A ≤ 12 its binding is finite, 0.75–4.65 per nucleon.
