@@ -102,8 +102,8 @@ theorem ladder_truncation_remainder (s h μ₁ α : K) (hd : 1 + h ^ 2 * α ≠ 
     s * μ₁ * α / (1 + h ^ 2 * α) -
         (formBCoeff s h μ₁ 0 * α + formBCoeff s h μ₁ 1 * α ^ 2) =
       s * μ₁ * h ^ 4 * α ^ 3 / (1 + h ^ 2 * α) := by
+  rw [eq_div_iff hd, sub_mul, div_mul_cancel₀ _ hd]
   unfold formBCoeff
-  field_simp
   ring
 
 end Field
