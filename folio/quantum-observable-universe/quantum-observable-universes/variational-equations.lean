@@ -8,7 +8,7 @@ import Mathlib.Data.Int.Basic
 From δS_q = 0, three variational equations emerge:
 
 1. Gravity: R_λ - ½ tr(R_λ) id_A = T_q[∇, ψ]  (Einstein)
-2. Gauge: ∇ ⋆_q F_∇ + q · [F_∇, ⋆_q F_∇] = J_ψ  (Yang–Mills)
+2. Gauge: d_∇ ⋆_q F_∇ = ⋆_q J_ψ  (Yang–Mills, (n−1)-forms)
 3. Matter: D_∇ ψ = 0  (transport)
 
 LaTeX label: `prop:variational-equations`
@@ -78,7 +78,7 @@ structure GravitationalEquation extends VariationalEquation where
 structure GaugeEquation extends VariationalEquation where
   /-- The covariant divergence of the curvature. -/
   covDiv : R_q
-  /-- The nonlinear q-correction: q · [F, ⋆F]. -/
+  /-- A correction term; zero in the degree-consistent statement `d_∇ ⋆_q F = ⋆_q J`. -/
   qCorrection : R_q
   /-- This is a gauge equation. -/
   is_gauge : eqType = .gauge

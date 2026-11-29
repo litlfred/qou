@@ -19,13 +19,19 @@ which any admissible stress-energy endomorphism must satisfy.
 *Item (2): Vary $\nabla$.*
 The gauge term
 $\int_A \circ \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)$
-depends on $\nabla$ through $F_\nabla = \nabla^2$.  A standard
-computation using $\delta F_\nabla = \nabla(\delta\nabla)$ and
-integration by parts (via non-degeneracy of $\int_A$) yields
-$\nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla] = J_\psi$.
-The commutator term $q \cdot [F_\nabla, \star_q F_\nabla]$ arises from
-the non-commutativity of the $q$-deformed wedge product; it vanishes
-when $q = 1$ (the abelian/:refterm[classical limit]{#classical-limit-functor}).
+depends on $\nabla$ through $F_\nabla = \nabla^2$, with
+$\delta F_\nabla = d_\nabla(\delta\nabla)$.  Integrating by parts
+(via non-degeneracy of $\int_A$) moves $d_\nabla$ onto
+$\star_q F_\nabla$, and the matter term contributes
+$\int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$ by the
+definition of $J_\psi$.  Requiring the sum to vanish for every
+$\delta\nabla$ gives $d_\nabla \star_q F_\nabla = \star_q J_\psi$.
+Both sides are $(n-1)$-forms, as $\star_q$ maps $k$-forms to
+$(n-k)$-forms.  In the abelian case on a finite cochain complex this
+step is `QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange`.
+Whether a $q$-correction of degree $n-1$ is added for $q \neq 1$ is
+open: it would come from the failure of $\wedge_q$ to be graded
+commutative, and $\wedge_q$ is not defined in this setting.
 
 *Item (3): Vary $\psi$.*
 The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is quadratic
