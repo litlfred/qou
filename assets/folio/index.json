@@ -6596,8 +6596,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem-proof.md",
-          "bytes": 1473,
-          "size": "1.4 KB"
+          "bytes": 2552,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem-proof.qa.json",
@@ -7181,8 +7181,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/depth-2-identification-bloch-suslin-proof.md",
-          "bytes": 5123,
-          "size": "5.0 KB"
+          "bytes": 5885,
+          "size": "5.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/depth-2-identification-bloch-suslin-proof.qa.json",
@@ -12751,8 +12751,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-is-qou-proof.md",
-          "bytes": 2644,
-          "size": "2.6 KB"
+          "bytes": 3370,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-is-qou-proof.qa.json",
@@ -12916,8 +12916,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-riemann-hurwitz-proof.md",
-          "bytes": 624,
-          "size": "624 B"
+          "bytes": 482,
+          "size": "482 B"
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-riemann-hurwitz-proof.qa.json",
@@ -13781,8 +13781,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/descartes-braid-structure-proof.md",
-          "bytes": 1491,
-          "size": "1.5 KB"
+          "bytes": 2640,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/descartes-braid-structure-proof.qa.json",
@@ -16196,8 +16196,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/x5-bring-weight-identification-proof.md",
-          "bytes": 1039,
-          "size": "1.0 KB"
+          "bytes": 1906,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/x5-bring-weight-identification-proof.qa.json",
@@ -16716,8 +16716,8 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.md",
-          "bytes": 932,
-          "size": "932 B"
+          "bytes": 1619,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.qa.json",
@@ -19346,8 +19346,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/observability-q-independent-proof.md",
-          "bytes": 1225,
-          "size": "1.2 KB"
+          "bytes": 1580,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/observability-q-independent-proof.qa.json",
@@ -19506,8 +19506,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev-proof.md",
-          "bytes": 2375,
-          "size": "2.3 KB"
+          "bytes": 3508,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev-proof.qa.json",
@@ -23386,8 +23386,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/q-exponential-taylor-proof.md",
-          "bytes": 1782,
-          "size": "1.7 KB"
+          "bytes": 2301,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/q-exponential-taylor-proof.qa.json",
@@ -23531,7 +23531,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/q-gaussian-solves-q-heat-proof.md",
-          "bytes": 1488,
+          "bytes": 1556,
           "size": "1.5 KB"
         },
         {
@@ -24611,7 +24611,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-lp-stability-proof.md",
-          "bytes": 4321,
+          "bytes": 4328,
           "size": "4.2 KB"
         },
         {
@@ -27461,7 +27461,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof.md",
-          "bytes": 1195,
+          "bytes": 1270,
           "size": "1.2 KB"
         },
         {
@@ -38373,6 +38373,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/KLRAlgebraBasic.lean",
           "bytes": 3052,
           "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/KashaevN3UnitPositivity.lean",
+          "bytes": 4051,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/KashiwaraCrystalBasic.lean",
@@ -53066,8 +53071,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/descent-condition-proof.md",
-          "bytes": 1340,
-          "size": "1.3 KB"
+          "bytes": 2238,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/descent-condition-proof.qa.json",
@@ -53536,8 +53541,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/euler-char-stability-proof.md",
-          "bytes": 1587,
-          "size": "1.5 KB"
+          "bytes": 1670,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/euler-char-stability-proof.qa.json",
@@ -53741,8 +53746,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-C-proof.md",
-          "bytes": 838,
-          "size": "838 B"
+          "bytes": 1450,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-C-proof.qa.json",
@@ -54236,8 +54241,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility-proof.md",
-          "bytes": 1962,
-          "size": "1.9 KB"
+          "bytes": 2501,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility-proof.qa.json",
@@ -54401,8 +54406,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/qu-to-qou-proof.md",
-          "bytes": 4758,
-          "size": "4.6 KB"
+          "bytes": 4839,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/qu-to-qou-proof.qa.json",
@@ -54446,8 +54451,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/qu-to-qou.md",
-          "bytes": 2684,
-          "size": "2.6 KB"
+          "bytes": 2721,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/qu-to-qou.qa.json",
@@ -55076,8 +55081,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/yekutieli-lifting-proof.md",
-          "bytes": 1757,
-          "size": "1.7 KB"
+          "bytes": 2222,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/yekutieli-lifting-proof.qa.json",
@@ -57701,8 +57706,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace-proof.md",
-          "bytes": 1824,
-          "size": "1.8 KB"
+          "bytes": 2064,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace-proof.qa.json",
@@ -58571,8 +58576,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/alpha-shift-torus-knot-proof.md",
-          "bytes": 1677,
-          "size": "1.6 KB"
+          "bytes": 1511,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/alpha-shift-torus-knot-proof.qa.json",
@@ -59306,8 +59311,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/binding-genfun-qdifference-proof.md",
-          "bytes": 1459,
-          "size": "1.4 KB"
+          "bytes": 1607,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/binding-genfun-qdifference-proof.qa.json",
@@ -60161,8 +60166,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational-proof.md",
-          "bytes": 1211,
-          "size": "1.2 KB"
+          "bytes": 1412,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational-proof.qa.json",
@@ -60181,8 +60186,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational.md",
-          "bytes": 737,
-          "size": "737 B"
+          "bytes": 798,
+          "size": "798 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational.qa.json",
@@ -62271,8 +62276,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/cyclotomic-cl3-orbit-sum-general-proof.md",
-          "bytes": 2856,
-          "size": "2.8 KB"
+          "bytes": 3055,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/cyclotomic-cl3-orbit-sum-general-proof.qa.json",
@@ -63411,8 +63416,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/em-spectral-completeness-proof.md",
-          "bytes": 1960,
-          "size": "1.9 KB"
+          "bytes": 1816,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/em-spectral-completeness-proof.qa.json",
@@ -63431,8 +63436,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/em-spectral-completeness.md",
-          "bytes": 1971,
-          "size": "1.9 KB"
+          "bytes": 2021,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/em-spectral-completeness.qa.json",
@@ -63621,8 +63626,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/exterior-square-borromean-proof.md",
-          "bytes": 2336,
-          "size": "2.3 KB"
+          "bytes": 1754,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/exterior-square-borromean-proof.qa.json",
@@ -64466,7 +64471,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-codim-universal-proof.md",
-          "bytes": 9774,
+          "bytes": 9776,
           "size": "9.5 KB"
         },
         {
@@ -65666,8 +65671,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/habiro-expansion-atomic-proof.md",
-          "bytes": 2999,
-          "size": "2.9 KB"
+          "bytes": 3339,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/habiro-expansion-atomic-proof.qa.json",
@@ -67796,8 +67801,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/knot-factor-shell-closed-proof.md",
-          "bytes": 773,
-          "size": "773 B"
+          "bytes": 1104,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/knot-factor-shell-closed-proof.qa.json",
@@ -70141,8 +70146,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/operator-selection-lp-proof.md",
-          "bytes": 3166,
-          "size": "3.1 KB"
+          "bytes": 3637,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/operator-selection-lp-proof.qa.json",
@@ -70931,8 +70936,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification-proof.md",
-          "bytes": 3235,
-          "size": "3.2 KB"
+          "bytes": 4024,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification-proof.qa.json",
@@ -71701,8 +71706,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant-proof.md",
-          "bytes": 1519,
-          "size": "1.5 KB"
+          "bytes": 1814,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant-proof.qa.json",
@@ -72206,7 +72211,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate-proof.md",
-          "bytes": 3245,
+          "bytes": 3317,
           "size": "3.2 KB"
         },
         {
@@ -74076,8 +74081,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/skein-polynomial-transfer-matrix-proof.md",
-          "bytes": 4661,
-          "size": "4.6 KB"
+          "bytes": 4884,
+          "size": "4.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/skein-polynomial-transfer-matrix-proof.qa.json",
@@ -74231,8 +74236,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/spectral-sequence-collapse-proof.md",
-          "bytes": 3215,
-          "size": "3.1 KB"
+          "bytes": 500,
+          "size": "500 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/spectral-sequence-collapse-proof.qa.json",
@@ -76196,8 +76201,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/unstable-atom-decay-channel-proof.md",
-          "bytes": 2335,
-          "size": "2.3 KB"
+          "bytes": 2275,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/unstable-atom-decay-channel-proof.qa.json",
@@ -76486,8 +76491,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/vhat-pair-commutation-trace-proof.md",
-          "bytes": 3922,
-          "size": "3.8 KB"
+          "bytes": 4230,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/vhat-pair-commutation-trace-proof.qa.json",
@@ -77281,8 +77286,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization-proof.md",
-          "bytes": 1496,
-          "size": "1.5 KB"
+          "bytes": 1629,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization-proof.qa.json",
@@ -77766,8 +77771,8 @@
         },
         {
           "path": "quantum-observable-universe/measurement-observation/sorting-color-energy-proof.md",
-          "bytes": 1903,
-          "size": "1.9 KB"
+          "bytes": 2233,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/measurement-observation/sorting-color-energy-proof.qa.json",
@@ -77991,8 +77996,8 @@
         },
         {
           "path": "quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md",
-          "bytes": 1701,
-          "size": "1.7 KB"
+          "bytes": 2101,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.qa.json",
@@ -87986,8 +87991,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/gravity-spectral-prefactor-proof.md",
-          "bytes": 1638,
-          "size": "1.6 KB"
+          "bytes": 2308,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/observations/gravity-spectral-prefactor-proof.qa.json",
@@ -95941,8 +95946,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity-proof.md",
-          "bytes": 2164,
-          "size": "2.1 KB"
+          "bytes": 1970,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity-proof.qa.json",
@@ -96736,8 +96741,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/shell-closure-normal-form-proof.md",
-          "bytes": 3650,
-          "size": "3.6 KB"
+          "bytes": 4076,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/shell-closure-normal-form-proof.qa.json",
@@ -96936,8 +96941,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/shell-structure-eigenvalues-proof.md",
-          "bytes": 2050,
-          "size": "2.0 KB"
+          "bytes": 2250,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/shell-structure-eigenvalues-proof.qa.json",
@@ -97121,8 +97126,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.md",
-          "bytes": 5183,
-          "size": "5.1 KB"
+          "bytes": 5692,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.qa.json",
@@ -99966,8 +99971,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-action-exists-proof.md",
-          "bytes": 745,
-          "size": "745 B"
+          "bytes": 1037,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-action-exists-proof.qa.json",
@@ -99991,8 +99996,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-action-exists.md",
-          "bytes": 417,
-          "size": "417 B"
+          "bytes": 523,
+          "size": "523 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-action-exists.qa.json",
@@ -100156,8 +100161,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring-proof.md",
-          "bytes": 3569,
-          "size": "3.5 KB"
+          "bytes": 3806,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring-proof.qa.json",
@@ -100746,8 +100751,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-irreducible-proof.md",
-          "bytes": 500,
-          "size": "500 B"
+          "bytes": 868,
+          "size": "868 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-irreducible-proof.qa.json",
@@ -101441,8 +101446,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique-proof.md",
-          "bytes": 454,
-          "size": "454 B"
+          "bytes": 1076,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique-proof.qa.json",
@@ -105471,8 +105476,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap-proof.md",
-          "bytes": 2724,
-          "size": "2.7 KB"
+          "bytes": 3046,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap-proof.qa.json",
@@ -106466,8 +106471,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction-proof.md",
-          "bytes": 1124,
-          "size": "1.1 KB"
+          "bytes": 1347,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction-proof.qa.json",
@@ -106551,8 +106556,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations-proof.md",
-          "bytes": 1829,
-          "size": "1.8 KB"
+          "bytes": 2156,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/variational-equations-proof.qa.json",
@@ -106636,8 +106641,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.md",
-          "bytes": 689,
-          "size": "689 B"
+          "bytes": 1321,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.qa.json",
@@ -107326,8 +107331,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md",
-          "bytes": 792,
-          "size": "792 B"
+          "bytes": 937,
+          "size": "937 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.qa.json",
