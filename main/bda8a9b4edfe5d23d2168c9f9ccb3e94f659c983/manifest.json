@@ -1,0 +1,4935 @@
+{
+  "$schema": "qa-reports-manifest/v1",
+  "key": "main/bda8a9b4edfe5d23d2168c9f9ccb3e94f659c983",
+  "source": "bda8a9b4edfe5d23d2168c9f9ccb3e94f659c983",
+  "written_at": "2026-11-29T14:44:01.228Z",
+  "roots": [
+    "qou/test/results"
+  ],
+  "payloadTree": "4441c76f0cfc71e278839208022a5ae5a3b2f006",
+  "files": 424,
+  "bytes": 2190571,
+  "listing": [
+    {
+      "path": "qou/test/results/compute-qa/accuracy-scorecard.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/authors-note-coverage.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "fail": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/float64-padding.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/import-time-dps.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/lp-dual-backend.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/lp-dual-survey.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/lp-dual-wired.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/module-const.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/mpf-context-dps.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/mpf-float-source.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/never-raises-dps.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/no-free-parameter.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "warn": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/probe-float64-diff.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/probe-float64-survey.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/pyhecke-tests.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "fail": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/q0-anchor-flip.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/q0-value-drift.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/qou-mass-vendor-drift.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "warn": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/raw-float64.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/staleness-report.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "warn": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/word-provenance-diff.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/word-provenance-selftest.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/compute-qa/word-provenance-survey.json",
+      "schema": "qou-compute-qa/v1",
+      "counts": {
+        "pass": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa.manifest.json",
+      "schema": "kg-qa-manifest/v1",
+      "axis": "kg"
+    },
+    {
+      "path": "qou/test/results/kg-qa/folio.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "folio:folio",
+      "counts": {
+        "pass": 0,
+        "fail": 1,
+        "na": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/content/evidence-gathering-and-provenance.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_EvidenceGatheringAndProvenance",
+      "counts": {
+        "pass": 27,
+        "fail": 2,
+        "na": 10,
+        "unknown": 6
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/content/lean-regenerate-and-diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_LeanRegenerateAndDiff",
+      "counts": {
+        "pass": 27,
+        "fail": 2,
+        "na": 10,
+        "unknown": 6
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/content/witness-refresh.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_WitnessRefresh",
+      "counts": {
+        "pass": 26,
+        "fail": 3,
+        "na": 10,
+        "unknown": 6
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/tools/compute-qa.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_ComputeQA",
+      "counts": {
+        "pass": 25,
+        "fail": 4,
+        "na": 10,
+        "unknown": 6
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/processes/tools/rust-crates-and-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "process:Process_RustCratesAndValues",
+      "counts": {
+        "pass": 27,
+        "fail": 2,
+        "na": 10,
+        "unknown": 6
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/scenarios/kg.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "graph:kg",
+      "counts": {
+        "pass": 9,
+        "fail": 3,
+        "na": 17,
+        "unknown": 5
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/accuracy-scorecard.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:accuracy-scorecard",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bean-coordination.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bean-coordination",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bib-human-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bib-human-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bib-photo-ingestion-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bib-photo-ingestion-watcher",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/bib-qa.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:bib-qa",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/block-density.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:block-density",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/build-docs.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:build-docs",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/build-pdf.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:build-pdf",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/canonical-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:canonical-watcher",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/category-theory.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:category-theory",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/chapter-analysis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:chapter-analysis",
+      "counts": {
+        "pass": 5,
+        "fail": 1,
+        "na": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/chapter-complexity-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:chapter-complexity-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/compute-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:compute-audit",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/compute-author.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:compute-author",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/compute-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:compute-integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/content-block-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:content-block-review",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/content-graph.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:content-graph",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/content-validation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:content-validation",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/continual-progress.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:continual-progress",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/coordinate.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:coordinate",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/critical-path-analysis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:critical-path-analysis",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dashboard-low.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dashboard-low",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dashboard-sweep.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dashboard-sweep",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/definition-clarity-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:definition-clarity-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/delivery-summary.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:delivery-summary",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/deployment-auth.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:deployment-auth",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/detangler-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:detangler-integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/devils-advocate-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:devils-advocate-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:diff",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dispatch-agent.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dispatch-agent",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/dispatch-merge.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:dispatch-merge",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/docs-generation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:docs-generation",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/document-intake.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:document-intake",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/editor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:editor",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/epic-continuity-and-stall-handover.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:epic-continuity-and-stall-handover",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/evidence-gathering-and-provenance.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:evidence-gathering-and-provenance",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/exposition-swarm-drain.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:exposition-swarm-drain",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/ffi-roundtrip-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:ffi-roundtrip-audit",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/formalizer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:formalizer",
+      "counts": {
+        "pass": 3,
+        "fail": 3,
+        "na": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/glossary-build.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:glossary-build",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/groebner-basis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:groebner-basis",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/html-rendering-qc.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:html-rendering-qc",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/idle-backlog.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:idle-backlog",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-backlog.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-backlog",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-watch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-watch",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/language-trap-agent-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:language-trap-agent-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/latex-build-cache.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:latex-build-cache",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/latex-validation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:latex-validation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-build-fix.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-build-fix",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-build-hygiene.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-build-hygiene",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-completeness-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-completeness-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-environment-setup.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-environment-setup",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-generation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-generation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-mathlibext-curator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-mathlibext-curator",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-proof-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-proof-review",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-proof-vacuity-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-proof-vacuity-audit",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-q-substitution.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-q-substitution",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-substantive-pass.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-substantive-pass",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-substrate-numerics.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-substrate-numerics",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/lean-witness-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:lean-witness-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/markdown-render-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:markdown-render-check",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/md-authoring.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:md-authoring",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/one-voice-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:one-voice-audit",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/one-voice-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:one-voice-integration-watcher",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/one-voice-style-guide.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:one-voice-style-guide",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/online-sequence-and-knot-databases.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:online-sequence-and-knot-databases",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/ontologist.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:ontologist",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/paper-importer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:paper-importer",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/paper-relevance-triage.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:paper-relevance-triage",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/pending-show.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:pending-show",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/pickup.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:pickup",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/post-merge-rebuild.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:post-merge-rebuild",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/prepare-merge-auto.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:prepare-merge-auto",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/prepare-merge.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:prepare-merge",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/production-vs-exploratory-discipline.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:production-vs-exploratory-discipline",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-conciseness.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-conciseness",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-editor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-editor",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-exposition-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-exposition-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-gap-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-gap-audit",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-integration-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-integration-watcher",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-narrative-lean-equivalence.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-narrative-lean-equivalence",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-simplifier.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-simplifier",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-status-tracking.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-status-tracking",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proof-triage.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proof-triage",
+      "counts": {
+        "pass": 4,
+        "fail": 1,
+        "na": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/proposition-consolidation-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:proposition-consolidation-audit",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/q-usage-watcher.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:q-usage-watcher",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/readability-editing.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:readability-editing",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/remark-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:remark-audit",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/rendering-auditor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:rendering-auditor",
+      "counts": {
+        "pass": 1,
+        "fail": 3,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/rendering-fixes.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:rendering-fixes",
+      "counts": {
+        "pass": 2,
+        "fail": 2,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/rust-crates-and-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:rust-crates-and-values",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/sandbox-egress.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:sandbox-egress",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/scientific-accuracy.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:scientific-accuracy",
+      "counts": {
+        "pass": 3,
+        "fail": 2,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/session-intent.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:session-intent",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/simulator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:simulator",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/swarm-sibling-launch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:swarm-sibling-launch",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/symbiotic-interaction.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:symbiotic-interaction",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/test-engineer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:test-engineer",
+      "counts": {
+        "pass": 5,
+        "fail": 1,
+        "na": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/todo-manager.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:todo-manager",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/todo-review.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:todo-review",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/verify-local-substrate.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:verify-local-substrate",
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/watch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:watch",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/skills/local/witnessed-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "skill:witnessed-values",
+      "counts": {
+        "pass": 3,
+        "fail": 1,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-accuracy-scorecard.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-accuracy-scorecard",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-authors-note-coverage.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-authors-note-coverage",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-float64-padding.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-float64-padding",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-import-time-dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-import-time-dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-lp-dual-backend.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-lp-dual-backend",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-lp-dual-survey.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-lp-dual-survey",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-lp-dual-wired.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-lp-dual-wired",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-module-const.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-module-const",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-mpf-context-dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-mpf-context-dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-mpf-float-source.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-mpf-float-source",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-never-raises-dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-never-raises-dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-no-free-parameter.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-no-free-parameter",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-probe-float64-diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-probe-float64-diff",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-probe-float64-survey.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-probe-float64-survey",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-pyhecke-tests.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-pyhecke-tests",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-q0-anchor-flip.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-q0-anchor-flip",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-q0-value-drift.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-q0-value-drift",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-qou-mass-vendor-drift.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-qou-mass-vendor-drift",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-raw-float64.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-raw-float64",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-staleness-report.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-staleness-report",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-word-provenance-diff.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-word-provenance-diff",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-word-provenance-selftest.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-word-provenance-selftest",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/compute-qa-word-provenance-survey.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:compute-qa-word-provenance-survey",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-borromean-recurrence-crt.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-borromean-recurrence-crt",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-gs-basis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-gs-basis",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-c.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-c",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-jvm.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-jvm",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-node.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-node",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine-wasm.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine-wasm",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-hecke-engine.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-hecke-engine",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-pyhecke-native.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-pyhecke-native",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-clarabel.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-clarabel",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-gg-cli.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-gg-cli",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-gg-core.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-gg-core",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-gg-eval.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-gg-eval",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-values.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-values",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-visualizer-core.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-visualizer-core",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-qou-visualizer-wasm.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-qou-visualizer-wasm",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/crate-tools-sync-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:crate-tools-sync-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/lean-regenerate-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:lean-regenerate-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-a-operator-a-operator-extract-at-level.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-a-operator-a-operator-extract-at-level",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-active-set-lr-profile.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-active-set-lr-profile",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-all-nuclides-sdp-admissibility-mp.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-all-nuclides-sdp-admissibility-mp",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-em-q-difference-fourier.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-em-q-difference-fourier",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-em-seifert-kappa-pairing-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-em-seifert-kappa-pairing-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-em-shift-chain.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-em-shift-chain",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-alpha-shift-torus.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-alpha-shift-torus",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-em-4pi-fixed-point-solve.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-em-4pi-fixed-point-solve",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-alpha-em-schwinger-ladder-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-alpha-em-schwinger-ladder-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-atom-level-wedderburn-tower.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-atom-level-wedderburn-tower",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-atomic-chirality-residue.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-atomic-chirality-residue",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-atomic-tr-m-mpfr-50dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-atomic-tr-m-mpfr-50dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-audits-brundan-kleshchev-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-audits-brundan-kleshchev-audit",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-audits-dimq-regularisation-schemes-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-audits-dimq-regularisation-schemes-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-b-over-a-evaluator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-b-over-a-evaluator",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-basis-knot-tables.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-basis-knot-tables",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-benzene-assembly-spine.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-benzene-assembly-spine",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-binding-block-multiplicative.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-binding-block-multiplicative",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-binding-depth-stratified-knot-weighted.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-binding-depth-stratified-knot-weighted",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-borromean-axial-coupling.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-borromean-axial-coupling",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-borromean-markov-trace-h-expansion-50dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-borromean-markov-trace-h-expansion-50dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-bring-trefoil-cinquefoil-channel.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-bring-trefoil-cinquefoil-channel",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-bring-trilog-zeta5-depth-3.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-bring-trilog-zeta5-depth-3",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-c-k-beta-decay-witness.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-c-k-beta-decay-witness",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-canonical-isospin-pyhecke.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-canonical-isospin-pyhecke",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-canonical-mass-table-extended.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-canonical-mass-table-extended",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-canonical-tr-m-via-branching.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-canonical-tr-m-via-branching",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-casimir-d6-qcorrection-structure.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-casimir-d6-qcorrection-structure",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-catalan-binding.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-catalan-binding",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-ch-bond-writhe-lp.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-ch-bond-writhe-lp",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-charm-mass-tower-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-charm-mass-tower-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-chi-convention-audit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-chi-convention-audit",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-chi-sym-alt-closed-form.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-chi-sym-alt-closed-form",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-chirality-avg-content.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-chirality-avg-content",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cl-n-l-value-decomposition.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cl-n-l-value-decomposition",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cl3-zeta5-orbit-sum.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cl3-zeta5-orbit-sum",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cl3-zeta5-pslq-search.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cl3-zeta5-pslq-search",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-co-bond-order-active-set.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-co-bond-order-active-set",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-codata-masses.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-codata-masses",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-confinement-operator-selection.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-confinement-operator-selection",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-crystal-pole-order.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-crystal-pole-order",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cyclotomic-boundary-q1-proof-checks.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cyclotomic-boundary-q1-proof-checks",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cyclotomic-depth3-dimension-pslq.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cyclotomic-depth3-dimension-pslq",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-cyclotomic-trilog-imaginary.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-cyclotomic-trilog-imaginary",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-d-density-derivation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-d-density-derivation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-d-from-scratch.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-d-from-scratch",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-delta-lambda-fr-identity-phase5c.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-delta-lambda-fr-identity-phase5c",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-delta-lambda-value-witness.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-delta-lambda-value-witness",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-delta-lambda-z-coefficient-and-slope.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-delta-lambda-z-coefficient-and-slope",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-delta-q-decoration.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-delta-q-decoration",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-delta-q-h-bracket-identity.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-delta-q-h-bracket-identity",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-demazure-markov-trace.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-demazure-markov-trace",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-derive-m-baryon-volume-form.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-derive-m-baryon-volume-form",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-embeddable-knot-operator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-embeddable-knot-operator",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-four-term-pair-nucleon-table.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-four-term-pair-nucleon-table",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-gb-depth-period-bring-fig8.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-gb-depth-period-bring-fig8",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-gg-hadron-datum-table.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-gg-hadron-datum-table",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-gram-matrix-dual.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-gram-matrix-dual",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-h2-integer-lp.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-h2-integer-lp",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-h2s-chirality-residue-s3-holonomy.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-h2s-chirality-residue-s3-holonomy",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-habiro-habiro-exact-mass-endomorphism.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-habiro-habiro-exact-mass-endomorphism",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-hbond-categorical-action.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-hbond-categorical-action",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-hbond-vdw-sdp.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-hbond-vdw-sdp",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-hecke-hecke-crossed-module-q8.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-hecke-hecke-crossed-module-q8",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-hh-vertex-volume.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-hh-vertex-volume",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-hoefsmit-b-squared-reconciliation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-hoefsmit-b-squared-reconciliation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-hyperbolic-volumes.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-hyperbolic-volumes",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-interface-composition.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-interface-composition",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-isospin-mass-tower-collapse.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-isospin-mass-tower-collapse",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-jet-knot-invariants.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-jet-knot-invariants",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-jet-tower-delta-max.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-jet-tower-delta-max",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-jonquiere-cyclotomic-general.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-jonquiere-cyclotomic-general",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-knot-operator-lp-selection.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-knot-operator-lp-selection",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-knot-volumes.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-knot-volumes",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-kummer-reflection-zeta5.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-kummer-reflection-zeta5",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-lambda-scale-rd-h4-half-symmetric.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-lambda-scale-rd-h4-half-symmetric",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-lever1-cyclotomic-boundary-keystone-conjecture.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-lever1-cyclotomic-boundary-keystone-conjecture",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-li-2-q-util.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-li-2-q-util",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-lp-confinement-nf-forcing.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-lp-confinement-nf-forcing",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-lr-fusion-self-conj-test.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-lr-fusion-self-conj-test",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-peel-atomic-witness.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-peel-atomic-witness",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-peel.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-peel",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-pipeline-cross-validator.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-pipeline-cross-validator",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-substrate-realizer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-substrate-realizer",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-trace-atomic-proton-full.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-trace-atomic-proton-full",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-trace-canonical.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-trace-canonical",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-markov-markov-trace-recursive.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-markov-markov-trace-recursive",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-mass-formula-6term-mpfr-50dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-mass-formula-6term-mpfr-50dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-mass-from-q-symbolic.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-mass-from-q-symbolic",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-mass-table-ppb.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-mass-table-ppb",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-master-atlas-jacobian-80dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-master-atlas-jacobian-80dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-meson-em-sinh-closed-form.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-meson-em-sinh-closed-form",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-mn-flavor-split-h4-plancherel.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-mn-flavor-split-h4-plancherel",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-molecular-angle-symmetric-block-general.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-molecular-angle-symmetric-block-general",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-molecular-experimental-refs.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-molecular-experimental-refs",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-mu-substrate-tension-audit-100dps.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-mu-substrate-tension-audit-100dps",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-n-sym-numerical-anchor.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-n-sym-numerical-anchor",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-nf-transition-lifting.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-nf-transition-lifting",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-observations-bach2013-double-slit-profile-crosscheck.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-observations-bach2013-double-slit-profile-crosscheck",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-observations-neutron-prediction-comparison-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-observations-neutron-prediction-comparison-probe",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-observations-stability-cubic-table-from-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-observations-stability-cubic-table-from-probe",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "na": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-operator-selection-lp-symbolic-qq.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-operator-selection-lp-symbolic-qq",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-optimised-magic-verifier.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-optimised-magic-verifier",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-option-e-phase1-h3-cross-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-option-e-phase1-h3-cross-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-pentagon-reduction-li2q.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-pentagon-reduction-li2q",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-per-braid-tower.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-per-braid-tower",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-per-nucleon-shift-derivation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-per-nucleon-shift-derivation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-per-observable-100x-status.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-per-observable-100x-status",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-photon-ir-zero-mode-bring.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-photon-ir-zero-mode-bring",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-photon-operator-table.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-photon-operator-table",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probe-flavor-dressed-mass-from-substrate-split.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probe-flavor-dressed-mass-from-substrate-split",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probe-he4-canonical-tr-m-fingerprint.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probe-he4-canonical-tr-m-fingerprint",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probe-inter-knot-decoupling.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probe-inter-knot-decoupling",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probe-operator-valued-ansatze-from-mass-endo.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probe-operator-valued-ansatze-from-mass-endo",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probe-q-beta-operator-valued-n3.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probe-q-beta-operator-valued-n3",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-adiabatic-boundary-observational-uncertainty-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-adiabatic-boundary-observational-uncertainty-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-alpha-decay-n126-and-derived-qalpha-alpha-decay-n126-qalpha-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-alpha-decay-n126-and-derived-qalpha-alpha-decay-n126-qalpha-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-aomega-bps-sector-nondegeneracy.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-aomega-bps-sector-nondegeneracy",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-archimedean-knot-eigenbasis-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-archimedean-knot-eigenbasis-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-body-number-expansion-classical-floor-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-body-number-expansion-classical-floor-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-casimir-hoefsmit-additivity-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-casimir-hoefsmit-additivity-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-categorical-hamiltonian-legendre-recoil-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-categorical-hamiltonian-legendre-recoil-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-categorical-polyjets-qbessel-qjacobi-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-categorical-polyjets-qbessel-qjacobi-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-colour-cubic-branch-monodromy-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-colour-cubic-branch-monodromy-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-colour-mu-bar-monodromy-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-colour-mu-bar-monodromy-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-commutative-chirality-vanishes-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-commutative-chirality-vanishes-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-confinement-layer-tower-chem-confinement-layer-tower-chem-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-confinement-layer-tower-chem-confinement-layer-tower-chem-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-double-slit-wall-grazing-q-local-double-slit-wall-grazing-q-local-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-double-slit-wall-grazing-q-local-double-slit-wall-grazing-q-local-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-ecat-lp-dual-radical-geom-ecat-lp-dual-radical-geom-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-ecat-lp-dual-radical-geom-ecat-lp-dual-radical-geom-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-em-coupling-projection-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-em-coupling-projection-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-ew-higgs-sdp-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-ew-higgs-sdp-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-explicit-central-idempotent-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-explicit-central-idempotent-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-flavor-split-substrate-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-flavor-split-substrate-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-frobenius-gram-matrix-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-frobenius-gram-matrix-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-full-twist-root-of-unity-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-full-twist-root-of-unity-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-gap-a4-t15-character-polynomial-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-gap-a4-t15-character-polynomial-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-garoufalidis-zagier-torsion-denominators-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-garoufalidis-zagier-torsion-denominators-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-gauge-coupling-uniqueness-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-gauge-coupling-uniqueness-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-graded-godel-ca-inner-outer-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-graded-godel-ca-inner-outer-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-h2-gg-electron-h2-gg-electron-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-h2-gg-electron-h2-gg-electron-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-habiro-expansion-atomic-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-habiro-expansion-atomic-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-habiro-frobenius-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-habiro-frobenius-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-he4-sdp-compositional-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-he4-sdp-compositional-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-hecke-1d-irrep-closed-form-character-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-hecke-1d-irrep-closed-form-character-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-hecke-markov-transition-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-hecke-markov-transition-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-hoefsmit-seminormal-form-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-hoefsmit-seminormal-form-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-huygens-tautochrone-abel-catalan-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-huygens-tautochrone-abel-catalan-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-jucys-murphy-central-elements-qou-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-jucys-murphy-central-elements-qou-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-kashaev-weil-height-and-staged-cut-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-kashaev-weil-height-and-staged-cut-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-knot-factor-amphicheiral-bd-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-knot-factor-amphicheiral-bd-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-knot-factor-borromean-composite-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-knot-factor-borromean-composite-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-light-nuclei-a2-a3-bond-generic-z-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-light-nuclei-a2-a3-bond-generic-z-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-lp-bootstrap-dual-gaps-chamber-gs-model-a-b-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-lp-bootstrap-dual-gaps-chamber-gs-model-a-b-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-lp-bootstrap-dual-gaps-lp-bootstrap-dual-gaps-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-lp-bootstrap-dual-gaps-lp-bootstrap-dual-gaps-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-ontological-transcription-counting-tower-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-ontological-transcription-counting-tower-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-pauli-factor-wedderburn-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-pauli-factor-wedderburn-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-piece-a-corner-removal-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-piece-a-corner-removal-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-plancherel-weight-boundedness-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-plancherel-weight-boundedness-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-poly-q-proof-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-poly-q-proof-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-probe-d-dressing-is-proton-net.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-probe-d-dressing-is-proton-net",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-qbeta-chirality-and-compton-polarizability-qbeta-chirality-and-compton-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-qbeta-chirality-and-compton-polarizability-qbeta-chirality-and-compton-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-r2core-schwinger-measure-explore-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-r2core-schwinger-measure-explore-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-reeb-5g-unit-anchor-scan.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-reeb-5g-unit-anchor-scan",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-reeb-g-structural-identity-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-reeb-g-structural-identity-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-retired-q0-refresh-to-live-muon-pin-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-retired-q0-refresh-to-live-muon-pin-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-sm8w-eightfold-clasp-diquark-gmo-sm8w-eightfold-clasp-diquark-gmo-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-sm8w-eightfold-clasp-diquark-gmo-sm8w-eightfold-clasp-diquark-gmo-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-sm8w-ewsb-vew-mh-mz-rg-sm8w-ewsb-vew-mh-mz-rg-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-sm8w-ewsb-vew-mh-mz-rg-sm8w-ewsb-vew-mh-mz-rg-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-spectrahedral-phase-collapse-frame-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-spectrahedral-phase-collapse-frame-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-state-integral-qresidue-holomorphic-blocks-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-state-integral-qresidue-holomorphic-blocks-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-symbolic-character-table-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-symbolic-character-table-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-three-parameters-wedderburn-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-three-parameters-wedderburn-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-two-component-seifert-orbital-spin-stats-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-two-component-seifert-orbital-spin-stats-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-uq-sl2-hochschild-obstruction-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-uq-sl2-hochschild-obstruction-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-probes-y-lambda-cyclotomic-factorization-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-probes-y-lambda-cyclotomic-factorization-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-proton-residual-rootcause.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-proton-residual-rootcause",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-q-beta-form-a-n1-extension.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-q-beta-form-a-n1-extension",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-q-pinning-50-digit.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-q-pinning-50-digit",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-q-pochhammer-seed.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-q-pochhammer-seed",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-q-spectral-truncation-tower.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-q-spectral-truncation-tower",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-kashaev-remainder-omega-grade-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-kashaev-remainder-omega-grade-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbessel-jackson-contiguity.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbessel-jackson-contiguity",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbessel-second-order-qdifference-equation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbessel-second-order-qdifference-equation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-bar-even-kernel-invariant-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-bar-even-kernel-invariant-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-c-k-recursion-scaffold.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-c-k-recursion-scaffold",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-ck-sseries-operator-match-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-ck-sseries-operator-match-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-ck-truncation-bias-correction-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-ck-truncation-bias-correction-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-cos-resummation-d-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-cos-resummation-d-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-decay-sdp-full-ck.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-decay-sdp-full-ck",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-direction-sanity-gate-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-direction-sanity-gate-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-frobenius-gram-h3-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-frobenius-gram-h3-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-habiro-f-from-shape-collapse.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-habiro-f-from-shape-collapse",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-markov-trace-norm-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-markov-trace-norm-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-odd-carrier-sector-decomposition.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-odd-carrier-sector-decomposition",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-per-block-paper-closed-forms.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-per-block-paper-closed-forms",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-precision-ladder-n5.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-precision-ladder-n5",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-q-eq-one-shadow-gate-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-q-eq-one-shadow-gate-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-qbessel-contiguity-cfinite.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-qbessel-contiguity-cfinite",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-radius-of-convergence-gate-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-radius-of-convergence-gate-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-silver-ratio-pell-lucas-ck.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-silver-ratio-pell-lucas-ck",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-silver-rationals.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-silver-rationals",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qbeta-qbeta-symbolic-chain-alpha-b.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qbeta-qbeta-symbolic-chain-alpha-b",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-qns-crow-efolds-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-qns-crow-efolds-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-reeb-flow-garside-closed-form-verification.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-reeb-flow-garside-closed-form-verification",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-rho-k-graded-atomic-mass.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-rho-k-graded-atomic-mass",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-rho-k-h3a-co-casimir.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-rho-k-h3a-co-casimir",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-rho-k-h3a-refinement.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-rho-k-h3a-refinement",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-rigid-monoidal-gap-invariance-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-rigid-monoidal-gap-invariance-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-rosso-jones-three-strand-delta-q.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-rosso-jones-three-strand-delta-q",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-rt-c23-singlet-sign-core.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-rt-c23-singlet-sign-core",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-sdp-gamma-gamma-to-qqbar.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-sdp-gamma-gamma-to-qqbar",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-shift-from-nf-basis.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-shift-from-nf-basis",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-sigma-f-electron-shell-chain.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-sigma-f-electron-shell-chain",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-sigma-shell-from-beta-chain.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-sigma-shell-from-beta-chain",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-spectral-decomposition-qvalue-d.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-spectral-decomposition-qvalue-d",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-staircase-ew-residual-conjecture.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-staircase-ew-residual-conjecture",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-substrate-deuteron-tower-fusion-frame-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-substrate-deuteron-tower-fusion-frame-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-substrate-hecke-core.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-substrate-hecke-core",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-substrate-toroidal-level-selection-three-strand-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-substrate-toroidal-level-selection-three-strand-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-substrate-whipple-rotation-involution-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-substrate-whipple-rotation-involution-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-sweeps-paper-six-term-isotope-sweep.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-sweeps-paper-six-term-isotope-sweep",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-term6-full-pole-sum.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-term6-full-pole-sum",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-term6-residues-at-roots.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-term6-residues-at-roots",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-term7-alpha5-crystal-derivation.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-term7-alpha5-crystal-derivation",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-toffoli-lp-stability.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-toffoli-lp-stability",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-tr-m-atom-via-transfer.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-tr-m-atom-via-transfer",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-tr-m-q-hecke-seminormal.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-tr-m-q-hecke-seminormal",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-two-filtration-bridge-small-cases.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-two-filtration-bridge-small-cases",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-vdw-pskew-sinh-probe.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-vdw-pskew-sinh-probe",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-weak-symmetric-normalization-value.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-weak-symmetric-normalization-value",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-wedderburn-mass-table-convention-d.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-wedderburn-mass-table-convention-d",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/produce-y-lambda-macdonald-telescope.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:produce-y-lambda-macdonald-telescope",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/qou-mass-vendor-sync.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:qou-mass-vendor-sync",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/reference-literals-dry-run.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:reference-literals-dry-run",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-bib-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-bib-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-library-sync-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-library-sync-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-pdf-check.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-pdf-check",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/references-propose-from-library.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:references-propose-from-library",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/kg-qa/tool-defs/witness-refresh-plan.kg-qa.json",
+      "schema": "kg-qa/v1",
+      "axis": "kg",
+      "subject": "tool:witness-refresh-plan",
+      "counts": {
+        "pass": 5,
+        "fail": 0,
+        "na": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "path": "qou/test/results/lean/lean-build.json",
+      "axis": "lean",
+      "counts": {
+        "fail": 0,
+        "warn": 0,
+        "pass": 4627
+      }
+    },
+    {
+      "path": "qou/test/results/lean/lean-vacuity-axiom-audit.json",
+      "axis": "lean",
+      "counts": {
+        "fail": 12,
+        "warn": 53,
+        "pass": 5596
+      }
+    },
+    {
+      "path": "qou/test/results/rendering/paper.render-qa.json",
+      "schema": "folio-paper-render-qa/v1",
+      "axis": "rendering",
+      "subject": "paper-render:paper",
+      "counts": {
+        "na": 5
+      }
+    },
+    {
+      "path": "qou/test/results/witnesses/colourdisc-fixedratio-comptrace-zeroslope-equidcap-probe.witness.json",
+      "axis": "compute"
+    },
+    {
+      "path": "qou/test/results/witnesses/lambdasum-taupos-pairenergy-c1eval-nobranch-probe.witness.json",
+      "axis": "compute"
+    },
+    {
+      "path": "qou/test/results/witnesses/nzvol-blockself-simplexinv-threestep-meridianshear-probe.witness.json",
+      "axis": "compute"
+    }
+  ]
+}
