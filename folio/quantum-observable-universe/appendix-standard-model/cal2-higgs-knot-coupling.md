@@ -1,4 +1,4 @@
-The canonical particle–knot table assigns the figure-eight knot $4_1$ to the Higgs boson — an assignment with structural content of its own, since $4_1$ is amphichiral, matching a scalar that is its own antiparticle. Read against that table, the muon-to-electron :refterm[aether]{#aether} relation
+The canonical particle–knot table assigns the figure-eight knot $4_1$ to the Higgs field, the mass mechanism through which CAL-2 enters; the Higgs boson is the torus link $T(2,8)$ of [the electroweak triplet](#conj:electroweak-higgs-torus-link-triplet). The assignment of $4_1$ has structural content of its own, since $4_1$ is amphichiral, matching a scalar field that is its own conjugate. Read against that table, the muon-to-electron :refterm[aether]{#aether} relation
 
 $$
   \frac{\mathfrak{m}_\mu}{\mathfrak{m}_e} \;=\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
