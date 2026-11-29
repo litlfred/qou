@@ -690,6 +690,7 @@ import HeckeTemperleyLieb.HoefsmitRepGeneral
 import HeckeTemperleyLieb.QJucysMurphy
 import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.QJucysMurphyEigen
+import HeckeTemperleyLieb.MurphyProductTwist
 import HeckeTemperleyLieb.QHeatKernelRate
 import HeckeTemperleyLieb.QHeatKernelModeSet
 import HeckeTemperleyLieb.QHeatKernelRecursion
@@ -1385,6 +1386,7 @@ import QOU.MassTheory.SchwingerMeasureShape
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.ShellCapacitySelfSquare
+import QOU.Observations.RydbergContentLadder
 import QOU.Observations.ShellClosureNfTermCount
 
 import QOU.Core.ShellTransitionKnot
