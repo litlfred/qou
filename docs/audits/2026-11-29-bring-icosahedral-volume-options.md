@@ -54,7 +54,7 @@ Computed exactly in `computations/probes/icosahedral_volume/icosahedral_gaps.py`
 
 **The gap fillers' symmetry.** In ℝ³ the 7.36° wedges sit at the 30 edges of each icosahedral cluster. Their symmetry in I_h is the edge stabilizer, of order 120/30 = 4 (C₂ × C₂). In the curved closures the gaps vanish and the symmetry is promoted to D₅ × C₂ (order 20) in the 600-cell. *Owner's interpretation, recorded as speculative [S] and kept out of every proof:* the gap fillers may carry symmetries not yet found, or be where particle interactions live.
 
-**Recommended (3a):** take the ℍ³ honeycomb {3,5,3} as the outward-growing icosahedral volume. Its cells are icosahedra, no gap fillers are needed, and the ball of radius n grows at the exponential rate of the Coxeter group [3,5,3]. That rate is a concrete "growth order". Its Poincaré series W(t) = Σ_w t^{ℓ(w)} is rational (Steinberg's formula) and is the natural "q-distorted" generating function, with t in the role of q. **Backups:** (3b) the 600-cell in S³, a finite positive-curvature closure with 120 vertices = the elements of 2I; (3c) Euclidean Mackay shells with strained tetrahedra, whose gaps are explicit.
+**Superseded by 3d below (owner, 18:21Z: *"Not the icosahedron. Rather the stellated dodecahedron"*).** Former recommendation (3a): take the ℍ³ honeycomb {3,5,3} as the outward-growing icosahedral volume. Its cells are icosahedra, no gap fillers are needed, and the ball of radius n grows at the exponential rate of the Coxeter group [3,5,3]. That rate is a concrete "growth order". Its Poincaré series W(t) = Σ_w t^{ℓ(w)} is rational (Steinberg's formula) and is the natural "q-distorted" generating function, with t in the role of q. **Backups:** (3b) the 600-cell in S³, a finite positive-curvature closure with 120 vertices = the elements of 2I; (3c) Euclidean Mackay shells with strained tetrahedra, whose gaps are explicit.
 
 **Embedding Bring's surface [P/S].** By 2a, Bring's surface already sits on an icosahedron as the small stellated dodecahedron. Whether it embeds as a totally geodesic or {5,4}-tiled surface inside a compact quotient of the {3,5,3} honeycomb is open. Bean.
 
@@ -67,9 +67,59 @@ Computed exactly in `computations/probes/icosahedral_volume/icosahedral_gaps.py`
 
 **Backups.** (4b) The spherical side: the 600-cell inside larger spherical polytopes is a finite tower only. (4c) A q-deformed Euclidean tower in which curvature ∝ (q − 1) interpolates between the frustrated Euclidean packing (q = 1) and the curved closures. **[S]**: no corpus definition fixes this map yet. The shared q-tetrahedron definition is being written in the photon-ring thread, and 4c must use it rather than a local one.
 
+## 5. Follow-up round (18:15–18:22Z): the stellated dodecahedron, reactions on a tetrahedron, the permutohedron
+
+Owner messages, verbatim: *"What about stellated.dodecahrdron and volume tiling spheitcally?"*; *"All. See if it fits with other issues. Check siblings"*; *"Two photona intersect on a facet. Gamma gamma is across facets joined...."*; *"Same place where GB reduction.step.happens. It's the relations that change braids embedded on graphs from input to output. That the particle in reaction precisely"*; *"Ornmaybe they intersect on a tetrahedron .... I think betterr"*; *"Not thne isosceahedron. Rather the stellated dodecahedron"*; *"Can we input the ring [Bring] triangulation right into the perimeter hedra [permutohedra] and recover this"*.
+
+### 5a. Bring over the icosahedron: an explicit 60-triangle triangulation [L] + Lean
+
+Bring's canonical model lies on a smooth quadric, and each ruling gives an A₅-equivariant degree-3 map to ℙ¹ simply branched over the 12 icosahedron vertices (Riemann–Hurwitz: 2·4 − 2 = 3·(−2) + 12). Odd permutations swap the two rulings, which is the small-stellated versus great-dodecahedron pair of Weber's models. Pulling back the 20 spherical triangles gives 60 triangles on 24 vertices: 12 ramified of degree 10, 12 unramified of degree 5, χ = −6.
+
+- The abstract dart model was already on main: `QOU.BringsSurface.IcosahedralBranchedCoversG2.deg3_icosahedral_surface` (genus 4, A₅-free, signature (0; 2, 5, 5)).
+- New, an explicit vertex table: `QOU/BringsSurface/BringLiftedTriangulation.lean`. It proves a closed oriented manifold (`edges_twice_opposite`, `links_are_cycles`), `connected`, `euler_char` = −6, `covers_icosahedron` (v ↦ v mod 12 is a simplicial 3-sheeted cover) and `riemann_hurwitz`. The isomorphism with the dart model is not proved.
+- Why this surface is Bring **[C] + [L]**. The generating vectors of signature (2, 5, 5) in A₅ form a single class under Aut(A₅) = S₅ (`computations/probes/icosahedral_volume/bring_lifted_tiling.py`, which also builds the table). By Riemann's existence theorem, a genus-4 surface with such an A₅-action is therefore unique, and Bring has one.
+- Sibling use: the Kirchhoff thread applies `MathlibExt.Electrical.stellar_refine_exact` (Kennelly 1→3) to this table, giving a Kron-exact triangulated tower. The graph is not regular, so Foster fixes only the sum of the edge resistances.
+
+### 5b. Volume tiling of S³ by stellated dodecahedra: {5/2,5,3} (recommended, 3d) [L] + [C]
+
+The small stellated 120-cell {5/2,5,3} (Coxeter, *Regular Polytopes*, Table I(iii)) has small stellated dodecahedra as cells, so every cell is a copy of Bring's curve (Weber). Built on the 120 vertices of the 600-cell (edges are the chord-1 pairs, cells are the 120 first-shell icosahedra with pentagram faces), `computations/probes/icosahedral_volume/small_stellated_120cell.py` gives:
+
+| | vertices | edges | pentagram facets | cells | χ | density |
+|---|---|---|---|---|---|---|
+| {5/2,5,3} | 120 | 1200 | 720 | 120 | −480 | **4** |
+| stabilizer in [3,3,5] (order 14400) | 120 | 12 | 20 | 120 | | |
+
+- The density is computed numerically, as the covering degree of S³ at random points. Each cell is weighted by its own winding number, and the check gives the small stellated dodecahedron's own density 3. It agrees with Coxeter's table. It is a floating-point computation, not a proof.
+- Each pentagram facet is shared by exactly 2 cells. That is the "facets joined" of the owner's γγ picture.
+- The cell stabilizer is I_h = A₅ × C₂ (order 120), not Bring's S₅. Only the A₅ part of Bring's symmetry extends to the tiling.
+- The catch: the cells pass through one another. This is a 4-fold covering of S³, not a tiling with disjoint interiors.
+- Outward growth **[P, unchecked]**: a hyperbolic analogue with stellated-dodecahedron cells would be {5/2,5,r} with r ≥ 4. For r = 4 the vertex figure is {5,4}, Bring's own map type, but it is hyperbolic, so the vertices are hyperideal. Whether this gives a usable honeycomb is open. Nothing is claimed.
+
+### 5c. Reactions at a facet, or at a tetrahedron [L] for the mathematics, [S] for the particle reading
+
+- **Rewriting [L].** In Squier's rewriting complex of a presentation, words are paths, single rewrite steps are 2-cells, and the 3-cells are where two reduction routes from one word meet again. These are the critical pairs that Gröbner–Shirshov completion resolves. For the γγ pair word on main (`QOU.QBeta.GammaGammaPairReduction`), every reduction to a shortest word cancels exactly 3 pairs (`cancellation_count`), so the number of 2-cells crossed is well defined even though the route is not. The 3 cells are bigons (free cancellation) and squares (far commutation). No hexagon and no Hecke quadratic is used.
+- **Facet versus tetrahedron.** A facet between two 3-cells is one dimension above a single rewrite step. So "the reaction at a tetrahedron" (owner, 18:20Z) is the dimensionally consistent version: one 3-cell per reaction, with its faces split into inputs and outputs. In the Turaev–Viro picture each tetrahedron carries a 6j-symbol and its four faces split 2 | 2, a natural 2 → 2 vertex.
+- **What is computable [P].** With the photon thread's q-tetrahedron (`QOU.QTetrahedron.QTet`, `QTet.Admissible`, `FaceGlue`, PR #10419), fixing photon labels on two faces restricts the admissible labels on the other two (Kauffman–Lins triangle conditions). That is a selection rule with no physical input. It must use #10419's definitions, not local ones.
+- **Caveat [L].** For braid rewriting itself the 3-cells are not tetrahedra. For 4 strands the Zamolodchikov 3-cell is the permutohedron of S₄. The tetrahedron comes from the recoupling (6j) side.
+- **Owner's interpretation [S], kept out of every proof:** the γγ interaction lives where two cells are glued across a facet or tetrahedron, at the place where a Gröbner–Shirshov step happens. The relations that rewrite braids embedded on graphs from input to output are the particle reaction.
+- "q-spherical" is still open (photon thread). There are three candidate conditions and no pick yet, so nothing here places the wave on S² or S³.
+
+### 5d. The permutohedron inside the Bring map [C] + Lean
+
+The 24 vertices of the S₄ permutohedron match the 24 pentagons of the Bring map {5,4}. `QOU/BringsSurface/BringPermutohedron.lean` proves that an explicit bijection sends permutohedron edges (adjacent transpositions) to edges of the dual graph Γ* (`edges_are_dual_edges`, 36 of its 60 edges). It also proves that the 6 squares (far commutations σ₀σ₂ = σ₂σ₀) go to the stars of 6 distinct Bring vertices (`squares_are_vertex_stars`).
+
+`computations/probes/icosahedral_volume/bring_permutohedron.py` finds the rest:
+- there are 45 such placements, in orbits of sizes 30, 10 and 5 under the 240 automorphisms of the map;
+- the 5-orbit has stabilizer S₄ × C₂ (order 48), one for each point stabilizer S₄ ⊂ S₅, so one for each tetrahedron of the compound of five in the dodecahedron;
+- its 8 hexagons (braid relations) are 6-rings of pentagons around no vertex, and the 24 unused dual edges form six 4-cycles.
+
+This does not make the Bring map a rewriting complex. Nothing yet says a rewrite step is a move on the surface.
+
 ## What was proved in Lean in this round
 
 - `QOU/Observations/LeptonFareyWords.lean`: the SL(2,ℤ) images RL, R²L, R⁴L of σ₀σ₁⁻¹, μ, τ, and Δ ↦ [[0,1],[−1,0]] with Δ² = −1.
 - `QOU/BringsSurface/IcosahedralExtensions.lean`: S₅ has 25 involutions, |SL(2,𝔽₅)| = 120, and SL(2,𝔽₅) has exactly one involution.
+
+Second round: `QOU/BringsSurface/BringLiftedTriangulation.lean` and `QOU/BringsSurface/BringPermutohedron.lean` (§5a, §5d), all by `decide +kernel`. They use no axioms beyond `propext`.
 
 Everything else above is cited or computed. Work items: `qou-pnzy` (1a), `qou-vhxm` (duals), `qou-0ig1` (2a/2b), `qou-o7hz` (3a), `qou-4f77` (4a), all under `qou-tpzf`.
