@@ -1,7 +1,7 @@
 ---
 # qou-shdv
 title: 'MEASURED: the 3-branch stack shares 24 files; 2 have diverged, both benign, both invisible to per-PR CI'
-status: in-progress
+status: scrapped
 type: task
 priority: medium
 tags:
@@ -12,7 +12,7 @@ tags:
     - qou-glbl
     - reorg-2026-10-04
 created_at: 2026-08-09T16:00:00Z
-updated_at: 2026-10-04T15:26:08Z
+updated_at: 2026-11-29T10:15:01Z
 parent: qou-5vkl
 ---
 
@@ -94,3 +94,9 @@ git diff --quiet HEAD origin/<sibling> -- <file> && echo IDENTICAL || echo DIFFE
 * Prior instances: `lean-content-siblings.yml` (twice)
 
 **The 5₂ sum rule remains verified to 80 dps, unproved.**
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): A point-in-time measurement (2026-08-09, against main 2c341838b4) of a 3-branch stack (claude/fivetwo-level7-ladder-numerators, mathlibext-dilog-continuation-ift, probe-float64-and-orphan-gates). Both divergences are judged benign in the bean. More than 3 months and thousands of main commits later the stack is merged or abandoned, and the FAST MERGES ruling (2026-11-27) removed per-PR CI gating.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

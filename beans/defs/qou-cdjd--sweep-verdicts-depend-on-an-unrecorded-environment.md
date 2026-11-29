@@ -1,13 +1,13 @@
 ---
 # qou-cdjd
 title: 'Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:14:20Z
-updated_at: 2026-10-04T15:24:40Z
+updated_at: 2026-11-29T10:14:56Z
 parent: qou-5vkl
 ---
 
@@ -53,3 +53,9 @@ is precisely the conclusion PR #5519 exists to establish, so this bug fails
 towards the answer that gets believed.
 
 In-progress in Round 102 PR litlfred/qou#8453.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): computations/audits/q0_muon_witness_staleness_triage.py:233-241 refuses to start when mpmath/sympy/numpy missing and :293 stamps an 'environment' block (python + mpmath/sympy/numpy/scipy/pyhecke_native versions) into --out; sibling q0_old_muon_b_witness_triage.py:339-347,382 does the same. Both proposed fixes are on main.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

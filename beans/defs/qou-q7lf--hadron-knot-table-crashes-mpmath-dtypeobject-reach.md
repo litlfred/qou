@@ -1,13 +1,13 @@
 ---
 # qou-q7lf
 title: 'hadron_knot_table crashes: mpmath dtype=object reaches scipy.sparse (qou-5qwb class)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T08:10:16Z
-updated_at: 2026-10-04T15:20:41Z
+updated_at: 2026-11-29T10:15:01Z
 parent: qou-5vkl
 ---
 
@@ -83,3 +83,9 @@ MEASURED on main 2026-08-24: the three A=1 atoms complete; deuterium, the first 
 Recorded because this bean cost a downstream agent a wrong retraction: reading it as current, I withdrew a correct claim that hadron_knot_table runs. A bean is a status note, and AGENTS.md's rule for status notes applies to it -- the corpus is the source of truth. The one-line check is `git log origin/main -- computations/hecke_core_legacy.py`.
 
 The C->D triage consequence stated above may also need revisiting: hadron-knot-table.witness.json can now in principle be re-run, given a large enough budget, so it need not stay unclassified in qou-z11r on crash grounds.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Both scipy-sparse crash sites are fixed on main by da645cf0f32 and 46dcfc62a57 (per the 2026-08-24 SUPERSEDED note, re-confirmed in qou-n7ue). In computations/hecke_core_legacy.py the exact-chain path now bypasses scipy. hadron_knot_table no longer crashes; the remaining issue is runtime (over 50 min per bound atom), tracked in qou-r4w5.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

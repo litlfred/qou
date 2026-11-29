@@ -1,13 +1,13 @@
 ---
 # qou-ircb
 title: Producers that INHERIT a q0 from another witness are stamped from a manifest that cannot know it
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T13:34:53Z
-updated_at: 2026-10-04T15:22:14Z
+updated_at: 2026-11-29T10:14:59Z
 parent: qou-5vkl
 ---
 
@@ -231,3 +231,9 @@ and are still unstamped**, which was the opposite of my hypothesis.
 The defensible result is the one already landed: **one live MISLABEL, found,
 fixed, and its detector hardened through three wrong upstreams and one wrong
 oracle.** The residue is ordinary. I am not building further on it.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The bean's own standing conclusion: 'one live MISLABEL, found, fixed, and its detector hardened ... The residue is ordinary. I am not building further on it.' The 5 unstamped inheritors turned out to be indistinguishable from the corpus base rate (their unstamped state belongs to the qou-po7i population). No open action is left in the body.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

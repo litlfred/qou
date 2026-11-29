@@ -1,11 +1,11 @@
 ---
 # qou-rj0m
 title: detectSelfAssuming has no pattern for a bare applied field projection (+27 CRITICAL)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-09-04T21:07:51Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:15:01Z
 parent: qou-5vkl
 ---
 
@@ -130,3 +130,9 @@ alongside unrelated work.
 ## Parented 2026-11-15 (owner-approved bean triage)
 
 Parent `(none)` → `qou-5vkl`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The pattern is on main: folio/pipeline/lean-vacuity-axiom-audit.ts:1004-1006 matches APPLIED_PROJECTION as 'applied-field-projection'. It landed as a 'LANDING concession' (:1067-1080): hits are seeded as needs-agent in a ledger, and a 'genuine' verdict promotes each to a counted CRITICAL, instead of the bean's '_eq' exclusion plus +23 CRITICAL.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

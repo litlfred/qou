@@ -1,13 +1,13 @@
 ---
 # qou-sof3
 title: The SDP producer's primal_obj/duality_gap are the arithmetic floor, not a measurement — they track prec_bits
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:11:29Z
-updated_at: 2026-10-04T15:25:00Z
+updated_at: 2026-11-29T10:15:02Z
 parent: qou-5vkl
 ---
 
@@ -237,3 +237,9 @@ Two producers examined, two pairs of vacuous LP assertions found. That is not
 a sample anyone should extrapolate from, but it does suggest the pattern
 "assert a floor-valued quantity against a fixed absolute tolerance" is not
 isolated. The 54 LP/SDP witnesses of `qou-dke6` are the population to check.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Item 1 resolved (PR #6609 be1a4e2954). The confirmed floor-valued witness borromean-axial-coupling is fixed: borromean-axial-coupling.py:395-399 now asserts bool(len(active_set)>=1) == True with tolerance 0, plus a certified duality-gap tolerance. Item 2 (a static detector) was recorded as a measured NEGATIVE. The broader shape is covered by computations/witness_assertion_slack_audit.py.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

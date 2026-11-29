@@ -1,13 +1,13 @@
 ---
 # qou-p30w
 title: 'P30 raw-witness-write surfaced by the #5111 gate (pre-existing, not branch-introduced)'
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T15:56:00Z
-updated_at: 2026-10-04T15:21:57Z
+updated_at: 2026-11-29T10:15:00Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,9 @@ Also flagged by that pipeline and **left standing on `main`, not from that
 branch**: `computations/rho-k-co-casimir-extended.witness.json` regressed
 3 → 4 raw float64 fields (Δ_λ co-Casimir domain). Proved main-side by
 byte-comparison against `origin/main`. Separate domain — needs its own owner.
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): The bean names no producer ('deliberately does not name one from memory'); it records one unnamed P30 raw-witness-write from the #5111 gate run. Its rollup bean 1j39 is status: scrapped. Raw writes are a corpus-wide class (qou-hrwd measured 280 hand-rolled producers), so one unidentified instance cannot be acted on.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

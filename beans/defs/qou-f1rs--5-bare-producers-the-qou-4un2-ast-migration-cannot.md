@@ -1,13 +1,13 @@
 ---
 # qou-f1rs
 title: '5 bare producers the qou-4un2 AST migration cannot handle: 3 inline dict literals at the write site, 2 with no write call'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T20:19:49Z
-updated_at: 2026-10-04T15:16:05Z
+updated_at: 2026-11-29T10:14:58Z
 parent: qou-5vkl
 ---
 
@@ -162,3 +162,9 @@ positives in the verification pass (both were tuple unpacking, which a
 `targets[0]` test cannot see), were all **measurement bugs, not corpus
 defects**. Every one was found by checking the finding rather than reporting
 it. Diagnose before extending the tool.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The bean's 5 are resolved: class A (bar_pairing_binding_observable.py x2, codata_truncation_audit.py, witness_producer_executes_audit.py) call stamp_staleness_metadata, and class B was a misdiagnosis, corrected in the bean. But 'migrate_bare_producer_provenance.py --dry-run' now finds 308 bare producers: 239 transformable, 53 inline-dict.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

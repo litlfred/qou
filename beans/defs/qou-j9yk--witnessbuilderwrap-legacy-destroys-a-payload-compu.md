@@ -1,13 +1,13 @@
 ---
 # qou-j9yk
 title: WitnessBuilder.wrap_legacy destroys a payload 'computation' method-description (same bug already fixed one key over for assertions)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:58:35Z
-updated_at: 2026-10-04T15:25:39Z
+updated_at: 2026-11-29T10:14:59Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,9 @@ when it is not equal to the witness stem, and only fall back to the stem when
 the payload has no `computation`. Then audit whether any already-wrapped
 witness lost text this way (grep for witnesses whose `computation` equals their
 own filename stem *and* whose producer's pre-wrap payload said otherwise).
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Fixed in tools/qou-substrate/python/qou_substrate/witness.py:1838-1870: the wrap_legacy 'computation' branch now ADOPTS a value that is not the witness name/script stem and skips only the redundant case, with the measured rationale (188 keys: 146 name, 32 stem, 7 structured dicts) and a reference to the matching assertions fix (qou-l5zi).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

@@ -1,13 +1,13 @@
 ---
 # qou-k9yt
 title: 'TOOL: definition-collapsed detector — vacuity the axiom audit cannot see'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T11:43:54Z
-updated_at: 2026-10-04T15:25:07Z
+updated_at: 2026-11-29T10:15:00Z
 parent: qou-5vkl
 ---
 
@@ -123,3 +123,9 @@ position this bean takes on signal A.
 Still `todo`: the CRITICAL count here is 1 (down from 6) because #4741 drained
 the LiftingDescent group, so the `--strict` gate is cheap to turn on. Whether it
 belongs in the (dispatch-only) CI is part of `qou-rfq9`.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The tool is on main: scripts/lean-definition-collapsed-audit.py, plus scripts/lean/BorrowedNameKernel.lean. A run today gives '20 CRITICAL, 4047 advisory', and several CRITICALs look like signal-B false positives (e.g. InfinitesimalPureBraid.lean:300 'Arnold relation'). An unknown flag such as --help is taken as a root and silently gives 0/0.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

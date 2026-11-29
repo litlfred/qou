@@ -1,13 +1,13 @@
 ---
 # qou-k6s6
 title: 'Sweep guard: a witness that DEFINES an anchor is not migratable'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:54:16Z
-updated_at: 2026-10-04T15:24:40Z
+updated_at: 2026-11-29T10:14:59Z
 parent: qou-5vkl
 ---
 
@@ -64,3 +64,9 @@ to keep it honest. Sketch, not a prescription:
 
 `qou-1c4y` has an owner and this is squarely its scope. Filed so the
 lesson does not live only in the closing paragraph of a completed bean.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): computations/q0_repin_sweep.py:108,138,144 has the ANCHOR_DEFINING (stems) and ANCHOR_DEFINITIONS (filenames) exclusions. The superseded q0_repin_regen_batch.py:117-152 refuses to run. The rule is in AGENTS.md:4199 ('NEVER re-pin an anchor-DEFINING witness'). It is a hand list, not the derived guard the bean suggested.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

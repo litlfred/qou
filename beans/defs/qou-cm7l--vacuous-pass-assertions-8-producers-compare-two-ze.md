@@ -1,13 +1,13 @@
 ---
 # qou-cm7l
 title: 'Vacuous-pass assertions: 8 producers compare two zero-initialised counters with no guard'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T09:37:58Z
-updated_at: 2026-10-04T15:25:26Z
+updated_at: 2026-11-29T10:14:57Z
 parent: qou-5vkl
 ---
 
@@ -265,3 +265,9 @@ applies — the fix follows from what zero MEANS, not from whether zero happens
 today.
 
 In-progress in Round 102 PR litlfred/qou#8453.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): All 7 at-risk producers have 0==0 guards on main. REFUSE: all_nuclides_wedderburn_spectral_v2.py:606, qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py:223, probes/A_operator_per_interface_probe.py:96. No assertion at zero: v_hat_to_delta_lambda_bridge.py:356, sublemma_2_1_A_operator_extract_h9.py:580, sublemma_2_1_h9_tritium_verify.py:505, delta_lambda_v_hat_z_transfer_phase5d_4.py:192.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

@@ -1,13 +1,13 @@
 ---
 # qou-n7ue
 title: Two in-scope producers CRASH and cannot be regenerated — and one crashes only when it has a finding to report
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T14:55:28Z
-updated_at: 2026-10-04T15:25:14Z
+updated_at: 2026-11-29T10:15:00Z
 parent: qou-5vkl
 ---
 
@@ -388,3 +388,9 @@ One methodological note, since it caught me again: `wedderburn.py` mentions
 `hecke_core_legacy` only in **comments**, and I nearly counted it as a
 dependency. Same prose-vs-code error as the `--literal` mode note in
 `anchor_flip_straddle_audit`.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): All 5 CRASH producers are addressed. derivation_chain_validator, habiro_interpolate_cross_validator, vhat_per_crossing_chain (1c0b2dbd0d) and parabolic_cylinder_channel_mixing_probe run; hadron_knot_table no longer crashes but takes over 600 s (qou-r4w5). The retarget option was checked and does not exist. The deprecated-path references went to qou-i2q5.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

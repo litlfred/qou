@@ -1,13 +1,13 @@
 ---
 # qou-hrwd
 title: Hand-rolled witness dumps are a real class (280 producers) but NOT where the q0Anchor gap lives — the canonical serializer misses 1,158
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T16:30:00Z
-updated_at: 2026-10-04T15:20:42Z
+updated_at: 2026-11-29T10:14:58Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,9 @@ No producer was changed. #6017 fixes the two witnesses that took the two
 q0 gates red; this is a corpus-wide observation surfaced on that PR and
 recorded so the tip is not lost — and so the tempting inference from it
 is not made.
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): Observation-only bean ('No producer was changed ... recorded so the tip is not lost'). Its conclusion is that serializer style is not the q0-stamp discriminator. The live stamp gap is tracked by qou-po7i and the qou-1c4y migration; my scan today finds about 1,450 of 3,984 witnesses with no q0Anchor. Nothing to do in this bean itself.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

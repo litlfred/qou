@@ -1,13 +1,13 @@
 ---
 # qou-r4w5
 title: 'hadron_knot_table: the cost is brute-force SYT enumeration in hecke_core_legacy._count_syts_by_12_relation, and chi_lambda(sigma_1) has a closed form'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T06:51:25Z
-updated_at: 2026-10-13T18:40:00Z
+updated_at: 2026-11-29T10:15:01Z
 parent: qou-5vkl
 ---
 
@@ -97,3 +97,9 @@ Still not runnable in one agent session.
 Side finding: `binding_energy(1,1)` = -15.8142 without cvxpy and +0.5381 with
 it (SDP leg silently 0 when `import cvxpy` fails); the witness `environment`
 stamp does not record cvxpy.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The title is superseded on main: hecke_core_legacy.py:498 _count_syts_by_12_relation is now a Fraction closed form (with probes/syt_12_relation_closed_form_probe.py). The 2026-10-13 profile puts 99.75% of binding_energy time in the Rust kernel lp_accumulator_step_traces_mpfr (about 38 h for the whole table). The cvxpy side finding is fixed too: witness.py:635,662 records cvxpy even when absent.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

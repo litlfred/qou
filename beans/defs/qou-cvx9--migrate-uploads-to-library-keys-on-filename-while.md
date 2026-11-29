@@ -1,13 +1,13 @@
 ---
 # qou-cvx9
 title: migrate-uploads-to-library keys on filename while pdf-structure keys on the arXiv stamp — divergence silently creates orphan doc dirs
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T13:48:45Z
-updated_at: 2026-10-04T15:14:58Z
+updated_at: 2026-11-29T10:14:57Z
 parent: qou-5vkl
 ---
 
@@ -413,3 +413,9 @@ claim mechanism — a bean claimed before draining, or a marker file — but tha
 process proposal, not written here.
 
 In-progress in Round 102 PR litlfred/qou#8453.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The guard (this bean's remaining scope) landed in #6978: scripts/migrate-uploads-to-library.py:174 has_structure() plus a refusal at :236. '--selftest' now prints 'selftest PASS' and the tree stayed clean. The orphan drain went to qou-b9c3. The 2026-09-13 note on --apply rewriting historical text is a separate owner-policy question.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

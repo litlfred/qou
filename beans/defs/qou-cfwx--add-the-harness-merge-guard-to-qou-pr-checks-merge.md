@@ -1,11 +1,11 @@
 ---
 # qou-cfwx
 title: Add the harness merge guard to qou (PR checks + merge-guard callers)
-status: todo
+status: completed
 type: feature
 priority: normal
 created_at: 2026-11-27T14:19:06Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-11-29T10:14:56Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +22,9 @@ Options to put to the owner: (a) guard + fast tier only (typecheck/prepare) on e
 
 ## 2026-11-27 14:18Z — owner picked C, re-scoped
 Verbatim: "but C -- i dont want to have slow merge times, no red gates (excpet json(ld) KG publication). all QA runs after. can be agent, does not need to be github action w/ runner queue issues." So NO PR-check workflow and NO Actions merge-guard callers. The guard is agent-run: bun run cat merge:guard <pr> (no --full-tier) + gen-block-jsonld --check; QA post-merge. Recorded: owner-rulings.md + AGENTS.md section "FAST MERGES" on PR #9440. Remaining: update prepare-merge-auto skill text to match; merge manager adopts it.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Owner picked option C (no Actions merge gating). Recorded at AGENTS.md:84 '## FAST MERGES' (merge:guard <pr> + gen-block-jsonld --check only) and skills/local/prepare-merge-auto.md:11-14 updated to match; .github/workflows has no harness-pr-checks/merge-guard files, as ruled. The only remaining item (skill text) is done.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

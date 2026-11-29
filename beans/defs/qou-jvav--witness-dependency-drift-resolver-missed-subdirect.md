@@ -1,13 +1,13 @@
 ---
 # qou-jvav
 title: witness_dependency_drift resolver missed subdirectory upstreams — 357 of 688 drift records were false
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T17:11:30Z
-updated_at: 2026-10-04T15:14:27Z
+updated_at: 2026-11-29T10:14:59Z
 parent: qou-5vkl
 ---
 
@@ -144,3 +144,9 @@ so the rest is per-upstream work rather than one sweep.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The resolver fix is on main: computations/witness_dependency_drift.py:178-192 falls back to HERE.rglob(basename) for upstreams that moved into subdirectories (data/, alpha/, sweeps/). The bean records drift 688 -> 92 -> 69. What is left is a long tail of 69 real drift records with no dominant cause, plus inter-knot-decoupling.witness.json, which has no producer at all.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

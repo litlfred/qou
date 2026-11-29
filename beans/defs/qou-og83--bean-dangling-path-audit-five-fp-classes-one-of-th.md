@@ -1,13 +1,13 @@
 ---
 # qou-og83
 title: 'bean-dangling-path-audit: five FP classes, one of them a bug in the extractor'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T06:36:36Z
-updated_at: 2026-10-04T15:11:59Z
+updated_at: 2026-11-29T10:15:00Z
 parent: qou-5vkl
 ---
 
@@ -66,3 +66,9 @@ PR: https://github.com/litlfred/qou/pull/6998 — `--self-test` 16/16.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The extractor bug (class 5) and the FP filters landed in #6998. 'python3 scripts/bean-dangling-path-audit.py --self-test' reports 16/16 passed, and the script reads beans/defs/ on the branch mount. Left: triage of the 47 flagged rows from 2026-09-07. That list is stale since the content/ to folio/ move and the beans-branch migration, so it needs a fresh run, not the old list.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4
