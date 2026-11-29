@@ -140,13 +140,6 @@
       "real-completion",
       "transcendental-function"
     ],
-    "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": [
-      "analysis"
-    ],
-    "HeckeTemperleyLieb/KZTwoStrandHecke.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "HeckeTemperleyLieb/SeminormalV21Trace.lean": [
       "real-completion",
       "transcendental-function"
@@ -162,17 +155,6 @@
       "analysis",
       "transcendental-function"
     ],
-    "MathlibExt/ArgumentPrinciple.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/ArgumentPrincipleAnnulus.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/BoundedMeromorphicLiouville.lean": [
-      "analysis"
-    ],
     "MathlibExt/C1GevreyLinearCoeff.lean": [
       "analysis",
       "transcendental-function"
@@ -180,9 +162,6 @@
     "MathlibExt/CechChernClass.lean": [
       "analysis",
       "transcendental-function"
-    ],
-    "MathlibExt/CircleIntegralFinsetSum.lean": [
-      "analysis"
     ],
     "MathlibExt/Clausen.lean": [
       "transcendental-function"
@@ -219,20 +198,6 @@
     "MathlibExt/EDCoherentLocality.lean": [
       "real-completion",
       "transcendental-function"
-    ],
-    "MathlibExt/EllipticAnnulusDescent.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/EllipticAnnulusWinding.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/EllipticDivisorDegree.lean": [
-      "analysis"
-    ],
-    "MathlibExt/ExponentOfConvergence.lean": [
-      "analysis"
     ],
     "MathlibExt/ExponentialGrowthRate.lean": [
       "analysis",
@@ -294,14 +259,6 @@
     "MathlibExt/H4VertexEnergy.lean": [
       "transcendental-function"
     ],
-    "MathlibExt/HadamardFactorization.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/HadamardZeroFree.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "MathlibExt/HalfPlaneNonCancellation.lean": [
       "transcendental-function"
     ],
@@ -311,31 +268,8 @@
     "MathlibExt/ImplicitScalar.lean": [
       "analysis"
     ],
-    "MathlibExt/JensenZeroCounting.lean": [
-      "analysis"
-    ],
-    "MathlibExt/KZHolonomy/BraidGeometry.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/KZHolonomy/FlatTransport.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/KZHolonomy/KZForm.lean": [
-      "analysis"
-    ],
-    "MathlibExt/KZHolonomy/LinearODE.lean": [
-      "analysis"
-    ],
-    "MathlibExt/LiouvilleThird.lean": [
-      "transcendental-function"
-    ],
     "MathlibExt/LocalCocycleTransport.lean": [
       "analysis"
-    ],
-    "MathlibExt/MahlerJensen.lean": [
-      "transcendental-function"
     ],
     "MathlibExt/ManifoldForms.lean": [
       "analysis"
@@ -347,18 +281,11 @@
       "real-completion",
       "transcendental-function"
     ],
-    "MathlibExt/ParallelogramContour.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "MathlibExt/PathLebesgue.lean": [
       "analysis"
     ],
     "MathlibExt/PeriodicDense.lean": [
       "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/Polylogarithm.lean": [
       "transcendental-function"
     ],
     "MathlibExt/QGevreyOrder.lean": [
@@ -367,9 +294,6 @@
     ],
     "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": [
       "real-completion"
-    ],
-    "MathlibExt/RatioEntireOfSameDivisor.lean": [
-      "analysis"
     ],
     "MathlibExt/RigidityReductionScope.lean": [
       "analysis"
@@ -422,40 +346,7 @@
       "analysis",
       "transcendental-function"
     ],
-    "MathlibExt/WeierstrassFactorEstimate.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/CanonicalProductGrowth.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/FiveTwoComplexPentagon.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardApplicability.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardAssembly.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardMinimumModulus.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardQuotient.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "QCalculus/PhiBFibreExtension.lean": [
-      "transcendental-function"
-    ],
-    "QCalculus/PhiBProd.lean": [
-      "real-completion",
       "transcendental-function"
     ],
     "QCalculus/PhiBProdDivisor.lean": [
@@ -505,9 +396,6 @@
     ],
     "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": [
       "transcendental-function"
-    ],
-    "QOU/BraidsAndKnots/Flat2D.lean": [
-      "analysis"
     ],
     "QOU/BraidsAndKnots/FuchsianAnalytic.lean": [
       "analysis",
@@ -765,37 +653,6 @@
     ],
     "QOU/MassTheory/IntraOrderingInvariance.lean": [
       "transcendental-function"
-    ],
-    "QOU/MassTheory/KZHolonomy/ArtinGeneration.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/BraidGauge.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/ConfConnected.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/ConfGeneric.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/ConfRegions.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/KZHolonomy/Continuity.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/KZHolonomy/FlatCocycle.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/FlatGauge.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/ODETransport.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/KZHolonomy/SmoothGauge.lean": [
-      "analysis"
     ],
     "QOU/MassTheory/KZUnitModulusPrune.lean": [
       "transcendental-function"
