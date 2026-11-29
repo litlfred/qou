@@ -4,8 +4,8 @@
   "description": "Substrate-anchor drift across witness JSONs. proton-pin is legitimate (documented layer); STALE matches no documented pin.",
   "data": {
     "counts": {
-      "proton-pin": 3035,
-      "canonical": 105,
+      "proton-pin": 3172,
+      "canonical": 88,
       "STALE": 18,
       "unknown": 30,
       "labelled-retired": 3
@@ -1612,7 +1612,7 @@
       {
         "file": "computations/binding-single-pipeline-comparison.witness.json",
         "field": "parameters.q_0",
-        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -1654,7 +1654,7 @@
       {
         "file": "computations/binding-via-interface-knot.witness.json",
         "field": "parameters.q0_50dps",
-        "value": "1.109978582751380807591669095610768879874499121873577636056718792510176",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181799",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -3983,6 +3983,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/chi-at-q0-rust-lossless-helium-4.witness.json",
+        "field": "parameters.q_0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/chi-at-q0-rust-lossless-helium-4.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/chi-deuteron-free-h6-at-q0-50dps.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -4229,14 +4243,14 @@
       },
       {
         "file": "computations/chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json",
-        "field": "q_0_50dps",
+        "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json",
-        "field": "q0Value",
+        "field": "q_0_50dps",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
@@ -5007,7 +5021,7 @@
       {
         "file": "computations/delta-lambda-empirical-tabulation.witness.json",
         "field": "parameters.q_0",
-        "value": "1.10997858275138080759166909561076887987449912187357763605672",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -5469,7 +5483,7 @@
       {
         "file": "computations/deltalambda/carrier-saturation-mechanism.witness.json",
         "field": "data.substrate.q_0",
-        "value": "1.10997858275138080759166909561",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -5980,9 +5994,9 @@
       {
         "file": "computations/deltalambda/he4-binding-k-presentation-correction.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/deltalambda/he4-binding-k-stage2.witness.json",
@@ -6008,9 +6022,9 @@
       {
         "file": "computations/deltalambda/he4-stage2-ranking-seminormal-xcheck.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/deltalambda/helium-four-body-cluster.witness.json",
@@ -6036,7 +6050,7 @@
       {
         "file": "computations/deltalambda/li6-h18-amplification-discriminator.witness.json",
         "field": "data.substrate.q_0",
-        "value": "1.10997858275138080759166909561",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -7260,6 +7274,20 @@
       },
       {
         "file": "computations/geometric-saturation-and-labelling.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/gg-hadron-datum-table.witness.json",
+        "field": "data.q0_summary.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/gg-hadron-datum-table.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -10766,7 +10794,35 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/accuracy-conditional-discharge-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/accuracy-conditional-discharge-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/adding_crossings_cannot_break_the_degeneracy_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -10781,6 +10837,20 @@
       },
       {
         "file": "computations/probes/adjacent-vs-full-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/aj-two-saddle-bar-parity-convd-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/aj-two-saddle-bar-parity-convd-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -10802,6 +10872,20 @@
       },
       {
         "file": "computations/probes/ales_h9/ales-h9-reading3-tower.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -10843,6 +10927,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/alpha-em-bloch-suslin-and-schwinger-gap-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/alpha-em-bloch-suslin-and-schwinger-gap-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/alpha-em-coulomb-channel-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -10878,6 +10976,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/alpha_cluster_fcc_saturation_and_iron_peak_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json",
         "field": "parameters.q0",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -10893,6 +10998,41 @@
       },
       {
         "file": "computations/probes/alpha_em_t35_linchpin/alpha-em-t35-linchpin.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/alpha_preformation_bound/alpha_preformation_bound_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.10997858275138080759166909561",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -10949,6 +11089,20 @@
       },
       {
         "file": "computations/probes/atom-word-merge-count-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/atomic-and-hadronic-lp-stability-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/atomic-trace-and-ribbon-hypercharge-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -11361,6 +11515,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/binding_ceiling_q0/binding-ceiling-q0-A4-L4.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/binding_ceiling_q0/binding-ceiling-q0.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -11369,6 +11530,20 @@
       },
       {
         "file": "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/binding_merge_cap/binding-merge-cap-per-component.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/binding_three_body_perms/binding-three-body-perms.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -11411,6 +11586,48 @@
       },
       {
         "file": "computations/probes/bond-rule-dashboard-comparison.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bond_rules_length_bound/bond-rules-3b-passing-sum-A2.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bond_rules_length_bound/bond-rules-3b-passing-sum-A3.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bond_rules_length_bound/bond-rules-length-bound-A2.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bond_rules_length_bound/bond-rules-length-bound-A3.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bond_rules_length_bound/rule1-pure-junction-a3.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bond_selection_rules/bond-selection-rules.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -11494,6 +11711,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/braid-word-on-shell-magic-readout-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/braid_boost_inertial_clock/braid-boost-inertial-clock.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -11525,6 +11749,13 @@
         "file": "computations/probes/bring-monodromy-full-twist-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/bring-reeb-layered-nastokes-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -11711,6 +11942,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/catalan_g_wedderburn_crosscheck_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/categorical-hamiltonian-legendre-recoil.witness.json",
         "field": "data.nucleon_recoil_at_q_proton.q0",
         "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
@@ -11723,6 +11961,20 @@
         "value": "1.1099785956427390466817951293800017527000655610290115569740457699990950814290311",
         "class": "canonical",
         "ppb_vs_canonical": 0.0
+      },
+      {
+        "file": "computations/probes/categorical-polyjets-qbessel-qjacobi-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/categorical-polyjets-qbessel-qjacobi-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/categorical_linking_reeb_flow_attack.witness.json",
@@ -12026,7 +12278,42 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/composite-beta-sign-decomposition.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/composite-beta-writhe-coulomb-accuracy.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/composite-beta-writhe-coulomb-accuracy.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/confinement-b3-enumeration-recheck-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/confinement-layer-mulliken-stoichiometry.witness.json",
+        "field": "data.five_layer_tower_proton_pin.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/confinement-layer-mulliken-stoichiometry.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -12061,11 +12348,46 @@
         "ppb_vs_canonical": -11.614060034389208
       },
       {
+        "file": "computations/probes/coulomb-measured-radius-comparison-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/coulomb-mirror-killswitch-probe.witness.json",
         "field": "data.q0",
-        "value": "1.1099785827513808",
+        "value": "1.109978582751380807591669095610768879874499121873600000000000017082496",
         "class": "proton-pin",
-        "ppb_vs_canonical": -11.614060214572863
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/coulomb-mirror-killswitch-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/coulomb-radius-from-model-separation-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/coulomb-shape-factor-qbessel-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/coulomb_isospin_channel/coulomb-isospin-channel-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/count-channel-carrier-locus.witness.json",
@@ -12195,6 +12517,13 @@
       },
       {
         "file": "computations/probes/delta-lambda-mirror-symmetry-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/demand-stability-ame2020-and-z126-mp-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -12580,6 +12909,20 @@
       },
       {
         "file": "computations/probes/force_channels_are_separable_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/four-one-volume-transcendence-error-bounds-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/four-one-volume-transcendence-error-bounds-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -13321,6 +13664,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json",
+        "field": "data.q0_80dps",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/gauge-coupling-uniqueness-probe.witness.json",
         "field": "parameters.q_0_50dps",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -13368,6 +13725,13 @@
         "value": "1.109978582751381",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.614060034389208
+      },
+      {
+        "file": "computations/probes/gg_binding_mass_chart/gg-binding-mass-chart.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/gg_deuteron_bond/gg-deuteron-all-bonds.witness.json",
@@ -13433,6 +13797,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/gg_ntower/gg-scalar-per-step.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/gg_photon_cut/u1-neutral-cut-d2.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -13476,6 +13847,13 @@
       },
       {
         "file": "computations/probes/gluon_pure_power/gluon-pure-power.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/graded-godel-ca-inner-outer-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -13602,6 +13980,20 @@
       },
       {
         "file": "computations/probes/h2_two_photon_element/h2-two-photon-element.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/h3a-per-partition-fr-borromean-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/h3a-per-partition-fr-borromean-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -13825,6 +14217,27 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/hecke-wenzl-qgl-conjecture-bridges-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/higgs-algebraic-invariants-audit-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/higgs-algebraic-invariants-audit-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/higgs-h6-correction-probe.witness.json",
         "field": "parameters.Q_0",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -13847,6 +14260,13 @@
       },
       {
         "file": "computations/probes/hoefsmit-seminormal-form-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -13895,6 +14315,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/isospin-twist-term.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/isospin-twist-writhe-scaling.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/isospin_grading_restores_the_sign_probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -13910,6 +14344,20 @@
       },
       {
         "file": "computations/probes/jet-filtration-hypothesis-fails.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/jet-galois-derivation-and-compute-gaps-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/jet-galois-derivation-and-compute-gaps-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -13944,6 +14392,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/ka-b4-pauli-wigner-saturation.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/kaon-pion-ratio-7-8.witness.json",
         "field": "parameters.q0",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -13966,6 +14421,20 @@
       },
       {
         "file": "computations/probes/kappa-writhe-side-decomposition-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/kashaev-weil-height-and-staged-cut-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/kashaev-weil-height-and-staged-cut-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -14161,6 +14630,27 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/koide-topological-protection-whitehead-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/koide-topological-protection-whitehead-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/koide_lepton_ladder_proton_pin/koide-lepton-ladder-proton-pin-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/ksel2id-tropical-transport.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -14219,16 +14709,16 @@
       {
         "file": "computations/probes/lambda-scale-substrate-probe.witness.json",
         "field": "parameters.q_0",
-        "value": "1.109978595642739046681795",
-        "class": "canonical",
-        "ppb_vs_canonical": -1.165608078034891e-16
+        "value": "1.109978582751380807591669",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/lambda-scale-substrate-probe.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/large-a-trace-network-extension.witness.json",
@@ -14371,6 +14861,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/low-isotope-binding-substrate-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/lp-partition-index-mismatch.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -14428,6 +14925,20 @@
       },
       {
         "file": "computations/probes/m-pi-hecke-prediction-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/m45w_t2_t3_convention_d/m45w_t2_t3_convention_d_probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/m45w_t2_t3_convention_d/m45w_t2_t3_convention_d_probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -14651,6 +15162,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/mu-p-carrier-habiro-laurent-coefficients.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187360000000000",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/mu-p-carrier-habiro-laurent-coefficients.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/mu2-target-and-per-order-law.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -14684,6 +15209,34 @@
         "value": "1.109978582751381",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.614060034389208
+      },
+      {
+        "file": "computations/probes/muon-carrier-hecke.witness.json",
+        "field": "data.proton_pin.q0",
+        "value": "1.109978582751380807591669095610768879874",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/muon-carrier-hecke.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/muon-pin-lepton-ladder-rederivation-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/muon-pin-lepton-ladder-rederivation-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/nastokes-germ-gauge-covariance.witness.json",
@@ -14784,6 +15337,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/nuclear-binding-triangulation-stokes-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/nuclear-binding-triangulation-stokes-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/nuclear_compton_ho_mirror_slater/compton-ho-mirror-slater.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -14834,6 +15401,20 @@
       },
       {
         "file": "computations/probes/nucleon-h3-marshalling-divergence.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/nucleon-lp-convention-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/nucleon-lp-convention-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -14938,6 +15519,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/nucleon_down_quark_strand/nucleon-down-quark-strand.witness.json",
+        "field": "data.anchor.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/nucleon_down_quark_strand/nucleon-down-quark-strand.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/nucleon_down_strand_self_energy/nucleon-down-strand-self-energy.witness.json",
         "field": "data.anchor.q0",
         "value": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -14946,6 +15541,13 @@
       },
       {
         "file": "computations/probes/nucleon_down_strand_self_energy/nucleon-down-strand-self-energy.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/nucleon_flavour_typed_letters/nucleon-flavour-typed-letters.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -14978,6 +15580,20 @@
         "value": "1.10997859564273904668179512938000175270006556102901155697405",
         "class": "canonical",
         "ppb_vs_canonical": 3.810884350271601e-51
+      },
+      {
+        "file": "computations/probes/nucleon_split_two_scale/nucleon_split_two_scale_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/nucleus_bond_valence/nucleus-bond-valence.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/probes/nv-categorical-derivation-probe.witness.json",
@@ -15023,6 +15639,13 @@
       },
       {
         "file": "computations/probes/o3prime-selection-is-atom-independent.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/ontological-transcription-counting-tower-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -15274,6 +15897,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/physics-proof-gaps-and-nv-ninety-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/physics-proof-gaps-and-nv-ninety-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/plancherel-deformation-uniqueness.witness.json",
         "field": "parameters.q0_50dps",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -15499,6 +16136,13 @@
       },
       {
         "file": "computations/probes/q-volume-carrier.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/q0-80dps-anchor-roundtrip.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -15904,6 +16548,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/qbeta_mn_dnp_haar_schwinger_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/qbeta_nine_strand_coupled_gs/nine-strand-coupled-gs.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -15954,6 +16605,20 @@
       },
       {
         "file": "computations/probes/qbeta_yukawa_higgs_pairing/qbeta-yukawa-higgs-pairing.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/qclt-qbessel-little-qjacobi-contraction-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/qclt-qbessel-little-qjacobi-contraction-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -16059,6 +16724,13 @@
       },
       {
         "file": "computations/probes/rho-k-markov-multiplicativity.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/ring-mass-alpha-beta.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -16185,6 +16857,20 @@
       },
       {
         "file": "computations/probes/schrodinger-color-bujack-q0.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/scorecard-vewd-mk-mpi-audit-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/scorecard-vewd-mk-mpi-audit-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -16338,6 +17024,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/strand-gram-jucys-murphy-probe.witness.json",
         "field": "parameters.q0",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -16348,6 +17041,20 @@
         "file": "computations/probes/strand-gram-jucys-murphy-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/strand_end_merge_ceiling/strand-end-merge-ceiling-ame-comparison.witness.json",
+        "field": "q0Value",
+        "value": "1.109978582751380807591669095610768879874",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/strand_end_merge_ceiling/strand-end-merge-ceiling.witness.json",
+        "field": "q0Value",
+        "value": "1.109978582751380807591669095610768879874",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -16542,6 +17249,13 @@
       },
       {
         "file": "computations/probes/the_asymmetry_term_lives_at_vassiliev_type_two_probe.witness.json",
+        "field": "data.q0_80dps",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/the_asymmetry_term_lives_at_vassiliev_type_two_probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -16661,6 +17375,13 @@
       },
       {
         "file": "computations/probes/theta_jet_gb_grading_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/thetak-av5-heat-kernel-depth-exclusion-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -16807,6 +17528,27 @@
         "ppb_vs_canonical": -11.614060034389208
       },
       {
+        "file": "computations/probes/twisted-torsion-gap-exploration-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/twisted-torsion-gap-exploration-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/two-nucleon-binding-law-comparison-probe.witness.json",
         "field": "parameters.q0",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -16878,6 +17620,20 @@
       },
       {
         "file": "computations/probes/two_nucleon_pattern_is_unreachable_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/u-rung-casoratian-tie-d-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/u-rung-casoratian-tie-d-probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -16975,6 +17731,48 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/uniform_bond_limit_saturation/light-end-orbit-entropy.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/uniform_bond_limit_saturation/uniform-bond-limit-saturation.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/untapped_algebraic_invariants_proton_probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/uq-su2-bring54-lattice-gauge-probe.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/uq-su2-bring54-lattice-gauge-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/ursell-alternation-order-four.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -17025,6 +17823,13 @@
       },
       {
         "file": "computations/probes/v9-one-plus-q-categorical-derivation-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/valley_stability_magic_dripline_wxey_probe.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -17453,16 +18258,16 @@
       {
         "file": "computations/q1-mass-gap-probe.witness.json",
         "field": "data.q0_50dps",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/q1-mass-gap-probe.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/qbeta/a3-branching-asymmetry-vs-required.witness.json",
@@ -18137,6 +18942,20 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/qbeta/qbeta-c3-geometry-derived-argument.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/qbeta/qbeta-c3-geometry-derived-argument.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/qbeta/qbeta-c3-hopf-habiro-profile.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -18517,7 +19336,7 @@
       {
         "file": "computations/qbeta/qbeta-cos-resummation-d.witness.json",
         "field": "parameters.q0",
-        "value": "1.10997858275138080759166909561076887987449912187360000000000",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
         "class": "proton-pin",
         "ppb_vs_canonical": -11.61406020773339
       },
@@ -19154,16 +19973,16 @@
       {
         "file": "computations/qbeta/qbeta-fsc-g-pattern-comparison.witness.json",
         "field": "data.q_0",
-        "value": "1.10997859564273904668179512938",
-        "class": "canonical",
-        "ppb_vs_canonical": -1.5790395170152976e-24
+        "value": "1.10997858275138080759166909561",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/qbeta/qbeta-fsc-g-pattern-comparison.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/qbeta/qbeta-full-ame-scan.witness.json",
@@ -19237,6 +20056,20 @@
       },
       {
         "file": "computations/qbeta/qbeta-gamma-gamma-trace-ge-one.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/qbeta/qbeta-geometric-boost-udeform.witness.json",
+        "field": "parameters.q0",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/qbeta/qbeta-geometric-boost-udeform.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -19357,9 +20190,9 @@
       {
         "file": "computations/qbeta/qbeta-hoefsmit-tbeta-matrix-build-probe.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/qbeta/qbeta-holonomy-spectrum-sign-obstruction.witness.json",
@@ -19427,9 +20260,9 @@
       {
         "file": "computations/qbeta/qbeta-jacobi-anger-tower-general.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/qbeta/qbeta-kashiwara-chain-4.witness.json",
@@ -19859,6 +20692,13 @@
         "ppb_vs_canonical": -11.614060214572863
       },
       {
+        "file": "computations/qbeta/qbeta-phib-2loop-nz-saddle-a1.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/qbeta/qbeta-phib-dual-validity-window.witness.json",
         "field": "constants.q0",
         "value": "1.109978582751380807591669095610768879874",
@@ -20127,16 +20967,16 @@
       {
         "file": "computations/qbeta/qbeta-symbolic-sdp-strict-complementarity.witness.json",
         "field": "parameters.q_0",
-        "value": "1.109978595642739",
-        "class": "canonical",
-        "ppb_vs_canonical": -4.2056482271488e-08
+        "value": "1.1099785827513808",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.614060214572863
       },
       {
         "file": "computations/qbeta/qbeta-symbolic-sdp-strict-complementarity.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/qbeta/qbeta-symmetry-sign-is-am-gm-locked.witness.json",
@@ -20372,23 +21212,23 @@
       {
         "file": "computations/r5-full-canonical-knot-solver.witness.json",
         "field": "parameters.q_0",
-        "value": "1.1099785827513808",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "class": "proton-pin",
-        "ppb_vs_canonical": -11.614060214572863
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/r5-full-canonical-knot-solver.witness.json",
         "field": "data.per_atom_results[0].substrate_inputs.q_0",
-        "value": "1.1099785827513808",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "class": "proton-pin",
-        "ppb_vs_canonical": -11.614060214572863
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/r5-full-canonical-knot-solver.witness.json",
         "field": "data.per_atom_results[1].substrate_inputs.q_0",
-        "value": "1.1099785827513808",
+        "value": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
         "class": "proton-pin",
-        "ppb_vs_canonical": -11.614060214572863
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/r5-full-canonical-knot-solver.witness.json",
@@ -21156,9 +21996,9 @@
       {
         "file": "computations/substrate/frakV-askey-wilson-recurrence-tie-probe.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/substrate/frakV-descent-zeta4-partner-probe.witness.json",
@@ -22122,30 +22962,30 @@
       {
         "file": "computations/wenzl-y-lambda-h12.witness.json",
         "field": "parameters.q0",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/wenzl-y-lambda-h12.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/wenzl-y-lambda-h9.witness.json",
         "field": "parameters.q0",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/wenzl-y-lambda-h9.witness.json",
         "field": "q0Value",
-        "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-        "class": "canonical",
-        "ppb_vs_canonical": 0.0
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
       },
       {
         "file": "computations/xi-ell-phi-q-probe.witness.json",
@@ -22354,10 +23194,10 @@
   },
   "scriptFile": "q0_value_drift_audit.py",
   "scriptHash": "37db3c7ebc85",
-  "scriptCommitSha": "bb5ad7c7d4e8319d14e7c82bd30dd20d596b7e93",
-  "commitSha": "76941135a7409c835455d190191736c19251a9f0",
+  "scriptCommitSha": "17f014416ed50e1f8ac66c2cc90226366e0b2ebb",
+  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
   "engine": "python",
-  "computedAt": "2026-11-27T19:43:53.517726+00:00",
+  "computedAt": "2026-11-28T21:46:14.773795+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

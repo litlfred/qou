@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kawakami-nagasawa2019",
+  "library": {
+    "docId": "arxiv-1908.11677v1",
+    "dir": "library/arxiv-1908.11677v1",
+    "pdf": "library/arxiv-1908.11677v1/1908.11677v1.pdf",
+    "stage": "candidates",
+    "pages": 19,
+    "sections": 7,
+    "arxiv": "1908.11677v1"
+  },
+  "type": "article",
+  "title": "Variational formulae and estimates of O'Hara's knot energies",
+  "author": [
+    {
+      "family": "Kawakami",
+      "given": "Shoya"
+    },
+    {
+      "family": "Nagasawa",
+      "given": "Takeyuki"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1908.11677",
+  "note": "arXiv:1908.11677 [math.AP]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1908.11677v1/. Rated supporting in the bean qou-jl8h library relevance triage (variational formulae of O'Hara knot energies)."
+}

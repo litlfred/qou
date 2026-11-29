@@ -28,7 +28,7 @@
   "defines": [
     "mass-identity"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.MassTraceIdentity.massIntegrand",
+  "leanRef": "qou:QOU.Torsion.MassTraceIdentity.massIntegrand",
   "text": "mass-identity.md",
   "leanSource": "mass-identity.lean",
   "provenance": "authored"

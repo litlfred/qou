@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:confinement-frobenius-reciprocity",
+  uses: ["prop:confinement-operator-selection", "prop:mass-coefficient-shadow-price"],
   renamedFrom: ["prop:confinement-frobenius-reciprocity"],
   lean: { ref: "qou:QOU.Confinement.confinement_frobenius_reciprocity", validation: "not_checked" },
   title:

@@ -5,7 +5,7 @@ import { remark } from "../../schema/builders";
 // bean qou-tm3c), so the argument is recorded as a sketch (AGENTS.md §3b).
 export default remark({
   label: "rem:calibration-cohomology-alignment-sketch",
-  title: "Why the calibrations match the cohomological data (sketch)",
+  title: "Alignment of the three calibration inputs with cohomological invariants (sketch)",
   interprets: "conj:calibration-cohomology-alignment",
   uses: ["conj:calibration-cohomology-alignment", "prop:meson-scale-independence"],
 });

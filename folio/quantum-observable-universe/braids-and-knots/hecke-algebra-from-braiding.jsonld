@@ -14,6 +14,10 @@
   "label": "rem:hecke-algebra-from-braiding",
   "kind": "remark",
   "title": "The Iwahori--Hecke algebra $H_n(q)$ as a categorical quotient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
   "tags": [
     "hecke-algebra",

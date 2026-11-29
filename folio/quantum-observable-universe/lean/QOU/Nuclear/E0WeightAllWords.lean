@@ -247,7 +247,7 @@ the skein difference `h · T_β`, the one canonical tower operation of order `1`
 -/
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbar (q : ℝ) : ℝ := 1 - q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
 /-- **Order 0.** No function with a non-zero limit at `q → 1⁺` is `w` on `q > 1`. This covers
 the Markov stabilisation tower `z_Dⁿ`, `z_D/(1 − z_D)` and the levels and partial sums of
@@ -262,7 +262,7 @@ theorem ne_weight_of_tendsto_ne_zero (f : ℝ → ℝ) (c : ℝ) (hc : c ≠ 0)
 every brane-tower level `(ℏ_q²λ)ⁿ`, its sum `ℏ_q²λ/(1 − ℏ_q²λ)` and the implemented correction
 `1/(1 − ℏ_q²) − 1`, whenever `λ` is finite at `q = 1` (prereg T1). -/
 theorem hbar_sq_mul_ne_weight (g : ℝ → ℝ) (hg : ContinuousAt g 1) :
-    ¬ ∀ q : ℝ, 1 < q → hbar q ^ 2 * g q = weight q := by
+    ¬ ∀ q : ℝ, 1 < q → hbarQ q ^ 2 * g q = weight q := by
   intro h
   have h1 : Tendsto (fun q : ℝ => 1 / q ^ 3) (𝓝[>] 1) (𝓝 1) := by
     have : ContinuousAt (fun q : ℝ => 1 / q ^ 3) 1 :=
@@ -278,7 +278,7 @@ theorem hbar_sq_mul_ne_weight (g : ℝ → ℝ) (hg : ContinuousAt g 1) :
     have e := h q hq
     have hq0 : q ≠ 0 := by positivity
     have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
-    unfold hbar weight at e
+    unfold hbarQ weight at e
     field_simp at e ⊢
     linear_combination e
   exact one_ne_zero (tendsto_nhds_unique (h2.congr' heq) h1).symm

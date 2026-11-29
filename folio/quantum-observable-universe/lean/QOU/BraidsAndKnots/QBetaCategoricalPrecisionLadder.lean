@@ -56,13 +56,13 @@ noncomputable def Q_beta_form_A (q m_e : ℝ) : ℝ :=
 
 /-- N=1 factor: `cos(α − b·ℏ_q²/2)` from Kashiwara `f̃_1` eigenphase shift. -/
 noncomputable def N1_factor (q : ℝ) : ℝ :=
-  Real.cos (alpha q - hoefsmitB q * (hbarQ' q)^2 / 2)
+  Real.cos (alpha q - hoefsmitB q * (hbarQ q)^2 / 2)
 
 /-! ## N=2 Kashiwara b² geometric tail -/
 
 /-- N=2 factor: `1 − b² · ℏ_q^4` from Kashiwara `f̃_1†f̃_1`. -/
 noncomputable def N2_factor (q : ℝ) : ℝ :=
-  1 - (hoefsmitB q)^2 * (hbarQ' q)^4
+  1 - (hoefsmitB q)^2 * (hbarQ q)^4
 
 /-! ## N=3 Hopf-Jones inter-block correction -/
 
@@ -70,7 +70,7 @@ noncomputable def N2_factor (q : ℝ) : ℝ :=
     Hopf-link Jones value at q=1 is the categorical contribution from
     inter-Wedderburn-block coupling at 3-fold Markov closure. -/
 noncomputable def N3_factor (q : ℝ) : ℝ :=
-  1 + jonesHopfClassicalLimit * (hoefsmitB q)^3 * (hbarQ' q)^6
+  1 + jonesHopfClassicalLimit * (hoefsmitB q)^3 * (hbarQ q)^6
 
 /-! ## N=4 Jones·Kashiwara mixing (revised from `b² + 1/2` per
     [`docs/audits/2026-05-19-qbeta-all-ck-categorical-extension.md`])
@@ -85,7 +85,7 @@ correction (no extra additive offset, no new primitive). -/
     `c_4 = J_Hopf(q=1) · b⁴ = −2·b⁴`. So the factor is
     `1 − 2·b⁴ · b⁴ · ℏ_q^8 = 1 − 2·b⁸·ℏ_q^8`. -/
 noncomputable def N4_factor (q : ℝ) : ℝ :=
-  1 + jonesHopfClassicalLimit * (hoefsmitB q)^4 * (hoefsmitB q)^4 * (hbarQ' q)^8
+  1 + jonesHopfClassicalLimit * (hoefsmitB q)^4 * (hoefsmitB q)^4 * (hbarQ q)^8
 
 /-! ## N=5 Kashiwara b² + Hopf-half offset
 
@@ -103,7 +103,7 @@ convention `(1 + c_k · b^k · ℏ_q^(2k))` with c_5 negative. -/
     `c_5 = −(b² + 1/2)` (Kashiwara b² + Hopf-half offset). -/
 noncomputable def N5_factor (q : ℝ) : ℝ :=
   1 + (-(hoefsmitB q)^2 - 1/2)
-      * (hoefsmitB q)^5 * (hbarQ' q)^10
+      * (hoefsmitB q)^5 * (hbarQ q)^10
 
 /-! ## Top-level categorical-derivation Q_β formula -/
 
@@ -176,13 +176,13 @@ theorem q_beta_categorical_precision_ladder (q m_e : ℝ) (_hq : 0 < q) :
     -- The categorical formula equals the iterated product
     Q_beta_categorical q m_e
       = Q_beta_form_A q m_e
-        * Real.cos (alpha q - hoefsmitB q * (hbarQ' q)^2 / 2)
-        * (1 - (hoefsmitB q)^2 * (hbarQ' q)^4)
-        * (1 + jonesHopfClassicalLimit * (hoefsmitB q)^3 * (hbarQ' q)^6)
+        * Real.cos (alpha q - hoefsmitB q * (hbarQ q)^2 / 2)
+        * (1 - (hoefsmitB q)^2 * (hbarQ q)^4)
+        * (1 + jonesHopfClassicalLimit * (hoefsmitB q)^3 * (hbarQ q)^6)
         * (1 + jonesHopfClassicalLimit
-              * (hoefsmitB q)^4 * (hoefsmitB q)^4 * (hbarQ' q)^8)
+              * (hoefsmitB q)^4 * (hoefsmitB q)^4 * (hbarQ q)^8)
         * (1 + (-(hoefsmitB q)^2 - 1/2)
-              * (hoefsmitB q)^5 * (hbarQ' q)^10)
+              * (hoefsmitB q)^5 * (hbarQ q)^10)
     := by
   -- Direct unfolding of `Q_beta_categorical`.
   unfold Q_beta_categorical N1_factor N2_factor N3_factor N4_factor N5_factor
@@ -211,7 +211,7 @@ hypothesis (§3b-cond conditional-class pattern). -/
 /-- N=k factor under the categorical-coefficient class, for k ≥ 2. -/
 noncomputable def Nk_factor [QBetaPrecisionLadderCoefficients] (k : ℕ) (q : ℝ) : ℝ :=
   1 + QBetaPrecisionLadderCoefficients.c_k_at_q k q *
-        (hoefsmitB q)^k * (hbarQ' q)^(2*k)
+        (hoefsmitB q)^k * (hbarQ q)^(2*k)
 
 /-- **Inductive precision-ladder export.** Iteratively applies factors
     N=k for k=2..N to the (Form A · N=1) base, given a coefficient class
@@ -238,8 +238,8 @@ theorem precision_ladder_N3_compat
     (q m_e : ℝ) (_hq : 0 < q) :
     Q_beta_precision_ladder 3 q m_e
       = Q_beta_form_A q m_e * N1_factor q *
-        ((1 + inst.c_k_at_q 2 q * (hoefsmitB q)^2 * (hbarQ' q)^4)
-         * (1 + inst.c_k_at_q 3 q * (hoefsmitB q)^3 * (hbarQ' q)^6)) := by
+        ((1 + inst.c_k_at_q 2 q * (hoefsmitB q)^2 * (hbarQ q)^4)
+         * (1 + inst.c_k_at_q 3 q * (hoefsmitB q)^3 * (hbarQ q)^6)) := by
   unfold Q_beta_precision_ladder Nk_factor
   -- Finset.range 2 = {0, 1}, prod is (factor at i=0) · (factor at i=1)
   -- which under (i+2) gives factors at k=2 and k=3.
@@ -375,7 +375,7 @@ class QbetaC3StructuralFormClass : Prop where
 -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
 noncomputable def Q_beta_n3_categorical (q m_e : ℝ) : ℝ :=
   Q_beta_form_A q m_e * N1_factor q * N2_factor q
-    * (1 + qBetaC3Categorical q * (hoefsmitB q)^3 * (hbarQ' q)^6)
+    * (1 + qBetaC3Categorical q * (hoefsmitB q)^3 * (hbarQ q)^6)
 
 /-- **Conditional N=3 ladder form** (§3b-cond, proved sorry-free from
     `QbetaC3StructuralFormClass`).
@@ -397,7 +397,7 @@ theorem q_beta_n3_structural_form
     (q m_e : ℝ) (_hq : 0 < q) :
     Q_beta_n3_categorical q m_e
       = Q_beta_form_A q m_e * N1_factor q * N2_factor q
-        * (1 + jonesHopfClassicalLimit * (hoefsmitB q)^3 * (hbarQ' q)^6) := by
+        * (1 + jonesHopfClassicalLimit * (hoefsmitB q)^3 * (hbarQ q)^6) := by
   unfold Q_beta_n3_categorical
   rw [hC3.c3_is_jones_hopf q _hq]
 
@@ -457,7 +457,7 @@ class QbetaC4StructuralFormClass : Prop where
 -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
 noncomputable def Q_beta_n4_categorical (q m_e : ℝ) : ℝ :=
   Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q
-    * (1 + qBetaC4Categorical q * (hoefsmitB q)^4 * (hbarQ' q)^8)
+    * (1 + qBetaC4Categorical q * (hoefsmitB q)^4 * (hbarQ q)^8)
 
 /-- **Conditional N=4 ladder form** (§3b-cond, proved sorry-free from
     `QbetaC4StructuralFormClass`). Locks the c_4 = J·b⁴ form. -/
@@ -468,7 +468,7 @@ theorem q_beta_n4_structural_form
     Q_beta_n4_categorical q m_e
       = Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q
         * (1 + jonesHopfClassicalLimit * (hoefsmitB q)^4
-              * (hoefsmitB q)^4 * (hbarQ' q)^8) := by
+              * (hoefsmitB q)^4 * (hbarQ q)^8) := by
   unfold Q_beta_n4_categorical
   rw [hC4.c4_is_jones_kashiwara q _hq]
 
@@ -496,7 +496,7 @@ class QbetaC5StructuralFormClass : Prop where
 -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
 noncomputable def Q_beta_n5_categorical (q m_e : ℝ) : ℝ :=
   Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q * N4_factor q
-    * (1 + qBetaC5Categorical q * (hoefsmitB q)^5 * (hbarQ' q)^10)
+    * (1 + qBetaC5Categorical q * (hoefsmitB q)^5 * (hbarQ q)^10)
 
 /-- **Conditional N=5 ladder form** (§3b-cond). Locks the c_5 form. -/
 -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
@@ -506,7 +506,7 @@ theorem q_beta_n5_structural_form
     Q_beta_n5_categorical q m_e
       = Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q * N4_factor q
         * (1 + (-(hoefsmitB q)^2 - 1/2)
-              * (hoefsmitB q)^5 * (hbarQ' q)^10) := by
+              * (hoefsmitB q)^5 * (hbarQ q)^10) := by
   unfold Q_beta_n5_categorical
   rw [hC5.c5_is_kashiwara_offset q _hq]
 
@@ -537,7 +537,7 @@ class QbetaC6StructuralFormClass : Prop where
 noncomputable def Q_beta_n6_categorical (q m_e : ℝ) : ℝ :=
   Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q
     * N4_factor q * N5_factor q
-    * (1 + qBetaC6Categorical q * (hoefsmitB q)^6 * (hbarQ' q)^12)
+    * (1 + qBetaC6Categorical q * (hoefsmitB q)^6 * (hbarQ q)^12)
 
 /-- **Conditional N=6 ladder form** (§3b-cond). Locks the c_6 form. -/
 -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
@@ -548,7 +548,7 @@ theorem q_beta_n6_structural_form
       = Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q
         * N4_factor q * N5_factor q
         * (1 + jonesHopfClassicalLimit^2 * (hoefsmitB q)^2
-              * (hoefsmitB q)^6 * (hbarQ' q)^12) := by
+              * (hoefsmitB q)^6 * (hbarQ q)^12) := by
   unfold Q_beta_n6_categorical
   rw [hC6.c6_is_jones_sq_kashiwara q _hq]
 
@@ -580,7 +580,7 @@ class QbetaC7StructuralFormClass : Prop where
 noncomputable def Q_beta_n7_categorical (q m_e : ℝ) : ℝ :=
   Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q
     * N4_factor q * N5_factor q
-    * (1 + qBetaC7Categorical q * (hoefsmitB q)^7 * (hbarQ' q)^14)
+    * (1 + qBetaC7Categorical q * (hoefsmitB q)^7 * (hbarQ q)^14)
 
 /-- **Conditional N=7 ladder form** (§3b-cond). Locks the c_7 form. -/
 -- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder
@@ -591,7 +591,7 @@ theorem q_beta_n7_structural_form
       = Q_beta_form_A q m_e * N1_factor q * N2_factor q * N3_factor q
         * N4_factor q * N5_factor q
         * (1 + jonesHopfClassicalLimit^3
-              * (hoefsmitB q)^7 * (hbarQ' q)^14) := by
+              * (hoefsmitB q)^7 * (hbarQ q)^14) := by
   unfold Q_beta_n7_categorical
   rw [hC7.c7_is_jones_cubed q _hq]
 

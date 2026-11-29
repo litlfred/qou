@@ -16,12 +16,13 @@
   "title": "Community Library 4 (CompactQuantumMetrics): Ordered-field Rieffel Lipschitz seminorms and Kantorovich duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/tbl-lean-community-libraries-dag",
-    "papers/quantum-observable-universe/blocks/rem-lean-lib-twisted-frobenius-hopf"
+    "papers/quantum-observable-universe/blocks/rem-lean-lib-toric-conic-opt"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/tbl-lean-community-libraries-dag",
   "cites": [
     "references/rieffel1999",
     "references/rieffel2004",
+    "references/woronowicz1989",
     "references/connes1994"
   ],
   "tags": [

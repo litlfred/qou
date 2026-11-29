@@ -1,37 +1,33 @@
-The [neutron definition](#def:categorical-neutron) establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{d},\mathfrak{d})$ baryon. One derives its normal form, mass, $\beta$-decay transition, and :refterm[Coulomb charge]{#coulomb-charge}.
+The [neutron definition](#def:categorical-neutron) establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{d},\mathfrak{d})$ baryon, determining its normal form, mass, $\beta$-decay transition, and :refterm[Coulomb charge]{#coulomb-charge}.
 
 **Step 1: Borromean braid NF.**
-As in the [proton](#def:categorical-proton) construction, one finds $\mathrm{net}(\mathcal{B}_3) = +1.000$, establishing intrinsic Hopf link content without an independent $\mathcal{L}_H$ factor.
+As in the [proton](#def:categorical-proton) construction, $\mathrm{net}(\mathcal{B}_3) = +1.000$, establishing intrinsic Hopf link content without an independent $\mathcal{L}_H$ factor.
 
-**Step 2: Typed crossings + gluon stabilisation.**
+**Step 2: Typed crossings and gluon stabilisation.**
 The two down quarks induce stronger $-h_{\mathrm{A}}$ shifts than the single down quark of the proton.
 
-A single $L_- = \sigma_1\sigma_0$ is what the construction applies. The integer LP dual selects $L_-$ as the minimum-action stabiliser, for a total of **11 crossings** (6 from $\mathcal{B}_3$, 3 from quarks, 2 from gluons), and $\mathrm{net}(\mathfrak{n}) = +0.7976$ is the eleven-crossing value ([gluon-stabiliser ledger](#rem:gluon-stabiliser-ledger)).
+Under the Markov recursion $\mathrm{tr}_M(e^-) = h_{\mathrm{A}} z^2 + z$ at $z = q^3/(q^2+1)$, every channel of $Gx$ remains strictly positive throughout the typed build: the bare nine-crossing neutron and proton elements give $\mathrm{tr}_M \approx +0.4083$ ($\min(Gx) \approx +0.2175$) and $\mathrm{tr}_M \approx +0.5444$ ($\min(Gx) \approx +0.3391$). Because neither bare nucleon exhibits a Frobenius-positivity violation, the minimum-crossing feasible stabiliser has zero gluon crossings for both nucleons, and among non-trivial words the single crossing $\sigma_0$ minimizes $|\mathrm{tr}_M|$ ($|\mathrm{tr}_M| \approx 0.2175$ for the neutron and $0.3391$ for the proton). In particular, no Frobenius-instability depth separates the neutron from the proton.
 
-Under the Markov trace used here, with $\mathrm{tr}_M(e^-) = h z^2 + z$ from the Markov recursion, the $\sigma_0$ channel is positive at every step of the typed build: the $\mathfrak{d}\mathfrak{d}$ crossing and the corresponding proton element give $\mathrm{tr}_M = +0.408$ and $+0.544$. There is no Frobenius-positivity instability, and so no difference of instability depth to carry a neutron–proton mass split.
+The eleven-crossing neutron word applies a single two-crossing factor $L_- = \sigma_1\sigma_0$ as an adopted construction input (6 crossings from $\mathcal{B}_3$, 3 from quarks, 2 from $L_-$), yielding $\mathrm{net}(\mathfrak{n}) = +0.7976$ (whereas $L_-$ ranks 18th of 41 feasible configurations under $|\mathrm{tr}_M|$). Every non-trivial braid word inside the crossing cap, including the :refterm[electron]{#electron-knot} word $e^- = \sigma_0\sigma_1\sigma_0$, is Frobenius-admissible and competes on the same objective; whether an independent variational constraint selects the two-crossing stabiliser is open.
 
-A crossing-depth mechanism for the neutron–proton mass split is therefore open; the [gluon ledger](#rem:gluon-stabiliser-ledger) carries the full measurement.
-
-What remains invariant is the *scope* of the enumeration: every non-trivial braid word inside the crossing cap, the :refterm[electron]{#electron-knot} word $e^-$ included, is admissible and is excluded only because it does not attain the minimum of the objective.
-
-**Step 3: Neutron NF (with gluon).**
+**Step 3: Neutron NF (eleven-crossing word).**
 At $q_0 \approx 1.1100$:
 
 $$
   \mathrm{net}(\mathfrak{n}) = +0.7976
 $$
 
-Relative to the proton ($\mathrm{net} = +1.0065$), the additional down quark demands a larger $L_+$ compensation ($-0.2206$ versus $-0.1114$). After gluon stabilisation, the $e^-$ channel ($e^- \approx +1.0$) dominates both nucleons.
+Relative to the eleven-crossing proton ($\mathrm{net} = +1.0065$), the additional down quark carries a larger negative $L_+$ component ($-0.2206$ versus $-0.1114$), while the $e^-$ channel ($e^- \approx +1.0$) dominates both nucleons.
 
 **Transition: proton $\to$ neutron.**
-The normal-form difference yields the dimensionless $\beta$-decay transition:
+The normal-form difference between the two eleven-crossing words yields the dimensionless $\beta$-decay transition:
 
 $$
   \Delta\mathrm{net}(\mathfrak{n} - \mathfrak{p})
   = 0.7976 - 1.0065 = -0.2089
 $$
 
-The uniform energy scale $\mathfrak{E}_0 = \mathfrak{Q}_\beta / |\Delta\mathrm{net}| \approx 4.155$ MeV converts these coefficient differences directly to MeV.
+Dividing $\mathfrak{Q}_\beta$ by $|\Delta\mathrm{net}|$ defines the conversion ratio $\mathfrak{E}_0 = \mathfrak{Q}_\beta / |\Delta\mathrm{net}| \approx 4.155\;\text{MeV}$.
 
 **Mass.**
 
@@ -40,7 +36,7 @@ $$
   2\mathcal{S}_{\mathfrak{u}\mathfrak{d}}(q) + \mathcal{S}_{\mathfrak{d}\mathfrak{d}}(q)
 $$
 
-At the CODATA value $q_0$, the base mass is $\mathfrak{m}_{\mathfrak{n}}(q_0) \approx {{ qou.computations.codata-masses.data.m_n_MeV | precision: 6 }}\;\text{MeV}$, derived strictly from the :refterm[aether parameter]{#aether-parameter}. The resulting proton--neutron mass splitting is exactly:
+At the :refterm[aether parameter]{#aether-parameter} value $q_0$, the base mass is $\mathfrak{m}_{\mathfrak{n}}(q_0) \approx {{ qou.computations.codata-masses.data.m_n_MeV | precision: 6 }}\;\text{MeV}$. The resulting proton--neutron mass splitting is:
 
 $$
   \mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}} =
@@ -57,4 +53,4 @@ $$
   1 \cdot (+\tfrac{2}{3}) + 2 \cdot (-\tfrac{1}{3}) = 0.
 $$
 
-The sum vanishes, and the arithmetic is the Standard Model's. What it is **not** is a consequence of the crossing-orientation mechanism. A single positive-orientation unknot $\mathfrak{u}$ cannot cancel two negative-orientation unknots $\mathfrak{d}$ of equal magnitude. The cancellation above works only because $|Q_{\mathfrak{u}}| = 2|Q_{\mathfrak{d}}|$, and orientation reversal is a mirror, so it forces the two magnitudes to be *equal* ([down quark](#def:down-quark)). Writing $Q(\mathfrak{u}) = a$ and hence $Q(\mathfrak{d}) = -a$, the neutron carries $a - 2a = -a$ and the proton $2a - a = +a$: the mechanism makes the neutron the proton's exact opposite, and a neutral neutron forces every quark charge to vanish. The quark charges are therefore an adopted input here, not a derived one. The inter-neutron Hopf crossings acquire the $q^{-1}$ coefficient associated with negative crossings.
+The sum vanishes by the Standard Model quark-charge assignment, not by crossing orientation alone. A single positive-orientation unknot $\mathfrak{u}$ cannot cancel two negative-orientation unknots $\mathfrak{d}$ of equal magnitude: orientation reversal is a mirror symmetry and forces equal magnitudes ([down quark](#def:down-quark)). Writing $Q(\mathfrak{u}) = a$ and $Q(\mathfrak{d}) = -a$ gives $a - 2a = -a$ for the neutron and $2a - a = +a$ for the proton, so neutrality of the neutron under equal magnitudes would force $a = 0$. The fractional quark charges $(+\tfrac{2}{3}, -\tfrac{1}{3})$ are therefore an adopted input here rather than a consequence of orientation reversal. The inter-neutron Hopf crossings acquire the $q^{-1}$ coefficient associated with negative crossings.

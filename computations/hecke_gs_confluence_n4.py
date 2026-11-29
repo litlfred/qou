@@ -2,10 +2,10 @@
 """hecke_gs_confluence_n4 — is the Bokut–Shiao-completed Hecke rewriting system
 confluent at n = 4?
 
-`UGB.GrobnerShirshov.HeckeGS` refutes `hecke_is_gs_basis` for the *uncompleted*
+`QOU.GrobnerShirshov.HeckeGS` refutes `hecke_is_gs_basis` for the *uncompleted*
 system: one overlap (Yang–Baxter for `(σ₂,σ₃)` against far-commutation for
 `(σ₃,σ₁)`) has an S-polynomial that is irreducible and non-zero.
-`UGB.GrobnerShirshov.HeckeCompletion` adds the Bokut–Shiao family and shows that
+`QOU.GrobnerShirshov.HeckeCompletion` adds the Bokut–Shiao family and shows that
 *that* overlap now resolves — but resolving one composition is necessary, not
 sufficient. The Lean side has since enumerated the obligation set (58 overlap
 shapes at n = 4, of which 13 are degenerate) without discharging most of it.
@@ -305,7 +305,7 @@ def main() -> int:
     w.add_parameter("n", N)
     w.add_parameter("rules", len(RULES))
     w.add_parameter("deformation_symbol", "h = q - q^{-1}")
-    w.add_parameter("lean_module", "UGB.GrobnerShirshov.HeckeCompletion")
+    w.add_parameter("lean_module", "QOU.GrobnerShirshov.HeckeCompletion")
 
     w.add_assertion("overlap_compositions_failing_to_reduce",
                     computed=str(len(bad_overlap)), expected="0")

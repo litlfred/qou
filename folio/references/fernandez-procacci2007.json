@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fernandez-procacci2007",
+  "library": {
+    "docId": "arxiv-math-ph-0605041v2",
+    "dir": "library/arxiv-math-ph-0605041v2",
+    "pdf": "library/arxiv-math-ph-0605041v2/0605041v2.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 3,
+    "arxiv": "math-ph/0605041v2"
+  },
+  "type": "article-journal",
+  "title": "Cluster expansion for abstract polymer models. New bounds from an old approach",
+  "author": [
+    {
+      "family": "Fernandez",
+      "given": "Roberto"
+    },
+    {
+      "family": "Procacci",
+      "given": "Aldo"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "274",
+  "issue": "1",
+  "page": "123-140",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-007-0279-2",
+  "URL": "https://doi.org/10.1007/s00220-007-0279-2",
+  "note": "arXiv:math-ph/0605041 [math-ph]. Crossref-verified DOI 10.1007/s00220-007-0279-2. Held at library/arxiv-math-ph-0605041v2/. Rated supporting in the bean qou-jl8h library relevance triage (cluster expansion, polymer models (b3 work))."
+}

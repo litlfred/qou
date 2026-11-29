@@ -31,7 +31,7 @@
   "defines": [
     "stable-nucleus"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.StableNucleus",
+  "leanRef": "qou:QOU.Torsion.StableNucleus",
   "text": "stable-nucleus.md",
   "leanSource": "stable-nucleus.lean",
   "provenance": "authored"

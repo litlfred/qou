@@ -24,7 +24,7 @@
     "comparison",
     "beta-stability"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.stable_neutron_max_error",
+  "leanRef": "qou:QOU.Archimedean.stable_neutron_max_error",
   "text": "neutron-prediction-comparison.md",
   "leanSource": "neutron-prediction-comparison.lean",
   "provenance": "authored"

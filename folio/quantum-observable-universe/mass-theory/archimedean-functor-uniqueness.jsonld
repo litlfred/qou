@@ -46,7 +46,7 @@
     "pre-archimedean",
     "conditional-class"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.archimedean_functor_uniqueness",
+  "leanRef": "qou:QOU.Archimedean.archimedean_functor_uniqueness",
   "text": "archimedean-functor-uniqueness.md",
   "leanSource": "archimedean-functor-uniqueness.lean",
   "provenance": "authored"

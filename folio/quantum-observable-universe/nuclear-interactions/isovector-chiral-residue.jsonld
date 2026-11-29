@@ -26,7 +26,7 @@
     "bring-surface",
     "conditional"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.binding_isovector_mirror_from_chiral",
+  "leanRef": "qou:QOU.BraidKnot.binding_isovector_mirror_from_chiral",
   "text": "isovector-chiral-residue.md",
   "provenance": "authored"
 }

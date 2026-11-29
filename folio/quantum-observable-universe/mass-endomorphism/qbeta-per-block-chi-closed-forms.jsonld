@@ -28,7 +28,7 @@
     "antipode",
     "closed-form"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.chi_block_antipode_pairing",
+  "leanRef": "qou:QOU.BraidKnot.chi_block_antipode_pairing",
   "text": "qbeta-per-block-chi-closed-forms.md",
   "leanSource": "qbeta-per-block-chi-closed-forms.lean",
   "provenance": "authored"

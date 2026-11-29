@@ -42,8 +42,8 @@
   equation is imposed.  What is formalised is the algebra those arguments run
   on, and in particular that steps 2 and 4 are cusp-number-free.
 
-  -- Ref: [dimofte-garoufalidis-2013] arXiv:1202.6268, Defn 1.2, Defn 2.1, Sec 1.9
-  -- Ref: [neumann-zagier1985] Volumes of hyperbolic three-manifolds, Topology 24
+  -- Ref: [dimofte-garoufalidis-2013] arXiv:1202.6268, Defns. 1.1–1.2, Thms. 1.3–1.4, Conj. 1.8, §1.9, Defn. 2.1, §2.2
+  -- Ref: [neumann-zagier1985] Volumes of hyperbolic three-manifolds, Topology 24 (1985), 307–332, §§2–4
   -- Ref: [porti2015] §5.1, prop:change (change-of-curve law: the ratio of the
   --      torsions for two peripheral curves is ± the Jacobian of the change of
   --      local parameter; the cusp-shape form at the holonomy is the corollary

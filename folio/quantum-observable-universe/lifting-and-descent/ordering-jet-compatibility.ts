@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ordering-jet-compatibility",
-  lean: { ref: "qou:QOU.LiftingDescent.Torsion.degLex_wellFounded" },
+  lean: { ref: "qou:QOU.Torsion.degLex_wellFounded" },
   title:
     "The admissible ordering extends through the jet tower",
   tags: [
@@ -15,6 +15,6 @@ export default proposition({
   ],
   uses: [
     "def:direct-limit-algebra",
-    "unital-groebner-bases:def:jet-stratified-reduction",
+    "def:jet-stratified-reduction",
   ],
 });

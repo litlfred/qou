@@ -16,7 +16,7 @@ export default definition({
     "nuclear-structure",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.InterShellOperator",
+    ref: "qou:QOU.Archimedean.InterShellOperator",
     validation: "not_checked",
   },
   uses: ["def:chebyshev-torus-coefficients"],

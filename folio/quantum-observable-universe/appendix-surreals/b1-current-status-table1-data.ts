@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:b1-current-status-table1-data",
-  title: "Data table 1 from rem:b1-current-status",
+  title: "Provenance tiers of the depth-correspondence layers",
   uses: ["rem:b1-current-status"],
   tags: ["extracted-table"],
   authorNotes: [

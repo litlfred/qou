@@ -1,4 +1,4 @@
-*The atomic binding energy is assembled from the six terms, with energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ ([conj:binding-scale-catalan](#conj:binding-scale-catalan)) and $m_e$:*
+*The atomic binding energy is assembled from the six terms, with energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ ([Catalan binding-scale conjecture $\alpha = 8 G m_e$](#conj:binding-scale-catalan)) and $m_e$:*
 
 $$
 \begin{aligned}

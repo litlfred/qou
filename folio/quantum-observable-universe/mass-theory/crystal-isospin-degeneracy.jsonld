@@ -33,7 +33,7 @@
     "q-curvature",
     "shell-correction"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.crystal_isospin_degeneracy",
+  "leanRef": "qou:QOU.BraidKnot.crystal_isospin_degeneracy",
   "text": "crystal-isospin-degeneracy.md",
   "leanSource": "crystal-isospin-degeneracy.lean",
   "provenance": "authored"

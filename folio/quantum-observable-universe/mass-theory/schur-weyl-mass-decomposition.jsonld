@@ -26,7 +26,7 @@
     "partition",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.SchurWeylMassDecomposition",
+  "leanRef": "qou:QOU.BraidKnot.SchurWeylMassDecomposition",
   "text": "schur-weyl-mass-decomposition.md",
   "leanSource": "schur-weyl-mass-decomposition.lean",
   "provenance": "authored"

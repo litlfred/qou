@@ -28,7 +28,7 @@
     "lobachevsky",
     "concavity"
   ],
-  "leanRef": "qou:BraidKnotOctonion.RivinConcavity.strictConcaveOn_tetVolLine",
+  "leanRef": "qou:QOU.Knot.Rivin.strictConcaveOn_tetVolLine",
   "text": "rivin-concavity-one-tetrahedron.md",
   "provenance": "authored"
 }

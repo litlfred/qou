@@ -13,7 +13,7 @@
   ],
   "label": "tbl:frobenius-gram-matrix-table2-data",
   "kind": "table",
-  "title": "Data table 2 from prop:frobenius-gram-matrix",
+  "title": "Frobenius dual pairings $\\langle K^\\vee, T_{m,n} \\rangle$ on $H_3(q)/\\mathrm{rad}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
   ],

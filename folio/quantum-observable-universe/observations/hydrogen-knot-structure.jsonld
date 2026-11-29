@@ -14,6 +14,9 @@
   "label": "ex:hydrogen-knot-structure",
   "kind": "example",
   "title": "Hydrogen: the simplest atom in knot form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-up-quark",
   "tags": [
     "hydrogen",

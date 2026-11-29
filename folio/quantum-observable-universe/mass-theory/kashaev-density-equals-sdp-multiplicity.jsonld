@@ -38,7 +38,7 @@
     "open-problem",
     "conditional-on-class"
   ],
-  "leanRef": "qou:BraidKnotOctonion.Kashaev.KashaevDensityEqualsSdpMultiplicity",
+  "leanRef": "qou:QOU.Kashaev.KashaevDensityEqualsSdpMultiplicity",
   "text": "kashaev-density-equals-sdp-multiplicity.md",
   "leanSource": "kashaev-density-equals-sdp-multiplicity.lean",
   "provenance": "authored"

@@ -38,7 +38,7 @@ del _bridge
 from mpmath import mp  # noqa: E402
 from qou_substrate import q_at, set_compute_dps  # noqa: E402
 
-WORK_DPS = 80
+WORK_DPS = 85
 set_compute_dps(WORK_DPS)
 mp.dps = WORK_DPS
 
@@ -376,3 +376,113 @@ for pairing_lbl, st_fn in (("bilinear G_D", st_D_bil), ("*-Gram S_D", st_D_star)
             else "NOT feasible"
         )
         print(f"               bare (0 gluons) -> {bare_msg}")
+        l_minus_hit = [(rk, x) for rk, x in enumerate(r, 1) if x[1] == ["L-"]]
+        if l_minus_hit:
+            rk_lm, (nc_lm, _, _, t_lm) = l_minus_hit[0]
+            print(
+                f"               single L-      -> rank {rk_lm}/{len(r)}, "
+                f"{nc_lm} crossings, |tr_M| = {mp.nstr(mp.fabs(t_lm), 7)}"
+            )
+
+
+# ══════════════════════════════════════════════════════════════
+# Part 5: 80-dps proton-pinned WitnessBuilder output (qou-jqjx)
+# ══════════════════════════════════════════════════════════════
+if __name__ == "__main__":
+    import os
+    from pathlib import Path
+    from qou_substrate.witness import WitnessBuilder
+
+    wb = WitnessBuilder(
+        "nucleon-lp-convention-probe",
+        output_dir=str(Path(__file__).resolve().parent),
+        _script_path=os.path.abspath(__file__),
+    )
+    wb.set_description(
+        "80-dps proton-pinned verification that bare 9-crossing proton and neutron "
+        "elements are strictly Frobenius-positive at every typed-build step under "
+        "canonical Markov parameter z = q^3/(q^2+1) and tr_M(e^-) = h z^2 + z "
+        "(both bilinear G_D and Hecke *-Gram S_D), resolving bean qou-jqjx."
+    )
+
+    p9_gx_bil = mat_vec(G_D, p9)
+    n9_gx_bil = mat_vec(G_D, n9)
+    p9_gx_star = mat_vec(S_D, p9)
+    n9_gx_star = mat_vec(S_D, n9)
+
+    rad_resid_bil = max(mp.fabs(v) for v in mat_vec(G_D, closed))
+    rad_resid_star = max(mp.fabs(v) for v in mat_vec(S_D, closed))
+
+    r_p_bil = lp(p9, tr_D, st_D_bil)
+    r_n_bil = lp(n9, tr_D, st_D_bil)
+    p_lm_rank = next(rk for rk, x in enumerate(r_p_bil, 1) if x[1] == ["L-"])
+    n_lm_rank = next(rk for rk, x in enumerate(r_n_bil, 1) if x[1] == ["L-"])
+
+    wb.add_assertion(
+        "radical_annihilates_G_D_80dps",
+        mp.nstr(rad_resid_bil, WORK_DPS),
+        "0",
+        tolerance="1e-78",
+    )
+    wb.add_assertion(
+        "radical_annihilates_S_D_80dps",
+        mp.nstr(rad_resid_star, WORK_DPS),
+        "0",
+        tolerance="1e-78",
+    )
+    wb.add_assertion(
+        "bare_proton_strictly_frobenius_positive",
+        "1" if (min(p9_gx_bil) > ZERO and min(p9_gx_star) > ZERO) else "0",
+        "1",
+        tolerance="0",
+    )
+    wb.add_assertion(
+        "bare_neutron_strictly_frobenius_positive",
+        "1" if (min(n9_gx_bil) > ZERO and min(n9_gx_star) > ZERO) else "0",
+        "1",
+        tolerance="0",
+    )
+    wb.add_assertion(
+        "min_crossing_optimum_is_zero_gluons_for_both_nucleons",
+        "1" if (any(x[0] == 0 for x in r_p_bil) and any(x[0] == 0 for x in r_n_bil)) else "0",
+        "1",
+        tolerance="0",
+    )
+    wb.add_assertion(
+        "min_abs_trM_nontrivial_is_single_sigma0_for_both",
+        "1" if (r_p_bil[0][1] == ["s0"] and r_n_bil[0][1] == ["s0"]) else "0",
+        "1",
+        tolerance="0",
+    )
+
+    from qou_substrate.constants import Q_50_DIGIT_STR
+    wb.add_parameter("q0", mp.nstr(q0, WORK_DPS))
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0Value": Q_50_DIGIT_STR,
+        "q0_proton_80dps": mp.nstr(q0, WORK_DPS),
+        "z_D_80dps": mp.nstr(z_D, WORK_DPS),
+        "h_80dps": mp.nstr(h, WORK_DPS),
+        "tr_M_e_minus_D": mp.nstr(trm_D[5], WORK_DPS),
+        "bare_proton": {
+            "nf": [mp.nstr(v, WORK_DPS) for v in p9],
+            "tr_M": mp.nstr(tr_D(p9), WORK_DPS),
+            "G_D_x": [mp.nstr(v, WORK_DPS) for v in p9_gx_bil],
+            "min_G_D_x": mp.nstr(min(p9_gx_bil), WORK_DPS),
+            "min_S_D_x": mp.nstr(min(p9_gx_star), WORK_DPS),
+            "feasible_count": len(r_p_bil),
+            "rank1_abs_trM": {"word": r_p_bil[0][1], "crossings": r_p_bil[0][0], "abs_tr_M": mp.nstr(mp.fabs(r_p_bil[0][3]), WORK_DPS)},
+            "single_L_minus_rank": p_lm_rank,
+        },
+        "bare_neutron": {
+            "nf": [mp.nstr(v, WORK_DPS) for v in n9],
+            "tr_M": mp.nstr(tr_D(n9), WORK_DPS),
+            "G_D_x": [mp.nstr(v, WORK_DPS) for v in n9_gx_bil],
+            "min_G_D_x": mp.nstr(min(n9_gx_bil), WORK_DPS),
+            "min_S_D_x": mp.nstr(min(n9_gx_star), WORK_DPS),
+            "feasible_count": len(r_n_bil),
+            "rank1_abs_trM": {"word": r_n_bil[0][1], "crossings": r_n_bil[0][0], "abs_tr_M": mp.nstr(mp.fabs(r_n_bil[0][3]), WORK_DPS)},
+            "single_L_minus_rank": n_lm_rank,
+        },
+    })
+    print(f"\n  Witness written: {out_path}")

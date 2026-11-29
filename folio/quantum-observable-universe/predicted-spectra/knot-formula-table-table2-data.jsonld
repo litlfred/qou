@@ -13,7 +13,7 @@
   ],
   "label": "tbl:knot-formula-table-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:knot-formula-table",
+  "title": "Braid and closure assignments, genera, and crossing counts for fundamental leptons and the photon",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-formula-table"
   ],

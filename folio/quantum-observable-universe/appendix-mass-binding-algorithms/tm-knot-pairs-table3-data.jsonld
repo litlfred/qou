@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-knot-pairs-table3-data",
   "kind": "table",
-  "title": "Data table 3 from tm-knot-pairs",
+  "title": "Entries of the mixed proton--neutron transfer matrix $T_{\\mathrm{mix}}(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-knot-pairs"
   ],

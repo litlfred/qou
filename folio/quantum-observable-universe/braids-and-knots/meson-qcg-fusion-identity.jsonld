@@ -25,7 +25,7 @@
     "fusion-product",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.meson_qCG_3x4",
+  "leanRef": "qou:QOU.BraidKnot.meson_qCG_3x4",
   "text": "meson-qcg-fusion-identity.md",
   "leanSource": "meson-qcg-fusion-identity.lean",
   "provenance": "authored"

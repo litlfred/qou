@@ -13,7 +13,7 @@
   ],
   "label": "tbl:shell-transition-knot-table1-data",
   "kind": "table",
-  "title": "Data table 1 from conj:shell-transition-knot",
+  "title": "Harmonic-oscillator shell sizes $s_N$ and cumulative closures $C_N$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-shell-transition-knot"
   ],

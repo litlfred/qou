@@ -171,7 +171,7 @@ theorem classicalLimit_id (x : ℝ) :
 
 /-- **Classical limit = standard-part of evaluation at `1 + ε` (`qou-g4x1` §A — genuinely proved).** -/
 -- Ref: [robinson1966] §3.2
--- Ref: [berarducci-mantova2018] Theorem 2.1
+-- Ref: [berarducci-mantova2018] §§2.2–2.3 (real subfield `ℝ ⊂ No` and Hahn-field decomposition `No = ℝ((𝔐))`, Defs. 2.5 & 2.7; held copy, library/arxiv-1503.00315v3)
 class ClassicalLimitIsStandardPart where
   limit_eq_standardPart :
     ∀ (f : ℝ → ℝ) (F : K → K),
@@ -370,7 +370,7 @@ noncomputable def surrealCausalSpeed {K : Type u} [SurrealBase K] (q : K) : K :=
   (q - 1)⁻¹
 
 /-- Rational action scale `ℏ_q(q) = 1 - q⁻¹` in `K`. -/
-noncomputable def surrealHbarScale {K : Type u} [SurrealBase K] (q : K) : K :=
+noncomputable def hbarQ {K : Type u} [SurrealBase K] (q : K) : K :=
   1 - q⁻¹
 
 /-- Unconditional identity `c_q(1 + ε) = ω`. -/
@@ -391,17 +391,17 @@ endpoints `q = 1 + ε` and `q = ω`:
 theorem rational_bigBang_heatDeath_endpoints :
     surrealCausalSpeed (1 + epsilonSurreal K) = omegaSurreal K ∧
     (∀ n : ℕ, (n : K) < surrealCausalSpeed (1 + epsilonSurreal K)) ∧
-    standardPart (surrealHbarScale (1 + epsilonSurreal K)) = 0 ∧
+    standardPart (hbarQ (1 + epsilonSurreal K)) = 0 ∧
     SurrealField.IsInfinitesimal (surrealCausalSpeed (omegaSurreal K)) ∧
     standardPart (surrealCausalSpeed (omegaSurreal K)) = 0 ∧
-    standardPart (surrealHbarScale (omegaSurreal K)) = 1 := by
+    standardPart (hbarQ (omegaSurreal K)) = 1 := by
   have hc_bb : surrealCausalSpeed (1 + epsilonSurreal K) = omegaSurreal K :=
     c_q_eq_omega_at_one_plus_epsilon K
   have h1eps_pos : (0 : K) < 1 + epsilonSurreal K := by
     linarith [epsilonSurreal_pos K]
   have h1eps_gt1 : (1 : K) < 1 + epsilonSurreal K := by
     linarith [epsilonSurreal_pos K]
-  have hhbar_bb_inf : SurrealField.IsInfinitesimal (surrealHbarScale (1 + epsilonSurreal K)) := by
+  have hhbar_bb_inf : SurrealField.IsInfinitesimal (hbarQ (1 + epsilonSurreal K)) := by
     intro r hr
     have hpos : (0 : K) < 1 - (1 + epsilonSurreal K)⁻¹ := by
       have hinv_lt1 : (1 + epsilonSurreal K)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1eps_gt1
@@ -414,7 +414,7 @@ theorem rational_bigBang_heatDeath_endpoints :
           (1 - (1 + epsilonSurreal K)⁻¹) * (1 + epsilonSurreal K) := by
         nlinarith [epsilonSurreal_pos K]
       linarith
-    unfold surrealHbarScale
+    unfold hbarQ
     rw [abs_of_pos hpos]
     exact lt_of_le_of_lt (le_trans hle_eps (le_abs_self _)) (epsilonSurreal_isInfinitesimal K r hr)
   have hc_hd_inf : SurrealField.IsInfinitesimal (surrealCausalSpeed (omegaSurreal K)) := by
@@ -436,8 +436,8 @@ theorem rational_bigBang_heatDeath_endpoints :
     unfold surrealCausalSpeed
     rw [abs_of_pos hc_pos]
     exact lt_of_le_of_lt (le_trans hle_2eps (le_abs_self _)) (add_epsilonSurreal_isInfinitesimal K r hr)
-  have hhbar_hd_st : standardPart (surrealHbarScale (omegaSurreal K)) = 1 := by
-    have heq : surrealHbarScale (omegaSurreal K) = 1 - epsilonSurreal K := rfl
+  have hhbar_hd_st : standardPart (hbarQ (omegaSurreal K)) = 1 := by
+    have heq : hbarQ (omegaSurreal K) = 1 - epsilonSurreal K := rfl
     rw [heq]
     have hfin : SurrealField.IsFinite (1 - epsilonSurreal K) :=
       (SurrealField.one_isFinite (K := K)).sub (epsilonSurreal_isInfinitesimal K).isFinite

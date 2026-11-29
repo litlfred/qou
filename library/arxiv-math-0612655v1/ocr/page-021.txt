@@ -1,0 +1,51 @@
+Thus, by the result of Hitchin [30], the only compact, simply connected,
+complex reducible, nearly Kahler manifolds, in dimension 6 are CP? and
+F°. P.A. Nagy generalized this result in higher dimensions. Let M be a
+complete, irreducible (in the Riemannian sense) nearly Kahler manifold
+of dimension 2n, n > 4, such that the holonomy representation of V is
+complex reducible. Then, M is the twistor space of a quaternion Kahler
+manifold or of a locally symmetric space.
+
+b. The irreducible case relates to weak holonomy. Cleyton and Swann
+have shown an analog of Berger’s theorem on special holonomies for
+the special geometries with torsion. By this we mean G-manifolds, or real
+manifolds of dimension m, equipped with a G-structure, G C SO(m), such
+that the Levi-Civita connection of the underlying metric structure is not
+a G-connection, or equivalently the torsion 7 of the intrinsic connection
+is not identically zero. More precisely they made the hypothesis that
+M, or the holonomy representation of V, are irreducible and that 17 is
+totally skew-symmetric and parallel (the last condition is automatically
+satisfied for a nearly Kahler manifold by proposition [L.3). Then, M is (i)
+a homogeneous space or (ii) a manifold with weak holonomy SU(3) or Ge.
+The first case in (ii) corresponds exactly to the 6-dimensional irreducible
+nearly Kahler manifolds while the second is otherwise called nearly parallel
+G2. Moreover, the geometry of the homogeneous spaces in (i) may be
+specified. Indeed, the proof consists in showing that the curvature of
+the intrinsic connection is also parallel. Then, V is an Ambrose-Singer
+connection. This reminds us of theorem [1.8] Finally, irreducible nearly
+Kahler manifolds are (i) 3-symmetric of type % or (ii) 6-dimensional.
+
+c. Eventually, Nagy has proved in [36], corollary 3.1, that the complete,
+simply connected, real reducible, nearly Kahler manifolds are 3-symmetric
+of type €.
+
+He summarized his results in a partial classification theorem ([36], theorem
+
+1.1): let MM be a complete, simply connected, (strictly) nearly Kahler manifold.
+Then, M is an almost Hermitian product of the following spaces:
+
+e 3-symmetric spaces of type 2, 8 or €
+© twistor spaces of non locally symmetric, quaternion-Kahler manifolds
+e 6-dimensional irreducible nearly Kahler manifolds
+
+If we suppose furthermore that the manifold is homogeneous, then there re-
+
+mains only 3-symmetric spaces and 6-dimensional, nearly Kahler, homogeneous
+manifolds. As a consequence, conjecture [I]is reduced to dimension 6.
+
+Now, the proof of the conjecture in dimension 6 has two parts. Firstly,
+
+we must show that the only homogeneous spaces G/H admitting an invariant
+nearly Kahler structure are those considered in sections 2, 3, 4.
+
+21

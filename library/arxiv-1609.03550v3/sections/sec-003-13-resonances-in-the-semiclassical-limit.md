@@ -1,0 +1,760 @@
+---
+doc_id: arxiv-1609.03550v3
+doc_title: "MATHEMATICAL STUDY OF SCATTERING RESONANCES"
+section_id: sec-003-13-resonances-in-the-semiclassical-limit
+section_title: "Resonances in the semiclassical limit"
+section_number: 1.3
+pages: 8-11
+source_pdf: 1609.03550v3.pdf
+source_sha256: d9b63faf88f4c84d
+toc_source: outline
+doc_brief: "MATHEMATICAL STUDY OF SCATTERING RESONANCES — 25 sections: Front matter; Introduction; Motivation from quantum mechanics"
+---
+onances can be computed explicitely.
+One famous example is the Eckart barrier:
+−∂2
+x + cosh−2 x. It falls into the general class of P¨oschel–Teller potentials which can
+also be used to compute resonances of hyperbolic spaces or hyperbolic cylinders – see
+[Bo16]. Another example is given by scattering in the exterior of a spherical obstacle.
+In this case scattering resonances are zeros of Hankel functions which in odd dimensions
+are in fact zeros of explicit polynomials – see [St06] and Figure 8.
+In general however it is impossible to obtain an explicit description of individual
+resonances. Hence we need to consider their properties and their distribution in as-
+ymptotic regimes. For instance in the case of obstacle scattering that could mean
+SCATTERING RESONANCES
+9
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇
+◇◇◇◇◇◇◇◇◇◇
+◇
+◇
+◇
+◇
+◇
+-20
+-10
+10
+20
+-20
+-15
+-10
+-5
+Figure 8.
+Resonances for the sphere in three dimensions. For each spherical
+momentum ℓthey are given by solutions of H(2)
+ℓ+ 1
+2 (λ) = 0 where H(2)
+ν
+is the
+Hankel function of the second kind and order ν.
+Each zero appears as a
+resonance of multiplicity 2ℓ+ 1: the resonances with ℓ= 20 are highlighted.
+the high energy limit. In the case of the sphere in Figure 8 that corresponds to let-
+ting the angular momentum ℓ→+∞. For a general obstacle that means considering
+resonances as |λ| →+∞and | Im λ| ≪|λ|.
+The high energy limit is an example of a semiclassical limit.
+To describe it we
+consider resonances of the Dirichlet realization of −h2∆+ V on Rn \ O in bounded
+subsets of C as h →0. When V ≡0 that corresponds to the high energy limit for
+obstacle problems and when O = ∅to Schr¨odinger operators.
+In the case of semiclassical Schr¨odinger operators, the properties of the classical
+energy surface ξ2 + V (x) = E can be used to study resonances close to E ∈R. Figure
+9 shows some of the principles in dimension one. The classical energy surfaces are in
+this case integral curves of the Hamilton ﬂow, ˙x = 2ξ, ˙ξ = −V ′(x) (Newton equations)
+and the properties of this ﬂow determine location of resonances when h is small. The
+level sets which are totally trapped and satisfy quantization conditions correspond to
+bound states. The level sets which have a trapped component but also an unbounded
+component, give rise to resonances with exponentially small decay rates, e−S/h. That
+make sense since the corresponding quantum state take an exponentially long time to
+tunnel through the barrier (see [HS86] for a general theory and [FLM11],[GM14] for
+some recent results and references). Then we have energy levels which contain ﬁxed
+points: that is an example of normally hyperbolic trapping which produces resonances
+10
+MACIEJ ZWORSKI
+ï2
+ï1.5
+ï1
+ï0.5
+0
+0.5
+1
+1.5
+2
+ï100
+ï50
+0
+50
+ï15
+ï10
+ï5
+0
+5
+10
+15
+ï10
+ï5
+0
+5
+10
+Bound states
+Shape resonances
+Barrier top resonances (nearly double)
+Regge resonances
+Antiïbound states
+ï2
+ï1.5
+ï1
+ï0.5
+0
+0.5
+1
+1.5
+2
+ï10
+ï5
+0
+5
+10
+Energy surfaces at values close to the real part of resonances
+Figure 9.
+Resonances corresponding to diﬀerent dynamical phenomena as
+poles of continuation of the resolvent λ →(−h2∂2
+x+V (x)−λ2)−1 from Im λ >
+0 to Im λ ≤0 – see §2.2. The bound states are generated by negative level sets
+of ξ2 + V (x) satisfying Bohr–Sommerfeld quantization conditions. Bounded
+positive level sets of ξ2+V (x) can also satisfy the quantization conditions but
+they cannot produce bound state – tunnelling to the unbounded components
+of these level sets is responsible for resonances with exponentially small (∼
+e−S/h) imaginary parts/width. The unstable trapped points corresponding to
+maxima of the potential produce resonances which are at distance h of the
+real axis.
+at distance h from the real axis – see §3.2 for a general discussion and [Ra05] for
+precise analysis in one dimension and more references. Interestingly the same form of
+trapping occurs in the setting of rotating black holes, see §2.5 and [DZ13]. Finally the
+unbounded trajectories would not produce resonances close (that is with imaginary
+parts tending to 0 with h →0) to the real axis if our potential were real analytic. But
+in the compactly supported, non smooth, case the singularities at the boundary of the
+support produce resonances at distance Mh log 1
+h where M depends on the regularity of
+the potential at the boundary of the support. (We call them Regge resonances as they
+were investigated in [Re58] but should not be confused with closely related Regge poles
+[Gr03].) The anti-bound states are too deep in the lower half plane to have dynamical
+interpretation. They seem to be almost symmetric to bound states and in fact when
+the potential is positive near the boundary of its support they are exponentially close
+to the reﬂection of bound states [DG10].
+SCATTERING RESONANCES
+11
+Figure 10. Distribution of resonance width (decay rates) for a three disc
+scatterer [B∗13] in a symmetry reduced microwave model shown in Figure 2:
+the plots show the density of values of resonance width, Im k, for a range of
+rest frequencies (40m−1 ≤Re k ≤500m−1) against the aspect ration of a three
+disc system (see Figure 2). The experimental data (left) and numerical data
+(right) are compared. The dotted line shows the topological pressure at 1
+2 and
+the solid line 1
+2 of the classical decay rate as functions of the aspect ratio. The
+former predicts the resonance free region and the latter, the concentration of
+decay rates.

@@ -1,0 +1,62 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chan2011",
+  "library": {
+    "docId": "arxiv-1106.3614v1",
+    "dir": "library/arxiv-1106.3614v1",
+    "pdf": "library/arxiv-1106.3614v1/1106.3614v1.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 17,
+    "arxiv": "1106.3614v1"
+  },
+  "type": "article-journal",
+  "title": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+  "author": [
+    {
+      "family": "Chan",
+      "given": "Jasper"
+    },
+    {
+      "family": "Alegre",
+      "given": "T. P. Mayer"
+    },
+    {
+      "family": "Safavi-Naeini",
+      "given": "Amir H."
+    },
+    {
+      "family": "Hill",
+      "given": "Jeff T."
+    },
+    {
+      "family": "Krause",
+      "given": "Alex"
+    },
+    {
+      "family": "Groeblacher",
+      "given": "Simon"
+    },
+    {
+      "family": "Aspelmeyer",
+      "given": "Markus"
+    },
+    {
+      "family": "Painter",
+      "given": "Oskar"
+    }
+  ],
+  "container-title": "Nature",
+  "volume": "478",
+  "page": "89-92",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1038/nature10461",
+  "URL": "https://arxiv.org/abs/1106.3614",
+  "note": "Held at library/arxiv-1106.3614v1/ — arXiv:1106.3614v1 [quant-ph]; optomechanical crystal GHz acoustic mode sideband-cooled to quantum ground state (bean qou-oamr)."
+}

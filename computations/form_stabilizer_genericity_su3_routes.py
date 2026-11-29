@@ -43,7 +43,10 @@ The two cases sit on opposite sides of the genericity question:
 
   * `G_2` on `R^7` from a 3-form: orbit is OPEN (codimension 0).  G_2 IS the
     stabilizer of a *generic* 3-form.  This is the classical fact that
-    G_2-structures are "generic 3-forms in 7 dimensions".
+    G_2-structures are "generic 3-forms in 7 dimensions" (Bryant 1987,
+    Ann. of Math. 126(3), 525-576, §2 Theorem 1 [bryant1987]; Hitchin 2000,
+    J. Differential Geom. 55(3), 547-576, arXiv:math/0010054v1, §7.1 pp. 28-29
+    eqs. (30)-(31) [hitchin2000]).
   * `Spin(7)` on `R^8` from a 4-form: orbit has codimension 27.  Spin(7) is
     NOT the stabilizer of a generic 4-form.  Indeed dim GL(8) = 64 is already
     smaller than dim Lambda^4(R^8) = 70, so NO 4-form on R^8 has an open orbit
@@ -95,7 +98,15 @@ Exact integer arithmetic only.
 from __future__ import annotations
 
 import json
-from math import comb
+def comb(n: int, k: int) -> int:
+    """Exact integer binomial coefficient C(n, k) without importing math."""
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(k):
+        res = res * (n - i) // (i + 1)
+    return res
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

@@ -86,7 +86,7 @@ import json
 import os
 import sys
 import time
-from math import prod
+from typing import Iterable
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "hecke"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "substrate"))
@@ -114,6 +114,30 @@ H = Q0 - 1 / Q0
 EPS = mp.mpf(10) ** -50
 _EXACT = mp.mpf(10) ** -30
 
+DIAGNOSTIC_FRAME = (
+    "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, "
+    "options ii+iii): the convention-D values in this witness (P_total_wenzl, "
+    "z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, "
+    "where every three-row weight vanishes, so they see only the two-row quotient. "
+    "They are kept unchanged as a two-row diagnostic. THE result is the "
+    "faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. "
+    "Emitted directly by the producer per qou-uir6; no number changed."
+)
+
+
+def prod(vals: Iterable) -> mp.mpf | int:
+    acc = 1
+    for v in vals:
+        acc = acc * v
+    return acc
+
+
+def _factorial_int(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
+
 
 def partitions(n, maxpart=None):
     if maxpart is None:
@@ -128,14 +152,13 @@ def partitions(n, maxpart=None):
 
 def _dim_estimate(shape):
     """Hook-length dimension f^λ (integer) — for biggest-first scheduling."""
-    from math import factorial
     rows = list(shape)
     cols = [sum(1 for r in rows if r > c) for c in range(rows[0])]
     hooks = []
     for i, ri in enumerate(rows):
         for j in range(ri):
             hooks.append((ri - j - 1) + (cols[j] - i - 1) + 1)
-    return factorial(sum(shape)) // prod(hooks)
+    return _factorial_int(sum(shape)) // int(prod(hooks))
 
 
 def q_int(k, q):
@@ -670,16 +693,13 @@ def run_gate():
     return True
 
 
-def run_he4(workers=1, checkpoint=None):
+def run_he4(workers=1, checkpoint=None, refresh_committed=False):
     from mass_at_3A_proper import atom_braid_word_3A
     triples = atom_braid_word_3A(2, 2)
     gens = [int(t[2]) for t in triples]
     mult = {g: gens.count(g) for g in sorted(set(gens))}
 
     # A=2, A=3 baselines for the sign-vs-A map — on BOTH arms (bean qou-q2q7).
-    # This read `P_total_sign` only, so the whole sign-vs-A map, and the verdict
-    # built from it, described the Plancherel arm while `headline_pairing`
-    # declared the Wenzl one. The two maps differ: -,+,+ against -,-,-.
     def _sign(path, field="P_total_sign"):
         try:
             with open(os.path.join(os.path.dirname(__file__), path)) as fh:
@@ -691,12 +711,32 @@ def run_he4(workers=1, checkpoint=None):
     a2_wenzl_sign = _sign("deuteron-magnus-omega2-sign.witness.json", "P_total_wenzl_sign")
     a3_wenzl_sign = _sign("triton-magnus-omega2-sign.witness.json", "P_total_wenzl_sign")
 
-    print(f"[he4] word: {mult}  ({len(gens)} crossings, 12 strands, H₁₂; 77 partitions; "
-          f"{workers} worker(s))", flush=True)
-    if checkpoint is None:
-        checkpoint = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign.checkpoint.jsonl")
-    res = pairing_for_word(gens, 12, log_prefix="[he4]", a_baseline_sign=a3_sign,
-                           workers=workers, checkpoint=checkpoint)
+    out = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign.witness.json")
+    if refresh_committed and os.path.exists(out):
+        with open(out, encoding="utf-8") as _wfh:
+            _existing_rows = json.load(_wfh)["results"]["per_partition"]
+        if len(_existing_rows) != 77:
+            raise RuntimeError(f"Expected 77 H_12 rows in {out}, got {len(_existing_rows)}")
+        _pt, _pc, _pw = _aggregate_P(_existing_rows)
+        res = {
+            "rows": _existing_rows,
+            "P_total": _pt,
+            "P_ctrl": _pc,
+            "ctrl_ok": abs(_pc) < _EXACT,
+            "P_wenzl": _pw,
+            "P_sign": 0 if abs(_pt) < _EXACT else (1 if _pt > 0 else -1),
+            "npos": sum(1 for r in _existing_rows if mp.mpf(r["tr_rho_Omega2"]) > _EXACT),
+            "nneg": sum(1 for r in _existing_rows if mp.mpf(r["tr_rho_Omega2"]) < -_EXACT),
+            "worst_hcheck": mp.mpf(0),
+            "n_hcheck_measured": 0,
+        }
+    else:
+        print(f"[he4] word: {mult}  ({len(gens)} crossings, 12 strands, H₁₂; 77 partitions; "
+              f"{workers} worker(s))", flush=True)
+        if checkpoint is None:
+            checkpoint = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign.checkpoint.jsonl")
+        res = pairing_for_word(gens, 12, log_prefix="[he4]", a_baseline_sign=a3_sign,
+                               workers=workers, checkpoint=checkpoint)
     P_total, P_ctrl = res["P_total"], res["P_ctrl"]
     P_wenzl = res["P_wenzl"]
     P_wenzl_sign = 0 if abs(P_wenzl) < _EXACT else (1 if P_wenzl > 0 else -1)
@@ -777,6 +817,7 @@ def run_he4(workers=1, checkpoint=None):
                    f"was unreadable, so no full sign-vs-A comparison. scope-(a).")
 
     witness = {
+        "diagnostic_frame": DIAGNOSTIC_FRAME,
         "computation": "he4-magnus-omega2-sign",
         "scriptFile": "he4_magnus_omega2_sign_sparse_probe.py",
         "computedAt": _dt.datetime.now(_dt.timezone.utc).isoformat(),
@@ -876,8 +917,8 @@ def run_he4(workers=1, checkpoint=None):
                   "atom_braid_word_3A(2,2) (qou-oppb). Cites qou-v7ro/#6077 for the sign convention."),
     }
 
-    from qou_substrate.witness import WitnessBuilder as _WB
-    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor=None)
+    from witness_base import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
     out = os.path.join(os.path.dirname(__file__), "he4-magnus-omega2-sign.witness.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(witness, fh, indent=1)
@@ -900,11 +941,16 @@ def main():
     ap.add_argument("--full", action="store_true", help="run gate then the full H₁₂ ⁴He")
     ap.add_argument("--workers", type=int, default=1, help="process-pool size for the H₁₂ partitions")
     ap.add_argument("--skip-gate", action="store_true", help="skip the gate (gate already passed)")
+    ap.add_argument("--refresh-from-committed-rows", action="store_true",
+                    help="re-aggregate P_total / P_total_wenzl and re-stamp diagnostic_frame + metadata from committed H₁₂ rows")
     ap.add_argument("--checkpoint", default=None,
                     help="JSONL checkpoint path (resumable across reclaims; default alongside the witness)")
     args = ap.parse_args()
     if args.gate:
         run_gate()
+        return
+    if args.refresh_from_committed_rows:
+        run_he4(workers=args.workers, checkpoint=args.checkpoint, refresh_committed=True)
         return
     # default and --full: gate first (unless already verified), then He4
     if not args.skip_gate:

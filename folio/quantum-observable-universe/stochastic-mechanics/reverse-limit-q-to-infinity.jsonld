@@ -32,7 +32,7 @@
     "phase-2-sprint-3-discharge",
     "partial-closure-algebraic"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.TypeA.ReverseLimitQToInfinity",
+  "leanRef": "qou:HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv",
   "text": "reverse-limit-q-to-infinity.md",
   "provenance": "authored"
 }

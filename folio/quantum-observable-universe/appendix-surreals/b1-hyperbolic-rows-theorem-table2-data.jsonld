@@ -13,7 +13,7 @@
   ],
   "label": "tbl:b1-hyperbolic-rows-theorem-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:b1-hyperbolic-rows-theorem",
+  "title": "Low-crossing hyperbolic knots ($c \\leq 6$) with proved volume conjecture",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-b1-hyperbolic-rows-theorem"
   ],

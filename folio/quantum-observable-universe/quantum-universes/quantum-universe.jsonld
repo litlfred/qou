@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Quantum Universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"

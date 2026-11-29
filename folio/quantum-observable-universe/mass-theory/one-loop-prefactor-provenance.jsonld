@@ -37,7 +37,7 @@
     "figure-eight",
     "saddle-point"
   ],
-  "leanRef": "qou:MathlibExt.OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half",
+  "leanRef": "qou:QOU.OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half",
   "text": "one-loop-prefactor-provenance.md",
   "provenance": "authored"
 }

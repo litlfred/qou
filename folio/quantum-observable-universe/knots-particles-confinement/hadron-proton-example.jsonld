@@ -15,7 +15,8 @@
   "kind": "example",
   "title": "The proton as a Borromean hadron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/ex-crossing-energy-trefoil"
+    "papers/quantum-observable-universe/blocks/ex-crossing-energy-trefoil",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-hadron",
   "cites": [
