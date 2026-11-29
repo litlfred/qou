@@ -103,6 +103,8 @@ export default chapter({
         "denominator-free-commring-formulations",
         "divided-power-exp-log",
         "divided-power-exp-log-proof",
+        "divided-power-generating-functions",
+        "divided-power-generating-functions-proof",
         "divided-power-jackson-chart",
       ],
     },

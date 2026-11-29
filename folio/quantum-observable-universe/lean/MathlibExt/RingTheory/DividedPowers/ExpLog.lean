@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.RingTheory.DividedPowers.Basic
 import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -21,8 +22,18 @@ with no factorial inverted:
 * `pdLog_ode`: the series `pdLog h = Σ_{n ≥ 1} (n−1)! γ_n(h) Xⁿ` satisfies
   `(1 − hX) · d/dX pdLog h = h`, the differential equation of `−log(1 − hX)`.
 
-Over a `ℚ`-algebra these two differential equations, with constant terms `1` and `0`,
-identify the series as `exp(aX)` and `−log(1 − hX)`.
+Divided-power generating functions (each stated first without `1/n!`; the `exp` form follows):
+
+* `dpSeries_mul`: `(Σ bₙ γₙ(a)Xⁿ)(Σ cₙ γₙ(a)Xⁿ) = Σ (b ⋆ c)ₙ γₙ(a)Xⁿ`, binomial convolution;
+* `derivative_dpSeries`, and `dpSeries_eq_egf` / `exp_eq_rescale_exp`: over a `ℚ`-algebra the
+  series is `Σ bₙ (aX)ⁿ/n!`, and `hI.exp a = exp(aX)`;
+* `moment_cumulant_ode`: the integer moment–cumulant recursion gives `M' = K'M`, i.e. `M = exp K`;
+* `involution_ode`: `Σ I(n) γₙ(a)Xⁿ` solves `F' = (a + a²X)F`, i.e. `F = exp(aX + a²X²/2)`;
+* `todd_mul_oneSubExpNeg`: `Todd · (1 − e^{−aX}) = aX` from an integer recursion on the
+  coefficients, solved over `ℚ` by `B'ₙ`.
+
+Over a `ℚ`-algebra the differential equations, with their constant terms, identify the
+series as `exp(aX)`, `−log(1 − hX)`, `exp K` and `exp(aX + a²X²/2)`.
 
 -- Ref: [berthelot1974] Berthelot, Cohomologie cristalline des schémas de caractéristique p > 0, LNM 407, Springer (1974)
 -/
@@ -123,5 +134,136 @@ theorem one_sub_mul_geom (h : A) :
 theorem pdLog_ode {h : A} (hh : h ∈ I) :
     (1 - C h * X) * d⁄dX A (pdLog hI h) = C h := by
   rw [derivative_pdLog hI hh, one_sub_mul_geom]
+
+/-! ## Divided-power series and binomial convolution
+
+`dpSeries b a = Σ bₙ γₙ(a) Xⁿ` is the divided-power form of the exponential generating
+function `Σ bₙ (aX)ⁿ / n!`. The product of two such series is the series of the binomial
+convolution, with integer binomial coefficients; nothing is divided by `n!`. -/
+
+/-- The divided-power series `Σ bₙ γₙ(a) Xⁿ`, i.e. `Σ bₙ (aX)ⁿ/n!` written without `1/n!`. -/
+noncomputable def dpSeries (b : ℕ → A) (a : A) : PowerSeries A :=
+  mk fun n => b n * hI.dpow n a
+
+/-- Binomial convolution `(b ⋆ c)ₙ = Σ_{i+j=n} C(n,i) bᵢ cⱼ`. -/
+def binConv (b c : ℕ → A) (n : ℕ) : A :=
+  ∑ p ∈ Finset.antidiagonal n, (n.choose p.1 : A) * b p.1 * c p.2
+
+/-- Divided-power series multiply by binomial convolution. -/
+theorem dpSeries_mul {a : A} (ha : a ∈ I) (b c : ℕ → A) :
+    dpSeries hI b a * dpSeries hI c a = dpSeries hI (binConv b c) a := by
+  ext n
+  simp only [coeff_mul, dpSeries, coeff_mk, binConv, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun p hp => ?_
+  rw [Finset.mem_antidiagonal] at hp
+  have h := hI.mul_dpow (m := p.1) (n := p.2) ha
+  rw [hp] at h
+  linear_combination (b p.1 * c p.2) * h
+
+/-- The derivative of a divided-power series: `d/dX Σ bₙ γₙ(a) Xⁿ = a · Σ bₙ₊₁ γₙ(a) Xⁿ`. -/
+theorem derivative_dpSeries {a : A} (ha : a ∈ I) (b : ℕ → A) :
+    d⁄dX A (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a := by
+  ext n
+  have h := hI.mul_dpow (m := n) (n := 1) ha
+  rw [hI.dpow_one ha, Nat.choose_succ_self_right] at h
+  simp only [coeff_derivative, coeff_C_mul, dpSeries, coeff_mk]
+  push_cast at h ⊢
+  linear_combination (-b (n + 1)) * h
+
+/-- Over a `ℚ`-algebra the divided-power series is the exponential generating function:
+`Σ bₙ γₙ(a) Xⁿ = Σ bₙ aⁿ/n! Xⁿ`. -/
+theorem dpSeries_eq_egf [Algebra ℚ A] {a : A} (ha : a ∈ I) (b : ℕ → A) :
+    dpSeries hI b a = mk fun n => b n * a ^ n * algebraMap ℚ A (1 / n !) := by
+  ext n
+  simp only [dpSeries, coeff_mk]
+  have hf : (n ! : A) * algebraMap ℚ A (1 / n !) = 1 := by
+    rw [← map_natCast (algebraMap ℚ A), ← map_mul, mul_one_div_cancel
+      (by exact_mod_cast (Nat.factorial_pos n).ne'), map_one]
+  rw [← hI.factorial_mul_dpow_eq_pow ha]
+  linear_combination (-(b n * hI.dpow n a)) * hf
+
+/-- Over a `ℚ`-algebra, `exp(aX)` in divided powers is Mathlib's `exp` rescaled by `a`. -/
+theorem exp_eq_rescale_exp [Algebra ℚ A] {a : A} (ha : a ∈ I) :
+    hI.exp a = rescale a (PowerSeries.exp A) := by
+  have h := dpSeries_eq_egf hI ha (fun _ => 1)
+  ext n
+  have hn := congrArg (coeff n) h
+  simp only [dpSeries, coeff_mk, one_mul] at hn
+  simp only [DividedPowers.exp, coeff_mk, coeff_rescale, coeff_exp, hn]
+
+/-! ## Moments and cumulants
+
+`M = exp K` for exponential generating functions is the differential equation `M' = K' M`.
+In divided powers this is the integer moment–cumulant recursion
+`μₙ₊₁ = Σ_{i+j=n} C(n,i) κᵢ₊₁ μⱼ`. -/
+
+/-- If `μ` satisfies the moment–cumulant recursion for `κ`, then `M' = K' · M` for the
+divided-power series `M = Σ μₙ γₙ(a)Xⁿ`, `K = Σ κₙ γₙ(a)Xⁿ`. -/
+theorem moment_cumulant_ode {a : A} (ha : a ∈ I) (μ κ : ℕ → A)
+    (hrec : ∀ n, μ (n + 1) = binConv (fun i => κ (i + 1)) μ n) :
+    d⁄dX A (dpSeries hI μ a) = d⁄dX A (dpSeries hI κ a) * dpSeries hI μ a := by
+  rw [derivative_dpSeries hI ha, derivative_dpSeries hI ha, mul_assoc, dpSeries_mul hI ha]
+  congr 2
+  funext n
+  exact hrec n
+
+/-! ## The involution numbers
+
+`I(0) = I(1) = 1`, `I(n+2) = I(n+1) + (n+1) I(n)` counts involutions of `n` points. Its
+exponential generating function is `exp(aX + a²X²/2)`. -/
+
+/-- The involution numbers. -/
+def involution : ℕ → ℕ
+  | 0 => 1
+  | 1 => 1
+  | n + 2 => involution (n + 1) + (n + 1) * involution n
+
+/-- The divided-power involution series `Σ I(n) γₙ(a) Xⁿ` satisfies
+`d/dX F = (a + a²X) F`, the differential equation of `exp(aX + a²X²/2)`. -/
+theorem involution_ode {a : A} (ha : a ∈ I) :
+    d⁄dX A (dpSeries hI (fun n => (involution n : A)) a) =
+      (C a + C (a ^ 2) * X) * dpSeries hI (fun n => (involution n : A)) a := by
+  rw [derivative_dpSeries hI ha]
+  ext n
+  have hs : ∀ m, ((m + 1 : ℕ) : A) * hI.dpow (m + 1) a = a * hI.dpow m a := by
+    intro m
+    have h := hI.mul_dpow (m := m) (n := 1) ha
+    rw [hI.dpow_one ha, Nat.choose_succ_self_right] at h
+    push_cast at h ⊢
+    linear_combination -h
+  simp only [coeff_C_mul, add_mul, map_add, mul_assoc, dpSeries, coeff_mk]
+  cases n with
+  | zero =>
+    simp [involution, coeff_zero_X_mul]
+  | succ k =>
+    rw [coeff_succ_X_mul, coeff_mk]
+    have h1 := hs k
+    simp only [involution]
+    push_cast at h1 ⊢
+    linear_combination (a * (involution k : A)) * h1
+
+/-! ## The Todd series
+
+`t/(1 − e^{−t}) = Σ B'ₙ tⁿ/n!`. In divided powers the defining identity
+`Todd · (1 − e^{−t}) = t` is an integer recursion on the coefficients; the Bernoulli
+numbers enter only as its solution over `ℚ`. -/
+
+/-- If `b` satisfies `Σ_{i+j=n, j ≥ 1} (−1)^{j+1} C(n,i) bᵢ = [n = 1]`, then
+`(Σ bₙ γₙ(a) Xⁿ) · (1 − exp(−a)) = aX`. Over `ℚ` the solution is `bₙ = B'ₙ` (`B'₁ = +1/2`). -/
+theorem todd_mul_oneSubExpNeg {a : A} (ha : a ∈ I) (b : ℕ → A)
+    (hb : ∀ n, binConv b (fun j => if j = 0 then 0 else (-1) ^ (j + 1)) n =
+      if n = 1 then 1 else 0) :
+    dpSeries hI b a * oneSubExpNeg hI a = C a * X := by
+  have hh : oneSubExpNeg hI a =
+      dpSeries hI (fun j => if j = 0 then (0 : A) else (-1) ^ (j + 1)) a := by
+    ext n
+    rw [coeff_oneSubExpNeg hI ha, dpSeries, coeff_mk]
+    split_ifs <;> simp
+  rw [hh, dpSeries_mul hI ha]
+  ext n
+  rw [dpSeries, coeff_mk, hb n, coeff_C_mul, coeff_X]
+  split_ifs with h
+  · subst h; rw [hI.dpow_one ha]; ring
+  · ring
 
 end MathlibExt.DividedPowersExpLog
