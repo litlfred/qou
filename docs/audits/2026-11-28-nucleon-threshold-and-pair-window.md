@@ -167,7 +167,7 @@ This holds as an exact polynomial identity at `m = 1..5` on `(5,1)`, `(4,2)` and
 | (√19 − 3)/2, pair edge | −1.57 | every odd m |
 | √3 − 1, nucleons | −1.24 | every odd m |
 
-So on the whole window from the pair edge to the nucleon edge, every odd pair fails, by a theorem. The threshold grows roughly like `1/√x` as `x → 0` (since `log|μ| ≈ √x`), and it is not sharp: the exact `m = 3` edge is `x ≈ 0.052`.
+The threshold is negative at both window edges and at all 401 grid points between them, and it crosses 0 near `x ≈ 0.4394`. Where it is negative, the theorem says every odd pair fails. That the threshold is negative across the whole window is a numerical evaluation, not a Lean proof. The threshold grows roughly like `1/√x` as `x → 0` (since `log|μ| ≈ √x`), and it is not sharp: the exact `m = 3` edge is `x ≈ 0.052`.
 - **Even m** are decided on `(5,1)`, where `β = (1 − x²) − x^{3/2}(x+2)/√(x+4)`. It vanishes where `(1−x²)²(x+4) = x³(x+2)²`, which reduces to the cubic **`6x³ + 8x² − x − 4 = 0`**. So the even edges decrease to `x∞ = 0.6271872340…`, that is `q = 1.4715206567`, which lies below `x_D`.
 
 The probe also generates `χ_m` from the recurrence on a 200-point grid of `(x_D, √3 − 1]` for every `m ≤ 400`. No pair is confined there on both `(5,1)` and `(4,2)`.
