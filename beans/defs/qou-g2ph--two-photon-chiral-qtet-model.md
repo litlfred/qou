@@ -70,3 +70,26 @@ All in QOU/BraidsAndKnots/QSphereChiralPatch.lean, which builds.
 - **Chiral rank 2 proved** (`chiral_odd_rank_two`): F diag(0, θ2−θ2⁻¹, θ4−θ4⁻¹) F has rank 2. The vacuum channel carries no chiral-odd part of its own.
 - **Photon crossing eigenvalues (forwarded):** λ_c = (−1)^{2−c/2} q^{c(c+2)/4 − 4}, which gives +q⁻⁴, −q⁻², +q² for c = 0, 2, 4. I checked these against the QOU twist θ_c = q^{c(c+2)/2}, and they are consistent. The c = 2 channel is odd and λ² > 0. [L, standard; not yet in Lean]
 - **Still open:** (d) the transfer on the coned Bring tower with cell-centroid steps; (e) ILP versus face positivity, testing counterexamples first; capped snub = GC(2,1) (needs a computation).
+
+## Progress 20:35Z: item (d), Architecture 1 (owner picked A)
+The owner's design: the ball grows by one prism shell per tick (R_k = q^k R_0), and every existing tetrahedron gets a 1->4 cell-centroid split.
+- **General lemmas, PR #10449** (QOU/BraidsAndKnots/ConedBallTransfer.lean):
+  - `staircase_wall_diagonal`: a prism splits into 3 tetrahedra, and each wall x<y gets the diagonal x–y'.
+  - `symmetric_glue`: glue two balls on a face by any identification. The face sits at potential 1/2 and R = 2/S00, so the Kirchhoff transfer cannot see handedness. Chirality enters only through the twist.
+  - `coned_icosahedron_reduction`: S00 = 217/30, so R = 60/217.
+  - `red_refinement_leak`: in 3D, 1->8 refinement couples the two apexes by −289/1386. The shape-regular tower is therefore not Kron-exact, and the Kron-exact tower is not shape-regular.
+- **On Bring, PR #10450** (QOU/BringsSurface/BringOnionShell.lean):
+  - `bring_prism_walls`: all 60 prisms agree on their walls.
+  - `bring_cells`: 60(2·4^k − 1) cells.
+  - `centroid_energy` and `private_minimisers`: private centroids decouple, so the tower reduces to level 0 cell by cell.
+  - `bring_grounded`: integer Kirchhoff certificate. The type-matched glued pair has R = 5518385468/34586359859 ≈ 0.15955. Every triangle has vertex types (10,10,5).
+- **Scalene rescued with more values (owner's counterexample, 20:23Z): confirmed.**
+  - #10445 only rules out 3 values. With conductances {1,q,q²,q³}, every face of the Bring lift reads min->mid->max anticlockwise (`bring_scalene`).
+  - The icosahedron needs {1..5} (`ico_scalene`). SAT finds 4 values insufficient there; this is not in Lean.
+  - So mirror forcing holds on both towers again. This supersedes my 20:40Z note that "the design fails on the icosahedral tower".
+- **Unit-weight drift, computed.** Without the w/4 compensation the transfer drifts: R = 0.276, 0.140, 0.060, 0.024 at levels 0–3.
+- **Compensation budget (owner 20:24Z).** An edge in d_e cells loses d_e·w/4 per step. With d_max = 5 on the icosahedron and 10 on Bring, a schedule w_j = α r^j with α < 4(1−r) g_min/(d_max r) keeps every edge positive. [L, elementary; not in Lean]
+- **{5/2,5,4} [C, owner cites Coxeter 1954 ICM].** The vertex figure {5,4} is hyperbolic, so the density is infinite. Volume growth stays on the simplicial tower.
+- **Next:**
+  - (e): the c = 2 crossing eigenvalue −q⁻² < 0 is the first counterexample to check against the bond-rule ILP; note the ILP is about chain-word characters.
+  - G: capped snub = GC(2,1).
