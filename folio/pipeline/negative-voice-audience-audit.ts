@@ -34,7 +34,7 @@
  *    Verifies that any canonical empirical paper reference
  *    `{{ <instance>.library.<bib-slug>.empirical.<slug> }}` in narrative prose
  *    is backed by a matching bibliographic citation (`\cite{<bib-slug>}` or
- *    `cites: ["<bib-slug>"]`).
+ *    the block's `cites[]` array).
  *
  * Usage:
  *   bun folio/pipeline/negative-voice-audience-audit.ts [root ...] [--json] [--quiet] [--fail-on-warn]
@@ -221,9 +221,14 @@ export function scanNarrativeBlock(
       });
     }
 
+    const isCriticalEditionErratum =
+      norm.split("/").includes("errata") || /^\s*>\s*\*\*Erratum\b/i.test(raw);
     if (!allowCode) {
       const mNonAuthor = unquoted.match(NON_AUTHOR_VOICE_RE);
-      if (mNonAuthor) {
+      if (
+        mNonAuthor &&
+        !(isCriticalEditionErratum && /\b(?:the|an)\s+editor\b/i.test(mNonAuthor[0]))
+      ) {
         hits.push({
           criterion: "voice-subject-audience",
           sub: "non-author-voice",
