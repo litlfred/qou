@@ -1,0 +1,24 @@
+---
+# qou-lwoj
+title: 'QA: rename existing MathlibExt declarations out of QOU.* namespaces into Mathlib''s own'
+status: todo
+type: task
+priority: normal
+tags:
+    - lean
+    - qa
+created_at: 2026-11-29T17:23:58Z
+updated_at: 2026-11-29T17:23:58Z
+parent: qou-g48s
+---
+
+Owner 2026-11-29 (card "How should part B handle MathlibExt declaration names?", chose "A. Rule for new files only"; then verbatim "add QA for later to do renames"). Ruling row in docs/coordination/owner-rulings.md; issue #10383.
+
+Rule: new MathlibExt files use the namespace Mathlib itself would use (MvPolynomial, PowerSeries, ...), never a QOU. prefix. Existing files are renamed later, under this bean.
+
+Baseline measured 2026-11-29 on main 93a39fff974: across MathlibExt/, QOU/MathlibExt/ and QOU/Transcendental/MathlibExt/, 342 files and 5615 declarations; 285 files open with a QOU.* namespace (3955 declarations); 43 already use a Mathlib-style namespace; 11 use MathlibExt.*; 3 have none.
+
+Done when:
+1. A drain-only QA check (baseline file, like scripts/transcendental-boundary-audit.py) lists every MathlibExt-tree file whose namespace starts with QOU., fails on a NEW one, and asks for a GONE one to be dropped.
+2. Files are renamed in batches into their upstream Mathlib namespace, each declaration keeping a @[deprecated] alias at the old name, and content-block lean.ref values updated (4 refs point into QOU.MathlibExt / QOU.Mathlib at baseline).
+3. Each batch is Lean-checked (lean-direct on the cone, no sorry), one PR per batch.
