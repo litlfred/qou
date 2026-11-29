@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T17:54:54Z
+updated_at: 2026-11-29T18:00:06Z
 parent: qou-e1uf
 ---
 
@@ -35,3 +35,7 @@ STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin
 - Jones positivity proved on the spin chain (QCltMarkovJonesSymmetric / QCltMarkovJonesPositivity).
 - `jones_kolmogorov_of_two_le`: for δ ≥ 2, ε = 1/δ, a probability law with moments τ_n(S_n^k) satisfies the 1/√n Kolmogorov bound, conditional only on cited FMN Cor 30. `hpos` discharged.
 - Open: `hann` in TLFin (faithfulness), μ = lawS identification, δ = 2cos(π/k), FMN Cor 30 cited, sharp threshold / closed-form slope.
+
+## Update 2026-11-29 (PR #10406)
+- lawS identified with the spin-chain law (`lawS_eq_specMeasure_jones`, `lawS_eq_jones`); Λ-independence (`lawS_indep`); `lawS_kolmogorov_jones'`: under hann, lawS is a probability law with the 1/√n bound, conditional on FMN Cor 30.
+- Next: δ = 2cos(π/k) positivity (owner card "Then A").
