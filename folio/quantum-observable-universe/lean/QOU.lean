@@ -1180,6 +1180,7 @@ import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.TraceBlindSector
 import QOU.Nuclear.TermCompleteness
 import QOU.Nuclear.BondDecayRates
+import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Nuclear.MonodromyTraceInvariance
 import QOU.Nuclear.CosineParametrisationUnfalsifiable
