@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kuwahara-saito2020",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 517,
+      "entry": {
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1016/j.aop.2020.168278"
+        },
+        "id": "kuwahara-saito2020",
+        "status": "unreviewed",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Requested as a cited result for a QOU Lean hypothesis (thread claude/project-thread-z2x41a).",
+          "keyResults": [
+            {
+              "locator": "Theorem 1, Eqs. (4), (8), (9), (10)",
+              "statement": "For the Gibbs state of a k-body Hamiltonian with sum_{X ni v} ||h_X|| <= g and beta < beta_c = 1/(8 e^3 g k): log tr(e^{-tau F} rho) <= -tau <F>_beta + tau^2 Fbar/(beta_c - beta - |tau|) for |tau| < beta_c - beta.",
+              "useForFolio": "High-temperature Gaussian concentration (moment-generating-function) bound, long-range interactions allowed.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T00:00:00Z"
+        },
+        "note": "NOT ingested: arxiv.org refused by the egress proxy (HTTP 403). Eqs. (4), (7)-(10) copied as LaTeX from the ar5iv rendering; Corollary 1's constant c_beta not verified.",
+        "verified_at": "2026-11-29T00:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        }
+      }
+    }
+  ]
+}
