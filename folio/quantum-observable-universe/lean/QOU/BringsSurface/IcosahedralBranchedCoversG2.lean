@@ -656,10 +656,10 @@ theorem deg3_numCycles_sigma : numCycles deg3_sigma = 24 := by
   have heq := deg3_vertex_split_perm_congr
   have hsum : Cycles deg3_sigma ≃ Cycles ico_sigma ⊕ Cycles deg2_sigma :=
     hc.trans ((Equiv.cast (congrArg Cycles heq)).trans (cycles_sum_congr ico_sigma deg2_sigma))
-  unfold numCycles
+  rw [numCycles_eq_natCard]
   have h1 : numCycles ico_sigma = 12 := icosahedron_counts_and_genus.1
   have h2 : numCycles deg2_sigma = 12 := deg2_icosahedral_cover_genus_five.1
-  unfold numCycles at h1 h2
+  rw [numCycles_eq_natCard] at h1 h2
   rw [Nat.card_congr hsum, Nat.card_sum]
   dsimp only [Cycles]
   omega
