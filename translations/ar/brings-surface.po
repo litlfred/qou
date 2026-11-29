@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's Surface"
+msgstr "سطح برينغ"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Why this universe"
+msgstr "لماذا هذا الكون"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Physical regimes and limiting context"
+msgstr "الأنظمة الفيزيائية والسياق الحدّي"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's surface algebraic substructure"
+msgstr "البنية الجبرية التحتية لسطح برينغ"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's surface as a QOU"
+msgstr "سطح برينغ بوصفه QOU"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Color tube coordinates"
+msgstr "إحداثيات أنبوب اللون"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Color fibration and elliptic curves"
+msgstr "تليف اللون والمنحنيات الإهليلجية"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bundle structures and smoothness"
+msgstr "بنى الحزم والنعومة"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Spectral resolvents and gauge structures"
+msgstr "المحلِّلات الطيفية والبنى المعيارية"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The Descartes condition $\\\\chi = -6$"
+msgstr "شرط ديكارت $\\\\chi = -6$"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Descartes condition: leptons and chirality"
+msgstr "شرط ديكارت: اللبتونات واليدوانية"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Descartes condition: torus-knot generators and genus completeness"
+msgstr "شرط ديكارت: مولِّدات العقد الطوقية واكتمال الجنس"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The genus-ideal filtration"
+msgstr "ترشيح مثالي الجنس"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The unit particle as a cohomological defect"
+msgstr "جسيم الوحدة بوصفه عيبًا كوهومولوجيًا"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The Descartes theorem"
+msgstr "مبرهنة ديكارت"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Orbital Symmetry and Cohomological Embedding"
+msgstr "التناظر المداري والتضمين الكوهومولوجي"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
+msgstr "ألياف برينغ، والقناة بين النويات، والمرافقة الشحنية"

@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "The Mass Endomorphism"
+msgstr "L'endomorphisme de masse"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "The mass identity"
+msgstr "L'identité de masse"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Topological mass"
+msgstr "Masse topologique"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Spectral sequence and shell condensation"
+msgstr "Suite spectrale et condensation des couches"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Categorical mass foundations: eigenspace decompositions"
+msgstr "Fondements catégoriques de la masse : décompositions en sous-espaces propres"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Categorical mass foundations: Markov trace and endomorphism"
+msgstr "Fondements catégoriques de la masse : trace de Markov et endomorphisme"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "The complex volume $\\mathfrak{V}$: binding and decay as $\\operatorname{Re}$/$\\operatorname{Im}$"
+msgstr "Le volume complexe $\\mathfrak{V}$ : liaison et désintégration comme $\\operatorname{Re}$/$\\operatorname{Im}$"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
+msgstr "Coordonnée $u$ de Hecke et formes closes des $\\chi$-caractères"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
+msgstr "Formes closes cyclotomiques des $\\chi$-caractères et théorie asymptotique des représentations"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Per-block $\\chi$ closed forms, $\\Delta\\mathrm{tr}_M$ machinery, and canonical Markov weights"
+msgstr "Formes closes de $\\chi$ par bloc, machinerie $\\Delta\\mathrm{tr}_M$ et poids de Markov canoniques"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Hecke-Baer-star foundation and chirality pairing"
+msgstr "Fondement Hecke-Baer-étoile et appariement de chiralité"

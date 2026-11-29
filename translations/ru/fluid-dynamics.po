@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Dynamics, Information, Emergence"
+msgstr "Динамика, информация, эмерджентность"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Fluid Dynamics of the Brane"
+msgstr "Гидродинамика браны"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "$q$-deformed hydrodynamics"
+msgstr "$q$-деформированная гидродинамика"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Vortex spectrum and helicity"
+msgstr "Спектр вихрей и спиральность"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Turbulence and acoustics"
+msgstr "Турбулентность и акустика"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Global regularity for $q > 1$"
+msgstr "Глобальная регулярность при $q > 1$"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "NS obstruction: statement and observability"
+msgstr "NS-препятствие: формулировка и наблюдаемость"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "NS obstruction tower, specialisations, and observable MTC"
+msgstr "Башня NS-препятствий, специализации и наблюдаемая MTC"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Approaches and open problems"
+msgstr "Подходы и открытые проблемы"

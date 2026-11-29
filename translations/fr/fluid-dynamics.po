@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Dynamics, Information, Emergence"
+msgstr "Dynamique, information, émergence"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Fluid Dynamics of the Brane"
+msgstr "Dynamique des fluides de la brane"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "$q$-deformed hydrodynamics"
+msgstr "Hydrodynamique $q$-déformée"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Vortex spectrum and helicity"
+msgstr "Spectre des tourbillons et hélicité"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Turbulence and acoustics"
+msgstr "Turbulence et acoustique"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Global regularity for $q > 1$"
+msgstr "Régularité globale pour $q > 1$"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "NS obstruction: statement and observability"
+msgstr "Obstruction NS : énoncé et observabilité"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "NS obstruction tower, specialisations, and observable MTC"
+msgstr "Tour d'obstructions NS, spécialisations et MTC observable"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Approaches and open problems"
+msgstr "Approches et problèmes ouverts"

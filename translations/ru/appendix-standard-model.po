@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Standard Model Parameter and Categorical Gauge Ledger"
+msgstr "Реестр параметров Стандартной модели и категорных калибровочных величин"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Scope and categorical gauge symmetry"
+msgstr "Рамки и категорная калибровочная симметрия"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Hecke realization and hypercharge invariant"
+msgstr "Реализация Гекке и инвариант гиперзаряда"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Archimedean truncation and colour--orbital gates"
+msgstr "Архимедово усечение и цветово--орбитальные шлюзы"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "The 26 parameters of the Standard Model"
+msgstr "26 параметров Стандартной модели"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Results surface, gating objects, and open problems"
+msgstr "Поверхность результатов, шлюзовые объекты и открытые проблемы"

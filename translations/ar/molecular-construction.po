@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Molecular Construction from Nucleon Braids"
+msgstr "البناء الجزيئي من ضفائر النويات"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "The molecular Hecke algebra"
+msgstr "جبر هيكه الجزيئي"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Assembly projectors from symmetry"
+msgstr "مسقطات التجميع انطلاقًا من التناظر"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Electron shells and bonding capacity"
+msgstr "القشرات الإلكترونية وسعة الترابط"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Hydrogen molecule $H_2$: the covalent bond prototype"
+msgstr "جزيء الهيدروجين $H_2$: النموذج الأوّلي للرابطة التساهمية"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Carbon monoxide: heteronuclear bonding"
+msgstr "أول أكسيد الكربون: الترابط غير المتجانس النوى"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Carbon dioxide: linear triatomic molecule"
+msgstr "ثاني أكسيد الكربون: جزيء ثلاثي الذرات خطي"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Methane: tetrahedral bonding from braid optimization"
+msgstr "الميثان: الترابط الرباعي الأوجه انطلاقًا من تحسين الضفائر"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Water: $C_{2v}$ from the assembly projector"
+msgstr "الماء: $C_{2v}$ انطلاقًا من مسقط التجميع"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Benzene: delocalization from threading links"
+msgstr "البنزين: انعدام التموضع انطلاقًا من الوصلات النافذة"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Iterated confinement layers and toric chemical stoichiometry"
+msgstr "طبقات الحبس المتكررة والقياس التكافئي الكيميائي الطوقي"

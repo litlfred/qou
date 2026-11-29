@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
+msgstr "الخوارزميات الحسابية وخوارزميات الشهادات الثنوية وخوارزميات مصفوفات النقل"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "$\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ computational and dual-certificate algorithms"
+msgstr "خوارزميات $\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ الحسابية وخوارزميات الشهادات الثنوية"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Transfer-matrix notation, general form, and knot-pair operators"
+msgstr "ترميز مصفوفات النقل، والصيغة العامة، ومؤثرات أزواج العقد"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
+msgstr "مصفوفات التفاعل، والصيغ الناظمية الاستقرائية لغروبنر–شيرشوف، وشواهد باولي"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Worked light-nucleus transfer-matrix examples"
+msgstr "أمثلة محلولة لمصفوفات النقل للنوى الخفيفة"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Shell-structure and heavy-atom transfer-matrix examples"
+msgstr "أمثلة على بنية القشرات ومصفوفات النقل للذرات الثقيلة"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Exact $5_2$ trace-field and Habiro star identities"
+msgstr "متطابقات حقل الأثر الدقيقة لـ $5_2$ ومتطابقات النجمة لهابيرو"

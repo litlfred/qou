@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Molecular Construction from Nucleon Braids"
+msgstr "Построение молекул из нуклонных кос"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "The molecular Hecke algebra"
+msgstr "Молекулярная алгебра Гекке"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Assembly projectors from symmetry"
+msgstr "Проекторы сборки из симметрии"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Electron shells and bonding capacity"
+msgstr "Электронные оболочки и валентная ёмкость"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Hydrogen molecule $H_2$: the covalent bond prototype"
+msgstr "Молекула водорода $H_2$: прототип ковалентной связи"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Carbon monoxide: heteronuclear bonding"
+msgstr "Монооксид углерода: гетероядерная связь"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Carbon dioxide: linear triatomic molecule"
+msgstr "Диоксид углерода: линейная трёхатомная молекула"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Methane: tetrahedral bonding from braid optimization"
+msgstr "Метан: тетраэдрическая связь из оптимизации кос"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Water: $C_{2v}$ from the assembly projector"
+msgstr "Вода: $C_{2v}$ из проектора сборки"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Benzene: delocalization from threading links"
+msgstr "Бензол: делокализация из продетых зацеплений"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Iterated confinement layers and toric chemical stoichiometry"
+msgstr "Итерированные слои конфайнмента и торическая химическая стехиометрия"
