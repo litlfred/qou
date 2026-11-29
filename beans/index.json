@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1602,
+      "count": 1603,
       "unit": "open beans"
     }
   },
@@ -18217,6 +18217,20 @@
       "file": "beans/defs/qou-5gnb--bridge-1-hlf-hard-core-numsyt-mul-hookproduct-bare.md"
     },
     {
+      "id": "qou-5gwq",
+      "title": "Associator coefficients 1/24, 1/1440, 1/5760, 1/1152 as zeta(2), zeta(4) values",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tbd6",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T11:27:43Z",
+      "updatedAt": "2026-11-29T11:40:06Z",
+      "preview": "Identities only: zeta(2)/(2pi)^2=1/24, zeta(4)/(2pi)^4=1/1440; KZ coefficient derivation (Le-Murakami formula) is separate.\n\nDone: ZetaCoefficients.lean; also MultipleZetaSum (depth-2 sum theorem, zeta(3,1)).",
+      "file": "beans/defs/qou-5gwq--associator-coefficients-124-11440-15760-11152-as-z.md"
+    },
+    {
       "id": "qou-5h03",
       "title": "qou-x631: conditional-mean monotonicity is FALSE — a fifth monotone route dies; E[f|C2] is hump-shaped and the negativity is a high-C2 tail effect",
       "status": "completed",
@@ -33302,6 +33316,20 @@
       "file": "beans/defs/qou-ceg6--door-iii-sinhcosh-bar-evenodd-bridge-ggm-11-f-f-fo.md"
     },
     {
+      "id": "qou-cem6",
+      "title": "MZV definition, convergence and stuffle relation in MathlibExt",
+      "status": "completed",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-tbd6",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T11:27:42Z",
+      "updatedAt": "2026-11-29T11:27:42Z",
+      "preview": "MathlibExt/MultipleZeta.lean: zetaTrunc, Admissible, mzv, stuffle; zetaTrunc_mul (exact at every N), tendsto_zetaTrunc, mzv_mul (stuffle relation), zeta(2), zeta(4), zeta(2,2)=pi^4/120. Sorry-free, axioms propext/Classical.choice/Quot.sound.",
+      "file": "beans/defs/qou-cem6--mzv-definition-convergence-and-stuffle-relation-in.md"
+    },
+    {
       "id": "qou-cexc",
       "title": "DONE: excise convention C from qbeta_utils — declared, not silent",
       "status": "completed",
@@ -45747,6 +45775,20 @@
       "file": "beans/defs/qou-idd2--validate-errors-2-blocking-algdelta-lambda-closure.md"
     },
     {
+      "id": "qou-idmb",
+      "title": "Euler zeta(2,1)=zeta(3)",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tbd6",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T11:27:43Z",
+      "updatedAt": "2026-11-29T11:34:50Z",
+      "preview": "First MZV relation beyond stuffle; elementary double-series proof.\n\nDone: MathlibExt/MultipleZetaEuler.lean mzv_two_one.",
+      "file": "beans/defs/qou-idmb--euler-zeta21zeta3.md"
+    },
+    {
       "id": "qou-idvt",
       "title": "MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g)",
       "status": "scrapped",
@@ -49810,6 +49852,20 @@
       "updatedAt": "2026-10-04T15:13:05Z",
       "preview": "Found 2026-08-21 diagnosing qou-3zby (the red L1 tr_M gate).\n\n  computations/habiro-coefficients-extended.witness.json        q0Anchor=ambiguous\n  computations/habiro/habiro-coefficients-extended.witness.json q0Anchor=ABSENT\n\nIdentical payload (json-equal 'data') and identical scriptHash 6fdad0d63cff,\nboth computedAt 2026-07-18. They differ ONLY in the anchor field.\n\nWhy it matters beyond tidiness",
       "file": "beans/defs/qou-kcii--habiro-coefficients-extendedwitnessjson-exists-twi.md"
+    },
+    {
+      "id": "qou-kcm3",
+      "title": "Library claims: Drinfeld 1991 Thm A'', Le-Murakami rationality, Bar-Natan rational associator",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tbd6",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T11:27:42Z",
+      "updatedAt": "2026-11-29T11:29:08Z",
+      "preview": "Extract to library/<doc>/candidates.json with locators; FormalBridgeA.DrinfeldJimboConj cites Thm A'' p.3.\n\nDone 2026-11-29: 4 claims added (Drinfeld A''; Le-Murakami Thm 8, rationality corollary, Phi_KZ MZV proposition). Findings: (1) FormalBridgeA.DrinfeldJimboConj is not Thm A'' nor a special case: needs Drinfeld 1990 Quasi-Hopf (Drinfeld-Kohno twist equivalence, not held), Thm B over Q, Thm A ",
+      "file": "beans/defs/qou-kcm3--library-claims-drinfeld-1991-thm-a-le-murakami-rat.md"
     },
     {
       "id": "qou-kdh5",
@@ -69660,6 +69716,20 @@
       "file": "beans/defs/qou-tb7c--lwc-4-unused-variables-60-prefix-with-or-remove-yl.md"
     },
     {
+      "id": "qou-tbd6",
+      "title": "Session: MZV and Drinfeld associator Lean infrastructure (2026-11-29)",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T11:27:28Z",
+      "updatedAt": "2026-11-29T11:27:28Z",
+      "preview": "Owner request 2026-11-29 (project thread 'Prove cited MZV and associator results in Lean'): build Lean infrastructure to close cited MZV/associator results as formal proofs. Branch claude/mzv-associator-lean-2026-11-29. Coordinates with mass-pipeline thread (PR #10310 keeps the 3-strand intertwiner and degree-3 lepton-trace drop-out). Related: qou-3fdg (rational associator existence).",
+      "file": "beans/defs/qou-tbd6--session-mzv-and-drinfeld-associator-lean-infrastru.md"
+    },
+    {
       "id": "qou-tbk7",
       "title": "Z-resolved b3: build the (Z,N)-resolved binding construction the per-atom word already distinguishes (takeover of #7005)",
       "status": "completed",
@@ -80991,6 +81061,20 @@
       "file": "beans/defs/qou-ygdo--adjudicate-5817-vs-5812-retract-my-category-error.md"
     },
     {
+      "id": "qou-yghy",
+      "title": "KZAssociatorExists at levels 2-5 over every field K",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tbd6",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T11:27:42Z",
+      "updatedAt": "2026-11-29T11:34:50Z",
+      "preview": "Cited result Drinfeld 1991 §5 / 1990 §2; class KZAssociatorExists (KZTowerTarget.lean:183). Levels 4,5 from assocU4_four/assocU4_five via base change.\n\nDone: KZLevelFive.lean + KZTowerLowLevels.kzAssociatorExists_of_six_le. Remaining open: N>=6.",
+      "file": "beans/defs/qou-yghy--kzassociatorexists-at-levels-2-5-over-every-field.md"
+    },
+    {
       "id": "qou-ygyx",
       "title": "PROVE(lean): operator_selection_lp — theorem operator_selection_lp [ctx : OperatorSelectionLpContext] : OperatorSelectionLpCont [cited bertsimas1997,manuscript]",
       "status": "todo",
@@ -89285,8 +89369,8 @@
         "share": 0.6623853211009174
       }
     ],
-    "orphanOpen": 61,
-    "openTotal": 1602,
+    "orphanOpen": 62,
+    "openTotal": 1603,
     "coveredOpen": 1534,
     "duplicateIds": 0
   }

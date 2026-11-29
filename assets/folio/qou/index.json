@@ -19,8 +19,8 @@
         },
         {
           "path": "folio.ts",
-          "bytes": 3065,
-          "size": "3.0 KB"
+          "bytes": 3481,
+          "size": "3.4 KB"
         },
         {
           "path": "leitner2005-formal-groups/commutative-approximation/bialgebra-on-cx.jsonld",
@@ -2088,6 +2088,501 @@
           "size": "38.3 KB"
         },
         {
+          "path": "pl-knot-topology/braid-closures/braid-closures.ts",
+          "bytes": 582,
+          "size": "582 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-closure-components.jsonld",
+          "bytes": 828,
+          "size": "828 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-closure-components.md",
+          "bytes": 710,
+          "size": "710 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-closure-components.ts",
+          "bytes": 388,
+          "size": "388 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.jsonld",
+          "bytes": 651,
+          "size": "651 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.md",
+          "bytes": 966,
+          "size": "966 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.ts",
+          "bytes": 214,
+          "size": "214 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot.jsonld",
+          "bytes": 1091,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot.md",
+          "bytes": 271,
+          "size": "271 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot.ts",
+          "bytes": 505,
+          "size": "505 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-geometric-braid-closure.jsonld",
+          "bytes": 959,
+          "size": "959 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-geometric-braid-closure.md",
+          "bytes": 899,
+          "size": "899 B"
+        },
+        {
+          "path": "pl-knot-topology/braid-closures/plk-geometric-braid-closure.ts",
+          "bytes": 460,
+          "size": "460 B"
+        },
+        {
+          "path": "pl-knot-topology/introduction/introduction.ts",
+          "bytes": 296,
+          "size": "296 B"
+        },
+        {
+          "path": "pl-knot-topology/introduction/plk-intro.jsonld",
+          "bytes": 464,
+          "size": "464 B"
+        },
+        {
+          "path": "pl-knot-topology/introduction/plk-intro.md",
+          "bytes": 1533,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "pl-knot-topology/introduction/plk-intro.ts",
+          "bytes": 101,
+          "size": "101 B"
+        },
+        {
+          "path": "pl-knot-topology/pl-knot-topology.ts",
+          "bytes": 1413,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective-proof.jsonld",
+          "bytes": 680,
+          "size": "680 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective-proof.md",
+          "bytes": 262,
+          "size": "262 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective-proof.ts",
+          "bytes": 235,
+          "size": "235 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective.jsonld",
+          "bytes": 893,
+          "size": "893 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective.md",
+          "bytes": 265,
+          "size": "265 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective.ts",
+          "bytes": 408,
+          "size": "408 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-piece-injective.jsonld",
+          "bytes": 835,
+          "size": "835 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-piece-injective.md",
+          "bytes": 441,
+          "size": "441 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-piece-injective.ts",
+          "bytes": 388,
+          "size": "388 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-polygon.jsonld",
+          "bytes": 740,
+          "size": "740 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-polygon.md",
+          "bytes": 503,
+          "size": "503 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-polygon.ts",
+          "bytes": 341,
+          "size": "341 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-polygonal-link.jsonld",
+          "bytes": 933,
+          "size": "933 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-polygonal-link.md",
+          "bytes": 838,
+          "size": "838 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-polygonal-link.ts",
+          "bytes": 444,
+          "size": "444 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.jsonld",
+          "bytes": 677,
+          "size": "677 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.md",
+          "bytes": 742,
+          "size": "742 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.ts",
+          "bytes": 228,
+          "size": "228 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective.jsonld",
+          "bytes": 813,
+          "size": "813 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective.md",
+          "bytes": 126,
+          "size": "126 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective.ts",
+          "bytes": 359,
+          "size": "359 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-unknot.jsonld",
+          "bytes": 719,
+          "size": "719 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-unknot.md",
+          "bytes": 284,
+          "size": "284 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/plk-unknot.ts",
+          "bytes": 294,
+          "size": "294 B"
+        },
+        {
+          "path": "pl-knot-topology/polygons/polygons.ts",
+          "bytes": 738,
+          "size": "738 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-closure-cobound.jsonld",
+          "bytes": 966,
+          "size": "966 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-closure-cobound.md",
+          "bytes": 400,
+          "size": "400 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-closure-cobound.ts",
+          "bytes": 455,
+          "size": "455 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-cobound-annulus.jsonld",
+          "bytes": 876,
+          "size": "876 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-cobound-annulus.md",
+          "bytes": 525,
+          "size": "525 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-cobound-annulus.ts",
+          "bytes": 394,
+          "size": "394 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-embedded-of-meets-properly.jsonld",
+          "bytes": 837,
+          "size": "837 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-embedded-of-meets-properly.md",
+          "bytes": 329,
+          "size": "329 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-embedded-of-meets-properly.ts",
+          "bytes": 381,
+          "size": "381 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-separating-function-proof.jsonld",
+          "bytes": 650,
+          "size": "650 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-separating-function-proof.md",
+          "bytes": 379,
+          "size": "379 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-separating-function-proof.ts",
+          "bytes": 213,
+          "size": "213 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-separating-function.jsonld",
+          "bytes": 778,
+          "size": "778 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-separating-function.md",
+          "bytes": 536,
+          "size": "536 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-separating-function.ts",
+          "bytes": 336,
+          "size": "336 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-standard-annulus.jsonld",
+          "bytes": 805,
+          "size": "805 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-standard-annulus.md",
+          "bytes": 497,
+          "size": "497 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-standard-annulus.ts",
+          "bytes": 356,
+          "size": "356 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-triangle-complex.jsonld",
+          "bytes": 846,
+          "size": "846 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-triangle-complex.md",
+          "bytes": 638,
+          "size": "638 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-triangle-complex.ts",
+          "bytes": 413,
+          "size": "413 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.jsonld",
+          "bytes": 653,
+          "size": "653 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.md",
+          "bytes": 1634,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.ts",
+          "bytes": 212,
+          "size": "212 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded.jsonld",
+          "bytes": 932,
+          "size": "932 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded.md",
+          "bytes": 276,
+          "size": "276 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded.ts",
+          "bytes": 413,
+          "size": "413 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band.jsonld",
+          "bytes": 889,
+          "size": "889 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band.md",
+          "bytes": 939,
+          "size": "939 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/plk-twisted-band.ts",
+          "bytes": 413,
+          "size": "413 B"
+        },
+        {
+          "path": "pl-knot-topology/surfaces/surfaces.ts",
+          "bytes": 937,
+          "size": "937 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-drop-collinear-proof.jsonld",
+          "bytes": 623,
+          "size": "623 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-drop-collinear-proof.md",
+          "bytes": 297,
+          "size": "297 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-drop-collinear-proof.ts",
+          "bytes": 196,
+          "size": "196 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-drop-collinear.jsonld",
+          "bytes": 826,
+          "size": "826 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-drop-collinear.md",
+          "bytes": 331,
+          "size": "331 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-drop-collinear.ts",
+          "bytes": 373,
+          "size": "373 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.jsonld",
+          "bytes": 679,
+          "size": "679 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.md",
+          "bytes": 470,
+          "size": "470 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.ts",
+          "bytes": 238,
+          "size": "238 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons.jsonld",
+          "bytes": 848,
+          "size": "848 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons.md",
+          "bytes": 268,
+          "size": "268 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons.ts",
+          "bytes": 381,
+          "size": "381 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-rectangle-unknot-proof.jsonld",
+          "bytes": 628,
+          "size": "628 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-rectangle-unknot-proof.md",
+          "bytes": 703,
+          "size": "703 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-rectangle-unknot-proof.ts",
+          "bytes": 197,
+          "size": "197 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-rectangle-unknot.jsonld",
+          "bytes": 829,
+          "size": "829 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-rectangle-unknot.md",
+          "bytes": 241,
+          "size": "241 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-rectangle-unknot.ts",
+          "bytes": 358,
+          "size": "358 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-triangle-unknot-proof.jsonld",
+          "bytes": 623,
+          "size": "623 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-triangle-unknot-proof.md",
+          "bytes": 502,
+          "size": "502 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-triangle-unknot-proof.ts",
+          "bytes": 194,
+          "size": "194 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-triangle-unknot.jsonld",
+          "bytes": 809,
+          "size": "809 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-triangle-unknot.md",
+          "bytes": 231,
+          "size": "231 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/plk-triangle-unknot.ts",
+          "bytes": 340,
+          "size": "340 B"
+        },
+        {
+          "path": "pl-knot-topology/unknots/unknots.ts",
+          "bytes": 717,
+          "size": "717 B"
+        },
+        {
           "path": "quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts",
           "bytes": 4020,
           "size": "3.9 KB"
@@ -3469,7 +3964,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts",
-          "bytes": 4207,
+          "bytes": 4246,
           "size": "4.1 KB"
         },
         {
@@ -3501,6 +3996,21 @@
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts",
           "bytes": 1397,
           "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/figure-eight-stokes-leading.jsonld",
+          "bytes": 1050,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/figure-eight-stokes-leading.md",
+          "bytes": 2950,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/figure-eight-stokes-leading.ts",
+          "bytes": 2530,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-bar-odd-arithmetic-home.jsonld",
@@ -5799,8 +6309,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/appendix-surreals.ts",
-          "bytes": 8021,
-          "size": "7.8 KB"
+          "bytes": 8138,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/archimedean-functor-trace-commutativity.jsonld",
@@ -6671,6 +7181,21 @@
           "path": "quantum-observable-universe/appendix-surreals/depth-2-identification-bloch-suslin.ts",
           "bytes": 672,
           "size": "672 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/depth-one-transseries.jsonld",
+          "bytes": 1004,
+          "size": "1004 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/depth-one-transseries.md",
+          "bytes": 1920,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/depth-one-transseries.ts",
+          "bytes": 1388,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory.jsonld",
@@ -7846,6 +8371,36 @@
           "path": "quantum-observable-universe/appendix-surreals/transcendental-accounting.ts",
           "bytes": 1919,
           "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/transseries-instanton-beyond-all-orders.jsonld",
+          "bytes": 983,
+          "size": "983 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/transseries-instanton-beyond-all-orders.md",
+          "bytes": 828,
+          "size": "828 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/transseries-instanton-beyond-all-orders.ts",
+          "bytes": 874,
+          "size": "874 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/transseries-sign-rule.jsonld",
+          "bytes": 1075,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/transseries-sign-rule.md",
+          "bytes": 1544,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/transseries-sign-rule.ts",
+          "bytes": 1429,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/two-q-adic-valuation.jsonld",
@@ -30443,19 +30998,9 @@
           "size": "11.6 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/BraidKnotOctonion/PLConical.lean",
-          "bytes": 8544,
-          "size": "8.3 KB"
-        },
-        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/PLDerived.lean",
           "bytes": 5776,
           "size": "5.6 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/BraidKnotOctonion/PLDoublePoint.lean",
-          "bytes": 2527,
-          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/PLDropVertex.lean",
@@ -31521,6 +32066,101 @@
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/ThreeRowSignCrossing.lean",
           "bytes": 5686,
           "size": "5.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Annulus.lean",
+          "bytes": 19677,
+          "size": "19.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/BraidClosure.lean",
+          "bytes": 28814,
+          "size": "28.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/BraidClosureUnknot.lean",
+          "bytes": 16644,
+          "size": "16.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/GeneralPosition.lean",
+          "bytes": 17806,
+          "size": "17.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/HopfLink.lean",
+          "bytes": 7399,
+          "size": "7.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/LinkingInvariant.lean",
+          "bytes": 18895,
+          "size": "18.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/LinkingNumber.lean",
+          "bytes": 13435,
+          "size": "13.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/LinkingWellDefined.lean",
+          "bytes": 21541,
+          "size": "21.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/PieceInjective.lean",
+          "bytes": 6593,
+          "size": "6.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/SeifertSystem.lean",
+          "bytes": 12422,
+          "size": "12.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/SignedIntersection.lean",
+          "bytes": 31555,
+          "size": "30.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/TetraIdentity.lean",
+          "bytes": 22653,
+          "size": "22.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/ThinTriangle.lean",
+          "bytes": 6191,
+          "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/TriangleComplex.lean",
+          "bytes": 12296,
+          "size": "12.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/TwistedBand.lean",
+          "bytes": 32780,
+          "size": "32.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Unknot.lean",
+          "bytes": 17608,
+          "size": "17.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/VertexMove.lean",
+          "bytes": 8621,
+          "size": "8.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/Surface/CurveIntersection.lean",
+          "bytes": 14540,
+          "size": "14.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean",
+          "bytes": 6705,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/TorusKnot.lean",
@@ -36518,6 +37158,11 @@
           "size": "27.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QCalculus/FigureEightStokesQSeries.lean",
+          "bytes": 11119,
+          "size": "10.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean",
           "bytes": 2509,
           "size": "2.5 KB"
@@ -36764,8 +37409,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 133436,
-          "size": "130.3 KB"
+          "bytes": 133658,
+          "size": "130.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -38786,6 +39431,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringFrobeniusTraces.lean",
           "bytes": 2436,
           "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringH1Standard.lean",
+          "bytes": 56994,
+          "size": "55.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringHarmonicTypes.lean",
@@ -45963,6 +46613,16 @@
           "size": "4.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ChargeSectorLogEnergy.lean",
+          "bytes": 7416,
+          "size": "7.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ChargeSectorWeights.lean",
+          "bytes": 4048,
+          "size": "4.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ChargedCurrentChiralitySelection.lean",
           "bytes": 23735,
           "size": "23.2 KB"
@@ -46286,6 +46946,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/EkParitySplit.lean",
           "bytes": 8490,
           "size": "8.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ElectronChargeSectorTrace.lean",
+          "bytes": 3560,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ElectronHalfTwistBlock.lean",
@@ -48043,6 +48708,11 @@
           "size": "2.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Observations/TransseriesDepthOne.lean",
+          "bytes": 5991,
+          "size": "5.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Observations/VacuumEpsilon.lean",
           "bytes": 2993,
           "size": "2.9 KB"
@@ -49248,6 +49918,11 @@
           "size": "4.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLConical.lean",
+          "bytes": 8916,
+          "size": "8.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLDeltaEquiv.lean",
           "bytes": 21909,
           "size": "21.4 KB"
@@ -49266,6 +49941,16 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLDeltaPoly.lean",
           "bytes": 15291,
           "size": "14.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLDoublePoint.lean",
+          "bytes": 2550,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLDropStraight.lean",
+          "bytes": 7051,
+          "size": "6.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLHomeo.lean",
@@ -79549,7 +80234,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 419386,
+          "bytes": 419450,
           "size": "409.6 KB"
         },
         {
@@ -111504,8 +112189,8 @@
         },
         {
           "path": "references/garoufalidis-gu-marino2023peacock.json",
-          "bytes": 1503,
-          "size": "1.5 KB"
+          "bytes": 3409,
+          "size": "3.3 KB"
         },
         {
           "path": "references/garoufalidis-hodgson-hoffman-rubinstein2016.json",
