@@ -1,6 +1,6 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-11-29T01:01:14Z",
+  "pinnedAt": "2026-11-29T01:36:49Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
@@ -15,12 +15,12 @@
     {
       "harness": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "ref": "bb993e3738835231ab7dba77abfa7cf72b3c487f"
+      "ref": "f88bf8793edc26856f2738f1977ef8e799e210a3"
     },
     {
       "harness": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "ref": "d7a0a6247f592bdb0c61add46b91c74380031744"
+      "ref": "f00d12407f1a12049c99dad55f40e804482ac1be"
     },
     {
       "harness": "bootstrap",
@@ -95,7 +95,7 @@
     {
       "instance": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "sha": "bb993e3738835231ab7dba77abfa7cf72b3c487f",
+      "sha": "f88bf8793edc26856f2738f1977ef8e799e210a3",
       "upstreamRoot": "",
       "path": "cat-harness",
       "via": "cat-harness",
@@ -109,7 +109,7 @@
           "id": "*",
           "path": "cat-harness",
           "upstreamPath": ".",
-          "treeDigest": "3f82562a3bbb2481d64edf65b6addb96fdcf4aaeb5c6cf4b31bd2b7d7a75a163",
+          "treeDigest": "139090e071bf681265c0dbb223587fdcdf13430c2dd1a59fb5da79fe3a32285a",
           "files": 2661,
           "except": [
             "docs/proposals",
@@ -128,15 +128,15 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-28",
-        "ref": "bb993e3738835231ab7dba77abfa7cf72b3c487f",
+        "on": "2026-11-29",
+        "ref": "f88bf8793edc26856f2738f1977ef8e799e210a3",
         "approver": "declared"
       }
     },
     {
       "instance": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "sha": "d7a0a6247f592bdb0c61add46b91c74380031744",
+      "sha": "f00d12407f1a12049c99dad55f40e804482ac1be",
       "upstreamRoot": "",
       "path": "cat-harness-tools",
       "via": "cat-harness-tools",
@@ -150,15 +150,15 @@
           "id": "*",
           "path": "cat-harness-tools",
           "upstreamPath": ".",
-          "treeDigest": "df730034a0dd3f76da5416c3999252a4ac0d191a548d2bd01ff670fe03314ea9",
-          "files": 5102
+          "treeDigest": "9511ee5cf0e22aa332d3aa2f8452c0646580ab95251cf97070678cbcd10cdc91",
+          "files": 5104
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-11-29",
-        "ref": "d7a0a6247f592bdb0c61add46b91c74380031744",
+        "ref": "f00d12407f1a12049c99dad55f40e804482ac1be",
         "approver": "declared"
       }
     },
