@@ -1,5 +1,5 @@
-import MathlibExt.KZHolonomy.KZForm
-import MathlibExt.KZHolonomy.BraidGeometry
+import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
+import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry
 import HeckeTemperleyLieb.BraidGroup
 
 /-!
