@@ -40443,6 +40443,11 @@
           "size": "22.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/GluedBallFacts.lean",
+          "bytes": 9230,
+          "size": "9.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/HqBiFiltration/BiFiltration.lean",
           "bytes": 5201,
           "size": "5.1 KB"
@@ -45328,6 +45333,11 @@
           "size": "12.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/HeckeTransport.lean",
+          "bytes": 3955,
+          "size": "3.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/HeliumBrunnianDeficitMeasured.lean",
           "bytes": 7626,
           "size": "7.4 KB"
@@ -46731,6 +46741,26 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/SurrealGradingPrune.lean",
           "bytes": 10076,
           "size": "9.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/TLHecke32.lean",
+          "bytes": 84513,
+          "size": "82.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/TLHecke33.lean",
+          "bytes": 93035,
+          "size": "90.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/TLHecke41.lean",
+          "bytes": 89854,
+          "size": "87.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/TLHecke51.lean",
+          "bytes": 132478,
+          "size": "129.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/TMCorrespondence.lean",
