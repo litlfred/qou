@@ -15611,7 +15611,103 @@ Having classified individual leptons, mesons, Borromean baryons, and the electro
 \emph{Here $\mathrm{name}(S)$ is the shell label, $[\ \cdot\ ]_M$ denotes Markov equivalence, and the composite braid lives in $H_{n_0 + Z}(q)$ via the cabling embedding.}
 \end{definition}
 
-\phantomsection\label{ex:dressed-particle-examples}\phantomsection\label{rem:dressed-particle-properties}\section{Atom and isotope knots}
+\phantomsection\label{ex:dressed-particle-examples}\phantomsection\label{rem:dressed-particle-properties}\begin{definition}[{Photon-pair coefficient triple and transfer matrix}]
+  \label{def:photon-pair-transfer}
+  \blockannot[compiled]{def:photon-pair-transfer}{QOU.Confinement.PhotonPairPolygon.photonTransfer}{quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.md}
+  \uses{def:photon}
+Let $R$ be a commutative ring and $x \in R$. The \emph{photon-pair coefficient triple} $(A_k, B_k, C_k) \in R^3$, for $k \geq 0$, is defined by $(A_0, B_0, C_0) = (1, 0, 0)$ and
+
+\[
+  (A_{k+1}, B_{k+1}, C_{k+1}) = (C_k,\; A_k + x\,C_k,\; B_k - x\,C_k).
+\]
+
+The \emph{photon-pair transfer matrix} is
+
+\[
+  T_x = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & x \\ 0 & 1 & -x \end{pmatrix},
+\]
+so that $(A_k, B_k, C_k)^{\top} =\allowbreak{} T_x^{\,k}\,(1, 0, 0)^{\top}$. It is the matrix of multiplication by $X$ on the basis $1, X, X^2$ of $R[X]/(X^3 - 1 - xX + xX^2)$. Its characteristic polynomial is $(t - 1)(t^2 + (1+x)t + 1)$, and $A_k + B_k + C_k = 1$ for every $k$.
+
+In this chapter $x = h^2$ with $h = q - q^{-1}$, and the triple expands the powers of the chiral vertex $V = \sigma_0\sigma_1^{-1}$ of \hyperref[def:photon]{the photon}.
+\end{definition}
+
+\begin{proposition}[{The photon-pair cubic and the 27-word expansion}]
+  \label{prop:photon-pair-cubic}
+  \blockannot[compiled]{prop:photon-pair-cubic}{QOU.Confinement.PhotonPairPolygon.pow_mul_pow_mul_pow_expand}{quantum-observable-universe/knots-particles-confinement/photon-pair-cubic.md}
+  \uses{def:photon, def:photon-pair-transfer}
+\emph{Let $V = \sigma_0\sigma_1^{-1}$ and $h = q - q^{-1}$, and let $(A_k, B_k, C_k)$ be \hyperref[def:photon-pair-transfer]{the photon-pair coefficient triple} at $x = h^2$.}
+
+\begin{enumerate}
+  \item \emph{On the two-dimensional block $V_{(2,1)}$ of $H_3(q)$, $\operatorname{tr} V = -(1 + h^2)$, $\det V = 1$ and $V^2 + (1+h^2)V + 1 = 0$. On the two one-dimensional blocks $V = 1$. Hence $V$ satisfies the photon-pair cubic}
+$V^3 = 1 + h^2 V - h^2 V^2 .$
+  \item \emph{If an element $X$ of a ring satisfies $X^3 = 1 + xX - xX^2$ with $x$ central, then $X^k = A_k + B_k X + C_k X^2$ for every $k \geq 0$.}
+  \item \emph{If $X, Y, Z$ each satisfy the cubic, then for every $W$ and every $a, b, c \geq 0$}
+$X^a Y^b Z^c\, W =\allowbreak{} \sum_{i,j,l \in \{0,1,2\}} A^{(i)}_a A^{(j)}_b A^{(l)}_c \; X^i Y^j Z^l\, W,$
+\emph{where $A^{(0)}_k, A^{(1)}_k, A^{(2)}_k$ stand for $A_k, B_k, C_k$.}
+  \item \emph{$\operatorname{tr}_{(2,1)} V^{k+2} =\allowbreak{} -(1+\allowbreak{}h^2)\operatorname{tr}_{(2,1)} V^{k+1} -\allowbreak{} \operatorname{tr}_{(2,1)} V^{k}$, so $\chi_{(2,1)}(V^k) =\allowbreak{} 2\,T_k\!\left(-\tfrac{1+h^2}{2}\right)$ with $T_k$ the Chebyshev polynomial of the first kind.}
+\end{enumerate}
+
+\emph{For three particles $V_i = \sigma_{3i}\sigma_{3i+1}^{-1}$ on disjoint strand windows, which commute, item 3 writes every state word $V_0^{k_0}V_1^{k_1}V_2^{k_2}\,B$ with a fixed bond word $B$ as a combination of $27$ basis words, with coefficients in $\mathbb{Z}[h^2]$.}
+\end{proposition}
+
+\begin{proof}[{Proof of the photon-pair cubic and the 27-word expansion}]
+  \label{prf:photon-pair-cubic}
+  \blockannot[drafted]{prf:photon-pair-cubic}{}{quantum-observable-universe/knots-particles-confinement/photon-pair-cubic-proof.md}
+  \uses{prop:photon-pair-cubic}
+\textbf{Item 1.} On $V_{(2,1)}$ take $\sigma_0 =\allowbreak{} \begin{pmatrix}q&1 \\ 0&-q^{-1}\end{pmatrix}$ and $\sigma_1 =\allowbreak{} \begin{pmatrix}-q^{-1}&0 \\ 1&q\end{pmatrix}$. Both satisfy $\sigma^2 = h\sigma + 1$, and $\sigma_0\sigma_1\sigma_0 =\allowbreak{} \sigma_1\sigma_0\sigma_1$, so this is the block up to equivalence. With $\sigma_1^{-1} = \sigma_1 - h$, a direct computation gives $\operatorname{tr} V = -(1+h^2)$ and $\det V = 1$. Cayley–Hamilton then gives $V^2 + (1+h^2)V + 1 = 0$. On the one-dimensional blocks $\sigma_0$ and $\sigma_1$ act by the same scalar, so $V = 1$. Multiplying the quadratic relation by $V - 1$ gives $V^3 + h^2V^2 - h^2V - 1 = 0$ on every block, and so in $H_3(q)$ whenever it is semisimple.
+
+\textbf{Item 2.} Induct on $k$. If $X^k = A_k + B_kX + C_kX^2$, then
+$X^{k+1} =\allowbreak{} A_kX +\allowbreak{} B_kX^2 +\allowbreak{} C_kX^3 =\allowbreak{} C_k +\allowbreak{} (A_k +\allowbreak{} xC_k)X +\allowbreak{} (B_k -\allowbreak{} xC_k)X^2,$
+which is the recurrence defining the triple.
+
+\textbf{Item 3.} Expand each of $X^a$, $Y^b$, $Z^c$ by item 2 and multiply out. The scalars are central, so they move to the front.
+
+\textbf{Item 4.} Multiply $V^2 + (1+h^2)V + 1 = 0$ by $V^k$ and take traces. With $\operatorname{tr} V^0 = 2$ and $\operatorname{tr} V =\allowbreak{} -(1+\allowbreak{}h^2) =\allowbreak{} 2\cdot\left(-\tfrac{1+h^2}{2}\right)$, the sequence $\tfrac12\operatorname{tr} V^k$ obeys the Chebyshev recurrence $T_{k+2}(t) =\allowbreak{} 2t\,T_{k+1}(t) -\allowbreak{} T_k(t)$ with the same initial values. $\square$
+\end{proof}
+
+\begin{definition}[{The q-normal of the photon vertex}]
+  \label{def:q-normal}
+  \blockannot[compiled]{def:q-normal}{QOU.Confinement.PhotonPairPolygon.qNormal}{quantum-observable-universe/knots-particles-confinement/q-normal.md}
+  \uses{def:photon, prop:photon-pair-cubic}
+For an invertible endomorphism $T$ of a finite-dimensional vector space, the \emph{q-normal} of $T$ is
+
+\[
+  N(T) = T - T^{-1}.
+\]
+
+For the chiral vertex $V = \sigma_0\sigma_1^{-1}$ acting on $V_{(2,1)}$, the relation $V^2 + (1+h^2)V + 1 = 0$ of \hyperref[prop:photon-pair-cubic]{the photon-pair cubic} gives $V^{-1} = -V - (1+h^2)$, so
+
+\[
+  N(V) = 2V + (1 + h^2).
+\]
+\end{definition}
+
+\begin{proposition}[{The q-normal is a quarter turn in the metric the vertex preserves}]
+  \label{prop:q-normal-perpendicular}
+  \blockannot[compiled]{prop:q-normal-perpendicular}{QOU.Confinement.PhotonPairPolygon.qNormal_orthogonal}{quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular.md}
+  \uses{def:q-normal, prop:photon-pair-cubic}
+\emph{Let $V = \sigma_0\sigma_1^{-1}$ act on $V_{(2,1)}$ and $h = q - q^{-1}$.}
+
+\begin{enumerate}
+  \item \emph{$N(V)^2 = -(1 - h^2)(3 + h^2)$.}
+  \item \emph{If $B$ is a symmetric bilinear form and $T$ is an invertible linear map with $B(Tu, Tv) = B(u, v)$ for all $u, v$, then $B\big(v, N(T)v\big) = 0$ for every $v$.}
+\end{enumerate}
+
+\emph{So for $h^2 < 1$, $J = N(V)/\sqrt{(1-h^2)(3+h^2)}$ satisfies $J^2 = -1$, and $J$ turns every vector by a right angle in any symmetric form that $V$ preserves. At $q = 1$, $N(V)^2 = -3$.}
+\end{proposition}
+
+\begin{proof}[{Proof that the q-normal is a quarter turn}]
+  \label{prf:q-normal-perpendicular}
+  \blockannot[drafted]{prf:q-normal-perpendicular}{}{quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular-proof.md}
+  \uses{prop:q-normal-perpendicular}
+\textbf{Item 1.} By \hyperref[def:q-normal]{the definition}, $N(V) = 2V + (1+h^2)$. Then
+$N(V)^2 =\allowbreak{} 4V^2 +\allowbreak{} 4(1+\allowbreak{}h^2)V +\allowbreak{} (1+\allowbreak{}h^2)^2 =\allowbreak{} -4 +\allowbreak{} (1+\allowbreak{}h^2)^2 =\allowbreak{} -(1-\allowbreak{}h^2)(3+\allowbreak{}h^2),$
+using $V^2 = -(1+h^2)V - 1$.
+
+\textbf{Item 2.} Apply invariance to the pair $(v, T^{-1}v)$: $B(Tv, v) = B(v, T^{-1}v)$. By symmetry $B(Tv, v) = B(v, Tv)$. Hence $B(v, Tv -\allowbreak{} T^{-1}v) =\allowbreak{} B(v, Tv) -\allowbreak{} B(v, Tv) =\allowbreak{} 0$. $\square$
+\end{proof}
+
+\phantomsection\label{rem:photon-pair-polygon}\section{Atom and isotope knots}
 \label{sec:atom-isotope-knots}
 \sectionannot{sec:atom-isotope-knots}
 \phantomsection\label{prose:intro-atom-isotope-knots}
@@ -25477,7 +25573,134 @@ onto the energy scale $E_0$.
 Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis (whereas the historical $z = 1$ counit expression Form A is not an admissible specialization at $z = q^3/(q^2 + 1)$). $\square$
 \end{proof}
 
-\phantomsection\label{rem:transfer-matrix-operator-properties}\begin{proposition}[{Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \cdot I$}]
+\phantomsection\label{rem:transfer-matrix-operator-properties}\begin{proposition}[{A transfer matrix solves a second-order linear difference equation}]
+  \label{prop:transfer-matrix-difference-equation}
+  \blockannot[compiled]{prop:transfer-matrix-difference-equation}{QOU.TransferMatrixLie.transfer_pow_recurrence}{quantum-observable-universe/mass-theory/transfer-matrix-difference-equation.md}
+  \uses{def:transfer-matrix-operator}
+\emph{Let $R$ be a commutative ring, $h \in R$, and let $\sigma$ in an $R$-algebra satisfy $\sigma^2 = h\sigma + 1$. For $c, d \in R$ the \hyperref[def:transfer-matrix-operator]{transfer matrix} $T = c\sigma + d$ satisfies}
+
+\[
+  T^2 = (ch + 2d)\,T - (d^2 + cdh - c^2),
+\]
+
+\emph{so its powers obey the second-order linear difference equation}
+
+\[
+  T^{n+2} = (ch + 2d)\,T^{n+1} - (d^2 + cdh - c^2)\,T^{n} \qquad (n \ge 0).
+\]
+
+\emph{When $h = q - q^{-1}$ for a unit $q$, the characteristic roots are $cq + d$ and $d - cq^{-1}$, the values of $T$ under the two characters $\sigma \mapsto q$ and $\sigma \mapsto -q^{-1}$.}
+
+\textbf{Proof.} Expand $T^2 =\allowbreak{} c^2\sigma^2 +\allowbreak{} 2cd\,\sigma +\allowbreak{} d^2$ and substitute $\sigma^2 = h\sigma + 1$. This gives $(c^2h + 2cd)\sigma + c^2 + d^2$, which is the right-hand side. Multiplying by $T^n$ gives the recurrence. The product of the two roots is $(cq +\allowbreak{} d)(d -\allowbreak{} cq^{-1}) =\allowbreak{} d^2 +\allowbreak{} cdh -\allowbreak{} c^2$ and their sum is $ch + 2d$. $\square$
+
+For $T = \sigma$ the solution is $\sigma^n = a_n\sigma + a_{n-1}$ with $a_n =\allowbreak{} \bigl(q^n -\allowbreak{} (-q^{-1})^n\bigr)/(q +\allowbreak{} q^{-1})$. A transfer matrix is therefore a finite-step operator in the sense of difference equations: its powers are fixed by two initial values and the two Hecke eigenvalues.
+\end{proposition}
+
+\begin{proposition}[{On the two-dimensional Hecke block the photon vertex lies in SL2}]
+  \label{prop:photon-vertex-sl2}
+  \blockannot[compiled]{prop:photon-vertex-sl2}{QOU.TransferMatrixLie.vertex_trace_classification}{quantum-observable-universe/mass-theory/photon-vertex-sl2.md}
+  \uses{def:photon}
+\emph{Let $K$ be a field, $h = q - q^{-1}$, and let $S_0, S_1$ be the images of $\sigma_0, \sigma_1$ on the two-dimensional block $V_{(2,1)}$ of $H_3(q)$. The vertex $V = S_0 S_1^{-1}$ of the \hyperref[def:photon]{photon} satisfies}
+
+\[
+  \det V = 1, \qquad \operatorname{tr} V = -(1 + h^2) = 2 - [3]_q ,
+\]
+
+\emph{and both one-dimensional characters of $H_3(q)$ send $\sigma_0\sigma_1^{-1}$ to $1$. If $K$ is ordered, then $-2 < \operatorname{tr} V$ if and only if $h^2 < 1$, $\operatorname{tr} V = -2$ if and only if $h^2 = 1$, and $\operatorname{tr} V < -2$ if and only if $h^2 > 1$. For $q > 0$, $h < 1$ if and only if $q^2 < q + 1$, that is, $q$ lies below the golden ratio $\varphi = (1 + \sqrt 5)/2$.}
+
+\textbf{Proof.} The determinant and trace are computed from the Hecke relation and the character values of $V_{(2,1)}$. The trivial character gives $q \cdot q^{-1} = 1$ and the sign character gives $(-q^{-1})(-q) = 1$. The three cases compare $-(1 + h^2)$ with $-2$. For $q > 0$, $q - q^{-1} < 1$ is $q^2 - 1 < q$. $\square$
+
+So the vertex acts as the identity on the two one-dimensional blocks and as an element of $\mathrm{SL}_2(K)$ on $V_{(2,1)}$. Over $\mathbb{R}$ with $1 \le q < \varphi$ it is elliptic, hence $V = \exp X$ for an element $X$ of $\mathfrak{sl}_2(\mathbb{R})$, a rotation generator; at $q = 1$ it is the rotation by $2\pi/3$. At $q = \varphi$ it is minus a unipotent element other than $-1$, and for $q > \varphi$ minus a hyperbolic one; neither is the exponential of a real element of $\mathfrak{sl}_2$. With $q = e^{\hbar}$, $\operatorname{tr} V =\allowbreak{} 1 -\allowbreak{} 2\cosh 2\hbar =\allowbreak{} -1 -\allowbreak{} 4\hbar^2 +\allowbreak{} O(\hbar^4)$ has no term of first order in $\hbar$.
+\end{proposition}
+
+\begin{proposition}[{The cube of the photon vertex is a commutator of pure-braid generators}]
+  \label{prop:photon-vertex-cube-commutator}
+  \blockannot[compiled]{prop:photon-vertex-cube-commutator}{QOU.TransferMatrixLie.vertex_cube_eq_commutator}{quantum-observable-universe/mass-theory/photon-vertex-cube-commutator.md}
+  \uses{def:photon, prop:borromean-photon-factorisations}
+\emph{In any group in which $a, b$ satisfy $aba = bab$,}
+
+\[
+  (ab^{-1})^3 = a^2\,b^2\,a^{-2}\,b^{-2} .
+\]
+
+\emph{With $a = \sigma_0$, $b = \sigma_1$ this says that the cube of the photon vertex $V = \sigma_0\sigma_1^{-1}$ is the commutator $[A_{01}, A_{12}]$ of the pure-braid generators $A_{01} = \sigma_0^2$ and $A_{12} = \sigma_1^2$ of $P_3$.}
+
+\textbf{Proof.} Put $D = aba = bab$. Then $Da = bD$ and $Db = aD$, so $D^{-1}$ moves past a letter by exchanging $a$ and $b$; also $b^{-1} = aD^{-1}a$ and $a^{-1} = bD^{-1}b$. Substituting and moving every $D^{-1}$ to the right gives $(ab^{-1})^3 = a^2b^3a^3b\,D^{-3}$ and $a^2b^2a^{-2}b^{-2} =\allowbreak{} a^2b^3a^2baba\,D^{-4}$ after cancelling. The two agree because $bab\cdot ba = aba \cdot ba = ab\,D$. $\square$
+
+The word $V^3 = (\sigma_0\sigma_1^{-1})^3$ is the Borromean core of the proton (\hyperref[prop:borromean-photon-factorisations]{photon factorisations}). Its image in the abelianisation $P_3^{\mathrm{ab}} \cong\allowbreak{} \mathbb{Z}^3$, whose coordinates are the pairwise linking numbers of the closure, is zero, and it lies in the commutator subgroup $[P_3, P_3]$. By Kohno's theorem the associated graded of the lower central series of $P_3$, tensored with $\mathbb{Q}$, is the enveloping algebra of the Drinfeld–Kohno Lie algebra $\mathfrak{t}_3$, so the leading term of $V^3$ is the bracket $[t_{01}, t_{12}]$ in degree two. That bracket is nonzero, since $\mathfrak{t}_3$ is the direct sum of the central line spanned by $t_{01} + t_{02} + t_{12}$ and the free Lie algebra on $t_{01}, t_{12}$. A pure word is linking-neutral exactly when it lies in $[P_n, P_n]$, that is, in Lie degree at least two.
+\end{proposition}
+
+\begin{proposition}[{The Lie algebra of the braid group on three strands cannot see the photon vertex}]
+  \label{prop:photon-vertex-lie-invisible}
+  \blockannot[compiled]{prop:photon-vertex-lie-invisible}{QOU.TransferMatrixLie.vertex_trivial_of_commutator_central}{quantum-observable-universe/mass-theory/photon-vertex-lie-invisible.md}
+  \uses{def:photon, prop:photon-augmentation-jet}
+\emph{Let $a, b$ be elements of a group with $aba = bab$. If the commutator $c = aba^{-1}b^{-1}$ commutes with $b$, then $a = b$. Consequently every homomorphism from $B_3$ to a group of nilpotency class at most two sends the vertex $\sigma_0\sigma_1^{-1}$ to $1$, and the lower central series of $B_3$ satisfies $\gamma_2(B_3) = \gamma_3(B_3)$.}
+
+\textbf{Proof.} Write $ab = c\,ba$. Then $aba = c\,ba^2$ and $bab = b\,c\,ba = c\,b^2a$, using that $c$ commutes with $b$. The braid relation gives $ba^2 = b^2a$, hence $a = b$. In $B_3/\gamma_3(B_3)$ every commutator is central, so the images of $\sigma_0$ and $\sigma_1$ coincide, the quotient is cyclic, and $\gamma_2 \subseteq \gamma_3$. $\square$
+
+Since $\sigma_0\sigma_1^{-1}$ lies in $\gamma_2(B_3) = \gamma_k(B_3)$ for every $k \ge 2$, the element $\sigma_0\sigma_1^{-1} - 1$ lies in every power $I^k$ of the augmentation ideal $I$ of $\mathbb{Z}[B_3]$. In the $I$-adic completion of the group ring the \hyperref[def:photon]{photon} becomes $1 +\allowbreak{} \varphi_{01} +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1$: the vertex acts as the identity. The rational Mal'cev Lie algebra of $B_3$ is one-dimensional and records only the writhe, so the first-order jet of the photon there is $(\varphi_0 + \varphi_1)(\sigma - 1)$. This is the group-ring companion of the vanishing of the \hyperref[prop:photon-augmentation-jet]{augmentation jet} of $H_n(q)$. The coefficient $\varphi_{01}$ becomes visible on the pure braid group (\hyperref[prop:photon-vertex-cube-commutator]{cube of the vertex}) or on the semisimple quotient (\hyperref[prop:photon-vertex-sl2]{vertex in SL2}).
+\end{proposition}
+
+\begin{proposition}[{The Baxterised Hecke generator satisfies the Yang-Baxter equation with spectral parameter}]
+  \label{prop:baxterised-hecke-ybe}
+  \blockannot[compiled]{prop:baxterised-hecke-ybe}{QOU.TransferMatrixLie.baxter_ybe}{quantum-observable-universe/mass-theory/baxterised-hecke-ybe.md}
+  \uses{def:transfer-matrix-operator, def:braid-group}
+\emph{Let $K$ be a field, $h \in K$, and let $\sigma_0, \sigma_1$ in a $K$-algebra satisfy $\sigma_i^2 = h\sigma_i + 1$ and $\sigma_0\sigma_1\sigma_0 =\allowbreak{} \sigma_1\sigma_0\sigma_1$. For $u \in K^\times$ put}
+
+\[
+  R_i(u) = (u - u^{-1})\,\sigma_i + u^{-1}h = u\,\sigma_i - u^{-1}\sigma_i^{-1} ,
+\]
+
+\emph{where $\sigma_i^{-1} = \sigma_i - h$. Then for all $u, v \in K^\times$}
+
+\[
+  R_0(u)\,R_1(uv)\,R_0(v) = R_1(v)\,R_0(uv)\,R_1(u) .
+\]
+
+\textbf{Proof.} Write $R_i(u) =\allowbreak{} \alpha(u)\sigma_i +\allowbreak{} \beta(u)$ with $\alpha(u) = u - u^{-1}$ and $\beta(u) = u^{-1}h$. Expand both sides. The cubic terms agree by the braid relation, and the terms in $\sigma_0\sigma_1$ and $\sigma_1\sigma_0$ cancel. The terms in $\sigma_0^2$ and $\sigma_1^2$ reduce by the quadratic relation. What is left is a multiple of $\sigma_0 - \sigma_1$, whose coefficient is $h^2/(uv)$ times $(u -\allowbreak{} u^{-1})(v -\allowbreak{} v^{-1}) +\allowbreak{} (v -\allowbreak{} v^{-1})u^{-1} +\allowbreak{} (u -\allowbreak{} u^{-1})v^{-1} -\allowbreak{} (uv -\allowbreak{} u^{-1}v^{-1}) =\allowbreak{} 0$. $\square$
+
+As $u \to \infty$, $u^{-1}R_i(u) \to \sigma_i$, so the braid limit recovers the Hecke generator, and $R_i(1) = h$ is a scalar. On the chain $V^{\otimes n}$ this gives a family of commuting transfer matrices $t(u) =\allowbreak{} \operatorname{tr}_0 R_{0n}(u)\cdots R_{01}(u)$, and their expansion at $u = 1$ gives commuting operators whose first term is the Temperley–Lieb Hamiltonian $\sum_i (\sigma_i + \sigma_i^{-1})$. These consequences are standard and are not formalised here. The \hyperref[def:transfer-matrix-operator]{transfer matrix} of this chapter is the braid limit, without a spectral parameter.
+\end{proposition}
+
+\begin{proposition}[{A KZ-type connection is flat exactly when its residues satisfy the infinitesimal pure braid relations}]
+  \label{prop:kz-flat-every-n}
+  \blockannot[compiled]{prop:kz-flat-every-n}{QOU.Mass.InfinitesimalPureBraid.curvature_zero_iff_isFlat}{quantum-observable-universe/mass-theory/kz-flat-every-n.md}
+  \uses{def:kz-connection-sl2, conj:hecke-monodromy-step-two}
+\emph{Let $k$ be a field of characteristic zero, $A$ a $k$-algebra and $M_{ij} = M_{ji} \in A$ for $i \ne j$ in $\{0, \dots, n-1\}$. The connection form $\omega =\allowbreak{} \sum_{i<j} M_{ij}\, d\log(z_i -\allowbreak{} z_j)$ on the configuration space of $n$ distinct points satisfies $\omega \wedge \omega = 0$ if and only if}
+
+\[
+  [M_{ij}, M_{kl}] = 0 \ \ (\{i,j\} \cap \{k,l\} = \varnothing), \qquad [M_{ij}, M_{ik} + M_{jk}] = 0 \ \ (i, j, k \text{ distinct}).
+\]
+
+\emph{If $L$ is a Lie algebra, $\Omega \in L \otimes L$ is invariant, and $M_{ij} = \Omega_{ij}$ is $\Omega$ placed in slots $i$ and $j$ of commuting representations, these relations hold, for every $n$.}
+
+\textbf{Proof.} The relations follow from invariance: $\Omega_{ik} + \Omega_{jk}$ is $\Omega$ evaluated on the coproduct in slots $i, j$, which commutes with $\Omega_{ij}$. For flatness, the curvature collapses onto sums over triples of indices, and on each triple it vanishes by the relations and the Arnold relation among the forms $d\log(z_i - z_j)$. The converse reads the relations off the residues of the curvature. $\square$
+
+This is the differential side of the Drinfeld–Kohno correspondence: the Lie algebra elements $M_{ij}$ are the residues of a first-order system of differential equations, the \hyperref[def:kz-connection-sl2]{KZ connection}. Its monodromy turns them into braid generators. That step is proved here for two strands only (\hyperref[conj:hecke-monodromy-step-two]{Hecke monodromy}).
+\end{proposition}
+
+\begin{proposition}[{The enveloping algebra of the Drinfeld-Kohno Lie algebra has the universal property of its relations}]
+  \label{prop:drinfeld-kohno-enveloping-algebra}
+  \blockannot[compiled]{prop:drinfeld-kohno-enveloping-algebra}{QOU.QFTMath.InfPureBraid.lift_unique}{quantum-observable-universe/mass-theory/drinfeld-kohno-enveloping-algebra.md}
+  \uses{prop:kz-flat-every-n}
+\emph{For a commutative ring $R$ and $n \ge 1$, let $U(\mathfrak{t}_n)$ be the free $R$-algebra on generators $t_{ij} = t_{ji}$, $i \ne j$, modulo the \hyperref[prop:kz-flat-every-n]{infinitesimal pure braid relations}. Every family $s_{ij}$ in an $R$-algebra $A$ that satisfies these relations extends to a unique algebra map $U(\mathfrak{t}_n) \to A$ with $t_{ij} \mapsto s_{ij}$. In particular the transpositions give a map $U(\mathfrak{t}_n) \to R[S_n]$, $t_{ij} \mapsto (i\,j)$.}
+
+\textbf{Proof.} The algebra is a quotient of a free algebra by the relations, so maps out of it are the families satisfying them. The transpositions satisfy them because $(i\,j)(i\,k)(i\,j) = (j\,k)$. $\square$
+
+$U(\mathfrak{t}_n)$ is the algebra in which the Lie algebra elements of the braid picture live. By Kohno's theorem it is the associated graded of the group algebra of the pure braid group, which is how the \hyperref[prop:photon-vertex-cube-commutator]{cube of the photon vertex} acquires the leading term $[t_{01}, t_{12}]$.
+\end{proposition}
+
+\begin{proposition}[{The q-difference operator is an inner derivation of the quantum torus, and its kernel is the constants}]
+  \label{prop:quantum-torus-q-difference-kernel}
+  \blockannot[compiled]{prop:quantum-torus-q-difference-kernel}{QOU.Machinery.QuantumTorus.twistedComm_eq_zero_iff_const}{quantum-observable-universe/mass-theory/quantum-torus-q-difference-kernel.md}
+\emph{Let $R$ be a commutative ring, $A$ a commutative $R$-algebra with an automorphism $\sigma$, and $T = A[L^{\pm 1}; \sigma]$ the quantum torus with $L\,a = \sigma(a)\,L$. Then $(L a - a L)L^{-1} = \sigma(a) - a$ for $a \in A$, so the difference operator $a \mapsto \sigma(a) - a$ is the inner derivation by $L$, up to the unit $L^{-1}$. If $R$ is a domain, $A = R[M^{\pm 1}]$ and $\sigma(M) = uM$ with $u$ not a root of unity, then $Lf = fL$ if and only if $f$ is constant.}
+
+\textbf{Proof.} $La\,L^{-1} = \sigma(a)$ by the defining relation. For $f = \sum_m f_m M^m$, $\sigma(f) = f$ means $f_m u^m = f_m$ for every $m$, and $u^m \ne 1$ for $m \ne 0$ forces $f_m = 0$. $\square$
+
+This is the algebraic form of "zero derivative means constant" for difference equations. The shift $\sigma$ plays the part that $\exp(\hbar\,\partial)$ plays for differential equations, and the \hyperref[prop:transfer-matrix-difference-equation]{transfer-matrix difference equation} is a finite-dimensional instance.
+\end{proposition}
+
+\phantomsection\label{rem:lie-transfer-integrated}\begin{proposition}[{Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \cdot I$}]
   \label{prop:transfer-matrix-identities}
   \blockannot[compiled]{prop:transfer-matrix-identities}{QOU.Confinement.transfer_matrix_identities}{quantum-observable-universe/mass-theory/transfer-matrix-identities.md}
   \uses{prop:beta-decay-transfer-matrix, def:typed-crossing-operator}
@@ -66939,6 +67162,10 @@ The next chapter (\hyperref[chap:info-theory]{\emph{Information-Theoretic Perspe
 \label{sec:info-emergent-gravity}
 \sectionannot{sec:info-emergent-gravity}
 \phantomsection\label{sec:info-theory-intro}
+\begin{quote}
+“Essentially all of the interesting patterns in physics and biology are gnarly. Gnarly processes hold out the lure of being partially understandable, but they resist falling into dull predictability. Anything involving fluids can be a rich source of gnarl—even a cup of tea. ... But we have no hope of control. On the plus side, the gnarly is a bit better behaved than the fully random. We can’t predict the waves, but we can hope to ride them.”\\— Rudy Rucker, “Gnarly SF”, \emph{Collected Essays} (2012) \cite{rucker2012}
+\end{quote}
+
 The categorical framework of the QOU determines the information-theoretic structure of the universe. This chapter derives the Planck scale, the \refterm{information-speed-of-light}{speed of light}, mass--energy equivalence, the \refterm{gravitational-constant}{gravitational constant}, and the \refterm{operational-entropy}{operational entropy} from the \refterm{aether-parameter}{aether parameter} $q$ and the Reeb derivation. One then develops the computational consequences: a categorical criterion for $P \neq NP$, a Turing-complete Skein machine, and a conformal cyclic cosmology where \refterm{aeon} boundaries are categorical horizons.
 
 Emergent gravity arises from the information geometry of the Frobenius--Hopf state space. The \refterm{planck-time}{Planck time} equals one Reeb operation. The speed of light $c_q = 1/(q-1)$ and the reduced Planck constant $\hbar_q = (q-1)/q$ follow strictly from the aether parameter.
@@ -71682,15 +71909,8 @@ Explicit entries are in \hyperref[tbl:tm-knot-pairs-table3-data]{Table 3}. Midpo
 
 \paragraph{3. Electromagnetic transfer matrices}
 
-\textbf{3a. Photon--electron ($\gamma$-$e$)}
-Motifs: chiral photon superposition $1 +\allowbreak{} \phi_0\sigma_0 +\allowbreak{} \phi_1\sigma_1 +\allowbreak{} \phi_{01}\sigma_0\sigma_1^{-1}$ (bare identity sector $K_1 = \varnothing$), electron $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ closing to the positive Hopf link $T(2,2)$ (single-component alternative $T_{2,3}$).
-On the inter-strand crossing channel ($c = 1$, $d = 0$):
-
-\[
-  T_{\gamma e}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
-\]
-
-The bare photon identity channel contributes no crossing deformation.
+\textbf{3a. The photon has no crossing matrix.}
+The \hyperref[def:photon]{photon} $\gamma(\varphi) =\allowbreak{} 1 +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\sigma_0\sigma_1^{-1}$ is an element of $H_3(q)$, not a knot, so it has no crossing coefficients $c, d$. It acts on $H_3(q)$ by left multiplication $L_\gamma$. The vertex term $\varphi_{01}\sigma_0\sigma_1^{-1}$ uses two generators, so no single-generator $2 \times 2$ matrix can carry it (\hyperref[rem:transfer-matrix-operator-properties]{the photon's action}). The earlier entries for photon--electron, photon--photon and photon--positron, all set equal to $T_{pp}$, came from a retired reading of the photon as an empty knot, and are withdrawn.
 
 \textbf{3b. Electron--electron ($e$-$e$)}
 Motifs: two electrons $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$) of identical chirality:
@@ -71699,21 +71919,7 @@ Motifs: two electrons $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hop
   T_{ee}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
 \]
 
-\textbf{3c. Photon--photon ($\gamma$-$\gamma$)}
-Bare identity sectors $K_1 = \varnothing$, $K_2 = \varnothing$:
-
-\[
-  T_{\gamma\gamma}(q) = T_{\nu\nu}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
-\]
-
-\textbf{3d. Photon--positron ($\gamma$-$e^+$)}
-Bare photon sector $K_1 = \varnothing$ paired with positron $e^+\allowbreak{} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (mirror Hopf closure):
-
-\[
-  T_{\gamma e^+}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
-\]
-
-\textbf{3e. Electron--positron ($e^-$-$e^+$)}
+\textbf{3c. Electron--positron ($e^-$-$e^+$)}
 Opposite-chirality pair $e^- = \sigma_0\sigma_1\sigma_0$ and $e^+\allowbreak{} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$:
 
 \[
@@ -71723,7 +71929,7 @@ Opposite-chirality pair $e^- = \sigma_0\sigma_1\sigma_0$ and $e^+\allowbreak{} =
 \paragraph{4. Higher-generation transfer matrices}
 
 \textbf{4a. Unknot--trefoil (general: any partner with unknot)}
-For any knot $K$ paired with the unknot $T_{1,0}$, the connected sum gives $c = 1$. In the nuclear context, the unknot contributes $c = 1, d = 0$. Therefore $T_{T_{1,0}, K}(q) = T_{pp}(q)$ for every knot $K$. The unknot is universally invisible. The same applies to the photon.
+For any knot $K$ paired with the unknot $T_{1,0}$, the connected sum gives $c = 1$. In the nuclear context, the unknot contributes $c = 1, d = 0$. Therefore $T_{T_{1,0}, K}(q) = T_{pp}(q)$ for every knot $K$. The unknot is universally invisible.
 
 \textbf{4b. Cinquefoil--cinquefoil ($\mathfrak{b}$-$\mathfrak{b}$)}
 Knots: $K_1 = T_{2,5}$, $K_2 = T_{2,5}$ (lepton partners; the quarks are unknot strands).
@@ -71742,7 +71948,7 @@ Via connected sum, $T_{K,K^{\sigma}} = T_{pp}$. But for nucleon crossings (via H
 
 \paragraph{5. Summary: classification of all transfer matrices}
 
-Every transfer matrix falls into one of three classes. See \hyperref[tbl:tm-knot-pairs-table4-data]{Table 4}. The identity matrix $\mathbb{I}$ is the degenerate $c = 0$, $d = 1$ case. Key identities: $T_{\mathrm{mix}} =\allowbreak{} \frac{1}{2}(T_{pp} +\allowbreak{} T_{nn})$, $T_{nn} =\allowbreak{} T_{pp} -\allowbreak{} (q -\allowbreak{} q^{-1}) \mathbb{I}$, and $T_{\gamma e} =\allowbreak{} T_{ee} =\allowbreak{} T_{\gamma\gamma} =\allowbreak{} T_{\nu\nu} =\allowbreak{} T_{\mathfrak{b}\mathfrak{b}} =\allowbreak{} T_{\mathfrak{t}\mathfrak{t}} =\allowbreak{} T_{pp}$.
+Every transfer matrix falls into one of three classes. See \hyperref[tbl:tm-knot-pairs-table4-data]{Table 4}. The identity matrix $\mathbb{I}$ is the degenerate $c = 0$, $d = 1$ case. Key identities: $T_{\mathrm{mix}} =\allowbreak{} \frac{1}{2}(T_{pp} +\allowbreak{} T_{nn})$, $T_{nn} =\allowbreak{} T_{pp} -\allowbreak{} (q -\allowbreak{} q^{-1}) \mathbb{I}$, and $T_{ee} =\allowbreak{} T_{\nu\nu} =\allowbreak{} T_{\mathfrak{b}\mathfrak{b}} =\allowbreak{} T_{\mathfrak{t}\mathfrak{t}} =\allowbreak{} T_{pp}$. The photon has no entry here (§3a).
 
 \begin{table}[htbp]
   \centering
@@ -71865,25 +72071,17 @@ Positron emission runs $\beta^-$ backwards, undoing the crossing-type change. It
   \Delta_{\beta^+}(q) = -\Delta_\beta(q)
 \]
 
-\paragraph{3. Photon absorption (Reidemeister I move)}
+\paragraph{3. Photon absorption}
 
-Photon absorption appends a new transfer matrix factor $T_{\gamma e}$ to the chain at the absorbing generator:
+Photon absorption multiplies the word by the \hyperref[def:photon]{photon} $\gamma(\varphi) =\allowbreak{} 1 +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\sigma_0\sigma_1^{-1}$. Its operator is left multiplication $L_\gamma$ on $H_3(q)$, not a $2 \times 2$ factor at one generator: the vertex $\sigma_0\sigma_1^{-1}$ uses two adjacent generators, so it cannot be grouped into the per-generator chain $M_i$ (\hyperref[thm:markov-trace-factorization]{factorization caveat}). On the blocks of $H_3(q)$, $L_\gamma$ acts as in \hyperref[rem:transfer-matrix-operator-properties]{the photon's action}.
 
-\[
-  M_i^{(n+1)}(q) = T_{\gamma e}(q) \cdot M_i^{(n)}(q) = T_{pp}(q) \cdot M_i^{(n)}(q)
-\]
-
-The energy change for shell $n \to n+1$ is $\Delta E_{n \to n+1} =\allowbreak{} \hat{V}(M_i^{(n+1)}) -\allowbreak{} \hat{V}(M_i^{(n)})$. For hydrogen, the transfer matrix at shell $n$ is $T_{pp}^n$, and the energy scales as $\lambda_+^n$.
+Appending one generator $\sigma_i$ to the chain, $M_i^{(n+1)} = T_{pp}\,M_i^{(n)}$, is a different operation. Its powers solve the \hyperref[prop:transfer-matrix-difference-equation]{transfer-matrix difference equation}, with characteristic roots $q$ and $-q^{-1}$.
 
 \paragraph{4. Pair creation ($\gamma\gamma \to e^- e^+$)}
 
-Pair creation is a chirality-changing crossing replacement of the same form as $\beta^+$. Its transfer-matrix difference is:
+Pair creation is not a crossing replacement. Two photons fuse by the product $\gamma(\varphi)\,\gamma(\psi)$ in $H_3(q)$ (\hyperref[def:breit-wheeler-pair-production]{Breit--Wheeler process}). The operator is $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$. The coefficient of the electron word $e^- = \sigma_0\sigma_1\sigma_0$ in the product is $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$, so pair creation needs the vertex term of at least one photon.
 
-\[
-  \Delta_{\mathrm{pair}}(q) = T_{e^- e^+}(q) - T_{\gamma\gamma}(q) = T_{\mathrm{mix}}(q) - T_{pp}(q) = -\Delta_\beta(q)
-\]
-
-It consumes a two-photon crossing and produces a particle–antiparticle crossing. A single photon cannot pair-produce in vacuum. The matrix change equals $\beta^+$ decay.
+The initial state carries no crossing matrix (§3), so a difference $T_{e^-e^+} - T_{\gamma\gamma}$ is not defined. The identity $T_{\mathrm{mix}} -\allowbreak{} T_{pp} =\allowbreak{} -\Delta_\beta$ still holds between crossing matrices. It compares the $e^-e^+$ crossing with a same-chirality crossing, and it is not the pair-creation operator.
 
 \paragraph{5. Double beta decay ($2\beta$)}
 
@@ -71915,16 +72113,16 @@ See \hyperref[tbl:tm-interactions-table3-data]{Table 3}.
   \caption{Summary of elementary $\Delta$ interaction operators}
   \label{tbl:tm-interactions-table3-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.293\linewidth}l>{\raggedright\arraybackslash}p{0.446\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.317\linewidth}}
 \toprule
 Process & $\Delta$ operator & Explicit matrix \\
 \midrule
 $\beta^-$ decay ($\mathfrak{d} \to \mathfrak{u}$) & $\Delta_\beta$ & $\frac{q - q^{-1}}{2}\mathbb{I}$ \\
 $\beta^+$ decay ($\mathfrak{u} \to \mathfrak{d}$) & $-\Delta_\beta$ & $-\frac{q - q^{-1}}{2}\mathbb{I}$ \\
-\refterm{photon}{Photon} absorption & $T_{pp}$ (appended) & $\begin{pmatrix} q-q^{-1} & 1 \\ 1 & 0 \end{pmatrix}$ (new factor) \\
-Photon emission & $T_{pp}^{-1}$ (removed) & Remove one factor from chain \\
-Pair creation $\gamma\gamma \to e^- e^+$ & $-\Delta_\beta$ & Same as $\beta^+$ \\
-Pair annihilation $e^- e^+ \to \gamma\gamma$ & $\Delta_\beta$ & Same as $\beta^-$ \\
+\refterm{photon}{Photon} absorption & $L_\gamma$ on $H_3(q)$ & not a $2 \times 2$ matrix (§3) \\
+Photon emission & $L_\gamma^{-1}$ where $\gamma$ is invertible & not a $2 \times 2$ matrix (§3) \\
+Pair creation $\gamma\gamma \to e^- e^+$ & $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$ & $e^-$ coefficient $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$ (§4) \\
+Pair annihilation $e^- e^+ \to \gamma\gamma$ & reverse process in $H_3(q)$ & no $2 \times 2$ operator (§4) \\
 $2\beta$ (quadratic term) & $\Delta_\beta \cdot C \cdot \Delta_\beta$ & Depends on intervening matrices $C$ \\
 \bottomrule
 \end{tabular}
@@ -71986,7 +72184,7 @@ Total: $1 + 4 + 2 = 7$. The catalogue table is exhaustive: any $\Sigma_4$-admiss
   \centering
   \caption{Seven-process single-crossing interaction catalogue on transfer matrices}
   \label{tbl:tm-interaction-completeness-table-data}
-Completeness here means that the seven rows below exhaust the single-crossing interaction catalogue acting on the \refterm{transfer-matrix-operator}{transfer matrix}: every admissible process is either the identity, one of the two $\beta$ decays, a \refterm{photon} append or remove, or a pair creation or annihilation. Each row is a distinct process, and the final column links back to the operator that defines it in \hyperref[sec:tm-interactions]{the elementary interaction catalogue}.
+Completeness here means that the seven rows below exhaust the interaction catalogue acting on the \refterm{transfer-matrix-operator}{transfer matrix}: every admissible process is either the identity, one of the two $\beta$ decays, a \refterm{photon} append or remove, or a pair creation or annihilation. Each row is a distinct process, and the final column links back to the operator that defines it in \hyperref[sec:tm-interactions]{the elementary interaction catalogue}.
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.292\linewidth}>{\raggedright\arraybackslash}p{0.292\linewidth}>{\raggedright\arraybackslash}p{0.292\linewidth}}
@@ -71996,10 +72194,10 @@ Completeness here means that the seven rows below exhaust the single-crossing in
 1 & Identity (no interaction) & $\mathbb{I}$ & trivial pair $T_{1,0} \cdot T_{1,0}$ \\
 2 & $\beta^-$ decay ($\mathfrak{d} \to \mathfrak{u}$) & $\Delta_\beta =\allowbreak{} \tfrac{1}{2}(q -\allowbreak{} q^{-1})\mathbb{I}$ & \hyperref[sec:tm-interactions]{universal beta-decay operator} \\
 3 & $\beta^+$ decay ($\mathfrak{u} \to \mathfrak{d}$) & $-\Delta_\beta$ & \hyperref[sec:tm-interactions]{tm-interactions §2} \\
-4 & Photon absorption (Reidemeister I, append) & $T_{\gamma e}(q) = T_{pp}(q)$ & \hyperref[sec:tm-interactions]{tm-interactions §3} \\
-5 & Photon emission (Reidemeister I, remove) & $T_{pp}(q)^{-1}$ & \hyperref[sec:tm-interactions]{tm-interactions §3} \\
-6 & Pair creation ($\gamma\gamma \to e^- e^+$) & $-\Delta_\beta$ on the affected crossing & \hyperref[sec:tm-interactions]{tm-interactions §4} \\
-7 & Pair annihilation ($e^- e^+ \to \gamma\gamma$) & $\Delta_\beta$ on the affected crossing & \hyperref[sec:tm-interactions]{tm-interactions §4} \\
+4 & Photon absorption (append $\gamma$) & $L_\gamma$ on $H_3(q)$ & \hyperref[sec:tm-interactions]{tm-interactions §3} \\
+5 & Photon emission (remove $\gamma$) & $L_\gamma^{-1}$ where $\gamma$ is invertible & \hyperref[sec:tm-interactions]{tm-interactions §3} \\
+6 & Pair creation ($\gamma\gamma \to e^- e^+$) & $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$; $e^-$ coefficient $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$ & \hyperref[sec:tm-interactions]{tm-interactions §4} \\
+7 & Pair annihilation ($e^- e^+ \to \gamma\gamma$) & the reverse process in $H_3(q)$; no $2 \times 2$ operator & \hyperref[sec:tm-interactions]{tm-interactions §4} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -83528,6 +83726,11 @@ Carlo Rovelli.
 \newblock {\em International Journal of Theoretical Physics}, 35(8):1637--1678,
   1996.
 
+\bibitem{rucker2012}
+Rudy Rucker.
+\newblock {Gnarly SF}.
+\newblock In {\em Collected Essays}. Transreal Books, Los Gatos, CA, 2012.
+
 \bibitem{rutherford1948}
 Daniel~Edwin Rutherford.
 \newblock {\em {Substitutional Analysis}}.
@@ -83945,7 +84148,7 @@ R{\'{e}}amonn Ó~Buachalla.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (275 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (277 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -84123,6 +84326,7 @@ Every definition in the text, alphabetically (275 entries). Each term links to i
 \hangindent=1em\hyperref[def:per-nucleon-channel-decomposition]{Per-nucleon channel decomposition via $S_3^A$ branching}\dotfill\ref{def:per-nucleon-channel-decomposition}, p.\,\pageref{def:per-nucleon-channel-decomposition}\,\folioleanhref{QOU.Confinement.PerNucleonChannelDecomposition}{$\forall$}\par
 \hangindent=1em\hyperref[def:strand-twist-datum]{Per-strand framing (twist) datum}\dotfill\ref{def:strand-twist-datum}, p.\,\pageref{def:strand-twist-datum}\,\folioleanhref{QOU.StandardModel.TwistDatum}{$\forall$}\par
 \hangindent=1em\hyperref[def:photon]{Photon (four-term Hecke element with chiral vertex)}\dotfill\ref{def:photon}, p.\,\pageref{def:photon}\,\folioleanhref{QOU.Photon.photon}{$\forall$}\par
+\hangindent=1em\hyperref[def:photon-pair-transfer]{Photon-pair coefficient triple and transfer matrix}\dotfill\ref{def:photon-pair-transfer}, p.\,\pageref{def:photon-pair-transfer}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.photonTransfer}{$\forall$}\par
 \hangindent=1em\hyperref[def:planck-time]{Planck Time}\dotfill\ref{def:planck-time}, p.\,\pageref{def:planck-time}\,\folioleanhref{QOU.planckTime}{$\forall$}\par
 \hangindent=1em\hyperref[def:polygonal-link-type]{Polygonal links and link types}\dotfill\ref{def:polygonal-link-type}, p.\,\pageref{def:polygonal-link-type}\,\folioleanhref{QOU.MathlibExt.PL.PolygonalLinkType}{$\forall$}\par
 \hangindent=1em\hyperref[def:polynomial-observable-subcategory]{Polynomial observable subcategory of a resolution tree}\dotfill\ref{def:polynomial-observable-subcategory}, p.\,\pageref{def:polynomial-observable-subcategory}\,\folioleanhref{QOU.PvsNPBoundary.polynomialObservableSubcategory}{$\forall$}\par
@@ -84215,6 +84419,7 @@ Every definition in the text, alphabetically (275 entries). Each term links to i
 \hangindent=1em\hyperref[def:octonion-algebra]{The octonion algebra $\mathbb{O}$}\dotfill\ref{def:octonion-algebra}, p.\,\pageref{def:octonion-algebra}\,\folioleanhref{QOU.MathlibExt.OctonionDerivations.octMul}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-casimir]{The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$}\dotfill\ref{def:q-casimir}, p.\,\pageref{def:q-casimir}\,\folioleanhref{QOU.QCasimir}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-chebyshev-function]{The $q$-Chebyshev function}\dotfill\ref{def:q-chebyshev-function}, p.\,\pageref{def:q-chebyshev-function}\,\folioleanhref{QOU.BringsSurface.QChebyshevFunction}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-normal]{The q-normal of the photon vertex}\dotfill\ref{def:q-normal}, p.\,\pageref{def:q-normal}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.qNormal}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-reeb-flow-on-color-coords]{The $q$-Reeb flow in color-sector coordinates}\dotfill\ref{def:q-reeb-flow-on-color-coords}, p.\,\pageref{def:q-reeb-flow-on-color-coords}\,\folioleanhref{QOU.Core.QReebFlowOnColorCoords}{$\forall$}\par
 \hangindent=1em\hyperref[def:frobenius-hopf-aether]{The quantum vacuum as a Frobenius--Hopf algebra}\dotfill\ref{def:frobenius-hopf-aether}, p.\,\pageref{def:frobenius-hopf-aether}\,\folioleanhref{QOU.AlgebraicSubstrate.FrobeniusHopfAether}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-von-mangoldt-function]{The $q$-von Mangoldt function}\dotfill\ref{def:q-von-mangoldt-function}, p.\,\pageref{def:q-von-mangoldt-function}\,\folioleanhref{QOU.BringsSurface.QVonMangoldtFunction}{$\forall$}\par
