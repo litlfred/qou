@@ -10,7 +10,8 @@ the two. The remaining hypotheses are explicit binders:
 
 * `hFMN : FMNCorollary30` — Féray–Méliot–Nikeghbali Corollary 30, a cited result, not proved here.
 * `hann`, `hpos` — the spectrum of `S_n` is real and split in `Λ`, and the spectral weights are
-  nonnegative (at `ε = 1/δ`: Jones positivity). Not proved here for `n ≥ 2`.
+  nonnegative (at `ε = 1/δ`: Jones positivity). Not proved here for `n ≥ 2`; for `δ ≥ 2`,
+  `ε = 1/δ` see `QCltMarkovJonesPositivity` (`hpos` proved, and `jones_kolmogorov` needs neither).
 
 -- Ref: [feray-meliot-nikeghbali2019] Corollary 30
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127
