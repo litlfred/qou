@@ -17141,7 +17141,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/baryon-octet-decomposition.ts",
-          "bytes": 5275,
+          "bytes": 5287,
           "size": "5.2 KB"
         },
         {
@@ -17201,7 +17201,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/decuplet-equal-spacing.ts",
-          "bytes": 2272,
+          "bytes": 2275,
           "size": "2.2 KB"
         },
         {
@@ -17236,7 +17236,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/dictionary-flavor-layer.ts",
-          "bytes": 1408,
+          "bytes": 1411,
           "size": "1.4 KB"
         },
         {
@@ -17276,7 +17276,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-open-problems.ts",
-          "bytes": 9026,
+          "bytes": 8999,
           "size": "8.8 KB"
         },
         {
@@ -17301,8 +17301,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.ts",
-          "bytes": 3839,
-          "size": "3.7 KB"
+          "bytes": 3842,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavoured-quantum-observable-universe.jsonld",
@@ -17341,7 +17341,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-mass-splitting.ts",
-          "bytes": 3189,
+          "bytes": 3201,
           "size": "3.1 KB"
         },
         {
@@ -17406,7 +17406,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.ts",
-          "bytes": 3450,
+          "bytes": 3453,
           "size": "3.4 KB"
         },
         {
@@ -17501,7 +17501,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.ts",
-          "bytes": 3284,
+          "bytes": 3290,
           "size": "3.2 KB"
         },
         {
@@ -17521,7 +17521,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/vector-meson-nonet.ts",
-          "bytes": 2922,
+          "bytes": 2925,
           "size": "2.9 KB"
         },
         {
@@ -28685,6 +28685,11 @@
           "size": "11.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/CechGenus4PoincareHopf.lean",
+          "bytes": 33846,
+          "size": "33.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/CechGenus4Space.lean",
           "bytes": 7376,
           "size": "7.2 KB"
@@ -28713,6 +28718,11 @@
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/CechSameNerve.lean",
           "bytes": 3870,
           "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/CechSimplicialComparison.lean",
+          "bytes": 24801,
+          "size": "24.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/CechSphereBoxes.lean",
@@ -36941,8 +36951,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 130770,
-          "size": "127.7 KB"
+          "bytes": 131351,
+          "size": "128.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -41090,6 +41100,11 @@
           "size": "3.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/EightfoldWay/LambdaSigmaTwoChannelBracketAndUSpinSynthesis.lean",
+          "bytes": 26793,
+          "size": "26.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/LinkingDoesNotFixCharge.lean",
           "bytes": 2696,
           "size": "2.6 KB"
@@ -43765,6 +43780,11 @@
           "size": "7.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation.lean",
+          "bytes": 55008,
+          "size": "53.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/GeometricWLambdaA4Helium.lean",
           "bytes": 10388,
           "size": "10.1 KB"
@@ -45318,6 +45338,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/TetraplecticDilogBridgeVacuity.lean",
           "bytes": 3867,
           "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean",
+          "bytes": 18173,
+          "size": "17.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ThetaSlopeArithmetic.lean",
@@ -50460,6 +50485,11 @@
           "size": "15.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean",
+          "bytes": 49693,
+          "size": "48.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NahmRegulator.lean",
           "bytes": 4851,
           "size": "4.7 KB"
@@ -50658,6 +50688,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CechLocalLog.lean",
           "bytes": 8286,
           "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean",
+          "bytes": 69382,
+          "size": "67.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CechRealLiftRefinement.lean",
