@@ -694,6 +694,7 @@ import HeckeTemperleyLieb.QJucysMurphy
 import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.QJucysMurphyEigen
 import HeckeTemperleyLieb.MurphyProductTwist
+import HeckeTemperleyLieb.ElectronHalfTwist
 import HeckeTemperleyLieb.QHeatKernelRate
 import HeckeTemperleyLieb.QHeatKernelModeSet
 import HeckeTemperleyLieb.QHeatKernelRecursion
