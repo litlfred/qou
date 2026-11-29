@@ -46,7 +46,7 @@ The following closures appear in the atlas, providing the braid word and its clo
 
 ### $\widehat{\sigma_1^3}$ in $B_2$ — the **trefoil $3_1 = T_{2, 3}$**
 
-Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the backup reading of the electron ($e^-$; the ruled electron is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
+Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
 
 ### $\widehat{(\sigma_1 \sigma_2^{-1})^3}$ in $B_3$ — **Borromean rings $\mathcal{B}_3$**
 

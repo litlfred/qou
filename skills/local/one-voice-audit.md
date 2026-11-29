@@ -129,6 +129,37 @@ violation. Common breakages:
     checkers flagged 0 of 9 offending blocks; this detector flagged 9 of 9.
     See [`docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md`](../../docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md).
 
+13. **Negative-voice, agent-audit-update warning, subject-matter audience,
+    and empirical-reference consistency** (Bean `qou-nvqa`, 2026-11-28,
+    STRICT). Every narrative content block across all six `folio/` papers
+    must speak strictly in the **author's voice** to its **subject-matter
+    audience** (`folio/schema/subject-audiences.ts`, inherited down
+    `Paper -> Chapter -> Section -> Block`, e.g. `mathematician`,
+    `physicist`, `digital-health-technician`,
+    `scientific-visualization-user`, `software-engineer` [`code-by-design`]):
+    - `voice-no-internal-discussion` (`fail`, critical): forbids
+      agent-to-author speech (`owner ruling`, `the ruled electron/nucleon`,
+      `backup model/tower`, `structural directive`), agent-to-editor speech
+      (`earlier drafts/versions/revisions`, `demoted statement`,
+      `**Status: ...**` banners, `fails the render gate`, `topic grep`),
+      and agent-to-coder speech outside `code-by-design` blocks
+      (`float64`, `mp.dps`, `hard-coded`, `unregenerated`, `not wired`,
+      `Lean build`, `schemas/.../*.ts`, `computations/.../*.witness.json`).
+    - `voice-agent-audit-update` (`warn`, minor): warns on prose narrating
+      agent audit updates (`updated after the audit`, `reconciled against
+      the witness`, `## Witness scope`, `corpus claims have been caught`).
+    - `voice-subject-audience` (`fail`, major): enforces author voice and
+      audience-specific domain register.
+    - `empirical-reference-consistent` (`fail`, major): requires every
+      canonical empirical paper address
+      `{{ <instance>.library.<bib-slug>.empirical.<slug> }}` in narrative
+      prose to carry a matching bibliographic citation (`\cite{<bib-slug>}`
+      or `cites: ["<bib-slug>"]`).
+
+    Detector: `bun run folio/pipeline/negative-voice-audience-audit.ts --fail-on-warn`
+    (mirrors platform KG skill `negative-voice-and-audience-review` and
+    `cat-harness-tools/pipeline/qa-checkers-voice.ts`).
+
 ## When to use
 
 - As a sub-pass of `editor` whenever content is added or edited.
@@ -177,6 +208,11 @@ grep -rEni \
 # Audit / agent-discussion commentary (Category L). Reading is still
 # required: a keyword grep found 4 weak hits where readers found 14 passages.
 bun run folio/pipeline/paper-commentary-audit.ts "$CONTENT/<chapter-dir>"
+
+# Negative-voice (agent-to-author/editor/coder), agent-audit-update warnings,
+# subject-matter audience register, and empirical-reference citation parity
+# across ALL 6 folio/ papers (Bean qou-nvqa):
+bun run folio/pipeline/negative-voice-audience-audit.ts --fail-on-warn
 
 # Section / subsection / chapter TITLE coherence (chapter-scoped —
 # runs on chapter manifests, not blocks): auto-split " : <tag>"

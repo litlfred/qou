@@ -1,0 +1,1330 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "leitner2005-thesis",
+ "source": {
+  "file": "leitner2005-thesis.pdf",
+  "sha256": "26365162cfb7f939648e38ce1e3d7d33e0e11f3f10718355e42afb891d34eb12",
+  "bytes": 695326,
+  "pages": 73,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T17:43:44Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
+  "authors_raw": "Item Type",
+  "title_lines": [
+   "Deformation Theory of Non-Commutative",
+   "Formal Groups in Positive Characteristic"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "iText 1.4.8 (by lowagie.com)",
+   "CreationDate": "D:20260320120615Z"
+  },
+  "title_raw": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
+   "text": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Abstract",
+   "page": 7,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 8,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Deformation Theory",
+   "page": 15,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Generalities",
+   "page": 15,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Deformation of Sg",
+   "page": 18,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "Gr\u00a8obner-Shirshov Bases",
+   "page": 21,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "Generalities",
+   "page": 21,
+   "source": "inferred",
+   "number": "3.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "PBW for Ug",
+   "page": 24,
+   "source": "inferred",
+   "number": "3.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "23"
+  },
+  {
+   "level": 1,
+   "title": "Formal Groups",
+   "page": 30,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Formal Group Laws",
+   "page": 30,
+   "source": "inferred",
+   "number": "4.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Bialgebras of Formal Groups",
+   "page": 35,
+   "source": "inferred",
+   "number": "4.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "34"
+  },
+  {
+   "level": 1,
+   "title": "Deformations and Gn a",
+   "page": 41,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "40"
+  },
+  {
+   "level": 2,
+   "title": "Multiplicative Basis",
+   "page": 41,
+   "source": "inferred",
+   "number": "5.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "40"
+  },
+  {
+   "level": 2,
+   "title": "Dist(G) as a Quotient",
+   "page": 44,
+   "source": "inferred",
+   "number": "5.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "43"
+  },
+  {
+   "level": 1,
+   "title": "Commutative Approximation",
+   "page": 48,
+   "source": "inferred",
+   "number": "6",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "The Categories",
+   "page": 48,
+   "source": "inferred",
+   "number": "6.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "Constructing Formal Groups",
+   "page": 52,
+   "source": "inferred",
+   "number": "6.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "51"
+  },
+  {
+   "level": 2,
+   "title": "Morphisms",
+   "page": 62,
+   "source": "inferred",
+   "number": "6.3",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "Special Linear Group",
+   "page": 67,
+   "source": "inferred",
+   "number": "6.4",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "66"
+  },
+  {
+   "level": 1,
+   "title": "Concluding Remarks",
+   "page": 70,
+   "source": "inferred",
+   "number": "7",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "69"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 72,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "71"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 7,
+   "n_chars": 6013,
+   "n_words": 1281,
+   "label_start": null,
+   "label_end": "6"
+  },
+  {
+   "id": "sec-000-abstract",
+   "number": null,
+   "title": "Abstract",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 381,
+   "n_words": 55,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-001-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 15,
+   "n_chars": 14565,
+   "n_words": 2535,
+   "label_start": "7",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-002-2-deformation-theory",
+   "number": "2",
+   "title": "Deformation Theory",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 18,
+   "n_words": 2,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-003-21-generalities",
+   "number": "2.1",
+   "title": "Generalities",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 18,
+   "n_chars": 5144,
+   "n_words": 1025,
+   "label_start": "14",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-004-22-deformation-of-sg",
+   "number": "2.2",
+   "title": "Deformation of Sg",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 21,
+   "n_chars": 4096,
+   "n_words": 889,
+   "label_start": "17",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-005-3-grobner-shirshov-bases",
+   "number": "3",
+   "title": "Gr\u00a8obner-Shirshov Bases",
+   "level": 1,
+   "page_start": 21,
+   "page_end": 21,
+   "n_chars": 702,
+   "n_words": 117,
+   "label_start": "20",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-006-31-generalities",
+   "number": "3.1",
+   "title": "Generalities",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 24,
+   "n_chars": 5335,
+   "n_words": 1228,
+   "label_start": "20",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-007-32-pbw-for-ug",
+   "number": "3.2",
+   "title": "PBW for Ug",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 30,
+   "n_chars": 7140,
+   "n_words": 1470,
+   "label_start": "23",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-008-4-formal-groups",
+   "number": "4",
+   "title": "Formal Groups",
+   "level": 1,
+   "page_start": 30,
+   "page_end": 30,
+   "n_chars": 161,
+   "n_words": 29,
+   "label_start": "29",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-009-41-formal-group-laws",
+   "number": "4.1",
+   "title": "Formal Group Laws",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 35,
+   "n_chars": 8887,
+   "n_words": 1735,
+   "label_start": "29",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-010-42-bialgebras-of-formal-groups",
+   "number": "4.2",
+   "title": "Bialgebras of Formal Groups",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 41,
+   "n_chars": 7344,
+   "n_words": 1388,
+   "label_start": "34",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-011-5-deformations-and-gn-a",
+   "number": "5",
+   "title": "Deformations and Gn a",
+   "level": 1,
+   "page_start": 41,
+   "page_end": 41,
+   "n_chars": 370,
+   "n_words": 68,
+   "label_start": "40",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-012-51-multiplicative-basis",
+   "number": "5.1",
+   "title": "Multiplicative Basis",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 44,
+   "n_chars": 5512,
+   "n_words": 1118,
+   "label_start": "40",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-013-52-distg-as-a-quotient",
+   "number": "5.2",
+   "title": "Dist(G) as a Quotient",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 48,
+   "n_chars": 4689,
+   "n_words": 911,
+   "label_start": "43",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-014-6-commutative-approximation",
+   "number": "6",
+   "title": "Commutative Approximation",
+   "level": 1,
+   "page_start": 48,
+   "page_end": 48,
+   "n_chars": 1594,
+   "n_words": 266,
+   "label_start": "47",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-015-61-the-categories",
+   "number": "6.1",
+   "title": "The Categories",
+   "level": 2,
+   "page_start": 48,
+   "page_end": 52,
+   "n_chars": 6360,
+   "n_words": 1184,
+   "label_start": "47",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-016-62-constructing-formal-groups",
+   "number": "6.2",
+   "title": "Constructing Formal Groups",
+   "level": 2,
+   "page_start": 52,
+   "page_end": 62,
+   "n_chars": 17068,
+   "n_words": 3512,
+   "label_start": "51",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-017-63-morphisms",
+   "number": "6.3",
+   "title": "Morphisms",
+   "level": 2,
+   "page_start": 62,
+   "page_end": 67,
+   "n_chars": 6435,
+   "n_words": 1317,
+   "label_start": "61",
+   "label_end": "66"
+  },
+  {
+   "id": "sec-018-64-special-linear-group",
+   "number": "6.4",
+   "title": "Special Linear Group",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 70,
+   "n_chars": 3131,
+   "n_words": 661,
+   "label_start": "66",
+   "label_end": "69"
+  },
+  {
+   "id": "sec-019-7-concluding-remarks",
+   "number": "7",
+   "title": "Concluding Remarks",
+   "level": 1,
+   "page_start": 70,
+   "page_end": 72,
+   "n_chars": 2883,
+   "n_words": 521,
+   "label_start": "69",
+   "label_end": "71"
+  },
+  {
+   "id": "sec-020-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 72,
+   "page_end": 73,
+   "n_chars": 3506,
+   "n_words": 476,
+   "label_start": "71",
+   "label_end": "72"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 21,
+  "toc_inferred_entries": 21,
+  "toc_inferred_mean_confidence": 0.938,
+  "toc_inferred_empty_share": 0.048,
+  "toc_inferred_method": "contents",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 2,
+    "items": [
+     "37 3], [4, II.5.2], [5, II.3]).",
+     "2 B\u03bb weakly integrates \u03c0<."
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 22,
+  "chars_total": 111334,
+  "furniture_lines_stripped": 0
+ }
+}
