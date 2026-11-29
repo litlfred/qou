@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qbeta_habiro_depth15 still claims u^15 in prose but computes u^4 after the C-to-D upstream regen (qou-saop)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-saop",
+  "dcterms:title": "qbeta_habiro_depth15 still claims u^15 in prose but computes u^4 after the C-to-D upstream regen",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T10:19:31Z",
+  "dcterms:modified": "2026-08-30T10:37:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-saop--qbeta-habiro-depth15-still-claims-u15-in-prose-but.md"
+  },
+  "dcterms:description": "## The reversal\n\n`computations/qbeta/qbeta_habiro_depth15_interpretation.py` is named for a\ndepth of **15**. Its committed witness (2026-06-02) recorded the first\ndiffering u-exponent as 15 and the verdict\n`FIRST-DIFFERING-EXPONENT (Test F)`.\n\nIts upstream `habiro/habiro-coefficients-atomic.witness.json` was regenerated\non 2026-08-26 by `126edfa8929` (\"fix(precision): a float64 q_0 in the Habiro\nwitness\"). The downstream was never re-run. Re-running it now:\n\n| | committed 2026-06-02 | HEAD source, current inputs |\n|---|---|---|\n| shared exponents | `u0..u14`, contiguous | `[0,1,2,3,5,6,7,9,10,11,13,14,15]` |\n| first differing exponent | **15** | **4** |\n| min degree | 15 | 4 |\n| `is_u15_min` | true | **false** |\n| verdict | FIRST-DIFFERING-EXPONENT (Test F) | **UNCLEAR** |\n\nReproduced against HEAD source before any edit — pre-existing, not introduced\nby the drain.\n\n## Why nothing noticed\n\nThe witness's **only** assertion was\n`depth15_interpretation_tests_completed: computed=6, expected=6`. A constant\ncannot contradict a conclusion, so `allPassed` stayed `true` across a complete\nreversal of the probe's finding. This is the sharpest instance of `qou-26f2`\nfound so far: elsewhere the tautology concealed a number, here it concealed\nthe verdict.\n\nIt is also a second instance of `qou-2364`'s class — a witness stale against a\nregenerated upstream — and of `qou-5k8x`'s mechanism, since nothing declared\nthe edge that would have flagged it.\n\n## Fixed already\n\nThe assertion is drained (commit `0e196b9cfd6`) and replaced by two genuinely\ndisjoint routes: tests recorded in witness data against `test_*` functions\ndefined, and Test A's min-degree against Test F's first-differing exponent\n(\"equal by linearity; computed by disjoint code paths\"). The regenerated\nwitness records the reversal honestly.\n\n## NOT fixed — the reason for this bean\n\nThe module's **docstring, `set_description`, and its own name** still assert\nu^15. That prose is now contradicted by the witness sitting beside it, and\ncorrecting it is not a mechanical edit:\n\n* if u^4 is right, the probe's framing, its filename, and any content block\n  citing \"depth 15\" all need revisiting — this is a finding about the Habiro\n  depth structure, not a typo;\n* if u^15 was right and the C->D upstream regeneration is what broke it, then\n  the *upstream* wants scrutiny and this probe is the detector that caught it.\n\nWhich of those holds is the question, and it belongs to whoever owns the\nHabiro depth work. Both readings are live; nothing here adjudicates between\nthem.\n\n## INVESTIGATED 2026-08-30 — u^4 is correct, and it was already documented\n\nThe bean left two readings live. It is the first: **u^4 is right; u^15 was the\nconvention-C answer.** Established by matching the polynomial, not by argument.\n\n### First, a correction to this bean's own attribution\n\nIt blamed `126edfa8929` (2026-08-26, \"fix(precision): a float64 q_0 in the\nHabiro witness\"). **That commit did not change a single coefficient.** Its\nentire diff to the upstream witness is:\n\n    timestamp, scriptHash, scriptCommitSha, commitSha, computedAt\n    q_0: 1.1099785827513808  ->  \"1.1099785827513808\"\n\n— the same number retyped as a string, because the producer computes at a\nsixteen-digit q by construction (`Rational(int(_Q_CANONICAL * 10**16), 10**16)`)\nand the witness was recording a float64 where the exact decimal belonged. It is\nprovenance-only. Characterising it as a \"convention C→D regeneration\" was\nwrong, and it came from reading the subject line instead of the diff.\n\n### What actually changed it\n\n`f392d75408e` (2026-08-18): **\"regen(D-only): atomic witness unmixed, family\nmigrated — and Φ_k structure does not survive\"**, under the owner directive\n*\"no C family. D only.\"* That commit records the p−n difference under D:\n\n    u^4(u^2-u+1)(u^2+u+1)(u^4-u^2+1)(u^32+3u^20-2u^16+3u^12-4u^8+3u^4-2)\n\nand the probe's own `test_A_lowest_degree.factored` today is\n\n    -u**4*(u**2 - u + 1)*(u**2 + u + 1)*(u**4 - u**2 + 1)*(u**32 + 3*u**20 - …)\n\nthe same polynomial up to overall sign, with `expanded_min_deg: 4`. **The u^4\nwas written down on 2026-08-18**, eight days before anyone noticed this probe\nwas stale. The probe was simply never re-run.\n\nSo there is no open question about which is right, and no suggestion the D\nmigration broke anything: that commit anticipated exactly this, saying the Φ_k\nmirror structure does not survive under D and that the differences \"carry no\ncyclotomic content\".\n\n### A third species of the qou-26f2 defect, fixed here\n\nBeyond the drained assertion, the probe **hardcoded its own conclusion into\nits output**. `interpretation_categorical` was a fixed string asserting u^15,\nreturned in the same dict as `first_differing_exponent: 4` and\n`is_first_diff_u15: false`, and the console narration printed \"u^15\" on the\nline directly below the one printing the computed `first_diff`.\n\nThat is not an assertion that cannot fail — it is **narration that cannot\ndisagree with its own numbers**, and an AST-identity census cannot see it\nbecause there is no assertion involved at all. All of it now derives from\n`first_diff`, and a `shared_exponents_are_contiguous_from_zero` field records\nthat the agreeing set is gapped under D rather than the contiguous u^0..u^14\nthe key name assumes.\n\n### Still open, and genuinely an author call\n\nThe module's **filename, docstring and `set_description`** still say depth 15.\nRenaming a producer is not a mechanical edit — it moves a witness path — and\nwhether \"depth 15\" survives as a name for a probe whose answer is 4 is a\nframing question. Nothing here touches it.\n\n## COMPLETED 2026-08-30 — renamed and documented\n\n**`qbeta_habiro_depth15_interpretation` -> `qbeta_habiro_pn_split_depth`**,\nwith witness and `script-qa` sidecar moved alongside via `git mv`.\n\nThe new name states the **question** — at what u-depth do β_p and β_n first\ndiffer — rather than an answer. Naming it `depth4` would have repeated the\nexact mistake: a number in a filename is a claim, and this one went stale for\ntwo months with nothing able to see it. The question survives a convention\nchange; the answer does not.\n\nVerified safe before moving: **no content block cites this probe or its\nwitness** (`grep -rn depth15 content/` is empty), so no `.ts` dependency\nbreaks. Remaining old-path hits are audit witnesses that regenerate.\n\nUpdated: the module docstring (which now carries the C->D history, the u^4\npolynomial and the note that the seven candidate interpretations are C-era\nrecord rather than live hypotheses), the `WitnessBuilder` name, the completion\nprint, the QA sidecar's five self-references, `q0-anchor-missing-baseline.json`,\n`git_files.txt`, and the producer/witness paths in two audit docs. Re-run\nclean: 2 assertions, both passing, witness at the new path with\n`computation: qbeta-habiro-pn-split-depth`.\n\n## What was deliberately NOT renamed\n\n`docs/audits/2026-05-31-qbeta-habiro-depth15-interpretation.md` keeps its\nfilename. It is a **dated record of what was true on that date under\nconvention C**, and renaming a dated audit falsifies history — the finding was\ncorrect when made. Three sibling audits link to it by that filename and those\nlinks stay valid.\n\nInstead it gained a superseded banner at the top: the u^4 polynomial, the\nprovenance (`f392d75408e`, \"no C family. D only.\"), the verdict change to\nUNCLEAR, and two further C-only statements flagged — the cyclotomic reading\n`(u−1)(u+1) = Φ_1·Φ_2` (the same migration found all four Φ_k multiplicities\nare 0 on all seven pairs) and the seven candidate interpretations, which\nanswer \"why 15\" and so answer nothing current.\n\n## Still open, and stated as open\n\nWhether any of those seven interpretations has a `u^4` analogue. Nothing in\nthis work claims one, and the banner says so explicitly rather than leaving a\nreader to assume the old framing carries over."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-saop/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qbeta_habiro_depth15 still claims u^15 in prose but computes u^4 after the C-to-D upstream regen</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-saop--qbeta-habiro-depth15-still-claims-u15-in-prose-but.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-saop--qbeta-habiro-depth15-still-claims-u15-in-prose-but.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-saop</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T10:19:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T10:37:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The reversal</h2>
+<p><code>computations/qbeta/qbeta_habiro_depth15_interpretation.py</code> is named for a
+depth of <strong>15</strong>. Its committed witness (2026-06-02) recorded the first
+differing u-exponent as 15 and the verdict
+<code>FIRST-DIFFERING-EXPONENT (Test F)</code>.</p>
+<p>Its upstream <code>habiro/habiro-coefficients-atomic.witness.json</code> was regenerated
+on 2026-08-26 by <code>126edfa8929</code> ("fix(precision): a float64 q_0 in the Habiro
+witness"). The downstream was never re-run. Re-running it now:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>committed 2026-06-02</th>
+<th>HEAD source, current inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shared exponents</td>
+<td><code>u0..u14</code>, contiguous</td>
+<td><code>[0,1,2,3,5,6,7,9,10,11,13,14,15]</code></td>
+</tr>
+<tr>
+<td>first differing exponent</td>
+<td><strong>15</strong></td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>min degree</td>
+<td>15</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>is_u15_min</code></td>
+<td>true</td>
+<td><strong>false</strong></td>
+</tr>
+<tr>
+<td>verdict</td>
+<td>FIRST-DIFFERING-EXPONENT (Test F)</td>
+<td><strong>UNCLEAR</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Reproduced against HEAD source before any edit — pre-existing, not introduced
+by the drain.</p>
+<h2>Why nothing noticed</h2>
+<p>The witness's <strong>only</strong> assertion was
+<code>depth15_interpretation_tests_completed: computed=6, expected=6</code>. A constant
+cannot contradict a conclusion, so <code>allPassed</code> stayed <code>true</code> across a complete
+reversal of the probe's finding. This is the sharpest instance of <code>qou-26f2</code>
+found so far: elsewhere the tautology concealed a number, here it concealed
+the verdict.</p>
+<p>It is also a second instance of <code>qou-2364</code>'s class — a witness stale against a
+regenerated upstream — and of <code>qou-5k8x</code>'s mechanism, since nothing declared
+the edge that would have flagged it.</p>
+<h2>Fixed already</h2>
+<p>The assertion is drained (commit <code>0e196b9cfd6</code>) and replaced by two genuinely
+disjoint routes: tests recorded in witness data against <code>test_*</code> functions
+defined, and Test A's min-degree against Test F's first-differing exponent
+("equal by linearity; computed by disjoint code paths"). The regenerated
+witness records the reversal honestly.</p>
+<h2>NOT fixed — the reason for this bean</h2>
+<p>The module's <strong>docstring, <code>set_description</code>, and its own name</strong> still assert
+u^15. That prose is now contradicted by the witness sitting beside it, and
+correcting it is not a mechanical edit:</p>
+<ul>
+<li>if u^4 is right, the probe's framing, its filename, and any content block
+citing "depth 15" all need revisiting — this is a finding about the Habiro
+depth structure, not a typo;</li>
+<li>if u^15 was right and the C->D upstream regeneration is what broke it, then
+the <em>upstream</em> wants scrutiny and this probe is the detector that caught it.</li>
+</ul>
+<p>Which of those holds is the question, and it belongs to whoever owns the
+Habiro depth work. Both readings are live; nothing here adjudicates between
+them.</p>
+<h2>INVESTIGATED 2026-08-30 — u^4 is correct, and it was already documented</h2>
+<p>The bean left two readings live. It is the first: <strong>u^4 is right; u^15 was the
+convention-C answer.</strong> Established by matching the polynomial, not by argument.</p>
+<h3>First, a correction to this bean's own attribution</h3>
+<p>It blamed <code>126edfa8929</code> (2026-08-26, "fix(precision): a float64 q_0 in the
+Habiro witness"). <strong>That commit did not change a single coefficient.</strong> Its
+entire diff to the upstream witness is:</p>
+<pre><code>timestamp, scriptHash, scriptCommitSha, commitSha, computedAt
+q_0: 1.1099785827513808  ->  "1.1099785827513808"
+</code></pre>
+<p>— the same number retyped as a string, because the producer computes at a
+sixteen-digit q by construction (<code>Rational(int(_Q_CANONICAL * 10**16), 10**16)</code>)
+and the witness was recording a float64 where the exact decimal belonged. It is
+provenance-only. Characterising it as a "convention C→D regeneration" was
+wrong, and it came from reading the subject line instead of the diff.</p>
+<h3>What actually changed it</h3>
+<p><code>f392d75408e</code> (2026-08-18): <strong>"regen(D-only): atomic witness unmixed, family
+migrated — and Φ_k structure does not survive"</strong>, under the owner directive
+<em>"no C family. D only."</em> That commit records the p−n difference under D:</p>
+<pre><code>u^4(u^2-u+1)(u^2+u+1)(u^4-u^2+1)(u^32+3u^20-2u^16+3u^12-4u^8+3u^4-2)
+</code></pre>
+<p>and the probe's own <code>test_A_lowest_degree.factored</code> today is</p>
+<pre><code>-u**4*(u**2 - u + 1)*(u**2 + u + 1)*(u**4 - u**2 + 1)*(u**32 + 3*u**20 - …)
+</code></pre>
+<p>the same polynomial up to overall sign, with <code>expanded_min_deg: 4</code>. <strong>The u^4
+was written down on 2026-08-18</strong>, eight days before anyone noticed this probe
+was stale. The probe was simply never re-run.</p>
+<p>So there is no open question about which is right, and no suggestion the D
+migration broke anything: that commit anticipated exactly this, saying the Φ_k
+mirror structure does not survive under D and that the differences "carry no
+cyclotomic content".</p>
+<h3>A third species of the qou-26f2 defect, fixed here</h3>
+<p>Beyond the drained assertion, the probe <strong>hardcoded its own conclusion into
+its output</strong>. <code>interpretation_categorical</code> was a fixed string asserting u^15,
+returned in the same dict as <code>first_differing_exponent: 4</code> and
+<code>is_first_diff_u15: false</code>, and the console narration printed "u^15" on the
+line directly below the one printing the computed <code>first_diff</code>.</p>
+<p>That is not an assertion that cannot fail — it is <strong>narration that cannot
+disagree with its own numbers</strong>, and an AST-identity census cannot see it
+because there is no assertion involved at all. All of it now derives from
+<code>first_diff</code>, and a <code>shared_exponents_are_contiguous_from_zero</code> field records
+that the agreeing set is gapped under D rather than the contiguous u^0..u^14
+the key name assumes.</p>
+<h3>Still open, and genuinely an author call</h3>
+<p>The module's <strong>filename, docstring and <code>set_description</code></strong> still say depth 15.
+Renaming a producer is not a mechanical edit — it moves a witness path — and
+whether "depth 15" survives as a name for a probe whose answer is 4 is a
+framing question. Nothing here touches it.</p>
+<h2>COMPLETED 2026-08-30 — renamed and documented</h2>
+<p><strong><code>qbeta_habiro_depth15_interpretation</code> -> <code>qbeta_habiro_pn_split_depth</code></strong>,
+with witness and <code>script-qa</code> sidecar moved alongside via <code>git mv</code>.</p>
+<p>The new name states the <strong>question</strong> — at what u-depth do β_p and β_n first
+differ — rather than an answer. Naming it <code>depth4</code> would have repeated the
+exact mistake: a number in a filename is a claim, and this one went stale for
+two months with nothing able to see it. The question survives a convention
+change; the answer does not.</p>
+<p>Verified safe before moving: <strong>no content block cites this probe or its
+witness</strong> (<code>grep -rn depth15 content/</code> is empty), so no <code>.ts</code> dependency
+breaks. Remaining old-path hits are audit witnesses that regenerate.</p>
+<p>Updated: the module docstring (which now carries the C->D history, the u^4
+polynomial and the note that the seven candidate interpretations are C-era
+record rather than live hypotheses), the <code>WitnessBuilder</code> name, the completion
+print, the QA sidecar's five self-references, <code>q0-anchor-missing-baseline.json</code>,
+<code>git_files.txt</code>, and the producer/witness paths in two audit docs. Re-run
+clean: 2 assertions, both passing, witness at the new path with
+<code>computation: qbeta-habiro-pn-split-depth</code>.</p>
+<h2>What was deliberately NOT renamed</h2>
+<p><code>docs/audits/2026-05-31-qbeta-habiro-depth15-interpretation.md</code> keeps its
+filename. It is a <strong>dated record of what was true on that date under
+convention C</strong>, and renaming a dated audit falsifies history — the finding was
+correct when made. Three sibling audits link to it by that filename and those
+links stay valid.</p>
+<p>Instead it gained a superseded banner at the top: the u^4 polynomial, the
+provenance (<code>f392d75408e</code>, "no C family. D only."), the verdict change to
+UNCLEAR, and two further C-only statements flagged — the cyclotomic reading
+<code>(u−1)(u+1) = Φ_1·Φ_2</code> (the same migration found all four Φ_k multiplicities
+are 0 on all seven pairs) and the seven candidate interpretations, which
+answer "why 15" and so answer nothing current.</p>
+<h2>Still open, and stated as open</h2>
+<p>Whether any of those seven interpretations has a <code>u^4</code> analogue. Nothing in
+this work claims one, and the banner says so explicitly rather than leaving a
+reader to assume the old framing carries over.</p>
+
+</section>
+</body>
+</html>

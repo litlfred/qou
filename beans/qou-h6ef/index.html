@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer-2 ChamberGS architecture: explicit nuclear motif conservation matrix A, universal Grobner / Graver basis, odd-even monomer staggering &amp; capacitated Mayer-Jensen shell flips (qou-h6ef)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h6ef",
+  "dcterms:title": "Layer-2 ChamberGS architecture: explicit nuclear motif conservation matrix A, universal Grobner / Graver basis, odd-even monomer staggering & capacitated Mayer-Jensen shell flips",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T19:37:30Z",
+  "dcterms:modified": "2026-11-24T02:28:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qzvs/",
+    "dcterms:identifier": "qou-qzvs",
+    "dcterms:title": "Epic: CFT and Nakayama-Twisted Frobenius L2 Closure Wave (Charge, Binding, Beta, Mass, Downstream Audit)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-anx0/",
+      "dcterms:identifier": "qou-anx0",
+      "dcterms:title": "EPIC: Consolidate All 14 Monograph Appendices/Annexes & Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds & CODATA/PDG/AME2020 Errors)"
+    },
+    {
+      "@id": "../qou-mba8/",
+      "dcterms:identifier": "qou-mba8",
+      "dcterms:title": "Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h6ef--layer-2-chambergs-architecture-explicit-nuclear-mo.md"
+  },
+  "dcterms:description": "## Summary & Purpose\n\nFormalize and compute the **Layer-1 vs. Layer-2 architectural split** for QOU nuclear & atomic assembly using **Bernd Sturmfels & Rekha R. Thomas (1997)** parametric integer programming, toric ideals $I_A$, Graver / universal Gröbner test sets, and capacitated Mayer–Jensen shell slack variables:\n\n- **Layer 1 (`HeckeGS` — Microscopic Noncommutative Braid Layer):** Confluent Bokut–Shiao / Kang–Lee–Lee–Oh Gröbner–Shirshov reduction in $H_n(q) \\twoheadrightarrow TL_n(q)$ computes exact rational trace polynomials $\\mathrm{tr}_D(w)(q)$ of elementary motifs (unchanged, already sorry-free).\n- **Layer 2 (`ChamberGS` — Macroscopic Motif & Capacitated-Shell Integer Program):** Assembling $(Z, N)$ out of elementary motifs $u \\in \\mathbb{N}^m$ (nucleons, deuteron/triton/helion/$\\alpha$ clusters, pair bonds, plus Mayer–Jensen shell-capacity slack variables $u_s + w_s = C_s$ for $C_s \\in \\{2, 6, 12, 8, 22, 32, 44\\}$) under linear conservation $A u = b(Z, N)$ is a **parametric integer program $\\mathrm{IP}_{A, c(Z,N,q_0)}(b)$**:\n  1. Replaces per-isotope `clarabel-mpfr` `.witness.json` crutches in prose/Lean with **chamber-wide algebraic Gröbner test-set theorems** (`c \\cdot (g^+ - g^-) > 0` on finite $\\mathcal{G}_k$).\n  2. Automatically generates **odd–even nuclear pairing staggering** and Wigner $N=Z$ cusps via exact integer remainder monomers ($u \\in \\mathbb{N}^m$, avoiding half-$\\alpha$ continuous LP relaxation artifacts).\n  3. Unifies ordering switches ($A < 4 \\leftrightarrow A \\ge 4$), magic-shell separation-energy kinks ($w_s = 0$ wall in $\\Gamma(A)$), and $\\alpha$-fission/decay thresholds ($Q_\\alpha = 0$ facet flipping $x_{\\mathrm{dau}} x_\\alpha \\leftrightarrow x_{\\mathrm{par}}$) as **Sturmfels–Thomas Gröbner flips**.\n\n---\n\n## Additional Attributions Required\n- **Pasquale Conti & Patrizia Gianni (1991)** (*AAECC-9*, LNCS 539, 130–139: toric Buchberger algorithm for integer programming).\n- **Jack E. Graver (1975)** (*Math. Programming* 9, 207–226: universal Graver test sets $\\mathrm{Gr}_A$).\n- **Bernd Sturmfels & Rekha R. Thomas (1997)** (*Math. Programming* 77, 357–387) & **Rekha R. Thomas (1995, 2006)** (Gröbner fans, state polytope $\\mathrm{St}(A)$ edge directions = universal Gröbner basis, local wall-ideal Gröbner flips).\n- **Louis J. Billera, Israel M. Gel'fand & Bernd Sturmfels (1990)** and **Israel M. Gel'fand, Mikhail M. Kapranov & Andrei V. Zelevinsky (1994)** (secondary polytopes, Gale-dual regular triangulations, bistellar flips).\n\n## Verified Symbolic Enumeration & Owner Decision (`2026-11-23`, Options 1 + 2 + 3 Approved)\n\n1. **Exact Symbolic Enumeration of `A_0 = [[1,0,1,1,2,2],[0,1,1,2,1,2]]` (`p, n, d, t, h, alpha`):**\n   - Graver basis `|Gr_{A_0}| = 28` unsigned primitive binomials (`56` signed vectors); `17` unsigned circuits (`34` signed).\n   - Universal Gröbner Basis `|U_{A_0}| = 27` unsigned binomials (`54` signed; sole non-UGB Graver element: `x_alpha - x_p x_n x_d`).\n   - Exact Gröbner fan: **`73` full-dimensional chambers** in `R^6 / row(A_0) ~= R^4`.\n   - **Exact Physical Chamber Coincidence:** `QOU bare q_0`, `QOU tower q_0`, and experimental `AME2020` ALL lie strictly inside the **same chamber `C_phys`**, bounded by 5 irredundant facet walls (`B_alpha - 2 B_h >= 0` [+9.750 MeV QOU vs +12.860 MeV AME], `B_alpha - 2 B_t >= 0` [+8.055 vs +11.332 MeV], `B_t - B_d >= 0` [+7.134 vs +6.257 MeV], `B_h - B_d >= 0` [+6.287 vs +5.493 MeV], `B_d >= 0` [+2.051 vs +2.225 MeV]), with an **11-rule minimal reduced Gröbner basis `G_phys`**.\n2. **Two-Stage Confinement Architecture (Owner Approved Options 1 + 2 + 3, Dispatched to Worker 11 on `claude/lp-bootstrap-prior-art-dual-gaps-20261123`):**\n   - **Layer 1 (`HeckeGS`, §3.3, §9.5, §12.1):** Enforces colour confinement as the column-alphabet filter (`SU(3)_c` singlets only; `q_local -> q_gold = 1/phi^2` modifies the alphabet at QGP deconfinement).\n   - **Layer 2 (`ChamberGS`, §12.2, §12.4-12.5, §15.14-15.15):** Enforces nuclear confinement / stability selection via Sturmfels-Thomas binomial arrow orientation (`x_A x_B -> x_{AB}` bound vs `x_{AB} -> x_A x_B` at drip lines `^5He -> alpha + n`, `^8Be -> 2 alpha` paired with degree-3 Hoyle `x_alpha^3 -> x_{12C}`, and `Z >= 84` alpha-fission), refining `periodic-table-demand-conjecture.md:40`.\n\n\nClaimed by claude/lp-bootstrap-prior-art-dual-gaps-20261123 (2026-11-23)\nPR #9210 opened on claude/lp-bootstrap-prior-art-dual-gaps-20261123 (f89375881ae6)\n\nVerified 100% merged on origin/main in PR #9210 (9ce8d04d27a): NuclearChamberGS.lean (485 lines, 0 sorry) + 73-chamber C_phys coincidence witness + blocks."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-h6ef/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Layer-2 ChamberGS architecture: explicit nuclear motif conservation matrix A, universal Grobner / Graver basis, odd-even monomer staggering &amp; capacitated Mayer-Jensen shell flips</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h6ef--layer-2-chambergs-architecture-explicit-nuclear-mo.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h6ef--layer-2-chambergs-architecture-explicit-nuclear-mo.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h6ef</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qzvs/">Epic: CFT and Nakayama-Twisted Frobenius L2 Closure Wave (Charge, Binding, Beta, Mass, Downstream Audit)</a> <code>qou-qzvs</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-anx0/">EPIC: Consolidate All 14 Monograph Appendices/Annexes &amp; Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds &amp; CODATA/PDG/AME2020 Errors)</a> <code>qou-anx0</code></li><li><a href="../qou-mba8/">Post-Stabilization Algorithms Annex Overhaul &amp; Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)</a> <code>qou-mba8</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T19:37:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T02:28:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Summary &#x26; Purpose</h2>
+<p>Formalize and compute the <strong>Layer-1 vs. Layer-2 architectural split</strong> for QOU nuclear &#x26; atomic assembly using <strong>Bernd Sturmfels &#x26; Rekha R. Thomas (1997)</strong> parametric integer programming, toric ideals $I_A$, Graver / universal Gröbner test sets, and capacitated Mayer–Jensen shell slack variables:</p>
+<ul>
+<li><strong>Layer 1 (<code>HeckeGS</code> — Microscopic Noncommutative Braid Layer):</strong> Confluent Bokut–Shiao / Kang–Lee–Lee–Oh Gröbner–Shirshov reduction in $H_n(q) \twoheadrightarrow TL_n(q)$ computes exact rational trace polynomials $\mathrm{tr}_D(w)(q)$ of elementary motifs (unchanged, already sorry-free).</li>
+<li><strong>Layer 2 (<code>ChamberGS</code> — Macroscopic Motif &#x26; Capacitated-Shell Integer Program):</strong> Assembling $(Z, N)$ out of elementary motifs $u \in \mathbb{N}^m$ (nucleons, deuteron/triton/helion/$\alpha$ clusters, pair bonds, plus Mayer–Jensen shell-capacity slack variables $u_s + w_s = C_s$ for $C_s \in {2, 6, 12, 8, 22, 32, 44}$) under linear conservation $A u = b(Z, N)$ is a <strong>parametric integer program $\mathrm{IP}_{A, c(Z,N,q_0)}(b)$</strong>:
+<ol>
+<li>Replaces per-isotope <code>clarabel-mpfr</code> <code>.witness.json</code> crutches in prose/Lean with <strong>chamber-wide algebraic Gröbner test-set theorems</strong> (<code>c \cdot (g^+ - g^-) > 0</code> on finite $\mathcal{G}_k$).</li>
+<li>Automatically generates <strong>odd–even nuclear pairing staggering</strong> and Wigner $N=Z$ cusps via exact integer remainder monomers ($u \in \mathbb{N}^m$, avoiding half-$\alpha$ continuous LP relaxation artifacts).</li>
+<li>Unifies ordering switches ($A &#x3C; 4 \leftrightarrow A \ge 4$), magic-shell separation-energy kinks ($w_s = 0$ wall in $\Gamma(A)$), and $\alpha$-fission/decay thresholds ($Q_\alpha = 0$ facet flipping $x_{\mathrm{dau}} x_\alpha \leftrightarrow x_{\mathrm{par}}$) as <strong>Sturmfels–Thomas Gröbner flips</strong>.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2>Additional Attributions Required</h2>
+<ul>
+<li><strong>Pasquale Conti &#x26; Patrizia Gianni (1991)</strong> (<em>AAECC-9</em>, LNCS 539, 130–139: toric Buchberger algorithm for integer programming).</li>
+<li><strong>Jack E. Graver (1975)</strong> (<em>Math. Programming</em> 9, 207–226: universal Graver test sets $\mathrm{Gr}_A$).</li>
+<li><strong>Bernd Sturmfels &#x26; Rekha R. Thomas (1997)</strong> (<em>Math. Programming</em> 77, 357–387) &#x26; <strong>Rekha R. Thomas (1995, 2006)</strong> (Gröbner fans, state polytope $\mathrm{St}(A)$ edge directions = universal Gröbner basis, local wall-ideal Gröbner flips).</li>
+<li><strong>Louis J. Billera, Israel M. Gel'fand &#x26; Bernd Sturmfels (1990)</strong> and <strong>Israel M. Gel'fand, Mikhail M. Kapranov &#x26; Andrei V. Zelevinsky (1994)</strong> (secondary polytopes, Gale-dual regular triangulations, bistellar flips).</li>
+</ul>
+<h2>Verified Symbolic Enumeration &#x26; Owner Decision (<code>2026-11-23</code>, Options 1 + 2 + 3 Approved)</h2>
+<ol>
+<li><strong>Exact Symbolic Enumeration of <code>A_0 = [[1,0,1,1,2,2],[0,1,1,2,1,2]]</code> (<code>p, n, d, t, h, alpha</code>):</strong>
+<ul>
+<li>Graver basis <code>|Gr_{A_0}| = 28</code> unsigned primitive binomials (<code>56</code> signed vectors); <code>17</code> unsigned circuits (<code>34</code> signed).</li>
+<li>Universal Gröbner Basis <code>|U_{A_0}| = 27</code> unsigned binomials (<code>54</code> signed; sole non-UGB Graver element: <code>x_alpha - x_p x_n x_d</code>).</li>
+<li>Exact Gröbner fan: <strong><code>73</code> full-dimensional chambers</strong> in <code>R^6 / row(A_0) ~= R^4</code>.</li>
+<li><strong>Exact Physical Chamber Coincidence:</strong> <code>QOU bare q_0</code>, <code>QOU tower q_0</code>, and experimental <code>AME2020</code> ALL lie strictly inside the <strong>same chamber <code>C_phys</code></strong>, bounded by 5 irredundant facet walls (<code>B_alpha - 2 B_h >= 0</code> [+9.750 MeV QOU vs +12.860 MeV AME], <code>B_alpha - 2 B_t >= 0</code> [+8.055 vs +11.332 MeV], <code>B_t - B_d >= 0</code> [+7.134 vs +6.257 MeV], <code>B_h - B_d >= 0</code> [+6.287 vs +5.493 MeV], <code>B_d >= 0</code> [+2.051 vs +2.225 MeV]), with an <strong>11-rule minimal reduced Gröbner basis <code>G_phys</code></strong>.</li>
+</ul>
+</li>
+<li><strong>Two-Stage Confinement Architecture (Owner Approved Options 1 + 2 + 3, Dispatched to Worker 11 on <code>claude/lp-bootstrap-prior-art-dual-gaps-20261123</code>):</strong>
+<ul>
+<li><strong>Layer 1 (<code>HeckeGS</code>, §3.3, §9.5, §12.1):</strong> Enforces colour confinement as the column-alphabet filter (<code>SU(3)_c</code> singlets only; <code>q_local -> q_gold = 1/phi^2</code> modifies the alphabet at QGP deconfinement).</li>
+<li><strong>Layer 2 (<code>ChamberGS</code>, §12.2, §12.4-12.5, §15.14-15.15):</strong> Enforces nuclear confinement / stability selection via Sturmfels-Thomas binomial arrow orientation (<code>x_A x_B -> x_{AB}</code> bound vs <code>x_{AB} -> x_A x_B</code> at drip lines <code>^5He -> alpha + n</code>, <code>^8Be -> 2 alpha</code> paired with degree-3 Hoyle <code>x_alpha^3 -> x_{12C}</code>, and <code>Z >= 84</code> alpha-fission), refining <code>periodic-table-demand-conjecture.md:40</code>.</li>
+</ul>
+</li>
+</ol>
+<p>Claimed by claude/lp-bootstrap-prior-art-dual-gaps-20261123 (2026-11-23)
+PR #9210 opened on claude/lp-bootstrap-prior-art-dual-gaps-20261123 (f89375881ae6)</p>
+<p>Verified 100% merged on origin/main in PR #9210 (9ce8d04d27a): NuclearChamberGS.lean (485 lines, 0 sorry) + 73-chamber C_phys coincidence witness + blocks.</p>
+
+</section>
+</body>
+</html>

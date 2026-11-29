@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier C: family chains — one chain drains many witnesses (dgpc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "dgpc",
+  "dcterms:title": "Tier C: family chains — one chain drains many witnesses",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-18T21:00:00Z",
+  "dcterms:modified": "2026-11-29T10:23:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dgpc--tier-c-family-chains.md"
+  },
+  "dcterms:description": "Parent dgap. 66 witnesses across producers that emit MORE THAN ONE witness. The audit matches\nproducers by BASENAME, so one `script:` note in one chain claims the whole family — highest\nyield per chain authored.\n\nQueue (re-run the categorizer for current counts):\n  26  _habiro_coefficient_extract.py\n   6  nucleus_real_sdp.py\n   4  compute_atom_chi_rust.py\n   4  chi_at_q0_via_matrix_m_mpfr.py\n   3  bar_pairing_binding_observable.py\n   3  chi_via_rust_lossless.py\n   2  A_operator_extract_at_level.py / alpha_k_jones_markov_h3.py / _h4.py / others\n\nDONE: canonical_isotope_witness.py (120 shards) — see the worked example in the program doc\nfor what a composition chain may and may not claim.\n\n---\n2026-08-18 PROGRESS. Two families drained (branch claude/dgpc-habiro-family-chain-2026-08-18):\n - canonical_isotope_witness.py  -> 122 witnesses (composition/orchestration chain)\n - _habiro_coefficient_extract.py -> 26 witnesses (genuine symbolic extraction: Phase 5q closed\n   form -> u=q^(1/2) rational form -> sequential cyclotomic division into the Habiro basis\n   (u;u)_m, with the witnesses' own falsifiable checks all_integral + reconstruction_matches\n   + tr_M_at_q0_rel_err = 0)\nTrust audit: derivation-backed 7 -> 155; computational-only 2630 -> 1722.\n\nMETHOD NOTE (cost me a wrong conclusion, worth recording): I first judged the 27 habiro\nwitnesses \"thin\" because a quick check looked for habiro_coefficients under data.{...}. These\nwitnesses carry it at the TOP LEVEL. The witnesses are rich; the check was wrong. Inspect a\nfull witness before concluding a family is empty -- and note the two families needed DIFFERENT\nchain shapes (composition vs extraction), so shape must be read per family, never assumed.\n\nREMAINING families are small (6, 4, 4, 3, 3, then 2s) -- diminishing yield per chain authored.\nAfter these, tier D (per-compute authoring) is where the bulk sits.\n\n\n## 2026-08-19 — batch 2 (PR #5289)\n\nDrained: `nucleus_real_sdp.py` (6) + the sign-only chi family (7).\n**1723 -> 1710** computational-only; derivation-backed 161 -> 168.\n\n**The categorizer's families are not always one derivation.** Four\nproducers group as \"chi\" by basename; only two share a derivation.\nMeasured, not read off docstrings (which are stale on precision):\n\n| producer | deuteron chi^(6) | convention | in chain? |\n|---|---|---|---|\n| `chi_at_q0_via_matrix_m_mpfr` | 11.02137498091048471910 = q_0^23 | sign-only | yes |\n| `chi_via_rust_lossless` | (5Li/6Li; same convention, declared) | sign-only | yes |\n| `compute_atom_chi_rust` | 1.55987030806094099130 | averaged | **no** |\n| `derived_chi_catalogue_matrix_m_mpfr` | (mu_p/mu_n LR factorisation) | different construction; its 2 witnesses sit on DIFFERENT q0 pins | **no** |\n\nThe `q_0^23` identity cross-checks against the crossing count already in\n`atomic-braid-recipe-d.derivation.json` — an independent confirmation the\nchain now records as its step 5.\n\n**Rule for the rest of the queue:** before authoring a family chain,\ncheck that the family shares a *derivation*, not just a producer prefix.\nMerging on the prefix is the arity conflation AGENTS.md warns about.\n\n### Two tool defects found while running the preflights (both fixed in #5289)\n\n1. `derivation_chain_validator.py` re-evaluated `c-q-q0` against the\n   module-level (proton) `Q_0` while the chain declares the muon pin —\n   a layer straddle. `c_q` amplifies ~10x, so the 11.5 ppb mu-p tension\n   read as `rel_diff 1.16e-07` and the chain had been **FAILING on main**.\n   Now validates at the pin the chain declares.\n2. `mpf_context_dps_audit.py` walked `.claude/worktrees/`, so\n   `precision-gates.sh` was **RED for every agent in this container** on\n   findings from a sibling branch's checkout. Excluded.\n\n### Remaining tier C (~21 witnesses, all families <= 4)\n\n`compute_atom_chi_rust` (4, averaged convention — own chain),\n`derived_chi_catalogue_matrix_m_mpfr` (2, own chain),\n`bar_pairing_binding_observable` (3), `chi_via_rust_lossless` [drained],\nthen 2s. **Yield has flattened**: batch 1 was 26/chain, batch 2 was 6-7,\nthe rest are 2-4. Worth asking whether the tier-D boundary (1233\nsingletons) or the tier-E provenance triage (186 orphans) is the better\nnext spend before grinding 2-witness chains.\n\n\n## 2026-08-19 — tier-E orphan triage (owner: \"move those without provenance into _deprecated/\")\n\n**1711 -> 1698** computational-only; **E-orphan 186 -> 169**.\n\n- **13 deprecated** (`git mv`, never `git rm`): scriptFile null, no producer\n  under any name/suffix, zero refs outside the six inventory witnesses.\n- **4 recovered** as false orphans — the categorizer had three\n  over-reporting defects (scanned only `computations/`, only `*.py`,\n  and guessed `.py` unconditionally so `substrate/*.sage` producers\n  sitting beside their own witness did not match). Fixed.\n- **6 rescued from the move** by checking f-string templates, not just\n  literal basenames: `chi-{atom}(-free)-h{n}-at-qinv-50dps` is written AND\n  read by `bar_pairing_binding_observable.py`. **A witness whose name is\n  built by an f-string is invisible to basename analysis** — general lesson.\n- **1 frozen**: `binding-lp-delta-audit` scores dead but is named in an\n  OPEN devil's-advocate objection (wave4, `null-dual`).\n\n### The finding that needs its own bean\n\n**147 of the 186 orphans are read by live code** — `aK_via_lp_dual.py`,\n`low_isotopes_binding_sweep.py`, `binding_depth_stratified_lr.py`, a content\nblock (`mba-step09b-per-isotope-binding.ts`), a Lean file, and\n`content/values/registry.ts` (the witnessed-values registry). A value flows\ninto the paper from a file **nobody can regenerate**. Worse than either dead\nor healthy; not a retirement job. Needs: reconstruct the producer, or freeze\nthe witness explicitly as a declared constant input.\n\nAudit: `docs/audits/2026-08-19-tier-e-orphan-triage.md`\n\n\n## 2026-08-19 — Parts 2-4: provenance trace + the gate that let it through\n\n**One real paper defect.** `content/values/registry.ts` pins\n`B_4He_AME_MeV = 28.295674` from a producerless artifact; the corpus's own\nAME2020 source says `28.295673`, and all five compute consumers use the AME\nvalue. **The paper prints a different last digit than the compute layer.**\nWhich digit is right needs the actual AME table — a back-of-envelope from mass\nexcesses gave a third value (~28.29566). This is the `fvxq` UNSAFE class.\n\nSource: commit `e52487a2` (2026-04-20) records that run as a FAILURE\n(\"blows up to 1.98M MeV\"); the registry pins its experimental **by-product**\nfield. Producer never committed.\n\n**The gate.** `witness_provenance_audit.classify` scored by emptiness, and a\nprose marker is a non-empty string — so the I14 campaign reached\n`completeness_ratio: 1.00` partly by *writing* the marker. Fixed: a prose\n`scriptFile` now counts as missing. `PROV_MISSING 49 -> 54`, completeness\n`0.981 -> 0.979`. Five surface, including both paper-facing ones and three not\npreviously known.\n\n**Caught my own over-fire before shipping:** the first version ran the prose\npredicate over all of `REQUIRED_FIELDS` and flagged 49 `engine` descriptions\n(`\"sympy + pyhecke_native\"`). Restricted to `PATH_VALUED_FIELDS`.\n\n**Retracted:** the `rho-k-markov-multiplicativity` \"PROVED\" flag. Live witness,\nlive producer, and the content correctly cites Wenzl 1988 Thm 5 as the proof\nwith the witness as corroboration. It only *looked* producerless because a\n`_deprecated/` twin made the resolver's uniqueness test ambiguous.\n\n### The pattern worth carrying forward\n\nFour instances, two directories that must never appear in an audit's repo-wide\n`rglob`: **`.claude/`** (checkouts of other branches) and **`_deprecated/`**\n(retired copies). Both are invisible in review and both fail *toward* the\ndangerous verdict — a phantom red that trains agents to skip a gate, or a false\norphan whose recommended disposition is deletion.\n\n### Tier-E accounting, Parts 1-4\n\n`186 -> 134`. **28% tool error, 7% genuinely dead, 65% load-bearing.**\n\nOpen owner decisions: re-point `B_4He_AME_MeV` (gated on `fvxq`); downgrade or\nreconstruct the two `mba-step02` blocks at `status: \"verified\"`; which of the\nfive prose witnesses belong on the acknowledged floor.\n\n\n\n## Reclassified 2026-09-05 — mechanical backlog, misfiled into an owner-gated cluster\n\nThis is a Tier-C drain queue with per-family counts and recorded progress (two\nfamilies drained on `claude/dgpc-habiro-family-chain-2026-08-18`). There is no\ndecision in it. It was swept into owner-gated Cluster 7 as \"a `status:\nverified` downgrade\", which is a step *inside* the work, not a question for the\nauthor. Off the owner-gated queue; ordinary backlog.\n\n\n## Correction to my reclassification note above (2026-09-05)\n\nThe note says *\"There is no decision in it.\"* That is right about the thing\nCluster 7 attributed to this bean (a `status: verified` downgrade, which is a\nstep inside the work) and **wrong about the bean as a whole**. The Tier-E\naccounting at the end names three open owner decisions:\n\n- re-point `B_4He_AME_MeV` (gated on `fvxq`);\n- downgrade or reconstruct the two `mba-step02` blocks at `status: \"verified\"`;\n- which of the five prose witnesses belong on the acknowledged floor.\n\nThose are real and they stay. What does not belong on the owner-gated queue is\nthe **drain** — the family-chain work itself, which is mechanical and has\nrecorded progress. Stays open as backlog; the three decisions above are its own,\nnot Cluster 7's.\n\n**Its transferable finding is worth more than its queue position**, and it is\nthe same family as today's detector work: two directories must never appear in\nan audit's repo-wide `rglob` — **`.claude/`** (checkouts of other branches) and\n**`_deprecated/`** (retired copies) — because both are invisible in review and\nboth fail *toward* the dangerous verdict: a phantom red that trains agents to\nskip a gate, or a false orphan whose recommended disposition is deletion. Its\nTier-E accounting quantifies that: `186 → 134`, **28 % tool error**, 7 %\ngenuinely dead, 65 % load-bearing.\n\nCompare today's vacuity-detector blind spot (a reducible `abbrev` made a\nverbatim self-assuming projection character-different, so the cleanest instance\nof four went unreported). Same shape: the detector was right about what it\nmeasured and blind to how the tree was spelled.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- **Round 94 PR (`litlfred/qou#8500`)**: Formalized `FamilyChainErrorPartitionLedger`, `canonicalFamilyChainErrorPartitionLedger`, `family_chain_three_way_decomposition`, and `family_chain_cubic_factorization` in `QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot` with 80-dps witness (`HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/dgpc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Tier C: family chains — one chain drains many witnesses</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dgpc--tier-c-family-chains.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/dgpc--tier-c-family-chains.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>dgpc</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-18T21:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent dgap. 66 witnesses across producers that emit MORE THAN ONE witness. The audit matches
+producers by BASENAME, so one <code>script:</code> note in one chain claims the whole family — highest
+yield per chain authored.</p>
+<p>Queue (re-run the categorizer for current counts):
+26  _habiro_coefficient_extract.py
+6  nucleus_real_sdp.py
+4  compute_atom_chi_rust.py
+4  chi_at_q0_via_matrix_m_mpfr.py
+3  bar_pairing_binding_observable.py
+3  chi_via_rust_lossless.py
+2  A_operator_extract_at_level.py / alpha_k_jones_markov_h3.py / _h4.py / others</p>
+<p>DONE: canonical_isotope_witness.py (120 shards) — see the worked example in the program doc
+for what a composition chain may and may not claim.</p>
+<hr>
+<p>2026-08-18 PROGRESS. Two families drained (branch claude/dgpc-habiro-family-chain-2026-08-18):</p>
+<ul>
+<li>canonical_isotope_witness.py  -> 122 witnesses (composition/orchestration chain)</li>
+<li>_habiro_coefficient_extract.py -> 26 witnesses (genuine symbolic extraction: Phase 5q closed
+form -> u=q^(1/2) rational form -> sequential cyclotomic division into the Habiro basis
+(u;u)_m, with the witnesses' own falsifiable checks all_integral + reconstruction_matches
+<ul>
+<li>tr_M_at_q0_rel_err = 0)
+Trust audit: derivation-backed 7 -> 155; computational-only 2630 -> 1722.</li>
+</ul>
+</li>
+</ul>
+<p>METHOD NOTE (cost me a wrong conclusion, worth recording): I first judged the 27 habiro
+witnesses "thin" because a quick check looked for habiro_coefficients under data.{...}. These
+witnesses carry it at the TOP LEVEL. The witnesses are rich; the check was wrong. Inspect a
+full witness before concluding a family is empty -- and note the two families needed DIFFERENT
+chain shapes (composition vs extraction), so shape must be read per family, never assumed.</p>
+<p>REMAINING families are small (6, 4, 4, 3, 3, then 2s) -- diminishing yield per chain authored.
+After these, tier D (per-compute authoring) is where the bulk sits.</p>
+<h2>2026-08-19 — batch 2 (PR #5289)</h2>
+<p>Drained: <code>nucleus_real_sdp.py</code> (6) + the sign-only chi family (7).
+<strong>1723 -> 1710</strong> computational-only; derivation-backed 161 -> 168.</p>
+<p><strong>The categorizer's families are not always one derivation.</strong> Four
+producers group as "chi" by basename; only two share a derivation.
+Measured, not read off docstrings (which are stale on precision):</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>deuteron chi^(6)</th>
+<th>convention</th>
+<th>in chain?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chi_at_q0_via_matrix_m_mpfr</code></td>
+<td>11.02137498091048471910 = q_0^23</td>
+<td>sign-only</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>chi_via_rust_lossless</code></td>
+<td>(5Li/6Li; same convention, declared)</td>
+<td>sign-only</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>compute_atom_chi_rust</code></td>
+<td>1.55987030806094099130</td>
+<td>averaged</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>derived_chi_catalogue_matrix_m_mpfr</code></td>
+<td>(mu_p/mu_n LR factorisation)</td>
+<td>different construction; its 2 witnesses sit on DIFFERENT q0 pins</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>q_0^23</code> identity cross-checks against the crossing count already in
+<code>atomic-braid-recipe-d.derivation.json</code> — an independent confirmation the
+chain now records as its step 5.</p>
+<p><strong>Rule for the rest of the queue:</strong> before authoring a family chain,
+check that the family shares a <em>derivation</em>, not just a producer prefix.
+Merging on the prefix is the arity conflation AGENTS.md warns about.</p>
+<h3>Two tool defects found while running the preflights (both fixed in #5289)</h3>
+<ol>
+<li><code>derivation_chain_validator.py</code> re-evaluated <code>c-q-q0</code> against the
+module-level (proton) <code>Q_0</code> while the chain declares the muon pin —
+a layer straddle. <code>c_q</code> amplifies ~10x, so the 11.5 ppb mu-p tension
+read as <code>rel_diff 1.16e-07</code> and the chain had been <strong>FAILING on main</strong>.
+Now validates at the pin the chain declares.</li>
+<li><code>mpf_context_dps_audit.py</code> walked <code>.claude/worktrees/</code>, so
+<code>precision-gates.sh</code> was <strong>RED for every agent in this container</strong> on
+findings from a sibling branch's checkout. Excluded.</li>
+</ol>
+<h3>Remaining tier C (~21 witnesses, all families &#x3C;= 4)</h3>
+<p><code>compute_atom_chi_rust</code> (4, averaged convention — own chain),
+<code>derived_chi_catalogue_matrix_m_mpfr</code> (2, own chain),
+<code>bar_pairing_binding_observable</code> (3), <code>chi_via_rust_lossless</code> [drained],
+then 2s. <strong>Yield has flattened</strong>: batch 1 was 26/chain, batch 2 was 6-7,
+the rest are 2-4. Worth asking whether the tier-D boundary (1233
+singletons) or the tier-E provenance triage (186 orphans) is the better
+next spend before grinding 2-witness chains.</p>
+<h2>2026-08-19 — tier-E orphan triage (owner: "move those without provenance into _deprecated/")</h2>
+<p><strong>1711 -> 1698</strong> computational-only; <strong>E-orphan 186 -> 169</strong>.</p>
+<ul>
+<li><strong>13 deprecated</strong> (<code>git mv</code>, never <code>git rm</code>): scriptFile null, no producer
+under any name/suffix, zero refs outside the six inventory witnesses.</li>
+<li><strong>4 recovered</strong> as false orphans — the categorizer had three
+over-reporting defects (scanned only <code>computations/</code>, only <code>*.py</code>,
+and guessed <code>.py</code> unconditionally so <code>substrate/*.sage</code> producers
+sitting beside their own witness did not match). Fixed.</li>
+<li><strong>6 rescued from the move</strong> by checking f-string templates, not just
+literal basenames: <code>chi-{atom}(-free)-h{n}-at-qinv-50dps</code> is written AND
+read by <code>bar_pairing_binding_observable.py</code>. <strong>A witness whose name is
+built by an f-string is invisible to basename analysis</strong> — general lesson.</li>
+<li><strong>1 frozen</strong>: <code>binding-lp-delta-audit</code> scores dead but is named in an
+OPEN devil's-advocate objection (wave4, <code>null-dual</code>).</li>
+</ul>
+<h3>The finding that needs its own bean</h3>
+<p><strong>147 of the 186 orphans are read by live code</strong> — <code>aK_via_lp_dual.py</code>,
+<code>low_isotopes_binding_sweep.py</code>, <code>binding_depth_stratified_lr.py</code>, a content
+block (<code>mba-step09b-per-isotope-binding.ts</code>), a Lean file, and
+<code>content/values/registry.ts</code> (the witnessed-values registry). A value flows
+into the paper from a file <strong>nobody can regenerate</strong>. Worse than either dead
+or healthy; not a retirement job. Needs: reconstruct the producer, or freeze
+the witness explicitly as a declared constant input.</p>
+<p>Audit: <code>docs/audits/2026-08-19-tier-e-orphan-triage.md</code></p>
+<h2>2026-08-19 — Parts 2-4: provenance trace + the gate that let it through</h2>
+<p><strong>One real paper defect.</strong> <code>content/values/registry.ts</code> pins
+<code>B_4He_AME_MeV = 28.295674</code> from a producerless artifact; the corpus's own
+AME2020 source says <code>28.295673</code>, and all five compute consumers use the AME
+value. <strong>The paper prints a different last digit than the compute layer.</strong>
+Which digit is right needs the actual AME table — a back-of-envelope from mass
+excesses gave a third value (~28.29566). This is the <code>fvxq</code> UNSAFE class.</p>
+<p>Source: commit <code>e52487a2</code> (2026-04-20) records that run as a FAILURE
+("blows up to 1.98M MeV"); the registry pins its experimental <strong>by-product</strong>
+field. Producer never committed.</p>
+<p><strong>The gate.</strong> <code>witness_provenance_audit.classify</code> scored by emptiness, and a
+prose marker is a non-empty string — so the I14 campaign reached
+<code>completeness_ratio: 1.00</code> partly by <em>writing</em> the marker. Fixed: a prose
+<code>scriptFile</code> now counts as missing. <code>PROV_MISSING 49 -> 54</code>, completeness
+<code>0.981 -> 0.979</code>. Five surface, including both paper-facing ones and three not
+previously known.</p>
+<p><strong>Caught my own over-fire before shipping:</strong> the first version ran the prose
+predicate over all of <code>REQUIRED_FIELDS</code> and flagged 49 <code>engine</code> descriptions
+(<code>"sympy + pyhecke_native"</code>). Restricted to <code>PATH_VALUED_FIELDS</code>.</p>
+<p><strong>Retracted:</strong> the <code>rho-k-markov-multiplicativity</code> "PROVED" flag. Live witness,
+live producer, and the content correctly cites Wenzl 1988 Thm 5 as the proof
+with the witness as corroboration. It only <em>looked</em> producerless because a
+<code>_deprecated/</code> twin made the resolver's uniqueness test ambiguous.</p>
+<h3>The pattern worth carrying forward</h3>
+<p>Four instances, two directories that must never appear in an audit's repo-wide
+<code>rglob</code>: <strong><code>.claude/</code></strong> (checkouts of other branches) and <strong><code>_deprecated/</code></strong>
+(retired copies). Both are invisible in review and both fail <em>toward</em> the
+dangerous verdict — a phantom red that trains agents to skip a gate, or a false
+orphan whose recommended disposition is deletion.</p>
+<h3>Tier-E accounting, Parts 1-4</h3>
+<p><code>186 -> 134</code>. <strong>28% tool error, 7% genuinely dead, 65% load-bearing.</strong></p>
+<p>Open owner decisions: re-point <code>B_4He_AME_MeV</code> (gated on <code>fvxq</code>); downgrade or
+reconstruct the two <code>mba-step02</code> blocks at <code>status: "verified"</code>; which of the
+five prose witnesses belong on the acknowledged floor.</p>
+<h2>Reclassified 2026-09-05 — mechanical backlog, misfiled into an owner-gated cluster</h2>
+<p>This is a Tier-C drain queue with per-family counts and recorded progress (two
+families drained on <code>claude/dgpc-habiro-family-chain-2026-08-18</code>). There is no
+decision in it. It was swept into owner-gated Cluster 7 as "a <code>status: verified</code> downgrade", which is a step <em>inside</em> the work, not a question for the
+author. Off the owner-gated queue; ordinary backlog.</p>
+<h2>Correction to my reclassification note above (2026-09-05)</h2>
+<p>The note says <em>"There is no decision in it."</em> That is right about the thing
+Cluster 7 attributed to this bean (a <code>status: verified</code> downgrade, which is a
+step inside the work) and <strong>wrong about the bean as a whole</strong>. The Tier-E
+accounting at the end names three open owner decisions:</p>
+<ul>
+<li>re-point <code>B_4He_AME_MeV</code> (gated on <code>fvxq</code>);</li>
+<li>downgrade or reconstruct the two <code>mba-step02</code> blocks at <code>status: "verified"</code>;</li>
+<li>which of the five prose witnesses belong on the acknowledged floor.</li>
+</ul>
+<p>Those are real and they stay. What does not belong on the owner-gated queue is
+the <strong>drain</strong> — the family-chain work itself, which is mechanical and has
+recorded progress. Stays open as backlog; the three decisions above are its own,
+not Cluster 7's.</p>
+<p><strong>Its transferable finding is worth more than its queue position</strong>, and it is
+the same family as today's detector work: two directories must never appear in
+an audit's repo-wide <code>rglob</code> — <strong><code>.claude/</code></strong> (checkouts of other branches) and
+<strong><code>_deprecated/</code></strong> (retired copies) — because both are invisible in review and
+both fail <em>toward</em> the dangerous verdict: a phantom red that trains agents to
+skip a gate, or a false orphan whose recommended disposition is deletion. Its
+Tier-E accounting quantifies that: <code>186 → 134</code>, <strong>28 % tool error</strong>, 7 %
+genuinely dead, 65 % load-bearing.</p>
+<p>Compare today's vacuity-detector blind spot (a reducible <code>abbrev</code> made a
+verbatim self-assuming projection character-different, so the cleanest instance
+of four went unreported). Same shape: the detector was right about what it
+measured and blind to how the tree was spelled.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li><strong>Round 94 PR (<code>litlfred/qou#8500</code>)</strong>: Formalized <code>FamilyChainErrorPartitionLedger</code>, <code>canonicalFamilyChainErrorPartitionLedger</code>, <code>family_chain_three_way_decomposition</code>, and <code>family_chain_cubic_factorization</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

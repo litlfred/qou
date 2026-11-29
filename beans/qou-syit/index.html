@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unified_low_isotope_predictor: committed witness is 24.8x stale AND its refresh is blocked by the raw-float64 ratchet (qou-syit)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-syit",
+  "dcterms:title": "unified_low_isotope_predictor: committed witness is 24.8x stale AND its refresh is blocked by the raw-float64 ratchet",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T16:32:15Z",
+  "dcterms:modified": "2026-11-27T15:16:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-syit--unified-low-isotope-predictor-committed-witness-is.md"
+  },
+  "dcterms:description": "Measured 2026-08-26 while answering \"are all witnesses and their dependencies\nupdated?\" on the low-isotope dashboard. Tree was clean before and after; every\nre-run below was restored with `git checkout -- computations/`.\n\n## The finding\n\n`computations/unified-low-isotope-predictor.witness.json` is self-stale\n(`scriptHash eba70b193ab6 -> a84f7373d484`), computed 2026-07-05, and its\nrecorded `commitSha 6949424f7a` resolves to nothing — bucket `rewritten` in\n`witness_staleness_triage.py`, so \"diff the producer first\" is unrunnable and a\nre-run is the only way to decide it.\n\nRe-ran it. **It moves, hard.** Masked leaf diff (volatile keys removed:\ncomputedAt/timestamp/durationMs/commitSha/scriptHash/environment/...):\n**49 of 148 fields moved.**\n\n    .data.isotopes[0].B_pred_MeV   -10570.825368453634 -> -261780.8500515504\n    .data.isotopes[0].err_pct      -475285.92          -> -11767825.77\n    .data.isotopes[1].B_pred_MeV   -14509.157577614    -> -340647.044194764\n\nThat is a **24.8x** move on the headline predicted binding. (Both values are\nalready nonsense as physics — a binding energy of -10 GeV — so this producer is\nexploratory whatever its state; the point is that the committed witness does not\ndescribe the committed producer.)\n\n## Why it cannot simply be refreshed\n\nThe re-run emits, on stdout, a live gate warning:\n\n    raw-float64: unified-low-isotope-predictor.witness.json: 70 raw float64\n    field(s) would enter the witness -- .parameters.q_0, .parameters.m_e_MeV,\n    .parameters.Q_beta_n_MeV, .parameters.E_0_MeV_per_cat,\n    .parameters.tr_M_proton_at_q_0, .parameters.tr_M_neutron_at_q_0,\n    .data.isotopes[0].T1_descended, .data.isotopes[0].T4_frobenius ...\n\nSo refreshing this witness would land **70 raw float64 fields** on `main`, which\nthe NO-FLOAT64 ratchet forbids and which `scripts/precommit-precision-warn.sh`\nwould flag on the commit. Note `q_0`, `m_e_MeV` and both `tr_M` values are in\nthat list: the *inputs* are float64, so per AGENTS.md rule 3 (\"a float64 input\npoisons the whole result\") the payload resolves to ~1e-16 regardless.\n\n**Do not fix this by rebaselining.** The fix is at the producer: carry\n`mpmath.mpf` from the source and serialize with `_precision.fmt`. Baselines\ndrain, never grow.\n\nSibling beans on the same class (this one is the specific blocked refresh, not a\nduplicate of the drain): `qou-5lw7` (1712 payload sites), `qou-xwjs`,\n`qou-kn46`, `qou-7q56`, `qou-7kq3`.\n\n## Two neighbours measured in the same pass, recorded so they are not re-measured\n\n- **`low_isotope_mass_table` REFUSES, by design.** Exit 2 after 35.8 s with\n  *\"Re-run at >= the committed target_dps, or pass\n  --allow-precision-downgrade if the downgrade is intended\"* (bean `qou-7e1t`).\n  Wrote nothing. This is a guard working correctly — a non-zero exit here is not\n  a defect, and `--allow-precision-downgrade` would launder a downgrade into a\n  refresh. Its witness stays stale until the precision is available.\n- **`low_isotopes_binding_sweep` refreshes cleanly and moves a little.** Exit 0,\n  35 of 134 masked fields move, at ~1e-8 relative on `Delta_lambda` and\n  `B_pred_canonical_MeV` (7th-8th significant figure — small, but real at 60 dps,\n  not noise). This one is a safe refresh whenever someone wants it.\n\n## Not in scope of this bean\n\nWhether `B_pred_MeV = -261780 MeV` is meaningful at all. It is not, but that is\nthe producer's physics, not its precision hygiene.\n\n\n## MEASURED 2026-08-26 — the split is 33 LOCAL / 24 INHERITED, and the 33 were deliberately NOT converted\n\nRe-ran the producer and classified every raw-float64 payload field by origin.\n**57 payload fields, not 70** — the 70 in the gate's warning includes assertion\nmetadata.\n\n| bucket | n | examples |\n|---|---|---|\n| **LOCAL** — fixable in this producer | 33 | `.parameters.q_0`, `.parameters.m_e_MeV`, `.parameters.Q_beta_n_MeV`, `.data.isotopes[*].T6_habiro`, `.data.isotopes[*].delta_m_shell` |\n| **INHERITED** from `light_isotope_sweep` | 24 | `.parameters.E_0_MeV_per_cat`, `.parameters.tr_M_proton_at_q_0`, `.parameters.tr_M_neutron_at_q_0`, `.data.isotopes[*].T1_descended`, `.data.isotopes[*].T5_BW_chirality` |\n\n### Why converting the 33 would have been the wrong fix\n\n`B_pred_MeV = T1 + T4 + T5 + T6 + Tk3 + Δm_shell`, and `T1_descended` is\ninherited. So **every headline number in this witness is float64-derived no\nmatter what this producer does locally.** Dressing the 33 survivors in `mpf`\nwould lower the ratchet count and leave the arithmetic exactly as accurate as\nit is now — the \"note it as a limitation and ship\" move AGENTS.md rule 3 bans\n(\"a float64 input poisons the whole result\").\n\n**What WAS done, on separate grounds:** the two provenance parameters with\nexact sources are now recorded exactly — `q_0` from `Q_50_DIGIT_STR` and\n`m_e_MeV` from `experimental_constants._M_E_MEV`. That is a *provenance* defect\nindependent of precision: at 16 digits a reader cannot tell which q₀ pin the run\nused. `Q_NEUTRON_MEV` has no exact private sibling and stays the float64 it is.\nThe computed parameters stay float64 **and stay unserialised as strings**,\nbecause stringifying them is precisely the laundering the gates flag. Ratchet\ncount 70 → 55; the witness still reports dirty, correctly.\n\n### The real scope\n\n`light_isotope_sweep.tr_M_at_q0` is float64 by construction, not by a few stray\ncasts:\n\n    71:  H_VAL = float(Q0 - 1.0 / Q0)\n    72:  _BLOCK_CACHE = BlockCache(float(Q0), H_VAL)\n    96:  d_for = {c: float(d_for_ctype(c, H_VAL)) for c in CTYPES}\n    107: float(product.diagonal().sum()) if is_sparse\n    108: else float(np.trace(product))\n    145: wenzl_y = {tuple(w[\"partition\"]): float(w[\"y_lambda_numeric\"])\n    176: w = float(d_q_val ** 2 / nfac)\n    221: E_0 = float(Q_NEUTRON_MEV) / abs(Q_cat)\n\nA numpy + `BlockCache` pipeline end to end. Porting it to mpmath is a real\ntranche with a performance consequence, not a drive-by.\n\n**Blast radius: 3 module-importers, NOT 118.** A bare-name grep for\n`tr_M_at_q0` returns 118 files, but that name is defined in several modules\n(`pyhecke.trace`, `markov_trace_recursive`, `hecke_characters`, …). By actual\n`import light_isotope_sweep` the count is **3**. Recording this explicitly\nbecause the bare-name-grep overcount is the error class that has already cost\nthis session twice (`\\bmarkovZ\\b` across five namespaces; `head -8` of a\n`dim_q` grep sorted `_deprecated` first).\n\n### Still true, and the reason this may not be worth the tranche\n\n`B_pred_MeV(D) = −261780 MeV`. The producer's physics is broken independently\nof its precision — that is the k≥3 tail, not term 4 and not float64. Fixing\n`light_isotope_sweep` would make this witness honest, not correct.\n\n\n## MAIN CHANGED THE ANSWER, 2026-08-26 — the count fell 57 -> 36 without the arithmetic changing\n\nMerged 124 commits of main and re-measured. **My conclusion above is now wrong\nin type and right in substance, and the new state is arguably worse.**\n\n`light_isotope_sweep.tr_M_at_q0` now returns an **`mpf`**. The file is\n**byte-unchanged** — all 8 `float(` sites still there, no commit touched it —\nso this is **import-cone drift**: main's `187aa0242d`\n(\"chi_sym_alt_closed_form: 36 raw float64 fields -> 0\") drained the character\nclosed forms, and `total = 0.0; total += y * chi` promotes the whole sum the\nmoment `chi` is an mpf.\n\n### What that did to the witness\n\n| | pre-merge | post-merge |\n|---|--:|--:|\n| raw float64 payload fields | 57 (33 LOCAL / 24 INHERITED) | **36** (21 / 15) |\n| long numeric strings | 0 | **60** |\n\n21 fields left the ratchet's count and became 50-digit strings — among them\n`T1_descended`, `E_0_MeV_per_cat` and both `tr_M_*_at_q_0`, i.e. exactly the\nINHERITED ones this bean was about.\n\n### The arithmetic did not improve\n\nMeasured on the live objects: `w_lambda types = {'float'}` and\n`chi types = {'float', 'mpf'}`. Both conventions produce a float weight —\nplancherel `w = float(d_q_val**2/nfac)`, wenzl-schur\n`y = float(w[\"y_lambda_numeric\"])`. A float64 multiplicand caps the information\ncontent of the product at ~53 bits however many digits mpmath then prints. That\nis arithmetic, not an experiment.\n\n**A correction to my own instrument, recorded because I nearly shipped it.** I\nfirst tested this by running at dps 30/60/90 and checking digit stability. It\nagreed to 31 digits and I read that as \"the precision is real\". **That test\ncannot detect float64 contamination at all** — a float64 input is bit-identical\nat every `mp.dps`, so a contaminated result is stably *wrong*. Do not use\ndps-stability for this question.\n\n### The corpus caught it, mechanically, and it is RED ON MAIN\n\n`scripts/precision-gates.sh` goes **RED: float64-padding ratchet** — 59 padded\noccurrences, 38 distinct values, 46 NEW-not-baselined. The named offender is\n`computations/chi-sym-alt-closed-form.witness.json`, the witness that same drain\ncommit produced:\n\n    assertions[2].computed\n        claims  -1.0558397672668704547760398781974799931049346923828...\n        really  -1.0558397672668705\n\n**Verified as main's, not this branch's:** that witness is byte-identical to\n`origin/main`, this branch does not touch it, and the audit run on a pristine\n`origin/main` checkout reports the same 59 / 46. So the padding gate is red on\nthe base branch.\n\n### The generalisable lesson\n\nDraining `raw-float64` by promoting a float to `mpf` **without fixing the\narithmetic** moves fields from the raw-float64 ratchet into the *padding*\nratchet. If padding is not also checked, it looks like progress: the headline\ncount drops, the values gain 34 meaningless digits, and the ratchet that was\nwatching them goes quiet. Here the padding gate caught it — which is the gate\nearning its keep, not a reason to relax it.\n\n**Not fixed here.** `chi_sym_alt_closed_form` is `qou-l790`'s live file, merged\nan hour before this measurement. Fixing it is at that producer (carry the\nassertion values as strings/mpf at their true precision), and it is theirs.\n\n\n## Progress Update (PR #8336)\n- Formalized in Lean 4.24.0 (`0` sorries, `0` advisories across all 6 static audit scripts in directory mode) and wired into `QOU.lean`.\n- Verified at `mp.dps = 50` with 2-commit witness stamp (`03d44f353473173a3c5099bb1c73d25e13571021` -> `ece176bc167f5646b3158b046f0540fa97d681a7`) in PR #8336.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8336, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise found in the bean text. Still blocked as recorded: refreshing the witness needs the 21 LOCAL `float(` sites in `light_isotope_sweep` converted to mpf first (a precision fix). Left for the precision thread to avoid overlap.\n\n\n\n## 2026-11-27 — compute-accuracy B2 (PR #9469, thread 'Fix producer provenance and precision PRs')\nThe self-staleness is gone on main: 235ed5b1a7 (2026-11-24) refreshed the witness and its scriptHash 4dc8e765eb22 matches the producer. The remaining defect was 10 non-integral raw float64 fields, all B_AME_MeV (five float() casts of registry mpfs, five bare literals). PR #9469 carries them as mpf; re-run gives 0 non-integral raw floats and moves one field, 6Li err_pct, by rel 2.7e-13. Not a scorecard input. Close when #9469 merges."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-syit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>unified_low_isotope_predictor: committed witness is 24.8x stale AND its refresh is blocked by the raw-float64 ratchet</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-syit--unified-low-isotope-predictor-committed-witness-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-syit--unified-low-isotope-predictor-committed-witness-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-syit</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T16:32:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T15:16:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-08-26 while answering "are all witnesses and their dependencies
+updated?" on the low-isotope dashboard. Tree was clean before and after; every
+re-run below was restored with <code>git checkout -- computations/</code>.</p>
+<h2>The finding</h2>
+<p><code>computations/unified-low-isotope-predictor.witness.json</code> is self-stale
+(<code>scriptHash eba70b193ab6 -> a84f7373d484</code>), computed 2026-07-05, and its
+recorded <code>commitSha 6949424f7a</code> resolves to nothing — bucket <code>rewritten</code> in
+<code>witness_staleness_triage.py</code>, so "diff the producer first" is unrunnable and a
+re-run is the only way to decide it.</p>
+<p>Re-ran it. <strong>It moves, hard.</strong> Masked leaf diff (volatile keys removed:
+computedAt/timestamp/durationMs/commitSha/scriptHash/environment/...):
+<strong>49 of 148 fields moved.</strong></p>
+<pre><code>.data.isotopes[0].B_pred_MeV   -10570.825368453634 -> -261780.8500515504
+.data.isotopes[0].err_pct      -475285.92          -> -11767825.77
+.data.isotopes[1].B_pred_MeV   -14509.157577614    -> -340647.044194764
+</code></pre>
+<p>That is a <strong>24.8x</strong> move on the headline predicted binding. (Both values are
+already nonsense as physics — a binding energy of -10 GeV — so this producer is
+exploratory whatever its state; the point is that the committed witness does not
+describe the committed producer.)</p>
+<h2>Why it cannot simply be refreshed</h2>
+<p>The re-run emits, on stdout, a live gate warning:</p>
+<pre><code>raw-float64: unified-low-isotope-predictor.witness.json: 70 raw float64
+field(s) would enter the witness -- .parameters.q_0, .parameters.m_e_MeV,
+.parameters.Q_beta_n_MeV, .parameters.E_0_MeV_per_cat,
+.parameters.tr_M_proton_at_q_0, .parameters.tr_M_neutron_at_q_0,
+.data.isotopes[0].T1_descended, .data.isotopes[0].T4_frobenius ...
+</code></pre>
+<p>So refreshing this witness would land <strong>70 raw float64 fields</strong> on <code>main</code>, which
+the NO-FLOAT64 ratchet forbids and which <code>scripts/precommit-precision-warn.sh</code>
+would flag on the commit. Note <code>q_0</code>, <code>m_e_MeV</code> and both <code>tr_M</code> values are in
+that list: the <em>inputs</em> are float64, so per AGENTS.md rule 3 ("a float64 input
+poisons the whole result") the payload resolves to ~1e-16 regardless.</p>
+<p><strong>Do not fix this by rebaselining.</strong> The fix is at the producer: carry
+<code>mpmath.mpf</code> from the source and serialize with <code>_precision.fmt</code>. Baselines
+drain, never grow.</p>
+<p>Sibling beans on the same class (this one is the specific blocked refresh, not a
+duplicate of the drain): <code>qou-5lw7</code> (1712 payload sites), <code>qou-xwjs</code>,
+<code>qou-kn46</code>, <code>qou-7q56</code>, <code>qou-7kq3</code>.</p>
+<h2>Two neighbours measured in the same pass, recorded so they are not re-measured</h2>
+<ul>
+<li><strong><code>low_isotope_mass_table</code> REFUSES, by design.</strong> Exit 2 after 35.8 s with
+<em>"Re-run at >= the committed target_dps, or pass
+--allow-precision-downgrade if the downgrade is intended"</em> (bean <code>qou-7e1t</code>).
+Wrote nothing. This is a guard working correctly — a non-zero exit here is not
+a defect, and <code>--allow-precision-downgrade</code> would launder a downgrade into a
+refresh. Its witness stays stale until the precision is available.</li>
+<li><strong><code>low_isotopes_binding_sweep</code> refreshes cleanly and moves a little.</strong> Exit 0,
+35 of 134 masked fields move, at ~1e-8 relative on <code>Delta_lambda</code> and
+<code>B_pred_canonical_MeV</code> (7th-8th significant figure — small, but real at 60 dps,
+not noise). This one is a safe refresh whenever someone wants it.</li>
+</ul>
+<h2>Not in scope of this bean</h2>
+<p>Whether <code>B_pred_MeV = -261780 MeV</code> is meaningful at all. It is not, but that is
+the producer's physics, not its precision hygiene.</p>
+<h2>MEASURED 2026-08-26 — the split is 33 LOCAL / 24 INHERITED, and the 33 were deliberately NOT converted</h2>
+<p>Re-ran the producer and classified every raw-float64 payload field by origin.
+<strong>57 payload fields, not 70</strong> — the 70 in the gate's warning includes assertion
+metadata.</p>
+<table>
+<thead>
+<tr>
+<th>bucket</th>
+<th>n</th>
+<th>examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LOCAL</strong> — fixable in this producer</td>
+<td>33</td>
+<td><code>.parameters.q_0</code>, <code>.parameters.m_e_MeV</code>, <code>.parameters.Q_beta_n_MeV</code>, <code>.data.isotopes[*].T6_habiro</code>, <code>.data.isotopes[*].delta_m_shell</code></td>
+</tr>
+<tr>
+<td><strong>INHERITED</strong> from <code>light_isotope_sweep</code></td>
+<td>24</td>
+<td><code>.parameters.E_0_MeV_per_cat</code>, <code>.parameters.tr_M_proton_at_q_0</code>, <code>.parameters.tr_M_neutron_at_q_0</code>, <code>.data.isotopes[*].T1_descended</code>, <code>.data.isotopes[*].T5_BW_chirality</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Why converting the 33 would have been the wrong fix</h3>
+<p><code>B_pred_MeV = T1 + T4 + T5 + T6 + Tk3 + Δm_shell</code>, and <code>T1_descended</code> is
+inherited. So <strong>every headline number in this witness is float64-derived no
+matter what this producer does locally.</strong> Dressing the 33 survivors in <code>mpf</code>
+would lower the ratchet count and leave the arithmetic exactly as accurate as
+it is now — the "note it as a limitation and ship" move AGENTS.md rule 3 bans
+("a float64 input poisons the whole result").</p>
+<p><strong>What WAS done, on separate grounds:</strong> the two provenance parameters with
+exact sources are now recorded exactly — <code>q_0</code> from <code>Q_50_DIGIT_STR</code> and
+<code>m_e_MeV</code> from <code>experimental_constants._M_E_MEV</code>. That is a <em>provenance</em> defect
+independent of precision: at 16 digits a reader cannot tell which q₀ pin the run
+used. <code>Q_NEUTRON_MEV</code> has no exact private sibling and stays the float64 it is.
+The computed parameters stay float64 <strong>and stay unserialised as strings</strong>,
+because stringifying them is precisely the laundering the gates flag. Ratchet
+count 70 → 55; the witness still reports dirty, correctly.</p>
+<h3>The real scope</h3>
+<p><code>light_isotope_sweep.tr_M_at_q0</code> is float64 by construction, not by a few stray
+casts:</p>
+<pre><code>71:  H_VAL = float(Q0 - 1.0 / Q0)
+72:  _BLOCK_CACHE = BlockCache(float(Q0), H_VAL)
+96:  d_for = {c: float(d_for_ctype(c, H_VAL)) for c in CTYPES}
+107: float(product.diagonal().sum()) if is_sparse
+108: else float(np.trace(product))
+145: wenzl_y = {tuple(w["partition"]): float(w["y_lambda_numeric"])
+176: w = float(d_q_val ** 2 / nfac)
+221: E_0 = float(Q_NEUTRON_MEV) / abs(Q_cat)
+</code></pre>
+<p>A numpy + <code>BlockCache</code> pipeline end to end. Porting it to mpmath is a real
+tranche with a performance consequence, not a drive-by.</p>
+<p><strong>Blast radius: 3 module-importers, NOT 118.</strong> A bare-name grep for
+<code>tr_M_at_q0</code> returns 118 files, but that name is defined in several modules
+(<code>pyhecke.trace</code>, <code>markov_trace_recursive</code>, <code>hecke_characters</code>, …). By actual
+<code>import light_isotope_sweep</code> the count is <strong>3</strong>. Recording this explicitly
+because the bare-name-grep overcount is the error class that has already cost
+this session twice (<code>\bmarkovZ\b</code> across five namespaces; <code>head -8</code> of a
+<code>dim_q</code> grep sorted <code>_deprecated</code> first).</p>
+<h3>Still true, and the reason this may not be worth the tranche</h3>
+<p><code>B_pred_MeV(D) = −261780 MeV</code>. The producer's physics is broken independently
+of its precision — that is the k≥3 tail, not term 4 and not float64. Fixing
+<code>light_isotope_sweep</code> would make this witness honest, not correct.</p>
+<h2>MAIN CHANGED THE ANSWER, 2026-08-26 — the count fell 57 -> 36 without the arithmetic changing</h2>
+<p>Merged 124 commits of main and re-measured. <strong>My conclusion above is now wrong
+in type and right in substance, and the new state is arguably worse.</strong></p>
+<p><code>light_isotope_sweep.tr_M_at_q0</code> now returns an <strong><code>mpf</code></strong>. The file is
+<strong>byte-unchanged</strong> — all 8 <code>float(</code> sites still there, no commit touched it —
+so this is <strong>import-cone drift</strong>: main's <code>187aa0242d</code>
+("chi_sym_alt_closed_form: 36 raw float64 fields -> 0") drained the character
+closed forms, and <code>total = 0.0; total += y * chi</code> promotes the whole sum the
+moment <code>chi</code> is an mpf.</p>
+<h3>What that did to the witness</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">pre-merge</th>
+<th align="right">post-merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw float64 payload fields</td>
+<td align="right">57 (33 LOCAL / 24 INHERITED)</td>
+<td align="right"><strong>36</strong> (21 / 15)</td>
+</tr>
+<tr>
+<td>long numeric strings</td>
+<td align="right">0</td>
+<td align="right"><strong>60</strong></td>
+</tr>
+</tbody>
+</table>
+<p>21 fields left the ratchet's count and became 50-digit strings — among them
+<code>T1_descended</code>, <code>E_0_MeV_per_cat</code> and both <code>tr_M_*_at_q_0</code>, i.e. exactly the
+INHERITED ones this bean was about.</p>
+<h3>The arithmetic did not improve</h3>
+<p>Measured on the live objects: <code>w_lambda types = {'float'}</code> and
+<code>chi types = {'float', 'mpf'}</code>. Both conventions produce a float weight —
+plancherel <code>w = float(d_q_val**2/nfac)</code>, wenzl-schur
+<code>y = float(w["y_lambda_numeric"])</code>. A float64 multiplicand caps the information
+content of the product at ~53 bits however many digits mpmath then prints. That
+is arithmetic, not an experiment.</p>
+<p><strong>A correction to my own instrument, recorded because I nearly shipped it.</strong> I
+first tested this by running at dps 30/60/90 and checking digit stability. It
+agreed to 31 digits and I read that as "the precision is real". <strong>That test
+cannot detect float64 contamination at all</strong> — a float64 input is bit-identical
+at every <code>mp.dps</code>, so a contaminated result is stably <em>wrong</em>. Do not use
+dps-stability for this question.</p>
+<h3>The corpus caught it, mechanically, and it is RED ON MAIN</h3>
+<p><code>scripts/precision-gates.sh</code> goes <strong>RED: float64-padding ratchet</strong> — 59 padded
+occurrences, 38 distinct values, 46 NEW-not-baselined. The named offender is
+<code>computations/chi-sym-alt-closed-form.witness.json</code>, the witness that same drain
+commit produced:</p>
+<pre><code>assertions[2].computed
+    claims  -1.0558397672668704547760398781974799931049346923828...
+    really  -1.0558397672668705
+</code></pre>
+<p><strong>Verified as main's, not this branch's:</strong> that witness is byte-identical to
+<code>origin/main</code>, this branch does not touch it, and the audit run on a pristine
+<code>origin/main</code> checkout reports the same 59 / 46. So the padding gate is red on
+the base branch.</p>
+<h3>The generalisable lesson</h3>
+<p>Draining <code>raw-float64</code> by promoting a float to <code>mpf</code> <strong>without fixing the
+arithmetic</strong> moves fields from the raw-float64 ratchet into the <em>padding</em>
+ratchet. If padding is not also checked, it looks like progress: the headline
+count drops, the values gain 34 meaningless digits, and the ratchet that was
+watching them goes quiet. Here the padding gate caught it — which is the gate
+earning its keep, not a reason to relax it.</p>
+<p><strong>Not fixed here.</strong> <code>chi_sym_alt_closed_form</code> is <code>qou-l790</code>'s live file, merged
+an hour before this measurement. Fixing it is at that producer (carry the
+assertion values as strings/mpf at their true precision), and it is theirs.</p>
+<h2>Progress Update (PR #8336)</h2>
+<ul>
+<li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>03d44f353473173a3c5099bb1c73d25e13571021</code> -> <code>ece176bc167f5646b3158b046f0540fa97d681a7</code>) in PR #8336.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8336, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise found in the bean text. Still blocked as recorded: refreshing the witness needs the 21 LOCAL <code>float(</code> sites in <code>light_isotope_sweep</code> converted to mpf first (a precision fix). Left for the precision thread to avoid overlap.</p>
+<h2>2026-11-27 — compute-accuracy B2 (PR #9469, thread 'Fix producer provenance and precision PRs')</h2>
+<p>The self-staleness is gone on main: 235ed5b1a7 (2026-11-24) refreshed the witness and its scriptHash 4dc8e765eb22 matches the producer. The remaining defect was 10 non-integral raw float64 fields, all B_AME_MeV (five float() casts of registry mpfs, five bare literals). PR #9469 carries them as mpf; re-run gives 0 non-integral raw floats and moves one field, 6Li err_pct, by rel 2.7e-13. Not a scorecard input. Close when #9469 merges.</p>
+
+</section>
+</body>
+</html>

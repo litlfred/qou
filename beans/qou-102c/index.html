@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-derive bond_extensivity f_bonds closed forms under convention D (q^3/2 terms are C) (qou-102c)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-102c",
+  "dcterms:title": "Re-derive bond_extensivity f_bonds closed forms under convention D (q^3/2 terms are C)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T11:21:04Z",
+  "dcterms:modified": "2026-08-15T23:15:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-102c--re-derive-bond-extensivity-f-bonds-closed-forms-un.md"
+  },
+  "dcterms:description": "## Closed 2026-08-15 — it was never a re-derivation\n\nAll four files migrated. The premise of this bean was wrong in an instructive\nway: the `q^{3/2}` terms that made these look like convention-C *derivations*\nwere the convention-C *substitution* of a form generic in `z`, expanded.\nVerified symbolically in every case, not assumed:\n\n| file | structural form | verified |\n|---|---|---|\n| `bond_extensivity_equal_weight` | `f_pp = z`, `f_nn = z − h`, `f_pn = z − h/2` | `f_nn == z_C − h` ✓, `f_pn == z_C − h/2` ✓ |\n| `charge_symmetric_coulomb_binding` | same #2089 kernel | same |\n| `mirror_split_coulomb_diagnosis` | same #2089 kernel | same |\n| `lepton_t2n_torus_tower` | `W₂ = (qz+1)/(q²+1)`, `W₁₁ = q(q−z)/(q²+1)`, `tr_M(σ₁²) = 1 + hz` | exact match at `z_C` ✓ |\n\nWriting the structural form back both migrates the convention and deletes the\nexpansion. Under D every factor is rational — D never leaves ℚ(q):\n\n    f_pp = q³/(q²+1)   f_nn = 1/(q³+q)   f_pn = (q⁴+1)/(2q(q²+1))\n    W₂ = (q⁴+q²+1)/(q²+1)²              W₁₁ = q²/(q²+1)²\n\n**Independent confirmation.** Those W's are exactly `[3]_q/[2]_q²` and\n`[1]_q/[2]_q²` — the convention-D weight formula `y_λ = [n−2k+1]_q/[2]_q^n` at\nn=2, proved sorry-free in `TwoRowNormalisation.lean`. The Wenzl axiom solve and\nthe Lean formula agree without being told about each other.\n\n**Costs, reported both ways.** `bond_extensivity` and `lepton_t2n` keep\n`allPassed: True` — their conclusions are robust to the convention.\n`mirror_split`'s headline `strong_csb_overshoots_3x` now fails; not attributed\nto the convention, because that probe could not run on main at all (a\npre-existing `ALPHA_HBAR_C_MEV_FM` ImportError, fixed here) so it has no clean\nbefore-value.\n\n**Mistake worth keeping.** I migrated `lepton_t2n`'s numeric path and left its\nsymbolic path on C — an internal straddle. Its own\n`trM_T2_3_symbolic_eq_numeric` assertion caught it, with a diagnostic\nsignature: computed unchanged, expected moved."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-102c/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Re-derive bond_extensivity f_bonds closed forms under convention D (q^3/2 terms are C)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-102c--re-derive-bond-extensivity-f-bonds-closed-forms-un.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-102c--re-derive-bond-extensivity-f-bonds-closed-forms-un.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-102c</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T11:21:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T23:15:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Closed 2026-08-15 — it was never a re-derivation</h2>
+<p>All four files migrated. The premise of this bean was wrong in an instructive
+way: the <code>q^{3/2}</code> terms that made these look like convention-C <em>derivations</em>
+were the convention-C <em>substitution</em> of a form generic in <code>z</code>, expanded.
+Verified symbolically in every case, not assumed:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>structural form</th>
+<th>verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bond_extensivity_equal_weight</code></td>
+<td><code>f_pp = z</code>, <code>f_nn = z − h</code>, <code>f_pn = z − h/2</code></td>
+<td><code>f_nn == z_C − h</code> ✓, <code>f_pn == z_C − h/2</code> ✓</td>
+</tr>
+<tr>
+<td><code>charge_symmetric_coulomb_binding</code></td>
+<td>same #2089 kernel</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>mirror_split_coulomb_diagnosis</code></td>
+<td>same #2089 kernel</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>lepton_t2n_torus_tower</code></td>
+<td><code>W₂ = (qz+1)/(q²+1)</code>, <code>W₁₁ = q(q−z)/(q²+1)</code>, <code>tr_M(σ₁²) = 1 + hz</code></td>
+<td>exact match at <code>z_C</code> ✓</td>
+</tr>
+</tbody>
+</table>
+<p>Writing the structural form back both migrates the convention and deletes the
+expansion. Under D every factor is rational — D never leaves ℚ(q):</p>
+<pre><code>f_pp = q³/(q²+1)   f_nn = 1/(q³+q)   f_pn = (q⁴+1)/(2q(q²+1))
+W₂ = (q⁴+q²+1)/(q²+1)²              W₁₁ = q²/(q²+1)²
+</code></pre>
+<p><strong>Independent confirmation.</strong> Those W's are exactly <code>[3]_q/[2]_q²</code> and
+<code>[1]_q/[2]_q²</code> — the convention-D weight formula <code>y_λ = [n−2k+1]_q/[2]_q^n</code> at
+n=2, proved sorry-free in <code>TwoRowNormalisation.lean</code>. The Wenzl axiom solve and
+the Lean formula agree without being told about each other.</p>
+<p><strong>Costs, reported both ways.</strong> <code>bond_extensivity</code> and <code>lepton_t2n</code> keep
+<code>allPassed: True</code> — their conclusions are robust to the convention.
+<code>mirror_split</code>'s headline <code>strong_csb_overshoots_3x</code> now fails; not attributed
+to the convention, because that probe could not run on main at all (a
+pre-existing <code>ALPHA_HBAR_C_MEV_FM</code> ImportError, fixed here) so it has no clean
+before-value.</p>
+<p><strong>Mistake worth keeping.</strong> I migrated <code>lepton_t2n</code>'s numeric path and left its
+symbolic path on C — an internal straddle. Its own
+<code>trM_T2_3_symbolic_eq_numeric</code> assertion caught it, with a diagnostic
+signature: computed unchanged, expected moved.</p>
+
+</section>
+</body>
+</html>

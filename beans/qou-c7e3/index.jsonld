@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c7e3",
+  "dcterms:title": "A3-s1 (parent qou-ulrx): Gram matrix of trM on H3A basis + nondegeneracy at generic q",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:22:24Z",
+  "dcterms:modified": "2026-07-19T14:02:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c7e3--a3-s1-parent-qou-ulrx-gram-matrix-of-trm-on-h3a-ba.md"
+  },
+  "dcterms:description": ""
+}

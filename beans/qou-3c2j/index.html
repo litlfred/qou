@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W1: labelling bijection — blocks of the abstract Wedderburn split &lt;-&gt; PartitionIndex n (uses specht_isSimple + specht_exhausts_irreducibles + spechtIso_imp_dom_both, all now closed) (qou-3c2j)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3c2j",
+  "dcterms:title": "W1: labelling bijection — blocks of the abstract Wedderburn split <-> PartitionIndex n (uses specht_isSimple + specht_exhausts_irreducibles + spechtIso_imp_dom_both, all now closed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T14:41:43Z",
+  "dcterms:modified": "2026-10-04T15:14:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3c2j--w1-labelling-bijection-blocks-of-the-abstract-wedd.md"
+  },
+  "dcterms:description": "## Entry note (2026-08-15, after W2 closed in PR #5139)\n\nW2 supplies what W1 needs on the division-ring side: `simple_end_scalar` says\nthe commutant of *every* simple `k[S_n]`-module is `k`, so a block's `𝔇 i` is\nalready known to be the base field once the block is identified with a simple.\n\nW1 is the identification itself. Available now, all sorry-free:\n\n- `SpechtClassification.specht_exhausts_irreducibles` — every simple is a Specht\n  module (surjectivity of the labelling);\n- `spechtIso_imp_dom_both` + `partitionDom` antisymmetry — distinct partitions\n  give non-isomorphic Specht modules (injectivity);\n- `card_partitionIndex` / `card_irreducibles_eq_card_partitions` — the counts\n  match;\n- `WedderburnSn.sn_wedderburnArtin_alg` — the abstract split with `Fin N` blocks.\n\nSo the content is: build `Fin N ≃ PartitionIndex n` from the abstract split's\nblock set. The blocks of `∏ᵢ Matrix(𝔫ᵢ)(𝔇ᵢ)` correspond to the simple modules\n(the simple right ideals), and the two maps above are inverse. The friction to\nexpect is *not* mathematical — it is getting from Mathlib's existentially-bound\n`N`/`𝔫`/`𝔇` to a statement about simple modules, since the equivalence is\n`Nonempty`-wrapped and carries no named simples.\n\n### Correction to my own entry note, same session — measured, not assumed\n\nI wrote above that W1 is \"build `Fin N ≃ PartitionIndex n` from the abstract\nsplit's block set\". Having now read the actual signature, that framing is wrong\nand would waste the next session.\n\n`IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing` binds **`n`, `D`, `d`\nand the equivalence all existentially**, and its statement mentions no simple\nmodule at all. There is no handle on which block is which — nothing to reindex.\nAny `Fin N ≃ PartitionIndex n` extracted from it would be a choice with no\nstated relation to `S^μ`, which is exactly the over-generality trap\n`SnWedderburnPartitionBridge` already documents (`sn_block_dim_eq_specht` is\nfalse as a ∀-over-splits claim).\n\n**So W1/W3 should build the split directly, not reindex Mathlib's.** The target\nmap is the action map `k[S_n] → ∏_{μ} Module.End k (S^μ)`; it is partition-indexed\nby construction, so the labelling is not a separate step. Then:\n\n- each factor becomes `Matrix (Fin dᵢ) (Fin dᵢ) k` via `LinearMap.toMatrix` on\n  `SpechtStandardBasis` (which is indexed by `StandardYoungTableau μ`, so the\n  size is `dim S^μ` by construction — that is W3, mechanically);\n- W2's `simple_end_scalar` is what makes the factor `End_k` rather than an\n  algebra over a larger `𝔇`;\n- the real work moves to **surjectivity** of the action map (Jacobson density /\n  the double-centraliser theorem), plus injectivity from faithfulness.\n\nRe-scope W1 and W3 accordingly before starting: they are one construction, not\ntwo, and the hard core is the density argument.\n\n### Proposed route for W1+W3 as one construction (not yet attempted)\n\nDensity is **not** the only way in, and probably not the right one: the pinned\nMathlib has no Jacobson density theorem (searched the olean module names —\n`Jacobson/{Artinian,Ideal,Polynomial,Radical,Ring,Semiprimary}`, `JacobsonNoether`,\n`Spectrum/Prime/Jacobson`; all radical/ring-theoretic, none the density theorem).\n\nThe multiplicity route uses W2 as its hinge and asks less of Mathlib:\n\n1. `k[S_n]` is semisimple (`MaschkeSnSemisimple`), so the regular module is\n   `⊕ᵢ Sᵢ^{mᵢ}` over the simples.\n2. `mᵢ = dim_{𝔇ᵢ} Hom_A(A, Sᵢ)` and `Hom_A(A, Sᵢ) ≅ Sᵢ`, so with **W2's\n   `𝔇ᵢ = k`** this reads `mᵢ = dim_k Sᵢ`.\n3. Hence `dim_k A = Σᵢ mᵢ·dim_k Sᵢ = Σᵢ (dim_k Sᵢ)²`, i.e. **`n! = Σ_μ (dim S^μ)²`\n   comes out as a *conclusion*, not an input.**\n4. The block algebra is then `∏_μ End_k(S^μ)`, and `LinearMap.toMatrix` on\n   `SpechtStandardBasis` (indexed by `StandardYoungTableau μ`) turns each factor\n   into `Matrix (Fin (dim S^μ))` — W3, mechanically.\n\nNote what step 3 buys: it *produces* the RSK sum-of-squares that\n`OVTopAssembly.sum_numSYT_sq_eq_factorial` currently carries as `sorryAx`,\nrather than consuming it. If that holds up, the epic closes its own keystone\ninstead of routing around it.\n\n**Unverified premise, do not treat as settled:** whether the pinned Mathlib's\nisotypic API supports step 2 off the shelf. `IsIsotypicOfType` exists\n(`Mathlib.RingTheory.SimpleModule.Isotypic`); I have not checked whether it\ncarries a multiplicity-as-`Hom`-dimension lemma or whether that has to be built.\nProbe that first — it is the difference between a session and a tranche.\n\n### Premise probed the same session — step 2 is supported, with one wrinkle\n\nMeasured against the pinned Mathlib rather than assumed:\n\n- `IsIsotypicOfType.linearEquiv_finsupp` — an isotypic semisimple module of type\n  `S` is `≃ₗ[R] (ι →₀ S)`. **Wrinkle: `ι` is existentially bound**, same shape as\n  the Wedderburn statement, so it does not hand over a multiplicity *number*.\n  It is still enough, because the number comes from the other side:\n- `LinearMap.ringLmapEquivSelf : (R →ₗ[R] M) ≃ₗ[S] M` — i.e. `Hom_A(A, M) ≅ M`.\n\nSo `dim_k S_j = dim_k Hom_A(A, S_j) = m_j · dim_k End_A(S_j) = m_j` **using W2**\nfor the last equality, which pins `m_j = dim_k S_j` without ever needing `ι`\nnamed. The one further ingredient is Schur's `Hom_A(Sᵢ, S_j) = 0` for `i ≠ j`,\nfor which the corpus already has `specht_pairwise_noniso`.\n\nVerdict: the route is viable and W2 is load-bearing in it. Not attempted yet —\nthis is a premise check, not a proof.\n\n### Bricks 1–2 landed (PR #5151)\n\n`QOU/BraidKnot/SpechtSchurDiagonal.lean`, sorry-free:\n\n- `finrank_homG_specht_self` — `dim Hom_G(S^μ, S^μ) = 1` (this is W2, in the form the\n  character machinery consumes);\n- `homG_specht_cross_eq_bot` — the off-diagonal vanishing, which\n  `specht_exhausts_irreducibles` already argued *inline* and never exported;\n- `finrank_homG_specht` — **orthonormality**, `1` on the diagonal and `0` off it, over any\n  characteristic-zero field. No algebraic closure anywhere.\n\nRemaining for `n! = Σ_μ (dim S^μ)²`:\n\n1. `χ_reg` — the regular character is `n!` at `1` and `0` elsewhere;\n2. `⟨χ_reg, χ_μ⟩ = dim S^μ` (the pairing computes `dim Hom_G(A, S^μ)`, and\n   `LinearMap.ringLmapEquivSelf` gives `Hom_A(A, S^μ) ≅ S^μ`);\n3. the expansion `χ_reg = Σ_μ ⟨χ_reg, χ_μ⟩ · χ_μ`, which needs the Specht characters to\n   **span** the class functions. The corpus has the counting *equality*\n   `card_irreducibles_eq_card_partitions`; check whether spanning follows from it directly\n   or needs its own argument — that is the one place left where I would expect real work.\n\nThen `⟨χ_reg, χ_reg⟩` computed two ways gives the identity.\n\n**Elaboration hazard, recorded so it is not re-hit:** `finrank_span_singleton` and\n`finrank_bot` both time out at `isDefEq` on these modules unless the module argument is\ngiven explicitly — at 10⁶ heartbeats, not merely the default. Name the type; do not raise\nthe limit.\n\n### Correction to step 3 above — spanning is not needed at all\n\nI wrote that step 3 needs the Specht characters to **span** the class functions, and that\nthis was the one place I expected real work. Checked: the corpus carries only *upper*\nbounds in that direction — `finrank_classFunctions_le` (`≤ #ConjClasses`) and\n`card_conjClasses_le` (`≤ #partitions`). Spanning would be a genuinely new argument.\n\nIt is also avoidable. Decompose the **module** rather than expanding the character:\n\n- `k[S_n]` is semisimple, so the regular module is the (independent) sup of its isotypic\n  components — Mathlib has `sSup_isotypicComponents` and `sSupIndep_isotypicComponents`;\n- every simple summand is some `S^μ` (`specht_exhausts_irreducibles`), so the components\n  are indexed by partitions;\n- `dim Hom_G(A, S^μ) = m_μ` by orthonormality (bricks 1–2), and `= dim S^μ` by\n  `ringLmapEquivSelf`;\n- `dim_k A = Σ_μ m_μ · dim S^μ = Σ_μ (dim S^μ)²`, i.e. `n! = Σ_μ (dim S^μ)²`.\n\nNo class-function spanning, no completeness-of-characters. Revised remaining work is\ntherefore: the isotypic decomposition of the regular module (Mathlib-supported), the\n`Hom_A(A, M) ≅ M` identification, and the dimension count. Bricks 1–2 are what make the\nmiddle step give `m_μ` on the nose rather than `m_μ · dim End`.\n\n### Brick 3 landed (PR #5156)\n\n`QOU/MathlibExt/RegularHom.lean`, sorry-free: `homGRegularEquiv : Hom_G(k[G], V) ≃ₗ[k] V`\nand `finrank_homG_regular`. Evaluation at the identity basis vector is the isomorphism.\nGeneral — any group, any field, any representation.\n\nWith bricks 1–2 this gives, for each partition, that `dim Hom_G(k[G], S^μ)` is the\nmultiplicity on one side and `dim S^μ` on the other.\n\n**Remaining for `n! = Σ_μ (dim S^μ)²`:** the isotypic decomposition of the regular module\nand the dimension count over it. Mathlib supplies `sSup_isotypicComponents` +\n`sSupIndep_isotypicComponents`; the work is turning that sup into a `finrank` sum indexed\nby `PartitionIndex n`, using `specht_exhausts_irreducibles` to know each component's type\nis a Specht module. That is the next brick and the last one before the identity.\n\n### Brick 4a landed (PR #5162); 4b scoped, with its friction named\n\n`QOU/BraidKnot/SpechtBlockDimension.lean`, sorry-free: `finrank_specht_blocks`\n(`dim ∏_μ End_k(S^μ) = Σ_μ (dim S^μ)²`) and `finrank_group_algebra` (`dim k[S_n] = n!`).\nBoth sides of the count, and nothing joining them — deliberately, so the next brick must\nsupply a map rather than let adjacency imply the identity.\n\n**Brick 4b — the action map and its injectivity.** All the pieces exist:\n\n- `Pi.algHom k _ (fun i => (spechtRepAt i.property).asAlgebraHom)` gives\n  `Φ : k[S_n] →ₐ[k] ∏_{μ} End_k(S^μ)` (`Representation.asAlgebraHom` and `Pi.algHom` both\n  checked present at this pin);\n- injectivity: `x ∈ ker Φ` acts as zero on every simple `k[S_n]`-module, because every\n  simple is a Specht module (`specht_exhausts_irreducibles`); `k[S_n]` is semisimple so\n  `IsSemisimpleModule.sSup_simples_eq_top` makes it a sup of simple submodules; hence `x`\n  acts as zero on `k[S_n]`, and `x = x • 1 = 0`;\n- injectivity then yields `n! ≤ Σ_μ (dim S^μ)²` from brick 4a. **One inequality, not the\n  identity** — say so when it lands.\n\n**The friction, so the next session budgets for it and does not mistake it for the maths:**\napplying `specht_exhausts_irreducibles` to a simple *submodule* `N ≤ k[S_n]` needs `N` as a\n`Representation k (Perm (Fin n))`. `Representation.ofModule` supplies one, but on\n`RestrictScalars k (MonoidAlgebra k G) ↥N`, and the hypothesis wants\n`IsSimpleModule (MonoidAlgebra k G) (·).asModule`. That `ofModule`/`asModule`/`RestrictScalars`\nround-trip is the whole risk in 4b; the mathematics above is routine. Budget the session for\nthe round-trip, not for the argument.\n\nThe reverse inequality `Σ_μ (dim S^μ)² ≤ n!` is a separate question — expect it to need the\nisotypic independence, i.e. that the multiplicity spaces the bricks 1–3 count do not overlap.\n\n### Brick 4b landed (PR #5167); 4c is blocked on a named Mathlib gap\n\n`SpechtRegularMultiplicity.finrank_homG_regular_specht` — `dim Hom_G(k[S_n], S^μ) = dim S^μ`,\nsorry-free. That is the per-partition multiplicity statement in the epic's vocabulary.\n\n**4c (injectivity of the action map ⇒ `n! ≤ Σ_μ (dim S^μ)²`) is blocked**, and the blocker is\nplumbing, not mathematics: no transfer of `IsSimpleModule` across the\n`Representation.ofModule` / `asModule` / `RestrictScalars` round-trip exists at this pin\n(verified with `exact?`, not assumed). Tracked as **`qou-ltzf`** with the full sketch. Nothing\nalready merged depends on it.\n\nFive bricks merged or open, none carrying a sorry: #5139, #5151, #5156, #5162, #5167.\n\n### Brick 4c landed — `n! ≤ Σ_μ (dim S^μ)²`, sorry-free\n\n`QOU/BraidKnot/SpechtActionInjective.lean`: `spechtProduct` (the product of the Specht\nactions), `spechtProduct_injective`, and `factorial_le_sum_sq`. Two general lemmas carry it and\nare stated for an arbitrary ring / group, not just `S_n`:\n\n- `eq_zero_of_smul_simples_eq_zero` — in a semisimple module, a ring element killing every\n  simple submodule kills everything. The proof uses `Submodule.iSup_induction`, which has **no\n  `smul` case** — that is what makes it work, since `y ↦ x • y = 0` is closed under addition\n  but *not* under multiplying `y` by a ring element (the ring is noncommutative). An earlier\n  plan to run `Submodule.span_induction` over `k[G]` fails exactly there.\n- `asAlgebraHom_of_intertwiner` — a rep-iso intertwines the induced `MonoidAlgebra` actions.\n  The `IsRepIso` hypothesis gives intertwining on *group elements* only; extending to a general\n  `x : k[G]` is a `Finsupp` induction.\n\n**One inequality, not the identity.** The reverse `Σ_μ (dim S^μ)² ≤ n!` needs the blocks not to\noverlap — isotypic independence of the multiplicity spaces bricks 1–4b count — and is the next\nopen question. It is what would make `spechtProduct` an isomorphism, i.e. W1+W3 proper.\n\nElaboration note: `spechtRepAt h` is *definitionally* `(spechtRep μ).comp (transportPermHom h.symm)`,\nbut `specht_exhausts_irreducibles` states its conclusion in the unfolded form, so `rw` across\nthe two fails on syntax. Bridge with `show`, not with a type ascription — the ascription does\nnot survive elaboration (`MonoidHom.comp` wins and `.asAlgebraHom` then fails to resolve).\n\n### Brick 5 — W1+W3 now reduces to ONE NUMBER, and it is combinatorial\n\n`QOU/BraidKnot/SpechtWedderburnCriterion.lean`, sorry-free:\n\n- `spechtProduct_bijective_of_sum_sq` — `spechtProduct` is bijective as soon as\n  `Σ_μ (dim S^μ)² = n!`;\n- `spechtEquiv_of_sum_sq` — the resulting `k[S_n] ≃ₐ[k] ∏_μ End_k(S^μ)`;\n- `sum_sq_of_numSYT` — the hypothesis restated through `dim S^μ = #SYT(μ)`.\n\n**So all three items of the `SnWedderburnPartitionBridge` residual are discharged**: the map is\npartition-indexed by construction (no labelling to choose — W1), each block is `End_k(S^μ)` of\nsize `dim S^μ` by construction (W3), and the commutant is the base field (W2, #5139). What is\nleft is not representation theory at all: it is\n\n  **`Σ_{μ ⊢ n} (#SYT μ)² = n!`** — the RSK identity, a statement about tableaux.\n\nThat reframing is the point of this brick. The remaining work can be attacked\n**combinatorially** (an explicit Robinson–Schensted correspondence) by someone who never touches\nSpecht modules, and `spechtEquiv_of_sum_sq` hands them the algebra isomorphism for free.\n\nNote `OVTopAssembly.sum_numSYT_sq_eq_factorial` *states* exactly this identity and carries\n`sorryAx`; this file does not import that cone, so nothing here is circular.\n\nAlso proved on the way: `surjective_of_injective_of_finrank_eq` (injective + equal finite\ndimension ⇒ onto). Mathlib has the endomorphism case only; `exact?` fails on the two-space form\nat this pin.\n\n### Brick 6 — the split is UNCONDITIONAL for n ≤ 12\n\n`QOU/BraidKnot/SpechtWedderburnLe12.lean`: `spechtEquiv_le12` — for `n ≤ 12` and any\ncharacteristic-zero field,\n\n  **`k[S_n] ≃ₐ[k] ∏_{μ ⊢ n} End_k(S^μ)`**\n\nsorry-free AND axiom-free (`#print axioms` = propext / Classical.choice / Quot.sound).\n\n**The number brick 5 reduced everything to is not open at every n.** The corpus already proves\n`Σ_{p ⊢ n} dimSYT(p)² = n!` for `n ≤ 12` — `PartitionsOfBridge.rskBurnsideHolds_le12`,\n`decide`-verified list-model data pushed through the hook-length bridge, with **no RSK\ncorrespondence anywhere in it**. I did not know this existed until I measured; it is the fifth\ntime this session that the corpus turned out to carry more than I credited.\n\nThe bridge cost two index changes, both already available:\n`SpechtClassification.partitionEquivYoungIndex` (and its diagram is *definitionally*\n`RSKBurnsideTarget.partitionShape`), and `SYTEncodingBridge.numSYT_eq_numStandardYoungTableaux`\n(the 0-indexed and 1-indexed SYT encodings have the same count).\n\n**Do not confuse this with the general case.** `RSKBridge.RSK_substrate_axiom` is an `axiom`\nasserting the identity for all `n`; nothing here touches it — checked with `#print axioms`, not\nby reading imports. General `n` is the RSK correspondence, under construction in the separate\nSchensted programme (`QOU/Mathlib/SchenstedInsertion.lean`, ~1400 lines, brick 1 of its own\nroadmap done). `sn_isotypic_specht_split` is stated for all `n` and stays open.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] W1 labelling (specht_isSimple/exhausts): target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpe"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-3c2j/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>W1: labelling bijection — blocks of the abstract Wedderburn split &lt;-&gt; PartitionIndex n (uses specht_isSimple + specht_exhausts_irreducibles + spechtIso_imp_dom_both, all now closed)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3c2j--w1-labelling-bijection-blocks-of-the-abstract-wedd.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3c2j--w1-labelling-bijection-blocks-of-the-abstract-wedd.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3c2j</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T14:41:43Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:14:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Entry note (2026-08-15, after W2 closed in PR #5139)</h2>
+<p>W2 supplies what W1 needs on the division-ring side: <code>simple_end_scalar</code> says
+the commutant of <em>every</em> simple <code>k[S_n]</code>-module is <code>k</code>, so a block's <code>𝔇 i</code> is
+already known to be the base field once the block is identified with a simple.</p>
+<p>W1 is the identification itself. Available now, all sorry-free:</p>
+<ul>
+<li><code>SpechtClassification.specht_exhausts_irreducibles</code> — every simple is a Specht
+module (surjectivity of the labelling);</li>
+<li><code>spechtIso_imp_dom_both</code> + <code>partitionDom</code> antisymmetry — distinct partitions
+give non-isomorphic Specht modules (injectivity);</li>
+<li><code>card_partitionIndex</code> / <code>card_irreducibles_eq_card_partitions</code> — the counts
+match;</li>
+<li><code>WedderburnSn.sn_wedderburnArtin_alg</code> — the abstract split with <code>Fin N</code> blocks.</li>
+</ul>
+<p>So the content is: build <code>Fin N ≃ PartitionIndex n</code> from the abstract split's
+block set. The blocks of <code>∏ᵢ Matrix(𝔫ᵢ)(𝔇ᵢ)</code> correspond to the simple modules
+(the simple right ideals), and the two maps above are inverse. The friction to
+expect is <em>not</em> mathematical — it is getting from Mathlib's existentially-bound
+<code>N</code>/<code>𝔫</code>/<code>𝔇</code> to a statement about simple modules, since the equivalence is
+<code>Nonempty</code>-wrapped and carries no named simples.</p>
+<h3>Correction to my own entry note, same session — measured, not assumed</h3>
+<p>I wrote above that W1 is "build <code>Fin N ≃ PartitionIndex n</code> from the abstract
+split's block set". Having now read the actual signature, that framing is wrong
+and would waste the next session.</p>
+<p><code>IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing</code> binds <strong><code>n</code>, <code>D</code>, <code>d</code>
+and the equivalence all existentially</strong>, and its statement mentions no simple
+module at all. There is no handle on which block is which — nothing to reindex.
+Any <code>Fin N ≃ PartitionIndex n</code> extracted from it would be a choice with no
+stated relation to <code>S^μ</code>, which is exactly the over-generality trap
+<code>SnWedderburnPartitionBridge</code> already documents (<code>sn_block_dim_eq_specht</code> is
+false as a ∀-over-splits claim).</p>
+<p><strong>So W1/W3 should build the split directly, not reindex Mathlib's.</strong> The target
+map is the action map <code>k[S_n] → ∏_{μ} Module.End k (S^μ)</code>; it is partition-indexed
+by construction, so the labelling is not a separate step. Then:</p>
+<ul>
+<li>each factor becomes <code>Matrix (Fin dᵢ) (Fin dᵢ) k</code> via <code>LinearMap.toMatrix</code> on
+<code>SpechtStandardBasis</code> (which is indexed by <code>StandardYoungTableau μ</code>, so the
+size is <code>dim S^μ</code> by construction — that is W3, mechanically);</li>
+<li>W2's <code>simple_end_scalar</code> is what makes the factor <code>End_k</code> rather than an
+algebra over a larger <code>𝔇</code>;</li>
+<li>the real work moves to <strong>surjectivity</strong> of the action map (Jacobson density /
+the double-centraliser theorem), plus injectivity from faithfulness.</li>
+</ul>
+<p>Re-scope W1 and W3 accordingly before starting: they are one construction, not
+two, and the hard core is the density argument.</p>
+<h3>Proposed route for W1+W3 as one construction (not yet attempted)</h3>
+<p>Density is <strong>not</strong> the only way in, and probably not the right one: the pinned
+Mathlib has no Jacobson density theorem (searched the olean module names —
+<code>Jacobson/{Artinian,Ideal,Polynomial,Radical,Ring,Semiprimary}</code>, <code>JacobsonNoether</code>,
+<code>Spectrum/Prime/Jacobson</code>; all radical/ring-theoretic, none the density theorem).</p>
+<p>The multiplicity route uses W2 as its hinge and asks less of Mathlib:</p>
+<ol>
+<li><code>k[S_n]</code> is semisimple (<code>MaschkeSnSemisimple</code>), so the regular module is
+<code>⊕ᵢ Sᵢ^{mᵢ}</code> over the simples.</li>
+<li><code>mᵢ = dim_{𝔇ᵢ} Hom_A(A, Sᵢ)</code> and <code>Hom_A(A, Sᵢ) ≅ Sᵢ</code>, so with <strong>W2's
+<code>𝔇ᵢ = k</code></strong> this reads <code>mᵢ = dim_k Sᵢ</code>.</li>
+<li>Hence <code>dim_k A = Σᵢ mᵢ·dim_k Sᵢ = Σᵢ (dim_k Sᵢ)²</code>, i.e. <strong><code>n! = Σ_μ (dim S^μ)²</code>
+comes out as a <em>conclusion</em>, not an input.</strong></li>
+<li>The block algebra is then <code>∏_μ End_k(S^μ)</code>, and <code>LinearMap.toMatrix</code> on
+<code>SpechtStandardBasis</code> (indexed by <code>StandardYoungTableau μ</code>) turns each factor
+into <code>Matrix (Fin (dim S^μ))</code> — W3, mechanically.</li>
+</ol>
+<p>Note what step 3 buys: it <em>produces</em> the RSK sum-of-squares that
+<code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code> currently carries as <code>sorryAx</code>,
+rather than consuming it. If that holds up, the epic closes its own keystone
+instead of routing around it.</p>
+<p><strong>Unverified premise, do not treat as settled:</strong> whether the pinned Mathlib's
+isotypic API supports step 2 off the shelf. <code>IsIsotypicOfType</code> exists
+(<code>Mathlib.RingTheory.SimpleModule.Isotypic</code>); I have not checked whether it
+carries a multiplicity-as-<code>Hom</code>-dimension lemma or whether that has to be built.
+Probe that first — it is the difference between a session and a tranche.</p>
+<h3>Premise probed the same session — step 2 is supported, with one wrinkle</h3>
+<p>Measured against the pinned Mathlib rather than assumed:</p>
+<ul>
+<li><code>IsIsotypicOfType.linearEquiv_finsupp</code> — an isotypic semisimple module of type
+<code>S</code> is <code>≃ₗ[R] (ι →₀ S)</code>. <strong>Wrinkle: <code>ι</code> is existentially bound</strong>, same shape as
+the Wedderburn statement, so it does not hand over a multiplicity <em>number</em>.
+It is still enough, because the number comes from the other side:</li>
+<li><code>LinearMap.ringLmapEquivSelf : (R →ₗ[R] M) ≃ₗ[S] M</code> — i.e. <code>Hom_A(A, M) ≅ M</code>.</li>
+</ul>
+<p>So <code>dim_k S_j = dim_k Hom_A(A, S_j) = m_j · dim_k End_A(S_j) = m_j</code> <strong>using W2</strong>
+for the last equality, which pins <code>m_j = dim_k S_j</code> without ever needing <code>ι</code>
+named. The one further ingredient is Schur's <code>Hom_A(Sᵢ, S_j) = 0</code> for <code>i ≠ j</code>,
+for which the corpus already has <code>specht_pairwise_noniso</code>.</p>
+<p>Verdict: the route is viable and W2 is load-bearing in it. Not attempted yet —
+this is a premise check, not a proof.</p>
+<h3>Bricks 1–2 landed (PR #5151)</h3>
+<p><code>QOU/BraidKnot/SpechtSchurDiagonal.lean</code>, sorry-free:</p>
+<ul>
+<li><code>finrank_homG_specht_self</code> — <code>dim Hom_G(S^μ, S^μ) = 1</code> (this is W2, in the form the
+character machinery consumes);</li>
+<li><code>homG_specht_cross_eq_bot</code> — the off-diagonal vanishing, which
+<code>specht_exhausts_irreducibles</code> already argued <em>inline</em> and never exported;</li>
+<li><code>finrank_homG_specht</code> — <strong>orthonormality</strong>, <code>1</code> on the diagonal and <code>0</code> off it, over any
+characteristic-zero field. No algebraic closure anywhere.</li>
+</ul>
+<p>Remaining for <code>n! = Σ_μ (dim S^μ)²</code>:</p>
+<ol>
+<li><code>χ_reg</code> — the regular character is <code>n!</code> at <code>1</code> and <code>0</code> elsewhere;</li>
+<li><code>⟨χ_reg, χ_μ⟩ = dim S^μ</code> (the pairing computes <code>dim Hom_G(A, S^μ)</code>, and
+<code>LinearMap.ringLmapEquivSelf</code> gives <code>Hom_A(A, S^μ) ≅ S^μ</code>);</li>
+<li>the expansion <code>χ_reg = Σ_μ ⟨χ_reg, χ_μ⟩ · χ_μ</code>, which needs the Specht characters to
+<strong>span</strong> the class functions. The corpus has the counting <em>equality</em>
+<code>card_irreducibles_eq_card_partitions</code>; check whether spanning follows from it directly
+or needs its own argument — that is the one place left where I would expect real work.</li>
+</ol>
+<p>Then <code>⟨χ_reg, χ_reg⟩</code> computed two ways gives the identity.</p>
+<p><strong>Elaboration hazard, recorded so it is not re-hit:</strong> <code>finrank_span_singleton</code> and
+<code>finrank_bot</code> both time out at <code>isDefEq</code> on these modules unless the module argument is
+given explicitly — at 10⁶ heartbeats, not merely the default. Name the type; do not raise
+the limit.</p>
+<h3>Correction to step 3 above — spanning is not needed at all</h3>
+<p>I wrote that step 3 needs the Specht characters to <strong>span</strong> the class functions, and that
+this was the one place I expected real work. Checked: the corpus carries only <em>upper</em>
+bounds in that direction — <code>finrank_classFunctions_le</code> (<code>≤ #ConjClasses</code>) and
+<code>card_conjClasses_le</code> (<code>≤ #partitions</code>). Spanning would be a genuinely new argument.</p>
+<p>It is also avoidable. Decompose the <strong>module</strong> rather than expanding the character:</p>
+<ul>
+<li><code>k[S_n]</code> is semisimple, so the regular module is the (independent) sup of its isotypic
+components — Mathlib has <code>sSup_isotypicComponents</code> and <code>sSupIndep_isotypicComponents</code>;</li>
+<li>every simple summand is some <code>S^μ</code> (<code>specht_exhausts_irreducibles</code>), so the components
+are indexed by partitions;</li>
+<li><code>dim Hom_G(A, S^μ) = m_μ</code> by orthonormality (bricks 1–2), and <code>= dim S^μ</code> by
+<code>ringLmapEquivSelf</code>;</li>
+<li><code>dim_k A = Σ_μ m_μ · dim S^μ = Σ_μ (dim S^μ)²</code>, i.e. <code>n! = Σ_μ (dim S^μ)²</code>.</li>
+</ul>
+<p>No class-function spanning, no completeness-of-characters. Revised remaining work is
+therefore: the isotypic decomposition of the regular module (Mathlib-supported), the
+<code>Hom_A(A, M) ≅ M</code> identification, and the dimension count. Bricks 1–2 are what make the
+middle step give <code>m_μ</code> on the nose rather than <code>m_μ · dim End</code>.</p>
+<h3>Brick 3 landed (PR #5156)</h3>
+<p><code>QOU/MathlibExt/RegularHom.lean</code>, sorry-free: <code>homGRegularEquiv : Hom_G(k[G], V) ≃ₗ[k] V</code>
+and <code>finrank_homG_regular</code>. Evaluation at the identity basis vector is the isomorphism.
+General — any group, any field, any representation.</p>
+<p>With bricks 1–2 this gives, for each partition, that <code>dim Hom_G(k[G], S^μ)</code> is the
+multiplicity on one side and <code>dim S^μ</code> on the other.</p>
+<p><strong>Remaining for <code>n! = Σ_μ (dim S^μ)²</code>:</strong> the isotypic decomposition of the regular module
+and the dimension count over it. Mathlib supplies <code>sSup_isotypicComponents</code> +
+<code>sSupIndep_isotypicComponents</code>; the work is turning that sup into a <code>finrank</code> sum indexed
+by <code>PartitionIndex n</code>, using <code>specht_exhausts_irreducibles</code> to know each component's type
+is a Specht module. That is the next brick and the last one before the identity.</p>
+<h3>Brick 4a landed (PR #5162); 4b scoped, with its friction named</h3>
+<p><code>QOU/BraidKnot/SpechtBlockDimension.lean</code>, sorry-free: <code>finrank_specht_blocks</code>
+(<code>dim ∏_μ End_k(S^μ) = Σ_μ (dim S^μ)²</code>) and <code>finrank_group_algebra</code> (<code>dim k[S_n] = n!</code>).
+Both sides of the count, and nothing joining them — deliberately, so the next brick must
+supply a map rather than let adjacency imply the identity.</p>
+<p><strong>Brick 4b — the action map and its injectivity.</strong> All the pieces exist:</p>
+<ul>
+<li><code>Pi.algHom k _ (fun i => (spechtRepAt i.property).asAlgebraHom)</code> gives
+<code>Φ : k[S_n] →ₐ[k] ∏_{μ} End_k(S^μ)</code> (<code>Representation.asAlgebraHom</code> and <code>Pi.algHom</code> both
+checked present at this pin);</li>
+<li>injectivity: <code>x ∈ ker Φ</code> acts as zero on every simple <code>k[S_n]</code>-module, because every
+simple is a Specht module (<code>specht_exhausts_irreducibles</code>); <code>k[S_n]</code> is semisimple so
+<code>IsSemisimpleModule.sSup_simples_eq_top</code> makes it a sup of simple submodules; hence <code>x</code>
+acts as zero on <code>k[S_n]</code>, and <code>x = x • 1 = 0</code>;</li>
+<li>injectivity then yields <code>n! ≤ Σ_μ (dim S^μ)²</code> from brick 4a. <strong>One inequality, not the
+identity</strong> — say so when it lands.</li>
+</ul>
+<p><strong>The friction, so the next session budgets for it and does not mistake it for the maths:</strong>
+applying <code>specht_exhausts_irreducibles</code> to a simple <em>submodule</em> <code>N ≤ k[S_n]</code> needs <code>N</code> as a
+<code>Representation k (Perm (Fin n))</code>. <code>Representation.ofModule</code> supplies one, but on
+<code>RestrictScalars k (MonoidAlgebra k G) ↥N</code>, and the hypothesis wants
+<code>IsSimpleModule (MonoidAlgebra k G) (·).asModule</code>. That <code>ofModule</code>/<code>asModule</code>/<code>RestrictScalars</code>
+round-trip is the whole risk in 4b; the mathematics above is routine. Budget the session for
+the round-trip, not for the argument.</p>
+<p>The reverse inequality <code>Σ_μ (dim S^μ)² ≤ n!</code> is a separate question — expect it to need the
+isotypic independence, i.e. that the multiplicity spaces the bricks 1–3 count do not overlap.</p>
+<h3>Brick 4b landed (PR #5167); 4c is blocked on a named Mathlib gap</h3>
+<p><code>SpechtRegularMultiplicity.finrank_homG_regular_specht</code> — <code>dim Hom_G(k[S_n], S^μ) = dim S^μ</code>,
+sorry-free. That is the per-partition multiplicity statement in the epic's vocabulary.</p>
+<p><strong>4c (injectivity of the action map ⇒ <code>n! ≤ Σ_μ (dim S^μ)²</code>) is blocked</strong>, and the blocker is
+plumbing, not mathematics: no transfer of <code>IsSimpleModule</code> across the
+<code>Representation.ofModule</code> / <code>asModule</code> / <code>RestrictScalars</code> round-trip exists at this pin
+(verified with <code>exact?</code>, not assumed). Tracked as <strong><code>qou-ltzf</code></strong> with the full sketch. Nothing
+already merged depends on it.</p>
+<p>Five bricks merged or open, none carrying a sorry: #5139, #5151, #5156, #5162, #5167.</p>
+<h3>Brick 4c landed — <code>n! ≤ Σ_μ (dim S^μ)²</code>, sorry-free</h3>
+<p><code>QOU/BraidKnot/SpechtActionInjective.lean</code>: <code>spechtProduct</code> (the product of the Specht
+actions), <code>spechtProduct_injective</code>, and <code>factorial_le_sum_sq</code>. Two general lemmas carry it and
+are stated for an arbitrary ring / group, not just <code>S_n</code>:</p>
+<ul>
+<li><code>eq_zero_of_smul_simples_eq_zero</code> — in a semisimple module, a ring element killing every
+simple submodule kills everything. The proof uses <code>Submodule.iSup_induction</code>, which has <strong>no
+<code>smul</code> case</strong> — that is what makes it work, since <code>y ↦ x • y = 0</code> is closed under addition
+but <em>not</em> under multiplying <code>y</code> by a ring element (the ring is noncommutative). An earlier
+plan to run <code>Submodule.span_induction</code> over <code>k[G]</code> fails exactly there.</li>
+<li><code>asAlgebraHom_of_intertwiner</code> — a rep-iso intertwines the induced <code>MonoidAlgebra</code> actions.
+The <code>IsRepIso</code> hypothesis gives intertwining on <em>group elements</em> only; extending to a general
+<code>x : k[G]</code> is a <code>Finsupp</code> induction.</li>
+</ul>
+<p><strong>One inequality, not the identity.</strong> The reverse <code>Σ_μ (dim S^μ)² ≤ n!</code> needs the blocks not to
+overlap — isotypic independence of the multiplicity spaces bricks 1–4b count — and is the next
+open question. It is what would make <code>spechtProduct</code> an isomorphism, i.e. W1+W3 proper.</p>
+<p>Elaboration note: <code>spechtRepAt h</code> is <em>definitionally</em> <code>(spechtRep μ).comp (transportPermHom h.symm)</code>,
+but <code>specht_exhausts_irreducibles</code> states its conclusion in the unfolded form, so <code>rw</code> across
+the two fails on syntax. Bridge with <code>show</code>, not with a type ascription — the ascription does
+not survive elaboration (<code>MonoidHom.comp</code> wins and <code>.asAlgebraHom</code> then fails to resolve).</p>
+<h3>Brick 5 — W1+W3 now reduces to ONE NUMBER, and it is combinatorial</h3>
+<p><code>QOU/BraidKnot/SpechtWedderburnCriterion.lean</code>, sorry-free:</p>
+<ul>
+<li><code>spechtProduct_bijective_of_sum_sq</code> — <code>spechtProduct</code> is bijective as soon as
+<code>Σ_μ (dim S^μ)² = n!</code>;</li>
+<li><code>spechtEquiv_of_sum_sq</code> — the resulting <code>k[S_n] ≃ₐ[k] ∏_μ End_k(S^μ)</code>;</li>
+<li><code>sum_sq_of_numSYT</code> — the hypothesis restated through <code>dim S^μ = #SYT(μ)</code>.</li>
+</ul>
+<p><strong>So all three items of the <code>SnWedderburnPartitionBridge</code> residual are discharged</strong>: the map is
+partition-indexed by construction (no labelling to choose — W1), each block is <code>End_k(S^μ)</code> of
+size <code>dim S^μ</code> by construction (W3), and the commutant is the base field (W2, #5139). What is
+left is not representation theory at all: it is</p>
+<p><strong><code>Σ_{μ ⊢ n} (#SYT μ)² = n!</code></strong> — the RSK identity, a statement about tableaux.</p>
+<p>That reframing is the point of this brick. The remaining work can be attacked
+<strong>combinatorially</strong> (an explicit Robinson–Schensted correspondence) by someone who never touches
+Specht modules, and <code>spechtEquiv_of_sum_sq</code> hands them the algebra isomorphism for free.</p>
+<p>Note <code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code> <em>states</em> exactly this identity and carries
+<code>sorryAx</code>; this file does not import that cone, so nothing here is circular.</p>
+<p>Also proved on the way: <code>surjective_of_injective_of_finrank_eq</code> (injective + equal finite
+dimension ⇒ onto). Mathlib has the endomorphism case only; <code>exact?</code> fails on the two-space form
+at this pin.</p>
+<h3>Brick 6 — the split is UNCONDITIONAL for n ≤ 12</h3>
+<p><code>QOU/BraidKnot/SpechtWedderburnLe12.lean</code>: <code>spechtEquiv_le12</code> — for <code>n ≤ 12</code> and any
+characteristic-zero field,</p>
+<p><strong><code>k[S_n] ≃ₐ[k] ∏_{μ ⊢ n} End_k(S^μ)</code></strong></p>
+<p>sorry-free AND axiom-free (<code>#print axioms</code> = propext / Classical.choice / Quot.sound).</p>
+<p><strong>The number brick 5 reduced everything to is not open at every n.</strong> The corpus already proves
+<code>Σ_{p ⊢ n} dimSYT(p)² = n!</code> for <code>n ≤ 12</code> — <code>PartitionsOfBridge.rskBurnsideHolds_le12</code>,
+<code>decide</code>-verified list-model data pushed through the hook-length bridge, with <strong>no RSK
+correspondence anywhere in it</strong>. I did not know this existed until I measured; it is the fifth
+time this session that the corpus turned out to carry more than I credited.</p>
+<p>The bridge cost two index changes, both already available:
+<code>SpechtClassification.partitionEquivYoungIndex</code> (and its diagram is <em>definitionally</em>
+<code>RSKBurnsideTarget.partitionShape</code>), and <code>SYTEncodingBridge.numSYT_eq_numStandardYoungTableaux</code>
+(the 0-indexed and 1-indexed SYT encodings have the same count).</p>
+<p><strong>Do not confuse this with the general case.</strong> <code>RSKBridge.RSK_substrate_axiom</code> is an <code>axiom</code>
+asserting the identity for all <code>n</code>; nothing here touches it — checked with <code>#print axioms</code>, not
+by reading imports. General <code>n</code> is the RSK correspondence, under construction in the separate
+Schensted programme (<code>QOU/Mathlib/SchenstedInsertion.lean</code>, ~1400 lines, brick 1 of its own
+roadmap done). <code>sn_isotypic_specht_split</code> is stated for all <code>n</code> and stays open.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] W1 labelling (specht_isSimple/exhausts): target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpe</p>
+
+</section>
+</body>
+</html>

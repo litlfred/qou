@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: axiom-field scanner cited by qou-dxbw is missing from the repo (qou-dx7g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dx7g",
+  "dcterms:title": "GAP: axiom-field scanner cited by qou-dxbw is missing from the repo",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-20T08:12:14Z",
+  "dcterms:modified": "2026-11-29T10:25:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dxbw/",
+    "dcterms:identifier": "qou-dxbw",
+    "dcterms:title": "EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dx7g--gap-axiom-field-scanner-cited-by-qou-dxbw-is-missing.md"
+  },
+  "dcterms:description": "Epic `qou-dxbw` and all eight child features give their counts (1803 carriers, 1336 uninstantiated, per-cluster tables, \"Top Priority\" lists) as coming from:\n\n- `computations/audits/lean_axiom_field_and_mathlib_gap_audit.py`\n- `computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json`\n\n**Measured 2026-11-20 on main `917b69399`:** neither file exists. `git ls-remote origin` shows no branch with a matching name. A grep of `computations/`, `scripts/` and `docs/` finds no other reference.\n\n**Consequence.** The counts cannot be reproduced. \"Rank features by which axiom-fields each would discharge\" cannot be re-measured. At least one classification looks wrong: `SkewStandardYoungTableau` is listed TOY_ONLY with 27 consumers, but it is a data structure with genuine counted inhabitants (see the `qou-ltwg` note).\n\n**Next honest step.** Find the session that produced the epic (created 2026-11-19 08:19Z) and recover the script. Failing that, rewrite it with an explicit definition of \"instantiated\" that a reviewer can check. A carrier counts as instantiated when an `instance` or a term of the structure type exists anywhere in the Lean tree, not only in the same file. Also run the existing `folio/pipeline/lean-vacuity-axiom-audit.ts` and compare.\n\n## 2026-11-20 — rewritten (PR #8571, W7 session_01VQDpPfKSC33hwjyKMw3EHV)\n\nThe scanner is rewritten at the cited path, with explicit definitions and a 4-case `--selftest` calibration. Result: 1560 carriers, 1040 uninhabited, 3 toy-only, 517 inhabited. This does not match the epic's 1803 / 1336, because the epic's definitions could not be recovered.\n\n**Still open:** no satisfiability verdict. Parameter bundles (`HeckeParams`, 354 consumers) top the ranking even though they are trivially inhabitable. The bean stays in-progress until a per-carrier agent verdict separates hypotheses from axiom-fields.\n\n## 2026-11-20T21:28:46Z — the 21 VACUOUS triage carriers worked (PRs #8691 part A, #8690 part B)\n\nOwner instruction: repair, don't close or delete. Part A: 4 encode the claim, 2 partial, 5 GAP.\nPart B: 0 full, 8 partial/GAP, DiscreteVortex left to main's #8180 repair. Residuals: qou-k7ra,\nqou-k7rb. Bean stays in-progress (per-carrier verdicts for the rest of the 1007 still open).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dx7g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: axiom-field scanner cited by qou-dxbw is missing from the repo</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dx7g--gap-axiom-field-scanner-cited-by-qou-dxbw-is-missing.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dx7g--gap-axiom-field-scanner-cited-by-qou-dxbw-is-missing.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dx7g</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-20T08:12:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Epic <code>qou-dxbw</code> and all eight child features give their counts (1803 carriers, 1336 uninstantiated, per-cluster tables, "Top Priority" lists) as coming from:</p>
+<ul>
+<li><code>computations/audits/lean_axiom_field_and_mathlib_gap_audit.py</code></li>
+<li><code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+</ul>
+<p><strong>Measured 2026-11-20 on main <code>917b69399</code>:</strong> neither file exists. <code>git ls-remote origin</code> shows no branch with a matching name. A grep of <code>computations/</code>, <code>scripts/</code> and <code>docs/</code> finds no other reference.</p>
+<p><strong>Consequence.</strong> The counts cannot be reproduced. "Rank features by which axiom-fields each would discharge" cannot be re-measured. At least one classification looks wrong: <code>SkewStandardYoungTableau</code> is listed TOY_ONLY with 27 consumers, but it is a data structure with genuine counted inhabitants (see the <code>qou-ltwg</code> note).</p>
+<p><strong>Next honest step.</strong> Find the session that produced the epic (created 2026-11-19 08:19Z) and recover the script. Failing that, rewrite it with an explicit definition of "instantiated" that a reviewer can check. A carrier counts as instantiated when an <code>instance</code> or a term of the structure type exists anywhere in the Lean tree, not only in the same file. Also run the existing <code>folio/pipeline/lean-vacuity-axiom-audit.ts</code> and compare.</p>
+<h2>2026-11-20 — rewritten (PR #8571, W7 session_01VQDpPfKSC33hwjyKMw3EHV)</h2>
+<p>The scanner is rewritten at the cited path, with explicit definitions and a 4-case <code>--selftest</code> calibration. Result: 1560 carriers, 1040 uninhabited, 3 toy-only, 517 inhabited. This does not match the epic's 1803 / 1336, because the epic's definitions could not be recovered.</p>
+<p><strong>Still open:</strong> no satisfiability verdict. Parameter bundles (<code>HeckeParams</code>, 354 consumers) top the ranking even though they are trivially inhabitable. The bean stays in-progress until a per-carrier agent verdict separates hypotheses from axiom-fields.</p>
+<h2>2026-11-20T21:28:46Z — the 21 VACUOUS triage carriers worked (PRs #8691 part A, #8690 part B)</h2>
+<p>Owner instruction: repair, don't close or delete. Part A: 4 encode the claim, 2 partial, 5 GAP.
+Part B: 0 full, 8 partial/GAP, DiscreteVortex left to main's #8180 repair. Residuals: qou-k7ra,
+qou-k7rb. Bean stays in-progress (per-carrier verdicts for the rest of the 1007 still open).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

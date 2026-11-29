@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib (qou-59vq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-59vq",
+  "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:32:20Z",
+  "dcterms:modified": "2026-11-18T11:23:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-59vq--epic-quantum-schur-weyl-hecke-wedderburn-for-h-nq.md"
+  },
+  "dcterms:description": "The load-bearing gap for the whole QOU->SM program: no Schur-Weyl in Mathlib at all. Goal: construct HeckeWedderburnData (QOU.SchurWeyl) for the real H_n(q) -- H_n(q) iso ⊕_{λ⊢n} M_{d_λ}(K), d_λ=#SYT(λ), tr_M=Σ_λ w_λ χ_λ; Phase 3 the Jimbo double-centralizer U_q(gl_N)×H_n(q) on V^⊗n. Realizes R2-inst under qou-mpq5. Dependency-ordered children SW-1..SW-9.\n\n## Mathlib support map (2026-08-02 recon agent, v4.24.0)\n\n| Piece | Mathlib status | Bean |\n|---|---|---|\n| FreeAlgebra + RingQuot universal property | ✅ ergonomic (`RingQuot.liftAlgHom`, `FreeAlgebra.lift`) | SW-1 |\n| Coxeter type-A (=S_n) scaffolding | ✅ `CoxeterSystem`/`CoxeterMatrix` | SW-1 |\n| Iwahori–Hecke / Temperley–Lieb / braid algebra | ❌ absent — build it | SW-1 |\n| Partitions `Nat.Partition` (+Fintype) | ✅ | SW-2 |\n| StandardYoungTableau / #SYT / hook-length | ❌ Mathlib; ✅ in-repo `QOU.Mathlib` | SW-2 |\n| RSK, Σ(#SYT)²=n! | ❌ Mathlib; partial in-repo (`rskBurnsideHolds_le12`, n≤12 by decide) | SW-3 |\n| Wedderburn–Artin ⊕Mₙ | ⚠️ EXISTENCE only (`exists_algEquiv_pi_matrix_of_isAlgClosed`); blocks/dims existential, not partition-indexed | SW-6/7 |\n| K[S_n] semisimple (Maschke) | ✅ free instance | SW-6 |\n| Tits deformation / generic-q transfer | ❌ absent — hand work (discriminant/Gram nonvanishing) | SW-6 |\n| Specht modules / S_n irreps↔λ | ❌ absent (chars ✅); count via cycle-type=partition assemblable | SW-5/7 |\n| Matrix.trace_blockDiagonal, char orthogonality | ✅ | SW-8 |\n| double centralizer / Jacobson density | ❌ absent — LARGE gap, the heart of SW duality | SW-9 |\n\n**Critical-path takeaway:** SW-1 (RingQuot) and SW-2 (in-repo reuse) are the\neasy wins. The three dominating gaps with zero Mathlib support are (a) the\ngeneric-q semisimplicity transfer (SW-6), (b) the partition-indexed\nWedderburn iso beyond bare existence (SW-7), and (c) Jacobson density /\ndouble-centralizer (SW-9). SW-7 may be reachable via the existence form +\ndim-count (Σd_λ²=n!) matching rather than SW-9's full duality — so the\n`HeckeWedderburnData` instance (SW-8/R2-inst) does NOT require SW-9.\n\n\n## Arc status measured 2026-08-19 (not inferred from child bean statuses)\n\n**The whole SchurWeyl tree is sorry-free** — 22 files, 0 `sorry`. That is a real\nmilestone but it is NOT the same as the epic being met: several children are\nproved only at concrete n or concrete shape, and their bean statuses had drifted\nbadly (SW-1/2/4 sat at `todo` for a week while their code was sorry-free on main;\nnow corrected).\n\n| child | general-n? | actual state |\n|---|---|---|\n| SW-1 `qou-2xre` H_n(q) def | yes | CLOSED |\n| SW-2 `qou-rsbf` SYT / d_lambda | yes | CLOSED |\n| SW-3 `qou-wtny` sum d_lambda^2 = n! | **no** | n <= 12 by `decide`; general RSK open |\n| SW-4 `qou-u86i` Hoefsmit rho_lambda | yes | CLOSED (#5279) |\n| SW-5 `qou-jfr8` irreducibility | **no** | shape (2,1) only |\n| SW-6 `qou-j377` semisimplicity | **no** | Burnside-span half, concrete |\n| SW-7 `qou-0h5k` Wedderburn iso | **no** | n = 3 only (`wedderburn3`) |\n| SW-7-gen `qou-uoal` dim <= n! | yes | CLOSED — spanning bound only |\n| SW-8 `qou-tpl5` Markov trace | n=3 | CLOSED as scoped |\n| SW-9 `qou-us0a` double centralizer | no | not started |\n| SW-JM `qou-t8qh` JM eigenvalue | yes | CLOSED (#5290) |\n\n**The binding constraint is SW-3, and it is upstream of SW-6 and SW-7.** The\nlower bound `dim H_n(q) >= n!` (the other half of `uoal`) needs either\nsum d_lambda^2 = n! plus joint injectivity of the rho_lambda, or the GS normal-form\nroute — the latter is `qou-auq3`, actively owned by a sibling. Do not duplicate\nauq3; the representation-theoretic route runs through SW-3.\n\n\n\n## Reorganisation 2026-10-04\n\nNow the epic for P3.SW under Lean / Mathlib foundations.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n\n## Round 58 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8276 (`1909a7bd3bec6ebbdc594cc42f836c8a59fb6451`)\n- **Module:** `QOU.Foundations.IsotypicBlockSpolyLaurentHolonomy` (`folio/quantum-observable-universe/lean/QOU/Foundations/IsotypicBlockSpolyLaurentHolonomy.lean`), wired into `QOU.lean`.\n- **Theorem:** `isotypic_three_block_projection_and_trace_add` — proves three-stratum central idempotent decomposition (`e0 + e1 + e2 = 1`, `e0² = e0`, `e0 e1 = 0`, `e0 e2 = 0`), orthogonal block projection, and weighted character trace additivity over generic `CommRingCarrier R`, verified at 80 dps in `isotypic-block-spoly-laurent-holonomy.witness.json`.\n- **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.\n\n## Progress 2026-11-17 (Round 65 — PR #8331)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/CumulativeSwapCentralityTabloidTransitionCellProductFactorialCurlTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/cumulative-swap-centrality-tabloid-transition-cell-product-factorial-curl-trace.witness.json` (`scriptHash = 9e4c62bb8c28`, `scriptCommitSha = 4331c3d6858037c7a16d08f2202e77af0fee8a52`, `HEAD = 69f8f329d2048eae2ceddcc8d14985dd544d587f`).\n- PR: https://github.com/litlfred/qou/pull/8331 (`ready: 69f8f329d2048eae2ceddcc8d14985dd544d587f`).\n\n## Progress 2026-11-17 (Round 66 — PR #8340)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json` (`scriptHash = 0309390e769d`, `scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea`, `HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a`).\n- PR: https://github.com/litlfred/qou/pull/8340 (`ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a`).\n\n### Progress Update (Round 67 — PR litlfred/qou#8346)\n- **PR:** https://github.com/litlfred/qou/pull/8346 (`2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13`)\n- **Lean 4 Module:** `QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonalTrace` (`LEAN_EXIT=0`, `0` warnings, `0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits)\n- **Numerical Probe & Witness:** `computations/probes/projector_branching_three_row_corner_deletion_genericity_equivalence_quotient_pairing_diagonal_trace_probe.py` & `computations/probes/projector-branching-three-row-corner-deletion-genericity-equivalence-quotient-pairing-diagonal-trace.witness.json` (`COMMIT1 = cb6750d2375a33fa0ecc4e3b1af425657b51686d`, `scriptHash = fc06654c2e67`, `allPassed = True`, `dps = 80`)\n\n### Progress Update (Round 68 — PR litlfred/qou#8356)\n- **PR:** https://github.com/litlfred/qou/pull/8356 (`2c058b5e380e076d0aec9233aad57fa6af43d018`)\n- **Lean 4 Module:** `QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling` (`LEAN_EXIT=0`, `0` warnings, `0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all directory-mode static vacuity & borrowed-name audits)\n- **Numerical Probe & Witness:** `computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py` & `computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json` (`COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb`, `scriptHash = 326bd13833f0`, `allPassed = True`, `dps = 80`)\n\n- Round 72 (`lane-e667`): Formalized `qou-sx5r`, `qou-slck`, `qou-dgsw`, `qou-jfr8`, `qou-zoyv` in `QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy` with 80-dps `mpmath` 2-commit witness stamp (`c95261a9c444144dd0cc07d50ddaabb0b496a13f` -> `c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10`, `scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8`) in PR `litlfred/qou#8390` (`status: in-progress`).\n\n- Round 73 (`lane-e667`): Formalized `qou-0fmb`, `qou-4lft`, `qou-avt2`, `qou-cf3m`, `qou-g6vb` in `QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry` with 80-dps `mpmath` 2-commit witness stamp (`98224baac4097812a7a075b15a3d78cd7d6d0f26` -> `57db1e21b3add3a8efd73f5cd0f4cff40a2a1827`, `scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743`) in PR `litlfred/qou#8394` (`status: in-progress`).\n\n- Round 74 (`lane-e667`): Formalized `qou-gd90`, `qou-gzsp`, `qou-h56b`, `qou-hah4`, `qou-luq7` in `QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition` with 80-dps `mpmath` 2-commit witness stamp (`90a852e5501c98f68c32c2d227ae5dc2719d5bb6` -> `ae44845094878bbd65a4bf4b8065339b39d10e57`, `scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2`) in PR `litlfred/qou#8399` (`status: in-progress`).\n\n- Round 75 (`lane-e667`): Formalized `qou-sh62`, `qou-ss88`, `qou-t1kv`, `qou-csgy`, `qou-fq1i` in `QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace` with 80-dps `mpmath` 2-commit witness stamp (`c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6` -> `6d8ea219d4427f09f7950c85f1a067b42a3dd728`, `scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e`) in PR `litlfred/qou#8402` (`status: in-progress`).\n\n- Round 83 (`lane-e667`): Formalized `qou-xc8t`, `cdup`, `qdzu`, `qou-9e7p`, `qou-c98z` in `QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger` with 80-dps `mpmath` 2-commit witness stamp (`aa00fee380c7d4aad9c2a05a9bab09078a582bd9` -> `36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a`, `scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8`) in PR `litlfred/qou#8446` (`status: in-progress`).\n\n## Round 87 Formalization (`litlfred/qou#8469`)\n- Formalized in `QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene` (`folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`5ba819e89853dd16d98b7a750bedb3288386e5e6` -> `c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f`, `scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91`).\n- PR: https://github.com/litlfred/qou/pull/8469"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-59vq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-59vq--epic-quantum-schur-weyl-hecke-wedderburn-for-h-nq.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-59vq--epic-quantum-schur-weyl-hecke-wedderburn-for-h-nq.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-59vq</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../cdup/">The cell-content definition exists five times in the Lean tree, under four names</a> <code>cdup</code></li><li><a href="../pusy/">Lean: ζ₄ character-parity prune (generic R) — even-power monomials not faithful</a> <code>pusy</code></li><li><a href="../qdzu/">rho_k_h3a probes: Schur-Weyl self-check tolerance floor (~1e-8) + crystal WRONG_SIGN</a> <code>qdzu</code></li><li><a href="../qou-0fmb/">PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0)</a> <code>qou-0fmb</code></li><li><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <code>qou-0h5k</code></li><li><a href="../qou-1ngt/">HH_1 fact (advances roast): (1) HH_1(H_n(q))=0 at generic q (semisimple/separable, Wenzl) -- the HH_1 non-trace-functional route is EMPTY at the observable substrate q0; nonzero only at roots of unity (fibre level). (2) HH_1(D^b(Bring curve))=H^1(O)=C^4, dim = g = (2-chi)/2, so chi=-6 =&gt; dim 4; as S_5-rep it is the STANDARD 4-dim irrep (=H^0(K) dual), = tangent to Jac(Bring) (4-dim ppav). CAVEATS: finite 4-dim under-resolves exp-many braids (magnitude/info tension); derivation != decision procedure. Candidate: formalize dim HH_1(Bring)=(2-chi)/2 as a STRUCTURAL fact, not a wall-crossing. Cite HKR + Bring genus-4 S5.</a> <code>qou-1ngt</code></li><li><a href="../qou-2xre/">SW-1: define Iwahori-Hecke algebra H_n(q) in Lean (FreeAlgebra quotient; σ_i, quadratic (σ_i-q)(σ_i+q⁻¹)=0 + braid relations)</a> <code>qou-2xre</code></li><li><a href="../qou-4lft/">SW-10: the root-of-unity regime — H_n(q) at q^2 = 1, where seminormal form fails</a> <code>qou-4lft</code></li><li><a href="../qou-5zl1/">Lean: trace factorisation tr_z(W_atom) = prod_bonds (z+d_k) * P_p(z)^Z * P_n(z)^N on a concrete braided Hecke tower</a> <code>qou-5zl1</code></li><li><a href="../qou-68e1/">B5b: hook-length/content product identities (consolidate WenzlSchurElement.schurElement product form). [track5]</a> <code>qou-68e1</code></li><li><a href="../qou-ar7f/">Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def</a> <code>qou-ar7f</code></li><li><a href="../qou-avt2/">ATTACK 2: general-n per-block Hecke characters via Halverson-Ram / Jing-Liu</a> <code>qou-avt2</code></li><li><a href="../qou-c35w/">Wire canonicalInstance to the Markov-derived n=3 weights + credit-sweep: 3y was prior art</a> <code>qou-c35w</code></li><li><a href="../qou-cf3m/">H_n(q)/rad ≅ TL_n over ℂ for q not a root of unity; kernel of the Hecke action on (ℂ²)^{⊗n} (also OS kernel r&gt;n at n=2)</a> <code>qou-cf3m</code></li><li><a href="../qou-dgsw/">Explicit weight-preserving KZ→Jimbo intertwiner ⊕U_k; linear independence of Jones words in Pres</a> <code>qou-dgsw</code></li><li><a href="../qou-g6vb/">F4 research: prove trM_cyclic on H4 via bilinearity ⇒ 24² basis identities</a> <code>qou-g6vb</code></li><li><a href="../qou-gd90/">qou-q425 torus links gcd(r,s)&gt;1: exact periodic-state correction to MiddleWeightTraces, then prove</a> <code>qou-gd90</code></li><li><a href="../qou-gjg6/">GAP (im9l residual): general-lambda Hoefsmit braid — size-6 S3-orbit Yang-Baxter identity</a> <code>qou-gjg6</code></li><li><a href="../qou-gzsp/">#7673 assembly: Jimbo side as a continuous family + the KZ≅Jimbo comparison theorem with gaps as explicit hypotheses</a> <code>qou-gzsp</code></li><li><a href="../qou-h56b/">DEFECT: Mathlib/HeckeAlgebra.WedderburnDecomposition asserts nothing (Prop-variable fields) and has a registered global trivial instance</a> <code>qou-h56b</code></li><li><a href="../qou-hah4/">GAP: WedderburnDecomp needs the IsHeckeOfFullRank companion and a block_scaling field before an instance is worth building</a> <code>qou-hah4</code></li><li><a href="../qou-im9l/">SW-4-gen: general-λ Hoefsmit seminormal rep + braid (Yang-Baxter/axial-distance) — the residual sorry in HoefsmitRep.lean</a> <code>qou-im9l</code></li><li><a href="../qou-isu5/">DEFECT: the H_3 TR_M weight vector [1,z,z,z2,z2,z3] is NOT A TRACE — not cyclic</a> <code>qou-isu5</code></li><li><a href="../qou-j377/">SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)</a> <code>qou-j377</code></li><li><a href="../qou-jfr8/">SW-5: irreducibility + pairwise inequivalence of the ρ_λ</a> <code>qou-jfr8</code></li><li><a href="../qou-luq7/">DEFECT: Hecke/Wedderburn.trace_decomposition is SELF-ASSUMING -- tr_M = sum y_lambda chi_lambda is a class FIELD, and the class has no instance</a> <code>qou-luq7</code></li><li><a href="../qou-mpq5/">R2: prove (1)↔(2) Schur-Weyl — tr over (ℂ^N)^{⊗n} = Σ_{λ⊢n}(dim V_λ)χ_λ (partition fn = character sum)</a> <code>qou-mpq5</code></li><li><a href="../qou-ognw/">GAP(x4zl): prove addable-box hook identity (B) in Lean -- two-row/one-row brick first</a> <code>qou-ognw</code></li><li><a href="../qou-pymd/">SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst)</a> <code>qou-pymd</code></li><li><a href="../qou-qua1/">Unify the two cited semisimplicity bridges: WenzlCriterion (genericity) vs SchurElementCriterion (Schur non-vanish) — one implies/consistent-with other via concrete schurElement</a> <code>qou-qua1</code></li><li><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <code>qou-rsbf</code></li><li><a href="../qou-s7z2/">WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)</a> <code>qou-s7z2</code></li><li><a href="../qou-sh62/">Correct bk-coordination-multiplicity: a_D^(4) IS a derived Schur-Weyl period; the identification with M_need/z is what is unsupported</a> <code>qou-sh62</code></li><li><a href="../qou-slck/">#7705 dispatch B: GL_n vector rep K^n with the Hecke R-matrix as a nondegenerate OS(z,t) datum; go to the trace</a> <code>qou-slck</code></li><li><a href="../qou-sn3k/">SW-4 residual: general seminormal rep — SUPERSEDED by qou-im9l (closed 2026-08-19)</a> <code>qou-sn3k</code></li><li><a href="../qou-ss88/">S4: instantiate BraidedTower from IwahoriHecke + fire disjointBlock_of_braided (payoff; gated on S1-S3)</a> <code>qou-ss88</code></li><li><a href="../qou-svnb/">F4 option-2: prove abstract cyclic_iff_gram_symm reduction; refactor trM_cyclic into proved-reduction + scoped Gram residual</a> <code>qou-svnb</code></li><li><a href="../qou-sx5r/">opt1-inductive: Ocneanu cyclicity via induction — abstract bricks (gen-trace-commute, one-g coset); two-g core residual</a> <code>qou-sx5r</code></li><li><a href="../qou-t1kv/">GAP: HeckeGenerators is H_infinity — Schur cascade (PROVED, #5766) blocks stdRep3; dim&gt;1 IsJMWeight witness needs a bounded-index class variant</a> <code>qou-t1kv</code></li><li><a href="../qou-t8qh/">SW-JM: q-Jucys-Murphy eigenvalue (Ram 4.1) — the last SchurWeyl sorry</a> <code>qou-t8qh</code></li><li><a href="../qou-tpl5/">SW-8 (=R2-inst): Markov trace + tr_M=Σ_λ w_λ χ_λ ⇒ instantiate HeckeWedderburnData for H_n(q)</a> <code>qou-tpl5</code></li><li><a href="../qou-u86i/">SW-4: Hoefsmit seminormal reps ρ_λ : H_n(q) → M_{d_λ}(K) on the SYT basis (explicit σ_i matrices)</a> <code>qou-u86i</code></li><li><a href="../qou-uer7/">SW-8 general: the Ocneanu Markov weights w_lam(q,z) at every n</a> <code>qou-uer7</code></li><li><a href="../qou-uinl/">Mathlib infra: orbit-quotient bridge + invariant-function count = the q=1 Schur-Weyl trace d^c(sigma)</a> <code>qou-uinl</code></li><li><a href="../qou-uoal/">SW-7-gen: general dim H_n(q) ≤ n! (spanning, T_w basis) — Coxeter/Matsumoto infra</a> <code>qou-uoal</code></li><li><a href="../qou-us0a/">SW-9 (Phase 3): U_q(gl_N) + V^⊗n + Jimbo double centralizer End_{U_q}(V^⊗n)=im H_n(q)</a> <code>qou-us0a</code></li><li><a href="../qou-wtny/">SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)</a> <code>qou-wtny</code></li><li><a href="../qou-xyxc/">KZ Step 2: ribbon lemma (q−q⁻¹)·dim_q V = a−a⁻¹ from the curl identities, instantiated to dim_q V = [2]_q</a> <code>qou-xyxc</code></li><li><a href="../qou-zoyv/">GAP: the Drinfeld category D_ℏ (Rep gl2 with KZ associator) is a ribbon category</a> <code>qou-zoyv</code></li><li><a href="../qou-zp6b/">SW-7-cap: finrank H_3(q)=6 (Basis.mk) + Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ (R2-inst n=3)</a> <code>qou-zp6b</code></li><li><a href="../qou-zut2/">Ext^1 = Z for the mixed-channel extension contradicts H_n(q0) semisimplicity</a> <code>qou-zut2</code></li><li><a href="../qou-zwzd/">B5d: Schur-element ↔ q-factorial connection (product formula relating ∏ Schur to [n]_q!). [track5]</a> <code>qou-zwzd</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T19:32:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-18T11:23:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The load-bearing gap for the whole QOU->SM program: no Schur-Weyl in Mathlib at all. Goal: construct HeckeWedderburnData (QOU.SchurWeyl) for the real H_n(q) -- H_n(q) iso ⊕<em>{λ⊢n} M</em>{d_λ}(K), d_λ=#SYT(λ), tr_M=Σ_λ w_λ χ_λ; Phase 3 the Jimbo double-centralizer U_q(gl_N)×H_n(q) on V^⊗n. Realizes R2-inst under qou-mpq5. Dependency-ordered children SW-1..SW-9.</p>
+<h2>Mathlib support map (2026-08-02 recon agent, v4.24.0)</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Mathlib status</th>
+<th>Bean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FreeAlgebra + RingQuot universal property</td>
+<td>✅ ergonomic (<code>RingQuot.liftAlgHom</code>, <code>FreeAlgebra.lift</code>)</td>
+<td>SW-1</td>
+</tr>
+<tr>
+<td>Coxeter type-A (=S_n) scaffolding</td>
+<td>✅ <code>CoxeterSystem</code>/<code>CoxeterMatrix</code></td>
+<td>SW-1</td>
+</tr>
+<tr>
+<td>Iwahori–Hecke / Temperley–Lieb / braid algebra</td>
+<td>❌ absent — build it</td>
+<td>SW-1</td>
+</tr>
+<tr>
+<td>Partitions <code>Nat.Partition</code> (+Fintype)</td>
+<td>✅</td>
+<td>SW-2</td>
+</tr>
+<tr>
+<td>StandardYoungTableau / #SYT / hook-length</td>
+<td>❌ Mathlib; ✅ in-repo <code>QOU.Mathlib</code></td>
+<td>SW-2</td>
+</tr>
+<tr>
+<td>RSK, Σ(#SYT)²=n!</td>
+<td>❌ Mathlib; partial in-repo (<code>rskBurnsideHolds_le12</code>, n≤12 by decide)</td>
+<td>SW-3</td>
+</tr>
+<tr>
+<td>Wedderburn–Artin ⊕Mₙ</td>
+<td>⚠️ EXISTENCE only (<code>exists_algEquiv_pi_matrix_of_isAlgClosed</code>); blocks/dims existential, not partition-indexed</td>
+<td>SW-6/7</td>
+</tr>
+<tr>
+<td>K[S_n] semisimple (Maschke)</td>
+<td>✅ free instance</td>
+<td>SW-6</td>
+</tr>
+<tr>
+<td>Tits deformation / generic-q transfer</td>
+<td>❌ absent — hand work (discriminant/Gram nonvanishing)</td>
+<td>SW-6</td>
+</tr>
+<tr>
+<td>Specht modules / S_n irreps↔λ</td>
+<td>❌ absent (chars ✅); count via cycle-type=partition assemblable</td>
+<td>SW-5/7</td>
+</tr>
+<tr>
+<td>Matrix.trace_blockDiagonal, char orthogonality</td>
+<td>✅</td>
+<td>SW-8</td>
+</tr>
+<tr>
+<td>double centralizer / Jacobson density</td>
+<td>❌ absent — LARGE gap, the heart of SW duality</td>
+<td>SW-9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical-path takeaway:</strong> SW-1 (RingQuot) and SW-2 (in-repo reuse) are the
+easy wins. The three dominating gaps with zero Mathlib support are (a) the
+generic-q semisimplicity transfer (SW-6), (b) the partition-indexed
+Wedderburn iso beyond bare existence (SW-7), and (c) Jacobson density /
+double-centralizer (SW-9). SW-7 may be reachable via the existence form +
+dim-count (Σd_λ²=n!) matching rather than SW-9's full duality — so the
+<code>HeckeWedderburnData</code> instance (SW-8/R2-inst) does NOT require SW-9.</p>
+<h2>Arc status measured 2026-08-19 (not inferred from child bean statuses)</h2>
+<p><strong>The whole SchurWeyl tree is sorry-free</strong> — 22 files, 0 <code>sorry</code>. That is a real
+milestone but it is NOT the same as the epic being met: several children are
+proved only at concrete n or concrete shape, and their bean statuses had drifted
+badly (SW-1/2/4 sat at <code>todo</code> for a week while their code was sorry-free on main;
+now corrected).</p>
+<table>
+<thead>
+<tr>
+<th>child</th>
+<th>general-n?</th>
+<th>actual state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-1 <code>qou-2xre</code> H_n(q) def</td>
+<td>yes</td>
+<td>CLOSED</td>
+</tr>
+<tr>
+<td>SW-2 <code>qou-rsbf</code> SYT / d_lambda</td>
+<td>yes</td>
+<td>CLOSED</td>
+</tr>
+<tr>
+<td>SW-3 <code>qou-wtny</code> sum d_lambda^2 = n!</td>
+<td><strong>no</strong></td>
+<td>n &#x3C;= 12 by <code>decide</code>; general RSK open</td>
+</tr>
+<tr>
+<td>SW-4 <code>qou-u86i</code> Hoefsmit rho_lambda</td>
+<td>yes</td>
+<td>CLOSED (#5279)</td>
+</tr>
+<tr>
+<td>SW-5 <code>qou-jfr8</code> irreducibility</td>
+<td><strong>no</strong></td>
+<td>shape (2,1) only</td>
+</tr>
+<tr>
+<td>SW-6 <code>qou-j377</code> semisimplicity</td>
+<td><strong>no</strong></td>
+<td>Burnside-span half, concrete</td>
+</tr>
+<tr>
+<td>SW-7 <code>qou-0h5k</code> Wedderburn iso</td>
+<td><strong>no</strong></td>
+<td>n = 3 only (<code>wedderburn3</code>)</td>
+</tr>
+<tr>
+<td>SW-7-gen <code>qou-uoal</code> dim &#x3C;= n!</td>
+<td>yes</td>
+<td>CLOSED — spanning bound only</td>
+</tr>
+<tr>
+<td>SW-8 <code>qou-tpl5</code> Markov trace</td>
+<td>n=3</td>
+<td>CLOSED as scoped</td>
+</tr>
+<tr>
+<td>SW-9 <code>qou-us0a</code> double centralizer</td>
+<td>no</td>
+<td>not started</td>
+</tr>
+<tr>
+<td>SW-JM <code>qou-t8qh</code> JM eigenvalue</td>
+<td>yes</td>
+<td>CLOSED (#5290)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The binding constraint is SW-3, and it is upstream of SW-6 and SW-7.</strong> The
+lower bound <code>dim H_n(q) >= n!</code> (the other half of <code>uoal</code>) needs either
+sum d_lambda^2 = n! plus joint injectivity of the rho_lambda, or the GS normal-form
+route — the latter is <code>qou-auq3</code>, actively owned by a sibling. Do not duplicate
+auq3; the representation-theoretic route runs through SW-3.</p>
+<h2>Reorganisation 2026-10-04</h2>
+<p>Now the epic for P3.SW under Lean / Mathlib foundations.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Round 58 Progress (lane-e667)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8276">https://github.com/litlfred/qou/pull/8276</a> (<code>1909a7bd3bec6ebbdc594cc42f836c8a59fb6451</code>)</li>
+<li><strong>Module:</strong> <code>QOU.Foundations.IsotypicBlockSpolyLaurentHolonomy</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/IsotypicBlockSpolyLaurentHolonomy.lean</code>), wired into <code>QOU.lean</code>.</li>
+<li><strong>Theorem:</strong> <code>isotypic_three_block_projection_and_trace_add</code> — proves three-stratum central idempotent decomposition (<code>e0 + e1 + e2 = 1</code>, <code>e0² = e0</code>, <code>e0 e1 = 0</code>, <code>e0 e2 = 0</code>), orthogonal block projection, and weighted character trace additivity over generic <code>CommRingCarrier R</code>, verified at 80 dps in <code>isotypic-block-spoly-laurent-holonomy.witness.json</code>.</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager merge and full dependency verification.</li>
+</ul>
+<h2>Progress 2026-11-17 (Round 65 — PR #8331)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/CumulativeSwapCentralityTabloidTransitionCellProductFactorialCurlTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
+<li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/cumulative-swap-centrality-tabloid-transition-cell-product-factorial-curl-trace.witness.json</code> (<code>scriptHash = 9e4c62bb8c28</code>, <code>scriptCommitSha = 4331c3d6858037c7a16d08f2202e77af0fee8a52</code>, <code>HEAD = 69f8f329d2048eae2ceddcc8d14985dd544d587f</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8331">https://github.com/litlfred/qou/pull/8331</a> (<code>ready: 69f8f329d2048eae2ceddcc8d14985dd544d587f</code>).</li>
+</ul>
+<h2>Progress 2026-11-17 (Round 66 — PR #8340)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
+<li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json</code> (<code>scriptHash = 0309390e769d</code>, <code>scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea</code>, <code>HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8340">https://github.com/litlfred/qou/pull/8340</a> (<code>ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
+</ul>
+<h3>Progress Update (Round 67 — PR litlfred/qou#8346)</h3>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8346">https://github.com/litlfred/qou/pull/8346</a> (<code>2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13</code>)</li>
+<li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonalTrace</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits)</li>
+<li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/projector_branching_three_row_corner_deletion_genericity_equivalence_quotient_pairing_diagonal_trace_probe.py</code> &#x26; <code>computations/probes/projector-branching-three-row-corner-deletion-genericity-equivalence-quotient-pairing-diagonal-trace.witness.json</code> (<code>COMMIT1 = cb6750d2375a33fa0ecc4e3b1af425657b51686d</code>, <code>scriptHash = fc06654c2e67</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
+</ul>
+<h3>Progress Update (Round 68 — PR litlfred/qou#8356)</h3>
+<ul>
+<li>
+<p><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<code>2c058b5e380e076d0aec9233aad57fa6af43d018</code>)</p>
+</li>
+<li>
+<p><strong>Lean 4 Module:</strong> <code>QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all directory-mode static vacuity &#x26; borrowed-name audits)</p>
+</li>
+<li>
+<p><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py</code> &#x26; <code>computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json</code> (<code>COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb</code>, <code>scriptHash = 326bd13833f0</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</p>
+</li>
+<li>
+<p>Round 72 (<code>lane-e667</code>): Formalized <code>qou-sx5r</code>, <code>qou-slck</code>, <code>qou-dgsw</code>, <code>qou-jfr8</code>, <code>qou-zoyv</code> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code> -> <code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <code>litlfred/qou#8390</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 73 (<code>lane-e667</code>): Formalized <code>qou-0fmb</code>, <code>qou-4lft</code>, <code>qou-avt2</code>, <code>qou-cf3m</code>, <code>qou-g6vb</code> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code> -> <code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <code>litlfred/qou#8394</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 74 (<code>lane-e667</code>): Formalized <code>qou-gd90</code>, <code>qou-gzsp</code>, <code>qou-h56b</code>, <code>qou-hah4</code>, <code>qou-luq7</code> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code> -> <code>ae44845094878bbd65a4bf4b8065339b39d10e57</code>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <code>litlfred/qou#8399</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 75 (<code>lane-e667</code>): Formalized <code>qou-sh62</code>, <code>qou-ss88</code>, <code>qou-t1kv</code>, <code>qou-csgy</code>, <code>qou-fq1i</code> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code> -> <code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <code>litlfred/qou#8402</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</p>
+</li>
+</ul>
+<h2>Round 87 Formalization (<code>litlfred/qou#8469</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>5ba819e89853dd16d98b7a750bedb3288386e5e6</code> -> <code>c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f</code>, <code>scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8469">https://github.com/litlfred/qou/pull/8469</a></li>
+</ul>
+
+</section>
+</body>
+</html>

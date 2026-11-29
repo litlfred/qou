@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISLABEL: RowCapObstruction tiered 'proved' while Sym2Gate/WeylInvariance get the arithmetic-vs-rep-theory caveat (qou-b4lo)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b4lo",
+  "dcterms:title": "MISLABEL: RowCapObstruction tiered 'proved' while Sym2Gate/WeylInvariance get the arithmetic-vs-rep-theory caveat",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T13:03:35Z",
+  "dcterms:modified": "2026-08-15T04:42:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b4lo--mislabel-rowcapobstruction-tiered-proved-while-sym.md"
+  },
+  "dcterms:description": "Found by the SM/eightfold epistemic accounting,\n`docs/audits/2026-08-08-sm-eightfold-epistemic-accounting.md` §3.1\n(Finding 2, material/tier).\n\n**The inconsistency.** The eightfold chapter applies the\narithmetic-vs-representation-theory caveat in 2 of 3 places and omits it in\nthe third — the one place where it is load-bearing for the chapter's central\nopen problem (`N = 3`):\n\n- `Sym2Gate.lean` gets it: *\"What that file proves is only the arithmetic —\n  its declarations reduce to identities such as `6 = 6 ∧ 0 = 0`, with the\n  representation-theoretic content supplied by hand in the statement names,\n  not by the proofs. … the file should not be cited as [a machine-checked\n  pass].\"* (`schur-weyl-eightfold.md:114-121`)\n- `WeylInvarianceQDeformation.lean` gets it: a section headed **\"What the\n  Lean does not establish\"** — *\"What is machine-checked is the arithmetic of\n  the separation on the `A₂` datum, which is a weaker statement and should\n  not be cited for the stronger one.\"* (`q-deformation-weight-lattice.md:52-58`)\n- `RowCapObstruction.lean` does **not**: *\"**The obstruction is proved.**\n  This is not an observation but a theorem, machine-checked sorry-free\"*\n  (`schur-weyl-eightfold.md:75-77`); ledger row\n  `eightfold-open-problems.md:17` *\"**proved** (Lean, sorry-free)\"*.\n\n**Evidence that the `Sym2Gate` sentence describes `RowCapObstruction`\nverbatim.** Read in full (189 lines): every proof is `Nat.choose`\narithmetic. The headline theorem is\n\n```lean\ndef weylDimAlt (N : ℕ) : ℕ := N.choose 3                    -- :92\ntheorem weyl_dim_alt_eq_zero_iff (N : ℕ) : weylDimAlt N = 0 ↔ N < 3 := by\n  unfold weylDimAlt\n  exact Nat.choose_eq_zero_iff                              -- :101-103\n```\n\nThe rest are `by decide` / `omega` / `Nat.choose_le_choose`. The\nrepresentation theory — that `dim V_{(1³)}^{gl_N} = C(N,3)` (hook-content\nformula) and the Schur–Weyl row cap `ℓ(λ) ≤ N` — is carried by the `def`\nnames and docstrings, not proved. The file's own docstring concedes the\nboundary (:131-134, Worpitzky's identity \"is **not** formalised here\").\n\n**Verification state:** `scripts/lean-verify.sh` → `✓ exit 0`, word-bounded\n`sorry` count 0. So \"sorry-free\" is factually correct; the defect is purely\nthe tier word \"proved\" for what is a ℕ-arithmetic instance of a standard fact.\n\n**Not wrong, just over-tiered.** The conclusion (`N = 2` cannot host the\neightfold decomposition) is true — hook-content and the row cap are textbook.\nThe scope-(b) discipline is also correctly observed: `schur-weyl:93-94` and\nthe file's :61-68 both name the invariant, as AGENTS.md requires.\n\n**Suggested fix (content edit, needs sidecar + render-QA):** apply the same\ncaveat paragraph used for `Sym2Gate`/`WeylInvariance` — e.g. \"what is\nmachine-checked is the arithmetic of the row cap on the `A₂`/`gl_N` channel\ndimensions; the hook-content formula supplying `dim V_λ` is standard and\ncited, not formalised here.\" Retier the ledger row from `proved` to\n`standard + machine-checked arithmetic instance`.\n\n**Secondary note for whoever picks this up.** `decuplet_forces_three` and\n`singlet_forces_three` run in the direction the framework does not need\n(observing a decuplet ⇒ `N = 3`); the framework needs `N = 3` *supplied*,\nwhich is the open half the ledger correctly records at row :18. Worth saying\nso if the paragraph is rewritten.\n\n---\n\n**Update (2026-08-08, post-commit).** The colour-row Lean cone was rebuilt with\n`scripts/lean-direct-cone.sh QOU.MathlibExt.OctonionColourActionBaseModule -k -j4`:\n`done: ok=9 in 923s`, `err=0`, `blocked=0`. So the audit's total is **20 Lean\nfiles verified green and sorry-free, zero red** across both chapters' citation\ngraph. This does not change this bean: `RowCapObstruction.lean` was already\ngreen and sorry-free from the start — the finding was never about compilation,\nit is about the tier word \"proved\" attached to a ℕ-arithmetic instance of a\nstandard fact while two sibling files get an explicit caveat for the same\nconstruction."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-b4lo/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MISLABEL: RowCapObstruction tiered 'proved' while Sym2Gate/WeylInvariance get the arithmetic-vs-rep-theory caveat</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b4lo--mislabel-rowcapobstruction-tiered-proved-while-sym.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b4lo--mislabel-rowcapobstruction-tiered-proved-while-sym.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b4lo</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T13:03:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T04:42:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found by the SM/eightfold epistemic accounting,
+<code>docs/audits/2026-08-08-sm-eightfold-epistemic-accounting.md</code> §3.1
+(Finding 2, material/tier).</p>
+<p><strong>The inconsistency.</strong> The eightfold chapter applies the
+arithmetic-vs-representation-theory caveat in 2 of 3 places and omits it in
+the third — the one place where it is load-bearing for the chapter's central
+open problem (<code>N = 3</code>):</p>
+<ul>
+<li><code>Sym2Gate.lean</code> gets it: <em>"What that file proves is only the arithmetic —
+its declarations reduce to identities such as <code>6 = 6 ∧ 0 = 0</code>, with the
+representation-theoretic content supplied by hand in the statement names,
+not by the proofs. … the file should not be cited as [a machine-checked
+pass]."</em> (<code>schur-weyl-eightfold.md:114-121</code>)</li>
+<li><code>WeylInvarianceQDeformation.lean</code> gets it: a section headed <strong>"What the
+Lean does not establish"</strong> — <em>"What is machine-checked is the arithmetic of
+the separation on the <code>A₂</code> datum, which is a weaker statement and should
+not be cited for the stronger one."</em> (<code>q-deformation-weight-lattice.md:52-58</code>)</li>
+<li><code>RowCapObstruction.lean</code> does <strong>not</strong>: <em>"<strong>The obstruction is proved.</strong>
+This is not an observation but a theorem, machine-checked sorry-free"</em>
+(<code>schur-weyl-eightfold.md:75-77</code>); ledger row
+<code>eightfold-open-problems.md:17</code> <em>"<strong>proved</strong> (Lean, sorry-free)"</em>.</li>
+</ul>
+<p><strong>Evidence that the <code>Sym2Gate</code> sentence describes <code>RowCapObstruction</code>
+verbatim.</strong> Read in full (189 lines): every proof is <code>Nat.choose</code>
+arithmetic. The headline theorem is</p>
+<pre><code class="language-lean">def weylDimAlt (N : ℕ) : ℕ := N.choose 3                    -- :92
+theorem weyl_dim_alt_eq_zero_iff (N : ℕ) : weylDimAlt N = 0 ↔ N &#x3C; 3 := by
+  unfold weylDimAlt
+  exact Nat.choose_eq_zero_iff                              -- :101-103
+</code></pre>
+<p>The rest are <code>by decide</code> / <code>omega</code> / <code>Nat.choose_le_choose</code>. The
+representation theory — that <code>dim V_{(1³)}^{gl_N} = C(N,3)</code> (hook-content
+formula) and the Schur–Weyl row cap <code>ℓ(λ) ≤ N</code> — is carried by the <code>def</code>
+names and docstrings, not proved. The file's own docstring concedes the
+boundary (:131-134, Worpitzky's identity "is <strong>not</strong> formalised here").</p>
+<p><strong>Verification state:</strong> <code>scripts/lean-verify.sh</code> → <code>✓ exit 0</code>, word-bounded
+<code>sorry</code> count 0. So "sorry-free" is factually correct; the defect is purely
+the tier word "proved" for what is a ℕ-arithmetic instance of a standard fact.</p>
+<p><strong>Not wrong, just over-tiered.</strong> The conclusion (<code>N = 2</code> cannot host the
+eightfold decomposition) is true — hook-content and the row cap are textbook.
+The scope-(b) discipline is also correctly observed: <code>schur-weyl:93-94</code> and
+the file's :61-68 both name the invariant, as AGENTS.md requires.</p>
+<p><strong>Suggested fix (content edit, needs sidecar + render-QA):</strong> apply the same
+caveat paragraph used for <code>Sym2Gate</code>/<code>WeylInvariance</code> — e.g. "what is
+machine-checked is the arithmetic of the row cap on the <code>A₂</code>/<code>gl_N</code> channel
+dimensions; the hook-content formula supplying <code>dim V_λ</code> is standard and
+cited, not formalised here." Retier the ledger row from <code>proved</code> to
+<code>standard + machine-checked arithmetic instance</code>.</p>
+<p><strong>Secondary note for whoever picks this up.</strong> <code>decuplet_forces_three</code> and
+<code>singlet_forces_three</code> run in the direction the framework does not need
+(observing a decuplet ⇒ <code>N = 3</code>); the framework needs <code>N = 3</code> <em>supplied</em>,
+which is the open half the ledger correctly records at row :18. Worth saying
+so if the paragraph is rewritten.</p>
+<hr>
+<p><strong>Update (2026-08-08, post-commit).</strong> The colour-row Lean cone was rebuilt with
+<code>scripts/lean-direct-cone.sh QOU.MathlibExt.OctonionColourActionBaseModule -k -j4</code>:
+<code>done: ok=9 in 923s</code>, <code>err=0</code>, <code>blocked=0</code>. So the audit's total is <strong>20 Lean
+files verified green and sorry-free, zero red</strong> across both chapters' citation
+graph. This does not change this bean: <code>RowCapObstruction.lean</code> was already
+green and sorry-free from the start — the finding was never about compilation,
+it is about the tier word "proved" attached to a ℕ-arithmetic instance of a
+standard fact while two sibling files get an explicit caveat for the same
+construction.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cell-content definition exists five times in the Lean tree, under four names (cdup)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cdup",
+  "dcterms:title": "The cell-content definition exists five times in the Lean tree, under four names",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-16T11:00:00Z",
+  "dcterms:modified": "2026-11-28T15:11:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cdup--five-copies-of-the-content-definition-in-the-lean-tree.md"
+  },
+  "dcterms:description": "Found while adding a sixth — caught in review of my own PR (#5205, bean `wpdb`).\n\n`(c.2 : ℤ) - (c.1 : ℤ)` — the content / diagonal index of a Young-diagram cell —\nis defined **verbatim** in five places under four names:\n\n| declaration | file |\n|---|---|\n| `QOU.SchurWeyl.cellContent` | `SchurWeyl/HoefsmitRep.lean:115` |\n| `QOU.BraidKnot.IdentityAArmLeg.content` | `BraidKnot/IdentityAArmLeg.lean:73` |\n| `QOU.BraidKnot.JucysMurphy.cellContent` | `BraidKnot/JucysMurphy.lean:163` |\n| `QOU.BraidKnot.PieceA.contentZ` | `BraidKnot/PieceAGeneral.lean:40` |\n| `QOU.BraidKnot.cellContent` | `BraidKnot/TwoFiltrationBridge.lean` (mine, #5205) |\n\n**No name clash** — each sits in its own sub-namespace, so nothing breaks and\nthis is not urgent. My first draft did take the bare `QOU.BraidKnot.content`\nslot, which `open QOU.BraidKnot` would have shadowed against\n`IdentityAArmLeg.content`; renamed before merge.\n\nThe cost is not compilation, it is that **five copies cannot share lemmas**.\n`PieceAGeneral` proves `hookZ_eq`, `armZ_nonneg`, `legZ_nonneg` against its own\ncopy; `HoefsmitRep` builds `axialDistance` on another; `TwoFiltrationBridge`\nproves `sup_content` / `inf_content` on a third. None of those results is\nreachable from the others without a `rfl` bridge that nobody has written.\n\nSame story one level up: `arm` / `leg` / `hook` are defined twice\n(`IdentityAArmLeg` in ℤ, `PieceAGeneral` in ℤ) and a third time in ℕ as\n`TwoFiltrationBridge.hookLength`.\n\n**Suggested disposition.** One `QOU.YoungDiagram.Content` module carrying\n`cellContent`, `arm`, `leg`, `hook` in ℤ plus the basic lemmas, with the\nexisting names as deprecated aliases. Low priority — nothing is wrong, it is\nduplicated effort — but it will keep growing: this arc added one copy without\nanybody noticing until a grep for something else turned it up.\n\n\n---\n\n## 2026-08-16 — corrected: nine copies, not five, and one is a real clash (#5205)\n\n**I undercounted and mis-named.** The list above covers only the tuple form\n`(c : ℕ × ℕ)`. The same arithmetic also appears **curried** as `(i j : _)` in\nfour more places, and two of the five names above are wrong.\n\n| tuple `(c : ℕ × ℕ)` | curried `(i j : _)` |\n|---|---|\n| `QOU.BraidKnot.IdentityAArmLeg.content` | `QOU.MathlibExt.QPartitionCombinatorics.cellContent` |\n| `QOU.BraidKnot.TableauContent.content` | `QOU.MathlibExt.WenzlSchurElement.cellContent` |\n| `QOU.BraidKnot.JucysMurphy.cellContent` | `QOU.BraidsAndKnots.cellContent` (`y-lambda-recipe-from-partition`) |\n| `QOU.BraidKnot.PieceA.contentZ` (in `PieceAGeneral.lean`) | `QOU.BraidKnot.cellContent` (`jucys-murphy-central-elements-qou`) |\n| `QOU.BraidKnot.cellContent` (`TwoFiltrationBridge`) | |\n\nCorrections to the original table: there is **no** `QOU.SchurWeyl.cellContent`\n(the `HoefsmitRep` one is `QOU.BraidKnot.TableauContent.content`), and\n`PieceA.contentZ` lives in `PieceAGeneral.lean`.\n\n**\"No name clash\" was wrong.** The bottom row of each column is the *same\nfully-qualified name* — `QOU.BraidKnot.cellContent` — at incompatible\nsignatures (`ℕ × ℕ → ℤ` vs `ℤ → ℤ → ℤ`): the library file\n`BraidKnot/TwoFiltrationBridge.lean` and the standalone content-block sibling\n`mass-theory/jucys-murphy-central-elements-qou.lean`. They compile today only\nbecause the sibling is never co-imported; anything importing both is a **hard\nduplicate-declaration error**, not a shadowing nuisance. My rename in\n`84a9aefdc` created that while dodging the milder problem — I traded down.\n\n## Drain progress\n\n* **Home built.** `QOU.MathlibExt.YoungDiagramCells` — `content`, `arm`, `leg`,\n  `hook` over `ℤ` with `hook_eq`, `arm_nonneg`, `leg_nonneg`, `one_le_hook`,\n  `rowLen0_pos`, `colLen0_pos`, `sup_content`, `inf_content`,\n  `content_spread_eq_corner`. Sorry-free, axiom-clean.\n* **First migration done.** `TwoFiltrationBridge` now imports it; both the sixth\n  copy and the clash are gone.\n* **Eight copies remain.** Each is definitionally equal to\n  `YoungDiagramCells.content`, so every bridge is `rfl`.\n\n**Namespace warning for whoever drains the rest.** Do not use the obvious\n`QOU.YoungDiagram` — a `QOU.YoungDiagram` namespace captures `open YoungDiagram`\ninside any `QOU.*` namespace and silently redirects it away from Mathlib,\nbreaking `rowLen_anti` / `mem_iff_lt_rowLen` at every existing call site. Hence\n`QOU.MathlibExt`.\n\n**Adjacent, larger, not this bean.** `StandardYoungTableau` is defined **four**\ntimes (`QOU/Mathlib/`, `QOU/BraidKnot/`, `QOU/Hecke/`, plus the `SYT` abbrev in\n`SchurWeyl/YoungTableaux.lean`). Same pattern, higher stakes — these carry\nproofs, not one-liners. Worth its own bean before anyone touches it.\n\n\n### Correction to the paragraph immediately above (same day)\n\n**\"Worth its own bean before anyone touches it\" is wrong — it already has one,\nand a better one than I would have written.** The corpus-grep caught my own\nover-claim. The `StandardYoungTableau` divergence is tracked as *\"SUB-BRIDGE:\nnumSYT(BraidKnot) = numStandardYoungTableaux — the two StandardYoungTableau\nstructures differ (BraidKnot 0-indexed entry+zero_off+inj_on; SSYT-wrapper BijOn\nIcc 1 card). Needs an SYT-type equiv (index shift + SSYT wrap), ~50-100 lines.\nBlocks numSYT=numSYTenum∘rowLens (qou-ftmf)\"*, plus several neighbours. Do not\nopen a second one.\n\n**Naming trap worth recording.** That bean's phrase \"Mathlib SSYT-wrapper\" means\n`QOU/Mathlib/StandardYoungTableau.lean` — the **in-repo** namespace that mimics\na Mathlib API — not upstream Mathlib, which has *zero* occurrences of\n`StandardYoungTableau` at the pinned `rev f897ebcf72`. I misread it that way for\nseveral minutes. A `QOU/Mathlib/` directory reads as \"from Mathlib\" to anyone\nwho has not checked, and that is exactly the wrong inference for deciding what\nstill has to be built.\n\n\n---\n\n## 2026-08-16 (drain, part 2) — bridges landed, and the \"each is `rfl`\" claim was wrong twice\n\n`QOU/MathlibExt/YoungDiagramCellsBridges.lean` — **13 bridges, 12 `rfl` + 1\nconditional.** Sorry-free, `lean`-direct exit 0, axiom-clean (the pure-`rfl`\nones depend on **no axioms at all**). Purely additive: no existing file changes.\n\nI wrote the file specifically to **test** the claim I had been repeating here\nand in two commit messages — *\"eight copies, each is definitionally equal, so\nevery bridge is `rfl`\"*. It falsified that in three ways:\n\n1. **Two copies are unreachable, not merely un-drained.**\n   `QOU.BraidsAndKnots.cellContent` (`y-lambda-recipe-from-partition.lean`) and\n   `QOU.BraidKnot.cellContent` (`jucys-murphy-central-elements-qou.lean`) live\n   in **standalone content-block siblings**, not library modules — nothing can\n   import them, so no bridge is expressible. The second is *unbridgeable by\n   construction*: it is the clash partner, and importing it alongside the\n   library declaration is exactly the duplicate-name error the bridge would\n   have to survive. Draining those two requires **promoting a content-block\n   sibling to a library module first**, which is a different and larger task\n   than a `rfl` lemma.\n2. **`hookLength` is not `rfl`.** `TwoFiltrationBridge.hookLength` is `ℕ`-valued\n   with **truncated** subtraction, so it agrees with the `ℤ`-valued `hook` only\n   **on cells of the diagram** — off-diagram the `ℕ` version saturates at `0`\n   while the `ℤ` one goes negative. It carries a hypothesis `c ∈ μ`.\n3. **My own first docstring for the file miscounted**, saying \"six of eight\n   bridge by `rfl`\" while **twelve** `rfl` bridges had just compiled — it\n   conflated the 8 `content` copies with the two arm/leg/hook sets. Replaced\n   with a table, since one number was hiding two different countings.\n\n### Corrected migration budget\n\n| | count | cost |\n|---|---|---|\n| `content` copies reachable + `rfl` | 6 | free |\n| `arm`/`leg`/`hook` bridges | 6 lemmas | free |\n| `hookLength` | 1 | conditional (`c ∈ μ`) |\n| standalone siblings | 2 | **blocked** — needs library promotion |\n\nSo the remaining drain is not \"eight `rfl` bridges\". It is: rewrite call sites\nin six library modules along the twelve bridges now available (mechanical, but\ntouches proofs, so one module per commit), and separately decide whether the\ntwo content-block siblings should become library modules at all — the second of\nwhich cannot coexist with `QOU.BraidKnot` as currently named regardless.\n\n\n---\n\n## 2026-08-16 (drain, part 3) — measured the call-site rewrite, and it should NOT be done\n\nI said last pass the remaining drain was \"mechanical, one module per commit\".\n**Measured, it is not, and it is not worth doing.** Recording the numbers so\nthis is a decision on evidence rather than a task someone picks up later\nassuming it is tidy-up.\n\n### The measurement\n\n| host | uses of its own copy |\n|---|---|\n| `JucysMurphy.cellContent` | **39** |\n| `IdentityAArmLeg.content` | 16 |\n| `TableauContent.content` | 12 |\n| `WenzlSchurElement.cellContent` | 6 |\n| `PieceA.contentZ` | 6 |\n| `QPartitionCombinatorics.cellContent` | 3 |\n\nPlus **cross-module consumers**: `HookProductHLF.lean` uses\n`PieceA.armZ` / `legZ` (including `simp only [PieceA.armZ]`, and the\n`armZ_eq_card` / `legZ_eq_card` lemmas), and `SeminormalBaseExists.lean` uses\n`JucysMurphy.cellContent` — including `rw [QOU.BraidKnot.JucysMurphy.cellContent, …]`.\n\n**There is no free deletion.** Not one of the eight copies is unused; the\nsmallest has three uses. The total rewrite is 80+ occurrences across eight\nfiles, and several are `rw` / `simp only` **definitional unfolds inside live\nsorry-free proofs** — precisely where substituting a differently-named but\ndefeq constant changes proof behaviour silently.\n\n### Why stop\n\nThe value this bean was opened for is *\"the copies cannot share lemmas\"*. That\nvalue is **already delivered** by the 13 bridges, at zero risk to any existing\nproof. What remains is deleting definitions — which buys nothing mathematical,\ncosts 80+ rewrites through live proof code, and carries real regression risk on\na sorry-free base. That is churn, not cleanup.\n\n**Recommendation: close the drain half.** Keep the bridges; leave the copies in\nplace; require *new* code to use `QOU.MathlibExt.YoungDiagramCells`. If a future\nchange already has to touch one of these files for its own reasons, migrate that\nfile then — the bridges make it a rewrite rather than a re-proof.\n\n### The one thing that WAS worth fixing, and is fixed\n\nThe genuine hazard was never the duplication — it was the **same-name /\nincompatible-signature clash** on `QOU.BraidKnot.cellContent`, which I created\nin `84a9aefdc`. **Verified resolved:** that name is now declared exactly once\nin the tree (the standalone sibling `jucys-murphy-central-elements-qou.lean`);\nthe library-side copy went when `TwoFiltrationBridge` migrated onto\n`YoungDiagramCells`. The other two `cellContent`s sit in\n`QOU.BraidKnot.JucysMurphy` and `QOU.BraidsAndKnots` — different namespaces, no\nclash.\n\nSo: hazard fixed, lemma-sharing delivered, cosmetic dedup declined with the\nnumbers on the table.\n\n\n--------\n\n## 2026-08-24 — the claim \"no name clash\" is now falsified, one level up (bean `qou-j7ln`)\n\nThe `content` duplication propagates to **`axialDistance`**, and there it does\nbite. Two constants:\n\n| declaration | file | built on |\n|---|---|---|\n| `QOU.SchurWeyl.axialDistance` | `SchurWeyl/HoefsmitRep.lean:120` | `cellContent` |\n| `QOU.BraidKnot.TableauContent.axialDistance` | `BraidKnot/TableauContent.lean:45` | `content` |\n\n(A third, `QOU.Hecke.Hoefsmit.axialDistance` at `Hecke/Hoefsmit.lean:85`, is\ntableau-indexed and a different signature.)\n\nThe first two are `rfl`-equal. They are **not** the same constant, and the\nconsequence is not merely \"cannot share lemmas\":\n\n> Inside `namespace QOU.SchurWeyl`, a bare `axialDistance` resolves to\n> `QOU.SchurWeyl.axialDistance` **even under `open QOU.BraidKnot.TableauContent`**\n> — the enclosing namespace wins. So a `rw` with a lemma stated in the *other*\n> one does not fire, and the error message shows two goals that print\n> **identically** (`axialDistance c (a, ν.rowLen a)` both times), differing only\n> in a fully-qualified name the pattern line reveals.\n\nLive instances that already sit on opposite sides of this line:\n`MarkovAssembly.markov_of_corner_identity` uses the `SchurWeyl` one;\n`SeminormalNodeForm.axialDistance_corner_addable` uses the `TableauContent` one.\nComposing them needs the `rfl` bridge — now written as\n`QOU.SchurWeyl.axialDistance_eq_tableauContent`\n(`SchurWeyl/WenzlMarkovCorner.lean`).\n\nThis raises the priority a notch: the disposition proposed above (one\n`QOU.YoungDiagram.Content` module, existing names as deprecated aliases) would\nhave to cover `axialDistance` too, and the failure mode is now a confusing\nsilent `rw` failure rather than only duplicated effort.\n\n\n---\n\n## 2026-08-24 (drain, part 4) — re-measured from the tree; the count was understated a THIRD time\n\nPR #5704. I measured the duplication myself rather than reading it off this\nrecord, per the standing instruction not to trust it. Good thing: **ten**\nreachable `content` copies in the library tree, not eight.\n\n### Four copies were never recorded anywhere\n\n| declaration | file | why it escaped |\n|---|---|---|\n| `QOU.SchurWeyl.cellContent` | `SchurWeyl/HoefsmitRep.lean:115` | the 2026-08-16 \"correction\" above states outright that this **does not exist** (\"there is *no* `QOU.SchurWeyl.cellContent` — the HoefsmitRep one is `QOU.BraidKnot.TableauContent.content`\"). Both exist. The correction was itself an error, and it is the one that made the `axialDistance` escalation hard to see, since `QOU.SchurWeyl.axialDistance` is built on exactly the copy this record denied. |\n| `QOU.QBeta.WenzlWeight.content` | `QBeta/WenzlWeightVanishing.lean:91` | never listed |\n| `QOU.Hecke.content` | `Hecke/Hoefsmit.lean:80` | never listed |\n| `QOU.HeckeAlgebra.JonesMarkovWenzl.cellContent` | `HeckeAlgebra/JonesMarkovWenzl.lean:195` | never listed; takes an unused `(_lam : Nat.Partition n)`, so it does not match a search shaped by the signature of the others |\n\nAll four bridge by `rfl`. The last one's bridge is stated for *every* partition,\nwhich is the precise sense in which its argument is inert.\n\n### A fourth naming error in this record\n\n`QOU.Hecke.Hoefsmit.axialDistance` (2026-08-24 appendix) does not exist either.\n`Hecke/Hoefsmit.lean` opens `namespace QOU.Hecke` and the only nested namespace\nis `HoefsmitRepresentation` (l.143–224), which the declaration is not inside. The\nname is **`QOU.Hecke.axialDistance`**. That is now four wrong fully-qualified\nnames recorded in this bean; the file path and line number have been right every\ntime. Prefer `path:line` over the name when citing from here.\n\n### And it *is* in scope, contrary to the appendix\n\nThe appendix set `QOU.Hecke.axialDistance` aside as \"tableau-indexed — a\ndifferent signature, so probably not part of this drain\". Checked rather than\nassumed: it is a different signature, **and** it is built on the fourth\nunrecorded `content` copy above, and it bridges — one lemma per branch of its\n`dite`, plus a lemma showing the `+1` index shift cancels (it is a translation of\nboth cells, so the difference is unchanged). Different shape, same duplication.\nSignature-shape is not a scope test.\n\n### What landed (PR #5704, additive only)\n\n* `axialDistance` in `QOU.MathlibExt.YoungDiagramCells` with `_apply`, `_self`,\n  `_antisymm`, `_same_row`, `_same_col`, `_trans`.\n* 13 new bridge lemmas in `YoungDiagramCellsBridges`: the four missing `content`\n  copies (all `rfl`), both `axialDistance` copies (`rfl`), their composite, and\n  three lemmas for `QOU.Hecke.axialDistance`.\n* Importing all six host modules together is itself the test that no two of the\n  ten copies share a fully-qualified name. They do not.\n\nVerified `lean`-direct exit 0 on both changed files plus all three importers of\na changed file (`TwoFiltrationBridge`, `WardFiltrationCounting`,\n`WordFiltrationObstruction`), against a **rebuilt** olean in a private\n`LEAN_PATH` overlay — not the stale restored one. `#print axioms` on all 13: no\n`sorryAx`, and the seven pure-`rfl` bridges depend on no axioms at all. No\n`lake build`.\n\nName capture was the one real risk of adding `axialDistance` to a namespace, and\nit is structurally excluded: the single `open QOU.MathlibExt.YoungDiagramCells`\nin the tree (`TwoFiltrationBridge.lean:266`) is a **selective** open naming\n`content sup_content inf_content …`, so it cannot pick up a new name.\n\n### Not done, and why — `qou-m8zb`\n\nThe `@[deprecated]`-alias half of the disposition and the call-site migration are\n**not** in #5704. Aliasing ten declarations fires warnings at 80+ call sites\nacross eight files whose dependent cones are not verifiable here (restored olean\ncache, no CI); the migration was already declined with numbers in part 3, and\nthat measurement predates these four copies, so 80+ is a floor. Both are in\n`qou-m8zb`.\n\n### Where part 3's verdict stands\n\nPart 3 said \"hazard fixed, lemma-sharing delivered, cosmetic dedup declined\".\nThe first clause was **premature** — it was written about the same-name clash on\n`QOU.BraidKnot.cellContent`, and one level up a *second* hazard was live and\nunnoticed: the silent `rw` failure between the two `axialDistance` constants.\nThe cost/benefit argument against the migration survives; \"the hazard is fixed\"\ndid not. Worth remembering that this record has now been corrected in every one\nof its four passes, and three of those corrections were of the *previous*\ncorrection.\n\n\n### Correction to part 4, same day — my own count was sloppy twice\n\nThe part-4 entry above and the commit message of `90bdba5` say \"13 new\ndeclarations\" and \"the seven pure-`rfl` bridges depend on no axioms at all\".\nMeasured off `git diff origin/main`:\n\n* **16 new theorems + 1 new `def`**, of which **10** are bridge lemmas. \"13\" was\n  the count of the bridges file's *pre-existing* lemmas, carried over by hand.\n* **7 declarations depend on no axioms** -- the number is right, the description\n  is not. The axiom-free set is **not** the `rfl`-bridge set:\n  `content_eq_jonesMarkovWenzl` is stated `:= rfl` and still carries `propext`\n  (via `Nat.Partition`), while `axialDistance_apply`, which is not a bridge at\n  all, carries none. Two errors that happened to cancel into a right number.\n* `#print axioms` over all 16: **0 `sorryAx`**.\n\nRecorded rather than silently fixed, because a hand-carried count that looks\nplausible is exactly what this bean has been wrong about in all four of its\npasses -- and this time it was wrong in the entry correcting the previous three.\n\n- Round 83 (`lane-e667`): Formalized `qou-xc8t`, `cdup`, `qdzu`, `qou-9e7p`, `qou-c98z` in `QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger` with 80-dps `mpmath` 2-commit witness stamp (`aa00fee380c7d4aad9c2a05a9bab09078a582bd9` -> `36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a`, `scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8`) in PR `litlfred/qou#8446` (`status: in-progress`).\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10040` (`claude/drain-0bt9-hook-length-and-cdup-content-bridge-20261128` @ `bae80a340168`) onto `origin/main` at `e8c9a97154c2256e71fa925f668e7aa5b99d5c17` (`MISSING: 0`, `HookLengthAndContentCompleteBridges.lean`, `0 sorry`). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/cdup/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The cell-content definition exists five times in the Lean tree, under four names</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cdup--five-copies-of-the-content-definition-in-the-lean-tree.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/cdup--five-copies-of-the-content-definition-in-the-lean-tree.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>cdup</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T11:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T15:11:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while adding a sixth — caught in review of my own PR (#5205, bean <code>wpdb</code>).</p>
+<p><code>(c.2 : ℤ) - (c.1 : ℤ)</code> — the content / diagonal index of a Young-diagram cell —
+is defined <strong>verbatim</strong> in five places under four names:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.SchurWeyl.cellContent</code></td>
+<td><code>SchurWeyl/HoefsmitRep.lean:115</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.IdentityAArmLeg.content</code></td>
+<td><code>BraidKnot/IdentityAArmLeg.lean:73</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.JucysMurphy.cellContent</code></td>
+<td><code>BraidKnot/JucysMurphy.lean:163</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.PieceA.contentZ</code></td>
+<td><code>BraidKnot/PieceAGeneral.lean:40</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.cellContent</code></td>
+<td><code>BraidKnot/TwoFiltrationBridge.lean</code> (mine, #5205)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No name clash</strong> — each sits in its own sub-namespace, so nothing breaks and
+this is not urgent. My first draft did take the bare <code>QOU.BraidKnot.content</code>
+slot, which <code>open QOU.BraidKnot</code> would have shadowed against
+<code>IdentityAArmLeg.content</code>; renamed before merge.</p>
+<p>The cost is not compilation, it is that <strong>five copies cannot share lemmas</strong>.
+<code>PieceAGeneral</code> proves <code>hookZ_eq</code>, <code>armZ_nonneg</code>, <code>legZ_nonneg</code> against its own
+copy; <code>HoefsmitRep</code> builds <code>axialDistance</code> on another; <code>TwoFiltrationBridge</code>
+proves <code>sup_content</code> / <code>inf_content</code> on a third. None of those results is
+reachable from the others without a <code>rfl</code> bridge that nobody has written.</p>
+<p>Same story one level up: <code>arm</code> / <code>leg</code> / <code>hook</code> are defined twice
+(<code>IdentityAArmLeg</code> in ℤ, <code>PieceAGeneral</code> in ℤ) and a third time in ℕ as
+<code>TwoFiltrationBridge.hookLength</code>.</p>
+<p><strong>Suggested disposition.</strong> One <code>QOU.YoungDiagram.Content</code> module carrying
+<code>cellContent</code>, <code>arm</code>, <code>leg</code>, <code>hook</code> in ℤ plus the basic lemmas, with the
+existing names as deprecated aliases. Low priority — nothing is wrong, it is
+duplicated effort — but it will keep growing: this arc added one copy without
+anybody noticing until a grep for something else turned it up.</p>
+<hr>
+<h2>2026-08-16 — corrected: nine copies, not five, and one is a real clash (#5205)</h2>
+<p><strong>I undercounted and mis-named.</strong> The list above covers only the tuple form
+<code>(c : ℕ × ℕ)</code>. The same arithmetic also appears <strong>curried</strong> as <code>(i j : _)</code> in
+four more places, and two of the five names above are wrong.</p>
+<table>
+<thead>
+<tr>
+<th>tuple <code>(c : ℕ × ℕ)</code></th>
+<th>curried <code>(i j : _)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.BraidKnot.IdentityAArmLeg.content</code></td>
+<td><code>QOU.MathlibExt.QPartitionCombinatorics.cellContent</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.TableauContent.content</code></td>
+<td><code>QOU.MathlibExt.WenzlSchurElement.cellContent</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.JucysMurphy.cellContent</code></td>
+<td><code>QOU.BraidsAndKnots.cellContent</code> (<code>y-lambda-recipe-from-partition</code>)</td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.PieceA.contentZ</code> (in <code>PieceAGeneral.lean</code>)</td>
+<td><code>QOU.BraidKnot.cellContent</code> (<code>jucys-murphy-central-elements-qou</code>)</td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.cellContent</code> (<code>TwoFiltrationBridge</code>)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Corrections to the original table: there is <strong>no</strong> <code>QOU.SchurWeyl.cellContent</code>
+(the <code>HoefsmitRep</code> one is <code>QOU.BraidKnot.TableauContent.content</code>), and
+<code>PieceA.contentZ</code> lives in <code>PieceAGeneral.lean</code>.</p>
+<p><strong>"No name clash" was wrong.</strong> The bottom row of each column is the <em>same
+fully-qualified name</em> — <code>QOU.BraidKnot.cellContent</code> — at incompatible
+signatures (<code>ℕ × ℕ → ℤ</code> vs <code>ℤ → ℤ → ℤ</code>): the library file
+<code>BraidKnot/TwoFiltrationBridge.lean</code> and the standalone content-block sibling
+<code>mass-theory/jucys-murphy-central-elements-qou.lean</code>. They compile today only
+because the sibling is never co-imported; anything importing both is a <strong>hard
+duplicate-declaration error</strong>, not a shadowing nuisance. My rename in
+<code>84a9aefdc</code> created that while dodging the milder problem — I traded down.</p>
+<h2>Drain progress</h2>
+<ul>
+<li><strong>Home built.</strong> <code>QOU.MathlibExt.YoungDiagramCells</code> — <code>content</code>, <code>arm</code>, <code>leg</code>,
+<code>hook</code> over <code>ℤ</code> with <code>hook_eq</code>, <code>arm_nonneg</code>, <code>leg_nonneg</code>, <code>one_le_hook</code>,
+<code>rowLen0_pos</code>, <code>colLen0_pos</code>, <code>sup_content</code>, <code>inf_content</code>,
+<code>content_spread_eq_corner</code>. Sorry-free, axiom-clean.</li>
+<li><strong>First migration done.</strong> <code>TwoFiltrationBridge</code> now imports it; both the sixth
+copy and the clash are gone.</li>
+<li><strong>Eight copies remain.</strong> Each is definitionally equal to
+<code>YoungDiagramCells.content</code>, so every bridge is <code>rfl</code>.</li>
+</ul>
+<p><strong>Namespace warning for whoever drains the rest.</strong> Do not use the obvious
+<code>QOU.YoungDiagram</code> — a <code>QOU.YoungDiagram</code> namespace captures <code>open YoungDiagram</code>
+inside any <code>QOU.*</code> namespace and silently redirects it away from Mathlib,
+breaking <code>rowLen_anti</code> / <code>mem_iff_lt_rowLen</code> at every existing call site. Hence
+<code>QOU.MathlibExt</code>.</p>
+<p><strong>Adjacent, larger, not this bean.</strong> <code>StandardYoungTableau</code> is defined <strong>four</strong>
+times (<code>QOU/Mathlib/</code>, <code>QOU/BraidKnot/</code>, <code>QOU/Hecke/</code>, plus the <code>SYT</code> abbrev in
+<code>SchurWeyl/YoungTableaux.lean</code>). Same pattern, higher stakes — these carry
+proofs, not one-liners. Worth its own bean before anyone touches it.</p>
+<h3>Correction to the paragraph immediately above (same day)</h3>
+<p><strong>"Worth its own bean before anyone touches it" is wrong — it already has one,
+and a better one than I would have written.</strong> The corpus-grep caught my own
+over-claim. The <code>StandardYoungTableau</code> divergence is tracked as <em>"SUB-BRIDGE:
+numSYT(BraidKnot) = numStandardYoungTableaux — the two StandardYoungTableau
+structures differ (BraidKnot 0-indexed entry+zero_off+inj_on; SSYT-wrapper BijOn
+Icc 1 card). Needs an SYT-type equiv (index shift + SSYT wrap), ~50-100 lines.
+Blocks numSYT=numSYTenum∘rowLens (qou-ftmf)"</em>, plus several neighbours. Do not
+open a second one.</p>
+<p><strong>Naming trap worth recording.</strong> That bean's phrase "Mathlib SSYT-wrapper" means
+<code>QOU/Mathlib/StandardYoungTableau.lean</code> — the <strong>in-repo</strong> namespace that mimics
+a Mathlib API — not upstream Mathlib, which has <em>zero</em> occurrences of
+<code>StandardYoungTableau</code> at the pinned <code>rev f897ebcf72</code>. I misread it that way for
+several minutes. A <code>QOU/Mathlib/</code> directory reads as "from Mathlib" to anyone
+who has not checked, and that is exactly the wrong inference for deciding what
+still has to be built.</p>
+<hr>
+<h2>2026-08-16 (drain, part 2) — bridges landed, and the "each is <code>rfl</code>" claim was wrong twice</h2>
+<p><code>QOU/MathlibExt/YoungDiagramCellsBridges.lean</code> — <strong>13 bridges, 12 <code>rfl</code> + 1
+conditional.</strong> Sorry-free, <code>lean</code>-direct exit 0, axiom-clean (the pure-<code>rfl</code>
+ones depend on <strong>no axioms at all</strong>). Purely additive: no existing file changes.</p>
+<p>I wrote the file specifically to <strong>test</strong> the claim I had been repeating here
+and in two commit messages — <em>"eight copies, each is definitionally equal, so
+every bridge is <code>rfl</code>"</em>. It falsified that in three ways:</p>
+<ol>
+<li><strong>Two copies are unreachable, not merely un-drained.</strong>
+<code>QOU.BraidsAndKnots.cellContent</code> (<code>y-lambda-recipe-from-partition.lean</code>) and
+<code>QOU.BraidKnot.cellContent</code> (<code>jucys-murphy-central-elements-qou.lean</code>) live
+in <strong>standalone content-block siblings</strong>, not library modules — nothing can
+import them, so no bridge is expressible. The second is <em>unbridgeable by
+construction</em>: it is the clash partner, and importing it alongside the
+library declaration is exactly the duplicate-name error the bridge would
+have to survive. Draining those two requires <strong>promoting a content-block
+sibling to a library module first</strong>, which is a different and larger task
+than a <code>rfl</code> lemma.</li>
+<li><strong><code>hookLength</code> is not <code>rfl</code>.</strong> <code>TwoFiltrationBridge.hookLength</code> is <code>ℕ</code>-valued
+with <strong>truncated</strong> subtraction, so it agrees with the <code>ℤ</code>-valued <code>hook</code> only
+<strong>on cells of the diagram</strong> — off-diagram the <code>ℕ</code> version saturates at <code>0</code>
+while the <code>ℤ</code> one goes negative. It carries a hypothesis <code>c ∈ μ</code>.</li>
+<li><strong>My own first docstring for the file miscounted</strong>, saying "six of eight
+bridge by <code>rfl</code>" while <strong>twelve</strong> <code>rfl</code> bridges had just compiled — it
+conflated the 8 <code>content</code> copies with the two arm/leg/hook sets. Replaced
+with a table, since one number was hiding two different countings.</li>
+</ol>
+<h3>Corrected migration budget</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content</code> copies reachable + <code>rfl</code></td>
+<td>6</td>
+<td>free</td>
+</tr>
+<tr>
+<td><code>arm</code>/<code>leg</code>/<code>hook</code> bridges</td>
+<td>6 lemmas</td>
+<td>free</td>
+</tr>
+<tr>
+<td><code>hookLength</code></td>
+<td>1</td>
+<td>conditional (<code>c ∈ μ</code>)</td>
+</tr>
+<tr>
+<td>standalone siblings</td>
+<td>2</td>
+<td><strong>blocked</strong> — needs library promotion</td>
+</tr>
+</tbody>
+</table>
+<p>So the remaining drain is not "eight <code>rfl</code> bridges". It is: rewrite call sites
+in six library modules along the twelve bridges now available (mechanical, but
+touches proofs, so one module per commit), and separately decide whether the
+two content-block siblings should become library modules at all — the second of
+which cannot coexist with <code>QOU.BraidKnot</code> as currently named regardless.</p>
+<hr>
+<h2>2026-08-16 (drain, part 3) — measured the call-site rewrite, and it should NOT be done</h2>
+<p>I said last pass the remaining drain was "mechanical, one module per commit".
+<strong>Measured, it is not, and it is not worth doing.</strong> Recording the numbers so
+this is a decision on evidence rather than a task someone picks up later
+assuming it is tidy-up.</p>
+<h3>The measurement</h3>
+<table>
+<thead>
+<tr>
+<th>host</th>
+<th>uses of its own copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JucysMurphy.cellContent</code></td>
+<td><strong>39</strong></td>
+</tr>
+<tr>
+<td><code>IdentityAArmLeg.content</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>TableauContent.content</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>WenzlSchurElement.cellContent</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>PieceA.contentZ</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>QPartitionCombinatorics.cellContent</code></td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Plus <strong>cross-module consumers</strong>: <code>HookProductHLF.lean</code> uses
+<code>PieceA.armZ</code> / <code>legZ</code> (including <code>simp only [PieceA.armZ]</code>, and the
+<code>armZ_eq_card</code> / <code>legZ_eq_card</code> lemmas), and <code>SeminormalBaseExists.lean</code> uses
+<code>JucysMurphy.cellContent</code> — including <code>rw [QOU.BraidKnot.JucysMurphy.cellContent, …]</code>.</p>
+<p><strong>There is no free deletion.</strong> Not one of the eight copies is unused; the
+smallest has three uses. The total rewrite is 80+ occurrences across eight
+files, and several are <code>rw</code> / <code>simp only</code> <strong>definitional unfolds inside live
+sorry-free proofs</strong> — precisely where substituting a differently-named but
+defeq constant changes proof behaviour silently.</p>
+<h3>Why stop</h3>
+<p>The value this bean was opened for is <em>"the copies cannot share lemmas"</em>. That
+value is <strong>already delivered</strong> by the 13 bridges, at zero risk to any existing
+proof. What remains is deleting definitions — which buys nothing mathematical,
+costs 80+ rewrites through live proof code, and carries real regression risk on
+a sorry-free base. That is churn, not cleanup.</p>
+<p><strong>Recommendation: close the drain half.</strong> Keep the bridges; leave the copies in
+place; require <em>new</em> code to use <code>QOU.MathlibExt.YoungDiagramCells</code>. If a future
+change already has to touch one of these files for its own reasons, migrate that
+file then — the bridges make it a rewrite rather than a re-proof.</p>
+<h3>The one thing that WAS worth fixing, and is fixed</h3>
+<p>The genuine hazard was never the duplication — it was the <strong>same-name /
+incompatible-signature clash</strong> on <code>QOU.BraidKnot.cellContent</code>, which I created
+in <code>84a9aefdc</code>. <strong>Verified resolved:</strong> that name is now declared exactly once
+in the tree (the standalone sibling <code>jucys-murphy-central-elements-qou.lean</code>);
+the library-side copy went when <code>TwoFiltrationBridge</code> migrated onto
+<code>YoungDiagramCells</code>. The other two <code>cellContent</code>s sit in
+<code>QOU.BraidKnot.JucysMurphy</code> and <code>QOU.BraidsAndKnots</code> — different namespaces, no
+clash.</p>
+<p>So: hazard fixed, lemma-sharing delivered, cosmetic dedup declined with the
+numbers on the table.</p>
+<hr>
+<h2>2026-08-24 — the claim "no name clash" is now falsified, one level up (bean <code>qou-j7ln</code>)</h2>
+<p>The <code>content</code> duplication propagates to <strong><code>axialDistance</code></strong>, and there it does
+bite. Two constants:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+<th>built on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.SchurWeyl.axialDistance</code></td>
+<td><code>SchurWeyl/HoefsmitRep.lean:120</code></td>
+<td><code>cellContent</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.TableauContent.axialDistance</code></td>
+<td><code>BraidKnot/TableauContent.lean:45</code></td>
+<td><code>content</code></td>
+</tr>
+</tbody>
+</table>
+<p>(A third, <code>QOU.Hecke.Hoefsmit.axialDistance</code> at <code>Hecke/Hoefsmit.lean:85</code>, is
+tableau-indexed and a different signature.)</p>
+<p>The first two are <code>rfl</code>-equal. They are <strong>not</strong> the same constant, and the
+consequence is not merely "cannot share lemmas":</p>
+<blockquote>
+<p>Inside <code>namespace QOU.SchurWeyl</code>, a bare <code>axialDistance</code> resolves to
+<code>QOU.SchurWeyl.axialDistance</code> <strong>even under <code>open QOU.BraidKnot.TableauContent</code></strong>
+— the enclosing namespace wins. So a <code>rw</code> with a lemma stated in the <em>other</em>
+one does not fire, and the error message shows two goals that print
+<strong>identically</strong> (<code>axialDistance c (a, ν.rowLen a)</code> both times), differing only
+in a fully-qualified name the pattern line reveals.</p>
+</blockquote>
+<p>Live instances that already sit on opposite sides of this line:
+<code>MarkovAssembly.markov_of_corner_identity</code> uses the <code>SchurWeyl</code> one;
+<code>SeminormalNodeForm.axialDistance_corner_addable</code> uses the <code>TableauContent</code> one.
+Composing them needs the <code>rfl</code> bridge — now written as
+<code>QOU.SchurWeyl.axialDistance_eq_tableauContent</code>
+(<code>SchurWeyl/WenzlMarkovCorner.lean</code>).</p>
+<p>This raises the priority a notch: the disposition proposed above (one
+<code>QOU.YoungDiagram.Content</code> module, existing names as deprecated aliases) would
+have to cover <code>axialDistance</code> too, and the failure mode is now a confusing
+silent <code>rw</code> failure rather than only duplicated effort.</p>
+<hr>
+<h2>2026-08-24 (drain, part 4) — re-measured from the tree; the count was understated a THIRD time</h2>
+<p>PR #5704. I measured the duplication myself rather than reading it off this
+record, per the standing instruction not to trust it. Good thing: <strong>ten</strong>
+reachable <code>content</code> copies in the library tree, not eight.</p>
+<h3>Four copies were never recorded anywhere</h3>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>file</th>
+<th>why it escaped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.SchurWeyl.cellContent</code></td>
+<td><code>SchurWeyl/HoefsmitRep.lean:115</code></td>
+<td>the 2026-08-16 "correction" above states outright that this <strong>does not exist</strong> ("there is <em>no</em> <code>QOU.SchurWeyl.cellContent</code> — the HoefsmitRep one is <code>QOU.BraidKnot.TableauContent.content</code>"). Both exist. The correction was itself an error, and it is the one that made the <code>axialDistance</code> escalation hard to see, since <code>QOU.SchurWeyl.axialDistance</code> is built on exactly the copy this record denied.</td>
+</tr>
+<tr>
+<td><code>QOU.QBeta.WenzlWeight.content</code></td>
+<td><code>QBeta/WenzlWeightVanishing.lean:91</code></td>
+<td>never listed</td>
+</tr>
+<tr>
+<td><code>QOU.Hecke.content</code></td>
+<td><code>Hecke/Hoefsmit.lean:80</code></td>
+<td>never listed</td>
+</tr>
+<tr>
+<td><code>QOU.HeckeAlgebra.JonesMarkovWenzl.cellContent</code></td>
+<td><code>HeckeAlgebra/JonesMarkovWenzl.lean:195</code></td>
+<td>never listed; takes an unused <code>(_lam : Nat.Partition n)</code>, so it does not match a search shaped by the signature of the others</td>
+</tr>
+</tbody>
+</table>
+<p>All four bridge by <code>rfl</code>. The last one's bridge is stated for <em>every</em> partition,
+which is the precise sense in which its argument is inert.</p>
+<h3>A fourth naming error in this record</h3>
+<p><code>QOU.Hecke.Hoefsmit.axialDistance</code> (2026-08-24 appendix) does not exist either.
+<code>Hecke/Hoefsmit.lean</code> opens <code>namespace QOU.Hecke</code> and the only nested namespace
+is <code>HoefsmitRepresentation</code> (l.143–224), which the declaration is not inside. The
+name is <strong><code>QOU.Hecke.axialDistance</code></strong>. That is now four wrong fully-qualified
+names recorded in this bean; the file path and line number have been right every
+time. Prefer <code>path:line</code> over the name when citing from here.</p>
+<h3>And it <em>is</em> in scope, contrary to the appendix</h3>
+<p>The appendix set <code>QOU.Hecke.axialDistance</code> aside as "tableau-indexed — a
+different signature, so probably not part of this drain". Checked rather than
+assumed: it is a different signature, <strong>and</strong> it is built on the fourth
+unrecorded <code>content</code> copy above, and it bridges — one lemma per branch of its
+<code>dite</code>, plus a lemma showing the <code>+1</code> index shift cancels (it is a translation of
+both cells, so the difference is unchanged). Different shape, same duplication.
+Signature-shape is not a scope test.</p>
+<h3>What landed (PR #5704, additive only)</h3>
+<ul>
+<li><code>axialDistance</code> in <code>QOU.MathlibExt.YoungDiagramCells</code> with <code>_apply</code>, <code>_self</code>,
+<code>_antisymm</code>, <code>_same_row</code>, <code>_same_col</code>, <code>_trans</code>.</li>
+<li>13 new bridge lemmas in <code>YoungDiagramCellsBridges</code>: the four missing <code>content</code>
+copies (all <code>rfl</code>), both <code>axialDistance</code> copies (<code>rfl</code>), their composite, and
+three lemmas for <code>QOU.Hecke.axialDistance</code>.</li>
+<li>Importing all six host modules together is itself the test that no two of the
+ten copies share a fully-qualified name. They do not.</li>
+</ul>
+<p>Verified <code>lean</code>-direct exit 0 on both changed files plus all three importers of
+a changed file (<code>TwoFiltrationBridge</code>, <code>WardFiltrationCounting</code>,
+<code>WordFiltrationObstruction</code>), against a <strong>rebuilt</strong> olean in a private
+<code>LEAN_PATH</code> overlay — not the stale restored one. <code>#print axioms</code> on all 13: no
+<code>sorryAx</code>, and the seven pure-<code>rfl</code> bridges depend on no axioms at all. No
+<code>lake build</code>.</p>
+<p>Name capture was the one real risk of adding <code>axialDistance</code> to a namespace, and
+it is structurally excluded: the single <code>open QOU.MathlibExt.YoungDiagramCells</code>
+in the tree (<code>TwoFiltrationBridge.lean:266</code>) is a <strong>selective</strong> open naming
+<code>content sup_content inf_content …</code>, so it cannot pick up a new name.</p>
+<h3>Not done, and why — <code>qou-m8zb</code></h3>
+<p>The <code>@[deprecated]</code>-alias half of the disposition and the call-site migration are
+<strong>not</strong> in #5704. Aliasing ten declarations fires warnings at 80+ call sites
+across eight files whose dependent cones are not verifiable here (restored olean
+cache, no CI); the migration was already declined with numbers in part 3, and
+that measurement predates these four copies, so 80+ is a floor. Both are in
+<code>qou-m8zb</code>.</p>
+<h3>Where part 3's verdict stands</h3>
+<p>Part 3 said "hazard fixed, lemma-sharing delivered, cosmetic dedup declined".
+The first clause was <strong>premature</strong> — it was written about the same-name clash on
+<code>QOU.BraidKnot.cellContent</code>, and one level up a <em>second</em> hazard was live and
+unnoticed: the silent <code>rw</code> failure between the two <code>axialDistance</code> constants.
+The cost/benefit argument against the migration survives; "the hazard is fixed"
+did not. Worth remembering that this record has now been corrected in every one
+of its four passes, and three of those corrections were of the <em>previous</em>
+correction.</p>
+<h3>Correction to part 4, same day — my own count was sloppy twice</h3>
+<p>The part-4 entry above and the commit message of <code>90bdba5</code> say "13 new
+declarations" and "the seven pure-<code>rfl</code> bridges depend on no axioms at all".
+Measured off <code>git diff origin/main</code>:</p>
+<ul>
+<li><strong>16 new theorems + 1 new <code>def</code></strong>, of which <strong>10</strong> are bridge lemmas. "13" was
+the count of the bridges file's <em>pre-existing</em> lemmas, carried over by hand.</li>
+<li><strong>7 declarations depend on no axioms</strong> -- the number is right, the description
+is not. The axiom-free set is <strong>not</strong> the <code>rfl</code>-bridge set:
+<code>content_eq_jonesMarkovWenzl</code> is stated <code>:= rfl</code> and still carries <code>propext</code>
+(via <code>Nat.Partition</code>), while <code>axialDistance_apply</code>, which is not a bridge at
+all, carries none. Two errors that happened to cancel into a right number.</li>
+<li><code>#print axioms</code> over all 16: <strong>0 <code>sorryAx</code></strong>.</li>
+</ul>
+<p>Recorded rather than silently fixed, because a hand-carried count that looks
+plausible is exactly what this bean has been wrong about in all four of its
+passes -- and this time it was wrong in the entry correcting the previous three.</p>
+<ul>
+<li>
+<p>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10040</code> (<code>claude/drain-0bt9-hook-length-and-cdup-content-bridge-20261128</code> @ <code>bae80a340168</code>) onto <code>origin/main</code> at <code>e8c9a97154c2256e71fa925f668e7aa5b99d5c17</code> (<code>MISSING: 0</code>, <code>HookLengthAndContentCompleteBridges.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

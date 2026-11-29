@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ntwi",
+  "dcterms:title": "Prove eos_borromean_cfl",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-23T23:56:47Z",
+  "dcterms:modified": "2026-06-23T23:58:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../nkx4/",
+    "dcterms:identifier": "nkx4",
+    "dcterms:title": "Session: prove-stubs-batch4"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ntwi--prove-eos-borromean-cfl.md"
+  },
+  "dcterms:description": ""
+}

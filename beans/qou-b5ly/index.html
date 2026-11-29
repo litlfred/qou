@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91 (qou-b5ly)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b5ly",
+  "dcterms:title": "CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:06:49Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5ly--cite-riemann-hurwitz-has-no-reference-key-anywhere.md"
+  },
+  "dcterms:description": "**Class M/U — the corpus uses Riemann–Hurwitz as arithmetic and has no key for it\nat all, while holding ten sources that state it.**\n\n**`references.ts` has no Riemann–Hurwitz entry, and no Riemann-surface textbook.**\nMeasured over all 828 ids: no `riemann`, `hurwitz`, `forster`, `miranda`,\n`farkas`, `kra`, `griffiths` entry. (`ClassicalRiemannHypothesis` in `.beans/` is a\ndifferent subject.)\n\n**Two sites use it, both unsourced.**\n\n1. `folio/quantum-observable-universe/brings-surface/brings-is-qou-verification.md:15`\n   — *\"The degree-4 covering `π` has 6 branch points with total ramification\n   `R_tot = 14` (Riemann–Hurwitz).\"* Its `.ts` has **no `cites` field at all** —\n   and the same block also asserts *\"The differential calculus `Ω¹(A)` is the\n   Woronowicz 3-dimensional calculus\"* uncited, though its sibling\n   `brings-is-qou-proof` **does** cite `woronowicz1987-twisted-su2`\n   (`.md:11,15`, `.ts:12`). Fold that half in while editing this block.\n2. `folio/quantum-observable-universe/lean/QOU/BringsSurface/CoveringDegreeRamification.lean:88-91`\n   — the file is explicit that `ramification` is *\"a **definition** encoding\n   Riemann–Hurwitz for a `ℙ¹` target, not a proof\"*, and lists *\"the\n   Riemann–Hurwitz theorem itself\"* under what is **not** proved (`:73`). The file\n   carries **zero `-- Ref:` lines**.\n\n**Ten held sources state it** — `Riemann-Hurwitz` (hyphen) 7 section dirs\n(`2018sorus020`, `210811825v1`, `arxiv-1204.4824v2`, `arxiv-2208.13692v1`,\n**`arxiv-2402.08782v1`**, `arxiv-2502.02662v1`, `disssubmission`);\n`Riemann–Hurwitz` (en dash) 3 more (`ant-v14-n7-s`, `ant-v14-n7-s-p07`,\n**`s40879-023-00706-0`**). Note the spelling split: **neither list is a superset of\nthe other**, the same trap as `Bloch-Wigner` 135 vs `Bloch–Wigner` 19.\n\n**The cheapest fix uses a source already held AND registered.**\n`s40879-023-00706-0` = **Braden & Disney-Hogg, *Bring's curve: old and new*** —\nabout Bring's curve specifically, holds the en-dash Riemann–Hurwitz, and is already\nin `references.ts` (bean `qou-1twx` cross-checks it elsewhere). `arxiv-2402.08782v1`\n(*Hecke–Farey coordinates for Bring's surface*) holds the hyphen spelling and is\nthe second Fuchsian route to the same curve.\n\n**Fix:** cite the held Bring paper at both sites; optionally register a textbook\n(**Miranda, *Algebraic Curves and Riemann Surfaces*, GSM 5, 1995, §III.4** or\n**Forster, *Lectures on Riemann Surfaces*, GTM 81**) for the general statement.\nNo ingest is required for the minimal fix.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## 2026-11-21 — cite-intake drain (wave 1)\n\nVerdict: **done-partial** (commit `bb423d22e2f`, branch `claude/cite-intake-drain-2026-11-21`, PR #8818, issue #8814). RH cited to BDH §4.1 + woronowicz at verification block + Lean Ref; no textbook (Farkas-Kra) held\n\nSuperseded-premise check: the edited text was read against `docs/coordination/owner-rulings.md` (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.\n\nStatus stays in-progress until PR #8818 merges.\n\n## 2026-11-21 — PR #8818 merged\n\nThe cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)\n- **Holder:** Sibling 11 (`e98f8bcc`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`\n- **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10190 (eightfold/RH/GB citation drain) (`612c9ba0da87aec44a35415df95545bd35476c1e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-b5ly/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5ly--cite-riemann-hurwitz-has-no-reference-key-anywhere.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b5ly--cite-riemann-hurwitz-has-no-reference-key-anywhere.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b5ly</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:06:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class M/U — the corpus uses Riemann–Hurwitz as arithmetic and has no key for it
+at all, while holding ten sources that state it.</strong></p>
+<p><strong><code>references.ts</code> has no Riemann–Hurwitz entry, and no Riemann-surface textbook.</strong>
+Measured over all 828 ids: no <code>riemann</code>, <code>hurwitz</code>, <code>forster</code>, <code>miranda</code>,
+<code>farkas</code>, <code>kra</code>, <code>griffiths</code> entry. (<code>ClassicalRiemannHypothesis</code> in <code>.beans/</code> is a
+different subject.)</p>
+<p><strong>Two sites use it, both unsourced.</strong></p>
+<ol>
+<li><code>folio/quantum-observable-universe/brings-surface/brings-is-qou-verification.md:15</code>
+— <em>"The degree-4 covering <code>π</code> has 6 branch points with total ramification
+<code>R_tot = 14</code> (Riemann–Hurwitz)."</em> Its <code>.ts</code> has <strong>no <code>cites</code> field at all</strong> —
+and the same block also asserts <em>"The differential calculus <code>Ω¹(A)</code> is the
+Woronowicz 3-dimensional calculus"</em> uncited, though its sibling
+<code>brings-is-qou-proof</code> <strong>does</strong> cite <code>woronowicz1987-twisted-su2</code>
+(<code>.md:11,15</code>, <code>.ts:12</code>). Fold that half in while editing this block.</li>
+<li><code>folio/quantum-observable-universe/lean/QOU/BringsSurface/CoveringDegreeRamification.lean:88-91</code>
+— the file is explicit that <code>ramification</code> is <em>"a <strong>definition</strong> encoding
+Riemann–Hurwitz for a <code>ℙ¹</code> target, not a proof"</em>, and lists <em>"the
+Riemann–Hurwitz theorem itself"</em> under what is <strong>not</strong> proved (<code>:73</code>). The file
+carries <strong>zero <code>-- Ref:</code> lines</strong>.</li>
+</ol>
+<p><strong>Ten held sources state it</strong> — <code>Riemann-Hurwitz</code> (hyphen) 7 section dirs
+(<code>2018sorus020</code>, <code>210811825v1</code>, <code>arxiv-1204.4824v2</code>, <code>arxiv-2208.13692v1</code>,
+<strong><code>arxiv-2402.08782v1</code></strong>, <code>arxiv-2502.02662v1</code>, <code>disssubmission</code>);
+<code>Riemann–Hurwitz</code> (en dash) 3 more (<code>ant-v14-n7-s</code>, <code>ant-v14-n7-s-p07</code>,
+<strong><code>s40879-023-00706-0</code></strong>). Note the spelling split: <strong>neither list is a superset of
+the other</strong>, the same trap as <code>Bloch-Wigner</code> 135 vs <code>Bloch–Wigner</code> 19.</p>
+<p><strong>The cheapest fix uses a source already held AND registered.</strong>
+<code>s40879-023-00706-0</code> = <strong>Braden &#x26; Disney-Hogg, <em>Bring's curve: old and new</em></strong> —
+about Bring's curve specifically, holds the en-dash Riemann–Hurwitz, and is already
+in <code>references.ts</code> (bean <code>qou-1twx</code> cross-checks it elsewhere). <code>arxiv-2402.08782v1</code>
+(<em>Hecke–Farey coordinates for Bring's surface</em>) holds the hyphen spelling and is
+the second Fuchsian route to the same curve.</p>
+<p><strong>Fix:</strong> cite the held Bring paper at both sites; optionally register a textbook
+(<strong>Miranda, <em>Algebraic Curves and Riemann Surfaces</em>, GSM 5, 1995, §III.4</strong> or
+<strong>Forster, <em>Lectures on Riemann Surfaces</em>, GTM 81</strong>) for the general statement.
+No ingest is required for the minimal fix.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>2026-11-21 — cite-intake drain (wave 1)</h2>
+<p>Verdict: <strong>done-partial</strong> (commit <code>bb423d22e2f</code>, branch <code>claude/cite-intake-drain-2026-11-21</code>, PR #8818, issue #8814). RH cited to BDH §4.1 + woronowicz at verification block + Lean Ref; no textbook (Farkas-Kra) held</p>
+<p>Superseded-premise check: the edited text was read against <code>docs/coordination/owner-rulings.md</code> (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.</p>
+<p>Status stays in-progress until PR #8818 merges.</p>
+<h2>2026-11-21 — PR #8818 merged</h2>
+<p>The cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:07:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 11 (<code>e98f8bcc</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10190 (eightfold/RH/GB citation drain) (<code>612c9ba0da87aec44a35415df95545bd35476c1e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V6: atom_braid_word_3A hard-coded p/n ordering is a non-physical DOF; re-measure the spread under convention D (qou-m07y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m07y",
+  "dcterms:title": "V6: atom_braid_word_3A hard-coded p/n ordering is a non-physical DOF; re-measure the spread under convention D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T18:45:57Z",
+  "dcterms:modified": "2026-08-29T18:52:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mhj9/",
+    "dcterms:identifier": "qou-mhj9",
+    "dcterms:title": "Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m07y--v6-atom-braid-word-3a-hard-coded-pn-ordering-is-a.md"
+  },
+  "dcterms:description": "NOT YET STARTED — opened 2026-08-29 (PR #6059 session). Carried by qou-h7mh's\n2026-08-08 correction block; this bean tracks the fix rather than the finding.\n\nDEFECT (a code fact, convention-independent): atom_braid_word_3A hard-codes\nordering = ['p']*Z + ['n']*N, and B depends on the ordering. A nucleus has no\nordering, so the spread is a non-physical degree of freedom.\n\nC-FRAME spreads (2026-08-08, MUST be re-measured under convention D before\nquoting): 3He 0.9825, 4He 2.2708, 6Li 2.5766, 7Li 2.8823 MeV. The canonical\nchoice is not even the good one: 3He ppn -11.9% vs pnp +0.79%. The mirror pair\nis decided by it — pnn/ppn splits 2.271 MeV, npn/pnp splits EXACTLY 0 (nature\n0.764).\n\nWHY IT BLOCKS: up to ~2.9 MeV of every A>=3 magnitude measurement is this DOF,\nincluding the body-order cumulants b3/b4 that qou-i5yp's target is built from.\nIsospin T-typing does NOT dissolve it (ppn -> {pp,pn} vs pnp -> {pn,pn} are\ndifferent multisets).\n\nDO NOT fit m_pp/m_pn/m_nn (the lever exists in the signature; tuning it buys a\ntable and costs the parameter-free claim). The fix is to make the answer\norder-INDEPENDENT, or to derive the ordering.\n\n\n## RESOLVED as a STRUCTURAL EXCLUSION 2026-08-29 (PR #6059)\n\nLean: QOU/MassTheory/ChainBondOrderDependence.lean, sorry-free, lean-direct\nexit 0, #print axioms clean on all 8 decls (five need [propext] alone).\n\nThe bean asked to re-measure the ordering spread under convention D and make\nthe answer order-independent. The structural question turns out to settle it\nwithout the sweep:\n\n  orderIndependent_iff -- the chain bond sum is invariant under every\n  rearrangement IFF L_pp = L_pn = L_nn. Two A=3 witnesses force it:\n    B(ppn) = L_pp + L_pn  vs  B(pnp) = 2 L_pn  =>  L_pp = L_pn\n    B(nnp) = L_nn + L_pn  vs  B(npn) = 2 L_pn  =>  L_nn = L_pn\n\n  not_orderIndependent_of_ne -- L_pp != L_nn ALONE breaks it, every A >= 3.\n\nWith InterfaceScalar.charge_independence_iff (L_pp = L_nn <-> h = 0 <-> q = 1):\nthe linear chain is arrangement-independent ONLY at q = 1. At q0 no bond-scalar\nassignment repairs it.\n\nSCOPE-(b), invariant named. Excludes the LINEAR-CHAIN ANSATZ as a well-defined\nbinding functional at q != 1. Does NOT exclude the bond picture. Do not\nsymmetrise over arrangements and do not hunt a better convention -- the defect\nis that the chain has an arrangement at all. The repair changes the BOND SET\n(coordination graph / all-pairs / derived edge set, qou-h7mh).\n\nThe D-frame spread re-measurement is now MOOT as a decision input (the answer\nis \"nonzero for any q != 1\"), though the numbers would still be worth having\nfor the audit record if a probe is ever cheap."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-m07y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>V6: atom_braid_word_3A hard-coded p/n ordering is a non-physical DOF; re-measure the spread under convention D</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m07y--v6-atom-braid-word-3a-hard-coded-pn-ordering-is-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m07y--v6-atom-braid-word-3a-hard-coded-pn-ordering-is-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-m07y</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mhj9/">Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha</a> <code>qou-mhj9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T18:45:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T18:52:47Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>NOT YET STARTED — opened 2026-08-29 (PR #6059 session). Carried by qou-h7mh's
+2026-08-08 correction block; this bean tracks the fix rather than the finding.</p>
+<p>DEFECT (a code fact, convention-independent): atom_braid_word_3A hard-codes
+ordering = ['p']*Z + ['n']*N, and B depends on the ordering. A nucleus has no
+ordering, so the spread is a non-physical degree of freedom.</p>
+<p>C-FRAME spreads (2026-08-08, MUST be re-measured under convention D before
+quoting): 3He 0.9825, 4He 2.2708, 6Li 2.5766, 7Li 2.8823 MeV. The canonical
+choice is not even the good one: 3He ppn -11.9% vs pnp +0.79%. The mirror pair
+is decided by it — pnn/ppn splits 2.271 MeV, npn/pnp splits EXACTLY 0 (nature
+0.764).</p>
+<p>WHY IT BLOCKS: up to ~2.9 MeV of every A>=3 magnitude measurement is this DOF,
+including the body-order cumulants b3/b4 that qou-i5yp's target is built from.
+Isospin T-typing does NOT dissolve it (ppn -> {pp,pn} vs pnp -> {pn,pn} are
+different multisets).</p>
+<p>DO NOT fit m_pp/m_pn/m_nn (the lever exists in the signature; tuning it buys a
+table and costs the parameter-free claim). The fix is to make the answer
+order-INDEPENDENT, or to derive the ordering.</p>
+<h2>RESOLVED as a STRUCTURAL EXCLUSION 2026-08-29 (PR #6059)</h2>
+<p>Lean: QOU/MassTheory/ChainBondOrderDependence.lean, sorry-free, lean-direct
+exit 0, #print axioms clean on all 8 decls (five need [propext] alone).</p>
+<p>The bean asked to re-measure the ordering spread under convention D and make
+the answer order-independent. The structural question turns out to settle it
+without the sweep:</p>
+<p>orderIndependent_iff -- the chain bond sum is invariant under every
+rearrangement IFF L_pp = L_pn = L_nn. Two A=3 witnesses force it:
+B(ppn) = L_pp + L_pn  vs  B(pnp) = 2 L_pn  =>  L_pp = L_pn
+B(nnp) = L_nn + L_pn  vs  B(npn) = 2 L_pn  =>  L_nn = L_pn</p>
+<p>not_orderIndependent_of_ne -- L_pp != L_nn ALONE breaks it, every A >= 3.</p>
+<p>With InterfaceScalar.charge_independence_iff (L_pp = L_nn &#x3C;-> h = 0 &#x3C;-> q = 1):
+the linear chain is arrangement-independent ONLY at q = 1. At q0 no bond-scalar
+assignment repairs it.</p>
+<p>SCOPE-(b), invariant named. Excludes the LINEAR-CHAIN ANSATZ as a well-defined
+binding functional at q != 1. Does NOT exclude the bond picture. Do not
+symmetrise over arrangements and do not hunt a better convention -- the defect
+is that the chain has an arrangement at all. The repair changes the BOND SET
+(coordination graph / all-pairs / derived edge set, qou-h7mh).</p>
+<p>The D-frame spread re-measurement is now MOOT as a decision input (the answer
+is "nonzero for any q != 1"), though the numbers would still be worth having
+for the audit record if a probe is ever cheap.</p>
+
+</section>
+</body>
+</html>

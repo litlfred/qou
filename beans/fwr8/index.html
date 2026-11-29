@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>re-baseline every ordering metric after the manifest parser fix (fwr8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr8",
+  "dcterms:title": "re-baseline every ordering metric after the manifest parser fix",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T01:50:00Z",
+  "dcterms:modified": "2026-08-10T01:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../fwr6/",
+    "dcterms:identifier": "fwr6",
+    "dcterms:title": "forward-ref arc: what is left, and why an agent should not decide it"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr8--re-baseline-ordering-metrics-after-the-parser-fix.md"
+  },
+  "dcterms:description": "folio-assistant #99 fixed a manifest parser that hid **45 of 3498 blocks** from\n`loadChapterGraph`: a `]` inside a comment truncated the `blocks: [...]` array,\nand every block below it lost its position. A block with no position reads as\n\"not listed\" and returns `pass`, and edges pointing at it are skipped — so the\ndetangler reported clean on material it had never looked at. The reverse also\nbit: a slug quoted inside a comment counted as a real entry, shifting every later\nposition in its chapter by one.\n\n**Everything measured before that fix is wrong by an unknown few.** On the same\ntree the paper reads **192 with the old parser, 195 with the new one** — three\nreal forward references were hidden behind the truncation, and the arc's starting\nfigure of 274 was understated the same way.\n\nWhat needs redoing, in order:\n\n1. **Re-run `detangler-no-forward-ref` corpus-wide** and record the true count.\n   Cheap; one sweep.\n2. **Re-check the 45 previously-invisible blocks specifically.** They have never\n   been through the forward-ref criterion at all, so any finding there is new,\n   not a regression. `braids-and-knots` (16) and `climax-volume-mass` (13) hold\n   most of them.\n3. **Re-check the chapters where a slug-in-a-comment shifted positions** —\n   `knots-particles-confinement` and `nuclear-interactions` each counted one\n   phantom entry, so every distance measured in them was off by one.\n4. **Correct the arc's headline figures** in `fwr1`-`fwr6` rather than leaving\n   the old numbers standing as if they had been measured.\n\nThe adjudications, reviews and moves from that arc are unaffected — they turned\non reading, not on the count. Only the numbers move.\n\n---\n\n**Outcome: the arc's headline is 274 -> 195. The start was right; the end was\nunderstated by 3.**\n\nMeasured both endpoints with the fixed parser, in a worktree at the arc's base\ncommit `7e45748e82`:\n\n| point | old parser | fixed parser |\n|---|---|---|\n| arc base | 274 | **274** |\n| arc tip | 192 | **195** |\n\nSo my earlier claim that \"the starting figure of 274 was understated the same\nway\" is **wrong**, and worth correcting rather than quietly restating. At the\nbase, 26 blocks were already invisible to the checker (braids-and-knots 16,\nstochastic-mechanics 6, quantum-observable-universes 4) — but not one of them was\nthe source or the target of a forward reference, so the count was unaffected.\n\nThe divergence appeared **during** the arc. `main` landed a comment reading\n\"...and it has `uses: []` today\" inside a `mass-theory` section array, and\nanother in `climax-volume-mass`, hiding 25 further blocks — and those *are*\nforward-reference targets. Every figure quoted after that commit landed (200,\n193, 192) is short by 3; every figure before it is exact.\n\n**The three newly-visible findings**, all in `mass-theory`, all edges *pointing\nat* a hidden block (an unpositioned target is skipped, so they were never\nchecked):\n\n| d | edge |\n|---|---|\n| 524 | `rem:motivic-mass-rationale` -> `prop:mass-endomorphism-tower` |\n| 212 | `prop:rigid-monoidal-structural-gap-invariance` -> `prop:spin-involution-lp-dual-invariance` |\n| 151 | `prop:markov-pair-z2` -> `rem:mass-endomorphism-jet-tower` |\n\n**Two of the three are already on the `fwr7` list.** They were found by an agent\nreading the manifest with its own parser while the detangler was blind to them —\nwhich is a point in favour of the reading passes, not just against the tool.\n\nZero forward references are *sourced* from a previously-invisible block: the 51\nhidden blocks are themselves well-ordered. The damage was entirely on the target\nside.\n\n**The phantom entries deserve their own note.** The old parser did not just\ninvent labels — it invented fragments of section titles and prose caught between\nquotes inside comments, e.g. `\"Skein Generation and // Particle Correspondence :\ngeneration\"`. Six of them across the corpus, each occupying a position and\nshifting every block after it in that chapter by one. One, in\n`climax-volume-mass`, was a real label (`def:crossing-energy`) mentioned in a\ncomment, which is the case most likely to have produced a plausible-looking\nwrong answer rather than an obviously broken one."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/fwr8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>re-baseline every ordering metric after the manifest parser fix</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr8--re-baseline-ordering-metrics-after-the-parser-fix.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr8--re-baseline-ordering-metrics-after-the-parser-fix.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../fwr6/">forward-ref arc: what is left, and why an agent should not decide it</a> <code>fwr6</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T01:50:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T01:50:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>folio-assistant #99 fixed a manifest parser that hid <strong>45 of 3498 blocks</strong> from
+<code>loadChapterGraph</code>: a <code>]</code> inside a comment truncated the <code>blocks: [...]</code> array,
+and every block below it lost its position. A block with no position reads as
+"not listed" and returns <code>pass</code>, and edges pointing at it are skipped — so the
+detangler reported clean on material it had never looked at. The reverse also
+bit: a slug quoted inside a comment counted as a real entry, shifting every later
+position in its chapter by one.</p>
+<p><strong>Everything measured before that fix is wrong by an unknown few.</strong> On the same
+tree the paper reads <strong>192 with the old parser, 195 with the new one</strong> — three
+real forward references were hidden behind the truncation, and the arc's starting
+figure of 274 was understated the same way.</p>
+<p>What needs redoing, in order:</p>
+<ol>
+<li><strong>Re-run <code>detangler-no-forward-ref</code> corpus-wide</strong> and record the true count.
+Cheap; one sweep.</li>
+<li><strong>Re-check the 45 previously-invisible blocks specifically.</strong> They have never
+been through the forward-ref criterion at all, so any finding there is new,
+not a regression. <code>braids-and-knots</code> (16) and <code>climax-volume-mass</code> (13) hold
+most of them.</li>
+<li><strong>Re-check the chapters where a slug-in-a-comment shifted positions</strong> —
+<code>knots-particles-confinement</code> and <code>nuclear-interactions</code> each counted one
+phantom entry, so every distance measured in them was off by one.</li>
+<li><strong>Correct the arc's headline figures</strong> in <code>fwr1</code>-<code>fwr6</code> rather than leaving
+the old numbers standing as if they had been measured.</li>
+</ol>
+<p>The adjudications, reviews and moves from that arc are unaffected — they turned
+on reading, not on the count. Only the numbers move.</p>
+<hr>
+<p><strong>Outcome: the arc's headline is 274 -> 195. The start was right; the end was
+understated by 3.</strong></p>
+<p>Measured both endpoints with the fixed parser, in a worktree at the arc's base
+commit <code>7e45748e82</code>:</p>
+<table>
+<thead>
+<tr>
+<th>point</th>
+<th>old parser</th>
+<th>fixed parser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arc base</td>
+<td>274</td>
+<td><strong>274</strong></td>
+</tr>
+<tr>
+<td>arc tip</td>
+<td>192</td>
+<td><strong>195</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So my earlier claim that "the starting figure of 274 was understated the same
+way" is <strong>wrong</strong>, and worth correcting rather than quietly restating. At the
+base, 26 blocks were already invisible to the checker (braids-and-knots 16,
+stochastic-mechanics 6, quantum-observable-universes 4) — but not one of them was
+the source or the target of a forward reference, so the count was unaffected.</p>
+<p>The divergence appeared <strong>during</strong> the arc. <code>main</code> landed a comment reading
+"...and it has <code>uses: []</code> today" inside a <code>mass-theory</code> section array, and
+another in <code>climax-volume-mass</code>, hiding 25 further blocks — and those <em>are</em>
+forward-reference targets. Every figure quoted after that commit landed (200,
+193, 192) is short by 3; every figure before it is exact.</p>
+<p><strong>The three newly-visible findings</strong>, all in <code>mass-theory</code>, all edges <em>pointing
+at</em> a hidden block (an unpositioned target is skipped, so they were never
+checked):</p>
+<table>
+<thead>
+<tr>
+<th>d</th>
+<th>edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>524</td>
+<td><code>rem:motivic-mass-rationale</code> -> <code>prop:mass-endomorphism-tower</code></td>
+</tr>
+<tr>
+<td>212</td>
+<td><code>prop:rigid-monoidal-structural-gap-invariance</code> -> <code>prop:spin-involution-lp-dual-invariance</code></td>
+</tr>
+<tr>
+<td>151</td>
+<td><code>prop:markov-pair-z2</code> -> <code>rem:mass-endomorphism-jet-tower</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two of the three are already on the <code>fwr7</code> list.</strong> They were found by an agent
+reading the manifest with its own parser while the detangler was blind to them —
+which is a point in favour of the reading passes, not just against the tool.</p>
+<p>Zero forward references are <em>sourced</em> from a previously-invisible block: the 51
+hidden blocks are themselves well-ordered. The damage was entirely on the target
+side.</p>
+<p><strong>The phantom entries deserve their own note.</strong> The old parser did not just
+invent labels — it invented fragments of section titles and prose caught between
+quotes inside comments, e.g. <code>"Skein Generation and // Particle Correspondence : generation"</code>. Six of them across the corpus, each occupying a position and
+shifting every block after it in that chapter by one. One, in
+<code>climax-volume-mass</code>, was a real label (<code>def:crossing-energy</code>) mentioned in a
+comment, which is the case most likely to have produced a plausible-looking
+wrong answer rather than an obviously broken one.</p>
+
+</section>
+</body>
+</html>

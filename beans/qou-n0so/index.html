@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination &amp; Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation) (qou-n0so)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n0so",
+  "dcterms:title": "Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination & Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T06:42:39Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-yd54/",
+      "dcterms:identifier": "qou-yd54",
+      "dcterms:title": "Wire 3D Stacked alpha-Simplex + 4x4 Hankel Z_{3A}^{(4)} + Two-Term QED Across Z=0..118 Isotope Witnesses & Periodic-Table Atlas"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n0so--closed-form-3d-tetrahedral-alpha-simplex-nuclear-c.md"
+  },
+  "dcterms:description": "## Problem & 80-dps Truncation Level vs Experimental Accuracy Evidence\n\nIn `computations/probes/truncation_level_vs_accuracy_sweep_probe.py` (`truncation-level-vs-accuracy-sweep.witness.json`), the heavy-nuclide error decomposition across `56Fe`, `208Pb`, and `238U` diagnoses two opposite truncation failures in existing binding formulas:\n\n1. **Unscreened All-Pairs Borromean (`OLD m_can` in `borromean_binding_recompute.py`):**\n   Sums all $\\binom{A}{2}$ nucleon pairs without 3D nearest-neighbor saturation AND uses an asymmetric neutron-neutron factor $f_{nn} = z_D - h_0 < z_D = f_{pp} = f_{pn}$ (`borromean_binding_recompute.py:130`), which makes each $nn$ pair $1.56\\times$ more attractive than $pn$ ($0.71183\\text{ MeV}$ vs $0.45628\\text{ MeV}$ per pair) instead of Pauli-repulsive:\n   - `56Fe` ($Z=26, N=30$): $B_{\\mathrm{old}} = 806.84\\text{ MeV}$ vs $B_{\\mathrm{AME}} = 492.26\\text{ MeV}$ ($B_{nn} = 309.65\\text{ MeV}$ alone);\n   - `208Pb` ($Z=82, N=126$): $B_{\\mathrm{old}} = 11704.22\\text{ MeV}$ vs $B_{\\mathrm{AME}} = 1636.43\\text{ MeV}$ ($B_{nn} = 5605.66\\text{ MeV}$ alone);\n   - `238U` ($Z=92, N=146$): $B_{\\mathrm{old}} = 15403.35\\text{ MeV}$ vs $B_{\\mathrm{AME}} = 1801.69\\text{ MeV}$ ($B_{nn} = 7534.73\\text{ MeV}$ alone).\n2. **1D Open-Chain Bond Truncation (`NEW-1 B_sym - E_C` in `mass_binding_dashboard.py`):**\n   Uses only $A - 1$ bonds (`(Z-1)` $pp$ + `1` $pn$ + `(N-1)` $nn$, ~2.92 MeV/bond), missing the $3\\times$ higher coordination number of 3D close-packed $\\alpha$-tetrahedra (6 bonds/tetrahedron vs 3 bonds in a 1D chain of 4 nucleons), so $B_{\\mathrm{sym}} - E_C$ under-binds heavy nuclei once $E_C \\propto Z(Z-1)/A^{1/3}$ grows (`56Fe`: $60.06\\text{ MeV}$; `208Pb`: $-56.82\\text{ MeV}$; `238U`: $-104.86\\text{ MeV}$).\n\n```\nNuclide |  Z |   N |   A | B_AME (MeV) | E_C (MeV) | B_old (MeV) | B_old nn-share | B_new1_1D (MeV) | M_new1_err (ppQ)\n--------+----+-----+-----+-------------+-----------+-------------+----------------+-----------------+-----------------\n2H      |  1 |   1 |   2 |    2.224566 |    0.0000 |    2.063077 |         0.0000 |        2.860910 |      -3.394e+11\n4He     |  2 |   2 |   4 |   28.295660 |    0.7699 |    6.475460 |         0.7118 |        7.997450 |      +5.445e+12\n12C     |  6 |   6 |  12 |   92.161740 |    8.0076 |   37.558670 |        10.6775 |       24.385700 |      +6.063e+12\n16O     |  8 |   8 |  16 |  127.619300 |   13.5810 |   65.095700 |        19.9313 |       30.625500 |      +6.511e+12\n40Ca    | 20 |  20 |  40 |  342.052200 |   67.9010 |  402.608200 |       135.2480 |       47.183400 |      +7.916e+12\n56Fe    | 26 |  30 |  56 |  492.260000 |  103.8200 |  806.841200 |       309.6460 |       60.058500 |      +8.292e+12\n208Pb   | 82 | 126 | 208 | 1636.430000 |  685.0500 |11704.220000 |      5605.6600 |      -56.816200 |      +8.742e+12\n238U    | 92 | 146 | 238 | 1801.690000 |  825.5600 |15403.350000 |      7534.7300 |     -104.863000 |      +8.604e+12\n```\n\n## Exact Algebraic Starting Point\n\n1. **3D $\\alpha$-Simplex Coordination Bond Count $N_{\\mathrm{bonds}}^{(3\\mathrm{D})}(Z, N)$:**\n   In $H_{3A}(q_0)$, each 4-nucleon $SU(4)$ singlet cell $(1^4)$ forms a tetrahedral 3-simplex with $\\binom{4}{2} = 6$ edges (3.0 bonds/nucleon interior), while inter-cell face sharing in a 3D close-packed lattice saturates at coordination $z_{\\mathrm{bulk}} = 6$ (3 bonds/nucleon) minus the geometric boundary surface deficit $z_{\\mathrm{surf}} A^{2/3}$:\n   $$N_{\\mathrm{bonds}}^{(3\\mathrm{D})}(A) = 3 A \\left(1 - A^{-1/3}\\right) \\quad (\\text{exact at } A=1: 0\\text{ bonds; } A=4: 6(1 - 4^{-1/3}) \\text{ or } \\binom{A}{2}\\text{ for } A \\le 4).$$\n2. **Pauli / Young-Diagram Isospin-Asymmetry Penalty from $H_{3A}(q_0)$ Content Sum:**\n   For $(Z, N)$ with $I_3 = (N - Z)/2$, the 4-row $SU(4)$ ground-state partition $\\lambda(Z,N)$ has quadratic content-sum excess over the symmetric $Z = N$ partition:\n   $$\\Delta C_2(\\lambda(Z,N)) = \\sum_{\\square\\in\\lambda(Z,N)} c(\\square) - \\sum_{\\square\\in\\lambda(A/2,A/2)} c(\\square) = \\frac{9}{4}\\frac{(N - Z)^2}{A} + O(1),$$\n   which produces a positive Pauli symmetry penalty $-a_{\\mathrm{sym}}(q_0) \\frac{(N-Z)^2}{A}$ instead of the spurious attractive $f_{nn} = z_D - h_0$ factor.\n3. **Deliverables:**\n   - Derive the closed-form 3D simplex coordination operator and Pauli content-sum asymmetry term directly from the $H_{3A}(q_0)$ confinement SDP / Wedderburn trace without free parameters.\n   - Formalize the content-sum isospin quadratic identity in Lean and verify across the full 10-nuclide table (`2H`..`238U`).\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)\n- **Holder:** Sibling 8 (`a508bf94`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`\n- **Branch:** `claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10194 (3D tetrahedral alpha-simplex & retire cluster) (`36590738ae39be069d7fcc2b77ca6437c19fe95d`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-n0so/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination &amp; Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n0so--closed-form-3d-tetrahedral-alpha-simplex-nuclear-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n0so--closed-form-3d-tetrahedral-alpha-simplex-nuclear-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n0so</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-yd54/">Wire 3D Stacked alpha-Simplex + 4x4 Hankel Z_{3A}^{(4)} + Two-Term QED Across Z=0..118 Isotope Witnesses &amp; Periodic-Table Atlas</a> <code>qou-yd54</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T06:42:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Problem &#x26; 80-dps Truncation Level vs Experimental Accuracy Evidence</h2>
+<p>In <code>computations/probes/truncation_level_vs_accuracy_sweep_probe.py</code> (<code>truncation-level-vs-accuracy-sweep.witness.json</code>), the heavy-nuclide error decomposition across <code>56Fe</code>, <code>208Pb</code>, and <code>238U</code> diagnoses two opposite truncation failures in existing binding formulas:</p>
+<ol>
+<li><strong>Unscreened All-Pairs Borromean (<code>OLD m_can</code> in <code>borromean_binding_recompute.py</code>):</strong>
+Sums all $\binom{A}{2}$ nucleon pairs without 3D nearest-neighbor saturation AND uses an asymmetric neutron-neutron factor $f_{nn} = z_D - h_0 &#x3C; z_D = f_{pp} = f_{pn}$ (<code>borromean_binding_recompute.py:130</code>), which makes each $nn$ pair $1.56\times$ more attractive than $pn$ ($0.71183\text{ MeV}$ vs $0.45628\text{ MeV}$ per pair) instead of Pauli-repulsive:
+<ul>
+<li><code>56Fe</code> ($Z=26, N=30$): $B_{\mathrm{old}} = 806.84\text{ MeV}$ vs $B_{\mathrm{AME}} = 492.26\text{ MeV}$ ($B_{nn} = 309.65\text{ MeV}$ alone);</li>
+<li><code>208Pb</code> ($Z=82, N=126$): $B_{\mathrm{old}} = 11704.22\text{ MeV}$ vs $B_{\mathrm{AME}} = 1636.43\text{ MeV}$ ($B_{nn} = 5605.66\text{ MeV}$ alone);</li>
+<li><code>238U</code> ($Z=92, N=146$): $B_{\mathrm{old}} = 15403.35\text{ MeV}$ vs $B_{\mathrm{AME}} = 1801.69\text{ MeV}$ ($B_{nn} = 7534.73\text{ MeV}$ alone).</li>
+</ul>
+</li>
+<li><strong>1D Open-Chain Bond Truncation (<code>NEW-1 B_sym - E_C</code> in <code>mass_binding_dashboard.py</code>):</strong>
+Uses only $A - 1$ bonds (<code>(Z-1)</code> $pp$ + <code>1</code> $pn$ + <code>(N-1)</code> $nn$, ~2.92 MeV/bond), missing the $3\times$ higher coordination number of 3D close-packed $\alpha$-tetrahedra (6 bonds/tetrahedron vs 3 bonds in a 1D chain of 4 nucleons), so $B_{\mathrm{sym}} - E_C$ under-binds heavy nuclei once $E_C \propto Z(Z-1)/A^{1/3}$ grows (<code>56Fe</code>: $60.06\text{ MeV}$; <code>208Pb</code>: $-56.82\text{ MeV}$; <code>238U</code>: $-104.86\text{ MeV}$).</li>
+</ol>
+<pre><code>Nuclide |  Z |   N |   A | B_AME (MeV) | E_C (MeV) | B_old (MeV) | B_old nn-share | B_new1_1D (MeV) | M_new1_err (ppQ)
+--------+----+-----+-----+-------------+-----------+-------------+----------------+-----------------+-----------------
+2H      |  1 |   1 |   2 |    2.224566 |    0.0000 |    2.063077 |         0.0000 |        2.860910 |      -3.394e+11
+4He     |  2 |   2 |   4 |   28.295660 |    0.7699 |    6.475460 |         0.7118 |        7.997450 |      +5.445e+12
+12C     |  6 |   6 |  12 |   92.161740 |    8.0076 |   37.558670 |        10.6775 |       24.385700 |      +6.063e+12
+16O     |  8 |   8 |  16 |  127.619300 |   13.5810 |   65.095700 |        19.9313 |       30.625500 |      +6.511e+12
+40Ca    | 20 |  20 |  40 |  342.052200 |   67.9010 |  402.608200 |       135.2480 |       47.183400 |      +7.916e+12
+56Fe    | 26 |  30 |  56 |  492.260000 |  103.8200 |  806.841200 |       309.6460 |       60.058500 |      +8.292e+12
+208Pb   | 82 | 126 | 208 | 1636.430000 |  685.0500 |11704.220000 |      5605.6600 |      -56.816200 |      +8.742e+12
+238U    | 92 | 146 | 238 | 1801.690000 |  825.5600 |15403.350000 |      7534.7300 |     -104.863000 |      +8.604e+12
+</code></pre>
+<h2>Exact Algebraic Starting Point</h2>
+<ol>
+<li><strong>3D $\alpha$-Simplex Coordination Bond Count $N_{\mathrm{bonds}}^{(3\mathrm{D})}(Z, N)$:</strong>
+In $H_{3A}(q_0)$, each 4-nucleon $SU(4)$ singlet cell $(1^4)$ forms a tetrahedral 3-simplex with $\binom{4}{2} = 6$ edges (3.0 bonds/nucleon interior), while inter-cell face sharing in a 3D close-packed lattice saturates at coordination $z_{\mathrm{bulk}} = 6$ (3 bonds/nucleon) minus the geometric boundary surface deficit $z_{\mathrm{surf}} A^{2/3}$:
+$$N_{\mathrm{bonds}}^{(3\mathrm{D})}(A) = 3 A \left(1 - A^{-1/3}\right) \quad (\text{exact at } A=1: 0\text{ bonds; } A=4: 6(1 - 4^{-1/3}) \text{ or } \binom{A}{2}\text{ for } A \le 4).$$</li>
+<li><strong>Pauli / Young-Diagram Isospin-Asymmetry Penalty from $H_{3A}(q_0)$ Content Sum:</strong>
+For $(Z, N)$ with $I_3 = (N - Z)/2$, the 4-row $SU(4)$ ground-state partition $\lambda(Z,N)$ has quadratic content-sum excess over the symmetric $Z = N$ partition:
+$$\Delta C_2(\lambda(Z,N)) = \sum_{\square\in\lambda(Z,N)} c(\square) - \sum_{\square\in\lambda(A/2,A/2)} c(\square) = \frac{9}{4}\frac{(N - Z)^2}{A} + O(1),$$
+which produces a positive Pauli symmetry penalty $-a_{\mathrm{sym}}(q_0) \frac{(N-Z)^2}{A}$ instead of the spurious attractive $f_{nn} = z_D - h_0$ factor.</li>
+<li><strong>Deliverables:</strong>
+<ul>
+<li>Derive the closed-form 3D simplex coordination operator and Pauli content-sum asymmetry term directly from the $H_{3A}(q_0)$ confinement SDP / Wedderburn trace without free parameters.</li>
+<li>Formalize the content-sum isospin quadratic identity in Lean and verify across the full 10-nuclide table (<code>2H</code>..<code>238U</code>).</li>
+</ul>
+</li>
+</ol>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:00:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 8 (<code>a508bf94</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws12-pr9180</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10194 (3D tetrahedral alpha-simplex &#x26; retire cluster) (<code>36590738ae39be069d7fcc2b77ca6437c19fe95d</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

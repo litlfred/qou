@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "xl28",
+  "dcterms:title": "Fix isomer quantum violation in atom-knot-unique-proof",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-28T23:24:07Z",
+  "dcterms:modified": "2026-06-28T23:24:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/xl28--fix-isomer-quantum-violation-in-atom-knot-unique-p.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore a tower over Bring's surface (covers / levels) (qou-6082)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6082",
+  "dcterms:title": "Explore a tower over Bring's surface (covers / levels)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-12T18:48:35Z",
+  "dcterms:modified": "2026-11-24T11:20:52Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-gwte/",
+    "dcterms:identifier": "qou-gwte",
+    "dcterms:title": "Conjectures: Bring / tetraplectic geometry"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6082--explore-a-tower-over-brings-surface-covers-levels.md"
+  },
+  "dcterms:description": "Owner 2026-10-12: explore two types of towers. Parent context: qou-jfx8 (segment collision datum, PR #7741). Prior-work grep in progress.\n\n\n## 2026-10-12 — formalized (QOU/Brings/BringCoverTower.lean, lean-direct exit 0)\nΣ₄ = regular map of type (2,4,5); Riemann–Hurwitz 40(g−1) = |G| (bring_rh: |S₅|=120 → g=4). Canonical tower: iterated mod-m homology covers (characteristic ⇒ normal in Δ(2,4,5) ⇒ every level is again type (2,4,5), same cone angles, so the C₅ rotation/chirality data lifts). Proved: g_{k+1}−1 = m^{2g_k}(g_k−1) is RH-consistent at every level (tower_rh), strictly increasing, g_{k+1} ≥ m^{2g_k}; g_1 = 1+3m⁸ (769 at m=2, 1 171 876 at m=5). NOT derived: the modulus m (choosing it by what it reproduces would be a fit). No identification with confinement levels claimed.\n\n\n## 2026-10-12 — prior art (six-path grep, corpus_search unavailable)\nBelow Σ₄ the corpus is well worked: X₀(5) hauptmodul gate (BringHauptmodulGate.lean), X₀(50)/50a Hecke gate (qou-6zxq), Jac ~ E⁴, Sylow-5 genus-2 shadow (bring-z5-descent, remark). Library BDH24 (s40879-023-00706-0 §4, sec-012/013): Bring is an UNRAMIFIED degree-3 cover of a genus-2 curve C₂ (g−1 = 3·1 ✓) — a DERIVED descending step, no modulus chosen. Above Σ₄: no prior work; BringCoverTower.lean (this branch) is new and its m is a choice. Confinement levels as surfaces: 0 hits (homonyms: ℓ = Hecke-reduction count; SU(r)/Wenzl level). Asymmetry worth noting: the descending tower is forced by the S₅ subgroup lattice; the ascending one is not.\n\n\n## 2026-10-12 — option 3 done: the derived descending tower (BringDescendingTower.lean, exit 0; probe bring_descending_tower_probe.py 16/16, exact sympy)\nFixed points on Bring per S₅ class: (12) 3, (12)(34) 2, (123) 0, (1234) 2, (12345) 4, (123)(45) 0. Only 3-cycles generate a free subgroup (a free subgroup has exponent 3, so it is a 3-group, and 9 ∤ 120). B/C₃ is unramified of genus 2 (= BDH24's C₂); genus 2 has no non-trivial unramified quotient. So the FORCED unramified descending tower is exactly Σ₄ →(3:1) C₂ and has length 1. Cyclic quotient genera (Riemann–Hurwitz, exact): /(12) 1, /(12)(34) 2, /(123) 2, /(1234) 1, /(12345) 0, /(123)(45) 1. Option 2 (modulus m of the ascending tower): owner says leave open.\n\n\n## 2026-11-15 — Non-abelian Hurwitz `(2,4,5)` `PSL₂(𝔽_p)` / `PGL₂(𝔽_p)` cover family over `Σ₄` (owner ruling `Q-VO9T-3 = 2`, PR `litlfred/qou#7987`, commit `eb1b32fa99`)\n\nExtended `QOU/Brings/BringCoverTower.lean` (`lean -DautoImplicit=false -s 65536`, exit 0, 0 `sorry`) and added companion probe `computations/probes/bring_hurwitz_245_psl2_tower_probe.py` (32/32 assertions pass) classifying the non-abelian congruence / Hurwitz `(2,4,5)` cover family above `Σ₄`:\n- Proved the generic `[CommRing R]` Cayley–Hamilton trace criteria for projective order 4 (`t² = 2Δ ⟹ M⁴ = -Δ² I₂`, `projOrder4_cayley_hamilton`) and projective order 5 (`t⁴ - 3t²Δ + Δ² = 0 ⟹ M⁵ = -(t³ - 2tΔ)Δ I₂` with discriminant `5Δ²`, `projOrder5_cayley_hamilton`, `projOrder5_discriminant_identity`).\n- At `p = 5`, `PSL₂(𝔽₅) ≅ A₅` (`|A₅| = 60`) fails Riemann–Hurwitz (`40 ∤ 60`, `psl2_five_not_rh245`), while `PGL₂(𝔽₅) ≅ S₅` (`|S₅| = 120`) yields `Σ₄` (`g = 4`, `bring_pgl2_five_rh`).\n- For prime `p > 5` with `p ≡ ±1 (mod 5)`, both the direct `PSL₂(𝔽_p)` branch (`p ≡ ±1, ±9 mod 40`, e.g. `p = 31, 41`, subdirect product `G_p = S₅ × PSL₂(𝔽_p)`) and the fiber-product `PGL₂(𝔽_p)` branch (`p ≡ ±11, ±19 mod 40`, e.g. `p = 11, 19, 29`, index-2 fiber product `G_p = S₅ ×_{C₂} PGL₂(𝔽_p)` over `Δ(2,4,5)^ab ≅ C₂`) have order `120 · |PSL₂(𝔽_p)|` and yield unramified `PSL₂(𝔽_p)`-Galois covers `Σ(G_p) → Σ₄` of genus `g(p) = 3 |PSL₂(𝔽_p)| + 1` (`bringPSL2Cover_rh`, `bringPSL2CoverGenus_values`: `g(11) = 1981`, `g(19) = 10261`, `g(29) = 36541`, `g(31) = 44641`, `g(41) = 103321`).\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-gwte`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.\n\nVerified on origin/main (8ec51e68547): Bring cover and derived descending tower (QOU/Brings/BringCoverTower.lean, BringDescendingTower.lean, 0 sorry) + bring-descending-tower.witness.json (allPassed: true) + Hurwitz (2,4,5) PSL2/PGL2 family landed (dde282b8e74, 4b67f926262)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-6082/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Explore a tower over Bring's surface (covers / levels)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6082--explore-a-tower-over-brings-surface-covers-levels.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6082--explore-a-tower-over-brings-surface-covers-levels.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6082</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-gwte/">Conjectures: Bring / tetraplectic geometry</a> <code>qou-gwte</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-12T18:48:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:52Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner 2026-10-12: explore two types of towers. Parent context: qou-jfx8 (segment collision datum, PR #7741). Prior-work grep in progress.</p>
+<h2>2026-10-12 — formalized (QOU/Brings/BringCoverTower.lean, lean-direct exit 0)</h2>
+<p>Σ₄ = regular map of type (2,4,5); Riemann–Hurwitz 40(g−1) = |G| (bring_rh: |S₅|=120 → g=4). Canonical tower: iterated mod-m homology covers (characteristic ⇒ normal in Δ(2,4,5) ⇒ every level is again type (2,4,5), same cone angles, so the C₅ rotation/chirality data lifts). Proved: g_{k+1}−1 = m^{2g_k}(g_k−1) is RH-consistent at every level (tower_rh), strictly increasing, g_{k+1} ≥ m^{2g_k}; g_1 = 1+3m⁸ (769 at m=2, 1 171 876 at m=5). NOT derived: the modulus m (choosing it by what it reproduces would be a fit). No identification with confinement levels claimed.</p>
+<h2>2026-10-12 — prior art (six-path grep, corpus_search unavailable)</h2>
+<p>Below Σ₄ the corpus is well worked: X₀(5) hauptmodul gate (BringHauptmodulGate.lean), X₀(50)/50a Hecke gate (qou-6zxq), Jac ~ E⁴, Sylow-5 genus-2 shadow (bring-z5-descent, remark). Library BDH24 (s40879-023-00706-0 §4, sec-012/013): Bring is an UNRAMIFIED degree-3 cover of a genus-2 curve C₂ (g−1 = 3·1 ✓) — a DERIVED descending step, no modulus chosen. Above Σ₄: no prior work; BringCoverTower.lean (this branch) is new and its m is a choice. Confinement levels as surfaces: 0 hits (homonyms: ℓ = Hecke-reduction count; SU(r)/Wenzl level). Asymmetry worth noting: the descending tower is forced by the S₅ subgroup lattice; the ascending one is not.</p>
+<h2>2026-10-12 — option 3 done: the derived descending tower (BringDescendingTower.lean, exit 0; probe bring_descending_tower_probe.py 16/16, exact sympy)</h2>
+<p>Fixed points on Bring per S₅ class: (12) 3, (12)(34) 2, (123) 0, (1234) 2, (12345) 4, (123)(45) 0. Only 3-cycles generate a free subgroup (a free subgroup has exponent 3, so it is a 3-group, and 9 ∤ 120). B/C₃ is unramified of genus 2 (= BDH24's C₂); genus 2 has no non-trivial unramified quotient. So the FORCED unramified descending tower is exactly Σ₄ →(3:1) C₂ and has length 1. Cyclic quotient genera (Riemann–Hurwitz, exact): /(12) 1, /(12)(34) 2, /(123) 2, /(1234) 1, /(12345) 0, /(123)(45) 1. Option 2 (modulus m of the ascending tower): owner says leave open.</p>
+<h2>2026-11-15 — Non-abelian Hurwitz <code>(2,4,5)</code> <code>PSL₂(𝔽_p)</code> / <code>PGL₂(𝔽_p)</code> cover family over <code>Σ₄</code> (owner ruling <code>Q-VO9T-3 = 2</code>, PR <code>litlfred/qou#7987</code>, commit <code>eb1b32fa99</code>)</h2>
+<p>Extended <code>QOU/Brings/BringCoverTower.lean</code> (<code>lean -DautoImplicit=false -s 65536</code>, exit 0, 0 <code>sorry</code>) and added companion probe <code>computations/probes/bring_hurwitz_245_psl2_tower_probe.py</code> (32/32 assertions pass) classifying the non-abelian congruence / Hurwitz <code>(2,4,5)</code> cover family above <code>Σ₄</code>:</p>
+<ul>
+<li>Proved the generic <code>[CommRing R]</code> Cayley–Hamilton trace criteria for projective order 4 (<code>t² = 2Δ ⟹ M⁴ = -Δ² I₂</code>, <code>projOrder4_cayley_hamilton</code>) and projective order 5 (<code>t⁴ - 3t²Δ + Δ² = 0 ⟹ M⁵ = -(t³ - 2tΔ)Δ I₂</code> with discriminant <code>5Δ²</code>, <code>projOrder5_cayley_hamilton</code>, <code>projOrder5_discriminant_identity</code>).</li>
+<li>At <code>p = 5</code>, <code>PSL₂(𝔽₅) ≅ A₅</code> (<code>|A₅| = 60</code>) fails Riemann–Hurwitz (<code>40 ∤ 60</code>, <code>psl2_five_not_rh245</code>), while <code>PGL₂(𝔽₅) ≅ S₅</code> (<code>|S₅| = 120</code>) yields <code>Σ₄</code> (<code>g = 4</code>, <code>bring_pgl2_five_rh</code>).</li>
+<li>For prime <code>p > 5</code> with <code>p ≡ ±1 (mod 5)</code>, both the direct <code>PSL₂(𝔽_p)</code> branch (<code>p ≡ ±1, ±9 mod 40</code>, e.g. <code>p = 31, 41</code>, subdirect product <code>G_p = S₅ × PSL₂(𝔽_p)</code>) and the fiber-product <code>PGL₂(𝔽_p)</code> branch (<code>p ≡ ±11, ±19 mod 40</code>, e.g. <code>p = 11, 19, 29</code>, index-2 fiber product <code>G_p = S₅ ×_{C₂} PGL₂(𝔽_p)</code> over <code>Δ(2,4,5)^ab ≅ C₂</code>) have order <code>120 · |PSL₂(𝔽_p)|</code> and yield unramified <code>PSL₂(𝔽_p)</code>-Galois covers <code>Σ(G_p) → Σ₄</code> of genus <code>g(p) = 3 |PSL₂(𝔽_p)| + 1</code> (<code>bringPSL2Cover_rh</code>, <code>bringPSL2CoverGenus_values</code>: <code>g(11) = 1981</code>, <code>g(19) = 10261</code>, <code>g(29) = 36541</code>, <code>g(31) = 44641</code>, <code>g(41) = 103321</code>).</li>
+</ul>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-gwte</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<p>Verified on origin/main (8ec51e68547): Bring cover and derived descending tower (QOU/Brings/BringCoverTower.lean, BringDescendingTower.lean, 0 sorry) + bring-descending-tower.witness.json (allPassed: true) + Hurwitz (2,4,5) PSL2/PGL2 family landed (dde282b8e74, 4b67f926262).</p>
+
+</section>
+</body>
+</html>

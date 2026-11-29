@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cusp shape parameter is INDEX-BLIND: tau_arch is not a function of the algebraic seed (scope-(b), pigeonhole) (qou-v57s)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v57s",
+  "dcterms:title": "The cusp shape parameter is INDEX-BLIND: tau_arch is not a function of the algebraic seed (scope-(b), pigeonhole)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T12:34:17Z",
+  "dcterms:modified": "2026-11-29T10:25:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v57s--the-cusp-shape-parameter-is-index-blind-tau-arch-i.md"
+  },
+  "dcterms:description": "Measured 2026-10-10 (PR #7586, issue #7585) while working `qou-3kni`'s cusp\nleg. Parent subject: `conj:shared-denominator-cusp-holonomy`, carrier\n`folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md`.\n\n## The finding\n\nThe conjecture says the `n` roots `q_0^{-k}` of `(x; q_0)_n` \"address\" the\ncusps. `snappy_cusp_seeding.py` measured `|q_0^{-k} - z_k| ~ 0.4-0.9` against\nSnapPy's shapes and concluded the bijection must be of **labels**, *\"with the\nactual shape parameter being a non-trivial function `tau_arch(q_0^{-k})` of the\nalgebraic seed; the shape of that function is the subject of further work.\"*\n\n**There is no such function, and showing it needs no distance -- only\ncounting.** From the COMMITTED witness (SnapPy not re-run):\n\n| manifold | `n` roots, pairwise distinct | distinct shape VALUES | tetrahedra up to ISOMETRY | cusps |\n|---|---|---|---|---|\n| m004 | 2 | 1 | **1** | 1 |\n| m003 | 2 | 1 | **1** | 1 |\n| L6a4 | 8 | 2 | **1** | 3 |\n\nThe isometry column is not what the witness records. An ideal tetrahedron has\nTHREE shape parameters -- the edge-relabelling orbit -- so two recorded values\ncan be one tetrahedron, and L6a4's are: `(1+i)/2` is `rotate` twice from `1+i`\n(`rotate(1+i) = i`, `rotate(i) = (1+i)/2`), both with angles\n`{pi/4, pi/4, pi/2}`. m004/m003 are two copies of the REGULAR tetrahedron,\nwhose orbit is a FIXED POINT -- and that fixed-point property IS regularity.\n\nSo `tau_arch` (seed -> shape) is **CONSTANT** on all three: `n` distinct inputs,\none isometry class out.\n\n**Scope: (b) structural exclusion. Invariant: pigeonhole on a finite set.** A\nmap from an `n`-set onto a 1-set is not injective and carries no information\nabout its argument. This excludes `tau_arch` AS A FUNCTION OF THE SEED VALUE,\non the three triangulations the corpus probes -- every injective candidate\n(Moebius, exponential, any reparametrisation) AND every non-constant one. It\ndoes NOT exclude the conjecture.\n\n## 🛑 The orbit identity was ALREADY PROVED, sorry-free -- cite the Lean\n\n`QOU/MathlibExt/IdealTriangulation.lean` (0 sorries) carries `param`,\n`rotate` (docstring: *\"The same tetrahedron, relabelled\"*), `shape_cycle2`,\n`shape_cycle3`, `rotate_angles`, `param_prod`. Its section header states the\nvery thing the probe re-measured: *\"`z -> 1/(1-z)` does not change the\ntetrahedron ... **This is not a coincidence to be checked numerically.**\"*\n\nThe probe's identity section is downgraded in its own docstring to a\nconsistency check of its arithmetic against that proof, directing a citer to\n`shape_cycle2` / `rotate_angles`. **What is genuinely new here is only the DATA\nstep** -- that the committed values lie in one orbit -- plus the counting\nconsequence. Recorded this way because the probe nearly published proved Lean\nas a numerical finding.\n\n## Why the conjecture SURVIVES, and what to measure instead\n\nIts displayed RHS is **holonomy**: `Hol_{mu_k}(z_k) = Hol_{lambda_k}(z_k) = 1`.\nA holonomy is a product of shape parameters along a meridian/longitude PATH, so\nit is path-dependent and therefore index-dependent **even when every shape is\nequal** -- exactly the property shapes lack. So the conjecture's EQUATION is\nbetter than its own table row (*\"pole of Phi_n <-> complete cusp\"*) and better\nthan the witness's reading: the existing probe measured the one object in the\nstatement that cannot carry the index.\n\n**The object to measure is the residual `|Hol_{mu_k} - 1|` at the algebraic\nseeds, not `|q_0^{-k} - z_k|`.** `snappy_cusp_seeding.py`'s SECOND caveat\nalready says a genuine test needs the gluing system.\n\n## Two smaller corrections to the recorded negative\n\n1. **ARITY.** The equivalence ranges `k` over `n` roots on the left and over\n   CUSPS on the right, and `n != c` in all three cases (2v1, 2v1, 8v3). The\n   carrier's own table row already says *\"n ideal tetrahedra in JSJ piece\"*, so\n   **the carrier is internally inconsistent**: table tetrahedron-indexed,\n   equation cusp-indexed. Tetrahedron-indexing is the consistent reading and is\n   what the producer pairs against (`M.tetrahedra_shapes`).\n2. **The 0.4-0.9 is mostly the probe's own knob.** Seeds are lifted by a fixed\n   `IM_PERTURBATION = 0.1` while the true `Im` is `sqrt(3)/2 = 0.866`. Matching\n   the lift collapses m004 from `0.8646/0.9148` to `0.4009/0.5`. The knob-free\n   part is the REAL part, floor **0.400918284** on m004, which no lift can\n   move -- a STRONGER negative than the recorded one, since it holds for every\n   lift.\n\n## What is NOT established here\n\n- **Whether anything in the corpus already computes the holonomy residual.**\n  `IdealTriangulation.lean` has `SatisfiesEdgeEquations` /\n  `SatisfiesAngleEquations` and ZERO cusp/meridian/longitude hits, but per-knot\n  meridian work exists elsewhere -- `QOU/Knot/FigureEightDeformedMeridianWinding.lean`,\n  `QOU/Mass/FiveTwoGluingFromFareyWord.lean`,\n  `QOU/Mass/FiveTwoAPolynomialFromFareyWord.lean` -- and none was read closely.\n  The six-path corpus-grep gates the claim and was NOT run to completion. A\n  `corpus-grepper` pass was in flight when this was written; **read its result\n  before citing any novelty here.**\n- **Generality beyond these three triangulations.** SnapPy's triangulation is\n  not canonical; a different one changes `n`. The conjecture ties `n` to\n  GB-depth `k_star(T_w) = n`, an ALGEBRAIC quantity, so whether `n = c` is\n  achievable at all is a separate question not settled here. Do not read the\n  arity row as a general theorem.\n\n## The decision this leaves with the owner\n\n**Default if nothing is done:** nothing changes. The probe is additive, the\ncarrier keeps its cusp-indexed equation beside its tetrahedron-indexed table,\nand the witness keeps its lift-dependent distance as the published negative.\nUnder AGENTS.md's ASK-THE-OWNER rule a content edit to a conjecture statement\nis not an agent's call, so it has not been made.\n\n- **Re-index the carrier** from cusps to tetrahedra in the displayed\n  equivalence, matching its own table row. Costs one `.md` + `.ts` + `.lean`\n  sibling edit on `shared-denominator-cusp-holonomy`; risks that the\n  cusp-indexed form is the INTENDED one and the table row is the error --\n  which only the author knows. Commits the conjecture to the tetrahedron\n  reading.\n- **Record the prune in the carrier's own §\"Empirical scope\"** without\n  touching the equivalence: replace *\"the shape of that function is the subject\n  of further work\"* with the counting argument. Costs one paragraph; risks\n  nothing; commits to nothing, and stops the next agent spending a session\n  searching for `tau_arch`.\n- **Build the holonomy residual** -- the positive route. Costs a real compute\n  leg (Thurston gluing system per manifold, meridian/longitude paths, mpmath);\n  risks being duplicated if the corpus-grep finds it exists; commits to the\n  tetrahedron/holonomy reading. This is the only option that could CLOSE\n  anything.\n\n**My recommendation, as judgement not finding:** take option 2 now (one\nparagraph, no risk, and it is the thing that stops wasted search), hold option\n1 until you say which indexing you meant, and schedule option 3 only after the\ncorpus-grep result lands -- because if `FiveTwoGluingFromFareyWord` already\ncarries the residual machinery, option 3 is a wiring job rather than a compute\nleg.\n\n## Status\n\n`in-progress`, not completed. **The conjecture is open** and this bean's\nsubject is a constraint on it, so per AGENTS.md it does not close on the\nrecording being done.\n\n---\n\n## 🛑 CORRECTION, same day — the six-path corpus-grep landed and cut this bean down three ways\n\nThe measurement stands. The write-up over-claimed, and two of the three\ncorrections are the checklist catching this bean. Verified at the source, not\ntaken from the grep agent's report.\n\n### 1. `τ_arch` is a GLYPH COLLISION and this bean walked into it\n\n`τ_arch` is an **established** corpus object and it is **not** a seed→shape\nmap. It is the archimedean evaluation of the fibre functor, typed\n`τ_arch = π_∞ ∘ τ : C → ℝ` — read directly at\n`QOU/MotivesArchimedean.lean:98` and `mass-theory/vol-through-tau.lean:49`,\ncatalogued in `docs/audits/2026-07-11-archimedean-functor-taxonomy.md` (whose\nTL;DR is that these objects are not functors at all). It is **real-valued**,\nso it cannot produce a shape with `Im z > 0`. The `τ_arch(q₀^{-k})` of the\ncarrier's caveat is a **different, wished-for object with an incompatible\ncodomain**, sharing a glyph across 16 files. **The discriminator is the\ncodomain.**\n\nThis bean's title and body use the glyph for the hypothetical map. Read them\nthat way; nothing here is about the real `τ_arch`. The title is left as\npublished rather than rewritten, since the bean ID is already cited in a PR\nand a probe — but it is **wrong as a name**, and that is the point of this\nentry. AGENTS.md registry §2: attributes do not transfer across overloaded\nsymbols. Same defect class as the `BlochWignerD : ℝ → ℝ` typing one file over.\n\n### 2. \"The seed is not the shape\" is ALREADY a sorry-free theorem — naming these same three manifolds\n\n`mass-theory/shared-denominator-cusp-holonomy.lean:178`,\n`seed_is_not_the_cusp_shape`, proves `shape k ≠ (r : ℂ)` for every real `r`.\nIts docstring, verbatim: *\"`m004`, `m003` and `L6a4`, and concludes the\nidentity `q₀^{-k} = z_k` cannot hold. Here it follows from the conjecture\nitself, since `im_pos` excludes every real shape.\"*\n\nSo the headline is **not this bean's**. What is this bean's is stronger and\ndifferent in kind: that theorem says the shape is not **real**, which leaves\nopen that the shapes distinguish the indices. The isometry collapse says\n**the shapes do not distinguish the indices at all.**\n\n### 3. The composition was removed on purpose, and a cardinality refutation is already committed\n\n- **Bean `qou-rj44` (`completed`)**: the class field `shape` is typed\n  `UpperHalfPlane` and **supplied by the instance**, precisely because\n  composing seed→shape *was* the defect. The dilog carrier's docstring: *\"The\n  repair is to **un-compose** the map … it is not the shape.\"* And\n  `shape : Fin n → ℂ` is **label**-indexed — an assignment the caller\n  supplies. There is no function of the seed in either Lean file to refute.\n- **Bean `qou-mfdq` Finding 1** (`todo`, priority **high**, on `origin/main`,\n  380 lines) already refutes the pole-to-cusp bijection **scope-(b), invariant\n  = cardinality**, by a *different* count: the `n` roots against the **four**\n  ideal vertices of one tetrahedron, forcing `n = 4` while clause (2) sends\n  `n → ∞`. Its own scoping — *\"excludes the claim as literally written; does\n  not exclude the intent\"* — is the same shape as this bean's.\n\n**The arity row in this bean is a THIRD count** — `n` roots against `c`\n**cusps** (2v1, 2v1, 8v3) — independent of and consistent with `qou-mfdq`.\nCite `qou-mfdq` for the bijection refutation. Cite this bean only for the two\nthings below.\n\n### What survives as this bean's own\n\n1. **The isometry collapse of the committed data.** L6a4's two recorded shape\n   values are ONE tetrahedron (`rotate` twice), so all three manifolds have\n   exactly **one** isometry class. Searched on `origin/main` by content for\n   `index-blind`, `up to isometry`, `regular ideal tetrahedron`,\n   `IM_PERTURBATION`, `isometry class` — **in no committed artifact**, and\n   neither `qou-3kni` nor `qou-mfdq` contains `isometry`, `pigeonhole` or\n   `index-blind`.\n2. **The lift knob.** ~half the published 0.4–0.9 is `IM_PERTURBATION = 0.1`;\n   lift-free real-part floor **0.400918284** on m004. Also in no committed\n   artifact.\n\n### Three further findings from the grep, NOT acted on here\n\n- **A live type defect, unbeaned.** `mass-theory/archimedean-functor-uniqueness.lean:113`\n  `archimedean_functor_uniqueness` takes `(D τ_arch : ℝ → ℝ)`. The corpus\n  *proves* Bloch–Wigner vanishes on the reals — `eq_zero_of_conjAntisymm_ofReal`,\n  sorry-free, in **two** files — so instantiating `D : ℝ → ℝ` as the real\n  restriction of genuine Bloch–Wigner forces `D ≡ 0`, hence `τ_arch ≡ 0`. Its\n  `figure8_calibration` docstring writes `Vol(4₁) = c · 2 · D(e^{iπ/3})` while\n  the theorem is over `z₀ : ℝ`, and `e^{iπ/3}` is not real. **This is the\n  defect `qou-rj44` fixed one file over, not propagated here.** Nearest bean\n  `qou-n226` (`todo`) does not cover it. Owner call; not beaned by me yet.\n- **Citation holes on a 63-citer arc.** Murakami–Murakami 2001 is\n  **registered but not held** (`references.ts:5934`, zero `library:` lines),\n  cited from `archimedean-functor-uniqueness.lean:139`. `library/0803219`\n  (Murakami's volume-conjecture survey) is **held but unregistered**\n  (`grep -c 0803219 references.ts` = 0), so no block can cite it.\n  `thurston1978` is held **Ch. 1–2 only** — §4.5, the gluing equations, is\n  **not held**, and is cited by locator at\n  `shared-denominator-cusp-holonomy.lean:91`.\n- **A stale figure inside the constraint probes.** `qbeta_c3_barodd_*` rest\n  their \"a smooth `m(q₀)` is excluded\" on `dc₃/dq ≈ 4.66e6` at 5 sites. That\n  is the **superseded** value; live is `3.8375e6` (bean `qou-kt8o`). AGENTS.md\n  states the prune **stands** either way, so do not re-derive on the stale\n  number and do not read its staleness as weakening the exclusion.\n\n### The open link, already named by the corpus — and it is not \"what is τ_arch\"\n\n`computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py:42-49`: *\"**THE\nOPEN LINK (single, named): the map `q₀ → m`** (the meridian holonomy the\nsubstrate assigns to 4₁). … This probe computes `𝔙(m)` for any given `m` but\ndoes **NOT** fit `m(q₀)` (that would be a fit).\"*\n\nThat is the correct statement of the question. The machinery that consumes `m`\nexists and is committed (`gluing_residual(z, m)`, Newton-solved, recovering\n`Vol(4₁) = 2.029883213` to 10 digits with `CS = 0`), and `algebraic_seeds(q, n)`\nexists at `snappy_cusp_seeding.py:60`. **Measured: the two have never met** —\nof 8 files carrying a gluing residual, seven have zero seed references and the\neighth uses `x = q^{-k}` only as a coordinate label. So the forward measurement\nis a **composition, not a derivation**. Inverting `m` against a target would be\na fit and is forbidden.\n\n### Status\n\nStill **`in-progress`**. The conjecture is open; three of this bean's four\nclaims now belong to other artifacts, and the two that remain are narrow.\n\n---\n\n## 2026-10-10 — THE FORWARD MEASUREMENT: the pole-seeding claim converges to the wrong root\n\nOwner-selected option (c). `computations/qpochhammer_newton_seed_basin_probe.py`,\ncomposing `gluing_residual(z, m)` (from\n`computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py`) with\n`algebraic_seeds(q, n)` (`snappy_cusp_seeding.py:60`) — the two halves the\ncorpus had and had never joined.\n\n**Nothing is fitted.** `m = 1` is the complete hyperbolic structure (parabolic\nmeridian), recorded as such in the cited probe's own docstring.\n\n### The root structure\n\nAt `m = 1` the equation is `(z² − z)² = 1`, which **factors** (verified at a\nprobe point to `1.5e-51`):\n\n    (z² − z − 1)(z² − z + 1) = 0\n      z² − z − 1 = 0  ->  φ = 1.6180339887, −1/φ = −0.6180339887   REAL\n      z² − z + 1 = 0  ->  e^{±iπ/3}                                 geometric\n\nFour roots, **half degenerate** — the real pair is not in ℍ, so not shapes.\n\n### Five findings\n\n1. **The `k=0` seed is a CRITICAL POINT, for every `q₀`.**\n   `R'(z) = 2(z²−z)(2z−1)` vanishes at `z = 0, ½, 1`, and the `k=0` seed is\n   `q₀⁰ = 1` identically. The Newton step is **undefined** there, independently\n   of the substrate value — measured `STUCK` at iteration 1. The carrier's\n   claim that the poles are *\"isolated in the cusp variety\"* so the step\n   *\"avoids local-minimum traps\"* is inverted at `k=0`.\n2. **The real seeds cannot reach a geometric root at all. Scope-(b);\n   invariant = a Newton step on a real-coefficient rational function maps the\n   reals into the reals.** Measured: `k=1` converges in 14 iterations to\n   `−1/φ`, with `|Im| = 0` at every step.\n3. **The imaginary lift is mandatory and undetermined.** The algebraic side\n   gives a real number, the geometric side needs a point of ℍ, and both\n   producers lift by a hardcoded `IM_PERTURBATION = 0.1`.\n4. **At the corpus's own lift, NEITHER seed reaches the geometric root.**\n   Swept `δ = 0.001 … 2.0`: at `δ = 0.1`, `k=0` lands on the geometric\n   *conjugate* `e^{−iπ/3}` (wrong half-plane) and `k=1` on the degenerate\n   root. Both reach `e^{+iπ/3}` only from `δ = √3/2` — the answer's own\n   imaginary part.\n5. **The CONTROL says the seeds are not faster, and that is the claim.** The\n   carrier's claim is comparative (`O(1)` *\"instead of\"* a generic `z_q`), so\n   a bare count cannot test it. With any control point that IS a root excluded\n   (at `δ = √3/2`, `re = 0.5` is exactly `e^{iπ/3}`): at `δ = 0.1` no\n   algebraic seed reaches GEOM while a generic one does; at `δ = √3/2` best\n   generic **7** against best algebraic **8**. So the recorded \"9–11\n   iterations\" sits inside the generic range and is not evidence.\n\n### Scope\n\n(b) for findings 1 and 2, invariants named. **The conjecture is NOT excluded**\n— only the seeding claim as stated with the real poles. Confined to the\nfigure-eight complete structure, where the residual is this quartic.\n\n### What this leaves\n\nThe gap is the one the corpus already names, in\n`qbeta_c3_barodd_gluing_newton_solve.py:42-49`: *\"THE OPEN LINK (single,\nnamed): the map `q₀ → m`\"*, which that probe explicitly declines to fit. This\nmeasurement adds that the *seeding* route to it does not work either, and says\nwhat a replacement must supply: **the imaginary part**, which no part of the\nconjecture currently determines.\n\n### Also landed, owner option (a)\n\nThe carrier's §Empirical scope now records the counting prune, cites\n`seed_is_not_the_cusp_shape` and the `rotate` / `rotate_angles` orbit lemmas\nrather than presenting either as new, corrects the bullet's \"pole-to-cusp\" to\ntetrahedron-indexed (which is what the producer measures), drops the `τ_arch`\nglyph collision, and leaves the cusp-vs-tetrahedron indexing **in tension with\nthe resolution marked open** — because substituting the word is not a repair\n(a holonomy is cusp data; the tetrahedron-indexed datum is the **edge**\nequation). Render-QA grep battery clean, `qa-sweep` exit 0, not\nmachine-render-validated (`render-latex.ts` absent at that path here).\n\n**Status: `in-progress`.** The conjecture is open.\n\n## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-n4nr`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## Progress 2026-11-16 (PR #8187)\n\n- [x] Added `l6a4_orbit_step_one`, `l6a4_orbit_step_two`, `l6a4_orbit_step_three`, `tau_arch_not_injective_of_lt_roots`, `tau_arch_constant_of_single_isometry_class`, and `snappy_cusp_seeding_non_injective` in `folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean` + 80-dps `mpmath` probe (`litlfred/qou#8187`, `28237151a70df9ecb11495b374e141771a7b4a76`).\n- [ ] Await review and merge of `litlfred/qou#8187`.\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo change. The latest note above points at batch PR #8187 (closed), which was closed unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-v57s/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The cusp shape parameter is INDEX-BLIND: tau_arch is not a function of the algebraic seed (scope-(b), pigeonhole)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v57s--the-cusp-shape-parameter-is-index-blind-tau-arch-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v57s--the-cusp-shape-parameter-is-index-blind-tau-arch-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v57s</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T12:34:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-10-10 (PR #7586, issue #7585) while working <code>qou-3kni</code>'s cusp
+leg. Parent subject: <code>conj:shared-denominator-cusp-holonomy</code>, carrier
+<code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md</code>.</p>
+<h2>The finding</h2>
+<p>The conjecture says the <code>n</code> roots <code>q_0^{-k}</code> of <code>(x; q_0)_n</code> "address" the
+cusps. <code>snappy_cusp_seeding.py</code> measured <code>|q_0^{-k} - z_k| ~ 0.4-0.9</code> against
+SnapPy's shapes and concluded the bijection must be of <strong>labels</strong>, <em>"with the
+actual shape parameter being a non-trivial function <code>tau_arch(q_0^{-k})</code> of the
+algebraic seed; the shape of that function is the subject of further work."</em></p>
+<p><strong>There is no such function, and showing it needs no distance -- only
+counting.</strong> From the COMMITTED witness (SnapPy not re-run):</p>
+<table>
+<thead>
+<tr>
+<th>manifold</th>
+<th><code>n</code> roots, pairwise distinct</th>
+<th>distinct shape VALUES</th>
+<th>tetrahedra up to ISOMETRY</th>
+<th>cusps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m004</td>
+<td>2</td>
+<td>1</td>
+<td><strong>1</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>m003</td>
+<td>2</td>
+<td>1</td>
+<td><strong>1</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>L6a4</td>
+<td>8</td>
+<td>2</td>
+<td><strong>1</strong></td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>The isometry column is not what the witness records. An ideal tetrahedron has
+THREE shape parameters -- the edge-relabelling orbit -- so two recorded values
+can be one tetrahedron, and L6a4's are: <code>(1+i)/2</code> is <code>rotate</code> twice from <code>1+i</code>
+(<code>rotate(1+i) = i</code>, <code>rotate(i) = (1+i)/2</code>), both with angles
+<code>{pi/4, pi/4, pi/2}</code>. m004/m003 are two copies of the REGULAR tetrahedron,
+whose orbit is a FIXED POINT -- and that fixed-point property IS regularity.</p>
+<p>So <code>tau_arch</code> (seed -> shape) is <strong>CONSTANT</strong> on all three: <code>n</code> distinct inputs,
+one isometry class out.</p>
+<p><strong>Scope: (b) structural exclusion. Invariant: pigeonhole on a finite set.</strong> A
+map from an <code>n</code>-set onto a 1-set is not injective and carries no information
+about its argument. This excludes <code>tau_arch</code> AS A FUNCTION OF THE SEED VALUE,
+on the three triangulations the corpus probes -- every injective candidate
+(Moebius, exponential, any reparametrisation) AND every non-constant one. It
+does NOT exclude the conjecture.</p>
+<h2>🛑 The orbit identity was ALREADY PROVED, sorry-free -- cite the Lean</h2>
+<p><code>QOU/MathlibExt/IdealTriangulation.lean</code> (0 sorries) carries <code>param</code>,
+<code>rotate</code> (docstring: <em>"The same tetrahedron, relabelled"</em>), <code>shape_cycle2</code>,
+<code>shape_cycle3</code>, <code>rotate_angles</code>, <code>param_prod</code>. Its section header states the
+very thing the probe re-measured: <em>"<code>z -> 1/(1-z)</code> does not change the
+tetrahedron ... <strong>This is not a coincidence to be checked numerically.</strong>"</em></p>
+<p>The probe's identity section is downgraded in its own docstring to a
+consistency check of its arithmetic against that proof, directing a citer to
+<code>shape_cycle2</code> / <code>rotate_angles</code>. <strong>What is genuinely new here is only the DATA
+step</strong> -- that the committed values lie in one orbit -- plus the counting
+consequence. Recorded this way because the probe nearly published proved Lean
+as a numerical finding.</p>
+<h2>Why the conjecture SURVIVES, and what to measure instead</h2>
+<p>Its displayed RHS is <strong>holonomy</strong>: <code>Hol_{mu_k}(z_k) = Hol_{lambda_k}(z_k) = 1</code>.
+A holonomy is a product of shape parameters along a meridian/longitude PATH, so
+it is path-dependent and therefore index-dependent <strong>even when every shape is
+equal</strong> -- exactly the property shapes lack. So the conjecture's EQUATION is
+better than its own table row (<em>"pole of Phi_n &#x3C;-> complete cusp"</em>) and better
+than the witness's reading: the existing probe measured the one object in the
+statement that cannot carry the index.</p>
+<p><strong>The object to measure is the residual <code>|Hol_{mu_k} - 1|</code> at the algebraic
+seeds, not <code>|q_0^{-k} - z_k|</code>.</strong> <code>snappy_cusp_seeding.py</code>'s SECOND caveat
+already says a genuine test needs the gluing system.</p>
+<h2>Two smaller corrections to the recorded negative</h2>
+<ol>
+<li><strong>ARITY.</strong> The equivalence ranges <code>k</code> over <code>n</code> roots on the left and over
+CUSPS on the right, and <code>n != c</code> in all three cases (2v1, 2v1, 8v3). The
+carrier's own table row already says <em>"n ideal tetrahedra in JSJ piece"</em>, so
+<strong>the carrier is internally inconsistent</strong>: table tetrahedron-indexed,
+equation cusp-indexed. Tetrahedron-indexing is the consistent reading and is
+what the producer pairs against (<code>M.tetrahedra_shapes</code>).</li>
+<li><strong>The 0.4-0.9 is mostly the probe's own knob.</strong> Seeds are lifted by a fixed
+<code>IM_PERTURBATION = 0.1</code> while the true <code>Im</code> is <code>sqrt(3)/2 = 0.866</code>. Matching
+the lift collapses m004 from <code>0.8646/0.9148</code> to <code>0.4009/0.5</code>. The knob-free
+part is the REAL part, floor <strong>0.400918284</strong> on m004, which no lift can
+move -- a STRONGER negative than the recorded one, since it holds for every
+lift.</li>
+</ol>
+<h2>What is NOT established here</h2>
+<ul>
+<li><strong>Whether anything in the corpus already computes the holonomy residual.</strong>
+<code>IdealTriangulation.lean</code> has <code>SatisfiesEdgeEquations</code> /
+<code>SatisfiesAngleEquations</code> and ZERO cusp/meridian/longitude hits, but per-knot
+meridian work exists elsewhere -- <code>QOU/Knot/FigureEightDeformedMeridianWinding.lean</code>,
+<code>QOU/Mass/FiveTwoGluingFromFareyWord.lean</code>,
+<code>QOU/Mass/FiveTwoAPolynomialFromFareyWord.lean</code> -- and none was read closely.
+The six-path corpus-grep gates the claim and was NOT run to completion. A
+<code>corpus-grepper</code> pass was in flight when this was written; <strong>read its result
+before citing any novelty here.</strong></li>
+<li><strong>Generality beyond these three triangulations.</strong> SnapPy's triangulation is
+not canonical; a different one changes <code>n</code>. The conjecture ties <code>n</code> to
+GB-depth <code>k_star(T_w) = n</code>, an ALGEBRAIC quantity, so whether <code>n = c</code> is
+achievable at all is a separate question not settled here. Do not read the
+arity row as a general theorem.</li>
+</ul>
+<h2>The decision this leaves with the owner</h2>
+<p><strong>Default if nothing is done:</strong> nothing changes. The probe is additive, the
+carrier keeps its cusp-indexed equation beside its tetrahedron-indexed table,
+and the witness keeps its lift-dependent distance as the published negative.
+Under AGENTS.md's ASK-THE-OWNER rule a content edit to a conjecture statement
+is not an agent's call, so it has not been made.</p>
+<ul>
+<li><strong>Re-index the carrier</strong> from cusps to tetrahedra in the displayed
+equivalence, matching its own table row. Costs one <code>.md</code> + <code>.ts</code> + <code>.lean</code>
+sibling edit on <code>shared-denominator-cusp-holonomy</code>; risks that the
+cusp-indexed form is the INTENDED one and the table row is the error --
+which only the author knows. Commits the conjecture to the tetrahedron
+reading.</li>
+<li><strong>Record the prune in the carrier's own §"Empirical scope"</strong> without
+touching the equivalence: replace <em>"the shape of that function is the subject
+of further work"</em> with the counting argument. Costs one paragraph; risks
+nothing; commits to nothing, and stops the next agent spending a session
+searching for <code>tau_arch</code>.</li>
+<li><strong>Build the holonomy residual</strong> -- the positive route. Costs a real compute
+leg (Thurston gluing system per manifold, meridian/longitude paths, mpmath);
+risks being duplicated if the corpus-grep finds it exists; commits to the
+tetrahedron/holonomy reading. This is the only option that could CLOSE
+anything.</li>
+</ul>
+<p><strong>My recommendation, as judgement not finding:</strong> take option 2 now (one
+paragraph, no risk, and it is the thing that stops wasted search), hold option
+1 until you say which indexing you meant, and schedule option 3 only after the
+corpus-grep result lands -- because if <code>FiveTwoGluingFromFareyWord</code> already
+carries the residual machinery, option 3 is a wiring job rather than a compute
+leg.</p>
+<h2>Status</h2>
+<p><code>in-progress</code>, not completed. <strong>The conjecture is open</strong> and this bean's
+subject is a constraint on it, so per AGENTS.md it does not close on the
+recording being done.</p>
+<hr>
+<h2>🛑 CORRECTION, same day — the six-path corpus-grep landed and cut this bean down three ways</h2>
+<p>The measurement stands. The write-up over-claimed, and two of the three
+corrections are the checklist catching this bean. Verified at the source, not
+taken from the grep agent's report.</p>
+<h3>1. <code>τ_arch</code> is a GLYPH COLLISION and this bean walked into it</h3>
+<p><code>τ_arch</code> is an <strong>established</strong> corpus object and it is <strong>not</strong> a seed→shape
+map. It is the archimedean evaluation of the fibre functor, typed
+<code>τ_arch = π_∞ ∘ τ : C → ℝ</code> — read directly at
+<code>QOU/MotivesArchimedean.lean:98</code> and <code>mass-theory/vol-through-tau.lean:49</code>,
+catalogued in <code>docs/audits/2026-07-11-archimedean-functor-taxonomy.md</code> (whose
+TL;DR is that these objects are not functors at all). It is <strong>real-valued</strong>,
+so it cannot produce a shape with <code>Im z > 0</code>. The <code>τ_arch(q₀^{-k})</code> of the
+carrier's caveat is a <strong>different, wished-for object with an incompatible
+codomain</strong>, sharing a glyph across 16 files. <strong>The discriminator is the
+codomain.</strong></p>
+<p>This bean's title and body use the glyph for the hypothetical map. Read them
+that way; nothing here is about the real <code>τ_arch</code>. The title is left as
+published rather than rewritten, since the bean ID is already cited in a PR
+and a probe — but it is <strong>wrong as a name</strong>, and that is the point of this
+entry. AGENTS.md registry §2: attributes do not transfer across overloaded
+symbols. Same defect class as the <code>BlochWignerD : ℝ → ℝ</code> typing one file over.</p>
+<h3>2. "The seed is not the shape" is ALREADY a sorry-free theorem — naming these same three manifolds</h3>
+<p><code>mass-theory/shared-denominator-cusp-holonomy.lean:178</code>,
+<code>seed_is_not_the_cusp_shape</code>, proves <code>shape k ≠ (r : ℂ)</code> for every real <code>r</code>.
+Its docstring, verbatim: <em>"<code>m004</code>, <code>m003</code> and <code>L6a4</code>, and concludes the
+identity <code>q₀^{-k} = z_k</code> cannot hold. Here it follows from the conjecture
+itself, since <code>im_pos</code> excludes every real shape."</em></p>
+<p>So the headline is <strong>not this bean's</strong>. What is this bean's is stronger and
+different in kind: that theorem says the shape is not <strong>real</strong>, which leaves
+open that the shapes distinguish the indices. The isometry collapse says
+<strong>the shapes do not distinguish the indices at all.</strong></p>
+<h3>3. The composition was removed on purpose, and a cardinality refutation is already committed</h3>
+<ul>
+<li><strong>Bean <code>qou-rj44</code> (<code>completed</code>)</strong>: the class field <code>shape</code> is typed
+<code>UpperHalfPlane</code> and <strong>supplied by the instance</strong>, precisely because
+composing seed→shape <em>was</em> the defect. The dilog carrier's docstring: <em>"The
+repair is to <strong>un-compose</strong> the map … it is not the shape."</em> And
+<code>shape : Fin n → ℂ</code> is <strong>label</strong>-indexed — an assignment the caller
+supplies. There is no function of the seed in either Lean file to refute.</li>
+<li><strong>Bean <code>qou-mfdq</code> Finding 1</strong> (<code>todo</code>, priority <strong>high</strong>, on <code>origin/main</code>,
+380 lines) already refutes the pole-to-cusp bijection <strong>scope-(b), invariant
+= cardinality</strong>, by a <em>different</em> count: the <code>n</code> roots against the <strong>four</strong>
+ideal vertices of one tetrahedron, forcing <code>n = 4</code> while clause (2) sends
+<code>n → ∞</code>. Its own scoping — <em>"excludes the claim as literally written; does
+not exclude the intent"</em> — is the same shape as this bean's.</li>
+</ul>
+<p><strong>The arity row in this bean is a THIRD count</strong> — <code>n</code> roots against <code>c</code>
+<strong>cusps</strong> (2v1, 2v1, 8v3) — independent of and consistent with <code>qou-mfdq</code>.
+Cite <code>qou-mfdq</code> for the bijection refutation. Cite this bean only for the two
+things below.</p>
+<h3>What survives as this bean's own</h3>
+<ol>
+<li><strong>The isometry collapse of the committed data.</strong> L6a4's two recorded shape
+values are ONE tetrahedron (<code>rotate</code> twice), so all three manifolds have
+exactly <strong>one</strong> isometry class. Searched on <code>origin/main</code> by content for
+<code>index-blind</code>, <code>up to isometry</code>, <code>regular ideal tetrahedron</code>,
+<code>IM_PERTURBATION</code>, <code>isometry class</code> — <strong>in no committed artifact</strong>, and
+neither <code>qou-3kni</code> nor <code>qou-mfdq</code> contains <code>isometry</code>, <code>pigeonhole</code> or
+<code>index-blind</code>.</li>
+<li><strong>The lift knob.</strong> ~half the published 0.4–0.9 is <code>IM_PERTURBATION = 0.1</code>;
+lift-free real-part floor <strong>0.400918284</strong> on m004. Also in no committed
+artifact.</li>
+</ol>
+<h3>Three further findings from the grep, NOT acted on here</h3>
+<ul>
+<li><strong>A live type defect, unbeaned.</strong> <code>mass-theory/archimedean-functor-uniqueness.lean:113</code>
+<code>archimedean_functor_uniqueness</code> takes <code>(D τ_arch : ℝ → ℝ)</code>. The corpus
+<em>proves</em> Bloch–Wigner vanishes on the reals — <code>eq_zero_of_conjAntisymm_ofReal</code>,
+sorry-free, in <strong>two</strong> files — so instantiating <code>D : ℝ → ℝ</code> as the real
+restriction of genuine Bloch–Wigner forces <code>D ≡ 0</code>, hence <code>τ_arch ≡ 0</code>. Its
+<code>figure8_calibration</code> docstring writes <code>Vol(4₁) = c · 2 · D(e^{iπ/3})</code> while
+the theorem is over <code>z₀ : ℝ</code>, and <code>e^{iπ/3}</code> is not real. <strong>This is the
+defect <code>qou-rj44</code> fixed one file over, not propagated here.</strong> Nearest bean
+<code>qou-n226</code> (<code>todo</code>) does not cover it. Owner call; not beaned by me yet.</li>
+<li><strong>Citation holes on a 63-citer arc.</strong> Murakami–Murakami 2001 is
+<strong>registered but not held</strong> (<code>references.ts:5934</code>, zero <code>library:</code> lines),
+cited from <code>archimedean-functor-uniqueness.lean:139</code>. <code>library/0803219</code>
+(Murakami's volume-conjecture survey) is <strong>held but unregistered</strong>
+(<code>grep -c 0803219 references.ts</code> = 0), so no block can cite it.
+<code>thurston1978</code> is held <strong>Ch. 1–2 only</strong> — §4.5, the gluing equations, is
+<strong>not held</strong>, and is cited by locator at
+<code>shared-denominator-cusp-holonomy.lean:91</code>.</li>
+<li><strong>A stale figure inside the constraint probes.</strong> <code>qbeta_c3_barodd_*</code> rest
+their "a smooth <code>m(q₀)</code> is excluded" on <code>dc₃/dq ≈ 4.66e6</code> at 5 sites. That
+is the <strong>superseded</strong> value; live is <code>3.8375e6</code> (bean <code>qou-kt8o</code>). AGENTS.md
+states the prune <strong>stands</strong> either way, so do not re-derive on the stale
+number and do not read its staleness as weakening the exclusion.</li>
+</ul>
+<h3>The open link, already named by the corpus — and it is not "what is τ_arch"</h3>
+<p><code>computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py:42-49</code>: <em>"<strong>THE
+OPEN LINK (single, named): the map <code>q₀ → m</code></strong> (the meridian holonomy the
+substrate assigns to 4₁). … This probe computes <code>𝔙(m)</code> for any given <code>m</code> but
+does <strong>NOT</strong> fit <code>m(q₀)</code> (that would be a fit)."</em></p>
+<p>That is the correct statement of the question. The machinery that consumes <code>m</code>
+exists and is committed (<code>gluing_residual(z, m)</code>, Newton-solved, recovering
+<code>Vol(4₁) = 2.029883213</code> to 10 digits with <code>CS = 0</code>), and <code>algebraic_seeds(q, n)</code>
+exists at <code>snappy_cusp_seeding.py:60</code>. <strong>Measured: the two have never met</strong> —
+of 8 files carrying a gluing residual, seven have zero seed references and the
+eighth uses <code>x = q^{-k}</code> only as a coordinate label. So the forward measurement
+is a <strong>composition, not a derivation</strong>. Inverting <code>m</code> against a target would be
+a fit and is forbidden.</p>
+<h3>Status</h3>
+<p>Still <strong><code>in-progress</code></strong>. The conjecture is open; three of this bean's four
+claims now belong to other artifacts, and the two that remain are narrow.</p>
+<hr>
+<h2>2026-10-10 — THE FORWARD MEASUREMENT: the pole-seeding claim converges to the wrong root</h2>
+<p>Owner-selected option (c). <code>computations/qpochhammer_newton_seed_basin_probe.py</code>,
+composing <code>gluing_residual(z, m)</code> (from
+<code>computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py</code>) with
+<code>algebraic_seeds(q, n)</code> (<code>snappy_cusp_seeding.py:60</code>) — the two halves the
+corpus had and had never joined.</p>
+<p><strong>Nothing is fitted.</strong> <code>m = 1</code> is the complete hyperbolic structure (parabolic
+meridian), recorded as such in the cited probe's own docstring.</p>
+<h3>The root structure</h3>
+<p>At <code>m = 1</code> the equation is <code>(z² − z)² = 1</code>, which <strong>factors</strong> (verified at a
+probe point to <code>1.5e-51</code>):</p>
+<pre><code>(z² − z − 1)(z² − z + 1) = 0
+  z² − z − 1 = 0  ->  φ = 1.6180339887, −1/φ = −0.6180339887   REAL
+  z² − z + 1 = 0  ->  e^{±iπ/3}                                 geometric
+</code></pre>
+<p>Four roots, <strong>half degenerate</strong> — the real pair is not in ℍ, so not shapes.</p>
+<h3>Five findings</h3>
+<ol>
+<li><strong>The <code>k=0</code> seed is a CRITICAL POINT, for every <code>q₀</code>.</strong>
+<code>R'(z) = 2(z²−z)(2z−1)</code> vanishes at <code>z = 0, ½, 1</code>, and the <code>k=0</code> seed is
+<code>q₀⁰ = 1</code> identically. The Newton step is <strong>undefined</strong> there, independently
+of the substrate value — measured <code>STUCK</code> at iteration 1. The carrier's
+claim that the poles are <em>"isolated in the cusp variety"</em> so the step
+<em>"avoids local-minimum traps"</em> is inverted at <code>k=0</code>.</li>
+<li><strong>The real seeds cannot reach a geometric root at all. Scope-(b);
+invariant = a Newton step on a real-coefficient rational function maps the
+reals into the reals.</strong> Measured: <code>k=1</code> converges in 14 iterations to
+<code>−1/φ</code>, with <code>|Im| = 0</code> at every step.</li>
+<li><strong>The imaginary lift is mandatory and undetermined.</strong> The algebraic side
+gives a real number, the geometric side needs a point of ℍ, and both
+producers lift by a hardcoded <code>IM_PERTURBATION = 0.1</code>.</li>
+<li><strong>At the corpus's own lift, NEITHER seed reaches the geometric root.</strong>
+Swept <code>δ = 0.001 … 2.0</code>: at <code>δ = 0.1</code>, <code>k=0</code> lands on the geometric
+<em>conjugate</em> <code>e^{−iπ/3}</code> (wrong half-plane) and <code>k=1</code> on the degenerate
+root. Both reach <code>e^{+iπ/3}</code> only from <code>δ = √3/2</code> — the answer's own
+imaginary part.</li>
+<li><strong>The CONTROL says the seeds are not faster, and that is the claim.</strong> The
+carrier's claim is comparative (<code>O(1)</code> <em>"instead of"</em> a generic <code>z_q</code>), so
+a bare count cannot test it. With any control point that IS a root excluded
+(at <code>δ = √3/2</code>, <code>re = 0.5</code> is exactly <code>e^{iπ/3}</code>): at <code>δ = 0.1</code> no
+algebraic seed reaches GEOM while a generic one does; at <code>δ = √3/2</code> best
+generic <strong>7</strong> against best algebraic <strong>8</strong>. So the recorded "9–11
+iterations" sits inside the generic range and is not evidence.</li>
+</ol>
+<h3>Scope</h3>
+<p>(b) for findings 1 and 2, invariants named. <strong>The conjecture is NOT excluded</strong>
+— only the seeding claim as stated with the real poles. Confined to the
+figure-eight complete structure, where the residual is this quartic.</p>
+<h3>What this leaves</h3>
+<p>The gap is the one the corpus already names, in
+<code>qbeta_c3_barodd_gluing_newton_solve.py:42-49</code>: <em>"THE OPEN LINK (single,
+named): the map <code>q₀ → m</code>"</em>, which that probe explicitly declines to fit. This
+measurement adds that the <em>seeding</em> route to it does not work either, and says
+what a replacement must supply: <strong>the imaginary part</strong>, which no part of the
+conjecture currently determines.</p>
+<h3>Also landed, owner option (a)</h3>
+<p>The carrier's §Empirical scope now records the counting prune, cites
+<code>seed_is_not_the_cusp_shape</code> and the <code>rotate</code> / <code>rotate_angles</code> orbit lemmas
+rather than presenting either as new, corrects the bullet's "pole-to-cusp" to
+tetrahedron-indexed (which is what the producer measures), drops the <code>τ_arch</code>
+glyph collision, and leaves the cusp-vs-tetrahedron indexing <strong>in tension with
+the resolution marked open</strong> — because substituting the word is not a repair
+(a holonomy is cusp data; the tetrahedron-indexed datum is the <strong>edge</strong>
+equation). Render-QA grep battery clean, <code>qa-sweep</code> exit 0, not
+machine-render-validated (<code>render-latex.ts</code> absent at that path here).</p>
+<p><strong>Status: <code>in-progress</code>.</strong> The conjecture is open.</p>
+<h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
+<p>Parent <code>(none)</code> → <code>qou-n4nr</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Progress 2026-11-16 (PR #8187)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>l6a4_orbit_step_one</code>, <code>l6a4_orbit_step_two</code>, <code>l6a4_orbit_step_three</code>, <code>tau_arch_not_injective_of_lt_roots</code>, <code>tau_arch_constant_of_single_isometry_class</code>, and <code>snappy_cusp_seeding_non_injective</code> in <code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean</code> + 80-dps <code>mpmath</code> probe (<code>litlfred/qou#8187</code>, <code>28237151a70df9ecb11495b374e141771a7b4a76</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <code>litlfred/qou#8187</code>.</li>
+</ul>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p>No change. The latest note above points at batch PR #8187 (closed), which was closed unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lake-cache.sh seed --push cannot complete for the qou package (qou-zqfj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zqfj",
+  "dcterms:title": "lake-cache.sh seed --push cannot complete for the qou package",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T18:55:29Z",
+  "dcterms:modified": "2026-08-31T03:03:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zqfj--lake-cachesh-seed-push-cannot-complete-for-the-qou.md"
+  },
+  "dcterms:description": "Measured 2026-08-30 while reseeding `lake-cache/qou-v4-24-0`. The service script works for small\npackages and CANNOT complete for the largest one -- which is the one whose cache matters. Two\nindependent limits, both size-dependent, neither reported as a size problem.\n\n1. DISK. `cmd_seed` materialises the parts three times: split output in $TMP, a `git worktree add`\n   checkout, `cp` of the parts into it, then `git add` into the object store. For qou that is\n\n       parts(2.3G) + worktree(1.3G) + cp(2.3G) + objects(2.3G) ~= 7.9G\n\n   against 7.3G free in a standard session container. It dies on ENOSPC partway.\n\n2. PUSH SIZE. Even with the parts built, `git push` of the 2.34 GB pack gets HTTP 500 from GitHub.\n   NOT a proxy abort -- `$HTTPS_PROXY/__agentproxy/status` logged ZERO github relay failures while\n   it happened. A 450 MB push to the same repo succeeds, so the limit is real and size-dependent.\n\n3. AND THE RETRY LOOP MISREADS IT. `push_retry` treats HTTP 500 as transient and burns four attempts\n   over ~10 minutes on a payload the far end will never accept.\n\nWHAT WORKS -- and it is the same artefact, byte for byte:\n\n  * Build with `split --filter='git hash-object -w --stdin'` so no part is ever a file. Peak becomes\n    objects(2.3G) + one chunk(90M) ~= 2.3G. Measured: disk 7.3G -> 5.0G, exactly as predicted.\n  * Push the blobs in ~450 MB batches to a STAGING ref as a commit chain, then move the real branch.\n    Staging is not optional: pushing the growing chain straight at the cache branch leaves it with an\n    incomplete part set between batches, and a concurrent restore then assembles a truncated tarball\n    (`gzip: not in gzip format`), indistinguishable from corruption.\n  * THE FINAL COMMIT MUST BE A CHILD OF THE STAGED TIP, not an orphan. Pushed as an orphan it has no\n    advertised ancestor to negotiate against, so git re-sends all 2.34 GB and 500s again -- that cost\n    me four more retries and a 10-minute timeout. As a fast-forward it is one ~200-byte commit\n    object and lands instantly.\n  * Parents are safe: `cmd_restore` fetches --depth=1, so a consumer never sees the chain.\n\nWorking script kept at the session scratchpad; it should be folded into lake-cache.sh as the\ndefault path, since the three-copy approach has no advantage.\n\nLEFTOVER: `lake-cache/staging-test` still exists on origin -- ref deletes were also hitting\ndisconnects. Harmless (it is the parent of the published commit, hence reachable anyway) but it\nshows up in `lake-cache.sh list` and should be pruned.\n\n## Summary of Changes -- and a CORRECTION to this bean's own claim\n\nPARTLY FIXED, and this bean was PARTLY WRONG.\n\nWRONG: item 2 said `seed --push` sends the whole 2.34 GB in one push. That has been FALSE ON MAIN\nsince 428ca5c (2026-08-23), \"batch seed push under GitHub's 2 GiB pack limit\", which added\nLAKE_CACHE_SEED_BATCH (15 parts ~ 1.35 GiB per push). I hit the single-push failure only because\nthis session's folio-assistant checkout was pinned at b987547374, which PREDATES that fix. I\nrediscovered a solved problem and filed it as current. Checked with `git log -S` before writing\nthis, which is what I should have done before filing.\n\nRIGHT, and now fixed: the DISK triple-copy. The --push loop `cp`s each part from $tmp into the\nworktree, so the tarball is on disk twice for the whole loop, plus the worktree checkout, plus the\nobjects. Measured: 2.34 + 1.3 + 2.34 + 2.34 ~= 8.2 GB peak against 7.3 GB free. Changed to `mv`\n(folio-assistant PR #159): peak ~6.0 GB, which fits. Dry path untouched.\n\nNOT TAKEN: streaming via `split --filter='git hash-object -w --stdin'` (~2.3 GB peak, verified\nend-to-end against this cache). Larger change to a CI-critical path I cannot exercise from here;\nrecorded in the comment and pointing at scripts/lake-cache-stage-push.sh.\n\nSEPARATE DEFECT I INTRODUCED AND FIXED: I published the cache with subject\n\"(6172 oleans, 2443 own, 99% traced)\". `branch_counts` parses `(<n> oleans, <m> own)` with `own)`\nclosing the paren, so the trailing text made it return EMPTY -- and `would_shrink` treats an\nunparseable subject as \"no recorded counts\", i.e. IT SILENTLY DISABLES THE ANTI-SHRINK GUARD. Any\nlater partial seed could then have replaced a complete cache unchallenged. Corrected on\nlake-cache/qou-v4-24-0 (now a2bf415e7a); the guard reads 6172/2443 off the live branch again.\n\nThe commit subject is a PARSED INTERFACE and nothing at the point of writing says so."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zqfj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lake-cache.sh seed --push cannot complete for the qou package</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zqfj--lake-cachesh-seed-push-cannot-complete-for-the-qou.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zqfj--lake-cachesh-seed-push-cannot-complete-for-the-qou.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zqfj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T18:55:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T03:03:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-08-30 while reseeding <code>lake-cache/qou-v4-24-0</code>. The service script works for small
+packages and CANNOT complete for the largest one -- which is the one whose cache matters. Two
+independent limits, both size-dependent, neither reported as a size problem.</p>
+<ol>
+<li>
+<p>DISK. <code>cmd_seed</code> materialises the parts three times: split output in $TMP, a <code>git worktree add</code>
+checkout, <code>cp</code> of the parts into it, then <code>git add</code> into the object store. For qou that is</p>
+<pre><code>parts(2.3G) + worktree(1.3G) + cp(2.3G) + objects(2.3G) ~= 7.9G
+</code></pre>
+<p>against 7.3G free in a standard session container. It dies on ENOSPC partway.</p>
+</li>
+<li>
+<p>PUSH SIZE. Even with the parts built, <code>git push</code> of the 2.34 GB pack gets HTTP 500 from GitHub.
+NOT a proxy abort -- <code>$HTTPS_PROXY/__agentproxy/status</code> logged ZERO github relay failures while
+it happened. A 450 MB push to the same repo succeeds, so the limit is real and size-dependent.</p>
+</li>
+<li>
+<p>AND THE RETRY LOOP MISREADS IT. <code>push_retry</code> treats HTTP 500 as transient and burns four attempts
+over ~10 minutes on a payload the far end will never accept.</p>
+</li>
+</ol>
+<p>WHAT WORKS -- and it is the same artefact, byte for byte:</p>
+<ul>
+<li>Build with <code>split --filter='git hash-object -w --stdin'</code> so no part is ever a file. Peak becomes
+objects(2.3G) + one chunk(90M) ~= 2.3G. Measured: disk 7.3G -> 5.0G, exactly as predicted.</li>
+<li>Push the blobs in ~450 MB batches to a STAGING ref as a commit chain, then move the real branch.
+Staging is not optional: pushing the growing chain straight at the cache branch leaves it with an
+incomplete part set between batches, and a concurrent restore then assembles a truncated tarball
+(<code>gzip: not in gzip format</code>), indistinguishable from corruption.</li>
+<li>THE FINAL COMMIT MUST BE A CHILD OF THE STAGED TIP, not an orphan. Pushed as an orphan it has no
+advertised ancestor to negotiate against, so git re-sends all 2.34 GB and 500s again -- that cost
+me four more retries and a 10-minute timeout. As a fast-forward it is one ~200-byte commit
+object and lands instantly.</li>
+<li>Parents are safe: <code>cmd_restore</code> fetches --depth=1, so a consumer never sees the chain.</li>
+</ul>
+<p>Working script kept at the session scratchpad; it should be folded into lake-cache.sh as the
+default path, since the three-copy approach has no advantage.</p>
+<p>LEFTOVER: <code>lake-cache/staging-test</code> still exists on origin -- ref deletes were also hitting
+disconnects. Harmless (it is the parent of the published commit, hence reachable anyway) but it
+shows up in <code>lake-cache.sh list</code> and should be pruned.</p>
+<h2>Summary of Changes -- and a CORRECTION to this bean's own claim</h2>
+<p>PARTLY FIXED, and this bean was PARTLY WRONG.</p>
+<p>WRONG: item 2 said <code>seed --push</code> sends the whole 2.34 GB in one push. That has been FALSE ON MAIN
+since 428ca5c (2026-08-23), "batch seed push under GitHub's 2 GiB pack limit", which added
+LAKE_CACHE_SEED_BATCH (15 parts ~ 1.35 GiB per push). I hit the single-push failure only because
+this session's folio-assistant checkout was pinned at b987547374, which PREDATES that fix. I
+rediscovered a solved problem and filed it as current. Checked with <code>git log -S</code> before writing
+this, which is what I should have done before filing.</p>
+<p>RIGHT, and now fixed: the DISK triple-copy. The --push loop <code>cp</code>s each part from $tmp into the
+worktree, so the tarball is on disk twice for the whole loop, plus the worktree checkout, plus the
+objects. Measured: 2.34 + 1.3 + 2.34 + 2.34 ~= 8.2 GB peak against 7.3 GB free. Changed to <code>mv</code>
+(folio-assistant PR #159): peak ~6.0 GB, which fits. Dry path untouched.</p>
+<p>NOT TAKEN: streaming via <code>split --filter='git hash-object -w --stdin'</code> (~2.3 GB peak, verified
+end-to-end against this cache). Larger change to a CI-critical path I cannot exercise from here;
+recorded in the comment and pointing at scripts/lake-cache-stage-push.sh.</p>
+<p>SEPARATE DEFECT I INTRODUCED AND FIXED: I published the cache with subject
+"(6172 oleans, 2443 own, 99% traced)". <code>branch_counts</code> parses <code>(&#x3C;n> oleans, &#x3C;m> own)</code> with <code>own)</code>
+closing the paren, so the trailing text made it return EMPTY -- and <code>would_shrink</code> treats an
+unparseable subject as "no recorded counts", i.e. IT SILENTLY DISABLES THE ANTI-SHRINK GUARD. Any
+later partial seed could then have replaced a complete cache unchallenged. Corrected on
+lake-cache/qou-v4-24-0 (now a2bf415e7a); the guard reads 6172/2443 off the live branch again.</p>
+<p>The commit subject is a PARSED INTERFACE and nothing at the point of writing says so.</p>
+
+</section>
+</body>
+</html>

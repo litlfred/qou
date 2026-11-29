@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pve2",
+  "dcterms:title": "GAP-8 follow-up: the operator's cluster hierarchy is FLAT (|mu4/mu3|=1.02 vs target 9.75). Find what supplies ~10x per-order growth — this is a growth-RATE mismatch, not a scale one, and it is convention-free",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-28T21:29:21Z",
+  "dcterms:modified": "2026-07-28T22:56:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pve2--gap-8-follow-up-the-operators-cluster-hierarchy-is.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean does not compile: 37 modules failing, CI red since 2026-04-25 (qou-k21h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k21h",
+  "dcterms:title": "Lean does not compile: 37 modules failing, CI red since 2026-04-25",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T20:43:08Z",
+  "dcterms:modified": "2026-08-08T01:53:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k21h--lean-does-not-compile-37-modules-failing-ci-red-si.md"
+  },
+  "dcterms:description": "A complete `lake build` of the QOU package — the first in months — failed on\n**37 modules**. `lean_ci.yml` last ran **2026-04-25** and failed on `main`;\nnothing has run a full Lean build since, so this accumulated unseen.\n\nFound while reseeding the Lean olean cache (folio-assistant side).\n\n## Status: all 37 now build (37 -> 17 -> 5 -> 1 -> 0)\n\n`lake build` over all 37: **exit 0, 3238 jobs, zero errors.**\n\n- [x] Class 1 — declaration outside the namespace its dot-notation needs\n- [x] Class 2 — parse errors\n- [x] Class 4 — duplicate / clashing declarations\n- [x] Class 3 — \"nonexistent Mathlib constants\" (see correction below)\n- [x] Class 5 — residual tactic failures\n- [ ] Full `lake build` of the whole package — NOT yet proven (see Caveat)\n- [ ] Re-enable / verify `lean_ci.yml`\n\n## What it actually was\n\nNearly all of it was **one bug repeated**: a `def`/`theorem` meant to be\n`Type.member` declared at namespace top level, so it became\n`Namespace.member` and every `x.member` call site failed. 57 declarations\nin the first sweep, more after.\n\nLean's error hid it. When the carrier is a `def ... : Prop`, dot-notation\nresolution unfolds the type, reaches a Pi type, and reports\n**`Function.member`** — a name nobody wrote and which greps find nowhere.\n\n**No call site was changed for these.** `TorusKnot.lean` and\n`BetaDecay.lean` already wrote `TorusKnotLabel.seifertRank`;\n`QCollatz.lean` already wrote `QCollatz.inDomain`. Only the declarations\nsat in the wrong place, which is what makes the rename the fix rather\nthan a guess.\n\n### Correction to this bean's original Class 3\n\n`List.foldl_mul_eq_mul_prod`, `Real.rpow_half_eq_sqrt`,\n`Matrix.frobeniusInner`, `Matrix.PosSemidef.entry_*`,\n`List.commute_init_prod` were recorded here as \"references to Mathlib\nconstants that do not exist\". Wrong. They are **defined locally** in\n`MathlibExt.lean`, `FrobeniusInnerProduct.lean` and\n`PosSemidefDiagZero.lean`, merely declared outside the namespace they are\ncalled in. Mathlib genuinely lacks them; the inference that the code was\ninventing upstream lemmas did not follow.\n\n`algebraMap_self_apply` likewise DOES exist, at\n`Mathlib/Algebra/Algebra/Defs.lean:395` — the earlier \"not declared\nanywhere\" came from a grep that excluded `.lake`. It needed the `Algebra`\nprefix.\n\n### The genuinely distinct ones\n\n- **Parse errors (files that had never compiled).** Three wrote\n  `@[deprecated (since := \"...\") \"msg\"]`; the message comes first, per\n  Mathlib's own usage. One declared `theorem exists` — a reserved keyword.\n- **Two notions sharing a name.** `IsSelfDual` was declared twice for a\n  categorical and a concrete involution; each now sits under its own type.\n- **A misnamed legacy definition.** `hoefsmit_sigma1_gen` was declared\n  twice; the second is the legacy archimedean form — its own docstring\n  says so, and its deprecation message points callers *at* the generic, so\n  it cannot be the generic. Renamed `hoefsmit_sigma1_legacy`, matching\n  `markovZax_legacy` / `markovZN_legacy` in sibling files. That also\n  cleared 5 \"failed to synthesize\" errors: the elaborator was matching a\n  single real argument against the generic's `(d1 d2 b : R)`.\n- **Structure-field collisions.** `AppendixSurreals/Basic` declared\n  `neg/add/mul/sub` inside `namespace SurrealField`, which extends `Field`\n  — those are inherited fields, so the declarations were rejected. They\n  are lemmas about `IsInfinitesimal` / `IsFinite` and now sit under the\n  predicate in each signature.\n- **Two redundant rewrites.** `List.get?_eq_getElem?` led two chains whose\n  goals were already in `l[i]?` form, so it matched nothing.\n\n### A regression I introduced and fixed\n\nThe first sweep was scripted, and when one file needed two different\nowners for the same bare name it applied whichever error came first —\nturning `def transpose (P : PartitionWithCells)` into `Cell.transpose`,\ncolliding with the real one. Same for `A5Irrep.dim` vs `PartitionOf5.dim`\nand three `allList` definitions sharing a namespace. The owner is the\ndeclaration's own argument type; fixed on that rule.\n\n## Caveat — this does NOT mean the package builds\n\nThe 37 are the modules that *failed*. The build that found them was killed\nby a container reclaim at **625 of 1592** QOU modules, so roughly 950 were\nnever reached and have never been compiled in this cycle. Expect more\nfailures there. A full `lake build` is the only thing that settles it.\n\n## Also fixed here\n\nThe `beans` CLI was down for the whole repo: `qou-8p1f`'s front matter had\nunescaped single quotes inside a single-quoted YAML title, so every\ncommand failed to parse it. 16857 beans load now.\n\n## Summary of Changes — RESOLVED\n\n`lake build` → **Build completed successfully (4320 jobs).** The whole\npackage compiles: full Mathlib closure plus all of QOU.\n\n- [x] Full `lake build` of the whole package\n\nBranch: `claude/fix-lean-compilation-errors`, 16 commits.\n\n### What it was\n\n37 modules at the first complete build in four months, then roughly 40\nmore as the cascade unblocked modules that had never compiled at all —\neach fix let further code elaborate, so the failing set turned over almost\ncompletely between passes rather than shrinking monotonically.\n\nNearly all of it was **one bug repeated ~130 times**: a `def`/`theorem`\nmeant to be `Type.member` declared at namespace top level, so it became\n`Namespace.member` and every `x.member` call site failed to resolve.\n\nLean's diagnostic actively hid it. For a `def ... : Prop`, dot-notation\nresolution unfolds the type looking for the field, reaches a Pi type, and\nreports **`Function.member`** — a name nobody wrote and that greps find\nnowhere in the corpus.\n\nEvery rename was decided by the same signal: **the code already knew the\nright name.** Call sites, docstrings and sibling declarations used the\nqualified form while the declaration sat bare. `BetaDecay.lean` wrote\n`TorusKnotLabel.seifertRank`; `CFromColorFlavorSwap`'s own proof cited\n`QuarkFlavor.conj_involutive`; `Conjectures`' docstrings named\n`BigBangHeatDeath.qou_real_inhabited` and `KazhdanLusztigCells.card_eq_pow`.\n\n### The rest, by kind\n\n- **Parse errors — files that had never compiled.** Three wrote\n  `@[deprecated (since := \"...\") \"msg\"]`; the message comes first, per\n  Mathlib's own usage. One declared `theorem exists`, a reserved keyword.\n- **Collisions visible only at an importing module.** `markovTrace` (two\n  BraidKnot modules) and `hookLength` (two more) each compile fine alone;\n  the clash exists only where both are imported. `hookLength` was the very\n  last failure in the build, caught by the root `QOU` module.\n- **Nine instances named `instProvable`**, now `<Class>.instProvable` per\n  the file's own convention.\n- **Structure-field collisions.** `AppendixSurreals/Basic` declared\n  `neg/add/mul/sub` inside `namespace SurrealField`, which extends `Field`\n  — inherited fields, so the declarations were rejected outright.\n- **A namespace subtlety.** `PolynomialEval` declares `IsFinite.pow` but\n  sits in `QOU.AppendixSurreals` with `open SurrealField`, while\n  `IsFinite` lives *in* `namespace SurrealField`. Basic.lean's equivalents\n  are correct precisely because that file IS inside the namespace.\n- **A stack overflow disguised as nothing.** `AllKnownIsotopesUniqueness`\n  gave `Lean exited with code 134` and no source error — SIGABRT, message\n  buried: \"Stack overflow detected.\" Not OOM (3.3 GB peak of 16). It is\n  machine-generated, ~12800 `abbrev`s in one module. Fixed with\n  `moreLeanArgs = [\"-s\", \"65536\"]`. A shell `ulimit -s` does NOT help;\n  Lean sizes its own worker stacks.\n- **Two proof obligations**: an `apply` that left metavariables, and a\n  `simp` that reduced to `0 < vol` without reaching for `hvol`.\n\n### Corrections made along the way\n\n- \"References to Mathlib constants that do not exist\" was wrong. They are\n  defined locally and merely in the wrong namespace. Mathlib does lack\n  them; the inference that the code invented upstream lemmas did not follow.\n- `algebraMap_self_apply` DOES exist — the check that said otherwise\n  grepped past `.lake`.\n- The first scripted sweep picked the owner from whichever error surfaced\n  first, colliding `Cell.transpose` and `A5Irrep.dim`. The owner is the\n  declaration's own signature.\n- Prefixing `Matrix.PosSemidef.*` inside `namespace QOU.MathlibExt.\n  PosSemidefDiagZero` still nests, so a caller's long fully-qualified path\n  was correct and \"simplifying\" it broke the build.\n\n## Follow-up\n\n**14 `sorry` warnings** remain across ~10 modules (HadamardFactorization\n×3, YoungTableauStandard ×3, SpechtClassification, StandardYoungTableau,\nQGevreyOrder, EllipticDivisorDegree, …). They do not block the build and\nare out of scope here — incomplete proofs, not compilation errors. Worth\ntheir own bean.\n\n`lean_ci.yml` has not run since 2026-04-25. Re-enabling it is the thing\nthat stops this recurring; also its own follow-up."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-k21h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Lean does not compile: 37 modules failing, CI red since 2026-04-25</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k21h--lean-does-not-compile-37-modules-failing-ci-red-si.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k21h--lean-does-not-compile-37-modules-failing-ci-red-si.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-k21h</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T20:43:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T01:53:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>A complete <code>lake build</code> of the QOU package — the first in months — failed on
+<strong>37 modules</strong>. <code>lean_ci.yml</code> last ran <strong>2026-04-25</strong> and failed on <code>main</code>;
+nothing has run a full Lean build since, so this accumulated unseen.</p>
+<p>Found while reseeding the Lean olean cache (folio-assistant side).</p>
+<h2>Status: all 37 now build (37 -> 17 -> 5 -> 1 -> 0)</h2>
+<p><code>lake build</code> over all 37: <strong>exit 0, 3238 jobs, zero errors.</strong></p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Class 1 — declaration outside the namespace its dot-notation needs</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Class 2 — parse errors</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Class 4 — duplicate / clashing declarations</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Class 3 — "nonexistent Mathlib constants" (see correction below)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Class 5 — residual tactic failures</li>
+<li class="task-list-item"><input type="checkbox" disabled> Full <code>lake build</code> of the whole package — NOT yet proven (see Caveat)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Re-enable / verify <code>lean_ci.yml</code></li>
+</ul>
+<h2>What it actually was</h2>
+<p>Nearly all of it was <strong>one bug repeated</strong>: a <code>def</code>/<code>theorem</code> meant to be
+<code>Type.member</code> declared at namespace top level, so it became
+<code>Namespace.member</code> and every <code>x.member</code> call site failed. 57 declarations
+in the first sweep, more after.</p>
+<p>Lean's error hid it. When the carrier is a <code>def ... : Prop</code>, dot-notation
+resolution unfolds the type, reaches a Pi type, and reports
+<strong><code>Function.member</code></strong> — a name nobody wrote and which greps find nowhere.</p>
+<p><strong>No call site was changed for these.</strong> <code>TorusKnot.lean</code> and
+<code>BetaDecay.lean</code> already wrote <code>TorusKnotLabel.seifertRank</code>;
+<code>QCollatz.lean</code> already wrote <code>QCollatz.inDomain</code>. Only the declarations
+sat in the wrong place, which is what makes the rename the fix rather
+than a guess.</p>
+<h3>Correction to this bean's original Class 3</h3>
+<p><code>List.foldl_mul_eq_mul_prod</code>, <code>Real.rpow_half_eq_sqrt</code>,
+<code>Matrix.frobeniusInner</code>, <code>Matrix.PosSemidef.entry_*</code>,
+<code>List.commute_init_prod</code> were recorded here as "references to Mathlib
+constants that do not exist". Wrong. They are <strong>defined locally</strong> in
+<code>MathlibExt.lean</code>, <code>FrobeniusInnerProduct.lean</code> and
+<code>PosSemidefDiagZero.lean</code>, merely declared outside the namespace they are
+called in. Mathlib genuinely lacks them; the inference that the code was
+inventing upstream lemmas did not follow.</p>
+<p><code>algebraMap_self_apply</code> likewise DOES exist, at
+<code>Mathlib/Algebra/Algebra/Defs.lean:395</code> — the earlier "not declared
+anywhere" came from a grep that excluded <code>.lake</code>. It needed the <code>Algebra</code>
+prefix.</p>
+<h3>The genuinely distinct ones</h3>
+<ul>
+<li><strong>Parse errors (files that had never compiled).</strong> Three wrote
+<code>@[deprecated (since := "...") "msg"]</code>; the message comes first, per
+Mathlib's own usage. One declared <code>theorem exists</code> — a reserved keyword.</li>
+<li><strong>Two notions sharing a name.</strong> <code>IsSelfDual</code> was declared twice for a
+categorical and a concrete involution; each now sits under its own type.</li>
+<li><strong>A misnamed legacy definition.</strong> <code>hoefsmit_sigma1_gen</code> was declared
+twice; the second is the legacy archimedean form — its own docstring
+says so, and its deprecation message points callers <em>at</em> the generic, so
+it cannot be the generic. Renamed <code>hoefsmit_sigma1_legacy</code>, matching
+<code>markovZax_legacy</code> / <code>markovZN_legacy</code> in sibling files. That also
+cleared 5 "failed to synthesize" errors: the elaborator was matching a
+single real argument against the generic's <code>(d1 d2 b : R)</code>.</li>
+<li><strong>Structure-field collisions.</strong> <code>AppendixSurreals/Basic</code> declared
+<code>neg/add/mul/sub</code> inside <code>namespace SurrealField</code>, which extends <code>Field</code>
+— those are inherited fields, so the declarations were rejected. They
+are lemmas about <code>IsInfinitesimal</code> / <code>IsFinite</code> and now sit under the
+predicate in each signature.</li>
+<li><strong>Two redundant rewrites.</strong> <code>List.get?_eq_getElem?</code> led two chains whose
+goals were already in <code>l[i]?</code> form, so it matched nothing.</li>
+</ul>
+<h3>A regression I introduced and fixed</h3>
+<p>The first sweep was scripted, and when one file needed two different
+owners for the same bare name it applied whichever error came first —
+turning <code>def transpose (P : PartitionWithCells)</code> into <code>Cell.transpose</code>,
+colliding with the real one. Same for <code>A5Irrep.dim</code> vs <code>PartitionOf5.dim</code>
+and three <code>allList</code> definitions sharing a namespace. The owner is the
+declaration's own argument type; fixed on that rule.</p>
+<h2>Caveat — this does NOT mean the package builds</h2>
+<p>The 37 are the modules that <em>failed</em>. The build that found them was killed
+by a container reclaim at <strong>625 of 1592</strong> QOU modules, so roughly 950 were
+never reached and have never been compiled in this cycle. Expect more
+failures there. A full <code>lake build</code> is the only thing that settles it.</p>
+<h2>Also fixed here</h2>
+<p>The <code>beans</code> CLI was down for the whole repo: <code>qou-8p1f</code>'s front matter had
+unescaped single quotes inside a single-quoted YAML title, so every
+command failed to parse it. 16857 beans load now.</p>
+<h2>Summary of Changes — RESOLVED</h2>
+<p><code>lake build</code> → <strong>Build completed successfully (4320 jobs).</strong> The whole
+package compiles: full Mathlib closure plus all of QOU.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Full <code>lake build</code> of the whole package</li>
+</ul>
+<p>Branch: <code>claude/fix-lean-compilation-errors</code>, 16 commits.</p>
+<h3>What it was</h3>
+<p>37 modules at the first complete build in four months, then roughly 40
+more as the cascade unblocked modules that had never compiled at all —
+each fix let further code elaborate, so the failing set turned over almost
+completely between passes rather than shrinking monotonically.</p>
+<p>Nearly all of it was <strong>one bug repeated ~130 times</strong>: a <code>def</code>/<code>theorem</code>
+meant to be <code>Type.member</code> declared at namespace top level, so it became
+<code>Namespace.member</code> and every <code>x.member</code> call site failed to resolve.</p>
+<p>Lean's diagnostic actively hid it. For a <code>def ... : Prop</code>, dot-notation
+resolution unfolds the type looking for the field, reaches a Pi type, and
+reports <strong><code>Function.member</code></strong> — a name nobody wrote and that greps find
+nowhere in the corpus.</p>
+<p>Every rename was decided by the same signal: <strong>the code already knew the
+right name.</strong> Call sites, docstrings and sibling declarations used the
+qualified form while the declaration sat bare. <code>BetaDecay.lean</code> wrote
+<code>TorusKnotLabel.seifertRank</code>; <code>CFromColorFlavorSwap</code>'s own proof cited
+<code>QuarkFlavor.conj_involutive</code>; <code>Conjectures</code>' docstrings named
+<code>BigBangHeatDeath.qou_real_inhabited</code> and <code>KazhdanLusztigCells.card_eq_pow</code>.</p>
+<h3>The rest, by kind</h3>
+<ul>
+<li><strong>Parse errors — files that had never compiled.</strong> Three wrote
+<code>@[deprecated (since := "...") "msg"]</code>; the message comes first, per
+Mathlib's own usage. One declared <code>theorem exists</code>, a reserved keyword.</li>
+<li><strong>Collisions visible only at an importing module.</strong> <code>markovTrace</code> (two
+BraidKnot modules) and <code>hookLength</code> (two more) each compile fine alone;
+the clash exists only where both are imported. <code>hookLength</code> was the very
+last failure in the build, caught by the root <code>QOU</code> module.</li>
+<li><strong>Nine instances named <code>instProvable</code></strong>, now <code>&#x3C;Class>.instProvable</code> per
+the file's own convention.</li>
+<li><strong>Structure-field collisions.</strong> <code>AppendixSurreals/Basic</code> declared
+<code>neg/add/mul/sub</code> inside <code>namespace SurrealField</code>, which extends <code>Field</code>
+— inherited fields, so the declarations were rejected outright.</li>
+<li><strong>A namespace subtlety.</strong> <code>PolynomialEval</code> declares <code>IsFinite.pow</code> but
+sits in <code>QOU.AppendixSurreals</code> with <code>open SurrealField</code>, while
+<code>IsFinite</code> lives <em>in</em> <code>namespace SurrealField</code>. Basic.lean's equivalents
+are correct precisely because that file IS inside the namespace.</li>
+<li><strong>A stack overflow disguised as nothing.</strong> <code>AllKnownIsotopesUniqueness</code>
+gave <code>Lean exited with code 134</code> and no source error — SIGABRT, message
+buried: "Stack overflow detected." Not OOM (3.3 GB peak of 16). It is
+machine-generated, ~12800 <code>abbrev</code>s in one module. Fixed with
+<code>moreLeanArgs = ["-s", "65536"]</code>. A shell <code>ulimit -s</code> does NOT help;
+Lean sizes its own worker stacks.</li>
+<li><strong>Two proof obligations</strong>: an <code>apply</code> that left metavariables, and a
+<code>simp</code> that reduced to <code>0 &#x3C; vol</code> without reaching for <code>hvol</code>.</li>
+</ul>
+<h3>Corrections made along the way</h3>
+<ul>
+<li>"References to Mathlib constants that do not exist" was wrong. They are
+defined locally and merely in the wrong namespace. Mathlib does lack
+them; the inference that the code invented upstream lemmas did not follow.</li>
+<li><code>algebraMap_self_apply</code> DOES exist — the check that said otherwise
+grepped past <code>.lake</code>.</li>
+<li>The first scripted sweep picked the owner from whichever error surfaced
+first, colliding <code>Cell.transpose</code> and <code>A5Irrep.dim</code>. The owner is the
+declaration's own signature.</li>
+<li>Prefixing <code>Matrix.PosSemidef.*</code> inside <code>namespace QOU.MathlibExt. PosSemidefDiagZero</code> still nests, so a caller's long fully-qualified path
+was correct and "simplifying" it broke the build.</li>
+</ul>
+<h2>Follow-up</h2>
+<p><strong>14 <code>sorry</code> warnings</strong> remain across ~10 modules (HadamardFactorization
+×3, YoungTableauStandard ×3, SpechtClassification, StandardYoungTableau,
+QGevreyOrder, EllipticDivisorDegree, …). They do not block the build and
+are out of scope here — incomplete proofs, not compilation errors. Worth
+their own bean.</p>
+<p><code>lean_ci.yml</code> has not run since 2026-04-25. Re-enabling it is the thing
+that stops this recurring; also its own follow-up.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sn2q",
+  "dcterms:title": "Derive kappa(T_{2,p}) = c_{(p-1)/2} (lem:yekutieli-leading-coefficient)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:49Z",
+  "dcterms:modified": "2026-11-29T16:33:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sn2q--derive-kappat-2p-c-p-12-lemyekutieli-leading-coeff.md"
+  },
+  "dcterms:description": "lem:yekutieli-leading-coefficient (brings-surface) now states: g = 4 the genus of Sigma_4, p >= 11 prime, the level-5 obstruction kappa(T_{2,p}) in H^2(S,B) equals the leading Chebyshev coefficient c_{(p-1)/2} = 1. The proof is a sketch: the nonvanishing at level 5 is computed, the identification with c_{(p-1)/2} is asserted. Derive it, or weaken the lemma to the nonvanishing (and update genus-filtration-ideal-proof, which cites it).\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

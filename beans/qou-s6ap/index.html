@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: frobenius-codim-universal.lean still has 8 errors after the 100-&gt;8 repair (qou-s6ap)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s6ap",
+  "dcterms:title": "GAP: frobenius-codim-universal.lean still has 8 errors after the 100->8 repair",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T12:55:42Z",
+  "dcterms:modified": "2026-08-23T13:20:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s6ap--gap-frobenius-codim-universallean-still-has-8-erro.md"
+  },
+  "dcterms:description": "## State\n\n`content/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean`\n(928 lines) went **100 errors → 8** in PR #5533. It does **not** compile. The\nfour defects fixed there were structural (see the commit); the eight left are\ngenuine formalization work.\n\n```\n 83:17  typeclass instance problem is stuck (metavariables)\n 93:35  rewrite failed: pattern not found\n222:44  unsolved goals\n468:83  unsolved goals\n603:46  unsolved goals\n784:2   simp failed with a nested error\n802:23  typeclass instance stuck\n854:23  typeclass instance stuck\n```\n\nReproduce with `lean`-direct against a built import cone (see\n`local/lean-environment-setup` §\"VERIFY a single file with lean-direct\").\n\n## Why it matters more than one broken file\n\nThree Lean files cite `QOU.BraidKnot.frobenius_codim_universal` in their\ndocstrings as a result they rely on:\n\n- `quantum-observable-universes/quantum-observable-universe.lean:231`\n- `quantum-universes/quantum-universe.lean:257`\n- `lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean:259`\n\neach saying the trace identity follows \"by linearity of the trace\". **That\ntheorem has never compiled.** The citations are prose, not imports, so nothing\ndetected it.\n\nThere is no library twin — this sibling is the sole home, and the block's\n`lean.ref` (`qou:QOU.BraidKnot.frobenius_codim_universal`) resolves here. So\nthis is not the shadowing class; it needs repairing where it is.\n\n## Likely shape of the remaining work\n\nThe three `typeclass instance problem is stuck` are probably one cause: the\n`∑ μ, …` notation over `[SemisimpleFrobeniusAlgebra Λ]` cannot infer the\ninstance from an implicit `Λ`, so the sums need the instance or the index type\nmade explicit. `93:35` is a `rw` whose pattern moved. The unsolved goals and\nthe nested simp failure need reading per-site.\n\n## Do not\n\nDo not \"fix\" this by weakening a statement, adding `sorry`, or concluding\n`True`. The `codim_block_contribution` / `frobenius_codim_universal` /\n`frobenius_codim_tau_invariant` chain is a real linear-algebra identity and\nshould be provable as stated.\n\n\n## CLOSED 2026-08-23 — the file compiles\n\n`LEAN_EXIT=0`, **0 errors, 0 sorries**, 943 lines. Confirmed twice, both reads\ntaken after `while pgrep -x lean; do sleep; done`.\n\nAll eight listed above are gone:\n\n| listed error | cause | fix |\n|---|---|---|\n| 83, 802, 854 stuck typeclass | `∑ μ,` / `∀ μ,` left `Λ` a metavariable, so `[SemisimpleFrobeniusAlgebra Λ]` could not resolve | annotate `: Λ` |\n| (revealed) `Finset.erase` | `[DecidableEq Λ]` never bound | add to both `gb_filtration_*` |\n| (revealed) 4× type mismatch | `Finset.sum_erase_add` gives `∑ erase + f a`; every `show` wrote `f a + ∑ erase` | `Finset.add_sum_erase` |\n| 93 rewrite failed | `mul_div_assoc` reached with the goal at `b / (a * b)` — product in the DENOMINATOR, nothing to fire on | `field_simp`; `_ha` renamed `ha`, it was never really unused |\n| 222 unsolved | `simp` stopped at `1/1 + 1/1` | `norm_num [heckeH2DimQ]` |\n| 468, 603, 784 unsolved | **not** what I first said — see below | `simp [div_eq_mul_inv]` |\n\n## Retracting my own diagnosis of 468/603/784\n\nI recorded that these needed `field_simp` with nonvanishing side conditions the\nstatements lack, and that their unconditional truth was an open mathematical\nquestion. **Both claims were false**, and they were false because I reasoned\nabout the goal rather than printing it.\n\nPrinted, the two sides differ only in notation: `simp` normalises the left to\n`a⁻¹ * b⁻¹` while the right still reads `2 / (a * b)`. `div_eq_mul_inv`\nreconciles them, `ring` closes it. Unconditional. One lemma, all three cases.\n\n`mul_inv` alongside it was reported unused at both sites and dropped.\n\n## The n=8 heartbeat\n\n`simp` over 22 branches of degree-7 Laurent expressions exceeds the default\nbudget — deterministic timeout, not a proof gap. `set_option maxHeartbeats\n1000000 in`, placed **before** the docstring; after it, the docstring is\norphaned and the file will not parse. I made that exact mistake twice in this\none file.\n\n## Method note worth keeping\n\nTwo error counts I reported on this branch came from grepping a `lean` log\nwhile the process was still writing to it. A truncated log contains no error\ntext and is indistinguishable from a clean build by grep alone. Guard every\nread with `while pgrep -x lean; do sleep; done`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-s6ap/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: frobenius-codim-universal.lean still has 8 errors after the 100-&gt;8 repair</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s6ap--gap-frobenius-codim-universallean-still-has-8-erro.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-s6ap--gap-frobenius-codim-universallean-still-has-8-erro.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-s6ap</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T12:55:42Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T13:20:25Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>State</h2>
+<p><code>content/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean</code>
+(928 lines) went <strong>100 errors → 8</strong> in PR #5533. It does <strong>not</strong> compile. The
+four defects fixed there were structural (see the commit); the eight left are
+genuine formalization work.</p>
+<pre><code> 83:17  typeclass instance problem is stuck (metavariables)
+ 93:35  rewrite failed: pattern not found
+222:44  unsolved goals
+468:83  unsolved goals
+603:46  unsolved goals
+784:2   simp failed with a nested error
+802:23  typeclass instance stuck
+854:23  typeclass instance stuck
+</code></pre>
+<p>Reproduce with <code>lean</code>-direct against a built import cone (see
+<code>local/lean-environment-setup</code> §"VERIFY a single file with lean-direct").</p>
+<h2>Why it matters more than one broken file</h2>
+<p>Three Lean files cite <code>QOU.BraidKnot.frobenius_codim_universal</code> in their
+docstrings as a result they rely on:</p>
+<ul>
+<li><code>quantum-observable-universes/quantum-observable-universe.lean:231</code></li>
+<li><code>quantum-universes/quantum-universe.lean:257</code></li>
+<li><code>lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean:259</code></li>
+</ul>
+<p>each saying the trace identity follows "by linearity of the trace". <strong>That
+theorem has never compiled.</strong> The citations are prose, not imports, so nothing
+detected it.</p>
+<p>There is no library twin — this sibling is the sole home, and the block's
+<code>lean.ref</code> (<code>qou:QOU.BraidKnot.frobenius_codim_universal</code>) resolves here. So
+this is not the shadowing class; it needs repairing where it is.</p>
+<h2>Likely shape of the remaining work</h2>
+<p>The three <code>typeclass instance problem is stuck</code> are probably one cause: the
+<code>∑ μ, …</code> notation over <code>[SemisimpleFrobeniusAlgebra Λ]</code> cannot infer the
+instance from an implicit <code>Λ</code>, so the sums need the instance or the index type
+made explicit. <code>93:35</code> is a <code>rw</code> whose pattern moved. The unsolved goals and
+the nested simp failure need reading per-site.</p>
+<h2>Do not</h2>
+<p>Do not "fix" this by weakening a statement, adding <code>sorry</code>, or concluding
+<code>True</code>. The <code>codim_block_contribution</code> / <code>frobenius_codim_universal</code> /
+<code>frobenius_codim_tau_invariant</code> chain is a real linear-algebra identity and
+should be provable as stated.</p>
+<h2>CLOSED 2026-08-23 — the file compiles</h2>
+<p><code>LEAN_EXIT=0</code>, <strong>0 errors, 0 sorries</strong>, 943 lines. Confirmed twice, both reads
+taken after <code>while pgrep -x lean; do sleep; done</code>.</p>
+<p>All eight listed above are gone:</p>
+<table>
+<thead>
+<tr>
+<th>listed error</th>
+<th>cause</th>
+<th>fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>83, 802, 854 stuck typeclass</td>
+<td><code>∑ μ,</code> / <code>∀ μ,</code> left <code>Λ</code> a metavariable, so <code>[SemisimpleFrobeniusAlgebra Λ]</code> could not resolve</td>
+<td>annotate <code>: Λ</code></td>
+</tr>
+<tr>
+<td>(revealed) <code>Finset.erase</code></td>
+<td><code>[DecidableEq Λ]</code> never bound</td>
+<td>add to both <code>gb_filtration_*</code></td>
+</tr>
+<tr>
+<td>(revealed) 4× type mismatch</td>
+<td><code>Finset.sum_erase_add</code> gives <code>∑ erase + f a</code>; every <code>show</code> wrote <code>f a + ∑ erase</code></td>
+<td><code>Finset.add_sum_erase</code></td>
+</tr>
+<tr>
+<td>93 rewrite failed</td>
+<td><code>mul_div_assoc</code> reached with the goal at <code>b / (a * b)</code> — product in the DENOMINATOR, nothing to fire on</td>
+<td><code>field_simp</code>; <code>_ha</code> renamed <code>ha</code>, it was never really unused</td>
+</tr>
+<tr>
+<td>222 unsolved</td>
+<td><code>simp</code> stopped at <code>1/1 + 1/1</code></td>
+<td><code>norm_num [heckeH2DimQ]</code></td>
+</tr>
+<tr>
+<td>468, 603, 784 unsolved</td>
+<td><strong>not</strong> what I first said — see below</td>
+<td><code>simp [div_eq_mul_inv]</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Retracting my own diagnosis of 468/603/784</h2>
+<p>I recorded that these needed <code>field_simp</code> with nonvanishing side conditions the
+statements lack, and that their unconditional truth was an open mathematical
+question. <strong>Both claims were false</strong>, and they were false because I reasoned
+about the goal rather than printing it.</p>
+<p>Printed, the two sides differ only in notation: <code>simp</code> normalises the left to
+<code>a⁻¹ * b⁻¹</code> while the right still reads <code>2 / (a * b)</code>. <code>div_eq_mul_inv</code>
+reconciles them, <code>ring</code> closes it. Unconditional. One lemma, all three cases.</p>
+<p><code>mul_inv</code> alongside it was reported unused at both sites and dropped.</p>
+<h2>The n=8 heartbeat</h2>
+<p><code>simp</code> over 22 branches of degree-7 Laurent expressions exceeds the default
+budget — deterministic timeout, not a proof gap. <code>set_option maxHeartbeats 1000000 in</code>, placed <strong>before</strong> the docstring; after it, the docstring is
+orphaned and the file will not parse. I made that exact mistake twice in this
+one file.</p>
+<h2>Method note worth keeping</h2>
+<p>Two error counts I reported on this branch came from grepping a <code>lean</code> log
+while the process was still writing to it. A truncated log contains no error
+text and is indistinguishable from a clean build by grep alone. Guard every
+read with <code>while pgrep -x lean; do sleep; done</code>.</p>
+
+</section>
+</body>
+</html>

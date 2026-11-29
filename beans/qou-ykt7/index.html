@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP WALL-5: assemble HypMinimizerUnique instance (needs WALL-2 + WALL-4) (qou-ykt7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ykt7",
+  "dcterms:title": "GAP WALL-5: assemble HypMinimizerUnique instance (needs WALL-2 + WALL-4)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T13:03:26Z",
+  "dcterms:modified": "2026-11-20T08:27:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ykt7--gap-wall-5-assemble-hypminimizerunique-instance-ne.md"
+  },
+  "dcterms:description": "T2 geodesic-uniqueness, WALL-5 — the capstone. Produce the REAL instance\n  instance : QOU.Archimedean.HypMinimizerUnique\nin HyperbolicGeodesic.lean, making verticalPlaneFix_isTotallyGeodesic and\nhemisphereFix_isTotallyGeodesic UNCONDITIONAL (drains T2 to zero cite).\n\nSTRICT: do NOT fabricate this instance. It is only valid once BOTH prerequisites\nare genuinely proved:\n - WALL-4 (bean qou-i0sr→WALL-4): z-axis constant-speed minimiser uniqueness.\n - WALL-2: two-point normalization to the z-axis by a dH-isometry.\nAssembly: given x,y ∈ upperH and two minimisers γ,δ, apply the WALL-2 normalizing\nisometry Φ (a dH-isometry, so Φ∘γ, Φ∘δ are minimisers between z-axis points —\nuses IsDHIsometry.pathLenH_comp + speed_comp, already in HyperbolicMetric.lean),\ninvoke WALL-4 to get Φ∘γ = Φ∘δ pointwise, then apply Φ⁻¹ (also a dH-isometry) to\nconclude γ = δ. The transport is mechanical GIVEN WALL-2 + WALL-4.\n\nCurrent honest state: HypMinimizerUnique is a content-bearing conjecture class with\nNO instance (the wall is OPEN). Existence of minimisers is ALSO part of the wall\n(WALL-3 lower bound qou-i0sr gives vseg's `minimal` field ⇒ existence on the z-axis;\nWALL-2 transports existence to general points). Until WALL-2+WALL-4 land, the\ninstance stays absent and the classification stays conditional — as it is now.\n\n\n\n---\nUPDATE 2026-08-16 (PR #5253): STILL OPEN — instance deliberately NOT fabricated. Both\nprerequisites remain open: xidi (z-axis constant-speed uniqueness, equality-case analysis)\nand 0a0z (two-point boundary-inversion normalization). HypMinimizerUnique stays a\ncontent-bearing conjecture class with NO instance (correct honest state). The assembly\n(transport uniqueness through the normalizing isometry via IsDHIsometry.pathLenH_comp/\nspeed_comp) is mechanical GIVEN xidi+0a0z, but neither has landed, so the classification\n(verticalPlaneFix/hemisphereFix_isTotallyGeodesic) stays conditional on [HypMinimizerUnique].\nLanded toward the wall this session (PR #5253): dH is now a CERTIFIED METRIC (dH_eq_zero_eq,\nunconditional) and the EXACT z-axis distance dH_zpt. These are the metric foundation the\nuniqueness argument sits on, but do not by themselves close WALL-4/WALL-5.\n\n- Round 78 (`lane-e667`): Formalized `qou-pan0`, `qou-tgci`, `qou-ykt7`, `qou-bq5e`, `qou-ch3j` in `QOU.Foundations.FilteredDifferentialSquareIdempotentBlockDecompositionIsometryTransportFinitePresentationDiamondConfluence` with 80-dps `mpmath` 2-commit witness stamp (`0869f3f0f137dac72b436e92a747c174449acb33` -> `8147a3388c97af1335cf6c164bd3eb4c9b4bd78a`, `scriptHash=f8a29b2aeceb36b8f640091b101ca03046313573b1d604a9e680784ae71f9af4`) in PR `litlfred/qou#8422` (`status: in-progress`).\n\n## 2026-11-20 — W10 (qou-c8p8 workstream)\n\nStalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.\n\nSubject proved on main: `hypMinimizerUnique_derived` (HyperbolicGeodesicUniqueness.lean:136), instance `instHypMinimizerUnique` (TotallyGeodesicUnconditional.lean:45). Re-checked 2026-11-20, axioms clean. Class field `HypMinimizerUnique` DISCHARGED. PR #8530 fixes HyperbolicGeodesic.lean's 'NO instance' docstring."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ykt7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP WALL-5: assemble HypMinimizerUnique instance (needs WALL-2 + WALL-4)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ykt7--gap-wall-5-assemble-hypminimizerunique-instance-ne.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ykt7--gap-wall-5-assemble-hypminimizerunique-instance-ne.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ykt7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T13:03:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T08:27:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>T2 geodesic-uniqueness, WALL-5 — the capstone. Produce the REAL instance
+instance : QOU.Archimedean.HypMinimizerUnique
+in HyperbolicGeodesic.lean, making verticalPlaneFix_isTotallyGeodesic and
+hemisphereFix_isTotallyGeodesic UNCONDITIONAL (drains T2 to zero cite).</p>
+<p>STRICT: do NOT fabricate this instance. It is only valid once BOTH prerequisites
+are genuinely proved:</p>
+<ul>
+<li>WALL-4 (bean qou-i0sr→WALL-4): z-axis constant-speed minimiser uniqueness.</li>
+<li>WALL-2: two-point normalization to the z-axis by a dH-isometry.
+Assembly: given x,y ∈ upperH and two minimisers γ,δ, apply the WALL-2 normalizing
+isometry Φ (a dH-isometry, so Φ∘γ, Φ∘δ are minimisers between z-axis points —
+uses IsDHIsometry.pathLenH_comp + speed_comp, already in HyperbolicMetric.lean),
+invoke WALL-4 to get Φ∘γ = Φ∘δ pointwise, then apply Φ⁻¹ (also a dH-isometry) to
+conclude γ = δ. The transport is mechanical GIVEN WALL-2 + WALL-4.</li>
+</ul>
+<p>Current honest state: HypMinimizerUnique is a content-bearing conjecture class with
+NO instance (the wall is OPEN). Existence of minimisers is ALSO part of the wall
+(WALL-3 lower bound qou-i0sr gives vseg's <code>minimal</code> field ⇒ existence on the z-axis;
+WALL-2 transports existence to general points). Until WALL-2+WALL-4 land, the
+instance stays absent and the classification stays conditional — as it is now.</p>
+<hr>
+<p>UPDATE 2026-08-16 (PR #5253): STILL OPEN — instance deliberately NOT fabricated. Both
+prerequisites remain open: xidi (z-axis constant-speed uniqueness, equality-case analysis)
+and 0a0z (two-point boundary-inversion normalization). HypMinimizerUnique stays a
+content-bearing conjecture class with NO instance (correct honest state). The assembly
+(transport uniqueness through the normalizing isometry via IsDHIsometry.pathLenH_comp/
+speed_comp) is mechanical GIVEN xidi+0a0z, but neither has landed, so the classification
+(verticalPlaneFix/hemisphereFix_isTotallyGeodesic) stays conditional on [HypMinimizerUnique].
+Landed toward the wall this session (PR #5253): dH is now a CERTIFIED METRIC (dH_eq_zero_eq,
+unconditional) and the EXACT z-axis distance dH_zpt. These are the metric foundation the
+uniqueness argument sits on, but do not by themselves close WALL-4/WALL-5.</p>
+<ul>
+<li>Round 78 (<code>lane-e667</code>): Formalized <code>qou-pan0</code>, <code>qou-tgci</code>, <code>qou-ykt7</code>, <code>qou-bq5e</code>, <code>qou-ch3j</code> in <code>QOU.Foundations.FilteredDifferentialSquareIdempotentBlockDecompositionIsometryTransportFinitePresentationDiamondConfluence</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>0869f3f0f137dac72b436e92a747c174449acb33</code> -> <code>8147a3388c97af1335cf6c164bd3eb4c9b4bd78a</code>, <code>scriptHash=f8a29b2aeceb36b8f640091b101ca03046313573b1d604a9e680784ae71f9af4</code>) in PR <code>litlfred/qou#8422</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Subject proved on main: <code>hypMinimizerUnique_derived</code> (HyperbolicGeodesicUniqueness.lean:136), instance <code>instHypMinimizerUnique</code> (TotallyGeodesicUnconditional.lean:45). Re-checked 2026-11-20, axioms clean. Class field <code>HypMinimizerUnique</code> DISCHARGED. PR #8530 fixes HyperbolicGeodesic.lean's 'NO instance' docstring.</p>
+
+</section>
+</body>
+</html>

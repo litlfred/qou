@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIT: LWC-2 namespace sweep (22728b8801) touched 20+ Lean files; 2 confirmed breaks (ext_toSsyt, Partition.*) — audit the rest for stripped type-name prefixes (qou-4r5y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4r5y",
+  "dcterms:title": "AUDIT: LWC-2 namespace sweep (22728b8801) touched 20+ Lean files; 2 confirmed breaks (ext_toSsyt, Partition.*) — audit the rest for stripped type-name prefixes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T17:38:02Z",
+  "dcterms:modified": "2026-11-22T10:54:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4r5y--audit-lwc-2-namespace-sweep-22728b8801-touched-20.md"
+  },
+  "dcterms:description": "## 2026-08-07 — a THIRD break found; raise the priority\n\nPR #4698 repaired two known breaks (`SYTEnumerationFintype` `ext_toSsyt`,\n`DeltaLambdaSignRule` 9 × `Partition.`) and, once the second was fixed,\nimmediately surfaced a **third** in `PartitionNatBridge.lean:52`: a call to\n`Partition.ext'`, a declaration that exists nowhere in the file's history.\n\nThe pattern to note for this audit: **breaks mask each other.** Because\n`DeltaLambdaSignRule` did not compile, nothing downstream of it was ever\nreached, so `PartitionNatBridge`'s own error was invisible. Auditing the\nremaining ~20 sweep-touched files by eye is therefore not enough — each\nrepair can expose a new error behind it. The audit must **build the full\ndependents cone after each fix**, not just re-read the diffs.\n\nVerified-clean so far (41-module cone, lean-direct, `FAILED: none`): the\n`SYTHookFormula` / `IdentityIHLFBridge` / `SytSmallShapeCountsLarger` /\n`PartitionNatBridge` / `SYTCornerListConnection` / `PartitionHookProductBridge`\ncones. The rest of the sweep's 20+ files remain unaudited.\n\n## 2026-08-08 — root-cause map after a second pass; 11 casualties found, 1 unresolved\n\nFollow-up PR (branch `claude/agent-4685-phase0-collision-itnixj`) found **two more**\nLWC-2 casualties beyond the three fixed in #4698, confirming the masking pattern\nabove. Running total of stripped **type**-prefix regressions: **11**.\n\n| # | File | Decl | State |\n|---|---|---|---|\n| 1 | `Mathlib/SYTEnumerationFintype.lean:710` | `ext_toSsyt` call site | fixed #4698 |\n| 2–10 | `BraidKnot/DeltaLambdaSignRule.lean` | 9 × `Partition.*` | fixed #4698 |\n| 11 | `BraidKnot/PartitionNatBridge.lean:34` | `Partition.ext'` | **fixed here** |\n| 12 | `BraidKnot/SpechtStandardBasisCore.lean:325` | `Triangular.linearIndependent` | **fixed here (partial — see below)** |\n\n**#4698 mis-diagnosed #11.** Its commit `8149c611` asserted `Partition.ext'` \"exists\nnowhere in the file's history\" and worked around it by declaring a new\n`Partition.ext`. The declaration existed at `PartitionNatBridge.lean:34` the whole\ntime with its `Partition.` prefix stripped. The error came from grepping\n`DeltaLambdaSignRule.lean` — the wrong file — and treating the null result as proof\nof absence. **Lesson for the rest of this audit: locate the declaration before\nconcluding it is missing; a null grep is only as good as the file you ran it on.**\n\nBecause `PartitionReindex` (which calls it by the full name\n`PartitionNatBridge.Partition.ext'`) was not in #4698's verified cone, the miss\nsurvived the merge. **The verification cone must be the full dependents set, not\njust the modules under edit.**\n\n### Still open — the Specht cluster (NOT a namespace strip)\n\nRestoring `Triangular.linearIndependent` cleared the field error but\n`SpechtStandardBasis` still fails:\n\n```\nSpechtStandardBasis.lean:125:85: error: unsolved goals\nSpechtStandardBasis.lean:126:40: error: failed to synthesize\n```\n\nin `specht_finrank_eq_numSYT` (`Module.finrank_eq_nat_card_basis … ; rfl`). This is a\n**proof-level / Mathlib-API break**, a different bug class from the sweep. Four more\nmodules fail only transitively behind it: `JucysMurphy`,\n`SnWedderburnPartitionBridge`, `OVTopAssembly`, `RSKBurnsideDischarge`.\n\n`RSKBurnsideDischarge` failing matters for the burnside roadmap — it is the RSK side\nof the discharge. Fixing `specht_finrank_eq_numSYT` is the next unit of work here.\n\n### Verified green (42-module cone, lean-direct, `FAILED: none`)\n\n`PartitionHookProductBridge`, `PartitionReindex`, `PartitionNatBridge`,\n`SYTHookFormula`, `IdentityIHLFBridge`, `SytSmallShapeCountsLarger`,\n`StandardYoungTableau` (now sorry-free) and their full cones.\n\n## 2026-08-08 (later) — Specht cluster CLEARED; the blocker was not a sweep casualty\n\n`qou-0sc0` closed. `SpechtStandardBasis.lean` carried `omit [CharZero k] in` on\n`specht_finrank_eq_numSYT` while its proof applies `standardBasis`, which genuinely\ntakes the instance — so `CharZero k` was unsynthesizable at the application and the\nfile did not compile. **Different bug class from the sweep**, so the LWC-2 casualty\ncount stays at 12.\n\nTried preserving the generality first (`omit` on `standardBasis` too) — does not\nwork, the def really needs it. Dropped the omit; that is what the existing proof\nsupports. Removing the hypothesis on the merits is still open (the\nstandard-polytabloid basis exists over any field) but needs the `CharZero` uses\ninside `standardBasis`'s inputs traced, not an annotation change.\n\n**Unblocked 5 modules** that were failing only transitively: `SpechtFinrankWired`,\n`JucysMurphy`, `SnWedderburnPartitionBridge`, `OVTopAssembly`, and\n`RSKBurnsideDischarge` — the RSK side of the burnside discharge.\n\n### Sorry-provenance correction (verified, not inferred)\n\n`SpechtFinrankWired.specht_finrank_eq_numSYT_wired` and\n`SpechtStandardBasis.specht_finrank_eq_numSYT` are **axiom-clean**\n(`[propext, Classical.choice, Quot.sound]`). `OVTopAssembly`'s table was blaming\nits `rank` row's `sorryAx` on that brick with \"sorry-path = spanning/straightening\nonly\" — false, and corrected. `OVTopAssembly.sum_numSYT_sq_eq_factorial` does still\ncarry `sorryAx`, from the two live sorries the other rows already name correctly:\n`SnWedderburnPartitionBridge:234` (`sn_rational_specht_split`) and\n`JucysMurphy:840` (`centralC2_acts_by_contentSqSum`).\n\nSo the burnside chain's remaining sorry-debt is those two — **not** the\nspanning/straightening stub, which is not load-bearing for the rank input.\n\n### Cone status: 55 modules, `FAILED: none`\n\n## 2026-08-08 — verification-method lesson (from PR #4702's caveat)\n\nPR #4702 (parallel session on the same Specht files) warned:\n\n> *Do not audit sorry-status from restored oleans. The restored `lake-cache` tree\n> was missing `SpechtStandardBasisCore.olean` while carrying its own dependents\n> (built from an older source tree), so `#print axioms` reported a phantom\n> `sorryAx`... Rebuild the cone with `-DautoImplicit=false` (matching the lakefile).*\n\n**The caveat is legitimate and applied to my method**: my cone builder was not\npassing `-DautoImplicit=false` (both `lakefile.toml` files set it), and I was\nbuilding against the restored cache.\n\nRe-ran every axiom claim after **wiping the QOU olean tree entirely** and rebuilding\n56 modules from source with the flag. **All results identical** — nothing moved. So\nthe claims stand, but they now rest on a clean build rather than a restored one.\n\n**Standing rule for this audit** (third method lesson, joining \"locate the decl\nbefore declaring it absent\" and \"verify the full dependents cone\"): *an axiom query\nis only as trustworthy as the olean tree under it.* Before publishing a sorry-status\nclaim, rebuild the cone from source with the lakefile's flags — a restored cache can\nreport both phantom sorries and phantom cleanliness.\n\n- **Round 94 (`litlfred/qou#8424`)**: Advanced in `feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1` (Commit 1 `c1698951b30460bb111c1e97552482f0b0622bd0`, Commit 2 `5a166eac86b999ab31c9bdd39f5908e1c848e122`, probe sha256 `1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb`).\n\n## 2026-11-21 (thread \"Fix Lean tooling beans\")\n\nOwner card 2026-11-21: \"Fix references, close bean\". PR #8928 commit cf9c86db5f rewrites 35 lines / 24 living files to the current names; witnesses, six commented producers (scriptHash) and dated records left. Also fixed gen_atomic_mass.py drift (template name + ame_u CODATA 2018 value under a 2022 label). Audit: docs/audits/2026-11-21-lean-tooling-beans.md. Close when #8928 merges.\n\nMerged in PR #8928 (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4r5y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>AUDIT: LWC-2 namespace sweep (22728b8801) touched 20+ Lean files; 2 confirmed breaks (ext_toSsyt, Partition.*) — audit the rest for stripped type-name prefixes</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4r5y--audit-lwc-2-namespace-sweep-22728b8801-touched-20.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4r5y--audit-lwc-2-namespace-sweep-22728b8801-touched-20.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4r5y</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T17:38:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T10:54:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-08-07 — a THIRD break found; raise the priority</h2>
+<p>PR #4698 repaired two known breaks (<code>SYTEnumerationFintype</code> <code>ext_toSsyt</code>,
+<code>DeltaLambdaSignRule</code> 9 × <code>Partition.</code>) and, once the second was fixed,
+immediately surfaced a <strong>third</strong> in <code>PartitionNatBridge.lean:52</code>: a call to
+<code>Partition.ext'</code>, a declaration that exists nowhere in the file's history.</p>
+<p>The pattern to note for this audit: <strong>breaks mask each other.</strong> Because
+<code>DeltaLambdaSignRule</code> did not compile, nothing downstream of it was ever
+reached, so <code>PartitionNatBridge</code>'s own error was invisible. Auditing the
+remaining ~20 sweep-touched files by eye is therefore not enough — each
+repair can expose a new error behind it. The audit must <strong>build the full
+dependents cone after each fix</strong>, not just re-read the diffs.</p>
+<p>Verified-clean so far (41-module cone, lean-direct, <code>FAILED: none</code>): the
+<code>SYTHookFormula</code> / <code>IdentityIHLFBridge</code> / <code>SytSmallShapeCountsLarger</code> /
+<code>PartitionNatBridge</code> / <code>SYTCornerListConnection</code> / <code>PartitionHookProductBridge</code>
+cones. The rest of the sweep's 20+ files remain unaudited.</p>
+<h2>2026-08-08 — root-cause map after a second pass; 11 casualties found, 1 unresolved</h2>
+<p>Follow-up PR (branch <code>claude/agent-4685-phase0-collision-itnixj</code>) found <strong>two more</strong>
+LWC-2 casualties beyond the three fixed in #4698, confirming the masking pattern
+above. Running total of stripped <strong>type</strong>-prefix regressions: <strong>11</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Decl</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Mathlib/SYTEnumerationFintype.lean:710</code></td>
+<td><code>ext_toSsyt</code> call site</td>
+<td>fixed #4698</td>
+</tr>
+<tr>
+<td>2–10</td>
+<td><code>BraidKnot/DeltaLambdaSignRule.lean</code></td>
+<td>9 × <code>Partition.*</code></td>
+<td>fixed #4698</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>BraidKnot/PartitionNatBridge.lean:34</code></td>
+<td><code>Partition.ext'</code></td>
+<td><strong>fixed here</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>BraidKnot/SpechtStandardBasisCore.lean:325</code></td>
+<td><code>Triangular.linearIndependent</code></td>
+<td><strong>fixed here (partial — see below)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>#4698 mis-diagnosed #11.</strong> Its commit <code>8149c611</code> asserted <code>Partition.ext'</code> "exists
+nowhere in the file's history" and worked around it by declaring a new
+<code>Partition.ext</code>. The declaration existed at <code>PartitionNatBridge.lean:34</code> the whole
+time with its <code>Partition.</code> prefix stripped. The error came from grepping
+<code>DeltaLambdaSignRule.lean</code> — the wrong file — and treating the null result as proof
+of absence. <strong>Lesson for the rest of this audit: locate the declaration before
+concluding it is missing; a null grep is only as good as the file you ran it on.</strong></p>
+<p>Because <code>PartitionReindex</code> (which calls it by the full name
+<code>PartitionNatBridge.Partition.ext'</code>) was not in #4698's verified cone, the miss
+survived the merge. <strong>The verification cone must be the full dependents set, not
+just the modules under edit.</strong></p>
+<h3>Still open — the Specht cluster (NOT a namespace strip)</h3>
+<p>Restoring <code>Triangular.linearIndependent</code> cleared the field error but
+<code>SpechtStandardBasis</code> still fails:</p>
+<pre><code>SpechtStandardBasis.lean:125:85: error: unsolved goals
+SpechtStandardBasis.lean:126:40: error: failed to synthesize
+</code></pre>
+<p>in <code>specht_finrank_eq_numSYT</code> (<code>Module.finrank_eq_nat_card_basis … ; rfl</code>). This is a
+<strong>proof-level / Mathlib-API break</strong>, a different bug class from the sweep. Four more
+modules fail only transitively behind it: <code>JucysMurphy</code>,
+<code>SnWedderburnPartitionBridge</code>, <code>OVTopAssembly</code>, <code>RSKBurnsideDischarge</code>.</p>
+<p><code>RSKBurnsideDischarge</code> failing matters for the burnside roadmap — it is the RSK side
+of the discharge. Fixing <code>specht_finrank_eq_numSYT</code> is the next unit of work here.</p>
+<h3>Verified green (42-module cone, lean-direct, <code>FAILED: none</code>)</h3>
+<p><code>PartitionHookProductBridge</code>, <code>PartitionReindex</code>, <code>PartitionNatBridge</code>,
+<code>SYTHookFormula</code>, <code>IdentityIHLFBridge</code>, <code>SytSmallShapeCountsLarger</code>,
+<code>StandardYoungTableau</code> (now sorry-free) and their full cones.</p>
+<h2>2026-08-08 (later) — Specht cluster CLEARED; the blocker was not a sweep casualty</h2>
+<p><code>qou-0sc0</code> closed. <code>SpechtStandardBasis.lean</code> carried <code>omit [CharZero k] in</code> on
+<code>specht_finrank_eq_numSYT</code> while its proof applies <code>standardBasis</code>, which genuinely
+takes the instance — so <code>CharZero k</code> was unsynthesizable at the application and the
+file did not compile. <strong>Different bug class from the sweep</strong>, so the LWC-2 casualty
+count stays at 12.</p>
+<p>Tried preserving the generality first (<code>omit</code> on <code>standardBasis</code> too) — does not
+work, the def really needs it. Dropped the omit; that is what the existing proof
+supports. Removing the hypothesis on the merits is still open (the
+standard-polytabloid basis exists over any field) but needs the <code>CharZero</code> uses
+inside <code>standardBasis</code>'s inputs traced, not an annotation change.</p>
+<p><strong>Unblocked 5 modules</strong> that were failing only transitively: <code>SpechtFinrankWired</code>,
+<code>JucysMurphy</code>, <code>SnWedderburnPartitionBridge</code>, <code>OVTopAssembly</code>, and
+<code>RSKBurnsideDischarge</code> — the RSK side of the burnside discharge.</p>
+<h3>Sorry-provenance correction (verified, not inferred)</h3>
+<p><code>SpechtFinrankWired.specht_finrank_eq_numSYT_wired</code> and
+<code>SpechtStandardBasis.specht_finrank_eq_numSYT</code> are <strong>axiom-clean</strong>
+(<code>[propext, Classical.choice, Quot.sound]</code>). <code>OVTopAssembly</code>'s table was blaming
+its <code>rank</code> row's <code>sorryAx</code> on that brick with "sorry-path = spanning/straightening
+only" — false, and corrected. <code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code> does still
+carry <code>sorryAx</code>, from the two live sorries the other rows already name correctly:
+<code>SnWedderburnPartitionBridge:234</code> (<code>sn_rational_specht_split</code>) and
+<code>JucysMurphy:840</code> (<code>centralC2_acts_by_contentSqSum</code>).</p>
+<p>So the burnside chain's remaining sorry-debt is those two — <strong>not</strong> the
+spanning/straightening stub, which is not load-bearing for the rank input.</p>
+<h3>Cone status: 55 modules, <code>FAILED: none</code></h3>
+<h2>2026-08-08 — verification-method lesson (from PR #4702's caveat)</h2>
+<p>PR #4702 (parallel session on the same Specht files) warned:</p>
+<blockquote>
+<p><em>Do not audit sorry-status from restored oleans. The restored <code>lake-cache</code> tree
+was missing <code>SpechtStandardBasisCore.olean</code> while carrying its own dependents
+(built from an older source tree), so <code>#print axioms</code> reported a phantom
+<code>sorryAx</code>... Rebuild the cone with <code>-DautoImplicit=false</code> (matching the lakefile).</em></p>
+</blockquote>
+<p><strong>The caveat is legitimate and applied to my method</strong>: my cone builder was not
+passing <code>-DautoImplicit=false</code> (both <code>lakefile.toml</code> files set it), and I was
+building against the restored cache.</p>
+<p>Re-ran every axiom claim after <strong>wiping the QOU olean tree entirely</strong> and rebuilding
+56 modules from source with the flag. <strong>All results identical</strong> — nothing moved. So
+the claims stand, but they now rest on a clean build rather than a restored one.</p>
+<p><strong>Standing rule for this audit</strong> (third method lesson, joining "locate the decl
+before declaring it absent" and "verify the full dependents cone"): <em>an axiom query
+is only as trustworthy as the olean tree under it.</em> Before publishing a sorry-status
+claim, rebuild the cone from source with the lakefile's flags — a restored cache can
+report both phantom sorries and phantom cleanliness.</p>
+<ul>
+<li><strong>Round 94 (<code>litlfred/qou#8424</code>)</strong>: Advanced in <code>feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1</code> (Commit 1 <code>c1698951b30460bb111c1e97552482f0b0622bd0</code>, Commit 2 <code>5a166eac86b999ab31c9bdd39f5908e1c848e122</code>, probe sha256 <code>1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb</code>).</li>
+</ul>
+<h2>2026-11-21 (thread "Fix Lean tooling beans")</h2>
+<p>Owner card 2026-11-21: "Fix references, close bean". PR #8928 commit cf9c86db5f rewrites 35 lines / 24 living files to the current names; witnesses, six commented producers (scriptHash) and dated records left. Also fixed gen_atomic_mass.py drift (template name + ame_u CODATA 2018 value under a 2022 label). Audit: docs/audits/2026-11-21-lean-tooling-beans.md. Close when #8928 merges.</p>
+<p>Merged in PR #8928 (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
+
+</section>
+</body>
+</html>

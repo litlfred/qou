@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>threerow_qcross_trend_probe runs D arithmetic under a C narrative and prints 2.0 is not an integer (qou-qdtk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qdtk",
+  "dcterms:title": "threerow_qcross_trend_probe runs D arithmetic under a C narrative and prints 2.0 is not an integer",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T11:50:30Z",
+  "dcterms:modified": "2026-08-25T21:13:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qdtk--threerow-qcross-trend-probe-runs-d-arithmetic-unde.md"
+  },
+  "dcterms:description": "CONFIRMED 2026-08-25, measured. Audit:\ndocs/audits/2026-08-25-ylambda-threerow-frame-audit.md\nTool: computations/audits/ylambda_threerow_frame_audit.py\n\nTHE DEFECT. The probe's docstring, its `_D_wenzl`, its `U_STAR` and its\nline-223 symbolic identity all describe convention **C**:\n\n    Q^r = u^3/D(u),  D(u) = -u^6-u^4+u^3+u^2+1,  u* = 1.13068544546204,\n    r(q0) = 2.5995\n\nIts code calls `_wenzl_constants`, which on main returns convention **D**.\nMeasured side by side at q0:\n\n    Q^r from the corpus (LIVE)             1.517953249818345896  = Q^2 => r = 2.0\n    Q^r = u^3/D(u)  (the probe's own text) 1.720251751213844854       => r = 2.5995\n\nWHAT IT PRINTS AS A RESULT.\n\n  * `r(1.45) = 2.0  <- COMPLEX => OFF-BRANCH` -- prints 2.0 and labels it\n    complex. Under D, Q^r = Q^2 is entire: no pole, so q* does not exist and\n    the \"real-level branch\" is all of q > 0.\n  * The level-integer ladder q_k (r(q_k) = k) prints r = 2.0 at EVERY rung,\n    q_2 through q_10.\n  * `r(q0) = 2.0 not in Z` -- FALSE as printed. Under C, r = 2.5995 not in Z\n    was the real claim; under D it inverts.\n  * Its headline object G_n(q) = sum_{ell(lambda)>=3} y_lambda * Delta_lambda\n    is identically zero (max|y| on that stratum: 3.34e-43 at n=9, floor\n    2.21e-34). The measured crossing list is IDENTICAL for every n from 3 to\n    21 -- an n-dependent object does not give an n-independent answer; a\n    bisect-on-sign-change over round-off does.\n\nSCOPE: (a), about THIS PROBE. It does not refute the general-r mathematics the\nprobe describes -- the Q^r = u^3/D(u) family is a legitimate object -- it says\nthe probe is NOT COMPUTING IT. Two honest dispositions, and it cannot stay as\nit is:\n\n  1. Correct the narrative to D. The object becomes trivially zero and the\n     probe's question dissolves; say so and retire it.\n  2. Re-pin the arithmetic to the general-r family explicitly, and register the\n     probe as an off-canon comparison in the trace-convention registry.\n\nWhoever takes it should also re-read #4829 and the UNIT-2 sibling\n(threerow_crossing_a_dependence_probe), since this probe issues a CORRECTION to\nUNIT-2 about crossings \"above q*\" -- and q* does not exist under D, so that\ncorrection is C-frame too.\n\nNOT the same as qou-58w3 (he4-two-row-dominance pinning a C-era 866/1000) --\nthat is a separate instance of the same class, already open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qdtk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>threerow_qcross_trend_probe runs D arithmetic under a C narrative and prints 2.0 is not an integer</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qdtk--threerow-qcross-trend-probe-runs-d-arithmetic-unde.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qdtk--threerow-qcross-trend-probe-runs-d-arithmetic-unde.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qdtk</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T11:50:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T21:13:59Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>CONFIRMED 2026-08-25, measured. Audit:
+docs/audits/2026-08-25-ylambda-threerow-frame-audit.md
+Tool: computations/audits/ylambda_threerow_frame_audit.py</p>
+<p>THE DEFECT. The probe's docstring, its <code>_D_wenzl</code>, its <code>U_STAR</code> and its
+line-223 symbolic identity all describe convention <strong>C</strong>:</p>
+<pre><code>Q^r = u^3/D(u),  D(u) = -u^6-u^4+u^3+u^2+1,  u* = 1.13068544546204,
+r(q0) = 2.5995
+</code></pre>
+<p>Its code calls <code>_wenzl_constants</code>, which on main returns convention <strong>D</strong>.
+Measured side by side at q0:</p>
+<pre><code>Q^r from the corpus (LIVE)             1.517953249818345896  = Q^2 => r = 2.0
+Q^r = u^3/D(u)  (the probe's own text) 1.720251751213844854       => r = 2.5995
+</code></pre>
+<p>WHAT IT PRINTS AS A RESULT.</p>
+<ul>
+<li><code>r(1.45) = 2.0  &#x3C;- COMPLEX => OFF-BRANCH</code> -- prints 2.0 and labels it
+complex. Under D, Q^r = Q^2 is entire: no pole, so q* does not exist and
+the "real-level branch" is all of q > 0.</li>
+<li>The level-integer ladder q_k (r(q_k) = k) prints r = 2.0 at EVERY rung,
+q_2 through q_10.</li>
+<li><code>r(q0) = 2.0 not in Z</code> -- FALSE as printed. Under C, r = 2.5995 not in Z
+was the real claim; under D it inverts.</li>
+<li>Its headline object G_n(q) = sum_{ell(lambda)>=3} y_lambda * Delta_lambda
+is identically zero (max|y| on that stratum: 3.34e-43 at n=9, floor
+2.21e-34). The measured crossing list is IDENTICAL for every n from 3 to
+21 -- an n-dependent object does not give an n-independent answer; a
+bisect-on-sign-change over round-off does.</li>
+</ul>
+<p>SCOPE: (a), about THIS PROBE. It does not refute the general-r mathematics the
+probe describes -- the Q^r = u^3/D(u) family is a legitimate object -- it says
+the probe is NOT COMPUTING IT. Two honest dispositions, and it cannot stay as
+it is:</p>
+<ol>
+<li>Correct the narrative to D. The object becomes trivially zero and the
+probe's question dissolves; say so and retire it.</li>
+<li>Re-pin the arithmetic to the general-r family explicitly, and register the
+probe as an off-canon comparison in the trace-convention registry.</li>
+</ol>
+<p>Whoever takes it should also re-read #4829 and the UNIT-2 sibling
+(threerow_crossing_a_dependence_probe), since this probe issues a CORRECTION to
+UNIT-2 about crossings "above q*" -- and q* does not exist under D, so that
+correction is C-frame too.</p>
+<p>NOT the same as qou-58w3 (he4-two-row-dominance pinning a C-era 866/1000) --
+that is a separate instance of the same class, already open.</p>
+
+</section>
+</body>
+</html>

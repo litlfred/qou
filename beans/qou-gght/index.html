@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front 3: adopt SU(3)_c / SU(3)_f in the notation register and sweep the eightfold chapter (qou-gght)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gght",
+  "dcterms:title": "Front 3: adopt SU(3)_c / SU(3)_f in the notation register and sweep the eightfold chapter",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:37:53Z",
+  "dcterms:modified": "2026-09-03T16:15:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-icj2/",
+    "dcterms:identifier": "qou-icj2",
+    "dcterms:title": "Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gght--front-3-adopt-su3-c-su3-f-in-the-notation-register.md"
+  },
+  "dcterms:description": "## 2026-09-03 — convention adopted and chapter swept (sub-agent, PR #6458; uncommitted, parent commits)\n\n**Convention.** Colour SU(3) is `$\\mathrm{SU}(3)_{\\mathrm{c}}$`; flavour SU(3) is\n`$\\mathrm{SU}(3)_{\\mathrm{f}}$` (roman lowercase subscripts, matching `h_{\\mathrm{A}}`\nand `\\chi_{\\mathrm{eu}}`). Bare `$\\mathrm{SU}(3)$` is permitted only for a\nrepresentation-theoretic statement true of any SU(3). A sentence deliberately\ncomparing the two carries both subscripts. Reason: `eightfold-open-problems` item 4\nasks whether the two are the same, different, or groupoid-dual; a shared glyph\npresupposes an answer.\n\n**Register.** One row added to `notation/notation-register-table7-data.md`\n(\"Flavour vs colour $\\mathrm{SU}(3)$\", font \"roman subscript\", inserted above the\n\"Mass (categorical)\" row). One bullet added to `notation/notation-collisions.md`\nimmediately after the `$H_q$ alone` bullet, in its style; it records the legacy\nspellings `SU(3)_c` / `SU(3)_L` / `SU(3)_R` (`observations/color-superconductivity-borromean.md`,\nchiral CFL sentence) and `SU(3)_color` (three `docs/` audit/ledger files) as legacy,\nnot swept.\n\n**Per-site table** (32 sites, 12 files; `file:line → decision → reason`; line numbers post-edit):\n\n| site | decision | reason |\n|---|---|---|\n| `a2-from-three-strands.md:10` | f | \"flavour SU(3)\" Schur–Weyl partner on the fibre |\n| `color-su3-from-g2.md:176` | c | \"adjoint of SU(3) / gluon octet\" table row |\n| `color-su3-from-g2.md:181` | c | Günaydin–Gürsey `SU(3) ⊂ G₂` |\n| `decuplet-equal-spacing.md:65` | f | \"every SU(3) multiplet\" = flavour multiplets |\n| `dictionary-flavor-layer.md:50` | f | \"standard SU(3) flavour assignments\" |\n| `eightfold-intro.md:20` | f | \"sl₃ of flavour SU(3)\" |\n| `eightfold-intro.md:35` | f | \"every flavour-SU(3) statement\" |\n| `eightfold-intro.md:57` | c | \"the color SU(3) gauge algebra from octonionic stabilisation\" |\n| `eightfold-intro.md:76` | **bare** | \"SU(3) representation theory — cited, not re-derived\" (ambient mathematics) |\n| `eightfold-intro.md:82` | f | \"does not derive flavour SU(3)\" |\n| `eightfold-intro.md:86` | **bare** | literally \"true of any SU(3)\" |\n| `eightfold-open-problems.md:18` | **bare** | \"standard SU(3) representation theory\" for 3⊗3̄ = 8⊕1 |\n| `eightfold-open-problems.md:29` | c | the cited SU(3)-irreducibility input is the octonionic SU(3) ⊂ G₂ decomposition |\n| `eightfold-open-problems.md:31` | c | `S⁶ = G₂/SU(3)` |\n| `eightfold-open-problems.md:32` | **both** | table row \"Flavour vs. colour\" now reads `(SU(3)_f vs. SU(3)_c)` |\n| `eightfold-open-problems.md:60` | c | \"a colour SU(3) candidate\" |\n| `eightfold-open-problems.md:63` | c | same input as line 29 |\n| `eightfold-open-problems.md:65` | f | \"whether it yields *flavour* SU(3) is untested\" |\n| `eightfold-open-problems.md:178` | c | `SU(3) ⊂ G₂ = Aut(𝕆)` |\n| `eightfold-open-problems.md:182` | c | `S⁶ = G₂/SU(3)` |\n| `eightfold-open-problems.md:187` | c | \"The octonionic SU(3) is colour\" (item 4, deliberate comparison, c half) |\n| `eightfold-open-problems.md:188` | f | \"requires flavour SU(3)\" (item 4, f half) |\n| `meson-mass-splitting.md:40` | f | plain-text `SU(3)` → `$\\mathrm{SU}(3)_{\\mathrm{f}}$`; GMO flavour physics |\n| `meson-mass-splitting.md:52` | f | \"first-order SU(3) breaking\" via λ₈ = flavour breaking |\n| `meson-octet-decomposition.md:6` | f | \"the flavor SU(3) classification\" |\n| `meson-octet-decomposition.md:57` | **bare** | \"a theorem of SU(3) representation theory\" |\n| `schur-weyl-eightfold.md:120` | c | \"non-self-dual triple from SU(3) ⊂ G₂\" |\n| `schur-weyl-eightfold.md:135–136` | f (+c added) | \"*flavour* SU(3)_f (not just colour SU(3)_c)\" — deliberate comparison, so the parenthetical gained an explicit `_c` (one new occurrence) |\n| `u-spin-coleman-glashow.md:1` | f | \"the flavour SU(3) contains two further SU(2)\" |\n| `vector-meson-nonet.md:3` | f | \"identical SU(3) content\" of the two nonets |\n| `vector-meson-nonet.md:7` | f | \"no SU(3)-symmetric statement distinguishes them\" |\n| `vector-meson-nonet.md:33` | f | \"not a failure of SU(3)\" (GMO flavour symmetry) |\n\nCounts: **11 c, 16 f, 4 bare-standard, 1 both** (= 32 sites); plus one added `_c` at\n`schur-weyl-eightfold.md:136`. Post-edit occurrences: 30 subscripted, 4 bare.\n\n**Left bare and why.** Four sites (`eightfold-intro.md:76`, `:86`,\n`eightfold-open-problems.md:18`, `meson-octet-decomposition.md:57`) are statements\nabout SU(3) representation theory as ambient mathematics (\"true of any SU(3)\",\n\"a theorem of SU(3) representation theory\"); the convention keeps those bare.\n\n**Render-QA gate.**\n- Preflight grep battery (balanced `$`/`$$`/`{}`/`\\bigl`–`\\bigr`/`\\begin`–`\\end`, no\n  `\\operatorname`, no `+`/`-`/`*`-leading line inside `$$`): clean on 12 of 13 files.\n  `u-spin-coleman-glashow.md:12–13` flags `- \\bigl(` / `+ \\bigl(` inside a `$$`\n  block — **pre-existing in HEAD**, not on a line I touched, and the pipeline renders\n  it (below). Left as is; noted as a battery-vs-renderer disagreement.\n- Pipeline render: `render-latex.ts` has no CLI entry, so I drove\n  `markdownToLatex` + `validateLatexAst` directly (scratch script) on all 13 files:\n  all 13 `valid`, 0 AST errors.\n- `qa-sweep` (full criterion set, no `--only`) on all 13 blocks: 3–6 s each, all exit 0.\n  Findings are all pre-existing (already at the same severity in the HEAD sidecars):\n  `voice-unicode-crash` at `eightfold-open-problems.md:30` (`…` U+2026) and\n  `notation-collisions.md:87` (`→` U+2192) — both lines present in HEAD;\n  `voice-author-notes-pollution` (open-problems:30, collisions:41);\n  `framework-canonical` (collisions:24, the `$H_q$` bullet);\n  `detangler-no-forward-ref` (meson-mass-splitting.ts). My added lines carry only\n  `—` (U+2014), which the existing bullets already use.\n- `scripts/run-validate.ts content/quantum-observable-universe`: **exit 0**,\n  14 pre-existing issues, none in `eightfold-way/` or `notation/`.\n\n**Trap.** A concurrent parent-session edit (bean `qou-lvux`/`qou-8fl1`: lean.ref\nrepoint in `color-su3-from-g2.ts`, plus `docs/sm-eightfold-derivation-cheat-sheet.md`\nand `.beans/qou-8fl1--*.md`) landed at 04:55Z, after my sweep of that block; I re-ran\n`qa-sweep` on `color-su3-from-g2.md` so its sidecar ts-hash matches the live `.ts`.\nAny further `.ts` edit there re-stales it.\n\nCompleted 2026-09-03: PR #6458 rebase-merged to main at bf97976176."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-gght/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Front 3: adopt SU(3)_c / SU(3)_f in the notation register and sweep the eightfold chapter</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gght--front-3-adopt-su3-c-su3-f-in-the-notation-register.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gght--front-3-adopt-su3-c-su3-f-in-the-notation-register.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gght</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-icj2/">Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)</a> <code>qou-icj2</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:37:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T16:15:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-09-03 — convention adopted and chapter swept (sub-agent, PR #6458; uncommitted, parent commits)</h2>
+<p><strong>Convention.</strong> Colour SU(3) is <code>$\mathrm{SU}(3)_{\mathrm{c}}$</code>; flavour SU(3) is
+<code>$\mathrm{SU}(3)_{\mathrm{f}}$</code> (roman lowercase subscripts, matching <code>h_{\mathrm{A}}</code>
+and <code>\chi_{\mathrm{eu}}</code>). Bare <code>$\mathrm{SU}(3)$</code> is permitted only for a
+representation-theoretic statement true of any SU(3). A sentence deliberately
+comparing the two carries both subscripts. Reason: <code>eightfold-open-problems</code> item 4
+asks whether the two are the same, different, or groupoid-dual; a shared glyph
+presupposes an answer.</p>
+<p><strong>Register.</strong> One row added to <code>notation/notation-register-table7-data.md</code>
+("Flavour vs colour $\mathrm{SU}(3)$", font "roman subscript", inserted above the
+"Mass (categorical)" row). One bullet added to <code>notation/notation-collisions.md</code>
+immediately after the <code>$H_q$ alone</code> bullet, in its style; it records the legacy
+spellings <code>SU(3)_c</code> / <code>SU(3)_L</code> / <code>SU(3)_R</code> (<code>observations/color-superconductivity-borromean.md</code>,
+chiral CFL sentence) and <code>SU(3)_color</code> (three <code>docs/</code> audit/ledger files) as legacy,
+not swept.</p>
+<p><strong>Per-site table</strong> (32 sites, 12 files; <code>file:line → decision → reason</code>; line numbers post-edit):</p>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>decision</th>
+<th>reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a2-from-three-strands.md:10</code></td>
+<td>f</td>
+<td>"flavour SU(3)" Schur–Weyl partner on the fibre</td>
+</tr>
+<tr>
+<td><code>color-su3-from-g2.md:176</code></td>
+<td>c</td>
+<td>"adjoint of SU(3) / gluon octet" table row</td>
+</tr>
+<tr>
+<td><code>color-su3-from-g2.md:181</code></td>
+<td>c</td>
+<td>Günaydin–Gürsey <code>SU(3) ⊂ G₂</code></td>
+</tr>
+<tr>
+<td><code>decuplet-equal-spacing.md:65</code></td>
+<td>f</td>
+<td>"every SU(3) multiplet" = flavour multiplets</td>
+</tr>
+<tr>
+<td><code>dictionary-flavor-layer.md:50</code></td>
+<td>f</td>
+<td>"standard SU(3) flavour assignments"</td>
+</tr>
+<tr>
+<td><code>eightfold-intro.md:20</code></td>
+<td>f</td>
+<td>"sl₃ of flavour SU(3)"</td>
+</tr>
+<tr>
+<td><code>eightfold-intro.md:35</code></td>
+<td>f</td>
+<td>"every flavour-SU(3) statement"</td>
+</tr>
+<tr>
+<td><code>eightfold-intro.md:57</code></td>
+<td>c</td>
+<td>"the color SU(3) gauge algebra from octonionic stabilisation"</td>
+</tr>
+<tr>
+<td><code>eightfold-intro.md:76</code></td>
+<td><strong>bare</strong></td>
+<td>"SU(3) representation theory — cited, not re-derived" (ambient mathematics)</td>
+</tr>
+<tr>
+<td><code>eightfold-intro.md:82</code></td>
+<td>f</td>
+<td>"does not derive flavour SU(3)"</td>
+</tr>
+<tr>
+<td><code>eightfold-intro.md:86</code></td>
+<td><strong>bare</strong></td>
+<td>literally "true of any SU(3)"</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:18</code></td>
+<td><strong>bare</strong></td>
+<td>"standard SU(3) representation theory" for 3⊗3̄ = 8⊕1</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:29</code></td>
+<td>c</td>
+<td>the cited SU(3)-irreducibility input is the octonionic SU(3) ⊂ G₂ decomposition</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:31</code></td>
+<td>c</td>
+<td><code>S⁶ = G₂/SU(3)</code></td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:32</code></td>
+<td><strong>both</strong></td>
+<td>table row "Flavour vs. colour" now reads <code>(SU(3)_f vs. SU(3)_c)</code></td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:60</code></td>
+<td>c</td>
+<td>"a colour SU(3) candidate"</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:63</code></td>
+<td>c</td>
+<td>same input as line 29</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:65</code></td>
+<td>f</td>
+<td>"whether it yields <em>flavour</em> SU(3) is untested"</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:178</code></td>
+<td>c</td>
+<td><code>SU(3) ⊂ G₂ = Aut(𝕆)</code></td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:182</code></td>
+<td>c</td>
+<td><code>S⁶ = G₂/SU(3)</code></td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:187</code></td>
+<td>c</td>
+<td>"The octonionic SU(3) is colour" (item 4, deliberate comparison, c half)</td>
+</tr>
+<tr>
+<td><code>eightfold-open-problems.md:188</code></td>
+<td>f</td>
+<td>"requires flavour SU(3)" (item 4, f half)</td>
+</tr>
+<tr>
+<td><code>meson-mass-splitting.md:40</code></td>
+<td>f</td>
+<td>plain-text <code>SU(3)</code> → <code>$\mathrm{SU}(3)_{\mathrm{f}}$</code>; GMO flavour physics</td>
+</tr>
+<tr>
+<td><code>meson-mass-splitting.md:52</code></td>
+<td>f</td>
+<td>"first-order SU(3) breaking" via λ₈ = flavour breaking</td>
+</tr>
+<tr>
+<td><code>meson-octet-decomposition.md:6</code></td>
+<td>f</td>
+<td>"the flavor SU(3) classification"</td>
+</tr>
+<tr>
+<td><code>meson-octet-decomposition.md:57</code></td>
+<td><strong>bare</strong></td>
+<td>"a theorem of SU(3) representation theory"</td>
+</tr>
+<tr>
+<td><code>schur-weyl-eightfold.md:120</code></td>
+<td>c</td>
+<td>"non-self-dual triple from SU(3) ⊂ G₂"</td>
+</tr>
+<tr>
+<td><code>schur-weyl-eightfold.md:135–136</code></td>
+<td>f (+c added)</td>
+<td>"<em>flavour</em> SU(3)_f (not just colour SU(3)_c)" — deliberate comparison, so the parenthetical gained an explicit <code>_c</code> (one new occurrence)</td>
+</tr>
+<tr>
+<td><code>u-spin-coleman-glashow.md:1</code></td>
+<td>f</td>
+<td>"the flavour SU(3) contains two further SU(2)"</td>
+</tr>
+<tr>
+<td><code>vector-meson-nonet.md:3</code></td>
+<td>f</td>
+<td>"identical SU(3) content" of the two nonets</td>
+</tr>
+<tr>
+<td><code>vector-meson-nonet.md:7</code></td>
+<td>f</td>
+<td>"no SU(3)-symmetric statement distinguishes them"</td>
+</tr>
+<tr>
+<td><code>vector-meson-nonet.md:33</code></td>
+<td>f</td>
+<td>"not a failure of SU(3)" (GMO flavour symmetry)</td>
+</tr>
+</tbody>
+</table>
+<p>Counts: <strong>11 c, 16 f, 4 bare-standard, 1 both</strong> (= 32 sites); plus one added <code>_c</code> at
+<code>schur-weyl-eightfold.md:136</code>. Post-edit occurrences: 30 subscripted, 4 bare.</p>
+<p><strong>Left bare and why.</strong> Four sites (<code>eightfold-intro.md:76</code>, <code>:86</code>,
+<code>eightfold-open-problems.md:18</code>, <code>meson-octet-decomposition.md:57</code>) are statements
+about SU(3) representation theory as ambient mathematics ("true of any SU(3)",
+"a theorem of SU(3) representation theory"); the convention keeps those bare.</p>
+<p><strong>Render-QA gate.</strong></p>
+<ul>
+<li>Preflight grep battery (balanced <code>$</code>/<code>$$</code>/<code>{}</code>/<code>\bigl</code>–<code>\bigr</code>/<code>\begin</code>–<code>\end</code>, no
+<code>\operatorname</code>, no <code>+</code>/<code>-</code>/<code>*</code>-leading line inside <code>$$</code>): clean on 12 of 13 files.
+<code>u-spin-coleman-glashow.md:12–13</code> flags <code>- \bigl(</code> / <code>+ \bigl(</code> inside a <code>$$</code>
+block — <strong>pre-existing in HEAD</strong>, not on a line I touched, and the pipeline renders
+it (below). Left as is; noted as a battery-vs-renderer disagreement.</li>
+<li>Pipeline render: <code>render-latex.ts</code> has no CLI entry, so I drove
+<code>markdownToLatex</code> + <code>validateLatexAst</code> directly (scratch script) on all 13 files:
+all 13 <code>valid</code>, 0 AST errors.</li>
+<li><code>qa-sweep</code> (full criterion set, no <code>--only</code>) on all 13 blocks: 3–6 s each, all exit 0.
+Findings are all pre-existing (already at the same severity in the HEAD sidecars):
+<code>voice-unicode-crash</code> at <code>eightfold-open-problems.md:30</code> (<code>…</code> U+2026) and
+<code>notation-collisions.md:87</code> (<code>→</code> U+2192) — both lines present in HEAD;
+<code>voice-author-notes-pollution</code> (open-problems:30, collisions:41);
+<code>framework-canonical</code> (collisions:24, the <code>$H_q$</code> bullet);
+<code>detangler-no-forward-ref</code> (meson-mass-splitting.ts). My added lines carry only
+<code>—</code> (U+2014), which the existing bullets already use.</li>
+<li><code>scripts/run-validate.ts content/quantum-observable-universe</code>: <strong>exit 0</strong>,
+14 pre-existing issues, none in <code>eightfold-way/</code> or <code>notation/</code>.</li>
+</ul>
+<p><strong>Trap.</strong> A concurrent parent-session edit (bean <code>qou-lvux</code>/<code>qou-8fl1</code>: lean.ref
+repoint in <code>color-su3-from-g2.ts</code>, plus <code>docs/sm-eightfold-derivation-cheat-sheet.md</code>
+and <code>.beans/qou-8fl1--*.md</code>) landed at 04:55Z, after my sweep of that block; I re-ran
+<code>qa-sweep</code> on <code>color-su3-from-g2.md</code> so its sidecar ts-hash matches the live <code>.ts</code>.
+Any further <code>.ts</code> edit there re-stales it.</p>
+<p>Completed 2026-09-03: PR #6458 rebase-merged to main at bf97976176.</p>
+
+</section>
+</body>
+</html>

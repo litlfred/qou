@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>43 beans carry status 'done', which is off-vocabulary and reads as OPEN work (qou-20vg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-20vg",
+  "dcterms:title": "43 beans carry status 'done', which is off-vocabulary and reads as OPEN work",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-26T10:51:09Z",
+  "dcterms:modified": "2026-09-26T11:08:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w3yy/",
+    "dcterms:identifier": "qou-w3yy",
+    "dcterms:title": "EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-20vg--43-beans-carry-status-done-which-is-off-vocabulary.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26. This one has a live cost, not just untidiness.**\n\n`beans create`/`update` accept exactly five statuses: `in-progress`, `todo`,\n`draft`, `completed`, `scrapped` (from `beans update --help`). **43 beans carry\n`done`**, which is not one of them — set by hand-editing the `.md` front matter\nrather than through the CLI.\n\n## Why it costs something\n\n```\nbeans list --status completed  ->  2704\nbeans list --status done       ->    43\ndefault `beans list`           ->  includes all 43\n```\n\nSo the 43 are **excluded from the finished set and present in the default\nlisting**. `AGENTS.md` work-plan §4 (the 5-minute idle trigger) walks open beans\nfor backlog; these 43 are finished work sitting in that queue. Same shape as the\n14,688-duplicate incident (`qou-2ryn`): the cost is not clutter, it is that the\npolicy reading the queue is reading noise.\n\nSample: `qou-7ylg` (\"BUG: main is RED on validate\"), `vrfw`, `vpth`, `qou-argp`,\n`qou-rc7b`, `qou-c1wr`.\n\nAlso off-vocabulary: `open` (3 beans) and `''` (1 bean). The empty one will not\nmatch any `--status` filter at all.\n\n## The fix, and why it is safe\n\n`beans update <id> --status completed` for the 43, `--status todo` for the 3\n`open`, and the 1 empty needs a look before assigning. This is\n**derived-from-corpus** (exemption 2 of the ASK-THE-OWNER rule): the CLI's own\n`--help` fixes the vocabulary, and a reviewer checks it by re-running the two\ncounts above.\n\n**But read each `done` bean before flipping it.** `done` and `completed` are\nplainly the same intent, yet three of the six sampled titles are phrased as\nopen defects (\"BUG: main is RED\", \"BUILD COVERAGE: lake build reaches only 853\nof 1618\"). If any of those describes a condition that is still true, the right\nstatus is `todo`, not `completed` — and flipping it to `completed` would bury a\nlive bug. **Rule 13a** also applies: any of these tracking an open conjecture\nmust not be completed at all. So this is 47 individual reads, not one sed.\n\n**Default if nobody acts:** the 43 stay in the open queue and the idle policy\nkeeps ranking them.\n\n\n\n## FIXED 2026-09-26 — 47 statuses migrated, and 13 deliberately NOT closed\n\nOff-vocabulary status count **47 → 0**. Final distribution: in-progress 578,\ntodo 1870, draft 1, completed 2738, scrapped 154.\n\nSplit **34 → completed, 13 → todo**, decided per-bean rather than by sed, exactly\nas this bean's own caution demanded. The rule used: a bean whose body still\ncarries a live open-signal, and whose title does not itself declare closure, goes\nto `todo` — because a bean wrongly left open costs one idle-pass glance while a\nbean wrongly closed **buries work**.\n\nKept open: `fwr10`, `fwr6`, `htw2`, `qou-7ylg`, `qou-argp`, `qou-mlgp`,\n`qou-pdgc`, `qou-rc7b`, `qou-slvl`, `qou-vbjg`, `qou-xdwp`, `qou-xzd5`,\n`qou-yos9`.\n\n### A blind spot worth recording, because it nearly closed live work\n\nMy first open-signal pattern matched only `still open|remains open|not done|open\nconjecture|blocked on`. `qou-xzd5`'s tail reads *\"An `n ≥ 2` instance **remains\nunbuilt** anywhere in the tree, which is the real missing infra the manuscript\nkeeps citing\"* — plainly open, and **invisible** to that pattern. It was in the\nclose set until a spot-check caught it. Widening to include `remains\nunbuilt|remains missing|still missing|not yet proved|the real missing|what\nremains open` moved it. One more instance of the detector-blindness class: an\nunknown spelling, found by checking a positive rather than by trusting a zero.\n\nI also tried a **positional** heuristic first (is the last open-signal in the\nfinal 30% of the body?) and **rejected it**: it called `qou-xdwp` close-able when\nline 34 of 59 is a live `## Still open` section *heading*. A numeric proxy for a\nstructural fact — taxonomy row 30."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-20vg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>43 beans carry status 'done', which is off-vocabulary and reads as OPEN work</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-20vg--43-beans-carry-status-done-which-is-off-vocabulary.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-20vg--43-beans-carry-status-done-which-is-off-vocabulary.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-20vg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-w3yy/">EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate</a> <code>qou-w3yy</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T10:51:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:08:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-09-26. This one has a live cost, not just untidiness.</strong></p>
+<p><code>beans create</code>/<code>update</code> accept exactly five statuses: <code>in-progress</code>, <code>todo</code>,
+<code>draft</code>, <code>completed</code>, <code>scrapped</code> (from <code>beans update --help</code>). <strong>43 beans carry
+<code>done</code></strong>, which is not one of them — set by hand-editing the <code>.md</code> front matter
+rather than through the CLI.</p>
+<h2>Why it costs something</h2>
+<pre><code>beans list --status completed  ->  2704
+beans list --status done       ->    43
+default `beans list`           ->  includes all 43
+</code></pre>
+<p>So the 43 are <strong>excluded from the finished set and present in the default
+listing</strong>. <code>AGENTS.md</code> work-plan §4 (the 5-minute idle trigger) walks open beans
+for backlog; these 43 are finished work sitting in that queue. Same shape as the
+14,688-duplicate incident (<code>qou-2ryn</code>): the cost is not clutter, it is that the
+policy reading the queue is reading noise.</p>
+<p>Sample: <code>qou-7ylg</code> ("BUG: main is RED on validate"), <code>vrfw</code>, <code>vpth</code>, <code>qou-argp</code>,
+<code>qou-rc7b</code>, <code>qou-c1wr</code>.</p>
+<p>Also off-vocabulary: <code>open</code> (3 beans) and <code>''</code> (1 bean). The empty one will not
+match any <code>--status</code> filter at all.</p>
+<h2>The fix, and why it is safe</h2>
+<p><code>beans update &#x3C;id> --status completed</code> for the 43, <code>--status todo</code> for the 3
+<code>open</code>, and the 1 empty needs a look before assigning. This is
+<strong>derived-from-corpus</strong> (exemption 2 of the ASK-THE-OWNER rule): the CLI's own
+<code>--help</code> fixes the vocabulary, and a reviewer checks it by re-running the two
+counts above.</p>
+<p><strong>But read each <code>done</code> bean before flipping it.</strong> <code>done</code> and <code>completed</code> are
+plainly the same intent, yet three of the six sampled titles are phrased as
+open defects ("BUG: main is RED", "BUILD COVERAGE: lake build reaches only 853
+of 1618"). If any of those describes a condition that is still true, the right
+status is <code>todo</code>, not <code>completed</code> — and flipping it to <code>completed</code> would bury a
+live bug. <strong>Rule 13a</strong> also applies: any of these tracking an open conjecture
+must not be completed at all. So this is 47 individual reads, not one sed.</p>
+<p><strong>Default if nobody acts:</strong> the 43 stay in the open queue and the idle policy
+keeps ranking them.</p>
+<h2>FIXED 2026-09-26 — 47 statuses migrated, and 13 deliberately NOT closed</h2>
+<p>Off-vocabulary status count <strong>47 → 0</strong>. Final distribution: in-progress 578,
+todo 1870, draft 1, completed 2738, scrapped 154.</p>
+<p>Split <strong>34 → completed, 13 → todo</strong>, decided per-bean rather than by sed, exactly
+as this bean's own caution demanded. The rule used: a bean whose body still
+carries a live open-signal, and whose title does not itself declare closure, goes
+to <code>todo</code> — because a bean wrongly left open costs one idle-pass glance while a
+bean wrongly closed <strong>buries work</strong>.</p>
+<p>Kept open: <code>fwr10</code>, <code>fwr6</code>, <code>htw2</code>, <code>qou-7ylg</code>, <code>qou-argp</code>, <code>qou-mlgp</code>,
+<code>qou-pdgc</code>, <code>qou-rc7b</code>, <code>qou-slvl</code>, <code>qou-vbjg</code>, <code>qou-xdwp</code>, <code>qou-xzd5</code>,
+<code>qou-yos9</code>.</p>
+<h3>A blind spot worth recording, because it nearly closed live work</h3>
+<p>My first open-signal pattern matched only <code>still open|remains open|not done|open conjecture|blocked on</code>. <code>qou-xzd5</code>'s tail reads <em>"An <code>n ≥ 2</code> instance <strong>remains
+unbuilt</strong> anywhere in the tree, which is the real missing infra the manuscript
+keeps citing"</em> — plainly open, and <strong>invisible</strong> to that pattern. It was in the
+close set until a spot-check caught it. Widening to include <code>remains unbuilt|remains missing|still missing|not yet proved|the real missing|what remains open</code> moved it. One more instance of the detector-blindness class: an
+unknown spelling, found by checking a positive rather than by trusting a zero.</p>
+<p>I also tried a <strong>positional</strong> heuristic first (is the last open-signal in the
+final 30% of the body?) and <strong>rejected it</strong>: it called <code>qou-xdwp</code> close-able when
+line 34 of 59 is a live <code>## Still open</code> section <em>heading</em>. A numeric proxy for a
+structural fact — taxonomy row 30.</p>
+
+</section>
+</body>
+</html>

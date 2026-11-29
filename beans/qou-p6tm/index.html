@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NS vector 2: vortex-line topology (helicity, linking, reconnection) via braid machinery (qou-p6tm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p6tm",
+  "dcterms:title": "NS vector 2: vortex-line topology (helicity, linking, reconnection) via braid machinery",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-12T20:57:49Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vo9t/",
+    "dcterms:identifier": "qou-vo9t",
+    "dcterms:title": "Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p6tm--ns-vector-2-vortex-line-topology-helicity-linking.md"
+  },
+  "dcterms:description": "Owner (2026-10-12): pursue NS attack vectors 1, 2, 3 and 5 (unforced NS). This bean is v2. Formalize first: a genuine Lean core lemma where one exists, honest conditional statements otherwise, and an audit doc.\n\n## 2026-10-13 — v2 tranche result (branch `ns-v2`)\n\n- **Lean:** `QOU/FluidDynamics/VortexLinkTopology.lean`, sorry-free, lean-direct exit 0; axioms are only propext/choice/Quot.sound. It builds a strand-labelled signed crossing matrix on braid words and proves: invariance under R2, the braid relation and far commutation (plus context propagation); a crossing change moves `C` by exactly `−2 sgn e` on its pair only, so `lk` moves by ∓1; mutual helicity moves by exactly `−2 sgn e Γₐ Γ_b`; Hopf `decide` checks.\n- **Verdict:** this is a genuine Euler-level obstruction, conditional on the cited Helmholtz–Kelvin transport. It is scope-(a) negative for NS, because viscous reconnection changes linking smoothly (Kleckner–Irvine 2013; Scheeler et al. PNAS 2014 show link helicity is converted to coiling). The viscous version gives only a lower bound, `∫‖ω‖‖∇ω‖ ≥ |ΓₐΓ_b|/ν`, during reconnection. That is not a regularity route.\n- **Audit:** `docs/audits/2026-10-12-ns-v2-vortex-topology.md`.\n- **Still open (bean stays open):** Markov-I / non-pure component linking; `helicity-physical.md` wording (\"smooth evolution cannot alter total helicity\") is Euler-only and needs a scoping note from the block owner.\n\n## 2026-10-13: Q2 done (owner \"Q2 y\"), commit 95b9e7719a on `ns-q2q3`\n\nThe three content blocks are now scoped to Euler. Minimal edits, in the existing voice:\n- `helicity-physical.md`: \"Smooth evolution cannot alter the total helicity\" now reads *smooth inviscid (Euler)*. Added the NS identity `dH/dt = -2nu int omega . curl omega` and the smooth-NS reconnection result (`enciso2017`).\n- `vortex-reconnection.md`: removed the presupposed \"classical reconnection singularity\". It now states the Euler obstruction and the smooth NS reconnection (Enciso-Luca-Peralta-Salas, Adv. Math. 309 (2017) 452-486). The helicity bullet cites the sorry-free Lean results (`QOU.FluidDynamics.VortexLink.crossingChange_lk`, `crossingChange_mutualHelicity`, `mutualHelicity_R2`, `mutualHelicity_braid`) and `scheeler2014` for the linking-to-coiling transfer.\n- `helicity-conservation.md` item 3: the trefoil sentence is now a framing statement. A single tube gives `Gamma^2 (Wr + Tw) = Gamma^2 Lk`, which vanishes only for a zero-framed tube, and either knot admits one (`moffatt-ricca-helicity`).\n- New refs: `enciso2017` (DOI 10.1016/j.aim.2017.01.025, checked by web search), `ebin-marsden1970` (no DOI recorded).\n- Gate: render preflight balanced. One pre-existing defect is not mine and not fixed: the writhe/twist/linking display in `helicity-conservation.md` has `+` at the start of lines inside `$$`. run-validate shows no fluid-dynamics issue. qa-sweep run; the remaining fail/warn entries are pre-existing (dated 2026-07/08) and on unedited text.\n- Still open, so the bean stays open: Markov-I / non-pure component linking.\n\n\n**2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):** in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.\n\n## 2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)\n\nSuperseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.\nOpen item 'Markov-I / non-pure component linking' is now PROVED on branch claude/vortex-markov-i-2026-11-21 (commit 830342938, issue #8808, PR pending owner approval): QOU/FluidDynamics/VortexLinkMarkov.lean. run_relabel, rotate_letter, rotate, run_inv_append, and markovI_conj: for g w g⁻¹ a label permutation e carries every component assignment κ of its closure to one (κ ∘ e) of the closure of w with all component crossing sums equal; this covers non-pure braids. lean-direct -DautoImplicit=false exit 0, no warnings, #print axioms [propext, Classical.choice, Quot.sound] on all seven headline declarations. Still open: Markov II (stabilisation). ('Trefoil' in this bean is a vortex-tube framing example, not the electron.)"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-p6tm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NS vector 2: vortex-line topology (helicity, linking, reconnection) via braid machinery</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p6tm--ns-vector-2-vortex-line-topology-helicity-linking.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-p6tm--ns-vector-2-vortex-line-topology-helicity-linking.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-p6tm</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-12T20:57:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner (2026-10-12): pursue NS attack vectors 1, 2, 3 and 5 (unforced NS). This bean is v2. Formalize first: a genuine Lean core lemma where one exists, honest conditional statements otherwise, and an audit doc.</p>
+<h2>2026-10-13 — v2 tranche result (branch <code>ns-v2</code>)</h2>
+<ul>
+<li><strong>Lean:</strong> <code>QOU/FluidDynamics/VortexLinkTopology.lean</code>, sorry-free, lean-direct exit 0; axioms are only propext/choice/Quot.sound. It builds a strand-labelled signed crossing matrix on braid words and proves: invariance under R2, the braid relation and far commutation (plus context propagation); a crossing change moves <code>C</code> by exactly <code>−2 sgn e</code> on its pair only, so <code>lk</code> moves by ∓1; mutual helicity moves by exactly <code>−2 sgn e Γₐ Γ_b</code>; Hopf <code>decide</code> checks.</li>
+<li><strong>Verdict:</strong> this is a genuine Euler-level obstruction, conditional on the cited Helmholtz–Kelvin transport. It is scope-(a) negative for NS, because viscous reconnection changes linking smoothly (Kleckner–Irvine 2013; Scheeler et al. PNAS 2014 show link helicity is converted to coiling). The viscous version gives only a lower bound, <code>∫‖ω‖‖∇ω‖ ≥ |ΓₐΓ_b|/ν</code>, during reconnection. That is not a regularity route.</li>
+<li><strong>Audit:</strong> <code>docs/audits/2026-10-12-ns-v2-vortex-topology.md</code>.</li>
+<li><strong>Still open (bean stays open):</strong> Markov-I / non-pure component linking; <code>helicity-physical.md</code> wording ("smooth evolution cannot alter total helicity") is Euler-only and needs a scoping note from the block owner.</li>
+</ul>
+<h2>2026-10-13: Q2 done (owner "Q2 y"), commit 95b9e7719a on <code>ns-q2q3</code></h2>
+<p>The three content blocks are now scoped to Euler. Minimal edits, in the existing voice:</p>
+<ul>
+<li><code>helicity-physical.md</code>: "Smooth evolution cannot alter the total helicity" now reads <em>smooth inviscid (Euler)</em>. Added the NS identity <code>dH/dt = -2nu int omega . curl omega</code> and the smooth-NS reconnection result (<code>enciso2017</code>).</li>
+<li><code>vortex-reconnection.md</code>: removed the presupposed "classical reconnection singularity". It now states the Euler obstruction and the smooth NS reconnection (Enciso-Luca-Peralta-Salas, Adv. Math. 309 (2017) 452-486). The helicity bullet cites the sorry-free Lean results (<code>QOU.FluidDynamics.VortexLink.crossingChange_lk</code>, <code>crossingChange_mutualHelicity</code>, <code>mutualHelicity_R2</code>, <code>mutualHelicity_braid</code>) and <code>scheeler2014</code> for the linking-to-coiling transfer.</li>
+<li><code>helicity-conservation.md</code> item 3: the trefoil sentence is now a framing statement. A single tube gives <code>Gamma^2 (Wr + Tw) = Gamma^2 Lk</code>, which vanishes only for a zero-framed tube, and either knot admits one (<code>moffatt-ricca-helicity</code>).</li>
+<li>New refs: <code>enciso2017</code> (DOI 10.1016/j.aim.2017.01.025, checked by web search), <code>ebin-marsden1970</code> (no DOI recorded).</li>
+<li>Gate: render preflight balanced. One pre-existing defect is not mine and not fixed: the writhe/twist/linking display in <code>helicity-conservation.md</code> has <code>+</code> at the start of lines inside <code>$$</code>. run-validate shows no fluid-dynamics issue. qa-sweep run; the remaining fail/warn entries are pre-existing (dated 2026-07/08) and on unedited text.</li>
+<li>Still open, so the bean stays open: Markov-I / non-pure component linking.</li>
+</ul>
+<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):</strong> in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.</p>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
+Open item 'Markov-I / non-pure component linking' is now PROVED on branch claude/vortex-markov-i-2026-11-21 (commit 830342938, issue #8808, PR pending owner approval): QOU/FluidDynamics/VortexLinkMarkov.lean. run_relabel, rotate_letter, rotate, run_inv_append, and markovI_conj: for g w g⁻¹ a label permutation e carries every component assignment κ of its closure to one (κ ∘ e) of the closure of w with all component crossing sums equal; this covers non-pure braids. lean-direct -DautoImplicit=false exit 0, no warnings, #print axioms [propext, Classical.choice, Quot.sound] on all seven headline declarations. Still open: Markov II (stabilisation). ('Trefoil' in this bean is a vortex-tube framing example, not the electron.)</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: new refuted-class row C15 + ledger update + coordinate w/ 5nx8+s5bb (2x2i)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2x2i",
+  "dcterms:title": "Docs: new refuted-class row C15 + ledger update + coordinate w/ 5nx8+s5bb",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T11:48:04Z",
+  "dcterms:modified": "2026-09-04T07:40:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2x2i--docs-new-refuted-class-row-c15-ledger-update-coord.md"
+  },
+  "dcterms:description": "2026-07-13: refuted-class row added as C19 (NOT C15 — C15 taken by Borromean class PR #3536). Scope-tagged per AGENTS.md: odd m & m=2 scope-(b) unconditional (integer-u grading + forbidden c1 rung PR #1602); even m=4,6 scope-(b) on the ζ₄-faithful arm, conditional on conj:binding-qbeta-complex-volume, citing the new Lean lemma. STILL OPEN: unconditional even-m refutation needs Arm-1 symbolic probe qbeta_fmap_power_class_prune.py — NOT run (no-scan discipline). Left in-progress.\n\n\n## 2026-09-04 — CLOSED: the blocker was already resolved, and the ledger row is current\n\nThis bean's one open item read: *\"STILL OPEN: unconditional even-m refutation needs\nArm-1 symbolic probe `qbeta_fmap_power_class_prune.py` — NOT run (no-scan\ndiscipline).\"*\n\n**It was run.** `computations/probes/qbeta-fmap-power-class-prune.witness.json`,\n`computedAt` 2026-08-30, `allPassed: true`. Every obstruction fires with an exact\nclosed form and `exact_match: true`:\n\n| m | verdict | coefficient |\n|---|---|---|\n| 1 | REFUTED — leading half-integer `u_L^{1/2}` | `-5/4` |\n| 2 | REFUTED — forbidden c₁ rung, `a₁² ` | `25/16` |\n| 3 | REFUTED — leading half-integer `u_L^{3/2}` | `-125/64` |\n| **4** | **REFUTED unconditional** — sub-leading odd-ε, `m·a₁³·a₂` | `1625/128` |\n| 5 | REFUTED — leading half-integer `u_L^{5/2}` | `-3125/1024` |\n| **6** | **REFUTED unconditional** — sub-leading odd-ε, `m·a₁⁵·a₂` | `121875/4096` |\n\nSo the even-m arm no longer rests on `conj:binding-qbeta-complex-volume`; the\nhalf-integer obstruction at **sub-leading** order does it unconditionally, and the\nζ₄ arm now stands as an independent conditional confirmation rather than as the\nonly route.\n\n**And the ledger row is already correct.** C19 in\n[`2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md`](../docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md)\nreads *\"REFUTED — FULL CLASS, scope-(b) UNCONDITIONAL … odd m, m=2, and m=4,6 all\nunconditional; the ζ₄ arm stands as an independent conditional confirmation for\neven m.\"* Nothing to write.\n\n**One dating note, recorded so it is not read as a discrepancy:** the row cites the\nArm-1 probe as executed 2026-07-13 (PR #3781) while the witness `computedAt` is\n2026-08-30. That is a later regeneration of the same probe, not a second result —\nthe coefficients are the ones the row quotes.\n\nMarked completed: the row exists, is scope-tagged, and its stated blocker is gone."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/2x2i/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Docs: new refuted-class row C15 + ledger update + coordinate w/ 5nx8+s5bb</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2x2i--docs-new-refuted-class-row-c15-ledger-update-coord.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/2x2i--docs-new-refuted-class-row-c15-ledger-update-coord.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>2x2i</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-06T11:48:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T07:40:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>2026-07-13: refuted-class row added as C19 (NOT C15 — C15 taken by Borromean class PR #3536). Scope-tagged per AGENTS.md: odd m &#x26; m=2 scope-(b) unconditional (integer-u grading + forbidden c1 rung PR #1602); even m=4,6 scope-(b) on the ζ₄-faithful arm, conditional on conj:binding-qbeta-complex-volume, citing the new Lean lemma. STILL OPEN: unconditional even-m refutation needs Arm-1 symbolic probe qbeta_fmap_power_class_prune.py — NOT run (no-scan discipline). Left in-progress.</p>
+<h2>2026-09-04 — CLOSED: the blocker was already resolved, and the ledger row is current</h2>
+<p>This bean's one open item read: <em>"STILL OPEN: unconditional even-m refutation needs
+Arm-1 symbolic probe <code>qbeta_fmap_power_class_prune.py</code> — NOT run (no-scan
+discipline)."</em></p>
+<p><strong>It was run.</strong> <code>computations/probes/qbeta-fmap-power-class-prune.witness.json</code>,
+<code>computedAt</code> 2026-08-30, <code>allPassed: true</code>. Every obstruction fires with an exact
+closed form and <code>exact_match: true</code>:</p>
+<table>
+<thead>
+<tr>
+<th>m</th>
+<th>verdict</th>
+<th>coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>REFUTED — leading half-integer <code>u_L^{1/2}</code></td>
+<td><code>-5/4</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>REFUTED — forbidden c₁ rung, <code>a₁² </code></td>
+<td><code>25/16</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>REFUTED — leading half-integer <code>u_L^{3/2}</code></td>
+<td><code>-125/64</code></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>REFUTED unconditional</strong> — sub-leading odd-ε, <code>m·a₁³·a₂</code></td>
+<td><code>1625/128</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>REFUTED — leading half-integer <code>u_L^{5/2}</code></td>
+<td><code>-3125/1024</code></td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>REFUTED unconditional</strong> — sub-leading odd-ε, <code>m·a₁⁵·a₂</code></td>
+<td><code>121875/4096</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the even-m arm no longer rests on <code>conj:binding-qbeta-complex-volume</code>; the
+half-integer obstruction at <strong>sub-leading</strong> order does it unconditionally, and the
+ζ₄ arm now stands as an independent conditional confirmation rather than as the
+only route.</p>
+<p><strong>And the ledger row is already correct.</strong> C19 in
+<a href="../docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md"><code>2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md</code></a>
+reads <em>"REFUTED — FULL CLASS, scope-(b) UNCONDITIONAL … odd m, m=2, and m=4,6 all
+unconditional; the ζ₄ arm stands as an independent conditional confirmation for
+even m."</em> Nothing to write.</p>
+<p><strong>One dating note, recorded so it is not read as a discrepancy:</strong> the row cites the
+Arm-1 probe as executed 2026-07-13 (PR #3781) while the witness <code>computedAt</code> is
+2026-08-30. That is a later regeneration of the same probe, not a second result —
+the coefficients are the ones the row quotes.</p>
+<p>Marked completed: the row exists, is scope-tagged, and its stated blocker is gone.</p>
+
+</section>
+</body>
+</html>

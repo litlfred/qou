@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jhym",
+  "dcterms:title": "PI: Weierstrass factors -> canonical product -> Hadamard factorization",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T07:04:15Z",
+  "dcterms:modified": "2026-08-08T07:05:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jhym--pi-weierstrass-factors-canonical-product-hadamard.md"
+  },
+  "dcterms:description": "Three sorries in `QOU/Mathlib/HadamardFactorization.lean`, a single chain,\nINDEPENDENT of the tableau work (P1-P5) — can proceed in parallel.\n\n- `norm_one_sub_weierstrassFactor_le` (131) — ‖1 − Eₚ(z)‖ ≤ ‖z‖^{p+1} for\n  ‖z‖ ≤ 1. The convergence-critical estimate. File: \"Not elementary.\"\n  Follows from Eₚ(z) = 1 − Σ_{k>p} a_k z^k with a_k ≥ 0, Σ a_k = 1.\n- `multipliable_canonicalProduct` (141) — needs the above plus the\n  log-summability criterion for infinite products.\n- `hadamard_factorization` (161) — Hadamard's theorem itself.\n\nMathlib has 0 files matching Hadamard or weierstrassFactor. Do them in\norder; the first is the smallest and unblocks the second.\n\n## Reasons for Scrapping\n\nDuplicate. This work was already tracked, in more detail and further\nalong, before I filed this — I created it without checking for existing\nbeans first, which the project guidance explicitly requires.\n\nCanonical trackers:\n- `sp00` — EPIC: Specht/S_n formalization program, phase-ordered with\n  children sp01–sp09. Already records `specht_submodule_dichotomy` (James\n  submodule theorem) as fully sorry-free since 2026-07-05, and carries the\n  real critical path: sp01 form_nondegenerate → specht_isSimple;\n  sp02 straightening + sp03 triangular-relocation → sp04 finrank=numSYT;\n  sp05 pairwise_noniso + sp06 exhausts → sp07; sp09 is the FRT\n  hook-length brick.\n- `qou-0ap1` — EPIC: Sₙ rep-theory infra build-out (Specht / SYT /\n  hook-length / seminormal).\n- `qou-v4if` / `qou-n4pv` — the Hadamard chain, already carrying the\n  actual proof route for the PI-2 Weierstrass estimate.\n- `qou-lbth` — complex-analysis Mathlib gaps.\n\nNothing here is lost: `qou-joo5` keeps the cross-cutting audit of all 14\nsorries and now points at these."
+}

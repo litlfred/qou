@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raw-float64 ratchet scans computations/ only — docs/audits/scripts/ witnesses are ungated (5 carry raw floats) (qou-irzg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-irzg",
+  "dcterms:title": "raw-float64 ratchet scans computations/ only — docs/audits/scripts/ witnesses are ungated (5 carry raw floats)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T02:49:47Z",
+  "dcterms:modified": "2026-08-21T16:12:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-irzg--raw-float64-ratchet-scans-computations-only-docsau.md"
+  },
+  "dcterms:description": "## Evidence\n\n`scripts/precision-gates.sh --changed` on a branch touching only\n`docs/audits/scripts/` reports:\n\n    precision-gates: no witness or computations/ script touched — skipped.\n\nThat is correct behaviour for the script as written, and it is the problem: the\nraw-float64 ratchet's scan root is `computations/`, so every witness under\n`docs/audits/scripts/` is outside the NO-FLOAT64 discipline. Audit probes emit\nwitnesses there routinely — this session alone added three.\n\nScanning that directory by hand (JSON walk for Python `float` instances) found\n**5 witnesses carrying raw float64**, none of them from this arc:\n\n| witness | raw floats |\n|---|---|\n| `qbeta-action-qsqrt3-saddle-probe` | 8 |\n| `qbeta-ohtsuki-deformed-meridian-rungs` | 6 |\n| `keystone-wlambda-unitarity-normalization-gate` | 4 |\n| `qbeta-ohtsuki-deformed-kappa5-phase-test` | 1 |\n| `qbeta-ohtsuki-deformed-kappa3-tall-ladder` | 1 |\n\nSeveral are `max_loss_digits` / `c_ratios` — diagnostic magnitudes rather than\nphysical predictions, so the *harm* may be low. The *gap* is not: nothing stops\na q₀-bearing prediction landing there ungated, and the directory is where\naudit probes naturally write.\n\n## Two separable pieces\n\n1. **Widen the ratchet's scan root** to include `docs/audits/scripts/`. Cheap.\n   Expect it to go red immediately on the five above — which is the point, but\n   means it needs a baseline decision, not a one-line patch.\n2. **Drain the five.** Belongs to whichever arc owns those probes, per the\n   prepare-merge rule that inherited red is not the current branch's regression.\n\nFound while running `/prepare-merge` step 4b on PR #5060. Not fixed there: the\nbranch introduced no red, and widening a ratchet mid-merge would have made the\ngate's first run red on someone else's witnesses.\n\n## Still open, and it grew — re-measured 2026-08-19\n\nPiece 1 (widen the scan) shipped: `witness_raw_float64_audit.py` takes\n`--scan-root`, and `scripts/precision-gates.sh` runs the audits tree as an\nADVISORY gate. `--rebaseline` is refused alongside `--scan-root`, so the\ntempting shortcut is closed.\n\nPiece 2 (drain the five) is **not** done, and is now **six**:\n\n|  n | witness |\n|---:|---|\n| 8 | `qbeta-action-qsqrt3-saddle-probe` |\n| 6 | `qbeta-ohtsuki-deformed-meridian-rungs` |\n| 6 | `wlambda_normalisation_census`  **<- NEW since this bean was filed** |\n| 4 | `keystone-wlambda-unitarity-normalization-gate` |\n| 1 | `qbeta-ohtsuki-deformed-kappa3-tall-ladder` |\n| 1 | `qbeta-ohtsuki-deformed-kappa5-phase-test` |\n\nThat the count went 5 -> 6 while the tree was advisory is the argument for\nflipping it blocking: advisory reports a gap, it does not hold one. The gate\ncomment already states the flip condition (\"once the five are drained\"); the\ncondition should now read six, and the drain still belongs to the arcs owning\nthose probes rather than to this bean.\n\nNote the newcomer is a `.py`-named witness in a tree of `-`-named ones, so a\ndrain sweep keyed on the `qbeta-*` prefix would miss it.\n\n## Piece 1 CLOSED — the gate is BLOCKING and green (2026-08-19)\n\nThe blocker was never that the six were undrained. It was that the ratchet had\n**no memory for this tree**: `raw-float64-baseline.json`'s 1572 entries are all\n`computations/` paths, so every witness under `docs/audits/scripts/` read as\nNEW on every run, forever. A ratchet with no memory is red on arrival, and a\ngate red on arrival gets skipped — the rule `precision-gates.sh` states at the\ntop.\n\nThat is the **`_output_name` defect (qou-pgdw) one step removed**. When that\nbug was fixed the OUTPUT name was scoped to the scan root; the BASELINE was\nleft global. `_baseline_path()` now derives it the same way, so this tree gets\n`raw-float64-baseline--docs-audits-scripts.json` (6 files / 26 fields) and the\ncorpus baseline is untouched.\n\nThis is **establishing coverage where there was none**, not silencing a\nregression in a tree that already had it — the distinction the drains-never-grow\nrule turns on. `--rebaseline` with `--scan-root` was refused before precisely\nbecause it would have written into the corpus baseline; that is now\nunreachable from a non-default root, so the refusal was relaxed to permit a\nroot's own file.\n\nVerified before flipping, because a gate that cannot be shown to fire is a\nno-op:\n\n| check | result |\n|---|---|\n| audits tree green now | exit **0** |\n| planted dirty witness | exit **1**, names it |\n| after removing it | exit **0** |\n| corpus run unaffected | 1572 baseline, NEW 0, REGRESSED 0 |\n| whole gate family | **all blocking gates green** |\n\nWhy flip rather than wait for the drain: the count grew **5 -> 6** while the\ntree was advisory. Advisory REPORTS a gap; it does not HOLD one. The next\n`wlambda_normalisation_census` now fails on arrival.\n\n## Piece 2 still open, and still not mine\n\nThe six baselined witnesses (26 fields) belong to the arcs owning those probes:\n\n- 8 `max_loss_digits` (3 qbeta-ohtsuki probes) — precision *diagnostics*, the\n  same class as the `compute_wall_sec` telemetry drained in qou-5qwb, so\n  cheap: serialize at the producer.\n- 6 `sum_classical = 1.0` (`wlambda_normalisation_census`) — an exact value\n  stored as a float; cheapest of all.\n- 8 `c_ratios` + 4 `Z_at_q0` — genuine computed values; these want real mpmath\n  treatment, not serialization, and that is a judgement for their owners.\n\nThe gate now holds the line at six. It does not drain it.\n\n## QUEUED — kappa3 / kappa5 witnesses, and exactly how to finish\n\nFour of the six drained and pushed (`669adce8a1b`); the audits tree is at **2**\nraw float64, one field in each of:\n\n- `qbeta-ohtsuki-deformed-kappa3-tall-ladder.witness.json`\n- `qbeta-ohtsuki-deformed-kappa5-phase-test.witness.json`\n\n**Both producers are ALREADY FIXED and committed.** Nothing remains to edit —\nthe only thing outstanding is that each witness must be regenerated by a\ncompleted run. Re-running is the whole task.\n\n    cd docs/audits/scripts\n    python3 -u qbeta_ohtsuki_deformed_kappa3_tall_ladder.py 2>&1 | tee /tmp/kappa3.log\n    python3 -u qbeta_ohtsuki_deformed_kappa5_phase_test.py  2>&1 | tee /tmp/kappa5.log\n\nCost, measured this session rather than guessed: kappa3 reached rung 9/11\n(N=131072) at 765 s, kappa5 rung 8/11 (N=65536) at 428 s. Cost grows ~2.4x per\nrung doubling, so kappa3 projects to roughly **2 h** end to end. `dps = 980` and\n`N` runs to 524288.\n\n### Do NOT trust `pgrep -f` to tell you it is still running\n\n`pgrep -f qbeta_ohtsuki...` MATCHES ITS OWN COMMAND LINE when the pattern\nappears in the monitoring command. It reported \"still running\" for a job that\nhad already written its witness and exited, this session — the same trap\n`qou-9br4` records for rho-k, hit independently here. Use\n\n    pgrep -af \"python3 .*kappa3_tall\" | grep -v \"bash -c\"\n\nand cross-check the log's mtime.\n\n### Finish checklist\n\n1. `python3 computations/witness_shape_guard.py` — 0 collapsed. A partial\n   write scores **zero raw floats** and reads as a perfect drain; this is the\n   gate that separates the two.\n2. `git diff -- <witness> | grep -iE '^-.*\"(numpy|mpmath|sympy|pyhecke)\"'` —\n   any `-` line means the container is poorer than the one that wrote the\n   committed copy; install and re-run rather than commit the stripped one\n   (compute-author §0.1).\n3. `python3 computations/witness_raw_float64_audit.py --scan-root docs/audits/scripts --strict`\n   — expect **0** dirty.\n4. **Then tighten the baseline**, which is the step that makes this stick:\n\n       python3 computations/witness_raw_float64_audit.py \\\n           --scan-root docs/audits/scripts --rebaseline\n\n   Baselines drain, never grow — leaving it at 6 files / 26 fields after the\n   tree reaches 0 would let a future regression back in silently, which is the\n   whole failure this bean was opened about.\n\n## The gated tree was the SMALLER half — widen it to all of `docs/audits`\n\nMeasured after the flip: I scoped the gate to `docs/audits/scripts` (26 fields),\nbecause that is where the bean's original evidence came from. The rest of\n`docs/audits/` was never in scope and is far bigger:\n\n    docs/audits (whole tree, excl. _deprecated and self-outputs):\n      34 dirty witnesses, 1,277 raw float64 fields\n\nThat is ~50x the subtree I gated. Most are dated 2026-05-02 — historical\none-off audit artifacts, e.g. `2026-05-02-per-braid-hybrid-jet` (249 fields),\n`-gs-filtration-E2-probe` (157), `-per-braid-wigner` (91).\n\n**Plan: one gate for `docs/audits`, superseding the `scripts` one.** The\n`_baseline_path()` mechanism already generalises to any scan root, so this is a\nbaseline file and a one-word change to the gate's `--scan-root`, not new\nmachinery. Two baselines for nested trees would double-count the subtree and\nconfuse the drain accounting; a single superset baseline does not.\n\nSequenced AFTER the kappa3/kappa5 witnesses land, so the new baseline starts at\nthe true floor rather than recording 2 fields that are about to become 0.\n\nNot a drain: these 1,277 stay exactly as they are. The point is that nothing\nNEW may join them — which is the same argument the 5 -> 6 growth made for the\nsubtree, only fifty times larger.\n\n\n**kappa3 landed (b463010b365).** Producer fix reached the witness; four-line\ndiff, all rung values byte-identical to the 2026-07-12 run. Subtree audit now\n**1 file / 1 field** (was 6/26). The remaining field is kappa5's\n`max_loss_digits`; that run is on its final rung N=524288 at 75%.\n\nRemaining, in order:\n1. kappa5 witness — same three-step verify, then commit.\n2. Tighten `raw-float64-baseline--docs-audits-scripts.json` to 0/0.\n3. Widen the gate to `docs/audits` (34 dirty / 1277 fields measured),\n   superseding the subtree baseline rather than sitting beside it.\n\n\n**All three pieces landed (8cd9a04d785).**\n\n1. kappa5 witness — phase-law verdict byte-identical, drain is representation-only.\n2. `docs/audits/scripts` baseline tightened 6/26 -> **0/0**.\n3. Gate widened to `docs/audits` (32 files / 1275 fields baselined), superseding\n   the subtree root. Shown to fire on a witness planted OUTSIDE the old subtree.\n\nPlus: `drain_owner` made root-aware (was stamping every root with #4677), and\nthe stale `--scan-root` help that forbade the widening the code supports.\n\nBacklog now held rather than drained: 32 files belong to the arcs owning those\nprobes. PR #5382."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-irzg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>raw-float64 ratchet scans computations/ only — docs/audits/scripts/ witnesses are ungated (5 carry raw floats)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-irzg--raw-float64-ratchet-scans-computations-only-docsau.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-irzg--raw-float64-ratchet-scans-computations-only-docsau.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-irzg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T02:49:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T16:12:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Evidence</h2>
+<p><code>scripts/precision-gates.sh --changed</code> on a branch touching only
+<code>docs/audits/scripts/</code> reports:</p>
+<pre><code>precision-gates: no witness or computations/ script touched — skipped.
+</code></pre>
+<p>That is correct behaviour for the script as written, and it is the problem: the
+raw-float64 ratchet's scan root is <code>computations/</code>, so every witness under
+<code>docs/audits/scripts/</code> is outside the NO-FLOAT64 discipline. Audit probes emit
+witnesses there routinely — this session alone added three.</p>
+<p>Scanning that directory by hand (JSON walk for Python <code>float</code> instances) found
+<strong>5 witnesses carrying raw float64</strong>, none of them from this arc:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>raw floats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qbeta-action-qsqrt3-saddle-probe</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>qbeta-ohtsuki-deformed-meridian-rungs</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>keystone-wlambda-unitarity-normalization-gate</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>qbeta-ohtsuki-deformed-kappa5-phase-test</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>qbeta-ohtsuki-deformed-kappa3-tall-ladder</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Several are <code>max_loss_digits</code> / <code>c_ratios</code> — diagnostic magnitudes rather than
+physical predictions, so the <em>harm</em> may be low. The <em>gap</em> is not: nothing stops
+a q₀-bearing prediction landing there ungated, and the directory is where
+audit probes naturally write.</p>
+<h2>Two separable pieces</h2>
+<ol>
+<li><strong>Widen the ratchet's scan root</strong> to include <code>docs/audits/scripts/</code>. Cheap.
+Expect it to go red immediately on the five above — which is the point, but
+means it needs a baseline decision, not a one-line patch.</li>
+<li><strong>Drain the five.</strong> Belongs to whichever arc owns those probes, per the
+prepare-merge rule that inherited red is not the current branch's regression.</li>
+</ol>
+<p>Found while running <code>/prepare-merge</code> step 4b on PR #5060. Not fixed there: the
+branch introduced no red, and widening a ratchet mid-merge would have made the
+gate's first run red on someone else's witnesses.</p>
+<h2>Still open, and it grew — re-measured 2026-08-19</h2>
+<p>Piece 1 (widen the scan) shipped: <code>witness_raw_float64_audit.py</code> takes
+<code>--scan-root</code>, and <code>scripts/precision-gates.sh</code> runs the audits tree as an
+ADVISORY gate. <code>--rebaseline</code> is refused alongside <code>--scan-root</code>, so the
+tempting shortcut is closed.</p>
+<p>Piece 2 (drain the five) is <strong>not</strong> done, and is now <strong>six</strong>:</p>
+<table>
+<thead>
+<tr>
+<th align="right">n</th>
+<th>witness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">8</td>
+<td><code>qbeta-action-qsqrt3-saddle-probe</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>qbeta-ohtsuki-deformed-meridian-rungs</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>wlambda_normalisation_census</code>  <strong>&#x3C;- NEW since this bean was filed</strong></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>keystone-wlambda-unitarity-normalization-gate</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td><code>qbeta-ohtsuki-deformed-kappa3-tall-ladder</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td><code>qbeta-ohtsuki-deformed-kappa5-phase-test</code></td>
+</tr>
+</tbody>
+</table>
+<p>That the count went 5 -> 6 while the tree was advisory is the argument for
+flipping it blocking: advisory reports a gap, it does not hold one. The gate
+comment already states the flip condition ("once the five are drained"); the
+condition should now read six, and the drain still belongs to the arcs owning
+those probes rather than to this bean.</p>
+<p>Note the newcomer is a <code>.py</code>-named witness in a tree of <code>-</code>-named ones, so a
+drain sweep keyed on the <code>qbeta-*</code> prefix would miss it.</p>
+<h2>Piece 1 CLOSED — the gate is BLOCKING and green (2026-08-19)</h2>
+<p>The blocker was never that the six were undrained. It was that the ratchet had
+<strong>no memory for this tree</strong>: <code>raw-float64-baseline.json</code>'s 1572 entries are all
+<code>computations/</code> paths, so every witness under <code>docs/audits/scripts/</code> read as
+NEW on every run, forever. A ratchet with no memory is red on arrival, and a
+gate red on arrival gets skipped — the rule <code>precision-gates.sh</code> states at the
+top.</p>
+<p>That is the <strong><code>_output_name</code> defect (qou-pgdw) one step removed</strong>. When that
+bug was fixed the OUTPUT name was scoped to the scan root; the BASELINE was
+left global. <code>_baseline_path()</code> now derives it the same way, so this tree gets
+<code>raw-float64-baseline--docs-audits-scripts.json</code> (6 files / 26 fields) and the
+corpus baseline is untouched.</p>
+<p>This is <strong>establishing coverage where there was none</strong>, not silencing a
+regression in a tree that already had it — the distinction the drains-never-grow
+rule turns on. <code>--rebaseline</code> with <code>--scan-root</code> was refused before precisely
+because it would have written into the corpus baseline; that is now
+unreachable from a non-default root, so the refusal was relaxed to permit a
+root's own file.</p>
+<p>Verified before flipping, because a gate that cannot be shown to fire is a
+no-op:</p>
+<table>
+<thead>
+<tr>
+<th>check</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>audits tree green now</td>
+<td>exit <strong>0</strong></td>
+</tr>
+<tr>
+<td>planted dirty witness</td>
+<td>exit <strong>1</strong>, names it</td>
+</tr>
+<tr>
+<td>after removing it</td>
+<td>exit <strong>0</strong></td>
+</tr>
+<tr>
+<td>corpus run unaffected</td>
+<td>1572 baseline, NEW 0, REGRESSED 0</td>
+</tr>
+<tr>
+<td>whole gate family</td>
+<td><strong>all blocking gates green</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Why flip rather than wait for the drain: the count grew <strong>5 -> 6</strong> while the
+tree was advisory. Advisory REPORTS a gap; it does not HOLD one. The next
+<code>wlambda_normalisation_census</code> now fails on arrival.</p>
+<h2>Piece 2 still open, and still not mine</h2>
+<p>The six baselined witnesses (26 fields) belong to the arcs owning those probes:</p>
+<ul>
+<li>8 <code>max_loss_digits</code> (3 qbeta-ohtsuki probes) — precision <em>diagnostics</em>, the
+same class as the <code>compute_wall_sec</code> telemetry drained in qou-5qwb, so
+cheap: serialize at the producer.</li>
+<li>6 <code>sum_classical = 1.0</code> (<code>wlambda_normalisation_census</code>) — an exact value
+stored as a float; cheapest of all.</li>
+<li>8 <code>c_ratios</code> + 4 <code>Z_at_q0</code> — genuine computed values; these want real mpmath
+treatment, not serialization, and that is a judgement for their owners.</li>
+</ul>
+<p>The gate now holds the line at six. It does not drain it.</p>
+<h2>QUEUED — kappa3 / kappa5 witnesses, and exactly how to finish</h2>
+<p>Four of the six drained and pushed (<code>669adce8a1b</code>); the audits tree is at <strong>2</strong>
+raw float64, one field in each of:</p>
+<ul>
+<li><code>qbeta-ohtsuki-deformed-kappa3-tall-ladder.witness.json</code></li>
+<li><code>qbeta-ohtsuki-deformed-kappa5-phase-test.witness.json</code></li>
+</ul>
+<p><strong>Both producers are ALREADY FIXED and committed.</strong> Nothing remains to edit —
+the only thing outstanding is that each witness must be regenerated by a
+completed run. Re-running is the whole task.</p>
+<pre><code>cd docs/audits/scripts
+python3 -u qbeta_ohtsuki_deformed_kappa3_tall_ladder.py 2>&#x26;1 | tee /tmp/kappa3.log
+python3 -u qbeta_ohtsuki_deformed_kappa5_phase_test.py  2>&#x26;1 | tee /tmp/kappa5.log
+</code></pre>
+<p>Cost, measured this session rather than guessed: kappa3 reached rung 9/11
+(N=131072) at 765 s, kappa5 rung 8/11 (N=65536) at 428 s. Cost grows ~2.4x per
+rung doubling, so kappa3 projects to roughly <strong>2 h</strong> end to end. <code>dps = 980</code> and
+<code>N</code> runs to 524288.</p>
+<h3>Do NOT trust <code>pgrep -f</code> to tell you it is still running</h3>
+<p><code>pgrep -f qbeta_ohtsuki...</code> MATCHES ITS OWN COMMAND LINE when the pattern
+appears in the monitoring command. It reported "still running" for a job that
+had already written its witness and exited, this session — the same trap
+<code>qou-9br4</code> records for rho-k, hit independently here. Use</p>
+<pre><code>pgrep -af "python3 .*kappa3_tall" | grep -v "bash -c"
+</code></pre>
+<p>and cross-check the log's mtime.</p>
+<h3>Finish checklist</h3>
+<ol>
+<li>
+<p><code>python3 computations/witness_shape_guard.py</code> — 0 collapsed. A partial
+write scores <strong>zero raw floats</strong> and reads as a perfect drain; this is the
+gate that separates the two.</p>
+</li>
+<li>
+<p><code>git diff -- &#x3C;witness> | grep -iE '^-.*"(numpy|mpmath|sympy|pyhecke)"'</code> —
+any <code>-</code> line means the container is poorer than the one that wrote the
+committed copy; install and re-run rather than commit the stripped one
+(compute-author §0.1).</p>
+</li>
+<li>
+<p><code>python3 computations/witness_raw_float64_audit.py --scan-root docs/audits/scripts --strict</code>
+— expect <strong>0</strong> dirty.</p>
+</li>
+<li>
+<p><strong>Then tighten the baseline</strong>, which is the step that makes this stick:</p>
+<pre><code>python3 computations/witness_raw_float64_audit.py \
+    --scan-root docs/audits/scripts --rebaseline
+</code></pre>
+<p>Baselines drain, never grow — leaving it at 6 files / 26 fields after the
+tree reaches 0 would let a future regression back in silently, which is the
+whole failure this bean was opened about.</p>
+</li>
+</ol>
+<h2>The gated tree was the SMALLER half — widen it to all of <code>docs/audits</code></h2>
+<p>Measured after the flip: I scoped the gate to <code>docs/audits/scripts</code> (26 fields),
+because that is where the bean's original evidence came from. The rest of
+<code>docs/audits/</code> was never in scope and is far bigger:</p>
+<pre><code>docs/audits (whole tree, excl. _deprecated and self-outputs):
+  34 dirty witnesses, 1,277 raw float64 fields
+</code></pre>
+<p>That is ~50x the subtree I gated. Most are dated 2026-05-02 — historical
+one-off audit artifacts, e.g. <code>2026-05-02-per-braid-hybrid-jet</code> (249 fields),
+<code>-gs-filtration-E2-probe</code> (157), <code>-per-braid-wigner</code> (91).</p>
+<p><strong>Plan: one gate for <code>docs/audits</code>, superseding the <code>scripts</code> one.</strong> The
+<code>_baseline_path()</code> mechanism already generalises to any scan root, so this is a
+baseline file and a one-word change to the gate's <code>--scan-root</code>, not new
+machinery. Two baselines for nested trees would double-count the subtree and
+confuse the drain accounting; a single superset baseline does not.</p>
+<p>Sequenced AFTER the kappa3/kappa5 witnesses land, so the new baseline starts at
+the true floor rather than recording 2 fields that are about to become 0.</p>
+<p>Not a drain: these 1,277 stay exactly as they are. The point is that nothing
+NEW may join them — which is the same argument the 5 -> 6 growth made for the
+subtree, only fifty times larger.</p>
+<p><strong>kappa3 landed (b463010b365).</strong> Producer fix reached the witness; four-line
+diff, all rung values byte-identical to the 2026-07-12 run. Subtree audit now
+<strong>1 file / 1 field</strong> (was 6/26). The remaining field is kappa5's
+<code>max_loss_digits</code>; that run is on its final rung N=524288 at 75%.</p>
+<p>Remaining, in order:</p>
+<ol>
+<li>kappa5 witness — same three-step verify, then commit.</li>
+<li>Tighten <code>raw-float64-baseline--docs-audits-scripts.json</code> to 0/0.</li>
+<li>Widen the gate to <code>docs/audits</code> (34 dirty / 1277 fields measured),
+superseding the subtree baseline rather than sitting beside it.</li>
+</ol>
+<p><strong>All three pieces landed (8cd9a04d785).</strong></p>
+<ol>
+<li>kappa5 witness — phase-law verdict byte-identical, drain is representation-only.</li>
+<li><code>docs/audits/scripts</code> baseline tightened 6/26 -> <strong>0/0</strong>.</li>
+<li>Gate widened to <code>docs/audits</code> (32 files / 1275 fields baselined), superseding
+the subtree root. Shown to fire on a witness planted OUTSIDE the old subtree.</li>
+</ol>
+<p>Plus: <code>drain_owner</code> made root-aware (was stamping every root with #4677), and
+the stale <code>--scan-root</code> help that forbade the widening the code supports.</p>
+<p>Backlog now held rather than drained: 32 files belong to the arcs owning those
+probes. PR #5382.</p>
+
+</section>
+</body>
+</html>

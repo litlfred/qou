@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: eight arc Lean files carry zero -- Ref: lines while deferring premises to literature — C — the sorry-free cited-not-proved surface falls through the AGENTS.md §1 gate (qou-3o59)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3o59",
+  "dcterms:title": "CITE: eight arc Lean files carry zero -- Ref: lines while deferring premises to literature — C — the sorry-free cited-not-proved surface falls through the AGENTS.md §1 gate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:07:37Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3o59--cite-eight-arc-lean-files-carry-zero-ref-lines-whi.md"
+  },
+  "dcterms:description": "**Class C — the arc's cited-not-proved surface, measured: honest prose, zero\nresolvable pointers.**\n\nNine Lean files carry the hyperbolic-volume / eightfold arc. **Eight of them have\nzero `-- Ref:` lines**, while every one contains prose deferring an input to the\nliterature:\n\n| file | `-- Ref:` lines | what it defers, and where |\n|---|---:|---|\n| `Eightfold/ContactDistributionRank.lean` | **0** | `:91` *\"a cited fact about contact geometry\"* (Darboux / `dim = 2n+1`) |\n| `Eightfold/HyperbolicVolumeFormType.lean` | **0** | `:49` *\"standard hyperbolic geometry, cited and not formalised\"*; `:81,152` Mostow rigidity, `Vol(4₁) = 2·Cl₂(π/3)` — *\"Both cited.\"* |\n| `Eightfold/HookContentMarkovParam.lean` | **0** | `:20` the hook-content principal-specialisation identity, *\"cited against a `sympy` check\"* |\n| `Eightfold/OcneanuRankFamily.lean` | **0** | `:95` the same identity, *\"cited rather than proved\"* |\n| `QuantumObservableUniverse/SelfDualityDegree.lean` | **0** | `:89-90` Woronowicz's 4D bicovariant classification |\n| `QuantumObservableUniverse/VolumeFormDegree.lean` | **0** | `:63,148` `Λ^{N−1}W ⊗ W → Λ^N W ≅ 𝟙` in a rigid monoidal category, *\"cited and not [proved]\"* |\n| `QuantumObservableUniverse/CalculusDimensionObstruction.lean` | **0** | `:89-94` Woronowicz structure equations; `Ω¹(𝒪_q(SU(2)))` free of rank 3 |\n| `BringsSurface/CoveringDegreeRamification.lean` | **0** | `:73,91` the Riemann–Hurwitz theorem itself |\n| `Eightfold/CircleBundleBettiObstruction.lean` | 2 | `:63` `[hatcher2002]` — **and that key does not exist** (separate bean) |\n\n**Every one of these files is sorry-free.** (Checked: the `sorry` matches in\n`HookContentMarkovParam`, `OcneanuRankFamily`, `VolumeFormDegree`,\n`CoveringDegreeRamification` and `EmCouplingBringZeroMode` are all the string\n*\"sorry-free\"* in prose, or commented-out instances. A naive `grep -c '\\bsorry\\b'`\nreports 1–4 and is wrong — I made that error before checking.)\n\n**So AGENTS.md §1 (\"every `sorry` requires a `-- Ref:`\") does not formally bind\nhere.** That is exactly why this is worth a bean: the discipline is keyed on\n`sorry`, and a *sorry-free file that defers a premise in prose* falls through it.\nThe corpus already has a detector for the sorry case\n(`docs/audits/2026-09-03-cited-not-proved-surface.json`, 3529 files scanned, keyed\non `sorries` / `axioms` / `prose_occurrences`) — these files postdate it and would\nnot be caught by its `sorries` arm anyway.\n\n**What to do, in decreasing value:**\n\n1. **Add `-- Ref:` lines** at the nine sites above. Four of them are blocked on a\n   registry gap and have their own beans (Woronowicz calculi; Riemann–Hurwitz;\n   CR/contact; `[hatcher2002]`); the rigid-monoidal one and the hook-content one\n   are not, and are cheap:\n   - `VolumeFormDegree.lean:63` — `[kassel1995]` is registered and already cited\n     for `q`-integers and Hecke braiding elsewhere in this directory; check whether\n     its Ch. XIV covers the rigidity/duality pairing, else register\n     Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories* (AMS Math. Surveys 205,\n     2015), which is **not** in `references.ts`.\n   - `HookContentMarkovParam.lean:20` / `OcneanuRankFamily.lean:95` — the\n     principal-specialisation identity is Stanley, *Enumerative Combinatorics II*,\n     Cor. 7.21.3, or Macdonald *I.3* Ex. 1. **Neither `stanley1999` nor\n     `macdonald1995` is registered.** Note `HookContentMarkovParam` now *proves*\n     the `n = 2` instance and says so at `:84` — *\"nothing here should be cited as\n     though it were\"* the general identity. Keep that distinction in the Ref.\n2. **Consider extending the cited-not-proved detector** to a `prose_occurrences`\n   arm keyed on *\"cited, not\"* / *\"cited rather than\"* / *\"classical input\"* /\n   *\"not proved here\"* in sorry-free files, so this class is machine-visible.\n   The JSON schema already has a `prose_occurrences` field.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)\n- **Holder:** Sibling 11 (`e98f8bcc`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`\n- **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10190 (eightfold/RH/GB citation drain) (`612c9ba0da87aec44a35415df95545bd35476c1e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-3o59/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: eight arc Lean files carry zero -- Ref: lines while deferring premises to literature — C — the sorry-free cited-not-proved surface falls through the AGENTS.md §1 gate</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3o59--cite-eight-arc-lean-files-carry-zero-ref-lines-whi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3o59--cite-eight-arc-lean-files-carry-zero-ref-lines-whi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3o59</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:07:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T23:31:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class C — the arc's cited-not-proved surface, measured: honest prose, zero
+resolvable pointers.</strong></p>
+<p>Nine Lean files carry the hyperbolic-volume / eightfold arc. <strong>Eight of them have
+zero <code>-- Ref:</code> lines</strong>, while every one contains prose deferring an input to the
+literature:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th align="right"><code>-- Ref:</code> lines</th>
+<th>what it defers, and where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Eightfold/ContactDistributionRank.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:91</code> <em>"a cited fact about contact geometry"</em> (Darboux / <code>dim = 2n+1</code>)</td>
+</tr>
+<tr>
+<td><code>Eightfold/HyperbolicVolumeFormType.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:49</code> <em>"standard hyperbolic geometry, cited and not formalised"</em>; <code>:81,152</code> Mostow rigidity, <code>Vol(4₁) = 2·Cl₂(π/3)</code> — <em>"Both cited."</em></td>
+</tr>
+<tr>
+<td><code>Eightfold/HookContentMarkovParam.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:20</code> the hook-content principal-specialisation identity, <em>"cited against a <code>sympy</code> check"</em></td>
+</tr>
+<tr>
+<td><code>Eightfold/OcneanuRankFamily.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:95</code> the same identity, <em>"cited rather than proved"</em></td>
+</tr>
+<tr>
+<td><code>QuantumObservableUniverse/SelfDualityDegree.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:89-90</code> Woronowicz's 4D bicovariant classification</td>
+</tr>
+<tr>
+<td><code>QuantumObservableUniverse/VolumeFormDegree.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:63,148</code> <code>Λ^{N−1}W ⊗ W → Λ^N W ≅ 𝟙</code> in a rigid monoidal category, <em>"cited and not [proved]"</em></td>
+</tr>
+<tr>
+<td><code>QuantumObservableUniverse/CalculusDimensionObstruction.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:89-94</code> Woronowicz structure equations; <code>Ω¹(𝒪_q(SU(2)))</code> free of rank 3</td>
+</tr>
+<tr>
+<td><code>BringsSurface/CoveringDegreeRamification.lean</code></td>
+<td align="right"><strong>0</strong></td>
+<td><code>:73,91</code> the Riemann–Hurwitz theorem itself</td>
+</tr>
+<tr>
+<td><code>Eightfold/CircleBundleBettiObstruction.lean</code></td>
+<td align="right">2</td>
+<td><code>:63</code> <code>[hatcher2002]</code> — <strong>and that key does not exist</strong> (separate bean)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Every one of these files is sorry-free.</strong> (Checked: the <code>sorry</code> matches in
+<code>HookContentMarkovParam</code>, <code>OcneanuRankFamily</code>, <code>VolumeFormDegree</code>,
+<code>CoveringDegreeRamification</code> and <code>EmCouplingBringZeroMode</code> are all the string
+<em>"sorry-free"</em> in prose, or commented-out instances. A naive <code>grep -c '\bsorry\b'</code>
+reports 1–4 and is wrong — I made that error before checking.)</p>
+<p><strong>So AGENTS.md §1 ("every <code>sorry</code> requires a <code>-- Ref:</code>") does not formally bind
+here.</strong> That is exactly why this is worth a bean: the discipline is keyed on
+<code>sorry</code>, and a <em>sorry-free file that defers a premise in prose</em> falls through it.
+The corpus already has a detector for the sorry case
+(<code>docs/audits/2026-09-03-cited-not-proved-surface.json</code>, 3529 files scanned, keyed
+on <code>sorries</code> / <code>axioms</code> / <code>prose_occurrences</code>) — these files postdate it and would
+not be caught by its <code>sorries</code> arm anyway.</p>
+<p><strong>What to do, in decreasing value:</strong></p>
+<ol>
+<li><strong>Add <code>-- Ref:</code> lines</strong> at the nine sites above. Four of them are blocked on a
+registry gap and have their own beans (Woronowicz calculi; Riemann–Hurwitz;
+CR/contact; <code>[hatcher2002]</code>); the rigid-monoidal one and the hook-content one
+are not, and are cheap:
+<ul>
+<li><code>VolumeFormDegree.lean:63</code> — <code>[kassel1995]</code> is registered and already cited
+for <code>q</code>-integers and Hecke braiding elsewhere in this directory; check whether
+its Ch. XIV covers the rigidity/duality pairing, else register
+Etingof–Gelaki–Nikshych–Ostrik, <em>Tensor Categories</em> (AMS Math. Surveys 205,
+2015), which is <strong>not</strong> in <code>references.ts</code>.</li>
+<li><code>HookContentMarkovParam.lean:20</code> / <code>OcneanuRankFamily.lean:95</code> — the
+principal-specialisation identity is Stanley, <em>Enumerative Combinatorics II</em>,
+Cor. 7.21.3, or Macdonald <em>I.3</em> Ex. 1. <strong>Neither <code>stanley1999</code> nor
+<code>macdonald1995</code> is registered.</strong> Note <code>HookContentMarkovParam</code> now <em>proves</em>
+the <code>n = 2</code> instance and says so at <code>:84</code> — <em>"nothing here should be cited as
+though it were"</em> the general identity. Keep that distinction in the Ref.</li>
+</ul>
+</li>
+<li><strong>Consider extending the cited-not-proved detector</strong> to a <code>prose_occurrences</code>
+arm keyed on <em>"cited, not"</em> / <em>"cited rather than"</em> / <em>"classical input"</em> /
+<em>"not proved here"</em> in sorry-free files, so this class is machine-visible.
+The JSON schema already has a <code>prose_occurrences</code> field.</li>
+</ol>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:07:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 11 (<code>e98f8bcc</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10190 (eightfold/RH/GB citation drain) (<code>612c9ba0da87aec44a35415df95545bd35476c1e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, &amp; Satellite Tau Carrier (qou-gen3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gen3",
+  "dcterms:title": "SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, & Satellite Tau Carrier",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:06:00Z",
+  "dcterms:modified": "2026-11-29T10:24:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sm8w/",
+    "dcterms:identifier": "qou-sm8w",
+    "dcterms:title": "EPIC: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gen3--worker-pkg-three-generations-ckm-pmns-textures-and.md"
+  },
+  "dcterms:description": "## Scope & Linked Legacy Beans (`qou-x4qm`, `qou-xtcl`, `qou-htk4`, `qou-y0mq`)\n\n1. **Derive `N_gen = 3` Structurally:** Test and formalize in Lean (`QOU/StandardModel/BringThreeGenerations.lean`) the Riemann-Roch / Hodge `h^0` (`g - 1 = 3` on `g = 4` Bring curve mod harmonic `b_9` composite quotient) zero-mode multiplicity of the chiral generation `Lambda^1 F oplus Lambda^2(F^*)`, resolving `qou-xtcl` (`T(2,9)` exclusion) and `qou-x4qm`.\n2. **Construct Categorical Flavour Basis & CKM/PMNS Mixing Operator:** Build the overlap Gram matrix between the three conjugate `S_3 subset S_5` chiral fibre subgroups on Bring's surface (`color-confinement-observation.md:9`) vs. weak `T(3,5)` eigenmodes, testing parameter-free Cabibbo `theta_12` and PMNS tribimaximal-deformed mixing angles at 80 dps (`PREREGISTRATION.md` first, zero fitting!).\n3. **Satellite / Inhomogeneous Loop Carrier for `m_tau` (`qou-htk4`):** Test Whitehead/cable satellite linking of `T(2,7)` with `4_1` (bypassing the 25-prime-knot direct-volume exclusion of `sm-params-lepton-masses.md:9`).\n\n### Worker 22 Delivery (2026-11-23, branch `claude/sm8w-bring-ngen3-ckm-tau-20261123`)\n- **GitHub Issue:** https://github.com/litlfred/qou/issues/9224\n- **Ready PR (held for owner OK):** https://github.com/litlfred/qou/pull/9225 (head `54d4410bee4`)\n- **Lean 4 Module (`0 sorry`, standard axioms only):** `folio/quantum-observable-universe/lean/QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean` (wired into `QOU.lean`):\n  - Honest `S_5 ⊃ S_4 ⊃ S_3` and `S_5 ⊃ S_3 × S_2` branching of 4D canonical differential space `V_std ≅ V_{(4,1)}` (`4 -> 3 + 1 -> 2 + 1 + 1` and `4 -> (2 ⊠ 1) + (1 ⊠ 1) + (1 ⊠ sgn)`), explicit idempotent projectors + 3-element root basis independence/span, Morgan-Voyce `b_9(h) = b_3(h)(h^6 + 6h^4 + 9h^2 + 1)` & Bezout coprimality of `(b_3, b_5)` and `(b_3, b_7)`, `bring_generation_filters_disagree` (`4 != 3 != 2`), and zero-instance Rule-13a `BringChiralGenerationSelectionHypothesis`.\n  - Generic `[CommRing R]` (`QuadI R`) `3 x 3` Chau-Keung unitarity, Jarlskog plaquette closed form & domain vanishing iff, rational pentagon non-zero CP witness, and Cabibbo Hecke relation `([3]_q^2 + 4h^2) sin^2(2 theta_12) = 4h^2`.\n  - Seifert-Torres / reduced-Burau factorisation for `(2, 2n+1)`-cabled figure-eight satellites, degree-10 palindromicity & `Delta_{C_{2,7}(4_1)}(-1) = 7`, and golden-ratio sign node across `phi^2`.\n- **Pre-registered 80-dps Probe & Stamped Witness (`q0Anchor = \"proton\"`, `stale: False`, `14/14` assertions):** `computations/probes/sm8w_bring_ngen3_ckm_tau/` (`PREREGISTRATION.md` committed first in `b79c58b664d`).\n  - Honest hits & misses: `PMNS-P1b` gives `sin^2(theta_13) = h^2/2 = 0.021853` (`-0.67%`), `sin^2(theta_12) = 0.297722` (`-3.02%`), `sin^2(theta_23) = 0.488829` (`-10.47%`); `CKM-C1a` gives `|V_us|` `-6.79%`, `|V_cb|` `+3.57%`, `|V_ub|` `-23.81%`, `J_CP` `-17.25%`; all parameter-free satellite `T(2,7)--4_1` and bare `5_2` / `T(2,7)` `tau/e` candidates miss CODATA `3477.23` (closest bare `Vol(5_2)/hbar_{q_0}^3 = 2907.49` at `-16.39%`, cabled Alexander ratio `2390.74` at `-31.25%`, `H_6(q_0)` cabled Markov bend `1.01703` vs observed `12.2952`), leaving `m_tau` and unconditional chiral selection open.\n\nFollow-up Gap 3 primary derivation (qou-hlea) staged at ff3ae6c8158 on origin/claude/gap3-ngen3-bring-prym-riemann-roch-20261123.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-gen3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, &amp; Satellite Tau Carrier</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gen3--worker-pkg-three-generations-ckm-pmns-textures-and.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gen3--worker-pkg-three-generations-ckm-pmns-textures-and.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gen3</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <code>qou-sm8w</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T20:06:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope &#x26; Linked Legacy Beans (<code>qou-x4qm</code>, <code>qou-xtcl</code>, <code>qou-htk4</code>, <code>qou-y0mq</code>)</h2>
+<ol>
+<li><strong>Derive <code>N_gen = 3</code> Structurally:</strong> Test and formalize in Lean (<code>QOU/StandardModel/BringThreeGenerations.lean</code>) the Riemann-Roch / Hodge <code>h^0</code> (<code>g - 1 = 3</code> on <code>g = 4</code> Bring curve mod harmonic <code>b_9</code> composite quotient) zero-mode multiplicity of the chiral generation <code>Lambda^1 F oplus Lambda^2(F^*)</code>, resolving <code>qou-xtcl</code> (<code>T(2,9)</code> exclusion) and <code>qou-x4qm</code>.</li>
+<li><strong>Construct Categorical Flavour Basis &#x26; CKM/PMNS Mixing Operator:</strong> Build the overlap Gram matrix between the three conjugate <code>S_3 subset S_5</code> chiral fibre subgroups on Bring's surface (<code>color-confinement-observation.md:9</code>) vs. weak <code>T(3,5)</code> eigenmodes, testing parameter-free Cabibbo <code>theta_12</code> and PMNS tribimaximal-deformed mixing angles at 80 dps (<code>PREREGISTRATION.md</code> first, zero fitting!).</li>
+<li><strong>Satellite / Inhomogeneous Loop Carrier for <code>m_tau</code> (<code>qou-htk4</code>):</strong> Test Whitehead/cable satellite linking of <code>T(2,7)</code> with <code>4_1</code> (bypassing the 25-prime-knot direct-volume exclusion of <code>sm-params-lepton-masses.md:9</code>).</li>
+</ol>
+<h3>Worker 22 Delivery (2026-11-23, branch <code>claude/sm8w-bring-ngen3-ckm-tau-20261123</code>)</h3>
+<ul>
+<li><strong>GitHub Issue:</strong> <a href="https://github.com/litlfred/qou/issues/9224">https://github.com/litlfred/qou/issues/9224</a></li>
+<li><strong>Ready PR (held for owner OK):</strong> <a href="https://github.com/litlfred/qou/pull/9225">https://github.com/litlfred/qou/pull/9225</a> (head <code>54d4410bee4</code>)</li>
+<li><strong>Lean 4 Module (<code>0 sorry</code>, standard axioms only):</strong> <code>folio/quantum-observable-universe/lean/QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean</code> (wired into <code>QOU.lean</code>):
+<ul>
+<li>Honest <code>S_5 ⊃ S_4 ⊃ S_3</code> and <code>S_5 ⊃ S_3 × S_2</code> branching of 4D canonical differential space <code>V_std ≅ V_{(4,1)}</code> (<code>4 -> 3 + 1 -> 2 + 1 + 1</code> and <code>4 -> (2 ⊠ 1) + (1 ⊠ 1) + (1 ⊠ sgn)</code>), explicit idempotent projectors + 3-element root basis independence/span, Morgan-Voyce <code>b_9(h) = b_3(h)(h^6 + 6h^4 + 9h^2 + 1)</code> &#x26; Bezout coprimality of <code>(b_3, b_5)</code> and <code>(b_3, b_7)</code>, <code>bring_generation_filters_disagree</code> (<code>4 != 3 != 2</code>), and zero-instance Rule-13a <code>BringChiralGenerationSelectionHypothesis</code>.</li>
+<li>Generic <code>[CommRing R]</code> (<code>QuadI R</code>) <code>3 x 3</code> Chau-Keung unitarity, Jarlskog plaquette closed form &#x26; domain vanishing iff, rational pentagon non-zero CP witness, and Cabibbo Hecke relation <code>([3]_q^2 + 4h^2) sin^2(2 theta_12) = 4h^2</code>.</li>
+<li>Seifert-Torres / reduced-Burau factorisation for <code>(2, 2n+1)</code>-cabled figure-eight satellites, degree-10 palindromicity &#x26; <code>Delta_{C_{2,7}(4_1)}(-1) = 7</code>, and golden-ratio sign node across <code>phi^2</code>.</li>
+</ul>
+</li>
+<li><strong>Pre-registered 80-dps Probe &#x26; Stamped Witness (<code>q0Anchor = "proton"</code>, <code>stale: False</code>, <code>14/14</code> assertions):</strong> <code>computations/probes/sm8w_bring_ngen3_ckm_tau/</code> (<code>PREREGISTRATION.md</code> committed first in <code>b79c58b664d</code>).
+<ul>
+<li>Honest hits &#x26; misses: <code>PMNS-P1b</code> gives <code>sin^2(theta_13) = h^2/2 = 0.021853</code> (<code>-0.67%</code>), <code>sin^2(theta_12) = 0.297722</code> (<code>-3.02%</code>), <code>sin^2(theta_23) = 0.488829</code> (<code>-10.47%</code>); <code>CKM-C1a</code> gives <code>|V_us|</code> <code>-6.79%</code>, <code>|V_cb|</code> <code>+3.57%</code>, <code>|V_ub|</code> <code>-23.81%</code>, <code>J_CP</code> <code>-17.25%</code>; all parameter-free satellite <code>T(2,7)--4_1</code> and bare <code>5_2</code> / <code>T(2,7)</code> <code>tau/e</code> candidates miss CODATA <code>3477.23</code> (closest bare <code>Vol(5_2)/hbar_{q_0}^3 = 2907.49</code> at <code>-16.39%</code>, cabled Alexander ratio <code>2390.74</code> at <code>-31.25%</code>, <code>H_6(q_0)</code> cabled Markov bend <code>1.01703</code> vs observed <code>12.2952</code>), leaving <code>m_tau</code> and unconditional chiral selection open.</li>
+</ul>
+</li>
+</ul>
+<p>Follow-up Gap 3 primary derivation (qou-hlea) staged at ff3ae6c8158 on origin/claude/gap3-ngen3-bring-prym-riemann-roch-20261123.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

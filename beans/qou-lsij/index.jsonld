@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lsij",
+  "dcterms:title": "Phase 1: Create eightfold-way chapter manifest (Ch10)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:29:45Z",
+  "dcterms:modified": "2026-10-10T07:16:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lsij--phase-1-create-eightfold-way-chapter-manifest-ch10.md"
+  },
+  "dcterms:description": "## COMPLETED — verified 2026-10-10 against the live tree\n\n`folio/quantum-observable-universe/eightfold-way/` holds **16** content blocks,\nand the chapter is wired into the paper manifest at\n`folio/quantum-observable-universe/quantum-observable-universe.ts:97` as\n`chapterRef({ dir: \"eightfold-way\" })`.\n\nBean was TITLE-ONLY and sat `todo` for ~9 weeks after its own task had landed.\nVerified on the post-rename paths (`content/` -> `folio/`), not on a stale\ncheckout — an earlier pass of this cleanup read a tree 1245 commits behind and\ngot two other numbers wrong for exactly that reason."
+}

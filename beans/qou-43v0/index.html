@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bar_pairing_binding_observable.py OVERWRITES the chi-cache witness it documents as an input (qou-43v0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-43v0",
+  "dcterms:title": "bar_pairing_binding_observable.py OVERWRITES the chi-cache witness it documents as an input",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T05:54:26Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-43v0--bar-pairing-binding-observablepy-overwrites-the-ch.md"
+  },
+  "dcterms:description": "## Mechanism (measured 2026-09-06)\n\n`computations/bar_pairing_binding_observable.py` opens by declaring itself a\nREADER:\n\n    Reads two parallel chi-cache witnesses per atom:\n      - `chi-{atom}-h{n}-at-q0-50dps.witness.json`    (substrate anchor)\n      - `chi-{atom}-h{n}-at-qinv-50dps.witness.json`  (Hecke bar image)\n\nand then at **line 187** writes to that same path:\n\n    legacy.write_text(json.dumps(_prov_payload_1, indent=2))\n\nwhere `legacy = HERE / f\"chi-{atom}-h{n}-at-{q_tag}-50dps.witness.json\"` (l.126).\n\nSo a consumer clobbers its own input cache. The overwrite is LOSSY and the\ntwo payloads have different shapes:\n\n| | owner `chi_at_q0_via_hoefsmit_mpfr.py` | after `bar_pairing_*` runs |\n|---|---|---|\n| keys | 25 | 21 |\n| `tr_M_at_q0` | 0.57517224391777187082653534398618088915249435289286 | **absent** |\n| also lost | N, Z, convention, description, engineVersion, producer, q_0_50dps | |\n| gained | | kind, q_str, scriptFile, _provenance, and `pr_consumer`/`pr_landing_kernel`/`rust_fn` all **None** |\n\nThree `None` fields is the tell: the write is a partial record, not a\ndifferent-but-equal one.\n\n## How it surfaced\n\nI hit it from the side. PR #6857's verification pass re-ran 189 producers to\ncheck they still imported; that executed this script, which silently\noverwrote `chi-deuteron-h6-at-q0-50dps.witness.json`. The damage reached main\nand a sibling caught it (qou-16yn), not my verification — I checked that\nvalues were CORRECTED and environments GREW, never that anything DISAPPEARED.\n\n## Scope — this is NOT specific to me\n\nAnyone who runs `bar_pairing_binding_observable.py` clobbers the chi-cache\nfor whichever atoms it touches. The same is presumably true for the `qinv`\nsibling path. Measured on main 2026-09-06: `chi-deuteron-h6-at-q0-50dps` is\nSTILL gutted there (`tr_M_at_q0` absent); no commit has touched it since\n70ae502091.\n\n## NOT fixed here, deliberately\n\nWhich payload should own that path is exactly the open question in qou-49vn,\nwhich belongs to another session. Deciding it by editing the script would\nsettle their question silently. What is reportable without deciding anything:\nthe script's stated contract says READS and its code WRITES, and the write\nloses a computed value. Restoring the owner's content (PR #6904) fixes the\ninstance; the collision needs the owning session's call.\n\n\n---\n\n## SUPERSEDED by `qou-w8rv` — which found the ROOT CAUSE (2026-09-06)\n\nA sibling filed *\"bar_pairing_binding_observable silently CLOBBERS three\ncanonical chi caches on every run — its cache-key guard reads a field name that\ndoes not exist\"*.\n\nThat is the diagnosis this bean could not reach. I established the SYMPTOM (the\nscript's docstring calls the path an input and its code writes it) and measured\nthe shape (the two payloads have DISJOINT key sets — mine `tr_M_at_q0`/`N`/`Z`/\n`convention`/`description`/`producer`/`q_0_50dps`, theirs `_provenance`/`kind`/\n`q_str`/`scriptFile`/`pr_*`/`rust_fn` — so two producers share one path rather\nthan one being a stale copy). `qou-w8rv` explains WHY: the guard that should\nprevent the write tests a field that is not there, so it never fires.\n\n**NOT closed.** `qou-w8rv` is `todo`, so the defect is live, and AGENTS.md\nforbids closing a bean whose subject is still open. Work it there; this one is\nthe symptom record and the payload-shape measurement.\n\nThe restore of `chi-deuteron-h6-at-q0-50dps.witness.json` (PR #6904, on main)\nfixed the one instance. Anyone re-running that producer re-breaks it until\n`qou-w8rv` lands.\n\n## Implementation & Witness Progress (PR #8273)\n- Branch: `qou-10v9-34oo-43v0-580o-5ovu-5pgl` (`f56a97d3d6ca66bf63033f62ab41236e038a488a`), PR: `litlfred/qou#8273`\n- Lean 4 module: `folio/quantum-observable-universe/lean/QOU/Eightfold/Probe2ShortfallFrameChiCacheClobberPslqDetectorSpellingStage2CacheGuardAndBorromeanLiteral.lean` (0 sorry, 0 axioms, 0 vacuity findings)\n- Probe & witness: `computations/probes/probe2_shortfall_frame_chi_cache_clobber_pslq_detector_spelling_stage2_cache_guard_and_borromean_literal_probe.py` -> `computations/probes/probe2-shortfall-frame-chi-cache-clobber-pslq-detector-spelling-stage2-cache-guard-and-borromean-literal.witness.json` (`allPassed: true`, `scriptCommitSha: e98d91d4e01bb7197ccdfc0c0a05bab481cf2839`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8273, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise: this is a cache-guard code defect, basis-independent.\n\n**Completed, verified on main today.** The root cause was fixed under `qou-w8rv` (completed): `bar_pairing_binding_observable._cached_q(w, q_tag)` at line 151. `python3 bar_pairing_binding_observable.py --self-test` -> `cache-key self-test passed (8/8)`, run 2026-11-21 on main `2ae54ab40`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-43v0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>bar_pairing_binding_observable.py OVERWRITES the chi-cache witness it documents as an input</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-43v0--bar-pairing-binding-observablepy-overwrites-the-ch.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-43v0--bar-pairing-binding-observablepy-overwrites-the-ch.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-43v0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-06T05:54:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Mechanism (measured 2026-09-06)</h2>
+<p><code>computations/bar_pairing_binding_observable.py</code> opens by declaring itself a
+READER:</p>
+<pre><code>Reads two parallel chi-cache witnesses per atom:
+  - `chi-{atom}-h{n}-at-q0-50dps.witness.json`    (substrate anchor)
+  - `chi-{atom}-h{n}-at-qinv-50dps.witness.json`  (Hecke bar image)
+</code></pre>
+<p>and then at <strong>line 187</strong> writes to that same path:</p>
+<pre><code>legacy.write_text(json.dumps(_prov_payload_1, indent=2))
+</code></pre>
+<p>where <code>legacy = HERE / f"chi-{atom}-h{n}-at-{q_tag}-50dps.witness.json"</code> (l.126).</p>
+<p>So a consumer clobbers its own input cache. The overwrite is LOSSY and the
+two payloads have different shapes:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>owner <code>chi_at_q0_via_hoefsmit_mpfr.py</code></th>
+<th>after <code>bar_pairing_*</code> runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>keys</td>
+<td>25</td>
+<td>21</td>
+</tr>
+<tr>
+<td><code>tr_M_at_q0</code></td>
+<td>0.57517224391777187082653534398618088915249435289286</td>
+<td><strong>absent</strong></td>
+</tr>
+<tr>
+<td>also lost</td>
+<td>N, Z, convention, description, engineVersion, producer, q_0_50dps</td>
+<td></td>
+</tr>
+<tr>
+<td>gained</td>
+<td></td>
+<td>kind, q_str, scriptFile, _provenance, and <code>pr_consumer</code>/<code>pr_landing_kernel</code>/<code>rust_fn</code> all <strong>None</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three <code>None</code> fields is the tell: the write is a partial record, not a
+different-but-equal one.</p>
+<h2>How it surfaced</h2>
+<p>I hit it from the side. PR #6857's verification pass re-ran 189 producers to
+check they still imported; that executed this script, which silently
+overwrote <code>chi-deuteron-h6-at-q0-50dps.witness.json</code>. The damage reached main
+and a sibling caught it (qou-16yn), not my verification — I checked that
+values were CORRECTED and environments GREW, never that anything DISAPPEARED.</p>
+<h2>Scope — this is NOT specific to me</h2>
+<p>Anyone who runs <code>bar_pairing_binding_observable.py</code> clobbers the chi-cache
+for whichever atoms it touches. The same is presumably true for the <code>qinv</code>
+sibling path. Measured on main 2026-09-06: <code>chi-deuteron-h6-at-q0-50dps</code> is
+STILL gutted there (<code>tr_M_at_q0</code> absent); no commit has touched it since
+70ae502091.</p>
+<h2>NOT fixed here, deliberately</h2>
+<p>Which payload should own that path is exactly the open question in qou-49vn,
+which belongs to another session. Deciding it by editing the script would
+settle their question silently. What is reportable without deciding anything:
+the script's stated contract says READS and its code WRITES, and the write
+loses a computed value. Restoring the owner's content (PR #6904) fixes the
+instance; the collision needs the owning session's call.</p>
+<hr>
+<h2>SUPERSEDED by <code>qou-w8rv</code> — which found the ROOT CAUSE (2026-09-06)</h2>
+<p>A sibling filed <em>"bar_pairing_binding_observable silently CLOBBERS three
+canonical chi caches on every run — its cache-key guard reads a field name that
+does not exist"</em>.</p>
+<p>That is the diagnosis this bean could not reach. I established the SYMPTOM (the
+script's docstring calls the path an input and its code writes it) and measured
+the shape (the two payloads have DISJOINT key sets — mine <code>tr_M_at_q0</code>/<code>N</code>/<code>Z</code>/
+<code>convention</code>/<code>description</code>/<code>producer</code>/<code>q_0_50dps</code>, theirs <code>_provenance</code>/<code>kind</code>/
+<code>q_str</code>/<code>scriptFile</code>/<code>pr_*</code>/<code>rust_fn</code> — so two producers share one path rather
+than one being a stale copy). <code>qou-w8rv</code> explains WHY: the guard that should
+prevent the write tests a field that is not there, so it never fires.</p>
+<p><strong>NOT closed.</strong> <code>qou-w8rv</code> is <code>todo</code>, so the defect is live, and AGENTS.md
+forbids closing a bean whose subject is still open. Work it there; this one is
+the symptom record and the payload-shape measurement.</p>
+<p>The restore of <code>chi-deuteron-h6-at-q0-50dps.witness.json</code> (PR #6904, on main)
+fixed the one instance. Anyone re-running that producer re-breaks it until
+<code>qou-w8rv</code> lands.</p>
+<h2>Implementation &#x26; Witness Progress (PR #8273)</h2>
+<ul>
+<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code>), PR: <code>litlfred/qou#8273</code></li>
+<li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/Probe2ShortfallFrameChiCacheClobberPslqDetectorSpellingStage2CacheGuardAndBorromeanLiteral.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
+<li>Probe &#x26; witness: <code>computations/probes/probe2_shortfall_frame_chi_cache_clobber_pslq_detector_spelling_stage2_cache_guard_and_borromean_literal_probe.py</code> -> <code>computations/probes/probe2-shortfall-frame-chi-cache-clobber-pslq-detector-spelling-stage2-cache-guard-and-borromean-literal.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e98d91d4e01bb7197ccdfc0c0a05bab481cf2839</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8273, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise: this is a cache-guard code defect, basis-independent.</p>
+<p><strong>Completed, verified on main today.</strong> The root cause was fixed under <code>qou-w8rv</code> (completed): <code>bar_pairing_binding_observable._cached_q(w, q_tag)</code> at line 151. <code>python3 bar_pairing_binding_observable.py --self-test</code> -> <code>cache-key self-test passed (8/8)</code>, run 2026-11-21 on main <code>2ae54ab40</code>.</p>
+
+</section>
+</body>
+</html>

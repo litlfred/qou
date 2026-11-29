@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xxmh",
+  "dcterms:title": "DOC-CURRENCY: qou-p-neq-np.md:37 + WenzlSchurElement.lean:153-157 call the TL stratification a 'follow-on'; it landed on main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T21:31:23Z",
+  "dcterms:modified": "2026-08-15T22:04:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xxmh--doc-currency-qou-p-neq-npmd37-wenzlschurelementlea.md"
+  },
+  "dcterms:description": ""
+}

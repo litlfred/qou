@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1: volume term = unnormalized Ocneanu/Markov trace (qou-78pt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-78pt",
+  "dcterms:title": "A1: volume term = unnormalized Ocneanu/Markov trace",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T08:37:45Z",
+  "dcterms:modified": "2026-08-31T06:48:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kemt/",
+    "dcterms:identifier": "qou-kemt",
+    "dcterms:title": "Session: L2 closure attacks — the missing non-EM terms (PR #4664)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-78pt--a1-volume-term-unnormalized-ocneanumarkov-trace.md"
+  },
+  "dcterms:description": "Markov normalization is exponential in strand count => its log is linear in A (extensive). Insertion: Hecke->trace step, BEFORE normalization. Axiom source: Markov moves + Ocneanu z (already in HnMarkovTrace.lean). **ROAST (severe):** 'do not normalize' is a 1-PARAMETER FAMILY -- Kauffman bracket vs Markov trace vs HOMFLY conventions differ by (-q^1/2-q^-1/2) and writhe factors. Picking the one that yields a_V IS a fit. Strands-per-nucleon (n vs 3A) is also undetermined. Must fix the convention FROM THE AXIOMS first, or the option is unfalsifiable. Numerically N=2 gives ~2.91 MeV/strand vs a_V~15.6 (5.4x short).\n\n## 2026-08-31 — A1 is **REFUTED**, not unfalsifiable. The convention family is too narrow to be a fit.\n\nProbe: `computations/probes/markov_normalisation_convention_span_probe.py`\nWitness: `markov-normalisation-convention-span-probe.witness.json` (2 assertions, both pass).\n\nThe ROAST called A1 unfalsifiable because *\"do not normalize\"* is a convention\nfamily and *\"choosing the member that lands on `a_V ≈ 15.6` IS a fit\"*, and set\npinning the convention from the axioms as \"the actual work\". **Pinning is not\nneeded: measured, there is no member to choose.**\n\n**1. The family is discrete, not a free continuous parameter.** The two leading\nnormalisers differ by exactly one factor of `q` per strand —\n\n    (1 + q²) / (q + q⁻¹) = q          exact, to 35 digits\n\nwhich is the framing/writhe step the ROAST names. One discrete choice, not a dial.\n\n**2. The whole family spans 1.33×, the deficit is 6–15×.**\n\n| normaliser | MeV/nucleon (3 strands) |\n|---|---|\n| `q^{1/2}+q^{-1/2}` (Kauffman variable) | 1.0647 |\n| `[2]_q = q + 1/q` (unframed loop) | 1.0709 |\n| `[2]_Q = 1 + q²` (corpus partition fn) | 1.2309 |\n| `1 + q⁴` (over-shoot control) | 1.4156 |\n\nSpan **1.065 … 1.416** = 1.33×. Deficit **6.00×–7.98×** vs the `B/A` plateau,\n11×–15× vs `a_V`. The convention freedom is two orders of magnitude short of the\ngap it was accused of closing by fiat.\n\n**3. What closure would actually require.** At 3 strands/nucleon, a loop value of\n**255.9** (the family offers ≈ 2.0–2.5); or, at the corpus normaliser, **20.7\nstrands per nucleon** (the corpus fixes 3, from `n_strands = 12` at ⁴He). Neither\nis a convention.\n\n**So A1 fails uniformly over the family rather than at a chosen member** — which\nis a stronger result than \"unfalsifiable\". It closes the option instead of parking\nit, and it does so without needing the axiom-pinning work the ROAST scoped.\n\n**Unreconciled, flagged not buried.** The ROAST reports *\"the N=2 reading gives\n~2.91 MeV/strand\"*. Every member measured here gives 0.355–0.472 MeV/strand, 6–8×\nsmaller. The ROAST does not show its construction and I did not reconstruct it. If\n2.91 is right the conclusion strengthens, because the *span* argument is a ratio\nand is unaffected — but the discrepancy is real and should be resolved by whoever\nowns that number.\n\n**Reading this together with `qou-imcd`.** That probe found the map's A-*exponent*\nis exactly right (1.0, matching the SEMF volume term) with the residual a pure\nmultiplicative constant. This one finds the constant cannot be supplied by\nconvention choice. Together: the extensive term has the right *shape* and the\nwrong *size*, and the size is not hiding in the normalisation. Whatever supplies\n~7× is a different object.\n\n---\n\n## 2026-08-31 — VERDICT WITHDRAWN. A1 is not refuted; the ROAST was right.\n\nI closed this bean with \"A1 REFUTED, not unfitted\", on one argument: the\nconvention family spans 1.33× while the deficit is 6–15×, \"two orders of\nmagnitude too small to be the thing that closes the gap\".\n\n**The deficit figure was an energy-scale artifact.** My probe multiplied its\ndimensionless logs by `m_e = 0.511 MeV` with no reason given; the corpus's\nbinding machinery uses `E₀ = m_e/(q₀(q₀−1)) = 4.18598 MeV` — 8.1917611722×\nlarger. At `E₀`:\n\n    family:              8.722 … 11.597 MeV/nucleon\n    vs a_V 15.8:         1.36× … 1.81× short\n    span:                1.33×   —  the SAME SIZE as the deficit\n\nWhen the span is comparable to the gap, choosing the member that lands on `a_V`\n**is** a fit. That is verbatim the ROAST's charge, and my refutation only worked\nbecause I had shrunk the family by 8.19×. **A1 reverts to \"unfalsifiable as\nwritten\"; pinning the normalisation from the axioms is again the actual work.**\n\nThe \"number I could not reproduce\" was the tell and I filed it as open instead\nof chasing it: the ROAST's 2.91 MeV/strand divided by `E₀` is `ln 2` to 0.3 %,\nits own stated `E₀ log N` construction — while at `m_e` it is *unreachable*,\nneeding a normaliser with `log = 5.695` against a family spanning 0.694–0.923.\n\nSurvives untouched: the framing factor `(1+q²)/(q+1/q) = q` (a ratio, exact,\nscale-free) and the discreteness of the family.\n\nFull accounting and what would close it: bean `qou-59j5`. Probe:\n`computations/probes/extensive_term_energy_scale_reconciliation_probe.py`.\nThe probe docstring, its witness verdict and its plateau assertion are all\nannotated in place, with the original text kept.\n\n---\n\n## 2026-08-31 (later) — CLOSED, for a structural reason rather than a numerical one.\n\n`qou-ssz6` settles it. `Z(n) = (1+Q)ⁿ` is a grand partition function with\n`Q = q₀²` a fugacity conjugate to the strand-state count `k`, and its\ncoefficients are the **bare binomials** — no Boltzmann weight, so the spectrum is\nlinear in `k` and only the product `βμ = 2η₀` is fixed. `β` never appears alone.\n\nWhat A1 proposes to keep is `log Z = S + βμ⟨k⟩`: a Shannon entropy plus a\ndimensionless field term, both pure numbers **by construction**. No member of the\nnormalisation family and no choice among the four `E₀` conventions can make it an\nenergy, because the framework contains no `1/β`.\n\nSo A1 is dead — **not** because \"no family member reaches the target\" (my\nwithdrawn numerical claim, which turned out to be an `m_e`-vs-`E₀` artifact) but\nbecause **no family member is an energy**. That is the disposal the ROAST asked\nfor, and it does not depend on pinning the convention it said was \"the actual\nwork\" — the convention question is moot once the quantity is not an energy."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-78pt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>A1: volume term = unnormalized Ocneanu/Markov trace</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-78pt--a1-volume-term-unnormalized-ocneanumarkov-trace.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-78pt--a1-volume-term-unnormalized-ocneanumarkov-trace.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-78pt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-kemt/">Session: L2 closure attacks — the missing non-EM terms (PR #4664)</a> <code>qou-kemt</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T08:37:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T06:48:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Markov normalization is exponential in strand count => its log is linear in A (extensive). Insertion: Hecke->trace step, BEFORE normalization. Axiom source: Markov moves + Ocneanu z (already in HnMarkovTrace.lean). <strong>ROAST (severe):</strong> 'do not normalize' is a 1-PARAMETER FAMILY -- Kauffman bracket vs Markov trace vs HOMFLY conventions differ by (-q^1/2-q^-1/2) and writhe factors. Picking the one that yields a_V IS a fit. Strands-per-nucleon (n vs 3A) is also undetermined. Must fix the convention FROM THE AXIOMS first, or the option is unfalsifiable. Numerically N=2 gives <del>2.91 MeV/strand vs a_V</del>15.6 (5.4x short).</p>
+<h2>2026-08-31 — A1 is <strong>REFUTED</strong>, not unfalsifiable. The convention family is too narrow to be a fit.</h2>
+<p>Probe: <code>computations/probes/markov_normalisation_convention_span_probe.py</code>
+Witness: <code>markov-normalisation-convention-span-probe.witness.json</code> (2 assertions, both pass).</p>
+<p>The ROAST called A1 unfalsifiable because <em>"do not normalize"</em> is a convention
+family and <em>"choosing the member that lands on <code>a_V ≈ 15.6</code> IS a fit"</em>, and set
+pinning the convention from the axioms as "the actual work". <strong>Pinning is not
+needed: measured, there is no member to choose.</strong></p>
+<p><strong>1. The family is discrete, not a free continuous parameter.</strong> The two leading
+normalisers differ by exactly one factor of <code>q</code> per strand —</p>
+<pre><code>(1 + q²) / (q + q⁻¹) = q          exact, to 35 digits
+</code></pre>
+<p>which is the framing/writhe step the ROAST names. One discrete choice, not a dial.</p>
+<p><strong>2. The whole family spans 1.33×, the deficit is 6–15×.</strong></p>
+<table>
+<thead>
+<tr>
+<th>normaliser</th>
+<th>MeV/nucleon (3 strands)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q^{1/2}+q^{-1/2}</code> (Kauffman variable)</td>
+<td>1.0647</td>
+</tr>
+<tr>
+<td><code>[2]_q = q + 1/q</code> (unframed loop)</td>
+<td>1.0709</td>
+</tr>
+<tr>
+<td><code>[2]_Q = 1 + q²</code> (corpus partition fn)</td>
+<td>1.2309</td>
+</tr>
+<tr>
+<td><code>1 + q⁴</code> (over-shoot control)</td>
+<td>1.4156</td>
+</tr>
+</tbody>
+</table>
+<p>Span <strong>1.065 … 1.416</strong> = 1.33×. Deficit <strong>6.00×–7.98×</strong> vs the <code>B/A</code> plateau,
+11×–15× vs <code>a_V</code>. The convention freedom is two orders of magnitude short of the
+gap it was accused of closing by fiat.</p>
+<p><strong>3. What closure would actually require.</strong> At 3 strands/nucleon, a loop value of
+<strong>255.9</strong> (the family offers ≈ 2.0–2.5); or, at the corpus normaliser, <strong>20.7
+strands per nucleon</strong> (the corpus fixes 3, from <code>n_strands = 12</code> at ⁴He). Neither
+is a convention.</p>
+<p><strong>So A1 fails uniformly over the family rather than at a chosen member</strong> — which
+is a stronger result than "unfalsifiable". It closes the option instead of parking
+it, and it does so without needing the axiom-pinning work the ROAST scoped.</p>
+<p><strong>Unreconciled, flagged not buried.</strong> The ROAST reports <em>"the N=2 reading gives
+~2.91 MeV/strand"</em>. Every member measured here gives 0.355–0.472 MeV/strand, 6–8×
+smaller. The ROAST does not show its construction and I did not reconstruct it. If
+2.91 is right the conclusion strengthens, because the <em>span</em> argument is a ratio
+and is unaffected — but the discrepancy is real and should be resolved by whoever
+owns that number.</p>
+<p><strong>Reading this together with <code>qou-imcd</code>.</strong> That probe found the map's A-<em>exponent</em>
+is exactly right (1.0, matching the SEMF volume term) with the residual a pure
+multiplicative constant. This one finds the constant cannot be supplied by
+convention choice. Together: the extensive term has the right <em>shape</em> and the
+wrong <em>size</em>, and the size is not hiding in the normalisation. Whatever supplies
+~7× is a different object.</p>
+<hr>
+<h2>2026-08-31 — VERDICT WITHDRAWN. A1 is not refuted; the ROAST was right.</h2>
+<p>I closed this bean with "A1 REFUTED, not unfitted", on one argument: the
+convention family spans 1.33× while the deficit is 6–15×, "two orders of
+magnitude too small to be the thing that closes the gap".</p>
+<p><strong>The deficit figure was an energy-scale artifact.</strong> My probe multiplied its
+dimensionless logs by <code>m_e = 0.511 MeV</code> with no reason given; the corpus's
+binding machinery uses <code>E₀ = m_e/(q₀(q₀−1)) = 4.18598 MeV</code> — 8.1917611722×
+larger. At <code>E₀</code>:</p>
+<pre><code>family:              8.722 … 11.597 MeV/nucleon
+vs a_V 15.8:         1.36× … 1.81× short
+span:                1.33×   —  the SAME SIZE as the deficit
+</code></pre>
+<p>When the span is comparable to the gap, choosing the member that lands on <code>a_V</code>
+<strong>is</strong> a fit. That is verbatim the ROAST's charge, and my refutation only worked
+because I had shrunk the family by 8.19×. <strong>A1 reverts to "unfalsifiable as
+written"; pinning the normalisation from the axioms is again the actual work.</strong></p>
+<p>The "number I could not reproduce" was the tell and I filed it as open instead
+of chasing it: the ROAST's 2.91 MeV/strand divided by <code>E₀</code> is <code>ln 2</code> to 0.3 %,
+its own stated <code>E₀ log N</code> construction — while at <code>m_e</code> it is <em>unreachable</em>,
+needing a normaliser with <code>log = 5.695</code> against a family spanning 0.694–0.923.</p>
+<p>Survives untouched: the framing factor <code>(1+q²)/(q+1/q) = q</code> (a ratio, exact,
+scale-free) and the discreteness of the family.</p>
+<p>Full accounting and what would close it: bean <code>qou-59j5</code>. Probe:
+<code>computations/probes/extensive_term_energy_scale_reconciliation_probe.py</code>.
+The probe docstring, its witness verdict and its plateau assertion are all
+annotated in place, with the original text kept.</p>
+<hr>
+<h2>2026-08-31 (later) — CLOSED, for a structural reason rather than a numerical one.</h2>
+<p><code>qou-ssz6</code> settles it. <code>Z(n) = (1+Q)ⁿ</code> is a grand partition function with
+<code>Q = q₀²</code> a fugacity conjugate to the strand-state count <code>k</code>, and its
+coefficients are the <strong>bare binomials</strong> — no Boltzmann weight, so the spectrum is
+linear in <code>k</code> and only the product <code>βμ = 2η₀</code> is fixed. <code>β</code> never appears alone.</p>
+<p>What A1 proposes to keep is <code>log Z = S + βμ⟨k⟩</code>: a Shannon entropy plus a
+dimensionless field term, both pure numbers <strong>by construction</strong>. No member of the
+normalisation family and no choice among the four <code>E₀</code> conventions can make it an
+energy, because the framework contains no <code>1/β</code>.</p>
+<p>So A1 is dead — <strong>not</strong> because "no family member reaches the target" (my
+withdrawn numerical claim, which turned out to be an <code>m_e</code>-vs-<code>E₀</code> artifact) but
+because <strong>no family member is an energy</strong>. That is the disposal the ROAST asked
+for, and it does not depend on pinning the convention it said was "the actual
+work" — the convention question is moot once the quantity is not an energy.</p>
+
+</section>
+</body>
+</html>

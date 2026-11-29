@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 witnesses stamped q0Anchor=muon while their producer computes at proton (qou-l1wd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l1wd",
+  "dcterms:title": "4 witnesses stamped q0Anchor=muon while their producer computes at proton",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-17T01:44:20Z",
+  "dcterms:modified": "2026-08-17T01:54:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l1wd--4-witnesses-stamped-q0anchormuon-while-their-produ.md"
+  },
+  "dcterms:description": "## Evidence (PR #5260, found while refuting bean qou-5axo)\n\nFour witnesses record `q0Anchor: \"muon\"` and `parameters.q0` = the muon value,\nwhile their producer computes at **proton**:\n\n  binding-canonical, ame-2020-binding-energies   (binding_canonical.py)\n  mass-table-comprehensive                       (mass_table_comprehensive.py)\n  wedderburn-lp-ew-wiring                        (wedderburn_lp_ew_wiring.py)\n\n`binding_canonical.py:65` is `from q_parameter import Q_MP as q0`, and `Q_MP`\nis proton at runtime — verified directly:\n\n    binding_canonical.q0 at runtime = 1.1099785827513808075916690956107688798745\n\n`Q_MP` and `Q_50_DIGIT_STR` agree with each other and both resolve proton, and\nthe bridge calls pass `Q_50_DIGIT_STR`. Yet a **fresh** run still writes\n`parameters.q0 = 1.10997859555733471989976322048322…` (muon) and\n`q0Anchor: muon`. So the stamp is not merely stale-on-disk — the producer\nre-emits it.\n\n**Why nothing caught it.** `audits/q0_anchor_consistency_audit.py` classifies\n`Q0_FLIP` by checking `q0Anchor` against `q0Value` — i.e. *internal* coherence.\nHere both say muon, so the pair is self-consistent and the audit is satisfied;\nit never compares either against the q the producer actually evaluated at.\n`Q0_FLIP: 0` is therefore not evidence these are right.\n\n**Not diagnosed further.** I did not establish WHERE the muon value enters —\n`add_parameter(\"q0\", q0)` is passed the proton `q0`, so something between that\ncall and the serialized file substitutes the muon value (a manifest lookup, a\n`stamp_staleness_metadata` path, or the save-time carry-forward). That trace is\nthe first step for whoever picks this up.\n\n**Why it matters.** If the numbers are proton and the label says muon, then any\nconsumer selecting inputs by the label — including the layer guard\n`load_y_lambda_for_q0`, which is keyed on exactly this — will pair them with\nmuon-layer data. That is the straddle mechanism of bean qou-tzsp, inverted, and\nsitting behind a provenance field that vouches for it.\n\n\n---\n\n## REFUTED — the stamps are CORRECT; my measurement was the artifact (2026-08-17)\n\nThere is no mis-stamp. `q_parameter` **auto-selects the anchor by the running\nproducer's stem**, looked up in `q0_anchor_manifest.json`\n(`substrate/q_parameter.py:88-103`):\n\n    _stem = Path(sys.argv[0]).stem\n    if _stem in manifest[\"ideal_muon\"]: _anchor = \"ideal\"      # -> muon\n\n`binding_canonical`, `wedderburn_lp_ew_wiring`, `mass_table_comprehensive` and\n`atomic_tr_m_mpfr_50dps` are **all in `ideal_muon`**. So when any of them runs\nas `python3 <producer>.py`, `Q_MP` and `Q_50_DIGIT_STR` ARE the muon value, the\ncomputation IS at muon, and `q0Anchor: muon` describes it accurately.\n\n**How I got it wrong.** I \"verified `binding_canonical.q0` at runtime = proton\"\nby importing the module from a `python3 -c` process. There `sys.argv[0]` is\n`-c`, whose stem is not in the manifest, so `q_parameter` served the **proton\ndefault** — to me, not to the producer. I measured my own process's anchor and\nattributed it to the producer. The manifest's `_convention` field says\n\"q_parameter auto-selects by the running producer's stem\" in plain text; I had\nread that string and not acted on it.\n\nThis is a third instance of the session's recurring error, and the sharpest:\nnot merely trusting a label over the computation, but **taking a measurement in\nthe wrong context and trusting it over a label that was right.**\n\n`q0_anchor_consistency_audit` reporting `Q0_FLIP: 0` is therefore not the weak\nsignal I claimed — for these four it is correct. (The narrower observation that\nthe audit compares `q0Anchor` against `q0Value` rather than against the q the\nproducer used remains true as a *description* of what it checks; it is simply\nnot evidence of a defect here.)"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-l1wd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>4 witnesses stamped q0Anchor=muon while their producer computes at proton</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l1wd--4-witnesses-stamped-q0anchormuon-while-their-produ.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-l1wd--4-witnesses-stamped-q0anchormuon-while-their-produ.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-l1wd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-17T01:44:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-17T01:54:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Evidence (PR #5260, found while refuting bean qou-5axo)</h2>
+<p>Four witnesses record <code>q0Anchor: "muon"</code> and <code>parameters.q0</code> = the muon value,
+while their producer computes at <strong>proton</strong>:</p>
+<p>binding-canonical, ame-2020-binding-energies   (binding_canonical.py)
+mass-table-comprehensive                       (mass_table_comprehensive.py)
+wedderburn-lp-ew-wiring                        (wedderburn_lp_ew_wiring.py)</p>
+<p><code>binding_canonical.py:65</code> is <code>from q_parameter import Q_MP as q0</code>, and <code>Q_MP</code>
+is proton at runtime — verified directly:</p>
+<pre><code>binding_canonical.q0 at runtime = 1.1099785827513808075916690956107688798745
+</code></pre>
+<p><code>Q_MP</code> and <code>Q_50_DIGIT_STR</code> agree with each other and both resolve proton, and
+the bridge calls pass <code>Q_50_DIGIT_STR</code>. Yet a <strong>fresh</strong> run still writes
+<code>parameters.q0 = 1.10997859555733471989976322048322…</code> (muon) and
+<code>q0Anchor: muon</code>. So the stamp is not merely stale-on-disk — the producer
+re-emits it.</p>
+<p><strong>Why nothing caught it.</strong> <code>audits/q0_anchor_consistency_audit.py</code> classifies
+<code>Q0_FLIP</code> by checking <code>q0Anchor</code> against <code>q0Value</code> — i.e. <em>internal</em> coherence.
+Here both say muon, so the pair is self-consistent and the audit is satisfied;
+it never compares either against the q the producer actually evaluated at.
+<code>Q0_FLIP: 0</code> is therefore not evidence these are right.</p>
+<p><strong>Not diagnosed further.</strong> I did not establish WHERE the muon value enters —
+<code>add_parameter("q0", q0)</code> is passed the proton <code>q0</code>, so something between that
+call and the serialized file substitutes the muon value (a manifest lookup, a
+<code>stamp_staleness_metadata</code> path, or the save-time carry-forward). That trace is
+the first step for whoever picks this up.</p>
+<p><strong>Why it matters.</strong> If the numbers are proton and the label says muon, then any
+consumer selecting inputs by the label — including the layer guard
+<code>load_y_lambda_for_q0</code>, which is keyed on exactly this — will pair them with
+muon-layer data. That is the straddle mechanism of bean qou-tzsp, inverted, and
+sitting behind a provenance field that vouches for it.</p>
+<hr>
+<h2>REFUTED — the stamps are CORRECT; my measurement was the artifact (2026-08-17)</h2>
+<p>There is no mis-stamp. <code>q_parameter</code> <strong>auto-selects the anchor by the running
+producer's stem</strong>, looked up in <code>q0_anchor_manifest.json</code>
+(<code>substrate/q_parameter.py:88-103</code>):</p>
+<pre><code>_stem = Path(sys.argv[0]).stem
+if _stem in manifest["ideal_muon"]: _anchor = "ideal"      # -> muon
+</code></pre>
+<p><code>binding_canonical</code>, <code>wedderburn_lp_ew_wiring</code>, <code>mass_table_comprehensive</code> and
+<code>atomic_tr_m_mpfr_50dps</code> are <strong>all in <code>ideal_muon</code></strong>. So when any of them runs
+as <code>python3 &#x3C;producer>.py</code>, <code>Q_MP</code> and <code>Q_50_DIGIT_STR</code> ARE the muon value, the
+computation IS at muon, and <code>q0Anchor: muon</code> describes it accurately.</p>
+<p><strong>How I got it wrong.</strong> I "verified <code>binding_canonical.q0</code> at runtime = proton"
+by importing the module from a <code>python3 -c</code> process. There <code>sys.argv[0]</code> is
+<code>-c</code>, whose stem is not in the manifest, so <code>q_parameter</code> served the <strong>proton
+default</strong> — to me, not to the producer. I measured my own process's anchor and
+attributed it to the producer. The manifest's <code>_convention</code> field says
+"q_parameter auto-selects by the running producer's stem" in plain text; I had
+read that string and not acted on it.</p>
+<p>This is a third instance of the session's recurring error, and the sharpest:
+not merely trusting a label over the computation, but <strong>taking a measurement in
+the wrong context and trusting it over a label that was right.</strong></p>
+<p><code>q0_anchor_consistency_audit</code> reporting <code>Q0_FLIP: 0</code> is therefore not the weak
+signal I claimed — for these four it is correct. (The narrower observation that
+the audit compares <code>q0Anchor</code> against <code>q0Value</code> rather than against the q the
+producer used remains true as a <em>description</em> of what it checks; it is simply
+not evidence of a defect here.)</p>
+
+</section>
+</body>
+</html>

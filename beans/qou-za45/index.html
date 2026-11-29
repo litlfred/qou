@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chapters/ holds two generated .tex that .gitignore excludes and git tracks — the 2026-03-21 decision to untrack them was silently undone (qou-za45)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-za45",
+  "dcterms:title": "chapters/ holds two generated .tex that .gitignore excludes and git tracks — the 2026-03-21 decision to untrack them was silently undone",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T17:38:47Z",
+  "dcterms:modified": "2026-08-24T17:39:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-za45--chapters-holds-two-generated-tex-that-gitignore-ex.md"
+  },
+  "dcterms:description": "## What is going on with `chapters/`\n\nIt holds exactly two files, `brings-surface.tex` and `introduction.tex`, and\nboth are **generated LaTeX** — `\\clearpage`, `\\chapter*{…}`, `\\chapterannot`,\nthe output of `content/pipeline/build.ts --out-dir chapters/`.\n\n`.gitignore:16-17` excludes them:\n\n```\n# Generated LaTeX chapters (from content pipeline)\nchapters/*.tex\nchapters/*.md\n```\n\nThey were tracked anyway, and `.gitignore` has no effect on an\nalready-tracked path.\n\n## The decision to untrack them already exists\n\n`4960cda5` (2026-03-21) — **\"Remove generated .tex chapters from repo; build\nas part of pipeline\"**:\n\n> - Add `chapters/*.tex` and `chapters/*.md` to .gitignore (generated artifacts)\n> - **Remove 25 tracked chapter files from git** (content pipeline generates them)\n> - Make content build step in publish.yml required (no fallback to \"existing\n>   LaTeX chapters\" since they no longer exist in the repo)\n>\n> The content pipeline (.ts + .md → .tex) is now the **sole source** of chapter\n> LaTeX, both in CI and local MCP builds.\n\n25 files removed, the rule written down. Two came back.\n\n## How they came back\n\n`f0ebd9b830` (2026-07-08, Carl Leitner) — *\"docs: move Descartes quote to\nBring's Surface chapter\"*. Both files appear in that diff as `new file mode`,\n2438 insertions, 0 deletions. The commit's PURPOSE was a content edit; the\nartifacts rode along with it.\n\n**The content edit survived and is fine.** The quote lives in\n`content/quantum-observable-universe/introduction/intro.md` line 1 today, and\nrenders into `chapters/introduction.tex`. Nothing is lost by untracking.\n\nTwo later commits treated them as a fixture rather than a mistake:\n`790a45515` (2026-08-16) noted *\"`chapters/brings-surface.tex` and\n`chapters/introduction.tex` are the only two chapter artifacts git tracks;\nrefreshed in the same pass\"*, and `4466753ec` (2026-08-17) refreshed one again.\nRefreshing a file the repo has already decided not to track keeps the\ninconsistency alive at the cost of a rebuild each time.\n\n## Why it matters — the repo has already been bitten, twice\n\nBoth are recorded in `790a45515`'s own message:\n\n1. **`main.tex` is tracked, generated, and drifted** — the committed copy had\n   lost five chapters, so *\"Building from it renders a PDF that is silently\n   missing content\"*: `knots-particles-confinement`, `eightfold-way`,\n   `nuclear-interactions`, `appendix-standard-model`, `appendix-nf-witnesses`.\n2. **A hand-edit to a generated file was silently reverted on every\n   regeneration** — a `\\newunicodechar` fix applied to the artifact instead of\n   the preamble it comes from.\n\nAnd the two files are stale right now: last content change **2026-08-19**,\nwhile `brings-surface/` and `introduction/` sources both changed **2026-08-24**.\nA reader opening them gets a chapter that no longer matches its source.\n\n## Fix\n\n`git rm --cached chapters/brings-surface.tex chapters/introduction.tex`. The\nfiles stay on disk, `.gitignore:16` now actually applies, and the pipeline\nremains the sole source exactly as `4960cda5` intended.\n\n## The wider class — reported, not fixed here\n\n`git ls-files -i -c --exclude-standard` lists **29 tracked-but-ignored files**.\nSame shape, different risk:\n\n- **generated LaTeX**: `main.tex`, `qou-all-tables.tex`,\n  `standalone-index-of-definitions.tex`\n- **build output**: `papers/quantum-observable-universe/quantum-observable-universe.pdf`\n- **reference PDFs**: ~18 under `uploads/` and the repo root\n- other: `content/bun.lock`, `.beans/integration-audit-ledger.md`,\n  `.agents/rules/lean-infra-rule.md`,\n  `computations/delta-lambda-empirical-tabulation.witness.json`,\n  `todos/qa-q-CAL-1-2-3-audit.json`\n\n`main.tex` is the one with a live defect history, but untracking it is not the\nobvious call: `790a45515` deliberately REGENERATED it rather than removing it,\nso something may want it present. Left for the owner."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-za45/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>chapters/ holds two generated .tex that .gitignore excludes and git tracks — the 2026-03-21 decision to untrack them was silently undone</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-za45--chapters-holds-two-generated-tex-that-gitignore-ex.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-za45--chapters-holds-two-generated-tex-that-gitignore-ex.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-za45</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T17:38:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T17:39:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is going on with <code>chapters/</code></h2>
+<p>It holds exactly two files, <code>brings-surface.tex</code> and <code>introduction.tex</code>, and
+both are <strong>generated LaTeX</strong> — <code>\clearpage</code>, <code>\chapter*{…}</code>, <code>\chapterannot</code>,
+the output of <code>content/pipeline/build.ts --out-dir chapters/</code>.</p>
+<p><code>.gitignore:16-17</code> excludes them:</p>
+<pre><code># Generated LaTeX chapters (from content pipeline)
+chapters/*.tex
+chapters/*.md
+</code></pre>
+<p>They were tracked anyway, and <code>.gitignore</code> has no effect on an
+already-tracked path.</p>
+<h2>The decision to untrack them already exists</h2>
+<p><code>4960cda5</code> (2026-03-21) — <strong>"Remove generated .tex chapters from repo; build
+as part of pipeline"</strong>:</p>
+<blockquote>
+<ul>
+<li>Add <code>chapters/*.tex</code> and <code>chapters/*.md</code> to .gitignore (generated artifacts)</li>
+<li><strong>Remove 25 tracked chapter files from git</strong> (content pipeline generates them)</li>
+<li>Make content build step in publish.yml required (no fallback to "existing
+LaTeX chapters" since they no longer exist in the repo)</li>
+</ul>
+<p>The content pipeline (.ts + .md → .tex) is now the <strong>sole source</strong> of chapter
+LaTeX, both in CI and local MCP builds.</p>
+</blockquote>
+<p>25 files removed, the rule written down. Two came back.</p>
+<h2>How they came back</h2>
+<p><code>f0ebd9b830</code> (2026-07-08, Carl Leitner) — <em>"docs: move Descartes quote to
+Bring's Surface chapter"</em>. Both files appear in that diff as <code>new file mode</code>,
+2438 insertions, 0 deletions. The commit's PURPOSE was a content edit; the
+artifacts rode along with it.</p>
+<p><strong>The content edit survived and is fine.</strong> The quote lives in
+<code>content/quantum-observable-universe/introduction/intro.md</code> line 1 today, and
+renders into <code>chapters/introduction.tex</code>. Nothing is lost by untracking.</p>
+<p>Two later commits treated them as a fixture rather than a mistake:
+<code>790a45515</code> (2026-08-16) noted <em>"<code>chapters/brings-surface.tex</code> and
+<code>chapters/introduction.tex</code> are the only two chapter artifacts git tracks;
+refreshed in the same pass"</em>, and <code>4466753ec</code> (2026-08-17) refreshed one again.
+Refreshing a file the repo has already decided not to track keeps the
+inconsistency alive at the cost of a rebuild each time.</p>
+<h2>Why it matters — the repo has already been bitten, twice</h2>
+<p>Both are recorded in <code>790a45515</code>'s own message:</p>
+<ol>
+<li><strong><code>main.tex</code> is tracked, generated, and drifted</strong> — the committed copy had
+lost five chapters, so <em>"Building from it renders a PDF that is silently
+missing content"</em>: <code>knots-particles-confinement</code>, <code>eightfold-way</code>,
+<code>nuclear-interactions</code>, <code>appendix-standard-model</code>, <code>appendix-nf-witnesses</code>.</li>
+<li><strong>A hand-edit to a generated file was silently reverted on every
+regeneration</strong> — a <code>\newunicodechar</code> fix applied to the artifact instead of
+the preamble it comes from.</li>
+</ol>
+<p>And the two files are stale right now: last content change <strong>2026-08-19</strong>,
+while <code>brings-surface/</code> and <code>introduction/</code> sources both changed <strong>2026-08-24</strong>.
+A reader opening them gets a chapter that no longer matches its source.</p>
+<h2>Fix</h2>
+<p><code>git rm --cached chapters/brings-surface.tex chapters/introduction.tex</code>. The
+files stay on disk, <code>.gitignore:16</code> now actually applies, and the pipeline
+remains the sole source exactly as <code>4960cda5</code> intended.</p>
+<h2>The wider class — reported, not fixed here</h2>
+<p><code>git ls-files -i -c --exclude-standard</code> lists <strong>29 tracked-but-ignored files</strong>.
+Same shape, different risk:</p>
+<ul>
+<li><strong>generated LaTeX</strong>: <code>main.tex</code>, <code>qou-all-tables.tex</code>,
+<code>standalone-index-of-definitions.tex</code></li>
+<li><strong>build output</strong>: <code>papers/quantum-observable-universe/quantum-observable-universe.pdf</code></li>
+<li><strong>reference PDFs</strong>: ~18 under <code>uploads/</code> and the repo root</li>
+<li>other: <code>content/bun.lock</code>, <code>.beans/integration-audit-ledger.md</code>,
+<code>.agents/rules/lean-infra-rule.md</code>,
+<code>computations/delta-lambda-empirical-tabulation.witness.json</code>,
+<code>todos/qa-q-CAL-1-2-3-audit.json</code></li>
+</ul>
+<p><code>main.tex</code> is the one with a live defect history, but untracking it is not the
+obvious call: <code>790a45515</code> deliberately REGENERATED it rather than removing it,
+so something may want it present. Left for the owner.</p>
+
+</section>
+</body>
+</html>

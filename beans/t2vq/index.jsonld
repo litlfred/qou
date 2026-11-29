@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "t2vq",
+  "dcterms:title": "Pre-existing: delta_lambda_empirical_tabulation.py ImportError on main — m_n_derived_3input not exported by experimental_constants",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-29T17:35:28Z",
+  "dcterms:modified": "2026-06-29T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/t2vq--pre-existing-delta-lambda-empirical-tabulationpy-i.md"
+  },
+  "dcterms:description": "> **CLOSED 2026-06-29** — verified resolved on `main`: `experimental_constants.py:88` exports `m_n_derived_3input`; the consumer `delta_lambda_empirical_tabulation.py:100` imports it and the file parses cleanly (commit `6e233cf0`, \"fix(t2vq): export m_n_derived_3input\"). Audit: `docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md`."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jncu",
+  "dcterms:title": "Cross-check 1101.0956v3.pdf at docs/audits/2026-08-01-em-linking-reads-round1.md",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T16:13:03Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8hur/",
+    "dcterms:identifier": "qou-8hur",
+    "dcterms:title": "Cross-check queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jncu--cross-check-11010956v3pdf-at-docsaudits2026-08-01.md"
+  },
+  "dcterms:description": "Re-upload request, not a computation: the corpus wants arXiv:0901.1612 (announcement) and arXiv:1207.1793 (Part 2, Euclidean case) for the generalized-Gauss-maps / triple-linking material, per the re-upload list already recorded in the round-1 audit. Flagging it here so the ledger row and the audit's re-upload list stay joined.\n\nSource: `library/arxiv-1101.0956v3/1101.0956v3.pdf` — no `references.ts` entry yet\nRelevance: **not-relevant** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1101.0956v3/  ->  [arcus2011]\n  Algebraic constructions in the category of vector bundles\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [arcus2011] as the citation key when you do it.\n\n## 2026-11-21 — expo-cite-xcheck drain\n\nRe-upload request still open (arXiv:0901.1612, 1207.1793); no computation. Superseded-premise check against docs/coordination/owner-rulings.md (2026-11-21): none.\n\nEvidence: branch `claude/expo-cite-xcheck-2026-11-21` (issue #8802); findings in docs/audits/2026-11-21-expo-cite-xcheck-findings.md."
+}

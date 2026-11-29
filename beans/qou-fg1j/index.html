@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: u1_hypercharge_assignment.py consumes def:coulomb-charge Q as the ELECTRIC charge and cites the removed coulombCorrection term (qou-fg1j)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fg1j",
+  "dcterms:title": "GAP: u1_hypercharge_assignment.py consumes def:coulomb-charge Q as the ELECTRIC charge and cites the removed coulombCorrection term",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T07:10:45Z",
+  "dcterms:modified": "2026-08-29T08:39:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fg1j--gap-u1-hypercharge-assignmentpy-consumes-defcoulom.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-29 — nomenclature and provenance, ZERO numeric change\n\nThe producer's arithmetic is untouched and its conclusion survives intact. What\nwas wrong was three descriptive claims.\n\n### What the producer actually does\n\n`u1_hypercharge_assignment.py` asks whether the per-crossing coupling `c` in the\nframing phase `q^{w.c}` is structurally fixed or free, and answers `c = 1/2`\nfrom `def:coulomb-charge` (`Q(H) = (1/2)(n_+ - n_-) = w/2`). It then tests the\nwrithe ladder against `(Q, I_3, Y)` scale-free. Its verdict:\n\n    writhe ladder match: Q=False  I3=True  Y=False\n\nSo it already concludes the writhe is NOT the hypercharge and NOT the electric\ncharge -- it tracks `I_3`.\n\n### The three defects, all descriptive\n\n1. It called `Q` \"the framework's ELECTRIC / Coulomb charge\". PR #5956\n   established `Q` is the halved WRITHE and the coefficient of the SYMMETRIC\n   (strong) channel; the antisymmetric coefficient is `(1/2)(n_+ + n_-)`.\n2. It cited \"the coulombCorrection term `Q(H)*(q - q^{-1})`\". That term was the\n   swapped assignment and #5956 removed it. `Q` multiplies `(q + q^{-1})`.\n3. Stale path: it cited `content/.../climax-volume-mass/coulomb-charge.lean`.\n   The block lives in `knots-particles-confinement/`.\n\n### Why `c = 1/2` survives\n\n`c` is the HALVING of the writhe. That is independent of which channel `Q`\nweights, so the correction cannot move it. `C_COULOMB = Fraction(1, 2)` is\nunchanged.\n\n### The correction STRENGTHENS the producer's own finding\n\nA quantity that weights the STRONG channel is expected to track a\nstrong-interaction quantum number, and Q2 finds exactly that: the writhe ladder\nmatches `I_3` and is falsified as a hypercharge map by the proton/neutron\nsame-Y test. Under the old \"electric charge\" label that match read as a\nsurprise; under the corrected label it reads as the expected outcome.\n\n### Verification\n\nProducer re-run: 10 assertions, all passed. Witness diffed key-by-key against\nthe pre-edit copy with volatile fields masked -- **0 numeric changes**; the only\nmovement is the caveat text I edited plus `computedAt` / `invocation` /\n`environment`.\n\nprecision-gates: 7 REDs, and the SAME 7 reproduce on pristine main at\n`0a45500968` -- all inherited, my file named nowhere in the log. Note the\ninherited count moved 5 -> 7 because MAIN changed, not because of this edit; the\n\"5 REDs\" figure recorded earlier in this session is stale as of this main."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-fg1j/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: u1_hypercharge_assignment.py consumes def:coulomb-charge Q as the ELECTRIC charge and cites the removed coulombCorrection term</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fg1j--gap-u1-hypercharge-assignmentpy-consumes-defcoulom.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fg1j--gap-u1-hypercharge-assignmentpy-consumes-defcoulom.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fg1j</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T07:10:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T08:39:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESOLVED 2026-08-29 — nomenclature and provenance, ZERO numeric change</h2>
+<p>The producer's arithmetic is untouched and its conclusion survives intact. What
+was wrong was three descriptive claims.</p>
+<h3>What the producer actually does</h3>
+<p><code>u1_hypercharge_assignment.py</code> asks whether the per-crossing coupling <code>c</code> in the
+framing phase <code>q^{w.c}</code> is structurally fixed or free, and answers <code>c = 1/2</code>
+from <code>def:coulomb-charge</code> (<code>Q(H) = (1/2)(n_+ - n_-) = w/2</code>). It then tests the
+writhe ladder against <code>(Q, I_3, Y)</code> scale-free. Its verdict:</p>
+<pre><code>writhe ladder match: Q=False  I3=True  Y=False
+</code></pre>
+<p>So it already concludes the writhe is NOT the hypercharge and NOT the electric
+charge -- it tracks <code>I_3</code>.</p>
+<h3>The three defects, all descriptive</h3>
+<ol>
+<li>It called <code>Q</code> "the framework's ELECTRIC / Coulomb charge". PR #5956
+established <code>Q</code> is the halved WRITHE and the coefficient of the SYMMETRIC
+(strong) channel; the antisymmetric coefficient is <code>(1/2)(n_+ + n_-)</code>.</li>
+<li>It cited "the coulombCorrection term <code>Q(H)*(q - q^{-1})</code>". That term was the
+swapped assignment and #5956 removed it. <code>Q</code> multiplies <code>(q + q^{-1})</code>.</li>
+<li>Stale path: it cited <code>content/.../climax-volume-mass/coulomb-charge.lean</code>.
+The block lives in <code>knots-particles-confinement/</code>.</li>
+</ol>
+<h3>Why <code>c = 1/2</code> survives</h3>
+<p><code>c</code> is the HALVING of the writhe. That is independent of which channel <code>Q</code>
+weights, so the correction cannot move it. <code>C_COULOMB = Fraction(1, 2)</code> is
+unchanged.</p>
+<h3>The correction STRENGTHENS the producer's own finding</h3>
+<p>A quantity that weights the STRONG channel is expected to track a
+strong-interaction quantum number, and Q2 finds exactly that: the writhe ladder
+matches <code>I_3</code> and is falsified as a hypercharge map by the proton/neutron
+same-Y test. Under the old "electric charge" label that match read as a
+surprise; under the corrected label it reads as the expected outcome.</p>
+<h3>Verification</h3>
+<p>Producer re-run: 10 assertions, all passed. Witness diffed key-by-key against
+the pre-edit copy with volatile fields masked -- <strong>0 numeric changes</strong>; the only
+movement is the caveat text I edited plus <code>computedAt</code> / <code>invocation</code> /
+<code>environment</code>.</p>
+<p>precision-gates: 7 REDs, and the SAME 7 reproduce on pristine main at
+<code>0a45500968</code> -- all inherited, my file named nowhere in the log. Note the
+inherited count moved 5 -> 7 because MAIN changed, not because of this edit; the
+"5 REDs" figure recorded earlier in this session is stale as of this main.</p>
+
+</section>
+</body>
+</html>

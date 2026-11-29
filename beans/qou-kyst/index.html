@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discharging the keystone conjecture and its one vacuous premise (qou-kyst)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kyst",
+  "dcterms:title": "Discharging the keystone conjecture and its one vacuous premise",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T08:10:00Z",
+  "dcterms:modified": "2026-11-29T10:26:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kyst--discharging-the-keystone-and-its-vacuous-premise.md"
+  },
+  "dcterms:description": "The two things above the C1 chain that are open by nature rather than by\nneglect. Beaned so they are not mistaken for oversights.\n\n## 1. `conj:qdifference-kernel-prolongation-symbol` — class with no instance\n\n`folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean`\ndeclares `class QDifferenceKernelIsProlongationSymbol (R) [CommRing R]` and\nproves `kernel_is_prolongation_symbol` **from the class field**. There is no\ninstance anywhere. That is the honest open state for a `conjecture` block\n(§3b-tax), not a defect — and `lean.validation: \"validated\"` is correct, since\nthe schema defines it as *\"built and type-checked successfully\"*, a build-status\nfield. (I flagged this as overstating on 2026-08-08 and retracted it; see\n`qou-slpd`.)\n\n**Discharging it means constructing an instance**, i.e. proving the kernel `R`\nreally is the jet-prolongation operator symbol. Per the block's own 2026-07-20\nnotes the GGM clause is already **refuted at module level** (Door-i), and the\nowner re-scoping decision (F1 rewrite to R1 / F2 mark the GGM clause refuted /\nF3 split) is **still open**. Nothing should be attempted on the Lean until that\nframing call is made — otherwise the instance would be built against a statement\nthe corpus has already decided is wrong in part.\n\n**Blocked on: an owner framing decision.** This is the one item in this cluster\nthat genuinely cannot be unblocked by reading a source.\n\n## 2. `prop:mi-sw-abelianisation` — vacuous, and hard to fix\n\n`QOU/BringsSurface.lean`:\n\n```lean\ntheorem mi_sw_abelianisation (_bs) (n) (sw_period mi_integral : ℕ → ℝ)\n    (fake_flat_abelian : ∀ k, mi_integral k = sw_period k) :\n    mi_integral n = sw_period n := fake_flat_abelian n\n```\n\nHypothesis is conclusion; the proof is a projection. Marked `validation:\n\"trivial\"` on 2026-08-08 with an author note and a flag at the declaration.\n\nDischarging it means proving the three steps of its own outline:\n\n1. an SU(2) bundle over `S²` is trivial, so the connection abelianises to U(1);\n2. fake-flatness `F_A = B` forces the 2-form datum into the Cartan subalgebra on\n   the exceptional divisor `E_c`;\n3. the MI integral then reduces to the classical contour integral of `λ_SW^(n)`.\n\n**Realistic assessment: Mathlib cannot support this.** (1) needs principal\nbundles and classifying spaces over `S²`; (2) needs nonabelian gauge theory and\nLie-algebra-valued 2-forms; (3) needs Yekutieli's nonabelian multiplicative\nintegration. None of that exists. The honest options are (a) leave it `trivial`\nwith the flag, which is where it is now, or (b) restate the block as a\n*definition* or an explicit *premise* rather than a proposition, so the corpus\nstops carrying a proposition whose Lean is a restatement. **(b) is an owner\ncall and is the cheap one.**\n\nRelates: `qou-slpd`, `qou-c1ln`, `qou-c1wr`.\n\n## 2026-08-08 — owner said proceed; both items actioned as far as evidence allows\n\n**Keystone — F2 taken, F1/F3 left open.** Of the three re-scoping options, F2\n(\"mark the GGM clause refuted\") is the one already carried by evidence, so that\nis the one recorded, in a new author note on the block. The refutation is now\nmachine-checked rather than asserted: `newtonSlopes_c1_ne_ggm` derives both\nNewton-polygon slope multisets from the operators' coefficient valuations and\nproves they differ, so with RSZ Thm 2.2.1(i) (polygon is a module invariant) and\nThm 2.2.4 (slope multiset preserved by every gauge) **no q-difference-module\nidentification of C1 with GGM exists**. F1 (rewrite the block to R1) and F3\n(split it) are *not* foreclosed — they change the block's title and statement,\nwhich is editorial and still the owner's. The class still has no instance; that\nremains the honest open state for the surviving R1 clause.\n\n**`prop:mi-sw-abelianisation` — restated, no longer vacuous.**\n`QOU/BringsSurface.lean` now has `class MISWAbelianisation (sw_period\nmi_integral) : Prop` with the abelianisation as its single field, and\n`mi_sw_abelianisation` derives the conclusion from `[K : MISWAbelianisation …]`.\nThis is not cosmetic: the old theorem could be discharged by handing it its own\nconclusion, whereas an instance must exhibit the abelianisation. The open state\nis now in the *type*. `validation` moved `trivial` → `stub`.\n\nMathlib still cannot support a real instance (principal bundles over `S²`,\nnonabelian gauge theory, Yekutieli multiplicative integration), so no-instance\nis expected to persist. What changed is that it is stated rather than disguised\n— which was the actual defect.\n\n## 2026-08-08 — F3 confirmed by the owner and implemented\n\n**Block A** `conj:qdifference-kernel-prolongation-symbol` — retitled, and the\n`equivalently, the monodromy/Stokes data …` clause **removed** from the\nstatement. Label unchanged, so no `uses[]` edge moved;\n`conj:schwinger-measure-computational-time` depends on the prolongation-symbol\nclaim alone and is unaffected. Consequences (1)/(2) and the keystone paragraph\nnever used the refuted clause and are untouched.\n\n**Block B** `conj:c1-ggm-bar-parity-faces` — new, carrying the Door-iv/v\nterminus as its own falsifiable claim: the tensor square is anisoclinic with\nslopes `{+1,0,−1} ⊃ {+1,−1}`, agrees with the Stokes carrier as a graded module\nwith its Stokes data, and the sole residual is the diagonal `ℤ/2` character\n`(−1)^m`. It gives `doorV_parity_no_identity` its **first content-block home** —\nthat theorem is real (a non-negative-cone argument, not a near-match) and had\nno block referencing it.\n\n### One-voice fix, owner-flagged mid-implementation\n\nThe first draft of both blocks used branch jargon — \"the binding module C1\",\n\"GGM eq-49\" — in the **paper** prose. That is audit/agent vocabulary and does\nnot belong in the manuscript voice. Rewritten to define the objects instead of\nlabelling them:\n\n* `𝒦` — the rank-2 module of the binding q-lift recurrence\n  `[m+2]_q b_{m+2} = b_{m+1} + b_m`, i.e. of\n  `L_𝒦 = (q²x−1)σ² − (q−1)σ − (q−1)` with `x = q^m`, pure isoclinic of slope ½.\n* `𝒢` — the module of `y_{m+2} − (2−q^{m+1})y_{m+1} + y_m = 0`, the Stokes\n  carrier of the resurgent colored-Jones series, cited to\n  `[garoufalidis-gu-marino2021]` rather than to \"GGM eq-49\".\n\nSame treatment applied to `prop:c1-theta-zero-locus-and-pole-divisor`, which had\ninherited \"the ramified C1 operator\". **Rule going forward: `.md` is the\nmanuscript and carries no branch labels (C1, C2, GGM, Door-i…, Route A…);\n`authorNotes` is the working channel and they are fine there.**\n\n### Still open, unchanged\n\n`QDifferenceKernelIsProlongationSymbol` has no instance — the honest state for\nthe surviving claim. `MISWAbelianisation` likewise. Neither F1 nor F3 was ever\ngoing to change that; the split only stops the block asserting something the\ncorpus has refuted.\n\n## Progress Update (PR #8235)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8235` at `83fd5b4cb41e61d75f72ddd82bda505e34bd92f4`).\n- **Lean Formalization**: `QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.qdifference_prolongation_symbol_commutator_obstruction_identity` (Decomposition of the q-difference prolongation symbol E_M - q*M_E, classical limit at q = 1, and nonvanishing obstruction on a commutative shadow.)\n- **80-dps Witness**: `computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json` (`scriptHash: e55db77fb2bb`, `scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2`).\n\n## 2026-11-22 — wave-2 review of the claiming PR (thread \"Work dilogarithm and Bloch beans\")\n\nThe claim on this bean comes from PR #8235 (`QOU/QBeta/ThimbleDecompositionAndSymmetricPolytopeBrick.lean`, opened 2026-11-16/17, still open, `mergeable_state: dirty`). I read every theorem in that file. Each one is an identity in scalar variables over `ℚ` or `ℝ` (`ring` / `linarith` / `field_simp`), and where the bean's claim appears it appears as a hypothesis (for example `#8224` proves `A_ω = 3` from the hypothesis `a_omega_phi = 3`). No theorem touches the bean's actual objects (no `LiTwo`, `blochD`, `Φ_b`, state integral, measure or limit). **So PR #8235 does not discharge this bean.** The W4 triage (PR #8531, `docs/coordination/2026-11-20-batch-pr-triage.md` on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.\n\nStatus left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.\n\n\n## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)\n- **Audited against `origin/main` (`cfd526231ce`, including #9180..#9219):** F2/F3 keystone split (`conj:qdifference-kernel-prolongation-symbol` + `conj:c1-ggm-bar-parity-faces` + `newtonSlopes_c1_ne_ggm`), `[MISWAbelianisation]` de-vacuification (`lean/QOU/BringsSurface.lean`), and W4 GGM `A_ω = 3` Stokes assembly (`fe4f1320214`, `cbcc435344f`) are on `origin/main`; open PR #8235 remains unmerged hollow scalar algebra.\n- **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** Non-vacuous instantiation of `QDifferenceKernelIsProlongationSymbol` (`mass-theory/qdifference-kernel-prolongation-symbol.lean`, `0` instances on `origin/main`) and constructive principal-bundle/multiplicative-integral proof of `MISWAbelianisation`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-kyst/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Discharging the keystone conjecture and its one vacuous premise</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kyst--discharging-the-keystone-and-its-vacuous-premise.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kyst--discharging-the-keystone-and-its-vacuous-premise.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kyst</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T08:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The two things above the C1 chain that are open by nature rather than by
+neglect. Beaned so they are not mistaken for oversights.</p>
+<h2>1. <code>conj:qdifference-kernel-prolongation-symbol</code> — class with no instance</h2>
+<p><code>folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean</code>
+declares <code>class QDifferenceKernelIsProlongationSymbol (R) [CommRing R]</code> and
+proves <code>kernel_is_prolongation_symbol</code> <strong>from the class field</strong>. There is no
+instance anywhere. That is the honest open state for a <code>conjecture</code> block
+(§3b-tax), not a defect — and <code>lean.validation: "validated"</code> is correct, since
+the schema defines it as <em>"built and type-checked successfully"</em>, a build-status
+field. (I flagged this as overstating on 2026-08-08 and retracted it; see
+<code>qou-slpd</code>.)</p>
+<p><strong>Discharging it means constructing an instance</strong>, i.e. proving the kernel <code>R</code>
+really is the jet-prolongation operator symbol. Per the block's own 2026-07-20
+notes the GGM clause is already <strong>refuted at module level</strong> (Door-i), and the
+owner re-scoping decision (F1 rewrite to R1 / F2 mark the GGM clause refuted /
+F3 split) is <strong>still open</strong>. Nothing should be attempted on the Lean until that
+framing call is made — otherwise the instance would be built against a statement
+the corpus has already decided is wrong in part.</p>
+<p><strong>Blocked on: an owner framing decision.</strong> This is the one item in this cluster
+that genuinely cannot be unblocked by reading a source.</p>
+<h2>2. <code>prop:mi-sw-abelianisation</code> — vacuous, and hard to fix</h2>
+<p><code>QOU/BringsSurface.lean</code>:</p>
+<pre><code class="language-lean">theorem mi_sw_abelianisation (_bs) (n) (sw_period mi_integral : ℕ → ℝ)
+    (fake_flat_abelian : ∀ k, mi_integral k = sw_period k) :
+    mi_integral n = sw_period n := fake_flat_abelian n
+</code></pre>
+<p>Hypothesis is conclusion; the proof is a projection. Marked <code>validation: "trivial"</code> on 2026-08-08 with an author note and a flag at the declaration.</p>
+<p>Discharging it means proving the three steps of its own outline:</p>
+<ol>
+<li>an SU(2) bundle over <code>S²</code> is trivial, so the connection abelianises to U(1);</li>
+<li>fake-flatness <code>F_A = B</code> forces the 2-form datum into the Cartan subalgebra on
+the exceptional divisor <code>E_c</code>;</li>
+<li>the MI integral then reduces to the classical contour integral of <code>λ_SW^(n)</code>.</li>
+</ol>
+<p><strong>Realistic assessment: Mathlib cannot support this.</strong> (1) needs principal
+bundles and classifying spaces over <code>S²</code>; (2) needs nonabelian gauge theory and
+Lie-algebra-valued 2-forms; (3) needs Yekutieli's nonabelian multiplicative
+integration. None of that exists. The honest options are (a) leave it <code>trivial</code>
+with the flag, which is where it is now, or (b) restate the block as a
+<em>definition</em> or an explicit <em>premise</em> rather than a proposition, so the corpus
+stops carrying a proposition whose Lean is a restatement. <strong>(b) is an owner
+call and is the cheap one.</strong></p>
+<p>Relates: <code>qou-slpd</code>, <code>qou-c1ln</code>, <code>qou-c1wr</code>.</p>
+<h2>2026-08-08 — owner said proceed; both items actioned as far as evidence allows</h2>
+<p><strong>Keystone — F2 taken, F1/F3 left open.</strong> Of the three re-scoping options, F2
+("mark the GGM clause refuted") is the one already carried by evidence, so that
+is the one recorded, in a new author note on the block. The refutation is now
+machine-checked rather than asserted: <code>newtonSlopes_c1_ne_ggm</code> derives both
+Newton-polygon slope multisets from the operators' coefficient valuations and
+proves they differ, so with RSZ Thm 2.2.1(i) (polygon is a module invariant) and
+Thm 2.2.4 (slope multiset preserved by every gauge) <strong>no q-difference-module
+identification of C1 with GGM exists</strong>. F1 (rewrite the block to R1) and F3
+(split it) are <em>not</em> foreclosed — they change the block's title and statement,
+which is editorial and still the owner's. The class still has no instance; that
+remains the honest open state for the surviving R1 clause.</p>
+<p><strong><code>prop:mi-sw-abelianisation</code> — restated, no longer vacuous.</strong>
+<code>QOU/BringsSurface.lean</code> now has <code>class MISWAbelianisation (sw_period mi_integral) : Prop</code> with the abelianisation as its single field, and
+<code>mi_sw_abelianisation</code> derives the conclusion from <code>[K : MISWAbelianisation …]</code>.
+This is not cosmetic: the old theorem could be discharged by handing it its own
+conclusion, whereas an instance must exhibit the abelianisation. The open state
+is now in the <em>type</em>. <code>validation</code> moved <code>trivial</code> → <code>stub</code>.</p>
+<p>Mathlib still cannot support a real instance (principal bundles over <code>S²</code>,
+nonabelian gauge theory, Yekutieli multiplicative integration), so no-instance
+is expected to persist. What changed is that it is stated rather than disguised
+— which was the actual defect.</p>
+<h2>2026-08-08 — F3 confirmed by the owner and implemented</h2>
+<p><strong>Block A</strong> <code>conj:qdifference-kernel-prolongation-symbol</code> — retitled, and the
+<code>equivalently, the monodromy/Stokes data …</code> clause <strong>removed</strong> from the
+statement. Label unchanged, so no <code>uses[]</code> edge moved;
+<code>conj:schwinger-measure-computational-time</code> depends on the prolongation-symbol
+claim alone and is unaffected. Consequences (1)/(2) and the keystone paragraph
+never used the refuted clause and are untouched.</p>
+<p><strong>Block B</strong> <code>conj:c1-ggm-bar-parity-faces</code> — new, carrying the Door-iv/v
+terminus as its own falsifiable claim: the tensor square is anisoclinic with
+slopes <code>{+1,0,−1} ⊃ {+1,−1}</code>, agrees with the Stokes carrier as a graded module
+with its Stokes data, and the sole residual is the diagonal <code>ℤ/2</code> character
+<code>(−1)^m</code>. It gives <code>doorV_parity_no_identity</code> its <strong>first content-block home</strong> —
+that theorem is real (a non-negative-cone argument, not a near-match) and had
+no block referencing it.</p>
+<h3>One-voice fix, owner-flagged mid-implementation</h3>
+<p>The first draft of both blocks used branch jargon — "the binding module C1",
+"GGM eq-49" — in the <strong>paper</strong> prose. That is audit/agent vocabulary and does
+not belong in the manuscript voice. Rewritten to define the objects instead of
+labelling them:</p>
+<ul>
+<li><code>𝒦</code> — the rank-2 module of the binding q-lift recurrence
+<code>[m+2]_q b_{m+2} = b_{m+1} + b_m</code>, i.e. of
+<code>L_𝒦 = (q²x−1)σ² − (q−1)σ − (q−1)</code> with <code>x = q^m</code>, pure isoclinic of slope ½.</li>
+<li><code>𝒢</code> — the module of <code>y_{m+2} − (2−q^{m+1})y_{m+1} + y_m = 0</code>, the Stokes
+carrier of the resurgent colored-Jones series, cited to
+<code>[garoufalidis-gu-marino2021]</code> rather than to "GGM eq-49".</li>
+</ul>
+<p>Same treatment applied to <code>prop:c1-theta-zero-locus-and-pole-divisor</code>, which had
+inherited "the ramified C1 operator". <strong>Rule going forward: <code>.md</code> is the
+manuscript and carries no branch labels (C1, C2, GGM, Door-i…, Route A…);
+<code>authorNotes</code> is the working channel and they are fine there.</strong></p>
+<h3>Still open, unchanged</h3>
+<p><code>QDifferenceKernelIsProlongationSymbol</code> has no instance — the honest state for
+the surviving claim. <code>MISWAbelianisation</code> likewise. Neither F1 nor F3 was ever
+going to change that; the split only stops the block asserting something the
+corpus has refuted.</p>
+<h2>Progress Update (PR #8235)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8235</code> at <code>83fd5b4cb41e61d75f72ddd82bda505e34bd92f4</code>).</li>
+<li><strong>Lean Formalization</strong>: <code>QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.qdifference_prolongation_symbol_commutator_obstruction_identity</code> (Decomposition of the q-difference prolongation symbol E_M - q*M_E, classical limit at q = 1, and nonvanishing obstruction on a commutative shadow.)</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json</code> (<code>scriptHash: e55db77fb2bb</code>, <code>scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
+<p>The claim on this bean comes from PR #8235 (<code>QOU/QBeta/ThimbleDecompositionAndSymmetricPolytopeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8235 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
+<h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
+<p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<ul>
+<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>, including #9180..#9219):</strong> F2/F3 keystone split (<code>conj:qdifference-kernel-prolongation-symbol</code> + <code>conj:c1-ggm-bar-parity-faces</code> + <code>newtonSlopes_c1_ne_ggm</code>), <code>[MISWAbelianisation]</code> de-vacuification (<code>lean/QOU/BringsSurface.lean</code>), and W4 GGM <code>A_ω = 3</code> Stokes assembly (<code>fe4f1320214</code>, <code>cbcc435344f</code>) are on <code>origin/main</code>; open PR #8235 remains unmerged hollow scalar algebra.</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> Non-vacuous instantiation of <code>QDifferenceKernelIsProlongationSymbol</code> (<code>mass-theory/qdifference-kernel-prolongation-symbol.lean</code>, <code>0</code> instances on <code>origin/main</code>) and constructive principal-bundle/multiplicative-integral proof of <code>MISWAbelianisation</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace &amp; Macdonald/Plancherel (qou-ltwg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ltwg",
+  "dcterms:title": "M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T08:19:50Z",
+  "dcterms:modified": "2026-11-29T10:26:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dxbw/",
+    "dcterms:identifier": "qou-dxbw",
+    "dcterms:title": "EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ltwg--m4-mathlib4-infra-general-n-iwahorihecke-h-nq-hoef.md"
+  },
+  "dcterms:description": "## Scope & Audit Metrics (`M4_HECKE_MARKOV_SPECHT_MACDONALD`)\n\n- **Source Witness:** `computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json`\n- **Mathlib4 Target Surface:** General-n Iwahori–Hecke algebras H_n(q), Coxeter/braid presentation, Hoefsmit seminormal & Murphy cellular / Kazhdan–Lusztig bases, Ocneanu–Jones–Wenzl Markov trace & Temperley–Lieb tower, Specht / RSK / skew-SYT branching, Macdonald hook-content / Demazure / Kashiwara crystals / q-Plancherel Feray–Meliot CLT, and Grobner–Shirshov diamond\n- **Cross-Linked Existing Beans:** `qou-59vq`, `qou-k4oq`, `qou-0cyu`, `qou-1oif`, `qou-1o8n`, `qou-utb3`, `qou-ep0a`, `qou-c8p8`, `qou-rtxm`\n- **Uninstantiated / Toy Carriers:** **204** (`123` uninstantiated `class`es, `74` uninstantiated `structure`s, `7` `TOY_ONLY_INSTANCE`) across `137` `.lean` files\n- **Total `Prop` Fields:** `408`  |  **Downstream Theorem/Def Consumers:** `357`\n- **Standalone `axiom` / `opaque` Declarations in Cluster:** `13` `axiom`, `18` `opaque`\n\n---\n\n## Concrete Mathlib4 / QOU Build Plan\n\n1. **General-$n$ `IwahoriHecke` Algebra & Ocneanu–Jones–Wenzl Markov Tower:** Construct the $R[q,q^{-1}]$-free module $H_n(q)$ of rank $n!$ via Bourbaki/Matsumoto exchange + Jones basic construction, instantiating `HeckeBraidedPresentationOfRank`, `MarkovTrace`, `MarkovStabilization`, `MarkovTraceN` (replacing toy instances), and `DirectLimitAlgebra`.\n2. **Hoefsmit Seminormal, Jucys–Murphy Cellular & Skew-SYT Branching:** Construct concrete non-empty `SkewStandardYoungTableau` (`YoungTableauStandard.lean`, replacing the empty-only toy witness), `StandardTableau`, and general-$n$ Hoefsmit/Murphy matrix representations.\n3. **Concrete $q$-Plancherel & Macdonald Hook-Content Instances:** Replace the `Fin 1` toy witnesses (`unitQDimension`, `badPartitionFunction` in `QOU/MathlibExt/QPlancherel.lean`) with genuine partition-indexed `QDimension` and `HasPartitionFunction` instances backed by proved $4\\times 4$ Hankel / Cauchy–Binet & Macdonald hook-content sums.\n\n---\n\n## Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)\n\n| Status | Kind | Carrier (`class` / `structure`) | Consumers | Prop Flds | Data Flds | Location (`folio/quantum-observable-universe/...`) |\n|---|---|---|---:|---:|---:|---|\n| `TOY_ONLY` | `structure` | `QOU.BraidKnot.YoungTableauStandard.SkewStandardYoungTableau` | 27 | 4 | 1 | `lean/QOU/BraidKnot/YoungTableauStandard.lean:112` |\n| `TOY_ONLY` | `class` | `QOU.MathlibExt.QPlancherel.QDimension` | 11 | 0 | 1 | `lean/QOU/MathlibExt/QPlancherel.lean:56` |\n| `UNINST` | `structure` | `QOU.Torsion.DirectLimitAlgebra` | 9 | 5 | 9 | `lean/QOU/Torsion/BraneTower.lean:41` |\n| `UNINST` | `class` | `QOU.BraidKnot.HasRealAxisData` | 9 | 1 | 2 | `lean/QOU/BraidKnot/ConfinementPhaseStratification.lean:47` |\n| `UNINST` | `structure` | `QOU.BraidKnot.Keystone.StandardTableau` | 8 | 3 | 0 | `lean/QOU/BraidKnot/StandardTableauSpectral.lean:69` |\n| `UNINST` | `structure` | `QOU.BraidKnot.StokesSurfaceBoundary.HoefsmitGen` | 8 | 1 | 3 | `lean/QOU/BraidKnot/nonabelian_stokes_surface_boundary_stokes.lean:260` |\n| `UNINST` | `structure` | `QOU.Braiding.HeckeMassElement` | 8 | 1 | 4 | `lean/QOU/Torsion/HeckeMassElement.lean:62` |\n| `UNINST` | `structure` | `QOU.BraidKnot.IsMarkovTrace` | 7 | 5 | 0 | `mass-endomorphism/markov-trace-recursive-reducer.lean:161` |\n| `SHIM_UNIN` | `structure` | `QOU.Torsion.VacuumState` | 7 | 2 | 1 | `lean/QOU/Torsion/BraneTower.lean:66` |\n| `UNINST` | `structure` | `QOU.Mass.GammaGammaH6Interface.InterfaceBranching` | 7 | 1 | 0 | `lean/QOU/Mass/GammaGammaH6Interface.lean:245` |\n| `UNINST` | `class` | `QOU.Braiding.MarkovTraceAxioms` | 6 | 2 | 1 | `mass-theory/markov-trace-product.lean:83` |\n| `UNINST` | `class` | `QOU.BraidKnot.ShellNeutrality.Saturated` | 6 | 0 | 0 | `lean/QOU/BraidKnot/ShellNeutrality.lean:260` |\n| `UNINST` | `structure` | `QOU.Torsion.TopologicalMassDecomposition` | 5 | 6 | 7 | `lean/QOU/Torsion/TopologicalMass.lean:63` |\n| `UNINST` | `class` | `QOU.BraidKnot.HasSDPRegularity` | 5 | 4 | 0 | `lean/QOU/BraidKnot/ConfinementPhaseStratification.lean:103` |\n| `UNINST` | `class` | `QOU.BraidKnot.GradedTraceResidueSplit` | 5 | 3 | 5 | `lean/QOU/BraidKnot/GradedTraceResidueSplit.lean:55` |\n| `UNINST` | `class` | `QOU.BraidKnot.MarkovTraceAxioms` | 5 | 2 | 2 | `lean/QOU/BraidKnot/MarkovAxiomsPrimitive.lean:146` |\n| `UNINST` | `class` | `QOU.BraidKnot.PanelImageStructure` | 5 | 2 | 1 | `lean/QOU/BraidKnot/StructuralRank.lean:222` |\n| `SHIM_UNIN` | `class` | `QOU.BraidKnot.GBResidueSpectralSum` | 5 | 1 | 7 | `lean/QOU/BraidKnot/GBResidueSpectralSum.lean:67` |\n| `UNINST` | `class` | `QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.HeckeQuadratic` | 5 | 1 | 0 | `lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:107` |\n| `UNINST` | `structure` | `QOU.Mathlib.KL.KLBasis` | 5 | 1 | 1 | `lean/QOU/Mathlib/KazhdanLusztigBasis.lean:123` |\n\n---\n\n## Standalone `axiom` / `opaque` Declarations in `M4_HECKE_MARKOV_SPECHT_MACDONALD` (Sample up to 15)\n\n- `axiom QOU.VertexAlgebra.MarkovTrace` (`climax-volume-mass/vertex-algebra-relations.lean:108`)\n- `axiom QOU.VertexAlgebra.markov_conjugation` (`climax-volume-mass/vertex-algebra-relations.lean:161`)\n- `axiom QOU.VertexAlgebra.markov_stabilisation` (`climax-volume-mass/vertex-algebra-relations.lean:172`)\n- `axiom QOU.VertexAlgebra.markov_nondegenerate` (`climax-volume-mass/vertex-algebra-relations.lean:185`)\n- `opaque QOU.BraidsAndKnots.HeckeAlgebra` (`knots-particles-confinement/confinement-grading-correspondence-conditional.lean:45`)\n- `opaque QOU.BraidsAndKnots.KLRModule` (`knots-particles-confinement/confinement-grading-correspondence-conditional.lean:55`)\n- `opaque QOU.BraidsAndKnots.KLRTopDegree` (`knots-particles-confinement/confinement-grading-correspondence-conditional.lean:59`)\n- `opaque QOU.BraidKnot.GramSeminormalBlock.dimLambda` (`lean/QOU/BraidKnot/GramSeminormalBlock.lean:104`)\n- `opaque QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.jucysMurphy` (`lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:294`)\n- `opaque QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent` (`lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:301`)\n- `axiom QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent_central_axiom` (`lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:313`)\n- `axiom QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent_orthogonal_axiom` (`lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:333`)\n- `axiom QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.bar_centralIdempotent_transpose_axiom` (`lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:372`)\n- `opaque QOU.BraidKnot.PSDFeasibilityProxy.braidWordEval` (`lean/QOU/BraidKnot/PSDFeasibilityProxy.lean:74`)\n- `opaque QOU.BraidKnot.S5bbGeometricIndex.EquivariantIndex` (`lean/QOU/BraidKnot/S5bbGeometricIndex.lean:34`)\n\n## 2026-11-20 — W7 slice (PR #8541, session_01VQDpPfKSC33hwjyKMw3EHV)\n\n- **Done:** `QOU/MathlibExt/QPlancherelPartitionInstance.lean` is the first non-toy inhabitant of `QDimension` and `HasPartitionFunction`: the hook-length `d_q` on `Σ n, Nat.Partition n`, and `Z_q(k) = Σ_{p ⊢ k} d_q²`. `Z_pos` is derived from `molienSum_eq_qFactorial`, and total mass one is proved. Sorry-free; the library sweep passed (120 ok).\n- **Not done:** `HasQPlancherelCLT` (Féray–Méliot) is still uninstantiated. The general-n Hecke algebra and Ocneanu tower were not attempted.\n- **Audit misclassification (likely):** `SkewStandardYoungTableau` is listed `TOY_ONLY` with 27 consumers. Its only explicit term is the containment counterexample `skewSYT_nonempty_of_not_le`, but genuine skew tableaux are counted in `QOU.Mathlib.SkewBranchingSum` / `SkewSYTBranchingBijection`, and `RSKIdentitiesContext` is inhabited (`SkewBranchingTwoOne`). The carrier is a data structure, not an axiom-field. I could not re-check against the scanner because the scanner is not on main (see GAP bean `qou-dx7g`).\n\n## 2026-11-20 (later) — MarkovTraceAxioms restated (PR #8596, owner options 2 + 3)\n\n- All three `MarkovTraceAxioms` classes (`BraidKnot`, `Hecke`, `Braiding`) could be filled in one line and carried no trace. They are removed. The factorisation theorems keep their names and are proved over any genuine `OcneanuTrace.MarkovTrace`, for ascending affine words (`tr_chainWord`). The general-word version is false, and the scope is stated. The `QOU.Braiding` duplicate is deleted. At n = 2 the result is proved on the concrete `H₂(q)`.\n- **Still the M4 gap:** no genuine `OcneanuTrace.MarkovTrace` exists on `H_∞(q)` at `q ≠ 1`.\n\n## 2026-11-20T21:28:46Z — correction + status\n\nEarlier this session I described \"a genuine Markov trace on H_∞(q) at q≠1\" as open. That was\nwrong: HeckeColimitMarkovTrace (convention D) and WenzlMarkovTraceInstance (every level r)\nalready had it. What was open was arbitrary z; closed in PR #8689 (see qou-uer7).\n\n## Progress Update (2026-11-28)\n- Landed `HeckeTemperleyLieb/GeneralNJucysMurphyAndBernsteinCenter.lean` (1,183 lines) via PR #10227 (`e5479cc614cc`) (`e5479cc614cc1895385a616a16a0c757c6c7847b`).\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)\n- **Holder:** ws16-stalled-prs (`292fbece`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws16-stalled-prs`\n- **Branch:** `claude/drain-ltwg-general-n-ocneanu-markov-trace-20261128`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ltwg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace &amp; Macdonald/Plancherel</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ltwg--m4-mathlib4-infra-general-n-iwahorihecke-h-nq-hoef.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ltwg--m4-mathlib4-infra-general-n-iwahorihecke-h-nq-hoef.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ltwg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T08:19:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope &#x26; Audit Metrics (<code>M4_HECKE_MARKOV_SPECHT_MACDONALD</code>)</h2>
+<ul>
+<li><strong>Source Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Mathlib4 Target Surface:</strong> General-n Iwahori–Hecke algebras H_n(q), Coxeter/braid presentation, Hoefsmit seminormal &#x26; Murphy cellular / Kazhdan–Lusztig bases, Ocneanu–Jones–Wenzl Markov trace &#x26; Temperley–Lieb tower, Specht / RSK / skew-SYT branching, Macdonald hook-content / Demazure / Kashiwara crystals / q-Plancherel Feray–Meliot CLT, and Grobner–Shirshov diamond</li>
+<li><strong>Cross-Linked Existing Beans:</strong> <code>qou-59vq</code>, <code>qou-k4oq</code>, <code>qou-0cyu</code>, <code>qou-1oif</code>, <code>qou-1o8n</code>, <code>qou-utb3</code>, <code>qou-ep0a</code>, <code>qou-c8p8</code>, <code>qou-rtxm</code></li>
+<li><strong>Uninstantiated / Toy Carriers:</strong> <strong>204</strong> (<code>123</code> uninstantiated <code>class</code>es, <code>74</code> uninstantiated <code>structure</code>s, <code>7</code> <code>TOY_ONLY_INSTANCE</code>) across <code>137</code> <code>.lean</code> files</li>
+<li><strong>Total <code>Prop</code> Fields:</strong> <code>408</code>  |  <strong>Downstream Theorem/Def Consumers:</strong> <code>357</code></li>
+<li><strong>Standalone <code>axiom</code> / <code>opaque</code> Declarations in Cluster:</strong> <code>13</code> <code>axiom</code>, <code>18</code> <code>opaque</code></li>
+</ul>
+<hr>
+<h2>Concrete Mathlib4 / QOU Build Plan</h2>
+<ol>
+<li><strong>General-$n$ <code>IwahoriHecke</code> Algebra &#x26; Ocneanu–Jones–Wenzl Markov Tower:</strong> Construct the $R[q,q^{-1}]$-free module $H_n(q)$ of rank $n!$ via Bourbaki/Matsumoto exchange + Jones basic construction, instantiating <code>HeckeBraidedPresentationOfRank</code>, <code>MarkovTrace</code>, <code>MarkovStabilization</code>, <code>MarkovTraceN</code> (replacing toy instances), and <code>DirectLimitAlgebra</code>.</li>
+<li><strong>Hoefsmit Seminormal, Jucys–Murphy Cellular &#x26; Skew-SYT Branching:</strong> Construct concrete non-empty <code>SkewStandardYoungTableau</code> (<code>YoungTableauStandard.lean</code>, replacing the empty-only toy witness), <code>StandardTableau</code>, and general-$n$ Hoefsmit/Murphy matrix representations.</li>
+<li><strong>Concrete $q$-Plancherel &#x26; Macdonald Hook-Content Instances:</strong> Replace the <code>Fin 1</code> toy witnesses (<code>unitQDimension</code>, <code>badPartitionFunction</code> in <code>QOU/MathlibExt/QPlancherel.lean</code>) with genuine partition-indexed <code>QDimension</code> and <code>HasPartitionFunction</code> instances backed by proved $4\times 4$ Hankel / Cauchy–Binet &#x26; Macdonald hook-content sums.</li>
+</ol>
+<hr>
+<h2>Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Kind</th>
+<th>Carrier (<code>class</code> / <code>structure</code>)</th>
+<th align="right">Consumers</th>
+<th align="right">Prop Flds</th>
+<th align="right">Data Flds</th>
+<th>Location (<code>folio/quantum-observable-universe/...</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TOY_ONLY</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.BraidKnot.YoungTableauStandard.SkewStandardYoungTableau</code></td>
+<td align="right">27</td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td><code>lean/QOU/BraidKnot/YoungTableauStandard.lean:112</code></td>
+</tr>
+<tr>
+<td><code>TOY_ONLY</code></td>
+<td><code>class</code></td>
+<td><code>QOU.MathlibExt.QPlancherel.QDimension</code></td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td><code>lean/QOU/MathlibExt/QPlancherel.lean:56</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Torsion.DirectLimitAlgebra</code></td>
+<td align="right">9</td>
+<td align="right">5</td>
+<td align="right">9</td>
+<td><code>lean/QOU/Torsion/BraneTower.lean:41</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.HasRealAxisData</code></td>
+<td align="right">9</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td><code>lean/QOU/BraidKnot/ConfinementPhaseStratification.lean:47</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.BraidKnot.Keystone.StandardTableau</code></td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td><code>lean/QOU/BraidKnot/StandardTableauSpectral.lean:69</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.BraidKnot.StokesSurfaceBoundary.HoefsmitGen</code></td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td><code>lean/QOU/BraidKnot/nonabelian_stokes_surface_boundary_stokes.lean:260</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Braiding.HeckeMassElement</code></td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td><code>lean/QOU/Torsion/HeckeMassElement.lean:62</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.BraidKnot.IsMarkovTrace</code></td>
+<td align="right">7</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td><code>mass-endomorphism/markov-trace-recursive-reducer.lean:161</code></td>
+</tr>
+<tr>
+<td><code>SHIM_UNIN</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Torsion.VacuumState</code></td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Torsion/BraneTower.lean:66</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Mass.GammaGammaH6Interface.InterfaceBranching</code></td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Mass/GammaGammaH6Interface.lean:245</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Braiding.MarkovTraceAxioms</code></td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>mass-theory/markov-trace-product.lean:83</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.ShellNeutrality.Saturated</code></td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>lean/QOU/BraidKnot/ShellNeutrality.lean:260</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Torsion.TopologicalMassDecomposition</code></td>
+<td align="right">5</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td><code>lean/QOU/Torsion/TopologicalMass.lean:63</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.HasSDPRegularity</code></td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td><code>lean/QOU/BraidKnot/ConfinementPhaseStratification.lean:103</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.GradedTraceResidueSplit</code></td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td><code>lean/QOU/BraidKnot/GradedTraceResidueSplit.lean:55</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.MarkovTraceAxioms</code></td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>lean/QOU/BraidKnot/MarkovAxiomsPrimitive.lean:146</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.PanelImageStructure</code></td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/BraidKnot/StructuralRank.lean:222</code></td>
+</tr>
+<tr>
+<td><code>SHIM_UNIN</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.GBResidueSpectralSum</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">7</td>
+<td><code>lean/QOU/BraidKnot/GBResidueSpectralSum.lean:67</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.HeckeQuadratic</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:107</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Mathlib.KL.KLBasis</code></td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Mathlib/KazhdanLusztigBasis.lean:123</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Standalone <code>axiom</code> / <code>opaque</code> Declarations in <code>M4_HECKE_MARKOV_SPECHT_MACDONALD</code> (Sample up to 15)</h2>
+<ul>
+<li><code>axiom QOU.VertexAlgebra.MarkovTrace</code> (<code>climax-volume-mass/vertex-algebra-relations.lean:108</code>)</li>
+<li><code>axiom QOU.VertexAlgebra.markov_conjugation</code> (<code>climax-volume-mass/vertex-algebra-relations.lean:161</code>)</li>
+<li><code>axiom QOU.VertexAlgebra.markov_stabilisation</code> (<code>climax-volume-mass/vertex-algebra-relations.lean:172</code>)</li>
+<li><code>axiom QOU.VertexAlgebra.markov_nondegenerate</code> (<code>climax-volume-mass/vertex-algebra-relations.lean:185</code>)</li>
+<li><code>opaque QOU.BraidsAndKnots.HeckeAlgebra</code> (<code>knots-particles-confinement/confinement-grading-correspondence-conditional.lean:45</code>)</li>
+<li><code>opaque QOU.BraidsAndKnots.KLRModule</code> (<code>knots-particles-confinement/confinement-grading-correspondence-conditional.lean:55</code>)</li>
+<li><code>opaque QOU.BraidsAndKnots.KLRTopDegree</code> (<code>knots-particles-confinement/confinement-grading-correspondence-conditional.lean:59</code>)</li>
+<li><code>opaque QOU.BraidKnot.GramSeminormalBlock.dimLambda</code> (<code>lean/QOU/BraidKnot/GramSeminormalBlock.lean:104</code>)</li>
+<li><code>opaque QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.jucysMurphy</code> (<code>lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:294</code>)</li>
+<li><code>opaque QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent</code> (<code>lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:301</code>)</li>
+<li><code>axiom QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent_central_axiom</code> (<code>lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:313</code>)</li>
+<li><code>axiom QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent_orthogonal_axiom</code> (<code>lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:333</code>)</li>
+<li><code>axiom QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.bar_centralIdempotent_transpose_axiom</code> (<code>lean/QOU/BraidKnot/IwahoriHeckeAPI.lean:372</code>)</li>
+<li><code>opaque QOU.BraidKnot.PSDFeasibilityProxy.braidWordEval</code> (<code>lean/QOU/BraidKnot/PSDFeasibilityProxy.lean:74</code>)</li>
+<li><code>opaque QOU.BraidKnot.S5bbGeometricIndex.EquivariantIndex</code> (<code>lean/QOU/BraidKnot/S5bbGeometricIndex.lean:34</code>)</li>
+</ul>
+<h2>2026-11-20 — W7 slice (PR #8541, session_01VQDpPfKSC33hwjyKMw3EHV)</h2>
+<ul>
+<li><strong>Done:</strong> <code>QOU/MathlibExt/QPlancherelPartitionInstance.lean</code> is the first non-toy inhabitant of <code>QDimension</code> and <code>HasPartitionFunction</code>: the hook-length <code>d_q</code> on <code>Σ n, Nat.Partition n</code>, and <code>Z_q(k) = Σ_{p ⊢ k} d_q²</code>. <code>Z_pos</code> is derived from <code>molienSum_eq_qFactorial</code>, and total mass one is proved. Sorry-free; the library sweep passed (120 ok).</li>
+<li><strong>Not done:</strong> <code>HasQPlancherelCLT</code> (Féray–Méliot) is still uninstantiated. The general-n Hecke algebra and Ocneanu tower were not attempted.</li>
+<li><strong>Audit misclassification (likely):</strong> <code>SkewStandardYoungTableau</code> is listed <code>TOY_ONLY</code> with 27 consumers. Its only explicit term is the containment counterexample <code>skewSYT_nonempty_of_not_le</code>, but genuine skew tableaux are counted in <code>QOU.Mathlib.SkewBranchingSum</code> / <code>SkewSYTBranchingBijection</code>, and <code>RSKIdentitiesContext</code> is inhabited (<code>SkewBranchingTwoOne</code>). The carrier is a data structure, not an axiom-field. I could not re-check against the scanner because the scanner is not on main (see GAP bean <code>qou-dx7g</code>).</li>
+</ul>
+<h2>2026-11-20 (later) — MarkovTraceAxioms restated (PR #8596, owner options 2 + 3)</h2>
+<ul>
+<li>All three <code>MarkovTraceAxioms</code> classes (<code>BraidKnot</code>, <code>Hecke</code>, <code>Braiding</code>) could be filled in one line and carried no trace. They are removed. The factorisation theorems keep their names and are proved over any genuine <code>OcneanuTrace.MarkovTrace</code>, for ascending affine words (<code>tr_chainWord</code>). The general-word version is false, and the scope is stated. The <code>QOU.Braiding</code> duplicate is deleted. At n = 2 the result is proved on the concrete <code>H₂(q)</code>.</li>
+<li><strong>Still the M4 gap:</strong> no genuine <code>OcneanuTrace.MarkovTrace</code> exists on <code>H_∞(q)</code> at <code>q ≠ 1</code>.</li>
+</ul>
+<h2>2026-11-20T21:28:46Z — correction + status</h2>
+<p>Earlier this session I described "a genuine Markov trace on H_∞(q) at q≠1" as open. That was
+wrong: HeckeColimitMarkovTrace (convention D) and WenzlMarkovTraceInstance (every level r)
+already had it. What was open was arbitrary z; closed in PR #8689 (see qou-uer7).</p>
+<h2>Progress Update (2026-11-28)</h2>
+<ul>
+<li>Landed <code>HeckeTemperleyLieb/GeneralNJucysMurphyAndBernsteinCenter.lean</code> (1,183 lines) via PR #10227 (<code>e5479cc614cc</code>) (<code>e5479cc614cc1895385a616a16a0c757c6c7847b</code>).</li>
+</ul>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<ul>
+<li><strong>Holder:</strong> ws16-stalled-prs (<code>292fbece</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws16-stalled-prs</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-ltwg-general-n-ocneanu-markov-trace-20261128</code></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

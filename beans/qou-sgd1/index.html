@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-prove specht_gram_diag + Stage-1 nondegeneracy (LinearOrderedField) (qou-sgd1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sgd1",
+  "dcterms:title": "Re-prove specht_gram_diag + Stage-1 nondegeneracy (LinearOrderedField)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-06T00:00:00Z",
+  "dcterms:modified": "2026-10-04T15:23:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgd1--reprove-specht-gram-diag-and-stage1-nondegeneracy.md"
+  },
+  "dcterms:description": "## Context\n\n`specht_gram_orthogonal` was refuted (see `qou-tup9`). Three true-but-orphaned\nlemmas were removed from `QOU/BraidKnot/SpechtIrreducible.lean` to get the\nmodule back to 0 errors: `specht_gram_diag`, `kap_of_clash_eq_zero`,\n`sagan_row_col_clash`. Recover from git history (`git log -S specht_gram_diag`).\n\n## What to do\n\n1. **Stage 1 — the cheap win, do this first.** `bilinM` is by construction the\n   Euclidean form in the tabloid basis (`bilinM_apply`,\n   `bilinM_single_single`). Over a `LinearOrderedField` it is positive definite\n   on all of `M^mu`: `<x,x> = sum_d (x d)^2 = 0` forces `x = 0`. So\n   `S^mu ⊓ (S^mu)^perp = ⊥` follows with **no Gram theory and no standard\n   tableaux at all**. State it as a separate theorem\n   `specht_form_nondegenerate_of_linearOrderedField`. This should be short and\n   it covers the archimedean evaluation the framework actually uses.\n\n2. **Re-prove `specht_gram_diag`** (`<e_T, e_T> = |C_T|`). True — confirmed by\n   enumeration for every `mu ⊢ n`, `n <= 5`. The removed body had an\n   application type mismatch after the namespace repair.\n\n3. **Stage 2 — general `CharZero`** (the remaining `sorry`). The bilinear form\n   is not definite over ℂ, so Stage 1 does not transfer. Route: the standard\n   polytabloids are defined over ℤ, so the Gram matrix `G` has integer entries;\n   by Stage 1 over ℚ it is the Gram matrix of a linearly independent set for a\n   positive-definite form, so `det G > 0`; a nonzero integer is invertible in\n   any characteristic-zero field. Needs standard-basis linear independence plus\n   a ℤ→k base-change lemma.\n\n## Do not\n\nDo not restate `specht_gram_orthogonal` in any form. It is false, not hard.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] specht gram / nondegeneracy: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, wh"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-sgd1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Re-prove specht_gram_diag + Stage-1 nondegeneracy (LinearOrderedField)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgd1--reprove-specht-gram-diag-and-stage1-nondegeneracy.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sgd1--reprove-specht-gram-diag-and-stage1-nondegeneracy.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sgd1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-06T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:23:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Context</h2>
+<p><code>specht_gram_orthogonal</code> was refuted (see <code>qou-tup9</code>). Three true-but-orphaned
+lemmas were removed from <code>QOU/BraidKnot/SpechtIrreducible.lean</code> to get the
+module back to 0 errors: <code>specht_gram_diag</code>, <code>kap_of_clash_eq_zero</code>,
+<code>sagan_row_col_clash</code>. Recover from git history (<code>git log -S specht_gram_diag</code>).</p>
+<h2>What to do</h2>
+<ol>
+<li>
+<p><strong>Stage 1 — the cheap win, do this first.</strong> <code>bilinM</code> is by construction the
+Euclidean form in the tabloid basis (<code>bilinM_apply</code>,
+<code>bilinM_single_single</code>). Over a <code>LinearOrderedField</code> it is positive definite
+on all of <code>M^mu</code>: <code>&#x3C;x,x> = sum_d (x d)^2 = 0</code> forces <code>x = 0</code>. So
+<code>S^mu ⊓ (S^mu)^perp = ⊥</code> follows with <strong>no Gram theory and no standard
+tableaux at all</strong>. State it as a separate theorem
+<code>specht_form_nondegenerate_of_linearOrderedField</code>. This should be short and
+it covers the archimedean evaluation the framework actually uses.</p>
+</li>
+<li>
+<p><strong>Re-prove <code>specht_gram_diag</code></strong> (<code>&#x3C;e_T, e_T> = |C_T|</code>). True — confirmed by
+enumeration for every <code>mu ⊢ n</code>, <code>n &#x3C;= 5</code>. The removed body had an
+application type mismatch after the namespace repair.</p>
+</li>
+<li>
+<p><strong>Stage 2 — general <code>CharZero</code></strong> (the remaining <code>sorry</code>). The bilinear form
+is not definite over ℂ, so Stage 1 does not transfer. Route: the standard
+polytabloids are defined over ℤ, so the Gram matrix <code>G</code> has integer entries;
+by Stage 1 over ℚ it is the Gram matrix of a linearly independent set for a
+positive-definite form, so <code>det G > 0</code>; a nonzero integer is invertible in
+any characteristic-zero field. Needs standard-basis linear independence plus
+a ℤ→k base-change lemma.</p>
+</li>
+</ol>
+<h2>Do not</h2>
+<p>Do not restate <code>specht_gram_orthogonal</code> in any form. It is false, not hard.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] specht gram / nondegeneracy: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, wh</p>
+
+</section>
+</body>
+</html>

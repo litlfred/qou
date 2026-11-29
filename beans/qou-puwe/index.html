@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:mass-identity — Lean formalises multiplicative integration, prose defines a categorical trace; and MassIdentity is ℝ-valued inside a generic-k tree (qou-puwe)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-puwe",
+  "dcterms:title": "def:mass-identity — Lean formalises multiplicative integration, prose defines a categorical trace; and MassIdentity is ℝ-valued inside a generic-k tree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T02:47:59Z",
+  "dcterms:modified": "2026-11-24T09:21:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ywyq/",
+    "dcterms:identifier": "qou-ywyq",
+    "dcterms:title": "GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-puwe--defmass-identity-lean-formalises-multiplicative-in.md"
+  },
+  "dcterms:description": "## The two defects, separated\n\nThey are usually discussed as one thing. They are not, and they have different fixes.\n\n**Defect 1 — formulation mismatch.** `mass-identity.md` *defines* mass as the\nFrobenius–Hopf categorical trace,\n`m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ ∘ ϱ)‖`, `tr : End_C(A) → R`. The declaration the ref\npoints at, `QOU.Torsion.MassIdentity` (`QOU/Torsion/MassIdentity.lean:17`),\nformalises **nonabelian multiplicative integration** — its own docstring says\n`m = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖ = ‖Hol_{∇_A}(γ; 𝔊)‖`. Neither text mentions the\nother's formula. The ref is correct (it carries the block's `\\label`), the\n*mathematics* is a different object.\n\n**Defect 2 — wall side.** `GroundRingAnnotations.lean` lists `Torsion/` as\n**generic `k`, formal chain ✓**. `MassIdentity` sits in `Torsion/` and is ℝ-valued.\nThat is an in-tree contradiction, not an inference.\n\n## The two archimedean anchors, and how deep each goes\n\n| field | anchor | removable? |\n|---|---|---|\n| `sp : SubstrateParameter M` | `SubstrateParameter.field : M → ℝ` with `field_pos`, `field_ge_one`, `not_root_of_unity` — irreducibly ordered and archimedean | **yes, trivially** — nothing in the tree ever reads `MassIdentity.sp` (verified by grep; the `.sp` hits are `Symplectic.sp`, `cr.sp`, `eigenvalue.sp` on unrelated structures). It is an inert field. |\n| `integrand_nonneg : 0 ≤ connectionGradient p * leviCurvatureCoupling p` | an **order** on the codomain | no — but it belongs in the archimedean layer, which is where its only consumer already is |\n| `connectionGradient`, `leviCurvatureCoupling : M → ℝ` | none — never ordered, never normed, never fed to a real-analytic function inside this file | **yes** → `M → R` |\n\n`vortexCycle : Set M` / `cycle_nonempty` are ring-free.\n\n## Blast radius — small, and the archimedean consumer already exists\n\nConsumers of `QOU.Torsion.MassIdentity`, exhaustively:\n\n- `QOU/Torsion/TopologicalMass.lean:63` — `TopologicalMassDecomposition.mi`. That\n  structure is thoroughly ℝ already (`baselineHolonomy : ℝ`,\n  `exceptionalContribution : Fin n → ℝ`, `totalMass : ℝ`, three `0 ≤ _`\n  hypotheses). It **is** the archimedean layer; it just is not labelled as one.\n- `QOU/Torsion/TopologicalMass.lean:214` — `mass_dim_zero_pointwise`, whose entire\n  body is `mi.integrand_nonneg p hp`.\n- `QOU/Torsion/MassIdentity.lean:28` — `MassIdentityC extends MassIdentity`.\n  **Zero consumers anywhere in the tree.**\n- Four `.ts` blocks: `mass-identity`, `mass-identity-C`, `mass-identity-exists`,\n  `mass-identity-unique`. The last two point at `QOU.MassIdentity.exists` /\n  `.unique`, **neither of which exists** — they are `qou-2u26` backlog. So only two\n  live refs constrain any rename.\n\n## The pattern to copy is already in this namespace\n\n`QOU/Torsion/HeckeMassElement.lean` does exactly what the owner asked for, in the\nsame directory, and nothing here needs inventing:\n\n- `structure HeckeMassElement (R : Type u) [CommRing R]` — generic;\n- `def frobeniusMassSquared … : R` — \"Valued in `R` (no Archimedean norm)\";\n- `noncomputable def HeckeMassElement.mass {R} [NormedCommRing R] : ℝ := ‖…‖` —\n  docstring: \"**Post-Arch** … lives downstream of the formal chain. Per\n  `QOU.GroundRingAnnotations`, this is **not** part of the pre-Arch chain.\"\n\nGeneric core → `[NormedCommRing R]` evaluation at the wall. That is the template.\n\n## Prior bean 8jaf was closed on the prose alone\n\n`8jaf` (\"wall-side §7c: mass-identity — acknowledge (R-valued trace over generic\nR)\", completed 2026-07-05) is **title-only** — no body. What exists is the\n\"Archimedean specialisation\" paragraph in `mass-identity.md`, which names two\nidentifiers, `frobeniusMass` (generic `R`) and `scalarMass` (the `R → ℝ`\nrealisation). **Neither exists in the Lean tree**; the closest is\n`frobeniusMassSquared` in `HeckeMassElement.lean`. The acknowledgement was\nwritten into the prose and the Lean was never touched. (The shallow clone here\ncannot show the commit that closed 8jaf, so this is a stated correlation, not a\nproved causal link.)\n\nThis is the same failure mode as the five cluster beans triaged in #5113: an\nempty bean marked done, with the real gap surviving it.\n\n## Options (for owner decision — not yet chosen)\n\n1. **Generalise in place, split at the wall.** Follow `HeckeMassElement`: generic\n   `MassIdentity (R) [CommRing R]` with `sp` dropped and `integrand_nonneg`\n   moved out; an archimedean specialisation carries `sp` + the ordering, and\n   `TopologicalMassDecomposition` consumes *that*. Fixes defect 2 only.\n2. **Write the prose's declarations.** Add `frobeniusMass` (generic `R`) and\n   `scalarMass` (`R → ℝ`), repoint `def:mass-identity` at `frobeniusMass`. Fixes\n   defect 1, but leaves the existing structure carrying a `\\label` it would no\n   longer own, and with no block of its own.\n3. **Treat the block as an identity, not a definition.** The label says\n   *identity*; the Lean docstring is a chain of `=`. Define mass once\n   (categorical trace, generic `R`) and carry \"multiplicative integration agrees\n   with it\" as a §3b-conditional class field, since it is asserted and unproved.\n   Fixes both, and is the only option that makes the docstring's own `=` chain\n   auditable.\n4. **Record only.** Status quo; `qou-qc6s` already records it.\n\nOptions 1 and 2 compose (1 then 2). Option 3 subsumes both but is the largest.\n\n## DONE 2026-08-22 — option 1 implemented (owner instruction)\n\nOwner said proceed. Took **option 1** (generalise in place, split at the wall)\nrather than my recommended option 3, because 1 is the cheap prerequisite half\nand 3 composes on top of it.\n\n### What shipped\n\n`QOU/Torsion/MassIdentity.lean` is now the **generic core** over\n`{R : Type*} [CommRing R]` — the vortex cycle, its non-emptiness, and the two\nmultiplicative-integration factors. `QOU/Torsion/ArchimedeanMassIdentity.lean`\n(new) holds the post-wall layer: `sp : SubstrateParameter M` and\n`integrand_nonneg`. `MassIdentityC` moved with it. `TopologicalMassDecomposition`\nand `mass_dim_zero_pointwise` now take `ArchimedeanMassIdentity`.\n\n**The split cost nothing**, exactly as the analysis predicted:\n\n- `sp` was **inert** — nothing in the tree ever read `MassIdentity.sp`, so the\n  deeper archimedean anchor came out free;\n- the only consumer, `TopologicalMassDecomposition`, is `ℝ` throughout already\n  — it wanted this layer all along and merely was not labelled as one.\n\nThis resolves the in-tree contradiction: `GroundRingAnnotations` lists\n`Torsion/` as generic `k`, formal chain ✓, and the core now is.\n\n### The checker caught a real mistake, and the fix is instructive\n\nMy first attempt put **both** structures in one file. `check-wall-side`\n**FAILED** it: *\"mixes a real-field type with generic-R markers — split into two\nfiles\"*. That was correct — one file holding a `CommRing` core beside an `ℝ`\nlayer is precisely the MIXED state §7c forbids, and it is the same trap\n`OmegaOrder` hit in #5255. There the escape was to remove the `ℝ`; here the `ℝ`\nis genuinely required, so the checker's own remedy applies: two files.\n\nWorth recording because \"split at the wall\" is ambiguous between *two\nstructures* and *two modules*, and only the second satisfies the rule.\n\n### Verification\n\n`lean-direct-cone -k QOU.Torsion` → **33 modules, err = 0**. `check-base-ring`\nPASS ×2, `check-wall-side` PASS ×2 (both halves, after the split). Siblings gate\nexit 0, orphan gate exit 0. Registered in the `QOU.Torsion` umbrella.\n\n`content_validate`: **exit 1, `✗ Invalid — 29 issues`, exactly one `✗` error** —\nthe pre-existing `def:qou-motivic-galois-instance` failure tracked in\n`qou-s0ip`. Identical before and after this change; **no regression**, and\n`main` was already red.\n\n### Still open — option 3, and it is the defect a reader actually hits\n\nDefect 1 is untouched. `mass-identity.md` defines mass as the Frobenius–Hopf\n**categorical trace** `m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ ∘ ϱ)‖`; the Lean formalises\n**nonabelian multiplicative integration**. Neither text mentions the other's\nformula. The ref is correct — it carries the block's own label — but the\nmathematics is a different object.\n\nOption 2 (write the `.md`'s named `frobeniusMass` / `scalarMass`, neither of\nwhich exists) now composes cleanly onto this split, since the generic core is\nwhere `frobeniusMass` would live and the archimedean module is where\n`scalarMass` would. Option 3 subsumes both by treating the block as an\n*identity* — the label says so and the Lean docstring is a chain of `=` — and\ncarrying \"multiplicative integration agrees with the categorical trace\" as a\n§3b-conditional field rather than an unstated assumption.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-22 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — reparented to the mass-endomorphism epic\n\nThis bean is carrier M1 of epic `qou-d8c7` (issue litlfred/qou#7547). Parent moved from `qou-wp3h` to `qou-d8c7`; nothing in the body above was changed by the move.\n\n\n## 2026-10-10 — untracked residue found in the epic survey\n\nTwo declarations claim `def:mass-identity`. The block's `mass-identity.ts:12` points at `qou:QOU.Torsion.MassIdentity` (`validation: not_checked`), while the sibling `mass-identity.lean` defines `frobeniusMass` (line 74) and `scalarMass` (line 92). Which one the block means is part of this bean's formulation question; nothing was changed.\n\n## 2026-10-10 — state re-measured; annotation fixed; defect 1 caveat recorded (branch claude/mass-identity-wall-2026-10-10, c9253142e + 90af5742a)\n\n**Defect 2 was already fixed on main** by option 1 (2026-08-22): `Torsion/MassIdentity.lean` is generic `[CommRing R]`, `sp` is gone from it. Re-verified by grep: no `.sp` read of `MassIdentity`/`ArchimedeanMassIdentity` anywhere (remaining `.sp` hits: `gas.sp`, `r.sp`, `Symplectic.sp`). `ArchimedeanMassIdentity.sp` is still inert but is in the post-wall module by design, so left.\n\n**Residual contradiction fixed in the annotation, not by moving files.** GroundRingAnnotations still said Torsion/ = generic k / formal chain ✓, while `ArchimedeanMassIdentity`, `TopologicalMass` (ℝ throughout) and `HeckeMassElement.mass` are ℝ by design. Row now reads generic k + named ℝ realisation modules, 'partial' (the GaugeFieldFluidDynamics precedent). Chose this over moving the files out of Torsion/ because the files already self-declare as post-wall and a move renames a module two live refs reach. Six other Torsion files mention ℝ/Real. (MassGap, neutron_proton_splitting, quantum_dilogarithm, BraneTower, weak_equiv_invariance, mass_decomposition_categorical) — listed as untriaged, not classified.\n\nVerified lean-direct (-DautoImplicit=false -s 65536, fresh oleans): MassIdentity, ArchimedeanMassIdentity, TopologicalMass, GroundRingAnnotations, sibling mass-identity.lean all exit 0, no sorry. run-validate: 9 issues (baseline 9).\n\n**Defect 1: caveat added** to mass-identity.ts authorNotes (2026-10-10). Two new observations beyond the body above: (i) the sibling `mass-identity.lean` DOES define `frobeniusMass`/`scalarMass` (this body's 'neither exists' was about the library tree), but `frobeniusMass` takes the trace value as an input `R` rather than computing it, so it does not formalise the trace formula either; (ii) the prose formula is ill-typed as written: `tr` is on End(A) but its argument `(∫_A⊗id)∘Δ∘ϱ` is 𝟙 → 𝟙⊗A ≅ A. The endomorphism is `(∫_A⊗id)∘Δ` before ϱ (the sibling's `massComposite : A ⟶ 𝟙 ⊗ A` confirms this). Any resolution (options 2/3 above) must also fix this typing.\n\nNot closeable: defect 1 is an open owner decision.\n\n## 2026-10-10 — defect 1: the trace–integral identity, typed and proved (branch claude/mass-trace-identity-2026-10-10)\n\nNew library file `QOU/Torsion/MassTraceIdentity.lean`, sorry-free, axioms `propext, Classical.choice, Quot.sound` only, over any braided monoidal `C`, using only the `FrobeniusHopfData` axioms. Verified with `scripts/lean-library-sweep.py --only-exact QOU.Torsion` (37 ok, 0 red; 5 stale deps rebuilt in a shadow, including `CategoricalFoundations`, whose restored olean predates its `one_mul`/`counit_comul` fields).\n\n- Typing fix: the cycle `x : 𝟙 ⟶ A` enters as `L_x = λ⁻¹ ≫ (x ▷ A) ≫ μ`; mass endomorphism `L_x ≫ Ψ`, `Ψ = (∫_A ⊗ id) ∘ Δ`.\n- `massIntegrand_eq_leftMul_density`: `Ψ = L_u`, `u = Ψ ∘ η` (unit law + Frobenius relation only).\n- `density_eq_unit_of_frobeniusForm_eq_counit`: `∫_A = ε ⇒ Ψ = id`. This is the counit law; `categorical-mass-markov-proof` Step 2 attributes `Ψ = id` to the Nakayama automorphism / `S² = id`, which is not the reason.\n- `leftTrace_leftMul`: `tr(L_y) = ∫_A(y · c)`, `c = μ ∘ coev`.\n- `massTrace_eq_functional_hol`: `tr(L_{hol w} ≫ Ψ) = ∫_A(u · hol w · c)`, where `hol w` is the ordered product (discrete multiplicative integral) in the monoid `Hom(𝟙, A)` (`conv_assoc`, `unit_conv`, `conv_unit`, `hol_append` proved).\n\nOpen, recorded not fixed: the functional `x ↦ ∫_A(u x c)` is the categorical trace of `A` on itself; in free `R`-modules it is the regular trace `Tr_A(L_{ux})`, which is not a Markov trace. Exact check (sympy over ℚ(q), scratch probe): normalised regular trace on `H_3(q)` gives `tr(σ₁σ₂) = h²/6` against `tr(σ₁)² = h²/4`, `h = q − q⁻¹`. So `categorical-mass-markov-proof` Step 1 (\"categorical trace descends to the Jones–Markov trace\") fails for the trace of `A`; the Markov trace is the quantum trace of `V^{⊗n}` (already stated in `MassLeftMulEndomorphism.lean`). Also: the corpus form `m = ‖Hol‖` would make every unitary SU(2) holonomy have mass 1; the trace form above is the one that carries content.\n\n2026-10-10: reparented under owner GOAL #1 milestone qou-ywyq (defect 1 is the subject of that goal).\n\n## 2026-10-10 — PR #7632 (session_01HjpvdM6z2jkKWYbBfwkCZG)\n- PROVED (sorry-free, library sweep 15/15): `QOU.Torsion.MassTraceMarkov.braidTrace_wordBraid` — tr_M(β_ℓ) = wi^{m+1}·Tr(K^{⊗(m+1)}·Hol(ℓ)), Hol = ordered product of R-matrix transports (Ř for +, Ř⁻¹ for −); `jonesFn_wordBraid` is the framing-corrected form.\n- `def:mass-identity` retyped: m(ϱ)=‖∫_A Ψ ϱ‖, Ψ=(∫_A⊗id)Δ = id when ∫=ε (counit law).\n- STILL OPEN (bean stays open): Markov's theorem (link invariance); qou-0fmb abstract Ocneanu trace; H_n/rad ≅ TL_n; ∫=ε for the actual data; continuous KZ holonomy (Drinfeld–Kohno cited only).\n\n## 2026-11-15 — PR #7990 (`f6c6c9e`, owner ruling Q-YWYQ-1 = \"try 1 and 3\")\n- **Option 1 (Non-abelian ordered holonomy before taking the trace):**\n  - `QOU/Torsion/MassTraceIdentity.lean` (sorry-free): added `hol_nil`, `hol_cons`, `hol_singleton`, `leftMul_hol_append`, `frobeniusForm_massIntegrand_hol`, and `frobeniusForm_massIntegrand_hol_of_frobeniusForm_eq_counit`.\n  - `QOU/Torsion/MassTraceMarkov.lean` (sorry-free): added `hol_nil`, `hol_cons`, `hol_append`.\n  - `folio/quantum-observable-universe/mass-endomorphism/mass-identity.lean` (sorry-free): imported `QOU.Torsion.MassTraceIdentity` and added `cycleFrobeniusEval`, `cycleFrobeniusEval_eq`, `cycleMassTrace`, `cycleMassTrace_eq` ontop of `frobeniusMass`, `scalarMass`, `scalarMass_nonneg`, `massComposite`.\n- **Option 3 (Temperley–Lieb / Markov-trace state-sum expansion on $B_n$):**\n  - `QOU/Torsion/MassTraceMarkov.lean` (sorry-free, generic `[CommRing R]` with `q * qi = 1`): defined `tlProjector`, proved `tlProjector_sq` ($e_a^2 = (q + q^{-1}) e_a$) and `transport_eq_lead_sub_tlProjector` ($T(a, \\varepsilon) = \\mathrm{letterLeadScalar}(q, qi, (a, \\varepsilon)) \\cdot 1 - e_a$), proved the algebra-level bridge `hol_eq_tlStateSum` between Option 1 and Option 3, the Markov-trace state sum `braidTrace_wordBraid_eq_tlStateSum`, the leading $s \\equiv \\mathrm{false}$ scalar product isolation `braidTrace_wordBraid_eq_leadProd_add_tlStates`, and the framing-corrected state sum `jonesFn_wordBraid_eq_tlStateSum`.\n  - `QOU/Torsion/MassTraceMarkovClass.lean` (sorry-free): added `massClass_wordBraid_eq_tlStateSum`.\n- **Prose / TS parity:** updated `mass-identity.md` with the `**Non-abelian holonomy and Temperley–Lieb state sum.**` paragraph (preserving `**Archimedean specialisation.**` §7c verbatim) and updated `mass-identity.ts` `authorNotes`. Kept `status: in-progress` for owner review.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #7990 (7a404ff23c4)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-puwe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>def:mass-identity — Lean formalises multiplicative integration, prose defines a categorical trace; and MassIdentity is ℝ-valued inside a generic-k tree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-puwe--defmass-identity-lean-formalises-multiplicative-in.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-puwe--defmass-identity-lean-formalises-multiplicative-in.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-puwe</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T02:47:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The two defects, separated</h2>
+<p>They are usually discussed as one thing. They are not, and they have different fixes.</p>
+<p><strong>Defect 1 — formulation mismatch.</strong> <code>mass-identity.md</code> <em>defines</em> mass as the
+Frobenius–Hopf categorical trace,
+<code>m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ ∘ ϱ)‖</code>, <code>tr : End_C(A) → R</code>. The declaration the ref
+points at, <code>QOU.Torsion.MassIdentity</code> (<code>QOU/Torsion/MassIdentity.lean:17</code>),
+formalises <strong>nonabelian multiplicative integration</strong> — its own docstring says
+<code>m = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖ = ‖Hol_{∇_A}(γ; 𝔊)‖</code>. Neither text mentions the
+other's formula. The ref is correct (it carries the block's <code>\label</code>), the
+<em>mathematics</em> is a different object.</p>
+<p><strong>Defect 2 — wall side.</strong> <code>GroundRingAnnotations.lean</code> lists <code>Torsion/</code> as
+<strong>generic <code>k</code>, formal chain ✓</strong>. <code>MassIdentity</code> sits in <code>Torsion/</code> and is ℝ-valued.
+That is an in-tree contradiction, not an inference.</p>
+<h2>The two archimedean anchors, and how deep each goes</h2>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>anchor</th>
+<th>removable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sp : SubstrateParameter M</code></td>
+<td><code>SubstrateParameter.field : M → ℝ</code> with <code>field_pos</code>, <code>field_ge_one</code>, <code>not_root_of_unity</code> — irreducibly ordered and archimedean</td>
+<td><strong>yes, trivially</strong> — nothing in the tree ever reads <code>MassIdentity.sp</code> (verified by grep; the <code>.sp</code> hits are <code>Symplectic.sp</code>, <code>cr.sp</code>, <code>eigenvalue.sp</code> on unrelated structures). It is an inert field.</td>
+</tr>
+<tr>
+<td><code>integrand_nonneg : 0 ≤ connectionGradient p * leviCurvatureCoupling p</code></td>
+<td>an <strong>order</strong> on the codomain</td>
+<td>no — but it belongs in the archimedean layer, which is where its only consumer already is</td>
+</tr>
+<tr>
+<td><code>connectionGradient</code>, <code>leviCurvatureCoupling : M → ℝ</code></td>
+<td>none — never ordered, never normed, never fed to a real-analytic function inside this file</td>
+<td><strong>yes</strong> → <code>M → R</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>vortexCycle : Set M</code> / <code>cycle_nonempty</code> are ring-free.</p>
+<h2>Blast radius — small, and the archimedean consumer already exists</h2>
+<p>Consumers of <code>QOU.Torsion.MassIdentity</code>, exhaustively:</p>
+<ul>
+<li><code>QOU/Torsion/TopologicalMass.lean:63</code> — <code>TopologicalMassDecomposition.mi</code>. That
+structure is thoroughly ℝ already (<code>baselineHolonomy : ℝ</code>,
+<code>exceptionalContribution : Fin n → ℝ</code>, <code>totalMass : ℝ</code>, three <code>0 ≤ _</code>
+hypotheses). It <strong>is</strong> the archimedean layer; it just is not labelled as one.</li>
+<li><code>QOU/Torsion/TopologicalMass.lean:214</code> — <code>mass_dim_zero_pointwise</code>, whose entire
+body is <code>mi.integrand_nonneg p hp</code>.</li>
+<li><code>QOU/Torsion/MassIdentity.lean:28</code> — <code>MassIdentityC extends MassIdentity</code>.
+<strong>Zero consumers anywhere in the tree.</strong></li>
+<li>Four <code>.ts</code> blocks: <code>mass-identity</code>, <code>mass-identity-C</code>, <code>mass-identity-exists</code>,
+<code>mass-identity-unique</code>. The last two point at <code>QOU.MassIdentity.exists</code> /
+<code>.unique</code>, <strong>neither of which exists</strong> — they are <code>qou-2u26</code> backlog. So only two
+live refs constrain any rename.</li>
+</ul>
+<h2>The pattern to copy is already in this namespace</h2>
+<p><code>QOU/Torsion/HeckeMassElement.lean</code> does exactly what the owner asked for, in the
+same directory, and nothing here needs inventing:</p>
+<ul>
+<li><code>structure HeckeMassElement (R : Type u) [CommRing R]</code> — generic;</li>
+<li><code>def frobeniusMassSquared … : R</code> — "Valued in <code>R</code> (no Archimedean norm)";</li>
+<li><code>noncomputable def HeckeMassElement.mass {R} [NormedCommRing R] : ℝ := ‖…‖</code> —
+docstring: "<strong>Post-Arch</strong> … lives downstream of the formal chain. Per
+<code>QOU.GroundRingAnnotations</code>, this is <strong>not</strong> part of the pre-Arch chain."</li>
+</ul>
+<p>Generic core → <code>[NormedCommRing R]</code> evaluation at the wall. That is the template.</p>
+<h2>Prior bean 8jaf was closed on the prose alone</h2>
+<p><code>8jaf</code> ("wall-side §7c: mass-identity — acknowledge (R-valued trace over generic
+R)", completed 2026-07-05) is <strong>title-only</strong> — no body. What exists is the
+"Archimedean specialisation" paragraph in <code>mass-identity.md</code>, which names two
+identifiers, <code>frobeniusMass</code> (generic <code>R</code>) and <code>scalarMass</code> (the <code>R → ℝ</code>
+realisation). <strong>Neither exists in the Lean tree</strong>; the closest is
+<code>frobeniusMassSquared</code> in <code>HeckeMassElement.lean</code>. The acknowledgement was
+written into the prose and the Lean was never touched. (The shallow clone here
+cannot show the commit that closed 8jaf, so this is a stated correlation, not a
+proved causal link.)</p>
+<p>This is the same failure mode as the five cluster beans triaged in #5113: an
+empty bean marked done, with the real gap surviving it.</p>
+<h2>Options (for owner decision — not yet chosen)</h2>
+<ol>
+<li><strong>Generalise in place, split at the wall.</strong> Follow <code>HeckeMassElement</code>: generic
+<code>MassIdentity (R) [CommRing R]</code> with <code>sp</code> dropped and <code>integrand_nonneg</code>
+moved out; an archimedean specialisation carries <code>sp</code> + the ordering, and
+<code>TopologicalMassDecomposition</code> consumes <em>that</em>. Fixes defect 2 only.</li>
+<li><strong>Write the prose's declarations.</strong> Add <code>frobeniusMass</code> (generic <code>R</code>) and
+<code>scalarMass</code> (<code>R → ℝ</code>), repoint <code>def:mass-identity</code> at <code>frobeniusMass</code>. Fixes
+defect 1, but leaves the existing structure carrying a <code>\label</code> it would no
+longer own, and with no block of its own.</li>
+<li><strong>Treat the block as an identity, not a definition.</strong> The label says
+<em>identity</em>; the Lean docstring is a chain of <code>=</code>. Define mass once
+(categorical trace, generic <code>R</code>) and carry "multiplicative integration agrees
+with it" as a §3b-conditional class field, since it is asserted and unproved.
+Fixes both, and is the only option that makes the docstring's own <code>=</code> chain
+auditable.</li>
+<li><strong>Record only.</strong> Status quo; <code>qou-qc6s</code> already records it.</li>
+</ol>
+<p>Options 1 and 2 compose (1 then 2). Option 3 subsumes both but is the largest.</p>
+<h2>DONE 2026-08-22 — option 1 implemented (owner instruction)</h2>
+<p>Owner said proceed. Took <strong>option 1</strong> (generalise in place, split at the wall)
+rather than my recommended option 3, because 1 is the cheap prerequisite half
+and 3 composes on top of it.</p>
+<h3>What shipped</h3>
+<p><code>QOU/Torsion/MassIdentity.lean</code> is now the <strong>generic core</strong> over
+<code>{R : Type*} [CommRing R]</code> — the vortex cycle, its non-emptiness, and the two
+multiplicative-integration factors. <code>QOU/Torsion/ArchimedeanMassIdentity.lean</code>
+(new) holds the post-wall layer: <code>sp : SubstrateParameter M</code> and
+<code>integrand_nonneg</code>. <code>MassIdentityC</code> moved with it. <code>TopologicalMassDecomposition</code>
+and <code>mass_dim_zero_pointwise</code> now take <code>ArchimedeanMassIdentity</code>.</p>
+<p><strong>The split cost nothing</strong>, exactly as the analysis predicted:</p>
+<ul>
+<li><code>sp</code> was <strong>inert</strong> — nothing in the tree ever read <code>MassIdentity.sp</code>, so the
+deeper archimedean anchor came out free;</li>
+<li>the only consumer, <code>TopologicalMassDecomposition</code>, is <code>ℝ</code> throughout already
+— it wanted this layer all along and merely was not labelled as one.</li>
+</ul>
+<p>This resolves the in-tree contradiction: <code>GroundRingAnnotations</code> lists
+<code>Torsion/</code> as generic <code>k</code>, formal chain ✓, and the core now is.</p>
+<h3>The checker caught a real mistake, and the fix is instructive</h3>
+<p>My first attempt put <strong>both</strong> structures in one file. <code>check-wall-side</code>
+<strong>FAILED</strong> it: <em>"mixes a real-field type with generic-R markers — split into two
+files"</em>. That was correct — one file holding a <code>CommRing</code> core beside an <code>ℝ</code>
+layer is precisely the MIXED state §7c forbids, and it is the same trap
+<code>OmegaOrder</code> hit in #5255. There the escape was to remove the <code>ℝ</code>; here the <code>ℝ</code>
+is genuinely required, so the checker's own remedy applies: two files.</p>
+<p>Worth recording because "split at the wall" is ambiguous between <em>two
+structures</em> and <em>two modules</em>, and only the second satisfies the rule.</p>
+<h3>Verification</h3>
+<p><code>lean-direct-cone -k QOU.Torsion</code> → <strong>33 modules, err = 0</strong>. <code>check-base-ring</code>
+PASS ×2, <code>check-wall-side</code> PASS ×2 (both halves, after the split). Siblings gate
+exit 0, orphan gate exit 0. Registered in the <code>QOU.Torsion</code> umbrella.</p>
+<p><code>content_validate</code>: <strong>exit 1, <code>✗ Invalid — 29 issues</code>, exactly one <code>✗</code> error</strong> —
+the pre-existing <code>def:qou-motivic-galois-instance</code> failure tracked in
+<code>qou-s0ip</code>. Identical before and after this change; <strong>no regression</strong>, and
+<code>main</code> was already red.</p>
+<h3>Still open — option 3, and it is the defect a reader actually hits</h3>
+<p>Defect 1 is untouched. <code>mass-identity.md</code> defines mass as the Frobenius–Hopf
+<strong>categorical trace</strong> <code>m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ ∘ ϱ)‖</code>; the Lean formalises
+<strong>nonabelian multiplicative integration</strong>. Neither text mentions the other's
+formula. The ref is correct — it carries the block's own label — but the
+mathematics is a different object.</p>
+<p>Option 2 (write the <code>.md</code>'s named <code>frobeniusMass</code> / <code>scalarMass</code>, neither of
+which exists) now composes cleanly onto this split, since the generic core is
+where <code>frobeniusMass</code> would live and the archimedean module is where
+<code>scalarMass</code> would. Option 3 subsumes both by treating the block as an
+<em>identity</em> — the label says so and the Lean docstring is a chain of <code>=</code> — and
+carrying "multiplicative integration agrees with the categorical trace" as a
+§3b-conditional field rather than an unstated assumption.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-22 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — reparented to the mass-endomorphism epic</h2>
+<p>This bean is carrier M1 of epic <code>qou-d8c7</code> (issue litlfred/qou#7547). Parent moved from <code>qou-wp3h</code> to <code>qou-d8c7</code>; nothing in the body above was changed by the move.</p>
+<h2>2026-10-10 — untracked residue found in the epic survey</h2>
+<p>Two declarations claim <code>def:mass-identity</code>. The block's <code>mass-identity.ts:12</code> points at <code>qou:QOU.Torsion.MassIdentity</code> (<code>validation: not_checked</code>), while the sibling <code>mass-identity.lean</code> defines <code>frobeniusMass</code> (line 74) and <code>scalarMass</code> (line 92). Which one the block means is part of this bean's formulation question; nothing was changed.</p>
+<h2>2026-10-10 — state re-measured; annotation fixed; defect 1 caveat recorded (branch claude/mass-identity-wall-2026-10-10, c9253142e + 90af5742a)</h2>
+<p><strong>Defect 2 was already fixed on main</strong> by option 1 (2026-08-22): <code>Torsion/MassIdentity.lean</code> is generic <code>[CommRing R]</code>, <code>sp</code> is gone from it. Re-verified by grep: no <code>.sp</code> read of <code>MassIdentity</code>/<code>ArchimedeanMassIdentity</code> anywhere (remaining <code>.sp</code> hits: <code>gas.sp</code>, <code>r.sp</code>, <code>Symplectic.sp</code>). <code>ArchimedeanMassIdentity.sp</code> is still inert but is in the post-wall module by design, so left.</p>
+<p><strong>Residual contradiction fixed in the annotation, not by moving files.</strong> GroundRingAnnotations still said Torsion/ = generic k / formal chain ✓, while <code>ArchimedeanMassIdentity</code>, <code>TopologicalMass</code> (ℝ throughout) and <code>HeckeMassElement.mass</code> are ℝ by design. Row now reads generic k + named ℝ realisation modules, 'partial' (the GaugeFieldFluidDynamics precedent). Chose this over moving the files out of Torsion/ because the files already self-declare as post-wall and a move renames a module two live refs reach. Six other Torsion files mention ℝ/Real. (MassGap, neutron_proton_splitting, quantum_dilogarithm, BraneTower, weak_equiv_invariance, mass_decomposition_categorical) — listed as untriaged, not classified.</p>
+<p>Verified lean-direct (-DautoImplicit=false -s 65536, fresh oleans): MassIdentity, ArchimedeanMassIdentity, TopologicalMass, GroundRingAnnotations, sibling mass-identity.lean all exit 0, no sorry. run-validate: 9 issues (baseline 9).</p>
+<p><strong>Defect 1: caveat added</strong> to mass-identity.ts authorNotes (2026-10-10). Two new observations beyond the body above: (i) the sibling <code>mass-identity.lean</code> DOES define <code>frobeniusMass</code>/<code>scalarMass</code> (this body's 'neither exists' was about the library tree), but <code>frobeniusMass</code> takes the trace value as an input <code>R</code> rather than computing it, so it does not formalise the trace formula either; (ii) the prose formula is ill-typed as written: <code>tr</code> is on End(A) but its argument <code>(∫_A⊗id)∘Δ∘ϱ</code> is 𝟙 → 𝟙⊗A ≅ A. The endomorphism is <code>(∫_A⊗id)∘Δ</code> before ϱ (the sibling's <code>massComposite : A ⟶ 𝟙 ⊗ A</code> confirms this). Any resolution (options 2/3 above) must also fix this typing.</p>
+<p>Not closeable: defect 1 is an open owner decision.</p>
+<h2>2026-10-10 — defect 1: the trace–integral identity, typed and proved (branch claude/mass-trace-identity-2026-10-10)</h2>
+<p>New library file <code>QOU/Torsion/MassTraceIdentity.lean</code>, sorry-free, axioms <code>propext, Classical.choice, Quot.sound</code> only, over any braided monoidal <code>C</code>, using only the <code>FrobeniusHopfData</code> axioms. Verified with <code>scripts/lean-library-sweep.py --only-exact QOU.Torsion</code> (37 ok, 0 red; 5 stale deps rebuilt in a shadow, including <code>CategoricalFoundations</code>, whose restored olean predates its <code>one_mul</code>/<code>counit_comul</code> fields).</p>
+<ul>
+<li>Typing fix: the cycle <code>x : 𝟙 ⟶ A</code> enters as <code>L_x = λ⁻¹ ≫ (x ▷ A) ≫ μ</code>; mass endomorphism <code>L_x ≫ Ψ</code>, <code>Ψ = (∫_A ⊗ id) ∘ Δ</code>.</li>
+<li><code>massIntegrand_eq_leftMul_density</code>: <code>Ψ = L_u</code>, <code>u = Ψ ∘ η</code> (unit law + Frobenius relation only).</li>
+<li><code>density_eq_unit_of_frobeniusForm_eq_counit</code>: <code>∫_A = ε ⇒ Ψ = id</code>. This is the counit law; <code>categorical-mass-markov-proof</code> Step 2 attributes <code>Ψ = id</code> to the Nakayama automorphism / <code>S² = id</code>, which is not the reason.</li>
+<li><code>leftTrace_leftMul</code>: <code>tr(L_y) = ∫_A(y · c)</code>, <code>c = μ ∘ coev</code>.</li>
+<li><code>massTrace_eq_functional_hol</code>: <code>tr(L_{hol w} ≫ Ψ) = ∫_A(u · hol w · c)</code>, where <code>hol w</code> is the ordered product (discrete multiplicative integral) in the monoid <code>Hom(𝟙, A)</code> (<code>conv_assoc</code>, <code>unit_conv</code>, <code>conv_unit</code>, <code>hol_append</code> proved).</li>
+</ul>
+<p>Open, recorded not fixed: the functional <code>x ↦ ∫_A(u x c)</code> is the categorical trace of <code>A</code> on itself; in free <code>R</code>-modules it is the regular trace <code>Tr_A(L_{ux})</code>, which is not a Markov trace. Exact check (sympy over ℚ(q), scratch probe): normalised regular trace on <code>H_3(q)</code> gives <code>tr(σ₁σ₂) = h²/6</code> against <code>tr(σ₁)² = h²/4</code>, <code>h = q − q⁻¹</code>. So <code>categorical-mass-markov-proof</code> Step 1 ("categorical trace descends to the Jones–Markov trace") fails for the trace of <code>A</code>; the Markov trace is the quantum trace of <code>V^{⊗n}</code> (already stated in <code>MassLeftMulEndomorphism.lean</code>). Also: the corpus form <code>m = ‖Hol‖</code> would make every unitary SU(2) holonomy have mass 1; the trace form above is the one that carries content.</p>
+<p>2026-10-10: reparented under owner GOAL #1 milestone qou-ywyq (defect 1 is the subject of that goal).</p>
+<h2>2026-10-10 — PR #7632 (session_01HjpvdM6z2jkKWYbBfwkCZG)</h2>
+<ul>
+<li>PROVED (sorry-free, library sweep 15/15): <code>QOU.Torsion.MassTraceMarkov.braidTrace_wordBraid</code> — tr_M(β_ℓ) = wi^{m+1}·Tr(K^{⊗(m+1)}·Hol(ℓ)), Hol = ordered product of R-matrix transports (Ř for +, Ř⁻¹ for −); <code>jonesFn_wordBraid</code> is the framing-corrected form.</li>
+<li><code>def:mass-identity</code> retyped: m(ϱ)=‖∫_A Ψ ϱ‖, Ψ=(∫_A⊗id)Δ = id when ∫=ε (counit law).</li>
+<li>STILL OPEN (bean stays open): Markov's theorem (link invariance); qou-0fmb abstract Ocneanu trace; H_n/rad ≅ TL_n; ∫=ε for the actual data; continuous KZ holonomy (Drinfeld–Kohno cited only).</li>
+</ul>
+<h2>2026-11-15 — PR #7990 (<code>f6c6c9e</code>, owner ruling Q-YWYQ-1 = "try 1 and 3")</h2>
+<ul>
+<li><strong>Option 1 (Non-abelian ordered holonomy before taking the trace):</strong>
+<ul>
+<li><code>QOU/Torsion/MassTraceIdentity.lean</code> (sorry-free): added <code>hol_nil</code>, <code>hol_cons</code>, <code>hol_singleton</code>, <code>leftMul_hol_append</code>, <code>frobeniusForm_massIntegrand_hol</code>, and <code>frobeniusForm_massIntegrand_hol_of_frobeniusForm_eq_counit</code>.</li>
+<li><code>QOU/Torsion/MassTraceMarkov.lean</code> (sorry-free): added <code>hol_nil</code>, <code>hol_cons</code>, <code>hol_append</code>.</li>
+<li><code>folio/quantum-observable-universe/mass-endomorphism/mass-identity.lean</code> (sorry-free): imported <code>QOU.Torsion.MassTraceIdentity</code> and added <code>cycleFrobeniusEval</code>, <code>cycleFrobeniusEval_eq</code>, <code>cycleMassTrace</code>, <code>cycleMassTrace_eq</code> ontop of <code>frobeniusMass</code>, <code>scalarMass</code>, <code>scalarMass_nonneg</code>, <code>massComposite</code>.</li>
+</ul>
+</li>
+<li><strong>Option 3 (Temperley–Lieb / Markov-trace state-sum expansion on $B_n$):</strong>
+<ul>
+<li><code>QOU/Torsion/MassTraceMarkov.lean</code> (sorry-free, generic <code>[CommRing R]</code> with <code>q * qi = 1</code>): defined <code>tlProjector</code>, proved <code>tlProjector_sq</code> ($e_a^2 = (q + q^{-1}) e_a$) and <code>transport_eq_lead_sub_tlProjector</code> ($T(a, \varepsilon) = \mathrm{letterLeadScalar}(q, qi, (a, \varepsilon)) \cdot 1 - e_a$), proved the algebra-level bridge <code>hol_eq_tlStateSum</code> between Option 1 and Option 3, the Markov-trace state sum <code>braidTrace_wordBraid_eq_tlStateSum</code>, the leading $s \equiv \mathrm{false}$ scalar product isolation <code>braidTrace_wordBraid_eq_leadProd_add_tlStates</code>, and the framing-corrected state sum <code>jonesFn_wordBraid_eq_tlStateSum</code>.</li>
+<li><code>QOU/Torsion/MassTraceMarkovClass.lean</code> (sorry-free): added <code>massClass_wordBraid_eq_tlStateSum</code>.</li>
+</ul>
+</li>
+<li><strong>Prose / TS parity:</strong> updated <code>mass-identity.md</code> with the <code>**Non-abelian holonomy and Temperley–Lieb state sum.**</code> paragraph (preserving <code>**Archimedean specialisation.**</code> §7c verbatim) and updated <code>mass-identity.ts</code> <code>authorNotes</code>. Kept <code>status: in-progress</code> for owner review.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #7990 (7a404ff23c4).</p>
+
+</section>
+</body>
+</html>

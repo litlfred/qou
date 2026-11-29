@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance (qou-rq9n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rq9n",
+  "dcterms:title": "Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:45:34Z",
+  "dcterms:modified": "2026-11-29T16:45:05Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rq9n--five-q-ns-conjecture-carriers-carry-a-fabricated-t.md"
+  },
+  "dcterms:description": "`lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean` declares five `Prop`\ncarriers named after open fluid-dynamics problems and supplies an\n**unconditional global instance for each**, discharging every one with zero:\n\n    instance ns_counterexample_canonical : NSCounterexample where\n      exists_singularity_time := fun _ _ => <0, le_refl 0>\n\nThe file introduces the block as the \"canonical instance bundle ... via the\ntrivial-zero discharger\", so this is a recorded design decision, not a slip.\nThe defect is what it does downstream.\n\n## Why this is the exact shape the `cj*` beans exist to prevent\n\nThe 23 `cj*` beans each say: *\"The sorry IS the conjecture (per AGENTS.md\n3b) -- do NOT fabricate an instance (audit-dodge).\"* These five ALREADY HAVE\nthe fabricated instance. Not one of the 23 names any of them.\n\n## Measured on main, 2026-08-29\n\n- File UNTOUCHED since 2026-08-24 (`git log --since` returns nothing).\n- Bound as `[C]` hypotheses in **5 / 5 / 5 / 4 / 5** files respectively.\n- `lean-vacuity-review-ledger.json`: **0 entries** for any of the five, and\n  0 for `PvsNPQou`. The ledger is not out of scope here -- it covers 187\n  files, **144 of them under `/lean/QOU/`**. In scope and missed.\n- My `vacuous-prop-carrier-probe.py --check` ratchet: exit 0, all 23\n  self-contained carriers in baseline, these five among them.\n\n## Why no shipped criterion fires\n\nAGENTS.md 3b-tax cites THIS FILE as the exemplar of doing it right --\n\"parameter-quantified inequality in the *shape* of the claim\". That is\naccurate. The shape is right and the content is absent, and nothing tests\nthe difference: fields are not `True`, nothing projects them, no `sorry`,\ndocstring property-count matches field-count. See\ndocs/audits/2026-08-24-shape-of-claim-is-not-content.md.\n\n## Disposition -- AUTHORIAL, do not \"fix\" mechanically\n\nDemoting the instances alone leaves carriers that still assert nothing. The\nfix is to encode what the q-Aubin-Lions compactness claim, the blow-up rate\nbound and the critical exponent actually say. That is mathematics.\n\nChildren: one per carrier.\n\n\n\n## UPDATE 2026-08-30 — the fabricated instance is REMOVED; the carriers are not fixed\n\nHalf of this bean is closed, and it is the half that was mine.\n\n**Done (PR #6068).** The five unconditional global instances -- the \"canonical\ninstance bundle ... via the trivial-zero discharger\" -- are gone from\n`lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean`. AGENTS.md §3b-tax\nmandates this directly: an unproved primary is honestly represented by a\ncontent-bearing class with NO instance.\n\n**Why it was safe, measured rather than assumed.** Every consumer takes the\ncarriers as explicit `[C]` hypotheses -- all nine theorems in\n`ConditionalCorollaries.lean` plus `surreal_rate_calculus_conditional` in\n`SurrealRateCalculus.lean`, the only two modules importing this one -- and\n**no declaration in the corpus applies any of those nine** (0 external\nreferences each). Verified lean-direct against the real import cone: all three\nmodules exit 0, 0 errors.\n\n**Why it was worth doing, which \"nothing broke\" alone would not show.**\n\"Nothing broke\" is equally consistent with nothing ever having been\nconnected. A probe applying a conditional corollary with no instance now fails:\n\n    example : (3 * 4 : ℕ) = 12 := critical_exponent_identity\n    error: failed to synthesize CriticalExponent\n\nBefore the removal that typechecked. That is the hole: a conditional theorem\ngoing unconditional at its call site, in an importable library module.\n\n**STILL OPEN, and unchanged by the above.** Inhabitability is a property of the\ncarriers' FIELDS, and the fields were not touched. All five remain provable\nwith no hypotheses -- re-proved in\n`docs/audits/2026-08-30-conditional-classes-still-vacuous-after-bundle-removal.lean`\n(exit 0, 0 errors), which exists because the removal deleted the evidence the\nbaseline had been citing.\n\nSo the five children stay open. What each needs is the real statement encoded:\n\n- `qou-3ytx` QAubinLions -- \"K scales linearly with the energy bound\" is\n  claimed in prose and absent from the field.\n- `qou-5nj1` NSCounterexample -- the field binds `D₀` and never mentions it\n  again; needs the vorticity blow-up.\n- `qou-93hu` CriticalExponent -- the field is a closed numeral identity with\n  **no exponent variable in it**; needs α as a parameter. Probably the most\n  tractable of the five, since \"α = 4/3\" is already stated in its docstring:\n  `class CriticalExponent (α : ℝ) : Prop where alpha_eq : α = 4/3`. Note this\n  changes the class signature, so every `[CriticalExponent]` binder in the\n  two consumer modules moves with it.\n- `qou-88nf` BlowupYekutieli -- the encoded bound `r ≤ 1 + T` involves no\n  substrate scale, and `r = 0` (no blow-up) satisfies it.\n- `qou-m7a2` RegularityBreakdown -- needs measure-zero concentration.\n\nFour of the five need analytic setup the docstrings only gesture at; that is\nthe author's mathematics, not a cleanup.\n\nSTATUS CORRECTED 2026-08-30: four of five, not zero and not five.\n\nClosed: qou-93hu (CriticalExponent, main 33d9eb4b414/5f019815d56), and\nqou-3ytx / qou-5nj1 / qou-m7a2 (PR #6122, merged).\nOPEN: qou-88nf (BlowupYekutieli).\n\nThis bean sat at 'todo' on main while four of its five children were completed,\nwhich understated the work done. It is not 'completed' either: qou-88nf is\ngenuinely open and is different IN KIND from its siblings -- conj:blowup-yekutieli\nis declared by NO content block, so unlike the other four there is no upstream\nstatement to transcribe. Closing it requires recovering or re-authoring the\nmissing conjecture block, which is authorial mathematics, not encoding.\n\nI briefly closed qou-88nf by inventing an affine bound C*(1+T) off its\ndocstring; that was retracted (see its body). Do not repeat it.\n\nAll five carriers are done as of 2026-08-30. QAubinLions (qou-3ytx), NSCounterexample (qou-5nj1), RegularityBreakdown (qou-m7a2) and CriticalExponent (qou-93hu, later de-boxed by qou-4670) were re-encoded by transcription; BlowupYekutieli (qou-88nf) was REPLACED, its rate existential and the upstream obstruction statement being different propositions that shared a name. Refutations and satisfiability witnesses for all five in docs/audits/2026-08-30-qns-carriers-are-refutable.lean, lean-direct exit 0. The companion 'still vacuous' audit now records a finding of zero rather than being deleted."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-rq9n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rq9n--five-q-ns-conjecture-carriers-carry-a-fabricated-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rq9n--five-q-ns-conjecture-carriers-carry-a-fabricated-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rq9n</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-3ytx/">Conjecture carrier: QAubinLions — fabricated trivial-zero instance, asserts nothing</a> <code>qou-3ytx</code></li><li><a href="../qou-5nj1/">Conjecture carrier: NSCounterexample — fabricated trivial-zero instance, asserts nothing</a> <code>qou-5nj1</code></li><li><a href="../qou-88nf/">Conjecture carrier: BlowupYekutieli — fabricated trivial-zero instance, asserts nothing</a> <code>qou-88nf</code></li><li><a href="../qou-93hu/">Conjecture carrier: CriticalExponent — fabricated trivial-zero instance, asserts nothing</a> <code>qou-93hu</code></li><li><a href="../qou-m7a2/">Conjecture carrier: RegularityBreakdown — fabricated trivial-zero instance, asserts nothing</a> <code>qou-m7a2</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T19:45:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T16:45:05Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean</code> declares five <code>Prop</code>
+carriers named after open fluid-dynamics problems and supplies an
+<strong>unconditional global instance for each</strong>, discharging every one with zero:</p>
+<pre><code>instance ns_counterexample_canonical : NSCounterexample where
+  exists_singularity_time := fun _ _ => &#x3C;0, le_refl 0>
+</code></pre>
+<p>The file introduces the block as the "canonical instance bundle ... via the
+trivial-zero discharger", so this is a recorded design decision, not a slip.
+The defect is what it does downstream.</p>
+<h2>Why this is the exact shape the <code>cj*</code> beans exist to prevent</h2>
+<p>The 23 <code>cj*</code> beans each say: <em>"The sorry IS the conjecture (per AGENTS.md
+3b) -- do NOT fabricate an instance (audit-dodge)."</em> These five ALREADY HAVE
+the fabricated instance. Not one of the 23 names any of them.</p>
+<h2>Measured on main, 2026-08-29</h2>
+<ul>
+<li>File UNTOUCHED since 2026-08-24 (<code>git log --since</code> returns nothing).</li>
+<li>Bound as <code>[C]</code> hypotheses in <strong>5 / 5 / 5 / 4 / 5</strong> files respectively.</li>
+<li><code>lean-vacuity-review-ledger.json</code>: <strong>0 entries</strong> for any of the five, and
+0 for <code>PvsNPQou</code>. The ledger is not out of scope here -- it covers 187
+files, <strong>144 of them under <code>/lean/QOU/</code></strong>. In scope and missed.</li>
+<li>My <code>vacuous-prop-carrier-probe.py --check</code> ratchet: exit 0, all 23
+self-contained carriers in baseline, these five among them.</li>
+</ul>
+<h2>Why no shipped criterion fires</h2>
+<p>AGENTS.md 3b-tax cites THIS FILE as the exemplar of doing it right --
+"parameter-quantified inequality in the <em>shape</em> of the claim". That is
+accurate. The shape is right and the content is absent, and nothing tests
+the difference: fields are not <code>True</code>, nothing projects them, no <code>sorry</code>,
+docstring property-count matches field-count. See
+docs/audits/2026-08-24-shape-of-claim-is-not-content.md.</p>
+<h2>Disposition -- AUTHORIAL, do not "fix" mechanically</h2>
+<p>Demoting the instances alone leaves carriers that still assert nothing. The
+fix is to encode what the q-Aubin-Lions compactness claim, the blow-up rate
+bound and the critical exponent actually say. That is mathematics.</p>
+<p>Children: one per carrier.</p>
+<h2>UPDATE 2026-08-30 — the fabricated instance is REMOVED; the carriers are not fixed</h2>
+<p>Half of this bean is closed, and it is the half that was mine.</p>
+<p><strong>Done (PR #6068).</strong> The five unconditional global instances -- the "canonical
+instance bundle ... via the trivial-zero discharger" -- are gone from
+<code>lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean</code>. AGENTS.md §3b-tax
+mandates this directly: an unproved primary is honestly represented by a
+content-bearing class with NO instance.</p>
+<p><strong>Why it was safe, measured rather than assumed.</strong> Every consumer takes the
+carriers as explicit <code>[C]</code> hypotheses -- all nine theorems in
+<code>ConditionalCorollaries.lean</code> plus <code>surreal_rate_calculus_conditional</code> in
+<code>SurrealRateCalculus.lean</code>, the only two modules importing this one -- and
+<strong>no declaration in the corpus applies any of those nine</strong> (0 external
+references each). Verified lean-direct against the real import cone: all three
+modules exit 0, 0 errors.</p>
+<p><strong>Why it was worth doing, which "nothing broke" alone would not show.</strong>
+"Nothing broke" is equally consistent with nothing ever having been
+connected. A probe applying a conditional corollary with no instance now fails:</p>
+<pre><code>example : (3 * 4 : ℕ) = 12 := critical_exponent_identity
+error: failed to synthesize CriticalExponent
+</code></pre>
+<p>Before the removal that typechecked. That is the hole: a conditional theorem
+going unconditional at its call site, in an importable library module.</p>
+<p><strong>STILL OPEN, and unchanged by the above.</strong> Inhabitability is a property of the
+carriers' FIELDS, and the fields were not touched. All five remain provable
+with no hypotheses -- re-proved in
+<code>docs/audits/2026-08-30-conditional-classes-still-vacuous-after-bundle-removal.lean</code>
+(exit 0, 0 errors), which exists because the removal deleted the evidence the
+baseline had been citing.</p>
+<p>So the five children stay open. What each needs is the real statement encoded:</p>
+<ul>
+<li><code>qou-3ytx</code> QAubinLions -- "K scales linearly with the energy bound" is
+claimed in prose and absent from the field.</li>
+<li><code>qou-5nj1</code> NSCounterexample -- the field binds <code>D₀</code> and never mentions it
+again; needs the vorticity blow-up.</li>
+<li><code>qou-93hu</code> CriticalExponent -- the field is a closed numeral identity with
+<strong>no exponent variable in it</strong>; needs α as a parameter. Probably the most
+tractable of the five, since "α = 4/3" is already stated in its docstring:
+<code>class CriticalExponent (α : ℝ) : Prop where alpha_eq : α = 4/3</code>. Note this
+changes the class signature, so every <code>[CriticalExponent]</code> binder in the
+two consumer modules moves with it.</li>
+<li><code>qou-88nf</code> BlowupYekutieli -- the encoded bound <code>r ≤ 1 + T</code> involves no
+substrate scale, and <code>r = 0</code> (no blow-up) satisfies it.</li>
+<li><code>qou-m7a2</code> RegularityBreakdown -- needs measure-zero concentration.</li>
+</ul>
+<p>Four of the five need analytic setup the docstrings only gesture at; that is
+the author's mathematics, not a cleanup.</p>
+<p>STATUS CORRECTED 2026-08-30: four of five, not zero and not five.</p>
+<p>Closed: qou-93hu (CriticalExponent, main 33d9eb4b414/5f019815d56), and
+qou-3ytx / qou-5nj1 / qou-m7a2 (PR #6122, merged).
+OPEN: qou-88nf (BlowupYekutieli).</p>
+<p>This bean sat at 'todo' on main while four of its five children were completed,
+which understated the work done. It is not 'completed' either: qou-88nf is
+genuinely open and is different IN KIND from its siblings -- conj:blowup-yekutieli
+is declared by NO content block, so unlike the other four there is no upstream
+statement to transcribe. Closing it requires recovering or re-authoring the
+missing conjecture block, which is authorial mathematics, not encoding.</p>
+<p>I briefly closed qou-88nf by inventing an affine bound C*(1+T) off its
+docstring; that was retracted (see its body). Do not repeat it.</p>
+<p>All five carriers are done as of 2026-08-30. QAubinLions (qou-3ytx), NSCounterexample (qou-5nj1), RegularityBreakdown (qou-m7a2) and CriticalExponent (qou-93hu, later de-boxed by qou-4670) were re-encoded by transcription; BlowupYekutieli (qou-88nf) was REPLACED, its rate existential and the upstream obstruction statement being different propositions that shared a name. Refutations and satisfiability witnesses for all five in docs/audits/2026-08-30-qns-carriers-are-refutable.lean, lean-direct exit 0. The companion 'still vacuous' audit now records a finding of zero rather than being deleted.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnifiedKnotMass class fields are pinned to their own zero stubs (qou-7ase)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7ase",
+  "dcterms:title": "UnifiedKnotMass class fields are pinned to their own zero stubs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-27T11:56:04Z",
+  "dcterms:modified": "2026-09-03T15:40:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ase--unifiedknotmass-class-fields-are-pinned-to-their-o.md"
+  },
+  "dcterms:description": "Machine-checked 2026-08-27 (bean qou-0avp). Full analysis:\ndocs/audits/2026-08-27-unified-knot-mass-class-is-unsatisfiable.md\nReproduce: scripts/lean/probes/unified-knot-mass-satisfiability.lean (lean exit 0).\n\n## The defect\n\nIn content/quantum-observable-universe/mass-theory/knot-mass-formula-unified.lean,\n`class UnifiedKnotMass` ties two of its three mass terms to stub definitions:\n\n    def descendedMarkov (q : ℝ) (_braid : Unit) : ℝ := 0 * q\n    def braneTower      (q : ℝ) (_braid : Unit) : ℝ := 0 * q\n\n    descended_is_markov : descended = |descendedMarkov q braid|\n    tower_is_phi_q_sum  : tower     = braneTower q braid\n\nso every instance is FORCED to `descended = 0` and `tower = 0`. The class field\ndoes not say \"descended is whatever prop:categorical-mass-markov yields\"; it says\n`descended = |0 * q|`. The antecedent is one no intended model can satisfy.\n\n`trivial_vortex_vacuum_mass` then assumes `h_desc : U.descended = 1` (correctly:\ntr(1) = 1 for the identity of H_n(q)), which CONTRADICTS the class. Verified:\n\n    (U : UnifiedKnotMass) → U.descended = 1 → False\n    ... and therefore also  U.total_mass = 12345\n\nIts sibling hypothesis `h_tower : U.tower = 0` is redundant — the class already\nforces it. One hypothesis restates the class, the other refutes it.\n\n## What is NOT the problem\n\nThe stubs are DISCLOSED and no instance is ever constructed — both correct. Do\nnot \"fix\" this by deleting the stubs or by constructing an instance. The failure\nis AGENTS.md §3b-cond item 5 (non-degeneracy): a conditional class must\naxiomatise the HYPOTHESES so the theorem derives its conclusion from them.\n\n## Candidate fix (not yet chosen — needs the block's author)\n\nReplace the two pinning fields with genuine hypotheses, e.g. carry `descended`\nand `tower` as opaque quantities constrained by the properties the downstream\nprops actually establish, rather than by an equation to a zero stub. Then\n`trivial_vortex_vacuum_mass`'s `h_desc` becomes a real assumption and its proof\nbecomes a real derivation.\n\nThis is a content change to a mass-theory block (.lean + .ts + .md siblings, plus\nthe appendix-mass-binding-algorithms sync rule) and needs its own review. It was\ndeliberately NOT done on the audit branch.\n\n## Two further findings in the same file (see the audit doc)\n\n- frobenius_codim_trace_n2/n3/n4/n5: three axioms were removed by moving their\n  content into `match` arms of `frobeniusCoCasimirTrace`, where the theorems read\n  them back by `rfl`. Strictly worse than the axioms — `#print axioms` saw those\n  and cannot see a def arm. The VALUES are separately derived in\n  frobenius-codim-universal.lean, but nothing in Lean links an arm to its\n  companion theorem.\n- frobeniusCoCasimirTraceFallback: docstring says \"returns 0 for every n >= 6\",\n  body is `(n : ℝ)`. Carries the Frobenius term for every nucleus past the\n  smallest.\n\nCompleted 2026-09-03 on owner decision (session qou-ggdk): addressed by the UnifiedKnotMass rewrite on claude/standard-model-terms-status-ftoejr (class unpinned, partition sum proved, electron-mass literal removed; audit 2026-09-03-sm-surface-lean-best-practices-sweep.md §3.6).\n\nClosed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): addressed by the UnifiedKnotMass rewrite (knot-mass-formula-unified.lean, PR #6519)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7ase/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>UnifiedKnotMass class fields are pinned to their own zero stubs</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ase--unifiedknotmass-class-fields-are-pinned-to-their-o.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7ase--unifiedknotmass-class-fields-are-pinned-to-their-o.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7ase</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-27T11:56:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T15:40:11Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Machine-checked 2026-08-27 (bean qou-0avp). Full analysis:
+docs/audits/2026-08-27-unified-knot-mass-class-is-unsatisfiable.md
+Reproduce: scripts/lean/probes/unified-knot-mass-satisfiability.lean (lean exit 0).</p>
+<h2>The defect</h2>
+<p>In content/quantum-observable-universe/mass-theory/knot-mass-formula-unified.lean,
+<code>class UnifiedKnotMass</code> ties two of its three mass terms to stub definitions:</p>
+<pre><code>def descendedMarkov (q : ℝ) (_braid : Unit) : ℝ := 0 * q
+def braneTower      (q : ℝ) (_braid : Unit) : ℝ := 0 * q
+
+descended_is_markov : descended = |descendedMarkov q braid|
+tower_is_phi_q_sum  : tower     = braneTower q braid
+</code></pre>
+<p>so every instance is FORCED to <code>descended = 0</code> and <code>tower = 0</code>. The class field
+does not say "descended is whatever prop:categorical-mass-markov yields"; it says
+<code>descended = |0 * q|</code>. The antecedent is one no intended model can satisfy.</p>
+<p><code>trivial_vortex_vacuum_mass</code> then assumes <code>h_desc : U.descended = 1</code> (correctly:
+tr(1) = 1 for the identity of H_n(q)), which CONTRADICTS the class. Verified:</p>
+<pre><code>(U : UnifiedKnotMass) → U.descended = 1 → False
+... and therefore also  U.total_mass = 12345
+</code></pre>
+<p>Its sibling hypothesis <code>h_tower : U.tower = 0</code> is redundant — the class already
+forces it. One hypothesis restates the class, the other refutes it.</p>
+<h2>What is NOT the problem</h2>
+<p>The stubs are DISCLOSED and no instance is ever constructed — both correct. Do
+not "fix" this by deleting the stubs or by constructing an instance. The failure
+is AGENTS.md §3b-cond item 5 (non-degeneracy): a conditional class must
+axiomatise the HYPOTHESES so the theorem derives its conclusion from them.</p>
+<h2>Candidate fix (not yet chosen — needs the block's author)</h2>
+<p>Replace the two pinning fields with genuine hypotheses, e.g. carry <code>descended</code>
+and <code>tower</code> as opaque quantities constrained by the properties the downstream
+props actually establish, rather than by an equation to a zero stub. Then
+<code>trivial_vortex_vacuum_mass</code>'s <code>h_desc</code> becomes a real assumption and its proof
+becomes a real derivation.</p>
+<p>This is a content change to a mass-theory block (.lean + .ts + .md siblings, plus
+the appendix-mass-binding-algorithms sync rule) and needs its own review. It was
+deliberately NOT done on the audit branch.</p>
+<h2>Two further findings in the same file (see the audit doc)</h2>
+<ul>
+<li>frobenius_codim_trace_n2/n3/n4/n5: three axioms were removed by moving their
+content into <code>match</code> arms of <code>frobeniusCoCasimirTrace</code>, where the theorems read
+them back by <code>rfl</code>. Strictly worse than the axioms — <code>#print axioms</code> saw those
+and cannot see a def arm. The VALUES are separately derived in
+frobenius-codim-universal.lean, but nothing in Lean links an arm to its
+companion theorem.</li>
+<li>frobeniusCoCasimirTraceFallback: docstring says "returns 0 for every n >= 6",
+body is <code>(n : ℝ)</code>. Carries the Frobenius term for every nucleus past the
+smallest.</li>
+</ul>
+<p>Completed 2026-09-03 on owner decision (session qou-ggdk): addressed by the UnifiedKnotMass rewrite on claude/standard-model-terms-status-ftoejr (class unpinned, partition sum proved, electron-mass literal removed; audit 2026-09-03-sm-surface-lean-best-practices-sweep.md §3.6).</p>
+<p>Closed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): addressed by the UnifiedKnotMass rewrite (knot-mass-formula-unified.lean, PR #6519).</p>
+
+</section>
+</body>
+</html>

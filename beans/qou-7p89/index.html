@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VS-3 (P1 Dashboards &amp; Status Docs): Wire Live Wave-2 Compute and Liquid Variable Substitution Across Status Scorecards &amp; Appendix Dashboards (qou-7p89)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7p89",
+  "dcterms:title": "VS-3 (P1 Dashboards & Status Docs): Wire Live Wave-2 Compute and Liquid Variable Substitution Across Status Scorecards & Appendix Dashboards",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T07:06:02Z",
+  "dcterms:modified": "2026-11-24T11:10:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v6so/",
+    "dcterms:identifier": "qou-v6so",
+    "dcterms:title": "WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-w1u2/",
+      "dcterms:identifier": "qou-w1u2",
+      "dcterms:title": "Regenerate 4 drifted upstream dashboard witnesses, drain 4 raw-f64 fields & wire add_upstream() across all 7"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7p89--vs-3-p1-dashboards-status-docs-wire-live-wave-2-co.md"
+  },
+  "dcterms:description": "## Audit Provenance\n\nGrounded in `computations/audits/paper-status-variable-substitution-and-staleness-audit.witness.json` (`computations/audits/paper_status_variable_substitution_and_staleness_audit.py`), linked to `qou-v6so` and `qou-trd0`.\n\n## Defects Identified by the End-to-End Audit\n\n1. **Zero dynamic variable substitution across all 4 status scorecard documents (`0` Liquid `{{ qou... }}` and `0` `:val[...]`, with `400` hardcoded residual literals):**\n   - `docs/precision-goals.md` (`218` hardcoded residual literals; narrative cites stale `-468 ppb` for $\\alpha_{\\mathrm{EM}}^{-1}$, `+23.4 ppb` for $m_K/m_\\pi$, and `148 ppm` / `291x` for $m_n$).\n   - `docs/observable-sector-tracker.md` (`99` hardcoded residual literals; narrative cites `0.00807` gap on $\\alpha_{\\mathrm{EM}}^{-1}$ and stale $B({}^2\\mathrm{H}) = 2.861\\text{ MeV}$).\n   - `docs/prediction-validation-status.md` (`80` hardcoded residual literals across 36 observable rows).\n   - `folio/quantum-observable-universe/appendix-qvalues/per-observable-100x-status-dashboard.md` (currently contains a custom `:::observable-dashboard` fence that `render-latex.ts` strips to **0 rows in the compiled PDF**, instead of a Liquid-bound table backed by `per-observable-100x-status.witness.json`!).\n2. **Stale P1 Dashboard Producers:**\n   - `computations/per_observable_100x_status.py` (`per-observable-100x-status.witness.json`): uses 1-term $m_p, m_n, Q_\\beta$, CS-resummed $\\alpha_{\\mathrm{EM}}^{-1}$ (`-467.6 ppb`), and records `0` `upstream_witness_hashes` despite reading `7` upstream witnesses on disk (3 of which have drifted!).\n   - `computations/onepb_status_dashboard.py` (`onepb-status-dashboard.witness.json`): `scriptHash` stale (`83ec456ff613` vs live `14a9b17cd29f`), records `0` `upstream_witness_hashes` across `6` file-read witnesses.\n   - `computations/mass_binding_dashboard.py` (`mass-binding-dashboard.witness.json`): Tables 1–7 use 1-term float64 `proton_neutron_mass_mev()`, float64 `pyhecke` `E_HARTREE_EV` (lines 85, 296), truncated $M=0$ $E_0 = m_e/(q(q-1))$ (line 331), and unnormalized `W_lambda_float` (lines 175, 654, 671).\n   - `computations/two_term_qed_isotope_and_nucleon_compute.py`: line 240 prose has inverted derivative sign (`d(m_p^QCD/m_e)/dq > 0`), line 306 uses unprojected $\\alpha_D$, and lines 415/440 scale $B_{\\mathrm{sym}}$ and GPMT by truncated $E_0^{(0)}$.\n   - `computations/probes/electroweak_bring_schwinger_bridge_probe.py`: line 92 hardcodes CODATA `137.035999177` inside `schwinger_1loop_alpha_pi` instead of derived $\\alpha_{\\mathrm{EM}}^{-1}(q_0)$.\n\n## Required Deliverables\n\n1. Upgrade `per_observable_100x_status.py`, `onepb_status_dashboard.py`, `mass_binding_dashboard.py`, `two_term_qed_isotope_and_nucleon_compute.py`, and `electroweak_bring_schwinger_bridge_probe.py` to live Wave-2 compute (Form-B Bring–Schwinger $\\alpha_{\\mathrm{EM}}^{-1}$ at `-0.365 ppb`, 2-term QED nucleon/Coulomb/mirror splittings at $q_{2\\mathrm{t}}$, mirror-projected $\\alpha_D^{\\mathrm{proj}}$, $E_0^{(\\infty)}$, GPMT $d_{\\mathrm{mod}}$, and 4-row Hankel $Z_{3A}^{(4)}(q_0)$) and record all `upstream_witness_hashes` via `WitnessBuilder`.\n2. Replace `:::observable-dashboard` in `appendix-qvalues/per-observable-100x-status-dashboard.md` and hardcoded table cells in `docs/precision-goals.md`, `docs/observable-sector-tracker.md`, and `docs/prediction-validation-status.md` with Liquid `{{ qou.computations... }}` variable substitution.\n\n\n## 2026-11-20 W13 (#8526, PR #8539)\n\nCorrections: docs/prediction-validation-status.md does not exist; the :::observable-dashboard fence is already gone. Producer upgrade = same owner decision as jdrx (framed ask on #8526). Not touched.\n\nClosed post-merge: landed on origin/main in PR #9303 (52823c58a80)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7p89/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>VS-3 (P1 Dashboards &amp; Status Docs): Wire Live Wave-2 Compute and Liquid Variable Substitution Across Status Scorecards &amp; Appendix Dashboards</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7p89--vs-3-p1-dashboards-status-docs-wire-live-wave-2-co.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7p89--vs-3-p1-dashboards-status-docs-wire-live-wave-2-co.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7p89</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v6so/">WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness</a> <code>qou-v6so</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-w1u2/">Regenerate 4 drifted upstream dashboard witnesses, drain 4 raw-f64 fields &amp; wire add_upstream() across all 7</a> <code>qou-w1u2</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T07:06:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:10:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Audit Provenance</h2>
+<p>Grounded in <code>computations/audits/paper-status-variable-substitution-and-staleness-audit.witness.json</code> (<code>computations/audits/paper_status_variable_substitution_and_staleness_audit.py</code>), linked to <code>qou-v6so</code> and <code>qou-trd0</code>.</p>
+<h2>Defects Identified by the End-to-End Audit</h2>
+<ol>
+<li><strong>Zero dynamic variable substitution across all 4 status scorecard documents (<code>0</code> Liquid <code>{{ qou... }}</code> and <code>0</code> <code>:val[...]</code>, with <code>400</code> hardcoded residual literals):</strong>
+<ul>
+<li><code>docs/precision-goals.md</code> (<code>218</code> hardcoded residual literals; narrative cites stale <code>-468 ppb</code> for $\alpha_{\mathrm{EM}}^{-1}$, <code>+23.4 ppb</code> for $m_K/m_\pi$, and <code>148 ppm</code> / <code>291x</code> for $m_n$).</li>
+<li><code>docs/observable-sector-tracker.md</code> (<code>99</code> hardcoded residual literals; narrative cites <code>0.00807</code> gap on $\alpha_{\mathrm{EM}}^{-1}$ and stale $B({}^2\mathrm{H}) = 2.861\text{ MeV}$).</li>
+<li><code>docs/prediction-validation-status.md</code> (<code>80</code> hardcoded residual literals across 36 observable rows).</li>
+<li><code>folio/quantum-observable-universe/appendix-qvalues/per-observable-100x-status-dashboard.md</code> (currently contains a custom <code>:::observable-dashboard</code> fence that <code>render-latex.ts</code> strips to <strong>0 rows in the compiled PDF</strong>, instead of a Liquid-bound table backed by <code>per-observable-100x-status.witness.json</code>!).</li>
+</ul>
+</li>
+<li><strong>Stale P1 Dashboard Producers:</strong>
+<ul>
+<li><code>computations/per_observable_100x_status.py</code> (<code>per-observable-100x-status.witness.json</code>): uses 1-term $m_p, m_n, Q_\beta$, CS-resummed $\alpha_{\mathrm{EM}}^{-1}$ (<code>-467.6 ppb</code>), and records <code>0</code> <code>upstream_witness_hashes</code> despite reading <code>7</code> upstream witnesses on disk (3 of which have drifted!).</li>
+<li><code>computations/onepb_status_dashboard.py</code> (<code>onepb-status-dashboard.witness.json</code>): <code>scriptHash</code> stale (<code>83ec456ff613</code> vs live <code>14a9b17cd29f</code>), records <code>0</code> <code>upstream_witness_hashes</code> across <code>6</code> file-read witnesses.</li>
+<li><code>computations/mass_binding_dashboard.py</code> (<code>mass-binding-dashboard.witness.json</code>): Tables 1–7 use 1-term float64 <code>proton_neutron_mass_mev()</code>, float64 <code>pyhecke</code> <code>E_HARTREE_EV</code> (lines 85, 296), truncated $M=0$ $E_0 = m_e/(q(q-1))$ (line 331), and unnormalized <code>W_lambda_float</code> (lines 175, 654, 671).</li>
+<li><code>computations/two_term_qed_isotope_and_nucleon_compute.py</code>: line 240 prose has inverted derivative sign (<code>d(m_p^QCD/m_e)/dq > 0</code>), line 306 uses unprojected $\alpha_D$, and lines 415/440 scale $B_{\mathrm{sym}}$ and GPMT by truncated $E_0^{(0)}$.</li>
+<li><code>computations/probes/electroweak_bring_schwinger_bridge_probe.py</code>: line 92 hardcodes CODATA <code>137.035999177</code> inside <code>schwinger_1loop_alpha_pi</code> instead of derived $\alpha_{\mathrm{EM}}^{-1}(q_0)$.</li>
+</ul>
+</li>
+</ol>
+<h2>Required Deliverables</h2>
+<ol>
+<li>Upgrade <code>per_observable_100x_status.py</code>, <code>onepb_status_dashboard.py</code>, <code>mass_binding_dashboard.py</code>, <code>two_term_qed_isotope_and_nucleon_compute.py</code>, and <code>electroweak_bring_schwinger_bridge_probe.py</code> to live Wave-2 compute (Form-B Bring–Schwinger $\alpha_{\mathrm{EM}}^{-1}$ at <code>-0.365 ppb</code>, 2-term QED nucleon/Coulomb/mirror splittings at $q_{2\mathrm{t}}$, mirror-projected $\alpha_D^{\mathrm{proj}}$, $E_0^{(\infty)}$, GPMT $d_{\mathrm{mod}}$, and 4-row Hankel $Z_{3A}^{(4)}(q_0)$) and record all <code>upstream_witness_hashes</code> via <code>WitnessBuilder</code>.</li>
+<li>Replace <code>:::observable-dashboard</code> in <code>appendix-qvalues/per-observable-100x-status-dashboard.md</code> and hardcoded table cells in <code>docs/precision-goals.md</code>, <code>docs/observable-sector-tracker.md</code>, and <code>docs/prediction-validation-status.md</code> with Liquid <code>{{ qou.computations... }}</code> variable substitution.</li>
+</ol>
+<h2>2026-11-20 W13 (#8526, PR #8539)</h2>
+<p>Corrections: docs/prediction-validation-status.md does not exist; the :::observable-dashboard fence is already gone. Producer upgrade = same owner decision as jdrx (framed ask on #8526). Not touched.</p>
+<p>Closed post-merge: landed on origin/main in PR #9303 (52823c58a80).</p>
+
+</section>
+</body>
+</html>

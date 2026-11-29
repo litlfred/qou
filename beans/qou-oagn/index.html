@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agy: fetch and ingest open-access link-genus sources for the generation-count PRs (Epstein 1966, Murasugi 1958 I-II) (qou-oagn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oagn",
+  "dcterms:title": "Agy: fetch and ingest open-access link-genus sources for the generation-count PRs (Epstein 1966, Murasugi 1958 I-II)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-28T20:45:00Z",
+  "dcterms:modified": "2026-11-28T21:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oagn--agy-ingest-oa-link-genus-sources-for-generation-count.md"
+  },
+  "dcterms:description": "**For agy.** Owner request 2026-11-28 (the open-access literature thread).\n\nNeeded by: draft PRs litlfred/qou#10129 (`EssentialSeparatingLinkCount.lean`) and #10137 (`LinkAnnulusGenerationIndex.lean`), whose module docstrings cite Epstein, Farb-Margalit, Stallings, Torres, Crowell-Murasugi, Thurston and Rolfsen as unformalised pure-math inputs. None of them is in `library/`. The two below are the ones with a free copy.\n\n## Papers\n- [x] **D. B. A. Epstein**, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966) 83-107, DOI 10.1007/BF02392204. No key yet. Acta Mathematica back issues are free on Project Euclid: https://projecteuclid.org/download/pdf_1/euclid.acta/1485889458 . Cited for §2 (disjoint essential curves, the multicurve step) in #10129.\n- [x] **K. Murasugi**, *On the genus of the alternating knot I, II*, J. Math. Soc. Japan 10 (1958) 94-105 and 235-248. No key yet (`murasugi1987`/`murasugi1996` are other works). Free on J-STAGE / Project Euclid: part II https://www.jstage.jst.go.jp/article/jmath1948/10/3/10_3_235/_article/-char/en ; part I is in the same journal, vol. 10 no. 1 (J-STAGE jmath1948, or Project Euclid euclid.jmsj). The Murasugi half of Crowell-Murasugi (genus = span of Alexander polynomial for alternating links), used for the genus route in #10129.\n\n## No open-access copy found (not filed; owner upload needed if wanted)\n- J. Stallings, *Constructions of fibred knots and links*, Proc. Symp. Pure Math. 32 (1978).\n- G. Torres, *On the Alexander polynomial*, Ann. of Math. 57 (1953).\n- R. Crowell, *Genus of alternating link types*, Ann. of Math. 69 (1959).\n- W. Thurston, *A norm for the homology of 3-manifolds*, Mem. AMS 339 (1986).\n- D. Rolfsen, *Knots and Links* (book); B. Farb, D. Margalit, *A Primer on Mapping Class Groups* (Princeton, book; no author-hosted copy found).\n\n## How to ingest (each paper)\n1. Download the PDF from the OA link above (never a paywalled copy, never a shadow-library mirror). Prefer the newest arXiv version; record the version.\n2. Put it in `library/<doc-id>/` (arXiv: `library/arxiv-<id>v<N>/`, matching the existing `arxiv-2012.00062v3` layout), then run the library intake pipeline (skill `document-intake`, which delegates arXiv papers to `paper-importer`): folio-assistant `pdf-structure.py` + `extract-candidates.py`, then `python3 scripts/summarize-library.py --apply` so `library/INDEX.md` gets its row.\n3. Add a `library` block (`docId`, `dir`, `pdf`, `arxiv` where it has one) to the paper's `folio/references/<key>.json`, creating the reference entry if the key below says \"no key yet\".\n4. Tick the paper here, and leave a one-line note on the consuming work item or PR named in its row.\n5. One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.\n\nWhy Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see `qou-agth`, `qou-cb98`), so the fetch cannot be done there. Owner ruling 2026-11-21 (`docs/coordination/owner-rulings.md`): resource-limited work goes to a work item for Antigravity.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:35:00Z)\n- **Holder:** Sibling 4 (`b9bebe13`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`\n- **Branch:** `claude/library-ingest-oagn-link-genus-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10171 (`murasugi-1958-genus-alternating-knot-i/ii` & Crossref-verified `epstein1966`) (`8de4aff066b01fe219c9efa3bba44cfbe5cfe899`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-oagn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Agy: fetch and ingest open-access link-genus sources for the generation-count PRs (Epstein 1966, Murasugi 1958 I-II)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oagn--agy-ingest-oa-link-genus-sources-for-generation-count.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oagn--agy-ingest-oa-link-genus-sources-for-generation-count.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oagn</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-28T20:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T21:55:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>For agy.</strong> Owner request 2026-11-28 (the open-access literature thread).</p>
+<p>Needed by: draft PRs litlfred/qou#10129 (<code>EssentialSeparatingLinkCount.lean</code>) and #10137 (<code>LinkAnnulusGenerationIndex.lean</code>), whose module docstrings cite Epstein, Farb-Margalit, Stallings, Torres, Crowell-Murasugi, Thurston and Rolfsen as unformalised pure-math inputs. None of them is in <code>library/</code>. The two below are the ones with a free copy.</p>
+<h2>Papers</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>D. B. A. Epstein</strong>, <em>Curves on 2-manifolds and isotopies</em>, Acta Math. 115 (1966) 83-107, DOI 10.1007/BF02392204. No key yet. Acta Mathematica back issues are free on Project Euclid: <a href="https://projecteuclid.org/download/pdf_1/euclid.acta/1485889458">https://projecteuclid.org/download/pdf_1/euclid.acta/1485889458</a> . Cited for §2 (disjoint essential curves, the multicurve step) in #10129.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>K. Murasugi</strong>, <em>On the genus of the alternating knot I, II</em>, J. Math. Soc. Japan 10 (1958) 94-105 and 235-248. No key yet (<code>murasugi1987</code>/<code>murasugi1996</code> are other works). Free on J-STAGE / Project Euclid: part II <a href="https://www.jstage.jst.go.jp/article/jmath1948/10/3/10_3_235/_article/-char/en">https://www.jstage.jst.go.jp/article/jmath1948/10/3/10_3_235/_article/-char/en</a> ; part I is in the same journal, vol. 10 no. 1 (J-STAGE jmath1948, or Project Euclid euclid.jmsj). The Murasugi half of Crowell-Murasugi (genus = span of Alexander polynomial for alternating links), used for the genus route in #10129.</li>
+</ul>
+<h2>No open-access copy found (not filed; owner upload needed if wanted)</h2>
+<ul>
+<li>J. Stallings, <em>Constructions of fibred knots and links</em>, Proc. Symp. Pure Math. 32 (1978).</li>
+<li>G. Torres, <em>On the Alexander polynomial</em>, Ann. of Math. 57 (1953).</li>
+<li>R. Crowell, <em>Genus of alternating link types</em>, Ann. of Math. 69 (1959).</li>
+<li>W. Thurston, <em>A norm for the homology of 3-manifolds</em>, Mem. AMS 339 (1986).</li>
+<li>D. Rolfsen, <em>Knots and Links</em> (book); B. Farb, D. Margalit, <em>A Primer on Mapping Class Groups</em> (Princeton, book; no author-hosted copy found).</li>
+</ul>
+<h2>How to ingest (each paper)</h2>
+<ol>
+<li>Download the PDF from the OA link above (never a paywalled copy, never a shadow-library mirror). Prefer the newest arXiv version; record the version.</li>
+<li>Put it in <code>library/&#x3C;doc-id>/</code> (arXiv: <code>library/arxiv-&#x3C;id>v&#x3C;N>/</code>, matching the existing <code>arxiv-2012.00062v3</code> layout), then run the library intake pipeline (skill <code>document-intake</code>, which delegates arXiv papers to <code>paper-importer</code>): folio-assistant <code>pdf-structure.py</code> + <code>extract-candidates.py</code>, then <code>python3 scripts/summarize-library.py --apply</code> so <code>library/INDEX.md</code> gets its row.</li>
+<li>Add a <code>library</code> block (<code>docId</code>, <code>dir</code>, <code>pdf</code>, <code>arxiv</code> where it has one) to the paper's <code>folio/references/&#x3C;key>.json</code>, creating the reference entry if the key below says "no key yet".</li>
+<li>Tick the paper here, and leave a one-line note on the consuming work item or PR named in its row.</li>
+<li>One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.</li>
+</ol>
+<p>Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see <code>qou-agth</code>, <code>qou-cb98</code>), so the fetch cannot be done there. Owner ruling 2026-11-21 (<code>docs/coordination/owner-rulings.md</code>): resource-limited work goes to a work item for Antigravity.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:35:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 4 (<code>b9bebe13</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke</code></li>
+<li><strong>Branch:</strong> <code>claude/library-ingest-oagn-link-genus-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10171 (<code>murasugi-1958-genus-alternating-knot-i/ii</code> &#x26; Crossref-verified <code>epstein1966</code>) (<code>8de4aff066b01fe219c9efa3bba44cfbe5cfe899</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

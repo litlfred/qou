@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6: redo q-beta-cos-resummation family in convention D (qou-zuva)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zuva",
+  "dcterms:title": "M6: redo q-beta-cos-resummation family in convention D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:58:08Z",
+  "dcterms:modified": "2026-11-28T15:18:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zuva--m6-redo-q-beta-cos-resummation-family-in-conventio.md"
+  },
+  "dcterms:description": "nuclear-interactions/q-beta-cos-resummation.md:8,12 and table data use z_C; residual +305.7 ppm is C-measured (6 users). Overlaps qou-cds1. Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.\n\n\n2026-10-10: redone in D on PR #7562 (subagent, reviewed). Ruled base 0.4447004085 MeV (-431571.8 ppm); cos factor 0.99918 makes it worse (-432037.5 ppm), forced since cos<=1 and F_required>1. Form A historical: +1677.6 -> +856.8 ppm with D phase (was 5.49x under C, now 1.96x). Bar-evenness argument for the cosine fails under D (z_D(1/q) != z_D(q)), so cosine is now a tested definition, not derived. OPEN: Lean sibling still markovZC (eigenphase_bar_involution false under D); downstream eps_DeltaS 1015->185 ppm still C; no D producer/witness (computation field points at old producer). Stays open.\n\n2026-10-10 (branch claude/q-beta-cos-resummation-d-2026-10-10, commits 39879de5d 1787c85d6 a331b5aa0): leftovers (1)-(3) done. (1) Lean sibling restated in D: eigenphase uses markovZD = q^3/(q^2+1); class + q_beta_cos_resummation now on alpha_D. C kept, labelled C-historical (markovZC, eigenphaseC, eigenphaseC_bar_involution; deprecated alias eigenphase_bar_involution kept because 4 library docstrings + 3 probes + 1 witness cite it). New sorry-free D theorems: markovZD_bar_ne (z_D(1/q) != z_D(q), q>0, q!=1), eigenphase_bar_even_sum (alpha_D(1/q)+alpha_D(q) = (q^2-1)^2/(2q^2)), eigenphase_not_bar_odd. lean-direct -DautoImplicit=false exit 0, axioms propext/Classical.choice/Quot.sound. (2) eps_DeltaS recomputed under D (mpmath, proton pin, Q_ref 0.78233341): Form A 1014.8 -> 518.2 ppm; ruled z_D base -261056.6 -> -261338.4 ppm. C figure reproduces as 1014.8 -> 185.1 (labelled historical). Only site quoting 1015->185 is the block's .ts authorNote; now scoped C-measured with D beside it. docs/coordination/1ppb.md carries the C 305 ppm as a dated ledger record, left alone. (3) New producer computations/qbeta/qbeta_cos_resummation_d_probe.py + qbeta-cos-resummation-d.witness.json (5/5, Q0_OK), reproduces every block number (4.7e-11 values, 0.047 ppm residuals); computation field repointed. Side note: |z_D(q) - z_D(1/q)| = h exactly. Still OPEN (why bean stays open): the cosine is an untested definition under D (no derivation), the transfer-matrix eigenphase identification is circular/unproved (qou-pdix/qou-cds1), and no admissible factor > 1 exists on the ruled base.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n\n\n2026-11-15: moved under epic `qou-wxhi` (c_k ladder under convention D). Previous parent kept in history.\n\n\n## Round 46 Update (2026-11-16 — PR `litlfred/qou#8142`)\n\n- **Status**: `in-progress` (verified on `origin/main` and extended in Round 46; kept `in-progress` per strict non-closure rule).\n- **Verification & Extension**:\n  - Verified that the `2026-10-10` Convention-D cosine resummation deliverables (`folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.{lean,md,ts}` and `computations/qbeta/qbeta_cos_resummation_d_probe.py` + `computations/qbeta/qbeta-cos-resummation-d.witness.json`) are present on `origin/main` and pass all 5 assertions (`reproduces_block_published_values`, `reproduces_block_published_ppm`, `ruled_base_cos_moves_residual_away_from_zero`, `alpha_D_bar_even_part_matches_closed_form`, `eps_DeltaS_chain_identity`).\n  - Extended `folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean` with `eigenphase_bar_sum_eq_half_heckeH_sq`, `wedderburnMiddleWeightD_pos`, `ladderPhaseCoeff_zD_eq`, `ladderPhaseCoeff_neg_at_zD`, `ladderPhaseCoeff_ne_wedderburnMiddleWeight`, `eigenphase_eq_affine_ladderPhaseCoeff`, `eigenphase_mirror_covariant_projection`, `eigenphase_mirror_covariant_projection_sub_harmonic`, and `eigenphase_mirror_covariant_projection_bar_odd` (`0` `sorry`, `#print axioms` clean).\n- **PR**: `https://github.com/litlfred/qou/pull/8142` (`7ba86df415ad231cf6e834adee99dcb383115c6d`).\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10042` (`claude/drain-zuva-cos-resum-and-zuk4-boost-proton-20261128` @ `67a9b0351def`) onto `origin/main` at `1b28564df68ccd3cbbc42cdb138673d272f81356` (`MISSING: 0`, `QBetaCosResummationAndBoostD.lean` + 85-dps proton-pinned witnesses). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zuva/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>M6: redo q-beta-cos-resummation family in convention D</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zuva--m6-redo-q-beta-cos-resummation-family-in-conventio.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zuva--m6-redo-q-beta-cos-resummation-family-in-conventio.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zuva</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T08:58:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T15:18:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>nuclear-interactions/q-beta-cos-resummation.md:8,12 and table data use z_C; residual +305.7 ppm is C-measured (6 users). Overlaps qou-cds1. Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.</p>
+<p>2026-10-10: redone in D on PR #7562 (subagent, reviewed). Ruled base 0.4447004085 MeV (-431571.8 ppm); cos factor 0.99918 makes it worse (-432037.5 ppm), forced since cos&#x3C;=1 and F_required>1. Form A historical: +1677.6 -> +856.8 ppm with D phase (was 5.49x under C, now 1.96x). Bar-evenness argument for the cosine fails under D (z_D(1/q) != z_D(q)), so cosine is now a tested definition, not derived. OPEN: Lean sibling still markovZC (eigenphase_bar_involution false under D); downstream eps_DeltaS 1015->185 ppm still C; no D producer/witness (computation field points at old producer). Stays open.</p>
+<p>2026-10-10 (branch claude/q-beta-cos-resummation-d-2026-10-10, commits 39879de5d 1787c85d6 a331b5aa0): leftovers (1)-(3) done. (1) Lean sibling restated in D: eigenphase uses markovZD = q^3/(q^2+1); class + q_beta_cos_resummation now on alpha_D. C kept, labelled C-historical (markovZC, eigenphaseC, eigenphaseC_bar_involution; deprecated alias eigenphase_bar_involution kept because 4 library docstrings + 3 probes + 1 witness cite it). New sorry-free D theorems: markovZD_bar_ne (z_D(1/q) != z_D(q), q>0, q!=1), eigenphase_bar_even_sum (alpha_D(1/q)+alpha_D(q) = (q^2-1)^2/(2q^2)), eigenphase_not_bar_odd. lean-direct -DautoImplicit=false exit 0, axioms propext/Classical.choice/Quot.sound. (2) eps_DeltaS recomputed under D (mpmath, proton pin, Q_ref 0.78233341): Form A 1014.8 -> 518.2 ppm; ruled z_D base -261056.6 -> -261338.4 ppm. C figure reproduces as 1014.8 -> 185.1 (labelled historical). Only site quoting 1015->185 is the block's .ts authorNote; now scoped C-measured with D beside it. docs/coordination/1ppb.md carries the C 305 ppm as a dated ledger record, left alone. (3) New producer computations/qbeta/qbeta_cos_resummation_d_probe.py + qbeta-cos-resummation-d.witness.json (5/5, Q0_OK), reproduces every block number (4.7e-11 values, 0.047 ppm residuals); computation field repointed. Side note: |z_D(q) - z_D(1/q)| = h exactly. Still OPEN (why bean stays open): the cosine is an untested definition under D (no derivation), the transfer-matrix eigenphase identification is circular/unproved (qou-pdix/qou-cds1), and no admissible factor > 1 exists on the ruled base.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<p>2026-11-15: moved under epic <code>qou-wxhi</code> (c_k ladder under convention D). Previous parent kept in history.</p>
+<h2>Round 46 Update (2026-11-16 — PR <code>litlfred/qou#8142</code>)</h2>
+<ul>
+<li>
+<p><strong>Status</strong>: <code>in-progress</code> (verified on <code>origin/main</code> and extended in Round 46; kept <code>in-progress</code> per strict non-closure rule).</p>
+</li>
+<li>
+<p><strong>Verification &#x26; Extension</strong>:</p>
+<ul>
+<li>Verified that the <code>2026-10-10</code> Convention-D cosine resummation deliverables (<code>folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.{lean,md,ts}</code> and <code>computations/qbeta/qbeta_cos_resummation_d_probe.py</code> + <code>computations/qbeta/qbeta-cos-resummation-d.witness.json</code>) are present on <code>origin/main</code> and pass all 5 assertions (<code>reproduces_block_published_values</code>, <code>reproduces_block_published_ppm</code>, <code>ruled_base_cos_moves_residual_away_from_zero</code>, <code>alpha_D_bar_even_part_matches_closed_form</code>, <code>eps_DeltaS_chain_identity</code>).</li>
+<li>Extended <code>folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean</code> with <code>eigenphase_bar_sum_eq_half_heckeH_sq</code>, <code>wedderburnMiddleWeightD_pos</code>, <code>ladderPhaseCoeff_zD_eq</code>, <code>ladderPhaseCoeff_neg_at_zD</code>, <code>ladderPhaseCoeff_ne_wedderburnMiddleWeight</code>, <code>eigenphase_eq_affine_ladderPhaseCoeff</code>, <code>eigenphase_mirror_covariant_projection</code>, <code>eigenphase_mirror_covariant_projection_sub_harmonic</code>, and <code>eigenphase_mirror_covariant_projection_bar_odd</code> (<code>0</code> <code>sorry</code>, <code>#print axioms</code> clean).</li>
+</ul>
+</li>
+<li>
+<p><strong>PR</strong>: <code>https://github.com/litlfred/qou/pull/8142</code> (<code>7ba86df415ad231cf6e834adee99dcb383115c6d</code>).</p>
+</li>
+<li>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10042</code> (<code>claude/drain-zuva-cos-resum-and-zuk4-boost-proton-20261128</code> @ <code>67a9b0351def</code>) onto <code>origin/main</code> at <code>1b28564df68ccd3cbbc42cdb138673d272f81356</code> (<code>MISSING: 0</code>, <code>QBetaCosResummationAndBoostD.lean</code> + 85-dps proton-pinned witnesses). Marked <code>completed</code>.</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "5sl9",
+  "dcterms:title": "Session: cheat-sheet lowest-tier gap closure",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T06:26:05Z",
+  "dcterms:modified": "2026-07-03T07:40:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/5sl9--session-cheat-sheet-lowest-tier-gap-closure.md"
+  },
+  "dcterms:description": ""
+}

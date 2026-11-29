@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The per-generator volume route is grouped-era by construction and cannot express the borromean ordering (qou-cgyn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cgyn",
+  "dcterms:title": "The per-generator volume route is grouped-era by construction and cannot express the borromean ordering",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T19:38:09Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cgyn--the-per-generator-volume-route-is-grouped-era-by-c.md"
+  },
+  "dcterms:description": "## What was measured\n\n`computations/terms-2-3-atom-per-gen-mpfr-50dps.witness.json` stores\n`wedderburn_vols` per atom. Their product is exactly the GROUPED |tr_M|:\n\n    atom      channel   |Π wedderburn_vols|\n    proton    std       1.14575969245730086968908     ← grouped proton, 24 digits\n    neutron   std       0.98774368811580957163402     ← grouped neutron\n    proton    full      1.02289598443797884083137\n    neutron   full      0.887544546479944725313742\n\n`T1_descended = |Π_i V̂_i|` in `derive_m_p_hecke_full_tower_50dps.py:271`, so\n**T1 of the mass formula is a grouped-era quantity**, and it propagates to the\nwhole vhat cluster (`vhat_std_vs_full_tower_compare`, `vhat_tower_im_cancellation`,\n`vhat_per_crossing_chain`).\n\n## Why this is NOT a stale artifact, and not a mirror that drifted\n\nRe-running the producer reports **unchanged** — it recomputes the same volumes\ntoday. The reason is in the construction:\n\n`terms_2_3_atom_per_gen_mpfr_50dps._nucleon_gen_chains_mpfr` builds\n\n    # B₃ confinement: (σ₀ · σ₁⁻¹)³\n    g0 = [(1, 0)]  * 3        # three σ₀\n    g1 = [(1, -h)] * 3        # three σ₁⁻¹\n\n— two SEPARATE per-generator chains. That is the grouped word: all σ₀ letters in\none list, all σ₁ letters in another. The comment names the alternating\n`(σ₀·σ₁⁻¹)³` while the code cannot express it.\n\n**And it is not a stale mirror of a fixed original.** The thing it mirrors,\n`tools/pyhecke/python/pyhecke/atom.py::nucleon_gen_chains`, does the same:\n\n    # B₃ confinement: (σ₀·σ₁⁻¹)³\n    g0 = [(1, _d_sigma)] * 3\n    g1 = [(1, _d_inv)]   * 3\n\nSo both are grouped, consistently. A per-generator factorisation is\n**order-blind within a generator by construction** — that is what \"per\ngenerator\" means — and the 2026-09-05 ruling (`qou-hu1f`) says the interleaving\nis exactly what matters, with only the 2-dimensional (2,1) block moving.\n\n## Why no symptom-keyed sweep could have found it\n\nNeither file calls `atom_braid_word_3A`. A sweep looking for callers of the word\nbuilder, or for producers that \"use the ordering\", finds nothing here. This is\nprecisely the case `qou-4383` was created for — keying on the VALUE — and it was\nfound by a 24-digit fingerprint match on a product, not on any stored field.\n\n## What the work is, and what it is NOT\n\n**NOT** \"add `intra_order` to `_nucleon_gen_chains_mpfr`\". The return type is\n`(g0_chain, g1_chain)`; there is no place to put an interleaving in it. Changing\nthe ordering means changing what the function RETURNS, and then everything\ndownstream that consumes a per-generator decomposition.\n\nThe real questions, in order:\n\n1. **Does the per-generator volume decomposition survive the ruling at all?**\n   If |tr_M| under the borromean word does not factorise per generator, then\n   T1 = |Π V̂_i| has no canonical counterpart and the tower's first term needs\n   re-deriving rather than re-ordering.\n2. If it does not, **what replaces T1** in `derive_m_p_hecke_full_tower_50dps`?\n   `canonical_trm_reference.tr_m_nucleon` gives the canonical |tr_M| directly —\n   but T1 is a *product of volumes*, and the tower's T2/T3 are built from the\n   same `vols`, so substituting the total does not obviously preserve the\n   decomposition the other terms rely on.\n3. Only then, the mechanical part.\n\nThis is an owner-facing question about the mass formula's first term, not a\nframe fix. Flagged, not attempted.\n\n## Related\n\n`qou-4383` (found it), `qou-hu1f` (the ruling), `qou-y4gi` (the ordering guard\nthat would have caught it had this route read a witness — it does not; it\ncomputes).\n\n## 2026-11-15 — re-scoped by the γγ rule\n\nThe owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of `atom_braid_word_3A` (`d_k`, `μ_e`, the chain law `∏(z_D + d_k)`, the `b₃` magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: `docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`. The bean stays open.\n\n\n## Progress 2026-11-17 (lane-e925)\n\nFormalized in Lean 4 (`v4.24.0`, zero `sorry`) under `QOU.MassTheory` (`FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean`, `CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean`, `SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean`) and verified at 50 dps in `computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py` (`computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json`, `allPassed = true`). Opened PR #8321 (`ready: cde173d67efbd687c4f51cce6847a870b6c300f4`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-cgyn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The per-generator volume route is grouped-era by construction and cannot express the borromean ordering</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cgyn--the-per-generator-volume-route-is-grouped-era-by-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cgyn--the-per-generator-volume-route-is-grouped-era-by-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cgyn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T19:38:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was measured</h2>
+<p><code>computations/terms-2-3-atom-per-gen-mpfr-50dps.witness.json</code> stores
+<code>wedderburn_vols</code> per atom. Their product is exactly the GROUPED |tr_M|:</p>
+<pre><code>atom      channel   |Π wedderburn_vols|
+proton    std       1.14575969245730086968908     ← grouped proton, 24 digits
+neutron   std       0.98774368811580957163402     ← grouped neutron
+proton    full      1.02289598443797884083137
+neutron   full      0.887544546479944725313742
+</code></pre>
+<p><code>T1_descended = |Π_i V̂_i|</code> in <code>derive_m_p_hecke_full_tower_50dps.py:271</code>, so
+<strong>T1 of the mass formula is a grouped-era quantity</strong>, and it propagates to the
+whole vhat cluster (<code>vhat_std_vs_full_tower_compare</code>, <code>vhat_tower_im_cancellation</code>,
+<code>vhat_per_crossing_chain</code>).</p>
+<h2>Why this is NOT a stale artifact, and not a mirror that drifted</h2>
+<p>Re-running the producer reports <strong>unchanged</strong> — it recomputes the same volumes
+today. The reason is in the construction:</p>
+<p><code>terms_2_3_atom_per_gen_mpfr_50dps._nucleon_gen_chains_mpfr</code> builds</p>
+<pre><code># B₃ confinement: (σ₀ · σ₁⁻¹)³
+g0 = [(1, 0)]  * 3        # three σ₀
+g1 = [(1, -h)] * 3        # three σ₁⁻¹
+</code></pre>
+<p>— two SEPARATE per-generator chains. That is the grouped word: all σ₀ letters in
+one list, all σ₁ letters in another. The comment names the alternating
+<code>(σ₀·σ₁⁻¹)³</code> while the code cannot express it.</p>
+<p><strong>And it is not a stale mirror of a fixed original.</strong> The thing it mirrors,
+<code>tools/pyhecke/python/pyhecke/atom.py::nucleon_gen_chains</code>, does the same:</p>
+<pre><code># B₃ confinement: (σ₀·σ₁⁻¹)³
+g0 = [(1, _d_sigma)] * 3
+g1 = [(1, _d_inv)]   * 3
+</code></pre>
+<p>So both are grouped, consistently. A per-generator factorisation is
+<strong>order-blind within a generator by construction</strong> — that is what "per
+generator" means — and the 2026-09-05 ruling (<code>qou-hu1f</code>) says the interleaving
+is exactly what matters, with only the 2-dimensional (2,1) block moving.</p>
+<h2>Why no symptom-keyed sweep could have found it</h2>
+<p>Neither file calls <code>atom_braid_word_3A</code>. A sweep looking for callers of the word
+builder, or for producers that "use the ordering", finds nothing here. This is
+precisely the case <code>qou-4383</code> was created for — keying on the VALUE — and it was
+found by a 24-digit fingerprint match on a product, not on any stored field.</p>
+<h2>What the work is, and what it is NOT</h2>
+<p><strong>NOT</strong> "add <code>intra_order</code> to <code>_nucleon_gen_chains_mpfr</code>". The return type is
+<code>(g0_chain, g1_chain)</code>; there is no place to put an interleaving in it. Changing
+the ordering means changing what the function RETURNS, and then everything
+downstream that consumes a per-generator decomposition.</p>
+<p>The real questions, in order:</p>
+<ol>
+<li><strong>Does the per-generator volume decomposition survive the ruling at all?</strong>
+If |tr_M| under the borromean word does not factorise per generator, then
+T1 = |Π V̂_i| has no canonical counterpart and the tower's first term needs
+re-deriving rather than re-ordering.</li>
+<li>If it does not, <strong>what replaces T1</strong> in <code>derive_m_p_hecke_full_tower_50dps</code>?
+<code>canonical_trm_reference.tr_m_nucleon</code> gives the canonical |tr_M| directly —
+but T1 is a <em>product of volumes</em>, and the tower's T2/T3 are built from the
+same <code>vols</code>, so substituting the total does not obviously preserve the
+decomposition the other terms rely on.</li>
+<li>Only then, the mechanical part.</li>
+</ol>
+<p>This is an owner-facing question about the mass formula's first term, not a
+frame fix. Flagged, not attempted.</p>
+<h2>Related</h2>
+<p><code>qou-4383</code> (found it), <code>qou-hu1f</code> (the ruling), <code>qou-y4gi</code> (the ordering guard
+that would have caught it had this route read a witness — it does not; it
+computes).</p>
+<h2>2026-11-15 — re-scoped by the γγ rule</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<h2>Progress 2026-11-17 (lane-e925)</h2>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8321 (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bni2",
+  "dcterms:title": "De-intensify sweep: uniform synonym-inflation register across ns-obstruction/Kummer cluster + root-of-unity-truncation + torus-ns-regular (~100 sites, 9 blocks) — proposed fixes in trap-* sidecar notes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T11:13:14Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bni2--de-intensify-sweep-uniform-synonym-inflation-regis.md"
+  },
+  "dcterms:description": "## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10219 (Tranche 3 Milnor voice + 18 `qou-bni2` blocks de-intensified) (`37ccea5c443bc91623be766284424c8a6374ab2f`)."
+}

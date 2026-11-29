@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n8d0",
+  "dcterms:title": "E5c-2: pointwise |f| bound — |log(2sin u)| ≤ |f(π/N)|+log2 on [π/N, π−π/N] (ceiling+floor combo)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:34:18Z",
+  "dcterms:modified": "2026-07-25T20:40:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n8d0--e5c-2-pointwise-f-bound-log2sin-u-f%CF%80nlog2-on-%CF%80n.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vwarn",
+  "dcterms:title": "The 4 remaining validate warnings are content gaps, not metadata defects — and the tempting fix would manufacture vacuity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T17:10:00Z",
+  "dcterms:modified": "2026-11-29T10:07:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vwarn--the-four-remaining-validate-warnings-are-real-gaps-not-metadata.md"
+  },
+  "dcterms:description": "`✓ Valid — 5 issue(s)`, down from `✗ Invalid — 32`. Every cross-reference\nwarning is gone. What is left is four, in two classes, and **neither is fixable\nby editing metadata.**\n\n## Three propositions with no Lean declaration\n\n`provable-lean-warning` (`schemas/constraints.ts:874`) warns for any\ntheorem/lemma/proposition/corollary carrying no `lean` field. Exactly three fire\ncorpus-wide:\n\n    prop:meson-octet-decomposition   eightfold-way/\n    prop:borromean-decuplet          eightfold-way/\n    prop:tm-gs-normal-form           appendix-transfer-matrices/\n\nNone has a `lean` field at all — this is not a mis-pointed ref like the nine\njust repaired. Three out of the corpus's several hundred provable blocks are\nunformalised, and closing them means writing the mathematics: an SU(3) octet\ndecomposition, a Borromean decuplet derivation, and a Gröbner–Shirshov normal\nform.\n\n**The tempting fix is the dangerous one.** Adding a stub declaration to silence\nthe warning — `theorem meson_octet_decomposition … : ∃ x, x = e := ⟨_, rfl⟩` —\nwould manufacture precisely the vacuity class made detectable the same day in\n`vrfw`: a `lean` field pointing at a declaration that asserts nothing, with the\nblock then reporting formal backing it does not have. A truthful warning is\nstrictly better than a false clean bill.\n\n## One remark with no formal backing, because there is none\n\n`remark-interprets` warns for a remark with no `interprets` field (glossary-tagged\nremarks exempt). One fires: `rem:einstein-ether-substrate`.\n\nIt is a **historical remark** — Einstein's 1920 Leiden characterisation of the\nether read against the QOU substrate. Its substantive claim is that `q_0` is\nfixed by `H^1(Bring) = 2W` rather than by any mechanical medium.\n\nSearched for a provable block to point at: **none exists.** `H^1(Bring) = 2W`\nappears only in prose (`epistemic-status-of-calibrations`,\n`three-calibration-discipline`, and this remark). No proposition, theorem or\nlemma establishes it.\n\nSo the warning is accurate: the remark has no formal backing because the thing\nit interprets has none. Inventing an `interprets` target would fabricate exactly\nthe formal-backing edge the field exists to record.\n\n## Recommended\n\nLeave both classes warning until the underlying content exists. They are `⚠`,\nthe gate is green, and each is a true statement about the corpus. If the\nwarnings are ever to reach zero, the route is: formalise the three propositions,\nand give `H^1(Bring) = 2W` a provable block — not adjust the metadata.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): All four targets now carry the fields: meson-octet-decomposition.ts:29 lean.ref QOU.Eightfold.MesonOctet.meson_octet_at_three; borromean-decuplet-derivation.ts:38 lean.ref; tm-gs-normal-form.ts:46 lean; einstein-ether-substrate.ts:13 interprets conj:calibration-cohomology-alignment.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

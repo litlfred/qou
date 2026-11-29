@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness (qou-de7r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-de7r",
+  "dcterms:title": "Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:05:22Z",
+  "dcterms:modified": "2026-08-24T19:23:56Z",
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-jbfx/",
+      "dcterms:identifier": "qou-jbfx",
+      "dcterms:title": "Provable once infra exists: the LES results and what each would buy"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-de7r--fibration-les-infra-homotopy-lifting-property-pi-n.md"
+  },
+  "dcterms:description": "Item 2 of qou-pan0. Building the topological side that would feed QOU/Mathlib/LongExactSequence.lean.\n\nBranch: claude/mt7r-archimedean-eval-2026-08-24\n\nMathlib survey (against the pinned oleans, by enumerating module contents, not guessing):\n- HAS: HomotopyGroup / GenLoop / Cube.boundary, ContinuousMap.Homotopy{,With,Rel}, HomotopicRel.comp_continuousMap, Topology.Homotopy.Lifting (covering maps only: IsCoveringMap.liftHomotopy etc).\n- ABSENT: any topological fibration predicate. 'Fibration' in the olean tree occurs only in Order/UpperLower/Fibration and the abstract CategoryTheory model-category / simplicial-set files, none of which touch HomotopyGroup.\n- ABSENT: any induced map pi_n(X) -> pi_n(Y). GenLoop has no 'map'.\n\nScope: (1) HasHomotopyLiftingProperty predicate, (2) induced maps, (3) exactness at the middle spot. (4) connecting map delta is out of scope.\n\n\n## Landed 2026-08-24 (branch claude/mt7r-archimedean-eval-2026-08-24)\n\nThree modules, all green under `scripts/lean-direct-cone.sh\nQOU.Mathlib.FibrationExactness` (exit 0, no warnings), every declaration\n`#print axioms`-clean (`[propext, Classical.choice, Quot.sound]`, no `sorryAx`),\n**zero `sorry` in the source**.\n\n| file | content |\n|---|---|\n| `QOU/Mathlib/HomotopyLifting.lean` | `HasHomotopyLiftingProperty`, `HasHomotopyLiftingPropertyRel` (stationary rel a subset), `IsHurewiczFibration`, `IsSerreFibration`; `id` has it, fibrations compose, `A = emptyset` collapses Rel to absolute; **a trivial bundle `B x F -> B` satisfies both, for every `Y` and every `A`** |\n| `QOU/Mathlib/HomotopyGroupFunctor.lean` | `genLoopMap`, `homotopyGroupMap`, `homotopyGroupHom` (MonoidHom), functoriality, `map_const` |\n| `QOU/Mathlib/FibrationExactness.lean` | `Fibre`, `fibreIncl`, **exactness at the MIDDLE spot** (`homotopyGroupMap_eq_const_iff`, `range_homotopyGroupHom_eq_ker`), plus `injective..._of_subsingleton_fibre` and a `Fin (n+1)` spelling |\n\nRegistered in `scripts/lean-axiom-guard.py` as `clean` (3 entries) so a\nregression is caught.\n\n## What did NOT land, precisely\n\n1. **The connecting map delta and exactness at the other two spots.** Not\n   attempted. Constructing delta needs a *choice* of lift plus a second lifting\n   argument for well-definedness on classes (lifts of homotopic cubes are\n   vertically homotopic), and then the identification of `pi_n(E,F,e)` with\n   `pi_n(B,b)` — i.e. relative homotopy groups, which Mathlib also lacks.\n2. **`SerreCubePairBridge`** — that the plain HLP against a cube implies the\n   stationary-relative HLP against `(I^n, boundary I^n)`. True classically (the\n   pair homeomorphism `(I^n x I, I^n x 0 u dI^n x I) = (I^n x I, I^n x 0)`,\n   Hatcher §4.2), stated as a named `Prop` in `HomotopyLifting.lean`, **proved\n   nowhere and used nowhere**. Deliberately not a `sorry`ed theorem: a `sorry`\n   would leak `sorryAx` into the axiom check of everything downstream.\n\nSo the exactness theorem takes the *relative* lifting property as its\nhypothesis. That hypothesis is discharged for a trivial bundle, so nothing here\nis vacuous — but a reader who has a Serre fibration still owes item 2.\n\n## pi_3(SU(2)) = Z is still far\n\nNeeds, beyond delta: `SU(2) = S^3` as topological spaces; `pi_n(S^n) = Z`\n(Hurewicz or degree theory — Mathlib has neither for `n >= 2`); and Lie-group\ntopology for the `SU(2) -> SU(3) -> S^5` bundle to even be a fibration. None of\nthose is in Mathlib and none is touched here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-de7r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-de7r--fibration-les-infra-homotopy-lifting-property-pi-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-de7r--fibration-les-infra-homotopy-lifting-property-pi-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-de7r</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-jbfx/">Provable once infra exists: the LES results and what each would buy</a> <code>qou-jbfx</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:05:22Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:23:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Item 2 of qou-pan0. Building the topological side that would feed QOU/Mathlib/LongExactSequence.lean.</p>
+<p>Branch: claude/mt7r-archimedean-eval-2026-08-24</p>
+<p>Mathlib survey (against the pinned oleans, by enumerating module contents, not guessing):</p>
+<ul>
+<li>HAS: HomotopyGroup / GenLoop / Cube.boundary, ContinuousMap.Homotopy{,With,Rel}, HomotopicRel.comp_continuousMap, Topology.Homotopy.Lifting (covering maps only: IsCoveringMap.liftHomotopy etc).</li>
+<li>ABSENT: any topological fibration predicate. 'Fibration' in the olean tree occurs only in Order/UpperLower/Fibration and the abstract CategoryTheory model-category / simplicial-set files, none of which touch HomotopyGroup.</li>
+<li>ABSENT: any induced map pi_n(X) -> pi_n(Y). GenLoop has no 'map'.</li>
+</ul>
+<p>Scope: (1) HasHomotopyLiftingProperty predicate, (2) induced maps, (3) exactness at the middle spot. (4) connecting map delta is out of scope.</p>
+<h2>Landed 2026-08-24 (branch claude/mt7r-archimedean-eval-2026-08-24)</h2>
+<p>Three modules, all green under <code>scripts/lean-direct-cone.sh QOU.Mathlib.FibrationExactness</code> (exit 0, no warnings), every declaration
+<code>#print axioms</code>-clean (<code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>),
+<strong>zero <code>sorry</code> in the source</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU/Mathlib/HomotopyLifting.lean</code></td>
+<td><code>HasHomotopyLiftingProperty</code>, <code>HasHomotopyLiftingPropertyRel</code> (stationary rel a subset), <code>IsHurewiczFibration</code>, <code>IsSerreFibration</code>; <code>id</code> has it, fibrations compose, <code>A = emptyset</code> collapses Rel to absolute; <strong>a trivial bundle <code>B x F -> B</code> satisfies both, for every <code>Y</code> and every <code>A</code></strong></td>
+</tr>
+<tr>
+<td><code>QOU/Mathlib/HomotopyGroupFunctor.lean</code></td>
+<td><code>genLoopMap</code>, <code>homotopyGroupMap</code>, <code>homotopyGroupHom</code> (MonoidHom), functoriality, <code>map_const</code></td>
+</tr>
+<tr>
+<td><code>QOU/Mathlib/FibrationExactness.lean</code></td>
+<td><code>Fibre</code>, <code>fibreIncl</code>, <strong>exactness at the MIDDLE spot</strong> (<code>homotopyGroupMap_eq_const_iff</code>, <code>range_homotopyGroupHom_eq_ker</code>), plus <code>injective..._of_subsingleton_fibre</code> and a <code>Fin (n+1)</code> spelling</td>
+</tr>
+</tbody>
+</table>
+<p>Registered in <code>scripts/lean-axiom-guard.py</code> as <code>clean</code> (3 entries) so a
+regression is caught.</p>
+<h2>What did NOT land, precisely</h2>
+<ol>
+<li><strong>The connecting map delta and exactness at the other two spots.</strong> Not
+attempted. Constructing delta needs a <em>choice</em> of lift plus a second lifting
+argument for well-definedness on classes (lifts of homotopic cubes are
+vertically homotopic), and then the identification of <code>pi_n(E,F,e)</code> with
+<code>pi_n(B,b)</code> — i.e. relative homotopy groups, which Mathlib also lacks.</li>
+<li><strong><code>SerreCubePairBridge</code></strong> — that the plain HLP against a cube implies the
+stationary-relative HLP against <code>(I^n, boundary I^n)</code>. True classically (the
+pair homeomorphism <code>(I^n x I, I^n x 0 u dI^n x I) = (I^n x I, I^n x 0)</code>,
+Hatcher §4.2), stated as a named <code>Prop</code> in <code>HomotopyLifting.lean</code>, <strong>proved
+nowhere and used nowhere</strong>. Deliberately not a <code>sorry</code>ed theorem: a <code>sorry</code>
+would leak <code>sorryAx</code> into the axiom check of everything downstream.</li>
+</ol>
+<p>So the exactness theorem takes the <em>relative</em> lifting property as its
+hypothesis. That hypothesis is discharged for a trivial bundle, so nothing here
+is vacuous — but a reader who has a Serre fibration still owes item 2.</p>
+<h2>pi_3(SU(2)) = Z is still far</h2>
+<p>Needs, beyond delta: <code>SU(2) = S^3</code> as topological spaces; <code>pi_n(S^n) = Z</code>
+(Hurewicz or degree theory — Mathlib has neither for <code>n >= 2</code>); and Lie-group
+topology for the <code>SU(2) -> SU(3) -> S^5</code> bundle to even be a fibration. None of
+those is in Mathlib and none is touched here.</p>
+
+</section>
+</body>
+</html>

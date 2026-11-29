@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xtej",
+  "dcterms:title": "B3: wire (star) as canonical compute path — exact-verified utility, cancellation-free Habiro-tail Borel (compute-infra only; D_odd stays scope-(a))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T13:22:56Z",
+  "dcterms:modified": "2026-07-25T13:30:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xtej--b3-wire-star-as-canonical-compute-path-exact-verif.md"
+  },
+  "dcterms:description": ""
+}

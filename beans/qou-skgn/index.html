@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:skein-generation is a self-assuming projection — the class field IS the conclusion (qou-skgn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-skgn",
+  "dcterms:title": "prop:skein-generation is a self-assuming projection — the class field IS the conclusion",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-30T08:20:00Z",
+  "dcterms:modified": "2026-11-29T10:26:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skgn--skein-generation-proposition-is-a-self-assuming-projection.md"
+  },
+  "dcterms:description": "Found on `origin/main` while diffing the `qou-scrx` collision pairs. Not a\nq-RH-arc item; recorded because it is load-bearing and because §3b-cond names\nthis exact shape.\n\n## The defect\n\n`folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean`:\n\n```lean\nclass SkeinGenerationContext (R Skein FundamentalKnotIndex : Type*) … where\n  fundamentalKnot : FundamentalKnotIndex → Skein\n  hopfLink : Skein\n  generation_top : Algebra.adjoin R (range fundamentalKnot ∪ {hopfLink}) = ⊤\n\ntheorem skein_generation … (h : Skein) :\n    h ∈ Algebra.adjoin R (range ctx.fundamentalKnot ∪ {ctx.hopfLink}) := by\n  rw [ctx.generation_top]\n  exact Algebra.mem_top\n```\n\nThe narrative (`mass-theory/skein-generation.md`) opens: *\"The Skein module\n`Sk_q` **is generated** as an algebra by the fundamental knot types and the Hopf\nlink.\"* That sentence **is** `generation_top`. So the class carries the block's\nown conclusion as a field and the theorem projects it — the vacuous\nself-assuming projection AGENTS.md §3b-cond item 5 defines, verbatim:\n\n> *\"A class that carries the block's own conclusion as a field, with a 'theorem'\n> that merely projects it, is a vacuous self-assuming projection — it satisfies\n> the propagation audit yet fails `proof-statement-integrity`.\"*\n\n**The block is `prop:skein-generation`, kind `proposition`** — a provable kind,\nnot a conjecture. So this is not the sanctioned \"open conjecture as a\ncontent-bearing class with no instance\" disposition; it is a proposition whose\nLean derives nothing.\n\n## Second, independent problem: the theorem over-claims relative to the prose\n\nThe narrative's second claim is *\"Every **hadron** admits a terminal Skein\nresolution into a finite polynomial in these generators with coefficients in\n`ℤ[q^{±1}]`.\"* The theorem concludes membership for **every** `h : Skein`, with\nno hadron restriction, no finiteness, and no coefficient ring. Three of the\nfour content words in the sentence are absent from the formalisation.\n\nNotably the **scratch** copy `QOU/scratch_skein.lean` — debris in every other\nrespect, see `qou-scrx` — is closer here: it carries `Hadron : Skein → Prop` and\nrestricts the conclusion to hadrons. It is still a projection, but of the right\nproposition. **Do not delete it before this bean is resolved**, or the corpus\nloses its only hadron-restricted statement of the claim.\n\n## Dispositions, and why this needs the author\n\nThree honest routes; picking among them is a judgement about what the\nproposition is meant to assert, which is the author's call, not a mechanical\nrepair:\n\n1. **Demote to `conj:skein-generation`.** Generation of the Skein module by\n   torus knots plus the Hopf link is a real mathematical claim about `Sk_q`; if\n   it is not proved here, a conjecture carrier is the honest kind. Cascade would\n   need measuring (§3b propagation over its `uses[]` consumers).\n2. **Keep it a proposition and make the class carry genuine sub-hypotheses** —\n   the §3b-cond item-5 remedy: fields encoding the *inputs* (a spanning\n   property, a resolution algorithm terminating) from which membership is\n   *derived*, rather than a field asserting membership is total.\n3. **Restate at the narrative's actual strength** — hadron-restricted, with\n   finiteness and the `ℤ[q^{±1}]` coefficient ring — which is a strictly harder\n   and more interesting formalisation than either copy has.\n\nRecommendation, marked as my judgement: **(1) now, (3) later.** The claim reads\nlike a conjecture about the Skein module's structure, and demoting is cheap and\nreversible; (2) risks producing another projection with more steps.\n\n**Default if nothing is done:** the proposition stays, the audit family keeps\npassing it (it has no `sorry`, no `axiom`, no `True`), and the corpus keeps a\nprovable-kind block whose Lean asserts its own premise. That is the state today\n— nothing breaks, and nothing catches it either.\n\n## Blast radius — unmeasured\n\nI did not measure the `uses[]` consumers of `prop:skein-generation`; route (1)\nwould need that first, since demoting a proposition propagates. Measure before\nacting.\n\n\n--------\n\n## RESOLVED 2026-09-02 by route (2). My own recommendation of route (1) was WRONG.\n\n### The blast radius, finally measured — and it kills route (1)\n\nThis bean said *\"Blast radius — unmeasured … Measure before acting.\"* Measured now,\nby transitive closure over `uses[]` across every `.ts` in the paper:\n\n**437 downstream blocks.** Of those, §3b would force a demotion on:\n\n| kind | count | §3b consequence |\n|---|---|---|\n| proposition | **63** | must demote |\n| theorem | **5** | must demote |\n| lemma | **3** | must demote |\n| proof | **44** | → `remark` + `interprets:` |\n\nThe cone contains `thm:knot-mass-formula-unified`, `prop:categorical-proton-*`,\n`prop:markov-trace-*`, `def:three-calibration-discipline`, the α_EM chain and\nthe whole mass-formula spine.\n\n**So my recommendation in this bean — *\"(1) now, (3) later … demoting is cheap\nand reversible\"* — was wrong**, and it was wrong precisely because I made it\nwith the blast radius unmeasured and then said so in the same breath. Demoting\none proposition would have demoted ~115 provable blocks. Route (1) is off the\ntable.\n\n### What was done instead: route (2), the §3b-cond item-5 remedy\n\n`SkeinGenerationContext` no longer carries `generation_top` (the conclusion).\nIt now carries the **inputs to** generation:\n\n* `complexity : Skein → ℕ` — crossing number in the intended model;\n* `base` — complexity `0` ⟹ already in the generated subalgebra;\n* `resolve` — positive complexity ⟹ expressible via the generators plus\n  **finitely many strictly simpler** elements.\n\n`skein_generation` is now a genuine strong induction on `complexity`\n(`mem_adjoin_of_complexity_eq`), and `skein_generation_top` — the `= ⊤`\nstatement that used to be the *hypothesis* — is now a **consequence**. The\ndirection of implication is flipped, which is the whole point.\n\nThree declarations, `lean`-direct exit 0, all `#print axioms`-clean\n(`[propext, Classical.choice, Quot.sound]`).\n\n**The `Finset` in `resolve` is not incidental** — it encodes the narrative's\n*\"finite polynomial\"*, which the previous encoding dropped entirely.\n\n**Non-vacuity witness added, deliberately as a `def` and NOT an `instance`.**\nAs an instance it would apply to every `Skein` by resolution, silently\ndischarging the hypothesis everywhere and re-creating the exact defect being\nremoved.\n\n### Still open — route (3), and now the only part left\n\nThe formalisation carries two of the narrative sentence's four content words.\nStill absent:\n\n* **hadron restriction** — conclusion is for every `h : Skein`, prose says\n  *\"every **hadron**\"*. `QOU/scratch_skein.lean` is still the corpus's only\n  hadron-restricted statement; **do not delete it** (`qou-scrx`).\n* **`ℤ[q^{±1}]` coefficients** — `R` is an arbitrary `CommRing`.\n\nBoth are now recorded in the module docstring under \"What is still NOT\nformalised\", so the file no longer reads as stronger than it is.\n\n**No cascade from this change**: the block stays a `proposition`, so nothing\npropagates. Its `lean.ref` (`qou:QOU.Torsion.skein_generation`) is unchanged.\n\n\n## Re-filed `8f-lean` -> `8f-decide` 2026-10-10\n\nThe 2026-10-10 front tagging put this in `8f-lean` (mechanical Lean work) on the\nstrength of its title — \"self-assuming projection\" reads like a defect to repair.\n**Reading the body corrects that.** This bean states, in its own words, that\npicking among its three dispositions *\"is a judgement about what the proposition\nis meant to assert, which is the author's call, not a mechanical repair\"*, and it\nalready carries the three routes plus a recommendation.\n\nSo it is owner-gated, and it was making `8f-lean` look one item larger than it\nis. Nothing about the diagnosis changes; only where it sits.\n\n**Not actioned, deliberately.** I did not pick among (1) demote to\n`conj:skein-generation`, (2) make the class carry genuine sub-hypotheses per\n§3b-cond item 5, or (3) restate at the narrative's actual strength\n(hadron-restricted, finite, `Z[q^{+-1}]` coefficients). The prior agent's\nrecommendation — (1) now, (3) later — stands as the thing to approve or overrule.\n\nAlso still live from the body: **do not delete `QOU/scratch_skein.lean` before\nthis resolves.** It is debris in every other respect (`qou-scrx`) but it is the\ncorpus's only hadron-restricted statement of the claim.\n\n## Implementation Note (PR #8229)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean` and `computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py` (witness `computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json`, `f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab`).\n\n\n## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)\n- **Audited against `origin/main` (`cfd526231ce`):** Route-(2) strong-induction de-vacuification (`skein_generation` / `skein_generation_top` over `complexity`/`base`/`resolve` in `folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean`, `dc12b128ccc`) is on `origin/main` (`QOU/scratch_skein.lean` is already removed on `origin/main`; unmerged PR #8229 does not touch `SkeinGenerationContext`).\n- **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** (1) 0-instance class `SkeinGenerationContext` (`0` instances on `origin/main`); (2) owner-gated route-(3) hadron restriction + `ℤ[q^{±1}]` coefficient ring specialization of `prop:skein-generation`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-skgn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>prop:skein-generation is a self-assuming projection — the class field IS the conclusion</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skgn--skein-generation-proposition-is-a-self-assuming-projection.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-skgn--skein-generation-proposition-is-a-self-assuming-projection.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-skgn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T08:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found on <code>origin/main</code> while diffing the <code>qou-scrx</code> collision pairs. Not a
+q-RH-arc item; recorded because it is load-bearing and because §3b-cond names
+this exact shape.</p>
+<h2>The defect</h2>
+<p><code>folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean</code>:</p>
+<pre><code class="language-lean">class SkeinGenerationContext (R Skein FundamentalKnotIndex : Type*) … where
+  fundamentalKnot : FundamentalKnotIndex → Skein
+  hopfLink : Skein
+  generation_top : Algebra.adjoin R (range fundamentalKnot ∪ {hopfLink}) = ⊤
+
+theorem skein_generation … (h : Skein) :
+    h ∈ Algebra.adjoin R (range ctx.fundamentalKnot ∪ {ctx.hopfLink}) := by
+  rw [ctx.generation_top]
+  exact Algebra.mem_top
+</code></pre>
+<p>The narrative (<code>mass-theory/skein-generation.md</code>) opens: <em>"The Skein module
+<code>Sk_q</code> <strong>is generated</strong> as an algebra by the fundamental knot types and the Hopf
+link."</em> That sentence <strong>is</strong> <code>generation_top</code>. So the class carries the block's
+own conclusion as a field and the theorem projects it — the vacuous
+self-assuming projection AGENTS.md §3b-cond item 5 defines, verbatim:</p>
+<blockquote>
+<p><em>"A class that carries the block's own conclusion as a field, with a 'theorem'
+that merely projects it, is a vacuous self-assuming projection — it satisfies
+the propagation audit yet fails <code>proof-statement-integrity</code>."</em></p>
+</blockquote>
+<p><strong>The block is <code>prop:skein-generation</code>, kind <code>proposition</code></strong> — a provable kind,
+not a conjecture. So this is not the sanctioned "open conjecture as a
+content-bearing class with no instance" disposition; it is a proposition whose
+Lean derives nothing.</p>
+<h2>Second, independent problem: the theorem over-claims relative to the prose</h2>
+<p>The narrative's second claim is <em>"Every <strong>hadron</strong> admits a terminal Skein
+resolution into a finite polynomial in these generators with coefficients in
+<code>ℤ[q^{±1}]</code>."</em> The theorem concludes membership for <strong>every</strong> <code>h : Skein</code>, with
+no hadron restriction, no finiteness, and no coefficient ring. Three of the
+four content words in the sentence are absent from the formalisation.</p>
+<p>Notably the <strong>scratch</strong> copy <code>QOU/scratch_skein.lean</code> — debris in every other
+respect, see <code>qou-scrx</code> — is closer here: it carries <code>Hadron : Skein → Prop</code> and
+restricts the conclusion to hadrons. It is still a projection, but of the right
+proposition. <strong>Do not delete it before this bean is resolved</strong>, or the corpus
+loses its only hadron-restricted statement of the claim.</p>
+<h2>Dispositions, and why this needs the author</h2>
+<p>Three honest routes; picking among them is a judgement about what the
+proposition is meant to assert, which is the author's call, not a mechanical
+repair:</p>
+<ol>
+<li><strong>Demote to <code>conj:skein-generation</code>.</strong> Generation of the Skein module by
+torus knots plus the Hopf link is a real mathematical claim about <code>Sk_q</code>; if
+it is not proved here, a conjecture carrier is the honest kind. Cascade would
+need measuring (§3b propagation over its <code>uses[]</code> consumers).</li>
+<li><strong>Keep it a proposition and make the class carry genuine sub-hypotheses</strong> —
+the §3b-cond item-5 remedy: fields encoding the <em>inputs</em> (a spanning
+property, a resolution algorithm terminating) from which membership is
+<em>derived</em>, rather than a field asserting membership is total.</li>
+<li><strong>Restate at the narrative's actual strength</strong> — hadron-restricted, with
+finiteness and the <code>ℤ[q^{±1}]</code> coefficient ring — which is a strictly harder
+and more interesting formalisation than either copy has.</li>
+</ol>
+<p>Recommendation, marked as my judgement: <strong>(1) now, (3) later.</strong> The claim reads
+like a conjecture about the Skein module's structure, and demoting is cheap and
+reversible; (2) risks producing another projection with more steps.</p>
+<p><strong>Default if nothing is done:</strong> the proposition stays, the audit family keeps
+passing it (it has no <code>sorry</code>, no <code>axiom</code>, no <code>True</code>), and the corpus keeps a
+provable-kind block whose Lean asserts its own premise. That is the state today
+— nothing breaks, and nothing catches it either.</p>
+<h2>Blast radius — unmeasured</h2>
+<p>I did not measure the <code>uses[]</code> consumers of <code>prop:skein-generation</code>; route (1)
+would need that first, since demoting a proposition propagates. Measure before
+acting.</p>
+<hr>
+<h2>RESOLVED 2026-09-02 by route (2). My own recommendation of route (1) was WRONG.</h2>
+<h3>The blast radius, finally measured — and it kills route (1)</h3>
+<p>This bean said <em>"Blast radius — unmeasured … Measure before acting."</em> Measured now,
+by transitive closure over <code>uses[]</code> across every <code>.ts</code> in the paper:</p>
+<p><strong>437 downstream blocks.</strong> Of those, §3b would force a demotion on:</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>count</th>
+<th>§3b consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proposition</td>
+<td><strong>63</strong></td>
+<td>must demote</td>
+</tr>
+<tr>
+<td>theorem</td>
+<td><strong>5</strong></td>
+<td>must demote</td>
+</tr>
+<tr>
+<td>lemma</td>
+<td><strong>3</strong></td>
+<td>must demote</td>
+</tr>
+<tr>
+<td>proof</td>
+<td><strong>44</strong></td>
+<td>→ <code>remark</code> + <code>interprets:</code></td>
+</tr>
+</tbody>
+</table>
+<p>The cone contains <code>thm:knot-mass-formula-unified</code>, <code>prop:categorical-proton-*</code>,
+<code>prop:markov-trace-*</code>, <code>def:three-calibration-discipline</code>, the α_EM chain and
+the whole mass-formula spine.</p>
+<p><strong>So my recommendation in this bean — <em>"(1) now, (3) later … demoting is cheap
+and reversible"</em> — was wrong</strong>, and it was wrong precisely because I made it
+with the blast radius unmeasured and then said so in the same breath. Demoting
+one proposition would have demoted ~115 provable blocks. Route (1) is off the
+table.</p>
+<h3>What was done instead: route (2), the §3b-cond item-5 remedy</h3>
+<p><code>SkeinGenerationContext</code> no longer carries <code>generation_top</code> (the conclusion).
+It now carries the <strong>inputs to</strong> generation:</p>
+<ul>
+<li><code>complexity : Skein → ℕ</code> — crossing number in the intended model;</li>
+<li><code>base</code> — complexity <code>0</code> ⟹ already in the generated subalgebra;</li>
+<li><code>resolve</code> — positive complexity ⟹ expressible via the generators plus
+<strong>finitely many strictly simpler</strong> elements.</li>
+</ul>
+<p><code>skein_generation</code> is now a genuine strong induction on <code>complexity</code>
+(<code>mem_adjoin_of_complexity_eq</code>), and <code>skein_generation_top</code> — the <code>= ⊤</code>
+statement that used to be the <em>hypothesis</em> — is now a <strong>consequence</strong>. The
+direction of implication is flipped, which is the whole point.</p>
+<p>Three declarations, <code>lean</code>-direct exit 0, all <code>#print axioms</code>-clean
+(<code>[propext, Classical.choice, Quot.sound]</code>).</p>
+<p><strong>The <code>Finset</code> in <code>resolve</code> is not incidental</strong> — it encodes the narrative's
+<em>"finite polynomial"</em>, which the previous encoding dropped entirely.</p>
+<p><strong>Non-vacuity witness added, deliberately as a <code>def</code> and NOT an <code>instance</code>.</strong>
+As an instance it would apply to every <code>Skein</code> by resolution, silently
+discharging the hypothesis everywhere and re-creating the exact defect being
+removed.</p>
+<h3>Still open — route (3), and now the only part left</h3>
+<p>The formalisation carries two of the narrative sentence's four content words.
+Still absent:</p>
+<ul>
+<li><strong>hadron restriction</strong> — conclusion is for every <code>h : Skein</code>, prose says
+<em>"every <strong>hadron</strong>"</em>. <code>QOU/scratch_skein.lean</code> is still the corpus's only
+hadron-restricted statement; <strong>do not delete it</strong> (<code>qou-scrx</code>).</li>
+<li><strong><code>ℤ[q^{±1}]</code> coefficients</strong> — <code>R</code> is an arbitrary <code>CommRing</code>.</li>
+</ul>
+<p>Both are now recorded in the module docstring under "What is still NOT
+formalised", so the file no longer reads as stronger than it is.</p>
+<p><strong>No cascade from this change</strong>: the block stays a <code>proposition</code>, so nothing
+propagates. Its <code>lean.ref</code> (<code>qou:QOU.Torsion.skein_generation</code>) is unchanged.</p>
+<h2>Re-filed <code>8f-lean</code> -> <code>8f-decide</code> 2026-10-10</h2>
+<p>The 2026-10-10 front tagging put this in <code>8f-lean</code> (mechanical Lean work) on the
+strength of its title — "self-assuming projection" reads like a defect to repair.
+<strong>Reading the body corrects that.</strong> This bean states, in its own words, that
+picking among its three dispositions <em>"is a judgement about what the proposition
+is meant to assert, which is the author's call, not a mechanical repair"</em>, and it
+already carries the three routes plus a recommendation.</p>
+<p>So it is owner-gated, and it was making <code>8f-lean</code> look one item larger than it
+is. Nothing about the diagnosis changes; only where it sits.</p>
+<p><strong>Not actioned, deliberately.</strong> I did not pick among (1) demote to
+<code>conj:skein-generation</code>, (2) make the class carry genuine sub-hypotheses per
+§3b-cond item 5, or (3) restate at the narrative's actual strength
+(hadron-restricted, finite, <code>Z[q^{+-1}]</code> coefficients). The prior agent's
+recommendation — (1) now, (3) later — stands as the thing to approve or overrule.</p>
+<p>Also still live from the body: <strong>do not delete <code>QOU/scratch_skein.lean</code> before
+this resolves.</strong> It is debris in every other respect (<code>qou-scrx</code>) but it is the
+corpus's only hadron-restricted statement of the claim.</p>
+<h2>Implementation Note (PR #8229)</h2>
+<ul>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean</code> and <code>computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py</code> (witness <code>computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json</code>, <code>f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab</code>).</li>
+</ul>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<ul>
+<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>):</strong> Route-(2) strong-induction de-vacuification (<code>skein_generation</code> / <code>skein_generation_top</code> over <code>complexity</code>/<code>base</code>/<code>resolve</code> in <code>folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean</code>, <code>dc12b128ccc</code>) is on <code>origin/main</code> (<code>QOU/scratch_skein.lean</code> is already removed on <code>origin/main</code>; unmerged PR #8229 does not touch <code>SkeinGenerationContext</code>).</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) 0-instance class <code>SkeinGenerationContext</code> (<code>0</code> instances on <code>origin/main</code>); (2) owner-gated route-(3) hadron restriction + <code>ℤ[q^{±1}]</code> coefficient ring specialization of <code>prop:skein-generation</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

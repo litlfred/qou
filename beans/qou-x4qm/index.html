@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS (qou-x4qm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x4qm",
+  "dcterms:title": "GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T20:15:08Z",
+  "dcterms:modified": "2026-11-29T10:25:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-7opd/",
+      "dcterms:identifier": "qou-7opd",
+      "dcterms:title": "T6: three generations"
+    },
+    {
+      "@id": "../qou-xtcl/",
+      "dcterms:identifier": "qou-xtcl",
+      "dcterms:title": "GAP: what excludes T(2,9)? The three-generation count reduces to this ONE lemma. Genus bound (PROVED) admits n in {3,5,7,9}; corpus assigns generations to {3,5,7}. The 'odd primes' condition that would close it occurs ONCE in the corpus, asserted not derived. Candidate: for odd n>=3, n factors into smaller odd windings iff composite, so sigma^9=(sigma^3)^3 is a harmonic of gen 1 -- prove or refute that a composite odd winding cannot carry a generation."
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-b1k4/",
+      "dcterms:identifier": "qou-b1k4",
+      "dcterms:title": "GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order"
+    },
+    {
+      "@id": "../qou-pj82/",
+      "dcterms:identifier": "qou-pj82",
+      "dcterms:title": "GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object"
+    },
+    {
+      "@id": "../qou-qydm/",
+      "dcterms:identifier": "qou-qydm",
+      "dcterms:title": "GAP: neutrino masses (3) — unknot carrier gives zero Vol; no mechanism for nonzero splittings"
+    },
+    {
+      "@id": "../qou-y0mq/",
+      "dcterms:identifier": "qou-y0mq",
+      "dcterms:title": "GAP: PMNS sector (4) — blocked on flavour basis + three-generation structure"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x4qm--gap-three-generation-structure-why-three-copies-of.md"
+  },
+  "dcterms:description": "STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-q-alg-9504020v1/  ->  [kashaev1995]\n  A link invariant from quantum dilogarithm\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [kashaev1995] as the citation key when you do it.\n\n## 🔥 Roast (2026-09-03, qou-bsu0)\n\n(i) Needs a derivation that the fermion count per charge is three — a physical bridge \"normal-form-independent winding ⇒ generation\".\n(ii) What exists: the genus bound admits n ∈ {3,5,7,9}; continuant divisibility b_a | b_n ⟺ a | n (sorry-free) marks 9 as harmonic — removing one of four on a criterion unrelated to generation counting (`qou-a5os`); the S₅ filter gives {3,5} instead (`prop:s5-equivariant-torus-knots`); `generation-completeness.lean` is vacuous (`qou-0avp`); the fivefold-charts remark supplies no premise (embeddings ≠ isomorphism classes, 3+2 split). Excluded: nothing.\n(iii) Trap: \"any criterion removing one of four leaves three\"; forcing 60 Weierstrass points into 3×20 (`qou-ak28`); Koide democracy (`k9td`).\n(iv) Next: prove or refute that a composite odd winding cannot carry a generation (`qou-xtcl`'s one lemma) AND reconcile the two filters — two filters, two counts, is the live defect. Flavour generations sit downstream of 4-A; the lepton count does not.\n(v) Forecast: a proof that the filters disagree is likelier than a derivation of three.\nTower status [reading: qou-ggdk]: MIXED — the divisibility is exact in q but on H₂(q) continuants; the tower-level object is the ℓ-degree branching (e ℓ=1, μ ℓ=2, τ ℓ=3; `S5SO3FiberAction.lean`), a scaffold with no instance.\n\n\n## Correction 2026-10-10 — the roast says \"two filters, two counts\"; it is THREE\n\nRoast item (iv) names the live defect as *\"reconcile the two filters — two\nfilters, two counts\"*. Measured during the `8f-gen` front triage, the corpus\ncarries **three**, returning **4 / 3 / 2**:\n\n| # | filter | admits | count |\n|---|---|---|---:|\n| 1 | Seifert genus `≤ 4` | `{3,5,7,9}` | **4** |\n| 2 | continuant divisibility (`9 = 3·3` harmonic) | `{3,5,7}` | **3** |\n| 3 | `S₅`-equivariant embedding | `{3,5}` | **2** |\n\nThe roast has all three ingredients in item (ii) — it just does not add them\nup as three *counts*: it treats the divisibility as \"removing one of four\" and\nthe `S₅` filter as \"giving {3,5} instead\", which is right, and then calls the\ntension two-way.\n\n**And the sharper form the roast misses: filters 1 and 3 are two properties of\nthe SAME object.** `brings-surface-def.md` states both in one sentence — `Σ₄`\nis *\"a smooth projective curve of genus 4. Its automorphism group is\n`Aut(Σ₄) ≅ S₅`.\"* So they are not alternatives to adjudicate between; they are\ntwo constraints imposed by one surface, and they return four and two. **Three\nis produced by neither of them** — only by filter 2, whose criterion\n`qou-a5os` already established is unrelated to generation counting.\n\nThat strengthens the roast's own forecast (v) — *\"a proof that the filters\ndisagree is likelier than a derivation of three\"* — into something closer to a\nprediction: the disagreement is not between two candidate criteria but inside a\nsingle geometric object, so it cannot be resolved by preferring one source over\nthe other.\n\nFull measurement, the three dispositions (including that filter 3 read as *the*\ncriterion yields **two** generations and refutes the headline claim), and the\nscope note on filter 3's Lean being `trivial`/1-step per the corpus's own\n`lean-triviality.json`: **`qou-xtcl`**, which was title-only until today and now\ncarries it. This bean is already `blocked-by` it.\n\nTagged `8f-open`.\n\n\n## 🛑 CORRECTION of my own correction above (same day) — FOUR candidates, and the roast's item (i) is the live problem\n\nMy append above corrects the roast's *\"two filters, two counts\"* to **three**.\nMeasured further the same day: it is **four**, and the fourth changes the shape\nof the problem rather than adding a column.\n\n**Candidate 4 is `ex:archimedean-yekutieli`** — generations as the three\ncomplex-conjugate **pairs of branch points** of the Bring fibration (the six\npoints are listed numerically in `bring-fibre-qhalf-figure.md`). It gives\n**3**.\n\nSo candidates 1–3 count *admissible torus-knot indices* (4, 3, 2) and\ncandidate 4 counts *branch-point orbits* (3). **Two independent countings of\none quantity**, not four readings of one criterion — which makes roast item\n(iv) (\"reconcile the two filters\") the wrong framing and roast item **(i)**\n(*\"a physical bridge 'normal-form-independent winding ⇒ generation'\"*) the\nlive problem, now with both sides measured:\n\n> Construct the bijection between the branch-point pairs and the admissible\n> `T(2,n)`, or prove it cannot exist. Under candidate 1 it cannot (`4 ≠ 3`);\n> under candidate 3 it cannot (`2 ≠ 3`).\n\n**Roast item (v) is sharpened, not overturned.** It forecasts *\"a proof that\nthe filters disagree is likelier than a derivation of three\"*. With candidate 4\nin view the disagreement is between two *identifications* rather than two\ncandidate filters, so what a proof would establish is that **one of the two\nidentifications is wrong** — which is a stronger and more useful negative.\n\nFull record, with the Lagrange sharpening of candidate 3 (`7 ∤ 120`, `9 ∤ 120`,\nso no group of order 120 has such an element), the consequence that candidate 3\n**excludes the tau** (`τ = T(2,7)`), and an explicit caution against conflating\nthree distinct triples that appear in the corpus:\n[`docs/audits/2026-10-10-generation-count-two-independent-countings.md`](../../docs/audits/2026-10-10-generation-count-two-independent-countings.md).\n\nOwner selected option 1 (record as open problem, adopt no criterion) on\n2026-10-10. This bean stays `todo` and `blocked-by qou-xtcl`.\n\n## Implementation Note (PR #8229)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean` and `computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py` (witness `computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json`, `f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-x4qm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x4qm--gap-three-generation-structure-why-three-copies-of.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x4qm--gap-three-generation-structure-why-three-copies-of.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-x4qm</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-7opd/">T6: three generations</a> <code>qou-7opd</code></li><li><a href="../qou-xtcl/">GAP: what excludes T(2,9)? The three-generation count reduces to this ONE lemma. Genus bound (PROVED) admits n in {3,5,7,9}; corpus assigns generations to {3,5,7}. The 'odd primes' condition that would close it occurs ONCE in the corpus, asserted not derived. Candidate: for odd n&gt;=3, n factors into smaller odd windings iff composite, so sigma^9=(sigma^3)^3 is a harmonic of gen 1 -- prove or refute that a composite odd winding cannot carry a generation.</a> <code>qou-xtcl</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-b1k4/">GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order</a> <code>qou-b1k4</code></li><li><a href="../qou-pj82/">GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object</a> <code>qou-pj82</code></li><li><a href="../qou-qydm/">GAP: neutrino masses (3) — unknot carrier gives zero Vol; no mechanism for nonzero splittings</a> <code>qou-qydm</code></li><li><a href="../qou-y0mq/">GAP: PMNS sector (4) — blocked on flavour basis + three-generation structure</a> <code>qou-y0mq</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-31T20:15:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no <code>references.ts</code> entry yet'. There is one:</p>
+<p>library/arxiv-q-alg-9504020v1/  ->  [kashaev1995]
+A link invariant from quantum dilogarithm</p>
+<p>The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [kashaev1995] as the citation key when you do it.</p>
+<h2>🔥 Roast (2026-09-03, qou-bsu0)</h2>
+<p>(i) Needs a derivation that the fermion count per charge is three — a physical bridge "normal-form-independent winding ⇒ generation".
+(ii) What exists: the genus bound admits n ∈ {3,5,7,9}; continuant divisibility b_a | b_n ⟺ a | n (sorry-free) marks 9 as harmonic — removing one of four on a criterion unrelated to generation counting (<code>qou-a5os</code>); the S₅ filter gives {3,5} instead (<code>prop:s5-equivariant-torus-knots</code>); <code>generation-completeness.lean</code> is vacuous (<code>qou-0avp</code>); the fivefold-charts remark supplies no premise (embeddings ≠ isomorphism classes, 3+2 split). Excluded: nothing.
+(iii) Trap: "any criterion removing one of four leaves three"; forcing 60 Weierstrass points into 3×20 (<code>qou-ak28</code>); Koide democracy (<code>k9td</code>).
+(iv) Next: prove or refute that a composite odd winding cannot carry a generation (<code>qou-xtcl</code>'s one lemma) AND reconcile the two filters — two filters, two counts, is the live defect. Flavour generations sit downstream of 4-A; the lepton count does not.
+(v) Forecast: a proof that the filters disagree is likelier than a derivation of three.
+Tower status [reading: qou-ggdk]: MIXED — the divisibility is exact in q but on H₂(q) continuants; the tower-level object is the ℓ-degree branching (e ℓ=1, μ ℓ=2, τ ℓ=3; <code>S5SO3FiberAction.lean</code>), a scaffold with no instance.</p>
+<h2>Correction 2026-10-10 — the roast says "two filters, two counts"; it is THREE</h2>
+<p>Roast item (iv) names the live defect as <em>"reconcile the two filters — two
+filters, two counts"</em>. Measured during the <code>8f-gen</code> front triage, the corpus
+carries <strong>three</strong>, returning <strong>4 / 3 / 2</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>filter</th>
+<th>admits</th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Seifert genus <code>≤ 4</code></td>
+<td><code>{3,5,7,9}</code></td>
+<td align="right"><strong>4</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>continuant divisibility (<code>9 = 3·3</code> harmonic)</td>
+<td><code>{3,5,7}</code></td>
+<td align="right"><strong>3</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>S₅</code>-equivariant embedding</td>
+<td><code>{3,5}</code></td>
+<td align="right"><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The roast has all three ingredients in item (ii) — it just does not add them
+up as three <em>counts</em>: it treats the divisibility as "removing one of four" and
+the <code>S₅</code> filter as "giving {3,5} instead", which is right, and then calls the
+tension two-way.</p>
+<p><strong>And the sharper form the roast misses: filters 1 and 3 are two properties of
+the SAME object.</strong> <code>brings-surface-def.md</code> states both in one sentence — <code>Σ₄</code>
+is <em>"a smooth projective curve of genus 4. Its automorphism group is
+<code>Aut(Σ₄) ≅ S₅</code>."</em> So they are not alternatives to adjudicate between; they are
+two constraints imposed by one surface, and they return four and two. <strong>Three
+is produced by neither of them</strong> — only by filter 2, whose criterion
+<code>qou-a5os</code> already established is unrelated to generation counting.</p>
+<p>That strengthens the roast's own forecast (v) — <em>"a proof that the filters
+disagree is likelier than a derivation of three"</em> — into something closer to a
+prediction: the disagreement is not between two candidate criteria but inside a
+single geometric object, so it cannot be resolved by preferring one source over
+the other.</p>
+<p>Full measurement, the three dispositions (including that filter 3 read as <em>the</em>
+criterion yields <strong>two</strong> generations and refutes the headline claim), and the
+scope note on filter 3's Lean being <code>trivial</code>/1-step per the corpus's own
+<code>lean-triviality.json</code>: <strong><code>qou-xtcl</code></strong>, which was title-only until today and now
+carries it. This bean is already <code>blocked-by</code> it.</p>
+<p>Tagged <code>8f-open</code>.</p>
+<h2>🛑 CORRECTION of my own correction above (same day) — FOUR candidates, and the roast's item (i) is the live problem</h2>
+<p>My append above corrects the roast's <em>"two filters, two counts"</em> to <strong>three</strong>.
+Measured further the same day: it is <strong>four</strong>, and the fourth changes the shape
+of the problem rather than adding a column.</p>
+<p><strong>Candidate 4 is <code>ex:archimedean-yekutieli</code></strong> — generations as the three
+complex-conjugate <strong>pairs of branch points</strong> of the Bring fibration (the six
+points are listed numerically in <code>bring-fibre-qhalf-figure.md</code>). It gives
+<strong>3</strong>.</p>
+<p>So candidates 1–3 count <em>admissible torus-knot indices</em> (4, 3, 2) and
+candidate 4 counts <em>branch-point orbits</em> (3). <strong>Two independent countings of
+one quantity</strong>, not four readings of one criterion — which makes roast item
+(iv) ("reconcile the two filters") the wrong framing and roast item <strong>(i)</strong>
+(<em>"a physical bridge 'normal-form-independent winding ⇒ generation'"</em>) the
+live problem, now with both sides measured:</p>
+<blockquote>
+<p>Construct the bijection between the branch-point pairs and the admissible
+<code>T(2,n)</code>, or prove it cannot exist. Under candidate 1 it cannot (<code>4 ≠ 3</code>);
+under candidate 3 it cannot (<code>2 ≠ 3</code>).</p>
+</blockquote>
+<p><strong>Roast item (v) is sharpened, not overturned.</strong> It forecasts <em>"a proof that
+the filters disagree is likelier than a derivation of three"</em>. With candidate 4
+in view the disagreement is between two <em>identifications</em> rather than two
+candidate filters, so what a proof would establish is that <strong>one of the two
+identifications is wrong</strong> — which is a stronger and more useful negative.</p>
+<p>Full record, with the Lagrange sharpening of candidate 3 (<code>7 ∤ 120</code>, <code>9 ∤ 120</code>,
+so no group of order 120 has such an element), the consequence that candidate 3
+<strong>excludes the tau</strong> (<code>τ = T(2,7)</code>), and an explicit caution against conflating
+three distinct triples that appear in the corpus:
+<a href="../../docs/audits/2026-10-10-generation-count-two-independent-countings.md"><code>docs/audits/2026-10-10-generation-count-two-independent-countings.md</code></a>.</p>
+<p>Owner selected option 1 (record as open problem, adopt no criterion) on
+2026-10-10. This bean stays <code>todo</code> and <code>blocked-by qou-xtcl</code>.</p>
+<h2>Implementation Note (PR #8229)</h2>
+<ul>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean</code> and <code>computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py</code> (witness <code>computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json</code>, <code>f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

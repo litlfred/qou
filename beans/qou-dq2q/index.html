@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2: closed-form the sibling's cyclotomic-coefficient-asymmetry odd datum — run it over the trace field (cubic disc −23) / its ℚ(√−23) resolvent, NOT the ℚ(√−7) ladders [corrected 2026-08-11, qou-ynff] (qou-dq2q)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dq2q",
+  "dcterms:title": "T2: closed-form the sibling's cyclotomic-coefficient-asymmetry odd datum — run it over the trace field (cubic disc −23) / its ℚ(√−23) resolvent, NOT the ℚ(√−7) ladders [corrected 2026-08-11, qou-ynff]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T00:05:02Z",
+  "dcterms:modified": "2026-11-24T09:21:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dq2q--t2-closed-form-the-siblings-cyclotomic-coefficient.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** Open. The field premise was fixed by qou-ynff, and the closed-form computation has not been run.\n\nEvidence: Premise corrected by qou-ynff (completed): trace field disc −23 (`FiveTwoSumRuleIntegrand.lean:249 disc_eq_neg_23`). Commits a0417e9822/853560fde5 only retitled it, and no result exists.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n\n## 2026-11-15 — executed under owner ruling `Q-AVTQ-2 = 1` (PR #8063, absorbing `qou-ynff`, `qou-5gh6`, `qou-7lim`, `qou-ized`)\n\n- **Probe & Witness:** `computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py` & `computations/qbeta/five-two-disc-neg23-cyclotomic-asymmetry.witness.json`.\n- **Exact Discriminant $-23$ Resolvent & Bézout Inverse:** Proved the explicit ring isomorphism $K_{5_2} = \\mathbb{Q}(\\xi)/(\\xi^3 - 2\\xi^2 + 3\\xi - 1) \\cong \\mathbb{Q}(z)/(z^3 - z^2 + 1)$ via $\\xi = 1 - z^2$, $z = -\\xi^2 + \\xi - 1$, with $\\Delta = -23$ and quadratic resolvent $\\mathbb{Q}(\\sqrt{-23})$ ($h(-23)=3$, disjoint from $\\mathbb{Q}(\\sqrt{-7})$). Using the exact Bézout inverse $1/P'(\\xi_0) = (10\\xi_0^2 - 17\\xi_0 + 18)/23$ and Vieta saddle identity $(\\xi_1 - \\xi_2)^2 P'(\\xi_0)^2 = -23$, every $\\alpha = a + b\\xi + c\\xi^2 \\in K_{5_2}$ has exact bar-odd projection:\n  $$\\sigma_1(\\alpha) - \\sigma_2(\\alpha) = \\frac{(18b + 26c) - (17b + 22c)\\xi_0 + (10b + 17c)\\xi_0^2}{23}\\sqrt{-23}.$$\n  For the 1-loop invariant $P_1 = (-139 + 178\\xi - 65\\xi^2)/(4\\cdot 23)$, a factor of $23$ cancels in the numerator, yielding $\\Delta_{\\mathrm{odd}}(P_1) = \\frac{11(-10 + 7\\xi_0 - 8\\xi_0^2)}{4\\cdot 23^2}\\sqrt{-23} \\approx -0.2111457559i$.\n- **Masbaum Cyclotomic Coefficient Asymmetry:** For $C_{5_2,1}(q) = -(q^2+q^4)$, the normalized bar-odd/bar-even ratio is $\\rho_1(q) = O_1(q)/E_1(q) = \\frac{q^3-q^{-3}}{q^3+q^{-3}} = \\tanh(3\\ln q) \\approx 0.30318397$ at $q_0$, identically equal to the $H_3$ bare content asymmetry $x(c=3)$. Neither matches `S_muon`, `S_proton`, `Im_Vb`, or `X_req` without fitting.\n- **Lean 4 Formalization:** Added 8 sorry-free theorems to `folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSumRuleIntegrand.lean` (`fiveTwo_cubic_x_of_z_factorization`, `fiveTwo_deriv_bezout_identity`, `fiveTwo_resolvent_sq_poly_identity`, `fiveTwo_saddle_diff_sq`, `fiveTwo_saddle_diff_mul_deriv_sq_eq_neg_23`, `fiveTwo_barOdd_resolvent_basis`, `fiveTwo_oneLoop_barOdd_factorization`, `masbaum_c52_one_barOdd_ratio`, `disc_neg23_neg7_not_int_sq`). Held at `status: in-progress` pending PR #8063 merge and owner closure review.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8063 (50b246419cd)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dq2q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T2: closed-form the sibling's cyclotomic-coefficient-asymmetry odd datum — run it over the trace field (cubic disc −23) / its ℚ(√−23) resolvent, NOT the ℚ(√−7) ladders [corrected 2026-08-11, qou-ynff]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dq2q--t2-closed-form-the-siblings-cyclotomic-coefficient.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dq2q--t2-closed-form-the-siblings-cyclotomic-coefficient.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dq2q</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-19T00:05:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: OPEN.</strong> Open. The field premise was fixed by qou-ynff, and the closed-form computation has not been run.</p>
+<p>Evidence: Premise corrected by qou-ynff (completed): trace field disc −23 (<code>FiveTwoSumRuleIntegrand.lean:249 disc_eq_neg_23</code>). Commits a0417e9822/853560fde5 only retitled it, and no result exists.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-15 — executed under owner ruling <code>Q-AVTQ-2 = 1</code> (PR #8063, absorbing <code>qou-ynff</code>, <code>qou-5gh6</code>, <code>qou-7lim</code>, <code>qou-ized</code>)</h2>
+<ul>
+<li><strong>Probe &#x26; Witness:</strong> <code>computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py</code> &#x26; <code>computations/qbeta/five-two-disc-neg23-cyclotomic-asymmetry.witness.json</code>.</li>
+<li><strong>Exact Discriminant $-23$ Resolvent &#x26; Bézout Inverse:</strong> Proved the explicit ring isomorphism $K_{5_2} = \mathbb{Q}(\xi)/(\xi^3 - 2\xi^2 + 3\xi - 1) \cong \mathbb{Q}(z)/(z^3 - z^2 + 1)$ via $\xi = 1 - z^2$, $z = -\xi^2 + \xi - 1$, with $\Delta = -23$ and quadratic resolvent $\mathbb{Q}(\sqrt{-23})$ ($h(-23)=3$, disjoint from $\mathbb{Q}(\sqrt{-7})$). Using the exact Bézout inverse $1/P'(\xi_0) = (10\xi_0^2 - 17\xi_0 + 18)/23$ and Vieta saddle identity $(\xi_1 - \xi_2)^2 P'(\xi_0)^2 = -23$, every $\alpha = a + b\xi + c\xi^2 \in K_{5_2}$ has exact bar-odd projection:
+$$\sigma_1(\alpha) - \sigma_2(\alpha) = \frac{(18b + 26c) - (17b + 22c)\xi_0 + (10b + 17c)\xi_0^2}{23}\sqrt{-23}.$$
+For the 1-loop invariant $P_1 = (-139 + 178\xi - 65\xi^2)/(4\cdot 23)$, a factor of $23$ cancels in the numerator, yielding $\Delta_{\mathrm{odd}}(P_1) = \frac{11(-10 + 7\xi_0 - 8\xi_0^2)}{4\cdot 23^2}\sqrt{-23} \approx -0.2111457559i$.</li>
+<li><strong>Masbaum Cyclotomic Coefficient Asymmetry:</strong> For $C_{5_2,1}(q) = -(q^2+q^4)$, the normalized bar-odd/bar-even ratio is $\rho_1(q) = O_1(q)/E_1(q) = \frac{q^3-q^{-3}}{q^3+q^{-3}} = \tanh(3\ln q) \approx 0.30318397$ at $q_0$, identically equal to the $H_3$ bare content asymmetry $x(c=3)$. Neither matches <code>S_muon</code>, <code>S_proton</code>, <code>Im_Vb</code>, or <code>X_req</code> without fitting.</li>
+<li><strong>Lean 4 Formalization:</strong> Added 8 sorry-free theorems to <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSumRuleIntegrand.lean</code> (<code>fiveTwo_cubic_x_of_z_factorization</code>, <code>fiveTwo_deriv_bezout_identity</code>, <code>fiveTwo_resolvent_sq_poly_identity</code>, <code>fiveTwo_saddle_diff_sq</code>, <code>fiveTwo_saddle_diff_mul_deriv_sq_eq_neg_23</code>, <code>fiveTwo_barOdd_resolvent_basis</code>, <code>fiveTwo_oneLoop_barOdd_factorization</code>, <code>masbaum_c52_one_barOdd_ratio</code>, <code>disc_neg23_neg7_not_int_sq</code>). Held at <code>status: in-progress</code> pending PR #8063 merge and owner closure review.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #8063 (50b246419cd).</p>
+
+</section>
+</body>
+</html>

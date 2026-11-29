@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md still calls the SUPERSEDED muon value &quot;the frozen canonical pin&quot; — the anchor moved to CODATA 2022 by owner ruling on 2026-08-22 (qou-mpin)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mpin",
+  "dcterms:title": "AGENTS.md still calls the SUPERSEDED muon value \"the frozen canonical pin\" — the anchor moved to CODATA 2022 by owner ruling on 2026-08-22",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-29T12:05:00Z",
+  "dcterms:modified": "2026-09-03T04:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mpin--agents-md-still-calls-the-superseded-muon-value-canonical.md"
+  },
+  "dcterms:description": "Found while establishing whether the `Q0_FLIP: 2` red in\n`scripts/precision-gates.sh` was mine (it is not — see below). It nearly\nmisled me into \"fixing\" a witness that is correct.\n\n## The finding\n\n`qou_substrate.witness._q0_value_for_anchor(\"muon\")` now returns\n\n    1.109978595642739046681795129380001752700065561029011556974045769999095\n\nread from `computations/q-pinning-50-digit.witness.json`. That is the\n**CODATA-2022 lepton-tower derivation**. It was set deliberately by\n`fca08de7d29` (2026-08-22): *\"muon anchor -> CODATA 2022 (owner ruling):\nderive it, stop the self-certification\"*.\n\n**AGENTS.md has not caught up.** Its §\"q₀ anchor convention\" and the\n`muon_pin_three_values_probe.py` note still describe\n\n    1.1099785955573347…\n\nas *\"the frozen canonical pin\"*, and treat the CODATA-2022 value\n(`…56427390…`) as one of the two *alternatives* to it. Those roles are now\nreversed. Anything built on that labelling is affected:\n\n- the **counting table** (871 / 477 at ten digits vs 468 / 149 at the full\n  canonical literal) counts matches against the superseded literal, so\n  \"carries the muon fingerprint\" now means something different again;\n- the migration guidance's **rule 1** — *\"NEVER re-pin an anchor-DEFINING\n  witness\"* — reads as an absolute, and the owner has since overridden it\n  once, deliberately, with a derivation. The rule is still the right\n  default; what is stale is that it does not record the exception, so an\n  agent meeting the moved anchor concludes it is looking at the 2026-08-19\n  regression rather than at an owner ruling.\n\n## Why this is not a witness defect (the thing I nearly got wrong)\n\n`hadron-knot-table.witness.json` carries `q0Value =\n1.10997859555733471989…`, which is exactly the value AGENTS.md calls\ncanonical. Against the live anchor it reads as a **flip**. My first\nreading was that the *audit's* expectation looked questionable, since it\ndisagreed with the documented canonical pin. That was backwards: the\naudit is right and the document is stale.\n\nThe two live flips are the tail of an in-progress, owner-sanctioned drain\n(`cfe73b8eb5f`, 2026-08-28, *\"re-run the flip producers at the derived\nanchor — Q0_FLIP 83 -> …\"*), not new breakage:\n\n| witness | anchor | q0Value | reading |\n|---|---|---|---|\n| `a-K-via-lp-dual-hecke-basis` | muon | `1.10997858275138…` | the **proton** pin under a muon label — a genuine straddle |\n| `hadron-knot-table` | muon | `1.10997859555733…` | the **superseded** muon pin — awaiting the drain |\n\nNeither is touched by any branch of mine. Last touched by `ce4eb6b3ba0`\nand `bc8131bd58e` respectively, both other sessions.\n\n## What to do\n\nNot a code change. The decision is **which text in AGENTS.md to correct\nand how far to go**, and it belongs to the owner because AGENTS.md is the\ninstruction file every agent reads:\n\n1. **Minimal** — relabel: CODATA-2022 becomes the canonical muon pin,\n   `…55573347…` becomes the superseded one. Cheap, no counts re-measured,\n   leaves the counting table quoting a literal nobody should match on.\n2. **Minimal + re-measure** — also re-run\n   `muon_pin_three_values_probe.py` and replace the 871/477/468/149 table.\n   Costs one probe run; makes the table mean what it says again.\n3. **Also record the exception to rule 1** — one sentence noting the\n   anchor-defining witness WAS re-pinned once, on 2026-08-22, by owner\n   ruling, and that the prohibition is a default rather than an absolute.\n   This is the one that prevents the specific misreading that produced\n   this bean.\n\n**Recommendation (judgement, not a finding): 1 + 3.** They are the two\nthat stop an agent drawing the wrong conclusion; the re-measure in 2 is\nworth doing but is a separate, larger pass and nothing depends on it\ntoday.\n\n**Default if nothing is done:** nothing breaks. The anchor is correct, the\ndrain continues, and agents keep meeting a document that names the\nsuperseded value canonical — which cost this session about twenty minutes\nand one wrong intermediate conclusion.\n\n\n---\n\n## 2026-09-03 — CLOSED. Fixed by someone else, four days ago.\n\nRe-measured on `main` (`d502ed06ce9`). **The condition this bean describes no\nlonger exists**, and had already stopped existing before anyone read the bean.\n\n`fffa742dce8` — *\"correct(muon): the anchor was already migrated — my ruling\nblock described a tree state false since 2026-08-28\"* — relabelled every site.\nMeasured now:\n\n    grep -c 'frozen canonical pin' AGENTS.md   ->  0\n\nThe three surviving mentions of the literal `1.1099785955573347` now read\n**\"former frozen pin (retired)\"**, **\"then-canonical frozen pin\"**, and\n**\"the then-canonical pin only\"**. All past tense, all correctly scoped. The\nlive muon anchor still resolves to the CODATA-2022 derivation\n`1.109978595642739…`, exactly as this bean reported — so the *fact* was right;\nonly the *defect* is gone.\n\n**My own recommendation on this bean was option 1 + option 3** (relabel, plus\none sentence recording that the \"NEVER re-pin an anchor-DEFINING witness\" rule\nhas a sanctioned exception). Option 1 is done by the above. **Option 3 was not\ndone and is not being carried forward** — the rule still reads as an absolute\nat its one site, and the 2026-08-22 ruling is recorded two sections away rather\nthan beside it. That is a much weaker version of the original problem (a reader\nwho follows the cross-reference gets the right answer), so it does not justify\nkeeping a high-priority bean open. If it bites someone, re-open with the\nincident attached rather than on this bean's speculation.\n\n### The part worth keeping\n\n**I misread my own measurement while checking this.** The verification printed\n\n    === does AGENTS.md still call it the frozen canonical pin? ===\n    4\n\nand I reported the bean as still live. The `4` was the count of the *literal\nvalue*; the `grep -o 'frozen canonical pin'` on the next line printed **nothing**,\nwhich was the actual answer to the question asked. Two greps, one number\nprinted, and the number that appeared belonged to the question I was not asking.\n\nThat is this bean's own subject — a stale label read as current — committed\nwhile re-checking a bean about stale labels. **When a check prints fewer\nresults than it ran, the silent one is the answer.**\n\n**And a bean left open past its fix becomes the thing it warned about.** This\none sat `todo` for four days describing a tree state that was false when it was\nwritten down. Anyone actioning it would have \"fixed\" correct text."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mpin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>AGENTS.md still calls the SUPERSEDED muon value &quot;the frozen canonical pin&quot; — the anchor moved to CODATA 2022 by owner ruling on 2026-08-22</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mpin--agents-md-still-calls-the-superseded-muon-value-canonical.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mpin--agents-md-still-calls-the-superseded-muon-value-canonical.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mpin</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T12:05:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T04:20:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while establishing whether the <code>Q0_FLIP: 2</code> red in
+<code>scripts/precision-gates.sh</code> was mine (it is not — see below). It nearly
+misled me into "fixing" a witness that is correct.</p>
+<h2>The finding</h2>
+<p><code>qou_substrate.witness._q0_value_for_anchor("muon")</code> now returns</p>
+<pre><code>1.109978595642739046681795129380001752700065561029011556974045769999095
+</code></pre>
+<p>read from <code>computations/q-pinning-50-digit.witness.json</code>. That is the
+<strong>CODATA-2022 lepton-tower derivation</strong>. It was set deliberately by
+<code>fca08de7d29</code> (2026-08-22): <em>"muon anchor -> CODATA 2022 (owner ruling):
+derive it, stop the self-certification"</em>.</p>
+<p><strong>AGENTS.md has not caught up.</strong> Its §"q₀ anchor convention" and the
+<code>muon_pin_three_values_probe.py</code> note still describe</p>
+<pre><code>1.1099785955573347…
+</code></pre>
+<p>as <em>"the frozen canonical pin"</em>, and treat the CODATA-2022 value
+(<code>…56427390…</code>) as one of the two <em>alternatives</em> to it. Those roles are now
+reversed. Anything built on that labelling is affected:</p>
+<ul>
+<li>the <strong>counting table</strong> (871 / 477 at ten digits vs 468 / 149 at the full
+canonical literal) counts matches against the superseded literal, so
+"carries the muon fingerprint" now means something different again;</li>
+<li>the migration guidance's <strong>rule 1</strong> — <em>"NEVER re-pin an anchor-DEFINING
+witness"</em> — reads as an absolute, and the owner has since overridden it
+once, deliberately, with a derivation. The rule is still the right
+default; what is stale is that it does not record the exception, so an
+agent meeting the moved anchor concludes it is looking at the 2026-08-19
+regression rather than at an owner ruling.</li>
+</ul>
+<h2>Why this is not a witness defect (the thing I nearly got wrong)</h2>
+<p><code>hadron-knot-table.witness.json</code> carries <code>q0Value = 1.10997859555733471989…</code>, which is exactly the value AGENTS.md calls
+canonical. Against the live anchor it reads as a <strong>flip</strong>. My first
+reading was that the <em>audit's</em> expectation looked questionable, since it
+disagreed with the documented canonical pin. That was backwards: the
+audit is right and the document is stale.</p>
+<p>The two live flips are the tail of an in-progress, owner-sanctioned drain
+(<code>cfe73b8eb5f</code>, 2026-08-28, <em>"re-run the flip producers at the derived
+anchor — Q0_FLIP 83 -> …"</em>), not new breakage:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>anchor</th>
+<th>q0Value</th>
+<th>reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a-K-via-lp-dual-hecke-basis</code></td>
+<td>muon</td>
+<td><code>1.10997858275138…</code></td>
+<td>the <strong>proton</strong> pin under a muon label — a genuine straddle</td>
+</tr>
+<tr>
+<td><code>hadron-knot-table</code></td>
+<td>muon</td>
+<td><code>1.10997859555733…</code></td>
+<td>the <strong>superseded</strong> muon pin — awaiting the drain</td>
+</tr>
+</tbody>
+</table>
+<p>Neither is touched by any branch of mine. Last touched by <code>ce4eb6b3ba0</code>
+and <code>bc8131bd58e</code> respectively, both other sessions.</p>
+<h2>What to do</h2>
+<p>Not a code change. The decision is <strong>which text in AGENTS.md to correct
+and how far to go</strong>, and it belongs to the owner because AGENTS.md is the
+instruction file every agent reads:</p>
+<ol>
+<li><strong>Minimal</strong> — relabel: CODATA-2022 becomes the canonical muon pin,
+<code>…55573347…</code> becomes the superseded one. Cheap, no counts re-measured,
+leaves the counting table quoting a literal nobody should match on.</li>
+<li><strong>Minimal + re-measure</strong> — also re-run
+<code>muon_pin_three_values_probe.py</code> and replace the 871/477/468/149 table.
+Costs one probe run; makes the table mean what it says again.</li>
+<li><strong>Also record the exception to rule 1</strong> — one sentence noting the
+anchor-defining witness WAS re-pinned once, on 2026-08-22, by owner
+ruling, and that the prohibition is a default rather than an absolute.
+This is the one that prevents the specific misreading that produced
+this bean.</li>
+</ol>
+<p><strong>Recommendation (judgement, not a finding): 1 + 3.</strong> They are the two
+that stop an agent drawing the wrong conclusion; the re-measure in 2 is
+worth doing but is a separate, larger pass and nothing depends on it
+today.</p>
+<p><strong>Default if nothing is done:</strong> nothing breaks. The anchor is correct, the
+drain continues, and agents keep meeting a document that names the
+superseded value canonical — which cost this session about twenty minutes
+and one wrong intermediate conclusion.</p>
+<hr>
+<h2>2026-09-03 — CLOSED. Fixed by someone else, four days ago.</h2>
+<p>Re-measured on <code>main</code> (<code>d502ed06ce9</code>). <strong>The condition this bean describes no
+longer exists</strong>, and had already stopped existing before anyone read the bean.</p>
+<p><code>fffa742dce8</code> — <em>"correct(muon): the anchor was already migrated — my ruling
+block described a tree state false since 2026-08-28"</em> — relabelled every site.
+Measured now:</p>
+<pre><code>grep -c 'frozen canonical pin' AGENTS.md   ->  0
+</code></pre>
+<p>The three surviving mentions of the literal <code>1.1099785955573347</code> now read
+<strong>"former frozen pin (retired)"</strong>, <strong>"then-canonical frozen pin"</strong>, and
+<strong>"the then-canonical pin only"</strong>. All past tense, all correctly scoped. The
+live muon anchor still resolves to the CODATA-2022 derivation
+<code>1.109978595642739…</code>, exactly as this bean reported — so the <em>fact</em> was right;
+only the <em>defect</em> is gone.</p>
+<p><strong>My own recommendation on this bean was option 1 + option 3</strong> (relabel, plus
+one sentence recording that the "NEVER re-pin an anchor-DEFINING witness" rule
+has a sanctioned exception). Option 1 is done by the above. <strong>Option 3 was not
+done and is not being carried forward</strong> — the rule still reads as an absolute
+at its one site, and the 2026-08-22 ruling is recorded two sections away rather
+than beside it. That is a much weaker version of the original problem (a reader
+who follows the cross-reference gets the right answer), so it does not justify
+keeping a high-priority bean open. If it bites someone, re-open with the
+incident attached rather than on this bean's speculation.</p>
+<h3>The part worth keeping</h3>
+<p><strong>I misread my own measurement while checking this.</strong> The verification printed</p>
+<pre><code>=== does AGENTS.md still call it the frozen canonical pin? ===
+4
+</code></pre>
+<p>and I reported the bean as still live. The <code>4</code> was the count of the <em>literal
+value</em>; the <code>grep -o 'frozen canonical pin'</code> on the next line printed <strong>nothing</strong>,
+which was the actual answer to the question asked. Two greps, one number
+printed, and the number that appeared belonged to the question I was not asking.</p>
+<p>That is this bean's own subject — a stale label read as current — committed
+while re-checking a bean about stale labels. <strong>When a check prints fewer
+results than it ran, the silent one is the answer.</strong></p>
+<p><strong>And a bean left open past its fix becomes the thing it warned about.</strong> This
+one sat <code>todo</code> for four days describing a tree state that was false when it was
+written down. Anyone actioning it would have "fixed" correct text.</p>
+
+</section>
+</body>
+</html>

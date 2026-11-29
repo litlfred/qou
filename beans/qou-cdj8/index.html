@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sync-qou-mass-vendor checks 42 .py and ignores 157 .witness.json — 122 disagree with source on the q0 pin (qou-cdj8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cdj8",
+  "dcterms:title": "sync-qou-mass-vendor checks 42 .py and ignores 157 .witness.json — 122 disagree with source on the q0 pin",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T21:44:29Z",
+  "dcterms:modified": "2026-11-22T21:43:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdj8--sync-qou-mass-vendor-checks-42-py-and-ignores-157.md"
+  },
+  "dcterms:description": "Split from `qou-hp3g`, whose sync-drift half turned out already fixed\n(`e4906af5a4c`) and whose title I had to retract. This is the half that is real.\n\n## The defect\n\n`scripts/sync-qou-mass-vendor.py` `--check`/`--apply` iterate `cone` and\ncompare `VENDOR / f\"{mod}.py\"` — **Python modules only**. It reports\n\n    vendored copies are in sync (42 modules)\n\nwhile **157 tracked `*.witness.json` under `qou-mass/src` are compared to\nnothing.** A gate that reports success without examining the thing that drifted.\n\n`required_witnesses()` (line ~195) already computes which witnesses the\nvendored modules load at runtime; its result feeds a `--list` report, not the\ncomparison. So the design anticipated the data files — the check just never\nconsumed it.\n\n## Measured (current main, 157/157 have a computations/ twin)\n\n| | count |\n|---|---|\n| identical raw-float64 count | 34 |\n| differing | 123 |\n| mirror dirtier than source | 17 |\n| **mirror/source disagree on q₀ pin** | **122** |\n\nWorked case — `canonical-mass-table-extended.witness.json`:\n\n    mirror  1af7d4b7a04  2026-08-15  \"qou-mass v1.0.0\"          33 f64   MUON\n    source  da2968cc335  2026-08-19  \"first witnesses at the    0 f64    PROTON\n                                       proton pin\"\n\nFour days stale, and on the anchor the 2026-08-07 owner directive superseded\n(reaffirmed R2, 2026-08-15). The float64 gap is a CONSEQUENCE of the staleness,\nnot the sync introducing error — the sync never writes these files at all.\n\n## Blast radius — narrow, and must stay stated that way\n\n`qou-mass` is **not published** (AGENTS.md: 404 on PyPI, no dist/, no publish\nstep). No external consumers. Exposure is the **5 in-repo importers**. Do not\nwrite this up as researchers receiving wrong numbers.\n\n## Plan\n\n1. Extend `--check` to compare the witness JSONs `required_witnesses()`\n   already identifies, so the gate covers what it ships.\n2. Show it fires (plant/detect/restore), as with the .py half.\n3. Re-sync the data and confirm the q₀ disagreement goes to 0.\n4. Precision preflight on the result — re-syncing changes what the package\n   carries, so the raw-float64 posture must be measured after, not assumed.\n\n\n\n---\n\n## CORRECTED after reading the script properly\n\nTwo of my own claims above were wrong and are retracted:\n\n1. **\"157 witness JSONs are compared to nothing\" — FALSE.** There IS a witness\n   loop (line ~246, `for name, src in wits.items()`). The check covers the 18\n   witnesses `required_witnesses()` scrapes from cone-module source. The\n   uncovered count is **122**, not 157 and not 139.\n\n   139 would be 157 − 18. It is 122 because **17 names exist in both the\n   package root and `data/`**, so a name-based match credits the `data/` twin\n   with the root copy's check. That collapse turned out to be the sharper\n   finding.\n\n2. **\"122 disagree on the q₀ pin\" — true but overstated.** Split by class:\n\n   | | n |\n   |---|---|\n   | mirror ABSENT / source proton — predates the #4020 anchor convention | 120 |\n   | ambiguous / absent — noise | 1 |\n   | **actively contradicting (both record a pin, they differ)** | **1** |\n\n   Exactly one file contradicts its source: `canonical-mass-table-extended`,\n   mirror **muon**, source **proton**. The 120 are stale and unlabelled, not\n   wrong. The isotope shards are 2026-05-19 copies from the same producer,\n   predating both anchor recording and the `environment` block.\n\n## The finding that survives\n\n**Duplicate shadows.** 17 witnesses exist in both the package root and `data/`.\nThe script's own header explains witnesses MUST sit in the root because the\nvendored modules resolve there, and that a `data/` placement \"makes every one\nof them FileNotFoundError\" — so these copies are unreachable at runtime. They\ncannot fail loudly; they just sit there being read by humans. **2 of the 17 are\ndivergent:**\n\n    q-pinning-50-digit.witness.json      root 2026-08-21  data/ 2026-07-18\n    atomic-tr-m-mpfr-50dps.witness.json  root 2026-08-19  data/ 2026-08-10\n\n`q-pinning-50-digit` is the substrate modulus record, present in two versions a\nmonth apart.\n\n**And nothing runs the gate.** Grepped every `.sh`/`.yml`: no workflow, no gate\narray invokes `sync-qou-mass-vendor.py`, while AGENTS.md calls `--check` \"the\ngate\". Fourth instance of the qou-j6gb pattern. This is why `qou-wpp2` saw it\ngo red again four days after the ratchet was built.\n\n## Done\n\n`--check` now reports its own coverage instead of implying completeness:\nmodule + witness counts, the uncovered count, and the shadowed/divergent pairs.\nShown to track reality, not print constants: resolving one shadow moved\ndivergent 2→1, removing one moved pairs 17→16, both restored.\n\nReported rather than deleted, following the script's existing `orphans`\nconvention — removing a shipped file is an API decision this script should not\nmake silently.\n\n## NOT done — needs a decision, not a sweep\n\nRe-syncing the 122 or deleting the 17 shadows changes what the package carries\nand is a package-design call (the script header already tracks a separate item\nabout a package-aware resolver so vendored data could live under `data/`).\nWiring `--check` into a gate array is likewise a decision — `precision-gates.sh`\nis the NO-FLOAT64 family and this is not that.\n\n\n---\n\n## ALL THREE DONE (owner directed both decisions, 2026-08-22) — c8661cc6edd\n\n**1. Wired into `scripts/staleness-gates.sh`, BLOCKING.** That array, not\n`precision-gates.sh`: this is a copy whose source moved and was never\nregenerated, which is exactly the staleness family's stated purpose, and nothing\nabout it is float64. Blocking from the start rather than advisory because it is\nGREEN on arrival — the red-on-arrival objection does not apply.\n\n**2. Re-synced the 122.** `extra_witnesses()` covers `data/` + `data/isotopes/`,\nwhich had no sync path at all. Synced IN PLACE, not into the package root: these\nare not resolved by the modules, so the root placement constraint does not apply\nand moving them would change import paths for nothing.\n\n**3. Deprecated the 17 shadows** to `data/_deprecated/` with a README, via\n`git mv`. Not deleted — removing a shipped file is an API decision, matching the\nscript's `orphans` posture. `_deprecated` is the existing repo convention and\nthe sync already skipped it.\n\n### Measured effect, BOTH directions\n\n    q0Anchor recorded    8 -> 128 of 140 witnesses\n    raw float64 fields   32,883 -> 44,937\n\n**The float64 count went UP by 12,054 and that is not a regression introduced\nhere.** The three-month-old copies were *smaller than the sources they mirror*,\nso syncing to truth imports float64 those sources already carry — a backlog\nowned by the producing arcs and already tolerated at source by the corpus\nbaseline. The alternative was keeping copies that looked cleaner only because\nthey were stale. Recorded rather than buried: a naive reading of the ratchet\nwould score this as a 12k-field regression.\n\n### Verification\n\n- Coverage: 42 modules + 18 cone + 122 package-data, **0 uncovered**.\n- **Fires through the runner, on both halves** — planted drift in a vendored\n  module → RED naming the gate; planted drift in `data/isotopes/` (the half\n  that had no coverage at all) → RED naming\n  `canonical-isotope-witness-Z01.witness.json`; clean before and after.\n- `precision-gates.sh`: all blocking gates green.\n- `staleness-gates.sh` exits 1 at baseline on **two pre-existing reds**\n  (`scriptHash + upstream drift`, `q0 constant staleness`). Verified on clean\n  `origin/main`: identical two reds, so neither is mine — in particular the\n  re-sync did NOT cause the q0 one, which was the obvious suspicion given it\n  changed 122 anchors.\n\n### One artifact caught before it landed\n\n`git add -A` swept in `witness-raw-float64--qou-mass-src-audit.witness.json`,\na byproduct of my own before/after measurement on a scan root no gate runs. It\nhad already bumped `Q0_AUDIT_EXEMPT` 75 → 76 in the anchor audit. Removed from\nthe commit and the audit reverted to 75. Same class as the `docs-audits`\nbyproduct caught earlier in this arc.\n\n\n---\n\n## Status measurement 2026-08-25 (PR #5750) — plan step 1 has LANDED\n\n`--check` on current `main` now compares the witness JSONs, not just the 42\n`.py`. Its output reports \"N modules, N witness JSON, N package-data witness\nJSON\", and the drift list is:\n\n    MISSING (3):  canonical_braid_marshalling, closed_form_tau_M,\n                  y_lambda_wenzl_bridge\n    DRIFTED (23): 21x data/isotopes/canonical-isotope-witness-Z00..Z20.witness.json\n                  _li_2_q_util, mass_at_3A_proper\n\nSo the 21 isotope witnesses in that list are exactly the data files this bean\nwas opened because the gate ignored. **The gate is now consuming\n`required_witnesses()`** — step 1 is done; steps 2 and 3 (show it fires; re-sync\nand drive the q0 disagreement to 0) are what remain.\n\nTwo facts for whoever picks up step 3:\n\n- **`--apply` is safe to run.** Measured with the tree restored between runs:\n  it creates all 3 MISSING modules (43 -> 46 `.py`) and re-syncs the 23, and the\n  facade's outputs are byte-identical before and after\n  (`compute_tr_M(1,1)` = `0.575172243917761909602476197451075851381081919999999859357794`;\n  `predict('2H')` = 2.24882079790130897938677662750706076622009277343750 MeV;\n  `predict('4He')` = 29.9556772795328825980939333878037777219596194454563 MeV).\n  A relayed claim that `--apply` now breaks the package on `load_q_50dps` did\n  not reproduce; the correction is appended to `qou-hp3g`.\n- **The 23 count is independent of in-flight branch edits.** PR #5750 edits\n  `computations/_li_2_q_util.py`, which is in the cone. Re-running `--check`\n  against `origin/main`'s copy of that file still gives 23, so `_li_2_q_util`\n  was already drifted and the branch did not inflate the number.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\nIn-progress in Round 102 PR litlfred/qou#8453.\n\n## 2026-11-22 — CLOSED: all four plan steps landed; the one live drift is qou-wpp2's (bean-hygiene wave 2, pass 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `9f883a2d02`.\n\n**Applicability:** packaging/staleness tooling. The mirror copies whatever its sources hold, so the current pin rulings (proton default, CODATA 2022 muon) carry through without this bean taking a position. No retired premise.\n\n- Step 1 (compare witness JSONs): landed (PR #5750; the 2026-08-25 section).\n- Step 2 (it fires): it fires on main today. `python3 scripts/sync-qou-mass-vendor.py --check` reports `DRIFTED from source (1): data/canonical-mass-table-extended.witness.json`, exiting non-zero.\n- Step 3 (re-sync): done in `c8661cc6edd` (the 2026-08-22 section). The 2026-08-25 backlog of 3 missing + 23 drifted is gone; only the one file above remains, and its source was re-run today (`b3d9e750da`).\n- Wired blocking into `scripts/staleness-gates.sh` (same section).\n\nThe single remaining drift is the same item **qou-wpp2** now carries (noted there today), so closing this one avoids two carriers for one `--apply`. The \"Round 102\" line above (PR #8453) is a vacuous batch PR."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-cdj8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>sync-qou-mass-vendor checks 42 .py and ignores 157 .witness.json — 122 disagree with source on the q0 pin</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdj8--sync-qou-mass-vendor-checks-42-py-and-ignores-157.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cdj8--sync-qou-mass-vendor-checks-42-py-and-ignores-157.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cdj8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T21:44:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:43:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split from <code>qou-hp3g</code>, whose sync-drift half turned out already fixed
+(<code>e4906af5a4c</code>) and whose title I had to retract. This is the half that is real.</p>
+<h2>The defect</h2>
+<p><code>scripts/sync-qou-mass-vendor.py</code> <code>--check</code>/<code>--apply</code> iterate <code>cone</code> and
+compare <code>VENDOR / f"{mod}.py"</code> — <strong>Python modules only</strong>. It reports</p>
+<pre><code>vendored copies are in sync (42 modules)
+</code></pre>
+<p>while <strong>157 tracked <code>*.witness.json</code> under <code>qou-mass/src</code> are compared to
+nothing.</strong> A gate that reports success without examining the thing that drifted.</p>
+<p><code>required_witnesses()</code> (line ~195) already computes which witnesses the
+vendored modules load at runtime; its result feeds a <code>--list</code> report, not the
+comparison. So the design anticipated the data files — the check just never
+consumed it.</p>
+<h2>Measured (current main, 157/157 have a computations/ twin)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>identical raw-float64 count</td>
+<td>34</td>
+</tr>
+<tr>
+<td>differing</td>
+<td>123</td>
+</tr>
+<tr>
+<td>mirror dirtier than source</td>
+<td>17</td>
+</tr>
+<tr>
+<td><strong>mirror/source disagree on q₀ pin</strong></td>
+<td><strong>122</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Worked case — <code>canonical-mass-table-extended.witness.json</code>:</p>
+<pre><code>mirror  1af7d4b7a04  2026-08-15  "qou-mass v1.0.0"          33 f64   MUON
+source  da2968cc335  2026-08-19  "first witnesses at the    0 f64    PROTON
+                                   proton pin"
+</code></pre>
+<p>Four days stale, and on the anchor the 2026-08-07 owner directive superseded
+(reaffirmed R2, 2026-08-15). The float64 gap is a CONSEQUENCE of the staleness,
+not the sync introducing error — the sync never writes these files at all.</p>
+<h2>Blast radius — narrow, and must stay stated that way</h2>
+<p><code>qou-mass</code> is <strong>not published</strong> (AGENTS.md: 404 on PyPI, no dist/, no publish
+step). No external consumers. Exposure is the <strong>5 in-repo importers</strong>. Do not
+write this up as researchers receiving wrong numbers.</p>
+<h2>Plan</h2>
+<ol>
+<li>Extend <code>--check</code> to compare the witness JSONs <code>required_witnesses()</code>
+already identifies, so the gate covers what it ships.</li>
+<li>Show it fires (plant/detect/restore), as with the .py half.</li>
+<li>Re-sync the data and confirm the q₀ disagreement goes to 0.</li>
+<li>Precision preflight on the result — re-syncing changes what the package
+carries, so the raw-float64 posture must be measured after, not assumed.</li>
+</ol>
+<hr>
+<h2>CORRECTED after reading the script properly</h2>
+<p>Two of my own claims above were wrong and are retracted:</p>
+<ol>
+<li>
+<p><strong>"157 witness JSONs are compared to nothing" — FALSE.</strong> There IS a witness
+loop (line ~246, <code>for name, src in wits.items()</code>). The check covers the 18
+witnesses <code>required_witnesses()</code> scrapes from cone-module source. The
+uncovered count is <strong>122</strong>, not 157 and not 139.</p>
+<p>139 would be 157 − 18. It is 122 because <strong>17 names exist in both the
+package root and <code>data/</code></strong>, so a name-based match credits the <code>data/</code> twin
+with the root copy's check. That collapse turned out to be the sharper
+finding.</p>
+</li>
+<li>
+<p><strong>"122 disagree on the q₀ pin" — true but overstated.</strong> Split by class:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mirror ABSENT / source proton — predates the #4020 anchor convention</td>
+<td>120</td>
+</tr>
+<tr>
+<td>ambiguous / absent — noise</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>actively contradicting (both record a pin, they differ)</strong></td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Exactly one file contradicts its source: <code>canonical-mass-table-extended</code>,
+mirror <strong>muon</strong>, source <strong>proton</strong>. The 120 are stale and unlabelled, not
+wrong. The isotope shards are 2026-05-19 copies from the same producer,
+predating both anchor recording and the <code>environment</code> block.</p>
+</li>
+</ol>
+<h2>The finding that survives</h2>
+<p><strong>Duplicate shadows.</strong> 17 witnesses exist in both the package root and <code>data/</code>.
+The script's own header explains witnesses MUST sit in the root because the
+vendored modules resolve there, and that a <code>data/</code> placement "makes every one
+of them FileNotFoundError" — so these copies are unreachable at runtime. They
+cannot fail loudly; they just sit there being read by humans. <strong>2 of the 17 are
+divergent:</strong></p>
+<pre><code>q-pinning-50-digit.witness.json      root 2026-08-21  data/ 2026-07-18
+atomic-tr-m-mpfr-50dps.witness.json  root 2026-08-19  data/ 2026-08-10
+</code></pre>
+<p><code>q-pinning-50-digit</code> is the substrate modulus record, present in two versions a
+month apart.</p>
+<p><strong>And nothing runs the gate.</strong> Grepped every <code>.sh</code>/<code>.yml</code>: no workflow, no gate
+array invokes <code>sync-qou-mass-vendor.py</code>, while AGENTS.md calls <code>--check</code> "the
+gate". Fourth instance of the qou-j6gb pattern. This is why <code>qou-wpp2</code> saw it
+go red again four days after the ratchet was built.</p>
+<h2>Done</h2>
+<p><code>--check</code> now reports its own coverage instead of implying completeness:
+module + witness counts, the uncovered count, and the shadowed/divergent pairs.
+Shown to track reality, not print constants: resolving one shadow moved
+divergent 2→1, removing one moved pairs 17→16, both restored.</p>
+<p>Reported rather than deleted, following the script's existing <code>orphans</code>
+convention — removing a shipped file is an API decision this script should not
+make silently.</p>
+<h2>NOT done — needs a decision, not a sweep</h2>
+<p>Re-syncing the 122 or deleting the 17 shadows changes what the package carries
+and is a package-design call (the script header already tracks a separate item
+about a package-aware resolver so vendored data could live under <code>data/</code>).
+Wiring <code>--check</code> into a gate array is likewise a decision — <code>precision-gates.sh</code>
+is the NO-FLOAT64 family and this is not that.</p>
+<hr>
+<h2>ALL THREE DONE (owner directed both decisions, 2026-08-22) — c8661cc6edd</h2>
+<p><strong>1. Wired into <code>scripts/staleness-gates.sh</code>, BLOCKING.</strong> That array, not
+<code>precision-gates.sh</code>: this is a copy whose source moved and was never
+regenerated, which is exactly the staleness family's stated purpose, and nothing
+about it is float64. Blocking from the start rather than advisory because it is
+GREEN on arrival — the red-on-arrival objection does not apply.</p>
+<p><strong>2. Re-synced the 122.</strong> <code>extra_witnesses()</code> covers <code>data/</code> + <code>data/isotopes/</code>,
+which had no sync path at all. Synced IN PLACE, not into the package root: these
+are not resolved by the modules, so the root placement constraint does not apply
+and moving them would change import paths for nothing.</p>
+<p><strong>3. Deprecated the 17 shadows</strong> to <code>data/_deprecated/</code> with a README, via
+<code>git mv</code>. Not deleted — removing a shipped file is an API decision, matching the
+script's <code>orphans</code> posture. <code>_deprecated</code> is the existing repo convention and
+the sync already skipped it.</p>
+<h3>Measured effect, BOTH directions</h3>
+<pre><code>q0Anchor recorded    8 -> 128 of 140 witnesses
+raw float64 fields   32,883 -> 44,937
+</code></pre>
+<p><strong>The float64 count went UP by 12,054 and that is not a regression introduced
+here.</strong> The three-month-old copies were <em>smaller than the sources they mirror</em>,
+so syncing to truth imports float64 those sources already carry — a backlog
+owned by the producing arcs and already tolerated at source by the corpus
+baseline. The alternative was keeping copies that looked cleaner only because
+they were stale. Recorded rather than buried: a naive reading of the ratchet
+would score this as a 12k-field regression.</p>
+<h3>Verification</h3>
+<ul>
+<li>Coverage: 42 modules + 18 cone + 122 package-data, <strong>0 uncovered</strong>.</li>
+<li><strong>Fires through the runner, on both halves</strong> — planted drift in a vendored
+module → RED naming the gate; planted drift in <code>data/isotopes/</code> (the half
+that had no coverage at all) → RED naming
+<code>canonical-isotope-witness-Z01.witness.json</code>; clean before and after.</li>
+<li><code>precision-gates.sh</code>: all blocking gates green.</li>
+<li><code>staleness-gates.sh</code> exits 1 at baseline on <strong>two pre-existing reds</strong>
+(<code>scriptHash + upstream drift</code>, <code>q0 constant staleness</code>). Verified on clean
+<code>origin/main</code>: identical two reds, so neither is mine — in particular the
+re-sync did NOT cause the q0 one, which was the obvious suspicion given it
+changed 122 anchors.</li>
+</ul>
+<h3>One artifact caught before it landed</h3>
+<p><code>git add -A</code> swept in <code>witness-raw-float64--qou-mass-src-audit.witness.json</code>,
+a byproduct of my own before/after measurement on a scan root no gate runs. It
+had already bumped <code>Q0_AUDIT_EXEMPT</code> 75 → 76 in the anchor audit. Removed from
+the commit and the audit reverted to 75. Same class as the <code>docs-audits</code>
+byproduct caught earlier in this arc.</p>
+<hr>
+<h2>Status measurement 2026-08-25 (PR #5750) — plan step 1 has LANDED</h2>
+<p><code>--check</code> on current <code>main</code> now compares the witness JSONs, not just the 42
+<code>.py</code>. Its output reports "N modules, N witness JSON, N package-data witness
+JSON", and the drift list is:</p>
+<pre><code>MISSING (3):  canonical_braid_marshalling, closed_form_tau_M,
+              y_lambda_wenzl_bridge
+DRIFTED (23): 21x data/isotopes/canonical-isotope-witness-Z00..Z20.witness.json
+              _li_2_q_util, mass_at_3A_proper
+</code></pre>
+<p>So the 21 isotope witnesses in that list are exactly the data files this bean
+was opened because the gate ignored. <strong>The gate is now consuming
+<code>required_witnesses()</code></strong> — step 1 is done; steps 2 and 3 (show it fires; re-sync
+and drive the q0 disagreement to 0) are what remain.</p>
+<p>Two facts for whoever picks up step 3:</p>
+<ul>
+<li><strong><code>--apply</code> is safe to run.</strong> Measured with the tree restored between runs:
+it creates all 3 MISSING modules (43 -> 46 <code>.py</code>) and re-syncs the 23, and the
+facade's outputs are byte-identical before and after
+(<code>compute_tr_M(1,1)</code> = <code>0.575172243917761909602476197451075851381081919999999859357794</code>;
+<code>predict('2H')</code> = 2.24882079790130897938677662750706076622009277343750 MeV;
+<code>predict('4He')</code> = 29.9556772795328825980939333878037777219596194454563 MeV).
+A relayed claim that <code>--apply</code> now breaks the package on <code>load_q_50dps</code> did
+not reproduce; the correction is appended to <code>qou-hp3g</code>.</li>
+<li><strong>The 23 count is independent of in-flight branch edits.</strong> PR #5750 edits
+<code>computations/_li_2_q_util.py</code>, which is in the cone. Re-running <code>--check</code>
+against <code>origin/main</code>'s copy of that file still gives 23, so <code>_li_2_q_util</code>
+was already drifted and the branch did not inflate the number.</li>
+</ul>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<p>In-progress in Round 102 PR litlfred/qou#8453.</p>
+<h2>2026-11-22 — CLOSED: all four plan steps landed; the one live drift is qou-wpp2's (bean-hygiene wave 2, pass 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
+<p><strong>Applicability:</strong> packaging/staleness tooling. The mirror copies whatever its sources hold, so the current pin rulings (proton default, CODATA 2022 muon) carry through without this bean taking a position. No retired premise.</p>
+<ul>
+<li>Step 1 (compare witness JSONs): landed (PR #5750; the 2026-08-25 section).</li>
+<li>Step 2 (it fires): it fires on main today. <code>python3 scripts/sync-qou-mass-vendor.py --check</code> reports <code>DRIFTED from source (1): data/canonical-mass-table-extended.witness.json</code>, exiting non-zero.</li>
+<li>Step 3 (re-sync): done in <code>c8661cc6edd</code> (the 2026-08-22 section). The 2026-08-25 backlog of 3 missing + 23 drifted is gone; only the one file above remains, and its source was re-run today (<code>b3d9e750da</code>).</li>
+<li>Wired blocking into <code>scripts/staleness-gates.sh</code> (same section).</li>
+</ul>
+<p>The single remaining drift is the same item <strong>qou-wpp2</strong> now carries (noted there today), so closing this one avoids two carriers for one <code>--apply</code>. The "Round 102" line above (PR #8453) is a vacuous batch PR.</p>
+
+</section>
+</body>
+</html>

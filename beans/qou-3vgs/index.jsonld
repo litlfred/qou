@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3vgs",
+  "dcterms:title": "run-validate reports Valid on a references.ts that does not parse",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T16:55:42Z",
+  "dcterms:modified": "2026-08-21T21:36:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3vgs--run-validate-reports-valid-on-a-referencests-that.md"
+  },
+  "dcterms:description": "MEASURED 2026-08-21 by controlled test (found while working qou-ghy5).\n\nI broke references.ts by accident — an unescaped double quote inside a\ndouble-quoted note — and `bun run scripts/run-validate.ts` still printed\n'Valid'. So I broke it deliberately to check:\n\n    export const references BROKEN_SYNTAX_TEST: CSLData[] = [\n\n  bun import          -> error: Expected \";\" but found \"BROKEN_SYNTAX_TEST\"\n  run-validate.ts     -> Valid - 27 issue(s)\n\nFile restored immediately; the corpus is unaffected.\n\nSo the bibliography can be syntactically broken — unparseable, every citation\nin the paper unresolvable, the .bib un-regenerable — and the content\npipeline's validation reports success. run-validate checks content blocks and\ndoes not import references.ts.\n\nWhat DOES catch it: importing the module. `bun -e 'await\nimport(\"content/schema/references.ts\")'` fails immediately, and any script\nthat reads the entries by executing the module rather than scanning the text\nfails with it.\n\nNote the same blind spot in scripts/check-citation-keys.py, added on this\nbranch: it resolves keys by REGEX over the source, deliberately (it also has\nto read comments correctly), so it reports normally on a file that does not\nparse. Its docstring now says so.\n\nCheapest fix: have run-validate import references.ts, or add a one-line\nparse gate to check-sidecars.sh, which is already the stated pre-commit\npreflight.\n\nFIXED 2026-08-21 (PR #5384). scripts/run-validate.ts now imports\ncontent/schema/references.ts before validating, and fails if it does not\nparse or parses to an empty array — one dynamic import, because importing is\nexactly what fails.\n\nVerified by the same controlled test that found it:\n\n  broken references.ts   -> exit 1, '✗ content/schema/references.ts DOES NOT\n                            PARSE — every citation in the paper is\n                            unresolvable until this is fixed'\n  restored               -> exit 0, 'bibliography: 739 entries, parses'\n\nFile restored and byte-identical to its backup after the test.\n\nThe empty-array check matters as much as the parse: a file that parses to\n[] would satisfy a bare import while leaving every citation unresolvable.\n\nStill true and NOT fixed here: scripts/check-citation-keys.py resolves keys\nby regex over the source and so reports normally on a file that does not\nparse. That is deliberate — it has to read past comments — and its docstring\nsays so."
+}

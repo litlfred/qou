@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: docstring-honesty — 6 conjectural-class canonical instances discharged by degenerate data (qou-4els)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4els",
+  "dcterms:title": "GAP: docstring-honesty — 6 conjectural-class canonical instances discharged by degenerate data",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:14:06Z",
+  "dcterms:modified": "2026-08-24T19:14:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4els--gap-docstring-honesty-6-conjectural-class-canonica.md"
+  },
+  "dcterms:description": "Queue from the new `lean-docstring-honesty` criterion in\n`content/pipeline/qa-checkers-vacuity.ts` (folio-assistant). Same defect class as\n`dsm1` and `qou-fngs`: a docstring claims a `sorry`/axiomatisation the body does\nnot carry, so the *only* record of the incompleteness is false prose that\n`#print axioms` cannot contradict.\n\nWorked on `claude/mt7r-archimedean-eval-2026-08-24`, 10 reported hits.\n\n## Category 1 — false docstring, vacuous by construction (6, all fixed)\n\nAll six carried the identical archetype string *\"**Faithful instance.** Carries\nthe explicit research-grade conjecture as a sorry.\"* and contained no `sorry`.\nEach is now a `def` with a docstring saying what actually discharges the field\nand what is still open, matching `ConfinementGradingCorrespondence.canonical`\n(fixed under `qou-fngs`).\n\n| decl | what discharged the conjecture |\n|---|---|\n| `CrystalGraphRealization.canonical` | `CrystalNode := PUnit`, `raising _ _ := none` → `crystal_realises` is `none = none` |\n| `KazhdanLusztigClassicalLimit.canonical` | `statSign _ := 1` → `kl_compatible_with_tau` is `Or.inl rfl` |\n| `SymmetricCrystalPairProduction.canonical` | `barInvolution := id` → `bar_invariant` is `T = T` |\n| `RootOfUnityMTCTruncation.canonical` | `columnCount _ := 0`, `inTruncation _ := (0 < 2)` (ignores its argument) |\n| `CemeteryGroupEmergence.canonical` | `tauImage _ := 0` → monotonicity is `0 = 0`, `inCemetery` unused |\n| `GSOrderMatch.canonical` | `NormalForm := PUnit`, both degrees `0` → (★) is `0 = 0` |\n\n`CrystalGraphRealization.canonical` was the root: the other five classes take\n`[CrystalGraphRealization R q]` upstream, so resolution supplied the one-point\ncrystal everywhere.\n\nNo consumers broken. Only `CrystalRMatrixSubLemma.canonical` references the\ndemoted term, and it already names it explicitly\n(`let C := CrystalGraphRealization.canonical R q`). Nothing in the corpus applies\nany of these classes' theorems at a concrete `R`, `q`.\n\n## Not-a-sorry-but-not-proved-either (2 fixed, + 3 consistency edits)\n\n`YoungTableauStandard.branching_two_one` and `.sum_dimSYT_eq_involution` said\n\"is left as a sorry\". They are §3b-conditional on `RSKIdentitiesContext` and\ntheir bodies are the matching class fields — no `sorry`, no axiom. **No instance\nof `RSKIdentitiesContext` exists anywhere in the corpus**, so nothing is silently\ndischarged and neither identity can be applied at a concrete `k`. Docstrings now\nsay that. Also corrected in the same file for consistency: the module header\n(\"the two remaining cited `sorry`s\"), the section header (\"the fill is `sorry`\nwith a `-- Ref:` to Sagan\"), and `c8_superexp` (\"unconditional modulo the two\nremaining RSK `sorry`s above\").\n\n## Category 4 — false positives (2, files untouched)\n\n- `qou_obstruction_reduction.lean:123` `kappa_vanishes_iff_chi` — docstring says\n  \"Both are sorry-free … carry the domain gap as explicit *hypotheses* rather\n  than as a `sorry`\". Already correct; `dsm1` fixed this one on 2026-08-09.\n- `QJucysMurphy.lean:1082` `barSymJMSum_central` — says \"sorry-free\" twice and\n  describes a *past* `sorry` deleted under `qou-gjg6`: \"A hypothesis-free version\n  of this statement was carried here as a `sorry` until 2026-08-17\".\n\nBoth trip `HONESTY_CLAIM` on the substring \"as a `sorry`\" and are not rescued by\n`NEGATED_HONESTY_CLAIM`. Two cheap tunings, for the checker author:\n1. add `sorry-free` (and `not by a \\`sorry\\``, `rather than as a \\`sorry\\``) to\n   `NEGATED_HONESTY_CLAIM`;\n2. do not fire on past-tense mentions — `was carried … as a sorry`,\n   `until <date>`.\n\n## Verification\n\n- `scripts/lean-direct-cone.sh QOU.BraidKnot` — 246 modules, ok=246 err=0.\n- `#print axioms` on all six demoted defs, the ten theorems they used to make\n  unconditional, `CrystalRMatrixSubLemma.canonical`, and the three RSK\n  declarations: **no `sorryAx` anywhere**. Only `propext` / `Quot.sound` /\n  `Classical.choice`. The demotions are docstring+keyword only; the axiom profile\n  is unchanged.\n\n## Left open, deliberately\n\n`KazhdanLusztigClassicalLimit.kl_compatible_with_tau` is\n`∀ T, statSign (klMap T) = 1 ∨ statSign (klMap T) = -1`, which is\n`statSign_pm_one (klMap T)` in **any** instance — the \"conjecture\" field is\nderivable from its sibling, so the class states no conjectural content even with\nreal data, and the manuscript claims (KLR canonical basis → KL basis at `q → 1`,\nmonoidality, `τ`-compatibility) appear in no field. Recorded in the decl\ndocstring; restating the class is a separate change."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4els/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: docstring-honesty — 6 conjectural-class canonical instances discharged by degenerate data</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4els--gap-docstring-honesty-6-conjectural-class-canonica.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4els--gap-docstring-honesty-6-conjectural-class-canonica.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4els</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:14:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:14:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Queue from the new <code>lean-docstring-honesty</code> criterion in
+<code>content/pipeline/qa-checkers-vacuity.ts</code> (folio-assistant). Same defect class as
+<code>dsm1</code> and <code>qou-fngs</code>: a docstring claims a <code>sorry</code>/axiomatisation the body does
+not carry, so the <em>only</em> record of the incompleteness is false prose that
+<code>#print axioms</code> cannot contradict.</p>
+<p>Worked on <code>claude/mt7r-archimedean-eval-2026-08-24</code>, 10 reported hits.</p>
+<h2>Category 1 — false docstring, vacuous by construction (6, all fixed)</h2>
+<p>All six carried the identical archetype string <em>"<strong>Faithful instance.</strong> Carries
+the explicit research-grade conjecture as a sorry."</em> and contained no <code>sorry</code>.
+Each is now a <code>def</code> with a docstring saying what actually discharges the field
+and what is still open, matching <code>ConfinementGradingCorrespondence.canonical</code>
+(fixed under <code>qou-fngs</code>).</p>
+<table>
+<thead>
+<tr>
+<th>decl</th>
+<th>what discharged the conjecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CrystalGraphRealization.canonical</code></td>
+<td><code>CrystalNode := PUnit</code>, <code>raising _ _ := none</code> → <code>crystal_realises</code> is <code>none = none</code></td>
+</tr>
+<tr>
+<td><code>KazhdanLusztigClassicalLimit.canonical</code></td>
+<td><code>statSign _ := 1</code> → <code>kl_compatible_with_tau</code> is <code>Or.inl rfl</code></td>
+</tr>
+<tr>
+<td><code>SymmetricCrystalPairProduction.canonical</code></td>
+<td><code>barInvolution := id</code> → <code>bar_invariant</code> is <code>T = T</code></td>
+</tr>
+<tr>
+<td><code>RootOfUnityMTCTruncation.canonical</code></td>
+<td><code>columnCount _ := 0</code>, <code>inTruncation _ := (0 &#x3C; 2)</code> (ignores its argument)</td>
+</tr>
+<tr>
+<td><code>CemeteryGroupEmergence.canonical</code></td>
+<td><code>tauImage _ := 0</code> → monotonicity is <code>0 = 0</code>, <code>inCemetery</code> unused</td>
+</tr>
+<tr>
+<td><code>GSOrderMatch.canonical</code></td>
+<td><code>NormalForm := PUnit</code>, both degrees <code>0</code> → (★) is <code>0 = 0</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>CrystalGraphRealization.canonical</code> was the root: the other five classes take
+<code>[CrystalGraphRealization R q]</code> upstream, so resolution supplied the one-point
+crystal everywhere.</p>
+<p>No consumers broken. Only <code>CrystalRMatrixSubLemma.canonical</code> references the
+demoted term, and it already names it explicitly
+(<code>let C := CrystalGraphRealization.canonical R q</code>). Nothing in the corpus applies
+any of these classes' theorems at a concrete <code>R</code>, <code>q</code>.</p>
+<h2>Not-a-sorry-but-not-proved-either (2 fixed, + 3 consistency edits)</h2>
+<p><code>YoungTableauStandard.branching_two_one</code> and <code>.sum_dimSYT_eq_involution</code> said
+"is left as a sorry". They are §3b-conditional on <code>RSKIdentitiesContext</code> and
+their bodies are the matching class fields — no <code>sorry</code>, no axiom. <strong>No instance
+of <code>RSKIdentitiesContext</code> exists anywhere in the corpus</strong>, so nothing is silently
+discharged and neither identity can be applied at a concrete <code>k</code>. Docstrings now
+say that. Also corrected in the same file for consistency: the module header
+("the two remaining cited <code>sorry</code>s"), the section header ("the fill is <code>sorry</code>
+with a <code>-- Ref:</code> to Sagan"), and <code>c8_superexp</code> ("unconditional modulo the two
+remaining RSK <code>sorry</code>s above").</p>
+<h2>Category 4 — false positives (2, files untouched)</h2>
+<ul>
+<li><code>qou_obstruction_reduction.lean:123</code> <code>kappa_vanishes_iff_chi</code> — docstring says
+"Both are sorry-free … carry the domain gap as explicit <em>hypotheses</em> rather
+than as a <code>sorry</code>". Already correct; <code>dsm1</code> fixed this one on 2026-08-09.</li>
+<li><code>QJucysMurphy.lean:1082</code> <code>barSymJMSum_central</code> — says "sorry-free" twice and
+describes a <em>past</em> <code>sorry</code> deleted under <code>qou-gjg6</code>: "A hypothesis-free version
+of this statement was carried here as a <code>sorry</code> until 2026-08-17".</li>
+</ul>
+<p>Both trip <code>HONESTY_CLAIM</code> on the substring "as a <code>sorry</code>" and are not rescued by
+<code>NEGATED_HONESTY_CLAIM</code>. Two cheap tunings, for the checker author:</p>
+<ol>
+<li>add <code>sorry-free</code> (and <code>not by a \</code>sorry`<code>, </code>rather than as a `sorry`<code>) to </code>NEGATED_HONESTY_CLAIM`;</li>
+<li>do not fire on past-tense mentions — <code>was carried … as a sorry</code>,
+<code>until &#x3C;date></code>.</li>
+</ol>
+<h2>Verification</h2>
+<ul>
+<li><code>scripts/lean-direct-cone.sh QOU.BraidKnot</code> — 246 modules, ok=246 err=0.</li>
+<li><code>#print axioms</code> on all six demoted defs, the ten theorems they used to make
+unconditional, <code>CrystalRMatrixSubLemma.canonical</code>, and the three RSK
+declarations: <strong>no <code>sorryAx</code> anywhere</strong>. Only <code>propext</code> / <code>Quot.sound</code> /
+<code>Classical.choice</code>. The demotions are docstring+keyword only; the axiom profile
+is unchanged.</li>
+</ul>
+<h2>Left open, deliberately</h2>
+<p><code>KazhdanLusztigClassicalLimit.kl_compatible_with_tau</code> is
+<code>∀ T, statSign (klMap T) = 1 ∨ statSign (klMap T) = -1</code>, which is
+<code>statSign_pm_one (klMap T)</code> in <strong>any</strong> instance — the "conjecture" field is
+derivable from its sibling, so the class states no conjectural content even with
+real data, and the manuscript claims (KLR canonical basis → KL basis at <code>q → 1</code>,
+monoidality, <code>τ</code>-compatibility) appear in no field. Recorded in the decl
+docstring; restating the class is a separate change.</p>
+
+</section>
+</body>
+</html>

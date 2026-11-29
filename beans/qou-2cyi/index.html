@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beans check: 13 broken parent links are unprefixed bean IDs (0yqu, krvm) (qou-2cyi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2cyi",
+  "dcterms:title": "beans check: 13 broken parent links are unprefixed bean IDs (0yqu, krvm)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T12:55:03Z",
+  "dcterms:modified": "2026-11-22T21:33:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2cyi--beans-check-13-broken-parent-links-are-unprefixed.md"
+  },
+  "dcterms:description": "## Symptom\n\n`beans check` reports **13 broken links**, all of them `parent:`:\n\n```\n✗ qou-8v3k: broken link parent:0yqu      ✗ qou-rstq: broken link parent:0yqu\n✗ qou-b7cy: broken link parent:0yqu      ✗ qou-clx8: broken link parent:0yqu\n✗ qou-g2wr: broken link parent:0yqu      ✗ qou-r7ml: broken link parent:0yqu\n✗ qou-fivt: broken link parent:0yqu      ✗ qou-trns: broken link parent:0yqu\n✗ qou-rhyp: broken link parent:0yqu      ✗ qou-mlbg: broken link parent:0yqu\n✗ qou-abel: broken link parent:0yqu      ✗ m015:     broken link parent:krvm\n✗ rvnc:     broken link parent:krvm\n```\n\n11 point at `0yqu`, 2 at `krvm`.\n\n## Diagnosis — the parents are NOT missing\n\nBoth targets exist:\n\n- `qou-0yqu` — *\"GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2\"*, in-progress\n- `qou-krvm` — *\"GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes\"*, in-progress, high\n\nThe stored field is the **bare suffix**, not the full ID:\n\n```\n$ grep -n parent .beans/qou-8v3k--route-8-transport-the-sum-rule-to-the-cyclotomic.md\n14:parent: 0yqu\n$ grep -n parent .beans/m015--m015-5-2-angle-structure-polytope.md\n12:parent: krvm\n```\n\nwhile the bean IDs on disk are `qou-0yqu` and `qou-krvm`.\n\n**It is a resolution inconsistency inside the CLI, not data loss.** `beans show`\nresolves a bare suffix happily — `beans show krvm` prints `qou-krvm` — but\n`beans check` compares the link against the full ID and fails. So the two code\npaths disagree about what a valid reference is.\n\nRoot cause of the mixed convention: some beans carry the `qou-` prefix and some\ndo not (`m015`, `rvnc`, `j5g5`, `slv0`, `00vb`, … are bare). A `parent:` written\nwhen the prefix config differed, or written by hand, lands unprefixed.\n\n## Why it is worth fixing rather than ignoring\n\nThe hierarchy is load-bearing for triage: these 13 are children of two live\nin-progress GAP beans, and a broken parent link means they do not show up as\nthat GAP's children. The 5₂ sum-rule GAP `qou-0yqu` silently appears to have\n**zero** children when it has eleven.\n\n## Fix\n\nMechanical and safe — normalise the 13 `parent:` values to the full bean ID:\n\n- [ ] `parent: 0yqu` → `parent: qou-0yqu` (11 files)\n- [ ] `parent: krvm` → `parent: qou-krvm` (2 files)\n- [ ] Re-run `beans check`; expect 0 issues.\n- [ ] Decide whether to also normalise the **bare-ID beans themselves**\n      (`m015`, `rvnc`, …) to the `qou-` prefix. Probably NOT worth it — renaming\n      a bean ID breaks every existing reference to it, which is a much larger\n      blast radius than the 13 links. Prefer leaving mixed IDs and making\n      references full-form.\n- [ ] Consider filing upstream (hmans/beans) that `check` should resolve links\n      the same way `show` does, since that asymmetry is what produced this.\n\nPre-existing; untouched by PR #5221 (which installed the CLI). Found while\nrunning `beans check` during PR #5230.\n\n- **Round 92 (`litlfred/qou#8416`)**: Advanced in `feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1` (Commit 1 `b85484a2b9309c11a8832becee2e728a03219677`, Commit 2 `de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9`, probe sha256 `7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9`).\n\n## 2026-11-22 — CLOSED: all 13 parent links are full-form now (bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked on the mounted store (cat/cat-harness/beans tip 2cd91ce4ea5).\n\nNone of the 13 beans named in the Symptom section still carries `parent: 0yqu` or `parent: krvm`. Six now point at `qou-0yqu`, `rvnc` at `qou-krvm`, and the rest were re-homed by the 2026-10-04 reorganisation (`qou-n4nr`, `b9cj`).\nTracker-wide, a parent value that names no bean now occurs exactly once: `qou-s5v5` (completed) -> `qou-xhci`, which was never created. That is recorded on qou-w3yy, not here.\nThe checklist's last two items (renaming bare-ID beans; filing upstream) were optional and the body itself recommends against the first.\n\n## 2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Retroactive review of this pass's closure against `docs/coordination/owner-rulings.md` on main `3c4c98fccf3`.\n\n**Verdict: ALREADY-DONE (closure stands).** The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-2cyi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>beans check: 13 broken parent links are unprefixed bean IDs (0yqu, krvm)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2cyi--beans-check-13-broken-parent-links-are-unprefixed.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2cyi--beans-check-13-broken-parent-links-are-unprefixed.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2cyi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T12:55:03Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:33:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Symptom</h2>
+<p><code>beans check</code> reports <strong>13 broken links</strong>, all of them <code>parent:</code>:</p>
+<pre><code>✗ qou-8v3k: broken link parent:0yqu      ✗ qou-rstq: broken link parent:0yqu
+✗ qou-b7cy: broken link parent:0yqu      ✗ qou-clx8: broken link parent:0yqu
+✗ qou-g2wr: broken link parent:0yqu      ✗ qou-r7ml: broken link parent:0yqu
+✗ qou-fivt: broken link parent:0yqu      ✗ qou-trns: broken link parent:0yqu
+✗ qou-rhyp: broken link parent:0yqu      ✗ qou-mlbg: broken link parent:0yqu
+✗ qou-abel: broken link parent:0yqu      ✗ m015:     broken link parent:krvm
+✗ rvnc:     broken link parent:krvm
+</code></pre>
+<p>11 point at <code>0yqu</code>, 2 at <code>krvm</code>.</p>
+<h2>Diagnosis — the parents are NOT missing</h2>
+<p>Both targets exist:</p>
+<ul>
+<li><code>qou-0yqu</code> — <em>"GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2"</em>, in-progress</li>
+<li><code>qou-krvm</code> — <em>"GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes"</em>, in-progress, high</li>
+</ul>
+<p>The stored field is the <strong>bare suffix</strong>, not the full ID:</p>
+<pre><code>$ grep -n parent .beans/qou-8v3k--route-8-transport-the-sum-rule-to-the-cyclotomic.md
+14:parent: 0yqu
+$ grep -n parent .beans/m015--m015-5-2-angle-structure-polytope.md
+12:parent: krvm
+</code></pre>
+<p>while the bean IDs on disk are <code>qou-0yqu</code> and <code>qou-krvm</code>.</p>
+<p><strong>It is a resolution inconsistency inside the CLI, not data loss.</strong> <code>beans show</code>
+resolves a bare suffix happily — <code>beans show krvm</code> prints <code>qou-krvm</code> — but
+<code>beans check</code> compares the link against the full ID and fails. So the two code
+paths disagree about what a valid reference is.</p>
+<p>Root cause of the mixed convention: some beans carry the <code>qou-</code> prefix and some
+do not (<code>m015</code>, <code>rvnc</code>, <code>j5g5</code>, <code>slv0</code>, <code>00vb</code>, … are bare). A <code>parent:</code> written
+when the prefix config differed, or written by hand, lands unprefixed.</p>
+<h2>Why it is worth fixing rather than ignoring</h2>
+<p>The hierarchy is load-bearing for triage: these 13 are children of two live
+in-progress GAP beans, and a broken parent link means they do not show up as
+that GAP's children. The 5₂ sum-rule GAP <code>qou-0yqu</code> silently appears to have
+<strong>zero</strong> children when it has eleven.</p>
+<h2>Fix</h2>
+<p>Mechanical and safe — normalise the 13 <code>parent:</code> values to the full bean ID:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <code>parent: 0yqu</code> → <code>parent: qou-0yqu</code> (11 files)</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>parent: krvm</code> → <code>parent: qou-krvm</code> (2 files)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Re-run <code>beans check</code>; expect 0 issues.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide whether to also normalise the <strong>bare-ID beans themselves</strong>
+(<code>m015</code>, <code>rvnc</code>, …) to the <code>qou-</code> prefix. Probably NOT worth it — renaming
+a bean ID breaks every existing reference to it, which is a much larger
+blast radius than the 13 links. Prefer leaving mixed IDs and making
+references full-form.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Consider filing upstream (hmans/beans) that <code>check</code> should resolve links
+the same way <code>show</code> does, since that asymmetry is what produced this.</li>
+</ul>
+<p>Pre-existing; untouched by PR #5221 (which installed the CLI). Found while
+running <code>beans check</code> during PR #5230.</p>
+<ul>
+<li><strong>Round 92 (<code>litlfred/qou#8416</code>)</strong>: Advanced in <code>feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1</code> (Commit 1 <code>b85484a2b9309c11a8832becee2e728a03219677</code>, Commit 2 <code>de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9</code>, probe sha256 <code>7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9</code>).</li>
+</ul>
+<h2>2026-11-22 — CLOSED: all 13 parent links are full-form now (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked on the mounted store (cat/cat-harness/beans tip 2cd91ce4ea5).</p>
+<p>None of the 13 beans named in the Symptom section still carries <code>parent: 0yqu</code> or <code>parent: krvm</code>. Six now point at <code>qou-0yqu</code>, <code>rvnc</code> at <code>qou-krvm</code>, and the rest were re-homed by the 2026-10-04 reorganisation (<code>qou-n4nr</code>, <code>b9cj</code>).
+Tracker-wide, a parent value that names no bean now occurs exactly once: <code>qou-s5v5</code> (completed) -> <code>qou-xhci</code>, which was never created. That is recorded on qou-w3yy, not here.
+The checklist's last two items (renaming bare-ID beans; filing upstream) were optional and the body itself recommends against the first.</p>
+<h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "z61d",
+  "dcterms:title": "Session: B3-U u-side transfer — run pre-stated gates",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T11:42:27Z",
+  "dcterms:modified": "2026-07-07T11:49:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/z61d--session-b3-u-u-side-transfer-run-pre-stated-gates.md"
+  },
+  "dcterms:description": ""
+}

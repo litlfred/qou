@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: [hatcher2002] is a dangling Ref key — M — CircleBundleBettiObstruction.lean:63, and the Gysin count is 'cited not derived' (qou-josl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-josl",
+  "dcterms:title": "CITE: [hatcher2002] is a dangling Ref key — M — CircleBundleBettiObstruction.lean:63, and the Gysin count is 'cited not derived'",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T09:04:51Z",
+  "dcterms:modified": "2026-11-15T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-josl--cite-hatcher2002-is-a-dangling-ref-key-m-circlebun.md"
+  },
+  "dcterms:description": "**Class M — a `-- Ref:` key that resolves to nothing, in a file merged this session.**\n\n`folio/quantum-observable-universe/lean/QOU/Eightfold/CircleBundleBettiObstruction.lean:63`:\n\n```\n-- Ref: [hatcher2002] §4.D (the Gysin sequence of an oriented sphere bundle;\n```\n\n**`hatcher2002` does not exist in `content/schema/references.ts`.** Measured: zero\nhits for `hatcher` anywhere in that file, and the string `hatcher2002` occurs\n**exactly once in the whole corpus** — at this line. AGENTS.md §1 is explicit:\n*\"The `[key]` must match an entry in `content/schema/references.ts` exactly\n(case-sensitive).\"*\n\n**Why it matters more than a typo.** The file's own docstring (`:38-52`, `:83`)\nsays the Gysin count **is** the model — *\"the count is the model, cited\"*,\n*\"**This is the model** — the Gysin count, cited not derived\"* — and separates it\nfrom what the file does prove (the case analysis, the `b₁ = 8` vs `0` recovery,\nthe scope-(b) conclusion that `M_S` is not `S³`). So the citation is the *only*\nsupport for the load-bearing input, and it points at nothing.\n\n**Fix.** Add a `ref()` entry:\n\n- Hatcher, Allen, *Algebraic Topology*, Cambridge University Press, 2004\n  (corrected reprint of 2002), ISBN 9780521795401, freely available at\n  <https://pi.math.cornell.edu/~hatcher/AT/ATpage.html>. The Gysin sequence is\n  **§4.D**, which the citation already gives — the locator is right, only the key\n  is missing.\n\n`references.ts` already registers uncheld books this way (`fulton-harris1991`,\n`ratcliffe`), so no ingest is required; a `ref()` entry with ISBN/URL suffices.\n\n**Three other non-conforming `-- Ref:` keys were found in the same sweep** across\n`Eightfold/`, `QuantumObservableUniverse/`, `BringsSurface/` and `Archimedean/`\n(70 distinct keys checked, 4 unresolved): `[ohtsuki2016-52]` (separate bean), and\n`[conj:jet-convergence-classical-limit]` / `[conj:jet-filtered-knot-factor]` at\n`Archimedean/SkewSYT.lean:1058,1113,1165` and `Archimedean/BranchingConvergence.lean:286`,\nwhich are **content-block labels used in a bibliography slot** — arguably fine as\n`[manuscript] conj:…`, which is the shape the rest of the corpus uses.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\nDONE 2026-11-15: already fixed on main e67273779. hatcher2002 is registered (folio/references/hatcher2002.json, ORDER entry in folio/schema/references.ts:2700)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-josl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: [hatcher2002] is a dangling Ref key — M — CircleBundleBettiObstruction.lean:63, and the Gysin count is 'cited not derived'</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-josl--cite-hatcher2002-is-a-dangling-ref-key-m-circlebun.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-josl--cite-hatcher2002-is-a-dangling-ref-key-m-circlebun.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-josl</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:04:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T14:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class M — a <code>-- Ref:</code> key that resolves to nothing, in a file merged this session.</strong></p>
+<p><code>folio/quantum-observable-universe/lean/QOU/Eightfold/CircleBundleBettiObstruction.lean:63</code>:</p>
+<pre><code>-- Ref: [hatcher2002] §4.D (the Gysin sequence of an oriented sphere bundle;
+</code></pre>
+<p><strong><code>hatcher2002</code> does not exist in <code>content/schema/references.ts</code>.</strong> Measured: zero
+hits for <code>hatcher</code> anywhere in that file, and the string <code>hatcher2002</code> occurs
+<strong>exactly once in the whole corpus</strong> — at this line. AGENTS.md §1 is explicit:
+<em>"The <code>[key]</code> must match an entry in <code>content/schema/references.ts</code> exactly
+(case-sensitive)."</em></p>
+<p><strong>Why it matters more than a typo.</strong> The file's own docstring (<code>:38-52</code>, <code>:83</code>)
+says the Gysin count <strong>is</strong> the model — <em>"the count is the model, cited"</em>,
+<em>"<strong>This is the model</strong> — the Gysin count, cited not derived"</em> — and separates it
+from what the file does prove (the case analysis, the <code>b₁ = 8</code> vs <code>0</code> recovery,
+the scope-(b) conclusion that <code>M_S</code> is not <code>S³</code>). So the citation is the <em>only</em>
+support for the load-bearing input, and it points at nothing.</p>
+<p><strong>Fix.</strong> Add a <code>ref()</code> entry:</p>
+<ul>
+<li>Hatcher, Allen, <em>Algebraic Topology</em>, Cambridge University Press, 2004
+(corrected reprint of 2002), ISBN 9780521795401, freely available at
+<a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html">https://pi.math.cornell.edu/~hatcher/AT/ATpage.html</a>. The Gysin sequence is
+<strong>§4.D</strong>, which the citation already gives — the locator is right, only the key
+is missing.</li>
+</ul>
+<p><code>references.ts</code> already registers uncheld books this way (<code>fulton-harris1991</code>,
+<code>ratcliffe</code>), so no ingest is required; a <code>ref()</code> entry with ISBN/URL suffices.</p>
+<p><strong>Three other non-conforming <code>-- Ref:</code> keys were found in the same sweep</strong> across
+<code>Eightfold/</code>, <code>QuantumObservableUniverse/</code>, <code>BringsSurface/</code> and <code>Archimedean/</code>
+(70 distinct keys checked, 4 unresolved): <code>[ohtsuki2016-52]</code> (separate bean), and
+<code>[conj:jet-convergence-classical-limit]</code> / <code>[conj:jet-filtered-knot-factor]</code> at
+<code>Archimedean/SkewSYT.lean:1058,1113,1165</code> and <code>Archimedean/BranchingConvergence.lean:286</code>,
+which are <strong>content-block labels used in a bibliography slot</strong> — arguably fine as
+<code>[manuscript] conj:…</code>, which is the shape the rest of the corpus uses.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<p>DONE 2026-11-15: already fixed on main e67273779. hatcher2002 is registered (folio/references/hatcher2002.json, ORDER entry in folio/schema/references.ts:2700).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>266 witness assertions compare an expression to itself and pass by construction (qou-26f2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-26f2",
+  "dcterms:title": "266 witness assertions compare an expression to itself and pass by construction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T23:58:15Z",
+  "dcterms:modified": "2026-11-29T10:25:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-26f2--266-witness-assertions-compare-an-expression-to-it.md"
+  },
+  "dcterms:description": "Found 2026-08-24 while resolving `qou-v5fp`, which had flagged\n`computations/universal-ilp.witness.json` as \"self-certifying — its assertions\ncompare the script to its own `expected` values\". That description was too\ngenerous, and the shape is not local to that producer.\n\n## The measurement\n\n`scripts/tautological-assertion-census.py` (added with this bean). AST, not\nregex: parse every `.py` under `computations/`, `scripts/`, `tools/`, find each\n`add_assertion` call, and compare the `computed` and `expected` argument ASTs\nwith `ast.dump`. Identical dump = the assertion holds by construction.\n\n    files parsed          3,253   (0 unparseable)\n    add_assertion calls   3,482\n    TAUTOLOGICAL            266   (7.6%), across 195 files\n\nShape of the 266:\n\n| both sides are | count |\n|---|---|\n| numeric literal | 78 |\n| string literal | 76 |\n| literal True/False | 44 |\n| call on a computed value | 41 |\n| computed variable / subscript | 27 |\n\nThe literal cases are the clearest: `add_assertion(\"kernel_ran\", computed=1,\nexpected=1)` asserts `1 == 1`. The computed-variable cases are the most\nmisleading, because they look like real checks —\n`hadron_knot_table.py:257` reads `computed=r[\"tr_M\"], expected=r[\"tr_M\"]` with\n`source=\"hecke_core.build_atom_nf -> nf_tr\"`, i.e. it advertises a check of the\nMarkov trace against a named producer and compares the value to itself.\n\n## Why it matters\n\n`allPassed: true` is what `computation.status: \"verified\"` rests on. Where the\nassertions are tautological, `verified` means the script ran, not that anything\nit produced was checked. 215 blocks in this corpus carry\n`status: \"verified\"`.\n\n## What was done here, and what was NOT\n\nFixed exactly one site, `computations/universal-ilp.py`, as part of `qou-v5fp`.\nIts block `def:universal-ilp-algorithm` is demoted to `status: \"failed\"`.\n\n**That repair is not a template.** It happened to be a case where no honest\n`expected` exists yet — which operator each level should select is open — so\nthe fix was to assert a different, independent property (the reported label\nre-parses to its own crossing count). Most of the other 265 will be ordinary\nmis-wiring where a real expected value exists and was simply not passed, and\nthose want the value, not a substitute assertion.\n\nTwo traps worth stating, both hit while fixing the one:\n\n1. **Longer tautologies.** \"Assert the selection is Frobenius-feasible\" and\n   \"assert it is minimum-crossing among feasible\" both looked like real checks\n   and are true by construction — `universal_ilp` scans crossing number upward\n   and takes the first feasible candidate. Re-running the selection rule\n   against itself is the same defect spelled out.\n2. **Hardcoding a disputed value.** Tempting and wrong where the corpus's own\n   claim is under review.\n\n## Suggested disposition\n\n- [ ] Triage the 266 by shape. The literal-vs-literal ones are\n      mechanical; the computed-variable ones need a reading each.\n- [ ] Decide whether `witness_base.WitnessBuilder.add_assertion` should\n      **refuse** structurally-identical arguments outright. It cannot see the\n      AST at runtime, but it can compare values and flag the common case where\n      a caller passes the same object twice.\n- [ ] A `folio-assistant` QA criterion is the durable fix — this is the same\n      family as `lean-no-vacuous-instance-data` and\n      `lean-no-definitional-laundering`, one language over. Not created yet.\n\n## Caveat on the count\n\n266 is exact for the rule \"same AST for `computed` and `expected`\". It\nis a **lower** bound on assertions that check nothing: a call passing two\ndifferent expressions that happen to evaluate to the same thing by\nconstruction — `expected=len(xs)` beside `computed=len(list(xs))` — is not\ncounted and is just as vacuous. Re-run the census rather than quoting this\nnumber after the corpus moves.\n\n\n---\n\n## Drain started 2026-08-25 — triaged by IMPACT, not by count\n\nDraining 266 sites in file order would spend most of the effort on probe\nscripts nothing cites. Cross-referenced the 195 files against every content\nblock's `computation.script` instead:\n\n    195 files carry tautologies\n     14 of them back a content block at all\n     10 of those back a block claiming `status: \"verified\"`\n\n**Those 10 are the drain.** Everywhere else the tautology is a defect in a\nprobe; here it is a defect in a *claim*, because `verified` on the block rests\non `allPassed: true` from an assertion that cannot fail.\n\n| taut | block | producer |\n|---|---|---|\n| 4 | `conj:schwinger-measure-computational-time` | `probes/r2core_schwinger_measure_explore_probe.py` |\n| 3 | `thm:topological-mass` | `mass-from-q-symbolic.py` |\n| 2 | `prop:confinement-nf-partial-proof` | `shift_from_nf_basis.py` |\n| 1 | `conj:staircase-ew-residual` | `staircase_ew_residual_conjecture.py` |\n| 1 | `prop:t-beta-markov-frobenius-collapse` | `qbeta/qbeta_markov_trace_norm_probe.py` |\n| 1 | `rem:knot-operator-basis-table` | `photon_operator_table.py` |\n| 1 | `rem:per-observable-100x-status-dashboard` | `per_observable_100x_status.py` |\n| 1 | `conj:flavor-split-habiro-derivation` | `mn_flavor_split_h4_plancherel.py` |\n| 1 | `rem:hecke-operations` | `basis_knot_tables.py` |\n| 1 | `prop:bar-involution-invariance` | `audits/brundan_kleshchev_audit.py` |\n\nProgress is checked off below as each lands. The remaining ~250 sites stay open\nand are *not* urgent by the same argument: no block's status depends on them.\n\n- [x] `conj:schwinger-measure-computational-time` (4)\n- [x] `thm:topological-mass` (3)\n- [x] `prop:confinement-nf-partial-proof` (2)\n- [x] `conj:staircase-ew-residual`\n- [x] `prop:t-beta-markov-frobenius-collapse`\n- [x] `rem:knot-operator-basis-table`\n- [x] `rem:per-observable-100x-status-dashboard`\n- [x] `conj:flavor-split-habiro-derivation`\n- [x] `rem:hecke-operations`\n- [x] `prop:bar-involution-invariance`\n- [ ] the ~250 with no block dependency — bulk, low priority\n\n## Checker landed\n\n`assertions_are_falsifiable` is live in folio-assistant\n(`content/pipeline/qa-checkers-python.ts`, registered `critical` in the\ncriteria registry and the script sweep). 202 hits corpus-wide, 98% precision /\n75% recall against the AST census; it under-reports by design. So this bean's\nbacklog is now machine-visible and regressions are caught at the gate.\n\n\n## Batch 1 landed 2026-08-25 — 3 blocks, 6 assertions\n\n- **`prop:bar-involution-invariance`** (`audits/brundan_kleshchev_audit.py`, 5\n  assertions). Read `computed=pn, expected=pn` for `pn = len(partitions_of(n))`.\n  Now `expected=KNOWN_P_N[n]` — p(2..6) = 2, 3, 5, 7, 11, independent of the\n  enumerator, so it can fail. **Test 1 in the same file already had the right\n  shape** (`computed=burnside, expected=dim_hecke`, two routes to n!); the fix\n  was to follow the file's own template. The comment states what is now checked\n  and what is not: the identification of p(n) with dim Z(H_n) is\n  Brundan-Kleshchev's theorem, cited, not computed.\n- **`rem:knot-operator-basis-table`** (`photon_operator_table.py`) and\n  **`rem:hecke-operations`** (`basis_knot_tables.py`). Both looped\n  `computed=data[...], expected=data[...]` over the e⁻ pair counts. Now literal\n  expected tables. `photon_operator_table.py` already had a correct\n  `expected=36` for `T_{2,3}` immediately below the bad loop.\n\n**These two are regression pins, not derivations, and are labelled as such** in\nthe source. Pinning the H₃ table's output catches a change in the table, the\nbasis order, or the NF reduction; it does not independently derive the counts.\nThat is strictly more than a tautology checks, and the distinction is written\ndown rather than left for a reader to assume.\n\nWorth recording: the two scripts compute the same quantity by different routes\nand **agree** where they overlap — γ 19, σ₀/σ₁ 24, e⁻ 36. Noted in\n`basis_knot_tables.py`, since that mutual check is the nearest thing to an\nindependent derivation available today.\n\n### Witnesses deliberately NOT regenerated\n\nRunning the producers here rewrites the witness `environment` block, and this\ncontainer is missing `clarabel`, `scipy` and `pyhecke_native` and carries\nmpmath 1.3.0 against the recorded 1.4.1. `WitnessBuilder` says so directly:\n*\"install it and re-run rather than committing the weaker record; the numbers\ncan be identical while the provenance silently degrades.\"* Each producer was\nrun to confirm the new assertions pass, then its witness reverted with\n`git checkout`. **Script fixes only in these commits.** The witnesses want\nregenerating in a properly provisioned environment.\n\n\n## Batch 2 landed 2026-08-25 — 2 blocks, 5 assertions, two different remedies\n\nThe two cases needed opposite fixes, which is the general lesson: there is no\nsingle repair for this defect.\n\n**`prop:confinement-nf-partial-proof`** (`shift_from_nf_basis.py`, 2). The\nassertion NAMES said what to check — `shift_proton_h3_finite`,\n`shift_neutron_h3_finite` — while comparing `shift_p` to itself, so they passed\nfor `inf` and `nan` too, exactly what a name ending `_finite` promises to\nexclude. Now `computed=math.isfinite(float(shift_p)), expected=True`. The check\nthe author intended was written in the name the whole time.\n\n**`thm:topological-mass`** (`mass-from-q-symbolic.py`, 3). Different: no check\nexists, and the author knew — the code carried the comment *\"self-consistent\n(no independent measurement)\"*. That comment was correct and `add_assertion`\nwas the wrong instrument. `P_proton`, `P_neutron` and their ratio each have one\nderivation route, so no assertion over them can fail, and carrying them as\nassertions made them count toward `allPassed` and hence toward the block's\n`verified`.\n\n**They are now `add_data`** with propagated uncertainties and a note saying why\nthey are not asserted. Nothing is lost; nothing is claimed. The block keeps\nreal backing from the assertions that do check something — notably the\nBorromean mass against `borromean_mass_ratio * M_E_MEV`. Assertion count went\n10 → 7, and that is the fix working, not damage.\n\n**Three remedies seen so far, and choosing between them is the work:**\n\n1. *Supply the real expected value* — when it exists independently\n   (`KNOWN_P_N`, the e⁻ pair tables).\n2. *Assert the property the name claims* — when the intent is recoverable\n   (`_finite`).\n3. *Demote to data* — when no independent check exists. The one that needs\n   saying out loud, because it is the one that looks like giving up and is\n   actually the only honest option.\n\nAll five files now pass `assertions_are_falsifiable`.\n\n\n## Batch 3 landed 2026-08-25 — 2 blocks, 5 assertions, and a fourth remedy\n\n**`conj:schwinger-measure-computational-time`**\n(`probes/r2core_schwinger_measure_explore_probe.py`, 4) exposed a pattern worth\nnaming, because it looks like the *opposite* of a vacuity problem.\n\nThe script does the real mathematics and checks it — with bare Python\n`assert`s:\n\n    assert mom == sp.factorial(k - 1)\n    assert diff == 0, f\"linear-unit invisibility failed: {diff}\"\n    assert rel > PIN_SHIFT_MIN\n\nThose are genuine verifications, and they run. But a bare `assert` **crashes\nthe script and leaves nothing in the witness**, so the witness assertion beside\nit recorded `computed=True, expected=True` (or `computed=\"0\", expected=\"0\"`) —\na constant that would pass with the checking code deleted.\n\nSo the file was simultaneously rigorous and unverifiable-from-its-own-record.\nThe fix is to carry the computed result into the assertion:\n`moments_are_factorials = all(...)`, `block1_...` now returns its symbolic\n`diff`, and the pin-dependence loop accumulates `pin_dependent[name]`. Same\nmathematics, now recorded.\n\n**Fourth remedy: move the check from `assert` into the witness.** Distinct from\nthe other three, and probably common — a script whose author verified properly\nand whose witness cannot show it.\n\n**`conj:flavor-split-habiro-derivation`**\n(`mn_flavor_split_h4_plancherel.py`, 1). `h4_plancherel_scan_completed` read\n`computed=len(candidates), expected=len(candidates)` — passing even when the\nscan produced nothing, the one outcome a name ending `_completed` exists to\nexclude. The scan is exploratory so the count cannot be pinned in advance;\n`len(candidates) > 0` can fail and is what the name claims.\n\n**7 of 10 done.** All seven files pass `assertions_are_falsifiable`.\n\n\n## Batch 4 landed 2026-08-25 — the impact set is DRAINED, 10/10\n\n- **`prop:t-beta-markov-frobenius-collapse`** (`qbeta_markov_trace_norm_probe.py`).\n  `shapes-differ-per-channel` compared `float(max_diff)` to itself with the\n  comment *\"We just record the differences\"* — right, and the reason it should\n  not have been an assertion. The name and the `source` both state the\n  checkable claim (\"non-zero is expected\"), so it is now\n  `bool(max_diff > 0)` against `True`, with the magnitude kept as data.\n- **`rem:per-observable-100x-status-dashboard`** (`per_observable_100x_status.py`).\n  A snapshot count has no external expectation, but it has an internal one: the\n  summary must agree with the rows serialised beside it. Now\n  `computed=len(out[\"rows\"]), expected=out[\"summary\"][\"total\"]` — which fails if\n  rows are filtered after the summary is built, the realistic way this\n  dashboard goes wrong.\n- **`conj:staircase-ew-residual`** (`staircase_ew_residual_conjecture.py`).\n  `k{k}_skipped_due_to_degeneracy` was a skip MARKER dressed as an assertion,\n  inflating `allPassed` with a control-flow fact. Demoted to `add_data`. The\n  file's `k3_residual_matches_q_one_fifth` already had the right shape.\n\n### One thing worth not misreading\n\nRe-running `qbeta_markov_trace_norm_probe.py` here reports a FAILURE — but it\nis **`L2-constraint-at-q0`, computed 3.455e-09 against tolerance 1e-9**, a\npre-existing assertion unrelated to this change. My new assertion passes. The\novershoot is 3.5x tolerance and this container is missing `scipy`, so it is\nmost likely an environment precision gap rather than a corpus defect — but it\nis *not* verified as such, and someone should re-run it properly provisioned\nbefore assuming so. Recorded here rather than left in a terminal scrollback.\n\n## Status: impact set complete\n\nAll 10 blocks that claimed `computation.status: \"verified\"` on the strength of\na tautological assertion now have assertions that can fail. Every one of the 10\nproducers passes `assertions_are_falsifiable`.\n\n**~250 sites remain**, all in scripts no content block cites. Not urgent by the\nargument that opened this drain: no block's status depends on them. They are\nnow machine-visible — the criterion is `critical` in the registry and runs in\nthe script sweep — so they surface on the gate rather than needing a census.\n\n### The four remedies, for whoever takes the rest\n\n1. **Supply the real expected value** — when one exists independently\n   (`KNOWN_P_N`, the e⁻ pair tables).\n2. **Assert the property the name claims** — when intent is recoverable\n   (`_finite`, `_completed`, `shapes-differ`).\n3. **Demote to data** — when no independent check exists. Looks like giving up;\n   is the only honest option, and the author is often already saying so in a\n   comment.\n4. **Move the check out of a bare `assert`** — when the script verifies\n   properly but the witness cannot show it.\n\n### Witnesses\n\nNot regenerated in any batch. Running the producers here rewrites the\n`environment` block and this container lacks `clarabel` and `pyhecke_native`\nand carries older `mpmath`; `WitnessBuilder` warns that the numbers can be\nidentical while provenance silently degrades. Every producer was run to confirm\nits new assertions pass, then its witness reverted. **The witnesses want\nregenerating in a properly provisioned environment** — that is the one\noutstanding task from this drain.\n\n\n---\n\n## Re-measured after merging main, 2026-08-29 — the impact set is EMPTY\n\n2,478 commits of main merged in. Census and impact triage both re-run:\n\n|  | 2026-08-25 | 2026-08-29 (merged) |\n|---|---|---|\n| files parsed | 3,253 | 3,538 |\n| `add_assertion` calls | 3,482 | 3,780 |\n| tautological | **266** (7.6%) | **229** (6.1%) |\n| files carrying one | 195 | 172 |\n| backing a content block | 14 | 2 |\n| **backing a block claiming `verified`** | **10** | **0** |\n\nThe corpus grew by 285 files and 298 assertions, and the count still fell by\n37. The ten `verified` blocks drained in batches 1–4 stayed drained through the\nmerge, and main introduced no new ones.\n\n**Zero blocks now claim `verified` on the strength of an assertion that cannot\nfail.** That was the whole point of triaging by impact rather than by count.\n\n### The two survivors that touch a block, and why neither is urgent\n\n- `conj:casimir-epsilon-vacuum` — `probes/casimir_hoefsmit_additivity_probe.py:190`,\n  block status `experimental`. An experimental status over an exploratory probe\n  is not a false claim.\n- `rem:hadron-level-knot-table` — `hadron_knot_table.py:258`, block status\n  `failed`. Worth fixing on its merits: it reads\n  `computed=r[\"tr_M\"], expected=r[\"tr_M\"]` under\n  `source=\"hecke_core.build_atom_nf -> nf_tr\"`, i.e. it advertises a check\n  against a named producer while comparing the value to itself, and the LP\n  assertion four lines below is correctly written (`expected=1`).\n\n  **Not fixed here.** The remedy is to pin the tr_M values, which requires\n  running the producer, and it does not complete within 580s in this\n  container. Its block already says `failed`, so nothing false rests on it\n  meanwhile. Needs an environment that can run it.\n\n### Remaining\n\n229 sites across 172 files, none backing a `verified` claim. Machine-visible\nvia `assertions_are_falsifiable` (folio-assistant, `critical`), so they surface\nat the gate rather than needing a census. The four remedies recorded above still\napply; picking between them is still the work.\n\n\n---\n\n## `rem:hadron-level-knot-table` closed 2026-08-30 — by deletion, not repair\n\n`hadron_knot_table.py:258` read `computed=r[\"tr_M\"], expected=r[\"tr_M\"]` under\n`source=\"hecke_core.build_atom_nf -> nf_tr\"`: it advertised a check against a\nnamed producer while comparing the value to itself.\n\n**Removed rather than repaired, and there is nothing to repair it to.** Each\n`tr_M` has one derivation route, so no assertion over it can fail — and\n`w.add_data(\"atoms\", results)` twenty lines below *already records every one of\nthese values* at full precision. The assertion contributed a guaranteed pass to\n`allPassed` and nothing else. Deleting it loses no information and removes a\nclaim that was never made.\n\nNote this did NOT need the producer to run, which is why it could be done here\nafter the earlier attempt timed out at 580s: the fix is a deletion justified by\nreading, not a pin requiring values.\n\nThe LP-stability assertion four lines below is the model and is left alone —\n`computed` is the measured predicate, `expected=1` is fixed, and it can fail.\n\nThat leaves `conj:casimir-epsilon-vacuum` (`status: experimental`) as the only\ntautology touching a content block, and an experimental status over an\nexploratory probe is not a false claim.\n\n\n---\n\n## Drain resumed 2026-08-30 — 228 → 159\n\nTwo classes cleared mechanically. Tool kept at\n`scripts/drain-tautological-assertions.py`.\n\n**Class: `computed=len(X), expected=len(X)` — 16 sites.** Names ending\n`_completed` / `_scan` / `_prescreen`, passing when the scan found nothing,\nwhich is the one outcome those names exist to exclude. Now `len(X) > 0` against\n`True`. Unambiguous: the name states the predicate and the measured quantity is\nalready there.\n\n**Class A: real `assert`s beside a constant assertion — 46 sites, 44 functions,\n16 files.** The `r2core` shape at scale. These scripts do the mathematics and\ncheck it properly with bare `assert`s, which abort on failure and leave\n**nothing in the witness**, so the assertion beside them recorded\n`computed=\"0\", expected=\"0\"`. Transformation per function: declare\n`_ok: list[bool] = []`, rewrite `assert X, m` to `_ok.append(bool(X))` +\n`assert _ok[-1], m` (X evaluated once, abort semantics preserved), and retarget\nthe witness assertion to `all(_ok)` against `True`. `borel_propertime` alone\ncarried 22 real checks behind one constant.\n\n12 of the 16 run clean; the other 4 are slow probes that time out here, with no\nerrors.\n\n### Two bugs in my own transform, both caught by RUNNING it\n\nRecording these because both are the failure this bean is about, committed by\nthe tool written to fix it.\n\n1. **Column shift.** `computed=X, expected=X` often sits on one line.\n   Replacing `computed`'s value first moves every later column, so the\n   `expected` edit landed inside the keyword and produced `expeTrued=`.\n   **`py_compile` accepted it** — `expeTrued=` is valid Python — and it failed\n   only at run time with `TypeError: unexpected keyword argument`. Fixed by\n   applying replacements right-to-left within a line.\n\n2. **Test fixtures are not tautologies.** The first run rewrote\n   `tools/qou-substrate/tests/test_declared_tolerance_literal.py`, where\n   `add_assertion(\"b\", computed=\"1\", expected=\"1\")` is deliberately constructed\n   to exercise tolerance serialisation. Worse, `_ok.append` landed *after* the\n   call, so `all([])` → `True` silently changed what the test asserts.\n   Reverted; the tool now refuses `tests/`, `test_`, `conftest`, `fixtures/`.\n\n**Compiling is not running, and running one file is not running the batch.**\nBoth bugs passed `py_compile` on all 16 files.\n\n### What is left: 159 sites, 141 files\n\n- ~104 where `computed` is a non-literal expression with no recoverable check\n- the remainder literal-vs-literal with no `assert` to carry in\n\nNeither class is mechanical. The honest remedy for most is **demote to data** —\nand note that is now known to be safe: nothing in the corpus reads witness\nassertions by name (every `.assertions` hit is inside `witness.py` itself), so\nconverting an assertion to data breaks no reader. That was checked, not assumed.\n\nStill zero blocks claim `verified` on any of them.\n\n## 2026-08-30 — DRAIN COMPLETE, and a git hazard worth not repeating\n\n`scripts/tautological-assertion-census.py`: **TAUTOLOGICAL 0 of 3939, across 0\nfiles** (3 remain in test fixtures, where the shape is deliberate). Verified by\nre-running the census independently of the agents that reported it. Down from\n263 at the start of this arc.\n\n### The hazard: `git commit` with no pathspec on a SHARED index\n\nThree sessions were working one branch in one checkout. Agents were briefed\n\"stage ONLY your files, NEVER `git add -A` or `git add <dir>`\" — and all three\ncomplied. The dispatcher (me) then did:\n\n    git add <4 bean paths>\n    git commit -F - <<'EOF' ...\n\nNo `git add -A` anywhere. But a sibling had already **staged** 14 files in the\nshared index, and `git commit` without a pathspec commits *the whole index*.\nSo commit `1717c95e6cd`, whose message describes four beans, actually carries\nfour beans plus a sibling's entire seven-producer drain — 18 files, 2469\ninsertions.\n\nContent was unharmed (the sibling re-ran every producer and confirmed payloads\nbyte-identical); the **record** was wrong, which on a corpus that treats\nprovenance as load-bearing is the part that matters. The sibling repaired it\nforward, titling their next commit \"the drain record for 7 producers swept\ninto 1717c95e6cd\" rather than rewriting shared history.\n\n**The rule that actually holds:** on a shared checkout, use\n`git commit -- <explicit paths>`. `git add <paths>` constrains only what *you*\nadd, not what is already staged. One sibling agent used the `commit --` form\nunprompted and was immune; the briefing that said \"never `git add -A`\" was\nnecessary and not sufficient.\n\nBetter still: don't share a checkout. This arc also lost an edit and stranded\nagent work when another session switched branches under `/workspace/qou`; the\nisolated worktree `/workspace/qou-mt7r` fixed that and should be the default.\n\n## The unconditional description has now caused a downstream error (2026-09-07, qou-17mq)\n\nRecording a realised cost, because it raises this bean's priority above\n\"cosmetic wording\".\n\nbinding_volume_difference_probe.py fires exactly the failure this bean names:\nits add_caveat correctly says observable C (SnapPy on the derived braid\nclosures) was NEVER EVALUATED -- _snappy_braid_vols returns (None, None, False)\non ImportError, indistinguishable at the call site from a genuine\nnon-hyperbolic result, and vol_free is null in the committed witness -- but the\nmodule DESCRIPTION still asserts a \"triple refutation\" with C as one leg,\nunconditionally.\n\nA corpus-grep run today on bean qou-17mq read the description, not the caveat,\nand reported the triple refutation to me as an established structural fact:\n\"SnapPy on the derived braid closures returns ~0 at every A -- closures are\nnon-hyperbolic\". Acting on that, I would have written into a bean and a PR\nthat the inter-cusp-separation route is structurally dead. It is not. It is\nunmeasured, and the one thing that would settle it is installing SnapPy --\nwhich a reader who believes the description will never bother to do.\n\nSo the caveat is doing its job for a reader who reaches it, and the\ndescription is defeating it for everyone who does not. The asymmetry matters\nbecause the description is what a grep, a summary, and a witness consumer all\nsurface first.\n\nThe narrow fix is to make the description conditional in the same way the\ncaveat already is -- state a DOUBLE refutation (observables A and B, which did\nrun and do stand) and name C as not evaluated. Not done here: it would\nregenerate that probe's witness on a PR about something else. Flagging rather\nthan widening.\n\nCross-ref: qou-17mq carries the full correction and the verification, including\nthat observables A (log-volume, kappa spans 313%) and B (cosh-inversion\ndegenerate, all |tr_M| < 2, elliptic) are unaffected and stand.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- **Round 92 (`litlfred/qou#8416`)**: Advanced in `feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1` (Commit 1 `b85484a2b9309c11a8832becee2e728a03219677`, Commit 2 `de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9`, probe sha256 `7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-26f2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>266 witness assertions compare an expression to itself and pass by construction</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-26f2--266-witness-assertions-compare-an-expression-to-it.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-26f2--266-witness-assertions-compare-an-expression-to-it.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-26f2</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T23:58:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:30Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-08-24 while resolving <code>qou-v5fp</code>, which had flagged
+<code>computations/universal-ilp.witness.json</code> as "self-certifying — its assertions
+compare the script to its own <code>expected</code> values". That description was too
+generous, and the shape is not local to that producer.</p>
+<h2>The measurement</h2>
+<p><code>scripts/tautological-assertion-census.py</code> (added with this bean). AST, not
+regex: parse every <code>.py</code> under <code>computations/</code>, <code>scripts/</code>, <code>tools/</code>, find each
+<code>add_assertion</code> call, and compare the <code>computed</code> and <code>expected</code> argument ASTs
+with <code>ast.dump</code>. Identical dump = the assertion holds by construction.</p>
+<pre><code>files parsed          3,253   (0 unparseable)
+add_assertion calls   3,482
+TAUTOLOGICAL            266   (7.6%), across 195 files
+</code></pre>
+<p>Shape of the 266:</p>
+<table>
+<thead>
+<tr>
+<th>both sides are</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numeric literal</td>
+<td>78</td>
+</tr>
+<tr>
+<td>string literal</td>
+<td>76</td>
+</tr>
+<tr>
+<td>literal True/False</td>
+<td>44</td>
+</tr>
+<tr>
+<td>call on a computed value</td>
+<td>41</td>
+</tr>
+<tr>
+<td>computed variable / subscript</td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+<p>The literal cases are the clearest: <code>add_assertion("kernel_ran", computed=1, expected=1)</code> asserts <code>1 == 1</code>. The computed-variable cases are the most
+misleading, because they look like real checks —
+<code>hadron_knot_table.py:257</code> reads <code>computed=r["tr_M"], expected=r["tr_M"]</code> with
+<code>source="hecke_core.build_atom_nf -> nf_tr"</code>, i.e. it advertises a check of the
+Markov trace against a named producer and compares the value to itself.</p>
+<h2>Why it matters</h2>
+<p><code>allPassed: true</code> is what <code>computation.status: "verified"</code> rests on. Where the
+assertions are tautological, <code>verified</code> means the script ran, not that anything
+it produced was checked. 215 blocks in this corpus carry
+<code>status: "verified"</code>.</p>
+<h2>What was done here, and what was NOT</h2>
+<p>Fixed exactly one site, <code>computations/universal-ilp.py</code>, as part of <code>qou-v5fp</code>.
+Its block <code>def:universal-ilp-algorithm</code> is demoted to <code>status: "failed"</code>.</p>
+<p><strong>That repair is not a template.</strong> It happened to be a case where no honest
+<code>expected</code> exists yet — which operator each level should select is open — so
+the fix was to assert a different, independent property (the reported label
+re-parses to its own crossing count). Most of the other 265 will be ordinary
+mis-wiring where a real expected value exists and was simply not passed, and
+those want the value, not a substitute assertion.</p>
+<p>Two traps worth stating, both hit while fixing the one:</p>
+<ol>
+<li><strong>Longer tautologies.</strong> "Assert the selection is Frobenius-feasible" and
+"assert it is minimum-crossing among feasible" both looked like real checks
+and are true by construction — <code>universal_ilp</code> scans crossing number upward
+and takes the first feasible candidate. Re-running the selection rule
+against itself is the same defect spelled out.</li>
+<li><strong>Hardcoding a disputed value.</strong> Tempting and wrong where the corpus's own
+claim is under review.</li>
+</ol>
+<h2>Suggested disposition</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Triage the 266 by shape. The literal-vs-literal ones are
+mechanical; the computed-variable ones need a reading each.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide whether <code>witness_base.WitnessBuilder.add_assertion</code> should
+<strong>refuse</strong> structurally-identical arguments outright. It cannot see the
+AST at runtime, but it can compare values and flag the common case where
+a caller passes the same object twice.</li>
+<li class="task-list-item"><input type="checkbox" disabled> A <code>folio-assistant</code> QA criterion is the durable fix — this is the same
+family as <code>lean-no-vacuous-instance-data</code> and
+<code>lean-no-definitional-laundering</code>, one language over. Not created yet.</li>
+</ul>
+<h2>Caveat on the count</h2>
+<p>266 is exact for the rule "same AST for <code>computed</code> and <code>expected</code>". It
+is a <strong>lower</strong> bound on assertions that check nothing: a call passing two
+different expressions that happen to evaluate to the same thing by
+construction — <code>expected=len(xs)</code> beside <code>computed=len(list(xs))</code> — is not
+counted and is just as vacuous. Re-run the census rather than quoting this
+number after the corpus moves.</p>
+<hr>
+<h2>Drain started 2026-08-25 — triaged by IMPACT, not by count</h2>
+<p>Draining 266 sites in file order would spend most of the effort on probe
+scripts nothing cites. Cross-referenced the 195 files against every content
+block's <code>computation.script</code> instead:</p>
+<pre><code>195 files carry tautologies
+ 14 of them back a content block at all
+ 10 of those back a block claiming `status: "verified"`
+</code></pre>
+<p><strong>Those 10 are the drain.</strong> Everywhere else the tautology is a defect in a
+probe; here it is a defect in a <em>claim</em>, because <code>verified</code> on the block rests
+on <code>allPassed: true</code> from an assertion that cannot fail.</p>
+<table>
+<thead>
+<tr>
+<th>taut</th>
+<th>block</th>
+<th>producer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td><code>conj:schwinger-measure-computational-time</code></td>
+<td><code>probes/r2core_schwinger_measure_explore_probe.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>thm:topological-mass</code></td>
+<td><code>mass-from-q-symbolic.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>prop:confinement-nf-partial-proof</code></td>
+<td><code>shift_from_nf_basis.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>conj:staircase-ew-residual</code></td>
+<td><code>staircase_ew_residual_conjecture.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>prop:t-beta-markov-frobenius-collapse</code></td>
+<td><code>qbeta/qbeta_markov_trace_norm_probe.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rem:knot-operator-basis-table</code></td>
+<td><code>photon_operator_table.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rem:per-observable-100x-status-dashboard</code></td>
+<td><code>per_observable_100x_status.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>conj:flavor-split-habiro-derivation</code></td>
+<td><code>mn_flavor_split_h4_plancherel.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rem:hecke-operations</code></td>
+<td><code>basis_knot_tables.py</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>prop:bar-involution-invariance</code></td>
+<td><code>audits/brundan_kleshchev_audit.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Progress is checked off below as each lands. The remaining ~250 sites stay open
+and are <em>not</em> urgent by the same argument: no block's status depends on them.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>conj:schwinger-measure-computational-time</code> (4)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>thm:topological-mass</code> (3)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>prop:confinement-nf-partial-proof</code> (2)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>conj:staircase-ew-residual</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>prop:t-beta-markov-frobenius-collapse</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>rem:knot-operator-basis-table</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>rem:per-observable-100x-status-dashboard</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>conj:flavor-split-habiro-derivation</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>rem:hecke-operations</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>prop:bar-involution-invariance</code></li>
+<li class="task-list-item"><input type="checkbox" disabled> the ~250 with no block dependency — bulk, low priority</li>
+</ul>
+<h2>Checker landed</h2>
+<p><code>assertions_are_falsifiable</code> is live in folio-assistant
+(<code>content/pipeline/qa-checkers-python.ts</code>, registered <code>critical</code> in the
+criteria registry and the script sweep). 202 hits corpus-wide, 98% precision /
+75% recall against the AST census; it under-reports by design. So this bean's
+backlog is now machine-visible and regressions are caught at the gate.</p>
+<h2>Batch 1 landed 2026-08-25 — 3 blocks, 6 assertions</h2>
+<ul>
+<li><strong><code>prop:bar-involution-invariance</code></strong> (<code>audits/brundan_kleshchev_audit.py</code>, 5
+assertions). Read <code>computed=pn, expected=pn</code> for <code>pn = len(partitions_of(n))</code>.
+Now <code>expected=KNOWN_P_N[n]</code> — p(2..6) = 2, 3, 5, 7, 11, independent of the
+enumerator, so it can fail. <strong>Test 1 in the same file already had the right
+shape</strong> (<code>computed=burnside, expected=dim_hecke</code>, two routes to n!); the fix
+was to follow the file's own template. The comment states what is now checked
+and what is not: the identification of p(n) with dim Z(H_n) is
+Brundan-Kleshchev's theorem, cited, not computed.</li>
+<li><strong><code>rem:knot-operator-basis-table</code></strong> (<code>photon_operator_table.py</code>) and
+<strong><code>rem:hecke-operations</code></strong> (<code>basis_knot_tables.py</code>). Both looped
+<code>computed=data[...], expected=data[...]</code> over the e⁻ pair counts. Now literal
+expected tables. <code>photon_operator_table.py</code> already had a correct
+<code>expected=36</code> for <code>T_{2,3}</code> immediately below the bad loop.</li>
+</ul>
+<p><strong>These two are regression pins, not derivations, and are labelled as such</strong> in
+the source. Pinning the H₃ table's output catches a change in the table, the
+basis order, or the NF reduction; it does not independently derive the counts.
+That is strictly more than a tautology checks, and the distinction is written
+down rather than left for a reader to assume.</p>
+<p>Worth recording: the two scripts compute the same quantity by different routes
+and <strong>agree</strong> where they overlap — γ 19, σ₀/σ₁ 24, e⁻ 36. Noted in
+<code>basis_knot_tables.py</code>, since that mutual check is the nearest thing to an
+independent derivation available today.</p>
+<h3>Witnesses deliberately NOT regenerated</h3>
+<p>Running the producers here rewrites the witness <code>environment</code> block, and this
+container is missing <code>clarabel</code>, <code>scipy</code> and <code>pyhecke_native</code> and carries
+mpmath 1.3.0 against the recorded 1.4.1. <code>WitnessBuilder</code> says so directly:
+<em>"install it and re-run rather than committing the weaker record; the numbers
+can be identical while the provenance silently degrades."</em> Each producer was
+run to confirm the new assertions pass, then its witness reverted with
+<code>git checkout</code>. <strong>Script fixes only in these commits.</strong> The witnesses want
+regenerating in a properly provisioned environment.</p>
+<h2>Batch 2 landed 2026-08-25 — 2 blocks, 5 assertions, two different remedies</h2>
+<p>The two cases needed opposite fixes, which is the general lesson: there is no
+single repair for this defect.</p>
+<p><strong><code>prop:confinement-nf-partial-proof</code></strong> (<code>shift_from_nf_basis.py</code>, 2). The
+assertion NAMES said what to check — <code>shift_proton_h3_finite</code>,
+<code>shift_neutron_h3_finite</code> — while comparing <code>shift_p</code> to itself, so they passed
+for <code>inf</code> and <code>nan</code> too, exactly what a name ending <code>_finite</code> promises to
+exclude. Now <code>computed=math.isfinite(float(shift_p)), expected=True</code>. The check
+the author intended was written in the name the whole time.</p>
+<p><strong><code>thm:topological-mass</code></strong> (<code>mass-from-q-symbolic.py</code>, 3). Different: no check
+exists, and the author knew — the code carried the comment <em>"self-consistent
+(no independent measurement)"</em>. That comment was correct and <code>add_assertion</code>
+was the wrong instrument. <code>P_proton</code>, <code>P_neutron</code> and their ratio each have one
+derivation route, so no assertion over them can fail, and carrying them as
+assertions made them count toward <code>allPassed</code> and hence toward the block's
+<code>verified</code>.</p>
+<p><strong>They are now <code>add_data</code></strong> with propagated uncertainties and a note saying why
+they are not asserted. Nothing is lost; nothing is claimed. The block keeps
+real backing from the assertions that do check something — notably the
+Borromean mass against <code>borromean_mass_ratio * M_E_MEV</code>. Assertion count went
+10 → 7, and that is the fix working, not damage.</p>
+<p><strong>Three remedies seen so far, and choosing between them is the work:</strong></p>
+<ol>
+<li><em>Supply the real expected value</em> — when it exists independently
+(<code>KNOWN_P_N</code>, the e⁻ pair tables).</li>
+<li><em>Assert the property the name claims</em> — when the intent is recoverable
+(<code>_finite</code>).</li>
+<li><em>Demote to data</em> — when no independent check exists. The one that needs
+saying out loud, because it is the one that looks like giving up and is
+actually the only honest option.</li>
+</ol>
+<p>All five files now pass <code>assertions_are_falsifiable</code>.</p>
+<h2>Batch 3 landed 2026-08-25 — 2 blocks, 5 assertions, and a fourth remedy</h2>
+<p><strong><code>conj:schwinger-measure-computational-time</code></strong>
+(<code>probes/r2core_schwinger_measure_explore_probe.py</code>, 4) exposed a pattern worth
+naming, because it looks like the <em>opposite</em> of a vacuity problem.</p>
+<p>The script does the real mathematics and checks it — with bare Python
+<code>assert</code>s:</p>
+<pre><code>assert mom == sp.factorial(k - 1)
+assert diff == 0, f"linear-unit invisibility failed: {diff}"
+assert rel > PIN_SHIFT_MIN
+</code></pre>
+<p>Those are genuine verifications, and they run. But a bare <code>assert</code> <strong>crashes
+the script and leaves nothing in the witness</strong>, so the witness assertion beside
+it recorded <code>computed=True, expected=True</code> (or <code>computed="0", expected="0"</code>) —
+a constant that would pass with the checking code deleted.</p>
+<p>So the file was simultaneously rigorous and unverifiable-from-its-own-record.
+The fix is to carry the computed result into the assertion:
+<code>moments_are_factorials = all(...)</code>, <code>block1_...</code> now returns its symbolic
+<code>diff</code>, and the pin-dependence loop accumulates <code>pin_dependent[name]</code>. Same
+mathematics, now recorded.</p>
+<p><strong>Fourth remedy: move the check from <code>assert</code> into the witness.</strong> Distinct from
+the other three, and probably common — a script whose author verified properly
+and whose witness cannot show it.</p>
+<p><strong><code>conj:flavor-split-habiro-derivation</code></strong>
+(<code>mn_flavor_split_h4_plancherel.py</code>, 1). <code>h4_plancherel_scan_completed</code> read
+<code>computed=len(candidates), expected=len(candidates)</code> — passing even when the
+scan produced nothing, the one outcome a name ending <code>_completed</code> exists to
+exclude. The scan is exploratory so the count cannot be pinned in advance;
+<code>len(candidates) > 0</code> can fail and is what the name claims.</p>
+<p><strong>7 of 10 done.</strong> All seven files pass <code>assertions_are_falsifiable</code>.</p>
+<h2>Batch 4 landed 2026-08-25 — the impact set is DRAINED, 10/10</h2>
+<ul>
+<li><strong><code>prop:t-beta-markov-frobenius-collapse</code></strong> (<code>qbeta_markov_trace_norm_probe.py</code>).
+<code>shapes-differ-per-channel</code> compared <code>float(max_diff)</code> to itself with the
+comment <em>"We just record the differences"</em> — right, and the reason it should
+not have been an assertion. The name and the <code>source</code> both state the
+checkable claim ("non-zero is expected"), so it is now
+<code>bool(max_diff > 0)</code> against <code>True</code>, with the magnitude kept as data.</li>
+<li><strong><code>rem:per-observable-100x-status-dashboard</code></strong> (<code>per_observable_100x_status.py</code>).
+A snapshot count has no external expectation, but it has an internal one: the
+summary must agree with the rows serialised beside it. Now
+<code>computed=len(out["rows"]), expected=out["summary"]["total"]</code> — which fails if
+rows are filtered after the summary is built, the realistic way this
+dashboard goes wrong.</li>
+<li><strong><code>conj:staircase-ew-residual</code></strong> (<code>staircase_ew_residual_conjecture.py</code>).
+<code>k{k}_skipped_due_to_degeneracy</code> was a skip MARKER dressed as an assertion,
+inflating <code>allPassed</code> with a control-flow fact. Demoted to <code>add_data</code>. The
+file's <code>k3_residual_matches_q_one_fifth</code> already had the right shape.</li>
+</ul>
+<h3>One thing worth not misreading</h3>
+<p>Re-running <code>qbeta_markov_trace_norm_probe.py</code> here reports a FAILURE — but it
+is <strong><code>L2-constraint-at-q0</code>, computed 3.455e-09 against tolerance 1e-9</strong>, a
+pre-existing assertion unrelated to this change. My new assertion passes. The
+overshoot is 3.5x tolerance and this container is missing <code>scipy</code>, so it is
+most likely an environment precision gap rather than a corpus defect — but it
+is <em>not</em> verified as such, and someone should re-run it properly provisioned
+before assuming so. Recorded here rather than left in a terminal scrollback.</p>
+<h2>Status: impact set complete</h2>
+<p>All 10 blocks that claimed <code>computation.status: "verified"</code> on the strength of
+a tautological assertion now have assertions that can fail. Every one of the 10
+producers passes <code>assertions_are_falsifiable</code>.</p>
+<p><strong>~250 sites remain</strong>, all in scripts no content block cites. Not urgent by the
+argument that opened this drain: no block's status depends on them. They are
+now machine-visible — the criterion is <code>critical</code> in the registry and runs in
+the script sweep — so they surface on the gate rather than needing a census.</p>
+<h3>The four remedies, for whoever takes the rest</h3>
+<ol>
+<li><strong>Supply the real expected value</strong> — when one exists independently
+(<code>KNOWN_P_N</code>, the e⁻ pair tables).</li>
+<li><strong>Assert the property the name claims</strong> — when intent is recoverable
+(<code>_finite</code>, <code>_completed</code>, <code>shapes-differ</code>).</li>
+<li><strong>Demote to data</strong> — when no independent check exists. Looks like giving up;
+is the only honest option, and the author is often already saying so in a
+comment.</li>
+<li><strong>Move the check out of a bare <code>assert</code></strong> — when the script verifies
+properly but the witness cannot show it.</li>
+</ol>
+<h3>Witnesses</h3>
+<p>Not regenerated in any batch. Running the producers here rewrites the
+<code>environment</code> block and this container lacks <code>clarabel</code> and <code>pyhecke_native</code>
+and carries older <code>mpmath</code>; <code>WitnessBuilder</code> warns that the numbers can be
+identical while provenance silently degrades. Every producer was run to confirm
+its new assertions pass, then its witness reverted. <strong>The witnesses want
+regenerating in a properly provisioned environment</strong> — that is the one
+outstanding task from this drain.</p>
+<hr>
+<h2>Re-measured after merging main, 2026-08-29 — the impact set is EMPTY</h2>
+<p>2,478 commits of main merged in. Census and impact triage both re-run:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2026-08-25</th>
+<th>2026-08-29 (merged)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>files parsed</td>
+<td>3,253</td>
+<td>3,538</td>
+</tr>
+<tr>
+<td><code>add_assertion</code> calls</td>
+<td>3,482</td>
+<td>3,780</td>
+</tr>
+<tr>
+<td>tautological</td>
+<td><strong>266</strong> (7.6%)</td>
+<td><strong>229</strong> (6.1%)</td>
+</tr>
+<tr>
+<td>files carrying one</td>
+<td>195</td>
+<td>172</td>
+</tr>
+<tr>
+<td>backing a content block</td>
+<td>14</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>backing a block claiming <code>verified</code></strong></td>
+<td><strong>10</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The corpus grew by 285 files and 298 assertions, and the count still fell by
+37. The ten <code>verified</code> blocks drained in batches 1–4 stayed drained through the
+merge, and main introduced no new ones.</p>
+<p><strong>Zero blocks now claim <code>verified</code> on the strength of an assertion that cannot
+fail.</strong> That was the whole point of triaging by impact rather than by count.</p>
+<h3>The two survivors that touch a block, and why neither is urgent</h3>
+<ul>
+<li>
+<p><code>conj:casimir-epsilon-vacuum</code> — <code>probes/casimir_hoefsmit_additivity_probe.py:190</code>,
+block status <code>experimental</code>. An experimental status over an exploratory probe
+is not a false claim.</p>
+</li>
+<li>
+<p><code>rem:hadron-level-knot-table</code> — <code>hadron_knot_table.py:258</code>, block status
+<code>failed</code>. Worth fixing on its merits: it reads
+<code>computed=r["tr_M"], expected=r["tr_M"]</code> under
+<code>source="hecke_core.build_atom_nf -> nf_tr"</code>, i.e. it advertises a check
+against a named producer while comparing the value to itself, and the LP
+assertion four lines below is correctly written (<code>expected=1</code>).</p>
+<p><strong>Not fixed here.</strong> The remedy is to pin the tr_M values, which requires
+running the producer, and it does not complete within 580s in this
+container. Its block already says <code>failed</code>, so nothing false rests on it
+meanwhile. Needs an environment that can run it.</p>
+</li>
+</ul>
+<h3>Remaining</h3>
+<p>229 sites across 172 files, none backing a <code>verified</code> claim. Machine-visible
+via <code>assertions_are_falsifiable</code> (folio-assistant, <code>critical</code>), so they surface
+at the gate rather than needing a census. The four remedies recorded above still
+apply; picking between them is still the work.</p>
+<hr>
+<h2><code>rem:hadron-level-knot-table</code> closed 2026-08-30 — by deletion, not repair</h2>
+<p><code>hadron_knot_table.py:258</code> read <code>computed=r["tr_M"], expected=r["tr_M"]</code> under
+<code>source="hecke_core.build_atom_nf -> nf_tr"</code>: it advertised a check against a
+named producer while comparing the value to itself.</p>
+<p><strong>Removed rather than repaired, and there is nothing to repair it to.</strong> Each
+<code>tr_M</code> has one derivation route, so no assertion over it can fail — and
+<code>w.add_data("atoms", results)</code> twenty lines below <em>already records every one of
+these values</em> at full precision. The assertion contributed a guaranteed pass to
+<code>allPassed</code> and nothing else. Deleting it loses no information and removes a
+claim that was never made.</p>
+<p>Note this did NOT need the producer to run, which is why it could be done here
+after the earlier attempt timed out at 580s: the fix is a deletion justified by
+reading, not a pin requiring values.</p>
+<p>The LP-stability assertion four lines below is the model and is left alone —
+<code>computed</code> is the measured predicate, <code>expected=1</code> is fixed, and it can fail.</p>
+<p>That leaves <code>conj:casimir-epsilon-vacuum</code> (<code>status: experimental</code>) as the only
+tautology touching a content block, and an experimental status over an
+exploratory probe is not a false claim.</p>
+<hr>
+<h2>Drain resumed 2026-08-30 — 228 → 159</h2>
+<p>Two classes cleared mechanically. Tool kept at
+<code>scripts/drain-tautological-assertions.py</code>.</p>
+<p><strong>Class: <code>computed=len(X), expected=len(X)</code> — 16 sites.</strong> Names ending
+<code>_completed</code> / <code>_scan</code> / <code>_prescreen</code>, passing when the scan found nothing,
+which is the one outcome those names exist to exclude. Now <code>len(X) > 0</code> against
+<code>True</code>. Unambiguous: the name states the predicate and the measured quantity is
+already there.</p>
+<p><strong>Class A: real <code>assert</code>s beside a constant assertion — 46 sites, 44 functions,
+16 files.</strong> The <code>r2core</code> shape at scale. These scripts do the mathematics and
+check it properly with bare <code>assert</code>s, which abort on failure and leave
+<strong>nothing in the witness</strong>, so the assertion beside them recorded
+<code>computed="0", expected="0"</code>. Transformation per function: declare
+<code>_ok: list[bool] = []</code>, rewrite <code>assert X, m</code> to <code>_ok.append(bool(X))</code> +
+<code>assert _ok[-1], m</code> (X evaluated once, abort semantics preserved), and retarget
+the witness assertion to <code>all(_ok)</code> against <code>True</code>. <code>borel_propertime</code> alone
+carried 22 real checks behind one constant.</p>
+<p>12 of the 16 run clean; the other 4 are slow probes that time out here, with no
+errors.</p>
+<h3>Two bugs in my own transform, both caught by RUNNING it</h3>
+<p>Recording these because both are the failure this bean is about, committed by
+the tool written to fix it.</p>
+<ol>
+<li>
+<p><strong>Column shift.</strong> <code>computed=X, expected=X</code> often sits on one line.
+Replacing <code>computed</code>'s value first moves every later column, so the
+<code>expected</code> edit landed inside the keyword and produced <code>expeTrued=</code>.
+<strong><code>py_compile</code> accepted it</strong> — <code>expeTrued=</code> is valid Python — and it failed
+only at run time with <code>TypeError: unexpected keyword argument</code>. Fixed by
+applying replacements right-to-left within a line.</p>
+</li>
+<li>
+<p><strong>Test fixtures are not tautologies.</strong> The first run rewrote
+<code>tools/qou-substrate/tests/test_declared_tolerance_literal.py</code>, where
+<code>add_assertion("b", computed="1", expected="1")</code> is deliberately constructed
+to exercise tolerance serialisation. Worse, <code>_ok.append</code> landed <em>after</em> the
+call, so <code>all([])</code> → <code>True</code> silently changed what the test asserts.
+Reverted; the tool now refuses <code>tests/</code>, <code>test_</code>, <code>conftest</code>, <code>fixtures/</code>.</p>
+</li>
+</ol>
+<p><strong>Compiling is not running, and running one file is not running the batch.</strong>
+Both bugs passed <code>py_compile</code> on all 16 files.</p>
+<h3>What is left: 159 sites, 141 files</h3>
+<ul>
+<li>~104 where <code>computed</code> is a non-literal expression with no recoverable check</li>
+<li>the remainder literal-vs-literal with no <code>assert</code> to carry in</li>
+</ul>
+<p>Neither class is mechanical. The honest remedy for most is <strong>demote to data</strong> —
+and note that is now known to be safe: nothing in the corpus reads witness
+assertions by name (every <code>.assertions</code> hit is inside <code>witness.py</code> itself), so
+converting an assertion to data breaks no reader. That was checked, not assumed.</p>
+<p>Still zero blocks claim <code>verified</code> on any of them.</p>
+<h2>2026-08-30 — DRAIN COMPLETE, and a git hazard worth not repeating</h2>
+<p><code>scripts/tautological-assertion-census.py</code>: <strong>TAUTOLOGICAL 0 of 3939, across 0
+files</strong> (3 remain in test fixtures, where the shape is deliberate). Verified by
+re-running the census independently of the agents that reported it. Down from
+263 at the start of this arc.</p>
+<h3>The hazard: <code>git commit</code> with no pathspec on a SHARED index</h3>
+<p>Three sessions were working one branch in one checkout. Agents were briefed
+"stage ONLY your files, NEVER <code>git add -A</code> or <code>git add &#x3C;dir></code>" — and all three
+complied. The dispatcher (me) then did:</p>
+<pre><code>git add &#x3C;4 bean paths>
+git commit -F - &#x3C;&#x3C;'EOF' ...
+</code></pre>
+<p>No <code>git add -A</code> anywhere. But a sibling had already <strong>staged</strong> 14 files in the
+shared index, and <code>git commit</code> without a pathspec commits <em>the whole index</em>.
+So commit <code>1717c95e6cd</code>, whose message describes four beans, actually carries
+four beans plus a sibling's entire seven-producer drain — 18 files, 2469
+insertions.</p>
+<p>Content was unharmed (the sibling re-ran every producer and confirmed payloads
+byte-identical); the <strong>record</strong> was wrong, which on a corpus that treats
+provenance as load-bearing is the part that matters. The sibling repaired it
+forward, titling their next commit "the drain record for 7 producers swept
+into 1717c95e6cd" rather than rewriting shared history.</p>
+<p><strong>The rule that actually holds:</strong> on a shared checkout, use
+<code>git commit -- &#x3C;explicit paths></code>. <code>git add &#x3C;paths></code> constrains only what <em>you</em>
+add, not what is already staged. One sibling agent used the <code>commit --</code> form
+unprompted and was immune; the briefing that said "never <code>git add -A</code>" was
+necessary and not sufficient.</p>
+<p>Better still: don't share a checkout. This arc also lost an edit and stranded
+agent work when another session switched branches under <code>/workspace/qou</code>; the
+isolated worktree <code>/workspace/qou-mt7r</code> fixed that and should be the default.</p>
+<h2>The unconditional description has now caused a downstream error (2026-09-07, qou-17mq)</h2>
+<p>Recording a realised cost, because it raises this bean's priority above
+"cosmetic wording".</p>
+<p>binding_volume_difference_probe.py fires exactly the failure this bean names:
+its add_caveat correctly says observable C (SnapPy on the derived braid
+closures) was NEVER EVALUATED -- _snappy_braid_vols returns (None, None, False)
+on ImportError, indistinguishable at the call site from a genuine
+non-hyperbolic result, and vol_free is null in the committed witness -- but the
+module DESCRIPTION still asserts a "triple refutation" with C as one leg,
+unconditionally.</p>
+<p>A corpus-grep run today on bean qou-17mq read the description, not the caveat,
+and reported the triple refutation to me as an established structural fact:
+"SnapPy on the derived braid closures returns ~0 at every A -- closures are
+non-hyperbolic". Acting on that, I would have written into a bean and a PR
+that the inter-cusp-separation route is structurally dead. It is not. It is
+unmeasured, and the one thing that would settle it is installing SnapPy --
+which a reader who believes the description will never bother to do.</p>
+<p>So the caveat is doing its job for a reader who reaches it, and the
+description is defeating it for everyone who does not. The asymmetry matters
+because the description is what a grep, a summary, and a witness consumer all
+surface first.</p>
+<p>The narrow fix is to make the description conditional in the same way the
+caveat already is -- state a DOUBLE refutation (observables A and B, which did
+run and do stand) and name C as not evaluated. Not done here: it would
+regenerate that probe's witness on a PR about something else. Flagging rather
+than widening.</p>
+<p>Cross-ref: qou-17mq carries the full correction and the verification, including
+that observables A (log-volume, kappa spans 313%) and B (cosh-inversion
+degenerate, all |tr_M| &#x3C; 2, elliptic) are unaffected and stand.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li><strong>Round 92 (<code>litlfred/qou#8416</code>)</strong>: Advanced in <code>feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1</code> (Commit 1 <code>b85484a2b9309c11a8832becee2e728a03219677</code>, Commit 2 <code>de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9</code>, probe sha256 <code>7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

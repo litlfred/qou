@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test hypothesis: two AJ saddles emit c_2=-1 (bar-odd) and c_2=-8 (bar-even) [may not match — honest] (cjo1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cjo1",
+  "dcterms:title": "Test hypothesis: two AJ saddles emit c_2=-1 (bar-odd) and c_2=-8 (bar-even) [may not match — honest]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T20:35:58Z",
+  "dcterms:modified": "2026-11-28T17:02:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cjo1--test-hypothesis-two-aj-saddles-emit-c-2-1-bar-odd.md"
+  },
+  "dcterms:description": "SCOPING (2026-07-06, PR #3434 — probe NOT run, deliberately):\n\n1. The bar-even target is NOT the integer -8: it is the MEASURED,\n   NORMALIZATION-DEPENDENT rung c2^even = -8.00641 (net route; see\n   docs/audits/2026-07-03-u-tilde-bar-weight-normalization.md — rung\n   values change with the u-normalization). A saddle computation\n   \"emitting -8\" would still miss the measured value by 6.4e-3; the\n   hypothesis as titled glosses this.\n2. Exact reproduction of c2^even/c3^even is the stability gate of bean\n   8we6 (H4 Hoefsmit c4^even build), and bean aciw's standing gate says\n   NO anchor-adjacent sweeps before that build. cjo1 is anchor-adjacent.\n3. Formalize-first gap: no corpus map exists from the AJ saddle series\n   of Â_{4_1} to the Q_beta ladder Π(1 + c_k u^k) — constructing that\n   map IS the hypothesis. Without it, a numeric scan is shape-probing\n   in the flip-flop minefield (production-vs-exploratory discipline).\n   The invariant to formalize first: the bar-parity split of the saddle\n   expansion (P-C15/aciw already supplies the fibre-side half: the 4_1\n   qZeilberger Casoratian ratio is exactly bar-self-reciprocal).\n\nGATED NEXT: after 8we6 lands c4^even + the u-tilde normalization is\npinned, restate cjo1 as \"does the root-of-unity/real saddle split of\nÂ_{4_1} reproduce the bar-odd/bar-even RUNG SPLIT (not the values)\" and\nformalize the parity invariant before any evaluation.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: BLOCKED.** The two targets (−1 bar-odd, −8.006 bar-even) are convention-C rung values, so a saddle computation matching them would not bear on the D-frame ladder. Keep it gated on 8we6, and restate it against the D-frame rung split once qou-cds1 supplies one.\n\nEvidence: Scoping-only bean: no probe was run, deliberately. Both targets are convention C. c2^even = −8.00641 comes from the KC21 net route on z_C. `qou-cds1`'s table says \"c₂ = −1 is a C-frame statement\" (implied D value −9.299 is a data inversion; the D-rebuilt c2 is OPEN). Gated on `8we6` (todo).\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n- **2026-11-28 (completed)**: Landed PR `#10069` (`e06f47b120e2` -> `75d8d91c2eb23e8eb954847693373ffd4fcd5362`), recording the `cjo1` honest negative and upgrading `cj8c`, `cj1f2`, `cj463` to `[CommRing R]` / `PolyJetCat R`, shrinking `transcendental-boundary-baseline.json` `378 -> 377`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/cjo1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Test hypothesis: two AJ saddles emit c_2=-1 (bar-odd) and c_2=-8 (bar-even) [may not match — honest]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cjo1--test-hypothesis-two-aj-saddles-emit-c-2-1-bar-odd.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/cjo1--test-hypothesis-two-aj-saddles-emit-c-2-1-bar-odd.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>cjo1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-30T20:35:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T17:02:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>SCOPING (2026-07-06, PR #3434 — probe NOT run, deliberately):</p>
+<ol>
+<li>The bar-even target is NOT the integer -8: it is the MEASURED,
+NORMALIZATION-DEPENDENT rung c2^even = -8.00641 (net route; see
+docs/audits/2026-07-03-u-tilde-bar-weight-normalization.md — rung
+values change with the u-normalization). A saddle computation
+"emitting -8" would still miss the measured value by 6.4e-3; the
+hypothesis as titled glosses this.</li>
+<li>Exact reproduction of c2^even/c3^even is the stability gate of bean
+8we6 (H4 Hoefsmit c4^even build), and bean aciw's standing gate says
+NO anchor-adjacent sweeps before that build. cjo1 is anchor-adjacent.</li>
+<li>Formalize-first gap: no corpus map exists from the AJ saddle series
+of Â_{4_1} to the Q_beta ladder Π(1 + c_k u^k) — constructing that
+map IS the hypothesis. Without it, a numeric scan is shape-probing
+in the flip-flop minefield (production-vs-exploratory discipline).
+The invariant to formalize first: the bar-parity split of the saddle
+expansion (P-C15/aciw already supplies the fibre-side half: the 4_1
+qZeilberger Casoratian ratio is exactly bar-self-reciprocal).</li>
+</ol>
+<p>GATED NEXT: after 8we6 lands c4^even + the u-tilde normalization is
+pinned, restate cjo1 as "does the root-of-unity/real saddle split of
+Â_{4_1} reproduce the bar-odd/bar-even RUNG SPLIT (not the values)" and
+formalize the parity invariant before any evaluation.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: BLOCKED.</strong> The two targets (−1 bar-odd, −8.006 bar-even) are convention-C rung values, so a saddle computation matching them would not bear on the D-frame ladder. Keep it gated on 8we6, and restate it against the D-frame rung split once qou-cds1 supplies one.</p>
+<p>Evidence: Scoping-only bean: no probe was run, deliberately. Both targets are convention C. c2^even = −8.00641 comes from the KC21 net route on z_C. <code>qou-cds1</code>'s table says "c₂ = −1 is a C-frame statement" (implied D value −9.299 is a data inversion; the D-rebuilt c2 is OPEN). Gated on <code>8we6</code> (todo).</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<ul>
+<li><strong>2026-11-28 (completed)</strong>: Landed PR <code>#10069</code> (<code>e06f47b120e2</code> -> <code>75d8d91c2eb23e8eb954847693373ffd4fcd5362</code>), recording the <code>cjo1</code> honest negative and upgrading <code>cj8c</code>, <code>cj1f2</code>, <code>cj463</code> to <code>[CommRing R]</code> / <code>PolyJetCat R</code>, shrinking <code>transcendental-boundary-baseline.json</code> <code>378 -> 377</code>.</li>
+</ul>
+
+</section>
+</body>
+</html>

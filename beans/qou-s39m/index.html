@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:crossing-graded-mass-expansion: xi -&gt; +inf in the classical limit; the block is wrong as written (qou-s39m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s39m",
+  "dcterms:title": "conj:crossing-graded-mass-expansion: xi -> +inf in the classical limit; the block is wrong as written",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T13:45:00Z",
+  "dcterms:modified": "2026-11-29T10:24:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s39m--conjcrossing-graded-mass-expansion-xi-inf-in-the-c.md"
+  },
+  "dcterms:description": "**Scope-(a).** This is about the STATEMENT of one conjecture block. It refutes\nNO ingredient: not Bloch-Wigner `D`, not the shape parameter `z_q`, not the\ncrossing grading, not the ideal-tetrahedron machinery. Nothing is wired to\nproduction and `computations/canonical_mass.py` does not use `xi` at all.\n\n## The defect\n\n[`crossing-graded-mass-expansion.md`](../folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.md)\ndefines the depth scalar `xi(q) = D(z_q)/hbar_q^2` and closes with:\n\n> \"Taking the classical limit `xi -> 0` recovers the baseline Groebner-Shirshov\n> reduction.\"\n\nplus the locality corollary `m = m_GB * (1 + xi)^c`. But `hbar_q = 1 - 1/q`, so\nthe classical limit is `q -> 1`, where `hbar_q^2 -> 0`. For `xi -> 0` you would\nneed `D(z_q) -> 0` at least as fast. **It does not** — see the exact fact below.\nSo `xi -> +infinity` in the very limit the block calls classical. The block\ncannot be correct as written.\n\n## The exact fact (anchor-free)\n\nAt `q = 1` the Descartes cubic factors over Q:\n\n    27x^3 + 18x + 20 = (3x + 2)(9x^2 - 6x + 10)\n\nroots exactly `-2/3` and `1/3 +- i` — one real, one conjugate pair. So `z_1` is\nnon-real, the ideal tetrahedron at `z_1` is non-degenerate, and `D(z_1)` is a\nnonzero constant. Ordering `(-2/3, 1/3-i, 1/3+i)` gives\n\n    z_1 = (1+i)/(1-i) = i      EXACTLY\n\nthe regular ideal octahedron, so `D(z_1) = Catalan G = Vol(B_3)/8`, and\n`xi = D/hbar_q^2 -> G/0+ = +infinity`.\n\nThis is exact rational arithmetic with **no anchor**, so the conclusion does not\ndepend on any measured input.\n\n## Three readings — the owner's call, not an agent's\n\n  (R1) The sentence is wrong and the expansion is simply not perturbative.\n  (R2) `xi` was meant as `D * hbar_q^2`, which DOES tend to 0 (`= 8.98e-3` at\n       the proton anchor) and is consistent with the classical-limit sentence.\n  (R3) `z_q` denotes a third object whose `D` vanishes as `q -> 1`.\n\nAll three survive. What is removed is the possibility that the block is fine as\nwritten. **Do not pick one and edit the block on an agent's own authority** —\n`xi` is the block's central construct and (R2) would change every downstream\nformula in it.\n\n## Evidence\n\n  * [`computations/qbeta/xi_classical_limit_probe.py`](../computations/qbeta/xi_classical_limit_probe.py)\n    — the limit table + `q1_exact()`, which machine-checks the factorisation\n    over `fractions.Fraction`. PR #4769.\n  * [`computations/qbeta/descartes_lambda_shape_upper_half_plane.py`](../computations/qbeta/descartes_lambda_shape_upper_half_plane.py)\n    — the sibling probe (PR #4744, merged `23a0d5f8`) that first flagged\n    `xi = 93.2` at the anchor as OBSERVATION 2.\n\n## History\n\nPR #4744 flagged this from the single anchor value `xi = 93.2 >> 1`. That is\nweak on its own — a quantity can be large at `q_0` and still tend to 0 in the\nnamed limit — so the finding was strengthened to the limit itself in PR #4769,\nwhich is the claim the block actually makes.\n\n## Progress 2026-11-16 (PR #8187)\n\n- [x] Added `descartes_cubic_at_q_one_factorization`, `descartes_quadratic_factor_complete_sq`, `descartes_cubic_eval_neg_two_thirds`, `descartes_cross_ratio_eq_I_coords`, `xi_product_at_zero_hbar`, and `xi_ne_zero_of_mul_hbar_sq_eq` in `folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean` + 80-dps `mpmath` probe (`litlfred/qou#8187`, `28237151a70df9ecb11495b374e141771a7b4a76`).\n- [ ] Await review and merge of `litlfred/qou#8187`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-s39m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>conj:crossing-graded-mass-expansion: xi -&gt; +inf in the classical limit; the block is wrong as written</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s39m--conjcrossing-graded-mass-expansion-xi-inf-in-the-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-s39m--conjcrossing-graded-mass-expansion-xi-inf-in-the-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-s39m</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T13:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:16Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Scope-(a).</strong> This is about the STATEMENT of one conjecture block. It refutes
+NO ingredient: not Bloch-Wigner <code>D</code>, not the shape parameter <code>z_q</code>, not the
+crossing grading, not the ideal-tetrahedron machinery. Nothing is wired to
+production and <code>computations/canonical_mass.py</code> does not use <code>xi</code> at all.</p>
+<h2>The defect</h2>
+<p><a href="../folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.md"><code>crossing-graded-mass-expansion.md</code></a>
+defines the depth scalar <code>xi(q) = D(z_q)/hbar_q^2</code> and closes with:</p>
+<blockquote>
+<p>"Taking the classical limit <code>xi -> 0</code> recovers the baseline Groebner-Shirshov
+reduction."</p>
+</blockquote>
+<p>plus the locality corollary <code>m = m_GB * (1 + xi)^c</code>. But <code>hbar_q = 1 - 1/q</code>, so
+the classical limit is <code>q -> 1</code>, where <code>hbar_q^2 -> 0</code>. For <code>xi -> 0</code> you would
+need <code>D(z_q) -> 0</code> at least as fast. <strong>It does not</strong> — see the exact fact below.
+So <code>xi -> +infinity</code> in the very limit the block calls classical. The block
+cannot be correct as written.</p>
+<h2>The exact fact (anchor-free)</h2>
+<p>At <code>q = 1</code> the Descartes cubic factors over Q:</p>
+<pre><code>27x^3 + 18x + 20 = (3x + 2)(9x^2 - 6x + 10)
+</code></pre>
+<p>roots exactly <code>-2/3</code> and <code>1/3 +- i</code> — one real, one conjugate pair. So <code>z_1</code> is
+non-real, the ideal tetrahedron at <code>z_1</code> is non-degenerate, and <code>D(z_1)</code> is a
+nonzero constant. Ordering <code>(-2/3, 1/3-i, 1/3+i)</code> gives</p>
+<pre><code>z_1 = (1+i)/(1-i) = i      EXACTLY
+</code></pre>
+<p>the regular ideal octahedron, so <code>D(z_1) = Catalan G = Vol(B_3)/8</code>, and
+<code>xi = D/hbar_q^2 -> G/0+ = +infinity</code>.</p>
+<p>This is exact rational arithmetic with <strong>no anchor</strong>, so the conclusion does not
+depend on any measured input.</p>
+<h2>Three readings — the owner's call, not an agent's</h2>
+<p>(R1) The sentence is wrong and the expansion is simply not perturbative.
+(R2) <code>xi</code> was meant as <code>D * hbar_q^2</code>, which DOES tend to 0 (<code>= 8.98e-3</code> at
+the proton anchor) and is consistent with the classical-limit sentence.
+(R3) <code>z_q</code> denotes a third object whose <code>D</code> vanishes as <code>q -> 1</code>.</p>
+<p>All three survive. What is removed is the possibility that the block is fine as
+written. <strong>Do not pick one and edit the block on an agent's own authority</strong> —
+<code>xi</code> is the block's central construct and (R2) would change every downstream
+formula in it.</p>
+<h2>Evidence</h2>
+<ul>
+<li><a href="../computations/qbeta/xi_classical_limit_probe.py"><code>computations/qbeta/xi_classical_limit_probe.py</code></a>
+— the limit table + <code>q1_exact()</code>, which machine-checks the factorisation
+over <code>fractions.Fraction</code>. PR #4769.</li>
+<li><a href="../computations/qbeta/descartes_lambda_shape_upper_half_plane.py"><code>computations/qbeta/descartes_lambda_shape_upper_half_plane.py</code></a>
+— the sibling probe (PR #4744, merged <code>23a0d5f8</code>) that first flagged
+<code>xi = 93.2</code> at the anchor as OBSERVATION 2.</li>
+</ul>
+<h2>History</h2>
+<p>PR #4744 flagged this from the single anchor value <code>xi = 93.2 >> 1</code>. That is
+weak on its own — a quantity can be large at <code>q_0</code> and still tend to 0 in the
+named limit — so the finding was strengthened to the limit itself in PR #4769,
+which is the claim the block actually makes.</p>
+<h2>Progress 2026-11-16 (PR #8187)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>descartes_cubic_at_q_one_factorization</code>, <code>descartes_quadratic_factor_complete_sq</code>, <code>descartes_cubic_eval_neg_two_thirds</code>, <code>descartes_cross_ratio_eq_I_coords</code>, <code>xi_product_at_zero_hbar</code>, and <code>xi_ne_zero_of_mul_hbar_sq_eq</code> in <code>folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean</code> + 80-dps <code>mpmath</code> probe (<code>litlfred/qou#8187</code>, <code>28237151a70df9ecb11495b374e141771a7b4a76</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <code>litlfred/qou#8187</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

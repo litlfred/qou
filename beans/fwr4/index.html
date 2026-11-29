@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mass-theory carries the paper's long-range ordering problem (fwr4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr4",
+  "dcterms:title": "mass-theory carries the paper's long-range ordering problem",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T21:35:00Z",
+  "dcterms:modified": "2026-08-10T00:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../fwr1/",
+    "dcterms:identifier": "fwr1",
+    "dcterms:title": "adjudicate the 274 surviving same-chapter forward uses[] edges"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr4--mass-theory-carries-the-long-range-ordering-problem.md"
+  },
+  "dcterms:description": "After the block moves (`fwr2`) and transpositions (`fwr3`) are taken out, 177\nforward references remain. They are not spread evenly: **the fifteen longest\njumps in the paper are all in `mass-theory`**, from 304 to 543 positions.\n\n| positions | edge |\n|---|---|\n| 543 | `conj:hoefsmit-scattering-pipeline` (128) → `conj:geom-yekutieli-alignment` (671) |\n| 512 | `rem:motivic-mass-rationale` (10) → `prop:mass-endomorphism-tower` (522) |\n| 497 | `prop:gram-determinant-plancherel-ratio` (84) → `rem:gram-matrix-spectral-connection` (581) |\n| 477 | `rem:sdp-degeneracy-at-metallic-coincidence` (125) → `prop:confinement-sdp` (602) |\n| 447 | `prop:frobenius-s-classification` (40) → `prop:confined-knot-binding` (487) |\n\nDistance spread of all 177: 52 at 1–10 positions, 61 at 11–50, 33 at 51–200,\n**31 at 200+**.\n\nA chapter of ~770 blocks where 31 edges reach more than 200 positions ahead is a\nsequencing question, not a set of edge fixes: several of these are cases where a\nmid-chapter block computes with apparatus the chapter only sets up near its end\n(`def:two-row-projection` at 150 sources `$y_\\lambda$` by name from 500;\n`rem:sdp-degeneracy-at-metallic-coincidence` at 125 runs its whole analysis on\ndual variables set up at 602). Worth deciding whether `mass-theory` should be\nsplit, or resequenced around the apparatus it shares.\n\nEvery edge here was confirmed by a reader as a genuine dependency — these are\nreal, not artefacts. The list is regenerable from `detangler-no-forward-ref`.\n\n---\n\n**Analysis done (`SP/fwr4-analysis.md`); application still open.**\n\nTwo findings settle the shape of the fix.\n\n**The chapter's block-level `uses` graph is acyclic** — 746 blocks, 771\nsame-chapter edges, Kahn sort covers all 746. An ordering with *zero* forward\nreferences provably exists, so none of these is a logical constraint; every one\nis a placement artefact. That does not license a topological sort — three rounds\nof narrative review on the within-section pass showed how much ordering the\nprose carries that the graph does not — but it does mean each defect is a real\neditorial question with an available answer.\n\n**It is not two chapters.** The four faces are internally coherent\n(217/207/147/48 internal edges), and 26 of the leaks come from just 19 blocks in\nthe algebraic face. Splitting would convert them to cross-chapter references and\nresolve nothing.\n\n**Recommended, not yet applied — four thematic consolidations, 15 blocks, 16\nedges cleared including the paper's two longest jumps (543 and 477), zero\ncreated:** pentagon/quantum-torus (7), Geom(K) (4), quantum-Bloch-group hoist\n(3), LP → SDP (2). These are cross-section moves, so they need the same\nnarrative review the within-section pass got — that review is the remaining work\nhere, not more analysis.\n\n**Deliberately not done:** the 49-block vertex-factorisation chain (H1). The\nmanifest records at line 425 that it was consolidated in from `climax-volume-mass`\nin May 2026 and landed mid-chapter, and three section intros still narrate the\npre-consolidation order. Moving it back is a viable alternative. Author's call.\n\n**Five edges want fixing as edges, not as order** — chasing them with moves\noptimises toward a wrong fact. Two I verified directly against the text:\n`prop:gram-determinant-plancherel-ratio` → `rem:gram-matrix-spectral-connection`\n(497 positions) runs backwards — the target opens \"*Remark (where the Gram matrix\nfits…)*\" and itself cites `prop:frobenius-gram-matrix`, while the source never\nnames it; and `prop:markov-pair-z2` → `rem:mass-endomorphism-jet-tower` is a\nparenthetical \"(cf. …)\". Also reported: `rem:motivic-mass-rationale` (512) should\npoint at the cross-chapter statement rather than the in-chapter restatement,\n`prop:frobenius-s-classification` (447) at `thm:wedderburn-mass-formula`, and the\ntwo-row definitions (149/150) want `foreshadows:` for the notational `y_λ`.\nDeletions and retargetings both need the adversarial second read that fwr1 used.\n\n---\n\n**Claimed:** branch `claude/fwr4-mass-theory-consolidation-2026-08-09`.\n\nApplying A1-A4 under the same propose -> review -> apply gate the within-section\npass used, since these are cross-section moves and the reviews on that pass are a\nsustained demonstration that satisfying the graph is not the same as reading well.\nA2 may already be discharged: fwr2 moved `def:quantum-bloch-group` into\n`sec:kashiwara-jones-quantum-dilog`, which is A2's destination. Verify before\nre-moving.\n\n---\n\n**Outcome: 5 consolidation moves applied, forward references 200 -> 193.**\n\nTwo of the six proposals were already discharged by fwr2 and were verified, not\nre-applied: `def:quantum-bloch-group` already sits in\n`sec:kashiwara-jones-quantum-dilog` (A2's destination), and\n`prop:nuclear-knot-classification` already sits beside the block defining\nGeom(K) (A4's first half).\n\nEight moves went in, review returned **4 good, 4 neutral, 0 bad** — and three\nwere still withdrawn, because two of the rationales were wrong rather than the\narithmetic:\n\n- **A3c/A3d withdrawn.** They moved the pentagon flavours out of\n  `sec:kashiwara-jones-quantum-dilog`, where a comment in the manifest records a\n  deliberate re-homing: *\"the pentagon identities belong with the quantum\n  dilogarithm\"*. The destination's title names neither pentagons nor\n  dilogarithms. Restored — and the forward edge A3d was chasing (pachner ->\n  q-rogers, distance 1) is fixed in place by ordering q-rogers first, which is\n  all it ever needed.\n- **A3e withdrawn.** It moved `conj:dim-master-pentagon` to open problems as \"a\n  conjecture with no users at all\". It has no `uses[]` users; the section intro\n  names it in prose. Its removal also left a section titled *\"pentagon and\n  volume bridges\"* containing no block that mentions a pentagon.\n- **A4a corrected by one slot**, not reverted: `conj:geom-yekutieli-alignment`\n  opens on a definite description of the piecewise invariant, so it belongs\n  after the block that lays that invariant out, not before it.\n\nWithdrawing those cost 4 edges — 189 would have been available, 193 is what\nsurvives reading. The strongest move stands: `prop:pentagon-uv-commutation` was\nthe *opening* block of \"Transfer matrices and Skein mass\", and no remaining block\nin that section contains the words \"pentagon\", \"jet tower\" or \"quantum torus\".\n\nThree section intros were reworded, each falsified by a move: a block count that\nno longer counted, a sub-section announcing a block that had left, and a sequence\ndescription still naming a block re-homed in an earlier pass.\n\n**Left for the author, deliberately:**\n\n1. **A section title that no longer describes its contents.** With the pentagon\n   blocks re-homed by an earlier pass, *\"Geometric face: pentagon and volume\n   bridges\"* is thin on pentagons even with `conj:dim-master-pentagon` restored.\n   Rename, or route the pentagon flavours back — both are editorial.\n2. **Two near-verbatim duplications the moves exposed**, harmless at 300\n   positions apart and glaring adjacent:\n   `vhat-pair-commutation-trace-proof.md:61-89` (\"## Operator lift\") against\n   `pentagon-uv-commutation.md:27-46` (same quantization, same tau-hat, same\n   U-V commutation), and `geom-yekutieli-alignment.md:131-136` against\n   `geometric-invariant-piecewise.md:76-80` (the figure-eight amphicheiral\n   paragraph). Choosing which passage survives is an authorial call.\n3. **The 49-block vertex-factorisation chain (H1)** and the **seven edges that\n   want an edit rather than a move** — unchanged from the analysis above."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/fwr4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>mass-theory carries the paper's long-range ordering problem</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr4--mass-theory-carries-the-long-range-ordering-problem.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr4--mass-theory-carries-the-long-range-ordering-problem.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../fwr1/">adjudicate the 274 surviving same-chapter forward uses[] edges</a> <code>fwr1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T21:35:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T00:20:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>After the block moves (<code>fwr2</code>) and transpositions (<code>fwr3</code>) are taken out, 177
+forward references remain. They are not spread evenly: <strong>the fifteen longest
+jumps in the paper are all in <code>mass-theory</code></strong>, from 304 to 543 positions.</p>
+<table>
+<thead>
+<tr>
+<th>positions</th>
+<th>edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>543</td>
+<td><code>conj:hoefsmit-scattering-pipeline</code> (128) → <code>conj:geom-yekutieli-alignment</code> (671)</td>
+</tr>
+<tr>
+<td>512</td>
+<td><code>rem:motivic-mass-rationale</code> (10) → <code>prop:mass-endomorphism-tower</code> (522)</td>
+</tr>
+<tr>
+<td>497</td>
+<td><code>prop:gram-determinant-plancherel-ratio</code> (84) → <code>rem:gram-matrix-spectral-connection</code> (581)</td>
+</tr>
+<tr>
+<td>477</td>
+<td><code>rem:sdp-degeneracy-at-metallic-coincidence</code> (125) → <code>prop:confinement-sdp</code> (602)</td>
+</tr>
+<tr>
+<td>447</td>
+<td><code>prop:frobenius-s-classification</code> (40) → <code>prop:confined-knot-binding</code> (487)</td>
+</tr>
+</tbody>
+</table>
+<p>Distance spread of all 177: 52 at 1–10 positions, 61 at 11–50, 33 at 51–200,
+<strong>31 at 200+</strong>.</p>
+<p>A chapter of ~770 blocks where 31 edges reach more than 200 positions ahead is a
+sequencing question, not a set of edge fixes: several of these are cases where a
+mid-chapter block computes with apparatus the chapter only sets up near its end
+(<code>def:two-row-projection</code> at 150 sources <code>$y_\lambda$</code> by name from 500;
+<code>rem:sdp-degeneracy-at-metallic-coincidence</code> at 125 runs its whole analysis on
+dual variables set up at 602). Worth deciding whether <code>mass-theory</code> should be
+split, or resequenced around the apparatus it shares.</p>
+<p>Every edge here was confirmed by a reader as a genuine dependency — these are
+real, not artefacts. The list is regenerable from <code>detangler-no-forward-ref</code>.</p>
+<hr>
+<p><strong>Analysis done (<code>SP/fwr4-analysis.md</code>); application still open.</strong></p>
+<p>Two findings settle the shape of the fix.</p>
+<p><strong>The chapter's block-level <code>uses</code> graph is acyclic</strong> — 746 blocks, 771
+same-chapter edges, Kahn sort covers all 746. An ordering with <em>zero</em> forward
+references provably exists, so none of these is a logical constraint; every one
+is a placement artefact. That does not license a topological sort — three rounds
+of narrative review on the within-section pass showed how much ordering the
+prose carries that the graph does not — but it does mean each defect is a real
+editorial question with an available answer.</p>
+<p><strong>It is not two chapters.</strong> The four faces are internally coherent
+(217/207/147/48 internal edges), and 26 of the leaks come from just 19 blocks in
+the algebraic face. Splitting would convert them to cross-chapter references and
+resolve nothing.</p>
+<p><strong>Recommended, not yet applied — four thematic consolidations, 15 blocks, 16
+edges cleared including the paper's two longest jumps (543 and 477), zero
+created:</strong> pentagon/quantum-torus (7), Geom(K) (4), quantum-Bloch-group hoist
+(3), LP → SDP (2). These are cross-section moves, so they need the same
+narrative review the within-section pass got — that review is the remaining work
+here, not more analysis.</p>
+<p><strong>Deliberately not done:</strong> the 49-block vertex-factorisation chain (H1). The
+manifest records at line 425 that it was consolidated in from <code>climax-volume-mass</code>
+in May 2026 and landed mid-chapter, and three section intros still narrate the
+pre-consolidation order. Moving it back is a viable alternative. Author's call.</p>
+<p><strong>Five edges want fixing as edges, not as order</strong> — chasing them with moves
+optimises toward a wrong fact. Two I verified directly against the text:
+<code>prop:gram-determinant-plancherel-ratio</code> → <code>rem:gram-matrix-spectral-connection</code>
+(497 positions) runs backwards — the target opens "<em>Remark (where the Gram matrix
+fits…)</em>" and itself cites <code>prop:frobenius-gram-matrix</code>, while the source never
+names it; and <code>prop:markov-pair-z2</code> → <code>rem:mass-endomorphism-jet-tower</code> is a
+parenthetical "(cf. …)". Also reported: <code>rem:motivic-mass-rationale</code> (512) should
+point at the cross-chapter statement rather than the in-chapter restatement,
+<code>prop:frobenius-s-classification</code> (447) at <code>thm:wedderburn-mass-formula</code>, and the
+two-row definitions (149/150) want <code>foreshadows:</code> for the notational <code>y_λ</code>.
+Deletions and retargetings both need the adversarial second read that fwr1 used.</p>
+<hr>
+<p><strong>Claimed:</strong> branch <code>claude/fwr4-mass-theory-consolidation-2026-08-09</code>.</p>
+<p>Applying A1-A4 under the same propose -> review -> apply gate the within-section
+pass used, since these are cross-section moves and the reviews on that pass are a
+sustained demonstration that satisfying the graph is not the same as reading well.
+A2 may already be discharged: fwr2 moved <code>def:quantum-bloch-group</code> into
+<code>sec:kashiwara-jones-quantum-dilog</code>, which is A2's destination. Verify before
+re-moving.</p>
+<hr>
+<p><strong>Outcome: 5 consolidation moves applied, forward references 200 -> 193.</strong></p>
+<p>Two of the six proposals were already discharged by fwr2 and were verified, not
+re-applied: <code>def:quantum-bloch-group</code> already sits in
+<code>sec:kashiwara-jones-quantum-dilog</code> (A2's destination), and
+<code>prop:nuclear-knot-classification</code> already sits beside the block defining
+Geom(K) (A4's first half).</p>
+<p>Eight moves went in, review returned <strong>4 good, 4 neutral, 0 bad</strong> — and three
+were still withdrawn, because two of the rationales were wrong rather than the
+arithmetic:</p>
+<ul>
+<li><strong>A3c/A3d withdrawn.</strong> They moved the pentagon flavours out of
+<code>sec:kashiwara-jones-quantum-dilog</code>, where a comment in the manifest records a
+deliberate re-homing: <em>"the pentagon identities belong with the quantum
+dilogarithm"</em>. The destination's title names neither pentagons nor
+dilogarithms. Restored — and the forward edge A3d was chasing (pachner ->
+q-rogers, distance 1) is fixed in place by ordering q-rogers first, which is
+all it ever needed.</li>
+<li><strong>A3e withdrawn.</strong> It moved <code>conj:dim-master-pentagon</code> to open problems as "a
+conjecture with no users at all". It has no <code>uses[]</code> users; the section intro
+names it in prose. Its removal also left a section titled <em>"pentagon and
+volume bridges"</em> containing no block that mentions a pentagon.</li>
+<li><strong>A4a corrected by one slot</strong>, not reverted: <code>conj:geom-yekutieli-alignment</code>
+opens on a definite description of the piecewise invariant, so it belongs
+after the block that lays that invariant out, not before it.</li>
+</ul>
+<p>Withdrawing those cost 4 edges — 189 would have been available, 193 is what
+survives reading. The strongest move stands: <code>prop:pentagon-uv-commutation</code> was
+the <em>opening</em> block of "Transfer matrices and Skein mass", and no remaining block
+in that section contains the words "pentagon", "jet tower" or "quantum torus".</p>
+<p>Three section intros were reworded, each falsified by a move: a block count that
+no longer counted, a sub-section announcing a block that had left, and a sequence
+description still naming a block re-homed in an earlier pass.</p>
+<p><strong>Left for the author, deliberately:</strong></p>
+<ol>
+<li><strong>A section title that no longer describes its contents.</strong> With the pentagon
+blocks re-homed by an earlier pass, <em>"Geometric face: pentagon and volume
+bridges"</em> is thin on pentagons even with <code>conj:dim-master-pentagon</code> restored.
+Rename, or route the pentagon flavours back — both are editorial.</li>
+<li><strong>Two near-verbatim duplications the moves exposed</strong>, harmless at 300
+positions apart and glaring adjacent:
+<code>vhat-pair-commutation-trace-proof.md:61-89</code> ("## Operator lift") against
+<code>pentagon-uv-commutation.md:27-46</code> (same quantization, same tau-hat, same
+U-V commutation), and <code>geom-yekutieli-alignment.md:131-136</code> against
+<code>geometric-invariant-piecewise.md:76-80</code> (the figure-eight amphicheiral
+paragraph). Choosing which passage survives is an authorial call.</li>
+<li><strong>The 49-block vertex-factorisation chain (H1)</strong> and the <strong>seven edges that
+want an edit rather than a move</strong> — unchanged from the analysis above.</li>
+</ol>
+
+</section>
+</body>
+</html>

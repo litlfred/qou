@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone W_λ carrier, route 2: colored Ẑ / F_K(x,q) knot-complement blocks (owner-gated) (rt2f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rt2f",
+  "dcterms:title": "Keystone W_λ carrier, route 2: colored Ẑ / F_K(x,q) knot-complement blocks (owner-gated)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T00:40:00Z",
+  "dcterms:modified": "2026-11-29T10:25:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rt2f--keystone-w-lambda-carrier-colored-zhat-f-k-blocks.md"
+  },
+  "dcterms:description": "## Context\n\nSuccessor to `s013` (closed 2026-07-03). The keystone value question — what realizes\n`bwS0(λ) = d_q(λ)/D` (`BWVacuumRowIsHecke`) — was answered NEGATIVELY for every\nconstant geometric carrier: the Σ(2,3,5) false-theta S-matrix is D=2 with golden-ratio\nrow (#3208); the count-matching Σ(3,4,5) row is (1, √2, φ, √2φ) (refuted); and the\n**constancy exclusion** closes the whole Seifert/plumbed S-matrix class — constant\nalgebraic entries (sine products, no q in Hikami eq. 3.8) cannot equal the\nnonconstant-in-q family d_q(λ)/D (invariant: [4]_q strictly increasing for q>1).\nAudits: `docs/audits/2026-07-02-keystone-valuemap-genuine-smatrix.md`,\n`docs/audits/2026-07-03-keystone-route1-closed-route2-scoped.md`.\n\n## The task (route 2 — the surviving type-correct class)\n\nThe carrier must be a **q-function family**. Concrete candidate: the two-variable\nknot-complement blocks **F_K(x, q)** (Gukov–Manolescu; GPPV framework — radial-limit\ntheorem proved for negative-definite plumbed manifolds by Murakami,\n`library/arxiv-2205.01282v2/2205.01282v2.pdf`; Seifert resurgence machinery in `library/arxiv-1811.05376v4/1811.05376v4.pdf`).\nThe λ-dependence enters through the colour variable x: state the x-specialization\nhypothesis class realizing `bwS0(λ; q)` at real q₀ > 1, THEN probe.\n\n## Discipline (formalize-first — this is new corpus infra)\n\n1. **State before computing:** the hypothesis class (which x-points ↔ which λ ⊢ 5) and\n   its invariants (transpose-symmetry λ↔λ′; the self-conjugate (3,1,1) = [4][3]/[2]\n   discriminating block; q→1 classical dims 1,4,5,6; bar/chirality ℤ₂).\n2. **Prune with invariants first** — the same gates that killed rounds 1–3 (constancy;\n   L-value monotonicity; 1-dof overdetermination) apply to any candidate specialization.\n3. No F_K formula from memory: build against the uploaded papers (+ Gukov–Manolescu\n   when uploaded), validating each specialization against a known invariant (e.g.\n   F_{4₁}, F_{trefoil} known expansions) before use.\n4. Owner-gated: opening F_K infrastructure is a real tranche; coordinate on\n   `docs/coordination/s5-so3-keystone.md` and #2503 (DG session's\n   `QBesselRadialPartRealization` obligation class is the Lean-side target this would\n   instantiate or refute).\n\n## Cross-refs\n\n- Constancy exclusion + Σ(3,4,5): `computations/probes/keystone_route1_sigma345_constancy_s013.py`\n- Genuine S-matrix: `computations/probes/keystone_valuemap_genuine_smatrix_s013.py`\n- Lean obligation (sibling DG session): `QOU/BraidKnot/KeystoneQBesselRadialTarget.lean`\n- Ledger: `docs/coordination/s5-so3-keystone.md`\n- Papers: `library/arxiv-math-ph-0405028v2/0405028v2.pdf`, `library/arxiv-1811.05376v4/1811.05376v4.pdf`, `library/arxiv-2205.01282v2/2205.01282v2.pdf`,\n  `library/zagier-the-dilogarithm-function/zagier-the-dilogarithm-function.pdf`\n\n\n## 2026-11-18 — Round 67 PR #8429 (`claude/round67-devacuify-6qbv-b9cj`)\n\n- PR: https://github.com/litlfred/qou/pull/8429 (`309fbd8f12dcf4d789f3437e4bedf0425965e331`, C1 `202ce0a6f5124bc5df548850fb8706709c33eae1`)\n- Probe: `computations/probes/round67_devacuify_6qbv_b9cj_probe.py` (`scriptHash = scriptSha256 = 33016f917e977bd9e4a22e14e192b44ea617b7cd335221741598e8aee1a1a640`, `dps = 80`, `allPassed = true`)\n- Directory-mode static audits: `0 CRITICAL, 0 major, 0 advisory` across all 6 scripts; `0` `sorry` and `0` `axiom`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/rt2f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Keystone W_λ carrier, route 2: colored Ẑ / F_K(x,q) knot-complement blocks (owner-gated)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rt2f--keystone-w-lambda-carrier-colored-zhat-f-k-blocks.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/rt2f--keystone-w-lambda-carrier-colored-zhat-f-k-blocks.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>rt2f</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-03T00:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Context</h2>
+<p>Successor to <code>s013</code> (closed 2026-07-03). The keystone value question — what realizes
+<code>bwS0(λ) = d_q(λ)/D</code> (<code>BWVacuumRowIsHecke</code>) — was answered NEGATIVELY for every
+constant geometric carrier: the Σ(2,3,5) false-theta S-matrix is D=2 with golden-ratio
+row (#3208); the count-matching Σ(3,4,5) row is (1, √2, φ, √2φ) (refuted); and the
+<strong>constancy exclusion</strong> closes the whole Seifert/plumbed S-matrix class — constant
+algebraic entries (sine products, no q in Hikami eq. 3.8) cannot equal the
+nonconstant-in-q family d_q(λ)/D (invariant: [4]_q strictly increasing for q>1).
+Audits: <code>docs/audits/2026-07-02-keystone-valuemap-genuine-smatrix.md</code>,
+<code>docs/audits/2026-07-03-keystone-route1-closed-route2-scoped.md</code>.</p>
+<h2>The task (route 2 — the surviving type-correct class)</h2>
+<p>The carrier must be a <strong>q-function family</strong>. Concrete candidate: the two-variable
+knot-complement blocks <strong>F_K(x, q)</strong> (Gukov–Manolescu; GPPV framework — radial-limit
+theorem proved for negative-definite plumbed manifolds by Murakami,
+<code>library/arxiv-2205.01282v2/2205.01282v2.pdf</code>; Seifert resurgence machinery in <code>library/arxiv-1811.05376v4/1811.05376v4.pdf</code>).
+The λ-dependence enters through the colour variable x: state the x-specialization
+hypothesis class realizing <code>bwS0(λ; q)</code> at real q₀ > 1, THEN probe.</p>
+<h2>Discipline (formalize-first — this is new corpus infra)</h2>
+<ol>
+<li><strong>State before computing:</strong> the hypothesis class (which x-points ↔ which λ ⊢ 5) and
+its invariants (transpose-symmetry λ↔λ′; the self-conjugate (3,1,1) = [4][3]/[2]
+discriminating block; q→1 classical dims 1,4,5,6; bar/chirality ℤ₂).</li>
+<li><strong>Prune with invariants first</strong> — the same gates that killed rounds 1–3 (constancy;
+L-value monotonicity; 1-dof overdetermination) apply to any candidate specialization.</li>
+<li>No F_K formula from memory: build against the uploaded papers (+ Gukov–Manolescu
+when uploaded), validating each specialization against a known invariant (e.g.
+F_{4₁}, F_{trefoil} known expansions) before use.</li>
+<li>Owner-gated: opening F_K infrastructure is a real tranche; coordinate on
+<code>docs/coordination/s5-so3-keystone.md</code> and #2503 (DG session's
+<code>QBesselRadialPartRealization</code> obligation class is the Lean-side target this would
+instantiate or refute).</li>
+</ol>
+<h2>Cross-refs</h2>
+<ul>
+<li>Constancy exclusion + Σ(3,4,5): <code>computations/probes/keystone_route1_sigma345_constancy_s013.py</code></li>
+<li>Genuine S-matrix: <code>computations/probes/keystone_valuemap_genuine_smatrix_s013.py</code></li>
+<li>Lean obligation (sibling DG session): <code>QOU/BraidKnot/KeystoneQBesselRadialTarget.lean</code></li>
+<li>Ledger: <code>docs/coordination/s5-so3-keystone.md</code></li>
+<li>Papers: <code>library/arxiv-math-ph-0405028v2/0405028v2.pdf</code>, <code>library/arxiv-1811.05376v4/1811.05376v4.pdf</code>, <code>library/arxiv-2205.01282v2/2205.01282v2.pdf</code>,
+<code>library/zagier-the-dilogarithm-function/zagier-the-dilogarithm-function.pdf</code></li>
+</ul>
+<h2>2026-11-18 — Round 67 PR #8429 (<code>claude/round67-devacuify-6qbv-b9cj</code>)</h2>
+<ul>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8429">https://github.com/litlfred/qou/pull/8429</a> (<code>309fbd8f12dcf4d789f3437e4bedf0425965e331</code>, C1 <code>202ce0a6f5124bc5df548850fb8706709c33eae1</code>)</li>
+<li>Probe: <code>computations/probes/round67_devacuify_6qbv_b9cj_probe.py</code> (<code>scriptHash = scriptSha256 = 33016f917e977bd9e4a22e14e192b44ea617b7cd335221741598e8aee1a1a640</code>, <code>dps = 80</code>, <code>allPassed = true</code>)</li>
+<li>Directory-mode static audits: <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 scripts; <code>0</code> <code>sorry</code> and <code>0</code> <code>axiom</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

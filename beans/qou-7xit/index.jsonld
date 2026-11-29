@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7xit",
+  "dcterms:title": "W3: (q;q)_n Habiro cyclotomic-basis expansion of D(n) (Stage-6 queued next step)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T15:28:21Z",
+  "dcterms:modified": "2026-07-12T15:51:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xit--w3-qq-n-habiro-cyclotomic-basis-expansion-of-dn-st.md"
+  },
+  "dcterms:description": ""
+}

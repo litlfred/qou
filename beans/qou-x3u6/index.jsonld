@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x3u6",
+  "dcterms:title": "D3: hookCount confinement in count form at v=n-1 (N_{n-1} per shape; 0 elsewhere)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T00:45:19Z",
+  "dcterms:modified": "2026-11-29T10:26:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x3u6--d3-hookcount-confinement-in-count-form-at-vn-1-n-n.md"
+  },
+  "dcterms:description": "## Round 47 Implementation (PR #8153, `status: in-progress`)\n\n- **Lean formalization (`folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DepthOneHookClassification.lean`, wired into `QOU.lean`, `0` `sorry`)**:\n  - `hookCount_depthOne_singleRow`, `hookCount_depthOne_singleCol`, `hookCount_depthOne_twoCorner`, and `hookCount_sub_one_eq_zero_of_not_isDepthOneShape` prove `N_{n-1} = 1` on each depth-1 carrier shape and `N_{n-1} = 0` elsewhere.\n- **PR**: https://github.com/litlfred/qou/pull/8153 (`95e28f261d9c08b118bd02c63a82c44dafe6174c`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

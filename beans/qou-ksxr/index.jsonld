@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ksxr",
+  "dcterms:title": "Session: Δ_λ magnitude derivation — hibinv + hratio + SP2",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-27T14:57:20Z",
+  "dcterms:modified": "2026-07-27T14:57:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ksxr--session-%CE%B4-%CE%BB-magnitude-derivation-hibinv-hratio-s.md"
+  },
+  "dcterms:description": ""
+}

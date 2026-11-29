@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-erp1",
+  "dcterms:title": "CONJ (A_ω→S bridge): integer Stokes/DT constant maps to decay residual S — O2 verdict: NO foreseeable progress",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:11:22Z",
+  "dcterms:modified": "2026-08-15T00:12:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fiag/",
+    "dcterms:identifier": "qou-fiag",
+    "dcterms:title": "Session: A_ω Route C M2 + O2 mechanism + conditional O1-remove"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-erp1--conj-a-%CF%89s-bridge-integer-stokesdt-constant-maps-t.md"
+  },
+  "dcterms:description": "WORKED NOW (2026-08-14, via O2): NO foreseeable progress. Target ill-posed —\nindividual S values carry ±1.262 CAL-3 uncertainty (130×/32× the value) and the\nsign flip is NOT established by the data (canonical witness qbeta-c3-barodd-sleak);\nno literature (q3np, 329 uploads swept); integrality (M2 abelian closed-sector BPS\nspectrum ⇒ A_ω and the tower are plain integers). Any map hitting 0.00968 is a fit\ninside a ±1.262 band. VERDICT: excise the A_ω→S bridge from paper; kept here as the\nbean of record. Audit: docs/audits/2026-08-14-aomega-to-S-bridge-refuted-O2-negative.md"
+}

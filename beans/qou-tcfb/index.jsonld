@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tcfb",
+  "dcterms:title": "CLOSABLE: Rivin Thm 1.4 uniqueness -> discharge qou-krvm(ii) via SymmetricOptimum wiring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-15T15:57:50Z",
+  "dcterms:modified": "2026-08-15T20:45:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lm6/",
+    "dcterms:identifier": "qou-5lm6",
+    "dcterms:title": "Rivin math/9907032 utilization + gap-closure workplan"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tcfb--closable-rivin-thm-14-uniqueness-discharge-qou-krv.md"
+  },
+  "dcterms:description": "Thm 1.4: at most one structure with prescribed dihedral angles. qou-krvm(ii) needs uniqueness of the symmetric point; SymmetricOptimum.optima_coincide (PR #4513) already proves strictly-convex-objective-on-symmetric-convex-set has a unique symmetric maximiser. Mostly WIRING: instantiate optima_coincide premise at the angle-structure polytope to discharge qou-krvm(ii). Coordinate w/ qou-krvm."
+}

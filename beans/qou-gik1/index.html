@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RED on main: probe_9b asserts a 1.96e-4 Jones/TL-vs-Wenzl trace gap that convention D closed to EXACTLY zero (qou-gik1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gik1",
+  "dcterms:title": "RED on main: probe_9b asserts a 1.96e-4 Jones/TL-vs-Wenzl trace gap that convention D closed to EXACTLY zero",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T06:21:19Z",
+  "dcterms:modified": "2026-11-22T21:33:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gik1--red-on-main-probe-9b-asserts-a-196e-4-jonestl-vs-w.md"
+  },
+  "dcterms:description": "## The measurement\n\n`computations/probe-9b-perlambda-brane-tower.witness.json` carries `allPassed: false` **on `main` today** — this is pre-existing, not introduced by the raw-float64 drain that found it. One of its nine assertions fails:\n\n```\ntrace_convention_gap_recorded\n  computed  0.0\n  expected  1.9554e-4\n  tolerance 1e-6\n  source    \"|τ_pipeline − τ_Wenzl| ≈ 1.96e-4: the pipeline is the\n             Jones/TL trace, NOT the corpus-canonical Wenzl z-trace\"\n```\n\nThe computed gap is **exactly 0.0**, not merely small. The assertion is not off by a rounding — the quantity it exists to record **no longer exists**.\n\n## What that means\n\nThe probe's finding #1 (in its own docstring) is that the pipeline's closed-form τ is the SU(2)/Temperley–Lieb (Jones) Markov trace, while the corpus-canonical Wenzl z-trace gives a *different* scalar, `τ_W ≈ 0.998367` — a 1.96e-4 convention gap \"recorded as data\".\n\nThe two now coincide. The producer imports `closed_form_tau_M.markov_z`, which its own import comment labels \"canonical convention-D z\". Under the 2026-08-15 owner ruling convention D is canonical and C is excised, so the most likely reading — **inference, not measurement** — is that the migration collapsed the gap the assertion was written to record. I have not verified the mechanism; what is measured is that the gap is 0 and the assertion is red.\n\n## Why this is not fixed here\n\nDeciding what the assertion should now say is a judgement about the convention migration, not a precision fix, so it falls outside the two ASK-FIRST exemptions. Three shapes it could take, none adopted:\n\n1. **Retire the assertion.** The convention gap was a C-vs-D artefact and D is canonical, so there is nothing left to assert. Cheapest; loses the record that the two traces once differed.\n2. **Invert it** — assert the gap is now zero (`computed == 0`, tolerance `1e-40`), which turns a stale observation into a live check that the two conventions agree. Keeps a guard; commits to that agreement being a *property* rather than a coincidence of the current definitions.\n3. **Leave it red** and banner the probe as superseded. Costs nothing, keeps `allPassed: false` on `main` indefinitely — which is what has been happening.\n\nI would take **2**: the gap being exactly zero is a stronger and more useful statement than the 1.96e-4 it replaces, and a probe whose stated finding is \"these two conventions differ\" is worth keeping as \"these two conventions agree\" once they do. Marked as my judgement, not a finding.\n\nAlso worth noting for whoever takes it: the docstring's finding #1 states the 1.96e-4 gap in prose as well as in the assertion, so fixing only the assertion would leave the same stale claim in the file's own documentation — the pattern `qou-3x8x` records one probe over.\n\n## Not in scope\n\nWhether `τ_W ≈ 0.998367` is still the right Wenzl value, and whether the collapse to zero is correct rather than a symptom of both paths now calling the same function. Both need someone who knows what the two traces are supposed to be.\n\n\n---\n\n## The SAME stale premise sits in a SECOND probe — green, and vacuously so (2026-09-13)\n\nFound while draining `probes/borromean_per_lambda_fr_probe.py` of raw float64.\nIt carries the identical 1.96e-4 claim, in two places:\n\n- `add_data(\"wedderburn_lift_note\", …)` — *\"y-lambda-at-q0 × proved chi closed\n  forms reproduce the Lean closed-form tau to 1.96e-4 relative only —\n  **convention gap flagged**\"*;\n- the assertion name itself, `wedderburn_lift_consistent_to_2em4`.\n\n**Measured: the mismatch is `9.983134063775882e-51`** — zero at the working\nprecision. And it is not circular: `tau` is the algebraic Lean closed form\n`(4 + h² − 3h⁴ − h⁶)/(h² + 4)` from `params()`, while the lift is\n`Σ_λ y_λ · χ^λ` read off `y-lambda-at-q0.witness.json` against the proved χ\nforms. Two independent routes agreeing exactly.\n\n**The committed witness has carried that value all along** — the prose\ncontradicted the number in the field beside it, so this is not something the\ndrain caused or revealed by re-running.\n\n### Why this one is the sharper case\n\n`probe_9b` is **RED** on this premise: its tolerance is sized around 1.96e-4,\nso a value of zero fails it. This probe is **GREEN** — for the same reason,\ninverted. Its tolerance is `5e-4`, which is **47 orders of magnitude** looser\nthan the 1e-51 it guards, so the assertion cannot fail for any regression short\nof total breakage. Same stale premise; one probe reports it loudly and the\nother passes silently and says nothing.\n\nThat makes the tolerance an instance of AGENTS.md's *\"a bound sized to its own\nmiss is a fit\"* pattern, surviving after the miss it was sized to went away.\n\n### What was and was NOT changed here\n\n- **Changed** (exemption 2, the corpus fixes the answer): the\n  `wedderburn_lift_note` text, which stated a false number and flagged an open\n  convention gap that convention D closed. It now states the measured 9.98e-51,\n  says the two routes are independent, and records what it used to say.\n- **NOT changed**: the assertion name `wedderburn_lift_consistent_to_2em4` and\n  its `5e-4` tolerance. Renaming and tightening is the same decision this bean\n  already puts to the owner for probe_9b, and settling it unilaterally on the\n  second instance would pre-empt that. A comment at the site now says so.\n\n**So the option set in this bean covers TWO probes, not one.** Whichever way it\nis decided — rename to what is now true, keep the historical name with a note,\nor revert to the C-frame — it should be applied to both, and the second one\nneeds its tolerance re-sized as well as its name, or it goes on passing\nregardless of what it measures.\n\nBlast radius checked: `wedderburn_lift_consistent_to_2em4` has **no consumer\noutside its own producer** (grep over `.py`/`.md`/`.ts`/`.json`, excluding the\nwitness itself).\n\n\n## Round 52 Progress\n- [x] PR https://github.com/litlfred/qou/pull/8226 (`523155d5604cc384f307eb1cb22785f1fded85da`): updated `trace_convention_gap_recorded` in `probe_9b_perlambda_brane_tower.py` to `expected=\"0\", tolerance=\"1e-40\"` (`allPassed: true`, 0 raw float64) and tightened `wedderburn_lift_consistent_to_2em4` tolerance in `borromean_per_lambda_fr_probe.py` to `1e-40`.\n\n## 2026-11-22 — CLOSED: the fix is on main via port #8226 (bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `3c4c98fccf3`.\n\nThe \"Progress\" entry above records the fix on a batch PR that never merged. It reached main as `adb97b5d36` (\"port #8226: ...\"), which names this bean. Verified on main: `probe_9b_perlambda_brane_tower.py:507-510` asserts `trace_convention_gap_recorded` with `expected=\"0\", tolerance=\"1e-40\"`, matching the convention-D result this bean measured.\n\n## 2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Retroactive review of this pass's closure against `docs/coordination/owner-rulings.md` on main `3c4c98fccf3`.\n\n**Verdict: ALREADY-DONE.** The fix enforces convention D (the gap closed to zero under D), consistent with current rulings."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-gik1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RED on main: probe_9b asserts a 1.96e-4 Jones/TL-vs-Wenzl trace gap that convention D closed to EXACTLY zero</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gik1--red-on-main-probe-9b-asserts-a-196e-4-jonestl-vs-w.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gik1--red-on-main-probe-9b-asserts-a-196e-4-jonestl-vs-w.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gik1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T06:21:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:33:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The measurement</h2>
+<p><code>computations/probe-9b-perlambda-brane-tower.witness.json</code> carries <code>allPassed: false</code> <strong>on <code>main</code> today</strong> — this is pre-existing, not introduced by the raw-float64 drain that found it. One of its nine assertions fails:</p>
+<pre><code>trace_convention_gap_recorded
+  computed  0.0
+  expected  1.9554e-4
+  tolerance 1e-6
+  source    "|τ_pipeline − τ_Wenzl| ≈ 1.96e-4: the pipeline is the
+             Jones/TL trace, NOT the corpus-canonical Wenzl z-trace"
+</code></pre>
+<p>The computed gap is <strong>exactly 0.0</strong>, not merely small. The assertion is not off by a rounding — the quantity it exists to record <strong>no longer exists</strong>.</p>
+<h2>What that means</h2>
+<p>The probe's finding #1 (in its own docstring) is that the pipeline's closed-form τ is the SU(2)/Temperley–Lieb (Jones) Markov trace, while the corpus-canonical Wenzl z-trace gives a <em>different</em> scalar, <code>τ_W ≈ 0.998367</code> — a 1.96e-4 convention gap "recorded as data".</p>
+<p>The two now coincide. The producer imports <code>closed_form_tau_M.markov_z</code>, which its own import comment labels "canonical convention-D z". Under the 2026-08-15 owner ruling convention D is canonical and C is excised, so the most likely reading — <strong>inference, not measurement</strong> — is that the migration collapsed the gap the assertion was written to record. I have not verified the mechanism; what is measured is that the gap is 0 and the assertion is red.</p>
+<h2>Why this is not fixed here</h2>
+<p>Deciding what the assertion should now say is a judgement about the convention migration, not a precision fix, so it falls outside the two ASK-FIRST exemptions. Three shapes it could take, none adopted:</p>
+<ol>
+<li><strong>Retire the assertion.</strong> The convention gap was a C-vs-D artefact and D is canonical, so there is nothing left to assert. Cheapest; loses the record that the two traces once differed.</li>
+<li><strong>Invert it</strong> — assert the gap is now zero (<code>computed == 0</code>, tolerance <code>1e-40</code>), which turns a stale observation into a live check that the two conventions agree. Keeps a guard; commits to that agreement being a <em>property</em> rather than a coincidence of the current definitions.</li>
+<li><strong>Leave it red</strong> and banner the probe as superseded. Costs nothing, keeps <code>allPassed: false</code> on <code>main</code> indefinitely — which is what has been happening.</li>
+</ol>
+<p>I would take <strong>2</strong>: the gap being exactly zero is a stronger and more useful statement than the 1.96e-4 it replaces, and a probe whose stated finding is "these two conventions differ" is worth keeping as "these two conventions agree" once they do. Marked as my judgement, not a finding.</p>
+<p>Also worth noting for whoever takes it: the docstring's finding #1 states the 1.96e-4 gap in prose as well as in the assertion, so fixing only the assertion would leave the same stale claim in the file's own documentation — the pattern <code>qou-3x8x</code> records one probe over.</p>
+<h2>Not in scope</h2>
+<p>Whether <code>τ_W ≈ 0.998367</code> is still the right Wenzl value, and whether the collapse to zero is correct rather than a symptom of both paths now calling the same function. Both need someone who knows what the two traces are supposed to be.</p>
+<hr>
+<h2>The SAME stale premise sits in a SECOND probe — green, and vacuously so (2026-09-13)</h2>
+<p>Found while draining <code>probes/borromean_per_lambda_fr_probe.py</code> of raw float64.
+It carries the identical 1.96e-4 claim, in two places:</p>
+<ul>
+<li><code>add_data("wedderburn_lift_note", …)</code> — <em>"y-lambda-at-q0 × proved chi closed
+forms reproduce the Lean closed-form tau to 1.96e-4 relative only —
+<strong>convention gap flagged</strong>"</em>;</li>
+<li>the assertion name itself, <code>wedderburn_lift_consistent_to_2em4</code>.</li>
+</ul>
+<p><strong>Measured: the mismatch is <code>9.983134063775882e-51</code></strong> — zero at the working
+precision. And it is not circular: <code>tau</code> is the algebraic Lean closed form
+<code>(4 + h² − 3h⁴ − h⁶)/(h² + 4)</code> from <code>params()</code>, while the lift is
+<code>Σ_λ y_λ · χ^λ</code> read off <code>y-lambda-at-q0.witness.json</code> against the proved χ
+forms. Two independent routes agreeing exactly.</p>
+<p><strong>The committed witness has carried that value all along</strong> — the prose
+contradicted the number in the field beside it, so this is not something the
+drain caused or revealed by re-running.</p>
+<h3>Why this one is the sharper case</h3>
+<p><code>probe_9b</code> is <strong>RED</strong> on this premise: its tolerance is sized around 1.96e-4,
+so a value of zero fails it. This probe is <strong>GREEN</strong> — for the same reason,
+inverted. Its tolerance is <code>5e-4</code>, which is <strong>47 orders of magnitude</strong> looser
+than the 1e-51 it guards, so the assertion cannot fail for any regression short
+of total breakage. Same stale premise; one probe reports it loudly and the
+other passes silently and says nothing.</p>
+<p>That makes the tolerance an instance of AGENTS.md's <em>"a bound sized to its own
+miss is a fit"</em> pattern, surviving after the miss it was sized to went away.</p>
+<h3>What was and was NOT changed here</h3>
+<ul>
+<li><strong>Changed</strong> (exemption 2, the corpus fixes the answer): the
+<code>wedderburn_lift_note</code> text, which stated a false number and flagged an open
+convention gap that convention D closed. It now states the measured 9.98e-51,
+says the two routes are independent, and records what it used to say.</li>
+<li><strong>NOT changed</strong>: the assertion name <code>wedderburn_lift_consistent_to_2em4</code> and
+its <code>5e-4</code> tolerance. Renaming and tightening is the same decision this bean
+already puts to the owner for probe_9b, and settling it unilaterally on the
+second instance would pre-empt that. A comment at the site now says so.</li>
+</ul>
+<p><strong>So the option set in this bean covers TWO probes, not one.</strong> Whichever way it
+is decided — rename to what is now true, keep the historical name with a note,
+or revert to the C-frame — it should be applied to both, and the second one
+needs its tolerance re-sized as well as its name, or it goes on passing
+regardless of what it measures.</p>
+<p>Blast radius checked: <code>wedderburn_lift_consistent_to_2em4</code> has <strong>no consumer
+outside its own producer</strong> (grep over <code>.py</code>/<code>.md</code>/<code>.ts</code>/<code>.json</code>, excluding the
+witness itself).</p>
+<h2>Round 52 Progress</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8226">https://github.com/litlfred/qou/pull/8226</a> (<code>523155d5604cc384f307eb1cb22785f1fded85da</code>): updated <code>trace_convention_gap_recorded</code> in <code>probe_9b_perlambda_brane_tower.py</code> to <code>expected="0", tolerance="1e-40"</code> (<code>allPassed: true</code>, 0 raw float64) and tightened <code>wedderburn_lift_consistent_to_2em4</code> tolerance in <code>borromean_per_lambda_fr_probe.py</code> to <code>1e-40</code>.</li>
+</ul>
+<h2>2026-11-22 — CLOSED: the fix is on main via port #8226 (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>adb97b5d36</code> ("port #8226: ..."), which names this bean. Verified on main: <code>probe_9b_perlambda_brane_tower.py:507-510</code> asserts <code>trace_convention_gap_recorded</code> with <code>expected="0", tolerance="1e-40"</code>, matching the convention-D result this bean measured.</p>
+<h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p><strong>Verdict: ALREADY-DONE.</strong> The fix enforces convention D (the gap closed to zero under D), consistent with current rulings.</p>
+
+</section>
+</body>
+</html>

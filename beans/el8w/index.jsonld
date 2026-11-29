@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "el8w",
+  "dcterms:title": "Borel-resummation Mathlib-gap: scaffold QOU/Mathlib/BorelResummation (transform+sum; Watson/Nevanlinna-Sokal as conditionals) -> upstream to mathlib4 (parent: 08a2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T23:32:02Z",
+  "dcterms:modified": "2026-07-05T04:12:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/el8w--borel-resummation-mathlib-gap-scaffold-qoumathlibb.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2: G1 (Xbot(s) &lt;= Xblock(s)) is OPEN — and no enumeration can ever settle it (qou-o7c0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o7c0",
+  "dcterms:title": "A2: G1 (Xbot(s) <= Xblock(s)) is OPEN — and no enumeration can ever settle it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-10-10T07:03:49Z",
+  "dcterms:modified": "2026-11-29T10:26:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3e6w/",
+    "dcterms:identifier": "qou-3e6w",
+    "dcterms:title": "EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o7c0--a2-g1-xbots-xblocks-is-open-and-no-enumeration-can.md"
+  },
+  "dcterms:description": "Parent epic `qou-3e6w`.  Split out of `qou-hok7` on 2026-10-10 so the arc's one *unresolved\ninequality* is a bean rather than a paragraph inside a 1,967-line ledger.\n\n## The claim\n\n`Xbot(s) ≤ Xblock(s)` for every `s`.  It is what licenses the `e_∞` join (#7335) to substitute\n`Xbot := Xblock`.\n\n## Status: OPEN — neither proved nor refuted\n\n## 🛑 No enumeration can ever settle it\n\nEvery table in the arc is a maximum over a **capped** class, hence a **lower** bound on its own\nsupremum — and a lower bound can only **refute** an inequality, never prove it.  This is the single\nmost important fact about G1 and it is why the arc's strategy (task A1) is to **remove G1 from the\nargument** rather than prove it.\n\n## 🛑 Its only recorded supporting evidence was an ARTIFACT\n\nAn earlier entry read *\"measured EQUAL for `s ≤ 12`; top higher by `0.01982` at `s = 13`\"* and\ntreated the second clause as a data point in G1's favour.  **It is not one.**  `Xbot` is tabulated\nby enumerating bottom profiles with a cap of `BMAX = 9` **rows**.  The bottom maximisers are **flat\nand long** (≈ one row per unit of `s`) where the top's are **steep and short** — at `s = 8` the top\nwinner is `[3,2,1,1,1]` (5 rows) and the bottom winner `[1,1,1,1,2,1,1]` (7 rows), *worth exactly\nthe same to all 40 digits*.  So the bottom class exhausts its row budget first, and from there\n`Xbot` understates its own supremum.  Vary the cap and the break point moves with it; at **every**\nsetting the winner at the break uses exactly `BMAX` rows.\n\nPast `s = 16` the bottom winner is cap-saturated, so **`s ≥ 17` is undetermined**, not settled in\nthe top's favour.  `s ≤ 16` covers the certified join window's argmax `s_b = 8` comfortably; it\ndoes **not** cover the full window `s_b ≤ 27`.\n\n## 🛑 And the one-sided sweep nearly produced a FALSE refutation\n\nAt `BMAX = 12` the **bottom overtakes the top** — which is also not a refutation, for the mirror\nreason.  The comparison G1 actually asks for is **symmetric** (equal caps on both classes), and\neven an equal cap is not a *fair* cap, because the two classes spend rows at different rates.\nProbe checks `G1f` (the symmetric comparison) and `G1g` (the row-count asymmetry) exist for this;\nthe witness field is deliberately named `agreement_widest_cap_ONE_SIDED` with a `_note` saying it\nis **not** a G1 verdict, so the next agent cannot read the one-sided number as one.\n\n## Structural context worth keeping\n\n`staircase_beta(k, L)` is **two different environments glued at a wall**, and the bottom block\nstraddles the junction:\n\n    rows i ≤ k :  b0 = k + L − 1 − 2i      an AP of GAP 2   (the top edge's world)\n    rows i > k :  b0 = L − 1 − i           consecutive, GAP 1   (the bottom wall)\n\nSo the two edges are **not the same problem in different coordinates**, and their agreement at\nsmall `s` is not a symmetry of the frame.  Read from the bottom with `j = 0` the last row:\n`b0(j) = j` for `j < pe`, `2j − pe` for `j ≥ pe`; `lin_w(pe, j) = pe − j` for `j < pe` else 0.\n\nThe bottom edge also carries two terms the top edge simply does not have: a one-body\n`fi(β) − fi(b0)` (identically **zero** for `ap_value`, since `β ~ 2k` saturates `F`) worth up to\n`eps(1) = 1.6695` per unit of displacement at the wall, and a linear cost\n`lin = Σ_{i>k}(i−k)u_i` worth `ln(q₀)·lin`, reaching `1.0434` over the enumerated class.  Against\nan `Xbot` of ~2.16 neither is perturbative.\n\n## What would actually settle it\n\nAn **upper** bound on `Xbot` compared against a **lower** bound on `Xblock` — i.e. task A1's\nmachinery, pointed at the inequality instead of at the window.  Which is why this bean is\n**low priority**: A1 makes the arc not need it.\n\n**Do not close this bean, and do not record a capped table as a G1 verdict.**\n\n## Round 84 Progress (PR #8393)\n- Branch: `feat/round84-colourdisc-fixedratio-comptrace-zeroslope-equidcap-43c1`\n- Commit 1 (code + probe): `02a557115ca6d2779725ccfdca969ee6ef80dff4`\n- Commit 2 (witness): `f21ac2e565e6a27158e92746366f1616c0d9fd98` (`scriptSha256 = 930736b7600cb1fb1ca87062021ff390088ea82549e2ac7bf6e2fad10cdf9749`)\n\n## 2026-11-22: premise check (session_01Qmmkt8qREoAzcE1YKVx5nz)\nThe newest Round entries here cite a PR that is open and unmerged (#8393); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.\n\n## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)\nVerdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-o7c0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>A2: G1 (Xbot(s) &lt;= Xblock(s)) is OPEN — and no enumeration can ever settle it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o7c0--a2-g1-xbots-xblocks-is-open-and-no-enumeration-can.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-o7c0--a2-g1-xbots-xblocks-is-open-and-no-enumeration-can.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-o7c0</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T07:03:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent epic <code>qou-3e6w</code>.  Split out of <code>qou-hok7</code> on 2026-10-10 so the arc's one <em>unresolved
+inequality</em> is a bean rather than a paragraph inside a 1,967-line ledger.</p>
+<h2>The claim</h2>
+<p><code>Xbot(s) ≤ Xblock(s)</code> for every <code>s</code>.  It is what licenses the <code>e_∞</code> join (#7335) to substitute
+<code>Xbot := Xblock</code>.</p>
+<h2>Status: OPEN — neither proved nor refuted</h2>
+<h2>🛑 No enumeration can ever settle it</h2>
+<p>Every table in the arc is a maximum over a <strong>capped</strong> class, hence a <strong>lower</strong> bound on its own
+supremum — and a lower bound can only <strong>refute</strong> an inequality, never prove it.  This is the single
+most important fact about G1 and it is why the arc's strategy (task A1) is to <strong>remove G1 from the
+argument</strong> rather than prove it.</p>
+<h2>🛑 Its only recorded supporting evidence was an ARTIFACT</h2>
+<p>An earlier entry read <em>"measured EQUAL for <code>s ≤ 12</code>; top higher by <code>0.01982</code> at <code>s = 13</code>"</em> and
+treated the second clause as a data point in G1's favour.  <strong>It is not one.</strong>  <code>Xbot</code> is tabulated
+by enumerating bottom profiles with a cap of <code>BMAX = 9</code> <strong>rows</strong>.  The bottom maximisers are <strong>flat
+and long</strong> (≈ one row per unit of <code>s</code>) where the top's are <strong>steep and short</strong> — at <code>s = 8</code> the top
+winner is <code>[3,2,1,1,1]</code> (5 rows) and the bottom winner <code>[1,1,1,1,2,1,1]</code> (7 rows), <em>worth exactly
+the same to all 40 digits</em>.  So the bottom class exhausts its row budget first, and from there
+<code>Xbot</code> understates its own supremum.  Vary the cap and the break point moves with it; at <strong>every</strong>
+setting the winner at the break uses exactly <code>BMAX</code> rows.</p>
+<p>Past <code>s = 16</code> the bottom winner is cap-saturated, so <strong><code>s ≥ 17</code> is undetermined</strong>, not settled in
+the top's favour.  <code>s ≤ 16</code> covers the certified join window's argmax <code>s_b = 8</code> comfortably; it
+does <strong>not</strong> cover the full window <code>s_b ≤ 27</code>.</p>
+<h2>🛑 And the one-sided sweep nearly produced a FALSE refutation</h2>
+<p>At <code>BMAX = 12</code> the <strong>bottom overtakes the top</strong> — which is also not a refutation, for the mirror
+reason.  The comparison G1 actually asks for is <strong>symmetric</strong> (equal caps on both classes), and
+even an equal cap is not a <em>fair</em> cap, because the two classes spend rows at different rates.
+Probe checks <code>G1f</code> (the symmetric comparison) and <code>G1g</code> (the row-count asymmetry) exist for this;
+the witness field is deliberately named <code>agreement_widest_cap_ONE_SIDED</code> with a <code>_note</code> saying it
+is <strong>not</strong> a G1 verdict, so the next agent cannot read the one-sided number as one.</p>
+<h2>Structural context worth keeping</h2>
+<p><code>staircase_beta(k, L)</code> is <strong>two different environments glued at a wall</strong>, and the bottom block
+straddles the junction:</p>
+<pre><code>rows i ≤ k :  b0 = k + L − 1 − 2i      an AP of GAP 2   (the top edge's world)
+rows i > k :  b0 = L − 1 − i           consecutive, GAP 1   (the bottom wall)
+</code></pre>
+<p>So the two edges are <strong>not the same problem in different coordinates</strong>, and their agreement at
+small <code>s</code> is not a symmetry of the frame.  Read from the bottom with <code>j = 0</code> the last row:
+<code>b0(j) = j</code> for <code>j &#x3C; pe</code>, <code>2j − pe</code> for <code>j ≥ pe</code>; <code>lin_w(pe, j) = pe − j</code> for <code>j &#x3C; pe</code> else 0.</p>
+<p>The bottom edge also carries two terms the top edge simply does not have: a one-body
+<code>fi(β) − fi(b0)</code> (identically <strong>zero</strong> for <code>ap_value</code>, since <code>β ~ 2k</code> saturates <code>F</code>) worth up to
+<code>eps(1) = 1.6695</code> per unit of displacement at the wall, and a linear cost
+<code>lin = Σ_{i>k}(i−k)u_i</code> worth <code>ln(q₀)·lin</code>, reaching <code>1.0434</code> over the enumerated class.  Against
+an <code>Xbot</code> of ~2.16 neither is perturbative.</p>
+<h2>What would actually settle it</h2>
+<p>An <strong>upper</strong> bound on <code>Xbot</code> compared against a <strong>lower</strong> bound on <code>Xblock</code> — i.e. task A1's
+machinery, pointed at the inequality instead of at the window.  Which is why this bean is
+<strong>low priority</strong>: A1 makes the arc not need it.</p>
+<p><strong>Do not close this bean, and do not record a capped table as a G1 verdict.</strong></p>
+<h2>Round 84 Progress (PR #8393)</h2>
+<ul>
+<li>Branch: <code>feat/round84-colourdisc-fixedratio-comptrace-zeroslope-equidcap-43c1</code></li>
+<li>Commit 1 (code + probe): <code>02a557115ca6d2779725ccfdca969ee6ef80dff4</code></li>
+<li>Commit 2 (witness): <code>f21ac2e565e6a27158e92746366f1616c0d9fd98</code> (<code>scriptSha256 = 930736b7600cb1fb1ca87062021ff390088ea82549e2ac7bf6e2fad10cdf9749</code>)</li>
+</ul>
+<h2>2026-11-22: premise check (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
+<p>The newest Round entries here cite a PR that is open and unmerged (#8393); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
+<h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

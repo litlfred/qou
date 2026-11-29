@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e5dy",
+  "dcterms:title": "EPIC: where Newton's constant enters QOU, and the gravitational-coupling routes A–E (2026-11-29)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-11-29T16:44:43Z",
+  "dcterms:modified": "2026-11-29T16:44:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics scope (SM / eightfold way)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e5dy--epic-where-newtons-constant-enters-qou-and-the-gra.md"
+  },
+  "dcterms:description": "Survey of where G enters the paper, and the owner's 2026-11-29 pick of options A–E. A and B landed in #10363 (13 blocks rescoped; conj:gravitational-coupling-fefferman; rem:gravitational-coupling-routes). Route C (trace field equation in contact dimension 3) landed in #10369. Measured values (G, Planck units) never enter a proof.\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+}

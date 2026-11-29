@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations (qou-2hc7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2hc7",
+  "dcterms:title": "CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T09:02:44Z",
+  "dcterms:modified": "2026-11-28T22:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-agth/",
+      "dcterms:identifier": "qou-agth",
+      "dcterms:title": "Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2hc7--cite-thurston-gt3m-is-held-as-a-33-page-ch1-2-exce.md"
+  },
+  "dcterms:description": "**Class M — held, correctly attributed, but the held copy cannot support the locators.**\n\n`library/thurston/` is registered as `[thurston1978]` (Thurston, *The Geometry and\nTopology of Three-Manifolds*, Princeton lecture notes 1978). `references.ts:3636-3641`\nrecords `pages: 33, sections: 22` — and that is the whole of what is ingested:\n**22 section files, 54,841 bytes, Chapters 1–2 only** (geometry and 3-manifolds;\nelliptic and hyperbolic geometry; hyperbolic trigonometry, `cosh d(x,y)`).\n\nMeasured inside the held copy, 2026-09-04:\n\n| phrase | files in `library/thurston/sections/` |\n|---|---:|\n| `gluing equation` | **0** |\n| `hyperbolization` / `hyperbolisation` | **0** / **0** |\n| `figure-eight` / `figure eight` | **0** / **0** |\n| `ideal simplex` | **0** |\n| `Haken` | **0** |\n| `ideal tetrahed` | 1 |\n| `Dehn surgery` | 2 |\n\n**113 files** cite `thurston1978`, and several cite it precisely for Chapter 4\nmaterial the held excerpt does not contain:\n\n- `folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean:91`\n  — `-- Ref: [thurston1978] §4.5 (gluing equations)`\n- `folio/quantum-observable-universe/lean/QOU/MathlibExt/ManifoldVolumeBridge.lean:112`\n  — `-- Ref: [thurston1978] Ch. 4 (hyperbolisation; the gluing-equation solution)`\n- `folio/quantum-observable-universe/lean/QOU/MathlibExt/ManifoldVolumePositive.lean:30`\n  — `-- Ref: [thurston1978] Ch. 4`\n- `folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean:142`\n  — `hyperbolic structure on figure-eight complement`\n- `folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md:5,97`\n\n**The citations are very likely correct about the book** — GT3M Ch. 4 does carry\nthat material. The defect is that **no reader or agent can check a Ch. 4 locator\nagainst the corpus**, and corpus-grep path 5 for `gluing equation` will never land\nin `library/thurston`. That is exactly the failure mode path 5 exists to prevent.\n\n**Two fixes, either sufficient:**\n\n1. Ingest the full GT3M notes (freely distributed by MSRI,\n   <http://library.msri.org/books/gt3m/>) into `library/thurston/`, replacing the\n   33-page excerpt, and update `references.ts` `library.pages`/`sections`.\n2. Cheaper and already available: **`library/angled-survey`** (Futer–Guéritaud,\n   *From angled triangulations to hyperbolic structures*) is held and covers\n   exactly the cited material — `gluing equation` **10** section files,\n   `ideal tetrahed` **9**, `angle structure` **13**, `Rivin` **31**. Add it\n   alongside `thurston1978` at the Ch. 4 locators. It is **not registered in\n   `references.ts`** — check before citing.\n\n**Do NOT \"fix\" this by deleting the Thurston citations.** The attribution is right;\nthe holding is partial.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## 2026-11-21 — cite-intake drain (wave 1)\n\nVerdict: **done-partial** (commit `147d65c7df6`, branch `claude/cite-intake-drain-2026-11-21`, PR #8818, issue #8814). FG Def2.4/Prop2.5/Thm1.2 added at 3 named sites; other ~110 thurston1978 citers not swept; full GT3M ingest still open\n\nSuperseded-premise check: the edited text was read against `docs/coordination/owner-rulings.md` (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.\n\nStatus stays in-progress until PR #8818 merges.\n\n## 2026-11-21 — PR #8818 merged\n\nThe cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 10 (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10180 (Thurston GT3M Ch 4/7 locator fixes) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-2hc7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2hc7--cite-thurston-gt3m-is-held-as-a-33-page-ch1-2-exce.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2hc7--cite-thurston-gt3m-is-held-as-a-33-page-ch1-2-exce.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2hc7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-agth/">Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/</a> <code>qou-agth</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:02:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T22:07:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class M — held, correctly attributed, but the held copy cannot support the locators.</strong></p>
+<p><code>library/thurston/</code> is registered as <code>[thurston1978]</code> (Thurston, <em>The Geometry and
+Topology of Three-Manifolds</em>, Princeton lecture notes 1978). <code>references.ts:3636-3641</code>
+records <code>pages: 33, sections: 22</code> — and that is the whole of what is ingested:
+<strong>22 section files, 54,841 bytes, Chapters 1–2 only</strong> (geometry and 3-manifolds;
+elliptic and hyperbolic geometry; hyperbolic trigonometry, <code>cosh d(x,y)</code>).</p>
+<p>Measured inside the held copy, 2026-09-04:</p>
+<table>
+<thead>
+<tr>
+<th>phrase</th>
+<th align="right">files in <code>library/thurston/sections/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gluing equation</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>hyperbolization</code> / <code>hyperbolisation</code></td>
+<td align="right"><strong>0</strong> / <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>figure-eight</code> / <code>figure eight</code></td>
+<td align="right"><strong>0</strong> / <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>ideal simplex</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>Haken</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>ideal tetrahed</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>Dehn surgery</code></td>
+<td align="right">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>113 files</strong> cite <code>thurston1978</code>, and several cite it precisely for Chapter 4
+material the held excerpt does not contain:</p>
+<ul>
+<li><code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean:91</code>
+— <code>-- Ref: [thurston1978] §4.5 (gluing equations)</code></li>
+<li><code>folio/quantum-observable-universe/lean/QOU/MathlibExt/ManifoldVolumeBridge.lean:112</code>
+— <code>-- Ref: [thurston1978] Ch. 4 (hyperbolisation; the gluing-equation solution)</code></li>
+<li><code>folio/quantum-observable-universe/lean/QOU/MathlibExt/ManifoldVolumePositive.lean:30</code>
+— <code>-- Ref: [thurston1978] Ch. 4</code></li>
+<li><code>folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean:142</code>
+— <code>hyperbolic structure on figure-eight complement</code></li>
+<li><code>folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md:5,97</code></li>
+</ul>
+<p><strong>The citations are very likely correct about the book</strong> — GT3M Ch. 4 does carry
+that material. The defect is that <strong>no reader or agent can check a Ch. 4 locator
+against the corpus</strong>, and corpus-grep path 5 for <code>gluing equation</code> will never land
+in <code>library/thurston</code>. That is exactly the failure mode path 5 exists to prevent.</p>
+<p><strong>Two fixes, either sufficient:</strong></p>
+<ol>
+<li>Ingest the full GT3M notes (freely distributed by MSRI,
+<a href="http://library.msri.org/books/gt3m/">http://library.msri.org/books/gt3m/</a>) into <code>library/thurston/</code>, replacing the
+33-page excerpt, and update <code>references.ts</code> <code>library.pages</code>/<code>sections</code>.</li>
+<li>Cheaper and already available: <strong><code>library/angled-survey</code></strong> (Futer–Guéritaud,
+<em>From angled triangulations to hyperbolic structures</em>) is held and covers
+exactly the cited material — <code>gluing equation</code> <strong>10</strong> section files,
+<code>ideal tetrahed</code> <strong>9</strong>, <code>angle structure</code> <strong>13</strong>, <code>Rivin</code> <strong>31</strong>. Add it
+alongside <code>thurston1978</code> at the Ch. 4 locators. It is <strong>not registered in
+<code>references.ts</code></strong> — check before citing.</li>
+</ol>
+<p><strong>Do NOT "fix" this by deleting the Thurston citations.</strong> The attribution is right;
+the holding is partial.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>2026-11-21 — cite-intake drain (wave 1)</h2>
+<p>Verdict: <strong>done-partial</strong> (commit <code>147d65c7df6</code>, branch <code>claude/cite-intake-drain-2026-11-21</code>, PR #8818, issue #8814). FG Def2.4/Prop2.5/Thm1.2 added at 3 named sites; other ~110 thurston1978 citers not swept; full GT3M ingest still open</p>
+<p>Superseded-premise check: the edited text was read against <code>docs/coordination/owner-rulings.md</code> (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.</p>
+<p>Status stays in-progress until PR #8818 merges.</p>
+<h2>2026-11-21 — PR #8818 merged</h2>
+<p>The cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 10 (<code>c2e3c1fb</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10180 (Thurston GT3M Ch 4/7 locator fixes) (<code>5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

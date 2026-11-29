@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An axiom in the Lean tree is inconsistent — rh_iff_persistence_axiom proves False (qou-rhax)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rhax",
+  "dcterms:title": "An axiom in the Lean tree is inconsistent — rh_iff_persistence_axiom proves False",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-22T05:45:00Z",
+  "dcterms:modified": "2026-08-22T05:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rhax--an-axiom-in-the-lean-tree-is-inconsistent-it-prove.md"
+  },
+  "dcterms:description": "Found by `agent:p01` on the stochastic-mechanics trap-drain; **confirmed by\nreading the source** in the coordinating session. This is the most severe\nclass of defect the corpus admits: an axiom from which `False` follows.\n\n## The derivation, in four lines\n\n`stochastic-mechanics/macroscopic-stability-equivalence.lean`:\n\n```lean\ndef RiemannHypothesis (ζ : ℂ → ℂ) : Prop :=\n  ∀ (s : ℂ), 0 < s.re → s.re < 1 → ζ s = 0 → s.re = 1/2          -- line 44\n\ndef SpectralPersistence (spectral_limit : ℕ → Fin 8 → R_q) : Prop :=\n  (∀ (n : ℕ) (i : Fin 8), spectral_limit n i = 1/2) →\n    ∀ (i : Fin 8), spectral_limit 0 i = 1/2                        -- line 52\n\naxiom rh_iff_persistence_axiom :\n  ∀ ζ spectral_limit, RiemannHypothesis ζ ↔ SpectralPersistence spectral_limit\n```\n\n1. **`SpectralPersistence f` is a tautology for every `f`** — inhabited by\n   `fun h i => h 0 i`. It says \"if every level is ½ then level 0 is ½\",\n   which is instantiation, not persistence.\n2. The axiom is universally quantified over **both** arguments, so it gives\n   `RiemannHypothesis ζ ↔ True` for **every** `ζ`, hence\n   `RiemannHypothesis ζ` for every `ζ`.\n3. Take `ζ := fun _ => 0` and `s := (1/4 : ℂ)`. Then `0 < 1/4`, `1/4 < 1`,\n   and `ζ s = 0`, so the definition forces `1/4 = 1/2`.\n4. `False`.\n\n## Blast radius: contained, and that is the only good news\n\n`grep -rln` over every `.lean` in the tree: **the file references its own\nnames and nothing else does.** Nothing downstream inherits the\ninconsistency today. But an axiom that proves `False` makes every\n`#print axioms` result in that file meaningless, and if anything ever\nimports it the whole library becomes unsound.\n\n## Two aggravating details\n\n**The caption attributes it to a paper that does not say it.** The axiom is\nheaded *\"**External axiom (Weil 1948 explicit formula):** RH ↔ spectral\npersistence\"*. Weil's explicit formula is a duality between zeros and prime\npowers; it is not an equivalence between RH and the statement above, and no\nformulation of it makes RH equivalent to a proposition with no free\noccurrence of ζ. The citation is what makes the axiom look load-bearing\nrather than arbitrary.\n\n**The \"theorem\" built on it is two axiom projections.**\n`macroscopic_stability_equivalence` (line 99) is\n`⟨macroscopic_iff_rh_axiom ψ ζ, rh_iff_persistence_axiom ζ spectral_limit⟩`.\nIt asserts a conjunction of two axioms and proves nothing. Under Strict Lean\nDiscipline §7 — *\"No axiom/class may substitute for a proof … Creating\n`axiom myResult : P` and then consuming it downstream is NOT proving `P`\"* —\nthat is the pattern by name.\n\n## What would close this\n\nThe fix is **not** to weaken the axiom until it is consistent, and **not**\nto delete `SpectralPersistence` and keep the equivalence. Either:\n\n1. **State `SpectralPersistence` so that it has content** — the docstring\n   describes a genuine limit statement (\"given `q_n → 1`, if the Reeb\n   eigenvalues at each `q_n` satisfy `Re(ρ_i) = ½`, then the limiting\n   spectral data also satisfies it\"), which is a claim about a limit the\n   type never mentions. Formalise that, and the axiom stops being vacuous\n   on the right-hand side; then re-examine whether the equivalence is\n   defensible at all.\n2. **Or demote the whole file to a conjecture carrier** — a content-bearing\n   `class` with no instance, per §3b. The honest state of \"RH ↔ our spectral\n   condition\" is *open*, not axiomatised.\n\nEither way the Weil attribution must go or be replaced with something that\nactually states the claim.\n\n## Note on the sibling that got this right\n\n`ClassicalRiemannHypothesis.lean`, flagged clean in the same batch, is the\nmodel: a content-bearing class, **no instance**, and a removed axiom\nrecorded in its docstring. Two files in one chapter, opposite dispositions.\n\n---\n\n## RESOLVED 2026-08-22 — commit `ac452c37f`, PR #5467\n\nAudit: [`docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md`](../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md)\n\nFixed as option 2 (demote to a conjecture carrier). Three corrections and\none extension to this bean's analysis, all confirmed by reading and by\n`lean`-direct:\n\n**1. There are TWO inconsistent axioms, not one.** `macroscopic_iff_rh_axiom`\nfails by the same route. The general defect is the quantifier shape:\n`∀ a b, P a ↔ Q b` forces `P` constant in `a`, and `RiemannHypothesis` is\nnot constant in `ζ` (vacuous at `ζ ≡ 1`, false at `ζ ≡ 0`). This route needs\nneither `SpectralPersistence`'s tautology nor `LaurentPolynomial`, so it is\nthe more general statement — and unlike the tautology route it also\ncondemns the first axiom. Machine-checked; `#print axioms` on the `False`\nderivation reports only the axiom plus `propext`/`Classical.choice`/`Quot.sound`.\n\n**2. The containment reason is stronger than \"nothing imports it\": the file\nhad never compiled.** `lean`-direct reports 22 errors — the imports never\nprovided `LaurentPolynomial`, two docstrings sat back to back before the\nfirst axiom, and the `noncomputable section` was never closed. No\ndeclaration in the file had ever entered any environment.\n\n**3. `1/2 : R_q` does not elaborate.** `LaurentPolynomial ℤ` has no `Div`,\nso `SpectralPersistence` and `MacroscopicStability` were **ill-typed**, not\nmerely vacuous. Option 1 of this bean (\"state `SpectralPersistence` so that\nit has content\") could not have been done over `R_q` at all — the critical\nline is archimedean and the replacement is stated over `ℝ`/`ℂ` per §7c.\n\n**4. Why it survived — measured.** Content-block `.lean` siblings live\noutside `content/<paper>/lean/` and so outside the package's\n`[\"QOU\",\"QOU.+\"]` globs; nothing compiles them. `lean`-direct across all\n**958**: **885 pass, 73 fail (7.6 %)**, concentrated in `mass-theory` (27)\nand `predicted-spectra` (10). My first pass reported 297 / 31 % — wrong,\n`LEAN_PATH` lacked the three paper build dirs, and adding them moved 224 to\nexit 0. Repairing the 73 is a separate tranche and is **not** done here.\n\n**The Weil attribution is withdrawn** and the `weil1948` cite dropped, per\nthis bean's closing requirement. The von Koch attribution is accurate for\nthe direction it names and stays in prose.\n\n**Verification:** `lean`-direct exit 0, silent, 2.4 s — first successful\ncompile of this file. `#print axioms` clean on all three declarations\n(`[propext, Classical.choice, Quot.sound]`). `run-validate` exit 0.\n`qa-sweep` 0 failing criteria."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-rhax/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>An axiom in the Lean tree is inconsistent — rh_iff_persistence_axiom proves False</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rhax--an-axiom-in-the-lean-tree-is-inconsistent-it-prove.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rhax--an-axiom-in-the-lean-tree-is-inconsistent-it-prove.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rhax</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T05:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-22T05:45:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found by <code>agent:p01</code> on the stochastic-mechanics trap-drain; <strong>confirmed by
+reading the source</strong> in the coordinating session. This is the most severe
+class of defect the corpus admits: an axiom from which <code>False</code> follows.</p>
+<h2>The derivation, in four lines</h2>
+<p><code>stochastic-mechanics/macroscopic-stability-equivalence.lean</code>:</p>
+<pre><code class="language-lean">def RiemannHypothesis (ζ : ℂ → ℂ) : Prop :=
+  ∀ (s : ℂ), 0 &#x3C; s.re → s.re &#x3C; 1 → ζ s = 0 → s.re = 1/2          -- line 44
+
+def SpectralPersistence (spectral_limit : ℕ → Fin 8 → R_q) : Prop :=
+  (∀ (n : ℕ) (i : Fin 8), spectral_limit n i = 1/2) →
+    ∀ (i : Fin 8), spectral_limit 0 i = 1/2                        -- line 52
+
+axiom rh_iff_persistence_axiom :
+  ∀ ζ spectral_limit, RiemannHypothesis ζ ↔ SpectralPersistence spectral_limit
+</code></pre>
+<ol>
+<li><strong><code>SpectralPersistence f</code> is a tautology for every <code>f</code></strong> — inhabited by
+<code>fun h i => h 0 i</code>. It says "if every level is ½ then level 0 is ½",
+which is instantiation, not persistence.</li>
+<li>The axiom is universally quantified over <strong>both</strong> arguments, so it gives
+<code>RiemannHypothesis ζ ↔ True</code> for <strong>every</strong> <code>ζ</code>, hence
+<code>RiemannHypothesis ζ</code> for every <code>ζ</code>.</li>
+<li>Take <code>ζ := fun _ => 0</code> and <code>s := (1/4 : ℂ)</code>. Then <code>0 &#x3C; 1/4</code>, <code>1/4 &#x3C; 1</code>,
+and <code>ζ s = 0</code>, so the definition forces <code>1/4 = 1/2</code>.</li>
+<li><code>False</code>.</li>
+</ol>
+<h2>Blast radius: contained, and that is the only good news</h2>
+<p><code>grep -rln</code> over every <code>.lean</code> in the tree: <strong>the file references its own
+names and nothing else does.</strong> Nothing downstream inherits the
+inconsistency today. But an axiom that proves <code>False</code> makes every
+<code>#print axioms</code> result in that file meaningless, and if anything ever
+imports it the whole library becomes unsound.</p>
+<h2>Two aggravating details</h2>
+<p><strong>The caption attributes it to a paper that does not say it.</strong> The axiom is
+headed <em>"<strong>External axiom (Weil 1948 explicit formula):</strong> RH ↔ spectral
+persistence"</em>. Weil's explicit formula is a duality between zeros and prime
+powers; it is not an equivalence between RH and the statement above, and no
+formulation of it makes RH equivalent to a proposition with no free
+occurrence of ζ. The citation is what makes the axiom look load-bearing
+rather than arbitrary.</p>
+<p><strong>The "theorem" built on it is two axiom projections.</strong>
+<code>macroscopic_stability_equivalence</code> (line 99) is
+<code>⟨macroscopic_iff_rh_axiom ψ ζ, rh_iff_persistence_axiom ζ spectral_limit⟩</code>.
+It asserts a conjunction of two axioms and proves nothing. Under Strict Lean
+Discipline §7 — <em>"No axiom/class may substitute for a proof … Creating
+<code>axiom myResult : P</code> and then consuming it downstream is NOT proving <code>P</code>"</em> —
+that is the pattern by name.</p>
+<h2>What would close this</h2>
+<p>The fix is <strong>not</strong> to weaken the axiom until it is consistent, and <strong>not</strong>
+to delete <code>SpectralPersistence</code> and keep the equivalence. Either:</p>
+<ol>
+<li><strong>State <code>SpectralPersistence</code> so that it has content</strong> — the docstring
+describes a genuine limit statement ("given <code>q_n → 1</code>, if the Reeb
+eigenvalues at each <code>q_n</code> satisfy <code>Re(ρ_i) = ½</code>, then the limiting
+spectral data also satisfies it"), which is a claim about a limit the
+type never mentions. Formalise that, and the axiom stops being vacuous
+on the right-hand side; then re-examine whether the equivalence is
+defensible at all.</li>
+<li><strong>Or demote the whole file to a conjecture carrier</strong> — a content-bearing
+<code>class</code> with no instance, per §3b. The honest state of "RH ↔ our spectral
+condition" is <em>open</em>, not axiomatised.</li>
+</ol>
+<p>Either way the Weil attribution must go or be replaced with something that
+actually states the claim.</p>
+<h2>Note on the sibling that got this right</h2>
+<p><code>ClassicalRiemannHypothesis.lean</code>, flagged clean in the same batch, is the
+model: a content-bearing class, <strong>no instance</strong>, and a removed axiom
+recorded in its docstring. Two files in one chapter, opposite dispositions.</p>
+<hr>
+<h2>RESOLVED 2026-08-22 — commit <code>ac452c37f</code>, PR #5467</h2>
+<p>Audit: <a href="../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md"><code>docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md</code></a></p>
+<p>Fixed as option 2 (demote to a conjecture carrier). Three corrections and
+one extension to this bean's analysis, all confirmed by reading and by
+<code>lean</code>-direct:</p>
+<p><strong>1. There are TWO inconsistent axioms, not one.</strong> <code>macroscopic_iff_rh_axiom</code>
+fails by the same route. The general defect is the quantifier shape:
+<code>∀ a b, P a ↔ Q b</code> forces <code>P</code> constant in <code>a</code>, and <code>RiemannHypothesis</code> is
+not constant in <code>ζ</code> (vacuous at <code>ζ ≡ 1</code>, false at <code>ζ ≡ 0</code>). This route needs
+neither <code>SpectralPersistence</code>'s tautology nor <code>LaurentPolynomial</code>, so it is
+the more general statement — and unlike the tautology route it also
+condemns the first axiom. Machine-checked; <code>#print axioms</code> on the <code>False</code>
+derivation reports only the axiom plus <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code>.</p>
+<p><strong>2. The containment reason is stronger than "nothing imports it": the file
+had never compiled.</strong> <code>lean</code>-direct reports 22 errors — the imports never
+provided <code>LaurentPolynomial</code>, two docstrings sat back to back before the
+first axiom, and the <code>noncomputable section</code> was never closed. No
+declaration in the file had ever entered any environment.</p>
+<p><strong>3. <code>1/2 : R_q</code> does not elaborate.</strong> <code>LaurentPolynomial ℤ</code> has no <code>Div</code>,
+so <code>SpectralPersistence</code> and <code>MacroscopicStability</code> were <strong>ill-typed</strong>, not
+merely vacuous. Option 1 of this bean ("state <code>SpectralPersistence</code> so that
+it has content") could not have been done over <code>R_q</code> at all — the critical
+line is archimedean and the replacement is stated over <code>ℝ</code>/<code>ℂ</code> per §7c.</p>
+<p><strong>4. Why it survived — measured.</strong> Content-block <code>.lean</code> siblings live
+outside <code>content/&#x3C;paper>/lean/</code> and so outside the package's
+<code>["QOU","QOU.+"]</code> globs; nothing compiles them. <code>lean</code>-direct across all
+<strong>958</strong>: <strong>885 pass, 73 fail (7.6 %)</strong>, concentrated in <code>mass-theory</code> (27)
+and <code>predicted-spectra</code> (10). My first pass reported 297 / 31 % — wrong,
+<code>LEAN_PATH</code> lacked the three paper build dirs, and adding them moved 224 to
+exit 0. Repairing the 73 is a separate tranche and is <strong>not</strong> done here.</p>
+<p><strong>The Weil attribution is withdrawn</strong> and the <code>weil1948</code> cite dropped, per
+this bean's closing requirement. The von Koch attribution is accurate for
+the direction it names and stays in prose.</p>
+<p><strong>Verification:</strong> <code>lean</code>-direct exit 0, silent, 2.4 s — first successful
+compile of this file. <code>#print axioms</code> clean on all three declarations
+(<code>[propext, Classical.choice, Quot.sound]</code>). <code>run-validate</code> exit 0.
+<code>qa-sweep</code> 0 failing criteria.</p>
+
+</section>
+</body>
+</html>

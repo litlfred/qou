@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: canonical c_k producer is convention D, its committed witness is C (471x regression pending) (qou-ckwt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ckwt",
+  "dcterms:title": "DEFECT: canonical c_k producer is convention D, its committed witness is C (471x regression pending)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-26T03:28:36Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ckwt--defect-canonical-ck-producer-is-convention-d-witne.md"
+  },
+  "dcterms:description": "Parent: `qou-cds1`. CONFIRMED 2026-08-26 by decisive test.\n\n`computations/qbeta/qbeta_ck_cache.py` line 85 is `z = q**3 / (q**2 + 1)`\n(convention D, single z assignment, verified at HEAD). Its committed witness\n`qbeta-ck-cache.witness.json` carries the convention-C\n`c_3 = -2.06934257711516783787971951725`.\n\nMEASURED (producer run on main, tree restored after; git status clean):\n\n    quantity              committed (C)     re-run today (D)\n    c_3                   -2.0693425771     -974.4318877\n    derived-tier Q_N2 err  1278.6 ppb        602433.2 ppb     <- 471x regression\n\nSo the framework's HEADLINE DERIVED Q_beta number is one\n`python3 qbeta_ck_cache.py` away from regressing 471x.\n\nHARNESS CALIBRATED FIRST: a verbatim mpmath re-implementation at 60 dps\nreproduces the committed witness at z_C to 1.8e-31, and reproduces all three of\nqou-cds1's recorded numbers (-2.0693 / -974.43 / -86.08; implied c_2\n-1.0176 / -9.2989 / -1.7331). Only then was the producer run.\n\nALREADY A CANDIDATE, NOT ALREADY CONFIRMED. `convention-frame-staleness-audit`\n(155 D-form producers, 47 suspects) already LISTS this witness in `candidates`.\nOnly 2 of the 47 had a `confirmed_by_decisive_test` entry and this was not one.\nThis bean upgrades it candidate -> confirmed and measures the magnitude. Do not\nre-report the class as new.\n\nWHY THE DETECTORS MISS IT. It is the OPPOSITE polarity from the three live C\nsites qou-cds1 tracks: not a C site awaiting migration, but a producer ALREADY\non D whose witness was never regenerated. The C->D detectors hunt C spellings\nand are looking the wrong way. The witness declares no `markov_convention`,\nexactly as substrate_ladder_quantities' docstring predicted (0 of 278 c_k\nwitnesses declare a frame).\n\nDISPOSITION IS A JUDGEMENT CALL AND IS DELIBERATELY NOT TAKEN. Regenerating\npublishes -974 as canonical; reverting the producer to C re-introduces an\nexcised convention. Both are wrong. The right fix is whatever qou-cds1\nconcludes. INTERIM ASK: a guard so the producer cannot be run into the cache by\naccident.\n\nAudit: docs/audits/2026-08-26-three-gap-assessment-and-ck-cache-convention-confirm.md\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** The interim ask (a guard so the D producer cannot overwrite the cache) has landed and was verified. The witness now declares itself C. The final disposition belongs to qou-cds1. Nothing left for this bean.\n\nEvidence: `computations/qbeta/qbeta_ck_cache.py:86-131` has the guard (cites qou-ckwt): the D path prints \"REFUSING TO RUN\" and exits 2. Re-run confirmed exit=2 with no write. C is reachable only via `--historical-convention-C`. The witness now records `\"markov_convention\": \"C\"` plus a note. c_3 is still -2.0693…, now honestly labelled C.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ckwt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: canonical c_k producer is convention D, its committed witness is C (471x regression pending)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ckwt--defect-canonical-ck-producer-is-convention-d-witne.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ckwt--defect-canonical-ck-producer-is-convention-d-witne.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ckwt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T03:28:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T08:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: <code>qou-cds1</code>. CONFIRMED 2026-08-26 by decisive test.</p>
+<p><code>computations/qbeta/qbeta_ck_cache.py</code> line 85 is <code>z = q**3 / (q**2 + 1)</code>
+(convention D, single z assignment, verified at HEAD). Its committed witness
+<code>qbeta-ck-cache.witness.json</code> carries the convention-C
+<code>c_3 = -2.06934257711516783787971951725</code>.</p>
+<p>MEASURED (producer run on main, tree restored after; git status clean):</p>
+<pre><code>quantity              committed (C)     re-run today (D)
+c_3                   -2.0693425771     -974.4318877
+derived-tier Q_N2 err  1278.6 ppb        602433.2 ppb     &#x3C;- 471x regression
+</code></pre>
+<p>So the framework's HEADLINE DERIVED Q_beta number is one
+<code>python3 qbeta_ck_cache.py</code> away from regressing 471x.</p>
+<p>HARNESS CALIBRATED FIRST: a verbatim mpmath re-implementation at 60 dps
+reproduces the committed witness at z_C to 1.8e-31, and reproduces all three of
+qou-cds1's recorded numbers (-2.0693 / -974.43 / -86.08; implied c_2
+-1.0176 / -9.2989 / -1.7331). Only then was the producer run.</p>
+<p>ALREADY A CANDIDATE, NOT ALREADY CONFIRMED. <code>convention-frame-staleness-audit</code>
+(155 D-form producers, 47 suspects) already LISTS this witness in <code>candidates</code>.
+Only 2 of the 47 had a <code>confirmed_by_decisive_test</code> entry and this was not one.
+This bean upgrades it candidate -> confirmed and measures the magnitude. Do not
+re-report the class as new.</p>
+<p>WHY THE DETECTORS MISS IT. It is the OPPOSITE polarity from the three live C
+sites qou-cds1 tracks: not a C site awaiting migration, but a producer ALREADY
+on D whose witness was never regenerated. The C->D detectors hunt C spellings
+and are looking the wrong way. The witness declares no <code>markov_convention</code>,
+exactly as substrate_ladder_quantities' docstring predicted (0 of 278 c_k
+witnesses declare a frame).</p>
+<p>DISPOSITION IS A JUDGEMENT CALL AND IS DELIBERATELY NOT TAKEN. Regenerating
+publishes -974 as canonical; reverting the producer to C re-introduces an
+excised convention. Both are wrong. The right fix is whatever qou-cds1
+concludes. INTERIM ASK: a guard so the producer cannot be run into the cache by
+accident.</p>
+<p>Audit: docs/audits/2026-08-26-three-gap-assessment-and-ck-cache-convention-confirm.md</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: DONE.</strong> The interim ask (a guard so the D producer cannot overwrite the cache) has landed and was verified. The witness now declares itself C. The final disposition belongs to qou-cds1. Nothing left for this bean.</p>
+<p>Evidence: <code>computations/qbeta/qbeta_ck_cache.py:86-131</code> has the guard (cites qou-ckwt): the D path prints "REFUSING TO RUN" and exits 2. Re-run confirmed exit=2 with no write. C is reachable only via <code>--historical-convention-C</code>. The witness now records <code>"markov_convention": "C"</code> plus a note. c_3 is still -2.0693…, now honestly labelled C.</p>
+<p>Status: <code>todo</code> → <code>completed</code>.
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+
+</section>
+</body>
+</html>

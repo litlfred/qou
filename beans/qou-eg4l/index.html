@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646 (qou-eg4l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eg4l",
+  "dcterms:title": "mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:29:11Z",
+  "dcterms:modified": "2026-11-29T10:26:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eg4l--mpf-into-f-string-crashes-on-mpmath-130-but-not-14.md"
+  },
+  "dcterms:description": "## The finding, and it CORRECTS a stated mechanism\n\nMain's `17bf432f9e` fixed `wedderburn_pair_volumes.py` crashing on an `mpf`\nreaching an f-string `:.4f`, and gave the mechanism as:\n\n> \"mpf has no `__format__` for the float presentation types, so `:.4f` raises\n> TypeError\"\n\n**That is version-dependent, not universal.** Measured directly:\n\n    mpmath 1.4.1:  f\"{mp.mpf(1.5):.10f}\"  ->  '1.5000000000'   NO crash\n                   f\"{mp.mpf(1.5):.2e}\"   ->  '1.50e+00'       NO crash\n\nSo the crash is real on **1.3.0** and gone on **1.4.1**. This container\nupgraded mpmath 1.3.0 -> 1.4.1 mid-session — visible in the `environment`\nblocks of regenerated audit witnesses — which explains an otherwise confusing\npair of facts: the sibling's producer \"exits 1 before writing anything\", while\nmy run of the SAME producer at ~17:00 completed and wrote the witness. Neither\nobservation was wrong; they were taken on different mpmath.\n\nThe fix itself is still correct and should stand: `mp.nstr` is what AGENTS.md\nprefers for display, and it does not depend on the mpmath version. What needs\ncorrecting is only the scope — this is a **latent, environment-dependent**\ncrash, not a defect that fires everywhere.\n\n## One live latent site\n\n    computations/markov/markov_pipeline_cross_validator.py:254-255\n        realizer={mp.mpf(c['realizer_value']):.10f}\n        term6={mp.mpf(c['term6_value']):.10f}\n        rel_diff={mp.mpf(c['rel_diff']):.2e}\n\nUnwrapped `mpf` into float presentation specs. Fine on 1.4.1, would exit 1 on\n1.3.0 before writing. Worth converting to `mp.nstr` for the same reason the\nsibling's was — not urgent while the container is on 1.4.1.\n\n## The measurement, including how badly my first attempt failed\n\n    naive regex for the pattern          0     <- WRONG, and I nearly\n                                                 reported \"not a class\" on it\n    correct grep, raw hits            5646\n    after removing float()/nstr wraps    7\n    genuinely unwrapped mpf              1     <- the site above\n\n**My first detector returned 0 against a true 5646.** It was an over-clever\ncharacter class that matched nothing. A null result from a hand-written regex\nis not evidence of absence — this is entry N+1 in\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md`, and it happened in the\nsame session where I quoted that taxonomy at a subagent.\n\n**6 of the surviving 7 were false positives**, all matching on `mpfr` in the\n*filename* or a nearby string while the formatted value was a float timing\n(`{time.time()-t0:.1f}s`, `{speedup:.2f}`). Filename proximity is not type\ninformation.\n\n## Why this is not a sweep\n\nOne site, latent, on a version the container no longer runs. Converting it is\na one-line change; enumerating \"all mpf into f-strings\" corpus-wide is not\nstatically decidable without type inference, and the 5646 -> 7 -> 1 funnel\nshows why a grep-driven sweep would be almost entirely false positives. The\nruntime signal — a producer that exits 1 — is the reliable detector, and it\nalready caught the only instance that mattered.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\nNot a convention question. An `mpf` reaching an f-string `:.4f` crashes on\nmpmath 1.3.0 and not 1.4.1 -- an environment/serialization defect. Keep open,\nre-home.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n\n## Round 52 Progress\n- [x] PR https://github.com/litlfred/qou/pull/8226 (`523155d5604cc384f307eb1cb22785f1fded85da`): replaced `mpf.__format__` (`:.10f`, `:.2e`) sites with `mp.nstr(...)` in `computations/markov/markov_pipeline_cross_validator.py`, wired `record_upstream` + `w.add_upstream_records`, and regenerated `markov-pipeline-cross-validation.witness.json`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-eg4l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eg4l--mpf-into-f-string-crashes-on-mpmath-130-but-not-14.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-eg4l--mpf-into-f-string-crashes-on-mpmath-130-but-not-14.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-eg4l</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:29:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The finding, and it CORRECTS a stated mechanism</h2>
+<p>Main's <code>17bf432f9e</code> fixed <code>wedderburn_pair_volumes.py</code> crashing on an <code>mpf</code>
+reaching an f-string <code>:.4f</code>, and gave the mechanism as:</p>
+<blockquote>
+<p>"mpf has no <code>__format__</code> for the float presentation types, so <code>:.4f</code> raises
+TypeError"</p>
+</blockquote>
+<p><strong>That is version-dependent, not universal.</strong> Measured directly:</p>
+<pre><code>mpmath 1.4.1:  f"{mp.mpf(1.5):.10f}"  ->  '1.5000000000'   NO crash
+               f"{mp.mpf(1.5):.2e}"   ->  '1.50e+00'       NO crash
+</code></pre>
+<p>So the crash is real on <strong>1.3.0</strong> and gone on <strong>1.4.1</strong>. This container
+upgraded mpmath 1.3.0 -> 1.4.1 mid-session — visible in the <code>environment</code>
+blocks of regenerated audit witnesses — which explains an otherwise confusing
+pair of facts: the sibling's producer "exits 1 before writing anything", while
+my run of the SAME producer at ~17:00 completed and wrote the witness. Neither
+observation was wrong; they were taken on different mpmath.</p>
+<p>The fix itself is still correct and should stand: <code>mp.nstr</code> is what AGENTS.md
+prefers for display, and it does not depend on the mpmath version. What needs
+correcting is only the scope — this is a <strong>latent, environment-dependent</strong>
+crash, not a defect that fires everywhere.</p>
+<h2>One live latent site</h2>
+<pre><code>computations/markov/markov_pipeline_cross_validator.py:254-255
+    realizer={mp.mpf(c['realizer_value']):.10f}
+    term6={mp.mpf(c['term6_value']):.10f}
+    rel_diff={mp.mpf(c['rel_diff']):.2e}
+</code></pre>
+<p>Unwrapped <code>mpf</code> into float presentation specs. Fine on 1.4.1, would exit 1 on
+1.3.0 before writing. Worth converting to <code>mp.nstr</code> for the same reason the
+sibling's was — not urgent while the container is on 1.4.1.</p>
+<h2>The measurement, including how badly my first attempt failed</h2>
+<pre><code>naive regex for the pattern          0     &#x3C;- WRONG, and I nearly
+                                             reported "not a class" on it
+correct grep, raw hits            5646
+after removing float()/nstr wraps    7
+genuinely unwrapped mpf              1     &#x3C;- the site above
+</code></pre>
+<p><strong>My first detector returned 0 against a true 5646.</strong> It was an over-clever
+character class that matched nothing. A null result from a hand-written regex
+is not evidence of absence — this is entry N+1 in
+<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, and it happened in the
+same session where I quoted that taxonomy at a subagent.</p>
+<p><strong>6 of the surviving 7 were false positives</strong>, all matching on <code>mpfr</code> in the
+<em>filename</em> or a nearby string while the formatted value was a float timing
+(<code>{time.time()-t0:.1f}s</code>, <code>{speedup:.2f}</code>). Filename proximity is not type
+information.</p>
+<h2>Why this is not a sweep</h2>
+<p>One site, latent, on a version the container no longer runs. Converting it is
+a one-line change; enumerating "all mpf into f-strings" corpus-wide is not
+statically decidable without type inference, and the 5646 -> 7 -> 1 funnel
+shows why a grep-driven sweep would be almost entirely false positives. The
+runtime signal — a producer that exits 1 — is the reliable detector, and it
+already caught the only instance that mattered.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Not a convention question. An <code>mpf</code> reaching an f-string <code>:.4f</code> crashes on
+mpmath 1.3.0 and not 1.4.1 -- an environment/serialization defect. Keep open,
+re-home.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>Round 52 Progress</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8226">https://github.com/litlfred/qou/pull/8226</a> (<code>523155d5604cc384f307eb1cb22785f1fded85da</code>): replaced <code>mpf.__format__</code> (<code>:.10f</code>, <code>:.2e</code>) sites with <code>mp.nstr(...)</code> in <code>computations/markov/markov_pipeline_cross_validator.py</code>, wired <code>record_upstream</code> + <code>w.add_upstream_records</code>, and regenerated <code>markov-pipeline-cross-validation.witness.json</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

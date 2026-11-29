@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isospin sweep: the bond-energy row at fixed A, both colour arms, and two routes to the mirror splitting differing 11x (qou-02w5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-02w5",
+  "dcterms:title": "Isospin sweep: the bond-energy row at fixed A, both colour arms, and two routes to the mirror splitting differing 11x",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T05:28:16Z",
+  "dcterms:modified": "2026-08-31T05:29:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-02w5--isospin-sweep-the-bond-energy-row-at-fixed-a-both.md"
+  },
+  "dcterms:description": "## Measured 2026-08-31 — `computations/probes/isospin_sweep_bond_energy_probe.py` (8/8)\n\nCloses the scope caveat #6336 and #6365 both carried: *\"whether the pp bond\ninside a MIXED nucleus behaves this way is not tested here.\"*\n\n### The rows (blind arm = canonical)\n\n    A=2   Z=2  2.128360946   Z=1  2.330026199   Z=0  2.435584784\n    A=3   Z=3  3.932685215   Z=2  3.737937771   Z=1  3.719531467   Z=0  3.376754267\n    A=4   Z=4  5.554756841   Z=3  5.032709171   Z=2  4.687594960\n          Z=1  4.239298070   Z=0  3.722495004\n\nBoth pure endpoints reproduce the merged B_pp (#6336) and B_nn (#6365) totals.\n\n**The monotone DIRECTION flips between A=2 and A=3.** At A=2 the energy rises as\nZ falls (argmax Z=0); at A=3 and A=4 it falls (argmax Z=A). That is #6365's\nnn/pp crossover, now resolved across the whole row rather than only at its ends.\nNo interior extremum on any row.\n\n### The colour arm acts ONLY in the interior — structural, and it matters\n\nCrossing census: **pure compositions carry ZERO `averaged_weighted` crossings;\nevery mixed composition carries exactly ONE.** So the blind and colour-weighted\narms are identical at both endpoints *by construction* — verified numerically\nrather than short-circuited.\n\nConsequence: reproducing the merged endpoint totals validates the machinery and\nsays **nothing** about whether the arm choice is right at the interior points,\nwhich are the points the probe exists to measure. Both arms are therefore\nreported. The gap is small — 1.4e-4 to 3.4e-4 MeV, ~1e-4 relative — so the arm\nchoice does not explain any of the row structure.\n\nCanonical arm is BLIND, per `colour_weighting_across_mixed_nuclei_probe`\ncross-checking it against the canonical Rust value (#6309 for D; T/3He/4He\nthere). Not re-established here. NOTE: a different knob from the\n`bring_color_weighted` p/n convention of owner ruling R3, which governs\n`closed_form_tau_M`. Same adjective, different object.\n\n### Two routes to \"the model's mirror splitting\" differ 11x\n\n    D_kappa(3) = (A-1)/2 * tanh(ln q0) * B_pp(3) = 0.204428272713 MeV   (#6336)\n    D_chain(3) = B(3, Z=2) - B(3, Z=1)           = 0.018406303196 MeV   (here)\n    ratio 11.106\n\nNOT the same object and not required to agree — D_kappa isolates an EM-linking\nFRACTION of the pp bond; D_chain is the full composition difference. Recorded\nfor SIZE, not as an inconsistency finding. The comparison appears nowhere in the\ncorpus.\n\nContext: bean `adhb` records a THIRD route via the brane tower giving\n`T - 3He ~ -737 MeV` against CODATA `+0.019`, already documented as pathological\n(the archimedean Phi_q specialisation is not Markov-invariant). So this is a\nknown-hard quantity and an 11x gap is modest beside the documented failure.\n\n### Scope (a)\n\nChains, not nuclei — no spatial arrangement, and\n`QOU.MassTheory.ChainBondOrderDependence.orderIndependent_iff` already says a\nchain bond sum is arrangement-invariant only when L_pp = L_pn = L_nn. No AME\ncomparison, no fit, nothing wired. Interior compositions have no committed twin\nand are validated only through their own row's endpoints. A pn bond is NOT\nisolated: `include_inter` toggles all A-1 bonds together."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-02w5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Isospin sweep: the bond-energy row at fixed A, both colour arms, and two routes to the mirror splitting differing 11x</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-02w5--isospin-sweep-the-bond-energy-row-at-fixed-a-both.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-02w5--isospin-sweep-the-bond-energy-row-at-fixed-a-both.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-02w5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T05:28:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T05:29:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-08-31 — <code>computations/probes/isospin_sweep_bond_energy_probe.py</code> (8/8)</h2>
+<p>Closes the scope caveat #6336 and #6365 both carried: <em>"whether the pp bond
+inside a MIXED nucleus behaves this way is not tested here."</em></p>
+<h3>The rows (blind arm = canonical)</h3>
+<pre><code>A=2   Z=2  2.128360946   Z=1  2.330026199   Z=0  2.435584784
+A=3   Z=3  3.932685215   Z=2  3.737937771   Z=1  3.719531467   Z=0  3.376754267
+A=4   Z=4  5.554756841   Z=3  5.032709171   Z=2  4.687594960
+      Z=1  4.239298070   Z=0  3.722495004
+</code></pre>
+<p>Both pure endpoints reproduce the merged B_pp (#6336) and B_nn (#6365) totals.</p>
+<p><strong>The monotone DIRECTION flips between A=2 and A=3.</strong> At A=2 the energy rises as
+Z falls (argmax Z=0); at A=3 and A=4 it falls (argmax Z=A). That is #6365's
+nn/pp crossover, now resolved across the whole row rather than only at its ends.
+No interior extremum on any row.</p>
+<h3>The colour arm acts ONLY in the interior — structural, and it matters</h3>
+<p>Crossing census: <strong>pure compositions carry ZERO <code>averaged_weighted</code> crossings;
+every mixed composition carries exactly ONE.</strong> So the blind and colour-weighted
+arms are identical at both endpoints <em>by construction</em> — verified numerically
+rather than short-circuited.</p>
+<p>Consequence: reproducing the merged endpoint totals validates the machinery and
+says <strong>nothing</strong> about whether the arm choice is right at the interior points,
+which are the points the probe exists to measure. Both arms are therefore
+reported. The gap is small — 1.4e-4 to 3.4e-4 MeV, ~1e-4 relative — so the arm
+choice does not explain any of the row structure.</p>
+<p>Canonical arm is BLIND, per <code>colour_weighting_across_mixed_nuclei_probe</code>
+cross-checking it against the canonical Rust value (#6309 for D; T/3He/4He
+there). Not re-established here. NOTE: a different knob from the
+<code>bring_color_weighted</code> p/n convention of owner ruling R3, which governs
+<code>closed_form_tau_M</code>. Same adjective, different object.</p>
+<h3>Two routes to "the model's mirror splitting" differ 11x</h3>
+<pre><code>D_kappa(3) = (A-1)/2 * tanh(ln q0) * B_pp(3) = 0.204428272713 MeV   (#6336)
+D_chain(3) = B(3, Z=2) - B(3, Z=1)           = 0.018406303196 MeV   (here)
+ratio 11.106
+</code></pre>
+<p>NOT the same object and not required to agree — D_kappa isolates an EM-linking
+FRACTION of the pp bond; D_chain is the full composition difference. Recorded
+for SIZE, not as an inconsistency finding. The comparison appears nowhere in the
+corpus.</p>
+<p>Context: bean <code>adhb</code> records a THIRD route via the brane tower giving
+<code>T - 3He ~ -737 MeV</code> against CODATA <code>+0.019</code>, already documented as pathological
+(the archimedean Phi_q specialisation is not Markov-invariant). So this is a
+known-hard quantity and an 11x gap is modest beside the documented failure.</p>
+<h3>Scope (a)</h3>
+<p>Chains, not nuclei — no spatial arrangement, and
+<code>QOU.MassTheory.ChainBondOrderDependence.orderIndependent_iff</code> already says a
+chain bond sum is arrangement-invariant only when L_pp = L_pn = L_nn. No AME
+comparison, no fit, nothing wired. Interior compositions have no committed twin
+and are validated only through their own row's endpoints. A pn bond is NOT
+isolated: <code>include_inter</code> toggles all A-1 bonds together.</p>
+
+</section>
+</body>
+</html>

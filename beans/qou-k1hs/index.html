@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingest the remaining 19 un-ingested PDFs in uploads/ (qou-k1hs)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k1hs",
+  "dcterms:title": "Ingest the remaining 19 un-ingested PDFs in uploads/",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T18:48:29Z",
+  "dcterms:modified": "2026-11-17T23:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k1hs--ingest-the-remaining-19-un-ingested-pdfs-in-upload.md"
+  },
+  "dcterms:description": "19 of the 26 PDFs in uploads/ remain un-ingested, i.e. invisible to corpus-grep path 5. The 7 from commit 21ae4db28 were done 2026-08-25 (PR #5764). Remaining stems: 0105186v2, 1006.1099v3, 1103.4815v3, 1109.3255v2, 1211.1812v5, 1409.4073v1, 1901.08945v2, 2010.12445v1, 2111.12409v4, 2301.08311v4, 2311.14221v2, 2508.03145v1, 2601.07042v1, 2605.19310v1, 2607.10525v1, 978-3-98547-562-9-volume-4-chapter-5483, noniterativeroth2, roth_lemma.\nRECIPE (works, do not re-derive): pip install --upgrade cffi (pypdf's import panics in cryptography's rust bindings without it), then\n  python3 ~/folio-assistant/scripts/pdf-structure.py uploads/<f>.pdf -o library/\n  python3 ~/folio-assistant/scripts/extract-candidates.py library/<doc-id>\n  git mv uploads/<f>.pdf library/<doc-id>/\n  python3 scripts/summarize-library.py --apply   # REQUIRED: without it there is no INDEX.md line, and INDEX.md is the FIRST tier of corpus-grep path 5\nCheck for shared doc_id before moving -- two of the 8 collided (same paper, two PDFs).\n\nSCOPE CHANGE 2026-08-25: the owner uploaded a further batch (commit e505ecfa,\n11 PDFs) and told me sibling PR #5770 is ingesting THAT batch. Mechanical work\nhas one owner -- #5770 owns e505ecfa, this bean does not. Coordination comment\nposted there with the three traps (cffi, the summarize-library step, shared\ndoc_id). uploads/ is now 29 PDFs; this bean covers only the pre-existing\nun-ingested backlog, not #5770's batch.\n\n\n## COUNT IS STALE — it is 10, not 19 (measured 2026-10-10)\n\n`ls uploads/*.pdf | wc -l` -> **10**; `ls -d library/*/ | wc -l` -> 662. The\ntitle says \"the remaining 19\", so the queue has **drained by 9**, not grown.\n\nCorrecting it because the direction matters: an agent reading \"19\" budgets for\ntwice the work that is left. (An earlier pass of this cleanup read a checkout\n1245 commits behind and recorded \"23, the queue GREW by 4\" — the opposite of the\ntruth. Re-measure on the live tree, not on a stale clone.)\n\n**Why it is cited from the eightfold arc:** AGENTS.md corpus-grep path 5 searches\n`library/` only, so anything still in `uploads/` is invisible to every\n\"has the corpus got this?\" check — which is how a held source gets re-derived.\nSeveral `CITE:`-class beans say \"source X is not held\"; some of those sources may\nbe sitting in `uploads/`. Run this before buying such a citation.\n\nMover: `scripts/migrate-uploads-to-library.py`.\n\n## Completed 2026-11-17\nEvery stem listed above now has a `library/` entry on main (checked by name; `roth_lemma` is `library/roth-lemma`). The list holds 18 stems, not 19. `uploads/` holds no PDFs. The last leftover there, a section-only copy of `arxiv-astro-ph-0203462v1`, is removed by PR #8368."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-k1hs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Ingest the remaining 19 un-ingested PDFs in uploads/</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k1hs--ingest-the-remaining-19-un-ingested-pdfs-in-upload.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k1hs--ingest-the-remaining-19-un-ingested-pdfs-in-upload.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-k1hs</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T18:48:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-17T23:20:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>19 of the 26 PDFs in uploads/ remain un-ingested, i.e. invisible to corpus-grep path 5. The 7 from commit 21ae4db28 were done 2026-08-25 (PR #5764). Remaining stems: 0105186v2, 1006.1099v3, 1103.4815v3, 1109.3255v2, 1211.1812v5, 1409.4073v1, 1901.08945v2, 2010.12445v1, 2111.12409v4, 2301.08311v4, 2311.14221v2, 2508.03145v1, 2601.07042v1, 2605.19310v1, 2607.10525v1, 978-3-98547-562-9-volume-4-chapter-5483, noniterativeroth2, roth_lemma.
+RECIPE (works, do not re-derive): pip install --upgrade cffi (pypdf's import panics in cryptography's rust bindings without it), then
+python3 ~/folio-assistant/scripts/pdf-structure.py uploads/.pdf -o library/
+python3 ~/folio-assistant/scripts/extract-candidates.py library/
+git mv uploads/.pdf library//
+python3 scripts/summarize-library.py --apply   # REQUIRED: without it there is no INDEX.md line, and INDEX.md is the FIRST tier of corpus-grep path 5
+Check for shared doc_id before moving -- two of the 8 collided (same paper, two PDFs).</p>
+<p>SCOPE CHANGE 2026-08-25: the owner uploaded a further batch (commit e505ecfa,
+11 PDFs) and told me sibling PR #5770 is ingesting THAT batch. Mechanical work
+has one owner -- #5770 owns e505ecfa, this bean does not. Coordination comment
+posted there with the three traps (cffi, the summarize-library step, shared
+doc_id). uploads/ is now 29 PDFs; this bean covers only the pre-existing
+un-ingested backlog, not #5770's batch.</p>
+<h2>COUNT IS STALE — it is 10, not 19 (measured 2026-10-10)</h2>
+<p><code>ls uploads/*.pdf | wc -l</code> -> <strong>10</strong>; <code>ls -d library/*/ | wc -l</code> -> 662. The
+title says "the remaining 19", so the queue has <strong>drained by 9</strong>, not grown.</p>
+<p>Correcting it because the direction matters: an agent reading "19" budgets for
+twice the work that is left. (An earlier pass of this cleanup read a checkout
+1245 commits behind and recorded "23, the queue GREW by 4" — the opposite of the
+truth. Re-measure on the live tree, not on a stale clone.)</p>
+<p><strong>Why it is cited from the eightfold arc:</strong> AGENTS.md corpus-grep path 5 searches
+<code>library/</code> only, so anything still in <code>uploads/</code> is invisible to every
+"has the corpus got this?" check — which is how a held source gets re-derived.
+Several <code>CITE:</code>-class beans say "source X is not held"; some of those sources may
+be sitting in <code>uploads/</code>. Run this before buying such a citation.</p>
+<p>Mover: <code>scripts/migrate-uploads-to-library.py</code>.</p>
+<h2>Completed 2026-11-17</h2>
+<p>Every stem listed above now has a <code>library/</code> entry on main (checked by name; <code>roth_lemma</code> is <code>library/roth-lemma</code>). The list holds 18 stems, not 19. <code>uploads/</code> holds no PDFs. The last leftover there, a section-only copy of <code>arxiv-astro-ph-0203462v1</code>, is removed by PR #8368.</p>
+
+</section>
+</body>
+</html>

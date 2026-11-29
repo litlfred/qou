@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NS attack vectors: topological/geometric obstructions for unforced NS, mapped to QOU (qou-0ueg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ueg",
+  "dcterms:title": "NS attack vectors: topological/geometric obstructions for unforced NS, mapped to QOU",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-12T20:50:47Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vo9t/",
+    "dcterms:identifier": "qou-vo9t",
+    "dcterms:title": "Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ueg--ns-attack-vectors-topologicalgeometric-obstruction.md"
+  },
+  "dcterms:description": "Owner (2026-10-12): for UNFORCED 3D NS, can the QOU framework be reformulated to give a topological or geometric obstruction to regularity, or support for it? What are the open attack vectors, and what hints are in the literature?\n\nResearch survey only; no content edits. Mapping literature criteria (Constantin–Fefferman vorticity-direction, BKM, helicity/linking, reconnection, Tao averaged-NS barrier, Hou/Chen–Hou Euler blowup, Elgindi, Enciso–Peralta-Salas knotted structures, Etnyre–Ghrist contact/Beltrami) onto corpus objects.\n\n## 2026-10-12 — survey landed (`docs/audits/2026-10-12-ns-attack-vectors-unforced.md`)\n\nThe survey covers 25 literature handles. Thirteen of them were verified this session against bibliographic or abstract records. The library holds no NS-regularity source.\n\n**Verdict.** No topological obstruction is available from the domain: $\\mathbb R^3$ is contractible and $T\\mathbb T^3$ is trivial, so this is a scope-(b) exclusion. Vortex-line topology change does not obstruct NS either. Enciso–Lucà–Peralta-Salas (Adv. Math. 2017) construct smooth NS reconnection, so \"topology change ⇒ singularity\" holds for Euler only. The sharpest geometric theorem is Constantin–Fefferman 1993 with Beirão da Veiga–Berselli 2002 (½-Hölder vorticity direction ⇒ regular), and it runs **against** branch (A) of `levi-degeneracy-conjecture`. Tao's 2016 averaged-NS barrier makes the three obstructions in `regularity-breakdown` uninformative in both directions.\n\n**Ranked vectors.**\n- **V1:** recast the Levi chain on the vorticity plane field $\\omega^\\perp$. This gives a correctly signed necessary condition for blow-up.\n- **V2:** a Hecke/Jones invariant of KAM vortex tubes. It is frozen by smooth Euler and broken smoothly by NS, so it yields an Euler/inviscid-limit criterion.\n- **V3:** helicity/Beltrami depletion. It is heuristic and points toward regularity.\n- **V4:** Tao/CMPP universality. It is heuristic, and no construction exists.\n\nV1 and V2 both need a framework change: flow-dependent fields on $\\mathbb R^3$ or $\\mathbb T^3$ instead of a fixed $\\ker\\varTheta$.\n\nTwo owner decisions are framed in audit §4: Q1, re-scope the Levi chain; Q2, scope the vortex-topology claims to Euler. In both the default is that nothing changes.\n\n**Still open:**\n- whether Tao's averaged nonlinearity preserves Kelvin circulation or helicity;\n- whether a Lamb-vector regularity criterion exists;\n- `corpus_search` was down, so the corpus negatives above are lexical only.\n\n\n**2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):** in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.\n\n## 2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)\n\nSuperseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.\nSurvey complete (2026-10-12). Of its two open sub-questions, the vortex-topology one advanced: Markov I invariance of component linking is now proved (see qou-p6tm, branch claude/vortex-markov-i-2026-11-21). Tao-averaged circulation/helicity and a Lamb-vector criterion remain open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-0ueg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NS attack vectors: topological/geometric obstructions for unforced NS, mapped to QOU</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ueg--ns-attack-vectors-topologicalgeometric-obstruction.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0ueg--ns-attack-vectors-topologicalgeometric-obstruction.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0ueg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-12T20:50:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner (2026-10-12): for UNFORCED 3D NS, can the QOU framework be reformulated to give a topological or geometric obstruction to regularity, or support for it? What are the open attack vectors, and what hints are in the literature?</p>
+<p>Research survey only; no content edits. Mapping literature criteria (Constantin–Fefferman vorticity-direction, BKM, helicity/linking, reconnection, Tao averaged-NS barrier, Hou/Chen–Hou Euler blowup, Elgindi, Enciso–Peralta-Salas knotted structures, Etnyre–Ghrist contact/Beltrami) onto corpus objects.</p>
+<h2>2026-10-12 — survey landed (<code>docs/audits/2026-10-12-ns-attack-vectors-unforced.md</code>)</h2>
+<p>The survey covers 25 literature handles. Thirteen of them were verified this session against bibliographic or abstract records. The library holds no NS-regularity source.</p>
+<p><strong>Verdict.</strong> No topological obstruction is available from the domain: $\mathbb R^3$ is contractible and $T\mathbb T^3$ is trivial, so this is a scope-(b) exclusion. Vortex-line topology change does not obstruct NS either. Enciso–Lucà–Peralta-Salas (Adv. Math. 2017) construct smooth NS reconnection, so "topology change ⇒ singularity" holds for Euler only. The sharpest geometric theorem is Constantin–Fefferman 1993 with Beirão da Veiga–Berselli 2002 (½-Hölder vorticity direction ⇒ regular), and it runs <strong>against</strong> branch (A) of <code>levi-degeneracy-conjecture</code>. Tao's 2016 averaged-NS barrier makes the three obstructions in <code>regularity-breakdown</code> uninformative in both directions.</p>
+<p><strong>Ranked vectors.</strong></p>
+<ul>
+<li><strong>V1:</strong> recast the Levi chain on the vorticity plane field $\omega^\perp$. This gives a correctly signed necessary condition for blow-up.</li>
+<li><strong>V2:</strong> a Hecke/Jones invariant of KAM vortex tubes. It is frozen by smooth Euler and broken smoothly by NS, so it yields an Euler/inviscid-limit criterion.</li>
+<li><strong>V3:</strong> helicity/Beltrami depletion. It is heuristic and points toward regularity.</li>
+<li><strong>V4:</strong> Tao/CMPP universality. It is heuristic, and no construction exists.</li>
+</ul>
+<p>V1 and V2 both need a framework change: flow-dependent fields on $\mathbb R^3$ or $\mathbb T^3$ instead of a fixed $\ker\varTheta$.</p>
+<p>Two owner decisions are framed in audit §4: Q1, re-scope the Levi chain; Q2, scope the vortex-topology claims to Euler. In both the default is that nothing changes.</p>
+<p><strong>Still open:</strong></p>
+<ul>
+<li>whether Tao's averaged nonlinearity preserves Kelvin circulation or helicity;</li>
+<li>whether a Lamb-vector regularity criterion exists;</li>
+<li><code>corpus_search</code> was down, so the corpus negatives above are lexical only.</li>
+</ul>
+<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):</strong> in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.</p>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
+Survey complete (2026-10-12). Of its two open sub-questions, the vortex-topology one advanced: Markov I invariance of component linking is now proved (see qou-p6tm, branch claude/vortex-markov-i-2026-11-21). Tao-averaged circulation/helicity and a Lamb-vector criterion remain open.</p>
+
+</section>
+</body>
+</html>

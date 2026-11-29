@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPEN DERIVATION: the E_0 tower sum 1/(1-hbar_q^2) is canonical by ruling but never derived (qou-y3bm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y3bm",
+  "dcterms:title": "OPEN DERIVATION: the E_0 tower sum 1/(1-hbar_q^2) is canonical by ruling but never derived",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T19:04:21Z",
+  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y3bm--open-derivation-the-e-0-tower-sum-11-hbar-q2-is-ca.md"
+  },
+  "dcterms:description": "**What is wrong.** `E₀`, the Q_β energy scale, had **two live forms** in\n`computations/qbeta/`, differing by `1/(1 − ℏ_q²) = 1.00991452` (**+0.9915 %**),\nwith no signal at either call site:\n\n| form | value | where |\n|---|---|---|\n| order-zero `m_e/(q(q−1))` | 4.18598136 MeV | most call sites, incl. the dashboard |\n| tower-summed `… /(1 − ℏ_q²)` | 4.22748336 MeV | `qbeta_bar_branch_refuted_probe.py:88`, annotated *\"tower-summed, as ruled\"* |\n\n**Unified 2026-09-12 on owner instruction** in\n[`computations/qbeta/qbeta_e0.py`](../computations/qbeta/qbeta_e0.py):\n`canonical()` = `tower_summed()`, per the 2026-09-03 full-tower ruling\n(*\"should make use of the full tower even though what is observable is only\norder zero\"*). `order_zero()` is kept, named for what it is, so historical\nfigures stay reproducible. The dashboard routes through it.\n\n**🛑 WHAT REMAINS OPEN — and it is the whole bean.** That the tower sum **is**\nthe geometric series `Σ_{k≥0} ℏ_q^{2k} = 1/(1 − ℏ_q²)` is taken from that one\nprecedent's annotation. **I did not find a derivation in the corpus and did not\nconstruct one** — inventing a series to justify a factor already in use is\nexactly the laundering AGENTS.md forbids. So `tower_summed` is canonical **by\nruling** and open **by proof**.\n\n**What would close it:** derive the tower sum from the Hecke-tower structure —\nwhich orders in `q` contribute, why the ratio is `ℏ_q²` rather than `ℏ_q` or\n`h²`, and whether it terminates (the Habiro-ring element terminates at `M = 8`,\nwhich is *not* a geometric series, so the two pictures need reconciling). Until\nthen, **say \"assumed\" wherever `E₀`'s tower factor is quoted.**\n\n**Scale, so this is not mistaken for the Q_β problem.** `E₀` moves the row\n**0.9915 %**. The convention-D functional moves it **257×** base-to-base. Two\ndifferent orders of magnitude; fixing `E₀` does not address the gap.\n\n**Remaining call sites to route through the module** (not done — each needs\nchecking that it is not deliberately order-zero):\n`qbeta_admissible_functionals_bracket_probe.py:164`,\n`qbeta_counit_substrate_consistency.py:86`,\n`qbeta_habiro_f_from_shape_collapse.py`, `qbeta_markov_trace_steps_4_5.py`.\n\n**A guard fired during this unification and the lesson is worth keeping.**\nRouting the dashboard onto the tower `E₀` **silently reverted the whole Q_β row**\nto the retired `z = 1` cell: the re-score calibrates against a witness cell\ncomputed at *order-zero* `E₀`, so the +0.99 % shift broke the comparison and the\nproducer correctly refused to publish. The guard worked; the calibration was\nasking the wrong question (it conflated \"is my trace right?\" with \"which `E₀` is\ncanonical?\"). Fixed by calibrating the trace at the `E₀` the cell used, then\npublishing at the canonical `E₀` — **one check per claim**. The failure mode was\na *silent revert*, not an error.\n\nFull analysis: `docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md` §5(c), §6.\n\n\n## 2026-09-12 — DERIVED, modulo one hypothesis now isolated in Lean. Closing.\n\n**The series is not assumed.** Corpus-grep found two propositions nobody had\nconnected:\n\n- **`prop:brane-tower-q-laplacian-decay`** writes the tower as\n  `Σ_n ℏ_q^{2n}·Δ^{(n)}(ρ)`. The `ℏ_q^{2n}` is the tower's own **grading** — the\n  bound in that proof is a *separate* factor `Cⁿq^{2nk}` on `Δ^{(n)}`.\n- **`prop:delta-max-uniform-bound`** gives `|Δ^{(n)}| ≤ Δ_max`\n  **independent of the jet level `n`**.\n\nTogether they give `1/(1−ℏ_q²)`. Formalised in\n[`QOU/QBeta/TowerGeometricSum.lean`](../content/quantum-observable-universe/lean/QOU/QBeta/TowerGeometricSum.lean),\nfour sorry-free theorems, `lean`-direct exit 0, axioms\n`[propext, Classical.choice, Quot.sound]`:\n\n| theorem | content |\n|---|---|\n| `hbarQ_sq_lt_one` | ratio in `[0,1)` for `q>1` ⇒ converges (`ℏ_q² ≈ 0.0098` at the pin) |\n| `towerSum_of_const` | `Δ^{(n)}` level-independent ⇒ tower is **exactly** `Δ/(1−ℏ_q²)` |\n| `towerSum_le_of_uniform_bound` | uniform bound only ⇒ bounds the **magnitude**, termwise |\n| `uniform_bound_not_const` | the gap as a statement, not a comment |\n\n**The remaining hypothesis, stated precisely:** `delta_max_uniform_bound` proves\na bound uniform in `n`, **not** that `Δ^{(n)}` is *constant* in `n`. So\n`E₀/(1−ℏ_q²)` is the tower **at saturation** and a magnitude bound otherwise.\nThat is a far smaller and sharper gap than \"assumed\", which is what this bean\nasked for, so it closes here. **A successor bean should prove `Δ^{(n)}`\nlevel-independence or compute its `n`-dependence** — that is new work, not this\nbean's.\n\n**Two traps recorded in the Lean file:**\n1. The decay proof's ratio is `ℏ_q²·C·q²` with `C = ℏ_q/((q−q⁻¹)²L_q²)`, and\n   **`L_q` is the q-deformed filament length — a free geometric scale.** It sits\n   in the *bound* on `Δ^{(n)}`, not the grading, so it does not contaminate\n   `towerSum_of_const`. Deriving the ratio *as* `ℏ_q²Cq²` **would** smuggle in a\n   choice of `L_q` — a hidden parameter. Do not do that.\n2. `computations/_deprecated/jet_level_geometric_series.py` attributes the\n   `ℏ_q^{2n}` damping to `delta-max-uniform-bound`, which explicitly says its\n   bound is *independent of n*. That misattribution is why the series looked\n   undeserved. Its real home is the brane-tower decay.\n\nPR #7235, commit `a56364abc24`.\n\n\n## 2026-09-12 (later) — 🛑 the isolated hypothesis is FALSE. The factor pins `L_q = √ℏ_q`, a free scale.\n\nReopened in substance, though the bean's own task (derive-or-record) is done.\nLean: `towerSum_iterated`, `towerSum_iterated_eq_simple_iff`,\n`leadingMode_lam_eq_one_iff` — sorry-free, `lean`-direct exit 0. Probe:\n`qbeta_e0_tower_lq_dependence_probe.py` (6/6).\n\n**`Δ^{(n)}` is NOT level-independent, and the corpus said so.**\n`brane-tower-q-laplacian-decay-proof.md` Step 3 is an **equality**:\n`|⟨e_k, Δ^{(n)} e_k⟩| = (λ_k^{(q)})^n` with `λ_k = [k]_q²ℏ_q/L_q²`. So `Δ^{(n)}` is\nthe **n-th iterate of the q-Laplacian**. `towerSum_of_const` is a true theorem\nwhose hypothesis this object does not satisfy — which is what isolating it was for.\n\n**The true sum is `1/(1 − ℏ_q²λ_k)`**, equal to the implemented `1/(1 − ℏ_q²)`\n**iff `λ_k = 1`**, which at the leading mode (`[1]_q = 1`) pins\n**`L_q = √ℏ_q = 0.314772482985`**.\n\n| `L_q` | `λ₁` | tower factor | `E₀` (MeV) | vs implemented |\n|---|---|---|---|---|\n| **`√ℏ_q` — implemented** | **1.0** | **1.00991452** | **4.22748336** | — |\n| `1` (Kelvin `L_q = L`) | 0.09908172 | 1.00097365 | 4.19005705 | **−0.8853 %** |\n| `ℏ_q` | 10.0926795 | 1.10997858 | 4.64634966 | **+9.908 %** |\n| `h = q − 1/q` | 2.26699408 | 1.02276209 | 4.28126303 | **+1.272 %** |\n\n**The choice of `L_q` is not a detail — it IS the effect**: widest departure\n**9.908 %** against a total tower correction of **0.9915 %**. Convergence is fine\n(threshold `L_q ≤ √(ℏ_q³) = 0.0311882`); the **value** is the question.\n\n**🛑 So `qbeta_e0.tower_summed` carries a hidden parameter — now named.** And the\ntempting move is forbidden: adopting `L_q = √ℏ_q` *because it reproduces the\ncurrent `E₀`* is selection-against-the-target, one level up from the cell-ranking\ncase. `qbeta_e0` is untouched.\n\n**SUCCESSOR: an owner modelling call** — is `√ℏ_q` the right q-deformed filament\nlength? `L_q` is free in the corpus (`discrete-vortex-spectrum` calls it \"the\nq-deformed filament length\"; the Kelvin derivation takes `L_q = L`, the period).\nAudit doc §6c.\n\n\n## 2026-11-20T14:39:28Z W13 — owner asked \"if derived+proved, update compute; if not, work on it\"\n\nREOPENED (rule 13a: the open premise is unclosed). Tower E0 is canonical BY RULING (2026-09-12, 2026-11-20) but the series is conditional: towerSum_of_const assumes a level-independent residual; the decay proof gives lambda^n, equal only at lambda_1 = 1 (L_q = sqrt(hbar_q)), argued in TowerGeometricSum.lean prose only; the uniform bound is a structure field (DeltaMaxUniformBound.lean:93 projects b.per_level_bound). Still on order-zero E0: two_term_qed_isotope_and_nucleon_compute.py:166 (b_pp/pn/nn, b_sym, c_em at 415-506), qbeta/qbeta_counit_substrate_consistency.py:110. Open: prove lambda_1 = 1 or derive L_q.\n\n\nW13 progress (PR #8580): the prose argument \"Delta_q z^k = -[k]_q^2 z^k, no length occurs\" is now a sorry-free theorem (TowerFibreLaplacian.lean, generic Field). lambda_1 = 1 reduces to ONE placement premise (P): the E0 tower residual is the iterate of the FIBRE operator, not its archimedean image [k]_q^2 hbar_q/L_q^2. Still open: (P); that E0s residual is this iterate at all (second Delta^(n) definition, free - atom binding); the uniform bound (structure field per_level_bound). Stays todo.\n\nW13 (2026-11-20, after #8580 merged): the premise is TWO steps, not one.\n1. Ratio: lambda_1 = 1. #8580 proves the fibre operator has [1]_q^2 = 1; open is placement (P), fibre iterate vs archimedean image.\n2. Amplitude (newly isolated): qbeta_e0.tower_summed = Sum_{k>=0} hbar_q^{2k} * E0^(0), i.e. every level contributes E0^(0) itself (k=0 included, weight 1). prop:jet-tower-convergence instead writes m = m^(0) + Sum_{n>=1} hbar_q^{2n} Delta^(n) with Delta^(n) = m^(n)(free) - m^(n)(atom), a BINDING DIFFERENCE. E0 is a single energy scale, not a free-minus-atom difference, so \"Delta^(n) for E0\" has no definition in the corpus. tower_summed needs Delta^(n) * (mode amplitude) = E0^(0) for every n; that is a definition of E0^(n), not a lemma, and nothing in the corpus supplies it.\nSo y3bm cannot be closed by proof until E0^(n) is DEFINED. Options for the owner: (a) define E0^(n) as the level-n jet prolongation of the order-zero formula m_e/(q(q-1)) and derive its level dependence; (b) keep tower_summed canonical by ruling, scoped as such (current state); (c) revert to order-zero. Stays todo.\n\nW13 (2026-11-20, owner chose option (a) \"define + derive E0^(n)\"). Measured before building:\n- E0^(0) = m_e/(q(q-1)) is itself NOT derived from a categorical object. It is a dimensional ansatz in remarks only: rem:energy-scale-planck (nuclear-interactions/energy-scale-planck.md:5-15, \"rest energy per Planck time\") interpreting rem:beta-decay-energy-scale; Lean QOU.Interactions.QBetaEnergyScale.E0 (qbeta_energy_scale.lean:64) and hadronicScaleE0 (NucleonWeightSpaceTwoTerm.lean:682) are bare defs. So there is no categorical E0 object to jet-prolong; a \"derived\" E0^(n) needs E0^(0) derived first.\n- m^(n) (the level-n mass the jet-tower sums differences of) is never defined anywhere.\n- Inconsistency: jet-tower-uniform-delta-max.md:9 says the measured Delta^(n) decays by exactly hbar_q^2 per level, which would make the tower Sum hbar^{4n} — contradicting lambda_1 = 1.\n- Existing cumulative E0^(N) = E0^(0) Sum_{k<=N} hbar^{2k} (q_beta_form_a_n1_extension.py:29-50) is the same assumption truncated.\n- Sibling bean qou-mc6a (needs-owner): L_q choice moves E0 by -0.885% .. +9.9%.\nNext honest step for (a): derive E0^(0) itself (from the counit / Markov trace / archimedean functor) before any level-n definition. Stays todo.\n\nW13 (PR #8608): E0^(0) now has a structural reading, proved: E0/m_e = sum over one-generator words containing a reduction (outside GS normal forms {1,sigma}) of q^-length = c_q - q^-1. No parameter; a reading, not a categorical derivation. Negatives (scope a, proved): two-generator series diverges at q0; level grading by leading-ideal powers gives 1/(1-q^-2) ~5.31, not the tower 1/(1-hbar^2) ~1.0099 (equal only at q=2). Next: find a level grading on the reduction words with ratio hbar_q^2 = (1-q^-1)^2, or show none exists among natural gradings. Stays todo.\n\nW13 (PR #8648): tower total IS a positive word count, E0^tower/m_e = sum_k (1-2^-k) q^-k, and 1/(1-hbar^2) = q^2 chi_q (chi_q = 1/(2q-1), the q-Lyapunov exponent). But the n=1 jet level t^2 - t^3 has a negative coefficient: jet levels are not positive word subsets. Open next: derive the exact q-independent 1/2 (two equally weighted channels per letter?) from the Hecke structure, or show the level reading needs signs. Stays todo.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-y3bm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>OPEN DERIVATION: the E_0 tower sum 1/(1-hbar_q^2) is canonical by ruling but never derived</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y3bm--open-derivation-the-e-0-tower-sum-11-hbar-q2-is-ca.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-y3bm--open-derivation-the-e-0-tower-sum-11-hbar-q2-is-ca.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-y3bm</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T19:04:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:59:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>What is wrong.</strong> <code>E₀</code>, the Q_β energy scale, had <strong>two live forms</strong> in
+<code>computations/qbeta/</code>, differing by <code>1/(1 − ℏ_q²) = 1.00991452</code> (<strong>+0.9915 %</strong>),
+with no signal at either call site:</p>
+<table>
+<thead>
+<tr>
+<th>form</th>
+<th>value</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>order-zero <code>m_e/(q(q−1))</code></td>
+<td>4.18598136 MeV</td>
+<td>most call sites, incl. the dashboard</td>
+</tr>
+<tr>
+<td>tower-summed <code>… /(1 − ℏ_q²)</code></td>
+<td>4.22748336 MeV</td>
+<td><code>qbeta_bar_branch_refuted_probe.py:88</code>, annotated <em>"tower-summed, as ruled"</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unified 2026-09-12 on owner instruction</strong> in
+<a href="../computations/qbeta/qbeta_e0.py"><code>computations/qbeta/qbeta_e0.py</code></a>:
+<code>canonical()</code> = <code>tower_summed()</code>, per the 2026-09-03 full-tower ruling
+(<em>"should make use of the full tower even though what is observable is only
+order zero"</em>). <code>order_zero()</code> is kept, named for what it is, so historical
+figures stay reproducible. The dashboard routes through it.</p>
+<p><strong>🛑 WHAT REMAINS OPEN — and it is the whole bean.</strong> That the tower sum <strong>is</strong>
+the geometric series <code>Σ_{k≥0} ℏ_q^{2k} = 1/(1 − ℏ_q²)</code> is taken from that one
+precedent's annotation. <strong>I did not find a derivation in the corpus and did not
+construct one</strong> — inventing a series to justify a factor already in use is
+exactly the laundering AGENTS.md forbids. So <code>tower_summed</code> is canonical <strong>by
+ruling</strong> and open <strong>by proof</strong>.</p>
+<p><strong>What would close it:</strong> derive the tower sum from the Hecke-tower structure —
+which orders in <code>q</code> contribute, why the ratio is <code>ℏ_q²</code> rather than <code>ℏ_q</code> or
+<code>h²</code>, and whether it terminates (the Habiro-ring element terminates at <code>M = 8</code>,
+which is <em>not</em> a geometric series, so the two pictures need reconciling). Until
+then, <strong>say "assumed" wherever <code>E₀</code>'s tower factor is quoted.</strong></p>
+<p><strong>Scale, so this is not mistaken for the Q_β problem.</strong> <code>E₀</code> moves the row
+<strong>0.9915 %</strong>. The convention-D functional moves it <strong>257×</strong> base-to-base. Two
+different orders of magnitude; fixing <code>E₀</code> does not address the gap.</p>
+<p><strong>Remaining call sites to route through the module</strong> (not done — each needs
+checking that it is not deliberately order-zero):
+<code>qbeta_admissible_functionals_bracket_probe.py:164</code>,
+<code>qbeta_counit_substrate_consistency.py:86</code>,
+<code>qbeta_habiro_f_from_shape_collapse.py</code>, <code>qbeta_markov_trace_steps_4_5.py</code>.</p>
+<p><strong>A guard fired during this unification and the lesson is worth keeping.</strong>
+Routing the dashboard onto the tower <code>E₀</code> <strong>silently reverted the whole Q_β row</strong>
+to the retired <code>z = 1</code> cell: the re-score calibrates against a witness cell
+computed at <em>order-zero</em> <code>E₀</code>, so the +0.99 % shift broke the comparison and the
+producer correctly refused to publish. The guard worked; the calibration was
+asking the wrong question (it conflated "is my trace right?" with "which <code>E₀</code> is
+canonical?"). Fixed by calibrating the trace at the <code>E₀</code> the cell used, then
+publishing at the canonical <code>E₀</code> — <strong>one check per claim</strong>. The failure mode was
+a <em>silent revert</em>, not an error.</p>
+<p>Full analysis: <code>docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md</code> §5(c), §6.</p>
+<h2>2026-09-12 — DERIVED, modulo one hypothesis now isolated in Lean. Closing.</h2>
+<p><strong>The series is not assumed.</strong> Corpus-grep found two propositions nobody had
+connected:</p>
+<ul>
+<li><strong><code>prop:brane-tower-q-laplacian-decay</code></strong> writes the tower as
+<code>Σ_n ℏ_q^{2n}·Δ^{(n)}(ρ)</code>. The <code>ℏ_q^{2n}</code> is the tower's own <strong>grading</strong> — the
+bound in that proof is a <em>separate</em> factor <code>Cⁿq^{2nk}</code> on <code>Δ^{(n)}</code>.</li>
+<li><strong><code>prop:delta-max-uniform-bound</code></strong> gives <code>|Δ^{(n)}| ≤ Δ_max</code>
+<strong>independent of the jet level <code>n</code></strong>.</li>
+</ul>
+<p>Together they give <code>1/(1−ℏ_q²)</code>. Formalised in
+<a href="../content/quantum-observable-universe/lean/QOU/QBeta/TowerGeometricSum.lean"><code>QOU/QBeta/TowerGeometricSum.lean</code></a>,
+four sorry-free theorems, <code>lean</code>-direct exit 0, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>:</p>
+<table>
+<thead>
+<tr>
+<th>theorem</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hbarQ_sq_lt_one</code></td>
+<td>ratio in <code>[0,1)</code> for <code>q>1</code> ⇒ converges (<code>ℏ_q² ≈ 0.0098</code> at the pin)</td>
+</tr>
+<tr>
+<td><code>towerSum_of_const</code></td>
+<td><code>Δ^{(n)}</code> level-independent ⇒ tower is <strong>exactly</strong> <code>Δ/(1−ℏ_q²)</code></td>
+</tr>
+<tr>
+<td><code>towerSum_le_of_uniform_bound</code></td>
+<td>uniform bound only ⇒ bounds the <strong>magnitude</strong>, termwise</td>
+</tr>
+<tr>
+<td><code>uniform_bound_not_const</code></td>
+<td>the gap as a statement, not a comment</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The remaining hypothesis, stated precisely:</strong> <code>delta_max_uniform_bound</code> proves
+a bound uniform in <code>n</code>, <strong>not</strong> that <code>Δ^{(n)}</code> is <em>constant</em> in <code>n</code>. So
+<code>E₀/(1−ℏ_q²)</code> is the tower <strong>at saturation</strong> and a magnitude bound otherwise.
+That is a far smaller and sharper gap than "assumed", which is what this bean
+asked for, so it closes here. <strong>A successor bean should prove <code>Δ^{(n)}</code>
+level-independence or compute its <code>n</code>-dependence</strong> — that is new work, not this
+bean's.</p>
+<p><strong>Two traps recorded in the Lean file:</strong></p>
+<ol>
+<li>The decay proof's ratio is <code>ℏ_q²·C·q²</code> with <code>C = ℏ_q/((q−q⁻¹)²L_q²)</code>, and
+<strong><code>L_q</code> is the q-deformed filament length — a free geometric scale.</strong> It sits
+in the <em>bound</em> on <code>Δ^{(n)}</code>, not the grading, so it does not contaminate
+<code>towerSum_of_const</code>. Deriving the ratio <em>as</em> <code>ℏ_q²Cq²</code> <strong>would</strong> smuggle in a
+choice of <code>L_q</code> — a hidden parameter. Do not do that.</li>
+<li><code>computations/_deprecated/jet_level_geometric_series.py</code> attributes the
+<code>ℏ_q^{2n}</code> damping to <code>delta-max-uniform-bound</code>, which explicitly says its
+bound is <em>independent of n</em>. That misattribution is why the series looked
+undeserved. Its real home is the brane-tower decay.</li>
+</ol>
+<p>PR #7235, commit <code>a56364abc24</code>.</p>
+<h2>2026-09-12 (later) — 🛑 the isolated hypothesis is FALSE. The factor pins <code>L_q = √ℏ_q</code>, a free scale.</h2>
+<p>Reopened in substance, though the bean's own task (derive-or-record) is done.
+Lean: <code>towerSum_iterated</code>, <code>towerSum_iterated_eq_simple_iff</code>,
+<code>leadingMode_lam_eq_one_iff</code> — sorry-free, <code>lean</code>-direct exit 0. Probe:
+<code>qbeta_e0_tower_lq_dependence_probe.py</code> (6/6).</p>
+<p><strong><code>Δ^{(n)}</code> is NOT level-independent, and the corpus said so.</strong>
+<code>brane-tower-q-laplacian-decay-proof.md</code> Step 3 is an <strong>equality</strong>:
+<code>|⟨e_k, Δ^{(n)} e_k⟩| = (λ_k^{(q)})^n</code> with <code>λ_k = [k]_q²ℏ_q/L_q²</code>. So <code>Δ^{(n)}</code> is
+the <strong>n-th iterate of the q-Laplacian</strong>. <code>towerSum_of_const</code> is a true theorem
+whose hypothesis this object does not satisfy — which is what isolating it was for.</p>
+<p><strong>The true sum is <code>1/(1 − ℏ_q²λ_k)</code></strong>, equal to the implemented <code>1/(1 − ℏ_q²)</code>
+<strong>iff <code>λ_k = 1</code></strong>, which at the leading mode (<code>[1]_q = 1</code>) pins
+<strong><code>L_q = √ℏ_q = 0.314772482985</code></strong>.</p>
+<table>
+<thead>
+<tr>
+<th><code>L_q</code></th>
+<th><code>λ₁</code></th>
+<th>tower factor</th>
+<th><code>E₀</code> (MeV)</th>
+<th>vs implemented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>√ℏ_q</code> — implemented</strong></td>
+<td><strong>1.0</strong></td>
+<td><strong>1.00991452</strong></td>
+<td><strong>4.22748336</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>1</code> (Kelvin <code>L_q = L</code>)</td>
+<td>0.09908172</td>
+<td>1.00097365</td>
+<td>4.19005705</td>
+<td><strong>−0.8853 %</strong></td>
+</tr>
+<tr>
+<td><code>ℏ_q</code></td>
+<td>10.0926795</td>
+<td>1.10997858</td>
+<td>4.64634966</td>
+<td><strong>+9.908 %</strong></td>
+</tr>
+<tr>
+<td><code>h = q − 1/q</code></td>
+<td>2.26699408</td>
+<td>1.02276209</td>
+<td>4.28126303</td>
+<td><strong>+1.272 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The choice of <code>L_q</code> is not a detail — it IS the effect</strong>: widest departure
+<strong>9.908 %</strong> against a total tower correction of <strong>0.9915 %</strong>. Convergence is fine
+(threshold <code>L_q ≤ √(ℏ_q³) = 0.0311882</code>); the <strong>value</strong> is the question.</p>
+<p><strong>🛑 So <code>qbeta_e0.tower_summed</code> carries a hidden parameter — now named.</strong> And the
+tempting move is forbidden: adopting <code>L_q = √ℏ_q</code> <em>because it reproduces the
+current <code>E₀</code></em> is selection-against-the-target, one level up from the cell-ranking
+case. <code>qbeta_e0</code> is untouched.</p>
+<p><strong>SUCCESSOR: an owner modelling call</strong> — is <code>√ℏ_q</code> the right q-deformed filament
+length? <code>L_q</code> is free in the corpus (<code>discrete-vortex-spectrum</code> calls it "the
+q-deformed filament length"; the Kelvin derivation takes <code>L_q = L</code>, the period).
+Audit doc §6c.</p>
+<h2>2026-11-20T14:39:28Z W13 — owner asked "if derived+proved, update compute; if not, work on it"</h2>
+<p>REOPENED (rule 13a: the open premise is unclosed). Tower E0 is canonical BY RULING (2026-09-12, 2026-11-20) but the series is conditional: towerSum_of_const assumes a level-independent residual; the decay proof gives lambda^n, equal only at lambda_1 = 1 (L_q = sqrt(hbar_q)), argued in TowerGeometricSum.lean prose only; the uniform bound is a structure field (DeltaMaxUniformBound.lean:93 projects b.per_level_bound). Still on order-zero E0: two_term_qed_isotope_and_nucleon_compute.py:166 (b_pp/pn/nn, b_sym, c_em at 415-506), qbeta/qbeta_counit_substrate_consistency.py:110. Open: prove lambda_1 = 1 or derive L_q.</p>
+<p>W13 progress (PR #8580): the prose argument "Delta_q z^k = -[k]_q^2 z^k, no length occurs" is now a sorry-free theorem (TowerFibreLaplacian.lean, generic Field). lambda_1 = 1 reduces to ONE placement premise (P): the E0 tower residual is the iterate of the FIBRE operator, not its archimedean image [k]_q^2 hbar_q/L_q^2. Still open: (P); that E0s residual is this iterate at all (second Delta^(n) definition, free - atom binding); the uniform bound (structure field per_level_bound). Stays todo.</p>
+<p>W13 (2026-11-20, after #8580 merged): the premise is TWO steps, not one.</p>
+<ol>
+<li>Ratio: lambda_1 = 1. #8580 proves the fibre operator has [1]_q^2 = 1; open is placement (P), fibre iterate vs archimedean image.</li>
+<li>Amplitude (newly isolated): qbeta_e0.tower_summed = Sum_{k>=0} hbar_q^{2k} * E0^(0), i.e. every level contributes E0^(0) itself (k=0 included, weight 1). prop:jet-tower-convergence instead writes m = m^(0) + Sum_{n>=1} hbar_q^{2n} Delta^(n) with Delta^(n) = m^(n)(free) - m^(n)(atom), a BINDING DIFFERENCE. E0 is a single energy scale, not a free-minus-atom difference, so "Delta^(n) for E0" has no definition in the corpus. tower_summed needs Delta^(n) * (mode amplitude) = E0^(0) for every n; that is a definition of E0^(n), not a lemma, and nothing in the corpus supplies it.
+So y3bm cannot be closed by proof until E0^(n) is DEFINED. Options for the owner: (a) define E0^(n) as the level-n jet prolongation of the order-zero formula m_e/(q(q-1)) and derive its level dependence; (b) keep tower_summed canonical by ruling, scoped as such (current state); (c) revert to order-zero. Stays todo.</li>
+</ol>
+<p>W13 (2026-11-20, owner chose option (a) "define + derive E0^(n)"). Measured before building:</p>
+<ul>
+<li>E0^(0) = m_e/(q(q-1)) is itself NOT derived from a categorical object. It is a dimensional ansatz in remarks only: rem:energy-scale-planck (nuclear-interactions/energy-scale-planck.md:5-15, "rest energy per Planck time") interpreting rem:beta-decay-energy-scale; Lean QOU.Interactions.QBetaEnergyScale.E0 (qbeta_energy_scale.lean:64) and hadronicScaleE0 (NucleonWeightSpaceTwoTerm.lean:682) are bare defs. So there is no categorical E0 object to jet-prolong; a "derived" E0^(n) needs E0^(0) derived first.</li>
+<li>m^(n) (the level-n mass the jet-tower sums differences of) is never defined anywhere.</li>
+<li>Inconsistency: jet-tower-uniform-delta-max.md:9 says the measured Delta^(n) decays by exactly hbar_q^2 per level, which would make the tower Sum hbar^{4n} — contradicting lambda_1 = 1.</li>
+<li>Existing cumulative E0^(N) = E0^(0) Sum_{k&#x3C;=N} hbar^{2k} (q_beta_form_a_n1_extension.py:29-50) is the same assumption truncated.</li>
+<li>Sibling bean qou-mc6a (needs-owner): L_q choice moves E0 by -0.885% .. +9.9%.
+Next honest step for (a): derive E0^(0) itself (from the counit / Markov trace / archimedean functor) before any level-n definition. Stays todo.</li>
+</ul>
+<p>W13 (PR #8608): E0^(0) now has a structural reading, proved: E0/m_e = sum over one-generator words containing a reduction (outside GS normal forms {1,sigma}) of q^-length = c_q - q^-1. No parameter; a reading, not a categorical derivation. Negatives (scope a, proved): two-generator series diverges at q0; level grading by leading-ideal powers gives 1/(1-q^-2) ~5.31, not the tower 1/(1-hbar^2) ~1.0099 (equal only at q=2). Next: find a level grading on the reduction words with ratio hbar_q^2 = (1-q^-1)^2, or show none exists among natural gradings. Stays todo.</p>
+<p>W13 (PR #8648): tower total IS a positive word count, E0^tower/m_e = sum_k (1-2^-k) q^-k, and 1/(1-hbar^2) = q^2 chi_q (chi_q = 1/(2q-1), the q-Lyapunov exponent). But the n=1 jet level t^2 - t^3 has a negative coefficient: jet levels are not positive word subsets. Open next: derive the exact q-independent 1/2 (two equally weighted channels per letter?) from the Hecke structure, or show the level reading needs signs. Stays todo.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-avtq</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+
+</section>
+</body>
+</html>

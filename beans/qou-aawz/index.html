@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: is there a NON-TRIVIAL FrobeniusHopfData? the corpus only exhibits A = 1 (qou-aawz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aawz",
+  "dcterms:title": "GAP: is there a NON-TRIVIAL FrobeniusHopfData? the corpus only exhibits A = 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-14T19:59:47Z",
+  "dcterms:modified": "2026-11-27T22:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ddmn/",
+    "dcterms:identifier": "qou-ddmn",
+    "dcterms:title": "Physics-claim scope audits (CCC / TQFT / QG / cosmology)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aawz--gap-is-there-a-non-trivial-frobeniushopfdata-the-c.md"
+  },
+  "dcterms:description": "## Surfaced 2026-09-14 while proving the bialgebra collapse\n\n`QOU.FrobeniusHopfData` — the structure the categorical Lagrangian consumes as\n`fh`, and the Lean encoding of `def:frobenius-hopf-substrate` — has **exactly\none record-literal witness in the corpus**, and it is the trivial one:\n\n    QOU.TrivialWitness.unitFrobHopf : FrobeniusHopfData C     -- obj := 1_C\n\nEverything else that mentions the type is a *consumer* (`(fh : FrobeniusHopfData\nC)`) or a field. So \"the axioms are mutually consistent\" is established **only\nby `A = 1`**, and has been since `unitFrobHopf` was written — this is not a\nregression from today's antipode-axiom addition, which `unitFrobHopf` discharges\nby `coherence` like everything else.\n\n### Why this matters now\n\n`TrivialWitness`'s own docstring is careful that it does not produce a\n`QuantumObservableUniverse` (at `A = 1` the augmentation ideal is zero, so\n`adjoint_nontrivial` fails). But nothing in the corpus exhibits a **non-trivial\n`FrobeniusHopfData`** either, so the substrate's axioms have never been tested\nagainst an object with content.\n\nToday's collapse result sharpens the question rather than answering it:\n`counit_comp_unit` shows that ADDING the bimonoid unit axiom forces `A = 1`. It\ndoes NOT show the current axioms do. But the two facts sit uncomfortably\ntogether — a definition whose only model is the trivial object, one axiom away\nfrom a proof that the trivial object is the only model.\n\n### What would close it\n\nExhibit a `FrobeniusHopfData C` with `epsilon >> eta != id_A`, for some concrete\n`C`. The natural candidate is a group algebra / `k[G]` as a symmetric Frobenius\nalgebra in `ModuleCat k`, with `Delta` the Frobenius comultiplication (dual\nbasis), NOT the Hopf one — per the collapse result the Hopf `Delta` is exactly\nwhat must be avoided. The antipode field then wants the standard `g -> g^{-1}`,\nand the two antipode axioms need checking against the FROBENIUS `Delta`, which\nis where it may or may not work out.\n\n### What would also be a result\n\nA proof that the current axioms ALREADY force `A = 1` — i.e. that the collapse\ndoes not need the bimonoid axiom at all. That would be a serious finding about\nthe framework and is the reason this is priority high rather than normal.\n\nNeither outcome is assumed here. The honest current state is: **unknown, and\nuntested**.\n\nContext: `docs/audits/2026-09-14-frobenius-bialgebra-collapse.md`; parent bean\n`qou-c64q`.\n\n\n## 2026-09-15 — NARROWED, still open. A non-trivial witness must have eps(1) != 1\n\nThis bean listed two outcomes: exhibit a non-trivial witness, or prove the\ncurrent axioms already force `A = 1`. **The result below is NEITHER**, and it\nis worth saying so plainly rather than filing it under the second.\n\n`QOU.FrobeniusHopfData.scalar_id_eq_counit_unit` (sorry-free, `#print axioms`\n= `[propext, Quot.sound]`) proves, with no hypothesis beyond the structure's\nown fields:\n\n    eps(1) . x  =  eps(x) . 1     for every x\n\n`eps(1) = 1` is NOT a field of `FrobeniusHopfData`, so this does not force\n`A = 1`. What it does is close off the natural candidates:\n`counit_not_unital_of_nontrivial` says a non-trivial `FrobeniusHopfData` has a\n**non-unital counit**.\n\n### The candidate this bean named is now excluded\n\n`k[G]` with the Frobenius (dual-basis) comultiplication and `S(g) = g^-1` has\n`eps(1) = 1` under the usual normalisation `eps(sum a_g g) = a_e`, so by the\ntheorem it cannot satisfy `antipode_left` unless `|G| = 1`. A hand check agrees\nand shows why: the Frobenius `Delta(1) = sum_h h (x) h^-1`, so\n`(S * id)(1) = sum_h S(h) . h^-1 = sum_h h^-2`, which is `1` only for the\ntrivial group.\n\nThe only visible escape is to rescale `eps` by a constant, which is exactly the\ncorner the theorem says a non-trivial witness has to sit in -- an `eps` that is\nnot a counit in the normalised sense.\n\n### What would close this bean\n\nUnchanged in kind, narrower in target: a `FrobeniusHopfData C` with\n`eps >> eta != id_A`, which now additionally must have `eta >> eps != id_1`.\nSearch among Frobenius algebras with a deliberately non-normalised Frobenius\nform, or accept that the definition wants one and record that as a property of\nthe substrate rather than an accident.\n\n**STAYS OPEN.** The question this bean asks is unanswered; only the search\nspace moved.\n\nAudit: `docs/audits/2026-09-14-frobenius-bialgebra-collapse.md` (leading\nsection). PR #7405.\n\n\n## 2026-09-15 — ANSWERED for the linear case: there is NO non-trivial model\n\nThis bean listed two acceptable outcomes. **The second one landed**: a proof\nthat the current axioms already force `A = 1`, restricted to the linear\nsetting. PR #7413, issue #7412.\n\n`QOU.FrobeniusHopfData.dichotomy_of_scalars_field` (sorry-free): in a\npreadditive monoidal category whose scalars `End(1_C)` form a field, every\n`FrobeniusHopfData` has `A` a ZERO OBJECT or a RETRACT OF `1_C`. Over\n`ModuleCat k` that is `dim A <= 1`.\n\nWrite `sigma = eta >> eps` for the scalar `eps(1)`.\n\n  frobeniusLoop_counit_unit       Delta >> (A <| (eps >> eta)) >> mu = id_A\n                                  -- counit + unit law only, NO antipode\n  id_factors_through_unitCounit   id_A factors through a map carrying sigma\n                                  -- NO hypothesis at all\n  retract_of_unit_of_isIso        sigma invertible  ==> A retract of 1_C\n  id_eq_zero_of_unitCounit_eq..   sigma = 0         ==> id_A = 0, A is zero\n  dichotomy_of_scalars_field      scalars a field   ==> no third case\n\n### This CORRECTS my own 2026-09-15 entry above\n\nThat entry said a non-trivial witness \"must have `eps(1) != 1`\", and treated a\nnon-unital counit as the surviving corner. **The corner is empty over a\nfield**: a non-trivial model needs `eps(1)` neither invertible nor zero, and a\nfield has no such element. Describing the complement of one point understated\na constraint whose admissible set is empty.\n\nThe candidate this bean named is excluded twice over. Beyond `eps(1) = 1`, the\nprobe `computations/probes/frobenius_hopf_no_nontrivial_model_probe.py` tests\nthe SHARP prediction -- for `|G| > 1` NO linear `S'` at all satisfies the left\nantipode axiom against the Frobenius comultiplication -- by solving the whole\n`|G|^2` system exactly over Q. 5/5 agree (trivial, Z/2, Z/3, Z/4, S_3):\nconsistent exactly at `|G| = 1`.\n\n### STAYS OPEN, and precisely why\n\nThe zero branch needs `MonoidalPreadditive`. Over a BARE monoidal category\n`sigma = 0` is not statable and nothing here proves anything. **Whether a\nnon-linear monoidal category admits a non-trivial `FrobeniusHopfData` is\nunresolved**, and that is now the whole of this bean.\n\nSecond, weaker limit: \"retract of `1_C`\" is not \"`= 1_C`\" unless the unit is\nindecomposable. That holds in `ModuleCat k`; it is not assumed in the theorem.\n\n### What would close it\n\nEither exhibit a non-trivial `FrobeniusHopfData` in a monoidal category that is\nnot preadditive, or extend the zero branch to a setting without zero morphisms\n(if that is even possible -- the argument as it stands is genuinely additive).\n\nAudit: `docs/audits/2026-09-15-frobenius-hopf-has-no-nontrivial-linear-model.md`.\n\n\n## 2026-09-15 — the axiom that had no models is GONE, and this bean is STILL OPEN\n\nOn owner decision the convolution antipode condition was replaced by the\nanti-automorphism package (`qou-c64q`). So the definition now HAS non-trivial\nmodels: `k[G]` with the Frobenius comultiplication and `S(g) = g^-1`, measured\n7/7 over Z/1..4, V_4, S_3, D_4 by exact integer arithmetic.\n\n**That does NOT close this bean, and the distinction matters.** This bean asks\nwhether a non-trivial `FrobeniusHopfData` exists IN THE CORPUS. `k[G]` is a\nmodel *in Python*. `QOU.TrivialWitness.unitFrobHopf` (`A = 1`) is still the\nONLY record-literal construction in Lean. The literal claim this bean was\nopened on is therefore unchanged.\n\n### What would close it now\n\nFormalise `k[G]` as a `FrobeniusHopfData (ModuleCat k)` in Lean -- the\nFrobenius comultiplication from the dual basis, `S(g) = g^-1`, the six new\nantipode laws discharged. The Python probe says every one of them holds, so\nthis is transcription rather than research, but it is real work and it is not\ndone.\n\nUntil then the corpus's consistency proof for this definition still rests\nentirely on the trivial object, exactly as when this bean was opened.\n\n## Progress (PR #8448)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Eightfold/CuspLatticeUncertaintyTruncationDigitSlopeJetHorizonProjectionSubstrateModelScalarTrace.lean` (wired in `QOU.lean`).\n- 80-dps numerical witness stamped in `computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json` (`Commit 1` = `03aab630aaf498438c097ced372d1b9624239334`, `HEAD` = `9712a8a7c54237632ba55faa0a1e31fdd3332e05`).\n\n## Note from W12 (2026-11-20, PR #8537) — informational, status untouched\n`QOU.IdemLine.model` (in `FrobeniusHopfNilpotentAndNonFieldModel.lean`) is a sorry-free `FrobeniusHopfData` — all six antipode laws, Frobenius relation, snakes — on an object A = eR that is NOT isomorphic to 𝟙 and not zero (any commutative ring with an idempotent e ∉ {0,1}, e.g. S × S). So \"the corpus only exhibits A = 1\" no longer holds literally. It does not close this bean's intent: A is a proper summand of 𝟙, and `retract_of_unit` proves every model satisfying `ConvolutionLeft` is a retract of 𝟙. The `k[G]` question (anti-automorphism package without ConvolutionLeft) is untouched.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8448, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)\n\nState unchanged: `QOU.IdemLine.model` is the only non-trivial `FrobeniusHopfData` in Lean (a proper summand of 𝟙). The `k[G]` formalisation is transcription of a 7/7 Python check, but needs a Lean toolchain; none in this container. Per owner instruction 2026-11-21 (resource-limited work), flagged for an environment that can build (Antigravity). Audit: `docs/audits/2026-11-21-physics-claim-scope-recheck.md` on branch `claude/physics-scope-audit-2026-11-21` (4df574c79).\n\n## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)\n\nChecked against `docs/coordination/owner-rulings.md` on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).\n\n## 2026-11-27 — resolved: yes (PR #9759)\n\n`QOU.Z2Witness.frobHopfA` is a non-trivial `FrobeniusHopfData`: `A = Fun(ℤ/2, R)` in\n`Rep_R(ℤ/2)` (free finite modules), Haar-sum Frobenius form, `Δ(e_g) = e_g ⊗ e_g`,\n`S` = translation. All 15 axioms hold over any commutative ring. It extends to a full\n`QuantumObservableUniverse` (`QOU.Z2Witness.nonempty_qou_z2`, needs `1 ≠ 0` and `2` a unit;\naxioms propext/choice/Quot.sound only). Rigidity over a ring: `QOU/Core/FreeFinRigid.lean`.\nOwner ruling 2026-11-27: this is a consistency theorem only; `exists_instance` keeps its\nsorry until a q-faithful witness exists (bean `qou-b5w7`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-aawz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: is there a NON-TRIVIAL FrobeniusHopfData? the corpus only exhibits A = 1</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aawz--gap-is-there-a-non-trivial-frobeniushopfdata-the-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-aawz--gap-is-there-a-non-trivial-frobeniushopfdata-the-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-aawz</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <code>qou-ddmn</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T19:59:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T22:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Surfaced 2026-09-14 while proving the bialgebra collapse</h2>
+<p><code>QOU.FrobeniusHopfData</code> — the structure the categorical Lagrangian consumes as
+<code>fh</code>, and the Lean encoding of <code>def:frobenius-hopf-substrate</code> — has <strong>exactly
+one record-literal witness in the corpus</strong>, and it is the trivial one:</p>
+<pre><code>QOU.TrivialWitness.unitFrobHopf : FrobeniusHopfData C     -- obj := 1_C
+</code></pre>
+<p>Everything else that mentions the type is a <em>consumer</em> (<code>(fh : FrobeniusHopfData C)</code>) or a field. So "the axioms are mutually consistent" is established <strong>only
+by <code>A = 1</code></strong>, and has been since <code>unitFrobHopf</code> was written — this is not a
+regression from today's antipode-axiom addition, which <code>unitFrobHopf</code> discharges
+by <code>coherence</code> like everything else.</p>
+<h3>Why this matters now</h3>
+<p><code>TrivialWitness</code>'s own docstring is careful that it does not produce a
+<code>QuantumObservableUniverse</code> (at <code>A = 1</code> the augmentation ideal is zero, so
+<code>adjoint_nontrivial</code> fails). But nothing in the corpus exhibits a <strong>non-trivial
+<code>FrobeniusHopfData</code></strong> either, so the substrate's axioms have never been tested
+against an object with content.</p>
+<p>Today's collapse result sharpens the question rather than answering it:
+<code>counit_comp_unit</code> shows that ADDING the bimonoid unit axiom forces <code>A = 1</code>. It
+does NOT show the current axioms do. But the two facts sit uncomfortably
+together — a definition whose only model is the trivial object, one axiom away
+from a proof that the trivial object is the only model.</p>
+<h3>What would close it</h3>
+<p>Exhibit a <code>FrobeniusHopfData C</code> with <code>epsilon >> eta != id_A</code>, for some concrete
+<code>C</code>. The natural candidate is a group algebra / <code>k[G]</code> as a symmetric Frobenius
+algebra in <code>ModuleCat k</code>, with <code>Delta</code> the Frobenius comultiplication (dual
+basis), NOT the Hopf one — per the collapse result the Hopf <code>Delta</code> is exactly
+what must be avoided. The antipode field then wants the standard <code>g -> g^{-1}</code>,
+and the two antipode axioms need checking against the FROBENIUS <code>Delta</code>, which
+is where it may or may not work out.</p>
+<h3>What would also be a result</h3>
+<p>A proof that the current axioms ALREADY force <code>A = 1</code> — i.e. that the collapse
+does not need the bimonoid axiom at all. That would be a serious finding about
+the framework and is the reason this is priority high rather than normal.</p>
+<p>Neither outcome is assumed here. The honest current state is: <strong>unknown, and
+untested</strong>.</p>
+<p>Context: <code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code>; parent bean
+<code>qou-c64q</code>.</p>
+<h2>2026-09-15 — NARROWED, still open. A non-trivial witness must have eps(1) != 1</h2>
+<p>This bean listed two outcomes: exhibit a non-trivial witness, or prove the
+current axioms already force <code>A = 1</code>. <strong>The result below is NEITHER</strong>, and it
+is worth saying so plainly rather than filing it under the second.</p>
+<p><code>QOU.FrobeniusHopfData.scalar_id_eq_counit_unit</code> (sorry-free, <code>#print axioms</code>
+= <code>[propext, Quot.sound]</code>) proves, with no hypothesis beyond the structure's
+own fields:</p>
+<pre><code>eps(1) . x  =  eps(x) . 1     for every x
+</code></pre>
+<p><code>eps(1) = 1</code> is NOT a field of <code>FrobeniusHopfData</code>, so this does not force
+<code>A = 1</code>. What it does is close off the natural candidates:
+<code>counit_not_unital_of_nontrivial</code> says a non-trivial <code>FrobeniusHopfData</code> has a
+<strong>non-unital counit</strong>.</p>
+<h3>The candidate this bean named is now excluded</h3>
+<p><code>k[G]</code> with the Frobenius (dual-basis) comultiplication and <code>S(g) = g^-1</code> has
+<code>eps(1) = 1</code> under the usual normalisation <code>eps(sum a_g g) = a_e</code>, so by the
+theorem it cannot satisfy <code>antipode_left</code> unless <code>|G| = 1</code>. A hand check agrees
+and shows why: the Frobenius <code>Delta(1) = sum_h h (x) h^-1</code>, so
+<code>(S * id)(1) = sum_h S(h) . h^-1 = sum_h h^-2</code>, which is <code>1</code> only for the
+trivial group.</p>
+<p>The only visible escape is to rescale <code>eps</code> by a constant, which is exactly the
+corner the theorem says a non-trivial witness has to sit in -- an <code>eps</code> that is
+not a counit in the normalised sense.</p>
+<h3>What would close this bean</h3>
+<p>Unchanged in kind, narrower in target: a <code>FrobeniusHopfData C</code> with
+<code>eps >> eta != id_A</code>, which now additionally must have <code>eta >> eps != id_1</code>.
+Search among Frobenius algebras with a deliberately non-normalised Frobenius
+form, or accept that the definition wants one and record that as a property of
+the substrate rather than an accident.</p>
+<p><strong>STAYS OPEN.</strong> The question this bean asks is unanswered; only the search
+space moved.</p>
+<p>Audit: <code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code> (leading
+section). PR #7405.</p>
+<h2>2026-09-15 — ANSWERED for the linear case: there is NO non-trivial model</h2>
+<p>This bean listed two acceptable outcomes. <strong>The second one landed</strong>: a proof
+that the current axioms already force <code>A = 1</code>, restricted to the linear
+setting. PR #7413, issue #7412.</p>
+<p><code>QOU.FrobeniusHopfData.dichotomy_of_scalars_field</code> (sorry-free): in a
+preadditive monoidal category whose scalars <code>End(1_C)</code> form a field, every
+<code>FrobeniusHopfData</code> has <code>A</code> a ZERO OBJECT or a RETRACT OF <code>1_C</code>. Over
+<code>ModuleCat k</code> that is <code>dim A &#x3C;= 1</code>.</p>
+<p>Write <code>sigma = eta >> eps</code> for the scalar <code>eps(1)</code>.</p>
+<p>frobeniusLoop_counit_unit       Delta >> (A &#x3C;| (eps >> eta)) >> mu = id_A
+-- counit + unit law only, NO antipode
+id_factors_through_unitCounit   id_A factors through a map carrying sigma
+-- NO hypothesis at all
+retract_of_unit_of_isIso        sigma invertible  ==> A retract of 1_C
+id_eq_zero_of_unitCounit_eq..   sigma = 0         ==> id_A = 0, A is zero
+dichotomy_of_scalars_field      scalars a field   ==> no third case</p>
+<h3>This CORRECTS my own 2026-09-15 entry above</h3>
+<p>That entry said a non-trivial witness "must have <code>eps(1) != 1</code>", and treated a
+non-unital counit as the surviving corner. <strong>The corner is empty over a
+field</strong>: a non-trivial model needs <code>eps(1)</code> neither invertible nor zero, and a
+field has no such element. Describing the complement of one point understated
+a constraint whose admissible set is empty.</p>
+<p>The candidate this bean named is excluded twice over. Beyond <code>eps(1) = 1</code>, the
+probe <code>computations/probes/frobenius_hopf_no_nontrivial_model_probe.py</code> tests
+the SHARP prediction -- for <code>|G| > 1</code> NO linear <code>S'</code> at all satisfies the left
+antipode axiom against the Frobenius comultiplication -- by solving the whole
+<code>|G|^2</code> system exactly over Q. 5/5 agree (trivial, Z/2, Z/3, Z/4, S_3):
+consistent exactly at <code>|G| = 1</code>.</p>
+<h3>STAYS OPEN, and precisely why</h3>
+<p>The zero branch needs <code>MonoidalPreadditive</code>. Over a BARE monoidal category
+<code>sigma = 0</code> is not statable and nothing here proves anything. <strong>Whether a
+non-linear monoidal category admits a non-trivial <code>FrobeniusHopfData</code> is
+unresolved</strong>, and that is now the whole of this bean.</p>
+<p>Second, weaker limit: "retract of <code>1_C</code>" is not "<code>= 1_C</code>" unless the unit is
+indecomposable. That holds in <code>ModuleCat k</code>; it is not assumed in the theorem.</p>
+<h3>What would close it</h3>
+<p>Either exhibit a non-trivial <code>FrobeniusHopfData</code> in a monoidal category that is
+not preadditive, or extend the zero branch to a setting without zero morphisms
+(if that is even possible -- the argument as it stands is genuinely additive).</p>
+<p>Audit: <code>docs/audits/2026-09-15-frobenius-hopf-has-no-nontrivial-linear-model.md</code>.</p>
+<h2>2026-09-15 — the axiom that had no models is GONE, and this bean is STILL OPEN</h2>
+<p>On owner decision the convolution antipode condition was replaced by the
+anti-automorphism package (<code>qou-c64q</code>). So the definition now HAS non-trivial
+models: <code>k[G]</code> with the Frobenius comultiplication and <code>S(g) = g^-1</code>, measured
+7/7 over Z/1..4, V_4, S_3, D_4 by exact integer arithmetic.</p>
+<p><strong>That does NOT close this bean, and the distinction matters.</strong> This bean asks
+whether a non-trivial <code>FrobeniusHopfData</code> exists IN THE CORPUS. <code>k[G]</code> is a
+model <em>in Python</em>. <code>QOU.TrivialWitness.unitFrobHopf</code> (<code>A = 1</code>) is still the
+ONLY record-literal construction in Lean. The literal claim this bean was
+opened on is therefore unchanged.</p>
+<h3>What would close it now</h3>
+<p>Formalise <code>k[G]</code> as a <code>FrobeniusHopfData (ModuleCat k)</code> in Lean -- the
+Frobenius comultiplication from the dual basis, <code>S(g) = g^-1</code>, the six new
+antipode laws discharged. The Python probe says every one of them holds, so
+this is transcription rather than research, but it is real work and it is not
+done.</p>
+<p>Until then the corpus's consistency proof for this definition still rests
+entirely on the trivial object, exactly as when this bean was opened.</p>
+<h2>Progress (PR #8448)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/CuspLatticeUncertaintyTruncationDigitSlopeJetHorizonProjectionSubstrateModelScalarTrace.lean</code> (wired in <code>QOU.lean</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json</code> (<code>Commit 1</code> = <code>03aab630aaf498438c097ced372d1b9624239334</code>, <code>HEAD</code> = <code>9712a8a7c54237632ba55faa0a1e31fdd3332e05</code>).</li>
+</ul>
+<h2>Note from W12 (2026-11-20, PR #8537) — informational, status untouched</h2>
+<p><code>QOU.IdemLine.model</code> (in <code>FrobeniusHopfNilpotentAndNonFieldModel.lean</code>) is a sorry-free <code>FrobeniusHopfData</code> — all six antipode laws, Frobenius relation, snakes — on an object A = eR that is NOT isomorphic to 𝟙 and not zero (any commutative ring with an idempotent e ∉ {0,1}, e.g. S × S). So "the corpus only exhibits A = 1" no longer holds literally. It does not close this bean's intent: A is a proper summand of 𝟙, and <code>retract_of_unit</code> proves every model satisfying <code>ConvolutionLeft</code> is a retract of 𝟙. The <code>k[G]</code> question (anti-automorphism package without ConvolutionLeft) is untouched.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8448, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
+<p>State unchanged: <code>QOU.IdemLine.model</code> is the only non-trivial <code>FrobeniusHopfData</code> in Lean (a proper summand of 𝟙). The <code>k[G]</code> formalisation is transcription of a 7/7 Python check, but needs a Lean toolchain; none in this container. Per owner instruction 2026-11-21 (resource-limited work), flagged for an environment that can build (Antigravity). Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
+<p>Checked against <code>docs/coordination/owner-rulings.md</code> on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).</p>
+<h2>2026-11-27 — resolved: yes (PR #9759)</h2>
+<p><code>QOU.Z2Witness.frobHopfA</code> is a non-trivial <code>FrobeniusHopfData</code>: <code>A = Fun(ℤ/2, R)</code> in
+<code>Rep_R(ℤ/2)</code> (free finite modules), Haar-sum Frobenius form, <code>Δ(e_g) = e_g ⊗ e_g</code>,
+<code>S</code> = translation. All 15 axioms hold over any commutative ring. It extends to a full
+<code>QuantumObservableUniverse</code> (<code>QOU.Z2Witness.nonempty_qou_z2</code>, needs <code>1 ≠ 0</code> and <code>2</code> a unit;
+axioms propext/choice/Quot.sound only). Rigidity over a ring: <code>QOU/Core/FreeFinRigid.lean</code>.
+Owner ruling 2026-11-27: this is a consistency theorem only; <code>exists_instance</code> keeps its
+sorry until a q-faithful witness exists (bean <code>qou-b5w7</code>).</p>
+
+</section>
+</body>
+</html>

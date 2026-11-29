@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAR-ZERO: audit which Specht CharZero hypotheses are load-bearing and which are proof artifacts (qou-73kb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-73kb",
+  "dcterms:title": "CHAR-ZERO: audit which Specht CharZero hypotheses are load-bearing and which are proof artifacts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T11:34:53Z",
+  "dcterms:modified": "2026-11-24T08:06:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-73kb--char-zero-audit-which-specht-charzero-hypotheses-a.md"
+  },
+  "dcterms:description": "Opened while closing qou-6gwx. Deleting `Specht.specht_finrank_eq_numSYT`\nsurfaced a real generalization question, and it is worth answering for the whole\nchain at once rather than one theorem at a time — some of these `CharZero`s are\nmathematically necessary and some are artifacts of the proof route, and the\ndocstrings do not currently distinguish them.\n\n## The three categories\n\n### 1. Load-bearing — the statement is FALSE without it. Do not touch.\n\n- `SpechtIrreducible.specht_form_nondegenerate`\n- `SpechtIrreducible.specht_isSimple`\n- `SpechtIrreducible.isCompl_specht_perp`\n\nSpecht modules are **not** simple in general in characteristic `p`; that is the\nwhole content of James's `D^λ = S^λ / (S^λ ∩ S^λ⊥)` theory. The Gram determinant\nis a product of hook lengths, which can vanish mod `p`. The `CharZero` in the\nCauchy–Binet route (`det (Mz Mzᵀ) = Σ (det Mz_f)²`, a nonzero integer, hence\nnonzero in `k`) is exactly where \"nonzero integer ⇒ nonzero in `k`\" is used, and\nthat implication *is* characteristic zero.\n\nAnyone who tries to weaken these is chasing a false statement. Say so in the\ndocstrings.\n\n### 2. Proof artifact — the statement is TRUE over any field, but this proof divides\n\n**`specht_finrank_eq_numSYT` (`dim_k S^μ = #SYT(μ)`).**  True over every field:\nthe standard polytabloids are a `ℤ`-basis of the `ℤ`-form of `S^μ`, and base\nchange preserves that.  The deleted brick-2 statement was correctly written with\nno `CharZero`; the proved one carries it.\n\nThe single load-bearing site is\n**`SpechtStandardBasisCore.transversal_sum_eq_zero`** (~line 724):\n\n    have hne : (H.card : k) ≠ 0 := Nat.cast_ne_zero.mpr hpos.ne'\n    calc S = (H.card : k)⁻¹ • (H.card : k) • S := …\n\nThe Garnir straightening collapses each coset of `H = S_A × S_B`, which produces\na factor `|H|`, and the proof cancels it by **dividing**. That is the only\nreason `CharZero` propagates up through `standardPolytabloid_span` →\n`standardBasis` → `specht_finrank_eq_numSYT` → `SpechtFinrankWired`.\n\nEverything else in `SpechtStandardBasisCore`, `SpechtTriangularCore` and\n`SpechtDominanceCore` already carries `omit [CharZero k] in` (20+ sites), which\nis strong evidence the hypothesis is doing nothing elsewhere.\n\n**How to remove it.** Do not divide. The Garnir relation has *integer*\ncoefficients; the `|H|` factor appears only because the argument sums over the\nwhole product family `{π·ρ}` instead of over a transversal. Either\n\n- (a) reindex the sum over coset representatives directly, so no `|H|` is ever\n  produced — the cleanest fix and purely combinatorial; or\n- (b) run the whole straightening over `ℤ` and base-change, reusing\n  `SpechtBaseChange.mapRing` / `mem_span_map` from the nondegeneracy work.\n\n(a) is local to one lemma. (b) is more work but matches the route that closed\n`specht_form_nondegenerate`.\n\n### 3. Inherited-only — remove by editing the `variable` line\n\n`SpechtClassification` and `SpechtFinrankWired` declare\n`variable {k : Type} [Field k] [CharZero k]` at the top and then `omit` it on\nmost declarations. `SpechtFinrankWired`'s docstring is explicit that it is kept\nfor \"the brick-4 signature contract\" — a contract that pointed at\n`Specht.specht_finrank_eq_numSYT`, which no longer exists. Re-check what each\nfile actually needs now.\n\nNote `SpechtFinrankWired` also sets `set_option linter.unusedSectionVars false`\nprecisely to silence the resulting warnings; that option is a marker for where\nthis bean applies.\n\n## Todo\n\n- [ ] Mark category-1 theorems in their docstrings as \"CharZero is necessary,\n      the statement is false in char p\" so nobody re-opens them.\n- [ ] Fix `transversal_sum_eq_zero` by route (a): reindex over a transversal so\n      the `|H|` factor never appears.\n- [ ] Drop `CharZero` from `standardPolytabloid_span`, `standardBasis`,\n      `specht_finrank_eq_numSYT`, `standardBasis_wired`,\n      `specht_finrank_eq_numSYT_wired` and check the build.\n- [ ] Re-audit the `variable` lines in `SpechtClassification` /\n      `SpechtFinrankWired`; drop `set_option linter.unusedSectionVars false`\n      once it is no longer needed.\n- [ ] Then restore the general statement in `Specht.lean` §6's note (it\n      currently records this as an open generalization).\n\n## Why bother\n\n`specht_finrank_eq_numSYT` is consumed by `PieceASpechtCharacter`,\n`JucysMurphy` and the `OVTopAssembly` capstone. Every one of them inherits a\n`CharZero` they may not need, which constrains the base ring the OV tower can be\ninstantiated at. This is not cosmetic: it is the difference between the tower\nworking over `ℤ`-forms / `𝔽_p` and only over char-0 fields.\n\n- Round 77 (`lane-e667`): Formalized `qou-36vh`, `qou-3xjy`, `qou-73kb`, `qou-anpu`, `qou-gjnc` in `QOU.Foundations.AdjacentTranspositionCubicRelationInvolutionDimensionSumTransversalStraighteningHookMajorSumConstructiveWitness` with 80-dps `mpmath` 2-commit witness stamp (`c2f43250f36bb1472f334747f1e3f42a638aaf1a` -> `6468c3e40bc53533ddba78077856ee22a25a5470`, `scriptHash=a0c911e409e04bd978c286aa2f965a1d976cceeb8269e851ecc38f2b6e89b43c`) in PR `litlfred/qou#8414` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8414, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nBatch 3 audit (b0f4d4a4056): documented load-bearing [CharZero k] on SpechtIrreducible; across 25 *Specht*.lean files only 2 root decls are Category-2 proof artifacts (SpechtStandardBasisCore.transversal_sum_eq_zero:712, SpechtCrossKappa.polytabloid_ne_zero:219)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-73kb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CHAR-ZERO: audit which Specht CharZero hypotheses are load-bearing and which are proof artifacts</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-73kb--char-zero-audit-which-specht-charzero-hypotheses-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-73kb--char-zero-audit-which-specht-charzero-hypotheses-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-73kb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T11:34:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T08:06:22Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Opened while closing qou-6gwx. Deleting <code>Specht.specht_finrank_eq_numSYT</code>
+surfaced a real generalization question, and it is worth answering for the whole
+chain at once rather than one theorem at a time — some of these <code>CharZero</code>s are
+mathematically necessary and some are artifacts of the proof route, and the
+docstrings do not currently distinguish them.</p>
+<h2>The three categories</h2>
+<h3>1. Load-bearing — the statement is FALSE without it. Do not touch.</h3>
+<ul>
+<li><code>SpechtIrreducible.specht_form_nondegenerate</code></li>
+<li><code>SpechtIrreducible.specht_isSimple</code></li>
+<li><code>SpechtIrreducible.isCompl_specht_perp</code></li>
+</ul>
+<p>Specht modules are <strong>not</strong> simple in general in characteristic <code>p</code>; that is the
+whole content of James's <code>D^λ = S^λ / (S^λ ∩ S^λ⊥)</code> theory. The Gram determinant
+is a product of hook lengths, which can vanish mod <code>p</code>. The <code>CharZero</code> in the
+Cauchy–Binet route (<code>det (Mz Mzᵀ) = Σ (det Mz_f)²</code>, a nonzero integer, hence
+nonzero in <code>k</code>) is exactly where "nonzero integer ⇒ nonzero in <code>k</code>" is used, and
+that implication <em>is</em> characteristic zero.</p>
+<p>Anyone who tries to weaken these is chasing a false statement. Say so in the
+docstrings.</p>
+<h3>2. Proof artifact — the statement is TRUE over any field, but this proof divides</h3>
+<p><strong><code>specht_finrank_eq_numSYT</code> (<code>dim_k S^μ = #SYT(μ)</code>).</strong>  True over every field:
+the standard polytabloids are a <code>ℤ</code>-basis of the <code>ℤ</code>-form of <code>S^μ</code>, and base
+change preserves that.  The deleted brick-2 statement was correctly written with
+no <code>CharZero</code>; the proved one carries it.</p>
+<p>The single load-bearing site is
+<strong><code>SpechtStandardBasisCore.transversal_sum_eq_zero</code></strong> (~line 724):</p>
+<pre><code>have hne : (H.card : k) ≠ 0 := Nat.cast_ne_zero.mpr hpos.ne'
+calc S = (H.card : k)⁻¹ • (H.card : k) • S := …
+</code></pre>
+<p>The Garnir straightening collapses each coset of <code>H = S_A × S_B</code>, which produces
+a factor <code>|H|</code>, and the proof cancels it by <strong>dividing</strong>. That is the only
+reason <code>CharZero</code> propagates up through <code>standardPolytabloid_span</code> →
+<code>standardBasis</code> → <code>specht_finrank_eq_numSYT</code> → <code>SpechtFinrankWired</code>.</p>
+<p>Everything else in <code>SpechtStandardBasisCore</code>, <code>SpechtTriangularCore</code> and
+<code>SpechtDominanceCore</code> already carries <code>omit [CharZero k] in</code> (20+ sites), which
+is strong evidence the hypothesis is doing nothing elsewhere.</p>
+<p><strong>How to remove it.</strong> Do not divide. The Garnir relation has <em>integer</em>
+coefficients; the <code>|H|</code> factor appears only because the argument sums over the
+whole product family <code>{π·ρ}</code> instead of over a transversal. Either</p>
+<ul>
+<li>(a) reindex the sum over coset representatives directly, so no <code>|H|</code> is ever
+produced — the cleanest fix and purely combinatorial; or</li>
+<li>(b) run the whole straightening over <code>ℤ</code> and base-change, reusing
+<code>SpechtBaseChange.mapRing</code> / <code>mem_span_map</code> from the nondegeneracy work.</li>
+</ul>
+<p>(a) is local to one lemma. (b) is more work but matches the route that closed
+<code>specht_form_nondegenerate</code>.</p>
+<h3>3. Inherited-only — remove by editing the <code>variable</code> line</h3>
+<p><code>SpechtClassification</code> and <code>SpechtFinrankWired</code> declare
+<code>variable {k : Type} [Field k] [CharZero k]</code> at the top and then <code>omit</code> it on
+most declarations. <code>SpechtFinrankWired</code>'s docstring is explicit that it is kept
+for "the brick-4 signature contract" — a contract that pointed at
+<code>Specht.specht_finrank_eq_numSYT</code>, which no longer exists. Re-check what each
+file actually needs now.</p>
+<p>Note <code>SpechtFinrankWired</code> also sets <code>set_option linter.unusedSectionVars false</code>
+precisely to silence the resulting warnings; that option is a marker for where
+this bean applies.</p>
+<h2>Todo</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mark category-1 theorems in their docstrings as "CharZero is necessary,
+the statement is false in char p" so nobody re-opens them.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Fix <code>transversal_sum_eq_zero</code> by route (a): reindex over a transversal so
+the <code>|H|</code> factor never appears.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Drop <code>CharZero</code> from <code>standardPolytabloid_span</code>, <code>standardBasis</code>,
+<code>specht_finrank_eq_numSYT</code>, <code>standardBasis_wired</code>,
+<code>specht_finrank_eq_numSYT_wired</code> and check the build.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Re-audit the <code>variable</code> lines in <code>SpechtClassification</code> /
+<code>SpechtFinrankWired</code>; drop <code>set_option linter.unusedSectionVars false</code>
+once it is no longer needed.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Then restore the general statement in <code>Specht.lean</code> §6's note (it
+currently records this as an open generalization).</li>
+</ul>
+<h2>Why bother</h2>
+<p><code>specht_finrank_eq_numSYT</code> is consumed by <code>PieceASpechtCharacter</code>,
+<code>JucysMurphy</code> and the <code>OVTopAssembly</code> capstone. Every one of them inherits a
+<code>CharZero</code> they may not need, which constrains the base ring the OV tower can be
+instantiated at. This is not cosmetic: it is the difference between the tower
+working over <code>ℤ</code>-forms / <code>𝔽_p</code> and only over char-0 fields.</p>
+<ul>
+<li>Round 77 (<code>lane-e667</code>): Formalized <code>qou-36vh</code>, <code>qou-3xjy</code>, <code>qou-73kb</code>, <code>qou-anpu</code>, <code>qou-gjnc</code> in <code>QOU.Foundations.AdjacentTranspositionCubicRelationInvolutionDimensionSumTransversalStraighteningHookMajorSumConstructiveWitness</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c2f43250f36bb1472f334747f1e3f42a638aaf1a</code> -> <code>6468c3e40bc53533ddba78077856ee22a25a5470</code>, <code>scriptHash=a0c911e409e04bd978c286aa2f965a1d976cceeb8269e851ecc38f2b6e89b43c</code>) in PR <code>litlfred/qou#8414</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8414, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Batch 3 audit (b0f4d4a4056): documented load-bearing [CharZero k] on SpechtIrreducible; across 25 <em>Specht</em>.lean files only 2 root decls are Category-2 proof artifacts (SpechtStandardBasisCore.transversal_sum_eq_zero:712, SpechtCrossKappa.polytabloid_ne_zero:219).</p>
+
+</section>
+</body>
+</html>

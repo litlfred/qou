@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounded-order generalized Wronskian criterion (Roth's lemma blocker) (qou-sq3h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sq3h",
+  "dcterms:title": "Bounded-order generalized Wronskian criterion (Roth's lemma blocker)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:21:57Z",
+  "dcterms:modified": "2026-08-21T16:24:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sq3h--bounded-order-generalized-wronskian-criterion-roth.md"
+  },
+  "dcterms:description": "Roth's lemma needs a generalized Wronskian whose operators have bounded order; the criterion proved in qou-br3w supplies none. Route: generic line + the univariate criterion already proved. See body.\n\nChild of `qou-br3w`. Blocks Roth's lemma; nothing else in that epic can proceed past it.\n\n## What is needed\n\n> `f₁ … f_m ∈ K[x₁…x_n]` linearly independent over `K` (char 0) ⟹ there is a generalized\n> Wronskian `det (Δᵢ fⱼ) ≠ 0` with **`ord (Δᵢ) < i`**.\n\n`QOU/Mathlib/MvGenWronskian.lean` proves the criterion **without** the order bound\n(`linearIndependent_iff_exists_mvGenWronskian_ne_zero`). Roth's lemma consumes the bounded\nversion, because the order bound is what ties the Wronskian's degree to the degrees of the\nauxiliary polynomial. Without it the index estimate has nothing to bound.\n\n## ⚠ The existing proof cannot be sharpened into this — witnessed, not asserted\n\n`exists_mvGenWronskian_ne_zero` argues *the Wronskian is non-zero because it is non-zero at\nthe origin*. Two computations in that file show the technique is structurally incapable of\nproducing bounded-order families:\n\n- `mvGenWronskian_pow_five_six` — for `(x⁵, x⁶)` the **order-one** family `(id, ∂/∂x₀)`\n  gives Wronskian `x¹⁰ ≠ 0`. So the bound is achievable.\n- `mvGenWronskian_pow_five_six_constantCoeff` — that same Wronskian is **zero at the\n  origin**. So the origin argument cannot return it; it must reach for operators of order\n  ≥ 5 to see the `x⁵` coefficient.\n\nDo not attempt to patch the coefficient/origin proof. A different argument is required.\n\n## The classical route, and what it needs\n\nRestrict to a **generic line**: `gⱼ(t) = fⱼ(a + tc)`.\n\n1. For generic `(a, c)` the `gⱼ` stay linearly independent over `K`. Needs: a non-zero\n   polynomial over an **infinite** field has a point where it does not vanish. Applied to\n   the finitely many non-zero combinations that must survive.\n2. The **univariate** criterion is then the engine, and it is already proved —\n   `genWronskian_eq_zero_iff` in `QOU/Mathlib/GenWronskian.lean`. Its operators are\n   `dⁱ⁻¹/dtⁱ⁻¹`, which already carry the order bound.\n3. `d/dt` pulls back to `Dᶜ = ∑ᵢ cᵢ ∂ᵢ`, of order exactly one, so `Dᶜ^{i-1}` has order\n   `i-1` — the bound, for free.\n4. Expand `det (Dᶜ^{i-1} fⱼ)` by multilinearity of `det` over the monomials of `Dᶜ^{i-1}`;\n   some term is non-zero, and each term is a bounded-order generalized Wronskian.\n\nSo the missing pieces are the genericity argument (1) and the multilinear expansion (4);\n(2) and (3) are in hand.\n\n**Measured, not assumed:** the genericity input for (1) is already in Mathlib —\n`MvPolynomial.funext` / `funext_iff` (`Mathlib/Algebra/MvPolynomial/Funext.lean`), for\npolynomials over an **infinite integral domain**. Its contrapositive is exactly \"a non-zero\npolynomial has a point where it does not vanish\". So (1) is a matter of applying it to the\nright finite family, not of building the machinery.\n\n⚠ A definitional mismatch to plan for in (4): `Dᶜ^{i-1}` is a *linear combination* of\nmonomial operators, whereas `mvGenWronskian` takes `D : Fin m → List σ`, i.e. monomial\noperators only. The expansion is what converts one to the other; it is not optional\nbook-keeping, it is how the result lands in the committed shape.\n\n## Already available\n\n- `genWronskian_eq_zero_iff` — the univariate criterion, both directions.\n- `eq_C_of_pderiv_eq_zero` — a polynomial killed by every partial is constant (char 0).\n  Mathlib gap, proved in `MvGenWronskian.lean`.\n- `coeff_pderiv`, `coeff_pderiv_of_pos`, `pderivList`, `multiIndexOf` and friends.\n\n## An easier sub-target, if the full induction stalls\n\n`m = 2` bounded order: `f₁, f₂` independent ⟹ `∃ j, f₁ ∂ⱼf₂ − f₂ ∂ⱼf₁ ≠ 0` (order ≤ 1).\nProvable directly via the UFD structure of `MvPolynomial σ K` (Mathlib has the instance for\narbitrary `σ`): divide by the gcd, coprimality forces `p ∣ ∂ⱼp`, degree forces `∂ⱼp = 0`,\nand `eq_C_of_pderiv_eq_zero` finishes.\n\n`degreeOf_pderiv_lt` (`degreeOf j (pderiv j p) < degreeOf j p`) was the missing sub-lemma\nand is now **proved** in `MvGenWronskian.lean` — another measured Mathlib gap, filled.\n\n⚠ What that sub-target still needs, and it is not small: `p ∣ r` with `r ≠ 0` implies\n`degreeOf j p ≤ degreeOf j r`, which needs `degreeOf j (f*g) = degreeOf j f + degreeOf j g`\nover a domain. Mathlib has only `degreeOf_mul_le`, the wrong direction. Plus the UFD\ncoprimality step (`p ∣ q * r`, `gcd p q = 1` ⟹ `p ∣ r`) — note `IsCoprime` in Mathlib is\nBezout-flavoured and **does not hold** for `x, y` in `MvPolynomial`, so this must go through\n`UniqueFactorizationMonoid`, not `IsCoprime`.\n\n---\n\n## Progress, 2026-08-21 — steps 2 and 3 done, the gap is now one sentence\n\nTwo new modules, both sorry-free on the standard axiom set:\n\n- `QOU/Mathlib/LineRestriction.lean` — `lineRestrict`, `dirDeriv`, the chain rule\n  `d/dt f(a+tc) = (Dᶜf)(a+tc)` and its iterate, `eval_zero_lineRestrict`,\n  `exists_lineRestrict_ne_zero`.\n- `QOU/Mathlib/DirectionalWronskian.lean` — `dirGenWronskian c f = det ((Dᶜ)ⁱ fⱼ)`, the\n  pullback across `lineRestrict`, and the equivalence below.\n\n### The result that reshapes the problem\n\n```\ndirGenWronskian c f ≠ 0  ↔  ∃ a, the restrictions along t ↦ a + tc are independent over K\n```\n\nBoth directions proved. **The base point drops out of the problem.** Step 1 of the route as\noriginally written asked for a generic *line* — a base point and a direction. It only ever\nneeded the direction:\n\n```\nf independent over K   ⟹   ∃ c, dirGenWronskian c f ≠ 0\n```\n\nThe reverse direction needed `exists_lineRestrict_ne_zero`, and the shape of that lemma is\nthe reason the base point is free: the constant term of `lineRestrict a c P` is `P(a)`, so\n**any** `a` off the zero set of `P` works, in **every** direction. Genericity was only ever\nneeded in `c`.\n\n### ⚠ What is open, stated honestly\n\nFinding a good direction is a genericity statement over the space of directions, and the\nnaive argument does not close it. For each *fixed* non-zero `p ∈ span f` the set of bad `c`\nis a proper subspace — but `span f` is infinite, so there is no finite union to take. This\nneeds a real argument (a dimension count, or an induction on the number of variables), not\nan assembly of what is already here.\n\n### Then, still\n\n**Multilinear expansion.** `(Dᶜ)ⁱ` is a linear combination of monomial operators of order\n`i`, whereas `mvGenWronskian` takes `D : Fin m → List σ` — monomial operators only. The\nuseful direction is the contrapositive (if every bounded-order generalized Wronskian\nvanishes then `dirGenWronskian c f = 0` for every `c`), which needs only multilinearity of\n`det` in its rows — **not** a multinomial theorem for `(∑ cᵢ ∂ᵢ)ⁱ`. Worth noting because the\nmultinomial route looks necessary and is not.\n\n---\n\n## 2026-08-21, later — `m = 2` is done, and there are now TWO routes\n\n`QOU/Mathlib/BoundedOrderWronskian.lean`:\n\n```\nf, g independent over K  ⟹  ∃ k, mvGenWronskian ![[], [k]] ![f, g] ≠ 0\n```\n\nThe family `(id, ∂ₖ)` has orders `0, 1` — exactly `ord (Δᵢ) ≤ i`. So the bounded-order\ncriterion, in the committed shape, **holds outright at `m = 2`**.\n\n### ⚠ Route B, which avoids genericity, and is probably the one to try\n\nThe `m = 2` case is not just a sub-target — it is *precisely the base case* that the\nunivariate general-`m` converse already in this repo is built on.\n`Polynomial.exists_dependence_of_genWronskian_eq_zero` runs:\n\n1. kernel vector from the vanishing determinant,\n2. derivative descent (`sum_derivative_of_forall_sum_eq_zero`),\n3. the Wronskian combination `c_l ∂c_j − c_j ∂c_l` — kills one entry **without dividing**,\n4. the `m = 2` converse, consumed at step 3's output,\n5. substitution.\n\nEvery step has a bounded-order multivariate analogue. The reason it should go through: the\ncontradiction hypothesis is *\"**every** bounded-order Wronskian vanishes\"*, which is exactly\nwhat makes the cofactor expansion valid for an **arbitrary** last operator `Δ` with\n`ord Δ ≤ m−1`. Descent then works because `ord (∂ₖ ∘ Δ) ≤ m−1` whenever `ord Δ ≤ m−2`.\n\n**This route needs no genericity at all** — no generic direction, no generic point, no\ninfinite-field argument.\n\n⚠ Written down as a plan, not a theorem. The analogy could fail where the univariate proof\nuses the canonical operator `dⁱ/dxⁱ` while the multivariate family is chosen. Try it before\nRoute A.\n\n### Route A (generic direction) — still recorded, now the fallback\n\n`DirectionalWronskian` reduces it to `∃ c, dirGenWronskian c f ≠ 0`, with the base point\nalready eliminated. Still blocked on a genericity statement over the space of directions.\nKeep it: if Route B's analogy breaks, this is where to return.\n\n### Newly available\n\n- `exists_bounded_order_mvGenWronskian_two` — the base case.\n- `totalDegree_pderiv_lt` **and** `degreeOf_pderiv_lt`. Not duplication: `totalDegree` is the\n  one that pairs with Mathlib's `totalDegree_mul_of_isDomain`, which has no `degreeOf`\n  counterpart.\n- `eq_C_of_pderiv_eq_zero`, `coeff_pderiv`, `coeff_pderiv_of_pos`.\n\n⚠ **`IsCoprime` is the wrong notion** for any of this. It is Bézout-flavoured and is **false**\nfor `x, y` in `MvPolynomial` despite their sharing no non-unit factor. Everything must go\nthrough `UniqueFactorizationMonoid` / `IsRelPrime`. Reaching for `IsCoprime` is the natural\nfirst move and it does not work.\n\n---\n\n## Summary of Changes — DONE, 2026-08-21\n\n```\nLinearIndependent K f  ↔  ∃ D, (∀ i, |D i| ≤ i) ∧ mvGenWronskian D f ≠ 0\n```\n\nBoth directions, characteristic zero. This is the certificate Roth's lemma consumes, and it\nis what this bean was opened for. `QOU/Mathlib/BoundedOrderWronskian.lean`, 11 declarations,\nsorry-free, standard axiom set.\n\n**Route B is the one that worked**, transposing the univariate general-`m` converse:\n`m = 2` base case → derivative descent → Wronskian combination → collapse to constants → the\ninduction.\n\n### ⚠ The doubt recorded against Route B was wrong, and the reason matters\n\nThe earlier note warned the analogy might fail where the univariate proof uses the canonical\noperator `dⁱ/dxⁱ` while the multivariate family is chosen. It does not fail. The hypothesis\nis that **every** bounded-order Wronskian vanishes, so the cofactor expansion is available\nfor an **arbitrary** last operator with `ord ≤ m−1` — and being free to vary that operator is\nexactly what replaces canonicity. Descent then works because\n`ord (∂ₖ ∘ Δ_l) = |l| + 1 ≤ m−1` whenever `|l| ≤ m−2`.\n\n### Route A was not needed\n\n**No genericity is used anywhere** — no generic direction, no generic point, no\ninfinite-field argument. The open statement Route A was blocked on\n(`f independent ⟹ ∃ c, dirGenWronskian c f ≠ 0`) never had to be settled.\n\n`QOU/Mathlib/DirectionalWronskian.lean` is **kept, not deleted**: the equivalence it proves\n(a non-zero directional Wronskian iff some line has independent restrictions) is\nindependently meaningful — it is what showed the base point drops out — and it is the natural\nhome for anything later needing the line-restriction machinery. It is no longer on the\ncritical path for Roth.\n\n### Follow-up\n\nRoth's lemma itself is now unblocked; it stays on the parent bean `qou-br3w`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-sq3h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bounded-order generalized Wronskian criterion (Roth's lemma blocker)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sq3h--bounded-order-generalized-wronskian-criterion-roth.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sq3h--bounded-order-generalized-wronskian-criterion-roth.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sq3h</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T15:21:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T16:24:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Roth's lemma needs a generalized Wronskian whose operators have bounded order; the criterion proved in qou-br3w supplies none. Route: generic line + the univariate criterion already proved. See body.</p>
+<p>Child of <code>qou-br3w</code>. Blocks Roth's lemma; nothing else in that epic can proceed past it.</p>
+<h2>What is needed</h2>
+<blockquote>
+<p><code>f₁ … f_m ∈ K[x₁…x_n]</code> linearly independent over <code>K</code> (char 0) ⟹ there is a generalized
+Wronskian <code>det (Δᵢ fⱼ) ≠ 0</code> with <strong><code>ord (Δᵢ) &#x3C; i</code></strong>.</p>
+</blockquote>
+<p><code>QOU/Mathlib/MvGenWronskian.lean</code> proves the criterion <strong>without</strong> the order bound
+(<code>linearIndependent_iff_exists_mvGenWronskian_ne_zero</code>). Roth's lemma consumes the bounded
+version, because the order bound is what ties the Wronskian's degree to the degrees of the
+auxiliary polynomial. Without it the index estimate has nothing to bound.</p>
+<h2>⚠ The existing proof cannot be sharpened into this — witnessed, not asserted</h2>
+<p><code>exists_mvGenWronskian_ne_zero</code> argues <em>the Wronskian is non-zero because it is non-zero at
+the origin</em>. Two computations in that file show the technique is structurally incapable of
+producing bounded-order families:</p>
+<ul>
+<li><code>mvGenWronskian_pow_five_six</code> — for <code>(x⁵, x⁶)</code> the <strong>order-one</strong> family <code>(id, ∂/∂x₀)</code>
+gives Wronskian <code>x¹⁰ ≠ 0</code>. So the bound is achievable.</li>
+<li><code>mvGenWronskian_pow_five_six_constantCoeff</code> — that same Wronskian is <strong>zero at the
+origin</strong>. So the origin argument cannot return it; it must reach for operators of order
+≥ 5 to see the <code>x⁵</code> coefficient.</li>
+</ul>
+<p>Do not attempt to patch the coefficient/origin proof. A different argument is required.</p>
+<h2>The classical route, and what it needs</h2>
+<p>Restrict to a <strong>generic line</strong>: <code>gⱼ(t) = fⱼ(a + tc)</code>.</p>
+<ol>
+<li>For generic <code>(a, c)</code> the <code>gⱼ</code> stay linearly independent over <code>K</code>. Needs: a non-zero
+polynomial over an <strong>infinite</strong> field has a point where it does not vanish. Applied to
+the finitely many non-zero combinations that must survive.</li>
+<li>The <strong>univariate</strong> criterion is then the engine, and it is already proved —
+<code>genWronskian_eq_zero_iff</code> in <code>QOU/Mathlib/GenWronskian.lean</code>. Its operators are
+<code>dⁱ⁻¹/dtⁱ⁻¹</code>, which already carry the order bound.</li>
+<li><code>d/dt</code> pulls back to <code>Dᶜ = ∑ᵢ cᵢ ∂ᵢ</code>, of order exactly one, so <code>Dᶜ^{i-1}</code> has order
+<code>i-1</code> — the bound, for free.</li>
+<li>Expand <code>det (Dᶜ^{i-1} fⱼ)</code> by multilinearity of <code>det</code> over the monomials of <code>Dᶜ^{i-1}</code>;
+some term is non-zero, and each term is a bounded-order generalized Wronskian.</li>
+</ol>
+<p>So the missing pieces are the genericity argument (1) and the multilinear expansion (4);
+(2) and (3) are in hand.</p>
+<p><strong>Measured, not assumed:</strong> the genericity input for (1) is already in Mathlib —
+<code>MvPolynomial.funext</code> / <code>funext_iff</code> (<code>Mathlib/Algebra/MvPolynomial/Funext.lean</code>), for
+polynomials over an <strong>infinite integral domain</strong>. Its contrapositive is exactly "a non-zero
+polynomial has a point where it does not vanish". So (1) is a matter of applying it to the
+right finite family, not of building the machinery.</p>
+<p>⚠ A definitional mismatch to plan for in (4): <code>Dᶜ^{i-1}</code> is a <em>linear combination</em> of
+monomial operators, whereas <code>mvGenWronskian</code> takes <code>D : Fin m → List σ</code>, i.e. monomial
+operators only. The expansion is what converts one to the other; it is not optional
+book-keeping, it is how the result lands in the committed shape.</p>
+<h2>Already available</h2>
+<ul>
+<li><code>genWronskian_eq_zero_iff</code> — the univariate criterion, both directions.</li>
+<li><code>eq_C_of_pderiv_eq_zero</code> — a polynomial killed by every partial is constant (char 0).
+Mathlib gap, proved in <code>MvGenWronskian.lean</code>.</li>
+<li><code>coeff_pderiv</code>, <code>coeff_pderiv_of_pos</code>, <code>pderivList</code>, <code>multiIndexOf</code> and friends.</li>
+</ul>
+<h2>An easier sub-target, if the full induction stalls</h2>
+<p><code>m = 2</code> bounded order: <code>f₁, f₂</code> independent ⟹ <code>∃ j, f₁ ∂ⱼf₂ − f₂ ∂ⱼf₁ ≠ 0</code> (order ≤ 1).
+Provable directly via the UFD structure of <code>MvPolynomial σ K</code> (Mathlib has the instance for
+arbitrary <code>σ</code>): divide by the gcd, coprimality forces <code>p ∣ ∂ⱼp</code>, degree forces <code>∂ⱼp = 0</code>,
+and <code>eq_C_of_pderiv_eq_zero</code> finishes.</p>
+<p><code>degreeOf_pderiv_lt</code> (<code>degreeOf j (pderiv j p) &#x3C; degreeOf j p</code>) was the missing sub-lemma
+and is now <strong>proved</strong> in <code>MvGenWronskian.lean</code> — another measured Mathlib gap, filled.</p>
+<p>⚠ What that sub-target still needs, and it is not small: <code>p ∣ r</code> with <code>r ≠ 0</code> implies
+<code>degreeOf j p ≤ degreeOf j r</code>, which needs <code>degreeOf j (f*g) = degreeOf j f + degreeOf j g</code>
+over a domain. Mathlib has only <code>degreeOf_mul_le</code>, the wrong direction. Plus the UFD
+coprimality step (<code>p ∣ q * r</code>, <code>gcd p q = 1</code> ⟹ <code>p ∣ r</code>) — note <code>IsCoprime</code> in Mathlib is
+Bezout-flavoured and <strong>does not hold</strong> for <code>x, y</code> in <code>MvPolynomial</code>, so this must go through
+<code>UniqueFactorizationMonoid</code>, not <code>IsCoprime</code>.</p>
+<hr>
+<h2>Progress, 2026-08-21 — steps 2 and 3 done, the gap is now one sentence</h2>
+<p>Two new modules, both sorry-free on the standard axiom set:</p>
+<ul>
+<li><code>QOU/Mathlib/LineRestriction.lean</code> — <code>lineRestrict</code>, <code>dirDeriv</code>, the chain rule
+<code>d/dt f(a+tc) = (Dᶜf)(a+tc)</code> and its iterate, <code>eval_zero_lineRestrict</code>,
+<code>exists_lineRestrict_ne_zero</code>.</li>
+<li><code>QOU/Mathlib/DirectionalWronskian.lean</code> — <code>dirGenWronskian c f = det ((Dᶜ)ⁱ fⱼ)</code>, the
+pullback across <code>lineRestrict</code>, and the equivalence below.</li>
+</ul>
+<h3>The result that reshapes the problem</h3>
+<pre><code>dirGenWronskian c f ≠ 0  ↔  ∃ a, the restrictions along t ↦ a + tc are independent over K
+</code></pre>
+<p>Both directions proved. <strong>The base point drops out of the problem.</strong> Step 1 of the route as
+originally written asked for a generic <em>line</em> — a base point and a direction. It only ever
+needed the direction:</p>
+<pre><code>f independent over K   ⟹   ∃ c, dirGenWronskian c f ≠ 0
+</code></pre>
+<p>The reverse direction needed <code>exists_lineRestrict_ne_zero</code>, and the shape of that lemma is
+the reason the base point is free: the constant term of <code>lineRestrict a c P</code> is <code>P(a)</code>, so
+<strong>any</strong> <code>a</code> off the zero set of <code>P</code> works, in <strong>every</strong> direction. Genericity was only ever
+needed in <code>c</code>.</p>
+<h3>⚠ What is open, stated honestly</h3>
+<p>Finding a good direction is a genericity statement over the space of directions, and the
+naive argument does not close it. For each <em>fixed</em> non-zero <code>p ∈ span f</code> the set of bad <code>c</code>
+is a proper subspace — but <code>span f</code> is infinite, so there is no finite union to take. This
+needs a real argument (a dimension count, or an induction on the number of variables), not
+an assembly of what is already here.</p>
+<h3>Then, still</h3>
+<p><strong>Multilinear expansion.</strong> <code>(Dᶜ)ⁱ</code> is a linear combination of monomial operators of order
+<code>i</code>, whereas <code>mvGenWronskian</code> takes <code>D : Fin m → List σ</code> — monomial operators only. The
+useful direction is the contrapositive (if every bounded-order generalized Wronskian
+vanishes then <code>dirGenWronskian c f = 0</code> for every <code>c</code>), which needs only multilinearity of
+<code>det</code> in its rows — <strong>not</strong> a multinomial theorem for <code>(∑ cᵢ ∂ᵢ)ⁱ</code>. Worth noting because the
+multinomial route looks necessary and is not.</p>
+<hr>
+<h2>2026-08-21, later — <code>m = 2</code> is done, and there are now TWO routes</h2>
+<p><code>QOU/Mathlib/BoundedOrderWronskian.lean</code>:</p>
+<pre><code>f, g independent over K  ⟹  ∃ k, mvGenWronskian ![[], [k]] ![f, g] ≠ 0
+</code></pre>
+<p>The family <code>(id, ∂ₖ)</code> has orders <code>0, 1</code> — exactly <code>ord (Δᵢ) ≤ i</code>. So the bounded-order
+criterion, in the committed shape, <strong>holds outright at <code>m = 2</code></strong>.</p>
+<h3>⚠ Route B, which avoids genericity, and is probably the one to try</h3>
+<p>The <code>m = 2</code> case is not just a sub-target — it is <em>precisely the base case</em> that the
+univariate general-<code>m</code> converse already in this repo is built on.
+<code>Polynomial.exists_dependence_of_genWronskian_eq_zero</code> runs:</p>
+<ol>
+<li>kernel vector from the vanishing determinant,</li>
+<li>derivative descent (<code>sum_derivative_of_forall_sum_eq_zero</code>),</li>
+<li>the Wronskian combination <code>c_l ∂c_j − c_j ∂c_l</code> — kills one entry <strong>without dividing</strong>,</li>
+<li>the <code>m = 2</code> converse, consumed at step 3's output,</li>
+<li>substitution.</li>
+</ol>
+<p>Every step has a bounded-order multivariate analogue. The reason it should go through: the
+contradiction hypothesis is <em>"<strong>every</strong> bounded-order Wronskian vanishes"</em>, which is exactly
+what makes the cofactor expansion valid for an <strong>arbitrary</strong> last operator <code>Δ</code> with
+<code>ord Δ ≤ m−1</code>. Descent then works because <code>ord (∂ₖ ∘ Δ) ≤ m−1</code> whenever <code>ord Δ ≤ m−2</code>.</p>
+<p><strong>This route needs no genericity at all</strong> — no generic direction, no generic point, no
+infinite-field argument.</p>
+<p>⚠ Written down as a plan, not a theorem. The analogy could fail where the univariate proof
+uses the canonical operator <code>dⁱ/dxⁱ</code> while the multivariate family is chosen. Try it before
+Route A.</p>
+<h3>Route A (generic direction) — still recorded, now the fallback</h3>
+<p><code>DirectionalWronskian</code> reduces it to <code>∃ c, dirGenWronskian c f ≠ 0</code>, with the base point
+already eliminated. Still blocked on a genericity statement over the space of directions.
+Keep it: if Route B's analogy breaks, this is where to return.</p>
+<h3>Newly available</h3>
+<ul>
+<li><code>exists_bounded_order_mvGenWronskian_two</code> — the base case.</li>
+<li><code>totalDegree_pderiv_lt</code> <strong>and</strong> <code>degreeOf_pderiv_lt</code>. Not duplication: <code>totalDegree</code> is the
+one that pairs with Mathlib's <code>totalDegree_mul_of_isDomain</code>, which has no <code>degreeOf</code>
+counterpart.</li>
+<li><code>eq_C_of_pderiv_eq_zero</code>, <code>coeff_pderiv</code>, <code>coeff_pderiv_of_pos</code>.</li>
+</ul>
+<p>⚠ <strong><code>IsCoprime</code> is the wrong notion</strong> for any of this. It is Bézout-flavoured and is <strong>false</strong>
+for <code>x, y</code> in <code>MvPolynomial</code> despite their sharing no non-unit factor. Everything must go
+through <code>UniqueFactorizationMonoid</code> / <code>IsRelPrime</code>. Reaching for <code>IsCoprime</code> is the natural
+first move and it does not work.</p>
+<hr>
+<h2>Summary of Changes — DONE, 2026-08-21</h2>
+<pre><code>LinearIndependent K f  ↔  ∃ D, (∀ i, |D i| ≤ i) ∧ mvGenWronskian D f ≠ 0
+</code></pre>
+<p>Both directions, characteristic zero. This is the certificate Roth's lemma consumes, and it
+is what this bean was opened for. <code>QOU/Mathlib/BoundedOrderWronskian.lean</code>, 11 declarations,
+sorry-free, standard axiom set.</p>
+<p><strong>Route B is the one that worked</strong>, transposing the univariate general-<code>m</code> converse:
+<code>m = 2</code> base case → derivative descent → Wronskian combination → collapse to constants → the
+induction.</p>
+<h3>⚠ The doubt recorded against Route B was wrong, and the reason matters</h3>
+<p>The earlier note warned the analogy might fail where the univariate proof uses the canonical
+operator <code>dⁱ/dxⁱ</code> while the multivariate family is chosen. It does not fail. The hypothesis
+is that <strong>every</strong> bounded-order Wronskian vanishes, so the cofactor expansion is available
+for an <strong>arbitrary</strong> last operator with <code>ord ≤ m−1</code> — and being free to vary that operator is
+exactly what replaces canonicity. Descent then works because
+<code>ord (∂ₖ ∘ Δ_l) = |l| + 1 ≤ m−1</code> whenever <code>|l| ≤ m−2</code>.</p>
+<h3>Route A was not needed</h3>
+<p><strong>No genericity is used anywhere</strong> — no generic direction, no generic point, no
+infinite-field argument. The open statement Route A was blocked on
+(<code>f independent ⟹ ∃ c, dirGenWronskian c f ≠ 0</code>) never had to be settled.</p>
+<p><code>QOU/Mathlib/DirectionalWronskian.lean</code> is <strong>kept, not deleted</strong>: the equivalence it proves
+(a non-zero directional Wronskian iff some line has independent restrictions) is
+independently meaningful — it is what showed the base point drops out — and it is the natural
+home for anything later needing the line-restriction machinery. It is no longer on the
+critical path for Roth.</p>
+<h3>Follow-up</h3>
+<p>Roth's lemma itself is now unblocked; it stays on the parent bean <code>qou-br3w</code>.</p>
+
+</section>
+</body>
+</html>

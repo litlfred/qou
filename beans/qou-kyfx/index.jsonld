@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kyfx",
+  "dcterms:title": "Adversarial Red-Team & Vacuity Audit of Closed Gaps 1-5 Lean Theorems and Updated 50-dps Anti-Fitting Probe",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T20:58:53Z",
+  "dcterms:modified": "2026-11-18T21:15:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kyfx--adversarial-red-team-vacuity-audit-of-closed-gaps.md"
+  },
+  "dcterms:description": "Independent adversarial audit (`lane-7b4f`) of all new theorems closing Gaps 1-5 (`b1`, `b2`) and the updated anti-fitting 50-dps probe (`qou-eas4`).\n\n\n\n## Completion Record (2026-11-18)\n- Independent adversarial red-team, vacuity, and anti-fitting audit passed across all 3 Lean modules (`NucleonWeightSpaceTwoTerm.lean`, `NucleonIdempotentModifiedTrace.lean`, `CategoricalLagrangianTwoTermBridge.lean`) and `np_two_term_qed_mup_tension_probe.py` / `2026-11-18-two-term-qed-downstream-and-211ppb-audit.md`."
+}

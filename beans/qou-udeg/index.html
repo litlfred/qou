@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: float64 upstream of a discrete decision is invisible to all four float64 detectors (qou-udeg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-udeg",
+  "dcterms:title": "GAP: float64 upstream of a discrete decision is invisible to all four float64 detectors",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T11:57:46Z",
+  "dcterms:modified": "2026-11-15T13:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-udeg--gap-float64-upstream-of-a-discrete-decision-is-inv.md"
+  },
+  "dcterms:description": "## The class, and why it is uncovered\n\nEvery float64 detector in this corpus keys on **the stored value's type**:\n\n| detector | asks |\n|---|---|\n| `witness_raw_float64_audit` | is there a float in any witness field? |\n| `witness_float64_padding_audit` | is a 16-digit float serialized to 60? |\n| `audits/assertion_value_float64_triage` | is `.assertions[].computed`/`.expected` a float? |\n| `audits/assertion_value_provenance_audit` | where did that assertion float come from? |\n\nAll four ask *\"is there a float in the JSON?\"*. So a `float()` cast whose result\nis consumed by a **count, a set, a comparison or a round** is invisible to every\none of them: the witness records an `int` or a `bool`, which is the **correct**\ntype, and nothing fires.\n\n**Confirmed instance**, `probe_bring_residue_resolvent.py:85`:\n\n    vals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]\n    distinct_count = len(set(round(v, 20) for v in vals))\n    w.add_assertion(name=\"resolvent_values_distinct\", computed=distinct_count, ...)\n\n`canonical_resolvent` returns an mpf; the cast keeps ~16 digits; `round(v, 20)`\non a binary64 is a **no-op past ~17 significant digits**, so the code's shape\nimplies a 1e-20 distinctness bar the arithmetic cannot certify. Measured impact\nthere is **nil** — the four values are separated by 0.0645, fourteen orders\nabove the floor — so it is a false precision *claim*, not a wrong number.\n`qou-p77d`'s drain ledger records that file as done, because the fields it could\nsee were done.\n\n## A detector was built, MEASURED, and DELETED rather than shipped\n\n`computations/audits/float64_upstream_of_discrete_audit.py` — AST pass, name\ntainted by a `float()` cast in scope, flagged when consumed by\n`set`/`sorted`/`round`/`int`/`len`/a comparison/a dict key. It passed a\n`--selftest` pinned to the instance above.\n\nCorpus-wide it is **not precise enough to ship**, and the numbers say so:\n\n    files scanned 4499 | flagged 434 | candidates 1040\n    of the 82 equality/inequality candidates:\n       36  zero guards  (`== 0`, `!= 0`)        -- correct and idiomatic\n       14  float only inside a `key=` lambda    -- the compared value is an int\n       32  everything else, and most of THOSE read benign too:\n             `rs == rs`                         -- a NaN check\n             `cache_version != CACHE_FORMAT_VERSION`, `sign == \"+\"`, `qp == \"\"`\n                                                -- string comparisons\n             `len(rows) == 77`                  -- an int\n\nFalse-positive rate **well above 90 %** on the sub-class I sampled. Two\nscoping bugs were found and fixed during the build (a `Module` walk that\ndescended into function bodies and matched a name bound at L194 against a use\nat L98; and a duplicate-count bug the selftest exposed by reporting its 2 real\nhits as 4) — and even corrected, the approach is wrong.\n\n**The root defect is name tainting.** Knowing a `float()` appears in the\nexpression that bound a name says nothing about what the name *holds*: an int\nindex, a bool ordering, a string, a NaN sentinel. A useful detector needs\n**value-type inference**, not name provenance.\n\n## What would actually work\n\nFlag only where the compared/hashed/rounded operand is itself float-valued —\ni.e. infer the type, or restrict to the narrow shape `round(<float-expr>, N)`\nwith `N > 15`, which is self-evidently a no-op and is exactly the confirmed\ninstance's signature. That narrow rule would have ~no false positives and would\nstill catch the one known case.\n\n## One candidate NOT dismissed\n\n`derive_binding_bond_type.py:101-128` compares `t_gt_he3 == ame_t_gt` — two\n**orderings** (bools) derived from float64 bindings, written into the witness as\n`t_he3_ordering_matches`. The equality is on bools, so the detector's hit is\ntechnically a false positive; but the *orderings themselves* are float64-decided,\nand if the two bindings are close the ordering could flip. Not measured. That is\nthe shape worth a real look, and it is the same shape as the confirmed instance:\nthe float decides something discrete that gets recorded as a non-float.\n\n## RESOLVED 2026-09-26: the one undismissed candidate is BENIGN on float64\n\n`derive_binding_bond_type.py` was left open here as \"float64-decided ORDERINGS,\nrecorded as bools — same shape as the confirmed instance, not measured\". Now\nmeasured, and the float64 concern does **not** hold: the bond counts make\n`B_T - B_3He == B_nn - B_pp`, whose live value is `-0.0785` MeV — fourteen\norders above the binary64 floor, so the casts cannot flip the verdict.\n\nSo this arc's candidate list is fully triaged and the deleted detector's\nprecision bar was the right call: this was its last survivor and it was a false\npositive too.\n\n**But the file carries two real defects of other classes**, moved to bean\n`qou-7xa5`: the producer implements the REFUTED Delta_tr law (the live law is\nthe log-ratio in `binding_log_free_energy.py`), and its committed witness is\nstale in a way that INVERTS its verdict (B_T 7.515 -> 1.795, bond ordering\nflipped) through import-cone drift in `mass_at_3A_proper.atom_braid_word_3A`\nthat a `git diff <producer>` cannot see.\n\n## Closed 2026-11-15 (owner tap, precision epic triage)\n\nThe candidate list is fully triaged and its last survivor was a false positive (the casts cannot flip the verdict, value -0.0785 MeV). The two real defects it found moved to qou-7xa5 (in progress)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-udeg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: float64 upstream of a discrete decision is invisible to all four float64 detectors</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-udeg--gap-float64-upstream-of-a-discrete-decision-is-inv.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-udeg--gap-float64-upstream-of-a-discrete-decision-is-inv.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-udeg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T11:57:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The class, and why it is uncovered</h2>
+<p>Every float64 detector in this corpus keys on <strong>the stored value's type</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>detector</th>
+<th>asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>witness_raw_float64_audit</code></td>
+<td>is there a float in any witness field?</td>
+</tr>
+<tr>
+<td><code>witness_float64_padding_audit</code></td>
+<td>is a 16-digit float serialized to 60?</td>
+</tr>
+<tr>
+<td><code>audits/assertion_value_float64_triage</code></td>
+<td>is <code>.assertions[].computed</code>/<code>.expected</code> a float?</td>
+</tr>
+<tr>
+<td><code>audits/assertion_value_provenance_audit</code></td>
+<td>where did that assertion float come from?</td>
+</tr>
+</tbody>
+</table>
+<p>All four ask <em>"is there a float in the JSON?"</em>. So a <code>float()</code> cast whose result
+is consumed by a <strong>count, a set, a comparison or a round</strong> is invisible to every
+one of them: the witness records an <code>int</code> or a <code>bool</code>, which is the <strong>correct</strong>
+type, and nothing fires.</p>
+<p><strong>Confirmed instance</strong>, <code>probe_bring_residue_resolvent.py:85</code>:</p>
+<pre><code>vals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]
+distinct_count = len(set(round(v, 20) for v in vals))
+w.add_assertion(name="resolvent_values_distinct", computed=distinct_count, ...)
+</code></pre>
+<p><code>canonical_resolvent</code> returns an mpf; the cast keeps ~16 digits; <code>round(v, 20)</code>
+on a binary64 is a <strong>no-op past ~17 significant digits</strong>, so the code's shape
+implies a 1e-20 distinctness bar the arithmetic cannot certify. Measured impact
+there is <strong>nil</strong> — the four values are separated by 0.0645, fourteen orders
+above the floor — so it is a false precision <em>claim</em>, not a wrong number.
+<code>qou-p77d</code>'s drain ledger records that file as done, because the fields it could
+see were done.</p>
+<h2>A detector was built, MEASURED, and DELETED rather than shipped</h2>
+<p><code>computations/audits/float64_upstream_of_discrete_audit.py</code> — AST pass, name
+tainted by a <code>float()</code> cast in scope, flagged when consumed by
+<code>set</code>/<code>sorted</code>/<code>round</code>/<code>int</code>/<code>len</code>/a comparison/a dict key. It passed a
+<code>--selftest</code> pinned to the instance above.</p>
+<p>Corpus-wide it is <strong>not precise enough to ship</strong>, and the numbers say so:</p>
+<pre><code>files scanned 4499 | flagged 434 | candidates 1040
+of the 82 equality/inequality candidates:
+   36  zero guards  (`== 0`, `!= 0`)        -- correct and idiomatic
+   14  float only inside a `key=` lambda    -- the compared value is an int
+   32  everything else, and most of THOSE read benign too:
+         `rs == rs`                         -- a NaN check
+         `cache_version != CACHE_FORMAT_VERSION`, `sign == "+"`, `qp == ""`
+                                            -- string comparisons
+         `len(rows) == 77`                  -- an int
+</code></pre>
+<p>False-positive rate <strong>well above 90 %</strong> on the sub-class I sampled. Two
+scoping bugs were found and fixed during the build (a <code>Module</code> walk that
+descended into function bodies and matched a name bound at L194 against a use
+at L98; and a duplicate-count bug the selftest exposed by reporting its 2 real
+hits as 4) — and even corrected, the approach is wrong.</p>
+<p><strong>The root defect is name tainting.</strong> Knowing a <code>float()</code> appears in the
+expression that bound a name says nothing about what the name <em>holds</em>: an int
+index, a bool ordering, a string, a NaN sentinel. A useful detector needs
+<strong>value-type inference</strong>, not name provenance.</p>
+<h2>What would actually work</h2>
+<p>Flag only where the compared/hashed/rounded operand is itself float-valued —
+i.e. infer the type, or restrict to the narrow shape <code>round(&#x3C;float-expr>, N)</code>
+with <code>N > 15</code>, which is self-evidently a no-op and is exactly the confirmed
+instance's signature. That narrow rule would have ~no false positives and would
+still catch the one known case.</p>
+<h2>One candidate NOT dismissed</h2>
+<p><code>derive_binding_bond_type.py:101-128</code> compares <code>t_gt_he3 == ame_t_gt</code> — two
+<strong>orderings</strong> (bools) derived from float64 bindings, written into the witness as
+<code>t_he3_ordering_matches</code>. The equality is on bools, so the detector's hit is
+technically a false positive; but the <em>orderings themselves</em> are float64-decided,
+and if the two bindings are close the ordering could flip. Not measured. That is
+the shape worth a real look, and it is the same shape as the confirmed instance:
+the float decides something discrete that gets recorded as a non-float.</p>
+<h2>RESOLVED 2026-09-26: the one undismissed candidate is BENIGN on float64</h2>
+<p><code>derive_binding_bond_type.py</code> was left open here as "float64-decided ORDERINGS,
+recorded as bools — same shape as the confirmed instance, not measured". Now
+measured, and the float64 concern does <strong>not</strong> hold: the bond counts make
+<code>B_T - B_3He == B_nn - B_pp</code>, whose live value is <code>-0.0785</code> MeV — fourteen
+orders above the binary64 floor, so the casts cannot flip the verdict.</p>
+<p>So this arc's candidate list is fully triaged and the deleted detector's
+precision bar was the right call: this was its last survivor and it was a false
+positive too.</p>
+<p><strong>But the file carries two real defects of other classes</strong>, moved to bean
+<code>qou-7xa5</code>: the producer implements the REFUTED Delta_tr law (the live law is
+the log-ratio in <code>binding_log_free_energy.py</code>), and its committed witness is
+stale in a way that INVERTS its verdict (B_T 7.515 -> 1.795, bond ordering
+flipped) through import-cone drift in <code>mass_at_3A_proper.atom_braid_word_3A</code>
+that a <code>git diff &#x3C;producer></code> cannot see.</p>
+<h2>Closed 2026-11-15 (owner tap, precision epic triage)</h2>
+<p>The candidate list is fully triaged and its last survivor was a false positive (the casts cannot flip the verdict, value -0.0785 MeV). The two real defects it found moved to qou-7xa5 (in progress).</p>
+
+</section>
+</body>
+</html>

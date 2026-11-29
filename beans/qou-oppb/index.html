@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two inequivalent canonical-He4 braid words: he4_braid_canonical vs atom_braid_word_3A (qou-oppb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oppb",
+  "dcterms:title": "Two inequivalent canonical-He4 braid words: he4_braid_canonical vs atom_braid_word_3A",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T16:40:21Z",
+  "dcterms:modified": "2026-08-26T18:15:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oppb--two-inequivalent-canonical-he4-braid-words-he4-bra.md"
+  },
+  "dcterms:description": "Two functions in `computations/` each construct \"the canonical ⁴He braid word at\nH_12\", both 47 crossings with interfaces pp@gen2 / pn@gen5 / nn@gen8, and they\nare **not the same word**:\n\n- `sublemma_2_1_h12_he4_branching.he4_braid_canonical()`\n- `chi_sym_alt_closed_form.atom_braid_word_3A(2, 2)`\n\nThey differ in **36 of 47 positions**, yet carry the **identical multiset of\n(c, d) letters** (max pairwise difference 5.0e-17, pure float64 rounding) and\nthe **identical multiset of generators**. Same letters, different strands,\ndifferent order.\n\nDiagnostic:\n[`computations/probes/he4_canonical_braid_word_disagreement_probe.py`](../computations/probes/he4_canonical_braid_word_disagreement_probe.py)\n(mpmath, 40 dps).\n\n### Why this went unnoticed\n\nThe two words give the same answer wherever the answer cannot distinguish them.\nOn a one-dimensional irrep the character is a product of scalars, and scalars\ncommute, so any reordering agrees. Measured:\n\n| | dim | max/min rel difference |\n|---|---|---|\n| (12,) and (1¹²) | 1 | **1.06e-15** |\n| the other six λ ⊢ 12 | 11–55 | **2.34 to 30.8** |\n\nFifteen orders of magnitude, split exactly on dimension. Any check that only\nexercises 1-dim blocks — or that reports a summed `tr_M` where the two-row\nstratum dominates — sees agreement.\n\n### What it already broke\n\n`sublemma_2_1_h12_he4_phase25` reports 0/8 and was recorded as a defect in\n`path_b_chi_h12` (`qou-matm`, now retracted). It is not: Path B reproduces\n`tr(ρ_λ(β))` with defect **0.0**, and the branching decomposition is complete\n(dimensions sum exactly, per-η class sizes match, no SYT skipped). The producer\nwas comparing the characters of two different words.\n\nEverything downstream of `he4-canonical-tr-m-block-fingerprint` inherits\n`atom_braid_word_3A`; everything downstream of the H_12 branching cone inherits\n`he4_braid_canonical`. Neither says which it used at the point of use.\n\n### Open — and this is a judgement call, not a measurement\n\nWhich is canonical? Not established here. Both are plausible readings of\n\"p₁ · I_pp · p₂ · I_pn · n₁ · I_nn · n₂\", differing in where the interface\noffset attaches relative to the nucleon body. Note that `atom_braid_word_3A` is\nalso the subject of `qou-b4xn` (its u-d factor count is `2A`, not the `2A+1`\nthat `chi_sym_alt_closed_form` asserts of it), which is weak evidence against\nit — weak because that bean has not been bisected either.\n\n### Next step\n\nDecide the convention, then make it un-choosable: one constructor, imported by\nboth cones, with the other deleted or made an explicit alias. A convention that\ntwo functions can disagree about will be disagreed about again.\n\nSecondary, and independent of which word wins: **both constructors emit float64\noffsets** (`atom_braid_word_3A` wraps one in `mpf`, the `mpf(<float>)` pattern\n`scripts/precision-gates.sh` flags). That caps every character built from either\nat ~1e-15 regardless of the dps used downstream.\n\n\n## RESOLVED 2026-08-26 (PR #5833, commit `d003e06c4`)\n\nThe bean framed the choice as \"a judgement call, not a measurement\". It turned\nout to be a measurement, and one-sided:\n\n| constructor | consumers |\n|---|---|\n| `atom_braid_word_3A` (defined `mass_at_3A_proper.py:433`) | **~220** corpus-wide |\n| `he4_braid_canonical` | **3**, all inside the H_12 branching cone |\n\nAnd the corpus word makes the divergent cone verify. Substituting it takes\nphase25's residuals from six at O(1) to:\n\n| λ | rel | λ | rel |\n|---|---|---|---|\n| (12,) | 1.25e-08 | (3,1⁹) | 1.02e-08 |\n| (11,1) | 6.64e-09 | (2,2,1⁸) | 4.97e-09 |\n| (10,2) | 4.75e-08 | (2,1¹⁰) | 1.77e-08 |\n| (10,1,1) | 1.43e-08 | (1¹²) | 1.07e-08 |\n\nThat band is F1's **8-significant-figure storage floor**, not a residual. A\nthird independent confirmation that `path_b_chi_h12` was always correct, after\nthe completeness identity and the defect-0.0 projector check.\n\n`he4_braid_canonical` now delegates. Kept as a named function rather than\ndeleted: it is the name this cone documents itself with, so a reader looking for\n\"the canonical ⁴He word\" lands there and is told where it comes from.\n\n### Deliberately not done\n\n**The pass threshold was not widened.** phase25 still prints 0/8, because\n`rel < 1e-9` is unmeetable against an upstream storing 8 significant figures.\nRelaxing it to make the run green is the baseline-widening anti-pattern; the\nhonest report is that the mathematics agrees and the threshold is measuring F1's\nserialization. Whether `he4-canonical-tr-m-block-fingerprint` should store more\ndigits belongs to whoever owns that producer.\n\n### What was NOT established\n\nThat `he4_braid_canonical`'s local build was never deliberate. Established: it\ndisagrees with ~220 files, nothing else consumes it, and the corpus word makes\nits own cone verify. Reversible in one line if someone knows otherwise.\n\n### The probe is now a regression pin\n\nThe fix would have made\n[`he4_canonical_braid_word_disagreement_probe.py`](../computations/probes/he4_canonical_braid_word_disagreement_probe.py)\ncompare the corpus word to itself and quietly stop demonstrating anything, so it\nreconstructs the old local word inline (verbatim, from `b2028fc3b`) and **exits\nnon-zero if the delegation is ever undone**.\n\n### Still open, and separate\n\nBoth constructors emit **float64 offsets** — `atom_braid_word_3A` wraps one in\n`mpf`, the `mpf(<float>)` pattern `scripts/precision-gates.sh` flags. That caps\nevery character built from either at ~1e-15 regardless of downstream dps. Not\nfixed here: it touches the corpus-wide constructor and moves numbers in ~220\nconsumers, which is its own tranche. Related: `qou-b4xn`, whose subject is the\nsame constructor.\n\n\n## RETRACTED 2026-08-26, same day — the float64 claim was mine and it is false\n\nThis bean's \"Still open\" / \"Secondary\" item said:\n\n> both constructors emit **float64 offsets** (`atom_braid_word_3A` wraps one in\n> `mpf`, the `mpf(<float>)` pattern `scripts/precision-gates.sh` flags). That\n> caps every character built from either at ~1e-15 ... A ~220-consumer tranche.\n\n**There is no tranche.** `atom_braid_word_3A` is exact. It builds `h` and `delta`\ninside `workdps(max(mp.dps, 60))` from `Q_50_DIGIT_STR` and\n`flavor_split_leading`, and measured against the closed form at 60 dps its `ud`\nand p-n offsets have relative error **exactly 0.0**:\n\n```\nud:  got   -0.104530149397819657715423106565\n     exact -0.104530149397819657715423106565\npn:  got   -0.10445824776972628901783406629\n     exact -0.10445824776972628901783406629\n```\n\n`mass_at_3A_proper.py` even carries a long comment naming the exact two leaks I\n\"found\" — `pyhecke.gram.h` being a Python float, and `_avg_color_delta()`\nreaching only ~5e-16 — as **already fixed at the source**, with the measured\nimprovement (deuteron 1.024e-16 → 3.476e-20 → 3.229e-50). I did not read it.\n\n### How the error was made\n\nThe probe compared `he4_braid_canonical`'s word against `atom_braid_word_3A`'s\nand found the letters differing by ~5e-17. That difference is real. I attributed\nit to **both** words rather than to the one that moved. `he4_braid_canonical`\nused `pyhecke.gram.H` directly, which is a float; the other side was exact all\nalong, so the 5e-17 was a one-sided error being read as a shared floor.\n\nThe same mistake explains the \"~1e-15 agreement\" on the two one-dimensional\nirreps: that is the old local word's float64 error against an exact reference,\nnot a cap on both.\n\nAnd it is doubly stale now: `he4_braid_canonical` **delegates** to\n`atom_braid_word_3A` as of this same bean's fix, so there is exactly ONE\nconstructor and it is exact.\n\n### Where it propagated before being caught\n\nThe probe docstring, this bean, `qou-cdqu`, the `authorNotes` of\n`prop:chi-sym-alt-closed-form`, and the bodies of PRs #5833 and #5847 — all\ncorrected. Nothing downstream consumed the claim; it was described as a future\ntranche and never acted on.\n\n### The lesson, which is the corpus-grep rule again\n\nA measured difference between two implementations tells you they disagree. It\ndoes not tell you **which** is wrong. I had the exact closed form available the\nwhole time (`flavor_split_leading`, the same function the constructor uses) and\ndid not check either side against it — the check that would have settled it took\none script and found rel error 0.0 immediately."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-oppb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two inequivalent canonical-He4 braid words: he4_braid_canonical vs atom_braid_word_3A</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oppb--two-inequivalent-canonical-he4-braid-words-he4-bra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oppb--two-inequivalent-canonical-he4-braid-words-he4-bra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oppb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T16:40:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T18:15:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Two functions in <code>computations/</code> each construct "the canonical ⁴He braid word at
+H_12", both 47 crossings with interfaces pp@gen2 / pn@gen5 / nn@gen8, and they
+are <strong>not the same word</strong>:</p>
+<ul>
+<li><code>sublemma_2_1_h12_he4_branching.he4_braid_canonical()</code></li>
+<li><code>chi_sym_alt_closed_form.atom_braid_word_3A(2, 2)</code></li>
+</ul>
+<p>They differ in <strong>36 of 47 positions</strong>, yet carry the <strong>identical multiset of
+(c, d) letters</strong> (max pairwise difference 5.0e-17, pure float64 rounding) and
+the <strong>identical multiset of generators</strong>. Same letters, different strands,
+different order.</p>
+<p>Diagnostic:
+<a href="../computations/probes/he4_canonical_braid_word_disagreement_probe.py"><code>computations/probes/he4_canonical_braid_word_disagreement_probe.py</code></a>
+(mpmath, 40 dps).</p>
+<h3>Why this went unnoticed</h3>
+<p>The two words give the same answer wherever the answer cannot distinguish them.
+On a one-dimensional irrep the character is a product of scalars, and scalars
+commute, so any reordering agrees. Measured:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>dim</th>
+<th>max/min rel difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(12,) and (1¹²)</td>
+<td>1</td>
+<td><strong>1.06e-15</strong></td>
+</tr>
+<tr>
+<td>the other six λ ⊢ 12</td>
+<td>11–55</td>
+<td><strong>2.34 to 30.8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Fifteen orders of magnitude, split exactly on dimension. Any check that only
+exercises 1-dim blocks — or that reports a summed <code>tr_M</code> where the two-row
+stratum dominates — sees agreement.</p>
+<h3>What it already broke</h3>
+<p><code>sublemma_2_1_h12_he4_phase25</code> reports 0/8 and was recorded as a defect in
+<code>path_b_chi_h12</code> (<code>qou-matm</code>, now retracted). It is not: Path B reproduces
+<code>tr(ρ_λ(β))</code> with defect <strong>0.0</strong>, and the branching decomposition is complete
+(dimensions sum exactly, per-η class sizes match, no SYT skipped). The producer
+was comparing the characters of two different words.</p>
+<p>Everything downstream of <code>he4-canonical-tr-m-block-fingerprint</code> inherits
+<code>atom_braid_word_3A</code>; everything downstream of the H_12 branching cone inherits
+<code>he4_braid_canonical</code>. Neither says which it used at the point of use.</p>
+<h3>Open — and this is a judgement call, not a measurement</h3>
+<p>Which is canonical? Not established here. Both are plausible readings of
+"p₁ · I_pp · p₂ · I_pn · n₁ · I_nn · n₂", differing in where the interface
+offset attaches relative to the nucleon body. Note that <code>atom_braid_word_3A</code> is
+also the subject of <code>qou-b4xn</code> (its u-d factor count is <code>2A</code>, not the <code>2A+1</code>
+that <code>chi_sym_alt_closed_form</code> asserts of it), which is weak evidence against
+it — weak because that bean has not been bisected either.</p>
+<h3>Next step</h3>
+<p>Decide the convention, then make it un-choosable: one constructor, imported by
+both cones, with the other deleted or made an explicit alias. A convention that
+two functions can disagree about will be disagreed about again.</p>
+<p>Secondary, and independent of which word wins: <strong>both constructors emit float64
+offsets</strong> (<code>atom_braid_word_3A</code> wraps one in <code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern
+<code>scripts/precision-gates.sh</code> flags). That caps every character built from either
+at ~1e-15 regardless of the dps used downstream.</p>
+<h2>RESOLVED 2026-08-26 (PR #5833, commit <code>d003e06c4</code>)</h2>
+<p>The bean framed the choice as "a judgement call, not a measurement". It turned
+out to be a measurement, and one-sided:</p>
+<table>
+<thead>
+<tr>
+<th>constructor</th>
+<th>consumers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atom_braid_word_3A</code> (defined <code>mass_at_3A_proper.py:433</code>)</td>
+<td><strong>~220</strong> corpus-wide</td>
+</tr>
+<tr>
+<td><code>he4_braid_canonical</code></td>
+<td><strong>3</strong>, all inside the H_12 branching cone</td>
+</tr>
+</tbody>
+</table>
+<p>And the corpus word makes the divergent cone verify. Substituting it takes
+phase25's residuals from six at O(1) to:</p>
+<table>
+<thead>
+<tr>
+<th>λ</th>
+<th>rel</th>
+<th>λ</th>
+<th>rel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(12,)</td>
+<td>1.25e-08</td>
+<td>(3,1⁹)</td>
+<td>1.02e-08</td>
+</tr>
+<tr>
+<td>(11,1)</td>
+<td>6.64e-09</td>
+<td>(2,2,1⁸)</td>
+<td>4.97e-09</td>
+</tr>
+<tr>
+<td>(10,2)</td>
+<td>4.75e-08</td>
+<td>(2,1¹⁰)</td>
+<td>1.77e-08</td>
+</tr>
+<tr>
+<td>(10,1,1)</td>
+<td>1.43e-08</td>
+<td>(1¹²)</td>
+<td>1.07e-08</td>
+</tr>
+</tbody>
+</table>
+<p>That band is F1's <strong>8-significant-figure storage floor</strong>, not a residual. A
+third independent confirmation that <code>path_b_chi_h12</code> was always correct, after
+the completeness identity and the defect-0.0 projector check.</p>
+<p><code>he4_braid_canonical</code> now delegates. Kept as a named function rather than
+deleted: it is the name this cone documents itself with, so a reader looking for
+"the canonical ⁴He word" lands there and is told where it comes from.</p>
+<h3>Deliberately not done</h3>
+<p><strong>The pass threshold was not widened.</strong> phase25 still prints 0/8, because
+<code>rel &#x3C; 1e-9</code> is unmeetable against an upstream storing 8 significant figures.
+Relaxing it to make the run green is the baseline-widening anti-pattern; the
+honest report is that the mathematics agrees and the threshold is measuring F1's
+serialization. Whether <code>he4-canonical-tr-m-block-fingerprint</code> should store more
+digits belongs to whoever owns that producer.</p>
+<h3>What was NOT established</h3>
+<p>That <code>he4_braid_canonical</code>'s local build was never deliberate. Established: it
+disagrees with ~220 files, nothing else consumes it, and the corpus word makes
+its own cone verify. Reversible in one line if someone knows otherwise.</p>
+<h3>The probe is now a regression pin</h3>
+<p>The fix would have made
+<a href="../computations/probes/he4_canonical_braid_word_disagreement_probe.py"><code>he4_canonical_braid_word_disagreement_probe.py</code></a>
+compare the corpus word to itself and quietly stop demonstrating anything, so it
+reconstructs the old local word inline (verbatim, from <code>b2028fc3b</code>) and <strong>exits
+non-zero if the delegation is ever undone</strong>.</p>
+<h3>Still open, and separate</h3>
+<p>Both constructors emit <strong>float64 offsets</strong> — <code>atom_braid_word_3A</code> wraps one in
+<code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern <code>scripts/precision-gates.sh</code> flags. That caps
+every character built from either at ~1e-15 regardless of downstream dps. Not
+fixed here: it touches the corpus-wide constructor and moves numbers in ~220
+consumers, which is its own tranche. Related: <code>qou-b4xn</code>, whose subject is the
+same constructor.</p>
+<h2>RETRACTED 2026-08-26, same day — the float64 claim was mine and it is false</h2>
+<p>This bean's "Still open" / "Secondary" item said:</p>
+<blockquote>
+<p>both constructors emit <strong>float64 offsets</strong> (<code>atom_braid_word_3A</code> wraps one in
+<code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern <code>scripts/precision-gates.sh</code> flags). That
+caps every character built from either at ~1e-15 ... A ~220-consumer tranche.</p>
+</blockquote>
+<p><strong>There is no tranche.</strong> <code>atom_braid_word_3A</code> is exact. It builds <code>h</code> and <code>delta</code>
+inside <code>workdps(max(mp.dps, 60))</code> from <code>Q_50_DIGIT_STR</code> and
+<code>flavor_split_leading</code>, and measured against the closed form at 60 dps its <code>ud</code>
+and p-n offsets have relative error <strong>exactly 0.0</strong>:</p>
+<pre><code>ud:  got   -0.104530149397819657715423106565
+     exact -0.104530149397819657715423106565
+pn:  got   -0.10445824776972628901783406629
+     exact -0.10445824776972628901783406629
+</code></pre>
+<p><code>mass_at_3A_proper.py</code> even carries a long comment naming the exact two leaks I
+"found" — <code>pyhecke.gram.h</code> being a Python float, and <code>_avg_color_delta()</code>
+reaching only ~5e-16 — as <strong>already fixed at the source</strong>, with the measured
+improvement (deuteron 1.024e-16 → 3.476e-20 → 3.229e-50). I did not read it.</p>
+<h3>How the error was made</h3>
+<p>The probe compared <code>he4_braid_canonical</code>'s word against <code>atom_braid_word_3A</code>'s
+and found the letters differing by ~5e-17. That difference is real. I attributed
+it to <strong>both</strong> words rather than to the one that moved. <code>he4_braid_canonical</code>
+used <code>pyhecke.gram.H</code> directly, which is a float; the other side was exact all
+along, so the 5e-17 was a one-sided error being read as a shared floor.</p>
+<p>The same mistake explains the "~1e-15 agreement" on the two one-dimensional
+irreps: that is the old local word's float64 error against an exact reference,
+not a cap on both.</p>
+<p>And it is doubly stale now: <code>he4_braid_canonical</code> <strong>delegates</strong> to
+<code>atom_braid_word_3A</code> as of this same bean's fix, so there is exactly ONE
+constructor and it is exact.</p>
+<h3>Where it propagated before being caught</h3>
+<p>The probe docstring, this bean, <code>qou-cdqu</code>, the <code>authorNotes</code> of
+<code>prop:chi-sym-alt-closed-form</code>, and the bodies of PRs #5833 and #5847 — all
+corrected. Nothing downstream consumed the claim; it was described as a future
+tranche and never acted on.</p>
+<h3>The lesson, which is the corpus-grep rule again</h3>
+<p>A measured difference between two implementations tells you they disagree. It
+does not tell you <strong>which</strong> is wrong. I had the exact closed form available the
+whole time (<code>flavor_split_leading</code>, the same function the constructor uses) and
+did not check either side against it — the check that would have settled it took
+one script and found rel error 0.0 immediately.</p>
+
+</section>
+</body>
+</html>

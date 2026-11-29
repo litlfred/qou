@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every witness guard sits on ONE of WitnessBuilder's two write paths: save(extra) validates nothing, and 124 producers use only that route (qou-3ral)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3ral",
+  "dcterms:title": "Every witness guard sits on ONE of WitnessBuilder's two write paths: save(extra) validates nothing, and 124 producers use only that route",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T21:23:12Z",
+  "dcterms:modified": "2026-11-29T10:08:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3ral--every-witness-guard-sits-on-one-of-witnessbuilders.md"
+  },
+  "dcterms:description": "## The class\n\n`WitnessBuilder` has **two write entry points**, and every guard added to it so\nfar sits on exactly one of them:\n\n| route | what runs on it |\n|---|---|\n| `stamp_staleness_metadata(..., q0_anchor=…)` / `add_assertion(...)` | the guards — `_tolerance_literal` normalises a float tolerance to a string at `Assertion.to_dict`; `stamp_staleness_metadata` raises on `q0_anchor=True` |\n| `WitnessBuilder.save(extra)` and hand-built `json.dump` | **nothing** |\n\n`save(extra)` is three statements — `witness = self.build()`, `if extra:\nwitness.update(extra)`, then write the file. There is no validation of any kind\nin it, and it is not a back door: the `witness.py` module header **documents**\n`save({\"q0Anchor\": \"comparison\", ...})` and `save({\"q0Anchor\": \"independent\",\n...})` as the intended route for the two tokens that cannot be resolved from\n`computations/q0_anchor_manifest.json`.\n\nSo a producer can be scrupulous on the guarded path and still emit whatever it\nlikes on the unguarded one, and no detector keyed on the guarded path can see it.\n\n## Measured twice, in two unrelated fields, by two sessions that did not know\n\n**Instance A — the assertion-tolerance guard (not mine; PR #6453, `qou-9tqx`).**\nThat session's own words: *\"every tolerance guard here keys on the construction\npath. A producer that writes its payload by hand is invisible to it however\ncareful it is elsewhere.\"* Their measurement: the float64 drain holds for 489 of\n499 witnesses and is **structurally undoable**, because **26 of the 33** producers\ncarrying a float-literal `\"tolerance\":` hand-build their witness with `json.dump`\nand never construct an `Assertion`. Ten have already reverted. Cited as theirs,\nnot re-measured here.\n\n**Instance B — the `q0Anchor` token vocabulary (mine).** Measured on\n`origin/main` at `6b5df361ea5`:\n\n```sh\n# unguarded route: \"q0Anchor\": written as a dict-literal key\ngit grep -l '\"q0Anchor\":' origin/main -- 'computations/**/*.py' | grep -v /audits/ | wc -l\n#   161\n# guarded route\ngit grep -l 'q0_anchor *='  origin/main -- 'computations/**/*.py' | wc -l\n#   425\n# overlap\n#    37   -> 124 producers use the UNGUARDED route exclusively\n```\n\nThe `q0Anchor` vocabulary is five tokens (`muon`, `proton`, `ambiguous`,\n`independent`, `comparison`) and is **enforced on neither route** — the guarded\none at least rejects the boolean `q0_anchor=True`; `save(extra)` rejects nothing.\n\n## Why this is not merely tidiness: the refill is total\n\n`qou-eggf` was filed against 17 witnesses that put prose in the token field. Set\ndifference over `*.witness.json` between `8ddfeaf1b7` (the commit it was filed\nagainst) and `origin/main` today, on the dominant string\n`'proton (experimental pin)'`:\n\n```\n15 out, 12 in, ZERO persisted\n```\n\nNot one original survives and not one current offender was there before. The\npopulation was **replaced**, not partially drained. Over that same window net\nstamped witnesses went 1494 -> 1785, so roughly **4 % of newly-stamped witnesses\narrive off-vocabulary** — and the growth is concentrated in exactly the two\ntokens that must be typed by hand at the stamp site: `comparison` 5 -> 32\n(+540 %), `independent` 90 -> 136 (+51 %), against `proton` at +16 %. So the\nrefill rate should be expected to **rise** as stamping adoption completes.\n\n## Proposed detector-blindness taxonomy row\n\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md` had 26 rows at\n`6b5df361ea5`; PR #6693 adds six more (27–32), all of which key on the *shape of\nthe data around a field*. None of the 32 is this class — the closest is row 21\n(*the GUARD's TYPE*), which is explicitly scoped to one measured mpmath-vs-sympy\nsite and is about a helper a caller cannot invoke, not about a second write path\nthat bypasses the helper entirely. Checked before writing this.\n\n| keys on | therefore misses | worked example |\n|---|---|---|\n| **the WRITE PATH** — the guard is installed at one of `WitnessBuilder`'s two entry points | a producer using the **other** entry point, however careful it is elsewhere — and for two of the five `q0Anchor` tokens the unguarded route is the *documented* one | tolerance: 26 of 33 producers hand-build, drain structurally undoable (#6453); `q0Anchor`: `save(extra)` is a bare `dict.update`, 124 producers use it exclusively |\n\n## Scope — what this bean deliberately does NOT do\n\n- **It does not add the guard.** PR #6654 owns the `q0Anchor` producer drain and\n  states explicitly that *\"whether to add a write-time guard is a real design\n  question\"* and is not smuggling it in. That call is theirs. The blast radius\n  datum is posted on that PR: after their drain, a hard raise breaks one test\n  that asserts verbatim pass-through of `\"\"` plus three runtime-computed sites.\n- **It does not edit the taxonomy.** PR #6693 is renumbering that file right now\n  and is clean; a second PR touching the row count is a guaranteed conflict. The\n  row above is written to be landed by whoever holds the file next — them in\n  #6693, or me once it merges.\n- **It does not touch `witness.py`.** Two live PRs are working its neighbourhood.\n\n**Default if nothing is done:** nothing breaks today. The `q0Anchor` gate stays\nred-on-arrival (which is `qou-z23u`'s thesis for why it gets skipped), the\ntolerance drain stays structurally undoable, and both classes keep refilling at\na rate that rises with adoption.\n\n\n## UPDATE 2026-09-04 22:40 — the drain merged, a guard landed, and it is TWO paths short\n\nThree things changed within the hour, and one of them corrects this bean.\n\n### 1. #6654 merged, and it ANSWERED the design question rather than deferring it\n\nThis bean recorded that #6654 *\"states outright that whether to add a write-time\nguard is a real design question\"* and left it. It merged, and it **added the\nguard**: `_warn_unmappable_anchor` + `Q0_ANCHOR_VOCABULARY` in `witness.py`. The\ndecision it reached is **warn, never raise**, for a reason worth preserving —\nstamping happens *after* the compute, several producers run tens of minutes and\none past fifty, so discarding a run to correct a label is the worse trade. It\ncites the owner's 2026-08-25 decision against a blocking pre-commit hook as the\nsame question already settled once.\n\n**So the design question is closed and it is not mine to re-open.** What follows\napplies their decision; it does not revisit it.\n\n### 2. Their drain worked: off-vocabulary witnesses 14 → 3\n\nRe-measured on `main` at `6a9c2c44fb9` with the same command:\n\n| token | before | now |\n|---|---:|---:|\n| `proton (experimental pin)` | 12 | **2** |\n| `not-applicable` | 1 | **1** |\n| `none (exact symbolic identities in q)` | 1 | **0** |\n\nThe `+540 %` / `+51 %` growth figures above are the state *before* this drain and\nshould be read as historical, not current.\n\n### 3. 🛑 CORRECTION TO THIS BEAN: there are THREE write paths, not two\n\nThe title and the whole argument above say **two**. Measured while checking\nwhether the new guard reaches the remaining offenders — it does not, and finding\nout why turned up a route this bean did not know about:\n\n| # | route | guarded? |\n|---|---|---|\n| 1 | `stamp_staleness_metadata(payload, q0_anchor=…)` | **yes** — `_warn_unmappable_anchor`, added by #6654 |\n| 2 | `save(extra)` with `q0Anchor` in `extra` | no |\n| 3 | **`wrap_legacy(name, payload)`** with `q0Anchor` in `payload` | no |\n\nRoute 3 carries the payload's keys into `_extra_top_level` and out through\n`build()`, touching neither of the other two. Measured on `main`: **152\nproducers call `wrap_legacy`, and 22 of them set `q0Anchor` in the payload.**\n\n**The one live off-vocabulary producer travels route 3.**\n`codata_corpus_literal_scan.py` sets `\"q0Anchor\": \"not-applicable\"` at line 816\nand calls `.save()` with **no** `extra` at line 898 — so neither the guard that\nexists nor the `save(extra)` fix alone would ever have warned about it. I found\nthis by checking a claim I was about to make, having assumed it used route 2.\n\n### What this branch does now\n\nBoth remaining routes get the same warn-only call, deliberately reusing\n`_warn_unmappable_anchor` rather than writing a second policy:\n\n- `save(extra)` — checks `extra` only, so a producer that stamps *and* passes\n  `extra` warns exactly once (`stamp_staleness_metadata` warns only when\n  `\"q0Anchor\" not in payload`, so its own guard is already skipped in that case).\n- `wrap_legacy` — checks `payload` at entry, where `script_path` is in scope.\n\n**Verified, 9 cases across both routes**, in a scratchpad harness driving the real\n`WitnessBuilder` end to end (`build()`, the ephemeral-diff preserve logic, the\nfile write):\n\n    save(extra)   bad-prose / bad-other -> WARN     good-comp / good-indep -> silent\n                  no-extra / unrelated-key -> silent\n    wrap_legacy   bad -> WARN            good / absent -> silent\n\nIn every case the token is written to disk **unchanged** — the guards warn, they\ndo not mutate, matching #6654's decision exactly.\n\n### Still true, and still the point\n\nThe taxonomy row stands and is strengthened: the count in it should read **three\nentry points**, not two. `#6693` still holds\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md`, so the row is still\noffered rather than added.\n\n\n## ENUMERATED, not inspected — and there is a FOURTH route the library cannot reach\n\nThe correction above was found by inspection, which is how the two-vs-three\nerror happened in the first place. Enumerating instead:\n\n### The library surface is exactly three, and all three are now guarded\n\nEvery `WitnessBuilder` entry point that accepts a caller-supplied dict, by\nscanning the class for methods taking `payload` / `extra` / `witness`:\n\n    1555  wrap_legacy(name, payload, ...)        -> guarded (this branch)\n    1735  stamp_staleness_metadata(payload, ...) -> guarded (#6654)\n    2126  save(self, extra=None)                 -> guarded (this branch)\n\nThere is no fourth method. **3 of 3.** That figure is now enumerated rather\nthan believed, which is the whole point of redoing it this way.\n\n### Route 4: 23 producers bypass the library entirely\n\nProducers that write `\"q0Anchor\"` and never import or mention `WitnessBuilder`\n— they build a dict and `json.dump` it themselves. **No library guard can ever\nreach these**, because the library is not in the call path at all.\n\nMeasured on `main` at `6a9c2c44fb9`, and the narrowing matters:\n\n| | count |\n|---|---:|\n| files naming `\"q0Anchor\"` with no `WitnessBuilder` | 35 |\n| — of those, READERS (audits comparing the field) | 12 |\n| — **genuine hand-writers** (construct the key AND serialise) | **23** |\n\n**Quote 23, never 35.** The first number counts audit scripts like\n`q0_independence_checker.py` and `q0_pin_flip_test.py`, which *read* the field\nto check it. Counting a reader as a writer is the same defect this bean is\nabout, one level down, and I made it once before narrowing.\n\n**And 23 overstates the independence too:** 19 of them are the single\n`wlambda_covariance_epic_M1_*` family, so this is roughly five distinct\nauthoring decisions, not twenty-three. (Same inflation as the per-witness\nsampling AGENTS.md records, where 119 of 268 witnesses shared one producer.)\n\n### Route 4 is LATENT, not live\n\nEvery one of the 23 currently emits an in-vocabulary token — `proton` ×5,\n`independent` ×18. **Zero off-vocabulary.** So this is a gap in coverage, not a\ndefect to drain, and it is stated as such: nothing is broken there today.\n\nWhat it bounds is the claim this branch can make. The fix closes the arrival\nrate **for producers that use the library** — which is where all three\nhistorical off-vocabulary populations came from, including the one live\noffender. It does not and cannot close it for the 23, and a future refill could\narrive through them with nothing to say a word.\n\nThe honest options for route 4, none taken here: a static check in\n`q0_anchor_consistency_audit.py` keyed on the producer source rather than the\nwitness; migrating the 23 onto `wrap_legacy` (which exists for exactly this and\nis what `codata_corpus_literal_scan.py` already does); or leaving it, since it\nis clean and the audit already catches the *output* CI-failingly. Left for now\nbecause none of the three is this branch's scope and the last is defensible.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- **Round 93 (`litlfred/qou#8421`)**: Advanced in `feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1` (Commit 1 `53341df5af4d7e77e4fbee34d9b0bead3b0b6187`, Commit 2 `2f40c0d2d071ec6bb42d20002fb53171245df01c`, probe sha256 `3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c`).\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): All three library write routes are now guarded: witness.py save() normalises and warns on q0Anchor (~:2382-2391), wrap_legacy too (~:1810-1830). Route 4 (23 producers bypassing the library) is recorded as latent with zero off-vocabulary tokens; the bean judges that defensible.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-3ral/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Every witness guard sits on ONE of WitnessBuilder's two write paths: save(extra) validates nothing, and 124 producers use only that route</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3ral--every-witness-guard-sits-on-one-of-witnessbuilders.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3ral--every-witness-guard-sits-on-one-of-witnessbuilders.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3ral</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T21:23:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:08:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The class</h2>
+<p><code>WitnessBuilder</code> has <strong>two write entry points</strong>, and every guard added to it so
+far sits on exactly one of them:</p>
+<table>
+<thead>
+<tr>
+<th>route</th>
+<th>what runs on it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stamp_staleness_metadata(..., q0_anchor=…)</code> / <code>add_assertion(...)</code></td>
+<td>the guards — <code>_tolerance_literal</code> normalises a float tolerance to a string at <code>Assertion.to_dict</code>; <code>stamp_staleness_metadata</code> raises on <code>q0_anchor=True</code></td>
+</tr>
+<tr>
+<td><code>WitnessBuilder.save(extra)</code> and hand-built <code>json.dump</code></td>
+<td><strong>nothing</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>save(extra)</code> is three statements — <code>witness = self.build()</code>, <code>if extra: witness.update(extra)</code>, then write the file. There is no validation of any kind
+in it, and it is not a back door: the <code>witness.py</code> module header <strong>documents</strong>
+<code>save({"q0Anchor": "comparison", ...})</code> and <code>save({"q0Anchor": "independent", ...})</code> as the intended route for the two tokens that cannot be resolved from
+<code>computations/q0_anchor_manifest.json</code>.</p>
+<p>So a producer can be scrupulous on the guarded path and still emit whatever it
+likes on the unguarded one, and no detector keyed on the guarded path can see it.</p>
+<h2>Measured twice, in two unrelated fields, by two sessions that did not know</h2>
+<p><strong>Instance A — the assertion-tolerance guard (not mine; PR #6453, <code>qou-9tqx</code>).</strong>
+That session's own words: <em>"every tolerance guard here keys on the construction
+path. A producer that writes its payload by hand is invisible to it however
+careful it is elsewhere."</em> Their measurement: the float64 drain holds for 489 of
+499 witnesses and is <strong>structurally undoable</strong>, because <strong>26 of the 33</strong> producers
+carrying a float-literal <code>"tolerance":</code> hand-build their witness with <code>json.dump</code>
+and never construct an <code>Assertion</code>. Ten have already reverted. Cited as theirs,
+not re-measured here.</p>
+<p><strong>Instance B — the <code>q0Anchor</code> token vocabulary (mine).</strong> Measured on
+<code>origin/main</code> at <code>6b5df361ea5</code>:</p>
+<pre><code class="language-sh"># unguarded route: "q0Anchor": written as a dict-literal key
+git grep -l '"q0Anchor":' origin/main -- 'computations/**/*.py' | grep -v /audits/ | wc -l
+#   161
+# guarded route
+git grep -l 'q0_anchor *='  origin/main -- 'computations/**/*.py' | wc -l
+#   425
+# overlap
+#    37   -> 124 producers use the UNGUARDED route exclusively
+</code></pre>
+<p>The <code>q0Anchor</code> vocabulary is five tokens (<code>muon</code>, <code>proton</code>, <code>ambiguous</code>,
+<code>independent</code>, <code>comparison</code>) and is <strong>enforced on neither route</strong> — the guarded
+one at least rejects the boolean <code>q0_anchor=True</code>; <code>save(extra)</code> rejects nothing.</p>
+<h2>Why this is not merely tidiness: the refill is total</h2>
+<p><code>qou-eggf</code> was filed against 17 witnesses that put prose in the token field. Set
+difference over <code>*.witness.json</code> between <code>8ddfeaf1b7</code> (the commit it was filed
+against) and <code>origin/main</code> today, on the dominant string
+<code>'proton (experimental pin)'</code>:</p>
+<pre><code>15 out, 12 in, ZERO persisted
+</code></pre>
+<p>Not one original survives and not one current offender was there before. The
+population was <strong>replaced</strong>, not partially drained. Over that same window net
+stamped witnesses went 1494 -> 1785, so roughly <strong>4 % of newly-stamped witnesses
+arrive off-vocabulary</strong> — and the growth is concentrated in exactly the two
+tokens that must be typed by hand at the stamp site: <code>comparison</code> 5 -> 32
+(+540 %), <code>independent</code> 90 -> 136 (+51 %), against <code>proton</code> at +16 %. So the
+refill rate should be expected to <strong>rise</strong> as stamping adoption completes.</p>
+<h2>Proposed detector-blindness taxonomy row</h2>
+<p><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> had 26 rows at
+<code>6b5df361ea5</code>; PR #6693 adds six more (27–32), all of which key on the <em>shape of
+the data around a field</em>. None of the 32 is this class — the closest is row 21
+(<em>the GUARD's TYPE</em>), which is explicitly scoped to one measured mpmath-vs-sympy
+site and is about a helper a caller cannot invoke, not about a second write path
+that bypasses the helper entirely. Checked before writing this.</p>
+<table>
+<thead>
+<tr>
+<th>keys on</th>
+<th>therefore misses</th>
+<th>worked example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>the WRITE PATH</strong> — the guard is installed at one of <code>WitnessBuilder</code>'s two entry points</td>
+<td>a producer using the <strong>other</strong> entry point, however careful it is elsewhere — and for two of the five <code>q0Anchor</code> tokens the unguarded route is the <em>documented</em> one</td>
+<td>tolerance: 26 of 33 producers hand-build, drain structurally undoable (#6453); <code>q0Anchor</code>: <code>save(extra)</code> is a bare <code>dict.update</code>, 124 producers use it exclusively</td>
+</tr>
+</tbody>
+</table>
+<h2>Scope — what this bean deliberately does NOT do</h2>
+<ul>
+<li><strong>It does not add the guard.</strong> PR #6654 owns the <code>q0Anchor</code> producer drain and
+states explicitly that <em>"whether to add a write-time guard is a real design
+question"</em> and is not smuggling it in. That call is theirs. The blast radius
+datum is posted on that PR: after their drain, a hard raise breaks one test
+that asserts verbatim pass-through of <code>""</code> plus three runtime-computed sites.</li>
+<li><strong>It does not edit the taxonomy.</strong> PR #6693 is renumbering that file right now
+and is clean; a second PR touching the row count is a guaranteed conflict. The
+row above is written to be landed by whoever holds the file next — them in
+#6693, or me once it merges.</li>
+<li><strong>It does not touch <code>witness.py</code>.</strong> Two live PRs are working its neighbourhood.</li>
+</ul>
+<p><strong>Default if nothing is done:</strong> nothing breaks today. The <code>q0Anchor</code> gate stays
+red-on-arrival (which is <code>qou-z23u</code>'s thesis for why it gets skipped), the
+tolerance drain stays structurally undoable, and both classes keep refilling at
+a rate that rises with adoption.</p>
+<h2>UPDATE 2026-09-04 22:40 — the drain merged, a guard landed, and it is TWO paths short</h2>
+<p>Three things changed within the hour, and one of them corrects this bean.</p>
+<h3>1. #6654 merged, and it ANSWERED the design question rather than deferring it</h3>
+<p>This bean recorded that #6654 <em>"states outright that whether to add a write-time
+guard is a real design question"</em> and left it. It merged, and it <strong>added the
+guard</strong>: <code>_warn_unmappable_anchor</code> + <code>Q0_ANCHOR_VOCABULARY</code> in <code>witness.py</code>. The
+decision it reached is <strong>warn, never raise</strong>, for a reason worth preserving —
+stamping happens <em>after</em> the compute, several producers run tens of minutes and
+one past fifty, so discarding a run to correct a label is the worse trade. It
+cites the owner's 2026-08-25 decision against a blocking pre-commit hook as the
+same question already settled once.</p>
+<p><strong>So the design question is closed and it is not mine to re-open.</strong> What follows
+applies their decision; it does not revisit it.</p>
+<h3>2. Their drain worked: off-vocabulary witnesses 14 → 3</h3>
+<p>Re-measured on <code>main</code> at <code>6a9c2c44fb9</code> with the same command:</p>
+<table>
+<thead>
+<tr>
+<th>token</th>
+<th align="right">before</th>
+<th align="right">now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proton (experimental pin)</code></td>
+<td align="right">12</td>
+<td align="right"><strong>2</strong></td>
+</tr>
+<tr>
+<td><code>not-applicable</code></td>
+<td align="right">1</td>
+<td align="right"><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>none (exact symbolic identities in q)</code></td>
+<td align="right">1</td>
+<td align="right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>+540 %</code> / <code>+51 %</code> growth figures above are the state <em>before</em> this drain and
+should be read as historical, not current.</p>
+<h3>3. 🛑 CORRECTION TO THIS BEAN: there are THREE write paths, not two</h3>
+<p>The title and the whole argument above say <strong>two</strong>. Measured while checking
+whether the new guard reaches the remaining offenders — it does not, and finding
+out why turned up a route this bean did not know about:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>route</th>
+<th>guarded?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>stamp_staleness_metadata(payload, q0_anchor=…)</code></td>
+<td><strong>yes</strong> — <code>_warn_unmappable_anchor</code>, added by #6654</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>save(extra)</code> with <code>q0Anchor</code> in <code>extra</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong><code>wrap_legacy(name, payload)</code></strong> with <code>q0Anchor</code> in <code>payload</code></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Route 3 carries the payload's keys into <code>_extra_top_level</code> and out through
+<code>build()</code>, touching neither of the other two. Measured on <code>main</code>: <strong>152
+producers call <code>wrap_legacy</code>, and 22 of them set <code>q0Anchor</code> in the payload.</strong></p>
+<p><strong>The one live off-vocabulary producer travels route 3.</strong>
+<code>codata_corpus_literal_scan.py</code> sets <code>"q0Anchor": "not-applicable"</code> at line 816
+and calls <code>.save()</code> with <strong>no</strong> <code>extra</code> at line 898 — so neither the guard that
+exists nor the <code>save(extra)</code> fix alone would ever have warned about it. I found
+this by checking a claim I was about to make, having assumed it used route 2.</p>
+<h3>What this branch does now</h3>
+<p>Both remaining routes get the same warn-only call, deliberately reusing
+<code>_warn_unmappable_anchor</code> rather than writing a second policy:</p>
+<ul>
+<li><code>save(extra)</code> — checks <code>extra</code> only, so a producer that stamps <em>and</em> passes
+<code>extra</code> warns exactly once (<code>stamp_staleness_metadata</code> warns only when
+<code>"q0Anchor" not in payload</code>, so its own guard is already skipped in that case).</li>
+<li><code>wrap_legacy</code> — checks <code>payload</code> at entry, where <code>script_path</code> is in scope.</li>
+</ul>
+<p><strong>Verified, 9 cases across both routes</strong>, in a scratchpad harness driving the real
+<code>WitnessBuilder</code> end to end (<code>build()</code>, the ephemeral-diff preserve logic, the
+file write):</p>
+<pre><code>save(extra)   bad-prose / bad-other -> WARN     good-comp / good-indep -> silent
+              no-extra / unrelated-key -> silent
+wrap_legacy   bad -> WARN            good / absent -> silent
+</code></pre>
+<p>In every case the token is written to disk <strong>unchanged</strong> — the guards warn, they
+do not mutate, matching #6654's decision exactly.</p>
+<h3>Still true, and still the point</h3>
+<p>The taxonomy row stands and is strengthened: the count in it should read <strong>three
+entry points</strong>, not two. <code>#6693</code> still holds
+<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, so the row is still
+offered rather than added.</p>
+<h2>ENUMERATED, not inspected — and there is a FOURTH route the library cannot reach</h2>
+<p>The correction above was found by inspection, which is how the two-vs-three
+error happened in the first place. Enumerating instead:</p>
+<h3>The library surface is exactly three, and all three are now guarded</h3>
+<p>Every <code>WitnessBuilder</code> entry point that accepts a caller-supplied dict, by
+scanning the class for methods taking <code>payload</code> / <code>extra</code> / <code>witness</code>:</p>
+<pre><code>1555  wrap_legacy(name, payload, ...)        -> guarded (this branch)
+1735  stamp_staleness_metadata(payload, ...) -> guarded (#6654)
+2126  save(self, extra=None)                 -> guarded (this branch)
+</code></pre>
+<p>There is no fourth method. <strong>3 of 3.</strong> That figure is now enumerated rather
+than believed, which is the whole point of redoing it this way.</p>
+<h3>Route 4: 23 producers bypass the library entirely</h3>
+<p>Producers that write <code>"q0Anchor"</code> and never import or mention <code>WitnessBuilder</code>
+— they build a dict and <code>json.dump</code> it themselves. <strong>No library guard can ever
+reach these</strong>, because the library is not in the call path at all.</p>
+<p>Measured on <code>main</code> at <code>6a9c2c44fb9</code>, and the narrowing matters:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>files naming <code>"q0Anchor"</code> with no <code>WitnessBuilder</code></td>
+<td align="right">35</td>
+</tr>
+<tr>
+<td>— of those, READERS (audits comparing the field)</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>— <strong>genuine hand-writers</strong> (construct the key AND serialise)</td>
+<td align="right"><strong>23</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quote 23, never 35.</strong> The first number counts audit scripts like
+<code>q0_independence_checker.py</code> and <code>q0_pin_flip_test.py</code>, which <em>read</em> the field
+to check it. Counting a reader as a writer is the same defect this bean is
+about, one level down, and I made it once before narrowing.</p>
+<p><strong>And 23 overstates the independence too:</strong> 19 of them are the single
+<code>wlambda_covariance_epic_M1_*</code> family, so this is roughly five distinct
+authoring decisions, not twenty-three. (Same inflation as the per-witness
+sampling AGENTS.md records, where 119 of 268 witnesses shared one producer.)</p>
+<h3>Route 4 is LATENT, not live</h3>
+<p>Every one of the 23 currently emits an in-vocabulary token — <code>proton</code> ×5,
+<code>independent</code> ×18. <strong>Zero off-vocabulary.</strong> So this is a gap in coverage, not a
+defect to drain, and it is stated as such: nothing is broken there today.</p>
+<p>What it bounds is the claim this branch can make. The fix closes the arrival
+rate <strong>for producers that use the library</strong> — which is where all three
+historical off-vocabulary populations came from, including the one live
+offender. It does not and cannot close it for the 23, and a future refill could
+arrive through them with nothing to say a word.</p>
+<p>The honest options for route 4, none taken here: a static check in
+<code>q0_anchor_consistency_audit.py</code> keyed on the producer source rather than the
+witness; migrating the 23 onto <code>wrap_legacy</code> (which exists for exactly this and
+is what <code>codata_corpus_literal_scan.py</code> already does); or leaving it, since it
+is clean and the audit already catches the <em>output</em> CI-failingly. Left for now
+because none of the three is this branch's scope and the last is defensible.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li><strong>Round 93 (<code>litlfred/qou#8421</code>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code>, Commit 2 <code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
+</ul>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): All three library write routes are now guarded: witness.py save() normalises and warns on q0Anchor (<del>:2382-2391), wrap_legacy too (</del>:1810-1830). Route 4 (23 producers bypassing the library) is recorded as latent with zero off-vocabulary tokens; the bean judges that defensible.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

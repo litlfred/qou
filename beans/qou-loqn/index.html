@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact analysis: catalogue all bare_mass / intrinsic_mass occurrences needing change (qou-loqn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-loqn",
+  "dcterms:title": "Impact analysis: catalogue all bare_mass / intrinsic_mass occurrences needing change",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T19:09:25Z",
+  "dcterms:modified": "2026-11-29T10:25:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-loqn--impact-analysis-catalogue-all-bare-mass-intrinsic.md"
+  },
+  "dcterms:description": "## Impact Analysis Catalogue (`bare_mass` / `intrinsic_mass` / `bareMass` / `m_bare` across `folio/` and `computations/`, 2026-11-16 — PR #8160)\n\nScanned `origin/main` (`dc12b128ccc4bb1cccf496d04e3d548db0c4501a`) across `folio/` and `computations/` (excluding historical `.qa.json` logs):\n\n### 1. `bare_mass` (7 occurrences across 2 Lean files)\n| File | Lines | Symbol / Usage | Disposition / Action |\n|---|---|---|---|\n| `folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean` | `82, 99` (plus docstrings `11, 81, 91`) | `theorem bare_mass_invariance` | **Fixed in PR #8160 (`qou-tknh`):** renamed to `topological_mass_invariance` (with `@[deprecated]` `abbrev bare_mass_invariance`), matching `QOU/Torsion/antiparticle_crossing_reversal.lean` (`m_topological` / `impl_topological_mass_invariance`). |\n| `folio/quantum-observable-universe/observations/borromean-quark.lean` | `89, 93, 126, 129, 140` | `BorromeanQuark.bare_mass : ℝ → ℝ` field and instance | Tracked by sibling bean `qou-v266` / `qou-1fv0` (`rename bare_mass -> topological_mass in BorromeanQuark.lean + GapA4MuonBranching.lean`); note that the Lake modules `QOU/Observations/BorromeanQuark.lean` and `QOU/MassTheory/GapA4MuonBranching.lean` already renamed this field to `topological_mass`, leaving only the content-block sibling `observations/borromean-quark.lean`. |\n\n### 2. `intrinsic_mass` / `intrinsicMass` / `\"intrinsic mass\"` (0 identifier occurrences; 4 prose/comment occurrences)\n| File | Lines | Context | Disposition |\n|---|---|---|---|\n| `folio/quantum-observable-universe/lean/QOU/MassTheory/ElectronCountRigidity.lean` | `89` | Docstring: *\"There is no intrinsic mass in the formula: only the ratio `m/mₑ` is predicted.\"* | **Keep (correct negative statement):** explicitly states that QOU has no intrinsic mass. |\n| `computations/me_additive_term_structure.py` | `19, 195` | Docstring & print: *\"so mass in QOU is relational -- there is no intrinsic mass.\"* | **Keep (correct negative statement):** explicitly explains relational vs intrinsic mass. |\n| `computations/m_sym_error_budget.py` | `469` | Table header `\"intrinsic mass-in-u (ppQ)\"` | Refers to AME2020 atomic-mass-unit (`u`) uncertainty component in error budget; non-ontological. |\n\n### 3. `bareMass` (19 occurrences across 2 content-block sibling `.lean` files)\n| File | Lines | Symbol / Usage | Disposition |\n|---|---|---|---|\n| `folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean` | `87, 91, 99, 101, 104-106, 152-153, 202, 211, 216, 239-241` | `axiom bareMass : KnotDiagram → R_q`, `bareMass_R{1,2,3}_invariant`, `class BorromeanQuark (bareMass : ℝ → ℝ)` | Content-block sibling of `reidemeister-mass-invariance.md` (which contrasts single-knot topological mass against multi-knot binding energy under R-I/II/III). Candidate for follow-up rename `bareMass -> topologicalMass` paired with prose update in `reidemeister-mass-invariance.md` (`83-103`, `24, 108, 116`). |\n| `folio/quantum-observable-universe/predicted-spectra/hydrogen-shell-writhe.lean` | `61, 65, 74, 76` | `BorromeanQuark.bareMass : ℝ → ℝ`, `bareMass_pos` | Content-block sibling; candidate for follow-up rename `bareMass -> topologicalMass` alongside `observations/borromean-quark.lean` (`qou-v266`). |\n\n### 4. `m_bare` / `*_bare` (22 occurrences)\n- **Coupling & Markov-trace undressed vs $\\delta_q$-dressed quantities (NOT bare mass):**\n  - `folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean:131,169,180` (`alpha_em_bare`: undressed electromagnetic coupling before $\\delta_q$ dressing — keep).\n  - `computations/alpha_basis_knot_couplings.py:172`, `computations/probes/substrate_consistency_window_q_from_alpha_em_probe.py:182` (`inv_alpha_em_bare`, `q_from_bare_alpha_*` — bare EM coupling, keep).\n  - `computations/delta_q_decoration.py:315,321` & `computations/yekutieli_volume_join.py:501` (`trM_bare`, `log_abs_trM_bare` — undressed Markov trace before $\\delta_q$ decoration, keep).\n  - False-positive substring matches on `barEven`: `BarParityClusterObstruction.lean:22,48` (`sym_barEven`), `BarParityRankOne.lean:245` (`qIntSym_barEven`), `trefoil_octahedral_shape_from_rep_probe.py:110` (`boost_norm_barEven2_minus_barOdd2`).\n\n### 5. Prose `\"bare mass\"` occurrences in `folio/` and `computations/` (26 lines)\n- **Fixed in PR #8160 (`qou-tknh`):** `folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean:11,81,91` updated to `\"topological (relational) mass\"`.\n- **Remaining prose occurrences (distinguishing torus-knot zero-volume / single-knot mass from binding energy):**\n  - `folio/quantum-observable-universe/brings-surface/torus-knot-generators-interpretation.md:4`\n  - `folio/quantum-observable-universe/knots-particles-confinement/binding-knots-visual-inventory.md:7`\n  - `folio/quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary.md:24`\n  - `folio/quantum-observable-universe/knots-particles-confinement/knot-particle-generation-consequences.md:3`\n  - `folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.lean:20`\n  - `folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.{lean,md}`\n  - `folio/quantum-observable-universe/observations/electron-immortality.md:22`\n  - `computations/deuteron_from_scratch_ledger.py:169,579`, `computations/knot-particle-generation.py:148,154,327`, `computations/DERIVATION-STATUS.md:308`\n  - Note: `folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md:36` uses `\"bare mass number $A$\"` (standard nuclear physics nucleon count $A$, not bare mass — keep).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-loqn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Impact analysis: catalogue all bare_mass / intrinsic_mass occurrences needing change</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-loqn--impact-analysis-catalogue-all-bare-mass-intrinsic.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-loqn--impact-analysis-catalogue-all-bare-mass-intrinsic.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-loqn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-04T19:09:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:11Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Impact Analysis Catalogue (<code>bare_mass</code> / <code>intrinsic_mass</code> / <code>bareMass</code> / <code>m_bare</code> across <code>folio/</code> and <code>computations/</code>, 2026-11-16 — PR #8160)</h2>
+<p>Scanned <code>origin/main</code> (<code>dc12b128ccc4bb1cccf496d04e3d548db0c4501a</code>) across <code>folio/</code> and <code>computations/</code> (excluding historical <code>.qa.json</code> logs):</p>
+<h3>1. <code>bare_mass</code> (7 occurrences across 2 Lean files)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Symbol / Usage</th>
+<th>Disposition / Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean</code></td>
+<td><code>82, 99</code> (plus docstrings <code>11, 81, 91</code>)</td>
+<td><code>theorem bare_mass_invariance</code></td>
+<td><strong>Fixed in PR #8160 (<code>qou-tknh</code>):</strong> renamed to <code>topological_mass_invariance</code> (with <code>@[deprecated]</code> <code>abbrev bare_mass_invariance</code>), matching <code>QOU/Torsion/antiparticle_crossing_reversal.lean</code> (<code>m_topological</code> / <code>impl_topological_mass_invariance</code>).</td>
+</tr>
+<tr>
+<td><code>folio/quantum-observable-universe/observations/borromean-quark.lean</code></td>
+<td><code>89, 93, 126, 129, 140</code></td>
+<td><code>BorromeanQuark.bare_mass : ℝ → ℝ</code> field and instance</td>
+<td>Tracked by sibling bean <code>qou-v266</code> / <code>qou-1fv0</code> (<code>rename bare_mass -> topological_mass in BorromeanQuark.lean + GapA4MuonBranching.lean</code>); note that the Lake modules <code>QOU/Observations/BorromeanQuark.lean</code> and <code>QOU/MassTheory/GapA4MuonBranching.lean</code> already renamed this field to <code>topological_mass</code>, leaving only the content-block sibling <code>observations/borromean-quark.lean</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>2. <code>intrinsic_mass</code> / <code>intrinsicMass</code> / <code>"intrinsic mass"</code> (0 identifier occurrences; 4 prose/comment occurrences)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Context</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folio/quantum-observable-universe/lean/QOU/MassTheory/ElectronCountRigidity.lean</code></td>
+<td><code>89</code></td>
+<td>Docstring: <em>"There is no intrinsic mass in the formula: only the ratio <code>m/mₑ</code> is predicted."</em></td>
+<td><strong>Keep (correct negative statement):</strong> explicitly states that QOU has no intrinsic mass.</td>
+</tr>
+<tr>
+<td><code>computations/me_additive_term_structure.py</code></td>
+<td><code>19, 195</code></td>
+<td>Docstring &#x26; print: <em>"so mass in QOU is relational -- there is no intrinsic mass."</em></td>
+<td><strong>Keep (correct negative statement):</strong> explicitly explains relational vs intrinsic mass.</td>
+</tr>
+<tr>
+<td><code>computations/m_sym_error_budget.py</code></td>
+<td><code>469</code></td>
+<td>Table header <code>"intrinsic mass-in-u (ppQ)"</code></td>
+<td>Refers to AME2020 atomic-mass-unit (<code>u</code>) uncertainty component in error budget; non-ontological.</td>
+</tr>
+</tbody>
+</table>
+<h3>3. <code>bareMass</code> (19 occurrences across 2 content-block sibling <code>.lean</code> files)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Symbol / Usage</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean</code></td>
+<td><code>87, 91, 99, 101, 104-106, 152-153, 202, 211, 216, 239-241</code></td>
+<td><code>axiom bareMass : KnotDiagram → R_q</code>, <code>bareMass_R{1,2,3}_invariant</code>, <code>class BorromeanQuark (bareMass : ℝ → ℝ)</code></td>
+<td>Content-block sibling of <code>reidemeister-mass-invariance.md</code> (which contrasts single-knot topological mass against multi-knot binding energy under R-I/II/III). Candidate for follow-up rename <code>bareMass -> topologicalMass</code> paired with prose update in <code>reidemeister-mass-invariance.md</code> (<code>83-103</code>, <code>24, 108, 116</code>).</td>
+</tr>
+<tr>
+<td><code>folio/quantum-observable-universe/predicted-spectra/hydrogen-shell-writhe.lean</code></td>
+<td><code>61, 65, 74, 76</code></td>
+<td><code>BorromeanQuark.bareMass : ℝ → ℝ</code>, <code>bareMass_pos</code></td>
+<td>Content-block sibling; candidate for follow-up rename <code>bareMass -> topologicalMass</code> alongside <code>observations/borromean-quark.lean</code> (<code>qou-v266</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3>4. <code>m_bare</code> / <code>*_bare</code> (22 occurrences)</h3>
+<ul>
+<li><strong>Coupling &#x26; Markov-trace undressed vs $\delta_q$-dressed quantities (NOT bare mass):</strong>
+<ul>
+<li><code>folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean:131,169,180</code> (<code>alpha_em_bare</code>: undressed electromagnetic coupling before $\delta_q$ dressing — keep).</li>
+<li><code>computations/alpha_basis_knot_couplings.py:172</code>, <code>computations/probes/substrate_consistency_window_q_from_alpha_em_probe.py:182</code> (<code>inv_alpha_em_bare</code>, <code>q_from_bare_alpha_*</code> — bare EM coupling, keep).</li>
+<li><code>computations/delta_q_decoration.py:315,321</code> &#x26; <code>computations/yekutieli_volume_join.py:501</code> (<code>trM_bare</code>, <code>log_abs_trM_bare</code> — undressed Markov trace before $\delta_q$ decoration, keep).</li>
+<li>False-positive substring matches on <code>barEven</code>: <code>BarParityClusterObstruction.lean:22,48</code> (<code>sym_barEven</code>), <code>BarParityRankOne.lean:245</code> (<code>qIntSym_barEven</code>), <code>trefoil_octahedral_shape_from_rep_probe.py:110</code> (<code>boost_norm_barEven2_minus_barOdd2</code>).</li>
+</ul>
+</li>
+</ul>
+<h3>5. Prose <code>"bare mass"</code> occurrences in <code>folio/</code> and <code>computations/</code> (26 lines)</h3>
+<ul>
+<li><strong>Fixed in PR #8160 (<code>qou-tknh</code>):</strong> <code>folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean:11,81,91</code> updated to <code>"topological (relational) mass"</code>.</li>
+<li><strong>Remaining prose occurrences (distinguishing torus-knot zero-volume / single-knot mass from binding energy):</strong>
+<ul>
+<li><code>folio/quantum-observable-universe/brings-surface/torus-knot-generators-interpretation.md:4</code></li>
+<li><code>folio/quantum-observable-universe/knots-particles-confinement/binding-knots-visual-inventory.md:7</code></li>
+<li><code>folio/quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary.md:24</code></li>
+<li><code>folio/quantum-observable-universe/knots-particles-confinement/knot-particle-generation-consequences.md:3</code></li>
+<li><code>folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.lean:20</code></li>
+<li><code>folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.{lean,md}</code></li>
+<li><code>folio/quantum-observable-universe/observations/electron-immortality.md:22</code></li>
+<li><code>computations/deuteron_from_scratch_ledger.py:169,579</code>, <code>computations/knot-particle-generation.py:148,154,327</code>, <code>computations/DERIVATION-STATUS.md:308</code></li>
+<li>Note: <code>folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md:36</code> uses <code>"bare mass number $A$"</code> (standard nuclear physics nucleon count $A$, not bare mass — keep).</li>
+</ul>
+</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

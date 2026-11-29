@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytic / transcendental stratification (qou-dk7p)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dk7p",
+  "dcterms:title": "Analytic / transcendental stratification",
+  "schema:additionalType": "milestone",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-27T14:50:12Z",
+  "dcterms:modified": "2026-11-29T10:35:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md"
+  },
+  "dcterms:description": "Owner request (Carl/litlfred, 2026-11-27, verbatim): \"open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic\"\n\nTracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definitions, Float) with constructive/algebraic ones (generic rings, Q(q), Laurent/Habiro, formal power series, h-adic, Hecke/TL, combinatorics). Nothing here is a ruling; each child waits on the owner's option pick (ASK-FIRST rule 2026-09-07), except Float removal (precision exemption).\n\nDiscussion doc (options numbered item.option): https://claude.ai/artifact/HSigAfgC55NiGZeB7KgkXd\nProject thread: \"Move QOU toward constructive algebraic arguments\".\n\n## Baseline (measured 2026-11-27 on main 6aaf7e77b, lean tree folio/quantum-observable-universe/lean, 2143 files / 438k lines)\n- files mentioning R: 1157; C: 320; Tendsto: 59; interval integral: 69; tsum/Summable/HasSum: 52; Classical.choose/Exists.choose: 26; Float: 3.\n- scripts/check-base-ring.ts --sweep folio/quantum-observable-universe: 1177/1264 pass, 87 warn, 800 hits (gratuitous R/C on algebraic side of the wall).\n- Paper blocks with analytic language: mass-theory 214/878, quantum-observable-universes 92/338, appendix-surreals 79/123, fluid-dynamics 63/117, brings-surface 58/201, mass-endomorphism 50/139.\nBASELINE: re-measure before quoting.\n\n## Ranked items (children)\n1. Goal #1 MI-integral via continuous KZ / Drinfeld-Kohno (qou-ywyq) -> discrete or formal h-adic KZ.\n2. Mass as norm, binding as log (def:mass-identity, qou-2pnv) -> value in Q(q), norm/log only at comparison.\n3. 87 base-ring warnings -> drain by chapter or ratchet.\n4. Hyperbolic volume by real integrals (101 files) -> Bloch-group class / exact gluing variety.\n5. Dilog/Stokes/Borel asymptotics (129 files) -> Habiro ring, formal series.\n6. Moment problems / q-CLT (26 files) -> combinatorial moments (Touchard-Riordan, RSK).\n7. Hyperreal/surreal transfer (10 files, hypr) -> h-adic inverse limits or Q((eps)).\n8. Fluid dynamics q-NS (45 files) -> fence as analytic chapter, or q-difference lattice.\n9. Classical.choose in model definitions; Float in 3 files.\n\nRelated: knot-volume thread (analytic squeeze), dilog-Bloch thread (algebraic Bloch group), observer-intent thread (h-adic).\n\n\n\n## 2026-11-29 — batches S2 (#10286) and S2d (#10291) merged\nS2b (#10292) still open; transcendental-boundary-baseline.json lists 316 modules. Items 1-9 still wait on owner options."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dk7p/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Analytic / transcendental stratification</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dk7p</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>milestone</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-134z/">Constructive 7: replace hyperreal/surreal limit transfer with h-adic inverse limits</a> <code>qou-134z</code></li><li><a href="../qou-28qh/">5.1 Habiro re-derivation of Kashaev invariants</a> <code>qou-28qh</code></li><li><a href="../qou-38vi/">base-ring audit: Haar files use Field for intrinsic division (accepted, warn-only)</a> <code>qou-38vi</code></li><li><a href="../qou-3fdg/">Constructive: rational Drinfeld associator existence (Bar-Natan descent, then algebraic obstruction)</a> <code>qou-3fdg</code></li><li><a href="../qou-5o1v/">Constructive 2: mass valued in Q(q); norm and log only at comparison</a> <code>qou-5o1v</code></li><li><a href="../qou-5ufw/">Constructive 1: Goal #1 MI-integral without continuous KZ (discrete or formal h-adic associator)</a> <code>qou-5ufw</code></li><li><a href="../qou-68a4/">Boundary: move MathlibExt/CechLocalLog.lean under QOU/Transcendental (or drop analytic imports)</a> <code>qou-68a4</code></li><li><a href="../qou-6a2z/">base-ring-audit post-merge findings: 5 new files add Field on the algebraic side</a> <code>qou-6a2z</code></li><li><a href="../qou-8318/">Constructive 3: drain 87 base-ring warnings (gratuitous R/C on algebraic side)</a> <code>qou-8318</code></li><li><a href="../qou-9d8p/">Constructive 9: computable model-quantity definitions; remove Float</a> <code>qou-9d8p</code></li><li><a href="../qou-e1uf/">Constructive 6: moments and q-CLT as combinatorial identities</a> <code>qou-e1uf</code></li><li><a href="../qou-gfsr/">Constructive 5: dilog/Stokes/Borel asymptotics as Habiro-ring and formal-series statements</a> <code>qou-gfsr</code></li><li><a href="../qou-gvuu/">Constructive 8: fence fluid-dynamics (q-NS) as analytic chapter or q-difference lattice</a> <code>qou-gvuu</code></li><li><a href="../qou-pc7n/">Constructive: per-N positivity certificates for the volume conjecture in Q(zeta_N)+</a> <code>qou-pc7n</code></li><li><a href="../qou-qcip/">Constructive 4: hyperbolic volume via Bloch-group class instead of real integrals</a> <code>qou-qcip</code></li><li><a href="../qou-rc4t/">Constructive: real-closed (Tarski) route for finite-N comparisons</a> <code>qou-rc4t</code></li><li><a href="../qou-s5qs/">5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route</a> <code>qou-s5qs</code></li><li><a href="../qou-sihb/">Faddeev Phi_b state-integral holomorphic blocks, qou-values MPFR binary splitting &amp; Huygens-Abel-Catalan bridge</a> <code>qou-sihb</code></li><li><a href="../qou-tr5s/">Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics</a> <code>qou-tr5s</code></li><li><a href="../qou-w4la/">Push QOU Lean decls to generic R (§7c base-ring)</a> <code>qou-w4la</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-27T14:50:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:35:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"</p>
+<p>Tracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definitions, Float) with constructive/algebraic ones (generic rings, Q(q), Laurent/Habiro, formal power series, h-adic, Hecke/TL, combinatorics). Nothing here is a ruling; each child waits on the owner's option pick (ASK-FIRST rule 2026-09-07), except Float removal (precision exemption).</p>
+<p>Discussion doc (options numbered item.option): <a href="https://claude.ai/artifact/HSigAfgC55NiGZeB7KgkXd">https://claude.ai/artifact/HSigAfgC55NiGZeB7KgkXd</a>
+Project thread: "Move QOU toward constructive algebraic arguments".</p>
+<h2>Baseline (measured 2026-11-27 on main 6aaf7e77b, lean tree folio/quantum-observable-universe/lean, 2143 files / 438k lines)</h2>
+<ul>
+<li>files mentioning R: 1157; C: 320; Tendsto: 59; interval integral: 69; tsum/Summable/HasSum: 52; Classical.choose/Exists.choose: 26; Float: 3.</li>
+<li>scripts/check-base-ring.ts --sweep folio/quantum-observable-universe: 1177/1264 pass, 87 warn, 800 hits (gratuitous R/C on algebraic side of the wall).</li>
+<li>Paper blocks with analytic language: mass-theory 214/878, quantum-observable-universes 92/338, appendix-surreals 79/123, fluid-dynamics 63/117, brings-surface 58/201, mass-endomorphism 50/139.
+BASELINE: re-measure before quoting.</li>
+</ul>
+<h2>Ranked items (children)</h2>
+<ol>
+<li>Goal #1 MI-integral via continuous KZ / Drinfeld-Kohno (qou-ywyq) -> discrete or formal h-adic KZ.</li>
+<li>Mass as norm, binding as log (def:mass-identity, qou-2pnv) -> value in Q(q), norm/log only at comparison.</li>
+<li>87 base-ring warnings -> drain by chapter or ratchet.</li>
+<li>Hyperbolic volume by real integrals (101 files) -> Bloch-group class / exact gluing variety.</li>
+<li>Dilog/Stokes/Borel asymptotics (129 files) -> Habiro ring, formal series.</li>
+<li>Moment problems / q-CLT (26 files) -> combinatorial moments (Touchard-Riordan, RSK).</li>
+<li>Hyperreal/surreal transfer (10 files, hypr) -> h-adic inverse limits or Q((eps)).</li>
+<li>Fluid dynamics q-NS (45 files) -> fence as analytic chapter, or q-difference lattice.</li>
+<li>Classical.choose in model definitions; Float in 3 files.</li>
+</ol>
+<p>Related: knot-volume thread (analytic squeeze), dilog-Bloch thread (algebraic Bloch group), observer-intent thread (h-adic).</p>
+<h2>2026-11-29 — batches S2 (#10286) and S2d (#10291) merged</h2>
+<p>S2b (#10292) still open; transcendental-boundary-baseline.json lists 316 modules. Items 1-9 still wait on owner options.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry (qou-ys29)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ys29",
+  "dcterms:title": "T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-04T10:18:37Z",
+  "dcterms:modified": "2026-11-22T21:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ys29--t3h-fano-plane-from-genus-3-restriction-of-bring-s.md"
+  },
+  "dcterms:description": "CONJECTURED DERIVATION CHAIN (user insight, 2026-08-04):\n\nSM fermions exhaust at genus 3 (unmapped-torus-knots.md: \"Standard Model\nfermions exhaust at genus 3\"). The tau T(2,7) and charm are the genus-3\nmatter generators. The natural automorphism group of genus-3 curves is\nPSL(2,7) = GL(3,F_2) = Aut(Fano plane) (168 elements; Klein quartic is\nthe Hurwitz surface at genus 3). The Fano plane encodes the octonion\nmultiplication table (7 imaginary units, 7 lines, each line = associative\ntriple). And Stab_{G_2}(e) = SU(3) is already proved (color-su3-from-g2).\n\nSo the chain is:\n  Bring (genus 4, S_5) ⊃ genus-3 Seifert surfaces\n  → PSL(2,7) = Aut(Klein quartic) = Aut(Fano)\n  → Fano plane = octonion multiplication table\n  → G_2 = Aut(O) ⊃ SU(3) = Stab(e)\n  → color SU(3) DERIVED from Bring geometry\n\nIf this works, it replaces the current \"import octonions ad hoc\" with a\ngeometric derivation: the octonionic structure IS the genus-3 restriction\nof the Bring surface's coordinate system.\n\nSPECIFIC TESTS:\n1. Does the genus-3 Seifert surface of T(2,7) embed in Bring's genus-4\n   surface as a codimension-1 subsurface? (Topologically: genus 4 → genus 3\n   by pinching one handle.)\n2. Does the S_5 symmetry of Bring restrict on the genus-3 subsurface to a\n   subgroup containing PSL(2,7)? Note: |PSL(2,7)| = 168, |S_5| = 120, so\n   PSL(2,7) is NOT a subgroup of S_5. This is a potential obstruction.\n   Alternative: the genus-3 surface may not inherit Bring's S_5 but carry\n   its OWN PSL(2,7) symmetry.\n3. Do the 7 genus-3 torus-knot generators (the 7 imaginary octonion units)\n   map to the 7 points of the Fano plane under the Klein quartic's\n   automorphisms?\n4. Does the associator structure (the Fano lines = associative triples)\n   reproduce the octonionic multiplication table?\n\nANTI-FITTING: The chain must be a DERIVATION, not a coincidence. The key\ntest: does the genus-3 restriction of Bring force PSL(2,7) structure, or\nis PSL(2,7) merely compatible? If forced → derivation. If merely\ncompatible → numerology.\n\nOBSTRUCTION RESOLVED (web research 2026-08-04):\n|PSL(2,7)| = 168 > |S_5| = 120, so PSL(2,7) is NOT a subgroup of S_5.\nBUT: S_4 (order 24) is a MAXIMAL subgroup of BOTH S_5 AND PSL(2,7)!\n  - In S_5: S_4 = point-stabilizer (index 5)\n  - In PSL(2,7): S_4 = point/line-stabilizer of Fano (index 7)\n  - S_4 is the BRIDGE between the two symmetry groups\n\nDEGENERATION MECHANISM (Harris-Morrison, moduli theory):\nPinching an S_4-invariant 1-cycle on Bring (g=4) → nodal genus-3 curve.\nThe S_4 symmetry survives. The normalized genus-3 limit can then enhance\nto full PSL(2,7) = Hurwitz-maximal at g=3 (the Klein quartic IS the\nmaximal curve at genus 3).\n\nADDITIONAL FINDING: PSL(2,7) embeds directly as a FINITE SUBGROUP of\nSU(3) (the Blichfeldt group of order 168). This means the Fano-plane\nsymmetry doesn't just \"correspond to\" color SU(3) — it SITS INSIDE it.\n\nREVISED CHAIN:\n  Bring (g=4, S_5) → pinch S_4-invariant cycle → genus-3 nodal curve\n  ↓ (normalize: S_4 symmetry survives)\n  genus-3 curve with S_4 → enhances to PSL(2,7) (Hurwitz maximum)\n  ↓ (PSL(2,7) = GL(3,F_2) = Aut(Fano))\n  Fano plane structure → octonion multiplication (det3, Lean-proved)\n  ↓ (PSL(2,7) ⊂ SU(3) as Blichfeldt group)\n  color SU(3) DERIVED from Bring degeneration\n\n\nRELATED: T3d (octonion G_2 route), T3b (distinct-fibre groupoid),\nfivefold-symmetry-table row 3 (\"Borromean B_3 (color SU(3))\").\n\nCORPUS EVIDENCE ALREADY PRESENT:\n\n1. OctonionCocycle.lean (BringsSurface module!) — det3 invariant under\n   GL(3,F_2) = PSL(2,7). Line 80: \"the concrete tie between the (Z/2)^3\n   octonion sign structure and the genus-3 (Klein-quartic, PSL(2,7)=Fano)\n   home of the octonion product.\" The Lean proof is sorry-free.\n\n2. docs/audits/2026-07-12-octonion-recovery-from-genus4-analysis.md §95:\n   \"The natural *surface* home of the full octonion product is genus 3 —\n   the Klein quartic, Aut = PSL(2,7) (order 168) = the Fano-plane /\n   octonion-multiplication symmetry, which does have a 7-dim irrep.\"\n\n3. Same audit EXCLUDES the direct S_5-equivariant route:\n   - H^1(Sigma_4)^{S_5} = 0, so no S_5-invariant line exists (can't be 1 of O)\n   - S_5 irreps are {1,4,5,6} — no 7, so Im(O) can't carry S_5 irrep\n   - H^1(Sigma_4) = 4+4 as S_5-module, not 1+7\n\n4. The audit identifies TWO routes to full O:\n   a. McKay/E_8 route: A_5 → E_8 → integral octonions (lattice level)\n   b. Colour → G_2 extension: extend SU(3) to full G_2 via G_2/SU(3)=S^6\n\n5. jet-planck-steps-table2-data.md: Step 7 (septic) = genus 3 = tau + charm.\n   SM fermions exhaust at genus 3 (unmapped-torus-knots.md line 19).\n\nKEY INSIGHT (user 2026-08-04): The genus-3 Seifert surfaces of the particle\nknots (T(2,7) etc.) might not need to \"inherit\" S_5 from Bring at all.\nThey live as SUBSURFACES of Bring but carry their OWN PSL(2,7) symmetry\n(the natural symmetry of genus-3 curves). The question is whether the\n*embedding* of the genus-3 subsurface into Bring's coordinate system\nmakes the Fano structure computable from Bring data.\n\nREFINED CHAIN:\n  Bring (g=4, S_5) contains genus-3 subsurfaces (Seifert surfaces)\n  ↓ (embedding, not restriction of S_5)\n  genus-3 surface carries its own PSL(2,7) = Aut(Fano)\n  ↓ (Albuquerque-Majid: O = R_F[(Z/2)^3], dF = det3)\n  det3 invariant under GL(3,F_2) = PSL(2,7) [Lean: sorry-free]\n  ↓ (Günaydin-Gürsey: fix e → SU(3))\n  color SU(3) = Stab_{G_2}(e) DERIVED\n\nCONTRAST WITH McKay ROUTE:\n  Bring S_5 → A_5 → binary icosahedral 2I → McKay → E_8 → integral O\n  (lattice level, not surface level; longer chain but theorem-backed)\n\nThe genus-3 route is MORE DIRECT but LESS THEOREM-BACKED. The McKay route\nhas each step proved. The genus-3 route needs test 1 (embedding exists)\nand the PSL(2,7) structure to be computable from Bring coordinates.\n\nCOMPUTATIONAL PROGRESS (2026-08-04, session 2):\n\n1. PSL(2,7) irreps verified: {1, 3, 3̄, 6, 7, 8}\n   ∑d² = 1+9+9+36+49+64 = 168 = |G| ✓\n   (computations/psl27_irrep_verification.py + witness)\n\n2. S₄ Fano action verified: (computations/s4_fano_action.py)\n   - S₄ = Stab(pt) in PSL(2,7), |S₄| = 24 ✓\n   - S₄ acts TRANSITIVELY on 3 lines through fixed point\n   - S₄ acts TRANSITIVELY on 4 lines NOT through fixed point\n   - S₄ acts TRANSITIVELY on 6 remaining points\n   - 3 local lines PARTITION 6 remaining pts into 3 PAIRS\n\n   KEY RESULT: S₄ preserves the \"local Fano\" at the fixed point.\n   The 3 local lines encode the 3 octonion triples through that\n   imaginary unit. S₄ permutes these triples transitively.\n\n3. Content block updated: color-su3-from-g2.md now includes the\n   PSL(2,7) irrep dimensions and physical interpretation.\n\nREMAINING OPEN QUESTIONS:\n- Does pinching an S₄-invariant 1-cycle on Bring (g=4) actually\n  produce a genus-3 nodal curve? (Algebraic geometry, not computed)\n- Does the normalized genus-3 limit enhance S₄ → PSL(2,7)?\n  (Expected: the Klein quartic is Hurwitz-maximal at g=3)\n- Is the Seifert surface of T(2,7) a literal subsurface of Bring?\n  (Topological, needs separate investigation)\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Progress Update — 2026-11-16 (`litlfred/qou#8149`, `e824457ca8e0ff4e0b85644c5478eebd2c3c8d56`)\n\n- **Lean 4 formalization (`folio/quantum-observable-universe/lean/QOU/Eightfold/G2IsotropyComplexThreefold.lean`, `0` `sorry`, wired into `QOU.lean`)**:\n  - Proves `bring_klein_s4_order_bridge`: $\\gcd(|S_5|=120, |\\mathrm{PSL}_2(\\mathbb{F}_7)|=168) = 24 = |S_4|$, $\\neg(168 \\mid 120)$, $\\neg(7 \\mid 120)$ (formalizing the exact group-order obstruction preventing $\\mathrm{PSL}_2(\\mathbb{F}_7)$ from embedding into $\\mathrm{Aut}(\\Sigma_{\\mathrm{Bring}}) = S_5$), $[\\mathrm{PSL}_2(\\mathbb{F}_7) : S_4] = 7$ (Fano points/lines), and $[S_5 : S_4] = 5$ (Bring covering sheets).\n  - Proves `fano_local_nonlocal_line_partition`: fixing $e_1$ splits the 7 Fano lines into `3` local lines through $e_1$ (which form the 3 complex lines of $W \\cong \\mathbb{C}^3$ under $J = L_{e_1}$) and `4` non-local lines disjoint from $e_1$ ($3 + 4 = 7$).\n- **Probe & Witness (`computations/probes/ribbon_twist_z6_hypercharge_hirzebruch_probe.py` + `ribbon-twist-z6-hypercharge-hirzebruch.witness.json`)**: `allPassed: true` (`q0Anchor: \"independent\"`).\n\n\n\n## Progress Update (2026-11-19)\nWave-6B 80-dps probe `bring_fano_octonion_blichfeldt_su3_probe.py` (`scriptHash = 016e4e86c0bb`) Red-Team PASSED (`0` blockers); companion Lean module `QOU/Eightfold/BringGenusThreeFanoOctonionAndBlichfeldtSU3.lean` (`1,302` lines) completing verification.\n\n## Resolution (2026-11-19)\n\nCompleted (`0 sorry, 0 axiom`, Red-Team UNCONDITIONAL PASS): `QOU/Eightfold/BringGenusThreeFanoOctonionAndBlichfeldtSU3.lean` (1,506 lines) + 80-dps `bring_fano_octonion_blichfeldt_su3_probe.py` proving Bring genus-3 pinch obstruction (`168 ∤ 120`), unique maximal `S_4` point/line-stabilizer bridge (`|S_4| = 24`), Hurwitz `PSL(2,7) ≅ GL(3, F_2)` Fano plane & signed octonion multiplication table, and Blichfeldt `Sigma(360 x 3) ⊂ SU(3)_c`.\n\n## Reopened (owner instruction 2026-11-20, via W12)\nThis bean was set to completed by local commits on `cat/cat-harness/beans` (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, `litlfred@fenugreek.home`, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.\nThe work existed on PR #8149, closed unmerged 2026-11-20 (W4 batch, CLOSE-VACUOUS). W12 read `G2IsotropyComplexThreefold.lean`: a hand-built Int 6-vector with J = L_{e1} written by coordinates, Fano lines entered as a list, and `gcd(120,168) = 24` as the \"S4 bridge\". Nothing is derived from the genus-3 restriction of Bring's surface, which is this bean's subject. Not ported.\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nRESCOPE (priority critical → low). Three problems. (1) Retired premise: the chain starts from 'SM fermions exhaust at genus 3; tau T(2,7) and charm are the genus-3 generators', i.e. the T(2,n) torus-knot tower as the matter family. Since 2026-11-21/22 the electron is σ₀σ₁σ₀ ∈ B₃ with Hopf closure and the T(2,n) tower is the backup family only (owner-rulings.md row 'rem:torus-knot-generators-interpretation updated to the 11-21 electron'). So the bean is conditional on the backup family. (2) Selection, not derivation: the step 'genus-3 curve with S₄ enhances to PSL(2,7)' is not forced. Smooth plane quartics with an S₄ action form the one-parameter pencil x⁴+y⁴+z⁴ + a(x²y²+y²z²+z²x²); the Klein quartic is one member of it (as is the Fermat quartic, with a larger group). Picking the Klein member is choosing the object that gives the answer, which the NO FITTING section forbids. (3) The bean's own anti-fit test ('forced or merely compatible?') is answered by (2): compatible only. Also 168 ∤ 120 rules out restriction, and Blichfeldt PSL(2,7) ⊂ SU(3) is a fact about SU(3), not a derivation of it. Corrected question, if kept: is there a mechanism on Bring's genus-4 surface that FORCES the Klein member of the S₄-invariant quartic pencil (e.g. a degeneration whose limit is pinned without choosing a), and does it survive with σ₀σ₁σ₀ as the electron? Absent such a mechanism the octonion-from-Bring route is not on the current derivation chain. Not closed: open conjecture (13a)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ys29/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ys29--t3h-fano-plane-from-genus-3-restriction-of-bring-s.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ys29--t3h-fano-plane-from-genus-3-restriction-of-bring-s.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ys29</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-04T10:18:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:45:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>CONJECTURED DERIVATION CHAIN (user insight, 2026-08-04):</p>
+<p>SM fermions exhaust at genus 3 (unmapped-torus-knots.md: "Standard Model
+fermions exhaust at genus 3"). The tau T(2,7) and charm are the genus-3
+matter generators. The natural automorphism group of genus-3 curves is
+PSL(2,7) = GL(3,F_2) = Aut(Fano plane) (168 elements; Klein quartic is
+the Hurwitz surface at genus 3). The Fano plane encodes the octonion
+multiplication table (7 imaginary units, 7 lines, each line = associative
+triple). And Stab_{G_2}(e) = SU(3) is already proved (color-su3-from-g2).</p>
+<p>So the chain is:
+Bring (genus 4, S_5) ⊃ genus-3 Seifert surfaces
+→ PSL(2,7) = Aut(Klein quartic) = Aut(Fano)
+→ Fano plane = octonion multiplication table
+→ G_2 = Aut(O) ⊃ SU(3) = Stab(e)
+→ color SU(3) DERIVED from Bring geometry</p>
+<p>If this works, it replaces the current "import octonions ad hoc" with a
+geometric derivation: the octonionic structure IS the genus-3 restriction
+of the Bring surface's coordinate system.</p>
+<p>SPECIFIC TESTS:</p>
+<ol>
+<li>Does the genus-3 Seifert surface of T(2,7) embed in Bring's genus-4
+surface as a codimension-1 subsurface? (Topologically: genus 4 → genus 3
+by pinching one handle.)</li>
+<li>Does the S_5 symmetry of Bring restrict on the genus-3 subsurface to a
+subgroup containing PSL(2,7)? Note: |PSL(2,7)| = 168, |S_5| = 120, so
+PSL(2,7) is NOT a subgroup of S_5. This is a potential obstruction.
+Alternative: the genus-3 surface may not inherit Bring's S_5 but carry
+its OWN PSL(2,7) symmetry.</li>
+<li>Do the 7 genus-3 torus-knot generators (the 7 imaginary octonion units)
+map to the 7 points of the Fano plane under the Klein quartic's
+automorphisms?</li>
+<li>Does the associator structure (the Fano lines = associative triples)
+reproduce the octonionic multiplication table?</li>
+</ol>
+<p>ANTI-FITTING: The chain must be a DERIVATION, not a coincidence. The key
+test: does the genus-3 restriction of Bring force PSL(2,7) structure, or
+is PSL(2,7) merely compatible? If forced → derivation. If merely
+compatible → numerology.</p>
+<p>OBSTRUCTION RESOLVED (web research 2026-08-04):
+|PSL(2,7)| = 168 > |S_5| = 120, so PSL(2,7) is NOT a subgroup of S_5.
+BUT: S_4 (order 24) is a MAXIMAL subgroup of BOTH S_5 AND PSL(2,7)!</p>
+<ul>
+<li>In S_5: S_4 = point-stabilizer (index 5)</li>
+<li>In PSL(2,7): S_4 = point/line-stabilizer of Fano (index 7)</li>
+<li>S_4 is the BRIDGE between the two symmetry groups</li>
+</ul>
+<p>DEGENERATION MECHANISM (Harris-Morrison, moduli theory):
+Pinching an S_4-invariant 1-cycle on Bring (g=4) → nodal genus-3 curve.
+The S_4 symmetry survives. The normalized genus-3 limit can then enhance
+to full PSL(2,7) = Hurwitz-maximal at g=3 (the Klein quartic IS the
+maximal curve at genus 3).</p>
+<p>ADDITIONAL FINDING: PSL(2,7) embeds directly as a FINITE SUBGROUP of
+SU(3) (the Blichfeldt group of order 168). This means the Fano-plane
+symmetry doesn't just "correspond to" color SU(3) — it SITS INSIDE it.</p>
+<p>REVISED CHAIN:
+Bring (g=4, S_5) → pinch S_4-invariant cycle → genus-3 nodal curve
+↓ (normalize: S_4 symmetry survives)
+genus-3 curve with S_4 → enhances to PSL(2,7) (Hurwitz maximum)
+↓ (PSL(2,7) = GL(3,F_2) = Aut(Fano))
+Fano plane structure → octonion multiplication (det3, Lean-proved)
+↓ (PSL(2,7) ⊂ SU(3) as Blichfeldt group)
+color SU(3) DERIVED from Bring degeneration</p>
+<p>RELATED: T3d (octonion G_2 route), T3b (distinct-fibre groupoid),
+fivefold-symmetry-table row 3 ("Borromean B_3 (color SU(3))").</p>
+<p>CORPUS EVIDENCE ALREADY PRESENT:</p>
+<ol>
+<li>
+<p>OctonionCocycle.lean (BringsSurface module!) — det3 invariant under
+GL(3,F_2) = PSL(2,7). Line 80: "the concrete tie between the (Z/2)^3
+octonion sign structure and the genus-3 (Klein-quartic, PSL(2,7)=Fano)
+home of the octonion product." The Lean proof is sorry-free.</p>
+</li>
+<li>
+<p>docs/audits/2026-07-12-octonion-recovery-from-genus4-analysis.md §95:
+"The natural <em>surface</em> home of the full octonion product is genus 3 —
+the Klein quartic, Aut = PSL(2,7) (order 168) = the Fano-plane /
+octonion-multiplication symmetry, which does have a 7-dim irrep."</p>
+</li>
+<li>
+<p>Same audit EXCLUDES the direct S_5-equivariant route:</p>
+<ul>
+<li>H^1(Sigma_4)^{S_5} = 0, so no S_5-invariant line exists (can't be 1 of O)</li>
+<li>S_5 irreps are {1,4,5,6} — no 7, so Im(O) can't carry S_5 irrep</li>
+<li>H^1(Sigma_4) = 4+4 as S_5-module, not 1+7</li>
+</ul>
+</li>
+<li>
+<p>The audit identifies TWO routes to full O:
+a. McKay/E_8 route: A_5 → E_8 → integral octonions (lattice level)
+b. Colour → G_2 extension: extend SU(3) to full G_2 via G_2/SU(3)=S^6</p>
+</li>
+<li>
+<p>jet-planck-steps-table2-data.md: Step 7 (septic) = genus 3 = tau + charm.
+SM fermions exhaust at genus 3 (unmapped-torus-knots.md line 19).</p>
+</li>
+</ol>
+<p>KEY INSIGHT (user 2026-08-04): The genus-3 Seifert surfaces of the particle
+knots (T(2,7) etc.) might not need to "inherit" S_5 from Bring at all.
+They live as SUBSURFACES of Bring but carry their OWN PSL(2,7) symmetry
+(the natural symmetry of genus-3 curves). The question is whether the
+<em>embedding</em> of the genus-3 subsurface into Bring's coordinate system
+makes the Fano structure computable from Bring data.</p>
+<p>REFINED CHAIN:
+Bring (g=4, S_5) contains genus-3 subsurfaces (Seifert surfaces)
+↓ (embedding, not restriction of S_5)
+genus-3 surface carries its own PSL(2,7) = Aut(Fano)
+↓ (Albuquerque-Majid: O = R_F[(Z/2)^3], dF = det3)
+det3 invariant under GL(3,F_2) = PSL(2,7) [Lean: sorry-free]
+↓ (Günaydin-Gürsey: fix e → SU(3))
+color SU(3) = Stab_{G_2}(e) DERIVED</p>
+<p>CONTRAST WITH McKay ROUTE:
+Bring S_5 → A_5 → binary icosahedral 2I → McKay → E_8 → integral O
+(lattice level, not surface level; longer chain but theorem-backed)</p>
+<p>The genus-3 route is MORE DIRECT but LESS THEOREM-BACKED. The McKay route
+has each step proved. The genus-3 route needs test 1 (embedding exists)
+and the PSL(2,7) structure to be computable from Bring coordinates.</p>
+<p>COMPUTATIONAL PROGRESS (2026-08-04, session 2):</p>
+<ol>
+<li>
+<p>PSL(2,7) irreps verified: {1, 3, 3̄, 6, 7, 8}
+∑d² = 1+9+9+36+49+64 = 168 = |G| ✓
+(computations/psl27_irrep_verification.py + witness)</p>
+</li>
+<li>
+<p>S₄ Fano action verified: (computations/s4_fano_action.py)</p>
+<ul>
+<li>S₄ = Stab(pt) in PSL(2,7), |S₄| = 24 ✓</li>
+<li>S₄ acts TRANSITIVELY on 3 lines through fixed point</li>
+<li>S₄ acts TRANSITIVELY on 4 lines NOT through fixed point</li>
+<li>S₄ acts TRANSITIVELY on 6 remaining points</li>
+<li>3 local lines PARTITION 6 remaining pts into 3 PAIRS</li>
+</ul>
+<p>KEY RESULT: S₄ preserves the "local Fano" at the fixed point.
+The 3 local lines encode the 3 octonion triples through that
+imaginary unit. S₄ permutes these triples transitively.</p>
+</li>
+<li>
+<p>Content block updated: color-su3-from-g2.md now includes the
+PSL(2,7) irrep dimensions and physical interpretation.</p>
+</li>
+</ol>
+<p>REMAINING OPEN QUESTIONS:</p>
+<ul>
+<li>Does pinching an S₄-invariant 1-cycle on Bring (g=4) actually
+produce a genus-3 nodal curve? (Algebraic geometry, not computed)</li>
+<li>Does the normalized genus-3 limit enhance S₄ → PSL(2,7)?
+(Expected: the Klein quartic is Hurwitz-maximal at g=3)</li>
+<li>Is the Seifert surface of T(2,7) a literal subsurface of Bring?
+(Topological, needs separate investigation)</li>
+</ul>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress Update — 2026-11-16 (<code>litlfred/qou#8149</code>, <code>e824457ca8e0ff4e0b85644c5478eebd2c3c8d56</code>)</h2>
+<ul>
+<li><strong>Lean 4 formalization (<code>folio/quantum-observable-universe/lean/QOU/Eightfold/G2IsotropyComplexThreefold.lean</code>, <code>0</code> <code>sorry</code>, wired into <code>QOU.lean</code>)</strong>:
+<ul>
+<li>Proves <code>bring_klein_s4_order_bridge</code>: $\gcd(|S_5|=120, |\mathrm{PSL}_2(\mathbb{F}_7)|=168) = 24 = |S_4|$, $\neg(168 \mid 120)$, $\neg(7 \mid 120)$ (formalizing the exact group-order obstruction preventing $\mathrm{PSL}_2(\mathbb{F}<em>7)$ from embedding into $\mathrm{Aut}(\Sigma</em>{\mathrm{Bring}}) = S_5$), $[\mathrm{PSL}_2(\mathbb{F}_7) : S_4] = 7$ (Fano points/lines), and $[S_5 : S_4] = 5$ (Bring covering sheets).</li>
+<li>Proves <code>fano_local_nonlocal_line_partition</code>: fixing $e_1$ splits the 7 Fano lines into <code>3</code> local lines through $e_1$ (which form the 3 complex lines of $W \cong \mathbb{C}^3$ under $J = L_{e_1}$) and <code>4</code> non-local lines disjoint from $e_1$ ($3 + 4 = 7$).</li>
+</ul>
+</li>
+<li><strong>Probe &#x26; Witness (<code>computations/probes/ribbon_twist_z6_hypercharge_hirzebruch_probe.py</code> + <code>ribbon-twist-z6-hypercharge-hirzebruch.witness.json</code>)</strong>: <code>allPassed: true</code> (<code>q0Anchor: "independent"</code>).</li>
+</ul>
+<h2>Progress Update (2026-11-19)</h2>
+<p>Wave-6B 80-dps probe <code>bring_fano_octonion_blichfeldt_su3_probe.py</code> (<code>scriptHash = 016e4e86c0bb</code>) Red-Team PASSED (<code>0</code> blockers); companion Lean module <code>QOU/Eightfold/BringGenusThreeFanoOctonionAndBlichfeldtSU3.lean</code> (<code>1,302</code> lines) completing verification.</p>
+<h2>Resolution (2026-11-19)</h2>
+<p>Completed (<code>0 sorry, 0 axiom</code>, Red-Team UNCONDITIONAL PASS): <code>QOU/Eightfold/BringGenusThreeFanoOctonionAndBlichfeldtSU3.lean</code> (1,506 lines) + 80-dps <code>bring_fano_octonion_blichfeldt_su3_probe.py</code> proving Bring genus-3 pinch obstruction (<code>168 ∤ 120</code>), unique maximal <code>S_4</code> point/line-stabilizer bridge (<code>|S_4| = 24</code>), Hurwitz <code>PSL(2,7) ≅ GL(3, F_2)</code> Fano plane &#x26; signed octonion multiplication table, and Blichfeldt <code>Sigma(360 x 3) ⊂ SU(3)_c</code>.</p>
+<h2>Reopened (owner instruction 2026-11-20, via W12)</h2>
+<p>This bean was set to completed by local commits on <code>cat/cat-harness/beans</code> (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, <code>litlfred@fenugreek.home</code>, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.
+The work existed on PR #8149, closed unmerged 2026-11-20 (W4 batch, CLOSE-VACUOUS). W12 read <code>G2IsotropyComplexThreefold.lean</code>: a hand-built Int 6-vector with J = L_{e1} written by coordinates, Fano lines entered as a list, and <code>gcd(120,168) = 24</code> as the "S4 bridge". Nothing is derived from the genus-3 restriction of Bring's surface, which is this bean's subject. Not ported.</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>RESCOPE (priority critical → low). Three problems. (1) Retired premise: the chain starts from 'SM fermions exhaust at genus 3; tau T(2,7) and charm are the genus-3 generators', i.e. the T(2,n) torus-knot tower as the matter family. Since 2026-11-21/22 the electron is σ₀σ₁σ₀ ∈ B₃ with Hopf closure and the T(2,n) tower is the backup family only (owner-rulings.md row 'rem:torus-knot-generators-interpretation updated to the 11-21 electron'). So the bean is conditional on the backup family. (2) Selection, not derivation: the step 'genus-3 curve with S₄ enhances to PSL(2,7)' is not forced. Smooth plane quartics with an S₄ action form the one-parameter pencil x⁴+y⁴+z⁴ + a(x²y²+y²z²+z²x²); the Klein quartic is one member of it (as is the Fermat quartic, with a larger group). Picking the Klein member is choosing the object that gives the answer, which the NO FITTING section forbids. (3) The bean's own anti-fit test ('forced or merely compatible?') is answered by (2): compatible only. Also 168 ∤ 120 rules out restriction, and Blichfeldt PSL(2,7) ⊂ SU(3) is a fact about SU(3), not a derivation of it. Corrected question, if kept: is there a mechanism on Bring's genus-4 surface that FORCES the Klein member of the S₄-invariant quartic pencil (e.g. a degeneration whose limit is pinned without choosing a), and does it survive with σ₀σ₁σ₀ as the electron? Absent such a mechanism the octonion-from-Bring route is not on the current derivation chain. Not closed: open conjecture (13a).</p>
+
+</section>
+</body>
+</html>

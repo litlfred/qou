@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: canonical hyperbolic meson braid (Obstruction A) — the corpus braid is Vol=0 (qou-pb1w)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pb1w",
+  "dcterms:title": "GAP: canonical hyperbolic meson braid (Obstruction A) — the corpus braid is Vol=0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:24:22Z",
+  "dcterms:modified": "2026-08-24T21:23:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pb1w--gap-canonical-hyperbolic-meson-braid-obstruction-a.md"
+  },
+  "dcterms:description": "## Measured, not asserted: the corpus's meson braid closes to T(2,5) with Vol = 0\n\nFull analysis: `docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md`.\n\n`def:categorical-meson` fixes `𝔐 = (σ₀σ₁)²·σ₁σ₀` (6 crossings, 3 strands). Closed\nand measured in SnapPy 3.3.2: **1 component, Vol = 0, \"contains flat tetrahedra\"**.\nKnot group relator `aabbbbb` = `⟨a,b | a² = b⁵⟩` ⇒ **T(2,5) = 5₁**, the cinquefoil\n— the knot the corpus assigns to the MUON. Control: Borromean `(σ₀σ₁⁻¹)³`\nreproduces `2·V_oct = 7.32772475342` to 11 places, so the pipeline is sound.\n\n**So under `m(K) = m_e·Vol(K)·ρ(K)/ℏ_q²` the corpus's own pion braid gives\nm_π = 0.** Obstruction A is a property of the construction already written down,\nnot a gap in an unrun search.\n\n**Diagnosis.** `lepton-meson-parallel` says the binding Hopf link \"introduces\nnegative crossings via σ⁻¹ = σ − h\". True in the HECKE ALGEBRA — `L₋` appears in\nthe normal form with coefficient `h` — but the BRAID WORD is entirely positive.\nNegative crossings in a normal-form coefficient are algebra; volume sees only\ngeometry. The construction conflates the two.\n\n## Targets (ℏ_q² = 0.00981718645427507381, proton pin)\n\n    Vol·ρ needed = (m/m_e)·ℏ_q²\n      π±  2.681392089      K±  9.484401401     K⁰  9.559980444\n      η  10.52539033       D⁰ 35.82684854      J/ψ 59.49688298\n      η_c 57.3259547       (μ: 2.029882787 = Vol(4₁), the anchor)\n\n## A correction to my own first prune\n\nI first concluded \"no positive 3-braid closure is hyperbolic, so the construction\nmust admit σ⁻¹\". **FALSE** — of 2044 positive words of length 2–10, **208** have\nhyperbolic closures. My sample was deduplicated by volume and length-limited,\nunder-representing positive words. An inference from a filtered sample, presented\nas structural: the error class this corpus keeps punishing.\n\n**What survives is sharper.** Minimum hyperbolic volume over positive 3-braids\n(len ≤ 10) is **4.851171**; the pion needs **2.681**. So *at ρ = 1* the pion lies\nBELOW the whole positive-braid hyperbolic spectrum, while mixed-sign words reach\n2.0299 (`4₁`) and 2.8281 (`5₂`). CONDITIONAL prune — `ρ` is not 1 in general — so\nit constrains `(braid, ρ)` jointly, never the braid alone.\n\n## Next tool: the Murasugi/Schreier normal form (formalize-first)\n\nEvery 3-braid is conjugate to `Δ^{2ℓ}a^p`, `Δ^{2ℓ+1}`, `Δ^{2ℓ}ab`, `Δ^{2ℓ}(ab)²`,\nor `Δ^{2ℓ}a^{-p₁}b^{q₁}⋯a^{-p_r}b^{q_r}`, and hyperbolic-closure volume bounds are\nexpressed in the syllable count `r` (Futer–Kalfagianni–Purcell). That converts\n\"search the braid space\" into \"solve for `(ℓ, p_i, q_i)` admitting a target\nvolume\" — narrow first, check once. The corpus library carries the\nvolume-conjecture line but NOTHING on closed-3-braid classification; that is the\nliterature gap. FKP constants are NOT quoted — search-result summaries only, the\npapers were not fetched, and `search_arxiv` is returning empty for every query\n(tool failure, not absence of literature).\n\n## Blocking question for the author (decide BEFORE any search)\n\nMust the meson braid close to a **knot** or may it be a **link**? `𝔐` closes to a\nknot, but `q̄q` is a two-constituent state, and the 2-component hyperbolic\ncandidates (Whitehead 3.664; words at 4.060, 4.749, 6.138) are otherwise\ninaccessible. This changes the candidate space before a single volume is compared.\n\n**NO braid proposed and NO mass checked.** Nearest enumerated volume to the pion\nis `5₂` at 5.47 % — the distance to the nearest point of a dense set, not a\nresult; selecting on it would be the per-state fit the J/ψ attack already recorded\nas worthless.\n\n\n## The heavy end IS bounded — and at the dictionary's own length, D⁰ is excluded\n\nI recorded the heavy end as \"not yet bounded\". It bounds, and the answer is a hard\nno at the crossing count the corpus itself assigns.\n\n    meson  dict crossings   max Vol @ that length   Vol·ρ needed   verdict\n    π      3+3 = 6          7.32772                 2.681          reachable\n    K      3+5 = 8          12.35091 (EXHAUSTIVE)   9.484          reachable\n    η/φ    5+5 = 10         >= 14.334               10.525         reachable\n    D⁰     5+3 = 8          12.35091 (EXHAUSTIVE)   35.827         SHORT by 2.9x\n    J/ψ    5+5 = 10         >= 14.334               59.497         SHORT by >=4.2x\n\n**Length 8 is EXHAUSTIVE, not sampled** — all `4·3⁷ = 8748` words on\n`{σ₀^±1, σ₁^±1}` with no adjacent cancellation; max hyperbolic volume over all of\nthem is `12.35091`, attained at `[1,-2,1,-2,1,-2,1,-2]`. Length 9 likewise\n(`4·3⁸ = 26244`).\n\n**So no 3-braid word of the D meson's own dictionary length can carry its mass,\nwhichever word is chosen.** Scope-(a): of *this length at this density*, not of\nthe hyperbolic mechanism.\n\nMax hyperbolic Vol by word length (4–9 exhaustive; 10–18 sampled, 6000 seeded\nrandom words each ⇒ those are **lower bounds**, not maxima):\n\n    len   4     5     6     7     8      9      11     14     18\n    Vol   2.030 3.664 7.328 8.997 12.351 13.948 ≥17.30 ≥19.17 ≥25.77\n\nGrowth ≈1.5–1.7 per letter at the top, so on that trend D⁰ needs `L ≈ 24` and\nJ/ψ `L ≈ 40` — 3–4× their dictionary lengths.\n\n### Two assumptions this rests on — both are author questions, not conclusions\n\n1. **`ρ = 1`.** The per-block density is not 1 in general; a large `ρ` relaxes the\n   requirement proportionally and could dissolve the exclusion outright.\n2. **Dictionary crossings = braid WORD LENGTH**, rather than the closure's minimal\n   crossing number. The corpus's own `𝔐` has word length 6 and closure crossing\n   number 5, so the two genuinely differ.\n\nEither could dissolve it. That is why they go to the author rather than into a\nverdict — and it is the difference between a prune and an over-claim.\n\n## ✅ CLOSED 2026-08-24 — the LP-selected operator is provably not a braid\n\nSettled symbolically over `ℚ(q)`, not by search. Probe:\n[`computations/meson/operator_selection_lattice_symbolic.py`](../computations/meson/operator_selection_lattice_symbolic.py).\n\n**Lattice — NOT the obstruction.** `Ψ = D·Φ* = (−q³, −q⁴, N, −q⁵, qN, −q⁶)`\nwith `N = q⁶+q²+1`, `D(q) = q⁷−q⁵−q⁴+q²+q+1 = (q+1)(q⁶−q⁵−q³+q²+1)`. Every\nentry is a polynomial with integer coefficients, so `Φ*` lies in the\n`ℤ[q,q⁻¹]`-lattice up to one scale. Integrality was a genuine candidate\nobstruction and it does not fire.\n\n**Character — this IS the obstruction.** In `H₃(q) ≅ ℚ(q) ⊕ M₂(ℚ(q)) ⊕ ℚ(q)`\nevery braid word of exponent sum `e` sits at `χ_sym = qᵉ`,\n`det ρ_std = (−1)ᵉ`, `χ_alt = (−1/q)ᵉ`, so it satisfies the scale-free,\nexponent-free identity `χ_sym·χ_alt = det ρ_std`. Two facts close it:\n`χ_alt(Ψ) = 0` — because `χ_alt(x) = v·x` **is** the quotient condition — and\nalong the coset the invariant is `F(s) = −s³·(q²+1)⁶(q²−q+1)³(q²+q+1)³/q⁶`,\nwhose only root is `s = 0`. So **no element of `Φ* + span(v)` is a nonzero\nscalar multiple of a braid image.** Quantified over the coset deliberately: on\nthe quotient `x` is defined only modulo the radical, so a claim about the point\nalone would be a gauge artifact.\n\nScope (b) per the STRICT refuted rule, invariant named. `t(q)` and `G(q)` are\nderived from the H₃(q) structure constants (normalisation + cyclicity + Markov),\nnot copied from `pyhecke` — the shipped `TR_M` is a verified consequence there.\n\n**Follow-on: `qou-v7qj`.** The repair for LP degeneracy and the condition\nforbidding a braid answer are the same condition. Whether the quotient is the\nright repair is the live question; this bean does not answer it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-pb1w/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: canonical hyperbolic meson braid (Obstruction A) — the corpus braid is Vol=0</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pb1w--gap-canonical-hyperbolic-meson-braid-obstruction-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pb1w--gap-canonical-hyperbolic-meson-braid-obstruction-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pb1w</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:24:22Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T21:23:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured, not asserted: the corpus's meson braid closes to T(2,5) with Vol = 0</h2>
+<p>Full analysis: <code>docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md</code>.</p>
+<p><code>def:categorical-meson</code> fixes <code>𝔐 = (σ₀σ₁)²·σ₁σ₀</code> (6 crossings, 3 strands). Closed
+and measured in SnapPy 3.3.2: <strong>1 component, Vol = 0, "contains flat tetrahedra"</strong>.
+Knot group relator <code>aabbbbb</code> = <code>⟨a,b | a² = b⁵⟩</code> ⇒ <strong>T(2,5) = 5₁</strong>, the cinquefoil
+— the knot the corpus assigns to the MUON. Control: Borromean <code>(σ₀σ₁⁻¹)³</code>
+reproduces <code>2·V_oct = 7.32772475342</code> to 11 places, so the pipeline is sound.</p>
+<p><strong>So under <code>m(K) = m_e·Vol(K)·ρ(K)/ℏ_q²</code> the corpus's own pion braid gives
+m_π = 0.</strong> Obstruction A is a property of the construction already written down,
+not a gap in an unrun search.</p>
+<p><strong>Diagnosis.</strong> <code>lepton-meson-parallel</code> says the binding Hopf link "introduces
+negative crossings via σ⁻¹ = σ − h". True in the HECKE ALGEBRA — <code>L₋</code> appears in
+the normal form with coefficient <code>h</code> — but the BRAID WORD is entirely positive.
+Negative crossings in a normal-form coefficient are algebra; volume sees only
+geometry. The construction conflates the two.</p>
+<h2>Targets (ℏ_q² = 0.00981718645427507381, proton pin)</h2>
+<pre><code>Vol·ρ needed = (m/m_e)·ℏ_q²
+  π±  2.681392089      K±  9.484401401     K⁰  9.559980444
+  η  10.52539033       D⁰ 35.82684854      J/ψ 59.49688298
+  η_c 57.3259547       (μ: 2.029882787 = Vol(4₁), the anchor)
+</code></pre>
+<h2>A correction to my own first prune</h2>
+<p>I first concluded "no positive 3-braid closure is hyperbolic, so the construction
+must admit σ⁻¹". <strong>FALSE</strong> — of 2044 positive words of length 2–10, <strong>208</strong> have
+hyperbolic closures. My sample was deduplicated by volume and length-limited,
+under-representing positive words. An inference from a filtered sample, presented
+as structural: the error class this corpus keeps punishing.</p>
+<p><strong>What survives is sharper.</strong> Minimum hyperbolic volume over positive 3-braids
+(len ≤ 10) is <strong>4.851171</strong>; the pion needs <strong>2.681</strong>. So <em>at ρ = 1</em> the pion lies
+BELOW the whole positive-braid hyperbolic spectrum, while mixed-sign words reach
+2.0299 (<code>4₁</code>) and 2.8281 (<code>5₂</code>). CONDITIONAL prune — <code>ρ</code> is not 1 in general — so
+it constrains <code>(braid, ρ)</code> jointly, never the braid alone.</p>
+<h2>Next tool: the Murasugi/Schreier normal form (formalize-first)</h2>
+<p>Every 3-braid is conjugate to <code>Δ^{2ℓ}a^p</code>, <code>Δ^{2ℓ+1}</code>, <code>Δ^{2ℓ}ab</code>, <code>Δ^{2ℓ}(ab)²</code>,
+or <code>Δ^{2ℓ}a^{-p₁}b^{q₁}⋯a^{-p_r}b^{q_r}</code>, and hyperbolic-closure volume bounds are
+expressed in the syllable count <code>r</code> (Futer–Kalfagianni–Purcell). That converts
+"search the braid space" into "solve for <code>(ℓ, p_i, q_i)</code> admitting a target
+volume" — narrow first, check once. The corpus library carries the
+volume-conjecture line but NOTHING on closed-3-braid classification; that is the
+literature gap. FKP constants are NOT quoted — search-result summaries only, the
+papers were not fetched, and <code>search_arxiv</code> is returning empty for every query
+(tool failure, not absence of literature).</p>
+<h2>Blocking question for the author (decide BEFORE any search)</h2>
+<p>Must the meson braid close to a <strong>knot</strong> or may it be a <strong>link</strong>? <code>𝔐</code> closes to a
+knot, but <code>q̄q</code> is a two-constituent state, and the 2-component hyperbolic
+candidates (Whitehead 3.664; words at 4.060, 4.749, 6.138) are otherwise
+inaccessible. This changes the candidate space before a single volume is compared.</p>
+<p><strong>NO braid proposed and NO mass checked.</strong> Nearest enumerated volume to the pion
+is <code>5₂</code> at 5.47 % — the distance to the nearest point of a dense set, not a
+result; selecting on it would be the per-state fit the J/ψ attack already recorded
+as worthless.</p>
+<h2>The heavy end IS bounded — and at the dictionary's own length, D⁰ is excluded</h2>
+<p>I recorded the heavy end as "not yet bounded". It bounds, and the answer is a hard
+no at the crossing count the corpus itself assigns.</p>
+<pre><code>meson  dict crossings   max Vol @ that length   Vol·ρ needed   verdict
+π      3+3 = 6          7.32772                 2.681          reachable
+K      3+5 = 8          12.35091 (EXHAUSTIVE)   9.484          reachable
+η/φ    5+5 = 10         >= 14.334               10.525         reachable
+D⁰     5+3 = 8          12.35091 (EXHAUSTIVE)   35.827         SHORT by 2.9x
+J/ψ    5+5 = 10         >= 14.334               59.497         SHORT by >=4.2x
+</code></pre>
+<p><strong>Length 8 is EXHAUSTIVE, not sampled</strong> — all <code>4·3⁷ = 8748</code> words on
+<code>{σ₀^±1, σ₁^±1}</code> with no adjacent cancellation; max hyperbolic volume over all of
+them is <code>12.35091</code>, attained at <code>[1,-2,1,-2,1,-2,1,-2]</code>. Length 9 likewise
+(<code>4·3⁸ = 26244</code>).</p>
+<p><strong>So no 3-braid word of the D meson's own dictionary length can carry its mass,
+whichever word is chosen.</strong> Scope-(a): of <em>this length at this density</em>, not of
+the hyperbolic mechanism.</p>
+<p>Max hyperbolic Vol by word length (4–9 exhaustive; 10–18 sampled, 6000 seeded
+random words each ⇒ those are <strong>lower bounds</strong>, not maxima):</p>
+<pre><code>len   4     5     6     7     8      9      11     14     18
+Vol   2.030 3.664 7.328 8.997 12.351 13.948 ≥17.30 ≥19.17 ≥25.77
+</code></pre>
+<p>Growth ≈1.5–1.7 per letter at the top, so on that trend D⁰ needs <code>L ≈ 24</code> and
+J/ψ <code>L ≈ 40</code> — 3–4× their dictionary lengths.</p>
+<h3>Two assumptions this rests on — both are author questions, not conclusions</h3>
+<ol>
+<li><strong><code>ρ = 1</code>.</strong> The per-block density is not 1 in general; a large <code>ρ</code> relaxes the
+requirement proportionally and could dissolve the exclusion outright.</li>
+<li><strong>Dictionary crossings = braid WORD LENGTH</strong>, rather than the closure's minimal
+crossing number. The corpus's own <code>𝔐</code> has word length 6 and closure crossing
+number 5, so the two genuinely differ.</li>
+</ol>
+<p>Either could dissolve it. That is why they go to the author rather than into a
+verdict — and it is the difference between a prune and an over-claim.</p>
+<h2>✅ CLOSED 2026-08-24 — the LP-selected operator is provably not a braid</h2>
+<p>Settled symbolically over <code>ℚ(q)</code>, not by search. Probe:
+<a href="../computations/meson/operator_selection_lattice_symbolic.py"><code>computations/meson/operator_selection_lattice_symbolic.py</code></a>.</p>
+<p><strong>Lattice — NOT the obstruction.</strong> <code>Ψ = D·Φ* = (−q³, −q⁴, N, −q⁵, qN, −q⁶)</code>
+with <code>N = q⁶+q²+1</code>, <code>D(q) = q⁷−q⁵−q⁴+q²+q+1 = (q+1)(q⁶−q⁵−q³+q²+1)</code>. Every
+entry is a polynomial with integer coefficients, so <code>Φ*</code> lies in the
+<code>ℤ[q,q⁻¹]</code>-lattice up to one scale. Integrality was a genuine candidate
+obstruction and it does not fire.</p>
+<p><strong>Character — this IS the obstruction.</strong> In <code>H₃(q) ≅ ℚ(q) ⊕ M₂(ℚ(q)) ⊕ ℚ(q)</code>
+every braid word of exponent sum <code>e</code> sits at <code>χ_sym = qᵉ</code>,
+<code>det ρ_std = (−1)ᵉ</code>, <code>χ_alt = (−1/q)ᵉ</code>, so it satisfies the scale-free,
+exponent-free identity <code>χ_sym·χ_alt = det ρ_std</code>. Two facts close it:
+<code>χ_alt(Ψ) = 0</code> — because <code>χ_alt(x) = v·x</code> <strong>is</strong> the quotient condition — and
+along the coset the invariant is <code>F(s) = −s³·(q²+1)⁶(q²−q+1)³(q²+q+1)³/q⁶</code>,
+whose only root is <code>s = 0</code>. So <strong>no element of <code>Φ* + span(v)</code> is a nonzero
+scalar multiple of a braid image.</strong> Quantified over the coset deliberately: on
+the quotient <code>x</code> is defined only modulo the radical, so a claim about the point
+alone would be a gauge artifact.</p>
+<p>Scope (b) per the STRICT refuted rule, invariant named. <code>t(q)</code> and <code>G(q)</code> are
+derived from the H₃(q) structure constants (normalisation + cyclicity + Markov),
+not copied from <code>pyhecke</code> — the shipped <code>TR_M</code> is a verified consequence there.</p>
+<p><strong>Follow-on: <code>qou-v7qj</code>.</strong> The repair for LP degeneracy and the condition
+forbidding a braid answer are the same condition. Whether the quotient is the
+right repair is the live question; this bean does not answer it.</p>
+
+</section>
+</body>
+</html>

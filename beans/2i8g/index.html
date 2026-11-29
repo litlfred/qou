@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c₄ pin reconcile (owner-gated): q_parameter pin solves with 46·u⁴, producer uses 4143/90·u⁴ — 0.18 ppb on m_p; aligning means a re-pin of Q_50_DIGIT_STR (touches ~840 witnesses). Needs owner ruling; do NOT change unilaterally. (2i8g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2i8g",
+  "dcterms:title": "c₄ pin reconcile (owner-gated): q_parameter pin solves with 46·u⁴, producer uses 4143/90·u⁴ — 0.18 ppb on m_p; aligning means a re-pin of Q_50_DIGIT_STR (touches ~840 witnesses). Needs owner ruling; do NOT change unilaterally.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-04T00:13:54Z",
+  "dcterms:modified": "2026-07-04T14:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2i8g--c-pin-reconcile-owner-gated-q-parameter-pin-solves.md"
+  },
+  "dcterms:description": "## Investigation verdict (2026-07-04, PR #3266, owner-directed)\n\n- `d27b002745` (2026-06-15) introduced `46·u⁴` into the q_parameter pin solver — the then-current **fitted** c₄.\n- `58ba1c6800` (2026-06-28, bean `ovud`): \"**replace fitted c_4 with exact geometric index 4143/90**\" — upgraded the PRODUCER (`m_p_substrate_identity_50dps.py`) only; touched no q_parameter file.\n- ⇒ the pin's 46 is a stale fitted leftover; the committed `Q_50_DIGIT_STR` embeds the fitted value (0.008 ppb in q₀, 0.18 ppb on m_p).\n- **Direction when a re-pin window opens: align the pin to the derived 4143/90** (option \"Re-pin to 4143/90\"). Deferred per owner ruling 2026-07-04 (document + defer); the re-pin itself remains owner-gated (≈840-witness staleness class).\n\n## Coordination update (2026-07-04, PR #3280 cross-evidence)\n\nPR #3280 (`claude/mu-p-tension-closure-uua4os`) proves the exact c₄ is\nLINEAR in the q₀ pin offset (≈3.99/ppb): c₄=46 is the muon-calibration\nconvention — the μ–p tension reparametrized, not a constant. It also\nflags `4143/90` as having no derivation trail (cited s5bb Reeb route is\nan honest-negative) and overshooting vs naked 46. **The \"re-pin to\n4143/90\" direction above is WITHDRAWN** — both values are fit-tier; the\nreconcile is among #3280's owner options (relabel honestly with fit\nbanner / revert to 46 / drop the u⁴ tower to the 240 ppb floor / keep\nas-is). This bean now tracks only the pin-vs-producer *consistency*\nquestion, subordinate to the #3280 ruling.\n\n\n## RESOLVED (2026-07-04, PR #3280 + local-shim fix) — re-pin moot, all sites tower-free\n\nThe pin-vs-producer consistency question is closed: every site that carried\nthe fitted `(1 + 46u⁴)(1 + 4u⁵)(1 − 29u⁶)` tower is now tower-free and mutually\nconsistent, so the owner-gated ~840-witness re-pin is **not needed**.\n\n- **Producer** `m_p_substrate_identity_50dps.py` — tower dropped (#3280, merged).\n- **Canonical pin solver** `qou_substrate.constants._solve_q_proton_f64` — tower\n  stripped (owner ruling 2026-07-03, commit 7b95577a); `Q` derives from it.\n- **Local back-compat shim** `computations/substrate/q_parameter.py` — dead\n  duplicate `_solve_q_proton_f64` (still carried the tower) removed 2026-07-04.\n- **`Q_50_DIGIT_STR`** = `1.10997858275138080759…` is the raw proton pin and\n  matches the tower-free f64 `Q` to truncation — i.e. it does **not** embed the\n  fitted value. The \"0.008 ppb in q₀\" drift the bean feared was already absorbed\n  by the 2026-07-03 raw-pin restore; nothing left to re-pin.\n\nVerified: `q_parameter` imports clean, `Q = 1.1099785827513808`, no `46·u` tower\nanywhere in the pin path."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/2i8g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>c₄ pin reconcile (owner-gated): q_parameter pin solves with 46·u⁴, producer uses 4143/90·u⁴ — 0.18 ppb on m_p; aligning means a re-pin of Q_50_DIGIT_STR (touches ~840 witnesses). Needs owner ruling; do NOT change unilaterally.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2i8g--c-pin-reconcile-owner-gated-q-parameter-pin-solves.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/2i8g--c-pin-reconcile-owner-gated-q-parameter-pin-solves.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>2i8g</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-04T00:13:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-07-04T14:20:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Investigation verdict (2026-07-04, PR #3266, owner-directed)</h2>
+<ul>
+<li><code>d27b002745</code> (2026-06-15) introduced <code>46·u⁴</code> into the q_parameter pin solver — the then-current <strong>fitted</strong> c₄.</li>
+<li><code>58ba1c6800</code> (2026-06-28, bean <code>ovud</code>): "<strong>replace fitted c_4 with exact geometric index 4143/90</strong>" — upgraded the PRODUCER (<code>m_p_substrate_identity_50dps.py</code>) only; touched no q_parameter file.</li>
+<li>⇒ the pin's 46 is a stale fitted leftover; the committed <code>Q_50_DIGIT_STR</code> embeds the fitted value (0.008 ppb in q₀, 0.18 ppb on m_p).</li>
+<li><strong>Direction when a re-pin window opens: align the pin to the derived 4143/90</strong> (option "Re-pin to 4143/90"). Deferred per owner ruling 2026-07-04 (document + defer); the re-pin itself remains owner-gated (≈840-witness staleness class).</li>
+</ul>
+<h2>Coordination update (2026-07-04, PR #3280 cross-evidence)</h2>
+<p>PR #3280 (<code>claude/mu-p-tension-closure-uua4os</code>) proves the exact c₄ is
+LINEAR in the q₀ pin offset (≈3.99/ppb): c₄=46 is the muon-calibration
+convention — the μ–p tension reparametrized, not a constant. It also
+flags <code>4143/90</code> as having no derivation trail (cited s5bb Reeb route is
+an honest-negative) and overshooting vs naked 46. <strong>The "re-pin to
+4143/90" direction above is WITHDRAWN</strong> — both values are fit-tier; the
+reconcile is among #3280's owner options (relabel honestly with fit
+banner / revert to 46 / drop the u⁴ tower to the 240 ppb floor / keep
+as-is). This bean now tracks only the pin-vs-producer <em>consistency</em>
+question, subordinate to the #3280 ruling.</p>
+<h2>RESOLVED (2026-07-04, PR #3280 + local-shim fix) — re-pin moot, all sites tower-free</h2>
+<p>The pin-vs-producer consistency question is closed: every site that carried
+the fitted <code>(1 + 46u⁴)(1 + 4u⁵)(1 − 29u⁶)</code> tower is now tower-free and mutually
+consistent, so the owner-gated ~840-witness re-pin is <strong>not needed</strong>.</p>
+<ul>
+<li><strong>Producer</strong> <code>m_p_substrate_identity_50dps.py</code> — tower dropped (#3280, merged).</li>
+<li><strong>Canonical pin solver</strong> <code>qou_substrate.constants._solve_q_proton_f64</code> — tower
+stripped (owner ruling 2026-07-03, commit 7b95577a); <code>Q</code> derives from it.</li>
+<li><strong>Local back-compat shim</strong> <code>computations/substrate/q_parameter.py</code> — dead
+duplicate <code>_solve_q_proton_f64</code> (still carried the tower) removed 2026-07-04.</li>
+<li><strong><code>Q_50_DIGIT_STR</code></strong> = <code>1.10997858275138080759…</code> is the raw proton pin and
+matches the tower-free f64 <code>Q</code> to truncation — i.e. it does <strong>not</strong> embed the
+fitted value. The "0.008 ppb in q₀" drift the bean feared was already absorbed
+by the 2026-07-03 raw-pin restore; nothing left to re-pin.</li>
+</ul>
+<p>Verified: <code>q_parameter</code> imports clean, <code>Q = 1.1099785827513808</code>, no <code>46·u</code> tower
+anywhere in the pin path.</p>
+
+</section>
+</body>
+</html>

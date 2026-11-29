@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beta_ew_delta_I_321_and_wedderburn labels a Plancherel-weighted sum a 'Markov trace' — it sends the identity to 11.139, not 1 (qou-wapd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wapd",
+  "dcterms:title": "beta_ew_delta_I_321_and_wedderburn labels a Plancherel-weighted sum a 'Markov trace' — it sends the identity to 11.139, not 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T12:23:07Z",
+  "dcterms:modified": "2026-11-29T10:23:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wapd--beta-ew-delta-i-321-and-wedderburn-labels-a-planch.md"
+  },
+  "dcterms:description": "## Finding, measured 2026-09-05 — `probes/beta_ew_weight_is_not_markov_probe.py` (4/4)\n\nFollow-on from `qou-oots`. That bean's consumer audit named\n`beta_ew_delta_I_321_and_wedderburn.py` as the ONE live non-harness file still\non the superseded `dim_q^2/[n]_q!` weight, and the obvious next step was to\nmigrate it to the now-canonical Molien. Reading it first turns up a PRIOR\nquestion that makes the migration question moot for this file.\n\nThe file computes and labels a **'Wedderburn-weighted Markov trace'**:\n\n    tr_M(beta_EW Delta_I) = SUM_lam w_lam chi^lam,   w_lam = dim_q^2/[n]_q!\n\nThe canonical Frobenius pairing of this framework is `tr_M = SUM_lam y_lam\nchi_lam` with the **Ocneanu/Markov** weights. Those are different objects, and\nthe difference is not a convention.\n\n**THE DECISIVE MEASUREMENT: a Markov trace is NORMALISED, tr_M(1) = 1.**\nEvaluating both weightings at the identity braid (chi^lam(1) = f^lam), n = 6,\nq0, 50 dps:\n\n    SUM_lam y_lam       chi^lam(1) = 1.000000000000000000...   <- a Markov trace\n    SUM_lam (d_q^2/[n]_q!) chi^lam(1) = 11.13944754035206007   <- not one\n\nSo the object the file calls `tr_M` does not send the identity to 1. That is a\nfact about the object, independent of any convention choice.\n\n**THEY DO NOT EVEN HAVE THE SAME SUPPORT.** At n = 6, `y_lam` is **exactly\nzero on 7 of the 11 partitions** — every lambda with more than 2 rows, the\nSU(2) row cap — while the consumer's weight is nonzero on all 11. No\nlambda-independent rescaling relates a weight that vanishes where another is\npositive, so this is not two normalisations of one sum; the sums run over\ndifferent index sets.\n\n**THE CONSEQUENCES ARE NOT CONFINED TO THE LABEL.** All six of the file's\ncot(theta_W) candidates are ratios of w-weighted quantities at fixed n = 6, so\na lambda-INDEPENDENT reweighting would cancel from every one. Measured, the\nratio y/w over the shared support alone spreads **234x**, and that excludes the\n7 partitions where y vanishes. So the six reported candidates are not invariant\nunder using the weight the name claims.\n\n**AND IT IS NOT A q-DEFORMATION EFFECT.** The notation register says the three\npartition-weight families coincide at q = 1. Control at q = 1 + 1e-25: y_lam is\n**still zero on the same 7 partitions**, and the shared-support spread is still\n**189**. The support difference is the row cap — a statement about N — and it\nsurvives the classical limit. A reader taking 'the families coincide at q = 1'\nto cover y_lam at N = 2 would be wrong.\n\n### What is NOT established\n\nWhich weight this file's physics actually wants. That is a question about what\n`beta_EW Delta_I` is a trace OF, and this probe does not touch it. Three\nreadings are open and they are not equivalent: (a) it wants the Markov trace,\nand the weight is simply wrong; (b) it wants a Plancherel-weighted spectral\naggregate and only the NAME 'Markov trace' is wrong; (c) it wants something\nelse again. Under (b) the qou-oots migration to Molien applies and the six\ncandidates move; under (a) they are replaced entirely.\n\n**Not fixed here, deliberately** — picking among (a)/(b)/(c) changes a\nphysics-facing cot(theta_W) search and is not mine to decide from the naming\nalone.\n\n\n## Corpus-grep found the corpus had ALREADY ADJUDICATED this (same day, later)\n\nMy (a)/(b)/(c) framing is SUPERSEDED.\n`appendix-standard-model/sm-params-gauge-couplings.md` already rules that the\n(3,2,1) block 'carries no states' at N=2 and that 'every route from such a block\nto a physical number is either a Markov trace, which the row cap sends to zero,\nor a spectrum, which has no states to act on'. It also states the resulting\ncot(theta_W) ~ 1.8208 'must not be cited as a framework accuracy result' — its\nwitness records the ansatz as neither supported at 1e-3 nor falsified at 1e-2,\nand the residual factor was selected as the closest of **74** candidates.\n\nSo the question was never which weight; it is whether the block is in the\ncarrier. **The Molien migration is moot for these files and was NOT done** —\nmigrating would move a physics-facing number inside a construction the paper has\nalready placed outside the carrier.\n\n## Done\n\nDocumentation only, no production number moves:\n- both consumer files carry a docstring note (not a Markov trace; block\n  unoccupied at N=2; deliberately not migrated; what stays open);\n- user-visible labels no longer say 'Markov trace';\n- audit doc `docs/audits/2026-09-05-beta-ew-321-weight-and-the-row-cap.md`.\n\n## Spun out\n\n`qou-yk03` — the N=3 second-trace route, with its first measurement attached.\n\n## A DEFECT IN MY OWN qou-oots AUDIT, found by this work\n\n`w_lambda_family_consumer_audit.py` reported the Molien blast radius as\n**4 of 36**. It is at least **5**. `close_321_weinberg_gap.py` builds\n`w_lam = d_q_lam ** 2 / fact_n` — the identical superseded weight — and my\nclassifier filed it **NAME-ONLY** ('token present, no construction') because the\npattern expected `dim_q**2` and the variable is named `d_q_lam`; the `_lam`\nsuffix defeated the match. NAME-ONLY is a LOWER BOUND on 'computes no weight',\nexactly as that audit's own limits section says, and this is the first measured\ninstance. Do not quote the 4; re-derive it.\n\n## RE-DERIVED 2026-09-05 (PR #6840): it is 11 of 37, and 'at least 5' was far\n## too generous\n\nMeasured with a detector keyed on PROVENANCE — what each operand was assigned\nFROM — rather than on the local variable's spelling. SEVEN files build\n`dim_q(...)^2 / q_factorial(...)` and NONE was visible to the regex:\n\n    dim_q_num(...)  ** 2   call: '(' stops \\w*\n    q_dimension(...)** 2   word order — no 'dim_q' substring at all\n    _q_dimension(...)**2   word order + leading underscore\n    d_q_lam         ** 2   suffix after d_q — the instance found above\n    dq[l]           ** 2   subscript between the name and **\n    d               ** 2   single-letter local, from dim_q_via_hooks\n    dim_q(part)     ** 2   a CALL to dim_q itself\n\nThe last is the actual defect and it reframes the diagnosis above. `dim_?q\\w*`\ncannot cross a '(', so the pattern could only ever match a VARIABLE named dim_q,\nnever a CALL to the function it is named after — the ordinary spelling, not an\nexotic alias. So '_lam suffix' is right about its own instance and WRONG as a\ncharacterisation: the detector was not too narrow, it was looking at the wrong\nsyntactic category.\n\nTHREE OF THE SEVEN ARE ON THE alpha_EM AXIS (alpha_5_jucys_murphy_central,\nalpha_em_b2_scalar_c_probe, alpha_em_b2_canonical_scale_ratio_probe) — hidden\nentirely by the 4-of-36 figure. NOT triaged whether Molien moves a\nphysics-facing number there.\n\nAlso fixed: the evidence field was sorted(...)[:8] and `q_factorial` sorts NINTH\nin its own provenance set, so the witness recorded a provenance list not\ncontaining the name that decided the match — a true positive reading as a false\none.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-16 — Row-Capped Ocneanu/Markov vs Uncapped Plancherel Obstruction in Lean (PR #8157)\n- Formalized `row_capped_contribution_vanishes`, `no_uniform_rescale_between_uncapped_and_row_capped`, and the concrete `n = 6, λ = (3,2,1)` witness `n6_partition_321_row_cap_obstruction` (`ℓ(3,2,1) = 3 > 2`, `f^{(3,2,1)} = 16`, `(f^{(3,2,1)})² = 256 ≠ 0`, full Burnside sum `720 = 6!`, `ℓ(λ) ≤ 2` row-capped sum `132`, killed `ℓ(λ) ≥ 3` sector `588`) in `folio/quantum-observable-universe/lean/QOU/Foundations/FrobeniusHopfMarkovBridge.lean` (wired into `QOU.lean`, 0 `sorry`, generic `CommRingOps R` per §7c).\n- PR: https://github.com/litlfred/qou/pull/8157 (commit `16f8c01498462170d1ad98f5b5426233d3feea7d`). Status kept `in-progress`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-wapd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>beta_ew_delta_I_321_and_wedderburn labels a Plancherel-weighted sum a 'Markov trace' — it sends the identity to 11.139, not 1</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wapd--beta-ew-delta-i-321-and-wedderburn-labels-a-planch.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wapd--beta-ew-delta-i-321-and-wedderburn-labels-a-planch.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wapd</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T12:23:07Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Finding, measured 2026-09-05 — <code>probes/beta_ew_weight_is_not_markov_probe.py</code> (4/4)</h2>
+<p>Follow-on from <code>qou-oots</code>. That bean's consumer audit named
+<code>beta_ew_delta_I_321_and_wedderburn.py</code> as the ONE live non-harness file still
+on the superseded <code>dim_q^2/[n]_q!</code> weight, and the obvious next step was to
+migrate it to the now-canonical Molien. Reading it first turns up a PRIOR
+question that makes the migration question moot for this file.</p>
+<p>The file computes and labels a <strong>'Wedderburn-weighted Markov trace'</strong>:</p>
+<pre><code>tr_M(beta_EW Delta_I) = SUM_lam w_lam chi^lam,   w_lam = dim_q^2/[n]_q!
+</code></pre>
+<p>The canonical Frobenius pairing of this framework is <code>tr_M = SUM_lam y_lam chi_lam</code> with the <strong>Ocneanu/Markov</strong> weights. Those are different objects, and
+the difference is not a convention.</p>
+<p><strong>THE DECISIVE MEASUREMENT: a Markov trace is NORMALISED, tr_M(1) = 1.</strong>
+Evaluating both weightings at the identity braid (chi^lam(1) = f^lam), n = 6,
+q0, 50 dps:</p>
+<pre><code>SUM_lam y_lam       chi^lam(1) = 1.000000000000000000...   &#x3C;- a Markov trace
+SUM_lam (d_q^2/[n]_q!) chi^lam(1) = 11.13944754035206007   &#x3C;- not one
+</code></pre>
+<p>So the object the file calls <code>tr_M</code> does not send the identity to 1. That is a
+fact about the object, independent of any convention choice.</p>
+<p><strong>THEY DO NOT EVEN HAVE THE SAME SUPPORT.</strong> At n = 6, <code>y_lam</code> is <strong>exactly
+zero on 7 of the 11 partitions</strong> — every lambda with more than 2 rows, the
+SU(2) row cap — while the consumer's weight is nonzero on all 11. No
+lambda-independent rescaling relates a weight that vanishes where another is
+positive, so this is not two normalisations of one sum; the sums run over
+different index sets.</p>
+<p><strong>THE CONSEQUENCES ARE NOT CONFINED TO THE LABEL.</strong> All six of the file's
+cot(theta_W) candidates are ratios of w-weighted quantities at fixed n = 6, so
+a lambda-INDEPENDENT reweighting would cancel from every one. Measured, the
+ratio y/w over the shared support alone spreads <strong>234x</strong>, and that excludes the
+7 partitions where y vanishes. So the six reported candidates are not invariant
+under using the weight the name claims.</p>
+<p><strong>AND IT IS NOT A q-DEFORMATION EFFECT.</strong> The notation register says the three
+partition-weight families coincide at q = 1. Control at q = 1 + 1e-25: y_lam is
+<strong>still zero on the same 7 partitions</strong>, and the shared-support spread is still
+<strong>189</strong>. The support difference is the row cap — a statement about N — and it
+survives the classical limit. A reader taking 'the families coincide at q = 1'
+to cover y_lam at N = 2 would be wrong.</p>
+<h3>What is NOT established</h3>
+<p>Which weight this file's physics actually wants. That is a question about what
+<code>beta_EW Delta_I</code> is a trace OF, and this probe does not touch it. Three
+readings are open and they are not equivalent: (a) it wants the Markov trace,
+and the weight is simply wrong; (b) it wants a Plancherel-weighted spectral
+aggregate and only the NAME 'Markov trace' is wrong; (c) it wants something
+else again. Under (b) the qou-oots migration to Molien applies and the six
+candidates move; under (a) they are replaced entirely.</p>
+<p><strong>Not fixed here, deliberately</strong> — picking among (a)/(b)/(c) changes a
+physics-facing cot(theta_W) search and is not mine to decide from the naming
+alone.</p>
+<h2>Corpus-grep found the corpus had ALREADY ADJUDICATED this (same day, later)</h2>
+<p>My (a)/(b)/(c) framing is SUPERSEDED.
+<code>appendix-standard-model/sm-params-gauge-couplings.md</code> already rules that the
+(3,2,1) block 'carries no states' at N=2 and that 'every route from such a block
+to a physical number is either a Markov trace, which the row cap sends to zero,
+or a spectrum, which has no states to act on'. It also states the resulting
+cot(theta_W) ~ 1.8208 'must not be cited as a framework accuracy result' — its
+witness records the ansatz as neither supported at 1e-3 nor falsified at 1e-2,
+and the residual factor was selected as the closest of <strong>74</strong> candidates.</p>
+<p>So the question was never which weight; it is whether the block is in the
+carrier. <strong>The Molien migration is moot for these files and was NOT done</strong> —
+migrating would move a physics-facing number inside a construction the paper has
+already placed outside the carrier.</p>
+<h2>Done</h2>
+<p>Documentation only, no production number moves:</p>
+<ul>
+<li>both consumer files carry a docstring note (not a Markov trace; block
+unoccupied at N=2; deliberately not migrated; what stays open);</li>
+<li>user-visible labels no longer say 'Markov trace';</li>
+<li>audit doc <code>docs/audits/2026-09-05-beta-ew-321-weight-and-the-row-cap.md</code>.</li>
+</ul>
+<h2>Spun out</h2>
+<p><code>qou-yk03</code> — the N=3 second-trace route, with its first measurement attached.</p>
+<h2>A DEFECT IN MY OWN qou-oots AUDIT, found by this work</h2>
+<p><code>w_lambda_family_consumer_audit.py</code> reported the Molien blast radius as
+<strong>4 of 36</strong>. It is at least <strong>5</strong>. <code>close_321_weinberg_gap.py</code> builds
+<code>w_lam = d_q_lam ** 2 / fact_n</code> — the identical superseded weight — and my
+classifier filed it <strong>NAME-ONLY</strong> ('token present, no construction') because the
+pattern expected <code>dim_q**2</code> and the variable is named <code>d_q_lam</code>; the <code>_lam</code>
+suffix defeated the match. NAME-ONLY is a LOWER BOUND on 'computes no weight',
+exactly as that audit's own limits section says, and this is the first measured
+instance. Do not quote the 4; re-derive it.</p>
+<h2>RE-DERIVED 2026-09-05 (PR #6840): it is 11 of 37, and 'at least 5' was far</h2>
+<h2>too generous</h2>
+<p>Measured with a detector keyed on PROVENANCE — what each operand was assigned
+FROM — rather than on the local variable's spelling. SEVEN files build
+<code>dim_q(...)^2 / q_factorial(...)</code> and NONE was visible to the regex:</p>
+<pre><code>dim_q_num(...)  ** 2   call: '(' stops \w*
+q_dimension(...)** 2   word order — no 'dim_q' substring at all
+_q_dimension(...)**2   word order + leading underscore
+d_q_lam         ** 2   suffix after d_q — the instance found above
+dq[l]           ** 2   subscript between the name and **
+d               ** 2   single-letter local, from dim_q_via_hooks
+dim_q(part)     ** 2   a CALL to dim_q itself
+</code></pre>
+<p>The last is the actual defect and it reframes the diagnosis above. <code>dim_?q\w*</code>
+cannot cross a '(', so the pattern could only ever match a VARIABLE named dim_q,
+never a CALL to the function it is named after — the ordinary spelling, not an
+exotic alias. So '_lam suffix' is right about its own instance and WRONG as a
+characterisation: the detector was not too narrow, it was looking at the wrong
+syntactic category.</p>
+<p>THREE OF THE SEVEN ARE ON THE alpha_EM AXIS (alpha_5_jucys_murphy_central,
+alpha_em_b2_scalar_c_probe, alpha_em_b2_canonical_scale_ratio_probe) — hidden
+entirely by the 4-of-36 figure. NOT triaged whether Molien moves a
+physics-facing number there.</p>
+<p>Also fixed: the evidence field was sorted(...)[:8] and <code>q_factorial</code> sorts NINTH
+in its own provenance set, so the witness recorded a provenance list not
+containing the name that decided the match — a true positive reading as a false
+one.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-16 — Row-Capped Ocneanu/Markov vs Uncapped Plancherel Obstruction in Lean (PR #8157)</h2>
+<ul>
+<li>Formalized <code>row_capped_contribution_vanishes</code>, <code>no_uniform_rescale_between_uncapped_and_row_capped</code>, and the concrete <code>n = 6, λ = (3,2,1)</code> witness <code>n6_partition_321_row_cap_obstruction</code> (<code>ℓ(3,2,1) = 3 > 2</code>, <code>f^{(3,2,1)} = 16</code>, <code>(f^{(3,2,1)})² = 256 ≠ 0</code>, full Burnside sum <code>720 = 6!</code>, <code>ℓ(λ) ≤ 2</code> row-capped sum <code>132</code>, killed <code>ℓ(λ) ≥ 3</code> sector <code>588</code>) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/FrobeniusHopfMarkovBridge.lean</code> (wired into <code>QOU.lean</code>, 0 <code>sorry</code>, generic <code>CommRingOps R</code> per §7c).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <code>16f8c01498462170d1ad98f5b5426233d3feea7d</code>). Status kept <code>in-progress</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

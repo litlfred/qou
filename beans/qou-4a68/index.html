@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenzl Markov-trace uniqueness at every integer level r (qou-4a68)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4a68",
+  "dcterms:title": "Wenzl Markov-trace uniqueness at every integer level r",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:34:24Z",
+  "dcterms:modified": "2026-08-24T19:59:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4a68--wenzl-markov-trace-uniqueness-at-every-integer-lev.md"
+  },
+  "dcterms:description": "## Landed — PR #5705, sorry-free, axiom-clean\n\n**The framing was wrong in one specific way, and it is the main finding.**\nThe tranche was scoped as \"uniqueness is still r = 2 only; generalise it.\"\n`HeckeCoset.markovTrace_unique` never mentioned a level. It is stated for two\n`MarkovTraceFamily K q qi z` at a common `z` over generic `[CommRing K]`, and its\nproof runs on the coset spanning family alone. The r-dependence lived entirely in\n`MarkovTraceInstance.ocneanuMarkovTrace` — the INSTANCE. There was no uniqueness\nproof to generalise; there were missing instances, one per level.\n\n### What landed\n- `markovTraceOfWeight` — weight-generic constructor. Isolates which of the four\n  MarkovTraceFamily axioms depend on the weight (three) and which does not\n  (cyclicity — `seminormalRep` is an AlgHom, so `Matrix.trace_mul_comm` blockwise).\n- `wenzlMarkovTrace` / `eq_wenzlWtrace_of_markov` — the level-r instance and\n  uniqueness at every r, at z_r = Q^r/(q·[r]_Q), Q = q².\n- `wenzlMarkovTrace_two_tr` — conservativity: at r = 2 the trace IS `wtrace`.\n- `MarkovTraceFamily.param_eq` — z = tr₁(σ₀): the parameter is a value of the trace.\n- `level_unique_of_wenzlMarkovTrace_eq` / `wtraceW_ne_of_level_ne` — distinct\n  levels give distinct traces, separated at the single element σ₀ ∈ H_1(q).\n- `realGen_of_sq_ne_one` — over ℝ, `hgen` follows from q² ≠ 1.\n\n### The two uniqueness questions are different — do not conflate\n- Trace given parameter: `markovTrace_unique`. A z has at most one trace. No levels.\n- Level given parameter: `level_unique_of_markovParameter`. A z is hit by at most\n  one level. No traces.\nNeither implies the other. `level_unique_of_wenzlMarkovTrace_eq` is their composition\nin the one direction that composes, and is a statement about neither alone.\n\n### Second finding — the genericity hypothesis is vacuous over ℝ\nQ = q² is a positive real, and a positive real is a root of unity only by being 1.\nSo \"Q is not a root of unity\" adds nothing over ℝ beyond q² ≠ 1. The scope notes on\nthe level-r files read as though it were a live restriction. Over ℂ or a cyclotomic\nfield it is; the ℝ specialisation is what is vacuous. It does not exclude the\nsubstrate value — q₀² ≈ 1.232, so the level-r trace exists at q₀ for every r ≥ 1.\n\n### Third finding — a stale open-item note, corrected\n`WenzlWeightLevelR`'s \"What is NOT here\" recorded general-r branching as open on\nbean qou-j7ln. That bean is completed and the identity is proved sorry-free in\nthree files that import it. The note was right about the literature (Pieri at the\nprincipal specialisation is Orellana Lemma 5.1 via LR + rational continuation,\nneither half in Mathlib) and wrong that \"therefore open here\" followed: the proof\nthat landed goes through `schurPrincipal_addCell_eq`'s β-factor form instead.\n\n### Verification (no CI in this repo)\nWhole affected chain rebuilt lean-direct in dependency order, all exit 0.\n`#print axioms` on 15 declarations: [propext, Classical.choice, Quot.sound], no\nsorryAx. `param_eq` needs neither Classical.choice nor a field.\nPre-verified in exact sympy first: z_r·q·(1−Q^r) − Q^r(1−Q) = 0 for r = 1..6.\n`check-sidecars.sh` clean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4a68/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Wenzl Markov-trace uniqueness at every integer level r</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4a68--wenzl-markov-trace-uniqueness-at-every-integer-lev.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4a68--wenzl-markov-trace-uniqueness-at-every-integer-lev.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4a68</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:34:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T19:59:28Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Landed — PR #5705, sorry-free, axiom-clean</h2>
+<p><strong>The framing was wrong in one specific way, and it is the main finding.</strong>
+The tranche was scoped as "uniqueness is still r = 2 only; generalise it."
+<code>HeckeCoset.markovTrace_unique</code> never mentioned a level. It is stated for two
+<code>MarkovTraceFamily K q qi z</code> at a common <code>z</code> over generic <code>[CommRing K]</code>, and its
+proof runs on the coset spanning family alone. The r-dependence lived entirely in
+<code>MarkovTraceInstance.ocneanuMarkovTrace</code> — the INSTANCE. There was no uniqueness
+proof to generalise; there were missing instances, one per level.</p>
+<h3>What landed</h3>
+<ul>
+<li><code>markovTraceOfWeight</code> — weight-generic constructor. Isolates which of the four
+MarkovTraceFamily axioms depend on the weight (three) and which does not
+(cyclicity — <code>seminormalRep</code> is an AlgHom, so <code>Matrix.trace_mul_comm</code> blockwise).</li>
+<li><code>wenzlMarkovTrace</code> / <code>eq_wenzlWtrace_of_markov</code> — the level-r instance and
+uniqueness at every r, at z_r = Q^r/(q·[r]_Q), Q = q².</li>
+<li><code>wenzlMarkovTrace_two_tr</code> — conservativity: at r = 2 the trace IS <code>wtrace</code>.</li>
+<li><code>MarkovTraceFamily.param_eq</code> — z = tr₁(σ₀): the parameter is a value of the trace.</li>
+<li><code>level_unique_of_wenzlMarkovTrace_eq</code> / <code>wtraceW_ne_of_level_ne</code> — distinct
+levels give distinct traces, separated at the single element σ₀ ∈ H_1(q).</li>
+<li><code>realGen_of_sq_ne_one</code> — over ℝ, <code>hgen</code> follows from q² ≠ 1.</li>
+</ul>
+<h3>The two uniqueness questions are different — do not conflate</h3>
+<ul>
+<li>Trace given parameter: <code>markovTrace_unique</code>. A z has at most one trace. No levels.</li>
+<li>Level given parameter: <code>level_unique_of_markovParameter</code>. A z is hit by at most
+one level. No traces.
+Neither implies the other. <code>level_unique_of_wenzlMarkovTrace_eq</code> is their composition
+in the one direction that composes, and is a statement about neither alone.</li>
+</ul>
+<h3>Second finding — the genericity hypothesis is vacuous over ℝ</h3>
+<p>Q = q² is a positive real, and a positive real is a root of unity only by being 1.
+So "Q is not a root of unity" adds nothing over ℝ beyond q² ≠ 1. The scope notes on
+the level-r files read as though it were a live restriction. Over ℂ or a cyclotomic
+field it is; the ℝ specialisation is what is vacuous. It does not exclude the
+substrate value — q₀² ≈ 1.232, so the level-r trace exists at q₀ for every r ≥ 1.</p>
+<h3>Third finding — a stale open-item note, corrected</h3>
+<p><code>WenzlWeightLevelR</code>'s "What is NOT here" recorded general-r branching as open on
+bean qou-j7ln. That bean is completed and the identity is proved sorry-free in
+three files that import it. The note was right about the literature (Pieri at the
+principal specialisation is Orellana Lemma 5.1 via LR + rational continuation,
+neither half in Mathlib) and wrong that "therefore open here" followed: the proof
+that landed goes through <code>schurPrincipal_addCell_eq</code>'s β-factor form instead.</p>
+<h3>Verification (no CI in this repo)</h3>
+<p>Whole affected chain rebuilt lean-direct in dependency order, all exit 0.
+<code>#print axioms</code> on 15 declarations: [propext, Classical.choice, Quot.sound], no
+sorryAx. <code>param_eq</code> needs neither Classical.choice nor a field.
+Pre-verified in exact sympy first: z_r·q·(1−Q^r) − Q^r(1−Q) = 0 for r = 1..6.
+<code>check-sidecars.sh</code> clean.</p>
+
+</section>
+</body>
+</html>

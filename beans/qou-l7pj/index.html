@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliography: split references.ts into one CSL-JSON file per entry in a declared directory (each a Reference node), keep LaTeX/BibTeX output identical (qou-l7pj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l7pj",
+  "dcterms:title": "Bibliography: split references.ts into one CSL-JSON file per entry in a declared directory (each a Reference node), keep LaTeX/BibTeX output identical",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-14T17:50:00Z",
+  "dcterms:modified": "2026-11-29T10:08:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lsb/",
+    "dcterms:identifier": "qou-5lsb",
+    "dcterms:title": "Migration: content data, QA sidecars and library"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l7pj--split-referencests-into-one-csl-json-file-per-entry.md"
+  },
+  "dcterms:description": "## Owner ruling, 2026-10-14 (session https://claude.ai/code/session_01QHu5UpKG62GzKEgprQkzDh)\n\nAsked \"what does qou need to do to align its bibliography? … options? impact?\" and offered:\n1. keep CSL-JSON as source, generate one KG node per entry;\n2. split `references.ts` into one authored CSL-JSON file per entry;\n3. migrate authoring to Dublin Core;\n4. wait.\n\nThe owner chose **\"1 + 2\"**. Option 1 is platform work, in folio-assistant bean `folio-assistant-63q4`: Reference KG nodes, a path-limited bibliography viewer like the glossary, and exports in BibTeX / CSL-JSON / RIS / Dublin Core. This bean is qou's half of option 2.\n\nDublin Core was not chosen as the **source**, for two reasons. It has no proper fields for volume, issue, page or series; for example, `rogers1907` is Proc. LMS *series 2*. Moving to it would also force `export-bibtex` to change and risk lossy PDFs. Every Reference node will still *read* as Dublin Core through its JSON-LD context (63q4).\n\nThis supersedes one line of the C9 plan (`docs/audits/2026-10-04-workplan-and-migration/C9_bib_references_migration_plan.md` §2), which kept `references.ts` as a single module.\n\n## What changes\n\n- **Split** `folio/schema/references.ts` (~915 `ref()` entries) into `folio/references/<key>.json`, one file per entry.\n  - Each file is CSL-JSON plus the derived `library` block, with `$schema: folio-reference/v1` (the schema comes from 63q4).\n  - Declare the directory in qou's declaration with graph typology `references` (or the name 63q4 fixes).\n  - The split is mechanical: no key, field, entry or paper text changes, and the `library` blocks are carried byte for byte.\n- **Keep a thin `references.ts`** that loads the directory and still exports the registry. Then:\n  - `references-registry-di.ts`, `export-bibtex`, `validate-references`, `bib-qa`, the four `bib-*` QA criteria (`qa-criteria-registry.ts:2776-2782`) and Lean `-- Ref:` checks work unchanged;\n  - they are re-pointed at the directory one at a time, and the shim is removed last.\n- **Point `scripts/sync-references-library.py`** at the per-entry files. It writes the `library` block, so it must edit one file, not a 17k-line module.\n- **Leave the 12 open sync cases** (`8tlx` B6) to the owner's ruling, as now.\n\n## Done when\n\n- `export-bibtex --check` gives a byte-identical `references.bib` before and after the split, so the LaTeX/PDF output is unchanged.\n- `run-validate-references.ts` reports the same counts as before.\n- Each `folio/references/<key>.json` passes the `folio-reference/v1` validator (once 63q4 lands; until then, the CSL-JSON Zod check `ref()` applies now).\n- The 63q4 generator emits `references/<key>.jsonld` for every entry, so every `cito:cites` IRI in qou's block JSON-LD resolves.\n\n## Impact\n\n| | |\n|---|---|\n| Content | none (mechanical split) |\n| LaTeX / PDF pipeline | none (BibTeX still from CSL; checked byte-identical) |\n| Tools | `sync-references-library.py`, and anything that greps `references.ts` |\n| Lean | none (`-- Ref:` keys unchanged) |\n| Diff size | one large PR (~915 new files, one module shrunk) |\n\n## Order\n\nAfter `folio-assistant-63q4`'s schema step, so files carry the right `$schema` from the start. The split can go first with `$schema` added in a second pass, if the owner prefers.\n\n## Progress, 2026-10-14 (branch `claude/l7pj-references-per-entry-split`)\n\nDone on the branch, not merged:\n\n- **Split.** 913 entries are `folio/references/<id>.json`: `$schema` first, then the CSL item as the module evaluated it. 48 comment lines that sat inside an entry are that file's `_comment` array (dropped on load).\n- **Built by code, still inline:** `leitner2026` (from `paperIdentity`).\n- **Order.** The `ORDER` list in `references.ts` holds one `{ id: … }` line per entry, plus the 742 comment lines between entries. The loader refuses a duplicate, a missing file or an unlisted file. The `id:` spelling keeps the key-only text scanners working (platform `bib-cite-resolves`, `check-citation-keys.py`).\n- **`sync-references-library.py`** writes per-entry files and refuses the old layout (exit 2).\n- **Seven Python text scanners** read the entries through `scripts/lib/references_dir.py`.\n\nMeasured:\n\n- the exported array equals main's;\n- `references.bib` is byte-identical (clock frozen, sha256 `b523e450…`);\n- `run-validate-references` output is identical (0 errors / 183 warnings / 460 info);\n- all 913 files pass core `ReferenceNodeSchema`;\n- with the declaration added, core's `bibliography-page` `collect()` at platform main reads 913 entries, 0 invalid.\n\n**Still open:**\n\n1. **The `qou.json` declaration is NOT committed.** At the pinned platform (`c56b73b`), `readDeclaration` throws `unknown graph typology \"references\"`. That misroots every platform script, the trap `.folio-assistant-pin` records. The declaration needs a pin bump past a core that registers `references`, which is an owner call.\n2. **Platform-side text readers of `references.ts`** still scan for entry bodies and will see only `leitner2026`:\n   - `source-ledger-index.ts` (ids, arXiv, URL);\n   - `audit-tex-source.ts` Rule A (title/note);\n   - core `src/routes/relevance.ts`.\n\n   `bib-cite-resolves` is unaffected because ORDER keeps `id:`.\n3. **Done-when item 4** (63q4's `references/<key>.jsonld` generator) belongs to the platform.\n4. **Skills docs** under `skills/local/` still say \"add a `ref()` in references.ts\".\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-5lsb`: old parent `qou-8tlx` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): folio/references/ has 1477 per-entry files; qou.json:34-39 declares id references, path folio/references/ (bean qou-l7pj); folio/schema/references.ts is the 3403-line loader. Done-when item 4 (jsonld generator) is platform folio-assistant-63q4.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-l7pj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bibliography: split references.ts into one CSL-JSON file per entry in a declared directory (each a Reference node), keep LaTeX/BibTeX output identical</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l7pj--split-referencests-into-one-csl-json-file-per-entry.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-l7pj--split-referencests-into-one-csl-json-file-per-entry.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-l7pj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <code>qou-5lsb</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-14T17:50:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:08:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Owner ruling, 2026-10-14 (session <a href="https://claude.ai/code/session_01QHu5UpKG62GzKEgprQkzDh">https://claude.ai/code/session_01QHu5UpKG62GzKEgprQkzDh</a>)</h2>
+<p>Asked "what does qou need to do to align its bibliography? … options? impact?" and offered:</p>
+<ol>
+<li>keep CSL-JSON as source, generate one KG node per entry;</li>
+<li>split <code>references.ts</code> into one authored CSL-JSON file per entry;</li>
+<li>migrate authoring to Dublin Core;</li>
+<li>wait.</li>
+</ol>
+<p>The owner chose <strong>"1 + 2"</strong>. Option 1 is platform work, in folio-assistant bean <code>folio-assistant-63q4</code>: Reference KG nodes, a path-limited bibliography viewer like the glossary, and exports in BibTeX / CSL-JSON / RIS / Dublin Core. This bean is qou's half of option 2.</p>
+<p>Dublin Core was not chosen as the <strong>source</strong>, for two reasons. It has no proper fields for volume, issue, page or series; for example, <code>rogers1907</code> is Proc. LMS <em>series 2</em>. Moving to it would also force <code>export-bibtex</code> to change and risk lossy PDFs. Every Reference node will still <em>read</em> as Dublin Core through its JSON-LD context (63q4).</p>
+<p>This supersedes one line of the C9 plan (<code>docs/audits/2026-10-04-workplan-and-migration/C9_bib_references_migration_plan.md</code> §2), which kept <code>references.ts</code> as a single module.</p>
+<h2>What changes</h2>
+<ul>
+<li><strong>Split</strong> <code>folio/schema/references.ts</code> (~915 <code>ref()</code> entries) into <code>folio/references/&#x3C;key>.json</code>, one file per entry.
+<ul>
+<li>Each file is CSL-JSON plus the derived <code>library</code> block, with <code>$schema: folio-reference/v1</code> (the schema comes from 63q4).</li>
+<li>Declare the directory in qou's declaration with graph typology <code>references</code> (or the name 63q4 fixes).</li>
+<li>The split is mechanical: no key, field, entry or paper text changes, and the <code>library</code> blocks are carried byte for byte.</li>
+</ul>
+</li>
+<li><strong>Keep a thin <code>references.ts</code></strong> that loads the directory and still exports the registry. Then:
+<ul>
+<li><code>references-registry-di.ts</code>, <code>export-bibtex</code>, <code>validate-references</code>, <code>bib-qa</code>, the four <code>bib-*</code> QA criteria (<code>qa-criteria-registry.ts:2776-2782</code>) and Lean <code>-- Ref:</code> checks work unchanged;</li>
+<li>they are re-pointed at the directory one at a time, and the shim is removed last.</li>
+</ul>
+</li>
+<li><strong>Point <code>scripts/sync-references-library.py</code></strong> at the per-entry files. It writes the <code>library</code> block, so it must edit one file, not a 17k-line module.</li>
+<li><strong>Leave the 12 open sync cases</strong> (<code>8tlx</code> B6) to the owner's ruling, as now.</li>
+</ul>
+<h2>Done when</h2>
+<ul>
+<li><code>export-bibtex --check</code> gives a byte-identical <code>references.bib</code> before and after the split, so the LaTeX/PDF output is unchanged.</li>
+<li><code>run-validate-references.ts</code> reports the same counts as before.</li>
+<li>Each <code>folio/references/&#x3C;key>.json</code> passes the <code>folio-reference/v1</code> validator (once 63q4 lands; until then, the CSL-JSON Zod check <code>ref()</code> applies now).</li>
+<li>The 63q4 generator emits <code>references/&#x3C;key>.jsonld</code> for every entry, so every <code>cito:cites</code> IRI in qou's block JSON-LD resolves.</li>
+</ul>
+<h2>Impact</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content</td>
+<td>none (mechanical split)</td>
+</tr>
+<tr>
+<td>LaTeX / PDF pipeline</td>
+<td>none (BibTeX still from CSL; checked byte-identical)</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td><code>sync-references-library.py</code>, and anything that greps <code>references.ts</code></td>
+</tr>
+<tr>
+<td>Lean</td>
+<td>none (<code>-- Ref:</code> keys unchanged)</td>
+</tr>
+<tr>
+<td>Diff size</td>
+<td>one large PR (~915 new files, one module shrunk)</td>
+</tr>
+</tbody>
+</table>
+<h2>Order</h2>
+<p>After <code>folio-assistant-63q4</code>'s schema step, so files carry the right <code>$schema</code> from the start. The split can go first with <code>$schema</code> added in a second pass, if the owner prefers.</p>
+<h2>Progress, 2026-10-14 (branch <code>claude/l7pj-references-per-entry-split</code>)</h2>
+<p>Done on the branch, not merged:</p>
+<ul>
+<li><strong>Split.</strong> 913 entries are <code>folio/references/&#x3C;id>.json</code>: <code>$schema</code> first, then the CSL item as the module evaluated it. 48 comment lines that sat inside an entry are that file's <code>_comment</code> array (dropped on load).</li>
+<li><strong>Built by code, still inline:</strong> <code>leitner2026</code> (from <code>paperIdentity</code>).</li>
+<li><strong>Order.</strong> The <code>ORDER</code> list in <code>references.ts</code> holds one <code>{ id: … }</code> line per entry, plus the 742 comment lines between entries. The loader refuses a duplicate, a missing file or an unlisted file. The <code>id:</code> spelling keeps the key-only text scanners working (platform <code>bib-cite-resolves</code>, <code>check-citation-keys.py</code>).</li>
+<li><strong><code>sync-references-library.py</code></strong> writes per-entry files and refuses the old layout (exit 2).</li>
+<li><strong>Seven Python text scanners</strong> read the entries through <code>scripts/lib/references_dir.py</code>.</li>
+</ul>
+<p>Measured:</p>
+<ul>
+<li>the exported array equals main's;</li>
+<li><code>references.bib</code> is byte-identical (clock frozen, sha256 <code>b523e450…</code>);</li>
+<li><code>run-validate-references</code> output is identical (0 errors / 183 warnings / 460 info);</li>
+<li>all 913 files pass core <code>ReferenceNodeSchema</code>;</li>
+<li>with the declaration added, core's <code>bibliography-page</code> <code>collect()</code> at platform main reads 913 entries, 0 invalid.</li>
+</ul>
+<p><strong>Still open:</strong></p>
+<ol>
+<li>
+<p><strong>The <code>qou.json</code> declaration is NOT committed.</strong> At the pinned platform (<code>c56b73b</code>), <code>readDeclaration</code> throws <code>unknown graph typology "references"</code>. That misroots every platform script, the trap <code>.folio-assistant-pin</code> records. The declaration needs a pin bump past a core that registers <code>references</code>, which is an owner call.</p>
+</li>
+<li>
+<p><strong>Platform-side text readers of <code>references.ts</code></strong> still scan for entry bodies and will see only <code>leitner2026</code>:</p>
+<ul>
+<li><code>source-ledger-index.ts</code> (ids, arXiv, URL);</li>
+<li><code>audit-tex-source.ts</code> Rule A (title/note);</li>
+<li>core <code>src/routes/relevance.ts</code>.</li>
+</ul>
+<p><code>bib-cite-resolves</code> is unaffected because ORDER keeps <code>id:</code>.</p>
+</li>
+<li>
+<p><strong>Done-when item 4</strong> (63q4's <code>references/&#x3C;key>.jsonld</code> generator) belongs to the platform.</p>
+</li>
+<li>
+<p><strong>Skills docs</strong> under <code>skills/local/</code> still say "add a <code>ref()</code> in references.ts".</p>
+</li>
+</ol>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-5lsb</code>: old parent <code>qou-8tlx</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): folio/references/ has 1477 per-entry files; qou.json:34-39 declares id references, path folio/references/ (bean qou-l7pj); folio/schema/references.ts is the 3403-line loader. Done-when item 4 (jsonld generator) is platform folio-assistant-63q4.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

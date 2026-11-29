@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETRACTED before it was ever filed — the &quot;two convention-D tr_M routes disagree by 0.92&quot; question is closed, and was closed in a docstring since 2026-05-17 (qou-6jty)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6jty",
+  "dcterms:title": "RETRACTED before it was ever filed — the \"two convention-D tr_M routes disagree by 0.92\" question is closed, and was closed in a docstring since 2026-05-17",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T23:51:25Z",
+  "dcterms:modified": "2026-08-25T00:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6jty--two-current-convention-d-routes-to-tr-m-disagree-b.md"
+  },
+  "dcterms:description": "## What this bean was going to say\n\nThat `cross_check_trM_wenzl_lr_1ppb` shows **two current, convention-D routes to\nthe atomic Markov trace `tr_M` disagreeing by 0.92 relative on 12 of 12\npair-tests**, that this was neither staleness nor a convention mismatch (both\nhaving been chased and closed by measurement), and that it therefore constituted\na substantive disagreement between independent derivations deserving research\nattention.\n\n**It is none of those things, and the bean was never filed.** It is recorded here\nin its corrected form because the error is more instructive than the finding\nwould have been.\n\n## Why it is wrong\n\nThe checker does not compare two routes to one quantity. It compares\n`|tr_M(β_canonical(Z, N))|` against `|tr_M(β_p ⊗ β_n ⊗ …)|` — **different\nobjects**. The Wenzl LR identity applies to tensor-product (disjoint) braids; the\ncanonical atomic braid is not one, because it carries the inter-nucleon arc\ncrossings the disjoint product omits. The ~0.9 *is* those crossings.\n\n`rho_k_full_via_wenzl_lr.py` says this in its own docstring, dated **2026-05-17**,\nand even states the expected size: *\"The two diverge by ~80 % relative on D, T,\n³He.\"* A `1e-9` tolerance was being applied across a documented inequality.\n`atomic_mass_via_rho_k` layer 4 had already been disabled over it.\n\nClosed on `main` by `7823271e66` (bean `qou-u6n2`, a different session), which\nmarks those pair-types `compares_same_object: false`, attaches a `scope_note`, and\nexcludes them from `any_diverge` — leaving the genuinely comparable pair asserted\nat `max |Δ_rel| = 4.4e-50`.\n\n## The reasoning error, stated so it is reusable\n\nI formed two candidate explanations — the Wenzl/LR leg is C-era; its witness is\nstale — and refuted both by measurement. Refuting them took real work, including\ntwo false positives of my own in opposite directions (a degraded re-run with the\nRust binary absent, reporting `available: 0/4`; then an unmasked\n`duration_ms_total` where 6 of 291 fields moved and **no** `rho_k` value did).\nHaving closed every explanation *I had thought of*, I concluded the effect was\nreal.\n\n**That is an argument from exhaustion of my own hypothesis list.** The\ncorpus-grep checklist exists because that list is not the corpus. I ran the\nchecklist on the cross-check's identifiers and never on the producer supplying\nthe outlying leg — the one file whose first 55 lines answer the question outright.\n\nThe near-miss is the point: the work that made the wrong conclusion feel earned\n(two refutations, each correcting a prior error of mine) is exactly what made it\npersuasive. Effort spent eliminating candidates is not evidence that the candidate\nset was complete.\n\n## Corrected artifacts\n\n- `.beans/qou-2wtx…` — retraction appended; the seminormal-leg root cause\n  (191 % → 6.7e-8) and the peel regeneration are unaffected and stand.\n- `docs/audits/2026-08-24-peel-witness-convention-d-regeneration.md` — the\n  consumer-survey row and its section rewritten from \"⚠ WORSE / not established\"\n  to **SCOPE**, with the docstring quoted.\n\n## Nothing is open here\n\nNo follow-up. Do not re-open this as a research question; if a future reader sees\n`markov_peel_vs_wenzl_lr` diverging at ~0.9, that is the designed behaviour of a\ncomparison between a canonical braid and a disjoint product."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-6jty/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RETRACTED before it was ever filed — the &quot;two convention-D tr_M routes disagree by 0.92&quot; question is closed, and was closed in a docstring since 2026-05-17</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6jty--two-current-convention-d-routes-to-tr-m-disagree-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6jty--two-current-convention-d-routes-to-tr-m-disagree-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6jty</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T23:51:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T00:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What this bean was going to say</h2>
+<p>That <code>cross_check_trM_wenzl_lr_1ppb</code> shows <strong>two current, convention-D routes to
+the atomic Markov trace <code>tr_M</code> disagreeing by 0.92 relative on 12 of 12
+pair-tests</strong>, that this was neither staleness nor a convention mismatch (both
+having been chased and closed by measurement), and that it therefore constituted
+a substantive disagreement between independent derivations deserving research
+attention.</p>
+<p><strong>It is none of those things, and the bean was never filed.</strong> It is recorded here
+in its corrected form because the error is more instructive than the finding
+would have been.</p>
+<h2>Why it is wrong</h2>
+<p>The checker does not compare two routes to one quantity. It compares
+<code>|tr_M(β_canonical(Z, N))|</code> against <code>|tr_M(β_p ⊗ β_n ⊗ …)|</code> — <strong>different
+objects</strong>. The Wenzl LR identity applies to tensor-product (disjoint) braids; the
+canonical atomic braid is not one, because it carries the inter-nucleon arc
+crossings the disjoint product omits. The ~0.9 <em>is</em> those crossings.</p>
+<p><code>rho_k_full_via_wenzl_lr.py</code> says this in its own docstring, dated <strong>2026-05-17</strong>,
+and even states the expected size: <em>"The two diverge by ~80 % relative on D, T,
+³He."</em> A <code>1e-9</code> tolerance was being applied across a documented inequality.
+<code>atomic_mass_via_rho_k</code> layer 4 had already been disabled over it.</p>
+<p>Closed on <code>main</code> by <code>7823271e66</code> (bean <code>qou-u6n2</code>, a different session), which
+marks those pair-types <code>compares_same_object: false</code>, attaches a <code>scope_note</code>, and
+excludes them from <code>any_diverge</code> — leaving the genuinely comparable pair asserted
+at <code>max |Δ_rel| = 4.4e-50</code>.</p>
+<h2>The reasoning error, stated so it is reusable</h2>
+<p>I formed two candidate explanations — the Wenzl/LR leg is C-era; its witness is
+stale — and refuted both by measurement. Refuting them took real work, including
+two false positives of my own in opposite directions (a degraded re-run with the
+Rust binary absent, reporting <code>available: 0/4</code>; then an unmasked
+<code>duration_ms_total</code> where 6 of 291 fields moved and <strong>no</strong> <code>rho_k</code> value did).
+Having closed every explanation <em>I had thought of</em>, I concluded the effect was
+real.</p>
+<p><strong>That is an argument from exhaustion of my own hypothesis list.</strong> The
+corpus-grep checklist exists because that list is not the corpus. I ran the
+checklist on the cross-check's identifiers and never on the producer supplying
+the outlying leg — the one file whose first 55 lines answer the question outright.</p>
+<p>The near-miss is the point: the work that made the wrong conclusion feel earned
+(two refutations, each correcting a prior error of mine) is exactly what made it
+persuasive. Effort spent eliminating candidates is not evidence that the candidate
+set was complete.</p>
+<h2>Corrected artifacts</h2>
+<ul>
+<li><code>.beans/qou-2wtx…</code> — retraction appended; the seminormal-leg root cause
+(191 % → 6.7e-8) and the peel regeneration are unaffected and stand.</li>
+<li><code>docs/audits/2026-08-24-peel-witness-convention-d-regeneration.md</code> — the
+consumer-survey row and its section rewritten from "⚠ WORSE / not established"
+to <strong>SCOPE</strong>, with the docstring quoted.</li>
+</ul>
+<h2>Nothing is open here</h2>
+<p>No follow-up. Do not re-open this as a research question; if a future reader sees
+<code>markov_peel_vs_wenzl_lr</code> diverging at ~0.9, that is the designed behaviour of a
+comparison between a canonical braid and a disjoint product.</p>
+
+</section>
+</body>
+</html>

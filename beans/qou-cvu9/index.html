@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prior-Art Consolidated DOI-Verified Package: Ch.1 CQM/DHR, Ch.2 O_q(SU(2)) Geometry, &amp; Remaining qou-tt2u Bibs (Owner OK Before PR) (qou-cvu9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cvu9",
+  "dcterms:title": "Prior-Art Consolidated DOI-Verified Package: Ch.1 CQM/DHR, Ch.2 O_q(SU(2)) Geometry, & Remaining qou-tt2u Bibs (Owner OK Before PR)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T21:31:07Z",
+  "dcterms:modified": "2026-11-24T13:03:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cvu9--prior-art-consolidated-doi-verified-package-ch1-cq.md"
+  },
+  "dcterms:description": "Related beans: qou-tt2u, qou-hfwb, qou-awxv, qou-nq4h.\nVerify EVERY citation DOI before adding (including the 7 refs added in #9180 commit e9c9fdafbe5 + Kadison & Jones 1983), list all authors for <=5-author papers (qou-nq4h), and prepare ONE consolidated prior-art package for owner OK before opening PR:\n1. Ch. 1 CQM/DHR positioning: audit #9180 paragraph (Doplicher-Haag-Roberts 1971, Doplicher-Roberts 1989, Fredenhagen-Rehren-Schroer 1989, Frohlich-Gabbiani 1990, Coecke-Pavlovic-Vicary 2013) and add DOI-verified Abramsky-Coecke (2004) & Selinger (2007). STRICT NON-CLAIMS: QOU Frobenius object is finite rank; m_p/m_e is the q_0 pin (not an output); binding magnitude is open; Bring generation count is not established.\n2. Ch. 2 O_q(SU(2)) geometry precedent: DOI-verify and position Larson-Sweedler (1969), Lin, Woronowicz (1987, 1989; closes qou-hfwb), Van Daele, Abramsky-Heunen (2012), Podles (1987), Brzezinski-Majid (1993), O Buachalla, Majid, Landi-Zampini, Chakraborty-Pal, Dabrowski-Landi-Sitarz-van Suijlekom-Varilly. Explicitly note Woronowicz's modular automorphism is NOT the tower's Nakayama twist (the tower has nu = id); keep novelty claims modest.\n3. Remaining qou-tt2u bibliography entries: DOI-verified Saavedra Rivano, Greenberg, Han-Nambu, Tanaka, Webster, Hermann, Flapan + remaining qou-tt2u children (qou-dy2z, qou-d4hq, qou-9ehj, qou-3dh1, qou-8jd0, qou-6pns, qou-t7de).\nGate: present verified bibliography + diff summary and obtain owner OK before opening/merging PR.\n\n\n2026-11-23 (Worker 24): Prepared and pushed consolidated DOI-verified prior-art package on branch `claude/prior-art-doi-verified-pkg-20261123` (commit `63446514c77`). DO NOT OPEN PR until explicit owner OK:\n- Verified 50/50 DOIs live against `api.crossref.org` and `doi.org/api/handles/` (`responseCode == 1` on all 50; zbMATH `0331.53025` HTTP 200 for `tanaka1975`).\n- Updated 14 existing `folio/references/*.json` entries (the 7 unverified `#9180` refs + `larson-sweedler1969`, `woronowicz1988`, `woronowicz1989`, `gunaydin-gursey1973`, `finkelstein2008`, `dubois-violette-todorov2018`, `todorov2018`) and added 34 new DOI-verified entries.\n- Wired Ch. 0/1 CQM/DHR (`abramsky-coecke2004`, `selinger2007`) and all 4 non-claims in `intro-particles-as-knots.md`; Ch. 2 `O_q(SU(2))` geometry precedent + explicit `nu = id` vs Woronowicz modular automorphism distinction in `substrate-preamble.md` and `categorical-dirac-operator-intro.md`; `-- Ref:` keys in `CalculusDimensionObstruction.lean`, `SelfDualityDegree.lean`, `TwistedFrobeniusTower.lean`, `JonesIndexConventionD.lean` (`lean-direct-cone -j 1` green); and remaining `qou-tt2u` items (`qou-dy2z`, `qou-d4hq`, `qou-9ehj`, `qou-3dh1`, `qou-8jd0`, `qou-6pns`, `qou-t7de`).\n- Gates: `check-references-bib` exit 0; `run-validate-references` 0 errors; `qa-sweep --ci` exit 0 (0 critical, 0 new major, 0 minor); `paper-commentary-audit` 0 fail / 0 advisory. Ready for owner OK to open PR.\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): authored and merged by owner litlfred in PR #9243 (a27d2544abd, 72434abd670), landing 50/50 verified reference entries and Ch. 0/1/2/8/11/12 prior-art positioning blocks."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-cvu9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Prior-Art Consolidated DOI-Verified Package: Ch.1 CQM/DHR, Ch.2 O_q(SU(2)) Geometry, &amp; Remaining qou-tt2u Bibs (Owner OK Before PR)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cvu9--prior-art-consolidated-doi-verified-package-ch1-cq.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cvu9--prior-art-consolidated-doi-verified-package-ch1-cq.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cvu9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T21:31:07Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:03:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Related beans: qou-tt2u, qou-hfwb, qou-awxv, qou-nq4h.
+Verify EVERY citation DOI before adding (including the 7 refs added in #9180 commit e9c9fdafbe5 + Kadison &#x26; Jones 1983), list all authors for &#x3C;=5-author papers (qou-nq4h), and prepare ONE consolidated prior-art package for owner OK before opening PR:</p>
+<ol>
+<li>Ch. 1 CQM/DHR positioning: audit #9180 paragraph (Doplicher-Haag-Roberts 1971, Doplicher-Roberts 1989, Fredenhagen-Rehren-Schroer 1989, Frohlich-Gabbiani 1990, Coecke-Pavlovic-Vicary 2013) and add DOI-verified Abramsky-Coecke (2004) &#x26; Selinger (2007). STRICT NON-CLAIMS: QOU Frobenius object is finite rank; m_p/m_e is the q_0 pin (not an output); binding magnitude is open; Bring generation count is not established.</li>
+<li>Ch. 2 O_q(SU(2)) geometry precedent: DOI-verify and position Larson-Sweedler (1969), Lin, Woronowicz (1987, 1989; closes qou-hfwb), Van Daele, Abramsky-Heunen (2012), Podles (1987), Brzezinski-Majid (1993), O Buachalla, Majid, Landi-Zampini, Chakraborty-Pal, Dabrowski-Landi-Sitarz-van Suijlekom-Varilly. Explicitly note Woronowicz's modular automorphism is NOT the tower's Nakayama twist (the tower has nu = id); keep novelty claims modest.</li>
+<li>Remaining qou-tt2u bibliography entries: DOI-verified Saavedra Rivano, Greenberg, Han-Nambu, Tanaka, Webster, Hermann, Flapan + remaining qou-tt2u children (qou-dy2z, qou-d4hq, qou-9ehj, qou-3dh1, qou-8jd0, qou-6pns, qou-t7de).
+Gate: present verified bibliography + diff summary and obtain owner OK before opening/merging PR.</li>
+</ol>
+<p>2026-11-23 (Worker 24): Prepared and pushed consolidated DOI-verified prior-art package on branch <code>claude/prior-art-doi-verified-pkg-20261123</code> (commit <code>63446514c77</code>). DO NOT OPEN PR until explicit owner OK:</p>
+<ul>
+<li>Verified 50/50 DOIs live against <code>api.crossref.org</code> and <code>doi.org/api/handles/</code> (<code>responseCode == 1</code> on all 50; zbMATH <code>0331.53025</code> HTTP 200 for <code>tanaka1975</code>).</li>
+<li>Updated 14 existing <code>folio/references/*.json</code> entries (the 7 unverified <code>#9180</code> refs + <code>larson-sweedler1969</code>, <code>woronowicz1988</code>, <code>woronowicz1989</code>, <code>gunaydin-gursey1973</code>, <code>finkelstein2008</code>, <code>dubois-violette-todorov2018</code>, <code>todorov2018</code>) and added 34 new DOI-verified entries.</li>
+<li>Wired Ch. 0/1 CQM/DHR (<code>abramsky-coecke2004</code>, <code>selinger2007</code>) and all 4 non-claims in <code>intro-particles-as-knots.md</code>; Ch. 2 <code>O_q(SU(2))</code> geometry precedent + explicit <code>nu = id</code> vs Woronowicz modular automorphism distinction in <code>substrate-preamble.md</code> and <code>categorical-dirac-operator-intro.md</code>; <code>-- Ref:</code> keys in <code>CalculusDimensionObstruction.lean</code>, <code>SelfDualityDegree.lean</code>, <code>TwistedFrobeniusTower.lean</code>, <code>JonesIndexConventionD.lean</code> (<code>lean-direct-cone -j 1</code> green); and remaining <code>qou-tt2u</code> items (<code>qou-dy2z</code>, <code>qou-d4hq</code>, <code>qou-9ehj</code>, <code>qou-3dh1</code>, <code>qou-8jd0</code>, <code>qou-6pns</code>, <code>qou-t7de</code>).</li>
+<li>Gates: <code>check-references-bib</code> exit 0; <code>run-validate-references</code> 0 errors; <code>qa-sweep --ci</code> exit 0 (0 critical, 0 new major, 0 minor); <code>paper-commentary-audit</code> 0 fail / 0 advisory. Ready for owner OK to open PR.</li>
+</ul>
+<h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
+<p>Verified on origin/main (acb646cc6fe): authored and merged by owner litlfred in PR #9243 (a27d2544abd, 72434abd670), landing 50/50 verified reference entries and Ch. 0/1/2/8/11/12 prior-art positioning blocks.</p>
+
+</section>
+</body>
+</html>

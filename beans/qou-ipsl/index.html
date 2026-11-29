@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FALSE: NonAbelianStokes.lean:10 credits Mathlib with manifold differential forms via MFDeriv — wrong module, and misses Analysis/Calculus/DifferentialForm (qou-ipsl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ipsl",
+  "dcterms:title": "FALSE: NonAbelianStokes.lean:10 credits Mathlib with manifold differential forms via MFDeriv — wrong module, and misses Analysis/Calculus/DifferentialForm",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T09:08:24Z",
+  "dcterms:modified": "2026-11-20T08:55:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ipsl--false-nonabelianstokeslean10-credits-mathlib-with.md"
+  },
+  "dcterms:description": "**FALSE CLAIM.** `QOU/Mathlib/NonAbelianStokes.lean:10` (repeated at `:295`):\n\n> \"Mathlib has differential forms (`Mathlib.Geometry.Manifold.MFDeriv`, etc.) but\n> **not** Lie-algebra-valued forms or the multiplicative line / surface integral.\"\n\n**Wrong in both directions**, measured 2026-09-04 against pinned mathlib\n`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`:\n\n1. **`MFDeriv` is not differential forms.** It is the manifold *derivative*\n   (`Geometry/Manifold/MFDeriv/`). Mathlib has **no** differential forms on manifolds at\n   all — `grep -rn 'MDifferentiableForm\\|DifferentialForm' Geometry/` returns nothing,\n   and Mathlib's own TODO says the manifold case is *\"not defined yet\"*.\n\n2. **The file that does have forms is not cited.**\n   `Mathlib/Analysis/Calculus/DifferentialForm/Basic.lean` (231 lines) carries `extDeriv`,\n   `extDerivWithin`, linearity, and `extDeriv_extDeriv` (`d ∘ d = 0`), for\n   `ω : E → E [⋀^Fin n]→L[𝕜] F` on a **normed space**.\n\n3. **Consequently \"not Lie-algebra-valued forms\" is also wrong as stated.** The target\n   `F` in that representation is an **arbitrary** normed space (variable block,\n   `Basic.lean:48-53`), so a 𝔤-valued 1-form on a normed space is directly expressible\n   today — see the sibling BUILD bean. The file's own worked example is `M = ℝ²`\n   (line 107), which is a normed space, so this is not a technicality about the general\n   case; it is about the case the file cares about.\n\n**What the sentence gets right, and should keep:** the **multiplicative** line/surface\nintegral is genuinely absent. Measured:\n`grep -rln 'holonomy\\|Holonomy\\|parallel transport\\|ParallelTransport\\|pathOrdered' Mathlib/`\nreturns **0 files**. There is no Stokes for forms either — only the divergence theorem\n(`MeasureTheory/Integral/DivergenceTheorem.lean`).\n\n**Corrected form:**\n\n> \"Mathlib has differential forms and the exterior derivative on a **normed space**\n> (`Analysis/Calculus/DifferentialForm/Basic.lean`, incl. `d ∘ d = 0`), with an arbitrary\n> normed target — so Lie-algebra-valued forms are expressible there. It has **no**\n> differential forms on **manifolds** (its own TODO says so), **no** holonomy or parallel\n> transport, and **no** multiplicative line / surface integral.\"\n\n**The file's overall disposition is unaffected**: the Yekutieli-Stokes identity remains\ngenuinely open and the class remains the honest carrier for it. Only the Mathlib-status\nparagraph is wrong. Note the separate defect already recorded in `qou-ewc4` — the\ncarrier is self-certifying — which this does not address.\n\nSource: `docs/audits/2026-09-04-mathlib-infrastructure-inventory.md` §F3, §H2, §U14.\n\n## Round 63 Progress (`lane-e667`)\n- Formalized `qou-ipsl`, `qou-jbo8`, `qou-n4pv`, `qou-vspi`, `qou-xidi` in `QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9`, `COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f`, `scriptHash = a7de56fcc07c`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8320 (`ready-to-merge`, `release`, `ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## 2026-11-20 — W10 (qou-c8p8 workstream)\n\nStalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.\n\nFix landed on branch in PR #8530 (`5dc586ac0`): both false citations corrected (:10 MFDeriv, and :332 `Mathlib.Analysis.NormedSpace.LieAlgebra`, which does not exist at the pin). Complete on merge.\n\n\nMerged in #8530 (2026-11-20, main `e678dba920d` / `6872e6c56d6`). Completed by W10."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ipsl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>FALSE: NonAbelianStokes.lean:10 credits Mathlib with manifold differential forms via MFDeriv — wrong module, and misses Analysis/Calculus/DifferentialForm</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ipsl--false-nonabelianstokeslean10-credits-mathlib-with.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ipsl--false-nonabelianstokeslean10-credits-mathlib-with.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ipsl</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:08:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T08:55:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>FALSE CLAIM.</strong> <code>QOU/Mathlib/NonAbelianStokes.lean:10</code> (repeated at <code>:295</code>):</p>
+<blockquote>
+<p>"Mathlib has differential forms (<code>Mathlib.Geometry.Manifold.MFDeriv</code>, etc.) but
+<strong>not</strong> Lie-algebra-valued forms or the multiplicative line / surface integral."</p>
+</blockquote>
+<p><strong>Wrong in both directions</strong>, measured 2026-09-04 against pinned mathlib
+<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>:</p>
+<ol>
+<li>
+<p><strong><code>MFDeriv</code> is not differential forms.</strong> It is the manifold <em>derivative</em>
+(<code>Geometry/Manifold/MFDeriv/</code>). Mathlib has <strong>no</strong> differential forms on manifolds at
+all — <code>grep -rn 'MDifferentiableForm\|DifferentialForm' Geometry/</code> returns nothing,
+and Mathlib's own TODO says the manifold case is <em>"not defined yet"</em>.</p>
+</li>
+<li>
+<p><strong>The file that does have forms is not cited.</strong>
+<code>Mathlib/Analysis/Calculus/DifferentialForm/Basic.lean</code> (231 lines) carries <code>extDeriv</code>,
+<code>extDerivWithin</code>, linearity, and <code>extDeriv_extDeriv</code> (<code>d ∘ d = 0</code>), for
+<code>ω : E → E [⋀^Fin n]→L[𝕜] F</code> on a <strong>normed space</strong>.</p>
+</li>
+<li>
+<p><strong>Consequently "not Lie-algebra-valued forms" is also wrong as stated.</strong> The target
+<code>F</code> in that representation is an <strong>arbitrary</strong> normed space (variable block,
+<code>Basic.lean:48-53</code>), so a 𝔤-valued 1-form on a normed space is directly expressible
+today — see the sibling BUILD bean. The file's own worked example is <code>M = ℝ²</code>
+(line 107), which is a normed space, so this is not a technicality about the general
+case; it is about the case the file cares about.</p>
+</li>
+</ol>
+<p><strong>What the sentence gets right, and should keep:</strong> the <strong>multiplicative</strong> line/surface
+integral is genuinely absent. Measured:
+<code>grep -rln 'holonomy\|Holonomy\|parallel transport\|ParallelTransport\|pathOrdered' Mathlib/</code>
+returns <strong>0 files</strong>. There is no Stokes for forms either — only the divergence theorem
+(<code>MeasureTheory/Integral/DivergenceTheorem.lean</code>).</p>
+<p><strong>Corrected form:</strong></p>
+<blockquote>
+<p>"Mathlib has differential forms and the exterior derivative on a <strong>normed space</strong>
+(<code>Analysis/Calculus/DifferentialForm/Basic.lean</code>, incl. <code>d ∘ d = 0</code>), with an arbitrary
+normed target — so Lie-algebra-valued forms are expressible there. It has <strong>no</strong>
+differential forms on <strong>manifolds</strong> (its own TODO says so), <strong>no</strong> holonomy or parallel
+transport, and <strong>no</strong> multiplicative line / surface integral."</p>
+</blockquote>
+<p><strong>The file's overall disposition is unaffected</strong>: the Yekutieli-Stokes identity remains
+genuinely open and the class remains the honest carrier for it. Only the Mathlib-status
+paragraph is wrong. Note the separate defect already recorded in <code>qou-ewc4</code> — the
+carrier is self-certifying — which this does not address.</p>
+<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §F3, §H2, §U14.</p>
+<h2>Round 63 Progress (<code>lane-e667</code>)</h2>
+<ul>
+<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
+<li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
+</ul>
+<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Fix landed on branch in PR #8530 (<code>5dc586ac0</code>): both false citations corrected (:10 MFDeriv, and :332 <code>Mathlib.Analysis.NormedSpace.LieAlgebra</code>, which does not exist at the pin). Complete on merge.</p>
+<p>Merged in #8530 (2026-11-20, main <code>e678dba920d</code> / <code>6872e6c56d6</code>). Completed by W10.</p>
+
+</section>
+</body>
+</html>

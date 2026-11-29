@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qbeta-habiro-element-probe: committed witness is convention-C, live data is D (qou-5nyg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5nyg",
+  "dcterms:title": "qbeta-habiro-element-probe: committed witness is convention-C, live data is D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T09:01:49Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5nyg--qbeta-habiro-element-probe-committed-witness-is-co.md"
+  },
+  "dcterms:description": "## What the committed witness says vs what the data says\n\n`qbeta_habiro_element_probe` has been dead on `main` since the upstream\n`habiro-coefficients-atomic.witness.json` was respelled `check_q` -> `u`\n(the crash is `TypeError: 'NoneType' object is not subscriptable`, from\nCPython falling back to `__builtins__[\"u\"]` when `__builtins__` is `None`).\nFixed on the branch for `qou-geqa` by binding both spellings, the established\n`term6_full_pole_sum` fix.\n\nWith it running, the committed witness turns out to be **convention-C\nthroughout**, while the data it reads is **convention D** — canonical since\nthe 2026-08-15 owner ruling R1:\n\n| field | committed (C) | fresh run (D) |\n|---|---|---|\n| `p_denom` | `4*check_q**21 + 4*check_q**19` = 4u¹⁹(u²+1) | `4*u**26 + 8*u**22 + 4*u**18` = 4u¹⁸(u⁴+1)² |\n| `n_denom` | same as p | `4*u**18` |\n| `shared` | `true` | `false` |\n| `p_a_0` / `n_a_0` | `4` / `4` | `8` / `2` |\n| A: `tr_M_habiro` (p) | 1.06530614… | 1.14575969… |\n| A: `rel_ppm` (p) | 0.079187 | **0.000000** (5.3e-17) |\n| C6 `diff_a_m` | computed, in `check_q` | **refused** |\n\nTwo things worth separating. The **stale-witness** part is the mechanism\nAGENTS.md §4 already documents — a producer that cannot run has a permanently\nfrozen witness. The part that is *not* in that text: this frozen witness is\nnot merely stale provenance, it carries **convention-C conclusions asserted as\ncurrent findings**, including a `shared denominator` claim that is false under\nthe canonical convention. A reader had no signal; the file looks fine.\n\nNote the reconstruction also got *better*, not worse: sub-task A goes from\n0.079 ppm to 5.3e-17, i.e. exact to the arithmetic. The C-frame 8e-8 residual\nwas the mismatch, not a limit of the method.\n\n## Why the witness is NOT committed with the fix\n\nTwo reasons, either sufficient:\n\n1. **Environment downgrade.** `witness_base`'s own guard fires: this container\n   records python 3.11.15 / numpy 2.4.6 / scipy 1.17.1 against the witness's\n   3.13.12 / 2.5.0 / 1.18.0. The interpreter cannot be changed here, so the\n   guidance (\"install it and re-run rather than committing the weaker record\")\n   is unsatisfiable in this session.\n2. **Scope.** Flipping a witness from the C frame to the D frame is a\n   *convention migration*, tracked under the `qou-cds1` tranche — not a crash\n   fix. Landing it inside a \"fix crashing producers\" PR would bury a migration\n   in an unrelated change. Same call, same reason, as holding the pentagon\n   float64 drain (`qou-5mao`) off that PR.\n\n## Next step\n\nRe-run on a container matching the recorded environment and commit the D-frame\nwitness as part of the convention-D tranche, citing this bean. The script fix\nis already landed and is a precondition — before it, the producer could not\nproduce *any* witness, C or D.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** The D-frame witness the bean asked for is committed (2026-09-07), matching the bean's \"fresh run (D)\" column. Close.\n\nEvidence: `computations/probes/qbeta-habiro-element-probe.witness.json` (computedAt 2026-09-07) now carries the D-frame values: p_denom `4*u**26 + 8*u**22 + 4*u**18`, n_denom `4*u**18`, `shared: false`, p rel_ppm 0.000000. No `check_q` remains.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5nyg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qbeta-habiro-element-probe: committed witness is convention-C, live data is D</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5nyg--qbeta-habiro-element-probe-committed-witness-is-co.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5nyg--qbeta-habiro-element-probe-committed-witness-is-co.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5nyg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T09:01:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T08:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What the committed witness says vs what the data says</h2>
+<p><code>qbeta_habiro_element_probe</code> has been dead on <code>main</code> since the upstream
+<code>habiro-coefficients-atomic.witness.json</code> was respelled <code>check_q</code> -> <code>u</code>
+(the crash is <code>TypeError: 'NoneType' object is not subscriptable</code>, from
+CPython falling back to <code>__builtins__["u"]</code> when <code>__builtins__</code> is <code>None</code>).
+Fixed on the branch for <code>qou-geqa</code> by binding both spellings, the established
+<code>term6_full_pole_sum</code> fix.</p>
+<p>With it running, the committed witness turns out to be <strong>convention-C
+throughout</strong>, while the data it reads is <strong>convention D</strong> — canonical since
+the 2026-08-15 owner ruling R1:</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>committed (C)</th>
+<th>fresh run (D)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p_denom</code></td>
+<td><code>4*check_q**21 + 4*check_q**19</code> = 4u¹⁹(u²+1)</td>
+<td><code>4*u**26 + 8*u**22 + 4*u**18</code> = 4u¹⁸(u⁴+1)²</td>
+</tr>
+<tr>
+<td><code>n_denom</code></td>
+<td>same as p</td>
+<td><code>4*u**18</code></td>
+</tr>
+<tr>
+<td><code>shared</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>p_a_0</code> / <code>n_a_0</code></td>
+<td><code>4</code> / <code>4</code></td>
+<td><code>8</code> / <code>2</code></td>
+</tr>
+<tr>
+<td>A: <code>tr_M_habiro</code> (p)</td>
+<td>1.06530614…</td>
+<td>1.14575969…</td>
+</tr>
+<tr>
+<td>A: <code>rel_ppm</code> (p)</td>
+<td>0.079187</td>
+<td><strong>0.000000</strong> (5.3e-17)</td>
+</tr>
+<tr>
+<td>C6 <code>diff_a_m</code></td>
+<td>computed, in <code>check_q</code></td>
+<td><strong>refused</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two things worth separating. The <strong>stale-witness</strong> part is the mechanism
+AGENTS.md §4 already documents — a producer that cannot run has a permanently
+frozen witness. The part that is <em>not</em> in that text: this frozen witness is
+not merely stale provenance, it carries <strong>convention-C conclusions asserted as
+current findings</strong>, including a <code>shared denominator</code> claim that is false under
+the canonical convention. A reader had no signal; the file looks fine.</p>
+<p>Note the reconstruction also got <em>better</em>, not worse: sub-task A goes from
+0.079 ppm to 5.3e-17, i.e. exact to the arithmetic. The C-frame 8e-8 residual
+was the mismatch, not a limit of the method.</p>
+<h2>Why the witness is NOT committed with the fix</h2>
+<p>Two reasons, either sufficient:</p>
+<ol>
+<li><strong>Environment downgrade.</strong> <code>witness_base</code>'s own guard fires: this container
+records python 3.11.15 / numpy 2.4.6 / scipy 1.17.1 against the witness's
+3.13.12 / 2.5.0 / 1.18.0. The interpreter cannot be changed here, so the
+guidance ("install it and re-run rather than committing the weaker record")
+is unsatisfiable in this session.</li>
+<li><strong>Scope.</strong> Flipping a witness from the C frame to the D frame is a
+<em>convention migration</em>, tracked under the <code>qou-cds1</code> tranche — not a crash
+fix. Landing it inside a "fix crashing producers" PR would bury a migration
+in an unrelated change. Same call, same reason, as holding the pentagon
+float64 drain (<code>qou-5mao</code>) off that PR.</li>
+</ol>
+<h2>Next step</h2>
+<p>Re-run on a container matching the recorded environment and commit the D-frame
+witness as part of the convention-D tranche, citing this bean. The script fix
+is already landed and is a precondition — before it, the producer could not
+produce <em>any</em> witness, C or D.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: DONE.</strong> The D-frame witness the bean asked for is committed (2026-09-07), matching the bean's "fresh run (D)" column. Close.</p>
+<p>Evidence: <code>computations/probes/qbeta-habiro-element-probe.witness.json</code> (computedAt 2026-09-07) now carries the D-frame values: p_denom <code>4*u**26 + 8*u**22 + 4*u**18</code>, n_denom <code>4*u**18</code>, <code>shared: false</code>, p rel_ppm 0.000000. No <code>check_q</code> remains.</p>
+<p>Status: <code>todo</code> → <code>completed</code>.
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+
+</section>
+</body>
+</html>

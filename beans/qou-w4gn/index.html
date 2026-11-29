@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: eps_m per-ELEMENT representative at m&gt;=3 — residue-level lattice model shown insufficient (Addendum 25) (qou-w4gn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w4gn",
+  "dcterms:title": "GAP: eps_m per-ELEMENT representative at m>=3 — residue-level lattice model shown insufficient (Addendum 25)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-11T11:21:33Z",
+  "dcterms:modified": "2026-08-29T17:36:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w4gn--gap-eps-m-per-element-representative-at-m3-residue.md"
+  },
+  "dcterms:description": "## Single-relation route: RULED OUT (2026-08-11, idle-window probe)\n\nThe cheapest route to a per-element representative is one five-term\nrelation seeded at the offending symbol. xi's symbols are the specific\nelements z_1 (mult 2) and z_2 (mult 1), so per-element divisibility\nm | n_j e(w_j) fails only where noted:\n\n| m | z_2 needs fixing (m does not divide e(z_2)) | z_1 needs fixing (m does not divide 2 e(z_1)) |\n|---|---|---|\n| 2 | no | no |\n| 3 | yes | no |\n| 4, 8, 12, 24 | yes | yes |\n| 6 | yes | no |\n\nFixing z_2 by subtracting a five-term relation seeded at (z_2, y)\ncancels z_2 but introduces its other four arguments at multiplicity -1,\neach then needing m | e(w). Swept over every admissible y in F_25\n(alpha basis, alphabar^2 = 4 alphabar + 3):\n\n    ZERO candidates at every m | 24.\n\nSo no single relation clears the obstruction. This does NOT close the\nbean: multi-relation combinations (and relations seeded at other\npositions, or acting on z_1 as well) are untested, and the search space\nof coefficient vectors over the 506 relations is large. The negative is\nscope-(a): one route, exhaustively excluded.\n\nConvention note: this run measures e(z_1) = 15, e(z_2) = 22 against an\nalpha-basis generator, where the merged probes report 9 and 2 against a\ndifferent generator. The dlogs differ by a unit rescaling; every\ndivisibility verdict agrees, as it must.\n\n### 2026-08-19 (PR #5296, Addendum 32) — the target group, found\n\nCGZ Remark 1.9 (arXiv:1712.04887v3 p. 8): the invariant is\n`R_ζ ∈ (F_n^×/(F_n^×)^n)^{χ⁻¹}`, with `P_ζ ∈ H^×/H^{×n}` only its image\nand the **lift** flagged unchecked in general. An eigenspace is proper\nonly when `μ_n ⊄ F`; every field in this programme was `Q₅(μ_{624m}) ⊇\nμ_m`, so Lemma 2.4(e) was vacuous throughout.\n\nCorrect base is place-dependent: `K = Q(α)`, `α³−α²+1=0`, has two places\nover 5. At the degree-1 one `K_v = Q₅ ⊉ μ₃`, `F₃ = Q₂₅`, and the\nχ⁻¹-eigenspace of `B^×/(B^×)³` is the Teichmüller line — order 3 of 9,\nwith `5` outside it. Non-vacuous.\n\n**Reverses half of Addendum 31.** `B = Q₂₅` *is* `F_n` there, and\n`χ_B = teich(·)⁸` *is* the eigenspace projection. The root-dependence of\nAddenda 27–29 belongs to the lift, not the field.\n\n**Route closed:** Lemma 2.3 is an isomorphism `F^×/F^{×n} ≅ H¹(Φ,μ)`, so\nthe Kummer-cocycle reformulation computes the same object as Addendum 31.\nDead end; no probe spent on it.\n\n**Still open:** the lift `P_ζ → R_ζ` at the degree-1 place (CGZ §3, via\nChern classes). No ε_m value claimed at m ≥ 3.\n\n### 2026-08-19 (PR #5296, Addendum 33) — a value, at one place\n\nCGZ Prop 2.5 (p. 11) constructs the lift Remark 1.9 flags. At the\ndegree-1 place of `K = Q(α)` every hypothesis is free: `w_{Q₅} = 4` is\ncoprime to 3 (Theorem 1.2's hypothesis, stated in §2.3 — Addendum 32's\ndiagnosis in CGZ's own words); `⋀²(F^×/(F^×)³) = 0` so the obstruction\nhas nowhere to live; `S^{χ⁻¹} = 0` so the lift is unique.\n\n`H` is not needed — `z₁, z₂, 1−z₁, 1−z₂` are all units of `Z₅`, hence\ncubes, so the eqn-(21) shift ratio is a cube **in B**. That is the whole\nexplanation of the Addenda 27–29 root-dependence: there `1−X` was not a\ncube in the field used.\n\n**ε₃(2[z₁] + [z₂]) = ζ₃²** — invariant over all 9 root choices,\nsatisfies Lemma 2.4(e), identical under either primitive cube root.\n\n**Still open:** CGZ's lift *in general* (the cases where the obstruction\ndoes not vanish for free), and any place where the arithmetic is not\ntrivial. The m ≥ 3 fields of Addenda 27–29 are not revived — they are\nthe wrong fields, and `ε_m` was never computable there.\n\n### 2026-08-19 (PR #5296, Addenda 34–35) — validated, and one label of mine corrected\n\n**Validated against the paper.** Every earlier check was internal; a\nconsistently-wrong `P_ζ` would have passed them all. Four CGZ predictions\nnow hold: Lemma 2.4(b) (`D_ζ(1) ≡ ζ`, and `= 3(1−ζ²)` exactly), Lemma\n2.4(c) on 240 arguments, the reflection relation (a **nonzero** constant),\nand the **five-term relation on 400 instances** — with a flipped sign\nbreaking 99/150 and `ζ→ζ²` breaking 96/150.\n\n**Corrected value.** The readout `teich(·)⁸` is a power of the μ₂₄\ngenerator, not of `ζ₃` (`cls(ζ₃) = 2`). So `ε₃(a[z₁]+b[z₂]) = ζ₃^{−a}`\nand `ε₃(2[z₁]+[z₂]) = ζ₃`, **not** `ζ₃²`. The same conflation was one step\nfrom a false report of a discrepancy with Lemma 2.4(b). Structure\n(linearity, `c₂ = 0`, dependence on `a` alone) unaffected.\n\n**Also:** `d(ξ) = 0` exactly in `K` (the α-line is the exceptional unit\nrelation `1−α = α⁻²`), but it vanishes for *every* coefficient pair — so\nthe Bloch condition does **not** pin `(2,1)`.\n\n**Still open:** CGZ's lift where the obstruction does *not* vanish for\nfree; any place where the arithmetic is not trivial; and `m ≥ 4`.\n\n### 2026-08-19 (PR #5296, Addendum 37) — the census, and m=2 is empty\n\nLive set over `F = Q₅`: **`m ∈ {3, 6, 8, 12, 24}`**. `m = 3` alone gets a\n*unique* lift (`gcd(3, w_{Q₅}) = gcd(3,4) = 1`); 6, 8, 12, 24 have a proper\neigenspace but only `R^{w_F}` defined — still nontrivial there, so\ninformation survives. `m | 4` is vacuous. Eigenspace sizes measured by\nbrute force, then checked against `m·gcd(m,4)`.\n\n**Corrected my own queued guess:** `μ_m ⊂ Q₅` iff `m | 4`, not \"m coprime\nto 4\" — so 8, 12, 24 qualify.\n\n**Corrected a claim I repeated all arc:** `m = 2` is vacuous in *every*\nfield of char ≠ 2. `−1` forces `F₂ = F`, `Gal` trivial, `w_F` even, so\n`gcd(2, w_F) > 1`, Theorem 1.2 never applies at `n = 2`, and only\n`R^{w_F} = 1` is defined. **There was never a non-vacuous CGZ target at\nm = 2.** PR #4968's `+1` is forced by the group, not measured — not wrong,\nbut empty as a CGZ value. Stop citing it as the programme's solid result.\n\n**Next:** `m = 6` at `v₁` — smallest live case beyond 3, and the first\nwhere only `R^{w_F}` exists, so it tests whether the `R^{w_F}` route\ncarries a computable value in practice and not just in principle.\n\n### 2026-08-19 (PR #5296, Addenda 38–39) — the v₁ m-sweep CLOSES on ε₃\n\n`m = 6` computes (all four CGZ gates re-run, five-term on 300 instances,\nboth controls firing) but its `R^{w_F}` re-expresses the `m = 3` invariant:\n`w_F = 4` kills the 2-part of `Z/6` and the surviving 3-part *is* the\n`m = 3` group. Consistency check, not a datum.\n\nAnd only `m ∈ {3, 6}` are computable in `B` at all. An `m`-th root of a\n`Z₅` unit stays in `B` iff `gcd(m,24)` divides its Teichmüller dlog; the\nfour arguments have dlogs 6, 12, 12, 6, so 8, 12, 24 all fail — **correcting\nmy own prediction, made minutes earlier, that 12 and 24 would merely be\nredundant.** Obstruction is per-symbol (at m=12 the dlog-12 arguments do\nhave roots in B; z₁ and 1−z₂ block).\n\n**Terminal: the degree-1 place yields exactly one computable non-redundant\nCGZ invariant, `ε₃`.** 8/12/24 need the Kummer extension `B(z^{1/m})` —\nthe unchecked H-side descent. Not a claim that they are trivial.\n\n**Next:** the second-Bloch-element test is now the only cheap live option —\n`c₂ = 0` at `m = 3` is a single data point, and whether `ε` separates\nelements or is generically carried by one symbol is unanswered. Needs a\nsecond exceptional-unit field with a degree-1 place at 5.\n\n### 2026-08-19 (PR #5296, Addendum 40) — `c₂ = 0` deflated; and a preflight I had been skipping\n\n**Addendum 34's reading withdrawn.** \"The invariant is carried entirely by\n`[z₁]`\" rested on `c₂ = 0` — one observation in a group of order 3. The\nclass of `P_ζ` splits **exactly 80/80/80** over 240 arguments, so that is a\n1-in-3 event; and the reflection relation pins `c(X) + c(1−X)` across the\nanharmonic orbit, so `c₁`/`c₂` were never two free observations. The value\n`ε₃ = ζ₃^{−a}` stands; the interpretation does not.\n\n**A second field is cheap after all** — 46 candidates in `|a|,|b| ≤ 12`\n(`c = ±1`, `f(1) = ±1`, irreducible, simple root mod 5 lifting to a\ndegree-1 place with all four arguments `Z₅`-units), discriminants 169, 257,\n697, 2777, … and `κ` varies across them. Available if the comparison is\never wanted, but the motivating question has lost its force.\n\n**Process defect, found via a sibling.** `55ac29d946` fixed a raw-float64\nred in *my* m3-closure witness. That prompted me to run\n`scripts/precision-gates.sh` — required before any witness-touching commit\nand **not run once across eight probes this session**. All blocking gates\nare green, but the omission is the defect. It also surfaced that my eight\nwitnesses sat in `Q0_ANCHOR_MISSING`, which the audit calls\n\"indistinguishable from a producer that simply forgot\"; they now declare\n`q0Anchor: \"independent\"` with per-probe reasons\n(`Q0_INDEPENDENT` 9 → 17, `Q0_ANCHOR_MISSING` 1912 → 1904, `Q0_FLIP` 0).\n\n**Status: the α-line at `v₁` is worked out.** One computable invariant\n(`ε₃`), validated against four CGZ predictions, with its interpretation\ncorrectly scoped. No obvious next increment that isn't either the\nunconstructed H-side lift or a second field whose motivating question just\nevaporated.\n\n### 2026-08-19 (PR #5296, Addendum 41) — the lift is CONSTRUCTED; ε₈ = trivial\n\nAddendum 39's \"not computable\" was over-stated. `H` is never needed in\n*full* — only the finite Kummer subextension the roots generate, and for a\n**unit** argument with `gcd(m,5)=1` that is **unramified**, i.e. just\nanother `Q_{5^d}`. At `m = 8`: `[L:B] = 4`, `L = Q_{5^8}`, `N = 5⁸−1`\ndivisible by 8 and 24, so `μ₈`, `μ₂₄`, the roots and the descent target\nshare one field. Going up is what makes `1−X` an 8th power, hence\nroot-independence over all 64 choices.\n\n**The descent succeeds and is 12-fold ambiguous.** `R = k mod 8` ranges over\n`{0,2,4,6}` — not determined, exactly as Prop 2.5(b) predicts for\n`gcd(8,4) = 4` — while every admissible `k` is even so `R^{w_F} = 0` is\nwell defined. Prop 2.5(b)'s mechanism **measured**, not asserted.\n\n**`ε₈` is trivial at `v₁`** — the first value in this arc from an actual\ndescent rather than from arranging for one to be unnecessary.\n\n**Next:** `m = 12` and `m = 24` by the same route (their Kummer extensions\nare also unramified, so the method now covers the whole live set). Expect\n`R^{w_F}` well-defined and `R` ambiguous in both. If all come out trivial,\nthat is itself the finding — `ε₃` would be the only non-trivial invariant\nthe α-line carries at this place.\n\n### 2026-08-19 (PR #5296, Addendum 42) — live set FINISHED: one invariant, four levels\n\n`m = 12` (`L = Q_{5⁴}`) and `m = 24` (`L = Q_{5⁸}`) both descend. **I\npredicted `R^{w_F} = 0` at both and was wrong** — measured **8** at both,\nnon-trivial.\n\nAll four computed levels are consistent reductions of a single class\n**`8 ∈ Z/24`**: `mod 12 → 8` (m=12), `mod 8 → 0` (m=8), `mod 3 → 2` (m=3).\nSo the live set carries **one invariant seen at four levels**, and `m = 8`\nis the *2-part* vanishing, not the invariant — which also explains `m = 6`\ncollapsing onto `m = 3`.\n\nAddendum 39 now fully corrected: wrong on the mechanism (41) and on the\nconclusion (42).\n\n**Status: the α-line at `v₁` is complete.** One invariant, `8 ∈ Z/24`,\ncomputed at every level of the live set, validated against four CGZ\nidentities, with CGZ's descent explicitly constructed at three of them.\n\n**Next (genuine options, none urgent):**\n1. The `v₂` place — Addendum 32 showed its eigenspace collapses, so expect\n   nothing; worth one probe to confirm rather than assume.\n2. A second exceptional-unit field (46 candidates catalogued) — now with a\n   sharper question than the deflated `c₂ = 0` one: does the `Z/24` class\n   vary across fields, or is `8` forced?\n3. `qou-xx9f`'s unprinted normalisation series.\n\n### 2026-08-19 — MERGED (#5296, `3d41ae4832`), and the arc is closed\n\n**ε_m at `p = 5` on the α-line, final:**\n\n| place | `K_v` | `w_F` | Thm 1.2 | invariant |\n|---|---|---|---|---|\n| `v₁` (deg 1) | `Q₅` | 4 | applies | **`8 ∈ Z/24`**, at four levels |\n| `v₂` (deg 2) | `Q₂₅` | 24 | no | none, twice over |\n\nTwelve probes / 180 checks green. CGZ's descent explicitly constructed at\n`m = 8, 12, 24`; validated against four CGZ identities including the\nfive-term relation on 400 instances.\n\n**Also landed:** the q₀-anchor breakage fix — `main` had been red four days\n(262 flips, `ideal_muon` producers hard-failing). Verified post-merge:\n`Q0_FLIP 0`, `Q0_OK 654`, producers run.\n\n**Post-merge cleanup:** a sibling (`7ddaeab36c`, bean `qou-cezp`) diagnosed\nthe same anchor defect independently and regenerated\n`q0-value-drift-audit.witness.json` from a fuller tree, superseding my\nrefresh — dropped rather than landed, since mine would have regressed it.\nTheir `ANCHOR_DEFINITIONS` guard and my `ANCHOR_DEFINING` guard now coexist\nat different layers with names one letter apart; cross-referenced in #5334.\n\n**Arc status: CLOSED.** No open ε_m question at `p = 5`. Genuine leftovers,\nnone urgent: whether the `Z/24` class varies across the 46 catalogued\nexceptional-unit fields, and `qou-xx9f`'s unprinted normalisation series.\n\n## 2026-08-29 — arc review against main (+3292 commits), and the updated plan\n\n### The arc survives intact, and the q₀-independence was load-bearing\n\nAll seven arc probes re-run on current `main`: **96/96 checks pass**,\nunchanged. That matters more than it looks, because in the interval **the\nmuon anchor changed VALUE** — `…95557334…` → `…95642739…`. The\n`q0Anchor: \"independent\"` declarations added in #5296 were not a\nbook-keeping label; they described a real property, and the arc's results\nare untouched by an anchor re-derivation that moved everything downstream\nof it.\n\n### My anchor fix: right value, wrong method, and the value was wrong anyway\n\nThree corrections to my own record, all from work that landed since:\n\n1. **The restore reverted an intervening fix.** `f1e71bc964b` (`qou-m9xp`):\n   restoring the whole pin file from `9a9c6b31c^` recovered the anchor value\n   *correctly* and simultaneously reverted a prose fix landed after the\n   defect — because only the VALUE was re-verified afterwards. The reviewer's\n   line is the lesson: *\"Nobody's checklist asks 'did the restore preserve\n   the other fixes to this file?'\"* A live consumer\n   (`qbeta_habiro_residual_probe`) then straddled layers by **11.54 ppb**,\n   ~1558× its own stated budget.\n2. **The value I restored was itself wrong.** `fca08de7d29`: it inverted to\n   `m_μ/m_e = 206.768282989315`, matching **no** published CODATA and\n   disagreeing by 1.4 ppb with the ratio the same witness declared in its own\n   `calibration_inputs`. The anchor **certified itself** — the circularity\n   `witness.py`'s docstring had flagged. My restore recovered a\n   broken-but-self-consistent state; it did not and could not fix that.\n3. **Superseded by derivation.** Owner ruling 2026-08-22: derive the muon\n   anchor from CODATA 2022. `q_parameter`'s ideal/muon branch now takes `q`\n   from `q_muon_at()` over the live NIST table, so the witness records a\n   value it did not choose. That is the real fix; mine was a stopgap that\n   restored service.\n\n**What of mine survived and still earns its place:** the `ANCHOR_DEFINING`\nguard and its cross-reference to the sibling's `ANCHOR_DEFINITIONS` are both\non `main`. The root-cause fix — *the sweep must never re-pin its own anchor\ndefinition* — outlived the value it was protecting.\n\n### Work plan — unchanged in substance\n\nThe arc stays **CLOSED**. Nothing that landed reopens it.\n\n| item | status |\n|---|---|\n| ε_m at `v₁` — one invariant, `8 ∈ Z/24`, four levels | closed, re-verified |\n| ε_m at `v₂` — vacuous, two independent reasons | closed, re-verified |\n| CGZ lift constructed at `m = 8, 12, 24` | closed, re-verified |\n| `qou-xx9f` fibre identification | closed (Addendum 36) |\n| `qou-xx9f` normalisation | closed as far as the source permits |\n\n**The one genuinely open question** is Addendum 45's: does `ε` itself vary\nacross fields? The local signature varies three ways, so it is *possible*;\nanswering it needs a Bloch element per comparison field, and there is no\ncanonical construction. **Not queued** — it is open research with no cheap\nentry, not a task.\n\n**One watch item, cheap:** `qou-xx9f` reopens the moment the arXiv LaTeX for\n`2412.04241v2` lands in `library/arxiv-2412.04241v2/`. Checked today —\n**still PDF-only**, no `.tex`. One grep settles the `f₁`/`f₅` reading and\nwould either confirm Addendum 36 or overturn it.\n\n---\n\n## CLOSED 2026-08-29 (status: completed)\n\nThe gap this bean names is answered for the α-line at the degree-1 place\n`v₁`: one invariant, `8 ∈ Z/24`, consistent across `m = 3, 6, 8, 12, 24`,\nwith CGZ's descent explicitly constructed at `m = 8, 12, 24` and validated\nagainst four CGZ identities. `v₂` is vacuous for two independent reasons\n(Addendum 44). The review of the arc against `main` (+3292 commits) landed\nas PR #6027; all seven arc probes re-ran unchanged, 96/96.\n\nWhat is **not** closed, and is deliberately not queued here: whether `ε`\nitself varies across fields. The local signature varies three ways\n(Addendum 45), so it is possible — but answering needs a Bloch element per\ncomparison field and there is no canonical construction. Open research with\nno cheap entry, not a task. A future agent opening this should open a fresh\nbean rather than reviving this one."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-w4gn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: eps_m per-ELEMENT representative at m&gt;=3 — residue-level lattice model shown insufficient (Addendum 25)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w4gn--gap-eps-m-per-element-representative-at-m3-residue.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-w4gn--gap-eps-m-per-element-representative-at-m3-residue.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-w4gn</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T11:21:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T17:36:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Single-relation route: RULED OUT (2026-08-11, idle-window probe)</h2>
+<p>The cheapest route to a per-element representative is one five-term
+relation seeded at the offending symbol. xi's symbols are the specific
+elements z_1 (mult 2) and z_2 (mult 1), so per-element divisibility
+m | n_j e(w_j) fails only where noted:</p>
+<table>
+<thead>
+<tr>
+<th>m</th>
+<th>z_2 needs fixing (m does not divide e(z_2))</th>
+<th>z_1 needs fixing (m does not divide 2 e(z_1))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>3</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4, 8, 12, 24</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Fixing z_2 by subtracting a five-term relation seeded at (z_2, y)
+cancels z_2 but introduces its other four arguments at multiplicity -1,
+each then needing m | e(w). Swept over every admissible y in F_25
+(alpha basis, alphabar^2 = 4 alphabar + 3):</p>
+<pre><code>ZERO candidates at every m | 24.
+</code></pre>
+<p>So no single relation clears the obstruction. This does NOT close the
+bean: multi-relation combinations (and relations seeded at other
+positions, or acting on z_1 as well) are untested, and the search space
+of coefficient vectors over the 506 relations is large. The negative is
+scope-(a): one route, exhaustively excluded.</p>
+<p>Convention note: this run measures e(z_1) = 15, e(z_2) = 22 against an
+alpha-basis generator, where the merged probes report 9 and 2 against a
+different generator. The dlogs differ by a unit rescaling; every
+divisibility verdict agrees, as it must.</p>
+<h3>2026-08-19 (PR #5296, Addendum 32) — the target group, found</h3>
+<p>CGZ Remark 1.9 (arXiv:1712.04887v3 p. 8): the invariant is
+<code>R_ζ ∈ (F_n^×/(F_n^×)^n)^{χ⁻¹}</code>, with <code>P_ζ ∈ H^×/H^{×n}</code> only its image
+and the <strong>lift</strong> flagged unchecked in general. An eigenspace is proper
+only when <code>μ_n ⊄ F</code>; every field in this programme was <code>Q₅(μ_{624m}) ⊇ μ_m</code>, so Lemma 2.4(e) was vacuous throughout.</p>
+<p>Correct base is place-dependent: <code>K = Q(α)</code>, <code>α³−α²+1=0</code>, has two places
+over 5. At the degree-1 one <code>K_v = Q₅ ⊉ μ₃</code>, <code>F₃ = Q₂₅</code>, and the
+χ⁻¹-eigenspace of <code>B^×/(B^×)³</code> is the Teichmüller line — order 3 of 9,
+with <code>5</code> outside it. Non-vacuous.</p>
+<p><strong>Reverses half of Addendum 31.</strong> <code>B = Q₂₅</code> <em>is</em> <code>F_n</code> there, and
+<code>χ_B = teich(·)⁸</code> <em>is</em> the eigenspace projection. The root-dependence of
+Addenda 27–29 belongs to the lift, not the field.</p>
+<p><strong>Route closed:</strong> Lemma 2.3 is an isomorphism <code>F^×/F^{×n} ≅ H¹(Φ,μ)</code>, so
+the Kummer-cocycle reformulation computes the same object as Addendum 31.
+Dead end; no probe spent on it.</p>
+<p><strong>Still open:</strong> the lift <code>P_ζ → R_ζ</code> at the degree-1 place (CGZ §3, via
+Chern classes). No ε_m value claimed at m ≥ 3.</p>
+<h3>2026-08-19 (PR #5296, Addendum 33) — a value, at one place</h3>
+<p>CGZ Prop 2.5 (p. 11) constructs the lift Remark 1.9 flags. At the
+degree-1 place of <code>K = Q(α)</code> every hypothesis is free: <code>w_{Q₅} = 4</code> is
+coprime to 3 (Theorem 1.2's hypothesis, stated in §2.3 — Addendum 32's
+diagnosis in CGZ's own words); <code>⋀²(F^×/(F^×)³) = 0</code> so the obstruction
+has nowhere to live; <code>S^{χ⁻¹} = 0</code> so the lift is unique.</p>
+<p><code>H</code> is not needed — <code>z₁, z₂, 1−z₁, 1−z₂</code> are all units of <code>Z₅</code>, hence
+cubes, so the eqn-(21) shift ratio is a cube <strong>in B</strong>. That is the whole
+explanation of the Addenda 27–29 root-dependence: there <code>1−X</code> was not a
+cube in the field used.</p>
+<p><strong>ε₃(2[z₁] + [z₂]) = ζ₃²</strong> — invariant over all 9 root choices,
+satisfies Lemma 2.4(e), identical under either primitive cube root.</p>
+<p><strong>Still open:</strong> CGZ's lift <em>in general</em> (the cases where the obstruction
+does not vanish for free), and any place where the arithmetic is not
+trivial. The m ≥ 3 fields of Addenda 27–29 are not revived — they are
+the wrong fields, and <code>ε_m</code> was never computable there.</p>
+<h3>2026-08-19 (PR #5296, Addenda 34–35) — validated, and one label of mine corrected</h3>
+<p><strong>Validated against the paper.</strong> Every earlier check was internal; a
+consistently-wrong <code>P_ζ</code> would have passed them all. Four CGZ predictions
+now hold: Lemma 2.4(b) (<code>D_ζ(1) ≡ ζ</code>, and <code>= 3(1−ζ²)</code> exactly), Lemma
+2.4(c) on 240 arguments, the reflection relation (a <strong>nonzero</strong> constant),
+and the <strong>five-term relation on 400 instances</strong> — with a flipped sign
+breaking 99/150 and <code>ζ→ζ²</code> breaking 96/150.</p>
+<p><strong>Corrected value.</strong> The readout <code>teich(·)⁸</code> is a power of the μ₂₄
+generator, not of <code>ζ₃</code> (<code>cls(ζ₃) = 2</code>). So <code>ε₃(a[z₁]+b[z₂]) = ζ₃^{−a}</code>
+and <code>ε₃(2[z₁]+[z₂]) = ζ₃</code>, <strong>not</strong> <code>ζ₃²</code>. The same conflation was one step
+from a false report of a discrepancy with Lemma 2.4(b). Structure
+(linearity, <code>c₂ = 0</code>, dependence on <code>a</code> alone) unaffected.</p>
+<p><strong>Also:</strong> <code>d(ξ) = 0</code> exactly in <code>K</code> (the α-line is the exceptional unit
+relation <code>1−α = α⁻²</code>), but it vanishes for <em>every</em> coefficient pair — so
+the Bloch condition does <strong>not</strong> pin <code>(2,1)</code>.</p>
+<p><strong>Still open:</strong> CGZ's lift where the obstruction does <em>not</em> vanish for
+free; any place where the arithmetic is not trivial; and <code>m ≥ 4</code>.</p>
+<h3>2026-08-19 (PR #5296, Addendum 37) — the census, and m=2 is empty</h3>
+<p>Live set over <code>F = Q₅</code>: <strong><code>m ∈ {3, 6, 8, 12, 24}</code></strong>. <code>m = 3</code> alone gets a
+<em>unique</em> lift (<code>gcd(3, w_{Q₅}) = gcd(3,4) = 1</code>); 6, 8, 12, 24 have a proper
+eigenspace but only <code>R^{w_F}</code> defined — still nontrivial there, so
+information survives. <code>m | 4</code> is vacuous. Eigenspace sizes measured by
+brute force, then checked against <code>m·gcd(m,4)</code>.</p>
+<p><strong>Corrected my own queued guess:</strong> <code>μ_m ⊂ Q₅</code> iff <code>m | 4</code>, not "m coprime
+to 4" — so 8, 12, 24 qualify.</p>
+<p><strong>Corrected a claim I repeated all arc:</strong> <code>m = 2</code> is vacuous in <em>every</em>
+field of char ≠ 2. <code>−1</code> forces <code>F₂ = F</code>, <code>Gal</code> trivial, <code>w_F</code> even, so
+<code>gcd(2, w_F) > 1</code>, Theorem 1.2 never applies at <code>n = 2</code>, and only
+<code>R^{w_F} = 1</code> is defined. <strong>There was never a non-vacuous CGZ target at
+m = 2.</strong> PR #4968's <code>+1</code> is forced by the group, not measured — not wrong,
+but empty as a CGZ value. Stop citing it as the programme's solid result.</p>
+<p><strong>Next:</strong> <code>m = 6</code> at <code>v₁</code> — smallest live case beyond 3, and the first
+where only <code>R^{w_F}</code> exists, so it tests whether the <code>R^{w_F}</code> route
+carries a computable value in practice and not just in principle.</p>
+<h3>2026-08-19 (PR #5296, Addenda 38–39) — the v₁ m-sweep CLOSES on ε₃</h3>
+<p><code>m = 6</code> computes (all four CGZ gates re-run, five-term on 300 instances,
+both controls firing) but its <code>R^{w_F}</code> re-expresses the <code>m = 3</code> invariant:
+<code>w_F = 4</code> kills the 2-part of <code>Z/6</code> and the surviving 3-part <em>is</em> the
+<code>m = 3</code> group. Consistency check, not a datum.</p>
+<p>And only <code>m ∈ {3, 6}</code> are computable in <code>B</code> at all. An <code>m</code>-th root of a
+<code>Z₅</code> unit stays in <code>B</code> iff <code>gcd(m,24)</code> divides its Teichmüller dlog; the
+four arguments have dlogs 6, 12, 12, 6, so 8, 12, 24 all fail — <strong>correcting
+my own prediction, made minutes earlier, that 12 and 24 would merely be
+redundant.</strong> Obstruction is per-symbol (at m=12 the dlog-12 arguments do
+have roots in B; z₁ and 1−z₂ block).</p>
+<p><strong>Terminal: the degree-1 place yields exactly one computable non-redundant
+CGZ invariant, <code>ε₃</code>.</strong> 8/12/24 need the Kummer extension <code>B(z^{1/m})</code> —
+the unchecked H-side descent. Not a claim that they are trivial.</p>
+<p><strong>Next:</strong> the second-Bloch-element test is now the only cheap live option —
+<code>c₂ = 0</code> at <code>m = 3</code> is a single data point, and whether <code>ε</code> separates
+elements or is generically carried by one symbol is unanswered. Needs a
+second exceptional-unit field with a degree-1 place at 5.</p>
+<h3>2026-08-19 (PR #5296, Addendum 40) — <code>c₂ = 0</code> deflated; and a preflight I had been skipping</h3>
+<p><strong>Addendum 34's reading withdrawn.</strong> "The invariant is carried entirely by
+<code>[z₁]</code>" rested on <code>c₂ = 0</code> — one observation in a group of order 3. The
+class of <code>P_ζ</code> splits <strong>exactly 80/80/80</strong> over 240 arguments, so that is a
+1-in-3 event; and the reflection relation pins <code>c(X) + c(1−X)</code> across the
+anharmonic orbit, so <code>c₁</code>/<code>c₂</code> were never two free observations. The value
+<code>ε₃ = ζ₃^{−a}</code> stands; the interpretation does not.</p>
+<p><strong>A second field is cheap after all</strong> — 46 candidates in <code>|a|,|b| ≤ 12</code>
+(<code>c = ±1</code>, <code>f(1) = ±1</code>, irreducible, simple root mod 5 lifting to a
+degree-1 place with all four arguments <code>Z₅</code>-units), discriminants 169, 257,
+697, 2777, … and <code>κ</code> varies across them. Available if the comparison is
+ever wanted, but the motivating question has lost its force.</p>
+<p><strong>Process defect, found via a sibling.</strong> <code>55ac29d946</code> fixed a raw-float64
+red in <em>my</em> m3-closure witness. That prompted me to run
+<code>scripts/precision-gates.sh</code> — required before any witness-touching commit
+and <strong>not run once across eight probes this session</strong>. All blocking gates
+are green, but the omission is the defect. It also surfaced that my eight
+witnesses sat in <code>Q0_ANCHOR_MISSING</code>, which the audit calls
+"indistinguishable from a producer that simply forgot"; they now declare
+<code>q0Anchor: "independent"</code> with per-probe reasons
+(<code>Q0_INDEPENDENT</code> 9 → 17, <code>Q0_ANCHOR_MISSING</code> 1912 → 1904, <code>Q0_FLIP</code> 0).</p>
+<p><strong>Status: the α-line at <code>v₁</code> is worked out.</strong> One computable invariant
+(<code>ε₃</code>), validated against four CGZ predictions, with its interpretation
+correctly scoped. No obvious next increment that isn't either the
+unconstructed H-side lift or a second field whose motivating question just
+evaporated.</p>
+<h3>2026-08-19 (PR #5296, Addendum 41) — the lift is CONSTRUCTED; ε₈ = trivial</h3>
+<p>Addendum 39's "not computable" was over-stated. <code>H</code> is never needed in
+<em>full</em> — only the finite Kummer subextension the roots generate, and for a
+<strong>unit</strong> argument with <code>gcd(m,5)=1</code> that is <strong>unramified</strong>, i.e. just
+another <code>Q_{5^d}</code>. At <code>m = 8</code>: <code>[L:B] = 4</code>, <code>L = Q_{5^8}</code>, <code>N = 5⁸−1</code>
+divisible by 8 and 24, so <code>μ₈</code>, <code>μ₂₄</code>, the roots and the descent target
+share one field. Going up is what makes <code>1−X</code> an 8th power, hence
+root-independence over all 64 choices.</p>
+<p><strong>The descent succeeds and is 12-fold ambiguous.</strong> <code>R = k mod 8</code> ranges over
+<code>{0,2,4,6}</code> — not determined, exactly as Prop 2.5(b) predicts for
+<code>gcd(8,4) = 4</code> — while every admissible <code>k</code> is even so <code>R^{w_F} = 0</code> is
+well defined. Prop 2.5(b)'s mechanism <strong>measured</strong>, not asserted.</p>
+<p><strong><code>ε₈</code> is trivial at <code>v₁</code></strong> — the first value in this arc from an actual
+descent rather than from arranging for one to be unnecessary.</p>
+<p><strong>Next:</strong> <code>m = 12</code> and <code>m = 24</code> by the same route (their Kummer extensions
+are also unramified, so the method now covers the whole live set). Expect
+<code>R^{w_F}</code> well-defined and <code>R</code> ambiguous in both. If all come out trivial,
+that is itself the finding — <code>ε₃</code> would be the only non-trivial invariant
+the α-line carries at this place.</p>
+<h3>2026-08-19 (PR #5296, Addendum 42) — live set FINISHED: one invariant, four levels</h3>
+<p><code>m = 12</code> (<code>L = Q_{5⁴}</code>) and <code>m = 24</code> (<code>L = Q_{5⁸}</code>) both descend. <strong>I
+predicted <code>R^{w_F} = 0</code> at both and was wrong</strong> — measured <strong>8</strong> at both,
+non-trivial.</p>
+<p>All four computed levels are consistent reductions of a single class
+<strong><code>8 ∈ Z/24</code></strong>: <code>mod 12 → 8</code> (m=12), <code>mod 8 → 0</code> (m=8), <code>mod 3 → 2</code> (m=3).
+So the live set carries <strong>one invariant seen at four levels</strong>, and <code>m = 8</code>
+is the <em>2-part</em> vanishing, not the invariant — which also explains <code>m = 6</code>
+collapsing onto <code>m = 3</code>.</p>
+<p>Addendum 39 now fully corrected: wrong on the mechanism (41) and on the
+conclusion (42).</p>
+<p><strong>Status: the α-line at <code>v₁</code> is complete.</strong> One invariant, <code>8 ∈ Z/24</code>,
+computed at every level of the live set, validated against four CGZ
+identities, with CGZ's descent explicitly constructed at three of them.</p>
+<p><strong>Next (genuine options, none urgent):</strong></p>
+<ol>
+<li>The <code>v₂</code> place — Addendum 32 showed its eigenspace collapses, so expect
+nothing; worth one probe to confirm rather than assume.</li>
+<li>A second exceptional-unit field (46 candidates catalogued) — now with a
+sharper question than the deflated <code>c₂ = 0</code> one: does the <code>Z/24</code> class
+vary across fields, or is <code>8</code> forced?</li>
+<li><code>qou-xx9f</code>'s unprinted normalisation series.</li>
+</ol>
+<h3>2026-08-19 — MERGED (#5296, <code>3d41ae4832</code>), and the arc is closed</h3>
+<p><strong>ε_m at <code>p = 5</code> on the α-line, final:</strong></p>
+<table>
+<thead>
+<tr>
+<th>place</th>
+<th><code>K_v</code></th>
+<th><code>w_F</code></th>
+<th>Thm 1.2</th>
+<th>invariant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v₁</code> (deg 1)</td>
+<td><code>Q₅</code></td>
+<td>4</td>
+<td>applies</td>
+<td><strong><code>8 ∈ Z/24</code></strong>, at four levels</td>
+</tr>
+<tr>
+<td><code>v₂</code> (deg 2)</td>
+<td><code>Q₂₅</code></td>
+<td>24</td>
+<td>no</td>
+<td>none, twice over</td>
+</tr>
+</tbody>
+</table>
+<p>Twelve probes / 180 checks green. CGZ's descent explicitly constructed at
+<code>m = 8, 12, 24</code>; validated against four CGZ identities including the
+five-term relation on 400 instances.</p>
+<p><strong>Also landed:</strong> the q₀-anchor breakage fix — <code>main</code> had been red four days
+(262 flips, <code>ideal_muon</code> producers hard-failing). Verified post-merge:
+<code>Q0_FLIP 0</code>, <code>Q0_OK 654</code>, producers run.</p>
+<p><strong>Post-merge cleanup:</strong> a sibling (<code>7ddaeab36c</code>, bean <code>qou-cezp</code>) diagnosed
+the same anchor defect independently and regenerated
+<code>q0-value-drift-audit.witness.json</code> from a fuller tree, superseding my
+refresh — dropped rather than landed, since mine would have regressed it.
+Their <code>ANCHOR_DEFINITIONS</code> guard and my <code>ANCHOR_DEFINING</code> guard now coexist
+at different layers with names one letter apart; cross-referenced in #5334.</p>
+<p><strong>Arc status: CLOSED.</strong> No open ε_m question at <code>p = 5</code>. Genuine leftovers,
+none urgent: whether the <code>Z/24</code> class varies across the 46 catalogued
+exceptional-unit fields, and <code>qou-xx9f</code>'s unprinted normalisation series.</p>
+<h2>2026-08-29 — arc review against main (+3292 commits), and the updated plan</h2>
+<h3>The arc survives intact, and the q₀-independence was load-bearing</h3>
+<p>All seven arc probes re-run on current <code>main</code>: <strong>96/96 checks pass</strong>,
+unchanged. That matters more than it looks, because in the interval <strong>the
+muon anchor changed VALUE</strong> — <code>…95557334…</code> → <code>…95642739…</code>. The
+<code>q0Anchor: "independent"</code> declarations added in #5296 were not a
+book-keeping label; they described a real property, and the arc's results
+are untouched by an anchor re-derivation that moved everything downstream
+of it.</p>
+<h3>My anchor fix: right value, wrong method, and the value was wrong anyway</h3>
+<p>Three corrections to my own record, all from work that landed since:</p>
+<ol>
+<li><strong>The restore reverted an intervening fix.</strong> <code>f1e71bc964b</code> (<code>qou-m9xp</code>):
+restoring the whole pin file from <code>9a9c6b31c^</code> recovered the anchor value
+<em>correctly</em> and simultaneously reverted a prose fix landed after the
+defect — because only the VALUE was re-verified afterwards. The reviewer's
+line is the lesson: <em>"Nobody's checklist asks 'did the restore preserve
+the other fixes to this file?'"</em> A live consumer
+(<code>qbeta_habiro_residual_probe</code>) then straddled layers by <strong>11.54 ppb</strong>,
+~1558× its own stated budget.</li>
+<li><strong>The value I restored was itself wrong.</strong> <code>fca08de7d29</code>: it inverted to
+<code>m_μ/m_e = 206.768282989315</code>, matching <strong>no</strong> published CODATA and
+disagreeing by 1.4 ppb with the ratio the same witness declared in its own
+<code>calibration_inputs</code>. The anchor <strong>certified itself</strong> — the circularity
+<code>witness.py</code>'s docstring had flagged. My restore recovered a
+broken-but-self-consistent state; it did not and could not fix that.</li>
+<li><strong>Superseded by derivation.</strong> Owner ruling 2026-08-22: derive the muon
+anchor from CODATA 2022. <code>q_parameter</code>'s ideal/muon branch now takes <code>q</code>
+from <code>q_muon_at()</code> over the live NIST table, so the witness records a
+value it did not choose. That is the real fix; mine was a stopgap that
+restored service.</li>
+</ol>
+<p><strong>What of mine survived and still earns its place:</strong> the <code>ANCHOR_DEFINING</code>
+guard and its cross-reference to the sibling's <code>ANCHOR_DEFINITIONS</code> are both
+on <code>main</code>. The root-cause fix — <em>the sweep must never re-pin its own anchor
+definition</em> — outlived the value it was protecting.</p>
+<h3>Work plan — unchanged in substance</h3>
+<p>The arc stays <strong>CLOSED</strong>. Nothing that landed reopens it.</p>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ε_m at <code>v₁</code> — one invariant, <code>8 ∈ Z/24</code>, four levels</td>
+<td>closed, re-verified</td>
+</tr>
+<tr>
+<td>ε_m at <code>v₂</code> — vacuous, two independent reasons</td>
+<td>closed, re-verified</td>
+</tr>
+<tr>
+<td>CGZ lift constructed at <code>m = 8, 12, 24</code></td>
+<td>closed, re-verified</td>
+</tr>
+<tr>
+<td><code>qou-xx9f</code> fibre identification</td>
+<td>closed (Addendum 36)</td>
+</tr>
+<tr>
+<td><code>qou-xx9f</code> normalisation</td>
+<td>closed as far as the source permits</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The one genuinely open question</strong> is Addendum 45's: does <code>ε</code> itself vary
+across fields? The local signature varies three ways, so it is <em>possible</em>;
+answering it needs a Bloch element per comparison field, and there is no
+canonical construction. <strong>Not queued</strong> — it is open research with no cheap
+entry, not a task.</p>
+<p><strong>One watch item, cheap:</strong> <code>qou-xx9f</code> reopens the moment the arXiv LaTeX for
+<code>2412.04241v2</code> lands in <code>library/arxiv-2412.04241v2/</code>. Checked today —
+<strong>still PDF-only</strong>, no <code>.tex</code>. One grep settles the <code>f₁</code>/<code>f₅</code> reading and
+would either confirm Addendum 36 or overturn it.</p>
+<hr>
+<h2>CLOSED 2026-08-29 (status: completed)</h2>
+<p>The gap this bean names is answered for the α-line at the degree-1 place
+<code>v₁</code>: one invariant, <code>8 ∈ Z/24</code>, consistent across <code>m = 3, 6, 8, 12, 24</code>,
+with CGZ's descent explicitly constructed at <code>m = 8, 12, 24</code> and validated
+against four CGZ identities. <code>v₂</code> is vacuous for two independent reasons
+(Addendum 44). The review of the arc against <code>main</code> (+3292 commits) landed
+as PR #6027; all seven arc probes re-ran unchanged, 96/96.</p>
+<p>What is <strong>not</strong> closed, and is deliberately not queued here: whether <code>ε</code>
+itself varies across fields. The local signature varies three ways
+(Addendum 45), so it is possible — but answering needs a Bloch element per
+comparison field and there is no canonical construction. Open research with
+no cheap entry, not a task. A future agent opening this should open a fresh
+bean rather than reviving this one.</p>
+
+</section>
+</body>
+</html>

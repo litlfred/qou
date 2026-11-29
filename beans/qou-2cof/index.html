@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>markov-trace proof block was convention C at the muon pin while its statement was D at proton — 15% disagreement (qou-2cof)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2cof",
+  "dcterms:title": "markov-trace proof block was convention C at the muon pin while its statement was D at proton — 15% disagreement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T04:46:54Z",
+  "dcterms:modified": "2026-10-10T12:55:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d8c7/",
+    "dcterms:identifier": "qou-d8c7",
+    "dcterms:title": "Mass endomorphism"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2cof--markov-trace-proof-block-was-convention-c-at-the-m.md"
+  },
+  "dcterms:description": "## What it is\n\n`markov-trace-axiomatic-closed-form-proof.md` — the proof block for\n`prop:markov-trace-axiomatic-closed-form` — carried a numerical witness\ncomputed under **convention C** (`z = sqrt(q)/(q+1)`) at the **muon** pin,\nwhile the statement block it proves had already been migrated to\n**convention D** (`z = q^3/(q^2+1)`) at the **proton** pin.\n\n    statement block   tr_M(σ₁⁷σ₂⁴)(q₀) ≈ 1.88432    ρ_p^CODATA ≈ 974.44\n    proof block       tr_M(σ₁⁷σ₂⁴)(q₀) ≈ 1.63315357 ρ_p^CODATA ≈ 1124.3\n\nA 15 % disagreement between a theorem and its own proof, both live in\n`content/` on `main`.\n\n## Why the cause is the convention and not a stale evaluation\n\nThe block's **own Step-4 closed form** reproduces both numbers exactly.\nEvaluating `a₇a₄z² + (a₇b₄ + b₇a₄)z + b₇b₄` with the block's own\nrecurrence at the proton pin:\n\n    z_C = 0.499320334184  ->  1.63315337745\n    z_D = 0.612688037146  ->  1.88431946725\n\nSo the two numbers are not two evaluations of one quantity at different\nprecisions — they are one formula under two different `z`. The pin is\nidentifiable too: convention C at the **muon** pin gives 1.6331535653,\nmatching the proof's `1.63315357…` to 8 digits, where convention C at the\nproton pin gives 1.6331533774. Both migrations — 2026-08-09 (D) and the\nproton re-pin — were applied to the statement and not to the proof.\n\n## How it surfaced\n\nNot by a convention scan. `computations/audits/braid_encoding_audit.py`\ncrashed on `mpf.__format__` and could not run at all; once fixed, its\n`phase_1_6_closed_form` field (read from\n`option-b-proton-mass-full-chain.witness.json`, regenerated 2026-08-24)\nmoved 1.6331535640 -> 1.8843194673, and the same file carried a hardcoded\n`axiomatic_content_block: 1.63315` citing the content block by name.\n\nThis is the general point worth keeping: **a crashing producer cannot\nreport drift.** Its committed witness keeps looking authoritative while\nthe code under it changes. Every one of the CRASH bucket in `qou-wlaf`\nis a witness whose staleness is unmeasurable until the crash is fixed —\nthey are not neutral exclusions from that denominator.\n\n## Fixed here\n\n- proof block's numerical witness migrated to D-at-proton (`1.884319467…`,\n  `974.44`), cross-checked against the production witness\n  `option-b-proton-mass-full-chain.witness.json`\n  (`tr_M_at_q0.proton = 1.884319467254976`) — agrees to 12 digits.\n- the superseded `char_fast ≈ 1.6334` / \"matches to 4 significant digits\" /\n  \"reflects floating-point roundoff\" paragraph removed: it compared two\n  convention-C evaluations, so its agreement claim was about C, and the\n  statement already records the seminormal route's agreement under D.\n- provenance recorded in the `.ts` `authorNotes` rather than in prose (§4d).\n- `braid_encoding_audit.py`'s hardcoded `1.63315` -> `1.88432`.\n\n## Not done\n\nNo scan for further C-frame survivors in `content/` proof blocks. The one\nhere was found incidentally; AGENTS.md's R1 already directs that the\nremaining C surface be treated as **unmeasured**, and this is one more\ndata point for that, not a measurement of it. A targeted sweep would be:\nfor each migrated statement block, check whether its proof sibling's\nnumbers still evaluate under C.\n\n\n## 2026-10-10 — reparented to the mass-endomorphism epic\n\nThis bean is carrier M6 of epic `qou-d8c7` (issue litlfred/qou#7547). Parent moved from `qou-cdx1` to `qou-d8c7`; nothing in the body above was changed by the move.\n\n\n\n## 2026-10-10 — measured: 21 live survivors (6 in the D-statement/C-sibling pattern, 15 in unmarked blocks), ~38 deliberate, 4 undetermined groups\n\nRead-only scan of all 3635 content .md blocks, values recomputed under C and D in mpmath at the proton pin (calculator calibrated against this bean's 1.63315 / 1.88432). Full table and blind spots: /mnt/project-files/mass-endomorphism/m6-convention-c-count.md (issue #7558). Notable: `markov-trace-product-proof.md:43` calls a C value 'canonical'; `frobenius-s-classification` claims q→1/q invariance of z, true only for z_C. No edits made: a sweep needs the owner's go (ask-first rule).\n\n\n2026-10-10: Group A (6 sites, statement D / sibling C) fixed in PR #7562, commit bbd38f07. Each D value recomputed at the proton pin (mpmath 30 dps); old C figure kept in a dated note. Remaining: 15 Group B unmarked sites + 4 undetermined groups, per-file plan awaiting owner approval (mass-endomorphism/m6-group-b-plan.md in project files).\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nA proof block whose numerical witness was C at the muon pin under a D\nstatement at proton. The CODE surface is clean, but a published proof block's\nrecorded numbers are not code -- re-deriving them is the `qou-cds1` ladder\nwork or a scoped note. Not closeable by a value audit.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n\n\n## 2026-10-10: undetermined groups measured and partly applied\nMeasurement: /mnt/project-files/mass-endomorphism/m6-undetermined-measured.md.\n- **Group 1 (Pair-Skein), applied (1a):** the denominator q^{1/2}+q^{-1/2} is 1/z_C. Four .md blocks now say so (pair-skein-mass-formula + proof, flavor-split-substrate-proof, flavor-dressed-mass-from-substrate-split, beta-decay-skein-properties). The re-derivation is qou-cds1's. The fit flag in flavor-split Step 2 is beaned separately.\n- **Group 3 (six muon literals), applied (3a):** the labels now name the pin each producer actually recorded (CODATA-2018 muon, or none). The proton re-pin is queued on qou-1c4y.\n- **Group 4:** moot under the owner's 2a pick.\n- **Group 2 (GNS positivity), OPEN, needs an owner pick.** Under D the trace is positive for every q>0 (numeric check n=2..8; Jones, [2]_q>=2). Rewriting the proof is a math-claim change.\nStays open for group 2.\n\n## 2026-10-10: group 2 applied (2a + 2c + 2d), PR #7594 merged\n\n- **2c:** Lean `QOU.SchurWeyl.ocneanuWeight_conventionD_pos_of_two_rows` (new file OcneanuWeightTwoRowPositive.lean) proves the closed-form convention-D weight is strictly positive on shapes with at most two rows, for q>0 and q!=1, over an ordered field. Sorry-free; lean-direct exit 0.\n- **2a:** the GNS embedding is stated for every real q>0 with sigma_i*=sigma_i, positivity via Jones TL ([2]_q>=2). centered-hecke-variance-positive now has a dated update that closes its D-threshold note.\n- **2d:** blitvic proof, hecke-branching proof and brane-tower decay are reworded. The decay statement is narrowed to 1<q<q_*, the range its proof uses.\n\nAll four groups are now resolved. Re-derivations stay elsewhere: Pair-Skein under D is tracked on qou-cds1, the proton re-pin of the muon literals on qou-1c4y. Not done: the Lean identification of ocneanuWeight with the Markov weight at general n is still open (OcneanuWeight.lean). This bean does not track it, so completing it is safe."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-2cof/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>markov-trace proof block was convention C at the muon pin while its statement was D at proton — 15% disagreement</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2cof--markov-trace-proof-block-was-convention-c-at-the-m.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2cof--markov-trace-proof-block-was-convention-c-at-the-m.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2cof</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T04:46:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T12:55:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What it is</h2>
+<p><code>markov-trace-axiomatic-closed-form-proof.md</code> — the proof block for
+<code>prop:markov-trace-axiomatic-closed-form</code> — carried a numerical witness
+computed under <strong>convention C</strong> (<code>z = sqrt(q)/(q+1)</code>) at the <strong>muon</strong> pin,
+while the statement block it proves had already been migrated to
+<strong>convention D</strong> (<code>z = q^3/(q^2+1)</code>) at the <strong>proton</strong> pin.</p>
+<pre><code>statement block   tr_M(σ₁⁷σ₂⁴)(q₀) ≈ 1.88432    ρ_p^CODATA ≈ 974.44
+proof block       tr_M(σ₁⁷σ₂⁴)(q₀) ≈ 1.63315357 ρ_p^CODATA ≈ 1124.3
+</code></pre>
+<p>A 15 % disagreement between a theorem and its own proof, both live in
+<code>content/</code> on <code>main</code>.</p>
+<h2>Why the cause is the convention and not a stale evaluation</h2>
+<p>The block's <strong>own Step-4 closed form</strong> reproduces both numbers exactly.
+Evaluating <code>a₇a₄z² + (a₇b₄ + b₇a₄)z + b₇b₄</code> with the block's own
+recurrence at the proton pin:</p>
+<pre><code>z_C = 0.499320334184  ->  1.63315337745
+z_D = 0.612688037146  ->  1.88431946725
+</code></pre>
+<p>So the two numbers are not two evaluations of one quantity at different
+precisions — they are one formula under two different <code>z</code>. The pin is
+identifiable too: convention C at the <strong>muon</strong> pin gives 1.6331535653,
+matching the proof's <code>1.63315357…</code> to 8 digits, where convention C at the
+proton pin gives 1.6331533774. Both migrations — 2026-08-09 (D) and the
+proton re-pin — were applied to the statement and not to the proof.</p>
+<h2>How it surfaced</h2>
+<p>Not by a convention scan. <code>computations/audits/braid_encoding_audit.py</code>
+crashed on <code>mpf.__format__</code> and could not run at all; once fixed, its
+<code>phase_1_6_closed_form</code> field (read from
+<code>option-b-proton-mass-full-chain.witness.json</code>, regenerated 2026-08-24)
+moved 1.6331535640 -> 1.8843194673, and the same file carried a hardcoded
+<code>axiomatic_content_block: 1.63315</code> citing the content block by name.</p>
+<p>This is the general point worth keeping: <strong>a crashing producer cannot
+report drift.</strong> Its committed witness keeps looking authoritative while
+the code under it changes. Every one of the CRASH bucket in <code>qou-wlaf</code>
+is a witness whose staleness is unmeasurable until the crash is fixed —
+they are not neutral exclusions from that denominator.</p>
+<h2>Fixed here</h2>
+<ul>
+<li>proof block's numerical witness migrated to D-at-proton (<code>1.884319467…</code>,
+<code>974.44</code>), cross-checked against the production witness
+<code>option-b-proton-mass-full-chain.witness.json</code>
+(<code>tr_M_at_q0.proton = 1.884319467254976</code>) — agrees to 12 digits.</li>
+<li>the superseded <code>char_fast ≈ 1.6334</code> / "matches to 4 significant digits" /
+"reflects floating-point roundoff" paragraph removed: it compared two
+convention-C evaluations, so its agreement claim was about C, and the
+statement already records the seminormal route's agreement under D.</li>
+<li>provenance recorded in the <code>.ts</code> <code>authorNotes</code> rather than in prose (§4d).</li>
+<li><code>braid_encoding_audit.py</code>'s hardcoded <code>1.63315</code> -> <code>1.88432</code>.</li>
+</ul>
+<h2>Not done</h2>
+<p>No scan for further C-frame survivors in <code>content/</code> proof blocks. The one
+here was found incidentally; AGENTS.md's R1 already directs that the
+remaining C surface be treated as <strong>unmeasured</strong>, and this is one more
+data point for that, not a measurement of it. A targeted sweep would be:
+for each migrated statement block, check whether its proof sibling's
+numbers still evaluate under C.</p>
+<h2>2026-10-10 — reparented to the mass-endomorphism epic</h2>
+<p>This bean is carrier M6 of epic <code>qou-d8c7</code> (issue litlfred/qou#7547). Parent moved from <code>qou-cdx1</code> to <code>qou-d8c7</code>; nothing in the body above was changed by the move.</p>
+<h2>2026-10-10 — measured: 21 live survivors (6 in the D-statement/C-sibling pattern, 15 in unmarked blocks), ~38 deliberate, 4 undetermined groups</h2>
+<p>Read-only scan of all 3635 content .md blocks, values recomputed under C and D in mpmath at the proton pin (calculator calibrated against this bean's 1.63315 / 1.88432). Full table and blind spots: /mnt/project-files/mass-endomorphism/m6-convention-c-count.md (issue #7558). Notable: <code>markov-trace-product-proof.md:43</code> calls a C value 'canonical'; <code>frobenius-s-classification</code> claims q→1/q invariance of z, true only for z_C. No edits made: a sweep needs the owner's go (ask-first rule).</p>
+<p>2026-10-10: Group A (6 sites, statement D / sibling C) fixed in PR #7562, commit bbd38f07. Each D value recomputed at the proton pin (mpmath 30 dps); old C figure kept in a dated note. Remaining: 15 Group B unmarked sites + 4 undetermined groups, per-file plan awaiting owner approval (mass-endomorphism/m6-group-b-plan.md in project files).</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>A proof block whose numerical witness was C at the muon pin under a D
+statement at proton. The CODE surface is clean, but a published proof block's
+recorded numbers are not code -- re-deriving them is the <code>qou-cds1</code> ladder
+work or a scoped note. Not closeable by a value audit.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-10-10: undetermined groups measured and partly applied</h2>
+<p>Measurement: /mnt/project-files/mass-endomorphism/m6-undetermined-measured.md.</p>
+<ul>
+<li><strong>Group 1 (Pair-Skein), applied (1a):</strong> the denominator q^{1/2}+q^{-1/2} is 1/z_C. Four .md blocks now say so (pair-skein-mass-formula + proof, flavor-split-substrate-proof, flavor-dressed-mass-from-substrate-split, beta-decay-skein-properties). The re-derivation is qou-cds1's. The fit flag in flavor-split Step 2 is beaned separately.</li>
+<li><strong>Group 3 (six muon literals), applied (3a):</strong> the labels now name the pin each producer actually recorded (CODATA-2018 muon, or none). The proton re-pin is queued on qou-1c4y.</li>
+<li><strong>Group 4:</strong> moot under the owner's 2a pick.</li>
+<li><strong>Group 2 (GNS positivity), OPEN, needs an owner pick.</strong> Under D the trace is positive for every q>0 (numeric check n=2..8; Jones, [2]_q>=2). Rewriting the proof is a math-claim change.
+Stays open for group 2.</li>
+</ul>
+<h2>2026-10-10: group 2 applied (2a + 2c + 2d), PR #7594 merged</h2>
+<ul>
+<li><strong>2c:</strong> Lean <code>QOU.SchurWeyl.ocneanuWeight_conventionD_pos_of_two_rows</code> (new file OcneanuWeightTwoRowPositive.lean) proves the closed-form convention-D weight is strictly positive on shapes with at most two rows, for q>0 and q!=1, over an ordered field. Sorry-free; lean-direct exit 0.</li>
+<li><strong>2a:</strong> the GNS embedding is stated for every real q>0 with sigma_i*=sigma_i, positivity via Jones TL ([2]_q>=2). centered-hecke-variance-positive now has a dated update that closes its D-threshold note.</li>
+<li><strong>2d:</strong> blitvic proof, hecke-branching proof and brane-tower decay are reworded. The decay statement is narrowed to 1&#x3C;q&#x3C;q_*, the range its proof uses.</li>
+</ul>
+<p>All four groups are now resolved. Re-derivations stay elsewhere: Pair-Skein under D is tracked on qou-cds1, the proton re-pin of the muon literals on qou-1c4y. Not done: the Lean identification of ocneanuWeight with the Markov weight at general n is still open (OcneanuWeight.lean). This bean does not track it, so completing it is safe.</p>
+
+</section>
+</body>
+</html>

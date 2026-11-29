@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two audit witnesses on main under-report their own live counts (stale-low ratchets) (qou-stlw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-stlw",
+  "dcterms:title": "Two audit witnesses on main under-report their own live counts (stale-low ratchets)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T00:00:00Z",
+  "dcterms:modified": "2026-08-28T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-stlw--two-audit-witnesses-on-main-under-report-their-own.md"
+  },
+  "dcterms:description": "Surfaced 2026-08-28 by `scripts/precision-gates.sh --changed`, which re-runs\nproducers to check drift and then reverts anything drift-only. The run was\nkilled by a 2-minute cap before the revert step, which is how two substantive\nregenerations became visible instead of being tidied away.\n\n## Measured\n\nBoth are **substantive**, not ephemeral — no `computedAt`/`environment` masking\nexplains them:\n\n| witness | field | committed | live |\n|---|---|---|---|\n| `mpf-import-time-dps-audit` | `files_with_findings` | 11 | **12** |\n| | `literal_findings` | 0 | **1** |\n| `q0-value-drift-audit` | `proton-pin` | 1745 | **1749** |\n| | a recorded `value` | 50 digits | **68 digits** |\n\nBoth move in the direction that matters: the committed artifact reports **fewer**\nfindings than the corpus currently has. A ratchet whose recorded count is\nstale-low is slack the gate will not notice being taken up.\n\n## Not caused by the branch that found it\n\nChecked rather than assumed: stashed the only `computations/` edit in flight\n(`binding_hbarq_rung_forward_test.py`), restored the witness, re-ran the\nproducer — the diff reproduces identically (3 insertions / 3 deletions). So this\nis pre-existing on `main`.\n\nThe two stray regenerations were reverted rather than committed; they are not\nthis branch's to land.\n\n## What is NOT established\n\n- **Which** file is newly flagged. The witness records counts, not a path list\n  under any `file`/`path` key the diff exposes, so the new `literal_findings: 1`\n  is not identified here. Whoever picks this up should re-run the producer and\n  read its stdout, which does name sites.\n- Whether the `q0-value-drift` move (1745 → 1749, and a value string widening\n  from 50 to 68 digits) is a real drift or a producer-precision change. The\n  digit widening looks like the latter, which would make the count change a\n  side effect rather than four new drifting sites. Do not quote \"4 new sites\"\n  without checking that.\n\n## Why it is worth a bean rather than an inline fix\n\nRefreshing either witness is a one-command re-run, but committing a ratchet\nartifact whose *cause* is unidentified is how a stale-low baseline gets blessed.\nIdentify the newly-flagged site first, then refresh — in that order.\n\n---\n\n## RESOLVED 2026-08-28 — and this bean's own framing was wrong on the first witness\n\nBoth causes identified before refreshing, which is the order this bean asked for.\n\n### `mpf-import-time-dps-audit` — the witness was NOT stale-low. The corpus had regressed.\n\nThe bean says the committed artifact \"reports **fewer** findings than the corpus\ncurrently has… slack the gate will not notice being taken up.\" That reading is\nbackwards here. Running the producer names the site the witness could not:\n\n    NEW files building mpf before precision is raised\n      literal=1  expr=0   computations/audits/y_lambda_two_row_cap_gate.py\n\nThat file landed **today** (`25e8f8c1d9`, \"assert the convention-D two-row cap at\nthe TABLE\"), after the witness was committed. `CAP_RATIO_MAX = mp.mpf(\"1e-30\")`\nsits at module scope on line 47 while `mp.mp.dps = 60` is set on line 134 inside\n`main()` — so the threshold is built at mpmath's default 15 dps and every\ncomparison against it uses the truncated value.\n\nSo the committed witness was the **honest record of a clean corpus**, and the\n11→12 / 0→1 was a real regression arriving after it. Refreshing the witness\nwould have recorded the regression as the new normal — exactly what the\nproducer's own output forbids: *\"fix AT THE SOURCE (idempotent\nset_compute_dps() at module scope, ABOVE the constant). Do NOT add the file to\nthe baseline to silence this.\"*\n\n**Fixed at the source.** `set_compute_dps(60)` at module scope above the\nconstant. After it: `literal 1 → 0`, `NEW files 1 → 0`, `REGRESSED 0`, and the\ngate still passes with identical verdicts on all four rows. The witness is now\n**byte-identical to the committed one** — no refresh needed, which is the\ncorrect outcome and the opposite of what this bean predicted.\n\n(Also visible in that run and worth recording: **83 files drained** since the\nbaseline, 185 literal findings → 0. Others have been working this hard.)\n\n### `q0-value-drift-audit` — two different fours, and one of them is mine\n\nThe bean warns: *\"Do not quote '4 new sites' without checking.\"* Correct, and\nsharper than it knew. Isolated by running the audit against the pre-stamp\nwitnesses and again with them:\n\n| | `canonical` | `proton-pin` |\n|---|---|---|\n| committed baseline | 167 | 1745 |\n| pre-stamp, current corpus | 167 | **1749** |\n| with my four `1j39` stamps | **171** | 1749 |\n\n- **`proton-pin` 1745 → 1749 is genuine pre-existing drift** — present without\n  any change of mine.\n- **`canonical` 167 → 171 is entirely my own**: the four `q0Value` keys the\n  `1j39` stamp added in this same branch each register as a canonical-class\n  entry.\n\nA reader diffing this witness after both changes landed would see `+4` twice and\nhave no way to tell them apart. Recorded here so nobody attributes the canonical\nfour to corpus drift.\n\n- The digit widening the bean flagged (a recorded `value` going 50 → 68 chars,\n  `ppb_vs_canonical` `4.17e-41` → `0.0`) is a **producer-precision improvement**,\n  not drift: the canonical muon reference is now carried at full width, so the\n  residual against itself is exactly zero rather than a truncation artifact. The\n  bean guessed this correctly.\n\nWitness refreshed, with both causes known.\n\n---\n\n## Status flip 2026-08-28 — this bean sat at `todo` with a RESOLVED section above it\n\nRecorded rather than silently corrected, because the failure is the one\nAGENTS.md §3 exists to catch: I wrote the resolution into the body and never\nchanged `status:`. A reader running `beans list` saw an open item; a reader\nopening the file saw a closed one. Both halves are required and I did one.\n\nThe work itself is done and merged (#5899, and `ad65db8d49` for the\n`y_lambda` half — see below). Flipping to `completed` now.\n\n### Cross-reference, and a duplicate of mine\n\nA sibling filed **`qou-6gdb`** for the same `docs/audits` float64 finding at\n15:50, before my `qou-f64d` at ~18:00 — so **`qou-f64d` duplicates it**. Theirs\nis now `scrapped` with the note *\"Nothing to merge. The gate is green on main\nvia their fix\"*, i.e. they saw mine land and stood down. The coordination\nworked; the duplicate bean is the cost of my not grepping `.beans/` for the\nfinding before filing. That is corpus-grep path 6, which I did not run.\n\nTheir bean also records, accurately, that my `qou-stlw` *\"landed only an audit\ndoc\"* on the `y_lambda` half — correct: I dropped my code fix mid-rebase in\nfavour of theirs (`ad65db8d49`), which is what main carries."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-stlw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two audit witnesses on main under-report their own live counts (stale-low ratchets)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-stlw--two-audit-witnesses-on-main-under-report-their-own.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-stlw--two-audit-witnesses-on-main-under-report-their-own.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-stlw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-28T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-28T00:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced 2026-08-28 by <code>scripts/precision-gates.sh --changed</code>, which re-runs
+producers to check drift and then reverts anything drift-only. The run was
+killed by a 2-minute cap before the revert step, which is how two substantive
+regenerations became visible instead of being tidied away.</p>
+<h2>Measured</h2>
+<p>Both are <strong>substantive</strong>, not ephemeral — no <code>computedAt</code>/<code>environment</code> masking
+explains them:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>field</th>
+<th>committed</th>
+<th>live</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mpf-import-time-dps-audit</code></td>
+<td><code>files_with_findings</code></td>
+<td>11</td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>literal_findings</code></td>
+<td>0</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>q0-value-drift-audit</code></td>
+<td><code>proton-pin</code></td>
+<td>1745</td>
+<td><strong>1749</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>a recorded <code>value</code></td>
+<td>50 digits</td>
+<td><strong>68 digits</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Both move in the direction that matters: the committed artifact reports <strong>fewer</strong>
+findings than the corpus currently has. A ratchet whose recorded count is
+stale-low is slack the gate will not notice being taken up.</p>
+<h2>Not caused by the branch that found it</h2>
+<p>Checked rather than assumed: stashed the only <code>computations/</code> edit in flight
+(<code>binding_hbarq_rung_forward_test.py</code>), restored the witness, re-ran the
+producer — the diff reproduces identically (3 insertions / 3 deletions). So this
+is pre-existing on <code>main</code>.</p>
+<p>The two stray regenerations were reverted rather than committed; they are not
+this branch's to land.</p>
+<h2>What is NOT established</h2>
+<ul>
+<li><strong>Which</strong> file is newly flagged. The witness records counts, not a path list
+under any <code>file</code>/<code>path</code> key the diff exposes, so the new <code>literal_findings: 1</code>
+is not identified here. Whoever picks this up should re-run the producer and
+read its stdout, which does name sites.</li>
+<li>Whether the <code>q0-value-drift</code> move (1745 → 1749, and a value string widening
+from 50 to 68 digits) is a real drift or a producer-precision change. The
+digit widening looks like the latter, which would make the count change a
+side effect rather than four new drifting sites. Do not quote "4 new sites"
+without checking that.</li>
+</ul>
+<h2>Why it is worth a bean rather than an inline fix</h2>
+<p>Refreshing either witness is a one-command re-run, but committing a ratchet
+artifact whose <em>cause</em> is unidentified is how a stale-low baseline gets blessed.
+Identify the newly-flagged site first, then refresh — in that order.</p>
+<hr>
+<h2>RESOLVED 2026-08-28 — and this bean's own framing was wrong on the first witness</h2>
+<p>Both causes identified before refreshing, which is the order this bean asked for.</p>
+<h3><code>mpf-import-time-dps-audit</code> — the witness was NOT stale-low. The corpus had regressed.</h3>
+<p>The bean says the committed artifact "reports <strong>fewer</strong> findings than the corpus
+currently has… slack the gate will not notice being taken up." That reading is
+backwards here. Running the producer names the site the witness could not:</p>
+<pre><code>NEW files building mpf before precision is raised
+  literal=1  expr=0   computations/audits/y_lambda_two_row_cap_gate.py
+</code></pre>
+<p>That file landed <strong>today</strong> (<code>25e8f8c1d9</code>, "assert the convention-D two-row cap at
+the TABLE"), after the witness was committed. <code>CAP_RATIO_MAX = mp.mpf("1e-30")</code>
+sits at module scope on line 47 while <code>mp.mp.dps = 60</code> is set on line 134 inside
+<code>main()</code> — so the threshold is built at mpmath's default 15 dps and every
+comparison against it uses the truncated value.</p>
+<p>So the committed witness was the <strong>honest record of a clean corpus</strong>, and the
+11→12 / 0→1 was a real regression arriving after it. Refreshing the witness
+would have recorded the regression as the new normal — exactly what the
+producer's own output forbids: <em>"fix AT THE SOURCE (idempotent
+set_compute_dps() at module scope, ABOVE the constant). Do NOT add the file to
+the baseline to silence this."</em></p>
+<p><strong>Fixed at the source.</strong> <code>set_compute_dps(60)</code> at module scope above the
+constant. After it: <code>literal 1 → 0</code>, <code>NEW files 1 → 0</code>, <code>REGRESSED 0</code>, and the
+gate still passes with identical verdicts on all four rows. The witness is now
+<strong>byte-identical to the committed one</strong> — no refresh needed, which is the
+correct outcome and the opposite of what this bean predicted.</p>
+<p>(Also visible in that run and worth recording: <strong>83 files drained</strong> since the
+baseline, 185 literal findings → 0. Others have been working this hard.)</p>
+<h3><code>q0-value-drift-audit</code> — two different fours, and one of them is mine</h3>
+<p>The bean warns: <em>"Do not quote '4 new sites' without checking."</em> Correct, and
+sharper than it knew. Isolated by running the audit against the pre-stamp
+witnesses and again with them:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>canonical</code></th>
+<th><code>proton-pin</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>committed baseline</td>
+<td>167</td>
+<td>1745</td>
+</tr>
+<tr>
+<td>pre-stamp, current corpus</td>
+<td>167</td>
+<td><strong>1749</strong></td>
+</tr>
+<tr>
+<td>with my four <code>1j39</code> stamps</td>
+<td><strong>171</strong></td>
+<td>1749</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>proton-pin</code> 1745 → 1749 is genuine pre-existing drift</strong> — present without
+any change of mine.</li>
+<li><strong><code>canonical</code> 167 → 171 is entirely my own</strong>: the four <code>q0Value</code> keys the
+<code>1j39</code> stamp added in this same branch each register as a canonical-class
+entry.</li>
+</ul>
+<p>A reader diffing this witness after both changes landed would see <code>+4</code> twice and
+have no way to tell them apart. Recorded here so nobody attributes the canonical
+four to corpus drift.</p>
+<ul>
+<li>The digit widening the bean flagged (a recorded <code>value</code> going 50 → 68 chars,
+<code>ppb_vs_canonical</code> <code>4.17e-41</code> → <code>0.0</code>) is a <strong>producer-precision improvement</strong>,
+not drift: the canonical muon reference is now carried at full width, so the
+residual against itself is exactly zero rather than a truncation artifact. The
+bean guessed this correctly.</li>
+</ul>
+<p>Witness refreshed, with both causes known.</p>
+<hr>
+<h2>Status flip 2026-08-28 — this bean sat at <code>todo</code> with a RESOLVED section above it</h2>
+<p>Recorded rather than silently corrected, because the failure is the one
+AGENTS.md §3 exists to catch: I wrote the resolution into the body and never
+changed <code>status:</code>. A reader running <code>beans list</code> saw an open item; a reader
+opening the file saw a closed one. Both halves are required and I did one.</p>
+<p>The work itself is done and merged (#5899, and <code>ad65db8d49</code> for the
+<code>y_lambda</code> half — see below). Flipping to <code>completed</code> now.</p>
+<h3>Cross-reference, and a duplicate of mine</h3>
+<p>A sibling filed <strong><code>qou-6gdb</code></strong> for the same <code>docs/audits</code> float64 finding at
+15:50, before my <code>qou-f64d</code> at ~18:00 — so <strong><code>qou-f64d</code> duplicates it</strong>. Theirs
+is now <code>scrapped</code> with the note <em>"Nothing to merge. The gate is green on main
+via their fix"</em>, i.e. they saw mine land and stood down. The coordination
+worked; the duplicate bean is the cost of my not grepping <code>.beans/</code> for the
+finding before filing. That is corpus-grep path 6, which I did not run.</p>
+<p>Their bean also records, accurately, that my <code>qou-stlw</code> <em>"landed only an audit
+doc"</em> on the <code>y_lambda</code> half — correct: I dropped my code fix mid-rebase in
+favour of theirs (<code>ad65db8d49</code>), which is what main carries.</p>
+
+</section>
+</body>
+</html>

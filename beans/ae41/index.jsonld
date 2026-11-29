@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ae41",
+  "dcterms:title": "Review Option E PROBE 2 and S5-SO3 fiber action",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-06-23T10:35:58Z",
+  "dcterms:modified": "2026-06-23T10:35:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../ae4b/",
+    "dcterms:identifier": "ae4b",
+    "dcterms:title": "Session: Option-E A=4 interface operator and S5-SO3 fiber action"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ae41--review-option-e-probe2.md"
+  },
+  "dcterms:description": "Read the master ledger docs/coordination/option-e.md (PROBE 2) and docs/audits/2026-06-16-option-e-probe4-kl-positivity-prune.md."
+}

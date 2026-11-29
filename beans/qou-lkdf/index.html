@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANSWERED: the default target BUILDS (4390 jobs, 0 errors) — and its closure still contains 11 sorries (qou-lkdf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lkdf",
+  "dcterms:title": "ANSWERED: the default target BUILDS (4390 jobs, 0 errors) — and its closure still contains 11 sorries",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T17:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lkdf--default-target-lake-build-never-verified-end-to-end.md"
+  },
+  "dcterms:description": "## ✅ ANSWERED 2026-08-09 — and the green is the less interesting half\n\nRun to completion, in the background, surviving the session. **E1, as written.**\n\n    lake build                    # default target = QOU root's import closure\n    → Build completed successfully (4390 jobs).  exit 0\n\n| measured | value |\n|---|---|\n| branch | `claude/fivetwo-level7-ladder-numerators` @ **`92cba32697`** |\n| `origin/main` at the time | **`d8d22890c7`** |\n| how far behind | **97 commits** |\n| jobs | 4390 |\n| errors | **0** |\n| declarations using `sorry` | **11** |\n| warnings | 394 (167 unused-simp-arg, deprecations, duplicate namespaces) |\n\n⚠ **THIS IS NOT A CLAIM ABOUT `main`.** It is a claim about a branch 97 commits\nbehind it. Recording the sha is the whole point of this bean's sibling\n(`qou-mfst`'s format rule), and the reason is `qou-lkrd`: a measured claim on a\nlong-lived branch silently ages into a claim about `main` and is then wrong.\n\n### The finding that outlives the green: **green ≠ sorry-free**\n\nThe default target exits 0 **while its own import closure contains 11 `sorry`\ndeclarations**, in 7 modules:\n\n| module | count |\n|---|---|\n| `QOU/BraidKnot/YoungTableauStandard.lean` | 3 |\n| `QOU/BraidKnot/Specht.lean` | 2 |\n| `QOU/BraidKnot/SpechtClassification.lean` | 2 |\n| `QOU/Mathlib/EllipticDivisorDegree.lean` | 1 |\n| `QOU/Mathlib/HadamardFactorization.lean` | 1 |\n| `QOU/Mathlib/QGevreyOrder.lean` | 1 |\n| `QOU/Archimedean/HyperbolicVolumeIndependence.lean` | 1 |\n\n**None is in the 5₂ lane** — no `FiveTwo*`, no `MathlibExt` dilogarithm chain, no\n`ImplicitScalar`. Those remain sorry-free and axiom-audited.\n\nThis sharpens what `qou-lkrd` left behind. That bean's surviving content was\n*\"'lake green' has usually meant targeted module builds, not the default\ntarget.\"* True — and now measured, the default target is green too. But a\nreviewer who hears \"lake build passes\" and infers \"the library is proved\" is\nstill wrong, for a **different** reason: `sorry` is a warning, not an error, so it\ndoes not stop the build. Two distinct gaps between \"lake green\" and \"verified\",\nand closing the first does not close the second.\n\n⚠ Coordination: three of those files — `QGevreyOrder`, `HadamardFactorization`,\n`YoungTableauStandard` — are exactly what the sibling on **#4785** described\nworking on (\"3 of the 12 cited sorries in my branch's base\"). That lane's gate\n(`proof-no-false-cited-sorry`) is aimed at this class. Worth telling them the\ncount is 11 in the *reachable* closure, which is a smaller and sharper number\nthan a whole-tree scan.\n\n### What E3 would now be\n\nE3 said \"if green, wire it into a gate that says which target it ran\". Still\nworth doing, and it should report **both** numbers — job count *and* sorry count\n— because this run shows the first can be clean while the second is not. A gate\nthat only checks the exit code would certify a closure containing 11 sorries.\n\n## The original framing (superseded)\n\n## What is open\n\nEvery Lean claim in the 5₂ lane is verified by **targeted** builds\n(`lake build QOU.QBeta.FiveTwoTransport`, and so on, one target per module).\nNobody has run the **default** target — plain `lake build` — to completion and\nseen it green.\n\nAn attempt on 2026-08-08 was killed by a container restart at ~7200 log lines\nwith no verdict. That is the entire state of knowledge: **unknown**, not green\nand not red.\n\n## Why this is a distinct bean from qou-lkrd and qou-orph\n\n* `qou-lkrd` claimed the default target was **red** on main with 22 errors in\n  two modules. **That claim is now false** — re-measured, both modules build\n  clean. It was recorded against a ~194-commit-stale base. Do not quote it.\n* `qou-orph` establishes that `lake build` compiles only `QOU.lean`'s import\n  closure — 786 of 1644 modules (47.8%, at `origin/main` `ee66f30102`) are never\n  built. True, and about the modules **outside** the closure.\n\nNeither answers the question here: **does the closure itself build?** That is\nwhat a reviewer hears when told \"lake green\", and it is not what has been\nverified. The scope lesson survived `qou-lkrd`'s retraction and belongs here.\n\n## Attack vectors\n\n### E1 — Just run it, in the background, and record the result with its base sha\n`lake build` from `content/quantum-observable-universe/lean`, backgrounded, with\na generous timeout, logging to a file. The only real requirement is that it\n**survives the session** — the last attempt died with the container. Record the\nverdict *and* the `origin/main` sha, per `qou-mfst`'s format rule; a bare\n\"green\" ages into a false claim within a day at this repo's merge rate.\n\n### E2 — If red: triage by module, do not wire anything\nFailures will be main-side and outside this lane (the closure is mostly other\npeople's work). Produce a per-module list with the actual error, open a bean per\nowner-ish cluster, and **do not fix them from a feature branch** — that is how\nyou collide with siblings. `qou-lkrd`'s original triage is the template; its\n*method* was fine, only its base was stale.\n\n### E3 — If green: wire it into a gate, and make the gate say which target it ran\nThe point is not the one-off result, it is that \"lake green\" should stop being\nambiguous. A workflow step running the default target, named so the log\ndistinguishes it from targeted builds. Note CI auto-triggers are disabled\nrepo-wide since 2026-06-30 for Actions billing, so it would be\n`workflow_dispatch`-only like the other two gates — still worth having as the\nthing a human can run and quote.\n\n### E4 — Cheap partial: build the closure of just the touched subtree\nIf the full default target is too slow to be practical, `lake build QOU` with a\ntimeout still exercises the closure and gives a partial answer. Report it as\npartial — **do not let a timeout read as a pass.** That substitution is this\nlane's signature failure mode and it has recurred twelve times.\n\n## Do this first\n\nE1. It is one command, it needs no decisions, and its outcome picks between E2\nand E3. The only discipline that matters is not reporting the answer until the\ncommand actually finishes — an empty log is not a pass, and a wrapper's exit\ncode is not lake's.\n\n## Refs\n\n* `qou-lkrd` (the retracted red claim, and the surviving scope lesson),\n  `qou-orph` (the 47.8% outside the closure), `qou-mfst` (record the base sha)\n* PRs #4776, #4777, #4701 — all three state their Lean verification as\n  *targeted per-module builds*, deliberately\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-lkdf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ANSWERED: the default target BUILDS (4390 jobs, 0 errors) — and its closure still contains 11 sorries</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lkdf--default-target-lake-build-never-verified-end-to-end.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lkdf--default-target-lake-build-never-verified-end-to-end.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-lkdf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T17:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>✅ ANSWERED 2026-08-09 — and the green is the less interesting half</h2>
+<p>Run to completion, in the background, surviving the session. <strong>E1, as written.</strong></p>
+<pre><code>lake build                    # default target = QOU root's import closure
+→ Build completed successfully (4390 jobs).  exit 0
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>measured</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>branch</td>
+<td><code>claude/fivetwo-level7-ladder-numerators</code> @ <strong><code>92cba32697</code></strong></td>
+</tr>
+<tr>
+<td><code>origin/main</code> at the time</td>
+<td><strong><code>d8d22890c7</code></strong></td>
+</tr>
+<tr>
+<td>how far behind</td>
+<td><strong>97 commits</strong></td>
+</tr>
+<tr>
+<td>jobs</td>
+<td>4390</td>
+</tr>
+<tr>
+<td>errors</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>declarations using <code>sorry</code></td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td>warnings</td>
+<td>394 (167 unused-simp-arg, deprecations, duplicate namespaces)</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ <strong>THIS IS NOT A CLAIM ABOUT <code>main</code>.</strong> It is a claim about a branch 97 commits
+behind it. Recording the sha is the whole point of this bean's sibling
+(<code>qou-mfst</code>'s format rule), and the reason is <code>qou-lkrd</code>: a measured claim on a
+long-lived branch silently ages into a claim about <code>main</code> and is then wrong.</p>
+<h3>The finding that outlives the green: <strong>green ≠ sorry-free</strong></h3>
+<p>The default target exits 0 <strong>while its own import closure contains 11 <code>sorry</code>
+declarations</strong>, in 7 modules:</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU/BraidKnot/YoungTableauStandard.lean</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>QOU/BraidKnot/Specht.lean</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>QOU/BraidKnot/SpechtClassification.lean</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>QOU/Mathlib/EllipticDivisorDegree.lean</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>QOU/Mathlib/HadamardFactorization.lean</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>QOU/Mathlib/QGevreyOrder.lean</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>QOU/Archimedean/HyperbolicVolumeIndependence.lean</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>None is in the 5₂ lane</strong> — no <code>FiveTwo*</code>, no <code>MathlibExt</code> dilogarithm chain, no
+<code>ImplicitScalar</code>. Those remain sorry-free and axiom-audited.</p>
+<p>This sharpens what <code>qou-lkrd</code> left behind. That bean's surviving content was
+<em>"'lake green' has usually meant targeted module builds, not the default
+target."</em> True — and now measured, the default target is green too. But a
+reviewer who hears "lake build passes" and infers "the library is proved" is
+still wrong, for a <strong>different</strong> reason: <code>sorry</code> is a warning, not an error, so it
+does not stop the build. Two distinct gaps between "lake green" and "verified",
+and closing the first does not close the second.</p>
+<p>⚠ Coordination: three of those files — <code>QGevreyOrder</code>, <code>HadamardFactorization</code>,
+<code>YoungTableauStandard</code> — are exactly what the sibling on <strong>#4785</strong> described
+working on ("3 of the 12 cited sorries in my branch's base"). That lane's gate
+(<code>proof-no-false-cited-sorry</code>) is aimed at this class. Worth telling them the
+count is 11 in the <em>reachable</em> closure, which is a smaller and sharper number
+than a whole-tree scan.</p>
+<h3>What E3 would now be</h3>
+<p>E3 said "if green, wire it into a gate that says which target it ran". Still
+worth doing, and it should report <strong>both</strong> numbers — job count <em>and</em> sorry count
+— because this run shows the first can be clean while the second is not. A gate
+that only checks the exit code would certify a closure containing 11 sorries.</p>
+<h2>The original framing (superseded)</h2>
+<h2>What is open</h2>
+<p>Every Lean claim in the 5₂ lane is verified by <strong>targeted</strong> builds
+(<code>lake build QOU.QBeta.FiveTwoTransport</code>, and so on, one target per module).
+Nobody has run the <strong>default</strong> target — plain <code>lake build</code> — to completion and
+seen it green.</p>
+<p>An attempt on 2026-08-08 was killed by a container restart at ~7200 log lines
+with no verdict. That is the entire state of knowledge: <strong>unknown</strong>, not green
+and not red.</p>
+<h2>Why this is a distinct bean from qou-lkrd and qou-orph</h2>
+<ul>
+<li><code>qou-lkrd</code> claimed the default target was <strong>red</strong> on main with 22 errors in
+two modules. <strong>That claim is now false</strong> — re-measured, both modules build
+clean. It was recorded against a ~194-commit-stale base. Do not quote it.</li>
+<li><code>qou-orph</code> establishes that <code>lake build</code> compiles only <code>QOU.lean</code>'s import
+closure — 786 of 1644 modules (47.8%, at <code>origin/main</code> <code>ee66f30102</code>) are never
+built. True, and about the modules <strong>outside</strong> the closure.</li>
+</ul>
+<p>Neither answers the question here: <strong>does the closure itself build?</strong> That is
+what a reviewer hears when told "lake green", and it is not what has been
+verified. The scope lesson survived <code>qou-lkrd</code>'s retraction and belongs here.</p>
+<h2>Attack vectors</h2>
+<h3>E1 — Just run it, in the background, and record the result with its base sha</h3>
+<p><code>lake build</code> from <code>content/quantum-observable-universe/lean</code>, backgrounded, with
+a generous timeout, logging to a file. The only real requirement is that it
+<strong>survives the session</strong> — the last attempt died with the container. Record the
+verdict <em>and</em> the <code>origin/main</code> sha, per <code>qou-mfst</code>'s format rule; a bare
+"green" ages into a false claim within a day at this repo's merge rate.</p>
+<h3>E2 — If red: triage by module, do not wire anything</h3>
+<p>Failures will be main-side and outside this lane (the closure is mostly other
+people's work). Produce a per-module list with the actual error, open a bean per
+owner-ish cluster, and <strong>do not fix them from a feature branch</strong> — that is how
+you collide with siblings. <code>qou-lkrd</code>'s original triage is the template; its
+<em>method</em> was fine, only its base was stale.</p>
+<h3>E3 — If green: wire it into a gate, and make the gate say which target it ran</h3>
+<p>The point is not the one-off result, it is that "lake green" should stop being
+ambiguous. A workflow step running the default target, named so the log
+distinguishes it from targeted builds. Note CI auto-triggers are disabled
+repo-wide since 2026-06-30 for Actions billing, so it would be
+<code>workflow_dispatch</code>-only like the other two gates — still worth having as the
+thing a human can run and quote.</p>
+<h3>E4 — Cheap partial: build the closure of just the touched subtree</h3>
+<p>If the full default target is too slow to be practical, <code>lake build QOU</code> with a
+timeout still exercises the closure and gives a partial answer. Report it as
+partial — <strong>do not let a timeout read as a pass.</strong> That substitution is this
+lane's signature failure mode and it has recurred twelve times.</p>
+<h2>Do this first</h2>
+<p>E1. It is one command, it needs no decisions, and its outcome picks between E2
+and E3. The only discipline that matters is not reporting the answer until the
+command actually finishes — an empty log is not a pass, and a wrapper's exit
+code is not lake's.</p>
+<h2>Refs</h2>
+<ul>
+<li><code>qou-lkrd</code> (the retracted red claim, and the surviving scope lesson),
+<code>qou-orph</code> (the 47.8% outside the closure), <code>qou-mfst</code> (record the base sha)</li>
+<li>PRs #4776, #4777, #4701 — all three state their Lean verification as
+<em>targeted per-module builds</em>, deliberately</li>
+</ul>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+
+</section>
+</body>
+</html>

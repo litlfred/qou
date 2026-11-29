@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n4jv",
+  "dcterms:title": "Audit ch1+ch2 for the prose-says-more-than-type defect class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-17T01:45:48Z",
+  "dcterms:modified": "2026-08-17T22:47:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n4jv--audit-ch1ch2-for-the-prose-says-more-than-type-def.md"
+  },
+  "dcterms:description": ""
+}

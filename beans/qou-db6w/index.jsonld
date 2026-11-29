@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-db6w",
+  "dcterms:title": "GAP: truncation/freeze-out mechanism — no derivation of suppression of high-action morphisms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T19:56:30Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-qhrw/",
+      "dcterms:identifier": "qou-qhrw",
+      "dcterms:title": "T4: root-of-unity truncation as the freeze-out mechanism"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-db6w--gap-truncationfreeze-out-mechanism-no-derivation-o.md"
+  },
+  "dcterms:description": "**Title-only until 2026-10-10 (294 chars, no body), which is why it has never\nbeen claimable.** Body written during the `8f-tseries` front triage.\n\n## The gap\n\nNothing in the corpus derives *why* high-action morphisms are suppressed. The\nframework needs a truncation: the Hecke tower is infinite, the observable\nspectrum is not, so some mechanism must freeze out the high-action end. That\nmechanism is asserted, not derived.\n\n## The one bean attacking it: `qou-qhrw`\n\nThis bean is the **gap statement**; `qou-qhrw` (\"T4: root-of-unity truncation\nas the freeze-out mechanism\") is the **one candidate route** to closing it, and\nnothing else in the corpus names freeze-out — measured 2026-10-10, a grep for\n`freeze-out|freeze out` across `beans/defs/` returns exactly four hits: this\nbean, `qou-qhrw`, the epic index `qou-8lxd`, and `qou-3nva` (unrelated,\nrender anomalies). They are **not duplicates**: this is \"there is no\nderivation\", `qhrw` is \"root-of-unity truncation might be it\".\n\n`qou-qhrw`'s own framing is an explicit either/or, and it binds here too:\n\n> Either (i) show truncation follows at the root-of-unity saddle and survives\n> transport to the real saddle, or (ii) show it cannot. **Wire nothing until\n> (i) or (ii).**\n\nSo the dispositions are symmetric: **(i) closes this bean**; **(ii) does not** —\nit eliminates one route and leaves the gap open, which is still a result worth\nhaving and must be recorded as scope-(a) (this construction alone does not\nsupply the suppression), not as a structural exclusion of truncation\nmechanisms generally.\n\n## Why it is not mechanical\n\n`qou-qhrw` records that its route is **conditional on two conjectures**, so\neven a successful (i) lands as conditional-proved, not proved — AGENTS.md\n§\"Conditional-proved ≠ premise-established\" applies, and the premises must be\nnamed rather than restated as fact. There is no version of this that is a\nrepair.\n\nTagged `8f-open`.\n\n## Implementation Note (PR #8232)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/HeavyQuarkDoubletObstructionFreezeOutTruncationWeinbergBlockNormCkmParameterCountAndNeutrinoZeroVolume.lean` and `computations/probes/heavy_quark_doublet_obstruction_freeze_out_truncation_weinberg_block_norm_ckm_parameter_count_and_neutrino_zero_volume_probe.py` (witness `computations/probes/heavy-quark-doublet-obstruction-freeze-out-truncation-weinberg-block-norm-ckm-parameter-count-and-neutrino-zero-volume.witness.json`, `5c9df8778eb7e1128541cebe1318fc29ba5b5b7e`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3 instance: blocked on ONE lemma — associativity of H3.mul (everything else proved) (qou-jr3k)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jr3k",
+  "dcterms:title": "H3 instance: blocked on ONE lemma — associativity of H3.mul (everything else proved)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T12:31:35Z",
+  "dcterms:modified": "2026-08-09T13:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jr3k--h3-instance-blocked-on-one-lemma-associativity-of.md"
+  },
+  "dcterms:description": "`QOU/Mathlib/HeckeAlgebra.lean` already contains almost all of `H_3(q)`:\n\n| piece | status |\n|---|---|\n| `H3Carrier R = R⁶` | rank **6 = 3!** — correct |\n| `H3.sigma1`, `H3.sigma2`, basis | present |\n| `H3.mulSigma1` / `mulSigma2` (generator actions) | present |\n| `H3.mul` (full multiplication) | present |\n| `H3.sigma1_sq_eq`, `H3.sigma2_sq_eq` | **proved** |\n| `H3.braid_relation` | **proved** |\n| `H3.one_mul` | **proved** |\n| `mul_assoc` for `H3.mul` | **MISSING** |\n| `Ring` / `Mul` instance on `H3Carrier` | **MISSING** |\n\nThe Hecke relations are already theorems. The only blocker is that\n`H3Carrier` is not a `Ring` — `QOU.Hecke.HeckeAlgebra` requires\n`[Ring A] [Algebra R A]`, and associativity of `H3.mul` is unproved.\n\n**So this is one lemma, not a construction.**\n\n## Task\n\n- [ ] Prove `H3.mul` associative. It is defined by basis decomposition, so this\n      is a finite check — 6³ = 216 basis triples. Likely wants the definition\n      restated basis-wise rather than through `H3.smul` folds, so the cases\n      reduce cleanly.\n- [ ] Derive `Ring (H3Carrier R)` and `Algebra R (H3Carrier R)`.\n- [ ] Restate the three relations in ring-multiplication form. They are\n      currently in generator-action form (`mulSigma1 q (sigma1 ℝ) = …`) and over\n      `ℝ` specifically rather than a general field.\n- [ ] Instantiate `QOU.Hecke.HeckeAlgebra R 3 q (H3Carrier R)`.\n\n## Note\n\nDo this **after** qou-nkd8 (the rank axiom), or the instance proves nothing that\n`rankOneModel` does not already prove. The value of H3 is that it has the right\nrank — which the class currently cannot express.\n\nCompute already has the structure constants\n(`computations/markov/gen_gram_closure.py` shows the generator pattern that\nwould make the 216-case check mechanical).\n\n## DONE — `QOU/Hecke/InstanceH3.lean`\n\nThe one lemma landed first try:\n\n```lean\ntheorem H3.mul_assoc (x y z : H3Carrier R) :\n    H3.mul q (H3.mul q x y) z = H3.mul q x (H3.mul q y z) := by\n  obtain ⟨a1, a2, a3, a4, a5, a6⟩ := x\n  obtain ⟨b1, b2, b3, b4, b5, b6⟩ := y\n  obtain ⟨c1, c2, c3, c4, c5, c6⟩ := z\n  simp only [H3.mul, H3.mulSigma1, H3.mulSigma2, H3.smul, H3.add, Prod.mk.injEq]\n  refine ⟨by ring, by ring, by ring, by ring, by ring, by ring⟩\n```\n\nEvery coefficient of `H3.mul` is polynomial in the eighteen inputs and the single\nscalar `q - q⁻¹`, so associativity is a polynomial identity and `ring` settles it\ncomponentwise. That it *is* an identity is the content: it says `H3.mulSigma1`\nand `H3.mulSigma2` faithfully transcribe left multiplication in `H₃(q)`.\n\nEverything downstream followed:\n\n| declaration | content |\n|---|---|\n| `H3Alg R q` | type synonym for `H3Carrier R` — `def`, so `Prod`'s componentwise `CommRing` cannot leak in |\n| `instRing` / `instAlgebra` | `Ring` from the carrier lemmas; `Algebra` via `Algebra.ofModule` |\n| `sigma1_sq`, `sigma2_sq` | Hecke quadratic, over an arbitrary field (was `ℝ`-only, generator-action form) |\n| `braid` | `σ₁σ₂σ₁ = σ₂σ₁σ₂` in ring form |\n| `sigma1_mul_sigma2` etc. | the three composite basis vectors |\n| `decompose` | every `x` is an `R`-combination of words in the generators — what `spans` needs |\n| **`instHeckeAlgebraH3`** | **`HeckeAlgebra R 3 q (H3Alg R q)`** |\n| `finrank_H3Alg` | `finrank R (H3Alg R q) = 6` |\n| **`instIsHeckeOfFullRankH3`** | **full Iwahori rank `6 = 3!`** (qou-nkd8's predicate) |\n\nAll axiom-clean (`propext, Classical.choice, Quot.sound`).\n\n**This is the first non-vacuous braid relation in the tree.** `InstanceH2` said so\nitself: at `n = 2`, `Generator 2` has one index, so `BraidRelation` and\n`FarCommutativity` are never satisfiable and both fields are discharged by\n`absurd`. At `n = 3` there are two indices, they *are* adjacent, and `braid` has to\nbe real.\n\nNext rung: `H₄` free of rank `4` over `H₃`, then `isHeckeOfFullRank_succ` gives\n`24 = 4!` with no dimension work. Needs H4 multiplication reconciled with\n`QOU.Machinery.MarkovTraceH4`'s normal form."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-jr3k/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>H3 instance: blocked on ONE lemma — associativity of H3.mul (everything else proved)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jr3k--h3-instance-blocked-on-one-lemma-associativity-of.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jr3k--h3-instance-blocked-on-one-lemma-associativity-of.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jr3k</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T12:31:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-09T13:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/Mathlib/HeckeAlgebra.lean</code> already contains almost all of <code>H_3(q)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H3Carrier R = R⁶</code></td>
+<td>rank <strong>6 = 3!</strong> — correct</td>
+</tr>
+<tr>
+<td><code>H3.sigma1</code>, <code>H3.sigma2</code>, basis</td>
+<td>present</td>
+</tr>
+<tr>
+<td><code>H3.mulSigma1</code> / <code>mulSigma2</code> (generator actions)</td>
+<td>present</td>
+</tr>
+<tr>
+<td><code>H3.mul</code> (full multiplication)</td>
+<td>present</td>
+</tr>
+<tr>
+<td><code>H3.sigma1_sq_eq</code>, <code>H3.sigma2_sq_eq</code></td>
+<td><strong>proved</strong></td>
+</tr>
+<tr>
+<td><code>H3.braid_relation</code></td>
+<td><strong>proved</strong></td>
+</tr>
+<tr>
+<td><code>H3.one_mul</code></td>
+<td><strong>proved</strong></td>
+</tr>
+<tr>
+<td><code>mul_assoc</code> for <code>H3.mul</code></td>
+<td><strong>MISSING</strong></td>
+</tr>
+<tr>
+<td><code>Ring</code> / <code>Mul</code> instance on <code>H3Carrier</code></td>
+<td><strong>MISSING</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The Hecke relations are already theorems. The only blocker is that
+<code>H3Carrier</code> is not a <code>Ring</code> — <code>QOU.Hecke.HeckeAlgebra</code> requires
+<code>[Ring A] [Algebra R A]</code>, and associativity of <code>H3.mul</code> is unproved.</p>
+<p><strong>So this is one lemma, not a construction.</strong></p>
+<h2>Task</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Prove <code>H3.mul</code> associative. It is defined by basis decomposition, so this
+is a finite check — 6³ = 216 basis triples. Likely wants the definition
+restated basis-wise rather than through <code>H3.smul</code> folds, so the cases
+reduce cleanly.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Derive <code>Ring (H3Carrier R)</code> and <code>Algebra R (H3Carrier R)</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Restate the three relations in ring-multiplication form. They are
+currently in generator-action form (<code>mulSigma1 q (sigma1 ℝ) = …</code>) and over
+<code>ℝ</code> specifically rather than a general field.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Instantiate <code>QOU.Hecke.HeckeAlgebra R 3 q (H3Carrier R)</code>.</li>
+</ul>
+<h2>Note</h2>
+<p>Do this <strong>after</strong> qou-nkd8 (the rank axiom), or the instance proves nothing that
+<code>rankOneModel</code> does not already prove. The value of H3 is that it has the right
+rank — which the class currently cannot express.</p>
+<p>Compute already has the structure constants
+(<code>computations/markov/gen_gram_closure.py</code> shows the generator pattern that
+would make the 216-case check mechanical).</p>
+<h2>DONE — <code>QOU/Hecke/InstanceH3.lean</code></h2>
+<p>The one lemma landed first try:</p>
+<pre><code class="language-lean">theorem H3.mul_assoc (x y z : H3Carrier R) :
+    H3.mul q (H3.mul q x y) z = H3.mul q x (H3.mul q y z) := by
+  obtain ⟨a1, a2, a3, a4, a5, a6⟩ := x
+  obtain ⟨b1, b2, b3, b4, b5, b6⟩ := y
+  obtain ⟨c1, c2, c3, c4, c5, c6⟩ := z
+  simp only [H3.mul, H3.mulSigma1, H3.mulSigma2, H3.smul, H3.add, Prod.mk.injEq]
+  refine ⟨by ring, by ring, by ring, by ring, by ring, by ring⟩
+</code></pre>
+<p>Every coefficient of <code>H3.mul</code> is polynomial in the eighteen inputs and the single
+scalar <code>q - q⁻¹</code>, so associativity is a polynomial identity and <code>ring</code> settles it
+componentwise. That it <em>is</em> an identity is the content: it says <code>H3.mulSigma1</code>
+and <code>H3.mulSigma2</code> faithfully transcribe left multiplication in <code>H₃(q)</code>.</p>
+<p>Everything downstream followed:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H3Alg R q</code></td>
+<td>type synonym for <code>H3Carrier R</code> — <code>def</code>, so <code>Prod</code>'s componentwise <code>CommRing</code> cannot leak in</td>
+</tr>
+<tr>
+<td><code>instRing</code> / <code>instAlgebra</code></td>
+<td><code>Ring</code> from the carrier lemmas; <code>Algebra</code> via <code>Algebra.ofModule</code></td>
+</tr>
+<tr>
+<td><code>sigma1_sq</code>, <code>sigma2_sq</code></td>
+<td>Hecke quadratic, over an arbitrary field (was <code>ℝ</code>-only, generator-action form)</td>
+</tr>
+<tr>
+<td><code>braid</code></td>
+<td><code>σ₁σ₂σ₁ = σ₂σ₁σ₂</code> in ring form</td>
+</tr>
+<tr>
+<td><code>sigma1_mul_sigma2</code> etc.</td>
+<td>the three composite basis vectors</td>
+</tr>
+<tr>
+<td><code>decompose</code></td>
+<td>every <code>x</code> is an <code>R</code>-combination of words in the generators — what <code>spans</code> needs</td>
+</tr>
+<tr>
+<td><strong><code>instHeckeAlgebraH3</code></strong></td>
+<td><strong><code>HeckeAlgebra R 3 q (H3Alg R q)</code></strong></td>
+</tr>
+<tr>
+<td><code>finrank_H3Alg</code></td>
+<td><code>finrank R (H3Alg R q) = 6</code></td>
+</tr>
+<tr>
+<td><strong><code>instIsHeckeOfFullRankH3</code></strong></td>
+<td><strong>full Iwahori rank <code>6 = 3!</code></strong> (qou-nkd8's predicate)</td>
+</tr>
+</tbody>
+</table>
+<p>All axiom-clean (<code>propext, Classical.choice, Quot.sound</code>).</p>
+<p><strong>This is the first non-vacuous braid relation in the tree.</strong> <code>InstanceH2</code> said so
+itself: at <code>n = 2</code>, <code>Generator 2</code> has one index, so <code>BraidRelation</code> and
+<code>FarCommutativity</code> are never satisfiable and both fields are discharged by
+<code>absurd</code>. At <code>n = 3</code> there are two indices, they <em>are</em> adjacent, and <code>braid</code> has to
+be real.</p>
+<p>Next rung: <code>H₄</code> free of rank <code>4</code> over <code>H₃</code>, then <code>isHeckeOfFullRank_succ</code> gives
+<code>24 = 4!</code> with no dimension work. Needs H4 multiplication reconciled with
+<code>QOU.Machinery.MarkovTraceH4</code>'s normal form.</p>
+
+</section>
+</body>
+</html>

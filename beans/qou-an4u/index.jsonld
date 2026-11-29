@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-an4u",
+  "dcterms:title": "PROVE(lean) queue (P3.HON)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T15:22:29Z",
+  "dcterms:modified": "2026-10-04T15:22:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-an4u--provelean-queue-p3hon.md"
+  },
+  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P3.HON (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item."
+}

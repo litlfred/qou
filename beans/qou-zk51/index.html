@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q0 gates are blind to witnesses that consume the anchor but record only derived numbers (qou-zk51)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zk51",
+  "dcterms:title": "q0 gates are blind to witnesses that consume the anchor but record only derived numbers",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T08:24:15Z",
+  "dcterms:modified": "2026-11-29T10:19:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zk51--q0-gates-are-blind-to-witnesses-that-consume-the-a.md"
+  },
+  "dcterms:description": "## The gap, measured\n\nThe 2026-08-22 muon-anchor re-pin (`fca08de7d2`, owner ruling: A → CODATA\n2022) is drained under `qou-3f7a` through two gates. **Both key on a q₀\nliteral or stamp being PRESENT in the witness:**\n\n- the **anchor-flip** gate reads the `q0Anchor` / `q0Value` pair;\n- the **value-drift** gate reads q₀ literals appearing anywhere in the file.\n\nNeither can see a witness that carries **no q₀ field at all** and records only\nquantities **derived** from the anchor. That drain audit's summary — *\"a pure\nre-stamp for group M\"* — is correct for the population it scopes and simply\ndoes not describe this one.\n\nThe **route** is already detected: `q0_witness_read_dataflow_audit.py` finds\nproducers inheriting q₀ by *reading* a pinned witness (filesystem, not\nimports). What it reports is **straddles**. Nobody had asked the *staleness*\nquestion about the single-pin muon readers it counts.\n\nNew detector: [`computations/audits/muon_anchor_reader_invisible_staleness_audit.py`](computations/audits/muon_anchor_reader_invisible_staleness_audit.py)\n(6/6), witness `muon-anchor-reader-invisible-staleness.witness.json`.\n\n    producers NAMING the anchor (upper bound)     86\n    paired to a witness by scriptFile provenance  65\n      ... the same pairing BY FILENAME STEM       31\n    witness carries a q0 literal or stamp         51\n    carries neither, computed at/after the re-pin 10\n    AT RISK: carries neither, predates the re-pin  5\n\n## Why 0.0769 ppb is not a small number downstream\n\nA witness reporting a **ppb-level residual** reports `(v − target)/target`, a\nnear-cancellation: a relative perturbation of `v` is divided by the residual's\nown relative size. Measured on the one confirmed member:\n\n| | |\n|---|---|\n| q₀, A → C | rel **+0.0769423 ppb** |\n| `qbeta-ladder-convention-fee` muon row | 7.336484242 → 7.133936641 ppb, **−2.7608 %** |\n| amplification | **3.588e8×** |\n\nReproduced by evaluating the published ladder at A and at C — to every digit\nthe witness carries. Its producer reads `derived_50_digit.q` straight out of\nthe anchor file; its committed witness on `main` had **no `q0Anchor`, no\n`q0Value`, and no q₀ literal anywhere**, so neither gate could ever have\nflagged it. It was found only because an **unrelated docstring edit** drifted\nits `scriptHash`.\n\n## Re-running the at-risk five: TWO causes, not one\n\n2026-09-04 at HEAD, each baselined from `git show origin/main:<w>` (never from\nthe working tree), volatile keys masked, tree restored by name. **All five\nmoved.**\n\n**Anchor-class** — the re-pin; own assertions still pass:\n\n- `lambda-scale-derivation-probes-123` — up to **~210 ppb** on\n  `delta_lambda_pn` and the strange-baryon λ's (≈2700× the anchor's own shift)\n- `qbeta-c3-per-block-categorical-probe` — ~0.60 ppb on χ at q₀ (≈7.8×)\n- `fvk-selection` — ~0.079 ppb on `I_F_lower_bound` (≈1×)\n\n**Convention-class** — *not* the anchor; convention C → D reaching the import\ncone — and **both record a green a fresh run does not reproduce**:\n\n- `qbeta-symbolic-tbeta-min-l2` — `allPassed` true → **FALSE**; `A_q_symbolic`\n  `sqrt(q)`-form → `q**3/(q**2+1)`\n- `qbeta-markov-trace-norm-probe` — `allPassed` true → **FALSE**; L2 residue\n  `6.85e-14` → `3.48e-9`\n\nReading all five as anchor drift would misattribute the larger half.\n\n## What is NOT claimed\n\n1. **The two convention-class producers are not asserted broken.** A C-frame\n   assertion failing under D is what AGENTS.md and\n   `QOU.QBeta.decayLadder_zC_threeRow_ne_zero` predict — the ladder must be\n   **re-derived** under D and a z-substitution is not a valid move. The finding\n   is a **stale green**, and its remedy is the `qou-cds1` re-derivation.\n   **Refreshing these two would commit a red.**\n2. **`fvk-selection` is not asserted mis-stamped by intent.** It stamps\n   `q0Anchor: independent` with reason *\"no q0-dependent field in this\n   witness\"*, and its numbers move ~1:1 with the anchor. Both cannot be right;\n   which is wrong is not settled here.\n3. **Nothing refreshed, nothing wired.** Scope-(a); all five restored.\n\n## Two measurement traps this had to survive\n\n- **Stem pairing fails silently, on this very class.**\n  `qbeta_ladder_convention_fee_probe.py` emits\n  `qbeta-ladder-convention-fee.witness.json` — no `-probe` suffix — so a\n  filename-stem match cannot see the one confirmed member of the class being\n  measured. 31 vs 65 paired; the \"a gate can see it\" bucket 21 vs 51. **Pair on\n  `scriptFile` provenance, never on the name.**\n- **The audit counted itself.** A scanner *names* the anchor filename in order\n  to look for it, so a filename scan cannot separate *\"consumes the value\"*\n  from *\"greps for the name\"* — the reader total read 87 before self was\n  excluded, and the other q₀ audits are still in it. Read that figure as an\n  **upper bound**. The at-risk bucket is unaffected: every member was confirmed\n  to consume the value by re-running it.\n\n## Still open\n\n- Whether `fvk-selection`'s `independent` declaration or its q₀ sensitivity is\n  the wrong one.\n- Whether the three anchor-class witnesses should be refreshed now or wait for\n  the `qou-3f7a` tranche — **not** taken here, because that tranche is another\n  session's live work.\n- Whether the gate should be extended to key on *producer dataflow* rather than\n  on a literal's presence. That is the general fix and it is larger than this\n  bean.\n\nFound while closing a loose end in PR #6606 (`qou-99qc`), where I had written\n*\"it is upstream; I do not assert which upstream.\"* It was measurable.\n\n---\n\n## `fvk-selection` RESOLVED (same PR) — the declaration was false, and the obvious fix traded one red for another\n\nThe \"still open\" item above — *\"whether `fvk-selection`'s `independent`\ndeclaration or its q₀ sensitivity is the wrong one\"* — is settled, and it took\none read: **the contradiction is inside a single file.**\n\n    line  92   Q0_MUON_STR   = json.loads(_MUON_WITNESS.read_text())[\"q0Value\"]\n    line  93   Q0_PROTON_STR = \"1.1099785827513808...\"\n    line 634   for name, qs in ((\"muon\", Q0_MUON_STR), (\"proton\", Q0_PROTON_STR)):\n    line 636       q0 = mpf(qs);  r = q0 ** mpf(\"0.25\")      # -> moments -> Jacobi\n    line 764   # ... no q0 in this producer's cone; stamp provenance only.\n    line 769   _WB.stamp_staleness_metadata(..., q0_anchor=False)\n\n`q0 ** 0.25` feeds the balanced moments, the qd-Jacobi recurrence and every\n`I_F_lower_bound` / `lambda_min_N` the witness reports. The producer consumes\nq₀ at two pins; the comment and the declaration are both **false**.\n\n**Why a false `independent` is worse than an absent stamp.**\n`q0_anchor_is_declared` treats it as **settled**, so no q₀ gate ever revisits\nit — while the anchor-flip gate (reads `q0Anchor`/`q0Value`) and the\nvalue-drift gate (reads q₀ literals) are *both* structurally blind to a witness\nrecording only derived numbers. The declaration closed the one door that was\nleft.\n\nCorrected to **`comparison`** — the E1 exception in AGENTS.md §\"q₀ anchor\nconvention\", since evaluating at both pins is the producer's purpose.\n\n### The fix I nearly shipped was half a fix\n\nStamping `comparison` alone is **not** an improvement. Measured on the live\ngate:\n\n| counter | main | stamp only | stamp + `q0Values` |\n|---|---|---|---|\n| `Q0_COMPARISON` | 5 | 5 | **6** |\n| `Q0_COMPARISON_NO_VALUES` | 0 | **1** | **0** |\n| `Q0_ANCHOR_MISSING` | 1603 | 1602 | **1602** |\n\n`q0_anchor_consistency_audit` counts a comparison stamped without a `q0Values`\nmapping as **`Q0_COMPARISON_NO_VALUES` — \"the claim is unchecked\"**. So the\nstamp on its own trades `ANCHOR_MISSING` for a new red. With\n`q0Values = {\"muon\": …, \"proton\": …}` the audit **verifies each leg against its\ncanonical pin** — which is the point: as its own source says, *\"`independent`\nis an assertion about an import cone; `comparison` names pins, and each named\npin either matches its canonical value or does not.\"* It is the one label the\naudit can check rather than take on trust.\n\nNothing else in the 13 counters moves.\n\n### A prediction of mine that was wrong, recorded\n\nI expected the sharper finding to be that `fvk` reads **`q0Value`** (the\nwitness's own provenance self-stamp) rather than `derived_50_digit.q` (what\n`_q0_value_for_anchor` reads), and that AGENTS.md's drain table shows those two\ndisagreeing — `derived_50_digit.q` at C, `q0Value` stale at **A**. **Measured:\nthey are identical today**, both at C. `48c84692679` (2026-08-29, *\"repair two\nanchor/value pairs the merge split across sides\"*) fixed it. So AGENTS.md's\ntable describing `q0Value` as stale is itself out of date, and the story here is\nthe plain one: `q0Value` moved A → C and `fvk`'s numbers moved with it.\n\n### Effect on this bean's own numbers\n\n    AT RISK  5 -> 4        visible to a q0 gate  51 -> 52\n\nThe remaining four are left alone deliberately: two are the `qou-cds1` stale\ngreens (refreshing commits a red), and the anchor-class two sit in the\n`qou-3f7a` tranche, which is another session's live work.\n\n---\n\n## The convention-class diagnosis is an IDENTITY, not an inference (2026-09-04)\n\nPrompted by #6605's careful note that they had recorded my \"a fresh run returns\n`false`\" half *as reported, not as measured*. It does not need to be taken on\nreport — **the two witnesses on disk settle it between them**, with no re-run.\n\nThe changed slot `A_q_symbolic[3]` / `A_vector_symbolic[3]` is literally `z²`:\n\n| | committed on `main` | fresh run at HEAD |\n|---|---|---|\n| value | `q/(q**2 + 2*q + 1)` | `q**6/(q**4 + 2*q**2 + 1)` |\n| identity | `= z_C²`  (`z_C = √q/(q+1)`, `(q+1)² = q²+2q+1`) | `= z_D²`  (`z_D = q³/(q²+1)`, `(q²+1)² = q⁴+2q²+1`) |\n\nVerified symbolically: `simplify(q/(q**2+2*q+1) − z_C**2) == 0` and\n`simplify(q**6/(q**4+2*q**2+1) − z_D**2) == 0`, both `True`.\n\nSo this is not *\"a symbolic form changed in a way consistent with C→D\"* — the\nslot **is** the Markov parameter squared, and `main` holds `z_C²`. This is the\nvalue-level convention test AGENTS.md recommends over any source grep (\"test the\nANSWER, not the source\"): a value cannot be stale, mislabelled, re-spelled or\ninherited from a stale record and still equal `z_C²` exactly.\n\n**One caution for whoever refreshes these.** In\n`qbeta-markov-trace-norm-probe`, `assertions[3]` changes **shape**, not just\nvalue: `computed` and `expected` both go from the number `0.0899095006045937`\nto the boolean `True`. That assertion is becoming a different *kind* of check,\nso a refresh is not a numeric update there. The signal I would actually track\nis `constraint_residues_at_q0/L2`, `6.845644678724866e-14 → 3.478181380183418e-09`\n— five orders, and the thing the re-derivation has to recover.\n\n---\n\n## 🛑 RETRACTION of my own \"AGENTS.md's table is out of date\" (2026-09-04, same session)\n\nThe section *\"A prediction of mine that was wrong, recorded\"* above closes with:\n\n> \"**Measured: they are identical today**, both at C. `48c84692679` (2026-08-29\n> …) fixed it. So AGENTS.md's table describing `q0Value` as stale is itself out\n> of date.\"\n\n**The measurement is right. Both claims I built on it are wrong**, and it is the\nsecond one that matters.\n\n**1. Wrong document.** That table is **not in AGENTS.md** and never has been:\n\n    grep -c \"provenance self-stamp\" AGENTS.md            -> 0\n    git log -S \"provenance self-stamp\" -- AGENTS.md      -> no commits\n\nIt lives in [`docs/audits/2026-08-29-q0-muon-anchor-repin-drain.md`](docs/audits/2026-08-29-q0-muon-anchor-repin-drain.md),\nthe audit AGENTS.md *points to*. I conflated a cited document with the citing\none — the same class as citing a bean as though it were the corpus.\n\n**2. Not out of date either.** The repair and the audit doc are **the same\ncommit**:\n\n    48c84692679                                   2026-08-29 08:12:58 +0200\n    docs/audits/2026-08-29-...-repin-drain.md     2026-08-29 08:12:58 +0200\n      (first == last commit; the file has been touched once)\n\nSo the doc's table is not a stale record of a fixed state — it is the\n**before-state stated as the rationale for the fix in the very commit that\napplied it**, which its own next paragraph makes explicit: *\"fixing this file\nis not the forbidden re-pin … Bringing `q0Value` from A to C changes only the\nself-stamp.\"* Reading a correctly-dated before/after table as a stale claim is\nthe inverse of the staleness error, and I made it while writing up a staleness\naudit.\n\n**What this does NOT touch.** The underlying measurement stands and nothing\ndownstream of it moves: `derived_50_digit.q` and `q0Value` are both at C today,\n`fvk_selection_probe` reads `q0Value`, and its numbers moved because that field\nwent A → C. Every figure in commit 3 is unaffected.\n\n**Contamination — three places, checked rather than assumed.** The claim reached\n(a) this bean, corrected here; (b) the PR body of #6606, corrected there; and\n(c) the commit message of `7296c96e59d`, which cannot be corrected in place and\nis left standing with this retraction as its counterpart — rewriting a pushed\ncommit to tidy a message is worse than an additive correction. The coordination\ncomments on #6605 and #6595 do **not** carry it; I checked both rather than\nassuming.\n\n---\n\n## The class is now GATED, not just reported (2026-09-04, after #6606 merged)\n\nThe deferred item *\"whether the gate should be extended to key on producer\ndataflow rather than on a literal's presence\"* is done, as a **ratchet on this\naudit** rather than a change to either live q₀ gate — zero blast radius on the\n`qou-3f7a` / `qou-cds1` drains, which is why it took this shape.\n\n`--strict` gates against `computations/audits/q0-dataflow-unstamped-baseline.json`.\n**Drains only**: `--write-baseline` REFUSES to add an entry and says why.\n\n### The design flaw caught before building, not after\n\nGating on the **AT-RISK** set — the obvious move — **catches nothing new.**\nAt-risk means *\"predates the 2026-08-22 re-pin\"*, so a witness written today\nhas a later `computedAt`, lands in `newer`, and sails through — while being\n**exactly as invisible at the next anchor change**. The date answers *which are\nstale now*; a gate must answer *which could go stale unseen*.\n\nSo the ratchet keys on the **structural**, date-independent property:\n\n> an anchor-reader witness carrying **neither a q₀ stamp nor a q₀ literal** —\n> one that no q₀ gate can see.\n\nThat disjunction is right because it is exactly *visible to at least one\nexisting gate*: anchor-flip reads `q0Anchor`/`q0Value`, value-drift reads q₀\nliterals. **Baseline at introduction: 13** (3 at-risk + 10 `newer`).\n\n### Verified to actually fire\n\nA gate that cannot fail is documentation — this repo lost weeks to\n`precision-gates.sh` being prose nobody invoked (`qou-mnrd`, `qou-82ur`):\n\n| case | expected | got |\n|---|---|---|\n| clean baseline, `--strict` | rc 0 | **rc 0**, `NEW 0` |\n| one baseline entry removed (simulates a new unstamped witness) | rc 1 | **rc 1**, names it, points at the producer |\n| `--write-baseline` against a grown set | rc 1 | **rc 1**, *\"REFUSING to grow\"* |\n\n### Two things the gates told me about my OWN work\n\n1. **This audit's witness must not be committed from a feature branch.**\n   `precision-gates.sh` lists it under *\"TREE-MEASURING AUDIT WITNESSES MOVED —\n   DO NOT COMMIT THESE\"* (`qou-v0t8`): it counts things about the tree, so it\n   moves whenever main moves, and committing it either walks a drain-only\n   ratchet backwards or acquires a recurring conflict. Only the `.py` and the\n   baseline are committed here. The baseline is a *different* kind of artifact —\n   a drains-only gate input, like `raw-float64-baseline.json`, deliberately\n   committed.\n2. **A new RED (`float64-padding ratchet`) is NOT mine.** It appeared between\n   two gate runs, but attribution was settled by running the padding audit\n   directly: every hit is on `qbeta-markov-trace-norm-probe.witness.json` —\n   one of the two convention-class witnesses belonging to `qou-cds1` — and\n   **zero** on any file of mine. The RED line differed only because main\n   advanced ~130 commits between runs. **A comparison against a run on a\n   different base is not attribution.**\n\n### A self-inflicted loss worth recording\n\nMid-way I ran `git status --porcelain | grep '^ M' | awk '{print $2}' | xargs\ngit checkout --` to revert gate collateral. After a `git stash pop` my own\n`.py` and bean edits were *unstaged*, so the blanket revert **destroyed them**\n— no stash left to recover from; both had to be re-applied by hand. This is the\nexact \"revert **by name**, never blanket\" rule in AGENTS.md, which I had\nalready invoked correctly twice in the same session before breaking it. The\nfailure mode is specifically **blanket-reverting after a stash pop**, when your\nown work is unstaged and indistinguishable by status from the collateral.\n\n### A number that moved between measurement and now\n\nReader count on `main` is **85** (was 86), paired **64** (was 65), AT RISK **3**\n(was 4) — a sibling drained one in the interval. Re-measure rather than quoting\nthese; the audit prints them every run.\n\n---\n\n## First drain: `qbeta-ladder-convention-fee` stamped (2026-09-04, after #6635)\n\nThe ratchet's whole point is that it drains, so: **13 → 12**.\n\nThe confirmed member of this class is now stamped. Its producer reads **both**\npins — the proton pin via `Q_50_DIGIT_STR`, and the muon pin straight out of\n`q-pinning-50-digit.witness.json` — so the honest declaration is `comparison`\n(the E1 exception), with a `q0Values` mapping so the audit can **verify each\nleg against its canonical pin** rather than take the claim on trust.\n\n### Why this one and not the other twelve\n\nStamping requires **re-running** the producer, which regenerates its witness —\nso a drain is only clean when the re-run moves *nothing but the stamp*. That is\ntrue here and only here, because #6606 already refreshed this witness's values\nthis morning:\n\n- the **two convention-class** entries (`qbeta-symbolic-tbeta-min-l2`,\n  `qbeta-markov-trace-norm-probe`) would commit a **red** — they are\n  `qou-cds1`'s, pending the C→D re-derivation;\n- the **anchor-class** entries would commit the 2026-08-22 anchor drift, which\n  is `qou-3f7a`'s tranche.\n\nReaching into either would be taking a sibling's work, so the remaining twelve\nstay baselined until their own tranches run.\n\n### Measured, not asserted\n\n| check | result |\n|---|---|\n| did any **value** move? | **no** — stamp only, every payload field byte-identical to `main` after masking |\n| `Q0_COMPARISON` | 29 → **30** |\n| `Q0_ANCHOR_MISSING` | 1555 → **1554** |\n| `Q0_COMPARISON_NO_VALUES` | **0 → 0** — the fvk trap avoided |\n| `Q0_FLIP` | 1, unchanged (the pre-existing `hadron-knot-table` one) |\n| ratchet | `drained 1`, then `--strict` clean at 12/12 |\n\nThe counters were measured as a **delta** — restoring `main`'s unstamped copy\nof that one witness by name, running the gate, restoring the stamped copy,\nrunning it again. The absolute numbers had moved a long way from the figures in\nthis bean's earlier sections (COMPARISON 6, ANCHOR_MISSING 1602) because main\nadvanced ~150 commits in between, so **quoting them would have looked like my\nchange did far more than it did.** Measure the delta; never diff an absolute\nagainst a figure recorded on a different base.\n\n## 2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\n## 2026-11-29 — fix in PR #10299 (Stability drain)\nhttps://github.com/litlfred/qou/pull/10299\n\n\n\n## 2026-11-29 — merged in PR #10299"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zk51/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q0 gates are blind to witnesses that consume the anchor but record only derived numbers</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zk51--q0-gates-are-blind-to-witnesses-that-consume-the-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zk51--q0-gates-are-blind-to-witnesses-that-consume-the-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zk51</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T08:24:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:19:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gap, measured</h2>
+<p>The 2026-08-22 muon-anchor re-pin (<code>fca08de7d2</code>, owner ruling: A → CODATA
+2022) is drained under <code>qou-3f7a</code> through two gates. <strong>Both key on a q₀
+literal or stamp being PRESENT in the witness:</strong></p>
+<ul>
+<li>the <strong>anchor-flip</strong> gate reads the <code>q0Anchor</code> / <code>q0Value</code> pair;</li>
+<li>the <strong>value-drift</strong> gate reads q₀ literals appearing anywhere in the file.</li>
+</ul>
+<p>Neither can see a witness that carries <strong>no q₀ field at all</strong> and records only
+quantities <strong>derived</strong> from the anchor. That drain audit's summary — <em>"a pure
+re-stamp for group M"</em> — is correct for the population it scopes and simply
+does not describe this one.</p>
+<p>The <strong>route</strong> is already detected: <code>q0_witness_read_dataflow_audit.py</code> finds
+producers inheriting q₀ by <em>reading</em> a pinned witness (filesystem, not
+imports). What it reports is <strong>straddles</strong>. Nobody had asked the <em>staleness</em>
+question about the single-pin muon readers it counts.</p>
+<p>New detector: <a href="computations/audits/muon_anchor_reader_invisible_staleness_audit.py"><code>computations/audits/muon_anchor_reader_invisible_staleness_audit.py</code></a>
+(6/6), witness <code>muon-anchor-reader-invisible-staleness.witness.json</code>.</p>
+<pre><code>producers NAMING the anchor (upper bound)     86
+paired to a witness by scriptFile provenance  65
+  ... the same pairing BY FILENAME STEM       31
+witness carries a q0 literal or stamp         51
+carries neither, computed at/after the re-pin 10
+AT RISK: carries neither, predates the re-pin  5
+</code></pre>
+<h2>Why 0.0769 ppb is not a small number downstream</h2>
+<p>A witness reporting a <strong>ppb-level residual</strong> reports <code>(v − target)/target</code>, a
+near-cancellation: a relative perturbation of <code>v</code> is divided by the residual's
+own relative size. Measured on the one confirmed member:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>q₀, A → C</td>
+<td>rel <strong>+0.0769423 ppb</strong></td>
+</tr>
+<tr>
+<td><code>qbeta-ladder-convention-fee</code> muon row</td>
+<td>7.336484242 → 7.133936641 ppb, <strong>−2.7608 %</strong></td>
+</tr>
+<tr>
+<td>amplification</td>
+<td><strong>3.588e8×</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Reproduced by evaluating the published ladder at A and at C — to every digit
+the witness carries. Its producer reads <code>derived_50_digit.q</code> straight out of
+the anchor file; its committed witness on <code>main</code> had <strong>no <code>q0Anchor</code>, no
+<code>q0Value</code>, and no q₀ literal anywhere</strong>, so neither gate could ever have
+flagged it. It was found only because an <strong>unrelated docstring edit</strong> drifted
+its <code>scriptHash</code>.</p>
+<h2>Re-running the at-risk five: TWO causes, not one</h2>
+<p>2026-09-04 at HEAD, each baselined from <code>git show origin/main:&#x3C;w></code> (never from
+the working tree), volatile keys masked, tree restored by name. <strong>All five
+moved.</strong></p>
+<p><strong>Anchor-class</strong> — the re-pin; own assertions still pass:</p>
+<ul>
+<li><code>lambda-scale-derivation-probes-123</code> — up to <strong>~210 ppb</strong> on
+<code>delta_lambda_pn</code> and the strange-baryon λ's (≈2700× the anchor's own shift)</li>
+<li><code>qbeta-c3-per-block-categorical-probe</code> — ~0.60 ppb on χ at q₀ (≈7.8×)</li>
+<li><code>fvk-selection</code> — ~0.079 ppb on <code>I_F_lower_bound</code> (≈1×)</li>
+</ul>
+<p><strong>Convention-class</strong> — <em>not</em> the anchor; convention C → D reaching the import
+cone — and <strong>both record a green a fresh run does not reproduce</strong>:</p>
+<ul>
+<li><code>qbeta-symbolic-tbeta-min-l2</code> — <code>allPassed</code> true → <strong>FALSE</strong>; <code>A_q_symbolic</code>
+<code>sqrt(q)</code>-form → <code>q**3/(q**2+1)</code></li>
+<li><code>qbeta-markov-trace-norm-probe</code> — <code>allPassed</code> true → <strong>FALSE</strong>; L2 residue
+<code>6.85e-14</code> → <code>3.48e-9</code></li>
+</ul>
+<p>Reading all five as anchor drift would misattribute the larger half.</p>
+<h2>What is NOT claimed</h2>
+<ol>
+<li><strong>The two convention-class producers are not asserted broken.</strong> A C-frame
+assertion failing under D is what AGENTS.md and
+<code>QOU.QBeta.decayLadder_zC_threeRow_ne_zero</code> predict — the ladder must be
+<strong>re-derived</strong> under D and a z-substitution is not a valid move. The finding
+is a <strong>stale green</strong>, and its remedy is the <code>qou-cds1</code> re-derivation.
+<strong>Refreshing these two would commit a red.</strong></li>
+<li><strong><code>fvk-selection</code> is not asserted mis-stamped by intent.</strong> It stamps
+<code>q0Anchor: independent</code> with reason <em>"no q0-dependent field in this
+witness"</em>, and its numbers move ~1:1 with the anchor. Both cannot be right;
+which is wrong is not settled here.</li>
+<li><strong>Nothing refreshed, nothing wired.</strong> Scope-(a); all five restored.</li>
+</ol>
+<h2>Two measurement traps this had to survive</h2>
+<ul>
+<li><strong>Stem pairing fails silently, on this very class.</strong>
+<code>qbeta_ladder_convention_fee_probe.py</code> emits
+<code>qbeta-ladder-convention-fee.witness.json</code> — no <code>-probe</code> suffix — so a
+filename-stem match cannot see the one confirmed member of the class being
+measured. 31 vs 65 paired; the "a gate can see it" bucket 21 vs 51. <strong>Pair on
+<code>scriptFile</code> provenance, never on the name.</strong></li>
+<li><strong>The audit counted itself.</strong> A scanner <em>names</em> the anchor filename in order
+to look for it, so a filename scan cannot separate <em>"consumes the value"</em>
+from <em>"greps for the name"</em> — the reader total read 87 before self was
+excluded, and the other q₀ audits are still in it. Read that figure as an
+<strong>upper bound</strong>. The at-risk bucket is unaffected: every member was confirmed
+to consume the value by re-running it.</li>
+</ul>
+<h2>Still open</h2>
+<ul>
+<li>Whether <code>fvk-selection</code>'s <code>independent</code> declaration or its q₀ sensitivity is
+the wrong one.</li>
+<li>Whether the three anchor-class witnesses should be refreshed now or wait for
+the <code>qou-3f7a</code> tranche — <strong>not</strong> taken here, because that tranche is another
+session's live work.</li>
+<li>Whether the gate should be extended to key on <em>producer dataflow</em> rather than
+on a literal's presence. That is the general fix and it is larger than this
+bean.</li>
+</ul>
+<p>Found while closing a loose end in PR #6606 (<code>qou-99qc</code>), where I had written
+<em>"it is upstream; I do not assert which upstream."</em> It was measurable.</p>
+<hr>
+<h2><code>fvk-selection</code> RESOLVED (same PR) — the declaration was false, and the obvious fix traded one red for another</h2>
+<p>The "still open" item above — <em>"whether <code>fvk-selection</code>'s <code>independent</code>
+declaration or its q₀ sensitivity is the wrong one"</em> — is settled, and it took
+one read: <strong>the contradiction is inside a single file.</strong></p>
+<pre><code>line  92   Q0_MUON_STR   = json.loads(_MUON_WITNESS.read_text())["q0Value"]
+line  93   Q0_PROTON_STR = "1.1099785827513808..."
+line 634   for name, qs in (("muon", Q0_MUON_STR), ("proton", Q0_PROTON_STR)):
+line 636       q0 = mpf(qs);  r = q0 ** mpf("0.25")      # -> moments -> Jacobi
+line 764   # ... no q0 in this producer's cone; stamp provenance only.
+line 769   _WB.stamp_staleness_metadata(..., q0_anchor=False)
+</code></pre>
+<p><code>q0 ** 0.25</code> feeds the balanced moments, the qd-Jacobi recurrence and every
+<code>I_F_lower_bound</code> / <code>lambda_min_N</code> the witness reports. The producer consumes
+q₀ at two pins; the comment and the declaration are both <strong>false</strong>.</p>
+<p><strong>Why a false <code>independent</code> is worse than an absent stamp.</strong>
+<code>q0_anchor_is_declared</code> treats it as <strong>settled</strong>, so no q₀ gate ever revisits
+it — while the anchor-flip gate (reads <code>q0Anchor</code>/<code>q0Value</code>) and the
+value-drift gate (reads q₀ literals) are <em>both</em> structurally blind to a witness
+recording only derived numbers. The declaration closed the one door that was
+left.</p>
+<p>Corrected to <strong><code>comparison</code></strong> — the E1 exception in AGENTS.md §"q₀ anchor
+convention", since evaluating at both pins is the producer's purpose.</p>
+<h3>The fix I nearly shipped was half a fix</h3>
+<p>Stamping <code>comparison</code> alone is <strong>not</strong> an improvement. Measured on the live
+gate:</p>
+<table>
+<thead>
+<tr>
+<th>counter</th>
+<th>main</th>
+<th>stamp only</th>
+<th>stamp + <code>q0Values</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Q0_COMPARISON</code></td>
+<td>5</td>
+<td>5</td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td><code>Q0_COMPARISON_NO_VALUES</code></td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>Q0_ANCHOR_MISSING</code></td>
+<td>1603</td>
+<td>1602</td>
+<td><strong>1602</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>q0_anchor_consistency_audit</code> counts a comparison stamped without a <code>q0Values</code>
+mapping as <strong><code>Q0_COMPARISON_NO_VALUES</code> — "the claim is unchecked"</strong>. So the
+stamp on its own trades <code>ANCHOR_MISSING</code> for a new red. With
+<code>q0Values = {"muon": …, "proton": …}</code> the audit <strong>verifies each leg against its
+canonical pin</strong> — which is the point: as its own source says, <em>"<code>independent</code>
+is an assertion about an import cone; <code>comparison</code> names pins, and each named
+pin either matches its canonical value or does not."</em> It is the one label the
+audit can check rather than take on trust.</p>
+<p>Nothing else in the 13 counters moves.</p>
+<h3>A prediction of mine that was wrong, recorded</h3>
+<p>I expected the sharper finding to be that <code>fvk</code> reads <strong><code>q0Value</code></strong> (the
+witness's own provenance self-stamp) rather than <code>derived_50_digit.q</code> (what
+<code>_q0_value_for_anchor</code> reads), and that AGENTS.md's drain table shows those two
+disagreeing — <code>derived_50_digit.q</code> at C, <code>q0Value</code> stale at <strong>A</strong>. <strong>Measured:
+they are identical today</strong>, both at C. <code>48c84692679</code> (2026-08-29, <em>"repair two
+anchor/value pairs the merge split across sides"</em>) fixed it. So AGENTS.md's
+table describing <code>q0Value</code> as stale is itself out of date, and the story here is
+the plain one: <code>q0Value</code> moved A → C and <code>fvk</code>'s numbers moved with it.</p>
+<h3>Effect on this bean's own numbers</h3>
+<pre><code>AT RISK  5 -> 4        visible to a q0 gate  51 -> 52
+</code></pre>
+<p>The remaining four are left alone deliberately: two are the <code>qou-cds1</code> stale
+greens (refreshing commits a red), and the anchor-class two sit in the
+<code>qou-3f7a</code> tranche, which is another session's live work.</p>
+<hr>
+<h2>The convention-class diagnosis is an IDENTITY, not an inference (2026-09-04)</h2>
+<p>Prompted by #6605's careful note that they had recorded my "a fresh run returns
+<code>false</code>" half <em>as reported, not as measured</em>. It does not need to be taken on
+report — <strong>the two witnesses on disk settle it between them</strong>, with no re-run.</p>
+<p>The changed slot <code>A_q_symbolic[3]</code> / <code>A_vector_symbolic[3]</code> is literally <code>z²</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>committed on <code>main</code></th>
+<th>fresh run at HEAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>value</td>
+<td><code>q/(q**2 + 2*q + 1)</code></td>
+<td><code>q**6/(q**4 + 2*q**2 + 1)</code></td>
+</tr>
+<tr>
+<td>identity</td>
+<td><code>= z_C²</code>  (<code>z_C = √q/(q+1)</code>, <code>(q+1)² = q²+2q+1</code>)</td>
+<td><code>= z_D²</code>  (<code>z_D = q³/(q²+1)</code>, <code>(q²+1)² = q⁴+2q²+1</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Verified symbolically: <code>simplify(q/(q**2+2*q+1) − z_C**2) == 0</code> and
+<code>simplify(q**6/(q**4+2*q**2+1) − z_D**2) == 0</code>, both <code>True</code>.</p>
+<p>So this is not <em>"a symbolic form changed in a way consistent with C→D"</em> — the
+slot <strong>is</strong> the Markov parameter squared, and <code>main</code> holds <code>z_C²</code>. This is the
+value-level convention test AGENTS.md recommends over any source grep ("test the
+ANSWER, not the source"): a value cannot be stale, mislabelled, re-spelled or
+inherited from a stale record and still equal <code>z_C²</code> exactly.</p>
+<p><strong>One caution for whoever refreshes these.</strong> In
+<code>qbeta-markov-trace-norm-probe</code>, <code>assertions[3]</code> changes <strong>shape</strong>, not just
+value: <code>computed</code> and <code>expected</code> both go from the number <code>0.0899095006045937</code>
+to the boolean <code>True</code>. That assertion is becoming a different <em>kind</em> of check,
+so a refresh is not a numeric update there. The signal I would actually track
+is <code>constraint_residues_at_q0/L2</code>, <code>6.845644678724866e-14 → 3.478181380183418e-09</code>
+— five orders, and the thing the re-derivation has to recover.</p>
+<hr>
+<h2>🛑 RETRACTION of my own "AGENTS.md's table is out of date" (2026-09-04, same session)</h2>
+<p>The section <em>"A prediction of mine that was wrong, recorded"</em> above closes with:</p>
+<blockquote>
+<p>"<strong>Measured: they are identical today</strong>, both at C. <code>48c84692679</code> (2026-08-29
+…) fixed it. So AGENTS.md's table describing <code>q0Value</code> as stale is itself out
+of date."</p>
+</blockquote>
+<p><strong>The measurement is right. Both claims I built on it are wrong</strong>, and it is the
+second one that matters.</p>
+<p><strong>1. Wrong document.</strong> That table is <strong>not in AGENTS.md</strong> and never has been:</p>
+<pre><code>grep -c "provenance self-stamp" AGENTS.md            -> 0
+git log -S "provenance self-stamp" -- AGENTS.md      -> no commits
+</code></pre>
+<p>It lives in <a href="docs/audits/2026-08-29-q0-muon-anchor-repin-drain.md"><code>docs/audits/2026-08-29-q0-muon-anchor-repin-drain.md</code></a>,
+the audit AGENTS.md <em>points to</em>. I conflated a cited document with the citing
+one — the same class as citing a bean as though it were the corpus.</p>
+<p><strong>2. Not out of date either.</strong> The repair and the audit doc are <strong>the same
+commit</strong>:</p>
+<pre><code>48c84692679                                   2026-08-29 08:12:58 +0200
+docs/audits/2026-08-29-...-repin-drain.md     2026-08-29 08:12:58 +0200
+  (first == last commit; the file has been touched once)
+</code></pre>
+<p>So the doc's table is not a stale record of a fixed state — it is the
+<strong>before-state stated as the rationale for the fix in the very commit that
+applied it</strong>, which its own next paragraph makes explicit: <em>"fixing this file
+is not the forbidden re-pin … Bringing <code>q0Value</code> from A to C changes only the
+self-stamp."</em> Reading a correctly-dated before/after table as a stale claim is
+the inverse of the staleness error, and I made it while writing up a staleness
+audit.</p>
+<p><strong>What this does NOT touch.</strong> The underlying measurement stands and nothing
+downstream of it moves: <code>derived_50_digit.q</code> and <code>q0Value</code> are both at C today,
+<code>fvk_selection_probe</code> reads <code>q0Value</code>, and its numbers moved because that field
+went A → C. Every figure in commit 3 is unaffected.</p>
+<p><strong>Contamination — three places, checked rather than assumed.</strong> The claim reached
+(a) this bean, corrected here; (b) the PR body of #6606, corrected there; and
+(c) the commit message of <code>7296c96e59d</code>, which cannot be corrected in place and
+is left standing with this retraction as its counterpart — rewriting a pushed
+commit to tidy a message is worse than an additive correction. The coordination
+comments on #6605 and #6595 do <strong>not</strong> carry it; I checked both rather than
+assuming.</p>
+<hr>
+<h2>The class is now GATED, not just reported (2026-09-04, after #6606 merged)</h2>
+<p>The deferred item <em>"whether the gate should be extended to key on producer
+dataflow rather than on a literal's presence"</em> is done, as a <strong>ratchet on this
+audit</strong> rather than a change to either live q₀ gate — zero blast radius on the
+<code>qou-3f7a</code> / <code>qou-cds1</code> drains, which is why it took this shape.</p>
+<p><code>--strict</code> gates against <code>computations/audits/q0-dataflow-unstamped-baseline.json</code>.
+<strong>Drains only</strong>: <code>--write-baseline</code> REFUSES to add an entry and says why.</p>
+<h3>The design flaw caught before building, not after</h3>
+<p>Gating on the <strong>AT-RISK</strong> set — the obvious move — <strong>catches nothing new.</strong>
+At-risk means <em>"predates the 2026-08-22 re-pin"</em>, so a witness written today
+has a later <code>computedAt</code>, lands in <code>newer</code>, and sails through — while being
+<strong>exactly as invisible at the next anchor change</strong>. The date answers <em>which are
+stale now</em>; a gate must answer <em>which could go stale unseen</em>.</p>
+<p>So the ratchet keys on the <strong>structural</strong>, date-independent property:</p>
+<blockquote>
+<p>an anchor-reader witness carrying <strong>neither a q₀ stamp nor a q₀ literal</strong> —
+one that no q₀ gate can see.</p>
+</blockquote>
+<p>That disjunction is right because it is exactly <em>visible to at least one
+existing gate</em>: anchor-flip reads <code>q0Anchor</code>/<code>q0Value</code>, value-drift reads q₀
+literals. <strong>Baseline at introduction: 13</strong> (3 at-risk + 10 <code>newer</code>).</p>
+<h3>Verified to actually fire</h3>
+<p>A gate that cannot fail is documentation — this repo lost weeks to
+<code>precision-gates.sh</code> being prose nobody invoked (<code>qou-mnrd</code>, <code>qou-82ur</code>):</p>
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th>expected</th>
+<th>got</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clean baseline, <code>--strict</code></td>
+<td>rc 0</td>
+<td><strong>rc 0</strong>, <code>NEW 0</code></td>
+</tr>
+<tr>
+<td>one baseline entry removed (simulates a new unstamped witness)</td>
+<td>rc 1</td>
+<td><strong>rc 1</strong>, names it, points at the producer</td>
+</tr>
+<tr>
+<td><code>--write-baseline</code> against a grown set</td>
+<td>rc 1</td>
+<td><strong>rc 1</strong>, <em>"REFUSING to grow"</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Two things the gates told me about my OWN work</h3>
+<ol>
+<li><strong>This audit's witness must not be committed from a feature branch.</strong>
+<code>precision-gates.sh</code> lists it under <em>"TREE-MEASURING AUDIT WITNESSES MOVED —
+DO NOT COMMIT THESE"</em> (<code>qou-v0t8</code>): it counts things about the tree, so it
+moves whenever main moves, and committing it either walks a drain-only
+ratchet backwards or acquires a recurring conflict. Only the <code>.py</code> and the
+baseline are committed here. The baseline is a <em>different</em> kind of artifact —
+a drains-only gate input, like <code>raw-float64-baseline.json</code>, deliberately
+committed.</li>
+<li><strong>A new RED (<code>float64-padding ratchet</code>) is NOT mine.</strong> It appeared between
+two gate runs, but attribution was settled by running the padding audit
+directly: every hit is on <code>qbeta-markov-trace-norm-probe.witness.json</code> —
+one of the two convention-class witnesses belonging to <code>qou-cds1</code> — and
+<strong>zero</strong> on any file of mine. The RED line differed only because main
+advanced ~130 commits between runs. <strong>A comparison against a run on a
+different base is not attribution.</strong></li>
+</ol>
+<h3>A self-inflicted loss worth recording</h3>
+<p>Mid-way I ran <code>git status --porcelain | grep '^ M' | awk '{print $2}' | xargs git checkout --</code> to revert gate collateral. After a <code>git stash pop</code> my own
+<code>.py</code> and bean edits were <em>unstaged</em>, so the blanket revert <strong>destroyed them</strong>
+— no stash left to recover from; both had to be re-applied by hand. This is the
+exact "revert <strong>by name</strong>, never blanket" rule in AGENTS.md, which I had
+already invoked correctly twice in the same session before breaking it. The
+failure mode is specifically <strong>blanket-reverting after a stash pop</strong>, when your
+own work is unstaged and indistinguishable by status from the collateral.</p>
+<h3>A number that moved between measurement and now</h3>
+<p>Reader count on <code>main</code> is <strong>85</strong> (was 86), paired <strong>64</strong> (was 65), AT RISK <strong>3</strong>
+(was 4) — a sibling drained one in the interval. Re-measure rather than quoting
+these; the audit prints them every run.</p>
+<hr>
+<h2>First drain: <code>qbeta-ladder-convention-fee</code> stamped (2026-09-04, after #6635)</h2>
+<p>The ratchet's whole point is that it drains, so: <strong>13 → 12</strong>.</p>
+<p>The confirmed member of this class is now stamped. Its producer reads <strong>both</strong>
+pins — the proton pin via <code>Q_50_DIGIT_STR</code>, and the muon pin straight out of
+<code>q-pinning-50-digit.witness.json</code> — so the honest declaration is <code>comparison</code>
+(the E1 exception), with a <code>q0Values</code> mapping so the audit can <strong>verify each
+leg against its canonical pin</strong> rather than take the claim on trust.</p>
+<h3>Why this one and not the other twelve</h3>
+<p>Stamping requires <strong>re-running</strong> the producer, which regenerates its witness —
+so a drain is only clean when the re-run moves <em>nothing but the stamp</em>. That is
+true here and only here, because #6606 already refreshed this witness's values
+this morning:</p>
+<ul>
+<li>the <strong>two convention-class</strong> entries (<code>qbeta-symbolic-tbeta-min-l2</code>,
+<code>qbeta-markov-trace-norm-probe</code>) would commit a <strong>red</strong> — they are
+<code>qou-cds1</code>'s, pending the C→D re-derivation;</li>
+<li>the <strong>anchor-class</strong> entries would commit the 2026-08-22 anchor drift, which
+is <code>qou-3f7a</code>'s tranche.</li>
+</ul>
+<p>Reaching into either would be taking a sibling's work, so the remaining twelve
+stay baselined until their own tranches run.</p>
+<h3>Measured, not asserted</h3>
+<table>
+<thead>
+<tr>
+<th>check</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>did any <strong>value</strong> move?</td>
+<td><strong>no</strong> — stamp only, every payload field byte-identical to <code>main</code> after masking</td>
+</tr>
+<tr>
+<td><code>Q0_COMPARISON</code></td>
+<td>29 → <strong>30</strong></td>
+</tr>
+<tr>
+<td><code>Q0_ANCHOR_MISSING</code></td>
+<td>1555 → <strong>1554</strong></td>
+</tr>
+<tr>
+<td><code>Q0_COMPARISON_NO_VALUES</code></td>
+<td><strong>0 → 0</strong> — the fvk trap avoided</td>
+</tr>
+<tr>
+<td><code>Q0_FLIP</code></td>
+<td>1, unchanged (the pre-existing <code>hadron-knot-table</code> one)</td>
+</tr>
+<tr>
+<td>ratchet</td>
+<td><code>drained 1</code>, then <code>--strict</code> clean at 12/12</td>
+</tr>
+</tbody>
+</table>
+<p>The counters were measured as a <strong>delta</strong> — restoring <code>main</code>'s unstamped copy
+of that one witness by name, running the gate, restoring the stamped copy,
+running it again. The absolute numbers had moved a long way from the figures in
+this bean's earlier sections (COMPARISON 6, ANCHOR_MISSING 1602) because main
+advanced ~150 commits in between, so <strong>quoting them would have looked like my
+change did far more than it did.</strong> Measure the delta; never diff an absolute
+against a figure recorded on a different base.</p>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-29 — fix in PR #10299 (Stability drain)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/10299">https://github.com/litlfred/qou/pull/10299</a></p>
+<h2>2026-11-29 — merged in PR #10299</h2>
+
+</section>
+</body>
+</html>

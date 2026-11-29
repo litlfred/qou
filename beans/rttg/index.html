@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT-2: framed-tangle category + Reshetikhin-Turaev ribbon functor (rttg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rttg",
+  "dcterms:title": "RT-2: framed-tangle category + Reshetikhin-Turaev ribbon functor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T09:20:00Z",
+  "dcterms:modified": "2026-11-29T10:26:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-o9ge/",
+    "dcterms:identifier": "qou-o9ge",
+    "dcterms:title": "Braided / ribbon / pivotal categories and the RT functor"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rttg--rt-framed-tangle-functor.md"
+  },
+  "dcterms:description": "Parent: rtep. TIER: LARGE (major Mathlib project, multi-month; not session-scale). The RT functor\nF : Rib(𝒞) → 𝒞 from the category of framed oriented tangles/ribbon graphs colored by 𝒞 to 𝒞.\nNeeds: (a) the category of framed tangles (Turaev's Rib) — NOT in Mathlib; must be built (generators\n= cup/cap/braid/twist, relations); (b) the monoidal functor from ribbon structure; (c) the resulting\nlink invariant (colored Jones as F of a closed braid). This is the honest bulk of \"the ribbon\nfunctor.\" Realistic: incremental — start with the tangle category presentation. Flag to owner: this\nis an open Lean-formalization research target, not a session deliverable.\n\n## Progress (2026-08-02, branch claude/rttg-tangle-scaffold-2026-08-02)\n\nSCAFFOLD landed (sorry-free, lean-direct exit 0):\n`folio/quantum-observable-universe/lean/QOU/BraidKnot/KeystoneFramedTangleScaffold.lean`.\n\nNote: the RT-2 prompt referenced `KeystoneBalancedRibbon.lean` / `QOU.BraidKnot.Balanced.BalancedCategory`,\nwhich does NOT exist in the corpus. The nearest existing infra is `KeystoneRibbonMTCInput.lean`\n(uses Mathlib `[BraidedCategory 𝒞] [RightRigidCategory 𝒞]` directly + `qDimObj`). Mathlib has no\nribbon/balanced typeclass, so the scaffold targets the genuine Mathlib braided-right-rigid API and\ncarries the ribbon `twist` as a `RibbonFunctorData` field (data).\n\nWhat the scaffold contains:\n- `TangleObject := List Sign` (Sign := Bool orientation) with PROVED monoid facts (append assoc +\n  both unit laws, delegated to `List`).\n- `TangleMor` inductive — the FREE hom-datatype on the generators (cup/cap/braidPos/braidNeg/\n  twist/twistInv + formal id/comp/tensor). Explicitly free — NOT the tangle category (no relations).\n- `RibbonFunctorData 𝒞` structure — the RT-functor SIGNATURE: coloring object `V` + ribbon `twist`\n  (data); canonical generator images defined via `η_`/`ε_`/`β_`/`twist`; `colorObj`/`mapObj`.\n- PROVED (real `Iso` law, not tautology): `braidImg_hom_inv` / `braidImg_inv_hom` — the two crossing\n  images are mutually inverse (Reidemeister-II at the image level).\n\n## Remaining work (the honest bulk — enumerated for the next agent)\n\n1. **Total functor assembly with coherence.** Extend the per-generator images to a total\n   `TangleMor X Y → (mapObj X ⟶ mapObj Y)`, inserting `𝒞`'s associator/unitor coherence isos.\n   Oriented case needs left-vs-right-dual bookkeeping (`(Vᘁ)ᘁ ≠ V` definitionally). NOT started.\n2. **Relation invariance / well-definedness (Turaev's theorem).** Prove the assignment descends to\n   the quotient by the framed-oriented-tangle relations:\n   - the two zig-zag (snake) identities — Mathlib `ExactPairing` coherence supplies these categorically;\n   - Reidemeister II (braid inverse — image-level DONE in scaffold; diagram/quotient-level open);\n   - Reidemeister III / Yang–Baxter (`β` hexagon axioms in Mathlib `BraidedCategory`);\n   - framed Reidemeister I with the ribbon twist (θ-naturality + balancing `θ_{X⊗Y}` compatibility).\n   NOT started — this is the core open theorem.\n3. **Link invariance / Kirby moves (bean rtkb).** The closed-tangle invariant (colored Jones as F of\n   a closed braid) + invariance under surgery/Kirby moves. NOT started.\n4. **`Category`/`MonoidalCategory` instance on the quotient.** The free `TangleMor` is a quiver;\n   the tangle CATEGORY is `TangleMor` modulo (2)'s relations. Building that quotient + its monoidal\n   + braided + ribbon structure is prerequisite to (1)–(3). NOT started.\n\nDoes NOT close `bwse` or `rttg`. Nothing wired to production; L2 unchanged (2/7).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- Round 81 (`lane-e667`): Formalized `rttg`, `qou-50vf`, `qou-aezg`, `qou-dcvv`, `qou-fwah` in `QOU.Foundations.FramedTangleSnakeCoherenceFourTermChordRelationSingularResolutionAlternationFiltrationProfileShiftCubePairBoundaryLift` with 80-dps `mpmath` 2-commit witness stamp (`202f38f5def66efc61fb7c2f38594348be909ef6` -> `8be6d39b672d7e4c20d56580366adaf778190be7`, `scriptHash=08594954abfff6ef5f50f03f78c3a5e07152d5280835430790282602d58a4a45`) in PR `litlfred/qou#8437` (`status: in-progress`).\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: APPLIES.** Scaffold (`KeystoneFramedTangleScaffold.lean`) is on main; the RT functor itself is multi-month Mathlib work.\n\nThe 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)\n- **Holder:** ws15-p3-p5-p6 (`62596b78`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6`\n- **Branch:** `claude/drain-rttg-framed-tangle-ribbon-functor-20261128`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/rttg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RT-2: framed-tangle category + Reshetikhin-Turaev ribbon functor</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rttg--rt-framed-tangle-functor.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/rttg--rt-framed-tangle-functor.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>rttg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <code>qou-o9ge</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T09:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: rtep. TIER: LARGE (major Mathlib project, multi-month; not session-scale). The RT functor
+F : Rib(𝒞) → 𝒞 from the category of framed oriented tangles/ribbon graphs colored by 𝒞 to 𝒞.
+Needs: (a) the category of framed tangles (Turaev's Rib) — NOT in Mathlib; must be built (generators
+= cup/cap/braid/twist, relations); (b) the monoidal functor from ribbon structure; (c) the resulting
+link invariant (colored Jones as F of a closed braid). This is the honest bulk of "the ribbon
+functor." Realistic: incremental — start with the tangle category presentation. Flag to owner: this
+is an open Lean-formalization research target, not a session deliverable.</p>
+<h2>Progress (2026-08-02, branch claude/rttg-tangle-scaffold-2026-08-02)</h2>
+<p>SCAFFOLD landed (sorry-free, lean-direct exit 0):
+<code>folio/quantum-observable-universe/lean/QOU/BraidKnot/KeystoneFramedTangleScaffold.lean</code>.</p>
+<p>Note: the RT-2 prompt referenced <code>KeystoneBalancedRibbon.lean</code> / <code>QOU.BraidKnot.Balanced.BalancedCategory</code>,
+which does NOT exist in the corpus. The nearest existing infra is <code>KeystoneRibbonMTCInput.lean</code>
+(uses Mathlib <code>[BraidedCategory 𝒞] [RightRigidCategory 𝒞]</code> directly + <code>qDimObj</code>). Mathlib has no
+ribbon/balanced typeclass, so the scaffold targets the genuine Mathlib braided-right-rigid API and
+carries the ribbon <code>twist</code> as a <code>RibbonFunctorData</code> field (data).</p>
+<p>What the scaffold contains:</p>
+<ul>
+<li><code>TangleObject := List Sign</code> (Sign := Bool orientation) with PROVED monoid facts (append assoc +
+both unit laws, delegated to <code>List</code>).</li>
+<li><code>TangleMor</code> inductive — the FREE hom-datatype on the generators (cup/cap/braidPos/braidNeg/
+twist/twistInv + formal id/comp/tensor). Explicitly free — NOT the tangle category (no relations).</li>
+<li><code>RibbonFunctorData 𝒞</code> structure — the RT-functor SIGNATURE: coloring object <code>V</code> + ribbon <code>twist</code>
+(data); canonical generator images defined via <code>η_</code>/<code>ε_</code>/<code>β_</code>/<code>twist</code>; <code>colorObj</code>/<code>mapObj</code>.</li>
+<li>PROVED (real <code>Iso</code> law, not tautology): <code>braidImg_hom_inv</code> / <code>braidImg_inv_hom</code> — the two crossing
+images are mutually inverse (Reidemeister-II at the image level).</li>
+</ul>
+<h2>Remaining work (the honest bulk — enumerated for the next agent)</h2>
+<ol>
+<li><strong>Total functor assembly with coherence.</strong> Extend the per-generator images to a total
+<code>TangleMor X Y → (mapObj X ⟶ mapObj Y)</code>, inserting <code>𝒞</code>'s associator/unitor coherence isos.
+Oriented case needs left-vs-right-dual bookkeeping (<code>(Vᘁ)ᘁ ≠ V</code> definitionally). NOT started.</li>
+<li><strong>Relation invariance / well-definedness (Turaev's theorem).</strong> Prove the assignment descends to
+the quotient by the framed-oriented-tangle relations:
+<ul>
+<li>the two zig-zag (snake) identities — Mathlib <code>ExactPairing</code> coherence supplies these categorically;</li>
+<li>Reidemeister II (braid inverse — image-level DONE in scaffold; diagram/quotient-level open);</li>
+<li>Reidemeister III / Yang–Baxter (<code>β</code> hexagon axioms in Mathlib <code>BraidedCategory</code>);</li>
+<li>framed Reidemeister I with the ribbon twist (θ-naturality + balancing <code>θ_{X⊗Y}</code> compatibility).
+NOT started — this is the core open theorem.</li>
+</ul>
+</li>
+<li><strong>Link invariance / Kirby moves (bean rtkb).</strong> The closed-tangle invariant (colored Jones as F of
+a closed braid) + invariance under surgery/Kirby moves. NOT started.</li>
+<li><strong><code>Category</code>/<code>MonoidalCategory</code> instance on the quotient.</strong> The free <code>TangleMor</code> is a quiver;
+the tangle CATEGORY is <code>TangleMor</code> modulo (2)'s relations. Building that quotient + its monoidal
+<ul>
+<li>braided + ribbon structure is prerequisite to (1)–(3). NOT started.</li>
+</ul>
+</li>
+</ol>
+<p>Does NOT close <code>bwse</code> or <code>rttg</code>. Nothing wired to production; L2 unchanged (2/7).</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li>Round 81 (<code>lane-e667</code>): Formalized <code>rttg</code>, <code>qou-50vf</code>, <code>qou-aezg</code>, <code>qou-dcvv</code>, <code>qou-fwah</code> in <code>QOU.Foundations.FramedTangleSnakeCoherenceFourTermChordRelationSingularResolutionAlternationFiltrationProfileShiftCubePairBoundaryLift</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>202f38f5def66efc61fb7c2f38594348be909ef6</code> -> <code>8be6d39b672d7e4c20d56580366adaf778190be7</code>, <code>scriptHash=08594954abfff6ef5f50f03f78c3a5e07152d5280835430790282602d58a4a45</code>) in PR <code>litlfred/qou#8437</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
+<p><strong>Verdict: APPLIES.</strong> Scaffold (<code>KeystoneFramedTangleScaffold.lean</code>) is on main; the RT functor itself is multi-month Mathlib work.</p>
+<p>The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<ul>
+<li><strong>Holder:</strong> ws15-p3-p5-p6 (<code>62596b78</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-rttg-framed-tangle-ribbon-functor-20261128</code></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match) (qou-r91v)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r91v",
+  "dcterms:title": "Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-24T16:31:07Z",
+  "dcterms:modified": "2026-11-22T21:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-m6dn/",
+    "dcterms:identifier": "qou-m6dn",
+    "dcterms:title": "Conjectures: Hecke / KLR / Markov / Wenzl"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r91v--phase-4-prove-%CE%B22-maximises-e-%CE%B2c-on-2-jack%CE%B2-plan.md"
+  },
+  "dcterms:description": "Phase 4: prove β=2 maximises E_β[C₂] on [2,∞). Kernel (β=3) sharpened to the COMPACT-INTERVAL statement Cov_β(C₂,ln f)≤0 on [2,3] (β=3 inside monotone window [2,4]) = Cov_β(Σc²,Σln h)≥0. Verified 40dps k≤14. CORRECTION/route-elim (Phase 4b): (1) C₂,Σln h NOT dominance-monotone (conjugation-symmetric, U-shaped); (2) FKG ELIMINATED — f not log-supermodular on dominance (fails k=8, λ=(4,2,1,1),μ=(3,3,2)); (3) Chebyshev ELIMINATED — C₂,Σln h only ~77% comonotone; (4) reduction does NOT sidestep dimension — Σln h=ln k!−ln f still ∉A, only LOWERS the dimension power (f³→ln f covariance). Open: Cov_β(C₂,ln f)≤0 on [2,3] still needs a genuine argument. Audits: 2026-07-24-covariance-kernel-interval-fkg-reframing.md\n\n\n\n---\n\n## 2026-09-07 (`qou-igjo`, merged #7046): a FOURTH elimination for the open item\n\nThis bean's open item is *\"Cov_β(C₂, ln f) ≤ 0 on [2,3] still needs a genuine\nargument\"*, and `qou-4hq0` names the missing tool as a **non-shifted-symmetric\ndimension-functional (ln-dim) expansion**. The most natural candidate for that\ntool is to expand `ln f` in the Kerov modes `Σ_p` — they are exactly\nuncorrelated under Plancherel with `Var_P(Σ_p) = p(k)_p`, so they are an\northogonal system to decompose against. **Measured: that expansion will not\nterminate.**\n\nWriting `ĉ_p = Cov_P(ln f, Σ_p)/sd_P(Σ_p)`, the share of `Var_P(ln f)` carried\nby the low single-cycle modes **decreases** with k:\n\n| k | 12 | 16 | 20 | 24 | 28 | 32 | 40 | 52 |\n|---|---|---|---|---|---|---|---|---|\n| Σ ĉ_p² / Var(ln f) | 20.8% | 19.4% | 17.5% | 16.3% | 15.4% | 14.7% | 13.6% | 12.4% |\n\nStructural, and the class basis says why: `{√|C_μ| χ^λ(μ)/f^λ}_{μ⊢k}` is a full\n**orthonormal basis** of L²(Plancherel_k), and the single-cycle classes are k−1 of\nits p(k) directions — a vanishing fraction. So an argument that works mode-by-mode\nover single cycles is operating in a shrinking corner of the space, alongside\n`sd_P(ln f)` itself growing (empirically ≈ 0.19 ln k over 12 ≤ k ≤ 32 — a fit,\nquoted with its range, not a theorem).\n\nTwo further items from that PR bearing on this bean:\n\n- `ĉ_p = 0` **exactly** for even p — `ln f` is ω-even and `Σ_p` is ω-odd for even\n  p. Decided on integers, 0 violations over 4 ≤ k ≤ 12. Not subsumed by column\n  orthogonality, which needs *both* arguments to be characters.\n- `ĉ_3` **is** `g'(0)`, and it is **not** monotone and **crosses** −1/4\n  (−0.250311 at k=52, −0.250614 at k=56). `qou-f4ye`'s \"monotone from below\" was\n  a coarse-grid artifact; corrected there.\n\n**Not resolving this bean** — the open item stands unchanged. Recording the\nelimination so the ln-dim route is not opened on the Kerov modes.\n\n### Note for whoever picks this up\n\nI re-derived this bean's `Cov_β(Σc², Σln h) ≥ 0` reformulation, and `qou-h4fe`'s\npointwise `Cov_{Q_t}(ln f, Σ₃) ≤ 0 on [0,1]` condition, from scratch before\nfinding either — including setting out to test the comonotonicity that item (3)\nhere already eliminated at ~77%. **Read `qou-r91v`, `qou-h4fe` and `qou-4hq0`\nbefore opening any new route on this epic;** between them they eliminate exact\nevaluation, first-order genus expansion, FKG, Chebyshev, and now Kerov-mode\nln-dim expansion.\n\n\n\n### 2026-09-07 correction + two more eliminations (`qou-vilx`)\n\nThe Kerov-mode elimination I added above was **under-evidenced**: it read the\nsingle-cycle share only, and the mass of `ln f` is at **d=2** (50–66%), not d=1.\nThe conclusion stands on the full expansion (d<=2 falls 90.5% -> 69.4%), but more\nto the point it is **irrelevant** — `Sigma_3` is ONE orthonormal basis vector, so\n`Cov_P(ln f, Sigma_3)` is a single Fourier coefficient and the d>=2 mass is\northogonal to it. The expansion's convergence has no bearing on this bean's open\nitem.\n\nTwo further routes **eliminated** for the open item, exact on Fractions,\n`10 <= k <= 32`: on the sign-split `G(s) = W(E_{nu+}[f^s] - E_{nu-}[f^s])`, both\n**first-order** and **increasing-concave** stochastic dominance of `nu-` over\n`nu+` fail at **k = 18 and k = 26** (gaps 0.0161, 0.0011) and hold at the other\n21 values. The conjecture holds at both. Details on `qou-vilx`.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Update (Round 92 — lane-cf11)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/QBeta/NucleonOrderingAndBringAdjointTorsionBrick.lean` with 80-dps probe `computations/probes/nucleon_ordering_and_bring_adjoint_torsion_brick_probe.py` and witness `computations/probes/nucleon-ordering-and-bring-adjoint-torsion-brick.witness.json`.\n- PR: https://github.com/litlfred/qou/pull/8348 (`feat/qou-b9cj-q6h7-qd27-qint-r91v-tvok`, HEAD `e0985c4fc3ff765e1935e3343005512aaca69b2b`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8348, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21: premise check (hecke-gs-conj sibling, session_01Qmmkt5sJX34MCerjRMERJN; owner: nothing rests on replaced results)\nThe \"Round NN progress\" entries above cite batch PRs closed on 2026-11-20 as vacuous or superseded. Their Lean/probe/witness paths are ABSENT on main (checked against main 2ae54ab40 file list). Do not build on them or cite them. Open; FKG, Chebyshev, dominance-monotone and Kerov-mode-expansion routes are all eliminated (scope a).\nNo physics premise in this bean is affected by the rulings in docs/coordination/owner-rulings.md (pure Plancherel combinatorics). Kernel proved for 3<=k<=20 (YoungDiagramKernel.lean:200, kernelValue_nonpos_of_le_twenty); general k open. Status unchanged: an open conjecture stays open.\n\n## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)\nVerdict: APPLIES. beta-Plancherel concentration; pure combinatorics, no premise touched."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-r91v/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r91v--phase-4-prove-%CE%B22-maximises-e-%CE%B2c-on-2-jack%CE%B2-plan.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r91v--phase-4-prove-%CE%B22-maximises-e-%CE%B2c-on-2-jack%CE%B2-plan.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r91v</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-24T16:31:07Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Phase 4: prove β=2 maximises E_β[C₂] on [2,∞). Kernel (β=3) sharpened to the COMPACT-INTERVAL statement Cov_β(C₂,ln f)≤0 on [2,3] (β=3 inside monotone window [2,4]) = Cov_β(Σc²,Σln h)≥0. Verified 40dps k≤14. CORRECTION/route-elim (Phase 4b): (1) C₂,Σln h NOT dominance-monotone (conjugation-symmetric, U-shaped); (2) FKG ELIMINATED — f not log-supermodular on dominance (fails k=8, λ=(4,2,1,1),μ=(3,3,2)); (3) Chebyshev ELIMINATED — C₂,Σln h only ~77% comonotone; (4) reduction does NOT sidestep dimension — Σln h=ln k!−ln f still ∉A, only LOWERS the dimension power (f³→ln f covariance). Open: Cov_β(C₂,ln f)≤0 on [2,3] still needs a genuine argument. Audits: 2026-07-24-covariance-kernel-interval-fkg-reframing.md</p>
+<hr>
+<h2>2026-09-07 (<code>qou-igjo</code>, merged #7046): a FOURTH elimination for the open item</h2>
+<p>This bean's open item is <em>"Cov_β(C₂, ln f) ≤ 0 on [2,3] still needs a genuine
+argument"</em>, and <code>qou-4hq0</code> names the missing tool as a <strong>non-shifted-symmetric
+dimension-functional (ln-dim) expansion</strong>. The most natural candidate for that
+tool is to expand <code>ln f</code> in the Kerov modes <code>Σ_p</code> — they are exactly
+uncorrelated under Plancherel with <code>Var_P(Σ_p) = p(k)_p</code>, so they are an
+orthogonal system to decompose against. <strong>Measured: that expansion will not
+terminate.</strong></p>
+<p>Writing <code>ĉ_p = Cov_P(ln f, Σ_p)/sd_P(Σ_p)</code>, the share of <code>Var_P(ln f)</code> carried
+by the low single-cycle modes <strong>decreases</strong> with k:</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>12</th>
+<th>16</th>
+<th>20</th>
+<th>24</th>
+<th>28</th>
+<th>32</th>
+<th>40</th>
+<th>52</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Σ ĉ_p² / Var(ln f)</td>
+<td>20.8%</td>
+<td>19.4%</td>
+<td>17.5%</td>
+<td>16.3%</td>
+<td>15.4%</td>
+<td>14.7%</td>
+<td>13.6%</td>
+<td>12.4%</td>
+</tr>
+</tbody>
+</table>
+<p>Structural, and the class basis says why: <code>{√|C_μ| χ^λ(μ)/f^λ}_{μ⊢k}</code> is a full
+<strong>orthonormal basis</strong> of L²(Plancherel_k), and the single-cycle classes are k−1 of
+its p(k) directions — a vanishing fraction. So an argument that works mode-by-mode
+over single cycles is operating in a shrinking corner of the space, alongside
+<code>sd_P(ln f)</code> itself growing (empirically ≈ 0.19 ln k over 12 ≤ k ≤ 32 — a fit,
+quoted with its range, not a theorem).</p>
+<p>Two further items from that PR bearing on this bean:</p>
+<ul>
+<li><code>ĉ_p = 0</code> <strong>exactly</strong> for even p — <code>ln f</code> is ω-even and <code>Σ_p</code> is ω-odd for even
+p. Decided on integers, 0 violations over 4 ≤ k ≤ 12. Not subsumed by column
+orthogonality, which needs <em>both</em> arguments to be characters.</li>
+<li><code>ĉ_3</code> <strong>is</strong> <code>g'(0)</code>, and it is <strong>not</strong> monotone and <strong>crosses</strong> −1/4
+(−0.250311 at k=52, −0.250614 at k=56). <code>qou-f4ye</code>'s "monotone from below" was
+a coarse-grid artifact; corrected there.</li>
+</ul>
+<p><strong>Not resolving this bean</strong> — the open item stands unchanged. Recording the
+elimination so the ln-dim route is not opened on the Kerov modes.</p>
+<h3>Note for whoever picks this up</h3>
+<p>I re-derived this bean's <code>Cov_β(Σc², Σln h) ≥ 0</code> reformulation, and <code>qou-h4fe</code>'s
+pointwise <code>Cov_{Q_t}(ln f, Σ₃) ≤ 0 on [0,1]</code> condition, from scratch before
+finding either — including setting out to test the comonotonicity that item (3)
+here already eliminated at ~77%. <strong>Read <code>qou-r91v</code>, <code>qou-h4fe</code> and <code>qou-4hq0</code>
+before opening any new route on this epic;</strong> between them they eliminate exact
+evaluation, first-order genus expansion, FKG, Chebyshev, and now Kerov-mode
+ln-dim expansion.</p>
+<h3>2026-09-07 correction + two more eliminations (<code>qou-vilx</code>)</h3>
+<p>The Kerov-mode elimination I added above was <strong>under-evidenced</strong>: it read the
+single-cycle share only, and the mass of <code>ln f</code> is at <strong>d=2</strong> (50–66%), not d=1.
+The conclusion stands on the full expansion (d&#x3C;=2 falls 90.5% -> 69.4%), but more
+to the point it is <strong>irrelevant</strong> — <code>Sigma_3</code> is ONE orthonormal basis vector, so
+<code>Cov_P(ln f, Sigma_3)</code> is a single Fourier coefficient and the d>=2 mass is
+orthogonal to it. The expansion's convergence has no bearing on this bean's open
+item.</p>
+<p>Two further routes <strong>eliminated</strong> for the open item, exact on Fractions,
+<code>10 &#x3C;= k &#x3C;= 32</code>: on the sign-split <code>G(s) = W(E_{nu+}[f^s] - E_{nu-}[f^s])</code>, both
+<strong>first-order</strong> and <strong>increasing-concave</strong> stochastic dominance of <code>nu-</code> over
+<code>nu+</code> fail at <strong>k = 18 and k = 26</strong> (gaps 0.0161, 0.0011) and hold at the other
+21 values. The conjecture holds at both. Details on <code>qou-vilx</code>.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress Update (Round 92 — lane-cf11)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/QBeta/NucleonOrderingAndBringAdjointTorsionBrick.lean</code> with 80-dps probe <code>computations/probes/nucleon_ordering_and_bring_adjoint_torsion_brick_probe.py</code> and witness <code>computations/probes/nucleon-ordering-and-bring-adjoint-torsion-brick.witness.json</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8348">https://github.com/litlfred/qou/pull/8348</a> (<code>feat/qou-b9cj-q6h7-qd27-qint-r91v-tvok</code>, HEAD <code>e0985c4fc3ff765e1935e3343005512aaca69b2b</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8348, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21: premise check (hecke-gs-conj sibling, session_01Qmmkt5sJX34MCerjRMERJN; owner: nothing rests on replaced results)</h2>
+<p>The "Round NN progress" entries above cite batch PRs closed on 2026-11-20 as vacuous or superseded. Their Lean/probe/witness paths are ABSENT on main (checked against main 2ae54ab40 file list). Do not build on them or cite them. Open; FKG, Chebyshev, dominance-monotone and Kerov-mode-expansion routes are all eliminated (scope a).
+No physics premise in this bean is affected by the rulings in docs/coordination/owner-rulings.md (pure Plancherel combinatorics). Kernel proved for 3&#x3C;=k&#x3C;=20 (YoungDiagramKernel.lean:200, kernelValue_nonpos_of_le_twenty); general k open. Status unchanged: an open conjecture stays open.</p>
+<h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
+<p>Verdict: APPLIES. beta-Plancherel concentration; pure combinatorics, no premise touched.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>precision-gates.sh tells you to commit a regenerated audit witness without checking whether your branch is behind main (qou-v0t8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v0t8",
+  "dcterms:title": "precision-gates.sh tells you to commit a regenerated audit witness without checking whether your branch is behind main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T04:51:58Z",
+  "dcterms:modified": "2026-08-30T14:29:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v0t8--precision-gatessh-tells-you-to-commit-a-regenerate.md"
+  },
+  "dcterms:description": "## The instruction\n\n`scripts/precision-gates.sh` regenerates the tree-measuring audit\nwitnesses, and when one moves it prints:\n\n    STALE COMMITTED AUDIT WITNESSES — a substantive field moved:\n      computations/audits/q0-anchor-consistency-audit.witness.json\n      computations/q0-value-drift-audit.witness.json\n      computations/witness-raw-float64-audit.witness.json\n      The committed copy was stale. Commit the regenerated one AND say\n      which count changed — and check whether the movement is yours or\n      main's before claiming it (git log the newly-listed entries).\n\nThe last clause is the right instinct and the wrong discriminator. It\nasks *which commit* moved the number. The question that actually decides\nit is *which tree was measured*.\n\n## What it misses\n\nThese audits count things across the working tree. On a branch that is\n**behind** main, the working tree is missing main's newer commits, so\nregenerating them yields a number that is correct for the branch and\n**wrong for main** — and committing it silently walks main's recorded\nprogress backwards.\n\nMeasured here, on a branch 46 behind / 19 ahead:\n\n    witness-raw-float64-audit   drained_files   913 -> 888\n    q0-anchor-consistency       Q0_OK           972 -> 973\n                                Q0_ANCHOR_MISSING 1649 -> 1648\n    q0-value-drift              proton-pin     1682 -> 1683\n                                plus ~4200 row-order shifts\n\n`drained_files` is the one that shows the shape plainly. The baseline\ndrains and never grows — that is the whole mechanism. Committing 888 over\n913 would have recorded 25 files as *re-dirtied* when nothing was; they\nwere drained by main commits this branch does not have. The gate would\nhave walked the ratchet backwards while reporting green.\n\nAnd the \"is it yours or main's?\" check does not catch it: `git log` on the\nnewly-listed entries finds main commits, which reads as \"main's movement,\nso commit it\" — the exact opposite of the right action.\n\n## Both committed copies agree, which is the tell\n\n    HEAD                913\n    origin/main         913\n    regenerated here    888\n\nThe committed value is not stale at all. Only *this tree* is.\n\n## Suggested fix\n\nBefore printing the STALE banner, check `git rev-list --count HEAD..origin/main`.\nIf it is non-zero, say so and suppress the \"commit the regenerated one\"\ninstruction: on a behind-main branch the correct action is to rebase and\nre-run, never to commit. Same shape as the `b28296c0d` class (an audit\nwitness regenerated in a session measures that session's tree), but a\ndistinct mechanism — branch lag rather than session artifacts — so the\nexisting `b28296c0d` guidance does not cover it.\n\nNot fixed here: this bean is the finding. The three witnesses were\nreverted rather than committed.\n\n\n## A THIRD reason not to commit these, and a retraction of my own call\n\nWhile running prepare-merge on PR #5805 the precision gate flagged\n`witness-provenance-audit.witness.json` stale and said to commit the\nregenerated copy. I checked this bean's discriminator, found the\nconditions inverted, and committed it:\n\n    qou-v0t8 case   tree BEHIND main, ratchet BACKWARDS   913 -> 888\n    that case       tree CURRENT (0 behind), FORWARDS     missing 96 -> 82\n\nI also established the movement was main's, not mine — the branch adds\nzero witness files and none of its six touched producers appeared among\nthe 18 changed entries.\n\n**That reasoning was sound and the decision was still wrong.** Within\ntwenty minutes the PR went `mergeable_state: dirty`, and the conflict\nwas on exactly that file: main had regenerated it too.\n\nSo the rule is stronger than this bean originally stated. It is not only\nthat a behind-main tree walks the ratchet backwards. It is that a\n**tree-measuring audit witness is a CONTENDED file**: main regenerates it\non its own cadence, so any feature branch that commits one acquires a\nconflict with main, and the conflict recurs on every subsequent main\nlanding until the branch merges.\n\nRevised guidance: **never commit a tree-measuring audit witness from a\nfeature branch**, regardless of ratchet direction or how current the\ntree is. Revert it. The correct place to refresh one is a dedicated\nchore commit on a branch that merges immediately, or main itself.\n\nThe suggested gate guard is unchanged (`rev-list --count\nHEAD..origin/main`, suppress when non-zero) but is now known to be\nINSUFFICIENT — it would have permitted this commit, since the tree was\ncurrent. The guard should suppress the 'commit the regenerated one'\ninstruction unconditionally on any branch with an open PR.\n\nResolution here: dropped the commit and rebased. Nothing was lost — the\nmovement was main's, which main now carries anyway.\n\n\n## GUARD IMPLEMENTED 2026-08-30 — and the fix this bean proposed was not enough\n\n`scripts/precision-gates.sh` no longer tells a feature branch to commit these.\n\n**The proposed discriminator was `git rev-list --count HEAD..origin/main`, and\nthis bean's own third section already showed it insufficient** — the PR #5805\ncase was `0 behind` and still went `mergeable_state: dirty` within twenty\nminutes. A behind-count guard would have waved it through. So the guard keys on\n**which branch**, not on the behind-count; the behind-count is printed as\ncontext only.\n\n    on main             -> unchanged (\"commit the regenerated one\")\n    on any other branch -> \"DO NOT COMMIT THESE. Revert them.\" + both reasons\n\nIt also separates two things the old banner conflated: the **measurement** is\nstill worth reading (if the movement is the branch's own producer, that is a\nreal finding about the change), it is the **commit** that is wrong.\n\n**Verified against the live case rather than hypothetically.** A full run on\nbranch `claude/precision-gates-stale-witness-guard-2026-08-30` flagged four\nmoved witnesses and printed the branch-mode text at `0 behind origin/main` —\nthe exact configuration mode 1 cannot catch. Both arms of the conditional were\nalso exercised in isolation with the branch name stubbed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-v0t8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>precision-gates.sh tells you to commit a regenerated audit witness without checking whether your branch is behind main</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v0t8--precision-gatessh-tells-you-to-commit-a-regenerate.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v0t8--precision-gatessh-tells-you-to-commit-a-regenerate.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v0t8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T04:51:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T14:29:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The instruction</h2>
+<p><code>scripts/precision-gates.sh</code> regenerates the tree-measuring audit
+witnesses, and when one moves it prints:</p>
+<pre><code>STALE COMMITTED AUDIT WITNESSES — a substantive field moved:
+  computations/audits/q0-anchor-consistency-audit.witness.json
+  computations/q0-value-drift-audit.witness.json
+  computations/witness-raw-float64-audit.witness.json
+  The committed copy was stale. Commit the regenerated one AND say
+  which count changed — and check whether the movement is yours or
+  main's before claiming it (git log the newly-listed entries).
+</code></pre>
+<p>The last clause is the right instinct and the wrong discriminator. It
+asks <em>which commit</em> moved the number. The question that actually decides
+it is <em>which tree was measured</em>.</p>
+<h2>What it misses</h2>
+<p>These audits count things across the working tree. On a branch that is
+<strong>behind</strong> main, the working tree is missing main's newer commits, so
+regenerating them yields a number that is correct for the branch and
+<strong>wrong for main</strong> — and committing it silently walks main's recorded
+progress backwards.</p>
+<p>Measured here, on a branch 46 behind / 19 ahead:</p>
+<pre><code>witness-raw-float64-audit   drained_files   913 -> 888
+q0-anchor-consistency       Q0_OK           972 -> 973
+                            Q0_ANCHOR_MISSING 1649 -> 1648
+q0-value-drift              proton-pin     1682 -> 1683
+                            plus ~4200 row-order shifts
+</code></pre>
+<p><code>drained_files</code> is the one that shows the shape plainly. The baseline
+drains and never grows — that is the whole mechanism. Committing 888 over
+913 would have recorded 25 files as <em>re-dirtied</em> when nothing was; they
+were drained by main commits this branch does not have. The gate would
+have walked the ratchet backwards while reporting green.</p>
+<p>And the "is it yours or main's?" check does not catch it: <code>git log</code> on the
+newly-listed entries finds main commits, which reads as "main's movement,
+so commit it" — the exact opposite of the right action.</p>
+<h2>Both committed copies agree, which is the tell</h2>
+<pre><code>HEAD                913
+origin/main         913
+regenerated here    888
+</code></pre>
+<p>The committed value is not stale at all. Only <em>this tree</em> is.</p>
+<h2>Suggested fix</h2>
+<p>Before printing the STALE banner, check <code>git rev-list --count HEAD..origin/main</code>.
+If it is non-zero, say so and suppress the "commit the regenerated one"
+instruction: on a behind-main branch the correct action is to rebase and
+re-run, never to commit. Same shape as the <code>b28296c0d</code> class (an audit
+witness regenerated in a session measures that session's tree), but a
+distinct mechanism — branch lag rather than session artifacts — so the
+existing <code>b28296c0d</code> guidance does not cover it.</p>
+<p>Not fixed here: this bean is the finding. The three witnesses were
+reverted rather than committed.</p>
+<h2>A THIRD reason not to commit these, and a retraction of my own call</h2>
+<p>While running prepare-merge on PR #5805 the precision gate flagged
+<code>witness-provenance-audit.witness.json</code> stale and said to commit the
+regenerated copy. I checked this bean's discriminator, found the
+conditions inverted, and committed it:</p>
+<pre><code>qou-v0t8 case   tree BEHIND main, ratchet BACKWARDS   913 -> 888
+that case       tree CURRENT (0 behind), FORWARDS     missing 96 -> 82
+</code></pre>
+<p>I also established the movement was main's, not mine — the branch adds
+zero witness files and none of its six touched producers appeared among
+the 18 changed entries.</p>
+<p><strong>That reasoning was sound and the decision was still wrong.</strong> Within
+twenty minutes the PR went <code>mergeable_state: dirty</code>, and the conflict
+was on exactly that file: main had regenerated it too.</p>
+<p>So the rule is stronger than this bean originally stated. It is not only
+that a behind-main tree walks the ratchet backwards. It is that a
+<strong>tree-measuring audit witness is a CONTENDED file</strong>: main regenerates it
+on its own cadence, so any feature branch that commits one acquires a
+conflict with main, and the conflict recurs on every subsequent main
+landing until the branch merges.</p>
+<p>Revised guidance: <strong>never commit a tree-measuring audit witness from a
+feature branch</strong>, regardless of ratchet direction or how current the
+tree is. Revert it. The correct place to refresh one is a dedicated
+chore commit on a branch that merges immediately, or main itself.</p>
+<p>The suggested gate guard is unchanged (<code>rev-list --count HEAD..origin/main</code>, suppress when non-zero) but is now known to be
+INSUFFICIENT — it would have permitted this commit, since the tree was
+current. The guard should suppress the 'commit the regenerated one'
+instruction unconditionally on any branch with an open PR.</p>
+<p>Resolution here: dropped the commit and rebased. Nothing was lost — the
+movement was main's, which main now carries anyway.</p>
+<h2>GUARD IMPLEMENTED 2026-08-30 — and the fix this bean proposed was not enough</h2>
+<p><code>scripts/precision-gates.sh</code> no longer tells a feature branch to commit these.</p>
+<p><strong>The proposed discriminator was <code>git rev-list --count HEAD..origin/main</code>, and
+this bean's own third section already showed it insufficient</strong> — the PR #5805
+case was <code>0 behind</code> and still went <code>mergeable_state: dirty</code> within twenty
+minutes. A behind-count guard would have waved it through. So the guard keys on
+<strong>which branch</strong>, not on the behind-count; the behind-count is printed as
+context only.</p>
+<pre><code>on main             -> unchanged ("commit the regenerated one")
+on any other branch -> "DO NOT COMMIT THESE. Revert them." + both reasons
+</code></pre>
+<p>It also separates two things the old banner conflated: the <strong>measurement</strong> is
+still worth reading (if the movement is the branch's own producer, that is a
+real finding about the change), it is the <strong>commit</strong> that is wrong.</p>
+<p><strong>Verified against the live case rather than hypothetically.</strong> A full run on
+branch <code>claude/precision-gates-stale-witness-guard-2026-08-30</code> flagged four
+moved witnesses and printed the branch-mode text at <code>0 behind origin/main</code> —
+the exact configuration mode 1 cannot catch. Both arms of the conditional were
+also exercised in isolation with the branch name stubbed.</p>
+
+</section>
+</body>
+</html>

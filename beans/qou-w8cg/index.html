@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: cascaded conjecture blocks (#8568) — defects found by W8b audit (qou-w8cg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w8cg",
+  "dcterms:title": "GAP: cascaded conjecture blocks (#8568) — defects found by W8b audit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-20T18:30:00Z",
+  "dcterms:modified": "2026-11-21T04:29:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8cg--gap-cascaded-conjecture-blocks-defects-found-by-w8b.md"
+  },
+  "dcterms:description": "Read-only audit (W8b, 2026-11-20) of the 9 blocks demoted by the #8568 cascade. Findings, none acted on except explicit-alpha-k-h3 (PR #8631):\n\n- No §3b-cond conditional theorem is possible on the spectral chain yet: `SpectralSequenceH3Explicit` takes three arbitrary Props as parameters, so nothing derives from it. It needs content (an encoding of d1/d2/pages, owner deferred) first.\n- Every edge in the 9 is citational except explicit-alpha-k-h3 (its sketch takes E∞ representatives from the spectral conj). The owner chose full cascade over dropping edges, so they stay.\n- explicit-alpha-k-h3: values now derived as Markov traces (#8631). Open: σ1−σ2 is not central; 4 classes listed vs dim Z(H3) = 3.\n- alpha-k-derivation-procedure: Lean proves generic unique solvability given invertibility; the invertibility of the generic-q character matrix is a hypothesis, needing a citation or proof. Its -proof.md pins q0 to the muon value (proton default).\n- explicit-alpha-k-h4: hardcoded floats plus norm_num range checks on the same literals; the exact Q(q) table is not encoded (closable by a finite exact computation). Header still says convention C. Dangling lean.ref (library stub is empty).\n- wedderburn-bratteli-recursion: BratteliEdge has no containment constraint and a free content field, so the predicate forces y ≡ 0; `axiom plancherel_completeness_axiom` has an unmeetable hypothesis (unused but undisclosed). Dangling lean.ref.\n- joint-tower-sdp-confinement: `joint_tower_sdp_feasible` has its hypothesis equal to its conclusion; constraint predicates are placeholders. Dangling lean.ref.\n- atom-knot-mass-derivation: near self-assuming projection; `MassIdentity` is \"within 25 % of AME\" (max miss 19.5 % at 40Ca) — a tolerance sized to its own miss.\n- baryon-product-from-alt: the Lean proves a Vandermonde identity, not the .md's sign-isotype claim, which may be false (a plain product of three velocities is S3-symmetric). Lean over ℝ, .md says over R (§7c). Edge to atom-knot is citational.\n- six-term / frobenius: stale `prop:`/`thm:` labels in docstrings; frobenius .lean links braids-and-knots/ but the block is in mass-theory/.\n\n## 2026-11-20 W8b: three gaps closed (PR #8635, owner \"Go\")\n- alpha-k-derivation-procedure: n=3 invertibility proved (det = -[2]_q[3]_q); ring generalised to a field. General n still a hypothesis.\n- explicit-alpha-k-h4: floats replaced by the exact H4 table; proved dual basis χ_μ(r_λ) = δ κ_λ and tr(r_λ) = y_λ κ_λ. So α_3(H4) = 0 under convention D; the old +0.003463 was convention C.\n- wedderburn-bratteli-recursion: degenerate predicate + unusable axiom removed; convention-D Jones weights proved to satisfy the Bratteli sum rule and single-edge relations. .md's summed form would double-count (authorNote). Normalisation Σ f^λ y_λ = 1 not encoded.\n- Still open: atom-knot tolerance-as-fit, joint-tower hypothesis=conclusion, baryon-product claim mismatch, general-n invertibility, spectral-sequence carrier encoding.\n\n## 2026-11-20 W8b (PR #8655)\n\n#8635 merged (9949299). #8655 fixes: stale prop:/link in six-term + frobenius Lean docstrings; joint-tower placeholders renamed to well-formedness, tautological joint_tower_sdp_feasible removed, lean.ref -> JointTowerSdp; baryonProductFromAlt over CommRing; alpha-k proof .md y_λ pin now matches its witness.\n\nStill open:\n1. y-lambda-jones-markov-witness.json is at the CODATA-2018 muon pin and its producer is not listed ideal_muon, so by the proton default it should be re-run at proton; consumer binding_a3plus_joint_ji_combiner.py moves.\n2. atom-knot MassIdentity = within 25% of AME, worst case 19.5% (tolerance sized to its miss).\n3. baryon .md says the product of the three dc_k/dz is the sign-isotype projection; a product of commuting scalars is S3-symmetric. The Lean proves Vandermonde.\n4. wedderburn .md sums the edge rule over all parents; each single edge already gives y_λ (checked at (3,1)), so the sum double-counts.\n\nItems 2-4 put to the owner on cards.\n\nOwner ruled 2026-11-20 on items 2-4 (all recommended options) and they are applied in #8655: atom-knot 25 % bound dropped (class now states B = m_e·M); baryon integrand restated as the velocity Vandermonde (false proof steps removed); wedderburn statement restated to the proved forms. Item 1 (re-run the y_λ Jones-Markov witness at the proton pin) remains open.\n\nItem 1 done in #8655 (2fe41f665c): y-lambda-jones-markov witness re-pinned to proton via q_parameter.Q_50_DIGIT_STR, fmt-serialised. Effect ≤ 4.59e-8 relative on the weights and on the consumer. Found while checking: binding-a3plus-joint-ji-combiner.witness.json (computed 2026-09-06) is stale independent of the re-pin. A fresh run moves e.g. 4He joint_B_pred 15.87 → 0.587 MeV, and both old and new runs fail he3_baseline_sum_reproduces_full_theta_assembly (expected 0.7587; listed in witness-failed-assertion-baseline.json). Not regenerated: another arc's numbers. Cause not identified.\n\n#8655 merged 2026-11-21 (e2cc9f6). Open: the stale binding-a3plus-joint-ji-combiner witness and its failing he3 read-check (cause not found).\n\n## 2026-11-21 (PR #8697)\n\nbinding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run on the 2026-09-13 Reeb witness (y_λ unchanged, every Δθ moved). ³He volume-scaled μ₀ |rel_err| 4.9 % → 78.5 %; D 264 % → 19.6 %. Combiner read-check now reads the assembly witness live (was literal 0.7587) and passes.\n\n## 2026-11-21 owner card + #8722\n\n#8697 merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the #7741 candidate (nucleon V³, bond V³, two site arms) in #8722: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on #7876."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-w8cg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: cascaded conjecture blocks (#8568) — defects found by W8b audit</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8cg--gap-cascaded-conjecture-blocks-defects-found-by-w8b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-w8cg--gap-cascaded-conjecture-blocks-defects-found-by-w8b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-w8cg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-20T18:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T04:29:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Read-only audit (W8b, 2026-11-20) of the 9 blocks demoted by the #8568 cascade. Findings, none acted on except explicit-alpha-k-h3 (PR #8631):</p>
+<ul>
+<li>No §3b-cond conditional theorem is possible on the spectral chain yet: <code>SpectralSequenceH3Explicit</code> takes three arbitrary Props as parameters, so nothing derives from it. It needs content (an encoding of d1/d2/pages, owner deferred) first.</li>
+<li>Every edge in the 9 is citational except explicit-alpha-k-h3 (its sketch takes E∞ representatives from the spectral conj). The owner chose full cascade over dropping edges, so they stay.</li>
+<li>explicit-alpha-k-h3: values now derived as Markov traces (#8631). Open: σ1−σ2 is not central; 4 classes listed vs dim Z(H3) = 3.</li>
+<li>alpha-k-derivation-procedure: Lean proves generic unique solvability given invertibility; the invertibility of the generic-q character matrix is a hypothesis, needing a citation or proof. Its -proof.md pins q0 to the muon value (proton default).</li>
+<li>explicit-alpha-k-h4: hardcoded floats plus norm_num range checks on the same literals; the exact Q(q) table is not encoded (closable by a finite exact computation). Header still says convention C. Dangling lean.ref (library stub is empty).</li>
+<li>wedderburn-bratteli-recursion: BratteliEdge has no containment constraint and a free content field, so the predicate forces y ≡ 0; <code>axiom plancherel_completeness_axiom</code> has an unmeetable hypothesis (unused but undisclosed). Dangling lean.ref.</li>
+<li>joint-tower-sdp-confinement: <code>joint_tower_sdp_feasible</code> has its hypothesis equal to its conclusion; constraint predicates are placeholders. Dangling lean.ref.</li>
+<li>atom-knot-mass-derivation: near self-assuming projection; <code>MassIdentity</code> is "within 25 % of AME" (max miss 19.5 % at 40Ca) — a tolerance sized to its own miss.</li>
+<li>baryon-product-from-alt: the Lean proves a Vandermonde identity, not the .md's sign-isotype claim, which may be false (a plain product of three velocities is S3-symmetric). Lean over ℝ, .md says over R (§7c). Edge to atom-knot is citational.</li>
+<li>six-term / frobenius: stale <code>prop:</code>/<code>thm:</code> labels in docstrings; frobenius .lean links braids-and-knots/ but the block is in mass-theory/.</li>
+</ul>
+<h2>2026-11-20 W8b: three gaps closed (PR #8635, owner "Go")</h2>
+<ul>
+<li>alpha-k-derivation-procedure: n=3 invertibility proved (det = -[2]_q[3]_q); ring generalised to a field. General n still a hypothesis.</li>
+<li>explicit-alpha-k-h4: floats replaced by the exact H4 table; proved dual basis χ_μ(r_λ) = δ κ_λ and tr(r_λ) = y_λ κ_λ. So α_3(H4) = 0 under convention D; the old +0.003463 was convention C.</li>
+<li>wedderburn-bratteli-recursion: degenerate predicate + unusable axiom removed; convention-D Jones weights proved to satisfy the Bratteli sum rule and single-edge relations. .md's summed form would double-count (authorNote). Normalisation Σ f^λ y_λ = 1 not encoded.</li>
+<li>Still open: atom-knot tolerance-as-fit, joint-tower hypothesis=conclusion, baryon-product claim mismatch, general-n invertibility, spectral-sequence carrier encoding.</li>
+</ul>
+<h2>2026-11-20 W8b (PR #8655)</h2>
+<p>#8635 merged (9949299). #8655 fixes: stale prop:/link in six-term + frobenius Lean docstrings; joint-tower placeholders renamed to well-formedness, tautological joint_tower_sdp_feasible removed, lean.ref -> JointTowerSdp; baryonProductFromAlt over CommRing; alpha-k proof .md y_λ pin now matches its witness.</p>
+<p>Still open:</p>
+<ol>
+<li>y-lambda-jones-markov-witness.json is at the CODATA-2018 muon pin and its producer is not listed ideal_muon, so by the proton default it should be re-run at proton; consumer binding_a3plus_joint_ji_combiner.py moves.</li>
+<li>atom-knot MassIdentity = within 25% of AME, worst case 19.5% (tolerance sized to its miss).</li>
+<li>baryon .md says the product of the three dc_k/dz is the sign-isotype projection; a product of commuting scalars is S3-symmetric. The Lean proves Vandermonde.</li>
+<li>wedderburn .md sums the edge rule over all parents; each single edge already gives y_λ (checked at (3,1)), so the sum double-counts.</li>
+</ol>
+<p>Items 2-4 put to the owner on cards.</p>
+<p>Owner ruled 2026-11-20 on items 2-4 (all recommended options) and they are applied in #8655: atom-knot 25 % bound dropped (class now states B = m_e·M); baryon integrand restated as the velocity Vandermonde (false proof steps removed); wedderburn statement restated to the proved forms. Item 1 (re-run the y_λ Jones-Markov witness at the proton pin) remains open.</p>
+<p>Item 1 done in #8655 (2fe41f665c): y-lambda-jones-markov witness re-pinned to proton via q_parameter.Q_50_DIGIT_STR, fmt-serialised. Effect ≤ 4.59e-8 relative on the weights and on the consumer. Found while checking: binding-a3plus-joint-ji-combiner.witness.json (computed 2026-09-06) is stale independent of the re-pin. A fresh run moves e.g. 4He joint_B_pred 15.87 → 0.587 MeV, and both old and new runs fail he3_baseline_sum_reproduces_full_theta_assembly (expected 0.7587; listed in witness-failed-assertion-baseline.json). Not regenerated: another arc's numbers. Cause not identified.</p>
+<p>#8655 merged 2026-11-21 (e2cc9f6). Open: the stale binding-a3plus-joint-ji-combiner witness and its failing he3 read-check (cause not found).</p>
+<h2>2026-11-21 (PR #8697)</h2>
+<p>binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run on the 2026-09-13 Reeb witness (y_λ unchanged, every Δθ moved). ³He volume-scaled μ₀ |rel_err| 4.9 % → 78.5 %; D 264 % → 19.6 %. Combiner read-check now reads the assembly witness live (was literal 0.7587) and passes.</p>
+<h2>2026-11-21 owner card + #8722</h2>
+<p>#8697 merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the #7741 candidate (nucleon V³, bond V³, two site arms) in #8722: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on #7876.</p>
+
+</section>
+</body>
+</html>

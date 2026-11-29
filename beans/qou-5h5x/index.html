@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D4: convention-D completion — class B drained, class A (gram.py) documented blocked (qou-5h5x)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5h5x",
+  "dcterms:title": "D4: convention-D completion — class B drained, class A (gram.py) documented blocked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T16:21:57Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5h5x--d4-convention-d-completion-class-b-drained-class-a.md"
+  },
+  "dcterms:description": "## The question this settles\n\nA prior session stalled asking what \"convention D is complete\" means, given\nthat it **cannot literally complete** while `gram.py` is frozen on convention C\n(`qou-w8zz`, D1). Owner directive 2026-08-14: **prepmerge PR #4928 as quickly\nas possible, bean the rest.** So completion for the PR is:\n\n> **class B drained** (everything reachable by re-running a producer),\n> **class A documented and beaned** (the singular-Gram family, which needs a\n> design decision, not a sweep).\n\nThe PR does **not** wait on class A.\n\n## The measurement that justifies merging\n\nThe PR body's stop-line was *\"merging now lands `main` half-migrated — some\nwitnesses D, some C — which is worse than either convention held\nconsistently.\"* That premise was **measured and is false**: `main` is *already*\nhalf-migrated on its own, and the branch strictly reduces the split.\n\nScanned every `computations/**/*.json` (excluding `_deprecated/`) at both refs\nwith the same detector — fingerprints + `scan_doc` + `scan_doc_symbolic`:\n\n| ref | convention-C witnesses | files scanned |\n|---|---|---|\n| `origin/main` | **72** | 4173 |\n| PR #4928 (post-merge, pre-cascade) | **39** | 4198 |\n\n37 fixed, 4 apparently regressed — and all four (`markov-stab-trace-axis-probe`,\n`option-b-h3-h4-bratteli-probe`, `qbeta-c3-per-block-categorical-probe`,\n`y-lambda-mpfr-proton`) were cleared by the pass-3 cascade in the same session.\n\nSo the honest framing is: **the branch does not create a split, it halves an\nexisting one.** Holding it makes `main` worse, not better.\n\n## Class A — what is deliberately NOT done, and why\n\nThe `ℓ(λ) ≥ 3` blocks are the radical under convention D, so **any object built\nover the full block set inherits a null direction**. Three instances, one shape:\n\n1. **`pyhecke/gram.py`** — `G_INV = np.linalg.inv(G)` runs at import; under D\n   `det G = 0`. numpy raises nothing and returns garbage\n   (`||G G_INV − I|| = 1.64`). Frozen on C **on purpose**, with a 90-line\n   banner. `qou-w8zz`.\n2. **`tools/hecke-engine/src/gram.rs`** — already D, survives only via the\n   pre-2026-05-19 `TR_M[5] = z^3` bug. Coupled to (1). `qou-m7py`.\n3. **`aK_via_lp_dual_full`** — LP collapses to the trivial point, `y0* = -0.0`\n   on all six atoms. `qou-fu8c`.\n\nIn each the live content is the two-row block and the right object is on the\nquotient. That is a design decision for the owner, not a mechanical sweep —\nwhich is exactly why it is class A and not part of this PR.\n\n## Residual honesty — the count is a LOWER BOUND\n\nOnly **10 of 64** changed witnesses declare a `markov_convention` field. The\ndetector keys on `y_λ` tables; a convention-dependent quantity that is not a\n`y_λ` table (`tr_M`, `z`, and everything derived) is invisible to it, because a\nbare trace value looks identical under either convention. Nothing syntactic\nfixes that — only producer provenance can. `qou-ng7j`.\n\nSo \"39\" and \"72\" are both lower bounds of unknown slack. The *comparison*\nbetween them is still sound (same detector, same corpus), which is what the\nmerge decision rests on.\n\n## Definition of done for this bean\n\n- [ ] `markov_convention` provenance on every witness a producer writes\n      (turns the lower bound into a total) — `qou-ng7j`\n- [ ] class A resolved: `qou-w8zz` + `qou-m7py` + `qou-fu8c` share one quotient\n      construction\n- [ ] the 6 remaining orphans (`chi-*-matrix-m`) — need the `hecke-engine` CLI,\n      not a Python producer\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nPremise has MOVED but the bean is not closed. Its 'class A (gram.py)\ndocumented blocked' no longer holds -- `pyhecke.gram` is convention D and the\nregistry's `intra_module_split_waivers` is EMPTY with a note saying the split\nis closed. What survives is its definition of 'complete', which is now\nanswerable. Live, and cheap: re-read it against the registry.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## 2026-10-10: all three done-when items re-measured on `main` `ac111c1814`\n\n§9 of the status doc marked this LIVE-and-cheap because the class-A premise had\nmoved. It has. Each box below is measured, not read off a sibling bean.\n\n### Class A — **2 of 3 resolved, and `gram.py` resolved HONESTLY**\n\n| item | bean | state |\n|---|---|---|\n| `pyhecke/gram.py` singular under D | `qou-w8zz` | **`completed`** |\n| `hecke-engine/src/gram.rs` `TR_M[5]=z³` bug load-bearing | `qou-m7py` | `todo` |\n| `aK_via_lp_dual_full` LP collapses | `qou-fu8c` | **`completed`** |\n\n`gram.py` is now convention D and **`G_INV` is GONE rather than rebound** — read\nat the source, lines 19–20 and 107: *\"`G_INV` is GONE rather than renamed — under\nD the form is singular\"*, and *\"`G_INV` is left UNDEFINED rather than rebound.\"*\nThat is the right resolution and not the one this bean feared: the module does\nnot compute an inverse from rounding noise and export it, and the one test that\nbroke is an assertion `G @ G_INV ≈ I`, *\"an identity convention D makes FALSE —\nthe test reporting the mathematics correctly.\"* The 90-line banner this bean\ncites has become a 150-line historical record carrying both conventions'\neigenvalues (C: `−0.855067, +0.101797, +0.855067×3, +3.476950`; D: `−0.752702,\n0.000000, +0.752702×3, +4.230339` — the explicit zero is the radical).\n\nSo **the only class-A item left is the Rust side**, `qou-m7py`.\n\n### Done-when #1 (`markov_convention` provenance) — 1.3 %, and the field is UNVOCABULARIED\n\nThe bean's figure was *\"only 10 of 64 changed witnesses declare a\n`markov_convention` field\"*. Corpus-wide it is far worse, and there is a second\ndefect the bean does not name. Scanned all **3510** non-`_deprecated`\n`computations/**/*.witness.json`:\n\n    declaring markov_convention anywhere : 44  (1.3 %)\n    distinct spellings                   : 23   for 4 states\n    bare \"D\"                             : 13\n\n**A free-text field cannot turn a lower bound into a total**, which is what\nthis bean's done-when asks of it. The 23 spellings include `\"D\"`,\n`\"D canonical\"`, `\"D (z = q^3/(q^2+1))\"`, `\"D  (z = q^3/(q^2+1))\"` (double\nspace), `\"D — the ruled functional, z_D = q^3/(q^2+1)\"`, `\"D (N = 2)\"`,\n`\"both, compared — D canonical\"`, `\"n/a (counit only)\"` and\n`\"convention-free — no z is specialised\"`.\n\n**And the one live consumer had a latent defect, now fixed.**\n`per_observable_100x_status.py` — the L2 dashboard AGENTS.md directs readers to\nquote — compared the stamp character-for-character:\n\n    matched = str(conv).strip().upper() == CANONICAL_MARKOV_CONVENTION   # \"D\"\n\nMeasured: **10 of the 11 spellings that MEAN convention D** classified as\n`INHERITED_C`, i.e. a correctly-stamped *canonical* artifact reported as\ncarrying the *excised* convention, on the headline dashboard. It has never\nfired wrongly only because the cache it reads carries the bare `\"C\"`, which the\nold check got right — **zero wrong verdicts is not a sound check** (taxonomy row\n34). The moment `qou-cds1` lands and that cache is re-stamped with anything\nlonger than one character, the dashboard calls the ruled result convention C.\n\nFixed with `_normalise_markov_convention` + `MARKOV_CONVENTION_SPELLINGS` as\nfixtures (all 23 measured spellings, 0 FAIL). Deliberately conservative: an\nunrecognised spelling returns `\"unparsed\"`, never `D` and never `C`, so a new\nspelling fails loudly. Producer re-run: **every number byte-identical**, the one\npayload change being the new `cache_convention_normalised: \"C\"` field, and the\nlive verdict correctly unchanged at `INHERITED_C`.\n\n### Done-when #3 (the `chi-*-matrix-m` orphans) — a CATEGORY ERROR, not an orphan set\n\nThe box reads *\"the 6 remaining orphans (`chi-*-matrix-m`) — need the\n`hecke-engine` CLI, not a Python producer\"*. Measured: there are **11**, not 6,\nand **none of them is a convention orphan**:\n\n    11 chi-*matrix-m witnesses; 11 carry NO markov_convention stamp\n                                 0 carry a detectable z value (C or D)\n\nThat is correct, because **`χ_λ` is convention-free**. `z` enters the Markov\ntrace only through the weights — `tr_M = Σ_λ y_λ χ_λ` — so a character matrix\nhas no Markov-parameter dependence. Confirmed at the producer rather than\ninferred: `chi_path_sum_seminormal.py` contains **zero** occurrences of `z`,\n`markov`, `ocneanu` or `y_lambda`. The `convention` field these witnesses *do*\ncarry reads `\"sign-only-crossings\"` — a **braid-word** convention, a different\naxis.\n\nSo #3 is not work on the C→D axis at all. Whether these should be produced by\nthe Rust CLI is a real question; it is not this bean's.\n\n### Where that leaves \"complete\"\n\nOf the three boxes: **#2 is 2/3 done** (only `qou-m7py` left), **#3 is void on\nthis axis**, and **#1 is the real remainder** — and it is now a *vocabulary*\nproblem rather than a coverage one. Coverage without a controlled vocabulary\nbuys nothing, since the only consumer that reads the field could not parse 10\nof 11 D-spellings. Staying `todo` on #1 and #2; `qou-ng7j` carries the\nvocabulary half.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8280, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5h5x/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>D4: convention-D completion — class B drained, class A (gram.py) documented blocked</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5h5x--d4-convention-d-completion-class-b-drained-class-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5h5x--d4-convention-d-completion-class-b-drained-class-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5h5x</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-14T16:21:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The question this settles</h2>
+<p>A prior session stalled asking what "convention D is complete" means, given
+that it <strong>cannot literally complete</strong> while <code>gram.py</code> is frozen on convention C
+(<code>qou-w8zz</code>, D1). Owner directive 2026-08-14: <strong>prepmerge PR #4928 as quickly
+as possible, bean the rest.</strong> So completion for the PR is:</p>
+<blockquote>
+<p><strong>class B drained</strong> (everything reachable by re-running a producer),
+<strong>class A documented and beaned</strong> (the singular-Gram family, which needs a
+design decision, not a sweep).</p>
+</blockquote>
+<p>The PR does <strong>not</strong> wait on class A.</p>
+<h2>The measurement that justifies merging</h2>
+<p>The PR body's stop-line was <em>"merging now lands <code>main</code> half-migrated — some
+witnesses D, some C — which is worse than either convention held
+consistently."</em> That premise was <strong>measured and is false</strong>: <code>main</code> is <em>already</em>
+half-migrated on its own, and the branch strictly reduces the split.</p>
+<p>Scanned every <code>computations/**/*.json</code> (excluding <code>_deprecated/</code>) at both refs
+with the same detector — fingerprints + <code>scan_doc</code> + <code>scan_doc_symbolic</code>:</p>
+<table>
+<thead>
+<tr>
+<th>ref</th>
+<th>convention-C witnesses</th>
+<th>files scanned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>origin/main</code></td>
+<td><strong>72</strong></td>
+<td>4173</td>
+</tr>
+<tr>
+<td>PR #4928 (post-merge, pre-cascade)</td>
+<td><strong>39</strong></td>
+<td>4198</td>
+</tr>
+</tbody>
+</table>
+<p>37 fixed, 4 apparently regressed — and all four (<code>markov-stab-trace-axis-probe</code>,
+<code>option-b-h3-h4-bratteli-probe</code>, <code>qbeta-c3-per-block-categorical-probe</code>,
+<code>y-lambda-mpfr-proton</code>) were cleared by the pass-3 cascade in the same session.</p>
+<p>So the honest framing is: <strong>the branch does not create a split, it halves an
+existing one.</strong> Holding it makes <code>main</code> worse, not better.</p>
+<h2>Class A — what is deliberately NOT done, and why</h2>
+<p>The <code>ℓ(λ) ≥ 3</code> blocks are the radical under convention D, so <strong>any object built
+over the full block set inherits a null direction</strong>. Three instances, one shape:</p>
+<ol>
+<li><strong><code>pyhecke/gram.py</code></strong> — <code>G_INV = np.linalg.inv(G)</code> runs at import; under D
+<code>det G = 0</code>. numpy raises nothing and returns garbage
+(<code>||G G_INV − I|| = 1.64</code>). Frozen on C <strong>on purpose</strong>, with a 90-line
+banner. <code>qou-w8zz</code>.</li>
+<li><strong><code>tools/hecke-engine/src/gram.rs</code></strong> — already D, survives only via the
+pre-2026-05-19 <code>TR_M[5] = z^3</code> bug. Coupled to (1). <code>qou-m7py</code>.</li>
+<li><strong><code>aK_via_lp_dual_full</code></strong> — LP collapses to the trivial point, <code>y0* = -0.0</code>
+on all six atoms. <code>qou-fu8c</code>.</li>
+</ol>
+<p>In each the live content is the two-row block and the right object is on the
+quotient. That is a design decision for the owner, not a mechanical sweep —
+which is exactly why it is class A and not part of this PR.</p>
+<h2>Residual honesty — the count is a LOWER BOUND</h2>
+<p>Only <strong>10 of 64</strong> changed witnesses declare a <code>markov_convention</code> field. The
+detector keys on <code>y_λ</code> tables; a convention-dependent quantity that is not a
+<code>y_λ</code> table (<code>tr_M</code>, <code>z</code>, and everything derived) is invisible to it, because a
+bare trace value looks identical under either convention. Nothing syntactic
+fixes that — only producer provenance can. <code>qou-ng7j</code>.</p>
+<p>So "39" and "72" are both lower bounds of unknown slack. The <em>comparison</em>
+between them is still sound (same detector, same corpus), which is what the
+merge decision rests on.</p>
+<h2>Definition of done for this bean</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <code>markov_convention</code> provenance on every witness a producer writes
+(turns the lower bound into a total) — <code>qou-ng7j</code></li>
+<li class="task-list-item"><input type="checkbox" disabled> class A resolved: <code>qou-w8zz</code> + <code>qou-m7py</code> + <code>qou-fu8c</code> share one quotient
+construction</li>
+<li class="task-list-item"><input type="checkbox" disabled> the 6 remaining orphans (<code>chi-*-matrix-m</code>) — need the <code>hecke-engine</code> CLI,
+not a Python producer</li>
+</ul>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Premise has MOVED but the bean is not closed. Its 'class A (gram.py)
+documented blocked' no longer holds -- <code>pyhecke.gram</code> is convention D and the
+registry's <code>intra_module_split_waivers</code> is EMPTY with a note saying the split
+is closed. What survives is its definition of 'complete', which is now
+answerable. Live, and cheap: re-read it against the registry.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-10-10: all three done-when items re-measured on <code>main</code> <code>ac111c1814</code></h2>
+<p>§9 of the status doc marked this LIVE-and-cheap because the class-A premise had
+moved. It has. Each box below is measured, not read off a sibling bean.</p>
+<h3>Class A — <strong>2 of 3 resolved, and <code>gram.py</code> resolved HONESTLY</strong></h3>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>bean</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyhecke/gram.py</code> singular under D</td>
+<td><code>qou-w8zz</code></td>
+<td><strong><code>completed</code></strong></td>
+</tr>
+<tr>
+<td><code>hecke-engine/src/gram.rs</code> <code>TR_M[5]=z³</code> bug load-bearing</td>
+<td><code>qou-m7py</code></td>
+<td><code>todo</code></td>
+</tr>
+<tr>
+<td><code>aK_via_lp_dual_full</code> LP collapses</td>
+<td><code>qou-fu8c</code></td>
+<td><strong><code>completed</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>gram.py</code> is now convention D and <strong><code>G_INV</code> is GONE rather than rebound</strong> — read
+at the source, lines 19–20 and 107: <em>"<code>G_INV</code> is GONE rather than renamed — under
+D the form is singular"</em>, and <em>"<code>G_INV</code> is left UNDEFINED rather than rebound."</em>
+That is the right resolution and not the one this bean feared: the module does
+not compute an inverse from rounding noise and export it, and the one test that
+broke is an assertion <code>G @ G_INV ≈ I</code>, <em>"an identity convention D makes FALSE —
+the test reporting the mathematics correctly."</em> The 90-line banner this bean
+cites has become a 150-line historical record carrying both conventions'
+eigenvalues (C: <code>−0.855067, +0.101797, +0.855067×3, +3.476950</code>; D: <code>−0.752702, 0.000000, +0.752702×3, +4.230339</code> — the explicit zero is the radical).</p>
+<p>So <strong>the only class-A item left is the Rust side</strong>, <code>qou-m7py</code>.</p>
+<h3>Done-when #1 (<code>markov_convention</code> provenance) — 1.3 %, and the field is UNVOCABULARIED</h3>
+<p>The bean's figure was <em>"only 10 of 64 changed witnesses declare a
+<code>markov_convention</code> field"</em>. Corpus-wide it is far worse, and there is a second
+defect the bean does not name. Scanned all <strong>3510</strong> non-<code>_deprecated</code>
+<code>computations/**/*.witness.json</code>:</p>
+<pre><code>declaring markov_convention anywhere : 44  (1.3 %)
+distinct spellings                   : 23   for 4 states
+bare "D"                             : 13
+</code></pre>
+<p><strong>A free-text field cannot turn a lower bound into a total</strong>, which is what
+this bean's done-when asks of it. The 23 spellings include <code>"D"</code>,
+<code>"D canonical"</code>, <code>"D (z = q^3/(q^2+1))"</code>, <code>"D  (z = q^3/(q^2+1))"</code> (double
+space), <code>"D — the ruled functional, z_D = q^3/(q^2+1)"</code>, <code>"D (N = 2)"</code>,
+<code>"both, compared — D canonical"</code>, <code>"n/a (counit only)"</code> and
+<code>"convention-free — no z is specialised"</code>.</p>
+<p><strong>And the one live consumer had a latent defect, now fixed.</strong>
+<code>per_observable_100x_status.py</code> — the L2 dashboard AGENTS.md directs readers to
+quote — compared the stamp character-for-character:</p>
+<pre><code>matched = str(conv).strip().upper() == CANONICAL_MARKOV_CONVENTION   # "D"
+</code></pre>
+<p>Measured: <strong>10 of the 11 spellings that MEAN convention D</strong> classified as
+<code>INHERITED_C</code>, i.e. a correctly-stamped <em>canonical</em> artifact reported as
+carrying the <em>excised</em> convention, on the headline dashboard. It has never
+fired wrongly only because the cache it reads carries the bare <code>"C"</code>, which the
+old check got right — <strong>zero wrong verdicts is not a sound check</strong> (taxonomy row
+34). The moment <code>qou-cds1</code> lands and that cache is re-stamped with anything
+longer than one character, the dashboard calls the ruled result convention C.</p>
+<p>Fixed with <code>_normalise_markov_convention</code> + <code>MARKOV_CONVENTION_SPELLINGS</code> as
+fixtures (all 23 measured spellings, 0 FAIL). Deliberately conservative: an
+unrecognised spelling returns <code>"unparsed"</code>, never <code>D</code> and never <code>C</code>, so a new
+spelling fails loudly. Producer re-run: <strong>every number byte-identical</strong>, the one
+payload change being the new <code>cache_convention_normalised: "C"</code> field, and the
+live verdict correctly unchanged at <code>INHERITED_C</code>.</p>
+<h3>Done-when #3 (the <code>chi-*-matrix-m</code> orphans) — a CATEGORY ERROR, not an orphan set</h3>
+<p>The box reads <em>"the 6 remaining orphans (<code>chi-*-matrix-m</code>) — need the
+<code>hecke-engine</code> CLI, not a Python producer"</em>. Measured: there are <strong>11</strong>, not 6,
+and <strong>none of them is a convention orphan</strong>:</p>
+<pre><code>11 chi-*matrix-m witnesses; 11 carry NO markov_convention stamp
+                             0 carry a detectable z value (C or D)
+</code></pre>
+<p>That is correct, because <strong><code>χ_λ</code> is convention-free</strong>. <code>z</code> enters the Markov
+trace only through the weights — <code>tr_M = Σ_λ y_λ χ_λ</code> — so a character matrix
+has no Markov-parameter dependence. Confirmed at the producer rather than
+inferred: <code>chi_path_sum_seminormal.py</code> contains <strong>zero</strong> occurrences of <code>z</code>,
+<code>markov</code>, <code>ocneanu</code> or <code>y_lambda</code>. The <code>convention</code> field these witnesses <em>do</em>
+carry reads <code>"sign-only-crossings"</code> — a <strong>braid-word</strong> convention, a different
+axis.</p>
+<p>So #3 is not work on the C→D axis at all. Whether these should be produced by
+the Rust CLI is a real question; it is not this bean's.</p>
+<h3>Where that leaves "complete"</h3>
+<p>Of the three boxes: <strong>#2 is 2/3 done</strong> (only <code>qou-m7py</code> left), <strong>#3 is void on
+this axis</strong>, and <strong>#1 is the real remainder</strong> — and it is now a <em>vocabulary</em>
+problem rather than a coverage one. Coverage without a controlled vocabulary
+buys nothing, since the only consumer that reads the field could not parse 10
+of 11 D-spellings. Staying <code>todo</code> on #1 and #2; <code>qou-ng7j</code> carries the
+vocabulary half.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8280, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

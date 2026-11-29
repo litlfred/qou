@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gsi0",
+  "dcterms:title": "General-rank tau assignment + parabolic naturality square",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:34:51Z",
+  "dcterms:modified": "2026-07-25T20:44:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gsi0--general-rank-tau-assignment-parabolic-naturality-s.md"
+  },
+  "dcterms:description": ""
+}

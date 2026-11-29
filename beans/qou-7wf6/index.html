@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-0cyu G5 CLOSED: sum_j m_j(n)^2 = catalan n proved for general n by reflection + Vandermonde (qou-7wf6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7wf6",
+  "dcterms:title": "qou-0cyu G5 CLOSED: sum_j m_j(n)^2 = catalan n proved for general n by reflection + Vandermonde",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-21T15:41:24Z",
+  "dcterms:modified": "2026-08-21T15:41:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7wf6--qou-0cyu-g5-closed-sum-j-m-jn2-catalan-n-proved-fo.md"
+  },
+  "dcterms:description": "Branch `claude/tl-all-n-corank-2026-08-21`, PR #5360.\n\n## What closed\n\n`Σ_j m_j(n)² = catalan n` — bean `qou-0cyu` item **G5** — is proved for\ngeneral `n`, sorry-free, against Mathlib's own `catalan`.\n`QOU.Mathlib.ballot_sq_sum_catalan` in\n`content/quantum-observable-universe/lean/QOU/Mathlib/BallotNumbers.lean`.\n\nWired through actual hook-length SYT dimensions in the new\n`QOU/Mathlib/TwoRowDimCatalan.lean` (`dimHLF_two_row_sq_sum`), and to the\ncorank statement as `QOU.QBeta.MarkovGramDegenerate.corank_general`, which\nsupersedes `corank_three` / `_four` / `_five` (those wrote their two-row block\ndimensions out by hand and did not reach n = 6).\n\n22 new declarations, all `[propext, Classical.choice, Quot.sound]`, no\n`sorryAx`. `lean`-direct exit 0 against the real import cone; no `lake build`.\n\n## Why both of qou-0cyu's prices for G5 were wrong\n\nThe bean priced G5 first as \"pure combinatorics, easy\" (`qou-u2jg`), then\ncorrected itself to \"by RSK, and Mathlib has neither RSK nor pattern\navoidance — LARGE\", offering a direct induction on `ballot_succ_succ` as\nroute (b) to try first.\n\nRoute (b) does not close. The ballot recursion is LINEAR; the Catalan\nrecursion is a CONVOLUTION; squaring the first leaves cross terms\n`2 Σ_j m_j m_{j-1}` the second has no slot for. That is exactly why G2 —\nlinear in the `m_j` — does succumb to the same recursion and G5 does not.\n\nWhat closes it is a third route the bean did not consider: reflection plus\nVandermonde, no induction, no tableau.\n\n  1. run the sum over the FULL range k = 0..n+1, where Vandermonde\n     (`Nat.add_choose_eq`) evaluates all three pieces:\n     `Σ_k m_k(n)² = 2·C(2n,n) − 2·C(2n,n+1)`\n  2. `catalan n = C(2n,n) − C(2n,n+1)` from\n     `succ_mul_catalan_eq_centralBinom` + `Nat.choose_succ_right_eq`\n  3. `m_{n+1−k}(n) = −m_k(n)` folds the full sum to twice the half sum\n\nThe fold's fixed point is at odd `n`, and the summand vanishes there — which\nis `ballot_boundary_zero`, already proved for G2's parity split. One lemma\nresolves both.\n\nEvery ingredient was already in Mathlib at the pinned rev. Nothing needed\nadding.\n\n## Two things the corpus already had\n\nRecording these because in both cases the framing I was given assumed work\nthat was already done:\n\n1. **The two-row reduction is proved, not merely checkable.**\n   `QOU/Mathlib/SYTDimHLFPair.lean:29` — `dimHLF_pair` — proves\n   `dimHLF [a,b] = C(a+b,b) − C(a+b,b−1)` sorry-free, with a docstring saying\n   so. The numerical check I ran (`two_row_ballot_catalan_reduction.py`,\n   n ≤ 14) still earns its place as an independent control, but the wiring is\n   unconditional rather than numerically-supported.\n\n2. **n = 7 and n = 8 were already computed.**\n   `computations/probes/wenzl_level_two_vanishing.py` loops `range(1,9)` and\n   `range(3,9)`. Re-ran it: exit 0, witness byte-identical,\n   `[1, 10, 78, 588, 4611, 38890]`, with `y_λ = 0 ⟺ ℓ(λ) ≥ 3` verified\n   symbolically over ℚ(q) for n = 1..8.\n\n## What did NOT close, and what I would NOT claim\n\nNo Gram-rank measurement exists past n = 6. `corank_seven_value` /\n`corank_eight_value` say \"prediction\" in their docstrings; do not cite them as\nmeasurements. The n = 7 rank is 5040×5040 exact on an `O(n!²)`-to-build matrix.\n\nFull record: `docs/audits/2026-08-21-all-n-corank-catalan.md`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7wf6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-0cyu G5 CLOSED: sum_j m_j(n)^2 = catalan n proved for general n by reflection + Vandermonde</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7wf6--qou-0cyu-g5-closed-sum-j-m-jn2-catalan-n-proved-fo.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7wf6--qou-0cyu-g5-closed-sum-j-m-jn2-catalan-n-proved-fo.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7wf6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T15:41:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T15:41:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/tl-all-n-corank-2026-08-21</code>, PR #5360.</p>
+<h2>What closed</h2>
+<p><code>Σ_j m_j(n)² = catalan n</code> — bean <code>qou-0cyu</code> item <strong>G5</strong> — is proved for
+general <code>n</code>, sorry-free, against Mathlib's own <code>catalan</code>.
+<code>QOU.Mathlib.ballot_sq_sum_catalan</code> in
+<code>content/quantum-observable-universe/lean/QOU/Mathlib/BallotNumbers.lean</code>.</p>
+<p>Wired through actual hook-length SYT dimensions in the new
+<code>QOU/Mathlib/TwoRowDimCatalan.lean</code> (<code>dimHLF_two_row_sq_sum</code>), and to the
+corank statement as <code>QOU.QBeta.MarkovGramDegenerate.corank_general</code>, which
+supersedes <code>corank_three</code> / <code>_four</code> / <code>_five</code> (those wrote their two-row block
+dimensions out by hand and did not reach n = 6).</p>
+<p>22 new declarations, all <code>[propext, Classical.choice, Quot.sound]</code>, no
+<code>sorryAx</code>. <code>lean</code>-direct exit 0 against the real import cone; no <code>lake build</code>.</p>
+<h2>Why both of qou-0cyu's prices for G5 were wrong</h2>
+<p>The bean priced G5 first as "pure combinatorics, easy" (<code>qou-u2jg</code>), then
+corrected itself to "by RSK, and Mathlib has neither RSK nor pattern
+avoidance — LARGE", offering a direct induction on <code>ballot_succ_succ</code> as
+route (b) to try first.</p>
+<p>Route (b) does not close. The ballot recursion is LINEAR; the Catalan
+recursion is a CONVOLUTION; squaring the first leaves cross terms
+<code>2 Σ_j m_j m_{j-1}</code> the second has no slot for. That is exactly why G2 —
+linear in the <code>m_j</code> — does succumb to the same recursion and G5 does not.</p>
+<p>What closes it is a third route the bean did not consider: reflection plus
+Vandermonde, no induction, no tableau.</p>
+<ol>
+<li>run the sum over the FULL range k = 0..n+1, where Vandermonde
+(<code>Nat.add_choose_eq</code>) evaluates all three pieces:
+<code>Σ_k m_k(n)² = 2·C(2n,n) − 2·C(2n,n+1)</code></li>
+<li><code>catalan n = C(2n,n) − C(2n,n+1)</code> from
+<code>succ_mul_catalan_eq_centralBinom</code> + <code>Nat.choose_succ_right_eq</code></li>
+<li><code>m_{n+1−k}(n) = −m_k(n)</code> folds the full sum to twice the half sum</li>
+</ol>
+<p>The fold's fixed point is at odd <code>n</code>, and the summand vanishes there — which
+is <code>ballot_boundary_zero</code>, already proved for G2's parity split. One lemma
+resolves both.</p>
+<p>Every ingredient was already in Mathlib at the pinned rev. Nothing needed
+adding.</p>
+<h2>Two things the corpus already had</h2>
+<p>Recording these because in both cases the framing I was given assumed work
+that was already done:</p>
+<ol>
+<li>
+<p><strong>The two-row reduction is proved, not merely checkable.</strong>
+<code>QOU/Mathlib/SYTDimHLFPair.lean:29</code> — <code>dimHLF_pair</code> — proves
+<code>dimHLF [a,b] = C(a+b,b) − C(a+b,b−1)</code> sorry-free, with a docstring saying
+so. The numerical check I ran (<code>two_row_ballot_catalan_reduction.py</code>,
+n ≤ 14) still earns its place as an independent control, but the wiring is
+unconditional rather than numerically-supported.</p>
+</li>
+<li>
+<p><strong>n = 7 and n = 8 were already computed.</strong>
+<code>computations/probes/wenzl_level_two_vanishing.py</code> loops <code>range(1,9)</code> and
+<code>range(3,9)</code>. Re-ran it: exit 0, witness byte-identical,
+<code>[1, 10, 78, 588, 4611, 38890]</code>, with <code>y_λ = 0 ⟺ ℓ(λ) ≥ 3</code> verified
+symbolically over ℚ(q) for n = 1..8.</p>
+</li>
+</ol>
+<h2>What did NOT close, and what I would NOT claim</h2>
+<p>No Gram-rank measurement exists past n = 6. <code>corank_seven_value</code> /
+<code>corank_eight_value</code> say "prediction" in their docstrings; do not cite them as
+measurements. The n = 7 rank is 5040×5040 exact on an <code>O(n!²)</code>-to-build matrix.</p>
+<p>Full record: <code>docs/audits/2026-08-21-all-n-corank-catalan.md</code>.</p>
+
+</section>
+</body>
+</html>

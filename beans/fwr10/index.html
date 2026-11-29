@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>completeness pass over blocks that declare no prerequisites (fwr10)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr10",
+  "dcterms:title": "completeness pass over blocks that declare no prerequisites",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T03:35:00Z",
+  "dcterms:modified": "2026-10-04T15:17:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr10--the-completeness-pass-over-undeclared-prerequisites.md"
+  },
+  "dcterms:description": "Branch `claude/fwr10-completeness-pass-2026-08-10`. `fwr6` item 6.\n\nThe forward-reference arc was about edges that exist and point the wrong way.\nThis is the opposite defect: dependencies a reader needs that `uses[]` never\ndeclares. It is the `uses-editorial-completeness` axis.\n\n**Scoped by evidence, and it is much smaller than feared.** 510 blocks declare\nno prerequisites, but only **110** name another block in their own prose, and\n**41** name three or more. The other 400 name nobody — which is what a genuine\nstandalone looks like, and most of them will be exactly that.\n\n| prose refs, none declared | blocks |\n|---|---|\n| 3 or more | 41 |\n| 1-2 | 69 |\n| none | 400 |\n\nAmong the 110, the kinds skew as you would expect if this is real: 37 prose, 27\nremark, 22 proposition, 7 definition, 5 proof. A `-proof` block with an empty\n`uses[]` is already an anomaly — proofs conventionally declare their parent.\n\n**The prose-reference count prioritises a reading. It is never a source to\npopulate from.** Inferring `uses[]` from prose mentions is the failure the axis\nexists to prevent, and a mention is a weaker claim than \"the reader must go read\nthat first\". `fwr5` rejected two of its eight candidates on exactly that\ndistinction — relatedness is not dependency.\n\nStandard of evidence, from `fwr5` and `fwr7`: adding an edge asserts a reader\nmust go elsewhere first, so it carries a real burden, and one reading is not the\nbar. `fwr7`'s two independent readers overturned eight of eight proposals that a\nsingle earlier reader had reported.\n\n---\n\n**Status 2026-08-15: readings done, verification incomplete, nothing applied.**\n\nThree readers covered the 41 high-signal blocks and returned **22\ncorrectly-empty, 19 add, 37 proposed additions** — 0 unresolvable targets, 4\nthat would create a forward reference, 0 already transitively reachable.\n\nThe adversarial pass over those 37 **failed on the weekly API limit** partway\nthrough. So every proposed addition has exactly one reading behind it, which is\nbelow the standard `uses-editorial-review` now carries, and **nothing was\napplied**. That is the correct state, not a stalled one.\n\n## `prn1` compromises four of the correctly-empty verdicts\n\n`prn1` established that two bulk prunes destroyed reachability for 856 edges,\n785 still lost. Sibling parity — \"every member of this family declares nothing,\nso declaring here would be the anomaly\" — cannot survive that, because a bulk\nedit produces parity by construction.\n\nCross-checking the 22 `correctly-empty` verdicts against the prune-damage list:\n**5 sit on blocks the prune stripped edges from.** Four need re-examination:\n\n| block | edges the prune removed | verdict rested on |\n|---|---|---|\n| `rem:bsd-surreal-bound` | 10 | sibling parity across the five-member family |\n| `rem:rh-surreal-bound` | 9 | sibling parity, called \"unanimous\" |\n| `rem:yang-mills-surreal-bound` | 8 | \"same template and same judgement as bsd\" |\n| `rem:archimedean-stpart-strategy` | 7 | anchor declared via `interprets`, redundancy |\n\nThe fifth, `def:adelic-substrate`, **stands**. Its reader did not use parity —\nit found the owner decision in `78a570365d` that removed the edge deliberately\nto break a mutual pair, and noted that restoring it re-opens a cycle. Right\nanswer, for a reason the prune cannot undermine.\n\n**17 of 22 are untouched**, so the readings were mostly sound and the damage is\nconcentrated exactly where `prn1` predicted it would be.\n\n## What remains\n\n1. Re-verify the 37 additions with two readers who cannot see each other.\n2. Re-read the four blocks above **without** the parity argument, checking the\n   family's history first.\n3. Only then apply. `prn1`'s restoration is the larger, separate question."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/fwr10/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>completeness pass over blocks that declare no prerequisites</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr10--the-completeness-pass-over-undeclared-prerequisites.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr10--the-completeness-pass-over-undeclared-prerequisites.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr10</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T03:35:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:17:59Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/fwr10-completeness-pass-2026-08-10</code>. <code>fwr6</code> item 6.</p>
+<p>The forward-reference arc was about edges that exist and point the wrong way.
+This is the opposite defect: dependencies a reader needs that <code>uses[]</code> never
+declares. It is the <code>uses-editorial-completeness</code> axis.</p>
+<p><strong>Scoped by evidence, and it is much smaller than feared.</strong> 510 blocks declare
+no prerequisites, but only <strong>110</strong> name another block in their own prose, and
+<strong>41</strong> name three or more. The other 400 name nobody — which is what a genuine
+standalone looks like, and most of them will be exactly that.</p>
+<table>
+<thead>
+<tr>
+<th>prose refs, none declared</th>
+<th>blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 or more</td>
+<td>41</td>
+</tr>
+<tr>
+<td>1-2</td>
+<td>69</td>
+</tr>
+<tr>
+<td>none</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+<p>Among the 110, the kinds skew as you would expect if this is real: 37 prose, 27
+remark, 22 proposition, 7 definition, 5 proof. A <code>-proof</code> block with an empty
+<code>uses[]</code> is already an anomaly — proofs conventionally declare their parent.</p>
+<p><strong>The prose-reference count prioritises a reading. It is never a source to
+populate from.</strong> Inferring <code>uses[]</code> from prose mentions is the failure the axis
+exists to prevent, and a mention is a weaker claim than "the reader must go read
+that first". <code>fwr5</code> rejected two of its eight candidates on exactly that
+distinction — relatedness is not dependency.</p>
+<p>Standard of evidence, from <code>fwr5</code> and <code>fwr7</code>: adding an edge asserts a reader
+must go elsewhere first, so it carries a real burden, and one reading is not the
+bar. <code>fwr7</code>'s two independent readers overturned eight of eight proposals that a
+single earlier reader had reported.</p>
+<hr>
+<p><strong>Status 2026-08-15: readings done, verification incomplete, nothing applied.</strong></p>
+<p>Three readers covered the 41 high-signal blocks and returned <strong>22
+correctly-empty, 19 add, 37 proposed additions</strong> — 0 unresolvable targets, 4
+that would create a forward reference, 0 already transitively reachable.</p>
+<p>The adversarial pass over those 37 <strong>failed on the weekly API limit</strong> partway
+through. So every proposed addition has exactly one reading behind it, which is
+below the standard <code>uses-editorial-review</code> now carries, and <strong>nothing was
+applied</strong>. That is the correct state, not a stalled one.</p>
+<h2><code>prn1</code> compromises four of the correctly-empty verdicts</h2>
+<p><code>prn1</code> established that two bulk prunes destroyed reachability for 856 edges,
+785 still lost. Sibling parity — "every member of this family declares nothing,
+so declaring here would be the anomaly" — cannot survive that, because a bulk
+edit produces parity by construction.</p>
+<p>Cross-checking the 22 <code>correctly-empty</code> verdicts against the prune-damage list:
+<strong>5 sit on blocks the prune stripped edges from.</strong> Four need re-examination:</p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>edges the prune removed</th>
+<th>verdict rested on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rem:bsd-surreal-bound</code></td>
+<td>10</td>
+<td>sibling parity across the five-member family</td>
+</tr>
+<tr>
+<td><code>rem:rh-surreal-bound</code></td>
+<td>9</td>
+<td>sibling parity, called "unanimous"</td>
+</tr>
+<tr>
+<td><code>rem:yang-mills-surreal-bound</code></td>
+<td>8</td>
+<td>"same template and same judgement as bsd"</td>
+</tr>
+<tr>
+<td><code>rem:archimedean-stpart-strategy</code></td>
+<td>7</td>
+<td>anchor declared via <code>interprets</code>, redundancy</td>
+</tr>
+</tbody>
+</table>
+<p>The fifth, <code>def:adelic-substrate</code>, <strong>stands</strong>. Its reader did not use parity —
+it found the owner decision in <code>78a570365d</code> that removed the edge deliberately
+to break a mutual pair, and noted that restoring it re-opens a cycle. Right
+answer, for a reason the prune cannot undermine.</p>
+<p><strong>17 of 22 are untouched</strong>, so the readings were mostly sound and the damage is
+concentrated exactly where <code>prn1</code> predicted it would be.</p>
+<h2>What remains</h2>
+<ol>
+<li>Re-verify the 37 additions with two readers who cannot see each other.</li>
+<li>Re-read the four blocks above <strong>without</strong> the parity argument, checking the
+family's history first.</li>
+<li>Only then apply. <code>prn1</code>'s restoration is the larger, separate question.</li>
+</ol>
+
+</section>
+</body>
+</html>

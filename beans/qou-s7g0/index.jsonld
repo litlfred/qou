@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s7g0",
+  "dcterms:title": "GAP: lambda_scale_homflypt_skein_recursion_probe imports a module that does not exist",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T15:43:19Z",
+  "dcterms:modified": "2026-08-30T17:27:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a1lw/",
+    "dcterms:identifier": "qou-a1lw",
+    "dcterms:title": "Session: drain the OLD-MUON (CODATA 2018) B-population witnesses"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s7g0--gap-lambda-scale-homflypt-skein-recursion-probe-im.md"
+  },
+  "dcterms:description": "computations/probes/lambda_scale_homflypt_skein_recursion_probe.py fails with ModuleNotFoundError: No module named 'lambda_scale_alt_g_skein_polynomial_direct'. Verified: that module exists NOWHERE in the tree; the only occurrences of the name are three docstring mentions inside the failing file itself, describing it as the 'Strategy G predecessor'. Either it was deleted or it was never committed. Its witness carries the OLD-MUON value B and cannot be drained until this is resolved. Found by the B-population sweep, PR #5889.\n\n\n## 2026-08-30 — CLOSED. Rebuilt from in-repo compute; the muon-B witness drained\n\n`homflypt_borromean_at_az` now lives in `computations/homflypt_engine.py`\n(`b4e2be5517`) and the probe imports it from there.\n\n**Derived, not transcribed.** `homflypt_from_braid` refuses `n_strands >= 3` by\ndesign and names its own replacement in the refusal message, so the new function\ndelegates to `homfly_skein_braid.homfly([1,-2,1,-2,1,-2], 3)`:\n\n    P = v^-2 z^-2 - v^-2 z^2 - 2 z^-2 + 2 z^2 + z^4 + v^2 z^-2 - v^2 z^2\n\n**Convention measured, not assumed.** The engine is in `(v, z)`, the caller asks\nfor `(a, z)`, and `a = 1/v` is the other live convention. Calibrated against the\nprobe's OWN inline trefoil `2a^2 - a^4 + a^2 z^2`: the skein route returns\n`{(2,0):2, (2,2):1, (4,0):-1}`, identical term-for-term under **a = v**, and\nnumerically `-2.218075` vs `0.6146987` at `(1.7, 0.35)` separates them.\n\n**Independent check.** The Borromean rings are amphichiral ⇒ `P(v,z) = P(1/v,z)`.\nThe result satisfies it exactly (`coeff(i,j) == coeff(-i,j)` every term) and\nnumerically to 18 digits. A wrong braid word or variable map would not be\nsymmetric — this is a check on the answer, not a restatement of how it was built.\n\n**The drain this bean was blocking:**\n\n    committed  1.1099785955541805752815940796095   muon pin B (CODATA 2018)\n    fresh      1.1099785827513808075916690956108   proton, q0Anchor: proton\n\nVerdict unchanged — both PSLQ searches still find no informative relation, which\nis the confirmatory negative the probe exists to record.\n\n**Bonus defect, and a general lesson.** The first successful run warned that 2\nraw float64 fields would enter the witness (`computed=float(not any_relation)`).\nFixed at the producer, not baselined. **An unrunnable producer hides its\nprecision defects along with everything else** — this one was invisible to the\nNO-FLOAT64 ratchet for as long as it could not execute, so the runnability\nbacklog and the precision backlog overlap more than either audit reports."
+}

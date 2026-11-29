@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ylambda-sign-content-threshold witness asserts PASS on main; the producer now returns FAIL (qou-ulxr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ulxr",
+  "dcterms:title": "ylambda-sign-content-threshold witness asserts PASS on main; the producer now returns FAIL",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T12:15:31Z",
+  "dcterms:modified": "2026-08-25T19:18:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ulxr--ylambda-sign-content-threshold-witness-asserts-pas.md"
+  },
+  "dcterms:description": "CONFIRMED 2026-08-25, measured on main. Audit:\ndocs/audits/2026-08-25-ylambda-threerow-frame-audit.md (state 3)\n\nCOMMITTED on main, computations/deltalambda/ylambda-sign-content-threshold.witness.json:\n\n    rule_holds_all_partitions   computed 1  expected 1  passed TRUE\n    no_threshold_degeneracy     computed 1  expected 1  passed TRUE\n    by_n n_negative_y = 0, 0, 1, 1, 3, 4, 8, 10   (n = 2..9)\n\nRE-RUN on main today, same producer, nothing changed:\n\n    rule_holds_all_partitions   computed 0  expected 1  passed FALSE\n    no_threshold_degeneracy     computed 0  expected 1  passed FALSE\n    RESULT: FAILED -- the rule as stated is wrong.\n\nEvery mismatch reads `predicted=1 measured=-1 y=0.0`: the \"measured sign\" is\ntaken of a value that is EXACTLY ZERO.\n\nWHY. The probe's thesis -- sign(y_lambda) is a content-threshold parity -- is a\nstatement about a sign structure convention D removed. Under D the Wenzl level\nis r = 2, so y_lambda = 0 for every partition with three or more rows: 25 of the\n30 partitions of 9, and NONE negative. The committed `10 negative at n=9` is\nexactly the convention-C count.\n\nWHY IT MATTERS MORE THAN THE OTHER INSTANCES. A passing assertion is what the QA\npipeline reads as evidence. main currently carries a green assertion for a claim\nits own producer refutes, and nothing marks the committed numbers as C-frame.\n\nNOT REPAIRED HERE, deliberately. The honest repair is a judgement about what the\nprobe was FOR, not a regeneration: re-running lands a witness recording FAILED,\nwhich is truthful but leaves a dead probe asserting a dead rule. Either\n\n  1. retire it and record that the content-threshold parity was a C-frame\n     phenomenon, or\n  2. restate the rule for the two-row stratum where sign(y_lambda) still has\n     content, and re-derive.\n\nSibling instances of the same class, separate beans: qou-qdtk\n(threerow_qcross_trend_probe -- D arithmetic under a C narrative), qou-58w3\n(he4-two-row-dominance pins a C-era 866/1000).\n\nRelated but NOT this: threerow-sign-crossing and threerow-4he-completion are\nstate 2 -- stale C records whose producers now return zero, verdict INVERTS\n(committed: deuteron crosses sign at q = 1.0537; live: object identically zero,\nno crossing). Their re-run assertions all PASS, because they check internal\nconsistency rather than whether the object is nonzero, so a naive regeneration\nlands a green witness with vacuous content. Whoever drains those should decide\nbetween re-running and retiring, not default to re-running.\n\n\n## RESOLVED 2026-08-25 — PR #5780 (pending merge)\n\nBoth dispositions were evaluated by measurement rather than judgement, and option 2\n(restate for the two-row stratum) **does not exist**. Two independent reasons:\n\n1. **The threshold lands exactly ON the content lattice under D** — the reason this bean\n   did not have, and logically prior to the `y_λ = 0` one. `r = 2` ⇒ `Q^r = Q²` ⇒\n   `c* = −2` EXACTLY, an attainable content (row 3, col 1 of every `ℓ ≥ 3` diagram), where\n   `Q²·Q^{−2} = 1` exactly. Measured margin **0.0, not small**, at every `n = 3..12`. That\n   is `wenzl_sign`'s `hnd` hypothesis failing — its docstring: *\"without which the parity\n   is genuinely undefined, not merely hard to prove.\"* Under C, `c* ≈ −2.5995` is off-lattice\n   and the rule is well-posed.\n2. **Vacuous where still well-posed** — min content on `ℓ ≤ 2` is `−1`, threshold needs\n   `≤ −3`: 0 deep cells at every `n = 2..12`, all survivors positive. The discriminating\n   power required `ℓ ≥ 4` (58 of 70 annihilated blocks at n=12 have `P > 0`; 0 of 7\n   survivors).\n\nProducer rewritten as a retirement record — asserts the four D-frame facts, keeps the\nC measurement in `convention_c_record` rather than deleting it. Witness regenerated;\nmain no longer carries a false green.\n\n**Lean untouched, not refuted**: generic in `Q`/`QR`, sorry-free, premise unsatisfiable\nunder D. Two docstring scope corrections only, no proof change.\n\nCorrection to my own work here: the partition total for `n = 2..12` is **270**, not the\n240 I first wrote in the producer docstring."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ulxr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>ylambda-sign-content-threshold witness asserts PASS on main; the producer now returns FAIL</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ulxr--ylambda-sign-content-threshold-witness-asserts-pas.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ulxr--ylambda-sign-content-threshold-witness-asserts-pas.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ulxr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T12:15:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T19:18:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>CONFIRMED 2026-08-25, measured on main. Audit:
+docs/audits/2026-08-25-ylambda-threerow-frame-audit.md (state 3)</p>
+<p>COMMITTED on main, computations/deltalambda/ylambda-sign-content-threshold.witness.json:</p>
+<pre><code>rule_holds_all_partitions   computed 1  expected 1  passed TRUE
+no_threshold_degeneracy     computed 1  expected 1  passed TRUE
+by_n n_negative_y = 0, 0, 1, 1, 3, 4, 8, 10   (n = 2..9)
+</code></pre>
+<p>RE-RUN on main today, same producer, nothing changed:</p>
+<pre><code>rule_holds_all_partitions   computed 0  expected 1  passed FALSE
+no_threshold_degeneracy     computed 0  expected 1  passed FALSE
+RESULT: FAILED -- the rule as stated is wrong.
+</code></pre>
+<p>Every mismatch reads <code>predicted=1 measured=-1 y=0.0</code>: the "measured sign" is
+taken of a value that is EXACTLY ZERO.</p>
+<p>WHY. The probe's thesis -- sign(y_lambda) is a content-threshold parity -- is a
+statement about a sign structure convention D removed. Under D the Wenzl level
+is r = 2, so y_lambda = 0 for every partition with three or more rows: 25 of the
+30 partitions of 9, and NONE negative. The committed <code>10 negative at n=9</code> is
+exactly the convention-C count.</p>
+<p>WHY IT MATTERS MORE THAN THE OTHER INSTANCES. A passing assertion is what the QA
+pipeline reads as evidence. main currently carries a green assertion for a claim
+its own producer refutes, and nothing marks the committed numbers as C-frame.</p>
+<p>NOT REPAIRED HERE, deliberately. The honest repair is a judgement about what the
+probe was FOR, not a regeneration: re-running lands a witness recording FAILED,
+which is truthful but leaves a dead probe asserting a dead rule. Either</p>
+<ol>
+<li>retire it and record that the content-threshold parity was a C-frame
+phenomenon, or</li>
+<li>restate the rule for the two-row stratum where sign(y_lambda) still has
+content, and re-derive.</li>
+</ol>
+<p>Sibling instances of the same class, separate beans: qou-qdtk
+(threerow_qcross_trend_probe -- D arithmetic under a C narrative), qou-58w3
+(he4-two-row-dominance pins a C-era 866/1000).</p>
+<p>Related but NOT this: threerow-sign-crossing and threerow-4he-completion are
+state 2 -- stale C records whose producers now return zero, verdict INVERTS
+(committed: deuteron crosses sign at q = 1.0537; live: object identically zero,
+no crossing). Their re-run assertions all PASS, because they check internal
+consistency rather than whether the object is nonzero, so a naive regeneration
+lands a green witness with vacuous content. Whoever drains those should decide
+between re-running and retiring, not default to re-running.</p>
+<h2>RESOLVED 2026-08-25 — PR #5780 (pending merge)</h2>
+<p>Both dispositions were evaluated by measurement rather than judgement, and option 2
+(restate for the two-row stratum) <strong>does not exist</strong>. Two independent reasons:</p>
+<ol>
+<li><strong>The threshold lands exactly ON the content lattice under D</strong> — the reason this bean
+did not have, and logically prior to the <code>y_λ = 0</code> one. <code>r = 2</code> ⇒ <code>Q^r = Q²</code> ⇒
+<code>c* = −2</code> EXACTLY, an attainable content (row 3, col 1 of every <code>ℓ ≥ 3</code> diagram), where
+<code>Q²·Q^{−2} = 1</code> exactly. Measured margin <strong>0.0, not small</strong>, at every <code>n = 3..12</code>. That
+is <code>wenzl_sign</code>'s <code>hnd</code> hypothesis failing — its docstring: <em>"without which the parity
+is genuinely undefined, not merely hard to prove."</em> Under C, <code>c* ≈ −2.5995</code> is off-lattice
+and the rule is well-posed.</li>
+<li><strong>Vacuous where still well-posed</strong> — min content on <code>ℓ ≤ 2</code> is <code>−1</code>, threshold needs
+<code>≤ −3</code>: 0 deep cells at every <code>n = 2..12</code>, all survivors positive. The discriminating
+power required <code>ℓ ≥ 4</code> (58 of 70 annihilated blocks at n=12 have <code>P > 0</code>; 0 of 7
+survivors).</li>
+</ol>
+<p>Producer rewritten as a retirement record — asserts the four D-frame facts, keeps the
+C measurement in <code>convention_c_record</code> rather than deleting it. Witness regenerated;
+main no longer carries a false green.</p>
+<p><strong>Lean untouched, not refuted</strong>: generic in <code>Q</code>/<code>QR</code>, sorry-free, premise unsatisfiable
+under D. Two docstring scope corrections only, no proof change.</p>
+<p>Correction to my own work here: the partition total for <code>n = 2..12</code> is <strong>270</strong>, not the
+240 I first wrote in the producer docstring.</p>
+
+</section>
+</body>
+</html>

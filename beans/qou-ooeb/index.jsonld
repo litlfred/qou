@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ooeb",
+  "dcterms:title": "LWC-2: duplicated-namespace warnings (53) — 'namespace QOU.Foo' + 'def QOU.Foo.bar' → 'def bar'; drop the redundant namespace prefix on the decl (QCltNonCommutative, MassEndomorphismConjecture, BBStratification, NonAbelianStokes, BorelRank, MostowRigidity, …)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-20T13:39:04Z",
+  "dcterms:modified": "2026-07-20T13:39:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ooeb--lwc-2-duplicated-namespace-warnings-53-namespace-q.md"
+  },
+  "dcterms:description": ""
+}

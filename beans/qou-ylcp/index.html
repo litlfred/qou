@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>y_lambda_two_row_cap_gate.py trips the import-time-dps ratchet on main (new_not_baselined 0 -&gt; 1) (qou-ylcp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ylcp",
+  "dcterms:title": "y_lambda_two_row_cap_gate.py trips the import-time-dps ratchet on main (new_not_baselined 0 -> 1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-28T16:32:49Z",
+  "dcterms:modified": "2026-08-28T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ylcp--y-lambda-two-row-cap-gate-trips-the-import-time-dp.md"
+  },
+  "dcterms:description": "`scripts/precision-gates.sh` is RED on `main` (measured 2026-08-28, not\nintroduced by any branch of mine -- confirmed by `git diff --name-only`).\n\n```\ncomputations/audits/y_lambda_two_row_cap_gate.py\n  L47: CAP_RATIO_MAX = mp.mpf(\"1e-30\")     <- module scope\n  L134: mp.mp.dps = 60                     <- precision raised only later\n```\n\nDefault mpmath dps is 15, so the threshold constant is built at 15 digits and\nthen compared against 60-dps quantities. Counted as\n`literal_findings 0 -> 1` and `new_not_baselined 0 -> 1` by\n`mpf_import_time_dps_audit`; `files_with_findings` 11 -> 12.\n\nLanded 2026-08-27 in `25e8f8c1d9` (\"gate(y_lambda): assert the convention-D\ntwo-row cap at the TABLE, not per consumer\").\n\n**Fix** is the one the audit itself prescribes: an idempotent\n`set_compute_dps()` at module scope ABOVE the constant. Do NOT baseline it --\n`AGENTS.md` is explicit that baselines drain, never grow.\n\nNot fixed here: different domain from the branch that found it\n(`claude/lean-orphan-sibling-drain-2026-08-28`, Lean siblings).\n\n## Also stale, same run\n\nFour committed audit witnesses under-report because new files landed that they\nhad not scanned. Fresh values, so the next agent need not spend the 3-minute\ngate run to learn them:\n\n| witness | committed | fresh |\n|---|---|---|\n| `witness-provenance-audit` | scanned 2838 / ok 2401 | 2840 / 2403 |\n| `mpf-import-time-dps-audit` | findings 11, literal 0 | 12, literal 1 |\n| `q0-value-drift-audit` | proton-pin 1745 | 1749 |\n| `witness-raw-float64--docs-audits-audit` | dirty 32 / fields 1178 | 33 / 1180 |\n\nRegenerating them is clean and mechanical; it was deliberately not carried on\nthe Lean branch.\n\n---\n\n## FIXED on main 2026-08-28 — `ad65db8d49`, by a sibling\n\n`fix(y_lambda gate): raise dps before the module-scope mpf, draining the\nratchet` (PR #5898) puts `set_compute_dps()` at module scope above\n`CAP_RATIO_MAX`, using the file's existing `_precision` import.\n\nVerified on main just now: `mpf_import_time_dps_audit` reports\n`literal 0 / expr 20`, **NEW files (not baselined) 0**, **REGRESSED 0** — the\n`new_not_baselined 0 -> 1` this bean names is back to 0. The gate itself still\nPASSes on all four rows.\n\nI independently wrote the same fix against `qou-stlw` and **dropped it during a\nrebase** in favour of this one, which is cleaner (it reuses the existing import\nrather than adding a second path to `qou_substrate`). Recorded so the two beans\nare not read as two separate fixes: there is one, and it is `ad65db8d49`.\n\n## Second half: ALSO not this branch's — main regenerates them on its own cadence\n\nThe sibling entry above is the record for the **ratchet** half; nothing below\nre-credits it.\n\nI picked this up intending to drain the **witness** half, did so, and then\n**dropped it** — a sibling had already established the better convention, in\n`ae0ef5dc1a` *(\"chore(diff hygiene): drop three audit witnesses this branch\nnever meant to touch\")*:\n\n> All three are self-describing audit outputs that measure the whole tree, so\n> what they carried here were measurements taken mid-rebase against a tree in\n> flux — **asserting them would have made this PR claim corpus counts it never\n> verified.** … Reset to main's versions, which main regenerates on its own\n> cadence.\n\nThat applies verbatim to what I had done. My drained copies asserted\n`Q0_OK 1017→1027`, `total_scanned 2840→2842` and so on, measured against a base\nthat moved 23 commits before the branch was ready — and the commit **conflicted\non its first rebase for exactly that reason**, which is the symptom the sibling\nnames. `main` does refresh them itself (`115e860ea3`, *\"chore(audits): refresh\nthree stale audit …\"*).\n\nSo **both halves of this bean were resolved elsewhere**, and the correct action\nfor a feature branch is to touch neither. Closing it as such.\n\nRe-measured on the way through, agreeing with the sibling's reading, and\nrecorded because the numbers are the evidence the ratchet really is drained:\n\n| | filed | now |\n|---|---:|---:|\n| proven lossy (literal arg) | 1 | **0** |\n| files affected | 12 | **11** |\n| NEW files (not baselined) | 1 | **0** |\n\n`scripts/precision-gates.sh` reports **\"All blocking precision gates green\"** —\nso the *second* RED this bean named (audits-tree raw-float64) has cleared too,\nwhich the sibling entry does not cover.\n\n**Lesson worth keeping.** This bean was three hours old and *both* its findings\nwere obsolete: the ratchet fixed by one sibling, the witness question settled\nby another's convention. Two agents also independently wrote the same ratchet\nfix, one dropping theirs on discovering the other. Re-measuring — and reading\nwhat siblings had already landed — is what kept this from being recorded as\nthree separate fixes and one unnecessary diff."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ylcp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>y_lambda_two_row_cap_gate.py trips the import-time-dps ratchet on main (new_not_baselined 0 -&gt; 1)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ylcp--y-lambda-two-row-cap-gate-trips-the-import-time-dp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ylcp--y-lambda-two-row-cap-gate-trips-the-import-time-dp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ylcp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-28T16:32:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-28T00:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>scripts/precision-gates.sh</code> is RED on <code>main</code> (measured 2026-08-28, not
+introduced by any branch of mine -- confirmed by <code>git diff --name-only</code>).</p>
+<pre><code>computations/audits/y_lambda_two_row_cap_gate.py
+  L47: CAP_RATIO_MAX = mp.mpf("1e-30")     &#x3C;- module scope
+  L134: mp.mp.dps = 60                     &#x3C;- precision raised only later
+</code></pre>
+<p>Default mpmath dps is 15, so the threshold constant is built at 15 digits and
+then compared against 60-dps quantities. Counted as
+<code>literal_findings 0 -> 1</code> and <code>new_not_baselined 0 -> 1</code> by
+<code>mpf_import_time_dps_audit</code>; <code>files_with_findings</code> 11 -> 12.</p>
+<p>Landed 2026-08-27 in <code>25e8f8c1d9</code> ("gate(y_lambda): assert the convention-D
+two-row cap at the TABLE, not per consumer").</p>
+<p><strong>Fix</strong> is the one the audit itself prescribes: an idempotent
+<code>set_compute_dps()</code> at module scope ABOVE the constant. Do NOT baseline it --
+<code>AGENTS.md</code> is explicit that baselines drain, never grow.</p>
+<p>Not fixed here: different domain from the branch that found it
+(<code>claude/lean-orphan-sibling-drain-2026-08-28</code>, Lean siblings).</p>
+<h2>Also stale, same run</h2>
+<p>Four committed audit witnesses under-report because new files landed that they
+had not scanned. Fresh values, so the next agent need not spend the 3-minute
+gate run to learn them:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>committed</th>
+<th>fresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>witness-provenance-audit</code></td>
+<td>scanned 2838 / ok 2401</td>
+<td>2840 / 2403</td>
+</tr>
+<tr>
+<td><code>mpf-import-time-dps-audit</code></td>
+<td>findings 11, literal 0</td>
+<td>12, literal 1</td>
+</tr>
+<tr>
+<td><code>q0-value-drift-audit</code></td>
+<td>proton-pin 1745</td>
+<td>1749</td>
+</tr>
+<tr>
+<td><code>witness-raw-float64--docs-audits-audit</code></td>
+<td>dirty 32 / fields 1178</td>
+<td>33 / 1180</td>
+</tr>
+</tbody>
+</table>
+<p>Regenerating them is clean and mechanical; it was deliberately not carried on
+the Lean branch.</p>
+<hr>
+<h2>FIXED on main 2026-08-28 — <code>ad65db8d49</code>, by a sibling</h2>
+<p><code>fix(y_lambda gate): raise dps before the module-scope mpf, draining the ratchet</code> (PR #5898) puts <code>set_compute_dps()</code> at module scope above
+<code>CAP_RATIO_MAX</code>, using the file's existing <code>_precision</code> import.</p>
+<p>Verified on main just now: <code>mpf_import_time_dps_audit</code> reports
+<code>literal 0 / expr 20</code>, <strong>NEW files (not baselined) 0</strong>, <strong>REGRESSED 0</strong> — the
+<code>new_not_baselined 0 -> 1</code> this bean names is back to 0. The gate itself still
+PASSes on all four rows.</p>
+<p>I independently wrote the same fix against <code>qou-stlw</code> and <strong>dropped it during a
+rebase</strong> in favour of this one, which is cleaner (it reuses the existing import
+rather than adding a second path to <code>qou_substrate</code>). Recorded so the two beans
+are not read as two separate fixes: there is one, and it is <code>ad65db8d49</code>.</p>
+<h2>Second half: ALSO not this branch's — main regenerates them on its own cadence</h2>
+<p>The sibling entry above is the record for the <strong>ratchet</strong> half; nothing below
+re-credits it.</p>
+<p>I picked this up intending to drain the <strong>witness</strong> half, did so, and then
+<strong>dropped it</strong> — a sibling had already established the better convention, in
+<code>ae0ef5dc1a</code> <em>("chore(diff hygiene): drop three audit witnesses this branch
+never meant to touch")</em>:</p>
+<blockquote>
+<p>All three are self-describing audit outputs that measure the whole tree, so
+what they carried here were measurements taken mid-rebase against a tree in
+flux — <strong>asserting them would have made this PR claim corpus counts it never
+verified.</strong> … Reset to main's versions, which main regenerates on its own
+cadence.</p>
+</blockquote>
+<p>That applies verbatim to what I had done. My drained copies asserted
+<code>Q0_OK 1017→1027</code>, <code>total_scanned 2840→2842</code> and so on, measured against a base
+that moved 23 commits before the branch was ready — and the commit <strong>conflicted
+on its first rebase for exactly that reason</strong>, which is the symptom the sibling
+names. <code>main</code> does refresh them itself (<code>115e860ea3</code>, <em>"chore(audits): refresh
+three stale audit …"</em>).</p>
+<p>So <strong>both halves of this bean were resolved elsewhere</strong>, and the correct action
+for a feature branch is to touch neither. Closing it as such.</p>
+<p>Re-measured on the way through, agreeing with the sibling's reading, and
+recorded because the numbers are the evidence the ratchet really is drained:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">filed</th>
+<th align="right">now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proven lossy (literal arg)</td>
+<td align="right">1</td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td>files affected</td>
+<td align="right">12</td>
+<td align="right"><strong>11</strong></td>
+</tr>
+<tr>
+<td>NEW files (not baselined)</td>
+<td align="right">1</td>
+<td align="right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>scripts/precision-gates.sh</code> reports <strong>"All blocking precision gates green"</strong> —
+so the <em>second</em> RED this bean named (audits-tree raw-float64) has cleared too,
+which the sibling entry does not cover.</p>
+<p><strong>Lesson worth keeping.</strong> This bean was three hours old and <em>both</em> its findings
+were obsolete: the ratchet fixed by one sibling, the witness question settled
+by another's convention. Two agents also independently wrote the same ratchet
+fix, one dropping theirs on discovering the other. Re-measuring — and reading
+what siblings had already landed — is what kept this from being recorded as
+three separate fixes and one unnecessary diff.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5u4a",
+  "dcterms:title": "Cite 0006051v1.pdf at rem:q-dilog-three-contexts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T16:12:30Z",
+  "dcterms:modified": "2026-11-21T13:32:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ysb7/",
+    "dcterms:identifier": "qou-ysb7",
+    "dcterms:title": "Cite queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5u4a--cite-0006051v1pdf-at-remq-dilog-three-contexts.md"
+  },
+  "dcterms:description": "rem:q-dilog-three-contexts currently states the F_p truncation and the Q_p/C_p convergence with zero citations; Besser Prop. 2.1 is the standard source for the q=1 finite/p-adic polylogarithm relation.\n\n**From the source**\n- Prop. 2.1 — For Li_n^{(p)}(z) := Li_n(z) - Li_n(z^p)/p^n one has Li_n^{(p)}(X) subset W, and Li_n^{(p)} reduces mod p to (1 - z^p)^{-1} li_n(z), where li_n(z) = sum_{k=1}^{p-1} z^k/k^n is the finite polylogarithm.\n  Use here: Gives the q=1 literature backing for rem:q-dilog-three-contexts' unsourced claim that the (p-1)-truncated F_p dilogarithm and the C_p-convergent dilogarithm are two faces of one object; makes explicit that the correct bridge carries a (1 - z^p)^{-1} factor and a Frobenius-twisted argument, neither of which the block currently records.\n- Cor. 2.2 — For a root of unity alpha in X, Li_n(alpha) lies in p^n W and p^{-n} Li_n(alpha) is congruent mod p to -li_n(sigma(alpha))/(1 - alpha).\n  Use here: The p-adic valuation of polylogarithms at roots of unity — the direct p-adic analogue of the cyclotomic values Li_3(zeta_5^k) that conj:bring-trilog-depth-3-witness and prop:cl3-zeta5-orbit-sum-identity manipulate archimedeanly. Usable as a remark noting that the orbit-sum relations have a p-adic shadow with a computable valuation, not as an input to any current derivation.\n\nSource: `library/arxiv-math-0006051v1/0006051v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-math-0006051v1/  ->  [besser2000]\n  Finite and p-adic polylogarithms\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [besser2000] as the citation key when you do it.\n\n### Progress (Round 60)\n- Formalized Lean 4 theorems, 80-dps mpmath probe, and 2-commit witness chain in PR #8315 (`bfd875bed8570b98aa208b007cb51288416e1d03`). Status kept `in-progress` pending PR merge.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8315, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — cite-remarks bean drain (thread \"Interpret citation remarks\", issue litlfred/qou#8806)\n\nrem:q-dilog-three-contexts now cites besser2000 Prop. 2.1, Cor. 2.2, scoped to q = 1; the q-deformed truncation and the v_p > 1/(p-1) threshold are recorded as not taken from the sources.\n\nDone on branch `claude/cite-remarks-2026-11-21` at 3b2491716; status stays in-progress until that branch merges.\nOwner-ruling check (docs/coordination/owner-rulings.md, main 2ae54ab40): no superseded premise found; this is a citation item and touches none of the photon, electron, trace, convention, chi or T(2,n_s) rulings.\n\nPR #8828 merged 2026-11-21 (rebased onto main as a8b394e108). Completed."
+}

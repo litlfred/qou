@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>binding-family producers crashed on mpf JSON serialization (magic-A / Kashaev / alpha-cluster / b-over-a) (qou-hqjf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hqjf",
+  "dcterms:title": "binding-family producers crashed on mpf JSON serialization (magic-A / Kashaev / alpha-cluster / b-over-a)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T23:41:50Z",
+  "dcterms:modified": "2026-08-15T23:42:35Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hqjf--binding-family-producers-crashed-on-mpf-json-seria.md"
+  },
+  "dcterms:description": "## What broke\n\nFour producers exited rc=1 with `TypeError: Object of type mpf is not JSON\nserializable`:\n\n    computations/magic_A_formula.py\n    computations/family_1_kashaev.py\n    computations/alpha/alpha_cluster_recursion.py\n    computations/b_over_a_v5_unified.py\n\nVerified PRE-EXISTING, not caused by the mass_table_ppb port (qou-3wqg): the\nsame failure reproduces in a worktree at `b393679b5~1`. Found while checking\nconsumers of the corrected ppb predictions on `claude/ppb-consumers-recheck`.\n\n## Cause: a half-migration nobody ran into\n\n`codata_constants.M_E_MEV` became an mpf. These modules kept importing knot\nvolumes through the back-compat f64 aliases in `knot_volumes.py` — whose own\ncomment names `magic_A_formula.py` and `alpha_cluster_recursion.py` as the\nconsumers those aliases were kept for. `m_e * Vol` then yielded an mpf that\n`json.dumps` refuses, and nothing had executed these since the constants moved.\n\n## Why `default=str` was the wrong fix\n\nAn mpf carrying ~16 honest digits, printed at OUTPUT_DPS, is float64 laundered\ninto a long decimal — the exact hazard the NO-FLOAT64 gates exist to catch. Each\nproducer instead took the migration `mass_table_ppb.py` already took: `_MPF`\nvolumes, mpf AME literals, `set_compute_dps()` at module scope BEFORE any\nmultiplication, and a `json.dumps(default=...)` hook routing mpf to\n`_precision.fmt`.\n\n## Side finding — a wrong knot volume, worth its own look\n\n`family_1_kashaev.py` hardcoded `Vol(8_11) = 8.28631808635811`. The canonical\n`knot_volumes` value is `8.2863168178065925881` (SnapPy HP 50-dps). They\ndisagree at the EIGHTH significant digit — not rounding. Every other 8_11 in the\nrepo already carries the canonical digits (`binding_link_volumes.py`,\n`he4_vol4_prediction_test_probe.py`, `binding-a3plus-full-theta-assembly`, the\ndeltalambda witnesses), so this literal was the lone outlier.\n\nEffect: tritium's family-1 B_pred moves -1.296e-6 MeV (-1.53e-7 relative).\nerr_pct vs AME is unchanged at every reported digit, so no conclusion moves.\n\nOPEN: the comment in `family_1_kashaev.py` cites `binding_ladder_catalog.py:48`\nand `d_inter_correction_test.py:57` as the source of these literals. Nobody has\nchecked whether the bad digits also sit in either of those, or whether some\nolder result was computed against 8.286318.\n\n## Result\n\n    raw-float64      NEW 0, REGRESSED 1 (rho-k only — qou-mnrd, needs >=24 GiB)\n    never-raises     NEW 0, REGRESSED 0    (11 -> 10 producers, 44 -> 42)\n    b-over-a-v5-unified          95 -> 0 raw float64\n    alpha-cluster-recursion      47 -> 0\n    canonical-mass-table-extended 24 -> 0\n\nAlso drained two structural constants written as floats: `rho_F` is a counting\nprefactor (2, not 2.0) and `paper_hard_floor_ppb` is a declared threshold (780,\nnot 780.0).\n\n`categorical_bypass_volmatch_demo.py` gained the `set_compute_dps()` it should\nhave had when I first lifted mass-table strings with `mp.mpf` last turn — the\nnever-raises gate flagged it as NEW, which is the gate working on my own change.\n\n## Not done\n\n`magic-A-formula.witness.json` and `family-1-kashaev.witness.json` are NOT\ntracked. PR #554 moved both to `computations/_deprecated/` as dead-exploratory\nand nothing consumes them; the `.py` files survive only because live code\nimports their functions. Running either now leaves an untracked file. Reviving a\ndeliberately pruned witness is a separate decision, not mine to make in passing.\n\nFixed on `claude/ppb-consumers-recheck` @ 4d852e5d4."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-hqjf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>binding-family producers crashed on mpf JSON serialization (magic-A / Kashaev / alpha-cluster / b-over-a)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hqjf--binding-family-producers-crashed-on-mpf-json-seria.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hqjf--binding-family-producers-crashed-on-mpf-json-seria.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hqjf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T23:41:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T23:42:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What broke</h2>
+<p>Four producers exited rc=1 with <code>TypeError: Object of type mpf is not JSON serializable</code>:</p>
+<pre><code>computations/magic_A_formula.py
+computations/family_1_kashaev.py
+computations/alpha/alpha_cluster_recursion.py
+computations/b_over_a_v5_unified.py
+</code></pre>
+<p>Verified PRE-EXISTING, not caused by the mass_table_ppb port (qou-3wqg): the
+same failure reproduces in a worktree at <code>b393679b5~1</code>. Found while checking
+consumers of the corrected ppb predictions on <code>claude/ppb-consumers-recheck</code>.</p>
+<h2>Cause: a half-migration nobody ran into</h2>
+<p><code>codata_constants.M_E_MEV</code> became an mpf. These modules kept importing knot
+volumes through the back-compat f64 aliases in <code>knot_volumes.py</code> — whose own
+comment names <code>magic_A_formula.py</code> and <code>alpha_cluster_recursion.py</code> as the
+consumers those aliases were kept for. <code>m_e * Vol</code> then yielded an mpf that
+<code>json.dumps</code> refuses, and nothing had executed these since the constants moved.</p>
+<h2>Why <code>default=str</code> was the wrong fix</h2>
+<p>An mpf carrying ~16 honest digits, printed at OUTPUT_DPS, is float64 laundered
+into a long decimal — the exact hazard the NO-FLOAT64 gates exist to catch. Each
+producer instead took the migration <code>mass_table_ppb.py</code> already took: <code>_MPF</code>
+volumes, mpf AME literals, <code>set_compute_dps()</code> at module scope BEFORE any
+multiplication, and a <code>json.dumps(default=...)</code> hook routing mpf to
+<code>_precision.fmt</code>.</p>
+<h2>Side finding — a wrong knot volume, worth its own look</h2>
+<p><code>family_1_kashaev.py</code> hardcoded <code>Vol(8_11) = 8.28631808635811</code>. The canonical
+<code>knot_volumes</code> value is <code>8.2863168178065925881</code> (SnapPy HP 50-dps). They
+disagree at the EIGHTH significant digit — not rounding. Every other 8_11 in the
+repo already carries the canonical digits (<code>binding_link_volumes.py</code>,
+<code>he4_vol4_prediction_test_probe.py</code>, <code>binding-a3plus-full-theta-assembly</code>, the
+deltalambda witnesses), so this literal was the lone outlier.</p>
+<p>Effect: tritium's family-1 B_pred moves -1.296e-6 MeV (-1.53e-7 relative).
+err_pct vs AME is unchanged at every reported digit, so no conclusion moves.</p>
+<p>OPEN: the comment in <code>family_1_kashaev.py</code> cites <code>binding_ladder_catalog.py:48</code>
+and <code>d_inter_correction_test.py:57</code> as the source of these literals. Nobody has
+checked whether the bad digits also sit in either of those, or whether some
+older result was computed against 8.286318.</p>
+<h2>Result</h2>
+<pre><code>raw-float64      NEW 0, REGRESSED 1 (rho-k only — qou-mnrd, needs >=24 GiB)
+never-raises     NEW 0, REGRESSED 0    (11 -> 10 producers, 44 -> 42)
+b-over-a-v5-unified          95 -> 0 raw float64
+alpha-cluster-recursion      47 -> 0
+canonical-mass-table-extended 24 -> 0
+</code></pre>
+<p>Also drained two structural constants written as floats: <code>rho_F</code> is a counting
+prefactor (2, not 2.0) and <code>paper_hard_floor_ppb</code> is a declared threshold (780,
+not 780.0).</p>
+<p><code>categorical_bypass_volmatch_demo.py</code> gained the <code>set_compute_dps()</code> it should
+have had when I first lifted mass-table strings with <code>mp.mpf</code> last turn — the
+never-raises gate flagged it as NEW, which is the gate working on my own change.</p>
+<h2>Not done</h2>
+<p><code>magic-A-formula.witness.json</code> and <code>family-1-kashaev.witness.json</code> are NOT
+tracked. PR #554 moved both to <code>computations/_deprecated/</code> as dead-exploratory
+and nothing consumes them; the <code>.py</code> files survive only because live code
+imports their functions. Running either now leaves an untracked file. Reviving a
+deliberately pruned witness is a separate decision, not mine to make in passing.</p>
+<p>Fixed on <code>claude/ppb-consumers-recheck</code> @ 4d852e5d4.</p>
+
+</section>
+</body>
+</html>

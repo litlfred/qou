@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-x631: g(t) is sublinear -- first-order genus expansion cannot give -0.164; use the integrated covariance (qou-h4fe)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h4fe",
+  "dcterms:title": "qou-x631: g(t) is sublinear -- first-order genus expansion cannot give -0.164; use the integrated covariance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T07:03:02Z",
+  "dcterms:modified": "2026-09-26T11:03:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h4fe--qou-x631-gt-is-sublinear-first-order-genus-expansi.md"
+  },
+  "dcterms:description": "Follows `qou-ml0m`, which reduced the conjecture to `ρ(k) = E_Q[Σ₃]/sd_P(Σ₃) ≤ 0`\nwith ρ ≈ −0.164. This asks what route `qou-t5m1` actually has to compute, and the\nanswer changes the shape of the work.\n\nEmbed `P ∝ (f^λ)²` and `Q ∝ (f^λ)³` in one family, `Q_t ∝ (f^λ)^{2+t}`, and set\n`g(t) = E_{Q_t}[Σ₃]/sd_P(Σ₃)`. Then `g(0) = 0` **exactly** (`qou-cze8`) and `g(1)`\nis the conjecture's quantity.\n\n## g is monotone decreasing and markedly sublinear\n\nMeasured 16 ≤ k ≤ 40:\n\n| | |\n|---|---|\n| `g'(0)` — linear response | **−0.245 ± 0.008** |\n| `g(1)` — the conjecture | **−0.164 ± 0.015** |\n\nA first-order expansion in the tilt predicts `g(1) = g'(0) = −0.245`; the truth is\n−0.164. **Linear response overshoots by ~50 %, and about a third of the answer is\nnonlinear.** It degrades further out — at k = 40, linear predicts `g(3) = −0.74`\nagainst an actual −0.374.\n\nSo: **a first-order Śniady genus expansion in the tilt cannot produce −0.164.** It\nwould produce roughly −0.245. That is worth knowing before starting rather than\nafter.\n\n## The reformulation that restores first order\n\nSince `d/dt E_{Q_t}[X] = Cov_{Q_t}(log f^λ, X)`,\n\n    E_Q[Σ₃]  =  ∫₀¹ Cov_{Q_t}(log f^λ, Σ₃) dt\n\nso the conjecture **follows from** the pointwise condition\n\n    Cov_{Q_t}(log f^λ, Σ₃) ≤ 0   for all t ∈ [0,1]\n\nverified here for every k and t tested (−0.245 at t = 0 rising to about −0.12 at\nt = 1, monotone in magnitude — which is exactly what makes g sublinear).\n\nThis is the useful shape. Each instance is a **covariance** — first order — so a\ngenus expansion applies at each t, and the nonlinearity that defeats the direct\nexpansion is absorbed into the t-integration instead of having to be expanded.\n\n**Sufficient, not equivalent.** An integral can be negative without its integrand\nbeing so, and the pointwise claim is checked numerically only.\n\n## Consistency with the earlier discrepancy\n\n`qou-ml0m` measured `Cov_P(log f, Σ₃)/E_Q[Σ₃] = 1.44 ± 0.19` and recorded the\nlinearisation as \"quantitatively wrong\" without explaining why. That ratio is\nexactly `g'(0)/g(1)`, and 0.245/0.164 = 1.49 — the same number from the other\nside, now with a mechanism (the integrand decays along the path) rather than as a\nbare discrepancy.\n\n## Two targets for a derivation\n\n- `g'(0) ≈ −0.245` — the Plancherel linear-response coefficient, a pure CLT-scale\n  covariance and the easier of the two.\n- `g(1) ≈ −0.164` — the conjecture's constant.\n\nHitting the first would be strong evidence a method is working before it is asked\nfor the second."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-h4fe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-x631: g(t) is sublinear -- first-order genus expansion cannot give -0.164; use the integrated covariance</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h4fe--qou-x631-gt-is-sublinear-first-order-genus-expansi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h4fe--qou-x631-gt-is-sublinear-first-order-genus-expansi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h4fe</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T07:03:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follows <code>qou-ml0m</code>, which reduced the conjecture to <code>ρ(k) = E_Q[Σ₃]/sd_P(Σ₃) ≤ 0</code>
+with ρ ≈ −0.164. This asks what route <code>qou-t5m1</code> actually has to compute, and the
+answer changes the shape of the work.</p>
+<p>Embed <code>P ∝ (f^λ)²</code> and <code>Q ∝ (f^λ)³</code> in one family, <code>Q_t ∝ (f^λ)^{2+t}</code>, and set
+<code>g(t) = E_{Q_t}[Σ₃]/sd_P(Σ₃)</code>. Then <code>g(0) = 0</code> <strong>exactly</strong> (<code>qou-cze8</code>) and <code>g(1)</code>
+is the conjecture's quantity.</p>
+<h2>g is monotone decreasing and markedly sublinear</h2>
+<p>Measured 16 ≤ k ≤ 40:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g'(0)</code> — linear response</td>
+<td><strong>−0.245 ± 0.008</strong></td>
+</tr>
+<tr>
+<td><code>g(1)</code> — the conjecture</td>
+<td><strong>−0.164 ± 0.015</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A first-order expansion in the tilt predicts <code>g(1) = g'(0) = −0.245</code>; the truth is
+−0.164. <strong>Linear response overshoots by ~50 %, and about a third of the answer is
+nonlinear.</strong> It degrades further out — at k = 40, linear predicts <code>g(3) = −0.74</code>
+against an actual −0.374.</p>
+<p>So: <strong>a first-order Śniady genus expansion in the tilt cannot produce −0.164.</strong> It
+would produce roughly −0.245. That is worth knowing before starting rather than
+after.</p>
+<h2>The reformulation that restores first order</h2>
+<p>Since <code>d/dt E_{Q_t}[X] = Cov_{Q_t}(log f^λ, X)</code>,</p>
+<pre><code>E_Q[Σ₃]  =  ∫₀¹ Cov_{Q_t}(log f^λ, Σ₃) dt
+</code></pre>
+<p>so the conjecture <strong>follows from</strong> the pointwise condition</p>
+<pre><code>Cov_{Q_t}(log f^λ, Σ₃) ≤ 0   for all t ∈ [0,1]
+</code></pre>
+<p>verified here for every k and t tested (−0.245 at t = 0 rising to about −0.12 at
+t = 1, monotone in magnitude — which is exactly what makes g sublinear).</p>
+<p>This is the useful shape. Each instance is a <strong>covariance</strong> — first order — so a
+genus expansion applies at each t, and the nonlinearity that defeats the direct
+expansion is absorbed into the t-integration instead of having to be expanded.</p>
+<p><strong>Sufficient, not equivalent.</strong> An integral can be negative without its integrand
+being so, and the pointwise claim is checked numerically only.</p>
+<h2>Consistency with the earlier discrepancy</h2>
+<p><code>qou-ml0m</code> measured <code>Cov_P(log f, Σ₃)/E_Q[Σ₃] = 1.44 ± 0.19</code> and recorded the
+linearisation as "quantitatively wrong" without explaining why. That ratio is
+exactly <code>g'(0)/g(1)</code>, and 0.245/0.164 = 1.49 — the same number from the other
+side, now with a mechanism (the integrand decays along the path) rather than as a
+bare discrepancy.</p>
+<h2>Two targets for a derivation</h2>
+<ul>
+<li><code>g'(0) ≈ −0.245</code> — the Plancherel linear-response coefficient, a pure CLT-scale
+covariance and the easier of the two.</li>
+<li><code>g(1) ≈ −0.164</code> — the conjecture's constant.</li>
+</ul>
+<p>Hitting the first would be strong evidence a method is working before it is asked
+for the second.</p>
+
+</section>
+</body>
+</html>

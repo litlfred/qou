@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6wlx",
+  "dcterms:title": "Lean for prop:frobenius-pairing-unique, central symmetric case",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:51Z",
+  "dcterms:modified": "2026-11-29T16:33:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6wlx--lean-for-propfrobenius-pairing-unique-central-symm.md"
+  },
+  "dcterms:description": "prop:frobenius-pairing-unique now assumes tau(A) f.g. projective and central and the two forms symmetric; the Lean frobeniusForm_unique_of_schur proves only the case A simple object / unit simple (which forces A ~ 1). Formalise the central symmetric case over generic CommRing R: lambda_2 = lambda_1(a .) with a central, hence scalar.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

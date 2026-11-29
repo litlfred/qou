@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VACUOUS: qbeta_phase_bar_parity_completeness_probe's two defect assertions cannot fail (qou-rjuj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rjuj",
+  "dcterms:title": "VACUOUS: qbeta_phase_bar_parity_completeness_probe's two defect assertions cannot fail",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T08:05:06Z",
+  "dcterms:modified": "2026-09-05T09:29:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rjuj--vacuous-qbeta-phase-bar-parity-completeness-probes.md"
+  },
+  "dcterms:description": "## 2026-08-30 — FIXED, and my own framing corrected\n\n**My framing in this bean's title was too strong.** I called the two assertions\n'vacuous'. Read against the probe's stated finding they are not a mistake: the\nprobe's whole conclusion is that the defect is INDEPENDENT of a --\n\n    'Hence for ANY bar-odd a, bar(a - u/2) + (a - u/2) = -u(1+q^2)/2,\n     IDENTICAL in C and D -- the defect is convention-independent.'\n\nso assertions that check that identity are checking the claim.\n\n**The real gap was narrower and is what I fixed.** The probe wrote\n\n    bar_phase = -a - (q**2 * u) / 2      # bar(a) = -a for both\n\ni.e. it SUBSTITUTED the assumption from its own comment. That made  cancel\nalgebraically, so the assertions held whether or not the assumption was true,\nand the one hypothesis carrying the content -- that each arm's  really is\nbar-odd -- was never tested.\n\nFix: compute bar(a) = a_of(1/q) per arm and assert bar(a) + a = 0 BEFORE using\nit. The assumption was in fact TRUE (C: 5.66e-73, D: 0.0, both under 1e-40), so\nthe probe's conclusion stands unchanged -- it is now checked rather than\nasserted.\n\n**Verified by mutation, not by eye.** Dropping the forced -h^2/4 projection from\nthe D arm makes it non-bar-odd; the probe then reports 'NOT BAR-ODD' with\nbar(a)+a = 0.0218531 and exits ASSERTIONS FAILED. Restored, it passes. So the\nnew check can fail, which is what distinguishes it from the version it\nreplaces.\n\n\n---\n\n## CLOSED 2026-09-05 — fix verified live and the probe re-run\n\nConfirmed on `main` `262ee53eeea`, `computations/qbeta/qbeta_phase_bar_parity_completeness_probe.py`:\n\n- **line 118** — the comment recording that the old code *substituted* `bar(a) = -a`;\n- **line 135** — `bar_a = a_of(1 / q)`, the bar involution actually applied;\n- **line 139-140** — `bar_phase = bar_a - (q**2 * u) / 2`, then `defect = bar_phase + phase`;\n- **line 143** — the `'bar-odd OK' / 'NOT BAR-ODD'` branch, i.e. the assumption is now a\n  test with a reachable failing side.\n\nRe-run here: **ASSERTIONS PASS**, exit 0.\n\nThe body's own framing correction stands and is the reusable part — the two\nassertions were not *vacuous*; the gap was narrower, that the one hypothesis\ncarrying content (each arm's `a` really is bar-odd) was never tested because the\nprobe substituted it from its own comment. The mutation test (dropping the forced\n`−h²/4` projection makes the D arm non-bar-odd; the probe then reports\n`bar(a)+a = 0.0218531` and exits ASSERTIONS FAILED) is what distinguishes the new\ncheck from the one it replaced, and is the right standard for this defect class.\n\nNot in scope, and not claimed closed by this: the probe's own output still ends\n`OPEN: whether F must be bar-even at all is NOT settled here.` That is a live\nmathematical question about the framework, not an assertion defect."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-rjuj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>VACUOUS: qbeta_phase_bar_parity_completeness_probe's two defect assertions cannot fail</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rjuj--vacuous-qbeta-phase-bar-parity-completeness-probes.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rjuj--vacuous-qbeta-phase-bar-parity-completeness-probes.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rjuj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T08:05:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:29:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-08-30 — FIXED, and my own framing corrected</h2>
+<p><strong>My framing in this bean's title was too strong.</strong> I called the two assertions
+'vacuous'. Read against the probe's stated finding they are not a mistake: the
+probe's whole conclusion is that the defect is INDEPENDENT of a --</p>
+<pre><code>'Hence for ANY bar-odd a, bar(a - u/2) + (a - u/2) = -u(1+q^2)/2,
+ IDENTICAL in C and D -- the defect is convention-independent.'
+</code></pre>
+<p>so assertions that check that identity are checking the claim.</p>
+<p><strong>The real gap was narrower and is what I fixed.</strong> The probe wrote</p>
+<pre><code>bar_phase = -a - (q**2 * u) / 2      # bar(a) = -a for both
+</code></pre>
+<p>i.e. it SUBSTITUTED the assumption from its own comment. That made  cancel
+algebraically, so the assertions held whether or not the assumption was true,
+and the one hypothesis carrying the content -- that each arm's  really is
+bar-odd -- was never tested.</p>
+<p>Fix: compute bar(a) = a_of(1/q) per arm and assert bar(a) + a = 0 BEFORE using
+it. The assumption was in fact TRUE (C: 5.66e-73, D: 0.0, both under 1e-40), so
+the probe's conclusion stands unchanged -- it is now checked rather than
+asserted.</p>
+<p><strong>Verified by mutation, not by eye.</strong> Dropping the forced -h^2/4 projection from
+the D arm makes it non-bar-odd; the probe then reports 'NOT BAR-ODD' with
+bar(a)+a = 0.0218531 and exits ASSERTIONS FAILED. Restored, it passes. So the
+new check can fail, which is what distinguishes it from the version it
+replaces.</p>
+<hr>
+<h2>CLOSED 2026-09-05 — fix verified live and the probe re-run</h2>
+<p>Confirmed on <code>main</code> <code>262ee53eeea</code>, <code>computations/qbeta/qbeta_phase_bar_parity_completeness_probe.py</code>:</p>
+<ul>
+<li><strong>line 118</strong> — the comment recording that the old code <em>substituted</em> <code>bar(a) = -a</code>;</li>
+<li><strong>line 135</strong> — <code>bar_a = a_of(1 / q)</code>, the bar involution actually applied;</li>
+<li><strong>line 139-140</strong> — <code>bar_phase = bar_a - (q**2 * u) / 2</code>, then <code>defect = bar_phase + phase</code>;</li>
+<li><strong>line 143</strong> — the <code>'bar-odd OK' / 'NOT BAR-ODD'</code> branch, i.e. the assumption is now a
+test with a reachable failing side.</li>
+</ul>
+<p>Re-run here: <strong>ASSERTIONS PASS</strong>, exit 0.</p>
+<p>The body's own framing correction stands and is the reusable part — the two
+assertions were not <em>vacuous</em>; the gap was narrower, that the one hypothesis
+carrying content (each arm's <code>a</code> really is bar-odd) was never tested because the
+probe substituted it from its own comment. The mutation test (dropping the forced
+<code>−h²/4</code> projection makes the D arm non-bar-odd; the probe then reports
+<code>bar(a)+a = 0.0218531</code> and exits ASSERTIONS FAILED) is what distinguishes the new
+check from the one it replaced, and is the right standard for this defect class.</p>
+<p>Not in scope, and not claimed closed by this: the probe's own output still ends
+<code>OPEN: whether F must be bar-even at all is NOT settled here.</code> That is a live
+mathematical question about the framework, not an assertion defect.</p>
+
+</section>
+</body>
+</html>

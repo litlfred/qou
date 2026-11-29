@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i7rk",
+  "dcterms:title": "theta-graph 2-loop candidate: promote-or-refute — phase-4 measure derivation + dressed-propagator inversion + sharper sigma_alpha watch",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-14T01:58:11Z",
+  "dcterms:modified": "2026-11-29T10:25:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i7rk--theta-graph-2-loop-candidate-promote-or-refute-pha.md"
+  },
+  "dcterms:description": "## Round 51 Formalization & 50-dps Witness (PR #8228)\n- [x] **Lean 4 Module (`0 sorry`, `0 axiom`, `0 vacuity`):** `folio/quantum-observable-universe/lean/QOU/AlphaEM/TwoLoopFlatTorusThetaAndWeightTriage.lean` (`penroseTheta_112_reduction`, `dressed_propagator_inversion_flips_c2`, `theta_graph_dictated_candidate_outside_two_sigma`).\n- [x] **50-dps Witness:** `computations/probes/round51-two-loop-flat-torus-theta-weight-and-peripheral-slope.witness.json` (`scriptHash: 879cd7fbcdb2`, `scriptCommitSha: bffc9aa954100eaed1adf1a81eb35fe56e86a5f2`).\n- [x] **PR:** `litlfred/qou#8228` (`https://github.com/litlfred/qou/pull/8228`, head SHA `8335ad54a1e5c4f7a61669fed19de6b0184f0a4d`).\n- [ ] **Reviewer-separated closure:** Kept at `status: in-progress`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

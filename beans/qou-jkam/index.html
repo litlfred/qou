@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lean-completeness: count the 14 mass-theory 'no sibling .lean' blocks by lean.ref RESOLUTION, not sibling presence (qou-jkam)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jkam",
+  "dcterms:title": "lean-completeness: count the 14 mass-theory 'no sibling .lean' blocks by lean.ref RESOLUTION, not sibling presence",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T02:14:49Z",
+  "dcterms:modified": "2026-09-04T02:53:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jkam--lean-completeness-count-the-14-mass-theory-no-sibl.md"
+  },
+  "dcterms:description": "Owner pick 2026-09-04 (option 2 of the qou-zmuu close-out). The wall-side re-adjudication (#6529) found that of 14 mass-theory blocks whose 2026-07-07 QA fail said 'sibling Lean file is missing', at least 11 have a .ts lean.ref that RESOLVES to a library declaration under lean/QOU/ (AGENTS.md s0a candidate 2, no-shadowing-stub rule). So 'missing sibling' was a resolution non-issue for most. This bean: for each of the 14 (plus the 3 class-C/other), resolve lean.ref mechanically (sibling -> library path -> grep fallback), record: resolves? decl present by exact name? sorry-free? statement shape matches .md? Produce a table and a follow-up list of the genuinely unformalised ones.\n\n\n\nRESULT 2026-09-04 (branch claude/lean-ref-resolution-qvalue-2026-09-04, PR #6554): 17/17 resolve to an existing declaration; 0/17 proof sorries in the resolved files (comments stripped — my first per-file counts 13/7/7/5/2/2/1 were docstring mentions, corrected). So by RESOLUTION the mass-theory count is 15/15 present, 0 missing. Five rows resolve to a decl that is NOT the block's claim: content-scaling-correspondence (BoxContent.lean has no theorem at all — the one genuinely unformalised proposition), feynman-categorical-trace (claim is a structure field), feynman-markov-identification (theorem projects its premise), hadron-half-life and skein-mass-from-linking (proposition/lemma refs naming a def). Both definitions in the set (q-reeb-flow, q-value-transition) have a sibling WITHOUT the ref's decl plus a library file WITH it. Audit: docs/audits/2026-09-04-lean-ref-resolution-count-mass-theory.md (options A-D, recommendation C now / B as its own bean)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-jkam/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>lean-completeness: count the 14 mass-theory 'no sibling .lean' blocks by lean.ref RESOLUTION, not sibling presence</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jkam--lean-completeness-count-the-14-mass-theory-no-sibl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jkam--lean-completeness-count-the-14-mass-theory-no-sibl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jkam</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T02:14:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T02:53:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner pick 2026-09-04 (option 2 of the qou-zmuu close-out). The wall-side re-adjudication (#6529) found that of 14 mass-theory blocks whose 2026-07-07 QA fail said 'sibling Lean file is missing', at least 11 have a .ts lean.ref that RESOLVES to a library declaration under lean/QOU/ (AGENTS.md s0a candidate 2, no-shadowing-stub rule). So 'missing sibling' was a resolution non-issue for most. This bean: for each of the 14 (plus the 3 class-C/other), resolve lean.ref mechanically (sibling -> library path -> grep fallback), record: resolves? decl present by exact name? sorry-free? statement shape matches .md? Produce a table and a follow-up list of the genuinely unformalised ones.</p>
+<p>RESULT 2026-09-04 (branch claude/lean-ref-resolution-qvalue-2026-09-04, PR #6554): 17/17 resolve to an existing declaration; 0/17 proof sorries in the resolved files (comments stripped — my first per-file counts 13/7/7/5/2/2/1 were docstring mentions, corrected). So by RESOLUTION the mass-theory count is 15/15 present, 0 missing. Five rows resolve to a decl that is NOT the block's claim: content-scaling-correspondence (BoxContent.lean has no theorem at all — the one genuinely unformalised proposition), feynman-categorical-trace (claim is a structure field), feynman-markov-identification (theorem projects its premise), hadron-half-life and skein-mass-from-linking (proposition/lemma refs naming a def). Both definitions in the set (q-reeb-flow, q-value-transition) have a sibling WITHOUT the ref's decl plus a library file WITH it. Audit: docs/audits/2026-09-04-lean-ref-resolution-count-mass-theory.md (options A-D, recommendation C now / B as its own bean).</p>
+
+</section>
+</body>
+</html>

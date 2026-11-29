@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yjwg",
+  "dcterms:title": "Front 2: Route A via non-symmetric reconstruction — what is the Lentner-Mombelli Hopf algebra of a QOU",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:37:53Z",
+  "dcterms:modified": "2026-09-03T16:15:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-icj2/",
+    "dcterms:identifier": "qou-icj2",
+    "dcterms:title": "Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yjwg--front-2-route-a-via-non-symmetric-reconstruction-w.md"
+  },
+  "dcterms:description": "## RESULT 2026-09-03 (PR #6458) — the T3g question is answered YES, and it is the wrong question\n\nAudit: docs/audits/2026-09-03-fibre-functors-do-not-change-the-category.md\nLean:  QOU/Eightfold/FibreFunctorDimensionNotCategorical.lean (12 decls, sorry-free)\nProbe: computations/probes/fibre_functor_dimension_not_categorical_probe.py (exact)\n\n- The 2026-08-25 re-posing (\"what is the Lentner-Mombelli Hopf algebra in C?\")\n  applied the reconstruction for a braided TARGET. QOU's tau lands in R-Mod\n  (symmetric), so the classical braided-SOURCE reconstruction applies, and the\n  corpus already ran it: ex:tannaka-krein-su2 gives H = O_q(SU(2)).\n- Fibre functors on Rep(SL_q(2)) are CLASSIFIED (Bichon 2003, B(E) for\n  tr(E^-1 E^t) = -q - 1/q; Etingof-Ostrik 2004). They exist at every n >= 2 and\n  are real at q0 (n = 3: b = -2.6308 or -0.3801, exact roots in the probe).\n- They change dim tau'(V) and NOTHING else: V^{x3} = 21 + 3 + 3 at n = 3, never\n  10 + 8 + 8 + 1. The singlet is absent from V^{x3} by Clebsch-Gordan parity\n  (Lean: zero_not_mem_cgSpins_three, no_one_dimensional_summand_of_cube).\n- Scope-(b) exclusion of the fibre-functor route; invariant = CG parity. NOT an\n  exclusion of the eightfold way: the missing object is in the CATEGORY\n  (Lambda^3 W != 0), which axiom 5 forbids for the fundamental.\n- Bib: bichon2003, etingof-ostrik2004 added UNVERIFIED (egress blocked).\nStatus: this bean's question is closed; the honest successor is an owner-level\nquestion about axiom 5 / a second fundamental, not a fibre-functor search.\n\nCompleted 2026-09-03: PR #6458 rebase-merged to main at bf97976176."
+}

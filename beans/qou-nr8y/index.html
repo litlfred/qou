@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyhecke.gram.z is convention C in float64 — the shared root under the remaining 25 (qou-nr8y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nr8y",
+  "dcterms:title": "pyhecke.gram.z is convention C in float64 — the shared root under the remaining 25",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T23:05:27Z",
+  "dcterms:modified": "2026-08-15T23:23:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nr8y--pyheckegramz-is-convention-c-in-float64-the-shared.md"
+  },
+  "dcterms:description": "## The finding\n\n`tools/pyhecke/python/pyhecke/gram.py:121`\n\n    z = 1.0 / (q0 ** 0.5 + qi ** 0.5)\n\nThat is convention C — `z = 1/(√q + 1/√q)` — hardcoded in the **published\n`pyhecke` package**, and in float64 (`1.0`, `** 0.5`), not mpmath.\n\n`computations/substrate/hecke_core.py:61` re-exports it (`from pyhecke.gram\nimport z, …`), and 7 in-repo producers import it from there. Verified at\nruntime:\n\n    hecke_core.z = 0.4993203341836945     <- C\n    D would be   = 0.6126880371464652\n\nSo the two halves of the same package family disagree on the same constant:\n`pyhecke_native.markov_z(q₀)` returns the **D** value 0.6126880371464652,\nwhile `pyhecke.gram.z` is **C**. Same repo, same package name, one Rust and\none Python, opposite conventions.\n\n## Why this is the answer to the remaining work list\n\nThe convention-C surface is now 25 witnesses, **all roots, zero derived** —\nsiblings drained the derived layer, which confirmed the `qou-lt8x` sequencing.\n\"All roots\" was read as \"25 separate producers each carrying C in their own\ncode\". At least a large share of them do not: they import one shared constant\nthat is C. `entanglement-orders.witness.json` records `\"z\":\n0.4993203341836945` as its own top-level field for exactly this reason.\n\nThis is the fourth instance in this arc of one defect shape — two\nimplementations of one quantity, drifting apart:\n\n    three inline {sigma, sigma_inv, averaged} d-maps   -> d_for_ctype\n    two WITNESS_REF regexes (.witness vs -witness)     -> one pattern\n    two structural detectors (\"3_2_1\" parsing)         -> delegate to audit\n    pyhecke.gram.z (C) vs pyhecke_native.markov_z (D)  -> THIS\n\n## Why I did not just change it\n\n`tools/pyhecke/` is a published PyPI package with 19 in-repo direct importers\n(AGENTS.md §Project structure). Flipping a shared constant there changes every\nconsumer at once, and I cannot verify that blast radius in the context I have\nleft. The one-line edit is the easy part; knowing which consumers *depend* on\nthe C value being C — e.g. a convention-sensitivity probe such as\n`qbeta-c3-ladder-trace-convention-sensitivity` — is the part that needs doing\nfirst.\n\n## To close\n\n1. Enumerate consumers of `pyhecke.gram.z` and split them: those that want the\n   canonical `z` (fix by the change) from those deliberately comparing C to D\n   (must pin C explicitly, not inherit it).\n2. Change `gram.py:121` to `z = q0**3 / (q0**2 + 1)` and carry it as mpmath\n   from source, not float64 — the float64 form also trips the NO-FLOAT64\n   family (`qou-j6gb` territory).\n3. Re-run the 7 `hecke_core` importers, re-test each witness individually.\n   Never batch: a sweep reports green without migrating anything, which is\n   the `qou-eea0` failure this arc already paid for once.\n4. Consider making `pyhecke.gram.z` delegate to the Rust `markov_z` so the two\n   halves cannot drift again — the `d_for_ctype` remedy applied here.\n\n## CORRECTION: it explains 2 of 25, not \"a large share\"\n\nI wrote above that \"a large share\" of the 25 roots inherit this constant. That\nwas asserted from two examples, not measured. Measured — resolving each\nflagged witness to its producer and parsing that producer's import list for\n`z` from `pyhecke.gram` or `hecke_core`:\n\n    flagged witnesses whose producer imports the shared z:  2 / 25\n\n        entanglement-orders.witness.json          <- entanglement_orders.py\n        h2o-bond-angle-magnitude-vsepr.witness.json <- h2o_bond_angle_magnitude_vsepr.py\n\nSo the shared constant is **not** the common root of the remaining surface.\nThe other 23 carry convention C by some other route, still unidentified, and\n\"25 roots = 25 separate source edits\" remains the working assumption rather\nthan the thing I claimed to have overturned.\n\nWhat survives unchanged, because it was measured rather than inferred:\n\n* `pyhecke.gram.z = 1.0/(q0**0.5 + qi**0.5)` is convention C, in float64, in\n  the published package. Runtime: `hecke_core.z = 0.4993203341836945` against\n  `pyhecke_native.markov_z = 0.6126880371464652`.\n* The Rust and Python halves of one package family hold opposite conventions.\n* It is a real defect worth fixing on its own terms, and it is the fourth\n  instance of the two-implementations-drifting shape.\n\nWhat does not survive: the claim that fixing it clears most of the work list.\nIt clears two.\n\nThe failure mode is the one this arc keeps repeating and that I keep having to\ncorrect in my own work — generalising a mechanism from the first two cases\nthat fit it, before counting how many actually do. Same shape as \"16 of 31\nmissing\" (real answer 4) and \"the roots carry C in their own code\" (the first\nroot I opened was already D).\n\n## RETRACTED as a defect: the C here is load-bearing, and D is SINGULAR\n\nAsked to excise convention C, I went to change `gram.py:121` and read the\ncomment block directly above it first. It rules the change out:\n\n> under D there is exactly ONE null direction, the row-cap one, under BOTH\n> pairings. So **det G = 0 and G_INV does not exist**. C stays invertible\n> either way, because `y_(1^3) = 0.0227 != 0`.\n>\n> And numpy does not protect you: `np.linalg.inv` on the D matrix **RAISES\n> NOTHING**. It returns entries up to 7.6e15 with `||G @ G_INV - I|| = 1.64`.\n\n`pyhecke.gram` computes `G_INV`. Under convention D the Wedderburn Gram matrix\nis **singular** — that is the *same* fact as `y_λ = 0` on 3+-row blocks, seen\nfrom the determinant side, and it is already Lean-proved:\n`MarkovGramDegenerate.wedderburnGram_det_eq_zero_of_dead`.\n\nSo the C in this module is not stale, and not a drift against the Rust half.\nIt is the convention under which the object this module exists to build\nactually exists. Flipping `z` to D would leave every call site running on a\nfabricated inverse, with no exception raised — exactly the failure the file\ndocuments in advance.\n\n**Excision is therefore blocked here, on a proved invariant rather than on\ncaution.** This is a scope-(b) structural exclusion in the AGENTS.md sense:\nthe ingredient cannot be removed because a proved degeneracy forbids the\nreplacement, not because the numbers came out wrong.\n\n### What this means for the two witnesses\n\n`entanglement-orders` and `h2o-bond-angle-magnitude-vsepr` inherit C from a\nmodule that must be C. Migrating them is not \"flip the shared constant\" — it\nis either (a) they should not be using the Gram-inverse path at all, or (b)\nthey need a D-convention trace that does not route through `G_INV`. Which one\nis a per-witness question, and neither is a one-line edit.\n\n### Correction history on this bean, in order\n\n1. \"the shared root under the remaining 25\"        -> it explains 2 of 25\n2. \"a real defect worth fixing on its own terms\"   -> it is load-bearing; D is\n                                                      singular here\nBoth corrections came from measuring or reading rather than from inference,\nand both retracted something I had already published. The finding that\nsurvives is narrow and still worth having: `hecke_core.z` is C while\n`pyhecke_native.markov_z` is D, the two are used side by side, and *nothing\nin either module says which one a caller should expect*. That is a real\nhazard even though neither value is wrong.\n\n## CLOSED — redundant. The registry already owns this.\n\nRan the corpus-grep checklist (AGENTS.md §Before declaring \"open\") *after*\nopening this bean rather than before, which is the wrong order and is why this\nexists at all. `docs/coordination/trace-convention-registry.md` — the\nauthoritative ledger — already carries every part of it:\n\n* **Convention C is `EXCISED` as of 2026-08-09** (bean `qou-wgta`); D is\n  `PRODUCTION`. The excision is done, not pending.\n* `pyhecke/gram.py::z` is a **registered `blocked_migrations` entry** in the\n  JSON twin, with the exact mechanism I \"found\": *\"switching it silently\n  destroys `G_INV`, because the Markov–Gram form is degenerate under D.\"*\n* C survives in exactly **three** deliberate places: two historical functions\n  in `schur_principal_mpmath` kept so the excised convention stays quotable for\n  the D-vs-C comparison, plus this blocked migration.\n* The registry even anticipates the failure mode: *\"R9 asserts all three are\n  still C; the preserved reference stopping being C without anyone noticing is\n  precisely what happened to its predecessor.\"*\n\nSo the finding was correct, the blocker was correct, and both were already\nrecorded, machine-checked and validator-enforced. Nothing here is new.\n\n### What was actually mine, and it is small\n\n`hecke_core.py:61` re-exports the blocked-migration `z` under a name that says\nnothing about its convention, and `entanglement_orders.py` imports it as\n`Z_MARKOV` — a name that reads as *the* Markov z. The registry governs\n`pyhecke/gram.py::z`; it does not say the re-export is safe to read as\ncanonical. That is a naming hazard on top of a governed constant, not a\nconvention defect, and it is worth at most a comment at the re-export site.\n\n### Corrected disposition of the 25 flagged witnesses\n\nNot \"convention C awaiting excision\". The excision happened 2026-08-09 and\ntheir producers are D. They are **stale outputs predating it**. That makes the\nsweep result from earlier in this arc — 11/41 producers re-run, not one witness\nmoved C→D — the live contradiction worth pulling, because the registry says\nthose producers are already D.\n\n### Process note\n\nThree corrections on one bean: scope (25 → 2), status (defect → load-bearing),\nand now existence (novel → already registered). All three were avoidable by\nreading `docs/coordination/` first. The checklist exists precisely because a\nplausible mechanism found in code reads as a discovery when it is a\nrediscovery."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-nr8y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>pyhecke.gram.z is convention C in float64 — the shared root under the remaining 25</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nr8y--pyheckegramz-is-convention-c-in-float64-the-shared.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nr8y--pyheckegramz-is-convention-c-in-float64-the-shared.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nr8y</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T23:05:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T23:23:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The finding</h2>
+<p><code>tools/pyhecke/python/pyhecke/gram.py:121</code></p>
+<pre><code>z = 1.0 / (q0 ** 0.5 + qi ** 0.5)
+</code></pre>
+<p>That is convention C — <code>z = 1/(√q + 1/√q)</code> — hardcoded in the <strong>published
+<code>pyhecke</code> package</strong>, and in float64 (<code>1.0</code>, <code>** 0.5</code>), not mpmath.</p>
+<p><code>computations/substrate/hecke_core.py:61</code> re-exports it (<code>from pyhecke.gram import z, …</code>), and 7 in-repo producers import it from there. Verified at
+runtime:</p>
+<pre><code>hecke_core.z = 0.4993203341836945     &#x3C;- C
+D would be   = 0.6126880371464652
+</code></pre>
+<p>So the two halves of the same package family disagree on the same constant:
+<code>pyhecke_native.markov_z(q₀)</code> returns the <strong>D</strong> value 0.6126880371464652,
+while <code>pyhecke.gram.z</code> is <strong>C</strong>. Same repo, same package name, one Rust and
+one Python, opposite conventions.</p>
+<h2>Why this is the answer to the remaining work list</h2>
+<p>The convention-C surface is now 25 witnesses, <strong>all roots, zero derived</strong> —
+siblings drained the derived layer, which confirmed the <code>qou-lt8x</code> sequencing.
+"All roots" was read as "25 separate producers each carrying C in their own
+code". At least a large share of them do not: they import one shared constant
+that is C. <code>entanglement-orders.witness.json</code> records <code>"z": 0.4993203341836945</code> as its own top-level field for exactly this reason.</p>
+<p>This is the fourth instance in this arc of one defect shape — two
+implementations of one quantity, drifting apart:</p>
+<pre><code>three inline {sigma, sigma_inv, averaged} d-maps   -> d_for_ctype
+two WITNESS_REF regexes (.witness vs -witness)     -> one pattern
+two structural detectors ("3_2_1" parsing)         -> delegate to audit
+pyhecke.gram.z (C) vs pyhecke_native.markov_z (D)  -> THIS
+</code></pre>
+<h2>Why I did not just change it</h2>
+<p><code>tools/pyhecke/</code> is a published PyPI package with 19 in-repo direct importers
+(AGENTS.md §Project structure). Flipping a shared constant there changes every
+consumer at once, and I cannot verify that blast radius in the context I have
+left. The one-line edit is the easy part; knowing which consumers <em>depend</em> on
+the C value being C — e.g. a convention-sensitivity probe such as
+<code>qbeta-c3-ladder-trace-convention-sensitivity</code> — is the part that needs doing
+first.</p>
+<h2>To close</h2>
+<ol>
+<li>Enumerate consumers of <code>pyhecke.gram.z</code> and split them: those that want the
+canonical <code>z</code> (fix by the change) from those deliberately comparing C to D
+(must pin C explicitly, not inherit it).</li>
+<li>Change <code>gram.py:121</code> to <code>z = q0**3 / (q0**2 + 1)</code> and carry it as mpmath
+from source, not float64 — the float64 form also trips the NO-FLOAT64
+family (<code>qou-j6gb</code> territory).</li>
+<li>Re-run the 7 <code>hecke_core</code> importers, re-test each witness individually.
+Never batch: a sweep reports green without migrating anything, which is
+the <code>qou-eea0</code> failure this arc already paid for once.</li>
+<li>Consider making <code>pyhecke.gram.z</code> delegate to the Rust <code>markov_z</code> so the two
+halves cannot drift again — the <code>d_for_ctype</code> remedy applied here.</li>
+</ol>
+<h2>CORRECTION: it explains 2 of 25, not "a large share"</h2>
+<p>I wrote above that "a large share" of the 25 roots inherit this constant. That
+was asserted from two examples, not measured. Measured — resolving each
+flagged witness to its producer and parsing that producer's import list for
+<code>z</code> from <code>pyhecke.gram</code> or <code>hecke_core</code>:</p>
+<pre><code>flagged witnesses whose producer imports the shared z:  2 / 25
+
+    entanglement-orders.witness.json          &#x3C;- entanglement_orders.py
+    h2o-bond-angle-magnitude-vsepr.witness.json &#x3C;- h2o_bond_angle_magnitude_vsepr.py
+</code></pre>
+<p>So the shared constant is <strong>not</strong> the common root of the remaining surface.
+The other 23 carry convention C by some other route, still unidentified, and
+"25 roots = 25 separate source edits" remains the working assumption rather
+than the thing I claimed to have overturned.</p>
+<p>What survives unchanged, because it was measured rather than inferred:</p>
+<ul>
+<li><code>pyhecke.gram.z = 1.0/(q0**0.5 + qi**0.5)</code> is convention C, in float64, in
+the published package. Runtime: <code>hecke_core.z = 0.4993203341836945</code> against
+<code>pyhecke_native.markov_z = 0.6126880371464652</code>.</li>
+<li>The Rust and Python halves of one package family hold opposite conventions.</li>
+<li>It is a real defect worth fixing on its own terms, and it is the fourth
+instance of the two-implementations-drifting shape.</li>
+</ul>
+<p>What does not survive: the claim that fixing it clears most of the work list.
+It clears two.</p>
+<p>The failure mode is the one this arc keeps repeating and that I keep having to
+correct in my own work — generalising a mechanism from the first two cases
+that fit it, before counting how many actually do. Same shape as "16 of 31
+missing" (real answer 4) and "the roots carry C in their own code" (the first
+root I opened was already D).</p>
+<h2>RETRACTED as a defect: the C here is load-bearing, and D is SINGULAR</h2>
+<p>Asked to excise convention C, I went to change <code>gram.py:121</code> and read the
+comment block directly above it first. It rules the change out:</p>
+<blockquote>
+<p>under D there is exactly ONE null direction, the row-cap one, under BOTH
+pairings. So <strong>det G = 0 and G_INV does not exist</strong>. C stays invertible
+either way, because <code>y_(1^3) = 0.0227 != 0</code>.</p>
+<p>And numpy does not protect you: <code>np.linalg.inv</code> on the D matrix <strong>RAISES
+NOTHING</strong>. It returns entries up to 7.6e15 with <code>||G @ G_INV - I|| = 1.64</code>.</p>
+</blockquote>
+<p><code>pyhecke.gram</code> computes <code>G_INV</code>. Under convention D the Wedderburn Gram matrix
+is <strong>singular</strong> — that is the <em>same</em> fact as <code>y_λ = 0</code> on 3+-row blocks, seen
+from the determinant side, and it is already Lean-proved:
+<code>MarkovGramDegenerate.wedderburnGram_det_eq_zero_of_dead</code>.</p>
+<p>So the C in this module is not stale, and not a drift against the Rust half.
+It is the convention under which the object this module exists to build
+actually exists. Flipping <code>z</code> to D would leave every call site running on a
+fabricated inverse, with no exception raised — exactly the failure the file
+documents in advance.</p>
+<p><strong>Excision is therefore blocked here, on a proved invariant rather than on
+caution.</strong> This is a scope-(b) structural exclusion in the AGENTS.md sense:
+the ingredient cannot be removed because a proved degeneracy forbids the
+replacement, not because the numbers came out wrong.</p>
+<h3>What this means for the two witnesses</h3>
+<p><code>entanglement-orders</code> and <code>h2o-bond-angle-magnitude-vsepr</code> inherit C from a
+module that must be C. Migrating them is not "flip the shared constant" — it
+is either (a) they should not be using the Gram-inverse path at all, or (b)
+they need a D-convention trace that does not route through <code>G_INV</code>. Which one
+is a per-witness question, and neither is a one-line edit.</p>
+<h3>Correction history on this bean, in order</h3>
+<ol>
+<li>"the shared root under the remaining 25"        -> it explains 2 of 25</li>
+<li>"a real defect worth fixing on its own terms"   -> it is load-bearing; D is
+singular here
+Both corrections came from measuring or reading rather than from inference,
+and both retracted something I had already published. The finding that
+survives is narrow and still worth having: <code>hecke_core.z</code> is C while
+<code>pyhecke_native.markov_z</code> is D, the two are used side by side, and <em>nothing
+in either module says which one a caller should expect</em>. That is a real
+hazard even though neither value is wrong.</li>
+</ol>
+<h2>CLOSED — redundant. The registry already owns this.</h2>
+<p>Ran the corpus-grep checklist (AGENTS.md §Before declaring "open") <em>after</em>
+opening this bean rather than before, which is the wrong order and is why this
+exists at all. <code>docs/coordination/trace-convention-registry.md</code> — the
+authoritative ledger — already carries every part of it:</p>
+<ul>
+<li><strong>Convention C is <code>EXCISED</code> as of 2026-08-09</strong> (bean <code>qou-wgta</code>); D is
+<code>PRODUCTION</code>. The excision is done, not pending.</li>
+<li><code>pyhecke/gram.py::z</code> is a <strong>registered <code>blocked_migrations</code> entry</strong> in the
+JSON twin, with the exact mechanism I "found": <em>"switching it silently
+destroys <code>G_INV</code>, because the Markov–Gram form is degenerate under D."</em></li>
+<li>C survives in exactly <strong>three</strong> deliberate places: two historical functions
+in <code>schur_principal_mpmath</code> kept so the excised convention stays quotable for
+the D-vs-C comparison, plus this blocked migration.</li>
+<li>The registry even anticipates the failure mode: <em>"R9 asserts all three are
+still C; the preserved reference stopping being C without anyone noticing is
+precisely what happened to its predecessor."</em></li>
+</ul>
+<p>So the finding was correct, the blocker was correct, and both were already
+recorded, machine-checked and validator-enforced. Nothing here is new.</p>
+<h3>What was actually mine, and it is small</h3>
+<p><code>hecke_core.py:61</code> re-exports the blocked-migration <code>z</code> under a name that says
+nothing about its convention, and <code>entanglement_orders.py</code> imports it as
+<code>Z_MARKOV</code> — a name that reads as <em>the</em> Markov z. The registry governs
+<code>pyhecke/gram.py::z</code>; it does not say the re-export is safe to read as
+canonical. That is a naming hazard on top of a governed constant, not a
+convention defect, and it is worth at most a comment at the re-export site.</p>
+<h3>Corrected disposition of the 25 flagged witnesses</h3>
+<p>Not "convention C awaiting excision". The excision happened 2026-08-09 and
+their producers are D. They are <strong>stale outputs predating it</strong>. That makes the
+sweep result from earlier in this arc — 11/41 producers re-run, not one witness
+moved C→D — the live contradiction worth pulling, because the registry says
+those producers are already D.</p>
+<h3>Process note</h3>
+<p>Three corrections on one bean: scope (25 → 2), status (defect → load-bearing),
+and now existence (novel → already registered). All three were avoidable by
+reading <code>docs/coordination/</code> first. The checklist exists precisely because a
+plausible mechanism found in code reads as a discovery when it is a
+rediscovery.</p>
+
+</section>
+</body>
+</html>

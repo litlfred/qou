@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0arr",
+  "dcterms:title": "Attack D: one-substrate-clock — tower level counting = loop step counting via P2; reduce to clock-uniqueness statement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T11:53:44Z",
+  "dcterms:modified": "2026-07-25T16:39:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0arr--attack-d-one-substrate-clock-tower-level-counting.md"
+  },
+  "dcterms:description": ""
+}

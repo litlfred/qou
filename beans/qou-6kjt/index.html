@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDLE-PR TRIAGE: the 13 idle PRs (2026-08-31 to 09-05) the shallow clone could not merge-test — deepen, measure cleanliness, classify merge-ready vs needs-work (qou-6kjt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6kjt",
+  "dcterms:title": "IDLE-PR TRIAGE: the 13 idle PRs (2026-08-31 to 09-05) the shallow clone could not merge-test — deepen, measure cleanliness, classify merge-ready vs needs-work",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T18:16:49Z",
+  "dcterms:modified": "2026-09-07T18:26:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6g7j/",
+    "dcterms:identifier": "qou-6g7j",
+    "dcterms:title": "Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6kjt--idle-pr-triage-the-13-idle-prs-2026-08-31-to-09-05.md"
+  },
+  "dcterms:description": "19 open PRs are idle > 3 h. Four were measured CLEAN (bean above), #7005 and #7093 are being extended. The remaining 13 had NO merge base in the shallow agent clone (git merge-tree could not run): #6359 #6878 #6758 #6807 #6853 #6816 #6804 #6818 #6681 #6744 #6342 #6361 #6353. Task: deepen the fetch (git fetch --deepen or --unshallow on origin/main + each head), run merge-tree, read each PR body's own verification claims, and classify: (i) clean + self-verified → merge-ready list for the owner, (ii) conflicts → name the files, (iii) red/unverified → what is missing. Do not merge; report as a numbered list the owner can pick from.\n\n## Idle-PR triage — 13 PRs, measured 2026-09-07 ~18:30Z (bean `qou-6kjt`)\n\n**Method.** Worktree clone deepened (`origin/main` 6 698 → 16 990 commits, shallow boundaries 37 → 5; head at `811839a3b`) until every PR had a genuine merge base; each head fetched at depth 60; verdict = `merge-tree --write-tree origin/main <head>`. Changed-file counts against the merge base match each PR's own `changed_files`, which is the check that the bases are real (a first pass through the shallow holes produced a false base for #6816/#6804/#6818 with 78/90/62 phantom files — discarded). `get_reviews` is empty on all 13; comments are sibling coordination only. Nothing was merged, commented on, or pushed on any of the 13. **Age** = time since the head commit; **behind** = main commits since the merge base.\n\n| # | PR | title | age | behind | class | reason |\n|---|---|---|---|---|---|---|\n| 1 | #6853 | Frame the promotion instead of starting it — three shapes | 2.0 d | 1195 | **A** | CLEAN. Docs-only (1 audit doc). No Lean / compute / content touched; body claims render-QA clean. Nothing to re-run. |\n| 2 | #6816 | Close the pass-2 blind spot: tolerance passed as a variable | 2.4 d | 1350 | **A** | CLEAN. 1 audit script + bean; body claims `tolerance_guard_bypass_audit --strict` + `--selftest` + `witness_raw_float64_audit --strict` all exit 0; no witness changed. |\n| 3 | #6353 | L2 option 1: the Q_β k=3 spec — `c_3 = −2` fails it by 5.5× | 7.6 d | 3673 | **B** | CLEAN. Single new probe (`qbeta_k3_rung_spec_and_candidate_test_probe.py`, 6/6 claimed, no witness). Body does not say `precision-gates.sh --changed` ran → run it (probes are not exempt). |\n| 4 | #6804 | beans: eight normal-priority beans closed on measurement | 2.4 d | 1350 | **B** | CLEAN. 13 files: 10 beans + 1 harness + 2 regenerated witnesses; body claims raw-float64 NEW 0 / REGRESSED 0. Re-run `precision-gates.sh --changed` on the final head (main moved 1350 commits since its rebase). |\n| 5 | #6744 | perf(qou-i7ju): closed form replaces factorial SYT enumeration | 2.5 d | 1632 | **B** | CLEAN. `hecke_core_legacy.py` + `hadron_knot_table.py` + probe + witness; body claims 138/138 bit-identical but never names `precision-gates.sh` → run it. Note: #6807 edits the same file and conflicts; land this one first. |\n| 6 | #6818 | obtuse assembly: the affine-chord null set | 2.4 d | 1358 | **B** | CLEAN. 1 new library `.lean` (`Archimedean/ObtuseTiling.lean`); lean-direct exit 0 claimed on a 2-day-old cache. Needs `scripts/lean-library-sweep.py` on the final head (the `descartesWtrace` precedent: exit 0 against a snapshot ≠ green against main). |\n| 7 | #6758 | lean(qou-kwoa): Geck–Pfeiffer derived — τ, Gram det, Schur elements | 1.9 d | 1583 | **B** | CLEAN. 7 library `.lean` (62 decls, sorry-free claimed) + 1 exact probe + bean. Same as row 6: library sweep on the final head; probe claims float64-guard clean. |\n| 8 | #6361 | qou-cds1: the negative (1³) weight is an INTERVAL fact | 7.6 d | 3645 | **C** | Conflict in **`.beans/qou-cds1…md` only** (mechanical). Also carries `QBeta/ConventionDAdmissibleRoots.lean` (auto-merged, but 7 days stale → library sweep after resolve) + 2 probes + 2 witnesses. |\n| 9 | #6359 | Route 3 closed: Milnor-DEFINED triples are exactly the TRIVIAL ones | 7.6 d | 3627 | **C** | Conflict in **`.beans/qou-768r…md` only** (mechanical). Also 1 new library `.lean` (`Mass/MilnorDefinedTriplesVanish.lean`) + 2 probes, no witness → library sweep after resolve. |\n| 10 | #6342 | qou-cds1 entries 9+15+16: the c_4 threshold, pinning sweep, gates | 7.6 d | 3664 | **C** | Conflicts: `.beans/qou-cds1…md` (mechanical) + `docs/audits/convention-c-comparison-ledger.json` (adjudication ledger — hand-check entries). **Open ask** (sibling comment 2026-08-31): renumber its bean entries 15/16 → 18/19 on rebase, since #6264 took those numbers on main. 4 witnesses + 4 probes → precision gates after resolve. |\n| 11 | #6807 | fix(qou-sv7h): #6794's exactness stopped at the builder | 1.9 d | 1017 | **C** | **Logic conflict** in `computations/hecke_core_legacy.py` (plus `.beans/qou-sv7h…md` and `.claude/agent-memory/…/measurement-hygiene-traps.md`, mechanical). Same file as #6744; expect to re-resolve after #6744 lands. Then re-run `ysn_braid_relation_audit` + `precision-gates.sh --changed`. |\n| 12 | #6878 | The witness on main raced a merge by 13 seconds — regenerate | 1.5 d | 863 | **D** | **Draft**; body says \"still not authorised to merge\". Conflict in the **generated** `docs/audits/2026-06-17-lean-vacuity-axiom-audit.json` — regenerate with the producer, never hand-merge; sibling notes main's detector changed (#6699), so the witness must be re-run anyway. |\n| 13 | #6681 | §3b-cond item 5: all eight adjudicated — two empty classes | 2.4 d | 1445 | **D** | **Draft**, 51 files. **Logic conflicts**: `AlgebraicSubstrate/MetallicLPIdentities.lean`, `IwahoriHecke/Tw.lean`, `sigma-shell-from-beta-chain-derivation.md` + `.qa.json`, plus `witness-raw-float64-audit.witness.json` and the generated vacuity-audit JSON (both regenerate). Needs content sweep + library sweep + validate + render-QA after resolve. |\n\n**Summary.** 2 merge-ready (A), 5 clean-but-verify (B: 2 need a Lean sweep, 3 need `precision-gates.sh --changed`), 4 conflicting (C: 2 bean-only, 1 bean+ledger with an open renumbering ask, 1 logic), 2 drafts (D, both with logic/generated-file conflicts).\n\n**Suggested order if picking:** rows 1–2 as-is; rows 3–7 after their named check on the final head; row 5 before row 11; rows 8–9 are one-file mechanical resolves.\n\n**Caveats.** The \"behind\" counts are large because `main` takes ~1000 commits/day; a CLEAN merge-tree today can turn dirty within hours, so re-measure right before merging. All verification claims in the reason column are the PR bodies' own; none were re-run here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-6kjt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>IDLE-PR TRIAGE: the 13 idle PRs (2026-08-31 to 09-05) the shallow clone could not merge-test — deepen, measure cleanliness, classify merge-ready vs needs-work</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6kjt--idle-pr-triage-the-13-idle-prs-2026-08-31-to-09-05.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6kjt--idle-pr-triage-the-13-idle-prs-2026-08-31-to-09-05.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6kjt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6g7j/">Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces</a> <code>qou-6g7j</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T18:16:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T18:26:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>19 open PRs are idle > 3 h. Four were measured CLEAN (bean above), #7005 and #7093 are being extended. The remaining 13 had NO merge base in the shallow agent clone (git merge-tree could not run): #6359 #6878 #6758 #6807 #6853 #6816 #6804 #6818 #6681 #6744 #6342 #6361 #6353. Task: deepen the fetch (git fetch --deepen or --unshallow on origin/main + each head), run merge-tree, read each PR body's own verification claims, and classify: (i) clean + self-verified → merge-ready list for the owner, (ii) conflicts → name the files, (iii) red/unverified → what is missing. Do not merge; report as a numbered list the owner can pick from.</p>
+<h2>Idle-PR triage — 13 PRs, measured 2026-09-07 ~18:30Z (bean <code>qou-6kjt</code>)</h2>
+<p><strong>Method.</strong> Worktree clone deepened (<code>origin/main</code> 6 698 → 16 990 commits, shallow boundaries 37 → 5; head at <code>811839a3b</code>) until every PR had a genuine merge base; each head fetched at depth 60; verdict = <code>merge-tree --write-tree origin/main &#x3C;head></code>. Changed-file counts against the merge base match each PR's own <code>changed_files</code>, which is the check that the bases are real (a first pass through the shallow holes produced a false base for #6816/#6804/#6818 with 78/90/62 phantom files — discarded). <code>get_reviews</code> is empty on all 13; comments are sibling coordination only. Nothing was merged, commented on, or pushed on any of the 13. <strong>Age</strong> = time since the head commit; <strong>behind</strong> = main commits since the merge base.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>PR</th>
+<th>title</th>
+<th>age</th>
+<th>behind</th>
+<th>class</th>
+<th>reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>#6853</td>
+<td>Frame the promotion instead of starting it — three shapes</td>
+<td>2.0 d</td>
+<td>1195</td>
+<td><strong>A</strong></td>
+<td>CLEAN. Docs-only (1 audit doc). No Lean / compute / content touched; body claims render-QA clean. Nothing to re-run.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>#6816</td>
+<td>Close the pass-2 blind spot: tolerance passed as a variable</td>
+<td>2.4 d</td>
+<td>1350</td>
+<td><strong>A</strong></td>
+<td>CLEAN. 1 audit script + bean; body claims <code>tolerance_guard_bypass_audit --strict</code> + <code>--selftest</code> + <code>witness_raw_float64_audit --strict</code> all exit 0; no witness changed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>#6353</td>
+<td>L2 option 1: the Q_β k=3 spec — <code>c_3 = −2</code> fails it by 5.5×</td>
+<td>7.6 d</td>
+<td>3673</td>
+<td><strong>B</strong></td>
+<td>CLEAN. Single new probe (<code>qbeta_k3_rung_spec_and_candidate_test_probe.py</code>, 6/6 claimed, no witness). Body does not say <code>precision-gates.sh --changed</code> ran → run it (probes are not exempt).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>#6804</td>
+<td>beans: eight normal-priority beans closed on measurement</td>
+<td>2.4 d</td>
+<td>1350</td>
+<td><strong>B</strong></td>
+<td>CLEAN. 13 files: 10 beans + 1 harness + 2 regenerated witnesses; body claims raw-float64 NEW 0 / REGRESSED 0. Re-run <code>precision-gates.sh --changed</code> on the final head (main moved 1350 commits since its rebase).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>#6744</td>
+<td>perf(qou-i7ju): closed form replaces factorial SYT enumeration</td>
+<td>2.5 d</td>
+<td>1632</td>
+<td><strong>B</strong></td>
+<td>CLEAN. <code>hecke_core_legacy.py</code> + <code>hadron_knot_table.py</code> + probe + witness; body claims 138/138 bit-identical but never names <code>precision-gates.sh</code> → run it. Note: #6807 edits the same file and conflicts; land this one first.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>#6818</td>
+<td>obtuse assembly: the affine-chord null set</td>
+<td>2.4 d</td>
+<td>1358</td>
+<td><strong>B</strong></td>
+<td>CLEAN. 1 new library <code>.lean</code> (<code>Archimedean/ObtuseTiling.lean</code>); lean-direct exit 0 claimed on a 2-day-old cache. Needs <code>scripts/lean-library-sweep.py</code> on the final head (the <code>descartesWtrace</code> precedent: exit 0 against a snapshot ≠ green against main).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>#6758</td>
+<td>lean(qou-kwoa): Geck–Pfeiffer derived — τ, Gram det, Schur elements</td>
+<td>1.9 d</td>
+<td>1583</td>
+<td><strong>B</strong></td>
+<td>CLEAN. 7 library <code>.lean</code> (62 decls, sorry-free claimed) + 1 exact probe + bean. Same as row 6: library sweep on the final head; probe claims float64-guard clean.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>#6361</td>
+<td>qou-cds1: the negative (1³) weight is an INTERVAL fact</td>
+<td>7.6 d</td>
+<td>3645</td>
+<td><strong>C</strong></td>
+<td>Conflict in <strong><code>.beans/qou-cds1…md</code> only</strong> (mechanical). Also carries <code>QBeta/ConventionDAdmissibleRoots.lean</code> (auto-merged, but 7 days stale → library sweep after resolve) + 2 probes + 2 witnesses.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>#6359</td>
+<td>Route 3 closed: Milnor-DEFINED triples are exactly the TRIVIAL ones</td>
+<td>7.6 d</td>
+<td>3627</td>
+<td><strong>C</strong></td>
+<td>Conflict in <strong><code>.beans/qou-768r…md</code> only</strong> (mechanical). Also 1 new library <code>.lean</code> (<code>Mass/MilnorDefinedTriplesVanish.lean</code>) + 2 probes, no witness → library sweep after resolve.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>#6342</td>
+<td>qou-cds1 entries 9+15+16: the c_4 threshold, pinning sweep, gates</td>
+<td>7.6 d</td>
+<td>3664</td>
+<td><strong>C</strong></td>
+<td>Conflicts: <code>.beans/qou-cds1…md</code> (mechanical) + <code>docs/audits/convention-c-comparison-ledger.json</code> (adjudication ledger — hand-check entries). <strong>Open ask</strong> (sibling comment 2026-08-31): renumber its bean entries 15/16 → 18/19 on rebase, since #6264 took those numbers on main. 4 witnesses + 4 probes → precision gates after resolve.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>#6807</td>
+<td>fix(qou-sv7h): #6794's exactness stopped at the builder</td>
+<td>1.9 d</td>
+<td>1017</td>
+<td><strong>C</strong></td>
+<td><strong>Logic conflict</strong> in <code>computations/hecke_core_legacy.py</code> (plus <code>.beans/qou-sv7h…md</code> and <code>.claude/agent-memory/…/measurement-hygiene-traps.md</code>, mechanical). Same file as #6744; expect to re-resolve after #6744 lands. Then re-run <code>ysn_braid_relation_audit</code> + <code>precision-gates.sh --changed</code>.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>#6878</td>
+<td>The witness on main raced a merge by 13 seconds — regenerate</td>
+<td>1.5 d</td>
+<td>863</td>
+<td><strong>D</strong></td>
+<td><strong>Draft</strong>; body says "still not authorised to merge". Conflict in the <strong>generated</strong> <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> — regenerate with the producer, never hand-merge; sibling notes main's detector changed (#6699), so the witness must be re-run anyway.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>#6681</td>
+<td>§3b-cond item 5: all eight adjudicated — two empty classes</td>
+<td>2.4 d</td>
+<td>1445</td>
+<td><strong>D</strong></td>
+<td><strong>Draft</strong>, 51 files. <strong>Logic conflicts</strong>: <code>AlgebraicSubstrate/MetallicLPIdentities.lean</code>, <code>IwahoriHecke/Tw.lean</code>, <code>sigma-shell-from-beta-chain-derivation.md</code> + <code>.qa.json</code>, plus <code>witness-raw-float64-audit.witness.json</code> and the generated vacuity-audit JSON (both regenerate). Needs content sweep + library sweep + validate + render-QA after resolve.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary.</strong> 2 merge-ready (A), 5 clean-but-verify (B: 2 need a Lean sweep, 3 need <code>precision-gates.sh --changed</code>), 4 conflicting (C: 2 bean-only, 1 bean+ledger with an open renumbering ask, 1 logic), 2 drafts (D, both with logic/generated-file conflicts).</p>
+<p><strong>Suggested order if picking:</strong> rows 1–2 as-is; rows 3–7 after their named check on the final head; row 5 before row 11; rows 8–9 are one-file mechanical resolves.</p>
+<p><strong>Caveats.</strong> The "behind" counts are large because <code>main</code> takes ~1000 commits/day; a CLEAN merge-tree today can turn dirty within hours, so re-measure right before merging. All verification claims in the reason column are the PR bodies' own; none were re-run here.</p>
+
+</section>
+</body>
+</html>

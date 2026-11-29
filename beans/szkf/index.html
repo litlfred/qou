@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remap 64 stale Mathlib imports (post-f897ebcf module renames/splits) (szkf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "szkf",
+  "dcterms:title": "Remap 64 stale Mathlib imports (post-f897ebcf module renames/splits)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-30T23:32:53Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/szkf--remap-64-stale-mathlib-imports-post-f897ebcf-modul.md"
+  },
+  "dcterms:description": "## Outcome (this session)\n\nImport remap applied to all 63 siblings (targets validated vs pinned Mathlib.lean).\nOn verify: **15 pass + 3 neutral-skip = 18 import-only-green** (landed in PR #3191);\n**45 surfaced pre-existing breakage** the dead import had masked (parse / unknown-tactic\n/ noncomputable / proof-goals) — reverted to main, tracked here as a deep-drain backlog\n(fixing only the import does NOT drain them). 1 LIBRARY file (qx79) deferred separately.\n\n### 45 deep-broken siblings to drain (full wave-8-style per-file repair):\n```\nNONCOMPUT(mech) | braids-and-knots/chi-sym-alt-closed-form.lean\nOTHER | braids-and-knots/chi-std-pernucleon-closed-form.lean\nOTHER | content/unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.lean\nOTHER | lifting-and-descent/brane-boundary-structure.lean\nOTHER | mass-endomorphism/topological-mass-conjecture.lean\nOTHER | mass-theory/habiro-expansion-atomic.lean\nOTHER | models-of-qous/instanton.lean\nOTHER | models-of-qous/irreducible-connection.lean\nOTHER | models-of-qous/main-commutative-diagram-proof.lean\nOTHER | models-of-qous/q-yang-mills-levi.lean\nOTHER | models-of-qous/self-dual-curvature.lean\nOTHER | observations/algebraic-gns-embedding.lean\nOTHER | predicted-spectra/alpha-em-categorical-trace-ratio.lean\nOTHER | predicted-spectra/nuclear-spin-parity.lean\nOTHER | quantum-observable-universes/c-quantum-observable-universe.lean\nOTHER | quantum-observable-universes/categorical-instanton.lean\nOTHER | quantum-observable-universes/categorical-irreducible-proof.lean\nOTHER | quantum-observable-universes/categorical-self-duality-proof.lean\nOTHER | quantum-observable-universes/fermion-boson-decomposition.lean\nOTHER | quantum-observable-universes/q-hodge-star.lean\nOTHER | quantum-observable-universes/quantum-gauge-group.lean\nOTHER | quantum-observable-universes/quantum-observable-universe.lean\nOTHER | quantum-observable-universes/rigid-dualizing-complex.lean\nOTHER | quantum-observable-universes/spin-labels.lean\nOTHER | quantum-universes/categorical-connection.lean\nOTHER | quantum-universes/higher-forms.lean\nOTHER | quantum-universes/quantum-universe.lean\nPARSE(mech) | braids-and-knots/skein-resolution-obstruction.lean\nPARSE(mech) | information-theory/computational-horizon.lean\nPARSE(mech) | lifting-and-descent/quantum-dilogarithm.lean\nPARSE(mech) | mass-theory/skein-generation.lean\nPARSE(mech) | particle-interactions/confinement-grading-correspondence-conditional.lean\nPARSE(mech) | quantum-observable-universes/q-codifferential-formula-prop.lean\nPROOF(LSP) | braids-and-knots/frobenius-lepton-meson-bridge.lean\nPROOF(LSP) | lifting-and-descent/descent-lemma.lean\nPROOF(LSP) | mass-endomorphism/atomic-mass-gb-nf.lean\nPROOF(LSP) | mass-endomorphism/categorical-mass-markov.lean\nPROOF(LSP) | mass-theory/full-pole-structure-mass-trace.lean\nPROOF(LSP) | observations/trace-ratio-observable.lean\nPROOF(LSP) | particle-interactions/c-equals-bar-iff-all-1dim.lean\nTACTIC(mech) | mass-theory/he4-channel-active-set.lean\nTACTIC(mech) | mass-theory/hecke-markov-transition.lean\nTACTIC(mech) | particle-interactions/bar-involution-invariance.lean\nTACTIC(mech) | particle-interactions/hyperelliptic-z5-classification.lean\nTACTIC(mech) | particle-interactions/periodic-table-demand-conjecture.lean\n```\n\nClasses: PARSE/TACTIC/NONCOMPUT = mechanical (no LSP); PROOF = needs LSP goal inspection\n(blocked in the web sandbox — lean-lsp MCP can't resolve the toolchain). Remap map:\n/tmp/remap.sed in-session; reproduce via the codeload mathlib source at f897ebcf.\n\n> **Resolved 2026-07-05 (swarm 1).** Mathlib import remaps applied + Lean-verified (0 stale imports remain). Merged in PR #3337.\n\n## Wave-3 reevaluation (2026-07-17) — import layer resolved, DEEP defects persist on main\n\nPR #3202 (wave 2, closed as obsolete) drained 45 files on a pre-churn base. Reevaluation\nagainst current main (0b4ed888d4):\n\n- **Import layer: superseded** — PR #3337 remapped imports corpus-wide (confirmed 0 stale).\n- **2 files deleted on main**: observations/algebraic-gns-embedding, mass-theory/skein-generation.\n- **Deep defects NOT absorbed** — all 40 survivors diverged from both the old broken state and\n  the wave-2 fixes (churn, not fixes). Spot-checks confirm still-broken on main HEAD:\n  - bar-involution-invariance L99-106: Lean 3 `constant` declarations (parse error)\n  - nuclear-spin-parity L61: beta_decay_preserves_spin_parity FALSE at n=0 (needs 1 ≤ n)\n  - c-equals-bar-iff-all-1dim L50: `(-q) - h = q` ⟺ 4q = 0 falsity\n  - computational-horizon L224: theorem over defaulted data field (unprovable)\n- These siblings have no QA sidecar → red on main invisibly (the known verifier blind spot).\n\n**Wave-3 plan (session 2026-07-17, branch claude/stale-mathlib-imports-9xzeul restarted from\nmain):** bulk lean-direct verify of all 40 at main HEAD → for each FAIL, 3-way port of the\nwave-2 fix (base=3535f809, ours=main, theirs=49057c2b old tip) or hand-port → fresh PR.\nPlus infra: ckj6 verifier hardening + lake-cache reseed. Wave-2 fix reference blobs live at\ncommit 49057c2b (closed PR #3202 head).\n\n## Wave-3 landed (2026-07-17) — PR #3828\n\n37 deep repairs re-ported (24 auto-merge + 13 hand-port), each lean-direct exit 0 at\nmain HEAD. Verifier hardening (ckj6) landed same PR. Branch rebased on main, force-pushed.\n\n### RESEED lake-cache — DEFERRED (do NOT do from a verify-only session)\nThis session compiled only ~33 QOU oleans (verification subset). The last production seed\n(2026-07-02, lake-cache/qou-v4-24-0) holds 859 QOU oleans. Reseeding with 33 would DEGRADE\nthe cache → must be done from a session with a near-complete library build (topological\nlean-direct orchestrator or lake with a working graft URL). Left for a build-capable session.\n\n### STILL OPEN\n- RESEED lake-cache/qou-v4-24-0 (build-capable session only; see above)\n- qx79: library file H3BraneTowerScaffold (pre-existing unsolved goals in ell_0)"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/szkf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Remap 64 stale Mathlib imports (post-f897ebcf module renames/splits)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/szkf--remap-64-stale-mathlib-imports-post-f897ebcf-modul.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/szkf--remap-64-stale-mathlib-imports-post-f897ebcf-modul.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>szkf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-30T23:32:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T17:23:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Outcome (this session)</h2>
+<p>Import remap applied to all 63 siblings (targets validated vs pinned Mathlib.lean).
+On verify: <strong>15 pass + 3 neutral-skip = 18 import-only-green</strong> (landed in PR #3191);
+<strong>45 surfaced pre-existing breakage</strong> the dead import had masked (parse / unknown-tactic
+/ noncomputable / proof-goals) — reverted to main, tracked here as a deep-drain backlog
+(fixing only the import does NOT drain them). 1 LIBRARY file (qx79) deferred separately.</p>
+<h3>45 deep-broken siblings to drain (full wave-8-style per-file repair):</h3>
+<pre><code>NONCOMPUT(mech) | braids-and-knots/chi-sym-alt-closed-form.lean
+OTHER | braids-and-knots/chi-std-pernucleon-closed-form.lean
+OTHER | content/unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.lean
+OTHER | lifting-and-descent/brane-boundary-structure.lean
+OTHER | mass-endomorphism/topological-mass-conjecture.lean
+OTHER | mass-theory/habiro-expansion-atomic.lean
+OTHER | models-of-qous/instanton.lean
+OTHER | models-of-qous/irreducible-connection.lean
+OTHER | models-of-qous/main-commutative-diagram-proof.lean
+OTHER | models-of-qous/q-yang-mills-levi.lean
+OTHER | models-of-qous/self-dual-curvature.lean
+OTHER | observations/algebraic-gns-embedding.lean
+OTHER | predicted-spectra/alpha-em-categorical-trace-ratio.lean
+OTHER | predicted-spectra/nuclear-spin-parity.lean
+OTHER | quantum-observable-universes/c-quantum-observable-universe.lean
+OTHER | quantum-observable-universes/categorical-instanton.lean
+OTHER | quantum-observable-universes/categorical-irreducible-proof.lean
+OTHER | quantum-observable-universes/categorical-self-duality-proof.lean
+OTHER | quantum-observable-universes/fermion-boson-decomposition.lean
+OTHER | quantum-observable-universes/q-hodge-star.lean
+OTHER | quantum-observable-universes/quantum-gauge-group.lean
+OTHER | quantum-observable-universes/quantum-observable-universe.lean
+OTHER | quantum-observable-universes/rigid-dualizing-complex.lean
+OTHER | quantum-observable-universes/spin-labels.lean
+OTHER | quantum-universes/categorical-connection.lean
+OTHER | quantum-universes/higher-forms.lean
+OTHER | quantum-universes/quantum-universe.lean
+PARSE(mech) | braids-and-knots/skein-resolution-obstruction.lean
+PARSE(mech) | information-theory/computational-horizon.lean
+PARSE(mech) | lifting-and-descent/quantum-dilogarithm.lean
+PARSE(mech) | mass-theory/skein-generation.lean
+PARSE(mech) | particle-interactions/confinement-grading-correspondence-conditional.lean
+PARSE(mech) | quantum-observable-universes/q-codifferential-formula-prop.lean
+PROOF(LSP) | braids-and-knots/frobenius-lepton-meson-bridge.lean
+PROOF(LSP) | lifting-and-descent/descent-lemma.lean
+PROOF(LSP) | mass-endomorphism/atomic-mass-gb-nf.lean
+PROOF(LSP) | mass-endomorphism/categorical-mass-markov.lean
+PROOF(LSP) | mass-theory/full-pole-structure-mass-trace.lean
+PROOF(LSP) | observations/trace-ratio-observable.lean
+PROOF(LSP) | particle-interactions/c-equals-bar-iff-all-1dim.lean
+TACTIC(mech) | mass-theory/he4-channel-active-set.lean
+TACTIC(mech) | mass-theory/hecke-markov-transition.lean
+TACTIC(mech) | particle-interactions/bar-involution-invariance.lean
+TACTIC(mech) | particle-interactions/hyperelliptic-z5-classification.lean
+TACTIC(mech) | particle-interactions/periodic-table-demand-conjecture.lean
+</code></pre>
+<p>Classes: PARSE/TACTIC/NONCOMPUT = mechanical (no LSP); PROOF = needs LSP goal inspection
+(blocked in the web sandbox — lean-lsp MCP can't resolve the toolchain). Remap map:
+/tmp/remap.sed in-session; reproduce via the codeload mathlib source at f897ebcf.</p>
+<blockquote>
+<p><strong>Resolved 2026-07-05 (swarm 1).</strong> Mathlib import remaps applied + Lean-verified (0 stale imports remain). Merged in PR #3337.</p>
+</blockquote>
+<h2>Wave-3 reevaluation (2026-07-17) — import layer resolved, DEEP defects persist on main</h2>
+<p>PR #3202 (wave 2, closed as obsolete) drained 45 files on a pre-churn base. Reevaluation
+against current main (0b4ed888d4):</p>
+<ul>
+<li><strong>Import layer: superseded</strong> — PR #3337 remapped imports corpus-wide (confirmed 0 stale).</li>
+<li><strong>2 files deleted on main</strong>: observations/algebraic-gns-embedding, mass-theory/skein-generation.</li>
+<li><strong>Deep defects NOT absorbed</strong> — all 40 survivors diverged from both the old broken state and
+the wave-2 fixes (churn, not fixes). Spot-checks confirm still-broken on main HEAD:
+<ul>
+<li>bar-involution-invariance L99-106: Lean 3 <code>constant</code> declarations (parse error)</li>
+<li>nuclear-spin-parity L61: beta_decay_preserves_spin_parity FALSE at n=0 (needs 1 ≤ n)</li>
+<li>c-equals-bar-iff-all-1dim L50: <code>(-q) - h = q</code> ⟺ 4q = 0 falsity</li>
+<li>computational-horizon L224: theorem over defaulted data field (unprovable)</li>
+</ul>
+</li>
+<li>These siblings have no QA sidecar → red on main invisibly (the known verifier blind spot).</li>
+</ul>
+<p><strong>Wave-3 plan (session 2026-07-17, branch claude/stale-mathlib-imports-9xzeul restarted from
+main):</strong> bulk lean-direct verify of all 40 at main HEAD → for each FAIL, 3-way port of the
+wave-2 fix (base=3535f809, ours=main, theirs=49057c2b old tip) or hand-port → fresh PR.
+Plus infra: ckj6 verifier hardening + lake-cache reseed. Wave-2 fix reference blobs live at
+commit 49057c2b (closed PR #3202 head).</p>
+<h2>Wave-3 landed (2026-07-17) — PR #3828</h2>
+<p>37 deep repairs re-ported (24 auto-merge + 13 hand-port), each lean-direct exit 0 at
+main HEAD. Verifier hardening (ckj6) landed same PR. Branch rebased on main, force-pushed.</p>
+<h3>RESEED lake-cache — DEFERRED (do NOT do from a verify-only session)</h3>
+<p>This session compiled only ~33 QOU oleans (verification subset). The last production seed
+(2026-07-02, lake-cache/qou-v4-24-0) holds 859 QOU oleans. Reseeding with 33 would DEGRADE
+the cache → must be done from a session with a near-complete library build (topological
+lean-direct orchestrator or lake with a working graft URL). Left for a build-capable session.</p>
+<h3>STILL OPEN</h3>
+<ul>
+<li>RESEED lake-cache/qou-v4-24-0 (build-capable session only; see above)</li>
+<li>qx79: library file H3BraneTowerScaffold (pre-existing unsolved goals in ell_0)</li>
+</ul>
+
+</section>
+</body>
+</html>

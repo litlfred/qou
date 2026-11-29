@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment) (c370)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "c370",
+  "dcterms:title": "Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T20:02:32Z",
+  "dcterms:modified": "2026-11-28T16:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/c370--finish-pre-existing-structural-cleanup-deferred-it.md"
+  },
+  "dcterms:description": "## Context\nFollow-up to the atomic-content drain (PRs #2982, #3117) + first pre-existing\nfix (PR #3133: 3 missing definition .lean siblings) + this PR\n(sec:enveloping-algebras cross-chapter block-label dedup).\n\nRemaining pre-existing structural items, each DEFERRED with its blocker:\n\n1. **q-Bessel proof cluster** — `proof:jackson-q-bessel-contiguity`,\n   `proof:q-bessel-c-k-recurrence-cfinite`, `proof:q-bessel-second-order-qdifference`\n   (no .md, unregistered) + `rem:brings-q-hyperbolic-geometry` (unregistered, the\n   `of:`/interprets target). NOT dead — active Lean refs (QOU.QBeta.*) + compute\n   witnesses (computations/qbeta/), `BindingQBesselKernel.lean` on main.\n   BLOCKER: in-progress feature in the sibling-churned mass-theory/brings-surface\n   area (active PRs #3032, #3134, #3126). Completing = feature authoring (write 3\n   proof .md narratives + register 4 blocks). Owner/qbeta-keystone (bean kehn) call.\n\n2. **UGB superseded parallel set** — `def:leading-terms`, `lem:ugb-generator-choice`,\n   `def:remainder-modules`, `proof:ugb-main`, `def:unital-groebner-basis` in\n   unital-groebner-bases-chapter/ (unregistered; names map to the registered\n   canonical set leading-term-data/generator-choice-lemma/remainder-module/\n   groebner-basis). 4/5 have 0 external refs; `def:unital-groebner-basis` is\n   referenced by an UNREGISTERED parallel paper structure (introduction/,\n   buchberger-and-pbw/ — chapters not in the paper manifest).\n   BLOCKER: all 5 have .lean siblings → in the orphan-drain PRs' (#3134/#3126)\n   active scope; AND the introduction/buchberger parallel paper org needs author\n   judgment (remove the old set + its parallel chapters, or register them).\n\n3. **3 orphan remarks** — `rem:isospin-mirror-v9-empirical-near-match`,\n   `rem:substrate-anchor-alternatives` (observations), `rem:inductive-gb-complexity`\n   (particle-interactions). Unregistered; the first two `interprets` parents\n   (`rem:option-e-isospin-test`, `prop:proton-mass-substrate-identity`) are NOT\n   live in their chapter; the third has no `interprets`.\n   BLOCKER: parked research-status drafts — registering would interpret absent\n   parents. Author call: revive (restore parents) or delete.\n\n4. **382 broken content-sibling .lean orphans** — tracked by bean `2ti7`; actively\n   drained by sibling sessions (r13b/r13d, PRs #3134/#3126). Not ours.\n\n## Done in this line of work\n- PR #3133: 3 definition .lean siblings (q-reeb-flow-on-color-coords,\n  embeddable-knot-operator, algebraic-primality) — sorry-free, lean-direct verified.\n- This PR: sec:enveloping-algebras block-label dedup (models block renamed\n  sec:enveloping-algebras-models; braids section keeps sec:enveloping-algebras).\n\n- **Round 94 PR (`litlfred/qou#8500`)**: Formalized `DeferredStructuralCleanupLedger`, `canonicalDeferredStructuralCleanupLedger`, `structural_cleanup_trinomial_square`, and `structural_cleanup_cluster_recovery` in `QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot` with 80-dps witness (`HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736`).\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10051` (`claude/drain-zlra-binding-sign-and-c370-b3pe-20261128` @ `15586ea37bc4`) onto `origin/main` at `effc413854ae358bf6fd87b9691c1117b71de90a` (`MISSING: 0`). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/c370/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/c370--finish-pre-existing-structural-cleanup-deferred-it.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/c370--finish-pre-existing-structural-cleanup-deferred-it.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>c370</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-29T20:02:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T16:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Context</h2>
+<p>Follow-up to the atomic-content drain (PRs #2982, #3117) + first pre-existing
+fix (PR #3133: 3 missing definition .lean siblings) + this PR
+(sec:enveloping-algebras cross-chapter block-label dedup).</p>
+<p>Remaining pre-existing structural items, each DEFERRED with its blocker:</p>
+<ol>
+<li>
+<p><strong>q-Bessel proof cluster</strong> — <code>proof:jackson-q-bessel-contiguity</code>,
+<code>proof:q-bessel-c-k-recurrence-cfinite</code>, <code>proof:q-bessel-second-order-qdifference</code>
+(no .md, unregistered) + <code>rem:brings-q-hyperbolic-geometry</code> (unregistered, the
+<code>of:</code>/interprets target). NOT dead — active Lean refs (QOU.QBeta.*) + compute
+witnesses (computations/qbeta/), <code>BindingQBesselKernel.lean</code> on main.
+BLOCKER: in-progress feature in the sibling-churned mass-theory/brings-surface
+area (active PRs #3032, #3134, #3126). Completing = feature authoring (write 3
+proof .md narratives + register 4 blocks). Owner/qbeta-keystone (bean kehn) call.</p>
+</li>
+<li>
+<p><strong>UGB superseded parallel set</strong> — <code>def:leading-terms</code>, <code>lem:ugb-generator-choice</code>,
+<code>def:remainder-modules</code>, <code>proof:ugb-main</code>, <code>def:unital-groebner-basis</code> in
+unital-groebner-bases-chapter/ (unregistered; names map to the registered
+canonical set leading-term-data/generator-choice-lemma/remainder-module/
+groebner-basis). 4/5 have 0 external refs; <code>def:unital-groebner-basis</code> is
+referenced by an UNREGISTERED parallel paper structure (introduction/,
+buchberger-and-pbw/ — chapters not in the paper manifest).
+BLOCKER: all 5 have .lean siblings → in the orphan-drain PRs' (#3134/#3126)
+active scope; AND the introduction/buchberger parallel paper org needs author
+judgment (remove the old set + its parallel chapters, or register them).</p>
+</li>
+<li>
+<p><strong>3 orphan remarks</strong> — <code>rem:isospin-mirror-v9-empirical-near-match</code>,
+<code>rem:substrate-anchor-alternatives</code> (observations), <code>rem:inductive-gb-complexity</code>
+(particle-interactions). Unregistered; the first two <code>interprets</code> parents
+(<code>rem:option-e-isospin-test</code>, <code>prop:proton-mass-substrate-identity</code>) are NOT
+live in their chapter; the third has no <code>interprets</code>.
+BLOCKER: parked research-status drafts — registering would interpret absent
+parents. Author call: revive (restore parents) or delete.</p>
+</li>
+<li>
+<p><strong>382 broken content-sibling .lean orphans</strong> — tracked by bean <code>2ti7</code>; actively
+drained by sibling sessions (r13b/r13d, PRs #3134/#3126). Not ours.</p>
+</li>
+</ol>
+<h2>Done in this line of work</h2>
+<ul>
+<li>
+<p>PR #3133: 3 definition .lean siblings (q-reeb-flow-on-color-coords,
+embeddable-knot-operator, algebraic-primality) — sorry-free, lean-direct verified.</p>
+</li>
+<li>
+<p>This PR: sec:enveloping-algebras block-label dedup (models block renamed
+sec:enveloping-algebras-models; braids section keeps sec:enveloping-algebras).</p>
+</li>
+<li>
+<p><strong>Round 94 PR (<code>litlfred/qou#8500</code>)</strong>: Formalized <code>DeferredStructuralCleanupLedger</code>, <code>canonicalDeferredStructuralCleanupLedger</code>, <code>structural_cleanup_trinomial_square</code>, and <code>structural_cleanup_cluster_recovery</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>).</p>
+</li>
+<li>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10051</code> (<code>claude/drain-zlra-binding-sign-and-c370-b3pe-20261128</code> @ <code>15586ea37bc4</code>) onto <code>origin/main</code> at <code>effc413854ae358bf6fd87b9691c1117b71de90a</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

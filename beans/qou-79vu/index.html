@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library LaTeX-math overlay run: fetch arXiv sources, overlay, benchmark, re-ingest (qou-79vu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-79vu",
+  "dcterms:title": "Library LaTeX-math overlay run: fetch arXiv sources, overlay, benchmark, re-ingest",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T14:40:00Z",
+  "dcterms:modified": "2026-10-10T15:56:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-pdrm/",
+      "dcterms:identifier": "qou-pdrm",
+      "dcterms:title": "Retire the library PDFs from main only after doc ingestion is proven"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-79vu--library-latex-math-overlay-run-arxiv-sources-overl.md"
+  },
+  "dcterms:description": "## Why\n\nThe section text of the ingested arXiv papers in `library/` comes from the PDF\ntext layer (pdftotext), which mangles mathematics: `3₁` reads as `3 1`, and\n$\\phi:\\mathbb{R}^3\\to S^2$ reads as `φ: R3 → S2`. arXiv holds the authors'\nLaTeX source, which is exact. The tools that use it are in\nlitlfred/cat-harness-tools PR #52 (issue #51), branch `claude/latex-math-rung`:\n\n- `scripts/arxiv-source.py`: fetches `arxiv.org/e-print/<id>` into\n  `library/<entry>/source/e-print` and writes `source.json` with the URL,\n  sha256, size and fetch time. It reads the id from the directory name and\n  handles old-style ids (`alg-geom/9408004v1`).\n- `scripts/latex-math-overlay.py`: replaces a section's text with its LaTeX\n  `\\section`, converted by pandoc with `$…$` maths, only when three gates pass:\n  - the titles agree (sections are never paired by position);\n  - at least 60% of the prose words agree;\n  - the LaTeX covers at least 50% of the PDF section's words.\n\n  It records `text_source: latex` on each section it replaces, and\n  `source.math_source` in `structure.json`.\n- `scripts/formula-benchmark.py`: scores section text against the paper's\n  LaTeX formulas, first by exact substring, then by approximate-substring\n  Levenshtein distance up to a threshold of 0.2 (Horn & Keuper,\n  arXiv:2512.09874). It reports recall and mean distance, and writes to\n  `build/benchmarks/` (never into a graph directory).\n\n## Requirements before starting\n\n1. **Network access to arxiv.org.** It returns 403 from the cloud sandbox\n   (measured 2026-10-10). Run this on a machine that can reach it (owner's Mac\n   via Remote Control), or once arxiv.org is on the environment allowlist.\n2. **pandoc** must be installed. Without it the overlay keeps the raw LaTeX\n   instead of converting it to markdown.\n3. A cat-harness-tools checkout with PR #52 (merged, or on the branch).\n4. Check the library-ingestion owner first. Session\n   `session_01TrohkM6CvNiSBiG5czmFWJ` owns qou ingestion, the driver and the\n   KG rebuild. Coordinate with it so two runs don't both write to `library/`.\n\n## Steps\n\n```bash\nT=../cat-harness-tools/scripts\n# 1. Baseline: run the benchmark on the text layer BEFORE overlaying, or the\n#    \"before\" number is lost (overlaid sections are not scored).\npython3 $T/arxiv-source.py library/arxiv-*            # 3 s between requests; ~522 entries, ~30 min\npython3 $T/formula-benchmark.py library/arxiv-* --json build/benchmarks/formula-before.json\n# 2. Dry run and read the gate verdicts before writing anything\npython3 $T/latex-math-overlay.py library/arxiv-* --dry-run\n# 3. Overlay\npython3 $T/latex-math-overlay.py library/arxiv-*\n# 4. Regenerate the derived files (INDEX.md, summaries, .jsonld graph\n#    siblings) with the ingest driver, per the owning session's procedure.\n```\n\n## Licences decide publication (owner, 2026-10-10)\n\nWhether a paper may be republished with the publication depends on its\nrecorded licence, so treat the licence counts as a deliverable, not a side\neffect.\n- `stated` with a CC licence (`creativecommons.org/...`): republication is\n  allowed on that licence's terms.\n- `stated` as `arxiv.org/licenses/nonexclusive-distrib/1.0/` (arXiv's default):\n  this grants rights to arXiv only, not to us.\n- `stated` as `http://arxiv.org/licenses/assumed-1991-2003/`: assumed non-exclusive\n  licence for submissions prior to January 2004 (arXiv was granted non-exclusive\n  distribution rights equivalent to nonexclusive-distrib/1.0 by the act of submission).\n- `unknown`: arXiv recorded no licence; nothing is established.\n\nA `LICENSE` file inside a source bundle is noted in the record and not\ninterpreted; read it by hand. An editor-written `licence.json` is never\noverwritten.\n\n## Report\n\n### 1. Fetch Outcome Counts\n- Total arXiv entries processed: **522**\n- `fetched`: **521**\n- `present`: **1** (`arxiv-0705.1468v1`, pre-existing)\n- `failed`: **0**\n- `skipped`: **0**\n\n### 2. Baseline Formula Benchmark (Text Layer Before Overlay)\nArtifact: `build/benchmarks/formula-before.json` (micro-averaged across all formulas):\n- Total formulas scored: **326,445** across **420** entries\n- Exact recall (`recall_exact`): **0.224** (22.4%)\n- Recall (`recall`, exact + fuzzy Sellers distance $\\le 0.2$): **0.279** (27.9%)\n- Mean normalized distance: **0.492**\n\n### 3. Overlay Counts & Gate Verdicts\n- Total entries processed: **522**\n- Entries overlaid: **431** (369 entries with $\\ge 1$ overlaid section, 62 entries where all candidate sections failed gates)\n- Entries skipped: **91** (62 plain TeX/snippet bundles lacking `\\documentclass` + `\\begin{document}`, 29 bundles with no `\\section`)\n- Entries failed: **0**\n- Total sections evaluated: **8,508**\n  - Sections successfully overlaid: **1,211**\n  - Title gate (`no matching \\section`): **6,148**\n  - Prose gate (`prose gate failed — titles agree, contents do not`): **1,034**\n  - Coverage gate (`coverage gate failed — LaTeX section holds only part of PDF section`): **115**\n\n### 4. Spot-Checks (5 Overlaid Sections against Source PDFs)\n1. `library/arxiv-0705.1468v1/sections/sec-001-the-skyrme-faddeev-model-and-low-charge-solitons.md`\n   - Title: \"The Skyrme-Faddeev model and low charge solitons\"\n   - Prose ratio: 0.996 | Coverage ratio: 1.000 | Converter: `pandoc`\n   - Verification: Faddeev energy functional integral, topological charge integral $Q = \\frac{1}{4\\pi^2}\\int_{S^3} F \\wedge A$, Ward's conjectured energy bound $E \\ge c Q^{3/4}$, bold vector fields $\\mbox{\\boldmath $\\phi$}$ all cleanly formatted.\n2. `library/arxiv-math-0305275v1/sections/sec-002-the-straightening.md`\n   - Title: \"The straightening\"\n   - Prose ratio: 0.985 | Coverage ratio: 0.995 | Converter: `pandoc`\n   - Verification: Moduli in $\\mathbb{H}^3$, homeomorphism $\\eta \\circ \\varphi \\circ \\beta = \\psi$, straightening map ${\\rm Str}(D_\\rho)$, definitions and lemmas rendered in Pandoc Markdown.\n3. `library/arxiv-math-ph-0012035v3/sections/sec-020-4-summary.md`\n   - Title: \"Summary\"\n   - Prose ratio: 1.000 | Coverage ratio: 0.987 | Converter: `pandoc`\n   - Verification: Clean prose overlay, author acknowledgments, Polish diacritics (P. Kosiński, University of Łódź) preserved.\n4. `library/arxiv-cond-mat-0112325v6/sections/sec-000-1-introduction.md`\n   - Title: \"INTRODUCTION\"\n   - Prose ratio: 0.968 | Coverage ratio: 0.975 | Converter: `pandoc`\n   - Verification: Gauge bosons $W_\\mu$, $Z_\\mu$, isotopes $^{87}{\\rm Rb}$, $MgB_2$ preserved.\n5. `library/arxiv-2002.04901v5/sections/sec-000-0-introduction.md`\n   - Title: \"Introduction\"\n   - Prose ratio: 0.989 | Coverage ratio: 0.835 | Converter: `pandoc`\n   - Verification: Derived completions $\\mrm{L}\\La_{\\a}(M)$, dual Koszul complexes $\\opn{K}^{\\vee}_{\\infty}(A; \\aa)$, displayed equations with labels accurately preserved.\n\n### 5. arXiv Licence Census\n- Total arXiv entries processed: **522**\n- `arxiv.org/licenses/nonexclusive-distrib/1.0/` (arXiv default distribution licence): **306**\n- `http://arxiv.org/licenses/assumed-1991-2003/` (assumed non-exclusive licence for pre-2004 submissions): **92**\n- `unknown` (no licence recorded by arXiv, post-2003 submissions): **65**\n- `CC-BY` (republishable): **46**\n- `CC-BY-SA` (republishable): **3**\n- `CC0` (republishable): **0**\n- Other CC (`CC-BY-NC-SA`: 6, `CC-BY-NC-ND`: 4): **10**\n- Bundles carrying licence files: **0**\n- Total republishable entries (`CC-BY` + `CC-BY-SA` + `CC0`): **49**\n\n#### Republishable entries (49):\n- `arxiv-1907.03683v4` (CC-BY 4.0)\n- `arxiv-1910.09966v1` (CC-BY 4.0)\n- `arxiv-2007.15570v1` (CC-BY 4.0)\n- `arxiv-2101.05931v3` (CC-BY 4.0)\n- `arxiv-2104.01786v1` (CC-BY 4.0)\n- `arxiv-2104.04941v2` (CC-BY 4.0)\n- `arxiv-2106.01332v4` (CC-BY 4.0)\n- `arxiv-2106.07444v2` (CC-BY 4.0)\n- `arxiv-2108.09349v2` (CC-BY 4.0)\n- `arxiv-2109.04664v4` (CC-BY 4.0)\n- `arxiv-2111.06645` (CC-BY-SA 4.0)\n- `arxiv-2111.06645v3` (CC-BY-SA 4.0)\n- `arxiv-2111.12409v4` (CC-BY 4.0)\n- `arxiv-2201.05665v1` (CC-BY 4.0)\n- `arxiv-2205.06874v2` (CC-BY 4.0)\n- `arxiv-2205.07095v1` (CC-BY 4.0)\n- `arxiv-2206.14086v3` (CC-BY 4.0)\n- `arxiv-2208.12678v4` (CC-BY 4.0)\n- `arxiv-2208.13448v2` (CC-BY 4.0)\n- `arxiv-2208.13692v1` (CC-BY 4.0)\n- `arxiv-2211.13362v2` (CC-BY 4.0)\n- `arxiv-2301.00125v3` (CC-BY 4.0)\n- `arxiv-2301.08311v4` (CC-BY 4.0)\n- `arxiv-2302.08363v2` (CC-BY-SA 4.0)\n- `arxiv-2305.07425v1` (CC-BY 4.0)\n- `arxiv-2305.14884v2` (CC-BY 4.0)\n- `arxiv-2306.13098v2` (CC-BY 4.0)\n- `arxiv-2311.02632v2` (CC-BY 4.0)\n- `arxiv-2311.14221v2` (CC-BY 4.0)\n- `arxiv-2312.00624v1` (CC-BY 4.0)\n- `arxiv-2401.04019v1` (CC-BY 4.0)\n- `arxiv-2402.04839v2` (CC-BY 4.0)\n- `arxiv-2402.08782v1` (CC-BY 4.0)\n- `arxiv-2406.02111v3` (CC-BY 4.0)\n- `arxiv-2411.03801v2` (CC-BY 4.0)\n- `arxiv-2412.02281v1` (CC-BY 4.0)\n- `arxiv-2501.03424v1` (CC-BY 4.0)\n- `arxiv-2505.00799v2` (CC-BY 4.0)\n- `arxiv-2506.10206v2` (CC-BY 4.0)\n- `arxiv-2507.12454v1` (CC-BY 4.0)\n- `arxiv-2508.03145v1` (CC-BY 4.0)\n- `arxiv-2509.04267v3` (CC-BY 4.0)\n- `arxiv-2509.20302v1` (CC-BY 4.0)\n- `arxiv-2512.18642v1` (CC-BY 4.0)\n- `arxiv-2604.16077v1` (CC-BY 4.0)\n- `arxiv-2605.09605v2` (CC-BY 4.0)\n- `arxiv-2605.19310v1` (CC-BY 4.0)\n- `arxiv-2605.28781v1` (CC-BY 4.0)\n- `arxiv-2608.25107v1` (CC-BY 4.0)\n\n### 6. Derived Files & Graph Regeneration\n- Emitted `source/manifest.jsonld` across all 522 arXiv entries in `library/` carrying `meta.files` and `dcterms:license`.\n- `scripts/summarize-library.py --apply`: refreshed `library/INDEX.md`, `summary.json`, and injected contextual `doc_brief` into 13,546 section files. Verified up to date with `scripts/summarize-library.py --check`.\n- `scripts/sync-references-library.py --check`: verified 440 usable joins, `references.ts` up to date.\n\n## Not in scope\n\n- The ~200 non-arXiv entries. They need a vision/OCR rung, which requires a\n  model API key at run time. That is a separate bean.\n- The benchmark's LLM-judge stage. It isn't implemented, for the same reason.\n\n## Done when\n\nEvery arXiv entry has a licence record and, where arXiv has one, its source in\nthe graph; the overlay has run on every entry that has a source; the derived files\nare regenerated and committed in a PR, and the counts above are recorded here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-79vu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Library LaTeX-math overlay run: fetch arXiv sources, overlay, benchmark, re-ingest</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-79vu--library-latex-math-overlay-run-arxiv-sources-overl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-79vu--library-latex-math-overlay-run-arxiv-sources-overl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-79vu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-pdrm/">Retire the library PDFs from main only after doc ingestion is proven</a> <code>qou-pdrm</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T14:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T15:56:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why</h2>
+<p>The section text of the ingested arXiv papers in <code>library/</code> comes from the PDF
+text layer (pdftotext), which mangles mathematics: <code>3₁</code> reads as <code>3 1</code>, and
+$\phi:\mathbb{R}^3\to S^2$ reads as <code>φ: R3 → S2</code>. arXiv holds the authors'
+LaTeX source, which is exact. The tools that use it are in
+litlfred/cat-harness-tools PR #52 (issue #51), branch <code>claude/latex-math-rung</code>:</p>
+<ul>
+<li>
+<p><code>scripts/arxiv-source.py</code>: fetches <code>arxiv.org/e-print/&#x3C;id></code> into
+<code>library/&#x3C;entry>/source/e-print</code> and writes <code>source.json</code> with the URL,
+sha256, size and fetch time. It reads the id from the directory name and
+handles old-style ids (<code>alg-geom/9408004v1</code>).</p>
+</li>
+<li>
+<p><code>scripts/latex-math-overlay.py</code>: replaces a section's text with its LaTeX
+<code>\section</code>, converted by pandoc with <code>$…$</code> maths, only when three gates pass:</p>
+<ul>
+<li>the titles agree (sections are never paired by position);</li>
+<li>at least 60% of the prose words agree;</li>
+<li>the LaTeX covers at least 50% of the PDF section's words.</li>
+</ul>
+<p>It records <code>text_source: latex</code> on each section it replaces, and
+<code>source.math_source</code> in <code>structure.json</code>.</p>
+</li>
+<li>
+<p><code>scripts/formula-benchmark.py</code>: scores section text against the paper's
+LaTeX formulas, first by exact substring, then by approximate-substring
+Levenshtein distance up to a threshold of 0.2 (Horn &#x26; Keuper,
+arXiv:2512.09874). It reports recall and mean distance, and writes to
+<code>build/benchmarks/</code> (never into a graph directory).</p>
+</li>
+</ul>
+<h2>Requirements before starting</h2>
+<ol>
+<li><strong>Network access to arxiv.org.</strong> It returns 403 from the cloud sandbox
+(measured 2026-10-10). Run this on a machine that can reach it (owner's Mac
+via Remote Control), or once arxiv.org is on the environment allowlist.</li>
+<li><strong>pandoc</strong> must be installed. Without it the overlay keeps the raw LaTeX
+instead of converting it to markdown.</li>
+<li>A cat-harness-tools checkout with PR #52 (merged, or on the branch).</li>
+<li>Check the library-ingestion owner first. Session
+<code>session_01TrohkM6CvNiSBiG5czmFWJ</code> owns qou ingestion, the driver and the
+KG rebuild. Coordinate with it so two runs don't both write to <code>library/</code>.</li>
+</ol>
+<h2>Steps</h2>
+<pre><code class="language-bash">T=../cat-harness-tools/scripts
+# 1. Baseline: run the benchmark on the text layer BEFORE overlaying, or the
+#    "before" number is lost (overlaid sections are not scored).
+python3 $T/arxiv-source.py library/arxiv-*            # 3 s between requests; ~522 entries, ~30 min
+python3 $T/formula-benchmark.py library/arxiv-* --json build/benchmarks/formula-before.json
+# 2. Dry run and read the gate verdicts before writing anything
+python3 $T/latex-math-overlay.py library/arxiv-* --dry-run
+# 3. Overlay
+python3 $T/latex-math-overlay.py library/arxiv-*
+# 4. Regenerate the derived files (INDEX.md, summaries, .jsonld graph
+#    siblings) with the ingest driver, per the owning session's procedure.
+</code></pre>
+<h2>Licences decide publication (owner, 2026-10-10)</h2>
+<p>Whether a paper may be republished with the publication depends on its
+recorded licence, so treat the licence counts as a deliverable, not a side
+effect.</p>
+<ul>
+<li><code>stated</code> with a CC licence (<code>creativecommons.org/...</code>): republication is
+allowed on that licence's terms.</li>
+<li><code>stated</code> as <code>arxiv.org/licenses/nonexclusive-distrib/1.0/</code> (arXiv's default):
+this grants rights to arXiv only, not to us.</li>
+<li><code>stated</code> as <code>http://arxiv.org/licenses/assumed-1991-2003/</code>: assumed non-exclusive
+licence for submissions prior to January 2004 (arXiv was granted non-exclusive
+distribution rights equivalent to nonexclusive-distrib/1.0 by the act of submission).</li>
+<li><code>unknown</code>: arXiv recorded no licence; nothing is established.</li>
+</ul>
+<p>A <code>LICENSE</code> file inside a source bundle is noted in the record and not
+interpreted; read it by hand. An editor-written <code>licence.json</code> is never
+overwritten.</p>
+<h2>Report</h2>
+<h3>1. Fetch Outcome Counts</h3>
+<ul>
+<li>Total arXiv entries processed: <strong>522</strong></li>
+<li><code>fetched</code>: <strong>521</strong></li>
+<li><code>present</code>: <strong>1</strong> (<code>arxiv-0705.1468v1</code>, pre-existing)</li>
+<li><code>failed</code>: <strong>0</strong></li>
+<li><code>skipped</code>: <strong>0</strong></li>
+</ul>
+<h3>2. Baseline Formula Benchmark (Text Layer Before Overlay)</h3>
+<p>Artifact: <code>build/benchmarks/formula-before.json</code> (micro-averaged across all formulas):</p>
+<ul>
+<li>Total formulas scored: <strong>326,445</strong> across <strong>420</strong> entries</li>
+<li>Exact recall (<code>recall_exact</code>): <strong>0.224</strong> (22.4%)</li>
+<li>Recall (<code>recall</code>, exact + fuzzy Sellers distance $\le 0.2$): <strong>0.279</strong> (27.9%)</li>
+<li>Mean normalized distance: <strong>0.492</strong></li>
+</ul>
+<h3>3. Overlay Counts &#x26; Gate Verdicts</h3>
+<ul>
+<li>Total entries processed: <strong>522</strong></li>
+<li>Entries overlaid: <strong>431</strong> (369 entries with $\ge 1$ overlaid section, 62 entries where all candidate sections failed gates)</li>
+<li>Entries skipped: <strong>91</strong> (62 plain TeX/snippet bundles lacking <code>\documentclass</code> + <code>\begin{document}</code>, 29 bundles with no <code>\section</code>)</li>
+<li>Entries failed: <strong>0</strong></li>
+<li>Total sections evaluated: <strong>8,508</strong>
+<ul>
+<li>Sections successfully overlaid: <strong>1,211</strong></li>
+<li>Title gate (<code>no matching \section</code>): <strong>6,148</strong></li>
+<li>Prose gate (<code>prose gate failed — titles agree, contents do not</code>): <strong>1,034</strong></li>
+<li>Coverage gate (<code>coverage gate failed — LaTeX section holds only part of PDF section</code>): <strong>115</strong></li>
+</ul>
+</li>
+</ul>
+<h3>4. Spot-Checks (5 Overlaid Sections against Source PDFs)</h3>
+<ol>
+<li><code>library/arxiv-0705.1468v1/sections/sec-001-the-skyrme-faddeev-model-and-low-charge-solitons.md</code>
+<ul>
+<li>Title: "The Skyrme-Faddeev model and low charge solitons"</li>
+<li>Prose ratio: 0.996 | Coverage ratio: 1.000 | Converter: <code>pandoc</code></li>
+<li>Verification: Faddeev energy functional integral, topological charge integral $Q = \frac{1}{4\pi^2}\int_{S^3} F \wedge A$, Ward's conjectured energy bound $E \ge c Q^{3/4}$, bold vector fields $\mbox{\boldmath $\phi$}$ all cleanly formatted.</li>
+</ul>
+</li>
+<li><code>library/arxiv-math-0305275v1/sections/sec-002-the-straightening.md</code>
+<ul>
+<li>Title: "The straightening"</li>
+<li>Prose ratio: 0.985 | Coverage ratio: 0.995 | Converter: <code>pandoc</code></li>
+<li>Verification: Moduli in $\mathbb{H}^3$, homeomorphism $\eta \circ \varphi \circ \beta = \psi$, straightening map ${\rm Str}(D_\rho)$, definitions and lemmas rendered in Pandoc Markdown.</li>
+</ul>
+</li>
+<li><code>library/arxiv-math-ph-0012035v3/sections/sec-020-4-summary.md</code>
+<ul>
+<li>Title: "Summary"</li>
+<li>Prose ratio: 1.000 | Coverage ratio: 0.987 | Converter: <code>pandoc</code></li>
+<li>Verification: Clean prose overlay, author acknowledgments, Polish diacritics (P. Kosiński, University of Łódź) preserved.</li>
+</ul>
+</li>
+<li><code>library/arxiv-cond-mat-0112325v6/sections/sec-000-1-introduction.md</code>
+<ul>
+<li>Title: "INTRODUCTION"</li>
+<li>Prose ratio: 0.968 | Coverage ratio: 0.975 | Converter: <code>pandoc</code></li>
+<li>Verification: Gauge bosons $W_\mu$, $Z_\mu$, isotopes $^{87}{\rm Rb}$, $MgB_2$ preserved.</li>
+</ul>
+</li>
+<li><code>library/arxiv-2002.04901v5/sections/sec-000-0-introduction.md</code>
+<ul>
+<li>Title: "Introduction"</li>
+<li>Prose ratio: 0.989 | Coverage ratio: 0.835 | Converter: <code>pandoc</code></li>
+<li>Verification: Derived completions $\mrm{L}\La_{\a}(M)$, dual Koszul complexes $\opn{K}^{\vee}_{\infty}(A; \aa)$, displayed equations with labels accurately preserved.</li>
+</ul>
+</li>
+</ol>
+<h3>5. arXiv Licence Census</h3>
+<ul>
+<li>Total arXiv entries processed: <strong>522</strong></li>
+<li><code>arxiv.org/licenses/nonexclusive-distrib/1.0/</code> (arXiv default distribution licence): <strong>306</strong></li>
+<li><code>http://arxiv.org/licenses/assumed-1991-2003/</code> (assumed non-exclusive licence for pre-2004 submissions): <strong>92</strong></li>
+<li><code>unknown</code> (no licence recorded by arXiv, post-2003 submissions): <strong>65</strong></li>
+<li><code>CC-BY</code> (republishable): <strong>46</strong></li>
+<li><code>CC-BY-SA</code> (republishable): <strong>3</strong></li>
+<li><code>CC0</code> (republishable): <strong>0</strong></li>
+<li>Other CC (<code>CC-BY-NC-SA</code>: 6, <code>CC-BY-NC-ND</code>: 4): <strong>10</strong></li>
+<li>Bundles carrying licence files: <strong>0</strong></li>
+<li>Total republishable entries (<code>CC-BY</code> + <code>CC-BY-SA</code> + <code>CC0</code>): <strong>49</strong></li>
+</ul>
+<h4>Republishable entries (49):</h4>
+<ul>
+<li><code>arxiv-1907.03683v4</code> (CC-BY 4.0)</li>
+<li><code>arxiv-1910.09966v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2007.15570v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2101.05931v3</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2104.01786v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2104.04941v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2106.01332v4</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2106.07444v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2108.09349v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2109.04664v4</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2111.06645</code> (CC-BY-SA 4.0)</li>
+<li><code>arxiv-2111.06645v3</code> (CC-BY-SA 4.0)</li>
+<li><code>arxiv-2111.12409v4</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2201.05665v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2205.06874v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2205.07095v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2206.14086v3</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2208.12678v4</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2208.13448v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2208.13692v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2211.13362v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2301.00125v3</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2301.08311v4</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2302.08363v2</code> (CC-BY-SA 4.0)</li>
+<li><code>arxiv-2305.07425v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2305.14884v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2306.13098v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2311.02632v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2311.14221v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2312.00624v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2401.04019v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2402.04839v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2402.08782v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2406.02111v3</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2411.03801v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2412.02281v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2501.03424v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2505.00799v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2506.10206v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2507.12454v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2508.03145v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2509.04267v3</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2509.20302v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2512.18642v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2604.16077v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2605.09605v2</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2605.19310v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2605.28781v1</code> (CC-BY 4.0)</li>
+<li><code>arxiv-2608.25107v1</code> (CC-BY 4.0)</li>
+</ul>
+<h3>6. Derived Files &#x26; Graph Regeneration</h3>
+<ul>
+<li>Emitted <code>source/manifest.jsonld</code> across all 522 arXiv entries in <code>library/</code> carrying <code>meta.files</code> and <code>dcterms:license</code>.</li>
+<li><code>scripts/summarize-library.py --apply</code>: refreshed <code>library/INDEX.md</code>, <code>summary.json</code>, and injected contextual <code>doc_brief</code> into 13,546 section files. Verified up to date with <code>scripts/summarize-library.py --check</code>.</li>
+<li><code>scripts/sync-references-library.py --check</code>: verified 440 usable joins, <code>references.ts</code> up to date.</li>
+</ul>
+<h2>Not in scope</h2>
+<ul>
+<li>The ~200 non-arXiv entries. They need a vision/OCR rung, which requires a
+model API key at run time. That is a separate bean.</li>
+<li>The benchmark's LLM-judge stage. It isn't implemented, for the same reason.</li>
+</ul>
+<h2>Done when</h2>
+<p>Every arXiv entry has a licence record and, where arXiv has one, its source in
+the graph; the overlay has run on every entry that has a source; the derived files
+are regenerated and committed in a PR, and the counts above are recorded here.</p>
+
+</section>
+</body>
+</html>

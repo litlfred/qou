@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pentagon_rt_torus_knot_higgs_probe: 389 raw float64 fields block its witness (qou-5mao)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5mao",
+  "dcterms:title": "pentagon_rt_torus_knot_higgs_probe: 389 raw float64 fields block its witness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T05:06:00Z",
+  "dcterms:modified": "2026-08-24T10:47:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5mao--pentagon-rt-torus-knot-higgs-probe-389-raw-float64.md"
+  },
+  "dcterms:description": "## Why this exists\n\n`pentagon_rt_torus_knot_higgs_probe.py` crashed before `json.dump` for as long\nas the corpus has had it — so **no witness for it has ever been committed**. The\ncrash is now fixed (`TypeError: unsupported format string passed to\nmpf.__format__`, then a second one at the serializer), and the producer exits 0.\n\n**Its witness is still withheld deliberately.** Running it emits **389 raw\nfloat64 fields**, which the raw-float64 ratchet flags as `NEW dirty 1`. Per\nAGENTS.md that must be fixed at the producer — never by baselining the file.\n\n## The work\n\nThe producer `float()`s at construction throughout, not just at display:\n\n    line 137-141   float(q.real), float(q.imag), float(j.real), float(j.imag), float(magnitude)\n    line 157-158   float(mag * M_E_MEV), float(log_mag * M_E_MEV)\n    line ~229      ratio = val / float(M_HIGGS_MEV)      <- a COMPUTATION, not display\n\nThat last one is the class AGENTS.md names explicitly: *\"`hf = float(G.h)`\nfollowed by arithmetic against it is a computation, not a display, and is a\ndefect.\"* Carry `mpf` end to end and let the `_fmt_deep` helper (added in the\ncrash fix, already at the write boundary) do the conversion at OUTPUT_DPS.\n\n## Scope note — why this is not part of the crash fix\n\nTwo different jobs. Making the producer *run* is a 3-line print fix plus a\nboundary serializer. De-float64-ing it is a numerical-discipline pass over ~20\nsites that changes what the numbers are carried as. Bundling them would have\neither shipped 389 float64 fields into the corpus or turned a crash fix into an\nunreviewable numerics change.\n\nOnce drained, commit the witness — it will be that producer's first.\n\n## 2026-08-24 — drained, 389 → 0, and the witness lands\n\nDone in `a3d8448ba25`. Counted by walking the JSON: **389 → 0** raw float64.\n`precision-gates.sh --changed` exits 0, all blocking gates green, raw-float64\nratchet **NEW 0 / REGRESSED 0** — it was `NEW dirty 1`.\n\nThree classes, worth separating because only one of them is what this bean was\nopened for:\n\n1. **Witness payload** — `float()` at construction dropped; values carry `mpf`\n   and `_fmt_deep` serializes at the write boundary.\n2. **Arithmetic** — `ratio = val / float(M_HIGGS_MEV)`, the line AGENTS.md\n   names when it says a probe's float64 corrupts *analysis* rather than a\n   stored number. It drives the \"within 2× of the Higgs\" verdict.\n3. **Laundering** — `float(mpf(str(val)) / M_HIGGS_MEV)` where `val` was\n   *already* `float()`. The `str()` round-trip recovers no precision; it only\n   makes the division look exact. Two more `mpf(str(x))` round-trips in the\n   best-candidate comparison.\n\n**Conclusion unchanged**: best candidate is still N=7, `(|J_N|·N²)·m_e`, ratio\n0.6266838. So the float64 was not distorting *this* verdict — but that could\nonly be known after draining it, which is the point.\n\n### Two things found by doing it\n\n**The branch's own defect class reproduced itself.** Making the values exact\nimmediately killed five untouched f-strings formatting a now-`mpf`\n`J_N_magnitude` (`TypeError: unsupported format string passed to\nmpf.__format__`) — the exact mechanism `qou-geqa` documents, hit from the other\nside.\n\n**A comment I wrote on this branch was false.** It claimed `val` and `ratio`\n\"stay mpf everywhere they are computed with\"; `val` arrived as `float()` and\n`ratio` was float/float. Corrected in place rather than deleted.\n\n### Anchor stamped (not in the original scope)\n\n`Q0_ANCHOR_MISSING` moved **1880 → 1881** the moment this witness first\nexisted. The producer hand-builds its dict instead of using `WitnessBuilder`,\nso nothing stamped an anchor — and because it had never written a witness, the\nomission had never been *observable*. Now carries `q0Anchor: \"proton\"` +\n`q0Value` per AGENTS.md §4. `Q_50_DIGIT_STR` is the proton pin\n(`1.1099785827513808…`); the muon pin agrees to 8 digits, so the two are\ndistinguishable only past the 9th and must never be told apart by eye."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5mao/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>pentagon_rt_torus_knot_higgs_probe: 389 raw float64 fields block its witness</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5mao--pentagon-rt-torus-knot-higgs-probe-389-raw-float64.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5mao--pentagon-rt-torus-knot-higgs-probe-389-raw-float64.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5mao</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T05:06:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T10:47:15Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why this exists</h2>
+<p><code>pentagon_rt_torus_knot_higgs_probe.py</code> crashed before <code>json.dump</code> for as long
+as the corpus has had it — so <strong>no witness for it has ever been committed</strong>. The
+crash is now fixed (<code>TypeError: unsupported format string passed to mpf.__format__</code>, then a second one at the serializer), and the producer exits 0.</p>
+<p><strong>Its witness is still withheld deliberately.</strong> Running it emits <strong>389 raw
+float64 fields</strong>, which the raw-float64 ratchet flags as <code>NEW dirty 1</code>. Per
+AGENTS.md that must be fixed at the producer — never by baselining the file.</p>
+<h2>The work</h2>
+<p>The producer <code>float()</code>s at construction throughout, not just at display:</p>
+<pre><code>line 137-141   float(q.real), float(q.imag), float(j.real), float(j.imag), float(magnitude)
+line 157-158   float(mag * M_E_MEV), float(log_mag * M_E_MEV)
+line ~229      ratio = val / float(M_HIGGS_MEV)      &#x3C;- a COMPUTATION, not display
+</code></pre>
+<p>That last one is the class AGENTS.md names explicitly: <em>"<code>hf = float(G.h)</code>
+followed by arithmetic against it is a computation, not a display, and is a
+defect."</em> Carry <code>mpf</code> end to end and let the <code>_fmt_deep</code> helper (added in the
+crash fix, already at the write boundary) do the conversion at OUTPUT_DPS.</p>
+<h2>Scope note — why this is not part of the crash fix</h2>
+<p>Two different jobs. Making the producer <em>run</em> is a 3-line print fix plus a
+boundary serializer. De-float64-ing it is a numerical-discipline pass over ~20
+sites that changes what the numbers are carried as. Bundling them would have
+either shipped 389 float64 fields into the corpus or turned a crash fix into an
+unreviewable numerics change.</p>
+<p>Once drained, commit the witness — it will be that producer's first.</p>
+<h2>2026-08-24 — drained, 389 → 0, and the witness lands</h2>
+<p>Done in <code>a3d8448ba25</code>. Counted by walking the JSON: <strong>389 → 0</strong> raw float64.
+<code>precision-gates.sh --changed</code> exits 0, all blocking gates green, raw-float64
+ratchet <strong>NEW 0 / REGRESSED 0</strong> — it was <code>NEW dirty 1</code>.</p>
+<p>Three classes, worth separating because only one of them is what this bean was
+opened for:</p>
+<ol>
+<li><strong>Witness payload</strong> — <code>float()</code> at construction dropped; values carry <code>mpf</code>
+and <code>_fmt_deep</code> serializes at the write boundary.</li>
+<li><strong>Arithmetic</strong> — <code>ratio = val / float(M_HIGGS_MEV)</code>, the line AGENTS.md
+names when it says a probe's float64 corrupts <em>analysis</em> rather than a
+stored number. It drives the "within 2× of the Higgs" verdict.</li>
+<li><strong>Laundering</strong> — <code>float(mpf(str(val)) / M_HIGGS_MEV)</code> where <code>val</code> was
+<em>already</em> <code>float()</code>. The <code>str()</code> round-trip recovers no precision; it only
+makes the division look exact. Two more <code>mpf(str(x))</code> round-trips in the
+best-candidate comparison.</li>
+</ol>
+<p><strong>Conclusion unchanged</strong>: best candidate is still N=7, <code>(|J_N|·N²)·m_e</code>, ratio
+0.6266838. So the float64 was not distorting <em>this</em> verdict — but that could
+only be known after draining it, which is the point.</p>
+<h3>Two things found by doing it</h3>
+<p><strong>The branch's own defect class reproduced itself.</strong> Making the values exact
+immediately killed five untouched f-strings formatting a now-<code>mpf</code>
+<code>J_N_magnitude</code> (<code>TypeError: unsupported format string passed to mpf.__format__</code>) — the exact mechanism <code>qou-geqa</code> documents, hit from the other
+side.</p>
+<p><strong>A comment I wrote on this branch was false.</strong> It claimed <code>val</code> and <code>ratio</code>
+"stay mpf everywhere they are computed with"; <code>val</code> arrived as <code>float()</code> and
+<code>ratio</code> was float/float. Corrected in place rather than deleted.</p>
+<h3>Anchor stamped (not in the original scope)</h3>
+<p><code>Q0_ANCHOR_MISSING</code> moved <strong>1880 → 1881</strong> the moment this witness first
+existed. The producer hand-builds its dict instead of using <code>WitnessBuilder</code>,
+so nothing stamped an anchor — and because it had never written a witness, the
+omission had never been <em>observable</em>. Now carries <code>q0Anchor: "proton"</code> +
+<code>q0Value</code> per AGENTS.md §4. <code>Q_50_DIGIT_STR</code> is the proton pin
+(<code>1.1099785827513808…</code>); the muon pin agrees to 8 digits, so the two are
+distinguishable only past the 9th and must never be told apart by eye.</p>
+
+</section>
+</body>
+</html>

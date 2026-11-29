@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>proof-watcher naked-conjecture queue: all 3 stale; one hid a live empty-carrier shadow (qou-dz0p)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dz0p",
+  "dcterms:title": "proof-watcher naked-conjecture queue: all 3 stale; one hid a live empty-carrier shadow",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T02:19:21Z",
+  "dcterms:modified": "2026-08-23T07:43:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dz0p--proof-watcher-naked-conjecture-queue-all-3-stale-o.md"
+  },
+  "dcterms:description": "The proof-integration-watcher queue's **only** three genuinely open items were all\n`naked-conjecture`. All three are **stale against the corpus**, and checking them\nturned up one live defect the finding text actively pointed away from.\n\n(Filter note: the other three watcher queues are entirely `wontfix`/`resolved`.\n`wontfix` is a **closed** disposition — a naive `status not in {done, resolved,\nclosed}` filter counts all 121 of them as open. Mine did, for one command.)\n\n## All three findings are stale\n\n| block | queue said | on disk |\n|---|---|---|\n| `mass-endomorphism/conj-rho-k-pair-gen-canonical-form` | ref names `pair_gen_kashaev_limit`, not found | ref names `PairGenCanonical`; sibling declares exactly that, **content-bearing**, docstring says it already *fixed* a prior vacuous field. `pair_gen_kashaev_limit` appears **nowhere** in the corpus |\n| `appendix-surreals/casimir-first-q-correction` | `sibling.lean=NO`, decl not found | sibling **exists**; a Lake-tree file declares the real work |\n| `gravity-spacetime/lqg-entropy-qdim-partition-pole` | \"conjecture has no lean.ref\", `sibling.lean=NO` | ref **is** `qou:QOU.GravitySpacetime.LQGEntropyQDimPartitionPole`; sibling **exists** |\n\nAll three were fixed after the queue's `source_sha` (`565be78e866d`) and the queue\nwas never updated. Had I taken the queue's advice at face value —\n*\"auto-dischargeable by authoring a `class` stub\"* — I would have written a\n**third** empty carrier on top of two that already exist.\n\n## The live defect: an empty carrier shadowing 14 real declarations\n\n`casimir-first-q-correction.lean` (sibling) is, in full:\n\n```lean\nclass FigureEightCasimirWeight where\n  -- axiomatisation stub\n```\n\nZero fields — a `proof-no-empty-prop-carrier` **critical** under §3b-tax; any\n`instance : _ := ⟨⟩` discharges it. Meanwhile\n`lean/QOU/AppendixSurreals/FigureEightCasimirWeight.lean` carries **14\ndeclarations**, 12 sorry-free theorems plus a genuinely content-bearing\n`class FirstInteractingCasimirCorrection` (`weight : ℝ → ℝ` +\n`weight_eq_jones41`), with four conditional theorems.\n\nBecause the sibling is resolver **candidate 1** (AGENTS.md §0a), the block's\n`lean.ref` resolved to the **empty stub** and every tool following it landed\nthere. Same pattern removed on #5462.\n\n**The block's own `authorNotes` name the right carrier** — \"the carrier\nidentification is additionally class-axiomatised in the same file\n(`FirstInteractingCasimirCorrection`, the §3b-cond pattern)\". So the prose knew;\nonly the machine-readable ref pointed at the stub. And the `.md`'s \"exact field\nidentity\" for `J_{4₁}(q) = 1 + (3/4)h² + h⁴/(4(h²+8+4(q+q⁻¹)))` **is** the Lean\n`jones41_taylor`, verbatim.\n\nFixed here: stub deleted, ref repointed. Verified — the Lake-tree file compiles\n`lean`-direct **exit 0, 0 sorry, 0 axiom**; QOU validate is 21 issues, i.e. main's\nown `1d3988bc31` baseline exactly, with **zero** casimir/appendix-surreals entries.\n\n## Left open, deliberately: the LQG block\n\n`lqg-entropy-qdim-partition-pole.lean` is the same empty-stub shape —\n\n```lean\nclass LQGEntropyQDimPartitionPole where\n  -- axiomatisation stub\n```\n\n— but there is **no Lake-tree twin**, so the stub is the only formalisation and\nthere is nothing to repoint to. Closing it means *writing* a content-bearing\ncarrier for the horizon-entropy-as-q-dimension-partition-pole conjecture: real\nmathematics, not a repoint. Not attempted at 02:30 on an idle pass. It is a\ngenuine `proof-no-empty-prop-carrier` violation and should be claimed as its own\nbean by whoever takes the LQG chapter.\n\n## Queue hygiene\n\nThe three entries should be marked resolved (rho-k: already correct; casimir:\nfixed here; lqg: re-scoped to the real work). Not edited here — the queue is the\nwatcher's artifact and rewriting it from outside a watcher run is how it drifted\nin the first place.\n\n\n## LQG carrier: WRITTEN (the item left open above is now closed)\n\n`lqg-entropy-qdim-partition-pole.lean` no longer holds the empty stub. It now\ncarries a §3b-cond axiomatisation, sorry-free, 13 declarations, `lean`-direct\n**exit 0**.\n\n**Structure — the class carries HYPOTHESES, the theorems DERIVE the conjecture.**\n\n    Z1 qdim casimir s = ∑' n, qdim n * exp(-s * casimir n)      -- the actual sum\n\n    class LQGEntropyQDimPartitionPole (qdim casimir : ℕ → ℝ) (lo hi : ℝ) : Prop\n      lo_lt_hi, Z1_continuous, Z1_strictAnti, Z1_super (1 < Z1 lo), Z1_sub (Z1 hi < 1)\n\n    theorem exists_unique_critical : ∃! s, s ∈ Icc lo hi ∧ Z1 s = 1\n\nThe class does **not** state the pole. `exists_critical` derives it by IVT;\n`critical_unique` by injectivity of a strictly antitone function. That is\n§3b-cond item 5 satisfied — the carrier holds analytic inputs, the theorem\nconcludes. Claim (3) is covered by `immirzi sStar = sStar / 2π` with\n`immirzi_pos` and `immirzi_eq_iff`.\n\n**A flaw caught before it landed.** The first draft hardcoded the window to\n`[0,1]`. It compiled cleanly — and silently excluded the conjecture's own\nexpected answer: the standard Immirzi value `γ ≈ 0.237` gives\n`s⋆ = 2πγ ≈ 1.49 > 1`. A carrier that compiles while ruling out the physical\nsolution is worse than no carrier. `lo`/`hi` are now class **parameters**, so an\ninstance must state its own window.\n\n**Satisfiability witness included, and it is not decoration.** An *unsatisfiable*\ncarrier is as dangerous as a vacuous one — it makes every `[C] → …` downstream\nvacuously true. `witness_pole` instantiates the class on\n`qdim = (2,0,0,…)`, `casimir ≡ 1`, where `Z₁(s) = 2e^{-s}`, crossing 1 inside\n`[0,1]` because `2 < e`. Labelled as a satisfiability check, **not** as the LQG\ndata — the established pattern from `MotivicGaloisCharacterTrivial.lean`. The\nconjecture's real content — that the actual `q`-dimension data satisfies these\nhypotheses — remains open with no instance.\n\nVerified: `lean`-direct exit 0, 0 sorry, 0 axiom; QOU validate 21 issues = main's\nown `1d3988bc31` baseline exactly, with zero gravity-spacetime / lqg / casimir\nentries. No repoint needed — the block's existing ref already names this class."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dz0p/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>proof-watcher naked-conjecture queue: all 3 stale; one hid a live empty-carrier shadow</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dz0p--proof-watcher-naked-conjecture-queue-all-3-stale-o.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dz0p--proof-watcher-naked-conjecture-queue-all-3-stale-o.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dz0p</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T02:19:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T07:43:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The proof-integration-watcher queue's <strong>only</strong> three genuinely open items were all
+<code>naked-conjecture</code>. All three are <strong>stale against the corpus</strong>, and checking them
+turned up one live defect the finding text actively pointed away from.</p>
+<p>(Filter note: the other three watcher queues are entirely <code>wontfix</code>/<code>resolved</code>.
+<code>wontfix</code> is a <strong>closed</strong> disposition — a naive <code>status not in {done, resolved, closed}</code> filter counts all 121 of them as open. Mine did, for one command.)</p>
+<h2>All three findings are stale</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>queue said</th>
+<th>on disk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mass-endomorphism/conj-rho-k-pair-gen-canonical-form</code></td>
+<td>ref names <code>pair_gen_kashaev_limit</code>, not found</td>
+<td>ref names <code>PairGenCanonical</code>; sibling declares exactly that, <strong>content-bearing</strong>, docstring says it already <em>fixed</em> a prior vacuous field. <code>pair_gen_kashaev_limit</code> appears <strong>nowhere</strong> in the corpus</td>
+</tr>
+<tr>
+<td><code>appendix-surreals/casimir-first-q-correction</code></td>
+<td><code>sibling.lean=NO</code>, decl not found</td>
+<td>sibling <strong>exists</strong>; a Lake-tree file declares the real work</td>
+</tr>
+<tr>
+<td><code>gravity-spacetime/lqg-entropy-qdim-partition-pole</code></td>
+<td>"conjecture has no lean.ref", <code>sibling.lean=NO</code></td>
+<td>ref <strong>is</strong> <code>qou:QOU.GravitySpacetime.LQGEntropyQDimPartitionPole</code>; sibling <strong>exists</strong></td>
+</tr>
+</tbody>
+</table>
+<p>All three were fixed after the queue's <code>source_sha</code> (<code>565be78e866d</code>) and the queue
+was never updated. Had I taken the queue's advice at face value —
+<em>"auto-dischargeable by authoring a <code>class</code> stub"</em> — I would have written a
+<strong>third</strong> empty carrier on top of two that already exist.</p>
+<h2>The live defect: an empty carrier shadowing 14 real declarations</h2>
+<p><code>casimir-first-q-correction.lean</code> (sibling) is, in full:</p>
+<pre><code class="language-lean">class FigureEightCasimirWeight where
+  -- axiomatisation stub
+</code></pre>
+<p>Zero fields — a <code>proof-no-empty-prop-carrier</code> <strong>critical</strong> under §3b-tax; any
+<code>instance : _ := ⟨⟩</code> discharges it. Meanwhile
+<code>lean/QOU/AppendixSurreals/FigureEightCasimirWeight.lean</code> carries <strong>14
+declarations</strong>, 12 sorry-free theorems plus a genuinely content-bearing
+<code>class FirstInteractingCasimirCorrection</code> (<code>weight : ℝ → ℝ</code> +
+<code>weight_eq_jones41</code>), with four conditional theorems.</p>
+<p>Because the sibling is resolver <strong>candidate 1</strong> (AGENTS.md §0a), the block's
+<code>lean.ref</code> resolved to the <strong>empty stub</strong> and every tool following it landed
+there. Same pattern removed on #5462.</p>
+<p><strong>The block's own <code>authorNotes</code> name the right carrier</strong> — "the carrier
+identification is additionally class-axiomatised in the same file
+(<code>FirstInteractingCasimirCorrection</code>, the §3b-cond pattern)". So the prose knew;
+only the machine-readable ref pointed at the stub. And the <code>.md</code>'s "exact field
+identity" for <code>J_{4₁}(q) = 1 + (3/4)h² + h⁴/(4(h²+8+4(q+q⁻¹)))</code> <strong>is</strong> the Lean
+<code>jones41_taylor</code>, verbatim.</p>
+<p>Fixed here: stub deleted, ref repointed. Verified — the Lake-tree file compiles
+<code>lean</code>-direct <strong>exit 0, 0 sorry, 0 axiom</strong>; QOU validate is 21 issues, i.e. main's
+own <code>1d3988bc31</code> baseline exactly, with <strong>zero</strong> casimir/appendix-surreals entries.</p>
+<h2>Left open, deliberately: the LQG block</h2>
+<p><code>lqg-entropy-qdim-partition-pole.lean</code> is the same empty-stub shape —</p>
+<pre><code class="language-lean">class LQGEntropyQDimPartitionPole where
+  -- axiomatisation stub
+</code></pre>
+<p>— but there is <strong>no Lake-tree twin</strong>, so the stub is the only formalisation and
+there is nothing to repoint to. Closing it means <em>writing</em> a content-bearing
+carrier for the horizon-entropy-as-q-dimension-partition-pole conjecture: real
+mathematics, not a repoint. Not attempted at 02:30 on an idle pass. It is a
+genuine <code>proof-no-empty-prop-carrier</code> violation and should be claimed as its own
+bean by whoever takes the LQG chapter.</p>
+<h2>Queue hygiene</h2>
+<p>The three entries should be marked resolved (rho-k: already correct; casimir:
+fixed here; lqg: re-scoped to the real work). Not edited here — the queue is the
+watcher's artifact and rewriting it from outside a watcher run is how it drifted
+in the first place.</p>
+<h2>LQG carrier: WRITTEN (the item left open above is now closed)</h2>
+<p><code>lqg-entropy-qdim-partition-pole.lean</code> no longer holds the empty stub. It now
+carries a §3b-cond axiomatisation, sorry-free, 13 declarations, <code>lean</code>-direct
+<strong>exit 0</strong>.</p>
+<p><strong>Structure — the class carries HYPOTHESES, the theorems DERIVE the conjecture.</strong></p>
+<pre><code>Z1 qdim casimir s = ∑' n, qdim n * exp(-s * casimir n)      -- the actual sum
+
+class LQGEntropyQDimPartitionPole (qdim casimir : ℕ → ℝ) (lo hi : ℝ) : Prop
+  lo_lt_hi, Z1_continuous, Z1_strictAnti, Z1_super (1 &#x3C; Z1 lo), Z1_sub (Z1 hi &#x3C; 1)
+
+theorem exists_unique_critical : ∃! s, s ∈ Icc lo hi ∧ Z1 s = 1
+</code></pre>
+<p>The class does <strong>not</strong> state the pole. <code>exists_critical</code> derives it by IVT;
+<code>critical_unique</code> by injectivity of a strictly antitone function. That is
+§3b-cond item 5 satisfied — the carrier holds analytic inputs, the theorem
+concludes. Claim (3) is covered by <code>immirzi sStar = sStar / 2π</code> with
+<code>immirzi_pos</code> and <code>immirzi_eq_iff</code>.</p>
+<p><strong>A flaw caught before it landed.</strong> The first draft hardcoded the window to
+<code>[0,1]</code>. It compiled cleanly — and silently excluded the conjecture's own
+expected answer: the standard Immirzi value <code>γ ≈ 0.237</code> gives
+<code>s⋆ = 2πγ ≈ 1.49 > 1</code>. A carrier that compiles while ruling out the physical
+solution is worse than no carrier. <code>lo</code>/<code>hi</code> are now class <strong>parameters</strong>, so an
+instance must state its own window.</p>
+<p><strong>Satisfiability witness included, and it is not decoration.</strong> An <em>unsatisfiable</em>
+carrier is as dangerous as a vacuous one — it makes every <code>[C] → …</code> downstream
+vacuously true. <code>witness_pole</code> instantiates the class on
+<code>qdim = (2,0,0,…)</code>, <code>casimir ≡ 1</code>, where <code>Z₁(s) = 2e^{-s}</code>, crossing 1 inside
+<code>[0,1]</code> because <code>2 &#x3C; e</code>. Labelled as a satisfiability check, <strong>not</strong> as the LQG
+data — the established pattern from <code>MotivicGaloisCharacterTrivial.lean</code>. The
+conjecture's real content — that the actual <code>q</code>-dimension data satisfies these
+hypotheses — remains open with no instance.</p>
+<p>Verified: <code>lean</code>-direct exit 0, 0 sorry, 0 axiom; QOU validate 21 issues = main's
+own <code>1d3988bc31</code> baseline exactly, with zero gravity-spacetime / lqg / casimir
+entries. No repoint needed — the block's existing ref already names this class.</p>
+
+</section>
+</body>
+</html>

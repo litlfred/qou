@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-el23",
+  "dcterms:title": "A3: capstone-carrier falsification — u^3-smooth normalization of Im V_q(5_2) vs N_odd constraints",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:22:55Z",
+  "dcterms:modified": "2026-07-18T14:28:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-el23--a3-capstone-carrier-falsification-u3-smooth-normal.md"
+  },
+  "dcterms:description": ""
+}

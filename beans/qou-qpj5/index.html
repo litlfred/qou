@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mpf_import_time_dps_audit never scans tools/pyhecke, where _PROTON_G0 is frozen — and test_nucleon_gen_chains_q_param fails on main because of it (qou-qpj5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qpj5",
+  "dcterms:title": "mpf_import_time_dps_audit never scans tools/pyhecke, where _PROTON_G0 is frozen — and test_nucleon_gen_chains_q_param fails on main because of it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T06:42:55Z",
+  "dcterms:modified": "2026-11-22T21:33:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qpj5--mpf-import-time-dps-audit-never-scans-toolspyhecke.md"
+  },
+  "dcterms:description": "## Measured\n\n`computations/test_nucleon_gen_chains_q_param.py` FAILS on main, before and\nafter my qou-t29k changes (verified against a clean stash):\n\n    AssertionError: q=None proton g0 != _PROTON_G0\n\nThe test does `set_compute_dps()` and then compares a fresh\n`nucleon_gen_chains(['u','u','d'])` against the module constant. The constant\nwas built at **import-time** precision; the fresh call runs at **70 dps**:\n\n    slot 4   fresh  -0.104530149397819657715423106565\n             const  -0.104530149397819657715423106565\n             delta   2.212e-62\n\nEvery element prints identically — the divergence is entirely below the repr,\nwhich is why nothing surfaced it. At dps 15 (no `set_compute_dps()`) the\nassertion passes, so the test is a precision straddle, not a value defect.\n\n## The scope gap\n\n`computations/mpf_import_time_dps_audit.py` is the detector for exactly this\nclass (288 findings, 185 proven lossy). It walks\n\n    for p in sorted(HERE.rglob(\"*.py\")):     # :320,  HERE = computations/\n\nso **`tools/pyhecke/` is entirely outside its scope** — note `ROOT = HERE.parent`\nis defined at :131 and then not used for the walk. That is where\n`_PROTON_G0` / `_PROTON_G1` / `_NEUTRON_G0` / `_NEUTRON_G1` are frozen, and\n`atom.py`'s own comment puts its reach at **1027 of the 1929 witness-writing\nproducers** in `computations/`. The most-consumed frozen constants in the\ncorpus sit in the one directory the frozen-constant audit does not read.\n\n## Not a duplicate\n\nDistinct from the two standing beans on this audit, which are about it being\n**unwired** from `precision-gates.sh` and about a *baselined* finding going\nred. This is about what it never looks at. Fixing the wiring would not have\nfound this.\n\n## The decision the fix carries\n\nSame shape as `qou-p4fr`: either the four constants become lazy (rebuilt at\ncompute dps, PEP 562 `__getattr__` as `derivation_chain` already does), or the\ntest compares at import dps and the constants are documented as import-pinned.\nThe first is right if any consumer needs them beyond ~30 digits; that wants\nmeasuring before it is chosen, not assuming.\n\n## Found how\n\nIncidentally, while running this test to confirm my `atom.py` change for\n`qou-t29k` had not broken anything. It had not — the failure reproduces on a\nclean tree. Worth saying plainly: the only reason this surfaced is that I ran\nan adjacent test I did not have to run.\n\n## Progress Update (Round 50 — PR #8178)\n\n- Raised the import-time `workdps` floor in `tools/pyhecke/python/pyhecke/atom.py::nucleon_gen_chains` from `60` to `70` (`COMPUTE_DPS`), so `_PROTON_G0` / `_PROTON_G1` / `_NEUTRON_G0` / `_NEUTRON_G1` match `nucleon_gen_chains` called after `set_compute_dps()` (fixing `computations/test_nucleon_gen_chains_q_param.py` on `main`).\n- Added `--include-tools` to `computations/mpf_import_time_dps_audit.py` to scan `tools/pyhecke` alongside `computations/`.\n- PR: https://github.com/litlfred/qou/pull/8178 (`6465362ef2e7902778c4f8796f81286e3aeb81bc`)\n\n## 2026-11-22 — CLOSED: the fix is on main via port #8178 (bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `3c4c98fccf3`.\n\nThe \"Progress\" entry above records the fix on a batch PR that never merged. It reached main as `2eb92b6a36` (\"port #8178: ...\"), which names this bean. Verified on main: `tools/pyhecke/python/pyhecke/atom.py:514` builds under `workdps(max(mp.dps, 70))`, `mpf_import_time_dps_audit.py` has `--include-tools`, and `computations/test_nucleon_gen_chains_q_param.py` PASSES today (run with `PYTHONPATH=computations:tools/pyhecke/python`).\n\n## 2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Retroactive review of this pass's closure against `docs/coordination/owner-rulings.md` on main `3c4c98fccf3`.\n\n**Verdict: ALREADY-DONE (closure stands).** The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qpj5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>mpf_import_time_dps_audit never scans tools/pyhecke, where _PROTON_G0 is frozen — and test_nucleon_gen_chains_q_param fails on main because of it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qpj5--mpf-import-time-dps-audit-never-scans-toolspyhecke.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qpj5--mpf-import-time-dps-audit-never-scans-toolspyhecke.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qpj5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T06:42:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:33:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured</h2>
+<p><code>computations/test_nucleon_gen_chains_q_param.py</code> FAILS on main, before and
+after my qou-t29k changes (verified against a clean stash):</p>
+<pre><code>AssertionError: q=None proton g0 != _PROTON_G0
+</code></pre>
+<p>The test does <code>set_compute_dps()</code> and then compares a fresh
+<code>nucleon_gen_chains(['u','u','d'])</code> against the module constant. The constant
+was built at <strong>import-time</strong> precision; the fresh call runs at <strong>70 dps</strong>:</p>
+<pre><code>slot 4   fresh  -0.104530149397819657715423106565
+         const  -0.104530149397819657715423106565
+         delta   2.212e-62
+</code></pre>
+<p>Every element prints identically — the divergence is entirely below the repr,
+which is why nothing surfaced it. At dps 15 (no <code>set_compute_dps()</code>) the
+assertion passes, so the test is a precision straddle, not a value defect.</p>
+<h2>The scope gap</h2>
+<p><code>computations/mpf_import_time_dps_audit.py</code> is the detector for exactly this
+class (288 findings, 185 proven lossy). It walks</p>
+<pre><code>for p in sorted(HERE.rglob("*.py")):     # :320,  HERE = computations/
+</code></pre>
+<p>so <strong><code>tools/pyhecke/</code> is entirely outside its scope</strong> — note <code>ROOT = HERE.parent</code>
+is defined at :131 and then not used for the walk. That is where
+<code>_PROTON_G0</code> / <code>_PROTON_G1</code> / <code>_NEUTRON_G0</code> / <code>_NEUTRON_G1</code> are frozen, and
+<code>atom.py</code>'s own comment puts its reach at <strong>1027 of the 1929 witness-writing
+producers</strong> in <code>computations/</code>. The most-consumed frozen constants in the
+corpus sit in the one directory the frozen-constant audit does not read.</p>
+<h2>Not a duplicate</h2>
+<p>Distinct from the two standing beans on this audit, which are about it being
+<strong>unwired</strong> from <code>precision-gates.sh</code> and about a <em>baselined</em> finding going
+red. This is about what it never looks at. Fixing the wiring would not have
+found this.</p>
+<h2>The decision the fix carries</h2>
+<p>Same shape as <code>qou-p4fr</code>: either the four constants become lazy (rebuilt at
+compute dps, PEP 562 <code>__getattr__</code> as <code>derivation_chain</code> already does), or the
+test compares at import dps and the constants are documented as import-pinned.
+The first is right if any consumer needs them beyond ~30 digits; that wants
+measuring before it is chosen, not assuming.</p>
+<h2>Found how</h2>
+<p>Incidentally, while running this test to confirm my <code>atom.py</code> change for
+<code>qou-t29k</code> had not broken anything. It had not — the failure reproduces on a
+clean tree. Worth saying plainly: the only reason this surfaced is that I ran
+an adjacent test I did not have to run.</p>
+<h2>Progress Update (Round 50 — PR #8178)</h2>
+<ul>
+<li>Raised the import-time <code>workdps</code> floor in <code>tools/pyhecke/python/pyhecke/atom.py::nucleon_gen_chains</code> from <code>60</code> to <code>70</code> (<code>COMPUTE_DPS</code>), so <code>_PROTON_G0</code> / <code>_PROTON_G1</code> / <code>_NEUTRON_G0</code> / <code>_NEUTRON_G1</code> match <code>nucleon_gen_chains</code> called after <code>set_compute_dps()</code> (fixing <code>computations/test_nucleon_gen_chains_q_param.py</code> on <code>main</code>).</li>
+<li>Added <code>--include-tools</code> to <code>computations/mpf_import_time_dps_audit.py</code> to scan <code>tools/pyhecke</code> alongside <code>computations/</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code>)</li>
+</ul>
+<h2>2026-11-22 — CLOSED: the fix is on main via port #8178 (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>2eb92b6a36</code> ("port #8178: ..."), which names this bean. Verified on main: <code>tools/pyhecke/python/pyhecke/atom.py:514</code> builds under <code>workdps(max(mp.dps, 70))</code>, <code>mpf_import_time_dps_audit.py</code> has <code>--include-tools</code>, and <code>computations/test_nucleon_gen_chains_q_param.py</code> PASSES today (run with <code>PYTHONPATH=computations:tools/pyhecke/python</code>).</p>
+<h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
+
+</section>
+</body>
+</html>

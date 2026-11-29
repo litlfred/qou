@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP G3: derive the irreducibility of H1(M0) = 2W as an A5-representation (chi = -6 chain) (qou-w8es)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w8es",
+  "dcterms:title": "GAP G3: derive the irreducibility of H1(M0) = 2W as an A5-representation (chi = -6 chain)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-21T07:30:00Z",
+  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8es--gap-g3-derive-the-irreducibility-of-h1-m0-2w-as-an.md"
+  },
+  "dcterms:description": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.\n\n**Statement.** H¹(M0) ⊗ ℂ = 2W with W an irreducible A5-representation is an input of the genus-4 chain (`hdim` / `hχ` in the Lean). Derive it from the QOU axioms.\n\n**Known.**\n- With H_W, the Lefschetz/RH enumeration (audit §3 table) gives g ∈ {4, 5}; S5 then gives 4.\n- Without irreducibility, A5 admits g = 6, 9, 10, … (audit table).\n\n**Candidate source named in the audit:** a \"no proper invariant subsystem of periods\" statement. The natural carrier is the Gauss–Manin system rank used in `prop:prolonged-periods-fixed-depth`, which currently reads rank 8 off Bring (circular).\n\n**Open; do not close** (AGENTS.md §13a).\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Nothing landed. The only named carrier (Gauss–Manin rank 8 in prop:prolonged-periods-fixed-depth) is still read off Bring, so it is circular as the bean says. Open; stays open.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-6qbv`: old parent `qou-qhcr` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)\n\nPR #9726: G3 is no longer necessary for χ = −6 if the least-hyperbolic selection principle is adopted (`chi_le_neg_six_of_A5_map`: any hyperbolic A₅-map has χ ≤ −6, attained). G3 itself is unchanged and stays open.\n\n## 2026-11-27 (χ = −6 chain thread, with the q-Bessel dictionary thread): G3 given genus 4, and why it is circular here\nThe q-Bessel thread (branch claude/bring-harmonics-exhaustive-2026-11-27, file `QOU/BringsSurface/BringSymmetryQuotientGenus.lean`, not pushed yet) derives H¹(B, ℂ) = 2·[2,1,1,1] as an S₅-rep, hence 2W with W irreducible 4-dim for A₅. Inputs: g = 4, an S₅-action, Riemann–Hurwitz quotient genera, Chevalley–Weil, the S₅ character table. **It starts from g = 4, so it cannot be used to derive the genus**: it confirms G3 on Bring, which the chain already reads off. As a step toward χ = −6 it is circular. For the χ = −6 chain the non-circular replacements for G3 are PR #9726 (least hyperbolic A₅-surface) and the S₅ least-genus arithmetic (next PR). Side finding filed as qou-efxy: H⁰(K) is std ⊗ sgn, not std. E⁴ splitting: quoted (Riera–Rodríguez), not derived. Stays open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-w8es/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP G3: derive the irreducibility of H1(M0) = 2W as an A5-representation (chi = -6 chain)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8es--gap-g3-derive-the-irreducibility-of-h1-m0-2w-as-an.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-w8es--gap-g3-derive-the-irreducibility-of-h1-m0-2w-as-an.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-w8es</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-21T07:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:59:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in <code>docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md</code> §3 and had no bean.</p>
+<p><strong>Statement.</strong> H¹(M0) ⊗ ℂ = 2W with W an irreducible A5-representation is an input of the genus-4 chain (<code>hdim</code> / <code>hχ</code> in the Lean). Derive it from the QOU axioms.</p>
+<p><strong>Known.</strong></p>
+<ul>
+<li>With H_W, the Lefschetz/RH enumeration (audit §3 table) gives g ∈ {4, 5}; S5 then gives 4.</li>
+<li>Without irreducibility, A5 admits g = 6, 9, 10, … (audit table).</li>
+</ul>
+<p><strong>Candidate source named in the audit:</strong> a "no proper invariant subsystem of periods" statement. The natural carrier is the Gauss–Manin system rank used in <code>prop:prolonged-periods-fixed-depth</code>, which currently reads rank 8 off Bring (circular).</p>
+<p><strong>Open; do not close</strong> (AGENTS.md §13a).</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Nothing landed. The only named carrier (Gauss–Manin rank 8 in prop:prolonged-periods-fixed-depth) is still read off Bring, so it is circular as the bean says. Open; stays open.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-6qbv</code>: old parent <code>qou-qhcr</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)</h2>
+<p>PR #9726: G3 is no longer necessary for χ = −6 if the least-hyperbolic selection principle is adopted (<code>chi_le_neg_six_of_A5_map</code>: any hyperbolic A₅-map has χ ≤ −6, attained). G3 itself is unchanged and stays open.</p>
+<h2>2026-11-27 (χ = −6 chain thread, with the q-Bessel dictionary thread): G3 given genus 4, and why it is circular here</h2>
+<p>The q-Bessel thread (branch claude/bring-harmonics-exhaustive-2026-11-27, file <code>QOU/BringsSurface/BringSymmetryQuotientGenus.lean</code>, not pushed yet) derives H¹(B, ℂ) = 2·[2,1,1,1] as an S₅-rep, hence 2W with W irreducible 4-dim for A₅. Inputs: g = 4, an S₅-action, Riemann–Hurwitz quotient genera, Chevalley–Weil, the S₅ character table. <strong>It starts from g = 4, so it cannot be used to derive the genus</strong>: it confirms G3 on Bring, which the chain already reads off. As a step toward χ = −6 it is circular. For the χ = −6 chain the non-circular replacements for G3 are PR #9726 (least hyperbolic A₅-surface) and the S₅ least-genus arithmetic (next PR). Side finding filed as qou-efxy: H⁰(K) is std ⊗ sgn, not std. E⁴ splitting: quoted (Riera–Rodríguez), not derived. Stays open.</p>
+
+</section>
+</body>
+</html>

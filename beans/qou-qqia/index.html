@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qaAxes is absent from the config the pinned platform actually reads (qou-qqia)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qqia",
+  "dcterms:title": "qaAxes is absent from the config the pinned platform actually reads",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T10:32:26Z",
+  "dcterms:modified": "2026-11-21T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qqia--qaaxes-is-absent-from-the-config-the-pinned-platfo.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26.**\n\n## The claim\n\n`harness.config.json` adds `\"qaAxes\": [\"archimedean-wall\"]`, with a long comment\nsaying six criteria have been unregistered since the rename. The config the\npinned platform actually reads — `folio.config.json` — has **no `qaAxes` key at\nall**. But the consequence at the pin is NOT the one that comment describes.\n\n## What is actually true at the pin, measured\n\n`folioOptionalAxes()` exists at `df28d02`\n(`content/pipeline/qa-criteria-registry.ts:2009`) and reads:\n\n```\nconst cfgPath = join(findContentRepoRoot(), \"folio.config.json\");\n```\n\n— the OLD name, so at the pin it reads the right file and finds no `qaAxes`.\n\nThen: **`archimedean-wall` is not an axis at the pin.** The whole registry\ncontains exactly one occurrence of the string, and it is part of a criterion\n**id** at line 1389, `detangler-archimedean-wall` — not an axis name. The only\naxis the pin gates on is `q-usage` (lines 2193, 2264). And\n`framework-canonical` / `wall-side-correct` are registered **unconditionally**\nat lines 307 / 329 and listed at 2306 / 2307.\n\nSo at the pin: the six wall criteria are **registered, not fenced**, and adding\n`qaAxes: [\"archimedean-wall\"]` would be a **no-op**. The fencing (#523) is\npost-pin.\n\n## What this means for the two claims in circulation\n\n- `harness.config.json`'s comment — \"all six criteria have been unregistered\n  since\" — describes **platform main**, and is false of what this repo runs. See\n  sibling `qou-29i6`, which is about that class of statement generally.\n- The key is nonetheless **load-bearing after a bump**: on main the fencing is\n  real, so a bumped qou without `qaAxes` loses all six.\n\n## The separate, live question: `q-usage` is OFF\n\n`q-usage` IS an axis at the pin and gates seven criteria plus watcher buckets.\n`folio.config.json` has no `qaAxes`, so **`q-usage` is unregistered right now.**\n`harness.config.json` deliberately omits it too — *\"that is its own decision\"* —\nso this is not an oversight to fix silently. Whether qou wants the q-usage axis\nregistered is an owner call and is **not** proposed here; the `q-usage-watcher`\nskill exists and `AGENTS.md` routes to it, which is weak evidence the axis was\nmeant to be on, but the config has never carried it and no measurement here says\nwhat turning it on would report.\n\n## Cost\n\nAdding `qaAxes` to `folio.config.json`: one line, no-op at the pin, correct after\na bump. Deciding `q-usage`: an owner call, unmeasured.\n\n\n## 2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`.\n\n- The pin now reads `qou.config.json`, which carries `qaAxes` (line 19) and a correction comment (line 41) recording this bean's finding. The title's defect (`qaAxes` absent from the config the platform reads) is gone.\n- Still open, and an owner question, not this bean's: whether the `q-usage` axis should be on. The comment at `qou.config.json:41` records it as undecided."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qqia/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qaAxes is absent from the config the pinned platform actually reads</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qqia--qaaxes-is-absent-from-the-config-the-pinned-platfo.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qqia--qaaxes-is-absent-from-the-config-the-pinned-platfo.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qqia</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T10:32:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T12:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured 2026-09-26.</strong></p>
+<h2>The claim</h2>
+<p><code>harness.config.json</code> adds <code>"qaAxes": ["archimedean-wall"]</code>, with a long comment
+saying six criteria have been unregistered since the rename. The config the
+pinned platform actually reads — <code>folio.config.json</code> — has <strong>no <code>qaAxes</code> key at
+all</strong>. But the consequence at the pin is NOT the one that comment describes.</p>
+<h2>What is actually true at the pin, measured</h2>
+<p><code>folioOptionalAxes()</code> exists at <code>df28d02</code>
+(<code>content/pipeline/qa-criteria-registry.ts:2009</code>) and reads:</p>
+<pre><code>const cfgPath = join(findContentRepoRoot(), "folio.config.json");
+</code></pre>
+<p>— the OLD name, so at the pin it reads the right file and finds no <code>qaAxes</code>.</p>
+<p>Then: <strong><code>archimedean-wall</code> is not an axis at the pin.</strong> The whole registry
+contains exactly one occurrence of the string, and it is part of a criterion
+<strong>id</strong> at line 1389, <code>detangler-archimedean-wall</code> — not an axis name. The only
+axis the pin gates on is <code>q-usage</code> (lines 2193, 2264). And
+<code>framework-canonical</code> / <code>wall-side-correct</code> are registered <strong>unconditionally</strong>
+at lines 307 / 329 and listed at 2306 / 2307.</p>
+<p>So at the pin: the six wall criteria are <strong>registered, not fenced</strong>, and adding
+<code>qaAxes: ["archimedean-wall"]</code> would be a <strong>no-op</strong>. The fencing (#523) is
+post-pin.</p>
+<h2>What this means for the two claims in circulation</h2>
+<ul>
+<li><code>harness.config.json</code>'s comment — "all six criteria have been unregistered
+since" — describes <strong>platform main</strong>, and is false of what this repo runs. See
+sibling <code>qou-29i6</code>, which is about that class of statement generally.</li>
+<li>The key is nonetheless <strong>load-bearing after a bump</strong>: on main the fencing is
+real, so a bumped qou without <code>qaAxes</code> loses all six.</li>
+</ul>
+<h2>The separate, live question: <code>q-usage</code> is OFF</h2>
+<p><code>q-usage</code> IS an axis at the pin and gates seven criteria plus watcher buckets.
+<code>folio.config.json</code> has no <code>qaAxes</code>, so <strong><code>q-usage</code> is unregistered right now.</strong>
+<code>harness.config.json</code> deliberately omits it too — <em>"that is its own decision"</em> —
+so this is not an oversight to fix silently. Whether qou wants the q-usage axis
+registered is an owner call and is <strong>not</strong> proposed here; the <code>q-usage-watcher</code>
+skill exists and <code>AGENTS.md</code> routes to it, which is weak evidence the axis was
+meant to be on, but the config has never carried it and no measurement here says
+what turning it on would report.</p>
+<h2>Cost</h2>
+<p>Adding <code>qaAxes</code> to <code>folio.config.json</code>: one line, no-op at the pin, correct after
+a bump. Deciding <code>q-usage</code>: an owner call, unmeasured.</p>
+<h2>2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)</h2>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>.</p>
+<ul>
+<li>The pin now reads <code>qou.config.json</code>, which carries <code>qaAxes</code> (line 19) and a correction comment (line 41) recording this bean's finding. The title's defect (<code>qaAxes</code> absent from the config the platform reads) is gone.</li>
+<li>Still open, and an owner question, not this bean's: whether the <code>q-usage</code> axis should be on. The comment at <code>qou.config.json:41</code> records it as undecided.</li>
+</ul>
+
+</section>
+</body>
+</html>

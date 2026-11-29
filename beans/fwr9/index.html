@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>two completeness findings that survived fwr7 (fwr9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr9",
+  "dcterms:title": "two completeness findings that survived fwr7",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T03:05:00Z",
+  "dcterms:modified": "2026-08-10T03:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../fwr5/",
+    "dcterms:identifier": "fwr5",
+    "dcterms:title": "uses[] completeness gaps turned up by the forward-ref review"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr9--two-completeness-findings-that-survived-fwr7.md"
+  },
+  "dcterms:description": "Branch `claude/fwr9-completeness-followup-2026-08-10`.\n\n`fwr7` proposed eight edge edits and two independent readers refuted all eight.\nBut the readings turned up two real defects of a different kind — both on the\n`uses-editorial-completeness` axis, which is `fwr5`'s, not `detangler`'s.\n\n**1. A missing entry.** `prop:frobenius-s-classification` names\n`thm:wedderburn-mass-formula` in its first sentence and leans on it, and does not\ndeclare it. Both readers found this independently while refuting the *retarget*\nproposal — the retarget's second half was true even though its first half was\nfalse. Adding an edge is a stronger claim than removing one, so it gets the\n`uses-editorial-review` treatment: read the `.md` cold, list what the narrative\nleans on, then compare.\n\n**2. A transitive-redundancy warn.** `def:two-row-projection` reaches\n`prop:wedderburn-weight-canonical` both directly and through\n`def:two-row-stratum`. `uses-editorial-hygiene` calls this tidiness, explicitly\nnot a correctness problem: the graph is right, just not minimal. The question is\nwhether the direct edge earns its place — a reader who has read the stratum\nblock has already met the weight, so the direct edge may be restating rather than\ndeclaring.\n\nNeither is an ordering defect, so neither moves a block. Note that the missing\nentry, if added, points **backward** (`thm:wedderburn-mass-formula` precedes the\nsource), so it costs no forward reference.\n\n---\n\n**Outcome: one edge added, one deliberately left alone.**\n\n**1. Added.** `prop:frobenius-s-classification` now declares\n`thm:wedderburn-mass-formula`. Confirmed by reading rather than taken from the\nreport: the block's opening sentence is *\"the three log-functionals in the\nWedderburn mass formula ([Wedderburn mass formula](#thm:wedderburn-mass-formula))\ncarry...\"* — the whole proposition is an S-classification of objects that theorem\nintroduces, so a reader who has not met it does not know what the three\nlog-functionals are. It declared only `prop:confined-knot-binding`.\n\nThe edge points **backward** — target at manifest position 38, source at 40 — so\nit costs no forward reference. Adding it is free in the ordering metric and\nstrictly better for the reader.\n\n**2. Left alone.** `def:two-row-projection` reaches\n`prop:wedderburn-weight-canonical` twice over: directly, and through\n`def:two-row-stratum`. Two reasons not to touch it, and they agree:\n\n- The skill is explicit that `uses-editorial-hygiene`'s transitive-redundancy\n  warn is *\"tidiness only. The graph is correct, just not minimal. Do not let it\n  distract from the completeness question.\"*\n- The direct edge is not a duplicate of the transitive path — it has its own\n  inline citation at `two-row-projection.md:14`, *\"where $y_\\lambda$ is the\n  Wenzl weight from [`prop:wedderburn-weight-canonical`]\"*. A block that names a\n  target in its own prose earns a direct declaration whether or not a path\n  already exists. Removing it would make the manifest disagree with the text.\n\nRemoving an edge is destructive and nothing here asked for it. A minimal graph\nis not the goal; an accurate one is."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/fwr9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>two completeness findings that survived fwr7</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr9--two-completeness-findings-that-survived-fwr7.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr9--two-completeness-findings-that-survived-fwr7.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../fwr5/">uses[] completeness gaps turned up by the forward-ref review</a> <code>fwr5</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T03:05:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T03:15:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/fwr9-completeness-followup-2026-08-10</code>.</p>
+<p><code>fwr7</code> proposed eight edge edits and two independent readers refuted all eight.
+But the readings turned up two real defects of a different kind — both on the
+<code>uses-editorial-completeness</code> axis, which is <code>fwr5</code>'s, not <code>detangler</code>'s.</p>
+<p><strong>1. A missing entry.</strong> <code>prop:frobenius-s-classification</code> names
+<code>thm:wedderburn-mass-formula</code> in its first sentence and leans on it, and does not
+declare it. Both readers found this independently while refuting the <em>retarget</em>
+proposal — the retarget's second half was true even though its first half was
+false. Adding an edge is a stronger claim than removing one, so it gets the
+<code>uses-editorial-review</code> treatment: read the <code>.md</code> cold, list what the narrative
+leans on, then compare.</p>
+<p><strong>2. A transitive-redundancy warn.</strong> <code>def:two-row-projection</code> reaches
+<code>prop:wedderburn-weight-canonical</code> both directly and through
+<code>def:two-row-stratum</code>. <code>uses-editorial-hygiene</code> calls this tidiness, explicitly
+not a correctness problem: the graph is right, just not minimal. The question is
+whether the direct edge earns its place — a reader who has read the stratum
+block has already met the weight, so the direct edge may be restating rather than
+declaring.</p>
+<p>Neither is an ordering defect, so neither moves a block. Note that the missing
+entry, if added, points <strong>backward</strong> (<code>thm:wedderburn-mass-formula</code> precedes the
+source), so it costs no forward reference.</p>
+<hr>
+<p><strong>Outcome: one edge added, one deliberately left alone.</strong></p>
+<p><strong>1. Added.</strong> <code>prop:frobenius-s-classification</code> now declares
+<code>thm:wedderburn-mass-formula</code>. Confirmed by reading rather than taken from the
+report: the block's opening sentence is <em>"the three log-functionals in the
+Wedderburn mass formula (<a href="#thm:wedderburn-mass-formula">Wedderburn mass formula</a>)
+carry..."</em> — the whole proposition is an S-classification of objects that theorem
+introduces, so a reader who has not met it does not know what the three
+log-functionals are. It declared only <code>prop:confined-knot-binding</code>.</p>
+<p>The edge points <strong>backward</strong> — target at manifest position 38, source at 40 — so
+it costs no forward reference. Adding it is free in the ordering metric and
+strictly better for the reader.</p>
+<p><strong>2. Left alone.</strong> <code>def:two-row-projection</code> reaches
+<code>prop:wedderburn-weight-canonical</code> twice over: directly, and through
+<code>def:two-row-stratum</code>. Two reasons not to touch it, and they agree:</p>
+<ul>
+<li>The skill is explicit that <code>uses-editorial-hygiene</code>'s transitive-redundancy
+warn is <em>"tidiness only. The graph is correct, just not minimal. Do not let it
+distract from the completeness question."</em></li>
+<li>The direct edge is not a duplicate of the transitive path — it has its own
+inline citation at <code>two-row-projection.md:14</code>, <em>"where $y_\lambda$ is the
+Wenzl weight from [<code>prop:wedderburn-weight-canonical</code>]"</em>. A block that names a
+target in its own prose earns a direct declaration whether or not a path
+already exists. Removing it would make the manifest disagree with the text.</li>
+</ul>
+<p>Removing an edge is destructive and nothing here asked for it. A minimal graph
+is not the goal; an accurate one is.</p>
+
+</section>
+</body>
+</html>

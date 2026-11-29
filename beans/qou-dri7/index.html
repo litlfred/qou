@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W9: q-Borel/Ecalle acceleration of the bar-odd D-ladder (1ppq Option 1, unowned) (qou-dri7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dri7",
+  "dcterms:title": "W9: q-Borel/Ecalle acceleration of the bar-odd D-ladder (1ppq Option 1, unowned)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T14:58:56Z",
+  "dcterms:modified": "2026-08-14T19:46:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dri7--w9-q-borelecalle-acceleration-of-the-bar-odd-d-lad.md"
+  },
+  "dcterms:description": "**Consolidation carrier.** This bean absorbs `qou-b00b` and `qou-xuc4`, which\nwere the same task under three titles. All three were created 2026-07-17 with\n**empty bodies** and never written to.\n\n- `qou-b00b` — \"F1: odd D-ladder Ecalle acceleration — median/Watson resummation\n  via parity-split per-channel estimators\"\n- `qou-xuc4` — \"Probe: qbeta_dladder_ecalle_acceleration (Borel-Leroy + q-Borel\n  + parity-split, estimator gate)\"\n- `qou-dri7` (this) — \"W9: q-Borel/Ecalle acceleration of the bar-odd D-ladder\"\n\nOne object (the bar-odd D-ladder `D(ũ)`), one operation (q-Borel / Écalle\nacceleration, median-Watson resummation), three beans.\n\n## SCRAPPED 2026-08-14 — the premise was divergence, and the ladder converges\n\nEvery technique named in the three titles — **Écalle acceleration**,\n**median/Watson resummation**, **Borel–Leroy** — exists to assign a sum to, or\nextract Stokes data from, a **divergent** asymptotic series. That was the\npremise when these were opened on 2026-07-17, under the then-current\n[`2026-07-12-dladder-divergence-correction.md`](../docs/audits/2026-07-12-dladder-divergence-correction.md).\n\nThat premise was **withdrawn 2026-08-09**:\n[`2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md`](../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md)\n— *\"the c₃ D-ladder is CONVERGENT\"*, radius `ρ = ũ(q*_ρ) = 0.142799996644689…`,\nthe image of a `Q_b` zero the singularity search had omitted\n(`k²Δ²log|d_k| → 1`, `kΔ² → 0`, so `κ = 0`).\n\nWith convergence, each stated goal is moot or already met:\n\n| goal in the titles | state |\n|---|---|\n| resum the divergent ladder | nothing to resum — the series converges on `\\|w\\| < ρ` |\n| median/Watson lateral ambiguity | no divergence ⇒ no lateral Borel ambiguity to resolve |\n| accelerate / extract asymptotics | **already in hand** — KC22 gives `D(w) = φ(w)log(1−w/ρ) + ψ(w)` with algebraic `φ`,`ψ`, hence `d_k = −(1/(2h*_ρ))ρ^{−k}/k(1+O(1/k))`, **no free parameters** |\n\nThe (q-)holonomic exclusion these beans sat beside is **untouched** and still\nstands — a convergent series need not be holonomic, and KC22's closed form is\nexactly the sort of element that is not low-order P-finite.\n\n## Scope — (a), not (b)\n\nScrapped because **the stated task's target does not exist**, not because\nq-Borel methods are excluded from this function. No invariant is named\nforbidding a q-Borel study of the `log(1−w/ρ)` branch point at `ρ`; that would\nbe a *different* task with a different motivation, and it should be opened as a\nnew bean with that motivation stated, not resumed under these titles.\n\n## Do not confuse with `qou-vkg5` — different object, opposite status\n\n`qou-vkg5` (Écalle bridge equation / C1's `∞` weight) is **live and productive**\nand is **not** affected by any of the above. The two share the word \"Écalle\" and\nnothing else:\n\n| | object | regularity | resurgence applies? |\n|---|---|---|---|\n| this bean | bar-odd D-ladder `D(ũ)` | **convergent**, `ρ = 0.1428` | no — nothing to resum |\n| `qou-vkg5` | C1 at `∞` | **irregular**, slope `½`, divergent | **yes** — genuinely |\n\nScrapping this one says nothing about that one. The recurring failure mode in\nthis corpus is a shared glyph or term standing for two different objects\n(cf. the KC21/KC22 `q*` collision, PR #5022 §9a); this is the same shape at the\nlevel of a *technique name*.\n\nFollow-on: `qou-tdp0` — `docs/coordination/1ppq-qbeta.md:1055-1058` still asserts\nthe withdrawn resurgent/Écalle inference as live, and instructs future agents on\nit. That is the doc-side remainder of this same correction."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dri7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>W9: q-Borel/Ecalle acceleration of the bar-odd D-ladder (1ppq Option 1, unowned)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dri7--w9-q-borelecalle-acceleration-of-the-bar-odd-d-lad.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dri7--w9-q-borelecalle-acceleration-of-the-bar-odd-d-lad.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dri7</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-17T14:58:56Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-14T19:46:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Consolidation carrier.</strong> This bean absorbs <code>qou-b00b</code> and <code>qou-xuc4</code>, which
+were the same task under three titles. All three were created 2026-07-17 with
+<strong>empty bodies</strong> and never written to.</p>
+<ul>
+<li><code>qou-b00b</code> — "F1: odd D-ladder Ecalle acceleration — median/Watson resummation
+via parity-split per-channel estimators"</li>
+<li><code>qou-xuc4</code> — "Probe: qbeta_dladder_ecalle_acceleration (Borel-Leroy + q-Borel
+<ul>
+<li>parity-split, estimator gate)"</li>
+</ul>
+</li>
+<li><code>qou-dri7</code> (this) — "W9: q-Borel/Ecalle acceleration of the bar-odd D-ladder"</li>
+</ul>
+<p>One object (the bar-odd D-ladder <code>D(ũ)</code>), one operation (q-Borel / Écalle
+acceleration, median-Watson resummation), three beans.</p>
+<h2>SCRAPPED 2026-08-14 — the premise was divergence, and the ladder converges</h2>
+<p>Every technique named in the three titles — <strong>Écalle acceleration</strong>,
+<strong>median/Watson resummation</strong>, <strong>Borel–Leroy</strong> — exists to assign a sum to, or
+extract Stokes data from, a <strong>divergent</strong> asymptotic series. That was the
+premise when these were opened on 2026-07-17, under the then-current
+<a href="../docs/audits/2026-07-12-dladder-divergence-correction.md"><code>2026-07-12-dladder-divergence-correction.md</code></a>.</p>
+<p>That premise was <strong>withdrawn 2026-08-09</strong>:
+<a href="../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"><code>2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md</code></a>
+— <em>"the c₃ D-ladder is CONVERGENT"</em>, radius <code>ρ = ũ(q*_ρ) = 0.142799996644689…</code>,
+the image of a <code>Q_b</code> zero the singularity search had omitted
+(<code>k²Δ²log|d_k| → 1</code>, <code>kΔ² → 0</code>, so <code>κ = 0</code>).</p>
+<p>With convergence, each stated goal is moot or already met:</p>
+<table>
+<thead>
+<tr>
+<th>goal in the titles</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resum the divergent ladder</td>
+<td>nothing to resum — the series converges on <code>|w| &#x3C; ρ</code></td>
+</tr>
+<tr>
+<td>median/Watson lateral ambiguity</td>
+<td>no divergence ⇒ no lateral Borel ambiguity to resolve</td>
+</tr>
+<tr>
+<td>accelerate / extract asymptotics</td>
+<td><strong>already in hand</strong> — KC22 gives <code>D(w) = φ(w)log(1−w/ρ) + ψ(w)</code> with algebraic <code>φ</code>,<code>ψ</code>, hence <code>d_k = −(1/(2h*_ρ))ρ^{−k}/k(1+O(1/k))</code>, <strong>no free parameters</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The (q-)holonomic exclusion these beans sat beside is <strong>untouched</strong> and still
+stands — a convergent series need not be holonomic, and KC22's closed form is
+exactly the sort of element that is not low-order P-finite.</p>
+<h2>Scope — (a), not (b)</h2>
+<p>Scrapped because <strong>the stated task's target does not exist</strong>, not because
+q-Borel methods are excluded from this function. No invariant is named
+forbidding a q-Borel study of the <code>log(1−w/ρ)</code> branch point at <code>ρ</code>; that would
+be a <em>different</em> task with a different motivation, and it should be opened as a
+new bean with that motivation stated, not resumed under these titles.</p>
+<h2>Do not confuse with <code>qou-vkg5</code> — different object, opposite status</h2>
+<p><code>qou-vkg5</code> (Écalle bridge equation / C1's <code>∞</code> weight) is <strong>live and productive</strong>
+and is <strong>not</strong> affected by any of the above. The two share the word "Écalle" and
+nothing else:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>object</th>
+<th>regularity</th>
+<th>resurgence applies?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this bean</td>
+<td>bar-odd D-ladder <code>D(ũ)</code></td>
+<td><strong>convergent</strong>, <code>ρ = 0.1428</code></td>
+<td>no — nothing to resum</td>
+</tr>
+<tr>
+<td><code>qou-vkg5</code></td>
+<td>C1 at <code>∞</code></td>
+<td><strong>irregular</strong>, slope <code>½</code>, divergent</td>
+<td><strong>yes</strong> — genuinely</td>
+</tr>
+</tbody>
+</table>
+<p>Scrapping this one says nothing about that one. The recurring failure mode in
+this corpus is a shared glyph or term standing for two different objects
+(cf. the KC21/KC22 <code>q*</code> collision, PR #5022 §9a); this is the same shape at the
+level of a <em>technique name</em>.</p>
+<p>Follow-on: <code>qou-tdp0</code> — <code>docs/coordination/1ppq-qbeta.md:1055-1058</code> still asserts
+the withdrawn resurgent/Écalle inference as live, and instructs future agents on
+it. That is the doc-side remainder of this same correction.</p>
+
+</section>
+</body>
+</html>

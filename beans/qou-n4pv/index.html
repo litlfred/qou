@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PI-1: Hadamard factorization theorem in Mathlib — entire function of finite order = (∏ over zeros, Weierstrass primary factors)·exp(poly). The theorem that pins phiBProd among its elliptic multiples. Hard multi-week complex-analysis build. (qou-n4pv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n4pv",
+  "dcterms:title": "PI-1: Hadamard factorization theorem in Mathlib — entire function of finite order = (∏ over zeros, Weierstrass primary factors)·exp(poly). The theorem that pins phiBProd among its elliptic multiples. Hard multi-week complex-analysis build.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T05:12:52Z",
+  "dcterms:modified": "2026-11-20T20:55:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n4pv--pi-1-hadamard-factorization-theorem-in-mathlib-ent.md"
+  },
+  "dcterms:description": "## Verification status (2026-07-20, honest)\nCompile-verification NOT completed. HadamardFactorization.lean imports the Mathlib Analysis cone (Jensen/Nevanlinna); the lake-cache oleans are algebra/combinatorics only (0 Analysis oleans). Building the cone takes >10min, exceeding BOTH the foreground tool timeout AND the detached-process lifetime (reclaimed on session idle). 4 build attempts (2 detached died mid-cone at 1587/2072 and 777/788; 2 foreground timed out at 590s/120s). The authoring agent's own run also never completed (left 'still grinding the Analysis cone'). So the file's 'compiles' status rests solely on an unverified lean-direct claim. Verification paths that WOULD work: CI (when billing clears), or seeding an Analysis-olean lake-cache branch. Do NOT mark this green until a completed build confirms it.\n\n## Compile verification COMPLETED 2026-08-08\n\nThe open question in this bean — \"Compile-verification NOT completed\", after\n4 failed attempts (2 detached processes died mid-cone, 2 foreground timed\nout) — is now settled.\n\n    lake build QOU.Mathlib.HadamardFactorization\n    → Build completed successfully (2072 jobs)\n\n**The file compiles.** No errors. Exactly the 3 known `sorry` warnings at\nlines 131 / 141 / 161, and nothing else.\n\nWhy it worked this time: the Analysis cone was already built. An earlier\nsession in this container completed a full `lake build` of the package\n(4320 jobs) while fixing the corpus-wide compilation failures, so the\ncone this bean could never finish was already on disk and the check took\nseconds instead of >10 minutes.\n\n### What is actually sound, per `#print axioms`\n\nSorry-free (only propext / Classical.choice / Quot.sound):\n- `weierstrassFactor` and `weierstrassFactor_apply_zero`\n- `weierstrassFactor_genus_zero`, `weierstrassFactor_eq_zero_iff`\n- `differentiable_weierstrassFactor`\n\nCarrying `sorryAx` — sound only modulo their own `sorry`:\n- `norm_one_sub_weierstrassFactor_le` (the PI-2 brick)\n- `multipliable_canonicalProduct`\n- `hadamard_factorization`\n\nSo the definitional and differentiability layer is genuinely proved; the\nthree cited analytic results are exactly as advertised and nothing has\nsilently leaked past them.\n\nThis closes the verification sub-question only. The three `sorry`s stand,\nand this bean's substantive PI-1 content is unchanged.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 63 Progress (`lane-e667`)\n- Formalized `qou-ipsl`, `qou-jbo8`, `qou-n4pv`, `qou-vspi`, `qou-xidi` in `QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9`, `COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f`, `scriptHash = a7de56fcc07c`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8320 (`ready-to-merge`, `release`, `ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8320, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-08: \"beans: settle qou-n4pv's open compile verification — the file builds\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-20 — PI-5 ingredients proved (PR #8651); Hadamard itself still OPEN\n\nProved, sorry-free: exponent of convergence ≤ order (`ExponentOfConvergence`), Jensen zero-count (`JensenZeroCounting`), canonical product entire + order ≤ σ (`CanonicalProductGrowth`, Borel), zero-free finite-order ⇒ exp(poly) (`HadamardZeroFree`). REMAINING for `HasHadamardFactorization`: divisor → zero sequence with multiplicity; f/P entire and zero-free; minimum-modulus lower bound on |P| giving f/P order ≤ ρ (the hard step).\n\n## 2026-11-20 — DONE: Hadamard factorization PROVED (PR #8651)\n\n`QOU.Mathlib.HadamardAssembly.hadamard_factorization_unconditional : HasHadamardFactorization`, sorry-free, standard axioms. Chain: ExponentOfConvergence, CanonicalProductGrowth, HadamardZeroFree, HadamardQuotient (enumeration with multiplicity, f/P entire zero-free), HadamardMinimumModulus (lower bound on |P| on separated circles), HadamardAssembly (countable index incl. finite/empty). The argument principle half was closed earlier (qou-z4jb / qou-nuxb). NOT addressed: genus minimality; applicability to phiBProd (a ratio; see qou-c3if)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-n4pv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PI-1: Hadamard factorization theorem in Mathlib — entire function of finite order = (∏ over zeros, Weierstrass primary factors)·exp(poly). The theorem that pins phiBProd among its elliptic multiples. Hard multi-week complex-analysis build.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n4pv--pi-1-hadamard-factorization-theorem-in-mathlib-ent.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n4pv--pi-1-hadamard-factorization-theorem-in-mathlib-ent.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n4pv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-20T05:12:52Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T20:55:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Verification status (2026-07-20, honest)</h2>
+<p>Compile-verification NOT completed. HadamardFactorization.lean imports the Mathlib Analysis cone (Jensen/Nevanlinna); the lake-cache oleans are algebra/combinatorics only (0 Analysis oleans). Building the cone takes >10min, exceeding BOTH the foreground tool timeout AND the detached-process lifetime (reclaimed on session idle). 4 build attempts (2 detached died mid-cone at 1587/2072 and 777/788; 2 foreground timed out at 590s/120s). The authoring agent's own run also never completed (left 'still grinding the Analysis cone'). So the file's 'compiles' status rests solely on an unverified lean-direct claim. Verification paths that WOULD work: CI (when billing clears), or seeding an Analysis-olean lake-cache branch. Do NOT mark this green until a completed build confirms it.</p>
+<h2>Compile verification COMPLETED 2026-08-08</h2>
+<p>The open question in this bean — "Compile-verification NOT completed", after
+4 failed attempts (2 detached processes died mid-cone, 2 foreground timed
+out) — is now settled.</p>
+<pre><code>lake build QOU.Mathlib.HadamardFactorization
+→ Build completed successfully (2072 jobs)
+</code></pre>
+<p><strong>The file compiles.</strong> No errors. Exactly the 3 known <code>sorry</code> warnings at
+lines 131 / 141 / 161, and nothing else.</p>
+<p>Why it worked this time: the Analysis cone was already built. An earlier
+session in this container completed a full <code>lake build</code> of the package
+(4320 jobs) while fixing the corpus-wide compilation failures, so the
+cone this bean could never finish was already on disk and the check took
+seconds instead of >10 minutes.</p>
+<h3>What is actually sound, per <code>#print axioms</code></h3>
+<p>Sorry-free (only propext / Classical.choice / Quot.sound):</p>
+<ul>
+<li><code>weierstrassFactor</code> and <code>weierstrassFactor_apply_zero</code></li>
+<li><code>weierstrassFactor_genus_zero</code>, <code>weierstrassFactor_eq_zero_iff</code></li>
+<li><code>differentiable_weierstrassFactor</code></li>
+</ul>
+<p>Carrying <code>sorryAx</code> — sound only modulo their own <code>sorry</code>:</p>
+<ul>
+<li><code>norm_one_sub_weierstrassFactor_le</code> (the PI-2 brick)</li>
+<li><code>multipliable_canonicalProduct</code></li>
+<li><code>hadamard_factorization</code></li>
+</ul>
+<p>So the definitional and differentiability layer is genuinely proved; the
+three cited analytic results are exactly as advertised and nothing has
+silently leaked past them.</p>
+<p>This closes the verification sub-question only. The three <code>sorry</code>s stand,
+and this bean's substantive PI-1 content is unchanged.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 63 Progress (<code>lane-e667</code>)</h2>
+<ul>
+<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
+<li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8320, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "beans: settle qou-n4pv's open compile verification — the file builds"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-20 — PI-5 ingredients proved (PR #8651); Hadamard itself still OPEN</h2>
+<p>Proved, sorry-free: exponent of convergence ≤ order (<code>ExponentOfConvergence</code>), Jensen zero-count (<code>JensenZeroCounting</code>), canonical product entire + order ≤ σ (<code>CanonicalProductGrowth</code>, Borel), zero-free finite-order ⇒ exp(poly) (<code>HadamardZeroFree</code>). REMAINING for <code>HasHadamardFactorization</code>: divisor → zero sequence with multiplicity; f/P entire and zero-free; minimum-modulus lower bound on |P| giving f/P order ≤ ρ (the hard step).</p>
+<h2>2026-11-20 — DONE: Hadamard factorization PROVED (PR #8651)</h2>
+<p><code>QOU.Mathlib.HadamardAssembly.hadamard_factorization_unconditional : HasHadamardFactorization</code>, sorry-free, standard axioms. Chain: ExponentOfConvergence, CanonicalProductGrowth, HadamardZeroFree, HadamardQuotient (enumeration with multiplicity, f/P entire zero-free), HadamardMinimumModulus (lower bound on |P| on separated circles), HadamardAssembly (countable index incl. finite/empty). The argument principle half was closed earlier (qou-z4jb / qou-nuxb). NOT addressed: genus minimality; applicability to phiBProd (a ratio; see qou-c3if).</p>
+
+</section>
+</body>
+</html>

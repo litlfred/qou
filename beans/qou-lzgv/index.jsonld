@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lzgv",
+  "dcterms:title": "Deuteron witness adjudication: which tr is live (0.575 vs 0.388), regenerate nucleus-real-sdp-deuteron, propagate to fusion-process Lean/probes/joint solve if active set moves",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T07:41:12Z",
+  "dcterms:modified": "2026-08-30T07:52:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lzgv--deuteron-witness-adjudication-which-tr-is-live-057.md"
+  },
+  "dcterms:description": "ADJUDICATED: live tr=0.57517 (trace + chi table agree); nucleus-real-sdp-deuteron regenerated — active set 7->3, zero negative-norm blocks, y0* +0.0643. Propagated: fusion-process.lean act2H + support_sizes (47/23, kernel re-proved), both probes rerun (containment SURVIVES), joint witness caveat adjudicated + init-side multiplicativity asserted (5/5), audit 4b(v)/(vi)/4c rewritten, earlier bar-odd-fold observation retracted."
+}

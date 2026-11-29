@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: content-sum maximality — prove Sum_cells c(box)^2 is maximised over non-extremal partitions of k at (k-1,1) (closes step D of the w_std tower growth bound) (qou-mcgt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mcgt",
+  "dcterms:title": "GAP: content-sum maximality — prove Sum_cells c(box)^2 is maximised over non-extremal partitions of k at (k-1,1) (closes step D of the w_std tower growth bound)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T11:11:58Z",
+  "dcterms:modified": "2026-08-11T11:26:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mcgt--gap-content-sum-maximality-prove-sum-cells-cbox2-i.md"
+  },
+  "dcterms:description": "## The statement\n\nFor `λ ⊢ k` with `λ ∉ {(k), (1ᵏ)}` (i.e. at least 2 rows AND at least 2 columns):\n\n    C₂(λ) := Σ_□ c(□)²  ≤  C₂((k−1,1)) = Σ_{j=0}^{k−2} j² + 1,\n\nwith equality exactly on the conjugate pair `{(k−1,1), (2,1^{k−2})}`.\n\nEquivalently, in the form the downstream needs:\n\n    ρ := max_{λ non-extremal} r(λ) = 1 − 3/(k−1),\n    r(λ) = χ^λ(3-cycle)/f^λ = 3(C₂(λ) − C(k,2)) / (k(k−1)(k−2)).\n\n## Why it matters — it is the last input to step (D)\n\nChain (see `qou-x66y`, PR #4973):\n\n| step | status |\n|---|---|\n| (A) branching identity | corpus, exact |\n| (B) Plancherel identity, `T₂ = 0` | corpus, exact |\n| (C) cube-moment bound | Lean sorry-free (`sum_sq_pow_three_le`) |\n| (D) transfer | **blocked on THIS**; all downstream algebra Lean sorry-free |\n| RSK/Burnside `Σ(f^λ)² = k!` | open, separate |\n\nThe extremal split (`T3_lt_of_extremal_split`, `T3_le_explicit_c`) takes `ρ < 1`\nas a hypothesis and delivers `T₃ ≤ c·T₁` with `c < 1`; that chains through\n`ratio_bound_of_T3_le` (`ε = 2(1−c)/(1+2c) ≍ 4/(3(k−1))`) into\n`cube_moment_le_of_ratio_bound`. **Only `ρ < 1` is missing**, and only\npolynomially — a uniform constant is NOT needed, since `T₁` is\nsuper-exponential.\n\n## Verified, not proved\n\n`computations/probes/wstd_extremal_split_probe.py` (k ≤ 13) and an extended check\nto **k = 24**: the off-extremal maximiser is exactly `{(k−1,1), (2,1^{k−2})}` at\nevery k, and the gap `C₂((k)) − C₂((k−1,1)) = (k−1)² − 1` exactly (checked\nk = 5,10,15,20,24).\n\n## Proof strategy\n\n1. **`C₂` is conjugation-invariant** (contents negate under `λ ↦ λ'`), so\n   maximisers come in conjugate pairs — this *explains* the observed tie and\n   halves the work: WLOG `λ₁ ≥ ℓ(λ)`.\n2. **Exchange argument.** If `λ` is non-extremal with `λ₁ < k−1`, moving the last\n   cell of the last row to the end of row 0 keeps it non-extremal and strictly\n   increases `C₂` (the cell moves from content `λ_ℓ−1−(ℓ−1)` to content `λ₁`,\n   and under the WLOG the latter has strictly larger square). Iterating drives\n   any non-extremal `λ` to `(k−1,1)`.\n3. The `(k−1)²−1` gap then follows by direct computation:\n   `Σ_{j=0}^{k−1}j² − (Σ_{j=0}^{k−2}j² + 1) = (k−1)² − 1`.\n\nStep 2 needs care where the WLOG is tight (tall-thin shapes), which is exactly\nwhere the conjugate branch takes over. Elementary, but a real induction — needs\nMathlib partition API.\n\n## Weaker sufficient version (if the sharp one is hard)\n\nAny `ρ ≤ 1 − δ(k)` with `δ` decaying polynomially suffices. So a crude bound\n`C₂(λ) ≤ C₂((k)) − c·k²` for non-extremal `λ`, any explicit `c > 0`, closes (D)\njust as well. Do NOT spend effort on sharpness that the downstream discards.\n\n## Coordination\n\nBean `A1 (deep bet): exact/semi-exact evaluation of T3 = Σ(f)²χ(3-cyc) via\ncontent-sum formulas` works the **same `T₃` object** by a different route\n(exact evaluation vs. this extremal bound). Not a duplicate — that one seeks a\nclosed form, this one only needs an inequality — but coordinate before either is\nwired.\n\n## REFRAMED (2026-08-11) — this is the ALDOUS PROPERTY for the 3-cycle class\n\nThe content-sum conjecture is not an ad-hoc combinatorial statement. The audit's\nown Jucys–Murphy identity gives\n\n    C₂(λ) = C(k,2) + (eigenvalue of the 3-cycle class sum on V_λ),\n\nso **maximising `C₂` is exactly maximising the normalized character**\n`χ^λ(3-cycle)/f^λ`. And the value at the claimed second-place shape is\nrecognisable: for the **standard representation** `(k−1,1)`,\n`χ(g) = fix(g) − 1 = k − 4` and `f = k − 1`, giving\n\n    (k−4)/(k−1) = 1 − 3/(k−1) = ρ     — exactly the measured ρ.\n\nVerified k=5..15: the JM/content route and the standard-rep character agree\nidentically (`wstd_extremal_split_probe.py` covers the C₂ side to k=13; the\ncharacter identification checked separately).\n\nSo the bean's statement is equivalent to:\n\n> **The 3-cycle conjugacy class sum on `S_k` has its strictly second-largest\n> normalized eigenvalue at the standard representation `(k−1,1)`** — i.e. the\n> normal Cayley graph on `S_k` generated by the full 3-cycle class has the\n> **Aldous property**.\n\n(The two trivial-value shapes `(k)` and `(1ᵏ)` are the trivial and sign reps,\nboth giving `+1` since a 3-cycle is even — which is exactly why the extremal\nsplit needs to remove *two* shapes, not one.)\n\n### Literature home (identified, not yet read)\n\nThis is a studied property with recent dedicated work on precisely the\nnormal-Cayley-graph-generated-by-cycles case:\n\n- *The second largest eigenvalue of normal Cayley graphs on symmetric groups\n  generated by cycles* — https://arxiv.org/pdf/2302.04022\n- *The Aldous property for normal Cayley graphs on symmetric groups* —\n  https://arxiv.org/html/2607.29018 (states that for generating sets of 3-cycles\n  one determines when the Aldous property holds)\n- *The second largest eigenvalues of some Cayley graphs on symmetric groups* —\n  https://arxiv.org/pdf/1711.08944\n- Diaconis–Shahshahani (1981), *Generating a random permutation with random\n  transpositions* — the origin of the character-ratio method.\n\n**NOT yet verified**: that the specific result (Aldous property for the *full*\n3-cycle class, all k) is proved in these. arxiv.org is egress-blocked in this\nsandbox; WebSearch works. Next agent should confirm the exact theorem and\ncitation before treating it as established — per AGENTS.md, an identified\nliterature home is not the same as a cited result.\n\n### Why this reframing is the useful deliverable\n\n- It converts an unproved ad-hoc conjecture into a **named property** with a\n  literature home and a standard proof technique (character ratios).\n- It explains the observed structure rather than merely fitting it: the tie\n  between `(k−1,1)` and `(2,1^{k−2})` is conjugation ↔ tensoring by sign, and\n  the two ρ=1 shapes are trivial ⊕ sign.\n- If the literature supplies it, (D) closes by **citation** rather than by a\n  multi-session Mathlib partition build — and only the weaker polynomial-margin\n  version is even needed.\n\n## CLOSED BY CITATION (2026-08-11) — owner supplied the papers (commit 2a697a9b)\n\nRead `library/arxiv-2607.29018v1/2607.29018v1.pdf` (Lv–Zhou, *The Aldous property for normal Cayley\ngraphs on symmetric groups*). The conjecture is a known theorem, twice over:\n\n1. **Li–Xia–Zhou** (quoted in Lv–Zhou §1.1): for a **single conjugacy class** `S`,\n   `Cay(S_n,S)` has the Aldous property **iff** `2 ≤ |supp(σ)| ≤ n−2` for each\n   `σ ∈ S`. The 3-cycles are a single class with `|supp| = 3`, so this holds for\n   `n ≥ 5`. This is our case exactly.\n2. **Lv–Zhou Theorem 1.3(a)**: for a normal set `S` with `2 ≤ |supp(σ)| ≤ n−2`,\n   if `E(S) = ∅` **or `O(S) = ∅`** then `Cay(S_n,S)` has the Aldous property.\n   Every 3-cycle is **even**, so `O(S) = ∅`. Independent route, same conclusion.\n\n**And the exact value falls out.** Lv–Zhou Corollary 1.5: for `S ⊆ A_n` with\n`2 ≤ |supp| ≤ n−2`,\n\n    λ₂ = ( Σ_{σ∈S} |fix(σ)| − |S| ) / (n−1).\n\nFor the 3-cycle class (`|S| = n(n−1)(n−2)/3`, `fix(σ) = n−3`):\n\n    λ₂/λ₁ = (n−4)/(n−1) = 1 − 3/(n−1)  =  ρ.\n\nVerified against the formula at n = 5,6,7,10,13,20,24,50 — exact match, and\nagainst direct enumeration for n ≤ 24.\n\n### Residual caveat (real, do not paper over)\n\nBoth results are stated for **sufficiently large n**; neither statement as read\ngives `N` explicitly. Direct enumeration covers `k ≤ 24` with exact agreement, so\nany gap is confined to a window above 24 — but the constant is **not pinned**.\nAccordingly `hρ` stays an explicit hypothesis in\n`QOU/Mass/CubeMomentLowerBound.lean` rather than being discharged. Someone\nwanting it unconditional should extract `N` from the Lv–Zhou proof (§ following\nThm 1.3) or from Li–Xia–Zhou [22].\n\n### Consequence for the parent chain (qou-x66y)\n\n| step | status |\n|---|---|\n| (A) branching identity | corpus, exact |\n| (B) Plancherel identity, `T₂ = 0` | corpus, exact |\n| (C) cube-moment bound | Lean sorry-free |\n| (D) transfer | **closed by citation** (mod explicit `N`) |\n| RSK/Burnside `Σ(f^λ)² = k!` | **the only remaining open input** |\n| `TowerGeometricLowerBound` instance | blocked on RSK/Burnside alone |\n\nThe corpus's \"multi-session Mathlib build\" estimate is now **one** lemma, not a\nprogramme.\n\nRefs:\n- Lv & Zhou, arXiv:2607.29018 — `library/arxiv-2607.29018v1/2607.29018v1.pdf`\n- Li, Xia & Zhou (2023) — cited as [22] therein; see also arXiv:2302.04022\n  (`library/arxiv-2302.04022v1/2302.04022v1.pdf`)\n- `library/arxiv-1711.08944v2/1711.08944v2.pdf` (second largest eigenvalues of some Cayley graphs)"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mcgt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: content-sum maximality — prove Sum_cells c(box)^2 is maximised over non-extremal partitions of k at (k-1,1) (closes step D of the w_std tower growth bound)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mcgt--gap-content-sum-maximality-prove-sum-cells-cbox2-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mcgt--gap-content-sum-maximality-prove-sum-cells-cbox2-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mcgt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T11:11:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-11T11:26:58Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The statement</h2>
+<p>For <code>λ ⊢ k</code> with <code>λ ∉ {(k), (1ᵏ)}</code> (i.e. at least 2 rows AND at least 2 columns):</p>
+<pre><code>C₂(λ) := Σ_□ c(□)²  ≤  C₂((k−1,1)) = Σ_{j=0}^{k−2} j² + 1,
+</code></pre>
+<p>with equality exactly on the conjugate pair <code>{(k−1,1), (2,1^{k−2})}</code>.</p>
+<p>Equivalently, in the form the downstream needs:</p>
+<pre><code>ρ := max_{λ non-extremal} r(λ) = 1 − 3/(k−1),
+r(λ) = χ^λ(3-cycle)/f^λ = 3(C₂(λ) − C(k,2)) / (k(k−1)(k−2)).
+</code></pre>
+<h2>Why it matters — it is the last input to step (D)</h2>
+<p>Chain (see <code>qou-x66y</code>, PR #4973):</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A) branching identity</td>
+<td>corpus, exact</td>
+</tr>
+<tr>
+<td>(B) Plancherel identity, <code>T₂ = 0</code></td>
+<td>corpus, exact</td>
+</tr>
+<tr>
+<td>(C) cube-moment bound</td>
+<td>Lean sorry-free (<code>sum_sq_pow_three_le</code>)</td>
+</tr>
+<tr>
+<td>(D) transfer</td>
+<td><strong>blocked on THIS</strong>; all downstream algebra Lean sorry-free</td>
+</tr>
+<tr>
+<td>RSK/Burnside <code>Σ(f^λ)² = k!</code></td>
+<td>open, separate</td>
+</tr>
+</tbody>
+</table>
+<p>The extremal split (<code>T3_lt_of_extremal_split</code>, <code>T3_le_explicit_c</code>) takes <code>ρ &#x3C; 1</code>
+as a hypothesis and delivers <code>T₃ ≤ c·T₁</code> with <code>c &#x3C; 1</code>; that chains through
+<code>ratio_bound_of_T3_le</code> (<code>ε = 2(1−c)/(1+2c) ≍ 4/(3(k−1))</code>) into
+<code>cube_moment_le_of_ratio_bound</code>. <strong>Only <code>ρ &#x3C; 1</code> is missing</strong>, and only
+polynomially — a uniform constant is NOT needed, since <code>T₁</code> is
+super-exponential.</p>
+<h2>Verified, not proved</h2>
+<p><code>computations/probes/wstd_extremal_split_probe.py</code> (k ≤ 13) and an extended check
+to <strong>k = 24</strong>: the off-extremal maximiser is exactly <code>{(k−1,1), (2,1^{k−2})}</code> at
+every k, and the gap <code>C₂((k)) − C₂((k−1,1)) = (k−1)² − 1</code> exactly (checked
+k = 5,10,15,20,24).</p>
+<h2>Proof strategy</h2>
+<ol>
+<li><strong><code>C₂</code> is conjugation-invariant</strong> (contents negate under <code>λ ↦ λ'</code>), so
+maximisers come in conjugate pairs — this <em>explains</em> the observed tie and
+halves the work: WLOG <code>λ₁ ≥ ℓ(λ)</code>.</li>
+<li><strong>Exchange argument.</strong> If <code>λ</code> is non-extremal with <code>λ₁ &#x3C; k−1</code>, moving the last
+cell of the last row to the end of row 0 keeps it non-extremal and strictly
+increases <code>C₂</code> (the cell moves from content <code>λ_ℓ−1−(ℓ−1)</code> to content <code>λ₁</code>,
+and under the WLOG the latter has strictly larger square). Iterating drives
+any non-extremal <code>λ</code> to <code>(k−1,1)</code>.</li>
+<li>The <code>(k−1)²−1</code> gap then follows by direct computation:
+<code>Σ_{j=0}^{k−1}j² − (Σ_{j=0}^{k−2}j² + 1) = (k−1)² − 1</code>.</li>
+</ol>
+<p>Step 2 needs care where the WLOG is tight (tall-thin shapes), which is exactly
+where the conjugate branch takes over. Elementary, but a real induction — needs
+Mathlib partition API.</p>
+<h2>Weaker sufficient version (if the sharp one is hard)</h2>
+<p>Any <code>ρ ≤ 1 − δ(k)</code> with <code>δ</code> decaying polynomially suffices. So a crude bound
+<code>C₂(λ) ≤ C₂((k)) − c·k²</code> for non-extremal <code>λ</code>, any explicit <code>c > 0</code>, closes (D)
+just as well. Do NOT spend effort on sharpness that the downstream discards.</p>
+<h2>Coordination</h2>
+<p>Bean <code>A1 (deep bet): exact/semi-exact evaluation of T3 = Σ(f)²χ(3-cyc) via content-sum formulas</code> works the <strong>same <code>T₃</code> object</strong> by a different route
+(exact evaluation vs. this extremal bound). Not a duplicate — that one seeks a
+closed form, this one only needs an inequality — but coordinate before either is
+wired.</p>
+<h2>REFRAMED (2026-08-11) — this is the ALDOUS PROPERTY for the 3-cycle class</h2>
+<p>The content-sum conjecture is not an ad-hoc combinatorial statement. The audit's
+own Jucys–Murphy identity gives</p>
+<pre><code>C₂(λ) = C(k,2) + (eigenvalue of the 3-cycle class sum on V_λ),
+</code></pre>
+<p>so <strong>maximising <code>C₂</code> is exactly maximising the normalized character</strong>
+<code>χ^λ(3-cycle)/f^λ</code>. And the value at the claimed second-place shape is
+recognisable: for the <strong>standard representation</strong> <code>(k−1,1)</code>,
+<code>χ(g) = fix(g) − 1 = k − 4</code> and <code>f = k − 1</code>, giving</p>
+<pre><code>(k−4)/(k−1) = 1 − 3/(k−1) = ρ     — exactly the measured ρ.
+</code></pre>
+<p>Verified k=5..15: the JM/content route and the standard-rep character agree
+identically (<code>wstd_extremal_split_probe.py</code> covers the C₂ side to k=13; the
+character identification checked separately).</p>
+<p>So the bean's statement is equivalent to:</p>
+<blockquote>
+<p><strong>The 3-cycle conjugacy class sum on <code>S_k</code> has its strictly second-largest
+normalized eigenvalue at the standard representation <code>(k−1,1)</code></strong> — i.e. the
+normal Cayley graph on <code>S_k</code> generated by the full 3-cycle class has the
+<strong>Aldous property</strong>.</p>
+</blockquote>
+<p>(The two trivial-value shapes <code>(k)</code> and <code>(1ᵏ)</code> are the trivial and sign reps,
+both giving <code>+1</code> since a 3-cycle is even — which is exactly why the extremal
+split needs to remove <em>two</em> shapes, not one.)</p>
+<h3>Literature home (identified, not yet read)</h3>
+<p>This is a studied property with recent dedicated work on precisely the
+normal-Cayley-graph-generated-by-cycles case:</p>
+<ul>
+<li><em>The second largest eigenvalue of normal Cayley graphs on symmetric groups
+generated by cycles</em> — <a href="https://arxiv.org/pdf/2302.04022">https://arxiv.org/pdf/2302.04022</a></li>
+<li><em>The Aldous property for normal Cayley graphs on symmetric groups</em> —
+<a href="https://arxiv.org/html/2607.29018">https://arxiv.org/html/2607.29018</a> (states that for generating sets of 3-cycles
+one determines when the Aldous property holds)</li>
+<li><em>The second largest eigenvalues of some Cayley graphs on symmetric groups</em> —
+<a href="https://arxiv.org/pdf/1711.08944">https://arxiv.org/pdf/1711.08944</a></li>
+<li>Diaconis–Shahshahani (1981), <em>Generating a random permutation with random
+transpositions</em> — the origin of the character-ratio method.</li>
+</ul>
+<p><strong>NOT yet verified</strong>: that the specific result (Aldous property for the <em>full</em>
+3-cycle class, all k) is proved in these. arxiv.org is egress-blocked in this
+sandbox; WebSearch works. Next agent should confirm the exact theorem and
+citation before treating it as established — per AGENTS.md, an identified
+literature home is not the same as a cited result.</p>
+<h3>Why this reframing is the useful deliverable</h3>
+<ul>
+<li>It converts an unproved ad-hoc conjecture into a <strong>named property</strong> with a
+literature home and a standard proof technique (character ratios).</li>
+<li>It explains the observed structure rather than merely fitting it: the tie
+between <code>(k−1,1)</code> and <code>(2,1^{k−2})</code> is conjugation ↔ tensoring by sign, and
+the two ρ=1 shapes are trivial ⊕ sign.</li>
+<li>If the literature supplies it, (D) closes by <strong>citation</strong> rather than by a
+multi-session Mathlib partition build — and only the weaker polynomial-margin
+version is even needed.</li>
+</ul>
+<h2>CLOSED BY CITATION (2026-08-11) — owner supplied the papers (commit 2a697a9b)</h2>
+<p>Read <code>library/arxiv-2607.29018v1/2607.29018v1.pdf</code> (Lv–Zhou, <em>The Aldous property for normal Cayley
+graphs on symmetric groups</em>). The conjecture is a known theorem, twice over:</p>
+<ol>
+<li><strong>Li–Xia–Zhou</strong> (quoted in Lv–Zhou §1.1): for a <strong>single conjugacy class</strong> <code>S</code>,
+<code>Cay(S_n,S)</code> has the Aldous property <strong>iff</strong> <code>2 ≤ |supp(σ)| ≤ n−2</code> for each
+<code>σ ∈ S</code>. The 3-cycles are a single class with <code>|supp| = 3</code>, so this holds for
+<code>n ≥ 5</code>. This is our case exactly.</li>
+<li><strong>Lv–Zhou Theorem 1.3(a)</strong>: for a normal set <code>S</code> with <code>2 ≤ |supp(σ)| ≤ n−2</code>,
+if <code>E(S) = ∅</code> <strong>or <code>O(S) = ∅</code></strong> then <code>Cay(S_n,S)</code> has the Aldous property.
+Every 3-cycle is <strong>even</strong>, so <code>O(S) = ∅</code>. Independent route, same conclusion.</li>
+</ol>
+<p><strong>And the exact value falls out.</strong> Lv–Zhou Corollary 1.5: for <code>S ⊆ A_n</code> with
+<code>2 ≤ |supp| ≤ n−2</code>,</p>
+<pre><code>λ₂ = ( Σ_{σ∈S} |fix(σ)| − |S| ) / (n−1).
+</code></pre>
+<p>For the 3-cycle class (<code>|S| = n(n−1)(n−2)/3</code>, <code>fix(σ) = n−3</code>):</p>
+<pre><code>λ₂/λ₁ = (n−4)/(n−1) = 1 − 3/(n−1)  =  ρ.
+</code></pre>
+<p>Verified against the formula at n = 5,6,7,10,13,20,24,50 — exact match, and
+against direct enumeration for n ≤ 24.</p>
+<h3>Residual caveat (real, do not paper over)</h3>
+<p>Both results are stated for <strong>sufficiently large n</strong>; neither statement as read
+gives <code>N</code> explicitly. Direct enumeration covers <code>k ≤ 24</code> with exact agreement, so
+any gap is confined to a window above 24 — but the constant is <strong>not pinned</strong>.
+Accordingly <code>hρ</code> stays an explicit hypothesis in
+<code>QOU/Mass/CubeMomentLowerBound.lean</code> rather than being discharged. Someone
+wanting it unconditional should extract <code>N</code> from the Lv–Zhou proof (§ following
+Thm 1.3) or from Li–Xia–Zhou [22].</p>
+<h3>Consequence for the parent chain (qou-x66y)</h3>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A) branching identity</td>
+<td>corpus, exact</td>
+</tr>
+<tr>
+<td>(B) Plancherel identity, <code>T₂ = 0</code></td>
+<td>corpus, exact</td>
+</tr>
+<tr>
+<td>(C) cube-moment bound</td>
+<td>Lean sorry-free</td>
+</tr>
+<tr>
+<td>(D) transfer</td>
+<td><strong>closed by citation</strong> (mod explicit <code>N</code>)</td>
+</tr>
+<tr>
+<td>RSK/Burnside <code>Σ(f^λ)² = k!</code></td>
+<td><strong>the only remaining open input</strong></td>
+</tr>
+<tr>
+<td><code>TowerGeometricLowerBound</code> instance</td>
+<td>blocked on RSK/Burnside alone</td>
+</tr>
+</tbody>
+</table>
+<p>The corpus's "multi-session Mathlib build" estimate is now <strong>one</strong> lemma, not a
+programme.</p>
+<p>Refs:</p>
+<ul>
+<li>Lv &#x26; Zhou, arXiv:2607.29018 — <code>library/arxiv-2607.29018v1/2607.29018v1.pdf</code></li>
+<li>Li, Xia &#x26; Zhou (2023) — cited as [22] therein; see also arXiv:2302.04022
+(<code>library/arxiv-2302.04022v1/2302.04022v1.pdf</code>)</li>
+<li><code>library/arxiv-1711.08944v2/1711.08944v2.pdf</code> (second largest eigenvalues of some Cayley graphs)</li>
+</ul>
+
+</section>
+</body>
+</html>

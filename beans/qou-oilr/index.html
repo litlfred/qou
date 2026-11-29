@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benard's adjoint-torsion LES of the pair (M,dM) is a dim-H1 machine — and Reidemeister torsion is genuinely ABSENT from the corpus (qou-oilr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oilr",
+  "dcterms:title": "Benard's adjoint-torsion LES of the pair (M,dM) is a dim-H1 machine — and Reidemeister torsion is genuinely ABSENT from the corpus",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T17:34:25Z",
+  "dcterms:modified": "2026-11-29T10:26:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oilr--benards-adjoint-torsion-les-of-the-pair-mdm-is-a-d.md"
+  },
+  "dcterms:description": "## The source\n\n`library/2018sorus020/` — Léo Bénard, *Reidemeister torsion on character\nvarieties* (HAL tel-02108892, 110 pp, 78 sections). **Ingested and UNCITED.** It\nis rank **3** in `docs/audits/2026-08-15-library-uncited-triage.md` (score 521.1,\n92 extracted candidates) — the highest-scoring uncited source in the library.\n\nSections that carry the machinery:\n\n- §1.2 Twisted cohomology (`sec-018`) — H^k(M,A) for a Z[Gamma]-module A\n- §2.1 The twisted complex with adjoint action (`sec-036`)\n- §2.1.2 Computation of the twisted cohomology (`sec-038`)\n- §1.5 Reidemeister torsion, three definitions (`sec-033`..`sec-035`)\n- §1.4 Alexander module and character varieties (`sec-029`..`sec-031`);\n  `sec-031` is specifically the **figure-eight** component of irreducible chars\n\nVerified present, not inferred from titles: the text carries \"long exact sequence\nof the pair (M, dM)\" and \"long exact sequence in cohomology : 0 -> H^0(Cone(phi))\n-> H^1(M, Ad.rho)_v\".\n\n## The check that mattered — a symbol collision I nearly walked into\n\nThe corpus has a `QOU.Torsion.*` namespace, which makes \"the corpus already has\ntorsion machinery\" look obvious. **It is a different word.** `QOU/Torsion/`\ncontains BraneTower, Descent, GlobalGluing, MassIdentity, YekutieliTriple — the\ngerbe / twisted-2-cocycle sense. And every corpus hit for \"Reidemeister\" is a\nReidemeister **MOVE** (R1/R2/R3), not Reidemeister **torsion**: `grep -rn\nReidemeister content/ computations/ docs/` outside `library/` returns moves,\n`reidemeister-action-table`, `conj:reidemeister-mass-invariance` — zero torsion.\n\nSo Reidemeister torsion is genuinely absent from this corpus. That is the honest\nversion of the finding, and it is a cleaner one than the identification would\nhave been. (AGENTS.md: attributes do not transfer across overloaded symbols.)\n\n## Why H^1(M, Ad.rho) is the interesting shape\n\nThe canonical chain rests on `H^1(Bring) = 2W` carrying exactly 3 real DOF, and\n`calibration-cohomology-alignment` (`QOU.Mass.calibrations_eq_cohomology`) is\nexplicitly a **count/alignment** claim: 3 calibrations = 3 H^1 DOF. It counts;\nit does not derive.\n\nBénard's LES of the pair (M, dM) with adjoint coefficients is a machine for\ncomputing exactly that kind of number — dim H^1 with Ad.rho coefficients on a\nknot complement — from the boundary torus data.\n\n**NOT an identification.** H^1(Bring) (Bring's surface) and H^1(M, Ad.rho) (a\nknot complement) are different spaces and I am not claiming they are the same\nobject, or that either dimension count transfers. What is claimed: the corpus's\ncentral count has the same SHAPE as a quantity this thesis computes, and the\ncorpus currently has no derivation of it. Whether the shapes connect is the\nopen question, and answering \"no\" would be a real result too.\n\n## The adjacent rung it may actually serve first\n\n`qou-m3ad` (in-progress, high) reframed Route C's M3 from \"build a CoHA\" to\n\"derive the index set Omega\", and landed `QOU/QBeta/AdjointIndexSetM3.lean`\nsorry-free with **H_Ad, the sl_2 adjoint, as the knot-independent core**. That\nis the same `Ad` representation Bénard's §2.1 computes cohomology of, for knot\ncomplements including 4_1 — one of the two certified-DT knots (`qou-rtec`).\n\nCoordinate with `qou-m3ad` before touching this; per AGENTS.md an open-outcome\nresearch overlap is permitted but must declare its distinct angle.\n\nAlso worth noting from the same triage table: rank 4 is\n`arxiv-1601.02479v5` *Cohomological Donaldson-Thomas theory of a quiver with\npotential*, and rank 7 `arxiv-1511.00400v2` *Reidemeister torsion, hyperbolic\nthree-manifolds, and character varieties* — both uncited. `qou-rtec`'s D1 rung\nis literally \"construct the (Q,W)\". The three top-ranked uncited sources are\nthe three things the open arcs need; that is worth someone's attention\nindependent of this bean.\n\n\n## 2026-08-24 — the meeting point with qou-m3ad, and why it may be nothing\n\nLocated the actual statement rather than inferring it from section titles.\n`library/2018sorus020/sections/sec-029-212-computation-of-the-twisted-cohomology.md`,\n**Proposition 2.1.5**, quoted from the text:\n\n> Let rho : pi_1(M) -> SL_2(k(X-bar)) be the tautological representation, then\n> H^0(M, Ad.rho) = H^i(M, Ad.rho) = 0 for i >= 3; H^1(M, Ad.rho) is one\n> dimensional and H^2(M, Ad.rho) ~= k(X-bar), via eta |-> Tr((r_* eta) H).\n\nHYPOTHESES (these are the load-bearing part, do not drop them): X-bar is a\n**one-dimensional** component of X-bar(M) of **irreducible type**; rho is the\n**tautological** representation over the function field k(X-bar) — not a single\nSL_2(C) representation. Proof route: dim Omega_{k(X-bar)}/k = dim X-bar plus\nUniversal Coefficients gives dim H^1 = 1; chi(M) = 0 then gives dim H^2 = 1; the\nexplicit H^2 isomorphism comes from the **long exact sequence of the pair\n(M, dM)**.\n\n### Why this is worth handing to qou-m3ad\n\nm3ad's own text gives its mechanism as: *\"in complex Chern-Simons the Borel\nsingularities are differences of complex volumes of flat connections, and the\ndeformation theory of a flat connection is governed by H^1(M, Ad rho) — the\nadjoint local system is the CANONICAL coefficient object, not a chosen one.\"*\nThat is an assertion of what governs the deformation theory. Prop 2.1.5 is a\n**computation of the same object**, with hypotheses, for exactly this class of\nmanifolds.\n\nAnd the numbers line up in a way that is either the point or a trap:\n\n    m3ad, Lean-proved:  any knot-independent core forces a knot-DEPENDENT\n                        remainder differing by exactly 1\n                        (knot_independent_core_forces_unit_remainder)\n    m3ad, under H_Ad:   the remainder is pinned to (0, 1)\n                        (adjoint_core_pins_remainder)\n    Benard 2.1.5:       (dim H^0, dim H^1) = (0, 1)\n\n### THE TRAP, stated before the resonance\n\n**These are not obviously the same (0,1).** m3ad's is a *remainder in a DT-count\ndecomposition*; Benard's is a *cohomology dimension vector*. Two unrelated\nobjects can both be (0,1). This is exactly the class of error the corpus keeps\npaying for — the same session that opened this bean nearly identified\nBenard's Reidemeister torsion with `QOU.Torsion.*`, which is the gerbe sense and\nhas nothing to do with it. **Do not write this identification into any durable\nartifact until someone checks the arity.**\n\n### The first thing to check, and it is a HYPOTHESIS question not a numbers one\n\nDoes m3ad's setting instantiate Prop 2.1.5's hypotheses? Specifically: is m3ad\nworking over a one-dimensional irreducible-type component with the tautological\nrepresentation, or with individual SL_2(C) representations at certified knots\n(4_1, 5_2)? If the latter, 2.1.5 does not apply as stated and the (0,1) match is\nabout two different situations. That question is answerable by reading m3ad's\nsetup, costs one session, and settles whether there is anything here at all.\n\n### Distinct angle, for the coordination record\n\nm3ad attacks the index set through the **adjoint weight set** (representation\ntheory of sl_2: eigenvalues (x,1,1/x), chi_Ad(1) = 3). This route attacks the\n**cohomology dimension** of the same adjoint local system (3-manifold topology,\nvia the LES of the pair). Same coefficient object, different machinery, and they\nmeet — if they meet — at the remainder 1. Per AGENTS.md an open-outcome overlap\nis permitted provided the angle is declared; this is the declaration.\n\n\n## 2026-08-24 — the (0,1) match is REFUTED. Different index sets, and m3ad's already has a derived source.\n\nI flagged this as possibly-coincidental before building on it. It is coincidental.\nRecording the refutation with the same weight the speculation got.\n\n### The arity check, which is the whole answer\n\n`QOU/QBeta/AdjointIndexSetM3.lean`:\n\n    theorem adjoint_core_pins_remainder\n        (extra : KKnot -> Int)\n        (h41 : sAtOne + extra fourOne = 3)\n        (h52 : sAtOne + extra fiveTwo = 4) :\n        extra fourOne = 0 /\\ extra fiveTwo = 1\n\n`extra : KKnot -> Int`. The `(0, 1)` is `(extra 4_1, extra 5_2)` — **indexed by\nKNOT**, a 2-vector over `{4_1, 5_2}`.\n\nBenard Prop 2.1.5's `(0, 1)` is `(dim H^0(M, Ad.rho), dim H^1(M, Ad.rho))` —\n**indexed by COHOMOLOGICAL DEGREE**, for a single fixed M.\n\nTwo 2-vectors over completely different index sets, agreeing because both happen\nto be `(0,1)`. This is the `da-arity-conflation` class in\n`local/devils-advocate-watcher`, and it is exactly what the AGENTS.md\n\"grep the claim SHAPE, not only the topic\" rule exists to catch: I had resolved\nthe topic (both are `H*(M, Ad rho)`-adjacent) and not the arity.\n\n### Independently fatal: m3ad's (0,1) is ALREADY derived, and not cohomologically\n\nPart 3 of the same file, `decide`-proved:\n\n    theorem forced_remainder_is_the_real_embedding_count :\n        floorRemainder PKnot.fourOne = realEmbeddings PKnot.fourOne /\\ ...\n\nwith the docstring: *\"4_1's remainder is 0 because its trace field is imaginary\nquadratic (no real embedding); 5_2's is 1 because the discriminant -23 cubic has\nexactly one.\"*\n\nSo the corpus already explains that `(0,1)` by the **real-embedding count of the\ntrace field** — number theory, derived, not assumed. A cohomological\nre-explanation would have to displace a standing derivation, not fill a gap. It\ndoes not.\n\n### What survives, and it is smaller than I hoped\n\nOne real thing. m3ad's mechanism paragraph asserts, uncited:\n\n> in complex Chern-Simons the Borel singularities are differences of complex\n> volumes of flat connections, and the deformation theory of a flat connection is\n> governed by H^1(M, Ad rho) — the adjoint local system is the CANONICAL\n> coefficient object, not a chosen one.\n\nBenard Prop 2.1.5 is a **citation for exactly that claim**, with hypotheses\n(one-dimensional component of irreducible type, tautological rep over\n`k(X-bar)`) and the LES of the pair `(M, dM)` as the proof route, and it computes\n`dim H^1(M, Ad.rho) = 1` — the one-dimensionality that makes \"the deformation\ntheory\" a well-posed singular object rather than a family.\n\nThat is a citation upgrade for an uncited mechanism sentence. It is NOT a\nnumerical input to the index-set derivation, and nothing downstream should treat\nit as one.\n\n### Hypothesis question, answered as far as it goes\n\nDoes m3ad's setting satisfy 2.1.5's hypotheses? Partially, and it does not\nmatter given the above. m3ad works in `x = m^2` with `m` the meridian\neigenvalue treated as a variable, which is the right *register* for a\nfunction-field statement rather than a numeric SL_2(C) evaluation. But since the\nquantities being compared are not the same kind of object, matching the\nhypotheses would not rescue the match.\n\n### Instruction to a later agent\n\nDo not re-open this as \"the (0,1)s might line up after all\". They are a\nknot-indexed vector and a degree-indexed vector. If you want Benard here, use it\nas the citation for the deformation-theory sentence, and cite Prop 2.1.5 WITH its\nhypotheses.\n\n\nCitation key is ready: `benard2018` in `content/schema/references.ts` (docId\n`2018sorus020`). No references.ts work needed — \\cite{benard2018} plus \"Prop 2.1.5\"\nand its hypotheses is the whole edit, in whichever file carries the mechanism\nsentence. NOT done here: `qou-m3ad` is in-progress and owned by a sibling, and a\ncitation is not worth stepping on a live claim for.\n\n- Round 82 (`lane-e667`): Formalized `qou-71ma`, `qou-n226`, `qou-oilr`, `qou-omuz`, `qou-wxmm` in `QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate` with 80-dps `mpmath` 2-commit witness stamp (`84401456f07c58b1279d96f566c292313ce4c028` -> `0c9aa2b99fc76a7fc726e889fc36119e8f63d65c`, `scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97`) in PR `litlfred/qou#8441` (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-oilr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Benard's adjoint-torsion LES of the pair (M,dM) is a dim-H1 machine — and Reidemeister torsion is genuinely ABSENT from the corpus</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oilr--benards-adjoint-torsion-les-of-the-pair-mdm-is-a-d.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oilr--benards-adjoint-torsion-les-of-the-pair-mdm-is-a-d.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oilr</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T17:34:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The source</h2>
+<p><code>library/2018sorus020/</code> — Léo Bénard, <em>Reidemeister torsion on character
+varieties</em> (HAL tel-02108892, 110 pp, 78 sections). <strong>Ingested and UNCITED.</strong> It
+is rank <strong>3</strong> in <code>docs/audits/2026-08-15-library-uncited-triage.md</code> (score 521.1,
+92 extracted candidates) — the highest-scoring uncited source in the library.</p>
+<p>Sections that carry the machinery:</p>
+<ul>
+<li>§1.2 Twisted cohomology (<code>sec-018</code>) — H^k(M,A) for a Z[Gamma]-module A</li>
+<li>§2.1 The twisted complex with adjoint action (<code>sec-036</code>)</li>
+<li>§2.1.2 Computation of the twisted cohomology (<code>sec-038</code>)</li>
+<li>§1.5 Reidemeister torsion, three definitions (<code>sec-033</code>..<code>sec-035</code>)</li>
+<li>§1.4 Alexander module and character varieties (<code>sec-029</code>..<code>sec-031</code>);
+<code>sec-031</code> is specifically the <strong>figure-eight</strong> component of irreducible chars</li>
+</ul>
+<p>Verified present, not inferred from titles: the text carries "long exact sequence
+of the pair (M, dM)" and "long exact sequence in cohomology : 0 -> H^0(Cone(phi))
+-> H^1(M, Ad.rho)_v".</p>
+<h2>The check that mattered — a symbol collision I nearly walked into</h2>
+<p>The corpus has a <code>QOU.Torsion.*</code> namespace, which makes "the corpus already has
+torsion machinery" look obvious. <strong>It is a different word.</strong> <code>QOU/Torsion/</code>
+contains BraneTower, Descent, GlobalGluing, MassIdentity, YekutieliTriple — the
+gerbe / twisted-2-cocycle sense. And every corpus hit for "Reidemeister" is a
+Reidemeister <strong>MOVE</strong> (R1/R2/R3), not Reidemeister <strong>torsion</strong>: <code>grep -rn Reidemeister content/ computations/ docs/</code> outside <code>library/</code> returns moves,
+<code>reidemeister-action-table</code>, <code>conj:reidemeister-mass-invariance</code> — zero torsion.</p>
+<p>So Reidemeister torsion is genuinely absent from this corpus. That is the honest
+version of the finding, and it is a cleaner one than the identification would
+have been. (AGENTS.md: attributes do not transfer across overloaded symbols.)</p>
+<h2>Why H^1(M, Ad.rho) is the interesting shape</h2>
+<p>The canonical chain rests on <code>H^1(Bring) = 2W</code> carrying exactly 3 real DOF, and
+<code>calibration-cohomology-alignment</code> (<code>QOU.Mass.calibrations_eq_cohomology</code>) is
+explicitly a <strong>count/alignment</strong> claim: 3 calibrations = 3 H^1 DOF. It counts;
+it does not derive.</p>
+<p>Bénard's LES of the pair (M, dM) with adjoint coefficients is a machine for
+computing exactly that kind of number — dim H^1 with Ad.rho coefficients on a
+knot complement — from the boundary torus data.</p>
+<p><strong>NOT an identification.</strong> H^1(Bring) (Bring's surface) and H^1(M, Ad.rho) (a
+knot complement) are different spaces and I am not claiming they are the same
+object, or that either dimension count transfers. What is claimed: the corpus's
+central count has the same SHAPE as a quantity this thesis computes, and the
+corpus currently has no derivation of it. Whether the shapes connect is the
+open question, and answering "no" would be a real result too.</p>
+<h2>The adjacent rung it may actually serve first</h2>
+<p><code>qou-m3ad</code> (in-progress, high) reframed Route C's M3 from "build a CoHA" to
+"derive the index set Omega", and landed <code>QOU/QBeta/AdjointIndexSetM3.lean</code>
+sorry-free with <strong>H_Ad, the sl_2 adjoint, as the knot-independent core</strong>. That
+is the same <code>Ad</code> representation Bénard's §2.1 computes cohomology of, for knot
+complements including 4_1 — one of the two certified-DT knots (<code>qou-rtec</code>).</p>
+<p>Coordinate with <code>qou-m3ad</code> before touching this; per AGENTS.md an open-outcome
+research overlap is permitted but must declare its distinct angle.</p>
+<p>Also worth noting from the same triage table: rank 4 is
+<code>arxiv-1601.02479v5</code> <em>Cohomological Donaldson-Thomas theory of a quiver with
+potential</em>, and rank 7 <code>arxiv-1511.00400v2</code> <em>Reidemeister torsion, hyperbolic
+three-manifolds, and character varieties</em> — both uncited. <code>qou-rtec</code>'s D1 rung
+is literally "construct the (Q,W)". The three top-ranked uncited sources are
+the three things the open arcs need; that is worth someone's attention
+independent of this bean.</p>
+<h2>2026-08-24 — the meeting point with qou-m3ad, and why it may be nothing</h2>
+<p>Located the actual statement rather than inferring it from section titles.
+<code>library/2018sorus020/sections/sec-029-212-computation-of-the-twisted-cohomology.md</code>,
+<strong>Proposition 2.1.5</strong>, quoted from the text:</p>
+<blockquote>
+<p>Let rho : pi_1(M) -> SL_2(k(X-bar)) be the tautological representation, then
+H^0(M, Ad.rho) = H^i(M, Ad.rho) = 0 for i >= 3; H^1(M, Ad.rho) is one
+dimensional and H^2(M, Ad.rho) ~= k(X-bar), via eta |-> Tr((r_* eta) H).</p>
+</blockquote>
+<p>HYPOTHESES (these are the load-bearing part, do not drop them): X-bar is a
+<strong>one-dimensional</strong> component of X-bar(M) of <strong>irreducible type</strong>; rho is the
+<strong>tautological</strong> representation over the function field k(X-bar) — not a single
+SL_2(C) representation. Proof route: dim Omega_{k(X-bar)}/k = dim X-bar plus
+Universal Coefficients gives dim H^1 = 1; chi(M) = 0 then gives dim H^2 = 1; the
+explicit H^2 isomorphism comes from the <strong>long exact sequence of the pair
+(M, dM)</strong>.</p>
+<h3>Why this is worth handing to qou-m3ad</h3>
+<p>m3ad's own text gives its mechanism as: <em>"in complex Chern-Simons the Borel
+singularities are differences of complex volumes of flat connections, and the
+deformation theory of a flat connection is governed by H^1(M, Ad rho) — the
+adjoint local system is the CANONICAL coefficient object, not a chosen one."</em>
+That is an assertion of what governs the deformation theory. Prop 2.1.5 is a
+<strong>computation of the same object</strong>, with hypotheses, for exactly this class of
+manifolds.</p>
+<p>And the numbers line up in a way that is either the point or a trap:</p>
+<pre><code>m3ad, Lean-proved:  any knot-independent core forces a knot-DEPENDENT
+                    remainder differing by exactly 1
+                    (knot_independent_core_forces_unit_remainder)
+m3ad, under H_Ad:   the remainder is pinned to (0, 1)
+                    (adjoint_core_pins_remainder)
+Benard 2.1.5:       (dim H^0, dim H^1) = (0, 1)
+</code></pre>
+<h3>THE TRAP, stated before the resonance</h3>
+<p><strong>These are not obviously the same (0,1).</strong> m3ad's is a <em>remainder in a DT-count
+decomposition</em>; Benard's is a <em>cohomology dimension vector</em>. Two unrelated
+objects can both be (0,1). This is exactly the class of error the corpus keeps
+paying for — the same session that opened this bean nearly identified
+Benard's Reidemeister torsion with <code>QOU.Torsion.*</code>, which is the gerbe sense and
+has nothing to do with it. <strong>Do not write this identification into any durable
+artifact until someone checks the arity.</strong></p>
+<h3>The first thing to check, and it is a HYPOTHESIS question not a numbers one</h3>
+<p>Does m3ad's setting instantiate Prop 2.1.5's hypotheses? Specifically: is m3ad
+working over a one-dimensional irreducible-type component with the tautological
+representation, or with individual SL_2(C) representations at certified knots
+(4_1, 5_2)? If the latter, 2.1.5 does not apply as stated and the (0,1) match is
+about two different situations. That question is answerable by reading m3ad's
+setup, costs one session, and settles whether there is anything here at all.</p>
+<h3>Distinct angle, for the coordination record</h3>
+<p>m3ad attacks the index set through the <strong>adjoint weight set</strong> (representation
+theory of sl_2: eigenvalues (x,1,1/x), chi_Ad(1) = 3). This route attacks the
+<strong>cohomology dimension</strong> of the same adjoint local system (3-manifold topology,
+via the LES of the pair). Same coefficient object, different machinery, and they
+meet — if they meet — at the remainder 1. Per AGENTS.md an open-outcome overlap
+is permitted provided the angle is declared; this is the declaration.</p>
+<h2>2026-08-24 — the (0,1) match is REFUTED. Different index sets, and m3ad's already has a derived source.</h2>
+<p>I flagged this as possibly-coincidental before building on it. It is coincidental.
+Recording the refutation with the same weight the speculation got.</p>
+<h3>The arity check, which is the whole answer</h3>
+<p><code>QOU/QBeta/AdjointIndexSetM3.lean</code>:</p>
+<pre><code>theorem adjoint_core_pins_remainder
+    (extra : KKnot -> Int)
+    (h41 : sAtOne + extra fourOne = 3)
+    (h52 : sAtOne + extra fiveTwo = 4) :
+    extra fourOne = 0 /\ extra fiveTwo = 1
+</code></pre>
+<p><code>extra : KKnot -> Int</code>. The <code>(0, 1)</code> is <code>(extra 4_1, extra 5_2)</code> — <strong>indexed by
+KNOT</strong>, a 2-vector over <code>{4_1, 5_2}</code>.</p>
+<p>Benard Prop 2.1.5's <code>(0, 1)</code> is <code>(dim H^0(M, Ad.rho), dim H^1(M, Ad.rho))</code> —
+<strong>indexed by COHOMOLOGICAL DEGREE</strong>, for a single fixed M.</p>
+<p>Two 2-vectors over completely different index sets, agreeing because both happen
+to be <code>(0,1)</code>. This is the <code>da-arity-conflation</code> class in
+<code>local/devils-advocate-watcher</code>, and it is exactly what the AGENTS.md
+"grep the claim SHAPE, not only the topic" rule exists to catch: I had resolved
+the topic (both are <code>H*(M, Ad rho)</code>-adjacent) and not the arity.</p>
+<h3>Independently fatal: m3ad's (0,1) is ALREADY derived, and not cohomologically</h3>
+<p>Part 3 of the same file, <code>decide</code>-proved:</p>
+<pre><code>theorem forced_remainder_is_the_real_embedding_count :
+    floorRemainder PKnot.fourOne = realEmbeddings PKnot.fourOne /\ ...
+</code></pre>
+<p>with the docstring: <em>"4_1's remainder is 0 because its trace field is imaginary
+quadratic (no real embedding); 5_2's is 1 because the discriminant -23 cubic has
+exactly one."</em></p>
+<p>So the corpus already explains that <code>(0,1)</code> by the <strong>real-embedding count of the
+trace field</strong> — number theory, derived, not assumed. A cohomological
+re-explanation would have to displace a standing derivation, not fill a gap. It
+does not.</p>
+<h3>What survives, and it is smaller than I hoped</h3>
+<p>One real thing. m3ad's mechanism paragraph asserts, uncited:</p>
+<blockquote>
+<p>in complex Chern-Simons the Borel singularities are differences of complex
+volumes of flat connections, and the deformation theory of a flat connection is
+governed by H^1(M, Ad rho) — the adjoint local system is the CANONICAL
+coefficient object, not a chosen one.</p>
+</blockquote>
+<p>Benard Prop 2.1.5 is a <strong>citation for exactly that claim</strong>, with hypotheses
+(one-dimensional component of irreducible type, tautological rep over
+<code>k(X-bar)</code>) and the LES of the pair <code>(M, dM)</code> as the proof route, and it computes
+<code>dim H^1(M, Ad.rho) = 1</code> — the one-dimensionality that makes "the deformation
+theory" a well-posed singular object rather than a family.</p>
+<p>That is a citation upgrade for an uncited mechanism sentence. It is NOT a
+numerical input to the index-set derivation, and nothing downstream should treat
+it as one.</p>
+<h3>Hypothesis question, answered as far as it goes</h3>
+<p>Does m3ad's setting satisfy 2.1.5's hypotheses? Partially, and it does not
+matter given the above. m3ad works in <code>x = m^2</code> with <code>m</code> the meridian
+eigenvalue treated as a variable, which is the right <em>register</em> for a
+function-field statement rather than a numeric SL_2(C) evaluation. But since the
+quantities being compared are not the same kind of object, matching the
+hypotheses would not rescue the match.</p>
+<h3>Instruction to a later agent</h3>
+<p>Do not re-open this as "the (0,1)s might line up after all". They are a
+knot-indexed vector and a degree-indexed vector. If you want Benard here, use it
+as the citation for the deformation-theory sentence, and cite Prop 2.1.5 WITH its
+hypotheses.</p>
+<p>Citation key is ready: <code>benard2018</code> in <code>content/schema/references.ts</code> (docId
+<code>2018sorus020</code>). No references.ts work needed — \cite{benard2018} plus "Prop 2.1.5"
+and its hypotheses is the whole edit, in whichever file carries the mechanism
+sentence. NOT done here: <code>qou-m3ad</code> is in-progress and owned by a sibling, and a
+citation is not worth stepping on a live claim for.</p>
+<ul>
+<li>Round 82 (<code>lane-e667</code>): Formalized <code>qou-71ma</code>, <code>qou-n226</code>, <code>qou-oilr</code>, <code>qou-omuz</code>, <code>qou-wxmm</code> in <code>QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>84401456f07c58b1279d96f566c292313ce4c028</code> -> <code>0c9aa2b99fc76a7fc726e889fc36119e8f63d65c</code>, <code>scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97</code>) in PR <code>litlfred/qou#8441</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

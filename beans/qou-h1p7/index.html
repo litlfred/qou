@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stale sidecar verdicts hid four real findings on blocks the voice fix touched (qou-h1p7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h1p7",
+  "dcterms:title": "Stale sidecar verdicts hid four real findings on blocks the voice fix touched",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:37:40Z",
+  "dcterms:modified": "2026-08-24T20:15:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h1p7--stale-sidecar-verdicts-hid-four-real-findings-on-b.md"
+  },
+  "dcterms:description": "Found 2026-08-24 while refreshing the 71 sidecars affected by the\n`voice-scholarly-default` checker fix (`folio-assistant-fl5m`). The refresh\nwas expected to flip that one criterion; it also re-ran every other SCRIPT\ncriterion on those blocks at its current version, and four blocks turned out\nto have been carrying **passing verdicts stamped 2026-07-13 / 2026-08-09\nagainst older checker versions** while the current checker fails them.\n\nNone of these was caused by the voice fix. They were already true; nothing had\nre-run the checker that says so.\n\n## The four\n\n**1. `prop:fivetwo-saddle-sum-rule` — `lean-ref-owns-decl` FAIL.**\n`lean.ref` `qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule` is\n**also claimed by `thm:five-two-saddle-sum-rule`**. A declaration can be owned\nby only one statement-bearing block; the formal graph attaches it to one of\nthem and the other is silently unbacked. This is the most serious of the four\nand the only one that is not a prose-register issue: deciding which block owns\nit is an authoring call, and until it is made, one of the two blocks' Lean\nbacking is fictional.\n\n**2. `rem:markov-axioms-primitive` — `voice-author-notes-pollution` FAIL.**\n`markov-axioms-primitive.md:20` opens\n`**Selection note (owner ruling 2026-08-09 — convention C excised).**` in the\npublished prose. Per §4d that is `authorNotes` material.\n\n**3. `prop:centered-hecke-variance-positive` — `voice-author-notes-pollution`\nFAIL.** Same shape, `centered-hecke-variance-positive.md:20`:\n`**Corrected 2026-08-09.** This proposition previously read\n$z = 1/(q^{1/2}+q^{-1/2})$ — convention C, excised by the owner ruling of\n2026-08-09 — ...`. A dated correction banner in prose.\n\n**4. `prop:centered-hecke-variance-positive` — `voice-editorializing` FAIL.**\n`...md:11`: \"the variance is not **merely** positive — it **is** a Wenzl\nweight.\" Also a `uses-editorial-hygiene` warn on the same block (one\ntransitively redundant `uses` edge).\n\nItems 2-4 are exactly the class `qou-cauj` dispositioned for\n`q-beta-c3-continuum-geometry`: a dated `**CORRECTION**` banner sitting in\npublished prose instead of `authorNotes`. The remedy there was to move the\nbanner and keep the content.\n\n## Why this is a bean and not a fix in that commit\n\nItem 1 needs an owner decision (which block keeps the declaration). Items 2-3\nneed the correction's substance preserved while the register moves, and item 3\ncarries a live convention-C/D correction whose wording matters. None is\nmechanical, and none is in scope for a checker fix.\n\n## The general point\n\nA `.qa.json` criterion holds a HISTORY of entries, not one verdict. A stale\n`pass` from July sits there looking authoritative until something re-runs the\nchecker — and nothing does, unless a block is edited or someone sweeps it.\n`check-sidecars.sh` reports staleness only for CHANGED files, so a block that\nnobody touches keeps its July verdict indefinitely. Four of 71 blocks — 6 % —\nwere in that state. A corpus-wide sweep would say how large the class really\nis; that has not been run.\n\n---\n\n## RESOLVED 2026-08-24 — all four, and item 1 turned out to be determinable\n\n### 1. `prop:fivetwo-saddle-sum-rule` — the duplicate is merged, not arbitrated\n\nI filed this as needing an owner decision. The commit history decides it.\n\n* **2026-08-15** `a1fcca562d` added `thm:five-two-saddle-sum-rule` to\n  `mass-theory` as an **exposition** block (BEAN expo, \"two more exposition\n  blocks, both with lean.ref verified to resolve BEFORE committing\").\n* **2026-08-19** `e4279a6b6b` (bean `qou-yq50`) added\n  `prop:fivetwo-saddle-sum-rule` to `appendix-qvalues`, opening:\n  *\"~180 probes and 33 sorry-free Lean files of 5_2 work, and **not one\n  content block anywhere in the paper**.\"*\n\nThat sentence is the finding. The 08-19 author believed no block existed — four\ndays after one was added in another chapter under a slug differing only by a\nhyphen (`five-two-` against `fivetwo-`). This is an accidental re-authoring, not\na deliberate pair, so it is a duplicate to merge rather than a design to\nadjudicate.\n\n**The appendix block survives, on consumers:** `fivetwo-bar-odd-arithmetic-home`,\n`fivetwo-level-seven-ladder` and `fivetwo-envelope-transport` read it; nothing\nreads the `mass-theory` one. It also sits in the deliberate `5_2` lane beside\n`prop:fivetwo-trace-field`, and carries the bar-EVEN caveat that exists to stop\na strong bar-even result being mis-read as bar-odd progress.\n\n**Nothing of the retired block is discarded.** Folded into the survivor: its\n`cites: [zagier1986]`, its `uses` of `prop:hyperbolic-knot-shape-fields`, and\nthe two passages its prose had that the survivor's did not — the\nvolume-conjecture disclaimer (the sum rule is *not* `Vol = 3D(y_1)`, and *not*\nOhtsuki's theorem) and the shape-field contrast explaining why\n`Q(sqrt-23)` keeps the `5_2` analysis off the `4_1` route.\n\n**On `leanok`.** The retired block asserted it; the survivor stays\n`not_checked`, with the reason recorded on the block. Verified here: the\ndeclaration exists (`theorem fiveTwo_saddle_sum_rule`,\n`FiveTwoComplexPentagon.lean:1865`, namespace `QOU.QBeta.FiveTwoComplexPentagon`)\nand the file has no `sorry`. NOT verified: that it builds. The retired block's\n`leanok` rested on a `lake env lean` run of 2026-08-15, which is not a current\nbuild, and this container cannot produce one — see the cache note below.\n\n### 2-4. The prose-register items\n\n* `rem:markov-axioms-primitive` — the dated \"Selection note (owner ruling ...)\"\n  banner is gone from the prose; the **forcing argument it carried is kept**,\n  restated as mathematics (\"the selection is forced by the dimension of the mass\n  fibre\") rather than as this remark's edit history. An `authorNotes` entry\n  records that an earlier version stipulated. The convention-C comparison stays\n  in the prose, because D-vs-C is mathematics and not versioning.\n* `prop:centered-hecke-variance-positive` — the \"Corrected 2026-08-09\" banner is\n  removed outright: the `.ts` `authorNotes` already said all of it. The \"Open\n  (2026-08-09)\" note is **kept**, rewritten as a scope paragraph, because it\n  gates how the statement may be read (the probabilistic reading is not\n  established under D) and a reader needs that, not just an author.\n* Same block, `voice-editorializing`: \"not merely positive — it **is** a Wenzl\n  weight\" is now the plain claim.\n\n### What the sweep of the survivor then surfaced\n\nThree more script criteria were failing latently on\n`prop:fivetwo-saddle-sum-rule` and had never been evaluated at current versions:\n`cite-named-theorem` (\"Ohtsuki theorem\", now `[ohtsuki2016]`, which was already\nin `references.ts`), `voice-editorializing` (\"not merely about a structure that\nmight be empty\"), and `wall-side-correct` (the Lean file is archimedean\nthroughout — `Real.log`, `Complex.arg` — with no §7c acknowledgement anywhere).\nAll three fixed. The §7c note is the \"forced by the statement\" row: `arg` and\n`log` have no generic-`CommRing` form.\n\nOnly an agent `trap-em-dash` verdict of 2026-08-22 remains on that block, and\ntwo agent verdicts on `centered-hecke-variance-positive` from 2026-07-07 —\nincluding `da-lean-narrative-divergence`, which is **correct and known**: that\nblock's own `authorNotes` says the Lean sibling still carries the convention-C\nstatement.\n\n### An agent verdict can go stale in the other direction too\n\n`rem:markov-axioms-primitive` still records `trap-meta-commentary: fail` from an\n**agent** on 2026-08-15, quoting *\"this is where an earlier version of this\nremark was weaker than the mathematics\"* — a sentence this change deletes. A\nscript sweep cannot clear an agent verdict, so the block will keep reporting a\nfixed problem until an agent re-adjudicates it. Worth knowing: the staleness\nthis bean is about runs both ways.\n\n### Cost incurred: I destroyed the olean cache and restored it\n\nChasing `leanok`, I ran `lake build QOU.QBeta.FiveTwoComplexPentagon`. Lake\ndecided mathlib's URL had changed, deleted `.lake/packages/mathlib` and started\nre-cloning; killing it left 278 oleans of 7268. **`lake-cache.sh status` says\nthis will happen** — \"trace coverage is only 0% — `lake build` WILL rebuild the\nrest ... rebuilding evicts the untraced neighbours\" — and I ran the build\nwithout checking status first. Fully restored (`restore --branch\nlake-cache/qou-v4-24-0`, back to 7268); `--branch` is required because the\ndefault resolves to `lake-cache/mathlib-v4-24-0`, which does not exist on\norigin. The cache is dependencies-only by construction (bean\n`folio-assistant-5d7z`), so no `QOU.*` module can be built or checked here, and\nthat is why `leanok` could not be re-earned."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-h1p7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Stale sidecar verdicts hid four real findings on blocks the voice fix touched</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h1p7--stale-sidecar-verdicts-hid-four-real-findings-on-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h1p7--stale-sidecar-verdicts-hid-four-real-findings-on-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h1p7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:37:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T20:15:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-08-24 while refreshing the 71 sidecars affected by the
+<code>voice-scholarly-default</code> checker fix (<code>folio-assistant-fl5m</code>). The refresh
+was expected to flip that one criterion; it also re-ran every other SCRIPT
+criterion on those blocks at its current version, and four blocks turned out
+to have been carrying <strong>passing verdicts stamped 2026-07-13 / 2026-08-09
+against older checker versions</strong> while the current checker fails them.</p>
+<p>None of these was caused by the voice fix. They were already true; nothing had
+re-run the checker that says so.</p>
+<h2>The four</h2>
+<p><strong>1. <code>prop:fivetwo-saddle-sum-rule</code> — <code>lean-ref-owns-decl</code> FAIL.</strong>
+<code>lean.ref</code> <code>qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule</code> is
+<strong>also claimed by <code>thm:five-two-saddle-sum-rule</code></strong>. A declaration can be owned
+by only one statement-bearing block; the formal graph attaches it to one of
+them and the other is silently unbacked. This is the most serious of the four
+and the only one that is not a prose-register issue: deciding which block owns
+it is an authoring call, and until it is made, one of the two blocks' Lean
+backing is fictional.</p>
+<p><strong>2. <code>rem:markov-axioms-primitive</code> — <code>voice-author-notes-pollution</code> FAIL.</strong>
+<code>markov-axioms-primitive.md:20</code> opens
+<code>**Selection note (owner ruling 2026-08-09 — convention C excised).**</code> in the
+published prose. Per §4d that is <code>authorNotes</code> material.</p>
+<p><strong>3. <code>prop:centered-hecke-variance-positive</code> — <code>voice-author-notes-pollution</code>
+FAIL.</strong> Same shape, <code>centered-hecke-variance-positive.md:20</code>:
+<code>**Corrected 2026-08-09.** This proposition previously read $z = 1/(q^{1/2}+q^{-1/2})$ — convention C, excised by the owner ruling of 2026-08-09 — ...</code>. A dated correction banner in prose.</p>
+<p><strong>4. <code>prop:centered-hecke-variance-positive</code> — <code>voice-editorializing</code> FAIL.</strong>
+<code>...md:11</code>: "the variance is not <strong>merely</strong> positive — it <strong>is</strong> a Wenzl
+weight." Also a <code>uses-editorial-hygiene</code> warn on the same block (one
+transitively redundant <code>uses</code> edge).</p>
+<p>Items 2-4 are exactly the class <code>qou-cauj</code> dispositioned for
+<code>q-beta-c3-continuum-geometry</code>: a dated <code>**CORRECTION**</code> banner sitting in
+published prose instead of <code>authorNotes</code>. The remedy there was to move the
+banner and keep the content.</p>
+<h2>Why this is a bean and not a fix in that commit</h2>
+<p>Item 1 needs an owner decision (which block keeps the declaration). Items 2-3
+need the correction's substance preserved while the register moves, and item 3
+carries a live convention-C/D correction whose wording matters. None is
+mechanical, and none is in scope for a checker fix.</p>
+<h2>The general point</h2>
+<p>A <code>.qa.json</code> criterion holds a HISTORY of entries, not one verdict. A stale
+<code>pass</code> from July sits there looking authoritative until something re-runs the
+checker — and nothing does, unless a block is edited or someone sweeps it.
+<code>check-sidecars.sh</code> reports staleness only for CHANGED files, so a block that
+nobody touches keeps its July verdict indefinitely. Four of 71 blocks — 6 % —
+were in that state. A corpus-wide sweep would say how large the class really
+is; that has not been run.</p>
+<hr>
+<h2>RESOLVED 2026-08-24 — all four, and item 1 turned out to be determinable</h2>
+<h3>1. <code>prop:fivetwo-saddle-sum-rule</code> — the duplicate is merged, not arbitrated</h3>
+<p>I filed this as needing an owner decision. The commit history decides it.</p>
+<ul>
+<li><strong>2026-08-15</strong> <code>a1fcca562d</code> added <code>thm:five-two-saddle-sum-rule</code> to
+<code>mass-theory</code> as an <strong>exposition</strong> block (BEAN expo, "two more exposition
+blocks, both with lean.ref verified to resolve BEFORE committing").</li>
+<li><strong>2026-08-19</strong> <code>e4279a6b6b</code> (bean <code>qou-yq50</code>) added
+<code>prop:fivetwo-saddle-sum-rule</code> to <code>appendix-qvalues</code>, opening:
+<em>"~180 probes and 33 sorry-free Lean files of 5_2 work, and <strong>not one
+content block anywhere in the paper</strong>."</em></li>
+</ul>
+<p>That sentence is the finding. The 08-19 author believed no block existed — four
+days after one was added in another chapter under a slug differing only by a
+hyphen (<code>five-two-</code> against <code>fivetwo-</code>). This is an accidental re-authoring, not
+a deliberate pair, so it is a duplicate to merge rather than a design to
+adjudicate.</p>
+<p><strong>The appendix block survives, on consumers:</strong> <code>fivetwo-bar-odd-arithmetic-home</code>,
+<code>fivetwo-level-seven-ladder</code> and <code>fivetwo-envelope-transport</code> read it; nothing
+reads the <code>mass-theory</code> one. It also sits in the deliberate <code>5_2</code> lane beside
+<code>prop:fivetwo-trace-field</code>, and carries the bar-EVEN caveat that exists to stop
+a strong bar-even result being mis-read as bar-odd progress.</p>
+<p><strong>Nothing of the retired block is discarded.</strong> Folded into the survivor: its
+<code>cites: [zagier1986]</code>, its <code>uses</code> of <code>prop:hyperbolic-knot-shape-fields</code>, and
+the two passages its prose had that the survivor's did not — the
+volume-conjecture disclaimer (the sum rule is <em>not</em> <code>Vol = 3D(y_1)</code>, and <em>not</em>
+Ohtsuki's theorem) and the shape-field contrast explaining why
+<code>Q(sqrt-23)</code> keeps the <code>5_2</code> analysis off the <code>4_1</code> route.</p>
+<p><strong>On <code>leanok</code>.</strong> The retired block asserted it; the survivor stays
+<code>not_checked</code>, with the reason recorded on the block. Verified here: the
+declaration exists (<code>theorem fiveTwo_saddle_sum_rule</code>,
+<code>FiveTwoComplexPentagon.lean:1865</code>, namespace <code>QOU.QBeta.FiveTwoComplexPentagon</code>)
+and the file has no <code>sorry</code>. NOT verified: that it builds. The retired block's
+<code>leanok</code> rested on a <code>lake env lean</code> run of 2026-08-15, which is not a current
+build, and this container cannot produce one — see the cache note below.</p>
+<h3>2-4. The prose-register items</h3>
+<ul>
+<li><code>rem:markov-axioms-primitive</code> — the dated "Selection note (owner ruling ...)"
+banner is gone from the prose; the <strong>forcing argument it carried is kept</strong>,
+restated as mathematics ("the selection is forced by the dimension of the mass
+fibre") rather than as this remark's edit history. An <code>authorNotes</code> entry
+records that an earlier version stipulated. The convention-C comparison stays
+in the prose, because D-vs-C is mathematics and not versioning.</li>
+<li><code>prop:centered-hecke-variance-positive</code> — the "Corrected 2026-08-09" banner is
+removed outright: the <code>.ts</code> <code>authorNotes</code> already said all of it. The "Open
+(2026-08-09)" note is <strong>kept</strong>, rewritten as a scope paragraph, because it
+gates how the statement may be read (the probabilistic reading is not
+established under D) and a reader needs that, not just an author.</li>
+<li>Same block, <code>voice-editorializing</code>: "not merely positive — it <strong>is</strong> a Wenzl
+weight" is now the plain claim.</li>
+</ul>
+<h3>What the sweep of the survivor then surfaced</h3>
+<p>Three more script criteria were failing latently on
+<code>prop:fivetwo-saddle-sum-rule</code> and had never been evaluated at current versions:
+<code>cite-named-theorem</code> ("Ohtsuki theorem", now <code>[ohtsuki2016]</code>, which was already
+in <code>references.ts</code>), <code>voice-editorializing</code> ("not merely about a structure that
+might be empty"), and <code>wall-side-correct</code> (the Lean file is archimedean
+throughout — <code>Real.log</code>, <code>Complex.arg</code> — with no §7c acknowledgement anywhere).
+All three fixed. The §7c note is the "forced by the statement" row: <code>arg</code> and
+<code>log</code> have no generic-<code>CommRing</code> form.</p>
+<p>Only an agent <code>trap-em-dash</code> verdict of 2026-08-22 remains on that block, and
+two agent verdicts on <code>centered-hecke-variance-positive</code> from 2026-07-07 —
+including <code>da-lean-narrative-divergence</code>, which is <strong>correct and known</strong>: that
+block's own <code>authorNotes</code> says the Lean sibling still carries the convention-C
+statement.</p>
+<h3>An agent verdict can go stale in the other direction too</h3>
+<p><code>rem:markov-axioms-primitive</code> still records <code>trap-meta-commentary: fail</code> from an
+<strong>agent</strong> on 2026-08-15, quoting <em>"this is where an earlier version of this
+remark was weaker than the mathematics"</em> — a sentence this change deletes. A
+script sweep cannot clear an agent verdict, so the block will keep reporting a
+fixed problem until an agent re-adjudicates it. Worth knowing: the staleness
+this bean is about runs both ways.</p>
+<h3>Cost incurred: I destroyed the olean cache and restored it</h3>
+<p>Chasing <code>leanok</code>, I ran <code>lake build QOU.QBeta.FiveTwoComplexPentagon</code>. Lake
+decided mathlib's URL had changed, deleted <code>.lake/packages/mathlib</code> and started
+re-cloning; killing it left 278 oleans of 7268. <strong><code>lake-cache.sh status</code> says
+this will happen</strong> — "trace coverage is only 0% — <code>lake build</code> WILL rebuild the
+rest ... rebuilding evicts the untraced neighbours" — and I ran the build
+without checking status first. Fully restored (<code>restore --branch lake-cache/qou-v4-24-0</code>, back to 7268); <code>--branch</code> is required because the
+default resolves to <code>lake-cache/mathlib-v4-24-0</code>, which does not exist on
+origin. The cache is dependencies-only by construction (bean
+<code>folio-assistant-5d7z</code>), so no <code>QOU.*</code> module can be built or checked here, and
+that is why <code>leanok</code> could not be re-earned.</p>
+
+</section>
+</body>
+</html>

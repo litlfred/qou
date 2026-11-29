@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone (qou-t1dx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t1dx",
+  "dcterms:title": "T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-10-12T20:38:55Z",
+  "dcterms:modified": "2026-11-29T10:26:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-533l/",
+    "dcterms:identifier": "qou-533l",
+    "dcterms:title": "Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t1dx--t3d3-genuine-stacksgerbes-minimal-faithful-design.md"
+  },
+  "dcterms:description": "Owner: try all T3 designs. Front D3: genuine stacks/gerbes. Mathlib has none at f897ebc.\n\nScope a minimal faithful design: a prestack as a pseudofunctor C^op -> Grpd with descent data on covers; a gerbe as locally nonempty, locally connected, with band A.\n\nAttempt a first sorry-free milestone, e.g. the torsor prestack Tors(G) of a presheaf of groups, and that it is a prestack. Report feasibility and a cost estimate.\n\n## 2026-10-12 — first milestone landed (branch `t3-d3-stacks`)\n\n- Model: target is (a) pseudofunctor `LocallyDiscrete Cᵒᵖ ⥤ Cat` with groupoid fibres (Yekutieli §2 verbatim). Strict `Cᵒᵖ ⥤ Grpd` rejected as unfaithful for `Tors(G)`.\n- Proved, sorry-free (exit 0, axioms propext/choice/Quot.sound): `QOU.MathlibExt.StackGerbe.isSheaf_equivariantHom`. The presheaf of `A`-equivariant morphisms `P|_{C/X} ⟶ Q|_{C/X}` is a sheaf when `Q` is. This is the descent-of-morphisms (prestack) axiom for `A`-sheaves, hence for `Tors(G)`.\n- NOT proved: Hom = Iso on torsors; effective descent of objects; any gerbe statement.\n- Cost estimate for full Thm 4.17 under D3: ~10–20 sessions. Critical risks: pseudofunctor Hom-presheaf coherence (S1), and nonabelian/Čech `H²` (S5). Details in `docs/audits/2026-10-12-t3-d3-stacks.md`.\n- Bean stays in-progress: the stack/gerbe definitions remain open.\n\n## 2026-11-15 — Milestones 2 & 3 landed (PR #7985, commit `c9b5c7d59272bea9b0afd42852a09253e27ad54c`)\n\nPer owner ruling `Q-VO9T-1 = 3` (session `session_012EE90758AE4945AC814D43`), extended `QOU/MathlibExt/StackGerbe.lean` with Milestones 2 and 3 (sorry-free, 0 warnings, standard axioms `[propext, Classical.choice, Quot.sound]`):\n- **Milestone 2 (`Hom = Iso` on `A`-torsors, fibre groupoid, band isomorphism):**\n  - `PresheafAction.IsPseudoTorsor`, `localNonemptySieve`, `LocallyNonempty`, `SheafTorsor J A P`\n  - `equivariantHom_injective`, `equivariantHom_surjective_of_nonempty`, `equivariantHom_surjective` (gluing unique local preimages along `localNonemptySieve P Y.left ∈ J Y.left` via `IsSheafFor.amalgamate` and `IsSeparatedFor.ext`)\n  - `isIso_of_equivariantHom_torsor`, `id_mem_equivariantHom`, `comp_mem_equivariantHom`, `inv_mem_equivariantHom`\n  - `IsPresheafOfGroups`, `PresheafAction.IsMulAction`, `regularAction`, `isMulAction_regularAction`, `isPseudoTorsor_regularAction`, `locallyNonempty_of_nonempty`, `trivialSheafTorsor`\n  - `trivialTorsorEndEquiv : (equivariantHom (regularAction A hA) (regularAction A hA)).obj (op X) ≃ A.obj (op X)` (band isomorphism)\n  - `MulSheafTorsor`, `TorsorFibre J A X`, `torsorFibreCategory`, `torsorFibreGroupoid`, `torsorPullback`, `torsorPullback_id`, `torsorPullback_comp`\n- **Milestone 3 (genuine `SiteGerbeData` over `(C, J)` and `Tors(A)` instantiation):**\n  - `equivariantHom_of_sections`, `localIsoSieve`, `torsor_locallyConnected`\n  - `SiteGerbeData J A` and `torsorSiteGerbe J A hA hAsheaf`\n- **Remaining open (bean stays `in-progress`):** effective descent of objects (gluing torsors from 1-cocycles on a `J`-sieve) and nonabelian/gerbe lifting obstruction comparison (S5).\n\n## 2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)\n\nSuperseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.\nState on main unchanged since 2026-11-15: StackGerbe.lean Milestones 1–3 (PR #7985). Open: effective descent of objects (gluing torsors from 1-cocycles on a J-sieve) and the comparison with the Čech obstruction. Not attempted in this pass; estimate from the 2026-10-12 audit still applies (multi-session).\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. StackGerbe M1–M3 unchanged; effective descent of objects still open.\n\n## 2026-11-27 (thread \"Build the brane-tower gerbes\", PR #9740)\n\nEffective descent of objects, gluing half: MathlibExt/CocycleTorsor.lean. On a small site with U covering the final object and A a sheaf of groups, a 1-cocycle g gives cocycleTorsor g : MulSheafTorsor J A (isSheaf_twistedPresheaf, isPseudoTorsor_twistedAction, locallyNonempty_twistedPresheaf), whose canonical sections have transition cocycle g (cocycleSection_transition). Sorry-free, standard axioms.\nStill open: the converse (a torsor trivial on each U i is isomorphic to the torsor of its cocycle) and comparison with Mathlib's GrpCat-valued H¹.\n\n## 2026-11-27 (later, PR #9748)\n\nConverse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With #9740 (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (qou-0xk8) and central extensions of gerbes (Def 3.21) in the D3 setting.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-t1dx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t1dx--t3d3-genuine-stacksgerbes-minimal-faithful-design.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-t1dx--t3d3-genuine-stacksgerbes-minimal-faithful-design.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-t1dx</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-12T20:38:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:11Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner: try all T3 designs. Front D3: genuine stacks/gerbes. Mathlib has none at f897ebc.</p>
+<p>Scope a minimal faithful design: a prestack as a pseudofunctor C^op -> Grpd with descent data on covers; a gerbe as locally nonempty, locally connected, with band A.</p>
+<p>Attempt a first sorry-free milestone, e.g. the torsor prestack Tors(G) of a presheaf of groups, and that it is a prestack. Report feasibility and a cost estimate.</p>
+<h2>2026-10-12 — first milestone landed (branch <code>t3-d3-stacks</code>)</h2>
+<ul>
+<li>Model: target is (a) pseudofunctor <code>LocallyDiscrete Cᵒᵖ ⥤ Cat</code> with groupoid fibres (Yekutieli §2 verbatim). Strict <code>Cᵒᵖ ⥤ Grpd</code> rejected as unfaithful for <code>Tors(G)</code>.</li>
+<li>Proved, sorry-free (exit 0, axioms propext/choice/Quot.sound): <code>QOU.MathlibExt.StackGerbe.isSheaf_equivariantHom</code>. The presheaf of <code>A</code>-equivariant morphisms <code>P|_{C/X} ⟶ Q|_{C/X}</code> is a sheaf when <code>Q</code> is. This is the descent-of-morphisms (prestack) axiom for <code>A</code>-sheaves, hence for <code>Tors(G)</code>.</li>
+<li>NOT proved: Hom = Iso on torsors; effective descent of objects; any gerbe statement.</li>
+<li>Cost estimate for full Thm 4.17 under D3: ~10–20 sessions. Critical risks: pseudofunctor Hom-presheaf coherence (S1), and nonabelian/Čech <code>H²</code> (S5). Details in <code>docs/audits/2026-10-12-t3-d3-stacks.md</code>.</li>
+<li>Bean stays in-progress: the stack/gerbe definitions remain open.</li>
+</ul>
+<h2>2026-11-15 — Milestones 2 &#x26; 3 landed (PR #7985, commit <code>c9b5c7d59272bea9b0afd42852a09253e27ad54c</code>)</h2>
+<p>Per owner ruling <code>Q-VO9T-1 = 3</code> (session <code>session_012EE90758AE4945AC814D43</code>), extended <code>QOU/MathlibExt/StackGerbe.lean</code> with Milestones 2 and 3 (sorry-free, 0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):</p>
+<ul>
+<li><strong>Milestone 2 (<code>Hom = Iso</code> on <code>A</code>-torsors, fibre groupoid, band isomorphism):</strong>
+<ul>
+<li><code>PresheafAction.IsPseudoTorsor</code>, <code>localNonemptySieve</code>, <code>LocallyNonempty</code>, <code>SheafTorsor J A P</code></li>
+<li><code>equivariantHom_injective</code>, <code>equivariantHom_surjective_of_nonempty</code>, <code>equivariantHom_surjective</code> (gluing unique local preimages along <code>localNonemptySieve P Y.left ∈ J Y.left</code> via <code>IsSheafFor.amalgamate</code> and <code>IsSeparatedFor.ext</code>)</li>
+<li><code>isIso_of_equivariantHom_torsor</code>, <code>id_mem_equivariantHom</code>, <code>comp_mem_equivariantHom</code>, <code>inv_mem_equivariantHom</code></li>
+<li><code>IsPresheafOfGroups</code>, <code>PresheafAction.IsMulAction</code>, <code>regularAction</code>, <code>isMulAction_regularAction</code>, <code>isPseudoTorsor_regularAction</code>, <code>locallyNonempty_of_nonempty</code>, <code>trivialSheafTorsor</code></li>
+<li><code>trivialTorsorEndEquiv : (equivariantHom (regularAction A hA) (regularAction A hA)).obj (op X) ≃ A.obj (op X)</code> (band isomorphism)</li>
+<li><code>MulSheafTorsor</code>, <code>TorsorFibre J A X</code>, <code>torsorFibreCategory</code>, <code>torsorFibreGroupoid</code>, <code>torsorPullback</code>, <code>torsorPullback_id</code>, <code>torsorPullback_comp</code></li>
+</ul>
+</li>
+<li><strong>Milestone 3 (genuine <code>SiteGerbeData</code> over <code>(C, J)</code> and <code>Tors(A)</code> instantiation):</strong>
+<ul>
+<li><code>equivariantHom_of_sections</code>, <code>localIsoSieve</code>, <code>torsor_locallyConnected</code></li>
+<li><code>SiteGerbeData J A</code> and <code>torsorSiteGerbe J A hA hAsheaf</code></li>
+</ul>
+</li>
+<li><strong>Remaining open (bean stays <code>in-progress</code>):</strong> effective descent of objects (gluing torsors from 1-cocycles on a <code>J</code>-sieve) and nonabelian/gerbe lifting obstruction comparison (S5).</li>
+</ul>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
+State on main unchanged since 2026-11-15: StackGerbe.lean Milestones 1–3 (PR #7985). Open: effective descent of objects (gluing torsors from 1-cocycles on a J-sieve) and the comparison with the Čech obstruction. Not attempted in this pass; estimate from the 2026-10-12 audit still applies (multi-session).</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. StackGerbe M1–M3 unchanged; effective descent of objects still open.</p>
+<h2>2026-11-27 (thread "Build the brane-tower gerbes", PR #9740)</h2>
+<p>Effective descent of objects, gluing half: MathlibExt/CocycleTorsor.lean. On a small site with U covering the final object and A a sheaf of groups, a 1-cocycle g gives cocycleTorsor g : MulSheafTorsor J A (isSheaf_twistedPresheaf, isPseudoTorsor_twistedAction, locallyNonempty_twistedPresheaf), whose canonical sections have transition cocycle g (cocycleSection_transition). Sorry-free, standard axioms.
+Still open: the converse (a torsor trivial on each U i is isomorphic to the torsor of its cocycle) and comparison with Mathlib's GrpCat-valued H¹.</p>
+<h2>2026-11-27 (later, PR #9748)</h2>
+<p>Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With #9740 (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (qou-0xk8) and central extensions of gerbes (Def 3.21) in the D3 setting.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route 7: retry the enhanced-dilogarithm reading at the corpus modulus ℂ/2π²ℤ (qou-r7ml)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r7ml",
+  "dcterms:title": "Route 7: retry the enhanced-dilogarithm reading at the corpus modulus ℂ/2π²ℤ",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T15:20:00Z",
+  "dcterms:modified": "2026-09-26T11:07:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0yqu/",
+    "dcterms:identifier": "qou-0yqu",
+    "dcterms:title": "GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r7ml--route-7-retry-the-enhanced-dilog-at-the-corpus.md"
+  },
+  "dcterms:description": "## ✅ RESOLVED 2026-08-07 — Route 7 REFUTED scope-(a). See \"Verdict\" at the bottom.\n\n**The motivating hypothesis (the modulus) was wrong, and the probe found a real\ndefect in Route 6's stated reasoning anyway.** Read the verdict section before\nthe framing below it, which is preserved as written *before* the computation.\n\n## What is open\n\nRoute 6 (`qou-0yqu`, 2026-08-07 night) tested Zagier's **enhanced dilogarithm**\n\n    D̃(ẑ) = Li₂(z) + ½·u·v    on   X̃ = {(u,v) : eᵘ + eᵛ = 1}\n\nagainst the 5₂ sum rule and refuted it **scope-(a)**: no integer branch offset\nmatches, residual exactly `πi(2b+k)u − b²π²`, leaving\n`Σⱼ Re D̃(yⱼ) = π²/2 − (2/3)πθ` with `πθ ∉ π²ℚ`.\n\n`D̃` is valued in **`ℂ/(π²/2)ℤ`** — Zagier's modulus.\n\n**But the corpus has independently established, for these exact `Vⱼ`, that\n`V` is `ℂ/2π²ℤ`-valued** (`docs/coordination/1ppq-qbeta.md`, 2026-07-18, GGM\n§6.1 5₂ port; σ3-pair positions are lattice representatives). That is a\n**factor-4 different modulus** from the one Route 6 imported.\n\nRoute 6's refutation is **scope-(a)** and explicitly declines to exclude \"a\nformulation at a different covering point or Bloch element\". The corpus's own\n`2π²` lattice is exactly such a candidate and **was never tried**.\n\n## Why it is worth trying\n\n* `−3π²/2 = −(3/4)·2π²` — the sum-rule target is a **quarter-lattice point** of\n  the corpus modulus. Either the mechanism or a coincidence; cheap to tell apart.\n* Route 6's residual `πi(2b+k)u − b²π²` has a `b²π²` term. Under a `2π²` modulus\n  the admissible `b` are constrained differently than under `π²/2`, so the\n  offset search Route 6 ran does **not** transfer — it must be redone.\n* The relevant torsion fact is already Lean-proved on this branch:\n  `d[yⱼ]` is **3-torsion**, not zero (`three_smul_wedge_eq_zero`). A correct\n  formulation has to track that; note `3 | 3π²/2` in the obvious way.\n\n## How to test it — cheap, before any Lean\n\nNumerical, against the existing 80-dps data. Search integer branch offsets under\nthe `2π²` lattice and check whether `Σⱼ Re D̃(yⱼ)` lands on `−3π²/2` for some\nadmissible assignment. **Control required**: run the same search on the control\ncubics (`y³−y²+2y−1`, and the four `Πy = 1` controls from `qou-0yqu`). If a\nmatch appears on the controls too, it is bookkeeping, not 5₂ arithmetic — the\nsame trap that killed Route 2.\n\n## Prior art / do not redo\n\n* Route 6's setup, roots on `2u = 3v + 2πik`, and its exact residual — reuse the\n  algebra, change only the modulus.\n* `Σⱼ D(yⱼ) = 0` is automatic (Route 2). The **individual** value is not:\n  `3·D(y₊) = Vol(5₂)` to 20 digits (#4666). Do not re-derive either.\n\n## Honest prior\n\nSix routes tried, six not closing. This is the seventh and it is a **retry of a\nrefuted route with one parameter changed** — the base rate for that is poor.\nKill it fast on the controls if it does not separate 5₂ from them.\n\n## Refs\n\n* parent: `qou-0yqu`; ledger `docs/coordination/1ppq-qbeta.md`\n* `QOU/QBeta/FiveTwoSaddleCurve.lean` — `u0_cubic_discriminant`, sorry-free\n* Zagier, *The Dilogarithm Function* §II.1 B — `library/zagier-the-dilogarithm-function/zagier-the-dilogarithm-function.pdf`\n* PR #4658\n\n---\n\n## Verdict (2026-08-07) — REFUTED scope-(a), and the stated motivation was wrong\n\nProbe `computations/probes/qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py`,\nwitness `computations/qbeta-5two-route7-enhanced-dilog-branch-freedom.witness.json`,\n8 gates, 60 dps, all pass.\n\n### 1. The modulus hypothesis is WRONG — `2π²` vs `π²/2` is irrelevant\n\nThe branch shift contributes `−2π²·aⱼbⱼ`, which is a multiple of `2π²` **and**\nof `π²/2` alike. No statement in this setup can distinguish the two moduli.\nThe quarter-lattice coincidence `−3π²/2 = −(3/4)·2π²` that motivated this bean\n**was not the mechanism.** Recorded so nobody re-runs it on the same hunch.\n\n### 2. But Route 6's *stated reason* is incomplete — a real defect\n\nRoute 6's witness gate G3 (\"`Σⱼ Re D̃` is an exact rational multiple of `π²/2`\")\nwas evaluated at the **principal branch only** — one number,\n`2.777534425978115064062537`, ratio `0.5628…`, not an integer, refuted. **It\nnever varied the branch integers for the sum.** (Its G1 does scan `(n,m) ∈\n[−2,2]²`, but for the different per-root claim `Vⱼ = 3·D̃`.)\n\nWith `u = log y + 2πia`, `v = log(1−y) + 2πib`, the shift adds\n`−π·bⱼ·arg(yⱼ) − π·aⱼ·arg(1−yⱼ) − 2π²·aⱼbⱼ` — **two** free integers per root.\nUsing `Σⱼ Re L = π²/2 − (2/3)πθ` and `arg(1−y₁) = (2/3)(θ−π)` (both verified to\n61 digits), the `θ` term cancels iff\n\n    3(b₁ − b₂) + 2(a₁ − a₂) = −2\n\n**Route 6's `a = 0` reduces this to `3(b₁−b₂) = −2`, insoluble over `ℤ`** — which\nis exactly why it saw \"no integer branch offset matches\". With `a` free it *is*\nsoluble, and exact rationality *is* reachable. So the refutation held for the\nwrong reason.\n\n### 3. The rationality is worthless — it is generic bookkeeping\n\nThe reachable set is exactly\n\n    Σⱼ Re D̃(yⱼ) / π²  ∈  11/6 + 2ℤ\n\nderived (`1/2 + (2/3)k − 2m`, `k = a₁−a₂ ≡ 2 mod 3`, `m = Σaⱼbⱼ`) and\nbrute-forced over `a,b ∈ [−4,4]` (64 values, all `≡ 11/6 mod 2`).\n\n**The kill:** every control cubic `y^p = (1−y)^q` lands in its own `π²ℚ` coset\nwith the same modal spacing 2 — including the bean's named control\n`y³−y²+2y−1`, which *is* `y³ = (1−y)²`. Rationality separates nothing. **Same\nfailure mode as Route 2:** the property is generic to the shape, not arithmetic\nof the 5₂ trace field.\n\n### 4. And both targets are excluded anyway\n\nNeither `−1/2` (the Route-6 witness's own target, from `V = 3·D̃`) nor `−3/2`\n(the raw sum-rule constant) lies in `11/6 + 2ℤ`.\n\n### Scope\n\n**scope-(a).** This formulation fails, now with an *exact reachable set* rather\nthan a failed search — strictly sharper than Route 6. It does **not** exclude a\nformulation at a different covering point or Bloch element; no such invariant is\nclaimed.\n\n**Route count now 7 tried, 7 not closing. Sum rule: verified to 80 dps,\nunproved — UNCHANGED.**"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-r7ml/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Route 7: retry the enhanced-dilogarithm reading at the corpus modulus ℂ/2π²ℤ</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r7ml--route-7-retry-the-enhanced-dilog-at-the-corpus.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r7ml--route-7-retry-the-enhanced-dilog-at-the-corpus.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r7ml</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T15:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:07:06Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>✅ RESOLVED 2026-08-07 — Route 7 REFUTED scope-(a). See "Verdict" at the bottom.</h2>
+<p><strong>The motivating hypothesis (the modulus) was wrong, and the probe found a real
+defect in Route 6's stated reasoning anyway.</strong> Read the verdict section before
+the framing below it, which is preserved as written <em>before</em> the computation.</p>
+<h2>What is open</h2>
+<p>Route 6 (<code>qou-0yqu</code>, 2026-08-07 night) tested Zagier's <strong>enhanced dilogarithm</strong></p>
+<pre><code>D̃(ẑ) = Li₂(z) + ½·u·v    on   X̃ = {(u,v) : eᵘ + eᵛ = 1}
+</code></pre>
+<p>against the 5₂ sum rule and refuted it <strong>scope-(a)</strong>: no integer branch offset
+matches, residual exactly <code>πi(2b+k)u − b²π²</code>, leaving
+<code>Σⱼ Re D̃(yⱼ) = π²/2 − (2/3)πθ</code> with <code>πθ ∉ π²ℚ</code>.</p>
+<p><code>D̃</code> is valued in <strong><code>ℂ/(π²/2)ℤ</code></strong> — Zagier's modulus.</p>
+<p><strong>But the corpus has independently established, for these exact <code>Vⱼ</code>, that
+<code>V</code> is <code>ℂ/2π²ℤ</code>-valued</strong> (<code>docs/coordination/1ppq-qbeta.md</code>, 2026-07-18, GGM
+§6.1 5₂ port; σ3-pair positions are lattice representatives). That is a
+<strong>factor-4 different modulus</strong> from the one Route 6 imported.</p>
+<p>Route 6's refutation is <strong>scope-(a)</strong> and explicitly declines to exclude "a
+formulation at a different covering point or Bloch element". The corpus's own
+<code>2π²</code> lattice is exactly such a candidate and <strong>was never tried</strong>.</p>
+<h2>Why it is worth trying</h2>
+<ul>
+<li><code>−3π²/2 = −(3/4)·2π²</code> — the sum-rule target is a <strong>quarter-lattice point</strong> of
+the corpus modulus. Either the mechanism or a coincidence; cheap to tell apart.</li>
+<li>Route 6's residual <code>πi(2b+k)u − b²π²</code> has a <code>b²π²</code> term. Under a <code>2π²</code> modulus
+the admissible <code>b</code> are constrained differently than under <code>π²/2</code>, so the
+offset search Route 6 ran does <strong>not</strong> transfer — it must be redone.</li>
+<li>The relevant torsion fact is already Lean-proved on this branch:
+<code>d[yⱼ]</code> is <strong>3-torsion</strong>, not zero (<code>three_smul_wedge_eq_zero</code>). A correct
+formulation has to track that; note <code>3 | 3π²/2</code> in the obvious way.</li>
+</ul>
+<h2>How to test it — cheap, before any Lean</h2>
+<p>Numerical, against the existing 80-dps data. Search integer branch offsets under
+the <code>2π²</code> lattice and check whether <code>Σⱼ Re D̃(yⱼ)</code> lands on <code>−3π²/2</code> for some
+admissible assignment. <strong>Control required</strong>: run the same search on the control
+cubics (<code>y³−y²+2y−1</code>, and the four <code>Πy = 1</code> controls from <code>qou-0yqu</code>). If a
+match appears on the controls too, it is bookkeeping, not 5₂ arithmetic — the
+same trap that killed Route 2.</p>
+<h2>Prior art / do not redo</h2>
+<ul>
+<li>Route 6's setup, roots on <code>2u = 3v + 2πik</code>, and its exact residual — reuse the
+algebra, change only the modulus.</li>
+<li><code>Σⱼ D(yⱼ) = 0</code> is automatic (Route 2). The <strong>individual</strong> value is not:
+<code>3·D(y₊) = Vol(5₂)</code> to 20 digits (#4666). Do not re-derive either.</li>
+</ul>
+<h2>Honest prior</h2>
+<p>Six routes tried, six not closing. This is the seventh and it is a <strong>retry of a
+refuted route with one parameter changed</strong> — the base rate for that is poor.
+Kill it fast on the controls if it does not separate 5₂ from them.</p>
+<h2>Refs</h2>
+<ul>
+<li>parent: <code>qou-0yqu</code>; ledger <code>docs/coordination/1ppq-qbeta.md</code></li>
+<li><code>QOU/QBeta/FiveTwoSaddleCurve.lean</code> — <code>u0_cubic_discriminant</code>, sorry-free</li>
+<li>Zagier, <em>The Dilogarithm Function</em> §II.1 B — <code>library/zagier-the-dilogarithm-function/zagier-the-dilogarithm-function.pdf</code></li>
+<li>PR #4658</li>
+</ul>
+<hr>
+<h2>Verdict (2026-08-07) — REFUTED scope-(a), and the stated motivation was wrong</h2>
+<p>Probe <code>computations/probes/qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py</code>,
+witness <code>computations/qbeta-5two-route7-enhanced-dilog-branch-freedom.witness.json</code>,
+8 gates, 60 dps, all pass.</p>
+<h3>1. The modulus hypothesis is WRONG — <code>2π²</code> vs <code>π²/2</code> is irrelevant</h3>
+<p>The branch shift contributes <code>−2π²·aⱼbⱼ</code>, which is a multiple of <code>2π²</code> <strong>and</strong>
+of <code>π²/2</code> alike. No statement in this setup can distinguish the two moduli.
+The quarter-lattice coincidence <code>−3π²/2 = −(3/4)·2π²</code> that motivated this bean
+<strong>was not the mechanism.</strong> Recorded so nobody re-runs it on the same hunch.</p>
+<h3>2. But Route 6's <em>stated reason</em> is incomplete — a real defect</h3>
+<p>Route 6's witness gate G3 ("<code>Σⱼ Re D̃</code> is an exact rational multiple of <code>π²/2</code>")
+was evaluated at the <strong>principal branch only</strong> — one number,
+<code>2.777534425978115064062537</code>, ratio <code>0.5628…</code>, not an integer, refuted. <strong>It
+never varied the branch integers for the sum.</strong> (Its G1 does scan <code>(n,m) ∈ [−2,2]²</code>, but for the different per-root claim <code>Vⱼ = 3·D̃</code>.)</p>
+<p>With <code>u = log y + 2πia</code>, <code>v = log(1−y) + 2πib</code>, the shift adds
+<code>−π·bⱼ·arg(yⱼ) − π·aⱼ·arg(1−yⱼ) − 2π²·aⱼbⱼ</code> — <strong>two</strong> free integers per root.
+Using <code>Σⱼ Re L = π²/2 − (2/3)πθ</code> and <code>arg(1−y₁) = (2/3)(θ−π)</code> (both verified to
+61 digits), the <code>θ</code> term cancels iff</p>
+<pre><code>3(b₁ − b₂) + 2(a₁ − a₂) = −2
+</code></pre>
+<p><strong>Route 6's <code>a = 0</code> reduces this to <code>3(b₁−b₂) = −2</code>, insoluble over <code>ℤ</code></strong> — which
+is exactly why it saw "no integer branch offset matches". With <code>a</code> free it <em>is</em>
+soluble, and exact rationality <em>is</em> reachable. So the refutation held for the
+wrong reason.</p>
+<h3>3. The rationality is worthless — it is generic bookkeeping</h3>
+<p>The reachable set is exactly</p>
+<pre><code>Σⱼ Re D̃(yⱼ) / π²  ∈  11/6 + 2ℤ
+</code></pre>
+<p>derived (<code>1/2 + (2/3)k − 2m</code>, <code>k = a₁−a₂ ≡ 2 mod 3</code>, <code>m = Σaⱼbⱼ</code>) and
+brute-forced over <code>a,b ∈ [−4,4]</code> (64 values, all <code>≡ 11/6 mod 2</code>).</p>
+<p><strong>The kill:</strong> every control cubic <code>y^p = (1−y)^q</code> lands in its own <code>π²ℚ</code> coset
+with the same modal spacing 2 — including the bean's named control
+<code>y³−y²+2y−1</code>, which <em>is</em> <code>y³ = (1−y)²</code>. Rationality separates nothing. <strong>Same
+failure mode as Route 2:</strong> the property is generic to the shape, not arithmetic
+of the 5₂ trace field.</p>
+<h3>4. And both targets are excluded anyway</h3>
+<p>Neither <code>−1/2</code> (the Route-6 witness's own target, from <code>V = 3·D̃</code>) nor <code>−3/2</code>
+(the raw sum-rule constant) lies in <code>11/6 + 2ℤ</code>.</p>
+<h3>Scope</h3>
+<p><strong>scope-(a).</strong> This formulation fails, now with an <em>exact reachable set</em> rather
+than a failed search — strictly sharper than Route 6. It does <strong>not</strong> exclude a
+formulation at a different covering point or Bloch element; no such invariant is
+claimed.</p>
+<p><strong>Route count now 7 tried, 7 not closing. Sum rule: verified to 80 dps,
+unproved — UNCHANGED.</strong></p>
+
+</section>
+</body>
+</html>

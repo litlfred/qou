@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qk51",
+  "dcterms:title": "GAP: degLex_wellOrdered proof strategy is unsound -- List.Lex is not well-founded (axiom 1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-17T22:44:34Z",
+  "dcterms:modified": "2026-08-18T20:58:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qk51--gap-deglex-wellordered-proof-strategy-is-unsound-l.md"
+  },
+  "dcterms:description": "Found by the ch1+ch2 elaboration sweep (qou-n4jv), 2026-08-17.\nAudit: docs/audits/2026-08-17-ch1-ch2-lean-sibling-elaboration-sweep.md (F6).\n\nFile: quantum-observable-universes/braiding-induced-ordering.lean\nDecl:  QOU.degLex_wellOrdered (n : N) : WellFounded (DegLex (alpha := Fin n))\n\nTHIS IS NOT A STALE-NAME REPAIR. The strategy cannot work.\n\nThe proof embeds into N x_lex List (Fin n) via w -> (w.length, w) and applies\nWellFounded.prod_lex, which needs BOTH components well-founded. The second is\nnot well-founded:\n\n    [0,1] > [0,0,1] > [0,0,0,1] > ...  descends forever\n    (each step: Lex.cons down to Lex.rel with 0 < 1)\n\nso List.Lex (.<.) on List (Fin n) is NOT well-founded for n >= 2.\n\nThe THEOREM IS TRUE -- length strictly decreases, or is equal and there are\nonly finitely many words of that length. Suggested route: encode into N x_lex N\n    encode [] = 0 ; encode (a :: l) = a * n^(l.length) + encode l\n    lemma: w.length = L -> encode w < n^L          (bound)\n    lemma: Lex w w' -> w.length = w'.length -> encode w < encode w'\nthen DegLex is a subrelation of InvImage (Prod.Lex (<) (<)) under\nw -> (w.length, encode w), and Nat.lt_wfRel.wf.prod_lex Nat.lt_wfRel.wf closes it.\n\nAlready fixed in the same file (do not redo): Prod.lex_wf -> WellFounded.prod_lex,\nand lex_append_suffix was written from scratch (Mathlib has only the common-PREFIX\nList.Lex.append_left; the suffix version is FALSE without equal lengths --\nw=[], w'=[0], v=[1] gives Lex [1] [0,1], false -- which is why\ndegLex_admissible_lex carries hlen).\n\nWHY THIS MATTERS BEYOND ONE FILE: degLex_wellOrdered is the Lean content of\nAXIOM 1 (temporal braiding) -- the axiom that makes time an ordering rather\nthan a coordinate. quantum-universe-axiom-motivation.md justifies it with\n'what makes a before is that the reduction stops'. That currently rests on a\nproof that does not compile and could not compile as written."
+}

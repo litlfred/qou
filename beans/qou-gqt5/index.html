@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAIN: 452 float64-padded witness values (fake precision) + source-level mpf(float) detector (qou-gqt5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gqt5",
+  "dcterms:title": "DRAIN: 452 float64-padded witness values (fake precision) + source-level mpf(float) detector",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-06T23:54:42Z",
+  "dcterms:modified": "2026-10-04T15:10:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gqt5--drain-452-float64-padded-witness-values-fake-preci.md"
+  },
+  "dcterms:description": "Owner directive: NO FLOAT64. witness_float64_padding_audit.py finds 283 distinct values / 452 occurrences across 61 files (56 live) where a float64 was serialized at 50+ dps, writing 30+ digits of binary-rounding garbage on values with ~8 significant figures. Dominant class: B_AME_MeV / B_target_MeV (AME experimental binding energies). Example: 8.4817962 serialized as 8.4817962000000015621026250300928950309753417968750000000000. DISCRIMINATOR: relative distance to nearest binary64 is ~1e-50 for padded vs ~1e-17 for genuine 50-dps. ROOT CAUSE: mpf(<python float>) instead of mpf('<string literal>') -- the value is binary-rounded before mpmath sees it. Ratchet is in place (baseline 452, --strict blocks new). TWO FOLLOW-UPS: (1) drain by fixing producers to carry values as strings then re-running -- never hand-edit, never --rebaseline to go green; (2) add a SOURCE-level AST detector for mpf(<float literal or float-valued var>) so the anti-pattern is caught at authoring time rather than after it reaches a witness. That second one likely prevents more than the drain fixes.\n\n\n## 2026-08-19 — taken over (12 days idle); both halves resolved, and the numbers here were stale\n\n### Item (1), the drain: DONE by other arcs, not by me\n\nMeasured today: **452 -> 13 occurrences, 61 files -> 6 (1 live)**. The\ndescription above is 12 days out of date. Disposition of the 13 survivors:\n\n- **12 are in `computations/_deprecated/`** — dead code. Re-running those\n  producers buys nothing.\n- **1 'live' hit is a meta-artifact**: `hardcoded-literal-audit.witness.json`\n  QUOTING a padded literal it found. That literal now survives only inside a\n  COMMENT (`delta_lambda_k_star_variance_phase5d_5b.py:218`), so the source\n  was already fixed.\n\nSo the live padded surface produced by any live producer is **zero**. Baseline\nuntouched — not rebaselined, not hand-edited.\n\n### Item (2), the source detector: it already existed, and it did not cover this\n\n`mpf_float_source_audit.py` (written 2026-08-07) covers `mpf(<literal>)` and\n`mpf(float(x))`. It does NOT cover the shape that actually bit us, because\nthat shape contains **no `mpf()` call at all** — the float64 enters through\narithmetic.\n\n### The gap I measured, and the new gate\n\n    fmt(mpf(f64))                 padding ratchet: CAUGHT\n    fmt(exact_mpf * mpf(f64))     padding ratchet: BLIND\n    fmt(sum(exact_k * mpf(f64)))  padding ratchet: BLIND\n\nOne exact factor launders a float64 past the value-level detector while the\nresult still carries ~16 good digits. New advisory gate\n`computations/mpf_mixed_arithmetic_audit.py`, wired into precision-gates.sh:\nfloat64 **taint** reaching a high-precision **sink** (`fmt`/`_fmt`, or\n`mp.nstr(x, n)` with n > 17).\n\n**I got the invariant wrong first.** Written as 'is a binop mixing mpf with\nfloat64?' it scored ZERO on pre-fix h6 — accumulator seeded `0.0` (exactly\nrepresentable), weights via `dict.get()`, `y_lambda_at` unannotated, so both\noperands were untagged. Rewritten as taint->sink; the self-test pins that\nregression.\n\n**One measured false positive, fixed:** a probe-local\n`def tr_M_atomic(...) -> float` poisoned the canonical symbolic\n`markov_peel.tr_M_atomic` via bare-name resolution. Registry now drops any\nname defined more than once corpus-wide. 39 -> 28 candidates.\n\n**Precision: 3/3 adjudicated rows are TRUE positives**, all on values whose\nfield names assert precision — including `rho_k_full_via_wenzl_lr:280`\n`\"tr_M_q0_mp30dps\"`, which is h6's defect exactly\n(`mp.mpf(repr(float(y_lam)))` then multiplied by an exact chi) on the\ncanonical trace.\n\n### What is left (NOT done here)\n\nThe **28 candidates need agent verdicts**, and the three above need fixes at\ntheir producers. They sit in other arcs' files (qbeta, phase5, rho_k), so I did\nnot touch them from this branch. Gate is ADVISORY until those verdicts land;\nflip to blocking then. Baseline can only shrink, never grow.\n\n\n## Source-level: q0 spelled as a BARE PYTHON FLOAT (found 2026-08-24, qou-1c4y)\n\nThe `mpf(<float>)` detector this bean describes would not catch these -- there\nis no `mpf` call. The 50-digit q0 is written as a bare Python float literal, so\nit truncates to ~17 significant digits at parse time, before any mpmath sees it:\n\n    computations/qbeta/qbeta_hoefsmit_tbeta_matrix_build_probe.py:72\n        Q0 = 1.1099785955573347198997632204832250266562084087802\n\n    computations/probes/rho_f_categorical_probe.py:128\n        Q0 = 1.1099785955573347   # substrate parameter\n\nThe first is the more misleading of the two: it *spells* 50 digits, so it reads\nas a high-precision constant, and Python silently keeps 17. The second is at\nleast honest about being short.\n\nBoth are the string form elsewhere in the corpus (`Q0 = \"1.1099…\"` then\n`mp.mpf(Q0)`), so the fix is the same shape as the qou-1c4y source tranche:\nresolve through `q_parameter.Q_50_DIGIT_STR` and construct the mpf from the\nstring.\n\nWorth adding to the detector: a decimal literal with >17 significant digits\nthat is NOT inside quotes is always a defect -- the digits it displays cannot\nsurvive the parse, so the source is asserting a precision it does not have.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: bdba6f731e \"both halves resolved\"; follow-up is qou-qrsp; previously stalled (last activity 2026-09-15); 4 main commits"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-gqt5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DRAIN: 452 float64-padded witness values (fake precision) + source-level mpf(float) detector</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gqt5--drain-452-float64-padded-witness-values-fake-preci.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gqt5--drain-452-float64-padded-witness-values-fake-preci.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gqt5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-06T23:54:42Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:10:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner directive: NO FLOAT64. witness_float64_padding_audit.py finds 283 distinct values / 452 occurrences across 61 files (56 live) where a float64 was serialized at 50+ dps, writing 30+ digits of binary-rounding garbage on values with ~8 significant figures. Dominant class: B_AME_MeV / B_target_MeV (AME experimental binding energies). Example: 8.4817962 serialized as 8.4817962000000015621026250300928950309753417968750000000000. DISCRIMINATOR: relative distance to nearest binary64 is ~1e-50 for padded vs ~1e-17 for genuine 50-dps. ROOT CAUSE: mpf() instead of mpf('') -- the value is binary-rounded before mpmath sees it. Ratchet is in place (baseline 452, --strict blocks new). TWO FOLLOW-UPS: (1) drain by fixing producers to carry values as strings then re-running -- never hand-edit, never --rebaseline to go green; (2) add a SOURCE-level AST detector for mpf() so the anti-pattern is caught at authoring time rather than after it reaches a witness. That second one likely prevents more than the drain fixes.</p>
+<h2>2026-08-19 — taken over (12 days idle); both halves resolved, and the numbers here were stale</h2>
+<h3>Item (1), the drain: DONE by other arcs, not by me</h3>
+<p>Measured today: <strong>452 -> 13 occurrences, 61 files -> 6 (1 live)</strong>. The
+description above is 12 days out of date. Disposition of the 13 survivors:</p>
+<ul>
+<li><strong>12 are in <code>computations/_deprecated/</code></strong> — dead code. Re-running those
+producers buys nothing.</li>
+<li><strong>1 'live' hit is a meta-artifact</strong>: <code>hardcoded-literal-audit.witness.json</code>
+QUOTING a padded literal it found. That literal now survives only inside a
+COMMENT (<code>delta_lambda_k_star_variance_phase5d_5b.py:218</code>), so the source
+was already fixed.</li>
+</ul>
+<p>So the live padded surface produced by any live producer is <strong>zero</strong>. Baseline
+untouched — not rebaselined, not hand-edited.</p>
+<h3>Item (2), the source detector: it already existed, and it did not cover this</h3>
+<p><code>mpf_float_source_audit.py</code> (written 2026-08-07) covers <code>mpf(&#x3C;literal>)</code> and
+<code>mpf(float(x))</code>. It does NOT cover the shape that actually bit us, because
+that shape contains <strong>no <code>mpf()</code> call at all</strong> — the float64 enters through
+arithmetic.</p>
+<h3>The gap I measured, and the new gate</h3>
+<pre><code>fmt(mpf(f64))                 padding ratchet: CAUGHT
+fmt(exact_mpf * mpf(f64))     padding ratchet: BLIND
+fmt(sum(exact_k * mpf(f64)))  padding ratchet: BLIND
+</code></pre>
+<p>One exact factor launders a float64 past the value-level detector while the
+result still carries ~16 good digits. New advisory gate
+<code>computations/mpf_mixed_arithmetic_audit.py</code>, wired into precision-gates.sh:
+float64 <strong>taint</strong> reaching a high-precision <strong>sink</strong> (<code>fmt</code>/<code>_fmt</code>, or
+<code>mp.nstr(x, n)</code> with n > 17).</p>
+<p><strong>I got the invariant wrong first.</strong> Written as 'is a binop mixing mpf with
+float64?' it scored ZERO on pre-fix h6 — accumulator seeded <code>0.0</code> (exactly
+representable), weights via <code>dict.get()</code>, <code>y_lambda_at</code> unannotated, so both
+operands were untagged. Rewritten as taint->sink; the self-test pins that
+regression.</p>
+<p><strong>One measured false positive, fixed:</strong> a probe-local
+<code>def tr_M_atomic(...) -> float</code> poisoned the canonical symbolic
+<code>markov_peel.tr_M_atomic</code> via bare-name resolution. Registry now drops any
+name defined more than once corpus-wide. 39 -> 28 candidates.</p>
+<p><strong>Precision: 3/3 adjudicated rows are TRUE positives</strong>, all on values whose
+field names assert precision — including <code>rho_k_full_via_wenzl_lr:280</code>
+<code>"tr_M_q0_mp30dps"</code>, which is h6's defect exactly
+(<code>mp.mpf(repr(float(y_lam)))</code> then multiplied by an exact chi) on the
+canonical trace.</p>
+<h3>What is left (NOT done here)</h3>
+<p>The <strong>28 candidates need agent verdicts</strong>, and the three above need fixes at
+their producers. They sit in other arcs' files (qbeta, phase5, rho_k), so I did
+not touch them from this branch. Gate is ADVISORY until those verdicts land;
+flip to blocking then. Baseline can only shrink, never grow.</p>
+<h2>Source-level: q0 spelled as a BARE PYTHON FLOAT (found 2026-08-24, qou-1c4y)</h2>
+<p>The <code>mpf(&#x3C;float>)</code> detector this bean describes would not catch these -- there
+is no <code>mpf</code> call. The 50-digit q0 is written as a bare Python float literal, so
+it truncates to ~17 significant digits at parse time, before any mpmath sees it:</p>
+<pre><code>computations/qbeta/qbeta_hoefsmit_tbeta_matrix_build_probe.py:72
+    Q0 = 1.1099785955573347198997632204832250266562084087802
+
+computations/probes/rho_f_categorical_probe.py:128
+    Q0 = 1.1099785955573347   # substrate parameter
+</code></pre>
+<p>The first is the more misleading of the two: it <em>spells</em> 50 digits, so it reads
+as a high-precision constant, and Python silently keeps 17. The second is at
+least honest about being short.</p>
+<p>Both are the string form elsewhere in the corpus (<code>Q0 = "1.1099…"</code> then
+<code>mp.mpf(Q0)</code>), so the fix is the same shape as the qou-1c4y source tranche:
+resolve through <code>q_parameter.Q_50_DIGIT_STR</code> and construct the mpf from the
+string.</p>
+<p>Worth adding to the detector: a decimal literal with >17 significant digits
+that is NOT inside quotes is always a defect -- the digits it displays cannot
+survive the parse, so the source is asserting a precision it does not have.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: bdba6f731e "both halves resolved"; follow-up is qou-qrsp; previously stalled (last activity 2026-09-15); 4 main commits</p>
+
+</section>
+</body>
+</html>

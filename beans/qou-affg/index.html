@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: relate (buildChains config).get! j to chainCrossings config j (qou-affg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-affg",
+  "dcterms:title": "GAP: relate (buildChains config).get! j to chainCrossings config j",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T06:22:17Z",
+  "dcterms:modified": "2026-09-05T08:36:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-affg--gap-relate-buildchains-configget-j-to-chaincrossin.md"
+  },
+  "dcterms:description": "## What is open\n\n`QOU.TMCorrespondence.MatrixChainEqBuildChains` (a no-instance conditional\nclass, §3b-cond) asserts\n\n    matrixChain (chainCrossings config j) = (buildChains config).get! j\n\n`matrixChain_eq_prod` (proved 2026-09-05, sorry-free, no instance) now closes\nthe **left** side completely: `matrixChain seq = (seq.map T).prod`, with the\nrecursion's list reversal removed via `transferMatrix_comm` +\n`QOU.MathlibExt.prod_reverse_eq_of_pairwise_commute`.\n\nWhat is left is the **right** side, and it is not a list-lemma problem.\n`buildChains` (`QOU/Archimedean/TransferMatrix.lean:223`) is a `foldl` over the\nnuclear configuration carrying a `(List TMatrix × ℕ)` accumulator which, per\nstep, `mapIdx`-extends every existing chain through `extendChain`, appends one\nnew chain, is guarded by `if k = 0`, and reads nucleons with `get!`. Relating\n`(buildChains config).get! j` to `chainCrossings config j` is a structural\ninduction on the configuration with index bookkeeping over a **partial**\naccessor.\n\n## What NOT to try\n\n- **A foldl/foldr bridge lemma.** Two prior statements of this gap named one\n  (`List.foldl_eq_foldr_of_comm`, which does not exist; then \"a\n  pointwise-commuting variant without the `flip`\"). Both mislocated it. There\n  is no fold-direction problem left.\n- **`QOU.MathlibExt.foldl_eq_foldr_of_commute_init`.** Its docstring claimed\n  to discharge this class \"after some rearrangement\". It does not — it moves\n  the *accumulator* between ends and leaves list order alone. Corrected\n  in-place 2026-09-05.\n\n## Next honest step\n\nInduct on `config` and prove a strengthened invariant about the `foldl`\naccumulator (both the chain list and the counter `k`) rather than about\n`buildChains` directly; the `get!`/`get!`-partiality will need\n`j + 1 < config.length` threaded through.\n\n\n## UPDATE 2026-09-05 — the left-hand side is now fully discharged\n\n`matrixChain_chainCrossings` (commit 207f4372dd, sorry-free, no instance):\n\n    matrixChain (chainCrossings config j)\n      = ((config.drop (j+1)).map (fun nk => crossingMatrix config[j]! nk)).prod\n\nbuilt from `smul_transferMatrix` + `crossingMatrix_eq` (step 1 of the file's own\nfour-step sketch) on top of `matrixChain_eq_prod` (the reversal).\n\n**So this bean is now a purely combinatorial statement about `buildChains`:**\n\n    (buildChains config).get! j\n      = ((config.drop (j+1)).map (fun nk => crossingMatrix config[j]! nk)).prod\n\nNo Hecke content, no transfer matrices, no fold direction, no `Pairwise Commute`.\n`crossingMatrix` can be treated as an opaque `NucleonType -> NucleonType -> TMatrix`\nthroughout — nothing about its value is needed any more.\n\n### Shape of the remaining work\n\n`buildChains` has three match arms (`[]`, `[_]`, catch-all), so the catch-all's\nequation lemma carries \"not nil and not singleton\" side conditions. The induction\nwants a strengthened invariant on the `foldl` accumulator, over BOTH components:\nafter processing a prefix of length `m`, the counter is `m` and the chain list has\nlength `m-1` with entry `j` equal to the product over the nucleons strictly between\n`j` and `m`. Note the closure reads `config[j]!` and `config.get! (k-1)` against the\nORIGINAL list, not the prefix, so no re-indexing is needed — but `j + 1 < config.length`\nhas to be threaded to discharge the `get!` partiality on both sides.\n\n\n## UPDATE 2026-09-05 (second) — the three-arm case split was illusory\n\n`buildChains_eq_foldl` (commit 07984d4357, `rfl` on all three branches):\n\n    buildChains config = (config.foldl (buildStep config) ([], 0)).1\n\nThe `[]` and `[_]` special-case arms are **redundant** — folding `[]` gives\n`([], 0)` and folding `[x]` gives `([], 1)`, first component `[]` either way.\nSo the \"not nil and not singleton\" side conditions I flagged in the first\nupdate do NOT survive into the induction. Scratch that obstacle.\n\n**TRAP.** `buildStep`'s body must stay term-identical to `buildChains`'s step,\nincluding the deprecated `List.get! (k - 1)`. Modernising it to\n`config[k - 1]!` breaks `buildChains_eq_foldl` — measured, `rfl` fails; the two\naccessors are not definitionally equal at that strength. The inherited\ndeprecation warning is deliberate and documented at the def.\n\n## All that is left: the accumulator invariant\n\nFor `m <= config.length`, folding `config.take m`:\n\n    (config.take m).foldl (buildStep config) ([], 0) = (L m, m)\n    L m = (List.range (m-1)).map (fun j =>\n            (((config.take m).drop (j+1)).map (crossingMatrix config[j]!)).prod)\n\nAt `m = config.length` this is the bean's goal. The step case splits at\n`m = 0` (counter guard) and `m >= 1`, and needs:\n\n- `List.take_succ` to peel `config.take (m+1) = config.take m ++ [config[m]!]`\n- `List.mapIdx` length + getElem lemmas for the `extended` component\n- `List.drop_append` for `j < m-1`, and the singleton case for `j = m-1`\n\nThe closure indexes the ORIGINAL `config` (`config[j]!`, `config.get! (k-1)`),\nnot the prefix, so there is no re-indexing to do. `j + 1 < config.length` is\nstill needed to discharge `get!` partiality on both sides.\n\n\n## CLOSED 2026-09-05 (commit cb69733d71)\n\n`matrixChain_eq_buildChains` is proved UNCONDITIONALLY. The class hypothesis is\ngone from its signature, and `instMatrixChainEqBuildChains` inhabits the class.\n\n    matrixChain_eq_buildChains_unconditional\n      (config) (j) (hj : j + 1 < config.length) :\n        matrixChain (chainCrossings config j) = (buildChains config).get! j\n\nSix declarations complete the induction, all on [propext, Classical.choice,\nQuot.sound] and nothing else:\n\n  mapIdx_map_range · take_succ_of_lt · chainsUpTo · chainsUpTo_succ ·\n  foldl_take (the accumulator invariant) · buildChains_get\n\n**Nothing new was needed from Mathlib in this entire arc.**\n\n### The three mislocations, for the record\n\n1. `List.foldl_eq_foldr_of_comm` cited as missing — no such lemma exists.\n2. \"a pointwise-commuting variant without the `flip`\" (mine) — there was no\n   fold-direction problem at all; `matrixChain` reverses its list.\n3. \"the three-arm case split forces side conditions\" (also mine) — the `[]`\n   and `[_]` arms of `buildChains` are redundant.\n\nEach made the gap look like something other than what it was: one accumulator\ninvariant over an index-tracking foldl.\n\n### TRAP worth keeping\n\n`Mathlib.Data.List.Indexes` is **absent from the restored olean cache** (39 of\nthe Mathlib `Data/List` oleans are present), so `List.mapIdx_append_one` is\nunreachable in this container without a build. `List.length_mapIdx` and\n`List.getElem_mapIdx` come from **Lean core** and are enough — reach for those."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-affg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: relate (buildChains config).get! j to chainCrossings config j</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-affg--gap-relate-buildchains-configget-j-to-chaincrossin.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-affg--gap-relate-buildchains-configget-j-to-chaincrossin.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-affg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T06:22:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T08:36:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is open</h2>
+<p><code>QOU.TMCorrespondence.MatrixChainEqBuildChains</code> (a no-instance conditional
+class, §3b-cond) asserts</p>
+<pre><code>matrixChain (chainCrossings config j) = (buildChains config).get! j
+</code></pre>
+<p><code>matrixChain_eq_prod</code> (proved 2026-09-05, sorry-free, no instance) now closes
+the <strong>left</strong> side completely: <code>matrixChain seq = (seq.map T).prod</code>, with the
+recursion's list reversal removed via <code>transferMatrix_comm</code> +
+<code>QOU.MathlibExt.prod_reverse_eq_of_pairwise_commute</code>.</p>
+<p>What is left is the <strong>right</strong> side, and it is not a list-lemma problem.
+<code>buildChains</code> (<code>QOU/Archimedean/TransferMatrix.lean:223</code>) is a <code>foldl</code> over the
+nuclear configuration carrying a <code>(List TMatrix × ℕ)</code> accumulator which, per
+step, <code>mapIdx</code>-extends every existing chain through <code>extendChain</code>, appends one
+new chain, is guarded by <code>if k = 0</code>, and reads nucleons with <code>get!</code>. Relating
+<code>(buildChains config).get! j</code> to <code>chainCrossings config j</code> is a structural
+induction on the configuration with index bookkeeping over a <strong>partial</strong>
+accessor.</p>
+<h2>What NOT to try</h2>
+<ul>
+<li><strong>A foldl/foldr bridge lemma.</strong> Two prior statements of this gap named one
+(<code>List.foldl_eq_foldr_of_comm</code>, which does not exist; then "a
+pointwise-commuting variant without the <code>flip</code>"). Both mislocated it. There
+is no fold-direction problem left.</li>
+<li><strong><code>QOU.MathlibExt.foldl_eq_foldr_of_commute_init</code>.</strong> Its docstring claimed
+to discharge this class "after some rearrangement". It does not — it moves
+the <em>accumulator</em> between ends and leaves list order alone. Corrected
+in-place 2026-09-05.</li>
+</ul>
+<h2>Next honest step</h2>
+<p>Induct on <code>config</code> and prove a strengthened invariant about the <code>foldl</code>
+accumulator (both the chain list and the counter <code>k</code>) rather than about
+<code>buildChains</code> directly; the <code>get!</code>/<code>get!</code>-partiality will need
+<code>j + 1 &#x3C; config.length</code> threaded through.</p>
+<h2>UPDATE 2026-09-05 — the left-hand side is now fully discharged</h2>
+<p><code>matrixChain_chainCrossings</code> (commit 207f4372dd, sorry-free, no instance):</p>
+<pre><code>matrixChain (chainCrossings config j)
+  = ((config.drop (j+1)).map (fun nk => crossingMatrix config[j]! nk)).prod
+</code></pre>
+<p>built from <code>smul_transferMatrix</code> + <code>crossingMatrix_eq</code> (step 1 of the file's own
+four-step sketch) on top of <code>matrixChain_eq_prod</code> (the reversal).</p>
+<p><strong>So this bean is now a purely combinatorial statement about <code>buildChains</code>:</strong></p>
+<pre><code>(buildChains config).get! j
+  = ((config.drop (j+1)).map (fun nk => crossingMatrix config[j]! nk)).prod
+</code></pre>
+<p>No Hecke content, no transfer matrices, no fold direction, no <code>Pairwise Commute</code>.
+<code>crossingMatrix</code> can be treated as an opaque <code>NucleonType -> NucleonType -> TMatrix</code>
+throughout — nothing about its value is needed any more.</p>
+<h3>Shape of the remaining work</h3>
+<p><code>buildChains</code> has three match arms (<code>[]</code>, <code>[_]</code>, catch-all), so the catch-all's
+equation lemma carries "not nil and not singleton" side conditions. The induction
+wants a strengthened invariant on the <code>foldl</code> accumulator, over BOTH components:
+after processing a prefix of length <code>m</code>, the counter is <code>m</code> and the chain list has
+length <code>m-1</code> with entry <code>j</code> equal to the product over the nucleons strictly between
+<code>j</code> and <code>m</code>. Note the closure reads <code>config[j]!</code> and <code>config.get! (k-1)</code> against the
+ORIGINAL list, not the prefix, so no re-indexing is needed — but <code>j + 1 &#x3C; config.length</code>
+has to be threaded to discharge the <code>get!</code> partiality on both sides.</p>
+<h2>UPDATE 2026-09-05 (second) — the three-arm case split was illusory</h2>
+<p><code>buildChains_eq_foldl</code> (commit 07984d4357, <code>rfl</code> on all three branches):</p>
+<pre><code>buildChains config = (config.foldl (buildStep config) ([], 0)).1
+</code></pre>
+<p>The <code>[]</code> and <code>[_]</code> special-case arms are <strong>redundant</strong> — folding <code>[]</code> gives
+<code>([], 0)</code> and folding <code>[x]</code> gives <code>([], 1)</code>, first component <code>[]</code> either way.
+So the "not nil and not singleton" side conditions I flagged in the first
+update do NOT survive into the induction. Scratch that obstacle.</p>
+<p><strong>TRAP.</strong> <code>buildStep</code>'s body must stay term-identical to <code>buildChains</code>'s step,
+including the deprecated <code>List.get! (k - 1)</code>. Modernising it to
+<code>config[k - 1]!</code> breaks <code>buildChains_eq_foldl</code> — measured, <code>rfl</code> fails; the two
+accessors are not definitionally equal at that strength. The inherited
+deprecation warning is deliberate and documented at the def.</p>
+<h2>All that is left: the accumulator invariant</h2>
+<p>For <code>m &#x3C;= config.length</code>, folding <code>config.take m</code>:</p>
+<pre><code>(config.take m).foldl (buildStep config) ([], 0) = (L m, m)
+L m = (List.range (m-1)).map (fun j =>
+        (((config.take m).drop (j+1)).map (crossingMatrix config[j]!)).prod)
+</code></pre>
+<p>At <code>m = config.length</code> this is the bean's goal. The step case splits at
+<code>m = 0</code> (counter guard) and <code>m >= 1</code>, and needs:</p>
+<ul>
+<li><code>List.take_succ</code> to peel <code>config.take (m+1) = config.take m ++ [config[m]!]</code></li>
+<li><code>List.mapIdx</code> length + getElem lemmas for the <code>extended</code> component</li>
+<li><code>List.drop_append</code> for <code>j &#x3C; m-1</code>, and the singleton case for <code>j = m-1</code></li>
+</ul>
+<p>The closure indexes the ORIGINAL <code>config</code> (<code>config[j]!</code>, <code>config.get! (k-1)</code>),
+not the prefix, so there is no re-indexing to do. <code>j + 1 &#x3C; config.length</code> is
+still needed to discharge <code>get!</code> partiality on both sides.</p>
+<h2>CLOSED 2026-09-05 (commit cb69733d71)</h2>
+<p><code>matrixChain_eq_buildChains</code> is proved UNCONDITIONALLY. The class hypothesis is
+gone from its signature, and <code>instMatrixChainEqBuildChains</code> inhabits the class.</p>
+<pre><code>matrixChain_eq_buildChains_unconditional
+  (config) (j) (hj : j + 1 &#x3C; config.length) :
+    matrixChain (chainCrossings config j) = (buildChains config).get! j
+</code></pre>
+<p>Six declarations complete the induction, all on [propext, Classical.choice,
+Quot.sound] and nothing else:</p>
+<p>mapIdx_map_range · take_succ_of_lt · chainsUpTo · chainsUpTo_succ ·
+foldl_take (the accumulator invariant) · buildChains_get</p>
+<p><strong>Nothing new was needed from Mathlib in this entire arc.</strong></p>
+<h3>The three mislocations, for the record</h3>
+<ol>
+<li><code>List.foldl_eq_foldr_of_comm</code> cited as missing — no such lemma exists.</li>
+<li>"a pointwise-commuting variant without the <code>flip</code>" (mine) — there was no
+fold-direction problem at all; <code>matrixChain</code> reverses its list.</li>
+<li>"the three-arm case split forces side conditions" (also mine) — the <code>[]</code>
+and <code>[_]</code> arms of <code>buildChains</code> are redundant.</li>
+</ol>
+<p>Each made the gap look like something other than what it was: one accumulator
+invariant over an index-tracking foldl.</p>
+<h3>TRAP worth keeping</h3>
+<p><code>Mathlib.Data.List.Indexes</code> is <strong>absent from the restored olean cache</strong> (39 of
+the Mathlib <code>Data/List</code> oleans are present), so <code>List.mapIdx_append_one</code> is
+unreachable in this container without a build. <code>List.length_mapIdx</code> and
+<code>List.getElem_mapIdx</code> come from <strong>Lean core</strong> and are enough — reach for those.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main (qou-oyde)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oyde",
+  "dcterms:title": "GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-08T04:25:11Z",
+  "dcterms:modified": "2026-11-29T10:24:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oyde--gap-253-producers-import-inside-a-truncating-with.md"
+  },
+  "dcterms:description": "FOUND 2026-09-08 by triage, then verified independently. Priority: the CLASS is latent; ONE member has already fired and is RED on main.\n\n## The instance that fired (FIXED in this PR)\n\ncomputations/qbeta/qbeta-chain-closed-form.witness.json is **0 BYTES on main** and is the ONLY unparseable witness of 3702 (verified: json.load over the whole tree, exactly 1 JSONDecodeError). Byte history on that path: 5930 -> 6016 -> 6018 -> **0**, truncated by 36501d7b01 (2026-09-07, 'sweep(qou-4383): re-run all 74 candidate producers'), whose own --numstat records it as pure deletion (0+ 176-) while the message asserts no regression. The loss was not noticed.\n\n## Mechanism\n\nopen(path, 'w') TRUNCATES AT OPEN. The producer did the import and the provenance stamp INSIDE the with-block:\n\n    with open(out_p, 'w') as f:          # <- truncates here\n        from qou_substrate.witness import WitnessBuilder as _WB   # <- can raise\n        _WB.stamp_staleness_metadata(...)                          # <- can raise\n        json.dump(witness, f, ...)                                 # first byte only here\n\nAnything raising between the truncation and the dump destroys the committed witness and writes nothing back. qou_substrate is NOT on PyPI, so a bare container is the DEFAULT and that import is the likely raiser.\n\nReproduced deterministically: with a shim making qou_substrate unimportable, the witness went 6018 -> 0. After the fix, the same forced failure leaves it at 6018.\n\n## Why this is a defect, not a by-design refusal\n\n- A 0-byte JSON is never a refusal; the documented refusing producers explain themselves on stdout and LEAVE THE PRIOR ARTIFACT INTACT.\n- The exception is ModuleNotFoundError on a third-party import, not a corpus-defined domain guard (contrast AmDifferenceInvalid).\n- The producer PASSES: exit 0, ALL PASSED, 0.83 s, and regenerates the destroyed content with a provenance-ONLY diff (4 leaves: commitSha, computedAt, gitCommit, scriptCommitSha). NO number moved -- so this is restoration, not re-derivation.\n- The canonical writer already does it correctly: WitnessBuilder.save runs its checks BEFORE the open and puts only json.dump inside. This producer deviated from house style.\n\n## The corpus PREDICTED this and chose the wrong remedy\n\nBean qou-m549 (status: **completed**, 2026-09-04) records it verbatim as a TRAP: the producer 'crashed ... and TRUNCATED its own witness (175 lines -> nothing) on the way out ... Restore the witness from git before re-running, or the crash looks like a drain.' That is an instruction to the AGENT instead of a fix to the PRODUCER. Three days later a sweep hit it and committed the zero to main. This bean is the fix that was declined.\n\n## Why it reached main unseen (also fixed in this PR)\n\ncomputations/audits/q0_anchor_consistency_audit.py tallied Q0_PARSE_ERROR into the counter table and did NOTHING else: no print block naming the file (unlike Q0_FLIP and Q0_ANCHOR_UNRECOGNISED), and the --strict gate was 'if args.strict and (n_flip or n_unrec)' -- parse errors could not fail it. An unparseable witness was a bare integer on a console with no filename and a green gate.\n\n## THE CLASS -- DO NOT SWEEP IT\n\nMEASURED independently (AST: an Import/ImportFrom anywhere inside a with-block whose context is a truncating open(...,'w')): **252 files in computations/ still carry the identical template**, after my fix removed the 253rd. This is corpus-wide and is emphatically NOT a one-PR job -- a 252-file mechanical sweep needs its own scoped decision and one owner.\n\nOnly ONE member has actually fired. That one is fixed. The other 252 are latent: each destroys its witness only if something raises between its open() and its dump.\n\n## Next honest step for whoever takes the class\n\nDo not blanket-rewrite 252 files. Cheapest real reduction, in order:\n1. Rank by BLAST RADIUS: a producer whose witness is expensive to regenerate (long compute) loses more than one that re-runs in 0.8 s. The 0.8 s case is the one that fired, which is luck, not design.\n2. Prefer the one-line form out_p.write_text(json.dumps(...) + '\\n') -- it builds the payload before the file is touched at all, so there is no window, and it reads as a simplification rather than a refactor.\n3. Consider a shared helper in qou_substrate so the fix is one import rather than 252 edits, then migrate incrementally.\n\n## Coordination\n\nThe truncating commit belongs to qou-4383 (in-progress, idle >24 h at the time of writing). Its SUBJECT is grouped-era |tr_M| by fingerprint, not witness I/O, and it did not notice the loss -- so scope does not overlap. But its sweep RE-RUNS PRODUCERS, so a re-run before this fix lands would re-truncate. Flagged on that PR.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-oyde/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oyde--gap-253-producers-import-inside-a-truncating-with.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oyde--gap-253-producers-import-inside-a-truncating-with.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oyde</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-08T04:25:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>FOUND 2026-09-08 by triage, then verified independently. Priority: the CLASS is latent; ONE member has already fired and is RED on main.</p>
+<h2>The instance that fired (FIXED in this PR)</h2>
+<p>computations/qbeta/qbeta-chain-closed-form.witness.json is <strong>0 BYTES on main</strong> and is the ONLY unparseable witness of 3702 (verified: json.load over the whole tree, exactly 1 JSONDecodeError). Byte history on that path: 5930 -> 6016 -> 6018 -> <strong>0</strong>, truncated by 36501d7b01 (2026-09-07, 'sweep(qou-4383): re-run all 74 candidate producers'), whose own --numstat records it as pure deletion (0+ 176-) while the message asserts no regression. The loss was not noticed.</p>
+<h2>Mechanism</h2>
+<p>open(path, 'w') TRUNCATES AT OPEN. The producer did the import and the provenance stamp INSIDE the with-block:</p>
+<pre><code>with open(out_p, 'w') as f:          # &#x3C;- truncates here
+    from qou_substrate.witness import WitnessBuilder as _WB   # &#x3C;- can raise
+    _WB.stamp_staleness_metadata(...)                          # &#x3C;- can raise
+    json.dump(witness, f, ...)                                 # first byte only here
+</code></pre>
+<p>Anything raising between the truncation and the dump destroys the committed witness and writes nothing back. qou_substrate is NOT on PyPI, so a bare container is the DEFAULT and that import is the likely raiser.</p>
+<p>Reproduced deterministically: with a shim making qou_substrate unimportable, the witness went 6018 -> 0. After the fix, the same forced failure leaves it at 6018.</p>
+<h2>Why this is a defect, not a by-design refusal</h2>
+<ul>
+<li>A 0-byte JSON is never a refusal; the documented refusing producers explain themselves on stdout and LEAVE THE PRIOR ARTIFACT INTACT.</li>
+<li>The exception is ModuleNotFoundError on a third-party import, not a corpus-defined domain guard (contrast AmDifferenceInvalid).</li>
+<li>The producer PASSES: exit 0, ALL PASSED, 0.83 s, and regenerates the destroyed content with a provenance-ONLY diff (4 leaves: commitSha, computedAt, gitCommit, scriptCommitSha). NO number moved -- so this is restoration, not re-derivation.</li>
+<li>The canonical writer already does it correctly: WitnessBuilder.save runs its checks BEFORE the open and puts only json.dump inside. This producer deviated from house style.</li>
+</ul>
+<h2>The corpus PREDICTED this and chose the wrong remedy</h2>
+<p>Bean qou-m549 (status: <strong>completed</strong>, 2026-09-04) records it verbatim as a TRAP: the producer 'crashed ... and TRUNCATED its own witness (175 lines -> nothing) on the way out ... Restore the witness from git before re-running, or the crash looks like a drain.' That is an instruction to the AGENT instead of a fix to the PRODUCER. Three days later a sweep hit it and committed the zero to main. This bean is the fix that was declined.</p>
+<h2>Why it reached main unseen (also fixed in this PR)</h2>
+<p>computations/audits/q0_anchor_consistency_audit.py tallied Q0_PARSE_ERROR into the counter table and did NOTHING else: no print block naming the file (unlike Q0_FLIP and Q0_ANCHOR_UNRECOGNISED), and the --strict gate was 'if args.strict and (n_flip or n_unrec)' -- parse errors could not fail it. An unparseable witness was a bare integer on a console with no filename and a green gate.</p>
+<h2>THE CLASS -- DO NOT SWEEP IT</h2>
+<p>MEASURED independently (AST: an Import/ImportFrom anywhere inside a with-block whose context is a truncating open(...,'w')): <strong>252 files in computations/ still carry the identical template</strong>, after my fix removed the 253rd. This is corpus-wide and is emphatically NOT a one-PR job -- a 252-file mechanical sweep needs its own scoped decision and one owner.</p>
+<p>Only ONE member has actually fired. That one is fixed. The other 252 are latent: each destroys its witness only if something raises between its open() and its dump.</p>
+<h2>Next honest step for whoever takes the class</h2>
+<p>Do not blanket-rewrite 252 files. Cheapest real reduction, in order:</p>
+<ol>
+<li>Rank by BLAST RADIUS: a producer whose witness is expensive to regenerate (long compute) loses more than one that re-runs in 0.8 s. The 0.8 s case is the one that fired, which is luck, not design.</li>
+<li>Prefer the one-line form out_p.write_text(json.dumps(...) + '\n') -- it builds the payload before the file is touched at all, so there is no window, and it reads as a simplification rather than a refactor.</li>
+<li>Consider a shared helper in qou_substrate so the fix is one import rather than 252 edits, then migrate incrementally.</li>
+</ol>
+<h2>Coordination</h2>
+<p>The truncating commit belongs to qou-4383 (in-progress, idle >24 h at the time of writing). Its SUBJECT is grouped-era |tr_M| by fingerprint, not witness I/O, and it did not notice the loss -- so scope does not overlap. But its sweep RE-RUNS PRODUCERS, so a re-run before this fix lands would re-truncate. Flagged on that PR.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

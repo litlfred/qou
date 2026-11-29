@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: a degraded witness environment block is sticky and the guard goes silent (qou-dc0n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dc0n",
+  "dcterms:title": "GAP: a degraded witness environment block is sticky and the guard goes silent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-23T13:41:28Z",
+  "dcterms:modified": "2026-08-23T13:41:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dc0n--gap-a-degraded-witness-environment-block-is-sticky.md"
+  },
+  "dcterms:description": "## Measured 2026-08-23 (found while fixing `qou-a9li` on PR #5494)\n\n`WitnessBuilder.save` refreshes `computedAt` but **preserves the on-disk\n`environment` block** when the payload is unchanged. The staleness guard\ncompares the freshly-collected environment against **what is on disk** —\nso once a weak record has been written, re-running with the libraries\nrestored does not repair it, and the guard **stops warning**.\n\nObserved sequence, all on `reeb-g-structural-identity.witness.json`:\n\n| step | env recorded | guard |\n|---|---|---|\n| run in a container missing clarabel/numpy/scipy, mpmath 1.3.0 | full block preserved (payload unchanged) | ⚠ warns |\n| payload changed (my tolerance fix) → fresh write | **degraded**: numpy/scipy/clarabel dropped, mpmath 1.3.0 | ⚠ warns |\n| `pip install` the recorded libs, re-run | **still degraded** — block preserved, only `computedAt` moved | **silent** |\n| `rm` the witness, re-run | full block restored, matches the replaced copy byte-for-byte | silent (correctly) |\n\n**Why it matters.** The guard's own advice is *\"install it and re-run\nrather than committing the weaker record\"* — and following that advice\nverbatim does not work. Worse, the guard goes quiet at exactly the moment\nthe record is wrong, so an agent that follows the instruction and re-runs\ngets a clean run and commits degraded provenance believing it was fixed.\n\n**Workaround today:** delete the witness before re-running, not just\nre-run. `computedAt` moving while `environment` does not is the tell.\n\n**Not fixed here** — this is `qou_substrate/witness.py` behaviour and\nbelongs in its own change, not on a q₀ re-pin PR. Candidate fixes: refresh\n`environment` whenever it is collected regardless of payload equality, or\nhave the guard compare against the *incoming* collection rather than the\non-disk copy, or refuse to preserve a block that is a strict subset of the\none it replaces.\n\nRelated: `qou-a9li` (where it surfaced), and the `q0-anchor-consistency-audit`\nwitness on PR #5494, which was declined for the same degraded-provenance\nreason before this mechanism was understood.\n\n## FIXED 2026-08-23 — `environment` is now monotonic\n\n`tools/qou-substrate/python/qou_substrate/witness.py`. Root cause located\nexactly: `save()`'s preserve branch **returns above**\n`_check_environment_regression`, and `environment` is in\n`_EPHEMERAL_META_FIELDS`, so a witness differing *only* in that block counts\nas substantively equal and takes that branch — discarding the fresh block and\nskipping the guard in one move.\n\nThe masking is deliberate and correct for *lateral* changes (a 3.11↔3.12\nruntime swap should not rewrite an identical witness). What it also swallowed\nwas the two non-lateral directions. Fix keeps the anti-churn intent and makes\nthe block monotonic:\n\n| new vs on-disk | before | now |\n|---|---|---|\n| stronger (repair) | discarded, file kept weak | **written** — provenance recovered |\n| weaker | kept, **silent** | kept, **warned** |\n| lateral / equal | preserved silently | preserved silently (unchanged) |\n\n`_environment_is_repair` requires *nothing dropped, nothing downgraded, and at\nleast one add or upgrade*. Mixed (drops one, adds another) counts as a\n**regression**, not a repair — losing a recorded library is provenance damage\nwhatever arrived with it.\n\n**Monotonicity is what keeps the CI drift loop from coming back.** Only upward\nmoves write, so two containers alternating cannot ping-pong the file: the\nweaker one never writes, and a repair is idempotent once applied. Pinned by\n`test_repair_is_idempotent_so_two_containers_cannot_ping_pong`.\n\n**Proved against both versions through the public `save()` API** (the unit\ntests import the new helpers, so they cannot run on the old code and prove\nnothing by themselves). Same three-step sequence measured on\n`reeb-g-structural-identity`:\n\n```\nORIGINAL: REPAIR FAILED: re-running with libs restored left ['mpmath','python']   exit 1\nFIXED:    ALL OK                                                                  exit 0\n```\n\n**One correction to this bean's original write-up.** It implied the old code\ndegraded the block on the preserve path. It does not — the preserve branch\nkept the on-disk copy in both versions. The old defects were precisely (a) the\nrepair was impossible and (b) the regression was silent. The degraded *write*\nhappens on the other path, when the payload also changed, and that behaviour is\nunchanged: the block should describe the run that produced the numbers.\n\nTests: `tools/qou-substrate/tests/test_environment_block_repair.py` (6).\nFull suite 86 passed · vendor sync in sync.\n\n`computations/substrate/witness_base.py` is a pure re-export shim over this\nmodule, so there is no second copy to fix and the qou-mass vendored path picks\nthe fix up for free — checked, because AGENTS.md records that this mirror once\ndrifted badly enough to mask the very defect its test existed to catch."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dc0n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: a degraded witness environment block is sticky and the guard goes silent</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dc0n--gap-a-degraded-witness-environment-block-is-sticky.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dc0n--gap-a-degraded-witness-environment-block-is-sticky.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dc0n</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T13:41:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T13:41:28Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-08-23 (found while fixing <code>qou-a9li</code> on PR #5494)</h2>
+<p><code>WitnessBuilder.save</code> refreshes <code>computedAt</code> but <strong>preserves the on-disk
+<code>environment</code> block</strong> when the payload is unchanged. The staleness guard
+compares the freshly-collected environment against <strong>what is on disk</strong> —
+so once a weak record has been written, re-running with the libraries
+restored does not repair it, and the guard <strong>stops warning</strong>.</p>
+<p>Observed sequence, all on <code>reeb-g-structural-identity.witness.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>env recorded</th>
+<th>guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run in a container missing clarabel/numpy/scipy, mpmath 1.3.0</td>
+<td>full block preserved (payload unchanged)</td>
+<td>⚠ warns</td>
+</tr>
+<tr>
+<td>payload changed (my tolerance fix) → fresh write</td>
+<td><strong>degraded</strong>: numpy/scipy/clarabel dropped, mpmath 1.3.0</td>
+<td>⚠ warns</td>
+</tr>
+<tr>
+<td><code>pip install</code> the recorded libs, re-run</td>
+<td><strong>still degraded</strong> — block preserved, only <code>computedAt</code> moved</td>
+<td><strong>silent</strong></td>
+</tr>
+<tr>
+<td><code>rm</code> the witness, re-run</td>
+<td>full block restored, matches the replaced copy byte-for-byte</td>
+<td>silent (correctly)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters.</strong> The guard's own advice is <em>"install it and re-run
+rather than committing the weaker record"</em> — and following that advice
+verbatim does not work. Worse, the guard goes quiet at exactly the moment
+the record is wrong, so an agent that follows the instruction and re-runs
+gets a clean run and commits degraded provenance believing it was fixed.</p>
+<p><strong>Workaround today:</strong> delete the witness before re-running, not just
+re-run. <code>computedAt</code> moving while <code>environment</code> does not is the tell.</p>
+<p><strong>Not fixed here</strong> — this is <code>qou_substrate/witness.py</code> behaviour and
+belongs in its own change, not on a q₀ re-pin PR. Candidate fixes: refresh
+<code>environment</code> whenever it is collected regardless of payload equality, or
+have the guard compare against the <em>incoming</em> collection rather than the
+on-disk copy, or refuse to preserve a block that is a strict subset of the
+one it replaces.</p>
+<p>Related: <code>qou-a9li</code> (where it surfaced), and the <code>q0-anchor-consistency-audit</code>
+witness on PR #5494, which was declined for the same degraded-provenance
+reason before this mechanism was understood.</p>
+<h2>FIXED 2026-08-23 — <code>environment</code> is now monotonic</h2>
+<p><code>tools/qou-substrate/python/qou_substrate/witness.py</code>. Root cause located
+exactly: <code>save()</code>'s preserve branch <strong>returns above</strong>
+<code>_check_environment_regression</code>, and <code>environment</code> is in
+<code>_EPHEMERAL_META_FIELDS</code>, so a witness differing <em>only</em> in that block counts
+as substantively equal and takes that branch — discarding the fresh block and
+skipping the guard in one move.</p>
+<p>The masking is deliberate and correct for <em>lateral</em> changes (a 3.11↔3.12
+runtime swap should not rewrite an identical witness). What it also swallowed
+was the two non-lateral directions. Fix keeps the anti-churn intent and makes
+the block monotonic:</p>
+<table>
+<thead>
+<tr>
+<th>new vs on-disk</th>
+<th>before</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stronger (repair)</td>
+<td>discarded, file kept weak</td>
+<td><strong>written</strong> — provenance recovered</td>
+</tr>
+<tr>
+<td>weaker</td>
+<td>kept, <strong>silent</strong></td>
+<td>kept, <strong>warned</strong></td>
+</tr>
+<tr>
+<td>lateral / equal</td>
+<td>preserved silently</td>
+<td>preserved silently (unchanged)</td>
+</tr>
+</tbody>
+</table>
+<p><code>_environment_is_repair</code> requires <em>nothing dropped, nothing downgraded, and at
+least one add or upgrade</em>. Mixed (drops one, adds another) counts as a
+<strong>regression</strong>, not a repair — losing a recorded library is provenance damage
+whatever arrived with it.</p>
+<p><strong>Monotonicity is what keeps the CI drift loop from coming back.</strong> Only upward
+moves write, so two containers alternating cannot ping-pong the file: the
+weaker one never writes, and a repair is idempotent once applied. Pinned by
+<code>test_repair_is_idempotent_so_two_containers_cannot_ping_pong</code>.</p>
+<p><strong>Proved against both versions through the public <code>save()</code> API</strong> (the unit
+tests import the new helpers, so they cannot run on the old code and prove
+nothing by themselves). Same three-step sequence measured on
+<code>reeb-g-structural-identity</code>:</p>
+<pre><code>ORIGINAL: REPAIR FAILED: re-running with libs restored left ['mpmath','python']   exit 1
+FIXED:    ALL OK                                                                  exit 0
+</code></pre>
+<p><strong>One correction to this bean's original write-up.</strong> It implied the old code
+degraded the block on the preserve path. It does not — the preserve branch
+kept the on-disk copy in both versions. The old defects were precisely (a) the
+repair was impossible and (b) the regression was silent. The degraded <em>write</em>
+happens on the other path, when the payload also changed, and that behaviour is
+unchanged: the block should describe the run that produced the numbers.</p>
+<p>Tests: <code>tools/qou-substrate/tests/test_environment_block_repair.py</code> (6).
+Full suite 86 passed · vendor sync in sync.</p>
+<p><code>computations/substrate/witness_base.py</code> is a pure re-export shim over this
+module, so there is no second copy to fix and the qou-mass vendored path picks
+the fix up for free — checked, because AGENTS.md records that this mirror once
+drifted badly enough to mask the very defect its test existed to catch.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uses[] dependency cycles: 20 independent, not 69 — 16 are mutual pairs (dcy4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "dcy4",
+  "dcterms:title": "uses[] dependency cycles: 20 independent, not 69 — 16 are mutual pairs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T13:46:44Z",
+  "dcterms:modified": "2026-11-24T13:43:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hqo3/",
+    "dcterms:identifier": "qou-hqo3",
+    "dcterms:title": "uses[] / forward-ref / dangling-ref structure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dcy4--uses-dependency-cycles-20-independent-not-69.md"
+  },
+  "dcterms:description": "`detangler-no-dependency-cycle` reports **69 failing blocks**, surfaced when the\ndetangler axis went live in #4867 (it had returned `n/a` almost everywhere\nbefore, so these had never been triaged).\n\n**69 reports is not 69 problems.** Every block sitting on a cycle reports the\nsame cycle. Building the graph from the reported chains and running Tarjan:\n\n| | count |\n|---|---|\n| failing blocks (reports) | 69 |\n| distinct nodes involved | 69 |\n| **true independent cycles (SCCs)** | **20** |\n\nSizes: one 14-node SCC, one 9-node, three 4-node, four 3-node, and eleven\n2-node.\n\n## Why this is unambiguous, unlike the forward-ref backlog\n\nThe sibling finding — 294 `detangler-no-forward-ref` edges — turns on an\neditorial question: whether a long-range `uses[]` edge means \"the reader must\nhave read this first\" or is being used loosely as \"related to\". That needs an\nowner ruling before it is actionable.\n\n**A cycle needs no such ruling.** If A requires B and B requires A, there is no\nreading order that satisfies both, under either interpretation of `uses[]`. All\n20 are defects.\n\n## Cheapest first: 16 mutual pairs\n\nEach is a single either/or — one direction is the real prerequisite, the other\nis backwards or should not be a `uses[]` edge at all:\n\n- `conj:bring-hyperbolic-knot-bloch-decomposition` <-> `prop:em-coupling-bring-zero-mode`\n- `conj:crossing-graded-mass-expansion` <-> `conj:lifted-crossing-locality`\n- `def:adelic-substrate` <-> `def:classical-limit-functor`\n- `def:classical-limit-functor` <-> `def:classical-limit-obstruction`\n- `def:q-flat-connection` <-> `def:q-local-system`\n- `prop:braiding-eigenvalue-extraction` <-> `prop:tannaka-krein-reconstruction`\n- `prop:explicit-central-idempotent` <-> `prop:hecke-baer-star-generic`\n- `prop:graded-hecke-energy-truncation-bound` <-> `rem:mass-spectrum-generating-function`\n- `prop:hecke-convergence-bound` <-> `rem:body-asymptotics-catalog`\n- `prop:pn-averaging-uniqueness` <-> `thm:averaging-resonance-rule`\n- `prop:q-beta-categorical-precision-ladder` <-> `prop:tau-M-asymptotic-rep-theory`\n- `prop:spectral-chart-correspondence` <-> `rem:affine-chart-origin-of-i-and-q`\n- `rem:hausdorff-dimension-classical-comparison` <-> `rem:hausdorff-dimension-recurrence`\n- `rem:hyperbolic-overlap-saturation` <-> `rem:townsend-biot-savart-strain`\n- `rem:information-theoretic-time-arrow` <-> `rem:information-theoretic-time-properties`\n- `rem:information-theoretic-time-julia-microscopic` <-> `rem:information-theoretic-time-properties`\n\nNote `rem:information-theoretic-time-properties` appears in two of them, and\n`def:classical-limit-functor` in two — those two blocks are worth reading first.\n\n## Highest-leverage edges in the larger SCCs\n\nEdge frequency across all reported cycles. Cutting the top four breaks the\n14-node component:\n\n| appears in | edge |\n|---|---|\n| 14 | `prop:q-beta-categorical-precision-ladder` -> `prop:tau-M-asymptotic-rep-theory` |\n| 12 | `rem:markov-trace-inductive-limit` -> `rem:braid-group-n-strand` |\n| 12 | `prop:tau-M-asymptotic-rep-theory` -> `prop:q-beta-c-k-recursion-from-habiro-q-difference` |\n| 12 | `prop:q-beta-c-k-recursion-from-habiro-q-difference` -> `rem:markov-trace-inductive-limit` |\n| 9 | `rem:knot-particle-dictionary` -> `rem:building-block-knots` |\n| 9 | `rem:building-block-knots` -> `def:antineutrino-knot` |\n| 9 | `def:antineutrino-knot` -> `prop:parity-violation-skein` |\n| 9 | `prop:parity-violation-skein` -> `def:beta-decay-skein` |\n\nThe 9-node beta-decay/particle component is a single cycle through\n`rem:knot-particle-dictionary` -> `rem:building-block-knots` ->\n`def:antineutrino-knot` -> `prop:parity-violation-skein` -> `def:beta-decay-skein`.\n\n## Not done here, deliberately\n\n`uses[]` is authored editorial content — the agent/human-maintained reader\nrelation, not the machine-derived `lean.ref` graph. Per AGENTS.md it is the\nsignal every ordering metric is computed from, and #4673 left it to the owner on\nthe same grounds. This bean is the diagnosis; the edge-direction calls are the\nowner's.\n\nReproduce: parse `detangler-no-dependency-cycle` evidence out of\n`folio/quantum-observable-universe/**/*.qa.json`, split each chain on `->`,\nbuild the digraph, run Tarjan for SCCs with more than one node.\n\nClosed post-merge: landed on origin/main in PR #9342 (74429fd5f00)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/dcy4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>uses[] dependency cycles: 20 independent, not 69 — 16 are mutual pairs</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dcy4--uses-dependency-cycles-20-independent-not-69.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/dcy4--uses-dependency-cycles-20-independent-not-69.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>dcy4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T13:46:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:43:46Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>detangler-no-dependency-cycle</code> reports <strong>69 failing blocks</strong>, surfaced when the
+detangler axis went live in #4867 (it had returned <code>n/a</code> almost everywhere
+before, so these had never been triaged).</p>
+<p><strong>69 reports is not 69 problems.</strong> Every block sitting on a cycle reports the
+same cycle. Building the graph from the reported chains and running Tarjan:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>failing blocks (reports)</td>
+<td>69</td>
+</tr>
+<tr>
+<td>distinct nodes involved</td>
+<td>69</td>
+</tr>
+<tr>
+<td><strong>true independent cycles (SCCs)</strong></td>
+<td><strong>20</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sizes: one 14-node SCC, one 9-node, three 4-node, four 3-node, and eleven
+2-node.</p>
+<h2>Why this is unambiguous, unlike the forward-ref backlog</h2>
+<p>The sibling finding — 294 <code>detangler-no-forward-ref</code> edges — turns on an
+editorial question: whether a long-range <code>uses[]</code> edge means "the reader must
+have read this first" or is being used loosely as "related to". That needs an
+owner ruling before it is actionable.</p>
+<p><strong>A cycle needs no such ruling.</strong> If A requires B and B requires A, there is no
+reading order that satisfies both, under either interpretation of <code>uses[]</code>. All
+20 are defects.</p>
+<h2>Cheapest first: 16 mutual pairs</h2>
+<p>Each is a single either/or — one direction is the real prerequisite, the other
+is backwards or should not be a <code>uses[]</code> edge at all:</p>
+<ul>
+<li><code>conj:bring-hyperbolic-knot-bloch-decomposition</code> &#x3C;-> <code>prop:em-coupling-bring-zero-mode</code></li>
+<li><code>conj:crossing-graded-mass-expansion</code> &#x3C;-> <code>conj:lifted-crossing-locality</code></li>
+<li><code>def:adelic-substrate</code> &#x3C;-> <code>def:classical-limit-functor</code></li>
+<li><code>def:classical-limit-functor</code> &#x3C;-> <code>def:classical-limit-obstruction</code></li>
+<li><code>def:q-flat-connection</code> &#x3C;-> <code>def:q-local-system</code></li>
+<li><code>prop:braiding-eigenvalue-extraction</code> &#x3C;-> <code>prop:tannaka-krein-reconstruction</code></li>
+<li><code>prop:explicit-central-idempotent</code> &#x3C;-> <code>prop:hecke-baer-star-generic</code></li>
+<li><code>prop:graded-hecke-energy-truncation-bound</code> &#x3C;-> <code>rem:mass-spectrum-generating-function</code></li>
+<li><code>prop:hecke-convergence-bound</code> &#x3C;-> <code>rem:body-asymptotics-catalog</code></li>
+<li><code>prop:pn-averaging-uniqueness</code> &#x3C;-> <code>thm:averaging-resonance-rule</code></li>
+<li><code>prop:q-beta-categorical-precision-ladder</code> &#x3C;-> <code>prop:tau-M-asymptotic-rep-theory</code></li>
+<li><code>prop:spectral-chart-correspondence</code> &#x3C;-> <code>rem:affine-chart-origin-of-i-and-q</code></li>
+<li><code>rem:hausdorff-dimension-classical-comparison</code> &#x3C;-> <code>rem:hausdorff-dimension-recurrence</code></li>
+<li><code>rem:hyperbolic-overlap-saturation</code> &#x3C;-> <code>rem:townsend-biot-savart-strain</code></li>
+<li><code>rem:information-theoretic-time-arrow</code> &#x3C;-> <code>rem:information-theoretic-time-properties</code></li>
+<li><code>rem:information-theoretic-time-julia-microscopic</code> &#x3C;-> <code>rem:information-theoretic-time-properties</code></li>
+</ul>
+<p>Note <code>rem:information-theoretic-time-properties</code> appears in two of them, and
+<code>def:classical-limit-functor</code> in two — those two blocks are worth reading first.</p>
+<h2>Highest-leverage edges in the larger SCCs</h2>
+<p>Edge frequency across all reported cycles. Cutting the top four breaks the
+14-node component:</p>
+<table>
+<thead>
+<tr>
+<th>appears in</th>
+<th>edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td><code>prop:q-beta-categorical-precision-ladder</code> -> <code>prop:tau-M-asymptotic-rep-theory</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>rem:markov-trace-inductive-limit</code> -> <code>rem:braid-group-n-strand</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>prop:tau-M-asymptotic-rep-theory</code> -> <code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code> -> <code>rem:markov-trace-inductive-limit</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>rem:knot-particle-dictionary</code> -> <code>rem:building-block-knots</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>rem:building-block-knots</code> -> <code>def:antineutrino-knot</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>def:antineutrino-knot</code> -> <code>prop:parity-violation-skein</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>prop:parity-violation-skein</code> -> <code>def:beta-decay-skein</code></td>
+</tr>
+</tbody>
+</table>
+<p>The 9-node beta-decay/particle component is a single cycle through
+<code>rem:knot-particle-dictionary</code> -> <code>rem:building-block-knots</code> ->
+<code>def:antineutrino-knot</code> -> <code>prop:parity-violation-skein</code> -> <code>def:beta-decay-skein</code>.</p>
+<h2>Not done here, deliberately</h2>
+<p><code>uses[]</code> is authored editorial content — the agent/human-maintained reader
+relation, not the machine-derived <code>lean.ref</code> graph. Per AGENTS.md it is the
+signal every ordering metric is computed from, and #4673 left it to the owner on
+the same grounds. This bean is the diagnosis; the edge-direction calls are the
+owner's.</p>
+<p>Reproduce: parse <code>detangler-no-dependency-cycle</code> evidence out of
+<code>folio/quantum-observable-universe/**/*.qa.json</code>, split each chain on <code>-></code>,
+build the digraph, run Tarjan for SCCs with more than one node.</p>
+<p>Closed post-merge: landed on origin/main in PR #9342 (74429fd5f00).</p>
+
+</section>
+</body>
+</html>

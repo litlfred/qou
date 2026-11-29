@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: canonical-ordering-dof witness is genuinely self-stale on scriptHash (producer re-run needed) (qou-zv2l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zv2l",
+  "dcterms:title": "GAP: canonical-ordering-dof witness is genuinely self-stale on scriptHash (producer re-run needed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T12:56:59Z",
+  "dcterms:modified": "2026-11-24T09:20:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zv2l--gap-canonical-ordering-dof-witness-is-genuinely-se.md"
+  },
+  "dcterms:description": "Found incidentally while auditing `qou-wsha` (the `scriptCommitSha`\nstaleness re-key), not by a targeted sweep.\n\n`computations/probes/canonical-ordering-dof.witness.json` is **genuinely\nself-stale**: its recorded `scriptHash` does not match the current bytes of\nits producer, so the producer was edited after the witness was generated.\n\n    witness  computations/probes/canonical-ordering-dof.witness.json\n    producer computations/probes/canonical_ordering_dof_probe.py\n    scriptHash  recorded=87418d646ff1  current=894cafe018ee   -> STALE\n\nThis is the real thing, distinct from the `scriptCommitSha` false positives\nin `qou-wsha` — `witness_dependency_drift.py --self-strict` would flag it,\nand it is exactly the class of drift the idle-pass witness budget exists to\ndrain.\n\n**Not fixed here.** Refreshing it means re-running the producer, which is a\ncompute action outside the scope of a docs-currency PR, and the witness\nbudget rule (≤ 3 per idle pass) wants it claimed deliberately rather than\nridden along. Next agent: re-run the producer per the compute-audit\nlong-compute logging discipline (`2>&1 | tee /tmp/<script>.log`) and commit\nthe refreshed witness with a `chore(witness)` message naming the producer.\n\nScope note: this is one witness, from the n=3 reliably-measurable sample of a\nshallow clone — **not** a claim about the corpus-wide self-staleness backlog,\nwhich was not measured.\n\n## REFINEMENT (agent-4912 session, 2026-08-10, before merging #4931)\n\n**The staleness is REAL but COMMENT-ONLY.**\n\n```\ngit diff f471f7f46ff5 -- computations/probes/canonical_ordering_dof_probe.py\n  -> 21 insertions, 0 deletions; EVERY added line is a '#' comment\n```\n\nThe added block is the `STALE — CONVENTION C, pending pass 2 (bean qou-eea0)`\nnote explaining why `part6_crosscheck` is deliberately left red. The producer's\nexecutable content is unchanged, so a re-run yields a **byte-identical payload**.\n\nConsequences for whoever drains this:\n\n1. **The refresh is a formality, not a recompute.** `durationMs=3` on the\n   recorded witness — trivially cheap. Just re-run and commit.\n2. **`allPassed: false` is BY DESIGN** — it is the red cross-check the comment\n   block documents. Do NOT \"fix\" the red assertion while refreshing; silencing\n   it is the exact failure that comment warns against.\n3. **Generalised into the idle-backlog policy on #4931.** `scriptHash` is a\n   whole-file hash, so comment/docstring-only edits drift it with no payload\n   change. Both sites now say: diff the producer before re-running it. Cheap\n   probes re-run; expensive producers with a comment-only diff get a bean\n   rather than the idle pass.\n\nStill open: #4931 stayed docs-only, so the witness itself is **not** refreshed.\n\n## DRAINED 2026-08-10 — PR #4935\n\nProducer re-run landed. **The comment-only prediction was confirmed\nempirically**: every non-metadata key equal, `assertions` equal, `data` equal.\nOnly `scriptHash` (`87418d646ff1` → `894cafe018ee`) and `scriptCommitSha`\nmoved. `allPassed: false` (21/22) preserved deliberately — it is the red\ncross-check the added comment block documents.\n\n**Correction to the refinement above:** I read `durationMs: 3` as \"3 ms probe\".\nThat field is not wall time — the probe takes **46 s** (`durationMs` itself went\n3 → 6). Cheap either way, so the \"just re-run it\" call was right, but the\nnumber was wrong.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Round 56 Implementation (PR #8333)\n- Implemented on branch `claude/round56-trd0-9nnz-fixes` (commit `e33bff7d43b72a19e618441a16ae41a21af05e0e`, https://github.com/litlfred/qou/pull/8333).\n\n## 2026-11-22 — note (bean-hygiene wave 2): drained once, self-stale again\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `3c4c98fccf3`.\n\nThe drift this bean was filed for was drained by PR #4935. Measured today it has drifted again: `computations/probes/canonical-ordering-dof.witness.json` records `scriptHash 90067a088722`, the live `canonical_ordering_dof_probe.py` hashes to `ae5c62009a63`. Not refreshed here (witness refreshes are outside this hygiene pass; see AGENTS.md \"diff the producer first\"). Left open because the title is true again.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zv2l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: canonical-ordering-dof witness is genuinely self-stale on scriptHash (producer re-run needed)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zv2l--gap-canonical-ordering-dof-witness-is-genuinely-se.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zv2l--gap-canonical-ordering-dof-witness-is-genuinely-se.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zv2l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T12:56:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:20:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found incidentally while auditing <code>qou-wsha</code> (the <code>scriptCommitSha</code>
+staleness re-key), not by a targeted sweep.</p>
+<p><code>computations/probes/canonical-ordering-dof.witness.json</code> is <strong>genuinely
+self-stale</strong>: its recorded <code>scriptHash</code> does not match the current bytes of
+its producer, so the producer was edited after the witness was generated.</p>
+<pre><code>witness  computations/probes/canonical-ordering-dof.witness.json
+producer computations/probes/canonical_ordering_dof_probe.py
+scriptHash  recorded=87418d646ff1  current=894cafe018ee   -> STALE
+</code></pre>
+<p>This is the real thing, distinct from the <code>scriptCommitSha</code> false positives
+in <code>qou-wsha</code> — <code>witness_dependency_drift.py --self-strict</code> would flag it,
+and it is exactly the class of drift the idle-pass witness budget exists to
+drain.</p>
+<p><strong>Not fixed here.</strong> Refreshing it means re-running the producer, which is a
+compute action outside the scope of a docs-currency PR, and the witness
+budget rule (≤ 3 per idle pass) wants it claimed deliberately rather than
+ridden along. Next agent: re-run the producer per the compute-audit
+long-compute logging discipline (<code>2>&#x26;1 | tee /tmp/&#x3C;script>.log</code>) and commit
+the refreshed witness with a <code>chore(witness)</code> message naming the producer.</p>
+<p>Scope note: this is one witness, from the n=3 reliably-measurable sample of a
+shallow clone — <strong>not</strong> a claim about the corpus-wide self-staleness backlog,
+which was not measured.</p>
+<h2>REFINEMENT (agent-4912 session, 2026-08-10, before merging #4931)</h2>
+<p><strong>The staleness is REAL but COMMENT-ONLY.</strong></p>
+<pre><code>git diff f471f7f46ff5 -- computations/probes/canonical_ordering_dof_probe.py
+  -> 21 insertions, 0 deletions; EVERY added line is a '#' comment
+</code></pre>
+<p>The added block is the <code>STALE — CONVENTION C, pending pass 2 (bean qou-eea0)</code>
+note explaining why <code>part6_crosscheck</code> is deliberately left red. The producer's
+executable content is unchanged, so a re-run yields a <strong>byte-identical payload</strong>.</p>
+<p>Consequences for whoever drains this:</p>
+<ol>
+<li><strong>The refresh is a formality, not a recompute.</strong> <code>durationMs=3</code> on the
+recorded witness — trivially cheap. Just re-run and commit.</li>
+<li><strong><code>allPassed: false</code> is BY DESIGN</strong> — it is the red cross-check the comment
+block documents. Do NOT "fix" the red assertion while refreshing; silencing
+it is the exact failure that comment warns against.</li>
+<li><strong>Generalised into the idle-backlog policy on #4931.</strong> <code>scriptHash</code> is a
+whole-file hash, so comment/docstring-only edits drift it with no payload
+change. Both sites now say: diff the producer before re-running it. Cheap
+probes re-run; expensive producers with a comment-only diff get a bean
+rather than the idle pass.</li>
+</ol>
+<p>Still open: #4931 stayed docs-only, so the witness itself is <strong>not</strong> refreshed.</p>
+<h2>DRAINED 2026-08-10 — PR #4935</h2>
+<p>Producer re-run landed. <strong>The comment-only prediction was confirmed
+empirically</strong>: every non-metadata key equal, <code>assertions</code> equal, <code>data</code> equal.
+Only <code>scriptHash</code> (<code>87418d646ff1</code> → <code>894cafe018ee</code>) and <code>scriptCommitSha</code>
+moved. <code>allPassed: false</code> (21/22) preserved deliberately — it is the red
+cross-check the added comment block documents.</p>
+<p><strong>Correction to the refinement above:</strong> I read <code>durationMs: 3</code> as "3 ms probe".
+That field is not wall time — the probe takes <strong>46 s</strong> (<code>durationMs</code> itself went
+3 → 6). Cheap either way, so the "just re-run it" call was right, but the
+number was wrong.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 56 Implementation (PR #8333)</h2>
+<ul>
+<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
+</ul>
+<h2>2026-11-22 — note (bean-hygiene wave 2): drained once, self-stale again</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
+<p>The drift this bean was filed for was drained by PR #4935. Measured today it has drifted again: <code>computations/probes/canonical-ordering-dof.witness.json</code> records <code>scriptHash 90067a088722</code>, the live <code>canonical_ordering_dof_probe.py</code> hashes to <code>ae5c62009a63</code>. Not refreshed here (witness refreshes are outside this hygiene pass; see AGENTS.md "diff the producer first"). Left open because the title is true again.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+
+</section>
+</body>
+</html>

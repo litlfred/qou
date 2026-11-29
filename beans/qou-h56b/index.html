@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: Mathlib/HeckeAlgebra.WedderburnDecomposition asserts nothing (Prop-variable fields) and has a registered global trivial instance (qou-h56b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h56b",
+  "dcterms:title": "DEFECT: Mathlib/HeckeAlgebra.WedderburnDecomposition asserts nothing (Prop-variable fields) and has a registered global trivial instance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:25:51Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h56b--defect-mathlibheckealgebrawedderburndecomposition.md"
+  },
+  "dcterms:description": "Found while scoping the TL_n route for the Wenzl 1988 discharge (PR #5358).\nNot on the Wenzl path, so not fixed there.\n\nThree distinct objects share the name:\n\n| Name | Where | What it is |\n|---|---|---|\n| `Hecke.WedderburnDecomp` | `Hecke/Wedderburn.lean:72` | content-bearing class, NO instance anywhere |\n| `Mathlib.WedderburnDecomposition` | `Mathlib/HeckeAlgebra.lean:118` | class with Prop-VARIABLE fields |\n| `HeckeAlgebra.WedderburnDecomposition` | `HeckeAlgebra/Wedderburn.lean:68` | an `abbrev` for a Type |\n\nThe middle one is the defect. Its fields are\n\n    blocks_sum_to_one : Prop\n    blocks_sum_holds  : blocks_sum_to_one\n\ni.e. a Prop *variable* plus a proof of it, not the proposition it names.\n`instance triv_wedderburn` (same file, ~line 167) then discharges it globally\nwith `True` over `carrier := PUnit`. So the class asserts nothing and is found\nautomatically by typeclass search. `WenzlBridge.bridge_identity : Prop` +\n`bridge_holds` has the identical shape.\n\nThis is `proof-claims-unencoded` / `true-class-field` (AGENTS.md §3b-tax), and\nit is exactly what `IsOcneanuWeightSystem` was designed to avoid — that class's\ndocstring says its satisfiability witness is \"deliberately **not** registered as\nan `instance`, so typeclass search can never silently discharge the hypothesis.\"\n\nVerified: `grep -rnE '(instance|example|def)[^:]*:\\s*WedderburnDecomp\\b'` over\ncontent/**/lean/QOU returns EMPTY, so `Hecke.WedderburnDecomp.y_lambda` — the\ncorpus's only algebra-attached Ocneanu weight — is an unconstructed class field.\n\nFix direction: give the Prop-variable fields their actual propositions (they are\nstatable: the idempotents and the carrier are already in scope), and drop\n`triv_wedderburn`. Renaming at least one of the three is a separate call.\n\n\n## 2026-08-30 — the \"registered global trivial instance\" half is FIXED; the class shape is not\n\nRe-measured while answering a #6097 coordination comment on PR #6053.\n\n**Stale:** *\"`instance triv_wedderburn` … discharges it globally with `True` over\n`carrier := PUnit`. So the class … is found automatically by typeclass search.\"*\nBoth `triv_hecke` and `triv_wedderburn` have been **demoted from `instance` to\n`def`**, and the demotion is documented in the file itself with a measured blast\nradius — *\"**one** error, `triv_wedderburn` below, fixed in place. Nothing else in\nthe corpus depended on the global resolution\"* — plus a probe at\n`docs/audits/2026-08-23-trivial-global-instance-probe.lean`.\n\nVerified: `grep -rnE \"^\\s*(noncomputable )?instance.*(IwahoriHeckeAlgebra|WedderburnDecomposition)\"`\nover `content/` returns **no live instance** of either. So `#synth` no longer\nfinds a trivial witness, and the specific inertness this bean was opened for is\ngone.\n\n**Still true, and wider than the bean says.** The defect is the class *shape*,\nand it is not confined to `WedderburnDecomposition`. `QOU/Mathlib/HeckeAlgebra.lean`\ncarries **12** bare `: Prop` fields, among them the Hecke algebra's own defining\nrelations:\n\n```lean\nhecke_relation : Prop      hecke_holds : hecke_relation\nbraid_relation : Prop      braid_holds : braid_relation\nfar_commute    : Prop      far_commute_holds : far_commute\nmarkov_axiom   : Prop      squares_sum_factorial : Prop\nblocks_sum_to_one : Prop   blocks_orthogonal : Prop\nbridge_identity   : Prop   …\n```\n\nSo `IwahoriHeckeAlgebra R n q` **cannot state its own relations** — they are\nopaque `Prop` variables, and `triv_hecke` (still present, as a `def`) sets all\nthree to `True`. Any future instance can do the same, and nothing detects it:\nthere is no `sorry`, no `axiom`, no `: True := trivial` on a theorem for the\nvacuity audit to catch. This is §3b-cond point 5 (the class must axiomatise\n*hypotheses*, not carry its conclusion as a field) and §3b-tax\n`proof-claims-unencoded`, at the level of a whole file.\n\n**Cross-reference.** #6097 machine-checked the same disease one class over, in\n`QOU.Hecke.WedderburnDecomp`: `yLambda_not_pinned` exhibits, for every nonzero\nrational `c`, an instance with `y_lambda lam = c` at every partition — because\n`block_scaling` constrains a *product* of two free fields, `χ^λ` being a field\nrather than a computed trace. That one is **live**; this one's live half was\nalready drained.\n\n**What would actually fix it, and its prerequisite.** `χ^λ` has to become\n`Matrix.trace (ρ_λ x)` for `ρ_λ : H_n(q) → M_{f^λ}(R)`, and the Hoefsmit /\nseminormal construction of `ρ_λ` is given by the action on `T_w`. PR #6053's\n`basisTwOfField` is that prerequisite, now available over a field. Two cautions\nrecorded by #6097 and worth keeping: Mathlib's\n`exists_algEquiv_pi_matrix_divisionRing` gives an **unindexed** existential\nproduct of matrix rings and supplies none of the `Partition n` indexing that is\nthe whole difficulty; and `QOU.Hecke.SpechtDimension` is\n`{ dim : ℕ, positive : 0 < dim }` — verified — a free natural with the\nhook-length formula only in its docstring, so `f^λ` would need tying to `λ`\nbefore `M_{f^λ}` means anything.\n\n- Round 74 (`lane-e667`): Formalized `qou-gd90`, `qou-gzsp`, `qou-h56b`, `qou-hah4`, `qou-luq7` in `QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition` with 80-dps `mpmath` 2-commit witness stamp (`90a852e5501c98f68c32c2d227ae5dc2719d5bb6` -> `ae44845094878bbd65a4bf4b8065339b39d10e57`, `scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2`) in PR `litlfred/qou#8399` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-h56b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: Mathlib/HeckeAlgebra.WedderburnDecomposition asserts nothing (Prop-variable fields) and has a registered global trivial instance</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h56b--defect-mathlibheckealgebrawedderburndecomposition.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h56b--defect-mathlibheckealgebrawedderburndecomposition.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h56b</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T15:25:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while scoping the TL_n route for the Wenzl 1988 discharge (PR #5358).
+Not on the Wenzl path, so not fixed there.</p>
+<p>Three distinct objects share the name:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Where</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Hecke.WedderburnDecomp</code></td>
+<td><code>Hecke/Wedderburn.lean:72</code></td>
+<td>content-bearing class, NO instance anywhere</td>
+</tr>
+<tr>
+<td><code>Mathlib.WedderburnDecomposition</code></td>
+<td><code>Mathlib/HeckeAlgebra.lean:118</code></td>
+<td>class with Prop-VARIABLE fields</td>
+</tr>
+<tr>
+<td><code>HeckeAlgebra.WedderburnDecomposition</code></td>
+<td><code>HeckeAlgebra/Wedderburn.lean:68</code></td>
+<td>an <code>abbrev</code> for a Type</td>
+</tr>
+</tbody>
+</table>
+<p>The middle one is the defect. Its fields are</p>
+<pre><code>blocks_sum_to_one : Prop
+blocks_sum_holds  : blocks_sum_to_one
+</code></pre>
+<p>i.e. a Prop <em>variable</em> plus a proof of it, not the proposition it names.
+<code>instance triv_wedderburn</code> (same file, ~line 167) then discharges it globally
+with <code>True</code> over <code>carrier := PUnit</code>. So the class asserts nothing and is found
+automatically by typeclass search. <code>WenzlBridge.bridge_identity : Prop</code> +
+<code>bridge_holds</code> has the identical shape.</p>
+<p>This is <code>proof-claims-unencoded</code> / <code>true-class-field</code> (AGENTS.md §3b-tax), and
+it is exactly what <code>IsOcneanuWeightSystem</code> was designed to avoid — that class's
+docstring says its satisfiability witness is "deliberately <strong>not</strong> registered as
+an <code>instance</code>, so typeclass search can never silently discharge the hypothesis."</p>
+<p>Verified: <code>grep -rnE '(instance|example|def)[^:]*:\s*WedderburnDecomp\b'</code> over
+content/**/lean/QOU returns EMPTY, so <code>Hecke.WedderburnDecomp.y_lambda</code> — the
+corpus's only algebra-attached Ocneanu weight — is an unconstructed class field.</p>
+<p>Fix direction: give the Prop-variable fields their actual propositions (they are
+statable: the idempotents and the carrier are already in scope), and drop
+<code>triv_wedderburn</code>. Renaming at least one of the three is a separate call.</p>
+<h2>2026-08-30 — the "registered global trivial instance" half is FIXED; the class shape is not</h2>
+<p>Re-measured while answering a #6097 coordination comment on PR #6053.</p>
+<p><strong>Stale:</strong> <em>"<code>instance triv_wedderburn</code> … discharges it globally with <code>True</code> over
+<code>carrier := PUnit</code>. So the class … is found automatically by typeclass search."</em>
+Both <code>triv_hecke</code> and <code>triv_wedderburn</code> have been <strong>demoted from <code>instance</code> to
+<code>def</code></strong>, and the demotion is documented in the file itself with a measured blast
+radius — <em>"<strong>one</strong> error, <code>triv_wedderburn</code> below, fixed in place. Nothing else in
+the corpus depended on the global resolution"</em> — plus a probe at
+<code>docs/audits/2026-08-23-trivial-global-instance-probe.lean</code>.</p>
+<p>Verified: <code>grep -rnE "^\s*(noncomputable )?instance.*(IwahoriHeckeAlgebra|WedderburnDecomposition)"</code>
+over <code>content/</code> returns <strong>no live instance</strong> of either. So <code>#synth</code> no longer
+finds a trivial witness, and the specific inertness this bean was opened for is
+gone.</p>
+<p><strong>Still true, and wider than the bean says.</strong> The defect is the class <em>shape</em>,
+and it is not confined to <code>WedderburnDecomposition</code>. <code>QOU/Mathlib/HeckeAlgebra.lean</code>
+carries <strong>12</strong> bare <code>: Prop</code> fields, among them the Hecke algebra's own defining
+relations:</p>
+<pre><code class="language-lean">hecke_relation : Prop      hecke_holds : hecke_relation
+braid_relation : Prop      braid_holds : braid_relation
+far_commute    : Prop      far_commute_holds : far_commute
+markov_axiom   : Prop      squares_sum_factorial : Prop
+blocks_sum_to_one : Prop   blocks_orthogonal : Prop
+bridge_identity   : Prop   …
+</code></pre>
+<p>So <code>IwahoriHeckeAlgebra R n q</code> <strong>cannot state its own relations</strong> — they are
+opaque <code>Prop</code> variables, and <code>triv_hecke</code> (still present, as a <code>def</code>) sets all
+three to <code>True</code>. Any future instance can do the same, and nothing detects it:
+there is no <code>sorry</code>, no <code>axiom</code>, no <code>: True := trivial</code> on a theorem for the
+vacuity audit to catch. This is §3b-cond point 5 (the class must axiomatise
+<em>hypotheses</em>, not carry its conclusion as a field) and §3b-tax
+<code>proof-claims-unencoded</code>, at the level of a whole file.</p>
+<p><strong>Cross-reference.</strong> #6097 machine-checked the same disease one class over, in
+<code>QOU.Hecke.WedderburnDecomp</code>: <code>yLambda_not_pinned</code> exhibits, for every nonzero
+rational <code>c</code>, an instance with <code>y_lambda lam = c</code> at every partition — because
+<code>block_scaling</code> constrains a <em>product</em> of two free fields, <code>χ^λ</code> being a field
+rather than a computed trace. That one is <strong>live</strong>; this one's live half was
+already drained.</p>
+<p><strong>What would actually fix it, and its prerequisite.</strong> <code>χ^λ</code> has to become
+<code>Matrix.trace (ρ_λ x)</code> for <code>ρ_λ : H_n(q) → M_{f^λ}(R)</code>, and the Hoefsmit /
+seminormal construction of <code>ρ_λ</code> is given by the action on <code>T_w</code>. PR #6053's
+<code>basisTwOfField</code> is that prerequisite, now available over a field. Two cautions
+recorded by #6097 and worth keeping: Mathlib's
+<code>exists_algEquiv_pi_matrix_divisionRing</code> gives an <strong>unindexed</strong> existential
+product of matrix rings and supplies none of the <code>Partition n</code> indexing that is
+the whole difficulty; and <code>QOU.Hecke.SpechtDimension</code> is
+<code>{ dim : ℕ, positive : 0 &#x3C; dim }</code> — verified — a free natural with the
+hook-length formula only in its docstring, so <code>f^λ</code> would need tying to <code>λ</code>
+before <code>M_{f^λ}</code> means anything.</p>
+<ul>
+<li>Round 74 (<code>lane-e667</code>): Formalized <code>qou-gd90</code>, <code>qou-gzsp</code>, <code>qou-h56b</code>, <code>qou-hah4</code>, <code>qou-luq7</code> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code> -> <code>ae44845094878bbd65a4bf4b8065339b39d10e57</code>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <code>litlfred/qou#8399</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

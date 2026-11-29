@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAUNDERED refilled 0 -&gt; 34 files on main, 33 of them in the last 3 days (qou-63lc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-63lc",
+  "dcterms:title": "LAUNDERED refilled 0 -> 34 files on main, 33 of them in the last 3 days",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:20:34Z",
+  "dcterms:modified": "2026-10-04T15:15:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-63lc--laundered-refilled-0-34-files-on-main-33-of-them-i.md"
+  },
+  "dcterms:description": "## The measurement\n\n`computations/f64_into_mpmath_audit.py` on `origin/main` (2026-09-03):\n\n    LAUNDERED — mpf(str(<f64>)): 34 file(s), 38 site(s). These are defects.\n\n**It was ZERO earlier the same day.** The last site\n(`em_selfenergy_coupling_target_probe.py:65`) was drained in `01de469085`,\nmerged to main in #6282 (`e2f6a1a76d`), and the audit printed\n`LAUNDERED — none.` immediately after.\n\n### When the 34 arrived\n\n    first-added date    files\n    2026-08-01              1\n    2026-08-31             16\n    2026-09-01             13\n    2026-09-02              4\n\n**33 of 34 landed in the last three days.** 23 of 34 are in\n`computations/probes/`.\n\n### Verified real, not a detector artifact\n\nChecked a sample by hand rather than trusting the count — twice today a\ndetector in this repo has mis-fired on me:\n\n    computations/probes/adding_crossings_cannot_break_the_degeneracy_probe.py:127\n        mp.mp.dps = 40\n        _Q = mp.mpf(str(Q0))\n\n    constants.Q  = 1.1099785827513808   <class 'float'>\n    mpf(str(Q))  = 1.1099785827513808              17 real digits\n    q_at(40)     = 1.109978582751380807591669095610768879874\n\nAt `dps = 40` that is **23 fabricated zeros** presented as significant. The fix\nis one line at the import — `q_at(mp.dps)` — exactly as in `01de469085`.\n\n### Why this is the specific pattern a standing directive exists for\n\nAGENTS.md §\"PROBES ARE NOT EXEMPT\" (STRICT, **owner directive 2026-08-18**):\n\n> A probe is a `computations/` script and is covered by every gate above. The\n> reasoning *\"no witness by design, so precision does not matter\"* is **wrong\n> and is banned** — it inverts the actual risk. A witness is a number that gets\n> re-derived; a probe conclusion is an **argument** that gets written into a\n> bean, an audit doc, a PR body and a content block, where nothing re-derives\n> it.\n\nThat directive's own history: *\"added 2026-08-18 after an agent shipped eight\nprobes on the L2 binding axis with `float(G.h)`\"*. The new files are named\n`all_pairs_bonds_and_saturation_probe`, `binding_lp_with_inter_nucleon_bonds_probe`,\n`four_body_term_and_the_h12_collapse_probe`, `isospin_grading_restores_the_sign_probe`\n— **the binding axis again, two weeks later.**\n\n### Scope and what is NOT claimed\n\n- **NOT** claimed that any probe's *conclusion* is wrong. Whether a given\n  conclusion moves under exact arithmetic is per-file and untested here.\n- **NOT** fixed. 34 files is a sweep, not a ride-along on an unrelated PR.\n- The one-line fix is known and mechanical; what it needs is an owner deciding\n  whether to sweep, and someone re-running each probe afterwards to see whether\n  any conclusion moves.\n\n### How it was found\n\nIncidentally, running `precision-gates.sh --changed` as the pre-commit preflight\non an unrelated `qou-cds1` commit. The gate is doing its job; nothing on my\nbranch is implicated (neither new file appears in any red section). Worth noting\nthat the gate is `workflow_dispatch`-only per the 2026-06-30 Actions directive,\nso **nothing runs it on a push** — these 34 landed without it firing once.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-b7cf` (work-plan reorganisation 2026-10-04). Evidence: [M] same title/measurement; qou-b7cf in-progress carries PR #6489\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-63lc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>LAUNDERED refilled 0 -&gt; 34 files on main, 33 of them in the last 3 days</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-63lc--laundered-refilled-0-34-files-on-main-33-of-them-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-63lc--laundered-refilled-0-34-files-on-main-33-of-them-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-63lc</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:20:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:15:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The measurement</h2>
+<p><code>computations/f64_into_mpmath_audit.py</code> on <code>origin/main</code> (2026-09-03):</p>
+<pre><code>LAUNDERED — mpf(str(&#x3C;f64>)): 34 file(s), 38 site(s). These are defects.
+</code></pre>
+<p><strong>It was ZERO earlier the same day.</strong> The last site
+(<code>em_selfenergy_coupling_target_probe.py:65</code>) was drained in <code>01de469085</code>,
+merged to main in #6282 (<code>e2f6a1a76d</code>), and the audit printed
+<code>LAUNDERED — none.</code> immediately after.</p>
+<h3>When the 34 arrived</h3>
+<pre><code>first-added date    files
+2026-08-01              1
+2026-08-31             16
+2026-09-01             13
+2026-09-02              4
+</code></pre>
+<p><strong>33 of 34 landed in the last three days.</strong> 23 of 34 are in
+<code>computations/probes/</code>.</p>
+<h3>Verified real, not a detector artifact</h3>
+<p>Checked a sample by hand rather than trusting the count — twice today a
+detector in this repo has mis-fired on me:</p>
+<pre><code>computations/probes/adding_crossings_cannot_break_the_degeneracy_probe.py:127
+    mp.mp.dps = 40
+    _Q = mp.mpf(str(Q0))
+
+constants.Q  = 1.1099785827513808   &#x3C;class 'float'>
+mpf(str(Q))  = 1.1099785827513808              17 real digits
+q_at(40)     = 1.109978582751380807591669095610768879874
+</code></pre>
+<p>At <code>dps = 40</code> that is <strong>23 fabricated zeros</strong> presented as significant. The fix
+is one line at the import — <code>q_at(mp.dps)</code> — exactly as in <code>01de469085</code>.</p>
+<h3>Why this is the specific pattern a standing directive exists for</h3>
+<p>AGENTS.md §"PROBES ARE NOT EXEMPT" (STRICT, <strong>owner directive 2026-08-18</strong>):</p>
+<blockquote>
+<p>A probe is a <code>computations/</code> script and is covered by every gate above. The
+reasoning <em>"no witness by design, so precision does not matter"</em> is <strong>wrong
+and is banned</strong> — it inverts the actual risk. A witness is a number that gets
+re-derived; a probe conclusion is an <strong>argument</strong> that gets written into a
+bean, an audit doc, a PR body and a content block, where nothing re-derives
+it.</p>
+</blockquote>
+<p>That directive's own history: <em>"added 2026-08-18 after an agent shipped eight
+probes on the L2 binding axis with <code>float(G.h)</code>"</em>. The new files are named
+<code>all_pairs_bonds_and_saturation_probe</code>, <code>binding_lp_with_inter_nucleon_bonds_probe</code>,
+<code>four_body_term_and_the_h12_collapse_probe</code>, <code>isospin_grading_restores_the_sign_probe</code>
+— <strong>the binding axis again, two weeks later.</strong></p>
+<h3>Scope and what is NOT claimed</h3>
+<ul>
+<li><strong>NOT</strong> claimed that any probe's <em>conclusion</em> is wrong. Whether a given
+conclusion moves under exact arithmetic is per-file and untested here.</li>
+<li><strong>NOT</strong> fixed. 34 files is a sweep, not a ride-along on an unrelated PR.</li>
+<li>The one-line fix is known and mechanical; what it needs is an owner deciding
+whether to sweep, and someone re-running each probe afterwards to see whether
+any conclusion moves.</li>
+</ul>
+<h3>How it was found</h3>
+<p>Incidentally, running <code>precision-gates.sh --changed</code> as the pre-commit preflight
+on an unrelated <code>qou-cds1</code> commit. The gate is doing its job; nothing on my
+branch is implicated (neither new file appears in any red section). Worth noting
+that the gate is <code>workflow_dispatch</code>-only per the 2026-06-30 Actions directive,
+so <strong>nothing runs it on a push</strong> — these 34 landed without it firing once.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-b7cf</code> (work-plan reorganisation 2026-10-04). Evidence: [M] same title/measurement; qou-b7cf in-progress carries PR #6489
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

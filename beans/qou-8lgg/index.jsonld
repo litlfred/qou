@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8lgg",
+  "dcterms:title": "INGEST: audio transcription and translation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T21:51:47Z",
+  "dcterms:modified": "2026-10-04T15:20:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8lgg--ingest-audio-transcription-and-translation.md"
+  },
+  "dcterms:description": "## Every narrative description names its author, human or agentic (owner, 2026-09-15)\n\nA generated description is a CLAIM about the asset, and a reader has to be able\nto tell who made it. So each one carries its provenance inline, not in a\nchangelog:\n\n- **agent** — the model identifier AND its version, plus the prompt/skill that\n  produced it and the date. \"an LLM described this\" is not attribution; two\n  model versions disagree about the same image and a later reader needs to know\n  which one spoke.\n- **human** — the person, and the date.\n- **mixed** — a machine draft a human corrected is BOTH, and says so in that\n  order, because the human edit is what makes it citable.\n\nThis is not decoration: it is what separates an L1 node a content block may\ncite from one it may not. Under the round-trip translation QA (`qou-9iks`) the\nprovenance is also what makes a mismatch diagnosable — a drift traced to a\nspecific model version is a finding, the same drift with no attribution is\nnoise.\n\nApplies identically to a description of an image EXTRACTED FROM A PDF, which is\nthe case most likely to be forgotten because the PDF itself already has\nauthorship and the extracted figure silently inherits the appearance of it.\n\nVocabulary: `prov:` is already in the folio JSON-LD context\n(`prov:wasDerivedFrom` is mapped), so the attribution has somewhere to live\nwithout inventing a term. The exact predicate is part of `qou-mp5u` and is not\nto be guessed — see the house rule recorded there.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `folio-assistant-1r0p` (platform bean in litlfred/folio-assistant) (work-plan reorganisation 2026-10-04). Evidence: [M] identical title \"INGEST: audio transcription and translation\" is f-a bean folio-assistant-1r0p (todo)\nContent is untouched; only this work item is closed."
+}

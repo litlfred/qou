@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>specht: Stage 2 of specht_form_nondegenerate — general CharZero via Q base change (qou-8p1s)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8p1s",
+  "dcterms:title": "specht: Stage 2 of specht_form_nondegenerate — general CharZero via Q base change",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T09:20:00Z",
+  "dcterms:modified": "2026-10-04T15:24:35Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1s--specht-stage2-charzero-base-change.md"
+  },
+  "dcterms:description": "The last `sorry` in `QOU/BraidKnot/SpechtIrreducible.lean`\n(`specht_form_nondegenerate`, general `[Field k] [CharZero k]`).\n\n## State\n\n**Stage 1 is DONE** (2026-08-07, sorry-free, `#print axioms` clean):\n`bilinM_self_eq_zero_iff`, `specht_form_nondegenerate_ordered`, and the\ndownstream `specht_isSimple_ordered` cover every ordered field -- so `Q` and\n`R`, the archimedean evaluation the framework actually uses.  Over an ordered\nfield the module has **no residual core**.\n\nWhat remains is only the case of a characteristic-zero field with no compatible\norder -- `C` being the one that matters.  Stage 1 provably cannot reach it: the\nform is bilinear, not sesquilinear, so over `C` it has isotropic vectors\n(`x = (1, i)` gives `<x, x> = 0` with `x != 0`).\n\n## This is NOT blocked on literature\n\nJames's hook-length Gram determinant would suffice but is **not necessary**.\nThe lighter route is rationality + rank invariance:\n\n1. `S^mu` is spanned by polytabloids, whose tabloid coordinates are `0, +-1`,\n   so `S^mu` over `k` is the base change of `S^mu` over `Q`.\n2. Over `Q` the restricted form is positive definite by Stage 1, so a Gram\n   matrix of a `Q`-basis has full rank.\n3. Rank of a fixed `Q`-matrix is invariant under the field extension `Q -> k`,\n   so the restricted form stays nondegenerate over `k`.\n\n## What is actually missing\n\nLean/Mathlib infrastructure, not a citation:\n\n* a base-change lemma identifying `SpechtSubmodule (k := k)` with\n  `SpechtSubmodule (k := Q)` extended along `Q -> k` (needs the polytabloid\n  coordinates to be visibly `Z`-valued and the span to commute with the\n  extension);\n* rank invariance under field extension, transported onto that span rather\n  than stated for a bare `Matrix`.\n\n## Why it may not be urgent\n\nCheck first whether any downstream consumer needs `C` at all.  If the framework\nonly ever evaluates over `R`, `specht_isSimple_ordered` already discharges the\nobligation and this bean is documentation-only.\n\n---\n\n## Route ELIMINATED (2026-08-07): James's dichotomy cannot close this\n\n`bilinM_polytabloid_self` (`<e_t, e_t> = |C_t|`) is now recovered and sorry-free,\nalong with `specht_not_le_perp` (in char 0 the form does not vanish on `S^mu`).\nThat was the natural next hope, so record what it does and does not buy.\n\nFeeding the radical `R = S^mu inf (S^mu)-perp` — which IS `S_n`-stable — into\nthe already-proved `specht_submodule_dichotomy` gives\n`S^mu <= R` **or** `R <= (S^mu)-perp`:\n\n* the first branch **is now killed** by `specht_not_le_perp` (it would force\n  `|C_t| = 0`, false in char 0);\n* the second branch is **vacuous** — it holds by construction.\n\nAnd the vacuity is structural, not a phrasing artifact. By `kapL_mem_line`,\n`kappa_t x = lambda_t(x) . e_t`; by `kapL_selfadjoint` with `<{t}, e_t> = 1`,\n\n    <e_t, x> = <kappa_t {t}, x> = <{t}, kappa_t x> = lambda_t(x)\n\nso the dichotomy's \"`kappa_t x = 0` for all `t`\" branch says **exactly**\n`x in (S^mu)-perp` — literally the hypothesis one already has. **The dichotomy\ncannot separate `R = bot` from `R /= bot`, in any characteristic.**\n\nDo not re-attempt a James-theorem route. Stage 2 needs the rank / base-change\ninput described above and at the `sorry`.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] specht_form_nondegenerate: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, whic"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-8p1s/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>specht: Stage 2 of specht_form_nondegenerate — general CharZero via Q base change</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1s--specht-stage2-charzero-base-change.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8p1s--specht-stage2-charzero-base-change.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8p1s</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T09:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:24:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The last <code>sorry</code> in <code>QOU/BraidKnot/SpechtIrreducible.lean</code>
+(<code>specht_form_nondegenerate</code>, general <code>[Field k] [CharZero k]</code>).</p>
+<h2>State</h2>
+<p><strong>Stage 1 is DONE</strong> (2026-08-07, sorry-free, <code>#print axioms</code> clean):
+<code>bilinM_self_eq_zero_iff</code>, <code>specht_form_nondegenerate_ordered</code>, and the
+downstream <code>specht_isSimple_ordered</code> cover every ordered field -- so <code>Q</code> and
+<code>R</code>, the archimedean evaluation the framework actually uses.  Over an ordered
+field the module has <strong>no residual core</strong>.</p>
+<p>What remains is only the case of a characteristic-zero field with no compatible
+order -- <code>C</code> being the one that matters.  Stage 1 provably cannot reach it: the
+form is bilinear, not sesquilinear, so over <code>C</code> it has isotropic vectors
+(<code>x = (1, i)</code> gives <code>&#x3C;x, x> = 0</code> with <code>x != 0</code>).</p>
+<h2>This is NOT blocked on literature</h2>
+<p>James's hook-length Gram determinant would suffice but is <strong>not necessary</strong>.
+The lighter route is rationality + rank invariance:</p>
+<ol>
+<li><code>S^mu</code> is spanned by polytabloids, whose tabloid coordinates are <code>0, +-1</code>,
+so <code>S^mu</code> over <code>k</code> is the base change of <code>S^mu</code> over <code>Q</code>.</li>
+<li>Over <code>Q</code> the restricted form is positive definite by Stage 1, so a Gram
+matrix of a <code>Q</code>-basis has full rank.</li>
+<li>Rank of a fixed <code>Q</code>-matrix is invariant under the field extension <code>Q -> k</code>,
+so the restricted form stays nondegenerate over <code>k</code>.</li>
+</ol>
+<h2>What is actually missing</h2>
+<p>Lean/Mathlib infrastructure, not a citation:</p>
+<ul>
+<li>a base-change lemma identifying <code>SpechtSubmodule (k := k)</code> with
+<code>SpechtSubmodule (k := Q)</code> extended along <code>Q -> k</code> (needs the polytabloid
+coordinates to be visibly <code>Z</code>-valued and the span to commute with the
+extension);</li>
+<li>rank invariance under field extension, transported onto that span rather
+than stated for a bare <code>Matrix</code>.</li>
+</ul>
+<h2>Why it may not be urgent</h2>
+<p>Check first whether any downstream consumer needs <code>C</code> at all.  If the framework
+only ever evaluates over <code>R</code>, <code>specht_isSimple_ordered</code> already discharges the
+obligation and this bean is documentation-only.</p>
+<hr>
+<h2>Route ELIMINATED (2026-08-07): James's dichotomy cannot close this</h2>
+<p><code>bilinM_polytabloid_self</code> (<code>&#x3C;e_t, e_t> = |C_t|</code>) is now recovered and sorry-free,
+along with <code>specht_not_le_perp</code> (in char 0 the form does not vanish on <code>S^mu</code>).
+That was the natural next hope, so record what it does and does not buy.</p>
+<p>Feeding the radical <code>R = S^mu inf (S^mu)-perp</code> — which IS <code>S_n</code>-stable — into
+the already-proved <code>specht_submodule_dichotomy</code> gives
+<code>S^mu &#x3C;= R</code> <strong>or</strong> <code>R &#x3C;= (S^mu)-perp</code>:</p>
+<ul>
+<li>the first branch <strong>is now killed</strong> by <code>specht_not_le_perp</code> (it would force
+<code>|C_t| = 0</code>, false in char 0);</li>
+<li>the second branch is <strong>vacuous</strong> — it holds by construction.</li>
+</ul>
+<p>And the vacuity is structural, not a phrasing artifact. By <code>kapL_mem_line</code>,
+<code>kappa_t x = lambda_t(x) . e_t</code>; by <code>kapL_selfadjoint</code> with <code>&#x3C;{t}, e_t> = 1</code>,</p>
+<pre><code>&#x3C;e_t, x> = &#x3C;kappa_t {t}, x> = &#x3C;{t}, kappa_t x> = lambda_t(x)
+</code></pre>
+<p>so the dichotomy's "<code>kappa_t x = 0</code> for all <code>t</code>" branch says <strong>exactly</strong>
+<code>x in (S^mu)-perp</code> — literally the hypothesis one already has. <strong>The dichotomy
+cannot separate <code>R = bot</code> from <code>R /= bot</code>, in any characteristic.</strong></p>
+<p>Do not re-attempt a James-theorem route. Stage 2 needs the rank / base-change
+input described above and at the <code>sorry</code>.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] specht_form_nondegenerate: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, whic</p>
+
+</section>
+</body>
+</html>

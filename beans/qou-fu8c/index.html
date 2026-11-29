@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aK LP dual degenerates under convention D — re-pose on the two-row quotient (qou-fu8c)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fu8c",
+  "dcterms:title": "aK LP dual degenerates under convention D — re-pose on the two-row quotient",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T16:21:57Z",
+  "dcterms:modified": "2026-11-25T16:38:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fu8c--ak-lp-dual-degenerates-under-convention-d-re-pose.md"
+  },
+  "dcterms:description": "## The finding\n\n`computations/aK_via_lp_dual_full.py` recovers `a_K` as\n\n    a_K = 1 + (chirality dual sum) / |y0*|\n\nso it exists only while the net constraint's shadow price `y0*` is nonzero.\nUnder **convention D** it is not. Every `ℓ(λ) ≥ 3` weight vanishes identically\n(`qou-u2jg`, Lean), the Wedderburn blocks this LP is posed over collapse, and\nthe solve returns the trivial point.\n\nMeasured on the merged branch (PR #4928), all six atoms:\n\n| atom | A | y0* | primal_obj | dual_obj | a_K^dual |\n|---|---|---|---|---|---|\n| proton | 1 | −0.0000 | 0.0 | 0.0 | degenerate |\n| neutron | 1 | −0.0000 | 0.0 | 0.0 | degenerate |\n| deuteron | 2 | −0.0000 | 0.0 | 0.0 | degenerate |\n| tritium | 3 | −0.0000 | 0.0 | 0.0 | degenerate |\n| helium-3 | 3 | −0.0000 | 0.0 | 0.0 | degenerate |\n| helium-4 | 4 | −0.0000 | 0.0 | 0.0 | degenerate |\n\nUnder convention C the guard fired on **none** of them (`a_K^dual ≈ 58.73` at\nrow 0). So this is a convention-induced collapse, not a solver flake.\n\n## Scope — stated per the (a)/(b) rule\n\n**Scope (a), NOT (b).** The claim is: *this LP, as posed over the full\npartition set, has no dual solution under convention D.* It is **not** a claim\nthat no LP recovers `a_K`. Re-posing on the two-row quotient is untested and is\nexactly what this bean asks for. Do not cite this as \"the LP-dual route to a_K\nis ruled out.\"\n\n## Why it is the same shape as two known items\n\nThis is the **third** convention-D degeneracy with one structure — the\n`ℓ(λ) ≥ 3` blocks are the radical under D, so any object built over the full\nblock set inherits a null direction:\n\n1. **The Gram form goes singular** — `tools/pyhecke/python/pyhecke/gram.py`,\n   `G_INV = np.linalg.inv(G)` at import; `QOU/QBeta/GramSignature.lean`.\n   Blocked deliberately; bean `qou-w8zz` (D1(b)).\n2. **`y-lambda-sdp`'s positivity question changes its answer** — under C no\n   non-negative solution (`n = 4,5,6` carry negatives to −8.4e-4); under D it\n   holds exactly, and the C-era violators are precisely the partitions D sends\n   to zero.\n3. **This LP** — same collapse, same fix shape.\n\nIn all three the live content is the two-row block and the right object is on\nthe quotient, not the full 6-dim / full-partition ambient.\n\n## What was done, and what deliberately was not\n\n**Done** (PR #4928, commit `291914b5f5`):\n- `a_K_via_lp_dual` emits `null`, never `float(\"nan\")`. Bare NaN is not valid\n  JSON (RFC 8259) — `json.dump` writes the token `NaN`, which Python reads back\n  and strict parsers reject. It also poisoned the impact report, which scored\n  this witness at 2.1e21 ppm purely from differencing against NaN.\n- New `a_K_dual_status` field carries the reason beside the value.\n- Fixed a pre-existing crash: the summary table hit `unsupported format string\n  passed to mpf.__format__` **after** `w.save()`, so the producer exited 1\n  having actually succeeded — which the harness records as a failure and\n  re-runs forever.\n\n**Deliberately NOT done.** No nonzero normaliser was invented. Manufacturing a\n`y0*` to make `a_K` come out would be a fit, not a derivation\n(§\"Axiomatization is NOT a Proof\").\n\n## Next step\n\nRe-pose the LP on `H_n / rad` — the span of the `ℓ(λ) ≤ 2` blocks — and check\nwhether `y0*` is nonzero there and whether the recovered `a_K` agrees with\n`a_K_closed(A)`. If it does, that is the convention-D form of the probe and it\nshould replace the ambient one. If `y0*` is still zero on the quotient, that is\na genuinely stronger negative and worth recording as such.\n\nCross-refs: `qou-w8zz` (the Gram quotient — same repair, do them together or at\nleast share the quotient construction), `qou-ng7j` (the detector is blind to\nnon-`y_λ` convention-C quantities, which is why this file was never on the\nwork list under its own name).\n\n## 2026-11-25 exact dual face (PR https://github.com/litlfred/qou/pull/9420)\nPre-registered (076ab8fb4ff), then solved the a-K LP in exact rationals and min/maxed each coordinate over the optimal face. Rows with c=y*chi=0 (= y=0, all l>=3): u in [0,+inf), NOT identified; c!=0 rows u=1 exactly; y0=0, w=0, opt=0. Holds on p,n,d,t,3He; so the x1e-4 move is a solver picking another point. Also unidentified: active_set/n_active, chirality_dual_sum (5 atoms), self_conjugate_dual_sum (d,t,3He), x_star on zero rows when >=2. Exception 4He: chi cache has 1e-73..1e-149 residue not exact 0, so exact LP identifies all (y0=1.45e-149, u=1-y0/|c|) and published 4He u=6.3288 lies outside; exact-zero arm restores the structure. Why 4He did not move in the refresh is not explained. Owner decision framed in RESULTS.md (1 intervals [rec] / 2 canonical min-norm u=0 / 3 re-pose on support / 4 no-op default). Producer unchanged.\n\n\n## RESUME STATE (handover 2026-11-25): owner card 3 = '1 intervals'. Analysis in draft PR #9420 (claude/ak-lp-dual-face-20261125). Implementation delegated to child session_01EucfRq7fzfsm3Q1DZg9UTS (producer aK_via_lp_dual_full.py publishes u_lambda_star null + interval [0,+inf) + u_identified false on c=0 rows; sums and active set over determined rows only; lp_dual_witness_validator accepts it). Check that child's PR; if absent, do it from the child prompt. He-4 chi-cache residues (50 dps) are a separate hygiene item for chi_at_q0_via_hoefsmit_mpfr.py.\n\n## 2026-11-25 — owner ruling implemented (intervals), PR #9438\n\nOwner ruling card 3 / answer \"1 intervals\" implemented on branch `claude/ak-lp-dual-intervals-20261125`, draft PR #9438 (commit 0b0f7f8a0).\n- `aK_via_lp_dual_full.py`: c=0 rows publish `u_lambda_star: null`, `u_lambda_star_interval: [\"0\",\"+inf\"]`, `u_identified: false`, `is_active: null`; row `y_star`/`y_star_str` masked + same-length `y_star_interval`. `x_star` null with `[-M, n+M(k-1)]` (M=1e6, now passed explicitly) when k>=2 zero-cost rows. `active_set`, `n_active`, both dual sums over identified rows only, labelled `*_scope`.\n- Helium-4 l>=3 cache residues (70 rows, max 2.568e-73) set to exact 0 on `ocneanuWeight_conventionD_eq_zero_of_three_rows` (qou-u2jg); dropped residue published (`l3_residue_max_abs`), guard 1e-40. He-4 now has the same face structure as the other five.\n- `lp_dual_witness_validator.py`: `check_unidentified_intervals()` accepts null only with a valid interval (exact comparison). Validator totals unchanged (5/31 WARN, pre-existing).\n- Determined fields (y0_star ~0, degeneracy flag, a_K null) unchanged in meaning; no consumer moves.\n- Still open (not done here): the He-4 chi-cache producer computing at 50 dps vs 80 (data hygiene), and re-posing the LP on the two-row quotient (this bean)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-fu8c/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>aK LP dual degenerates under convention D — re-pose on the two-row quotient</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fu8c--ak-lp-dual-degenerates-under-convention-d-re-pose.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fu8c--ak-lp-dual-degenerates-under-convention-d-re-pose.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fu8c</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-14T16:21:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-25T16:38:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The finding</h2>
+<p><code>computations/aK_via_lp_dual_full.py</code> recovers <code>a_K</code> as</p>
+<pre><code>a_K = 1 + (chirality dual sum) / |y0*|
+</code></pre>
+<p>so it exists only while the net constraint's shadow price <code>y0*</code> is nonzero.
+Under <strong>convention D</strong> it is not. Every <code>ℓ(λ) ≥ 3</code> weight vanishes identically
+(<code>qou-u2jg</code>, Lean), the Wedderburn blocks this LP is posed over collapse, and
+the solve returns the trivial point.</p>
+<p>Measured on the merged branch (PR #4928), all six atoms:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>A</th>
+<th>y0*</th>
+<th>primal_obj</th>
+<th>dual_obj</th>
+<th>a_K^dual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton</td>
+<td>1</td>
+<td>−0.0000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>degenerate</td>
+</tr>
+<tr>
+<td>neutron</td>
+<td>1</td>
+<td>−0.0000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>degenerate</td>
+</tr>
+<tr>
+<td>deuteron</td>
+<td>2</td>
+<td>−0.0000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>degenerate</td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>3</td>
+<td>−0.0000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>degenerate</td>
+</tr>
+<tr>
+<td>helium-3</td>
+<td>3</td>
+<td>−0.0000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>degenerate</td>
+</tr>
+<tr>
+<td>helium-4</td>
+<td>4</td>
+<td>−0.0000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>degenerate</td>
+</tr>
+</tbody>
+</table>
+<p>Under convention C the guard fired on <strong>none</strong> of them (<code>a_K^dual ≈ 58.73</code> at
+row 0). So this is a convention-induced collapse, not a solver flake.</p>
+<h2>Scope — stated per the (a)/(b) rule</h2>
+<p><strong>Scope (a), NOT (b).</strong> The claim is: <em>this LP, as posed over the full
+partition set, has no dual solution under convention D.</em> It is <strong>not</strong> a claim
+that no LP recovers <code>a_K</code>. Re-posing on the two-row quotient is untested and is
+exactly what this bean asks for. Do not cite this as "the LP-dual route to a_K
+is ruled out."</p>
+<h2>Why it is the same shape as two known items</h2>
+<p>This is the <strong>third</strong> convention-D degeneracy with one structure — the
+<code>ℓ(λ) ≥ 3</code> blocks are the radical under D, so any object built over the full
+block set inherits a null direction:</p>
+<ol>
+<li><strong>The Gram form goes singular</strong> — <code>tools/pyhecke/python/pyhecke/gram.py</code>,
+<code>G_INV = np.linalg.inv(G)</code> at import; <code>QOU/QBeta/GramSignature.lean</code>.
+Blocked deliberately; bean <code>qou-w8zz</code> (D1(b)).</li>
+<li><strong><code>y-lambda-sdp</code>'s positivity question changes its answer</strong> — under C no
+non-negative solution (<code>n = 4,5,6</code> carry negatives to −8.4e-4); under D it
+holds exactly, and the C-era violators are precisely the partitions D sends
+to zero.</li>
+<li><strong>This LP</strong> — same collapse, same fix shape.</li>
+</ol>
+<p>In all three the live content is the two-row block and the right object is on
+the quotient, not the full 6-dim / full-partition ambient.</p>
+<h2>What was done, and what deliberately was not</h2>
+<p><strong>Done</strong> (PR #4928, commit <code>291914b5f5</code>):</p>
+<ul>
+<li><code>a_K_via_lp_dual</code> emits <code>null</code>, never <code>float("nan")</code>. Bare NaN is not valid
+JSON (RFC 8259) — <code>json.dump</code> writes the token <code>NaN</code>, which Python reads back
+and strict parsers reject. It also poisoned the impact report, which scored
+this witness at 2.1e21 ppm purely from differencing against NaN.</li>
+<li>New <code>a_K_dual_status</code> field carries the reason beside the value.</li>
+<li>Fixed a pre-existing crash: the summary table hit <code>unsupported format string passed to mpf.__format__</code> <strong>after</strong> <code>w.save()</code>, so the producer exited 1
+having actually succeeded — which the harness records as a failure and
+re-runs forever.</li>
+</ul>
+<p><strong>Deliberately NOT done.</strong> No nonzero normaliser was invented. Manufacturing a
+<code>y0*</code> to make <code>a_K</code> come out would be a fit, not a derivation
+(§"Axiomatization is NOT a Proof").</p>
+<h2>Next step</h2>
+<p>Re-pose the LP on <code>H_n / rad</code> — the span of the <code>ℓ(λ) ≤ 2</code> blocks — and check
+whether <code>y0*</code> is nonzero there and whether the recovered <code>a_K</code> agrees with
+<code>a_K_closed(A)</code>. If it does, that is the convention-D form of the probe and it
+should replace the ambient one. If <code>y0*</code> is still zero on the quotient, that is
+a genuinely stronger negative and worth recording as such.</p>
+<p>Cross-refs: <code>qou-w8zz</code> (the Gram quotient — same repair, do them together or at
+least share the quotient construction), <code>qou-ng7j</code> (the detector is blind to
+non-<code>y_λ</code> convention-C quantities, which is why this file was never on the
+work list under its own name).</p>
+<h2>2026-11-25 exact dual face (PR <a href="https://github.com/litlfred/qou/pull/9420">https://github.com/litlfred/qou/pull/9420</a>)</h2>
+<p>Pre-registered (076ab8fb4ff), then solved the a-K LP in exact rationals and min/maxed each coordinate over the optimal face. Rows with c=y*chi=0 (= y=0, all l>=3): u in [0,+inf), NOT identified; c!=0 rows u=1 exactly; y0=0, w=0, opt=0. Holds on p,n,d,t,3He; so the x1e-4 move is a solver picking another point. Also unidentified: active_set/n_active, chirality_dual_sum (5 atoms), self_conjugate_dual_sum (d,t,3He), x_star on zero rows when >=2. Exception 4He: chi cache has 1e-73..1e-149 residue not exact 0, so exact LP identifies all (y0=1.45e-149, u=1-y0/|c|) and published 4He u=6.3288 lies outside; exact-zero arm restores the structure. Why 4He did not move in the refresh is not explained. Owner decision framed in RESULTS.md (1 intervals [rec] / 2 canonical min-norm u=0 / 3 re-pose on support / 4 no-op default). Producer unchanged.</p>
+<h2>RESUME STATE (handover 2026-11-25): owner card 3 = '1 intervals'. Analysis in draft PR #9420 (claude/ak-lp-dual-face-20261125). Implementation delegated to child session_01EucfRq7fzfsm3Q1DZg9UTS (producer aK_via_lp_dual_full.py publishes u_lambda_star null + interval [0,+inf) + u_identified false on c=0 rows; sums and active set over determined rows only; lp_dual_witness_validator accepts it). Check that child's PR; if absent, do it from the child prompt. He-4 chi-cache residues (50 dps) are a separate hygiene item for chi_at_q0_via_hoefsmit_mpfr.py.</h2>
+<h2>2026-11-25 — owner ruling implemented (intervals), PR #9438</h2>
+<p>Owner ruling card 3 / answer "1 intervals" implemented on branch <code>claude/ak-lp-dual-intervals-20261125</code>, draft PR #9438 (commit 0b0f7f8a0).</p>
+<ul>
+<li><code>aK_via_lp_dual_full.py</code>: c=0 rows publish <code>u_lambda_star: null</code>, <code>u_lambda_star_interval: ["0","+inf"]</code>, <code>u_identified: false</code>, <code>is_active: null</code>; row <code>y_star</code>/<code>y_star_str</code> masked + same-length <code>y_star_interval</code>. <code>x_star</code> null with <code>[-M, n+M(k-1)]</code> (M=1e6, now passed explicitly) when k>=2 zero-cost rows. <code>active_set</code>, <code>n_active</code>, both dual sums over identified rows only, labelled <code>*_scope</code>.</li>
+<li>Helium-4 l>=3 cache residues (70 rows, max 2.568e-73) set to exact 0 on <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (qou-u2jg); dropped residue published (<code>l3_residue_max_abs</code>), guard 1e-40. He-4 now has the same face structure as the other five.</li>
+<li><code>lp_dual_witness_validator.py</code>: <code>check_unidentified_intervals()</code> accepts null only with a valid interval (exact comparison). Validator totals unchanged (5/31 WARN, pre-existing).</li>
+<li>Determined fields (y0_star ~0, degeneracy flag, a_K null) unchanged in meaning; no consumer moves.</li>
+<li>Still open (not done here): the He-4 chi-cache producer computing at 50 dps vs 80 (data hygiene), and re-posing the LP on the two-row quotient (this bean).</li>
+</ul>
+
+</section>
+</body>
+</html>

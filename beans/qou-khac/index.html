@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two muon q0 values in circulation, differing at 3.15e-12 (qou-khac)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-khac",
+  "dcterms:title": "Two muon q0 values in circulation, differing at 3.15e-12",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T21:19:10Z",
+  "dcterms:modified": "2026-10-04T15:25:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khac--two-muon-q0-values-in-circulation-differing-at-315.md"
+  },
+  "dcterms:description": "## What\n\nFound while resolving `inter_nucleon_linked_channel`'s q0 (`qou-2ixd`, owner\nruled proton). Scanning every hand-typed `1.10997858…`/`1.10997859…` literal in\n`computations/` turned up **18 that match neither canonical pin exactly**. Most\nare harmless truncations (1e-16 to 1e-21 — simply fewer digits). Three are not:\n\n| file | literal | \\|d\\| from muon-canonical |\n|---|---|---|\n| `gap_a3_overshoot_robustness_check.py` | `1.1099785955541805` | 3.15e-12 |\n| `per_basis_row_invariants_probe.py` | `1.1099785955541805752815940796` | 3.15e-12 |\n| `probes/flavor_split_alpha_dilog_expansion_probe.py` | `1.1099785955541810` | 3.15e-12 |\n\nThey are not truncations. They are a **second muon value**:\n\n    muon-canonical (corpus, Q_MUON)  1.10997859555733471989976322048...\n    muon variant   (these 3 files)   1.10997859555418057528159407961...\n                                     |d| = 3.15e-12   rel = 2.84e-12\n\n3.15e-12 is far above a rounding difference and far below anything a reader\nwould notice. The variant is the value recorded elsewhere in this session's\nnotes as `Vol(4_1)/(m_mu/m_e)`, so both plausibly have derivations — which is\nexactly why this needs a ruling rather than a guess.\n\n## Why it matters\n\nThe `inter_nucleon_linked_channel` case is the precedent. Its pin was wrong by\n1.16e-8 and everything still *looked* right: assertions passed, values were\nplausible. What exposed it was that `W_(1,1)` disagreed with the registry's own\n`y_(2,1)` at digit 9 — and after the correction they agreed to 22. A near-miss\npin does not fail; it quietly shifts every derived number.\n\nAt 3.15e-12 these three would shift results in the 12th figure, which is above\nthe 1e-40 tolerances the trace gates now use and below the precision most\nassertions check.\n\n## Next\n\n1. **Owner ruling: which muon value is canonical?** If `Q_MUON` is, the three\n   files should import it; if the variant has a derivation, it needs a registry\n   entry naming it, like the proton/muon split already has.\n2. Once ruled, take it **by import** rather than retyping — the lesson from\n   `qou-2ixd`: a literal cannot drift from a source it does not have.\n3. The other 15 near-misses are truncations of a correct pin. Worth converting\n   to imports on the same principle, but they are not wrong today.\n\n---\n\n## CORRECTION: not two competing canonicals — a stale pin kept as a control\n\nOwner ruling 2026-08-15: **proton is canonical.** That was never in question and\nmy framing of this bean was wrong. There is no contest between two muon\n\"canonicals\" needing adjudication. What is actually in the corpus:\n\n| | value | role |\n|---|---|---|\n| canonical | `1.1099785827513808075916690956107688798744991218736` | **the** pin (registry, AGENTS.md 2026-08-07) |\n| muon-current | `1.10997859555733471989976322048322502665620840878…` | `Q_MUON`, the documented muon anchor |\n| muon-stale | `1.10997859555418057528159407960950937799328227995870` | a **superseded** muon value, deliberately retained |\n\nThe third is not a rival canonical. Two of the three files carrying it say so\nin the source:\n\n* `per_basis_row_invariants_probe.py:67` names the variable\n  **`Q0_STALE_MUON_PIN`**, and its docstring describes \"a q₀-STABILITY test\n  across canonical (m_p-pin) and stale (muon-pin)\" — the stale value is the\n  *control*, and the point of the probe is that results do not depend on it.\n* `probes/flavor_split_alpha_dilog_expansion_probe.py:51` has `_muon_q0()` and\n  states \"anchor-stable (proton-q₀ vs muon-q₀ drift 5.8e-8)\".\n\nThat is the same pattern as convention C being kept quotable for labelled\ncomparison: a superseded value retained on purpose, and named as superseded.\nNothing to rule on.\n\n## The one real defect\n\n`computations/gap_a3_overshoot_robustness_check.py:35`\n\n    Q0 = mp.mpf(\"1.1099785955541805\")\n\nis the **stale muon pin, unlabelled, as the file's only q₀** — no `_muon_q0()`,\nno `STALE` in the name, no mention of muon anywhere in the module. Its docstring\nmeanwhile calls its inputs \"the canonical inputs\" and \"the pinned q₀\". It also\ntruncates: `…5541805` against the full `…55418057528159…`.\n\nSo the two files that use the stale pin *as a control* are fine, and the one\nthat uses it *as the pin* does not know it is doing so.\n\nIts `Q0` is live — it feeds `q_int(m)` and an `(q^{1/2}+q^{-1/2})^{4N}` factor —\nso this is not cosmetic. (That half-argument factor is a legitimate `[2]_{√q}`\nq-integer, correctly not flagged by the producer audit; it is not a `z`.)\n\n**Not changed here.** The module also carries `TRM` values cached \"from the\n#2635 canonical run\", and switching `Q0` without establishing which pin those\nwere computed at would trade one inconsistency for another. That needs whoever\nowns #2635, not a guess from me.\n\n## Next\n\n1. `gap_a3_overshoot_robustness_check.py` → proton pin by import, once the\n   cached `TRM` provenance is established.\n2. The other two need nothing.\n3. Worth considering: the stale pin should live in one named constant that the\n   control probes import, rather than being retyped (twice at full precision,\n   once truncated, once as `1.1099785955541810` — four spellings of one\n   superseded value).\n\n\n---\n\n## ⚠ CORRECTION 2026-08-16 — this bean has it BACKWARDS. The \"variant\" is the live value.\n\nThe bean calls `1.10997859555418…` *\"a second muon value\"* / *\"the variant\"* and\n`Q_MUON = 1.10997859555733…` *\"muon-canonical\"*. **It is the other way round.**\n\n`qou_substrate.constants.q_muon_at()` does not store a pin — it **derives** one:\n\n```\nq = 1/(1 − √(Vol(4_1)/(m_μ/m_e)))\n```\n\nEvaluated at today's constants (`Vol(4_1) = 2.029883212819307250042405`,\n`m_μ/m_e = 206.7682830`) that returns\n\n```\n  closed form      1.109978595554180575281594…\n  q_muon_at()      1.109978595554180575281594…   identical\n```\n\n— which is **the \"variant\"**. Meanwhile the hand-typed `Q_MUON` implies\n`Vol(4_1) = 2.029883212924203479151486`, **1.05e-10** from the current value. So\n`Q_MUON` is the frozen one, stranded against a superseded Vol(4₁), and the three\nfiles this bean flagged were faithfully carrying the *live* derivation.\n\n**Root cause, and it is the reason this could happen at all: the muon pin has no\ncanonical home.** The proton pin has exactly one — `q_parameter.Q_50_DIGIT_STR`.\nThe muon pin has a derivation in the substrate and **three independent\nhand-typed copies** with two different truncations:\n\n```\ncomputations/deltalambda/mu3_anchor_consistency_probe.py:78   Q_MUON = \"1.10997859555733471989976322048322502665620840878015405145269\"\ncomputations/probes/baldfn_theta_limit_probe.py:677           Q_MUON = \"1.10997859555733471\"\ncomputations/probes/qbeta_5two_higher_cable_qstar_probe.py:58 Q_MUON = mp.mpf(\"1.10997859555733471\")\n```\n\nA literal cannot drift from a source it does not have — and these have none.\nThat is this bean's actual finding, and it is the opposite of \"someone typed a\nwrong number\".\n\n### Done here\n\n- **`gap_a3_overshoot_robustness_check.py`** — labelled. Its `Q0` is a 17-digit\n  truncation of the *current* derived muon anchor, so it is **not** stale; what\n  it is not is canonical (the 2026-08-15 ruling makes the proton pin canonical,\n  1.28e-8 away). **And its cached `TRM` is CONVENTION C** — `TRM[\"D\"] =\n  0.38835725751524` is the C deuteron |tr_M|, against 0.5751 under D. `Q0` and\n  `TRM` are a matched #2635 pair; changing either alone breaks the pairing,\n  which is why both are labelled rather than \"fixed\". Its A3-overshoot trend is\n  therefore a C-frame, muon-anchored result — stated in the file so it cannot be\n  quoted as a convention-D fact by accident.\n- **`probes/flavor_split_alpha_dilog_expansion_probe.py`** — the `except` branch\n  returned a hand-typed copy of the derived value. Now **raises**. A duplicated\n  constant in a fallback is the worst kind: silent, fires only when the import\n  is unavailable, and strands itself the moment Vol(4₁) or m_μ/m_e is refined —\n  which is exactly what happened to `Q_MUON`.\n- **`per_basis_row_invariants_probe.py`** — **no defect.** It names its literal\n  `Q0_STALE_MUON_PIN` and imports `Q_50_DIGIT_STR` separately. A correctly\n  labelled control, and the bean should not have counted it as one of \"three\".\n\n### Still open\n\nGive the muon pin a canonical home and convert the three `Q_MUON` copies to\nimports. That is a substrate change (`q_parameter`), it moves values by 3.15e-12\nin whatever consumes them, and it wants its own scope — not folded into a\nlabelling pass.\n\n\n## Population measured 2026-08-25 (independent re-derivation)\n\nThis bean names **3** files carrying the B literal. Corpus-wide census of the\nvalue `1.10997859555418…`, classified by what the FIELD MEANS rather than by\nthe value merely being present:\n\n    56  witnesses carry B\n    ├─ 33  COMPUTED-AT, unlabelled   (/parameters/q_0, /q0, /parameters/q …)\n    ├─ 12  UNCLASSIFIED              (mostly deliberate: /data/q_muon,\n    │                                 /data/pins/stale_muon_pin_q0)\n    ├─  9  ABOUT — reports B as data (audits whose SUBJECT is B; not defects)\n    └─  2  COMPUTED-AT, labelled proton\n\nThe raw 56 is **not** a defect count; three quarters of it is either an audit\nreporting B or a probe deliberately naming the stale pin. The actionable\nresidue is the 33 + 2.\n\n## One live PRODUCER was still on CODATA-2018 — fixed\n\n`meson_mass_from_hecke.py:97` hardcoded `MASS_RATIO_MU_E = mpf(\"206.7682830\")`\nbehind a comment asserting `(= experimental_constants.MU_OVER_E)`. PR #4860 /\n#5149 ended that equality. The literal fed `q0` itself, so it propagated into\nevery number the script emits. Now reads `q_parameter.MASS_RATIO_MU_E_STR`,\nwhich moves it B → C. Conclusions unchanged (err_ppm move in the 8th-10th\ndigit; candidate ranking identical).\n\n**This does NOT settle A-vs-C.** It removes a private stale copy of a registry\nconstant, which is right independently of the ruling this bean is waiting on.\n\n## Why the corpus gates could not see it\n\nThe witness was scored **Q0_OK** while being wrong. `q0_anchor_consistency`\ncompares the `q0Value` STAMP against the anchor table; the stamp said proton\nand matched proton exactly. Nothing compares the stamp against the q0 the\nPAYLOAD was computed at — which was muon-route. `witness.py` states the\ninvariant that the stamp \"always matches the value the producer actually\ncomputed\" BECAUSE it resolves from the same source the runtime uses; that\nholds only for a producer that CALLS `q_at()`. This one derives q0 instead,\nso the manifest described a value never used.\n\nNow declared `q0Anchor: \"ambiguous\"` + `q0AnchorReason` naming C, per the\ndocumented vocabulary (\"the pin is undetermined … a queue for a manual\nruling\"). Choosing `muon` would assert the frozen anchor A and be false by\n7.7e-11.\n\nScan for the general class: a witness whose `q0Value` stamp disagrees with a\npayload q0 field. 715 witnesses have both; 38 disagree — but most are\ndeliberate (q-sweeps, `/data/muon_anchor/q0` cross-anchor blocks) or a path\nartifact (`/result/z/q` is the Markov z, not q0). Genuine residue:\n`meson-mass-from-hecke` (fixed here), `he3-tower-charge-asymmetry`,\n`he3-brane-tower-structural-gap` — none of which are in `qou-bdkx`'s list of\n4, because that list came from the gate and the gate is blind to this shape.\n\n\n---\n\n## Addendum 2026-08-28 — the superseded value has TWO renderings; any exact-string detector must stop at 18 sig digits\n\nMeasured while reading the 19 genuine superseded-muon candidates from the\n`qou-1c4y` triage (PR #5892). **This does NOT add a fourth pin** — the item\nthis bean tracks (muon-canonical vs the 3.15e-12 variant) is unchanged.\n\nTwo *string renderings* of the superseded value circulate:\n\n| rendering | files | example site |\n|---|---:|---|\n| `1.10997859555418057528…` (this bean's table) | **107** | content `.qa.json`, beans, AGENTS.md |\n| `1.10997859555418056776…` | **5** | `d-from-scratch`, `q0-value-drift-audit`, 3 under `_deprecated/` |\n\nThey diverge at the **19th significant digit** (`…05` then `7528` vs `6776`),\n|d| ~ 7e-19. That is three orders below the 3.15e-12 this bean is about and\nbelow the 1 ppQ (1e-15) L1 target, so it moves no observable and is not a\nruling question. It is a *detector* question.\n\n**Consequence, and it already cost two scans today.** An exact-match detector\nbuilt on the recorded 19-char string `1.10997859555418057` reports **0** hits\non nine of the nineteen candidates, all of which genuinely carry the value.\n`computations/audits/q0_muon_population_partition.py` is safe by construction\n(`MUON_OLD = \"1.109978595554180\"`, 16 digits, with a comment showing the\nprefix length was deliberate) and its count of 19 stands — the re-scan was\nthe wrong instrument, not the triage.\n\n**Rule for anyone matching this value:** use a prefix of **≤ 18 significant\ndigits**. 14 is the shortest that still separates superseded from current\n(`1.109978595554` vs `1.109978595557`); 11–13 are AMBIGUOUS between them.\nDo not paste the full literal out of this bean or AGENTS.md into a `in`\ntest — both record the *rounded* rendering, and the corpus stores the\n*truncated* one.\n\nSecond, unrelated blind spot found in the same pass: witness stems drop a\nproducer's `_probe` suffix, so `alpha_em_smatrix_perloop_probe` resolves to\n`computations/alpha_em/alpha-em-smatrix-perloop.witness.json`. A\nstem-equals-producer-name lookup returns NO FILE for it, for\n`qbeta_h4_route_a_gate_probe`, and for `derived_masses`.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-tekx` (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 3 main commits\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-khac/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two muon q0 values in circulation, differing at 3.15e-12</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khac--two-muon-q0-values-in-circulation-differing-at-315.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-khac--two-muon-q0-values-in-circulation-differing-at-315.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-khac</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T21:19:10Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:25:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p>Found while resolving <code>inter_nucleon_linked_channel</code>'s q0 (<code>qou-2ixd</code>, owner
+ruled proton). Scanning every hand-typed <code>1.10997858…</code>/<code>1.10997859…</code> literal in
+<code>computations/</code> turned up <strong>18 that match neither canonical pin exactly</strong>. Most
+are harmless truncations (1e-16 to 1e-21 — simply fewer digits). Three are not:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>literal</th>
+<th>|d| from muon-canonical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gap_a3_overshoot_robustness_check.py</code></td>
+<td><code>1.1099785955541805</code></td>
+<td>3.15e-12</td>
+</tr>
+<tr>
+<td><code>per_basis_row_invariants_probe.py</code></td>
+<td><code>1.1099785955541805752815940796</code></td>
+<td>3.15e-12</td>
+</tr>
+<tr>
+<td><code>probes/flavor_split_alpha_dilog_expansion_probe.py</code></td>
+<td><code>1.1099785955541810</code></td>
+<td>3.15e-12</td>
+</tr>
+</tbody>
+</table>
+<p>They are not truncations. They are a <strong>second muon value</strong>:</p>
+<pre><code>muon-canonical (corpus, Q_MUON)  1.10997859555733471989976322048...
+muon variant   (these 3 files)   1.10997859555418057528159407961...
+                                 |d| = 3.15e-12   rel = 2.84e-12
+</code></pre>
+<p>3.15e-12 is far above a rounding difference and far below anything a reader
+would notice. The variant is the value recorded elsewhere in this session's
+notes as <code>Vol(4_1)/(m_mu/m_e)</code>, so both plausibly have derivations — which is
+exactly why this needs a ruling rather than a guess.</p>
+<h2>Why it matters</h2>
+<p>The <code>inter_nucleon_linked_channel</code> case is the precedent. Its pin was wrong by
+1.16e-8 and everything still <em>looked</em> right: assertions passed, values were
+plausible. What exposed it was that <code>W_(1,1)</code> disagreed with the registry's own
+<code>y_(2,1)</code> at digit 9 — and after the correction they agreed to 22. A near-miss
+pin does not fail; it quietly shifts every derived number.</p>
+<p>At 3.15e-12 these three would shift results in the 12th figure, which is above
+the 1e-40 tolerances the trace gates now use and below the precision most
+assertions check.</p>
+<h2>Next</h2>
+<ol>
+<li><strong>Owner ruling: which muon value is canonical?</strong> If <code>Q_MUON</code> is, the three
+files should import it; if the variant has a derivation, it needs a registry
+entry naming it, like the proton/muon split already has.</li>
+<li>Once ruled, take it <strong>by import</strong> rather than retyping — the lesson from
+<code>qou-2ixd</code>: a literal cannot drift from a source it does not have.</li>
+<li>The other 15 near-misses are truncations of a correct pin. Worth converting
+to imports on the same principle, but they are not wrong today.</li>
+</ol>
+<hr>
+<h2>CORRECTION: not two competing canonicals — a stale pin kept as a control</h2>
+<p>Owner ruling 2026-08-15: <strong>proton is canonical.</strong> That was never in question and
+my framing of this bean was wrong. There is no contest between two muon
+"canonicals" needing adjudication. What is actually in the corpus:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>value</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>canonical</td>
+<td><code>1.1099785827513808075916690956107688798744991218736</code></td>
+<td><strong>the</strong> pin (registry, AGENTS.md 2026-08-07)</td>
+</tr>
+<tr>
+<td>muon-current</td>
+<td><code>1.10997859555733471989976322048322502665620840878…</code></td>
+<td><code>Q_MUON</code>, the documented muon anchor</td>
+</tr>
+<tr>
+<td>muon-stale</td>
+<td><code>1.10997859555418057528159407960950937799328227995870</code></td>
+<td>a <strong>superseded</strong> muon value, deliberately retained</td>
+</tr>
+</tbody>
+</table>
+<p>The third is not a rival canonical. Two of the three files carrying it say so
+in the source:</p>
+<ul>
+<li><code>per_basis_row_invariants_probe.py:67</code> names the variable
+<strong><code>Q0_STALE_MUON_PIN</code></strong>, and its docstring describes "a q₀-STABILITY test
+across canonical (m_p-pin) and stale (muon-pin)" — the stale value is the
+<em>control</em>, and the point of the probe is that results do not depend on it.</li>
+<li><code>probes/flavor_split_alpha_dilog_expansion_probe.py:51</code> has <code>_muon_q0()</code> and
+states "anchor-stable (proton-q₀ vs muon-q₀ drift 5.8e-8)".</li>
+</ul>
+<p>That is the same pattern as convention C being kept quotable for labelled
+comparison: a superseded value retained on purpose, and named as superseded.
+Nothing to rule on.</p>
+<h2>The one real defect</h2>
+<p><code>computations/gap_a3_overshoot_robustness_check.py:35</code></p>
+<pre><code>Q0 = mp.mpf("1.1099785955541805")
+</code></pre>
+<p>is the <strong>stale muon pin, unlabelled, as the file's only q₀</strong> — no <code>_muon_q0()</code>,
+no <code>STALE</code> in the name, no mention of muon anywhere in the module. Its docstring
+meanwhile calls its inputs "the canonical inputs" and "the pinned q₀". It also
+truncates: <code>…5541805</code> against the full <code>…55418057528159…</code>.</p>
+<p>So the two files that use the stale pin <em>as a control</em> are fine, and the one
+that uses it <em>as the pin</em> does not know it is doing so.</p>
+<p>Its <code>Q0</code> is live — it feeds <code>q_int(m)</code> and an <code>(q^{1/2}+q^{-1/2})^{4N}</code> factor —
+so this is not cosmetic. (That half-argument factor is a legitimate <code>[2]_{√q}</code>
+q-integer, correctly not flagged by the producer audit; it is not a <code>z</code>.)</p>
+<p><strong>Not changed here.</strong> The module also carries <code>TRM</code> values cached "from the
+#2635 canonical run", and switching <code>Q0</code> without establishing which pin those
+were computed at would trade one inconsistency for another. That needs whoever
+owns #2635, not a guess from me.</p>
+<h2>Next</h2>
+<ol>
+<li><code>gap_a3_overshoot_robustness_check.py</code> → proton pin by import, once the
+cached <code>TRM</code> provenance is established.</li>
+<li>The other two need nothing.</li>
+<li>Worth considering: the stale pin should live in one named constant that the
+control probes import, rather than being retyped (twice at full precision,
+once truncated, once as <code>1.1099785955541810</code> — four spellings of one
+superseded value).</li>
+</ol>
+<hr>
+<h2>⚠ CORRECTION 2026-08-16 — this bean has it BACKWARDS. The "variant" is the live value.</h2>
+<p>The bean calls <code>1.10997859555418…</code> <em>"a second muon value"</em> / <em>"the variant"</em> and
+<code>Q_MUON = 1.10997859555733…</code> <em>"muon-canonical"</em>. <strong>It is the other way round.</strong></p>
+<p><code>qou_substrate.constants.q_muon_at()</code> does not store a pin — it <strong>derives</strong> one:</p>
+<pre><code>q = 1/(1 − √(Vol(4_1)/(m_μ/m_e)))
+</code></pre>
+<p>Evaluated at today's constants (<code>Vol(4_1) = 2.029883212819307250042405</code>,
+<code>m_μ/m_e = 206.7682830</code>) that returns</p>
+<pre><code>  closed form      1.109978595554180575281594…
+  q_muon_at()      1.109978595554180575281594…   identical
+</code></pre>
+<p>— which is <strong>the "variant"</strong>. Meanwhile the hand-typed <code>Q_MUON</code> implies
+<code>Vol(4_1) = 2.029883212924203479151486</code>, <strong>1.05e-10</strong> from the current value. So
+<code>Q_MUON</code> is the frozen one, stranded against a superseded Vol(4₁), and the three
+files this bean flagged were faithfully carrying the <em>live</em> derivation.</p>
+<p><strong>Root cause, and it is the reason this could happen at all: the muon pin has no
+canonical home.</strong> The proton pin has exactly one — <code>q_parameter.Q_50_DIGIT_STR</code>.
+The muon pin has a derivation in the substrate and <strong>three independent
+hand-typed copies</strong> with two different truncations:</p>
+<pre><code>computations/deltalambda/mu3_anchor_consistency_probe.py:78   Q_MUON = "1.10997859555733471989976322048322502665620840878015405145269"
+computations/probes/baldfn_theta_limit_probe.py:677           Q_MUON = "1.10997859555733471"
+computations/probes/qbeta_5two_higher_cable_qstar_probe.py:58 Q_MUON = mp.mpf("1.10997859555733471")
+</code></pre>
+<p>A literal cannot drift from a source it does not have — and these have none.
+That is this bean's actual finding, and it is the opposite of "someone typed a
+wrong number".</p>
+<h3>Done here</h3>
+<ul>
+<li><strong><code>gap_a3_overshoot_robustness_check.py</code></strong> — labelled. Its <code>Q0</code> is a 17-digit
+truncation of the <em>current</em> derived muon anchor, so it is <strong>not</strong> stale; what
+it is not is canonical (the 2026-08-15 ruling makes the proton pin canonical,
+1.28e-8 away). <strong>And its cached <code>TRM</code> is CONVENTION C</strong> — <code>TRM["D"] = 0.38835725751524</code> is the C deuteron |tr_M|, against 0.5751 under D. <code>Q0</code> and
+<code>TRM</code> are a matched #2635 pair; changing either alone breaks the pairing,
+which is why both are labelled rather than "fixed". Its A3-overshoot trend is
+therefore a C-frame, muon-anchored result — stated in the file so it cannot be
+quoted as a convention-D fact by accident.</li>
+<li><strong><code>probes/flavor_split_alpha_dilog_expansion_probe.py</code></strong> — the <code>except</code> branch
+returned a hand-typed copy of the derived value. Now <strong>raises</strong>. A duplicated
+constant in a fallback is the worst kind: silent, fires only when the import
+is unavailable, and strands itself the moment Vol(4₁) or m_μ/m_e is refined —
+which is exactly what happened to <code>Q_MUON</code>.</li>
+<li><strong><code>per_basis_row_invariants_probe.py</code></strong> — <strong>no defect.</strong> It names its literal
+<code>Q0_STALE_MUON_PIN</code> and imports <code>Q_50_DIGIT_STR</code> separately. A correctly
+labelled control, and the bean should not have counted it as one of "three".</li>
+</ul>
+<h3>Still open</h3>
+<p>Give the muon pin a canonical home and convert the three <code>Q_MUON</code> copies to
+imports. That is a substrate change (<code>q_parameter</code>), it moves values by 3.15e-12
+in whatever consumes them, and it wants its own scope — not folded into a
+labelling pass.</p>
+<h2>Population measured 2026-08-25 (independent re-derivation)</h2>
+<p>This bean names <strong>3</strong> files carrying the B literal. Corpus-wide census of the
+value <code>1.10997859555418…</code>, classified by what the FIELD MEANS rather than by
+the value merely being present:</p>
+<pre><code>56  witnesses carry B
+├─ 33  COMPUTED-AT, unlabelled   (/parameters/q_0, /q0, /parameters/q …)
+├─ 12  UNCLASSIFIED              (mostly deliberate: /data/q_muon,
+│                                 /data/pins/stale_muon_pin_q0)
+├─  9  ABOUT — reports B as data (audits whose SUBJECT is B; not defects)
+└─  2  COMPUTED-AT, labelled proton
+</code></pre>
+<p>The raw 56 is <strong>not</strong> a defect count; three quarters of it is either an audit
+reporting B or a probe deliberately naming the stale pin. The actionable
+residue is the 33 + 2.</p>
+<h2>One live PRODUCER was still on CODATA-2018 — fixed</h2>
+<p><code>meson_mass_from_hecke.py:97</code> hardcoded <code>MASS_RATIO_MU_E = mpf("206.7682830")</code>
+behind a comment asserting <code>(= experimental_constants.MU_OVER_E)</code>. PR #4860 /
+#5149 ended that equality. The literal fed <code>q0</code> itself, so it propagated into
+every number the script emits. Now reads <code>q_parameter.MASS_RATIO_MU_E_STR</code>,
+which moves it B → C. Conclusions unchanged (err_ppm move in the 8th-10th
+digit; candidate ranking identical).</p>
+<p><strong>This does NOT settle A-vs-C.</strong> It removes a private stale copy of a registry
+constant, which is right independently of the ruling this bean is waiting on.</p>
+<h2>Why the corpus gates could not see it</h2>
+<p>The witness was scored <strong>Q0_OK</strong> while being wrong. <code>q0_anchor_consistency</code>
+compares the <code>q0Value</code> STAMP against the anchor table; the stamp said proton
+and matched proton exactly. Nothing compares the stamp against the q0 the
+PAYLOAD was computed at — which was muon-route. <code>witness.py</code> states the
+invariant that the stamp "always matches the value the producer actually
+computed" BECAUSE it resolves from the same source the runtime uses; that
+holds only for a producer that CALLS <code>q_at()</code>. This one derives q0 instead,
+so the manifest described a value never used.</p>
+<p>Now declared <code>q0Anchor: "ambiguous"</code> + <code>q0AnchorReason</code> naming C, per the
+documented vocabulary ("the pin is undetermined … a queue for a manual
+ruling"). Choosing <code>muon</code> would assert the frozen anchor A and be false by
+7.7e-11.</p>
+<p>Scan for the general class: a witness whose <code>q0Value</code> stamp disagrees with a
+payload q0 field. 715 witnesses have both; 38 disagree — but most are
+deliberate (q-sweeps, <code>/data/muon_anchor/q0</code> cross-anchor blocks) or a path
+artifact (<code>/result/z/q</code> is the Markov z, not q0). Genuine residue:
+<code>meson-mass-from-hecke</code> (fixed here), <code>he3-tower-charge-asymmetry</code>,
+<code>he3-brane-tower-structural-gap</code> — none of which are in <code>qou-bdkx</code>'s list of
+4, because that list came from the gate and the gate is blind to this shape.</p>
+<hr>
+<h2>Addendum 2026-08-28 — the superseded value has TWO renderings; any exact-string detector must stop at 18 sig digits</h2>
+<p>Measured while reading the 19 genuine superseded-muon candidates from the
+<code>qou-1c4y</code> triage (PR #5892). <strong>This does NOT add a fourth pin</strong> — the item
+this bean tracks (muon-canonical vs the 3.15e-12 variant) is unchanged.</p>
+<p>Two <em>string renderings</em> of the superseded value circulate:</p>
+<table>
+<thead>
+<tr>
+<th>rendering</th>
+<th align="right">files</th>
+<th>example site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.10997859555418057528…</code> (this bean's table)</td>
+<td align="right"><strong>107</strong></td>
+<td>content <code>.qa.json</code>, beans, AGENTS.md</td>
+</tr>
+<tr>
+<td><code>1.10997859555418056776…</code></td>
+<td align="right"><strong>5</strong></td>
+<td><code>d-from-scratch</code>, <code>q0-value-drift-audit</code>, 3 under <code>_deprecated/</code></td>
+</tr>
+</tbody>
+</table>
+<p>They diverge at the <strong>19th significant digit</strong> (<code>…05</code> then <code>7528</code> vs <code>6776</code>),
+|d| ~ 7e-19. That is three orders below the 3.15e-12 this bean is about and
+below the 1 ppQ (1e-15) L1 target, so it moves no observable and is not a
+ruling question. It is a <em>detector</em> question.</p>
+<p><strong>Consequence, and it already cost two scans today.</strong> An exact-match detector
+built on the recorded 19-char string <code>1.10997859555418057</code> reports <strong>0</strong> hits
+on nine of the nineteen candidates, all of which genuinely carry the value.
+<code>computations/audits/q0_muon_population_partition.py</code> is safe by construction
+(<code>MUON_OLD = "1.109978595554180"</code>, 16 digits, with a comment showing the
+prefix length was deliberate) and its count of 19 stands — the re-scan was
+the wrong instrument, not the triage.</p>
+<p><strong>Rule for anyone matching this value:</strong> use a prefix of <strong>≤ 18 significant
+digits</strong>. 14 is the shortest that still separates superseded from current
+(<code>1.109978595554</code> vs <code>1.109978595557</code>); 11–13 are AMBIGUOUS between them.
+Do not paste the full literal out of this bean or AGENTS.md into a <code>in</code>
+test — both record the <em>rounded</em> rendering, and the corpus stores the
+<em>truncated</em> one.</p>
+<p>Second, unrelated blind spot found in the same pass: witness stems drop a
+producer's <code>_probe</code> suffix, so <code>alpha_em_smatrix_perloop_probe</code> resolves to
+<code>computations/alpha_em/alpha-em-smatrix-perloop.witness.json</code>. A
+stem-equals-producer-name lookup returns NO FILE for it, for
+<code>qbeta_h4_route_a_gate_probe</code>, and for <code>derived_masses</code>.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-tekx</code> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 3 main commits
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

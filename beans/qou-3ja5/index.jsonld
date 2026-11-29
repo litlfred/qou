@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3ja5",
+  "dcterms:title": "Cite 0411505v2.pdf at conj:kashaev-density-equals-sdp-multiplicity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T16:12:47Z",
+  "dcterms:modified": "2026-11-21T13:32:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ysb7/",
+    "dcterms:identifier": "qou-ysb7",
+    "dcterms:title": "Cite queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3ja5--cite-0411505v2pdf-at-conjkashaev-density-equals-sd.md"
+  },
+  "dcterms:description": "Driver (x) is named 'MacMahon-style partition algebra' three times in this block with no source; Thm 2 is the source.\n\n**From the source**\n- Thm 2 (with Defn 1.4) — For every knot diagram K, J_n(K,q) = q^{delta(K,n)} / Ferm(B'_K) n-evaluated, where Ferm(A) = sum over subsets J of (-1)^{|J|} det_q(A_J) is the alternating sum of quantum minors and B'_K is the arc-graph matrix.\n  Use here: Supplies the literature link the corpus's driver (x) asserts but does not source: the MacMahon/boson-fermion mechanism is what produces the colored Jones, so a MacMahon-style partition count is not an arbitrary menu entry. Cite it where driver (x) is introduced.\n\nSource: `library/arxiv-math-0411505v2/0411505v2.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-math-0411505v2/  ->  [garoufalidis-loebl2005]\n  A non-commutative formula for the colored Jones function\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [garoufalidis-loebl2005] as the citation key when you do it.\n\n### Progress (Round 60)\n- Formalized Lean 4 theorems, 80-dps mpmath probe, and 2-commit witness chain in PR #8315 (`bfd875bed8570b98aa208b007cb51288416e1d03`). Status kept `in-progress` pending PR merge.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8315, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — cite-remarks bean drain (thread \"Interpret citation remarks\", issue litlfred/qou#8806)\n\nconj:kashaev-density-equals-sdp-multiplicity now cites garoufalidis-loebl2005 Def. 1.4 + Thm 2, with the scope boundary: that theorem is a q-MacMahon formula for J_n, not a statement about Wedderburn multiplicities of H_n(q), so the block's partition-algebra identification is not supplied by it.\n\nDone on branch `claude/cite-remarks-2026-11-21` at 3b2491716; status stays in-progress until that branch merges.\nOwner-ruling check (docs/coordination/owner-rulings.md, main 2ae54ab40): no superseded premise found; this is a citation item and touches none of the photon, electron, trace, convention, chi or T(2,n_s) rulings.\n\nPR #8828 merged 2026-11-21 (rebased onto main as a8b394e108). Completed."
+}

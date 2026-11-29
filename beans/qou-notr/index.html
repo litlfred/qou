@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The notation register contradicts itself on seven points, including the z convention the owner settled and its own E rule (qou-notr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-notr",
+  "dcterms:title": "The notation register contradicts itself on seven points, including the z convention the owner settled and its own E rule",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T07:40:00Z",
+  "dcterms:modified": "2026-10-04T15:24:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-notr--the-notation-register-contradicts-itself-on-seven.md"
+  },
+  "dcterms:description": "From `agent:pq_11`, the batch that closed the trap drain. These matter more than\ntheir block count because AGENTS.md §7aa points **every other chapter** at this\nregister as the authoritative source for symbols and collision rules — so a\ndefect here is a corpus-wide instruction, not a local error.\n\nNumbers re-derived in the coordinating session where they are arithmetic.\n\n## 1. ~~The register contradicts itself on the z convention~~ — FIXED 2026-08-22\n\n`notation-collisions.md` closes with *\"(The z convention itself is unsettled and\nis not changed here…)\"*. `notation-register-table3-data.md`, in the same chapter,\ncalls convention D *\"the framework's production trace\"* and says the selection is\n*\"**forced, not stipulated**\"*. The owner ruling R1 of 2026-08-15 settled it and\nexcised C.\n\n**Sharper than \"it disagrees with its sibling table\": it disagreed with the very\nblock it was citing.** The parenthetical's own cross-reference,\n[`def:markov-axioms-primitive`](../folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md),\nstates `z = q^3/(q^2+1)` as **convention D** in its axiom 3 and carries the\nselection note recording the 2026-08-09 owner ruling that excised C. So a reader\nfollowing the pointer to settle the question found it already settled, by the\ndocument the pointer led to.\n\n**Fixed**: the parenthetical now reads *\"The `z` convention is settled\nindependently of this: convention D, `z = q^3/(q^2+1)`, is canonical and C is\nexcised\"*, keeping the cross-reference. The surrounding claim — that the\nbar-partner is `z - h`, not `z`, because M3 contains `sigma_n` — is separate and\nstands; `pq_11` verified `z - h = z-bar` exactly under D. Everything else in that z entry\nchecks out — `1/δ = 0.4972905456`, `z_C = 0.4993203342`, the 0.408 % gap, the D\nthree-strand weights `(0.5054042, 0.2472979, 0)`, and the neat fact that\n`z − h = z̄` exactly under D.\n\n## 2. `z(q₀)` is printed to 20 digits and about 16 are backed\n\nPrinted in **7 `.md` blocks**: `0.61268803714646525160`.\n\n```\nexact (proton pin) :  0.612688037146465243650558825336\nfloat64 of exact   :  0.612688037146465247495541461831\nprinted            :  0.61268803714646525160\n```\n\nThe printed tail matches **neither** — not the exact value, not the float64\nrounding. Agreement is to 16 significant digits, and the last four are\nunaccounted for. The string appears in no `.py` and no `.json` under\n`computations/`, so it is a documentation-only constant propagated by copy, with\nno producer to regenerate it.\n\n## 3. The register's own `q₀` example is the superseded muon string\n\n`notation-register-table3-data` and `-table9-data` both print\n`q_0 = 1.109978595554181…` labelled \"(muon pin, 16 dps)\". That is the **old**\nmuon value; the current one is `1.10997859555733471`, differing at the **12th**\ndigit — so ~11 digits are backed and 16 are shown. The string is in **10 `.md`\nfiles** corpus-wide. And per the owner directive of 2026-08-07 the **proton** pin\nis the default for compute, which the register does not offer at all.\n\n## 4. The register violates its own `E` rule, inside the rule's own document\n\n`notation-collisions.md` bullet 4: *\"**$E$** alone = not used\"*, and the next\nbullet: *\"Using `E_0` for a $Q_\\beta$-valued binding-scale variable is a\n**registered notation violation**\"*. Both `notation-register-table7-data` and\n`notation-collisions` itself then write `\\mathfrak{V}(K) = E_0\\,\\mathrm{tr}_M(…)`\nwith bare `E_0`. Live in 7 `.md` files, including one that prints the\n**muon**-pin value 4.1859808 MeV (proton gives 4.1859814).\n\n## 5. The collision register introduces a `Δ_λ` collision\n\nIts binding bullet writes *\"the **Δ_λ = B_AME/B_lin** residual\"*. `Δ_λ` is the\nper-partition signed Springer dimension `(−1)^{n(λ)}·dim V_λ` — proved,\ninteger-valued, general-n — everywhere else in the corpus, including the `B_λ`\nrow two lines above it in the same table.\n\nIn the same bullet, `𝔈₀/Q_β(n) ≈ 5.31` does not reproduce: `4.1859814 /\n0.78233341 = 5.3506`, 0.8 % off, and the muon-pin numerator gives the same to 6\ndigits. (`Q_β(n) = 0.78233341` is correctly the experimental value; the closed\nform gives 0.78365, +0.168 %.)\n\n## 6. The `μ_λ(1)` table is wrong at two of three entries\n\nThe register and `information-theory/q-heat-kernel-peter-weyl.md:11` define\n`μ_λ(q) = ℏ_q² Σ_□ [c(□)]_q[c(□)+1]_q`. At `q = 1`, summing over cell contents:\n\n| λ | contents | Σ c(c+1) |\n|---|---|---|\n| `(3)` | 0, 1, 2 | `0 + 2 + 6` = **8** |\n| `(1³)` | 0, −1, −2 | `0 + 0 + 2` = **2** |\n| `(2,1)` | 0, 1, −1 | `0 + 2 + 0` = **2** |\n\nThe table prints `0, 2ℏ_q², 0`. Only `(2,1)` matches. Either the table is wrong\ntwice, or the formula is missing the normalisation that makes the trivial rep\ndecay-free — and then it is wrong in two files. `(2,1)`'s agreement with the\nliteral formula favours the first reading; `(1³)` is wrong under either.\n\n## 7. The bold-`Rep` convention it mandates is the corpus minority\n\nMeasured in `.md`: `\\mathbf{Rep}` **42** occurrences across 31 files;\n`\\mathrm{Rep}` **62** across 44. The register and AGENTS.md §7 both mandate bold.\nThis is a corpus-scale drift, so it wants a single owner decision, not a sweep\ndriven by an audit.\n\n## Smaller, same document\n\n~~`\\wp` labelled \"fraktur cap\"~~ — **fixed 2026-08-22** to `script`. It is not\nfraktur (`\\mathfrak{P}` is a different glyph entirely), and while Unicode names\nU+2118 \"SCRIPT CAPITAL P\", the glyph is lowercase, so \"cap\" misleads a reader\nchoosing a symbol. The table's own Font column already uses bare family names\n(\"calligraphic\", \"Greek\") alongside cased ones. Table 10 presented before Table 9;\nno table for chapters 3, 5, 7. `\\mathcal{P}` reserved for parity in one paragraph\nand for the Goncharov filtration `\\mathcal{P}_n` in Table 4, uncross-referenced.\n`T_e` written for the Hecke identity against §7a's *\"never `T`\"*. `G` carries\nthree live meanings — gauge group, `G_q` gravitational, Catalan's `G` — of which\ntwo are registered.\n\n## Disposition\n\nItem 1 is the one to fix first and is nearly free: delete the \"unsettled\"\nparenthetical, which the owner ruling has superseded. Items 2 and 3 are digit\nhygiene with a real trap — do not \"correct\" the printed tails by hand, since\nthat is what produced them; either give the constants a producer or truncate to\nwhat is backed. Item 6 needs someone to decide which of the formula and the\ntable is right, which is a math call. Item 7 is an owner decision."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-notr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The notation register contradicts itself on seven points, including the z convention the owner settled and its own E rule</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-notr--the-notation-register-contradicts-itself-on-seven.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-notr--the-notation-register-contradicts-itself-on-seven.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-notr</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T07:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:24:58Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>From <code>agent:pq_11</code>, the batch that closed the trap drain. These matter more than
+their block count because AGENTS.md §7aa points <strong>every other chapter</strong> at this
+register as the authoritative source for symbols and collision rules — so a
+defect here is a corpus-wide instruction, not a local error.</p>
+<p>Numbers re-derived in the coordinating session where they are arithmetic.</p>
+<h2>1. <del>The register contradicts itself on the z convention</del> — FIXED 2026-08-22</h2>
+<p><code>notation-collisions.md</code> closes with <em>"(The z convention itself is unsettled and
+is not changed here…)"</em>. <code>notation-register-table3-data.md</code>, in the same chapter,
+calls convention D <em>"the framework's production trace"</em> and says the selection is
+<em>"<strong>forced, not stipulated</strong>"</em>. The owner ruling R1 of 2026-08-15 settled it and
+excised C.</p>
+<p><strong>Sharper than "it disagrees with its sibling table": it disagreed with the very
+block it was citing.</strong> The parenthetical's own cross-reference,
+<a href="../folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md"><code>def:markov-axioms-primitive</code></a>,
+states <code>z = q^3/(q^2+1)</code> as <strong>convention D</strong> in its axiom 3 and carries the
+selection note recording the 2026-08-09 owner ruling that excised C. So a reader
+following the pointer to settle the question found it already settled, by the
+document the pointer led to.</p>
+<p><strong>Fixed</strong>: the parenthetical now reads <em>"The <code>z</code> convention is settled
+independently of this: convention D, <code>z = q^3/(q^2+1)</code>, is canonical and C is
+excised"</em>, keeping the cross-reference. The surrounding claim — that the
+bar-partner is <code>z - h</code>, not <code>z</code>, because M3 contains <code>sigma_n</code> — is separate and
+stands; <code>pq_11</code> verified <code>z - h = z-bar</code> exactly under D. Everything else in that z entry
+checks out — <code>1/δ = 0.4972905456</code>, <code>z_C = 0.4993203342</code>, the 0.408 % gap, the D
+three-strand weights <code>(0.5054042, 0.2472979, 0)</code>, and the neat fact that
+<code>z − h = z̄</code> exactly under D.</p>
+<h2>2. <code>z(q₀)</code> is printed to 20 digits and about 16 are backed</h2>
+<p>Printed in <strong>7 <code>.md</code> blocks</strong>: <code>0.61268803714646525160</code>.</p>
+<pre><code>exact (proton pin) :  0.612688037146465243650558825336
+float64 of exact   :  0.612688037146465247495541461831
+printed            :  0.61268803714646525160
+</code></pre>
+<p>The printed tail matches <strong>neither</strong> — not the exact value, not the float64
+rounding. Agreement is to 16 significant digits, and the last four are
+unaccounted for. The string appears in no <code>.py</code> and no <code>.json</code> under
+<code>computations/</code>, so it is a documentation-only constant propagated by copy, with
+no producer to regenerate it.</p>
+<h2>3. The register's own <code>q₀</code> example is the superseded muon string</h2>
+<p><code>notation-register-table3-data</code> and <code>-table9-data</code> both print
+<code>q_0 = 1.109978595554181…</code> labelled "(muon pin, 16 dps)". That is the <strong>old</strong>
+muon value; the current one is <code>1.10997859555733471</code>, differing at the <strong>12th</strong>
+digit — so ~11 digits are backed and 16 are shown. The string is in <strong>10 <code>.md</code>
+files</strong> corpus-wide. And per the owner directive of 2026-08-07 the <strong>proton</strong> pin
+is the default for compute, which the register does not offer at all.</p>
+<h2>4. The register violates its own <code>E</code> rule, inside the rule's own document</h2>
+<p><code>notation-collisions.md</code> bullet 4: <em>"<strong>$E$</strong> alone = not used"</em>, and the next
+bullet: <em>"Using <code>E_0</code> for a $Q_\beta$-valued binding-scale variable is a
+<strong>registered notation violation</strong>"</em>. Both <code>notation-register-table7-data</code> and
+<code>notation-collisions</code> itself then write <code>\mathfrak{V}(K) = E_0\,\mathrm{tr}_M(…)</code>
+with bare <code>E_0</code>. Live in 7 <code>.md</code> files, including one that prints the
+<strong>muon</strong>-pin value 4.1859808 MeV (proton gives 4.1859814).</p>
+<h2>5. The collision register introduces a <code>Δ_λ</code> collision</h2>
+<p>Its binding bullet writes <em>"the <strong>Δ_λ = B_AME/B_lin</strong> residual"</em>. <code>Δ_λ</code> is the
+per-partition signed Springer dimension <code>(−1)^{n(λ)}·dim V_λ</code> — proved,
+integer-valued, general-n — everywhere else in the corpus, including the <code>B_λ</code>
+row two lines above it in the same table.</p>
+<p>In the same bullet, <code>𝔈₀/Q_β(n) ≈ 5.31</code> does not reproduce: <code>4.1859814 / 0.78233341 = 5.3506</code>, 0.8 % off, and the muon-pin numerator gives the same to 6
+digits. (<code>Q_β(n) = 0.78233341</code> is correctly the experimental value; the closed
+form gives 0.78365, +0.168 %.)</p>
+<h2>6. The <code>μ_λ(1)</code> table is wrong at two of three entries</h2>
+<p>The register and <code>information-theory/q-heat-kernel-peter-weyl.md:11</code> define
+<code>μ_λ(q) = ℏ_q² Σ_□ [c(□)]_q[c(□)+1]_q</code>. At <code>q = 1</code>, summing over cell contents:</p>
+<table>
+<thead>
+<tr>
+<th>λ</th>
+<th>contents</th>
+<th>Σ c(c+1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(3)</code></td>
+<td>0, 1, 2</td>
+<td><code>0 + 2 + 6</code> = <strong>8</strong></td>
+</tr>
+<tr>
+<td><code>(1³)</code></td>
+<td>0, −1, −2</td>
+<td><code>0 + 0 + 2</code> = <strong>2</strong></td>
+</tr>
+<tr>
+<td><code>(2,1)</code></td>
+<td>0, 1, −1</td>
+<td><code>0 + 2 + 0</code> = <strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The table prints <code>0, 2ℏ_q², 0</code>. Only <code>(2,1)</code> matches. Either the table is wrong
+twice, or the formula is missing the normalisation that makes the trivial rep
+decay-free — and then it is wrong in two files. <code>(2,1)</code>'s agreement with the
+literal formula favours the first reading; <code>(1³)</code> is wrong under either.</p>
+<h2>7. The bold-<code>Rep</code> convention it mandates is the corpus minority</h2>
+<p>Measured in <code>.md</code>: <code>\mathbf{Rep}</code> <strong>42</strong> occurrences across 31 files;
+<code>\mathrm{Rep}</code> <strong>62</strong> across 44. The register and AGENTS.md §7 both mandate bold.
+This is a corpus-scale drift, so it wants a single owner decision, not a sweep
+driven by an audit.</p>
+<h2>Smaller, same document</h2>
+<p><del><code>\wp</code> labelled "fraktur cap"</del> — <strong>fixed 2026-08-22</strong> to <code>script</code>. It is not
+fraktur (<code>\mathfrak{P}</code> is a different glyph entirely), and while Unicode names
+U+2118 "SCRIPT CAPITAL P", the glyph is lowercase, so "cap" misleads a reader
+choosing a symbol. The table's own Font column already uses bare family names
+("calligraphic", "Greek") alongside cased ones. Table 10 presented before Table 9;
+no table for chapters 3, 5, 7. <code>\mathcal{P}</code> reserved for parity in one paragraph
+and for the Goncharov filtration <code>\mathcal{P}_n</code> in Table 4, uncross-referenced.
+<code>T_e</code> written for the Hecke identity against §7a's <em>"never <code>T</code>"</em>. <code>G</code> carries
+three live meanings — gauge group, <code>G_q</code> gravitational, Catalan's <code>G</code> — of which
+two are registered.</p>
+<h2>Disposition</h2>
+<p>Item 1 is the one to fix first and is nearly free: delete the "unsettled"
+parenthetical, which the owner ruling has superseded. Items 2 and 3 are digit
+hygiene with a real trap — do not "correct" the printed tails by hand, since
+that is what produced them; either give the constants a producer or truncate to
+what is backed. Item 6 needs someone to decide which of the formula and the
+table is right, which is a math call. Item 7 is an owner decision.</p>
+
+</section>
+</body>
+</html>

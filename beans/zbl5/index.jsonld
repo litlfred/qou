@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "zbl5",
+  "dcterms:title": "Session: definition/statement clarity audit params (defterm-bold, defn-tight, defn-single, stmt-tight)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-26T03:38:08Z",
+  "dcterms:modified": "2026-06-28T23:13:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/zbl5--session-definitionstatement-clarity-audit-params-d.md"
+  },
+  "dcterms:description": ""
+}

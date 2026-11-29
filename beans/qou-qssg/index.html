@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QFT-5 (math): Clifford algebra Cl(1,3) — Weyl/Dirac trace identities (qou-qssg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qssg",
+  "dcterms:title": "QFT-5 (math): Clifford algebra Cl(1,3) — Weyl/Dirac trace identities",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T16:48:45Z",
+  "dcterms:modified": "2026-11-23T20:54:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3fjn/",
+    "dcterms:identifier": "qou-3fjn",
+    "dcterms:title": "EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qssg--qft-5-chiral-weyl-dirac-clifford-algebra-callan-gr.md"
+  },
+  "dcterms:description": "`QOU/StandardModel/DiracWeylCliffordCallanGrossAndDISCrossSection.lean` + `dirac_callan_gross_and_dis_cross_section_probe.py` completing verification in `b7ebd36b`.\n\n## Resolution (2026-11-19)\n\nCompleted (`0 sorry, 0 axiom`, Red-Team UNCONDITIONAL PASS): `QOU/StandardModel/DiracWeylCliffordCallanGrossAndDISCrossSection.lean` (756 lines) + 80-dps `dirac_callan_gross_and_dis_cross_section_probe.py` formalizing `Cl(1,3)` Weyl/Dirac traces, unpolarized hadronic tensor contraction, partonic Callan-Gross `F_2 = 2x F_1` (`F_L^(0) = 0`), Altarelli-Martinelli NLO longitudinal coefficient `C_{L,q}^{(1)}(x) = (8/3)x`, and full 1-loop singlet `(qq, qg; gq, gg)` DGLAP anomalous matrix.\n\n## Reopened (owner instruction 2026-11-20, via W12)\nThis bean was set to completed by local commits on `cat/cat-harness/beans` (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, `litlfred@fenugreek.home`, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.\n\n## 2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)\n\nRe-checked on main: the Lean/probe files this bean's resolution text names are absent (`git ls-files | grep <stem>` = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Audit: `docs/audits/2026-11-21-physics-claim-scope-recheck.md` on branch `claude/physics-scope-audit-2026-11-21` (4df574c79).\n\n## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)\n\nSuperseded basis found: Feynman perturbation theory relies on virtual quanta, excluded by the 2026-11-21 ruling (no virtual photons), and the title's targets are CODATA/PDG comparisons. Do not work this bean on that basis; disposition on the owner card (re-scope to math-only / scrap / leave).\n\n## 2026-11-21 — RE-SCOPED to math only (owner card \"Re-scope to math only\", 12:09Z; issue #8810)\n\nPrevious title: 'QFT-5: Chiral Weyl-Dirac Clifford Algebra, Callan-Gross F_2 = 2x F_1, 1-Loop F_L Moments & Worldline DIS Cross-Section'\n\nTarget: Cl(1,3) presentation, γ⁵ and the chiral projectors, and the standard trace identities (traces of products of 2 and 4 gamma matrices, odd traces vanish). Dropped: Callan–Gross, F_L moments, DGLAP kernels and the DIS cross-section (parton-model phenomenology and loop coefficients).\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: APPLIES.** Re-scoped target is pure algebra; no retired premise.\n\nWorked: `QOU/QFTMath/CliffordTraces.lean` on `claude/qft-math-cores-2026-11-22` (df504460b). Proves the 2- and 4-gamma traces and odd-trace vanishing for any cyclic trace from the Clifford relation alone, the Weyl representation over any ring with i²=−1 (Kronecker form), γ⁵ properties, tr γ⁵ = tr γ⁵γ^μγ^ν = 0, chiral projectors. lean-direct exit 0; `#print axioms` standard only. Not done: tr(γ⁵γγγγ) = −4iε. Stays in-progress until the PR merges.\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via PR #9148 (`47bc8300ca` / `14596f70ae`, closing #9147): Re-scoped `Cl(1,3)` Clifford algebra presentation, Weyl representation, `γ⁵`, chiral projectors, and 2-/4-/odd-gamma cyclic trace identities proved sorry-free in `QOU/QFTMath/CliffordTraces.lean`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qssg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>QFT-5 (math): Clifford algebra Cl(1,3) — Weyl/Dirac trace identities</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qssg--qft-5-chiral-weyl-dirac-clifford-algebra-callan-gr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qssg--qft-5-chiral-weyl-dirac-clifford-algebra-callan-gr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qssg</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <code>qou-3fjn</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T16:48:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-23T20:54:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/StandardModel/DiracWeylCliffordCallanGrossAndDISCrossSection.lean</code> + <code>dirac_callan_gross_and_dis_cross_section_probe.py</code> completing verification in <code>b7ebd36b</code>.</p>
+<h2>Resolution (2026-11-19)</h2>
+<p>Completed (<code>0 sorry, 0 axiom</code>, Red-Team UNCONDITIONAL PASS): <code>QOU/StandardModel/DiracWeylCliffordCallanGrossAndDISCrossSection.lean</code> (756 lines) + 80-dps <code>dirac_callan_gross_and_dis_cross_section_probe.py</code> formalizing <code>Cl(1,3)</code> Weyl/Dirac traces, unpolarized hadronic tensor contraction, partonic Callan-Gross <code>F_2 = 2x F_1</code> (<code>F_L^(0) = 0</code>), Altarelli-Martinelli NLO longitudinal coefficient <code>C_{L,q}^{(1)}(x) = (8/3)x</code>, and full 1-loop singlet <code>(qq, qg; gq, gg)</code> DGLAP anomalous matrix.</p>
+<h2>Reopened (owner instruction 2026-11-20, via W12)</h2>
+<p>This bean was set to completed by local commits on <code>cat/cat-harness/beans</code> (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, <code>litlfred@fenugreek.home</code>, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
+<p>Re-checked on main: the Lean/probe files this bean's resolution text names are absent (<code>git ls-files | grep &#x3C;stem></code> = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
+<p>Superseded basis found: Feynman perturbation theory relies on virtual quanta, excluded by the 2026-11-21 ruling (no virtual photons), and the title's targets are CODATA/PDG comparisons. Do not work this bean on that basis; disposition on the owner card (re-scope to math-only / scrap / leave).</p>
+<h2>2026-11-21 — RE-SCOPED to math only (owner card "Re-scope to math only", 12:09Z; issue #8810)</h2>
+<p>Previous title: 'QFT-5: Chiral Weyl-Dirac Clifford Algebra, Callan-Gross F_2 = 2x F_1, 1-Loop F_L Moments &#x26; Worldline DIS Cross-Section'</p>
+<p>Target: Cl(1,3) presentation, γ⁵ and the chiral projectors, and the standard trace identities (traces of products of 2 and 4 gamma matrices, odd traces vanish). Dropped: Callan–Gross, F_L moments, DGLAP kernels and the DIS cross-section (parton-model phenomenology and loop coefficients).</p>
+<h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
+<p><strong>Verdict: APPLIES.</strong> Re-scoped target is pure algebra; no retired premise.</p>
+<p>Worked: <code>QOU/QFTMath/CliffordTraces.lean</code> on <code>claude/qft-math-cores-2026-11-22</code> (df504460b). Proves the 2- and 4-gamma traces and odd-trace vanishing for any cyclic trace from the Clifford relation alone, the Weyl representation over any ring with i²=−1 (Kronecker form), γ⁵ properties, tr γ⁵ = tr γ⁵γ^μγ^ν = 0, chiral projectors. lean-direct exit 0; <code>#print axioms</code> standard only. Not done: tr(γ⁵γγγγ) = −4iε. Stays in-progress until the PR merges.</p>
+<h2>Resolution Verified on origin/main (2026-11-23)</h2>
+<p>Verified resolved on <code>origin/main</code> via PR #9148 (<code>47bc8300ca</code> / <code>14596f70ae</code>, closing #9147): Re-scoped <code>Cl(1,3)</code> Clifford algebra presentation, Weyl representation, <code>γ⁵</code>, chiral projectors, and 2-/4-/odd-gamma cyclic trace identities proved sorry-free in <code>QOU/QFTMath/CliffordTraces.lean</code>.</p>
+
+</section>
+</body>
+</html>

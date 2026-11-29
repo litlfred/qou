@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t2ht",
+  "dcterms:title": "Two-route A_ω cross-pin probe (zeta_N face vs substrate face vs N_odd; coordinate #3805 first)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T14:44:53Z",
+  "dcterms:modified": "2026-07-17T21:12:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xhjl/",
+    "dcterms:identifier": "qou-xhjl",
+    "dcterms:title": "Session: 1ppq path reevaluation post-week (faddeev branch)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t2ht--two-route-a-omega-cross-pin-probe-zeta-n-face-vs-s.md"
+  },
+  "dcterms:description": ""
+}

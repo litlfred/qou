@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7oyv",
+  "dcterms:title": "Narrative proofs batch 3: 292 Lean/statement mismatches",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T15:56:08Z",
+  "dcterms:modified": "2026-11-29T16:15:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7oyv--narrative-proofs-batch-3-292-leanstatement-mismatc.md"
+  },
+  "dcterms:description": "Branch claude/narrative-proof-lean-align-2026-11-29 (worktree /home/claude/qou-b3). 6 agents, b3-1..6, after Lean cache restore. Default action: caveat authorNotes on the result .ts; strengthen only when cheap. Results /mnt/project-files/narrative-proofs-2026-11-29/leanalign/.\n\nMerged as #10361 (858d06c). A 15, B 7, C 249, ok 21; owner items in /mnt/project-files/narrative-proofs-2026-11-29/leanalign/owner-items.md."
+}

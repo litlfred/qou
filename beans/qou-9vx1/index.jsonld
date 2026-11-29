@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9vx1",
+  "dcterms:title": "GAP: Cl3(2pi/5)-Cl3(4pi/5) independence from zeta(3), pi^3 is not provable here",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-22T10:47:15Z",
+  "dcterms:modified": "2026-11-29T10:23:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uwyf/",
+    "dcterms:identifier": "qou-uwyf",
+    "dcterms:title": "Lean audit snapshot gaps (2026-11-21 regeneration)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9vx1--gap-cl32pi5-cl34pi5-independence-from-zeta3-pi3-is.md"
+  },
+  "dcterms:description": "Proved: difference = (sqrt5/2) L(3,chi_5). Linear independence over Q of L(3,chi_5), zeta(3), pi^3 is an open transcendence problem (irrationality of L(3,chi_5) is not known); PSLQ is numerical evidence only and may not enter a proof. Also the block's dps (>=1000) and norm bound (>=1e10) figures disagree with the witness; fix the block wording.\n\nFollow-up to qou-02q4 (PR #9001, merged). Owner 2026-11-22: 'Fill the gaps ... Make them beans and work them.' Session https://claude.ai/code/session_01Qmmkt5ngCVGxt8cKmAnoR2\n\n2026-11-22: wording fixed (producer runs 70 dps, tol 1e-65; block said 50). Block now states X = (sqrt5/2) L(3,chi_5) and that independence is not known. STAYS OPEN: independence is an open transcendence problem (owner rule 13a).\n\n2026-11-22: wording fix merged in #9009. Independence still open; bean stays open.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

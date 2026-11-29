@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure (qou-dxbw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dxbw",
+  "dcterms:title": "EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T08:19:49Z",
+  "dcterms:modified": "2026-11-20T08:12:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dxbw--epic-drain-uninstantiated-lean-axiom-fields-build.md"
+  },
+  "dcterms:description": "## Overview & Motivation\n\nOwner directive (2026-11-19): *\"audit axioms fields - sign of a gap to be filled. lots of missing mathlib infra. bean up epic\"*\n\nZero `sorry` and zero `axiom` in `#print axioms` does **not** certify that a theorem's mathematical or physical premises are proved when those premises are shifted into uninstantiated `[MyClass ...]` instance binders or `(h : MyStruct ...)` hypothesis structures, or satisfied only by `Unit` / `Fin 1` / constant-zero skeleton instances.\n\n- **Reproducible Scanner:** `computations/audits/lean_axiom_field_and_mathlib_gap_audit.py`\n- **Machine-Counted Witness:** `computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json`\n- **Parent Milestone:** `qou-rtxm` (*Lean / Mathlib foundations*)\n- **Cross-Linked Sibling Epics:** `qou-c8p8` (*Mathlib infra: close class field debt*), `qou-6qbv` (*De-vacuify Lean :True carriers*), `08a2` (*keystone de-abstraction*), `mlgp`, `qou-59vq`, `qou-k4oq`, `qou-o9ge`\n\n---\n\n## Corpus-Wide Audit Baseline (`4228` `.lean` files: `3315` library + `913` chapter)\n\n- **Raw declarations:** `985` `class`es + `1184` `structure`s = `2169` (`366` pure-data structures without `Prop` fields or `extends` excluded $\\to$ **`1803` audited carriers**)\n- **Standalone assumptions:** `61` `axiom`, `118` `opaque`, `8` real `sorry`, `1` `native_decide`\n- **Cross-detector overlap:** `43` axiom-shim-guarded carriers, `34` unpinned `: Prop` carriers, `416` carriers with unconstrained data fields\n\n### Instantiation Status $\\times$ Root-Cause Taxonomy Matrix\n\n| Instantiation Status | Type M (`MISSING_MATHLIB_INFRA`) | Type P (`QOU_BRIDGE_OR_PHYSICS_GAP`) | Type D (`LEGITIMATE_ALGEBRAIC_INTERFACE`) | Total |\n|---|---:|---:|---:|---:|\n| `UNINSTANTIATED_AXIOM_CLASS` | 479 | 853 | 4 | **1336** |\n| `TOY_ONLY_INSTANCE` | 16 | 13 | 0 | **29** |\n| `GENUINELY_INSTANTIATED` | 0 | 0 | 438 | **438** |\n| **Total** | **495** | **866** | **442** | **1803** |\n\n### Breakdown by Cohesive Mathlib4 Infrastructure Cluster (`M1..M7`) & QOU Bridge (`P1`)\n\n| Cluster | Uninst/Toy Carriers | Cls / Str / Toy | Standalone `axiom` / `opaque` | Prop Fields | Downstream Consumers | Existing Cross-Linked Beans |\n|---|---:|---:|---:|---:|---:|---|\n| **M1: Polylog / Li₂ / Bloch–Wigner 5-Term / Bloch–Suslin B₂,B₃** | 37 | 31 / 6 / 0 | 0 / 8 | 57 | 44 | `mlgp`, `qou-o41q`, `qou-mlbg`, `qou-gkco`, `qou-tc8y` |\n| **M2: Riemann Surfaces / Riemann–Roch / Hodge / Contour & Hadamard** | 16 | 7 / 9 / 0 | 2 / 5 | 20 | 13 | `qou-bmyx`, `qou-dgtf`, `qou-kp89`, `qou-n4pv`, `qou-nuxb`, `qou-wdgz`, `qou-z4jb` |\n| **M3: Hyperbolic 2D/3D / Triangle Groups Δ(p,q,r) / Mostow / Ohtsuki** | 60 | 41 / 16 / 3 | 0 / 1 | 119 | 116 | `qou-5gai`, `qou-322e`, `qou-h2mb`, `qou-i0sr`, `qou-m8xt`, `qou-sd8y`, `qou-6x4m` |\n| **M4: Iwahori–Hecke H_n(q) / Hoefsmit / Ocneanu Markov / Macdonald** | 204 | 123 / 74 / 7 | 13 / 18 | 408 | 357 | `qou-59vq`, `qou-k4oq`, `qou-0cyu`, `qou-1oif`, `qou-1o8n`, `qou-utb3`, `qou-ep0a` |\n| **M5: Quantum Groups U_q(sl_N) / R-Matrix / Ribbon MTC / GPMT Traces** | 28 | 14 / 13 / 1 | 2 / 1 | 65 | 100 | `qou-o9ge`, `rtqd`, `rtrb`, `bwrt`, `hkmt`, `qou-ga7i`, `qou-xsmr` |\n| **M6: Siegel H_g / Theta Characteristics / Bring S₅ / X₀(15) Periods** | 12 | 0 / 11 / 1 | 0 / 0 | 32 | 4 | `qou-k7ad`, `qou-r7qm`, `5lcg` |\n| **M7: Hochschild HKR / Gerbes / 2-Stokes / q-Borel / Surreals / SDP** | 138 | 63 / 71 / 4 | 3 / 32 | 271 | 328 | `qou-a8rj`, `qou-6ers`, `qou-ghc6`, `qou-jvua`, `qou-vspi`, `qou-pan0`, `qou-7b7v`, `qou-x1rm`, `qou-yc05`, `qou-9h4t`, `hypr` |\n| **P1: QOU Physics / Calibration / Bridge Premises** | 866 | 457 / 396 / 13 | 41 / 53 | 1766 | 1394 | `qou-6qbv`, `qou-c8p8`, `08a2` |\n\n---\n\n## Child Feature Beans Minted Under This Epic\n\n| Child Bean ID | Cluster | Title | Uninst/Toy Carriers | Downstream Consumers |\n|---|---|---|---:|---:|\n| `qou-eao2` | `M1_DILOG_BLOCH_SUSLIN` | M1 [Mathlib4 Infra]: Polylogarithms, Bloch–Wigner 5-Term Relation & Bloch–Suslin Groups B₂(ℂ)/B₃(ℂ) | 37 | 44 |\n| `qou-mq3p` | `M2_RIEMANN_SURFACES_HODGE_CONTOUR` | M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition & Complex Contour/Hadamard | 16 | 13 |\n| `qou-ct0m` | `M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS` | M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics | 60 | 116 |\n| `qou-ltwg` | `M4_HECKE_MARKOV_SPECHT_MACDONALD` | M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel | 204 | 357 |\n| `qou-3exy` | `M5_QUANTUM_GROUPS_RIBBON_GPMT` | M5 [Mathlib4 Infra]: Quantum Groups U_q(sl_N), Universal R-Matrix, Ribbon/Modular Categories & GPMT Modified Traces | 28 | 100 |\n| `qou-2eum` | `M6_SIEGEL_THETA_MODULAR_CURVES` | M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring's Curve S₅ & X₀(15) Period Isogeny | 12 | 4 |\n| `qou-0yxl` | `M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP` | M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality | 138 | 328 |\n| `qou-6f4w` | `P1_QOU_PHYSICS_BRIDGE` | P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards & Toy Instances | 866 | 1394 |\n\n## 2026-11-20 — W7 (session_01VQDpPfKSC33hwjyKMw3EHV, PR #8541)\n\nTwo slices landed for review: M4 (a genuine q-Plancherel instance) and M1 (`Cl_2_DoubleAngle` inhabited). **The scanner and witness this epic cites (`computations/audits/lean_axiom_field_and_mathlib_gap_audit.py`, `…witness.json`) are not on main or on any branch.** So the counts above cannot be reproduced and the per-feature ranking cannot be re-measured. GAP bean `qou-dx7g`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dxbw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dxbw--epic-drain-uninstantiated-lean-axiom-fields-build.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dxbw--epic-drain-uninstantiated-lean-axiom-fields-build.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dxbw</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-0yxl/">M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel &amp; Conic SDP Duality</a> <code>qou-0yxl</code></li><li><a href="../qou-2eum/">M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring's Curve S₅ &amp; X₀(15) Period Isogeny</a> <code>qou-2eum</code></li><li><a href="../qou-3exy/">M5 [Mathlib4 Infra]: Quantum Groups U_q(sl_N), Universal R-Matrix, Ribbon/Modular Categories &amp; GPMT Modified Traces</a> <code>qou-3exy</code></li><li><a href="../qou-6f4w/">P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards &amp; Toy Instances</a> <code>qou-6f4w</code></li><li><a href="../qou-ct0m/">M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity &amp; Ohtsuki Asymptotics</a> <code>qou-ct0m</code></li><li><a href="../qou-dx7g/">GAP: axiom-field scanner cited by qou-dxbw is missing from the repo</a> <code>qou-dx7g</code></li><li><a href="../qou-eao2/">M1 [Mathlib4 Infra]: Polylogarithms, Bloch–Wigner 5-Term Relation &amp; Bloch–Suslin Groups B₂(ℂ)/B₃(ℂ)</a> <code>qou-eao2</code></li><li><a href="../qou-k7ra/">GAP: vacuous carriers part A — residuals after PR #8691</a> <code>qou-k7ra</code></li><li><a href="../qou-k7rb/">GAP: vacuous carriers part B — residuals after PR #8690</a> <code>qou-k7rb</code></li><li><a href="../qou-ltwg/">M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace &amp; Macdonald/Plancherel</a> <code>qou-ltwg</code></li><li><a href="../qou-mq3p/">M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition &amp; Complex Contour/Hadamard</a> <code>qou-mq3p</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T08:19:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T08:12:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Overview &#x26; Motivation</h2>
+<p>Owner directive (2026-11-19): <em>"audit axioms fields - sign of a gap to be filled. lots of missing mathlib infra. bean up epic"</em></p>
+<p>Zero <code>sorry</code> and zero <code>axiom</code> in <code>#print axioms</code> does <strong>not</strong> certify that a theorem's mathematical or physical premises are proved when those premises are shifted into uninstantiated <code>[MyClass ...]</code> instance binders or <code>(h : MyStruct ...)</code> hypothesis structures, or satisfied only by <code>Unit</code> / <code>Fin 1</code> / constant-zero skeleton instances.</p>
+<ul>
+<li><strong>Reproducible Scanner:</strong> <code>computations/audits/lean_axiom_field_and_mathlib_gap_audit.py</code></li>
+<li><strong>Machine-Counted Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Parent Milestone:</strong> <code>qou-rtxm</code> (<em>Lean / Mathlib foundations</em>)</li>
+<li><strong>Cross-Linked Sibling Epics:</strong> <code>qou-c8p8</code> (<em>Mathlib infra: close class field debt</em>), <code>qou-6qbv</code> (<em>De-vacuify Lean :True carriers</em>), <code>08a2</code> (<em>keystone de-abstraction</em>), <code>mlgp</code>, <code>qou-59vq</code>, <code>qou-k4oq</code>, <code>qou-o9ge</code></li>
+</ul>
+<hr>
+<h2>Corpus-Wide Audit Baseline (<code>4228</code> <code>.lean</code> files: <code>3315</code> library + <code>913</code> chapter)</h2>
+<ul>
+<li><strong>Raw declarations:</strong> <code>985</code> <code>class</code>es + <code>1184</code> <code>structure</code>s = <code>2169</code> (<code>366</code> pure-data structures without <code>Prop</code> fields or <code>extends</code> excluded $\to$ <strong><code>1803</code> audited carriers</strong>)</li>
+<li><strong>Standalone assumptions:</strong> <code>61</code> <code>axiom</code>, <code>118</code> <code>opaque</code>, <code>8</code> real <code>sorry</code>, <code>1</code> <code>native_decide</code></li>
+<li><strong>Cross-detector overlap:</strong> <code>43</code> axiom-shim-guarded carriers, <code>34</code> unpinned <code>: Prop</code> carriers, <code>416</code> carriers with unconstrained data fields</li>
+</ul>
+<h3>Instantiation Status $\times$ Root-Cause Taxonomy Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Instantiation Status</th>
+<th align="right">Type M (<code>MISSING_MATHLIB_INFRA</code>)</th>
+<th align="right">Type P (<code>QOU_BRIDGE_OR_PHYSICS_GAP</code>)</th>
+<th align="right">Type D (<code>LEGITIMATE_ALGEBRAIC_INTERFACE</code>)</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNINSTANTIATED_AXIOM_CLASS</code></td>
+<td align="right">479</td>
+<td align="right">853</td>
+<td align="right">4</td>
+<td align="right"><strong>1336</strong></td>
+</tr>
+<tr>
+<td><code>TOY_ONLY_INSTANCE</code></td>
+<td align="right">16</td>
+<td align="right">13</td>
+<td align="right">0</td>
+<td align="right"><strong>29</strong></td>
+</tr>
+<tr>
+<td><code>GENUINELY_INSTANTIATED</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">438</td>
+<td align="right"><strong>438</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>495</strong></td>
+<td align="right"><strong>866</strong></td>
+<td align="right"><strong>442</strong></td>
+<td align="right"><strong>1803</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Breakdown by Cohesive Mathlib4 Infrastructure Cluster (<code>M1..M7</code>) &#x26; QOU Bridge (<code>P1</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Cluster</th>
+<th align="right">Uninst/Toy Carriers</th>
+<th align="right">Cls / Str / Toy</th>
+<th align="right">Standalone <code>axiom</code> / <code>opaque</code></th>
+<th align="right">Prop Fields</th>
+<th align="right">Downstream Consumers</th>
+<th>Existing Cross-Linked Beans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M1: Polylog / Li₂ / Bloch–Wigner 5-Term / Bloch–Suslin B₂,B₃</strong></td>
+<td align="right">37</td>
+<td align="right">31 / 6 / 0</td>
+<td align="right">0 / 8</td>
+<td align="right">57</td>
+<td align="right">44</td>
+<td><code>mlgp</code>, <code>qou-o41q</code>, <code>qou-mlbg</code>, <code>qou-gkco</code>, <code>qou-tc8y</code></td>
+</tr>
+<tr>
+<td><strong>M2: Riemann Surfaces / Riemann–Roch / Hodge / Contour &#x26; Hadamard</strong></td>
+<td align="right">16</td>
+<td align="right">7 / 9 / 0</td>
+<td align="right">2 / 5</td>
+<td align="right">20</td>
+<td align="right">13</td>
+<td><code>qou-bmyx</code>, <code>qou-dgtf</code>, <code>qou-kp89</code>, <code>qou-n4pv</code>, <code>qou-nuxb</code>, <code>qou-wdgz</code>, <code>qou-z4jb</code></td>
+</tr>
+<tr>
+<td><strong>M3: Hyperbolic 2D/3D / Triangle Groups Δ(p,q,r) / Mostow / Ohtsuki</strong></td>
+<td align="right">60</td>
+<td align="right">41 / 16 / 3</td>
+<td align="right">0 / 1</td>
+<td align="right">119</td>
+<td align="right">116</td>
+<td><code>qou-5gai</code>, <code>qou-322e</code>, <code>qou-h2mb</code>, <code>qou-i0sr</code>, <code>qou-m8xt</code>, <code>qou-sd8y</code>, <code>qou-6x4m</code></td>
+</tr>
+<tr>
+<td><strong>M4: Iwahori–Hecke H_n(q) / Hoefsmit / Ocneanu Markov / Macdonald</strong></td>
+<td align="right">204</td>
+<td align="right">123 / 74 / 7</td>
+<td align="right">13 / 18</td>
+<td align="right">408</td>
+<td align="right">357</td>
+<td><code>qou-59vq</code>, <code>qou-k4oq</code>, <code>qou-0cyu</code>, <code>qou-1oif</code>, <code>qou-1o8n</code>, <code>qou-utb3</code>, <code>qou-ep0a</code></td>
+</tr>
+<tr>
+<td><strong>M5: Quantum Groups U_q(sl_N) / R-Matrix / Ribbon MTC / GPMT Traces</strong></td>
+<td align="right">28</td>
+<td align="right">14 / 13 / 1</td>
+<td align="right">2 / 1</td>
+<td align="right">65</td>
+<td align="right">100</td>
+<td><code>qou-o9ge</code>, <code>rtqd</code>, <code>rtrb</code>, <code>bwrt</code>, <code>hkmt</code>, <code>qou-ga7i</code>, <code>qou-xsmr</code></td>
+</tr>
+<tr>
+<td><strong>M6: Siegel H_g / Theta Characteristics / Bring S₅ / X₀(15) Periods</strong></td>
+<td align="right">12</td>
+<td align="right">0 / 11 / 1</td>
+<td align="right">0 / 0</td>
+<td align="right">32</td>
+<td align="right">4</td>
+<td><code>qou-k7ad</code>, <code>qou-r7qm</code>, <code>5lcg</code></td>
+</tr>
+<tr>
+<td><strong>M7: Hochschild HKR / Gerbes / 2-Stokes / q-Borel / Surreals / SDP</strong></td>
+<td align="right">138</td>
+<td align="right">63 / 71 / 4</td>
+<td align="right">3 / 32</td>
+<td align="right">271</td>
+<td align="right">328</td>
+<td><code>qou-a8rj</code>, <code>qou-6ers</code>, <code>qou-ghc6</code>, <code>qou-jvua</code>, <code>qou-vspi</code>, <code>qou-pan0</code>, <code>qou-7b7v</code>, <code>qou-x1rm</code>, <code>qou-yc05</code>, <code>qou-9h4t</code>, <code>hypr</code></td>
+</tr>
+<tr>
+<td><strong>P1: QOU Physics / Calibration / Bridge Premises</strong></td>
+<td align="right">866</td>
+<td align="right">457 / 396 / 13</td>
+<td align="right">41 / 53</td>
+<td align="right">1766</td>
+<td align="right">1394</td>
+<td><code>qou-6qbv</code>, <code>qou-c8p8</code>, <code>08a2</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Child Feature Beans Minted Under This Epic</h2>
+<table>
+<thead>
+<tr>
+<th>Child Bean ID</th>
+<th>Cluster</th>
+<th>Title</th>
+<th align="right">Uninst/Toy Carriers</th>
+<th align="right">Downstream Consumers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qou-eao2</code></td>
+<td><code>M1_DILOG_BLOCH_SUSLIN</code></td>
+<td>M1 [Mathlib4 Infra]: Polylogarithms, Bloch–Wigner 5-Term Relation &#x26; Bloch–Suslin Groups B₂(ℂ)/B₃(ℂ)</td>
+<td align="right">37</td>
+<td align="right">44</td>
+</tr>
+<tr>
+<td><code>qou-mq3p</code></td>
+<td><code>M2_RIEMANN_SURFACES_HODGE_CONTOUR</code></td>
+<td>M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition &#x26; Complex Contour/Hadamard</td>
+<td align="right">16</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td><code>qou-ct0m</code></td>
+<td><code>M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS</code></td>
+<td>M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity &#x26; Ohtsuki Asymptotics</td>
+<td align="right">60</td>
+<td align="right">116</td>
+</tr>
+<tr>
+<td><code>qou-ltwg</code></td>
+<td><code>M4_HECKE_MARKOV_SPECHT_MACDONALD</code></td>
+<td>M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace &#x26; Macdonald/Plancherel</td>
+<td align="right">204</td>
+<td align="right">357</td>
+</tr>
+<tr>
+<td><code>qou-3exy</code></td>
+<td><code>M5_QUANTUM_GROUPS_RIBBON_GPMT</code></td>
+<td>M5 [Mathlib4 Infra]: Quantum Groups U_q(sl_N), Universal R-Matrix, Ribbon/Modular Categories &#x26; GPMT Modified Traces</td>
+<td align="right">28</td>
+<td align="right">100</td>
+</tr>
+<tr>
+<td><code>qou-2eum</code></td>
+<td><code>M6_SIEGEL_THETA_MODULAR_CURVES</code></td>
+<td>M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring's Curve S₅ &#x26; X₀(15) Period Isogeny</td>
+<td align="right">12</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>qou-0yxl</code></td>
+<td><code>M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP</code></td>
+<td>M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel &#x26; Conic SDP Duality</td>
+<td align="right">138</td>
+<td align="right">328</td>
+</tr>
+<tr>
+<td><code>qou-6f4w</code></td>
+<td><code>P1_QOU_PHYSICS_BRIDGE</code></td>
+<td>P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards &#x26; Toy Instances</td>
+<td align="right">866</td>
+<td align="right">1394</td>
+</tr>
+</tbody>
+</table>
+<h2>2026-11-20 — W7 (session_01VQDpPfKSC33hwjyKMw3EHV, PR #8541)</h2>
+<p>Two slices landed for review: M4 (a genuine q-Plancherel instance) and M1 (<code>Cl_2_DoubleAngle</code> inhabited). <strong>The scanner and witness this epic cites (<code>computations/audits/lean_axiom_field_and_mathlib_gap_audit.py</code>, <code>…witness.json</code>) are not on main or on any branch.</strong> So the counts above cannot be reproduced and the per-feature ranking cannot be re-measured. GAP bean <code>qou-dx7g</code>.</p>
+
+</section>
+</body>
+</html>

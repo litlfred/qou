@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVE(lean): neutron_proton_splitting — theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_ [cited faddeev1994,manuscript] (qou-j0j8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j0j8",
+  "dcterms:title": "PROVE(lean): neutron_proton_splitting — theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_ [cited faddeev1994,manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:09Z",
+  "dcterms:modified": "2026-11-29T10:25:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qqyb/",
+    "dcterms:identifier": "qou-qqyb",
+    "dcterms:title": "PROVE(lean) queue (P1.BIND)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j0j8--provelean-neutron-proton-splitting-theorem-neutron.md"
+  },
+  "dcterms:description": "**File:** `QOU/Torsion/neutron_proton_splitting.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Torsion/neutron_proton_splitting.lean\n\n### `neutron_proton_splitting`  —  line 96  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_p = ctx.α * |ctx.Φ_udd - ctx.Φ_uud|) ∧ (|ctx.m_n - ctx.m_p - codataNeutronProtonSplittingMeV| ≤ 0.01 * codataNeutronProtonSplittingMeV) `\n- **Cited:** `[manuscript]`, `[faddeev1994]`, `[manuscript]`\n  - [manuscript] quantum-observable-universe/particle-interactions/neutron-proton-splitting.md\n  - [faddeev1994] Faddeev, Kashaev (1994), *Current-like variables in massive and massless integrable models* — https://doi.org/10.1007/BF02101594\n- **Tractability:** m_n−m_p = α·|Φ_udd−Φ_uud| within 1% of CODATA; compute-backed numeric (Faddeev current variables), not a pure Lean theorem.\n- **Next step:** Compute-backed numeric — the value lives in the Hecke/GS engine (witness JSON). Needs that compute formalized in Lean before the goal is provable; not a Mathlib gap.\n\n## Round 82 Progress (PR #8389)\n- Branch: `feat/round82-confdiff-gevreypos-hyproot-tracesq-normchain-43c1`\n- Commit 1 (code + probe): `9fc5597f0f6558c185cf46ffd6acdc86ad1d4b21`\n- Commit 2 (witness): `4a084d4105014f8457a64297f35613ebb0f95d6b` (`scriptSha256 = 0b271ed473fcb7e2f06260119e75930af659f57c2419e9542b05b4df69271355`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-j0j8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PROVE(lean): neutron_proton_splitting — theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_ [cited faddeev1994,manuscript]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j0j8--provelean-neutron-proton-splitting-theorem-neutron.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-j0j8--provelean-neutron-proton-splitting-theorem-neutron.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-j0j8</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qqyb/">PROVE(lean) queue (P1.BIND)</a> <code>qou-qqyb</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T23:31:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:11Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>File:</strong> <code>QOU/Torsion/neutron_proton_splitting.lean</code> (QOU)  ·  1 cited sorry(s)
+<strong>GitHub:</strong> <a href="https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Torsion/neutron_proton_splitting.lean">https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Torsion/neutron_proton_splitting.lean</a></p>
+<h3><code>neutron_proton_splitting</code>  —  line 96  ·  tier <strong>B</strong> (infra-blocked / open-conjecture)</h3>
+<ul>
+<li><strong>Proposition:</strong> <code>theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_p = ctx.α * |ctx.Φ_udd - ctx.Φ_uud|) ∧ (|ctx.m_n - ctx.m_p - codataNeutronProtonSplittingMeV| ≤ 0.01 * codataNeutronProtonSplittingMeV) </code></li>
+<li><strong>Cited:</strong> <code>[manuscript]</code>, <code>[faddeev1994]</code>, <code>[manuscript]</code>
+<ul>
+<li>[manuscript] quantum-observable-universe/particle-interactions/neutron-proton-splitting.md</li>
+<li>[faddeev1994] Faddeev, Kashaev (1994), <em>Current-like variables in massive and massless integrable models</em> — <a href="https://doi.org/10.1007/BF02101594">https://doi.org/10.1007/BF02101594</a></li>
+</ul>
+</li>
+<li><strong>Tractability:</strong> m_n−m_p = α·|Φ_udd−Φ_uud| within 1% of CODATA; compute-backed numeric (Faddeev current variables), not a pure Lean theorem.</li>
+<li><strong>Next step:</strong> Compute-backed numeric — the value lives in the Hecke/GS engine (witness JSON). Needs that compute formalized in Lean before the goal is provable; not a Mathlib gap.</li>
+</ul>
+<h2>Round 82 Progress (PR #8389)</h2>
+<ul>
+<li>Branch: <code>feat/round82-confdiff-gevreypos-hyproot-tracesq-normchain-43c1</code></li>
+<li>Commit 1 (code + probe): <code>9fc5597f0f6558c185cf46ffd6acdc86ad1d4b21</code></li>
+<li>Commit 2 (witness): <code>4a084d4105014f8457a64297f35613ebb0f95d6b</code> (<code>scriptSha256 = 0b271ed473fcb7e2f06260119e75930af659f57c2419e9542b05b4df69271355</code>)</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

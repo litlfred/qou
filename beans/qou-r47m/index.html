@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 33,702-field raw-float64 backlog has no central fix — measured, and it refutes the assertion-API lever (qou-r47m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r47m",
+  "dcterms:title": "The 33,702-field raw-float64 backlog has no central fix — measured, and it refutes the assertion-API lever",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T10:59:23Z",
+  "dcterms:modified": "2026-09-06T11:10:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r47m--the-33702-field-raw-float64-backlog-has-no-central.md"
+  },
+  "dcterms:description": "## The finding, stated as a negative\n\n`computations/raw-float64-baseline.json` tolerates **33,702 raw-float64 fields\nacross 1,015 witnesses** (after this session's drain of 1,091 → 1,015 /\n35,225 → 33,702). The obvious question is whether one central change drains a\nlarge fraction of it. **Measured: no.** No lever above ~10 % exists, and the\ntwo candidates that looked like levers are both refuted below.\n\nProducer: [`computations/audits/raw_float64_backlog_structure.py`](computations/audits/raw_float64_backlog_structure.py);\nwitness `computations/audits/raw-float64-backlog-structure.witness.json`.\n\n## Refuted candidate 1 — the assertion API is 1.6 %, not a lever\n\n`WitnessBuilder.add_assertion` writes `expected` / `computed` / `tolerance` on\nevery assertion, and `_tolerance_literal` already serializes the tolerance leg\nlosslessly. It is tempting to read that as \"extend the same mechanism to the\nother two legs and a large block of the backlog drains\".\n\nThe reading collapses once the population is counted the way the audit itself\ncounts it. `witness_raw_float64_audit._count(obj, integral_is_exact=True)`\n**excludes integral floats** — they are exact in binary64 and are reported as a\nseparate metric, not as dirt. Of the assertion legs, **556 of 765 `expected`\nand 291 of 607 `computed` are integral**, so most of what a naive scan counts\nthere is not in the backlog at all.\n\n    under .assertions[]        589 fields   1.59 % of 36,945 non-integral leaves\n\n## Refuted candidate 2 — `_tolerance_literal` cannot generalise to `expected`\n\n`_tolerance_literal` serializes a **declared** tolerance as the author's own\nliteral and **refuses computed ones**. Its 5-significant-digit cut is justified\nin its docstring by an **empty bin at 6** — the cut sits where no member lives,\nso it is a cluster boundary rather than a threshold chosen to hit a target.\n\n`expected` has no such boundary. Measured, non-integral, by significant digits:\n\n    1:9  2:20  3:29  4:36  5:19  6:4  7:10  8:25  9:8  10:3\n    11:7 12:7  13:2  15:3  16:17 17:10\n\nSmeared across the whole range with no empty bin. Extending the mechanism would\nmean picking a threshold with no empirical justification — exactly what that\ndocstring declines to do. **The mechanism is correct where it is and must not be\ngeneralised on the analogy alone.**\n\n## What the backlog actually is\n\n    solver-output field names   3,801   10.29 %\n\nfloat64 because scipy and Clarabel are float64. Not a serialization slip; not\nfixed by carrying `mpf` to the boundary. Closing these means changing the solve,\nnot the write.\n\nBy producer bucket (files / fields):\n\n| bucket | files | fields |\n|---|---|---|\n| C. imports mpmath AND `fmt`, still dirty | 463 | 15,189 |\n| A. no mpmath at all | 181 | 8,600 |\n| unresolved producer (resolver limit, not a defect class) | 297 | 8,181 |\n| B. mpmath, no `fmt` | 74 | 1,732 |\n\n**C is the cheap class and the place to start.** Those producers already have\nboth halves imported, so specific fields slip at the serialization boundary —\nwhich is the shape of both fixes landed on 2026-09-06 (`mass_endomorphism`,\n`habiro_exact_mass_endomorphism`). **A is expensive**: the computation itself is\nf64, so fixing it moves recorded numbers and needs a re-derivation, not a\nre-serialization.\n\n## Consequence\n\nThe ratchet's design — tolerate what is there, never grow, drain as producers\nare touched — is the **correct** response to a backlog of this shape, not a\nstopgap awaiting a bulk pass. An agent looking for a bulk pass should read this\nbean instead of repeating the search.\n\nTwo figures to not repeat: I reported **4,414 distinct leaf names** mid-session;\nthe producer measures **4,192**. And the 1.6 % figure is only correct with\nintegrals excluded — counting them gives a different population and inflates\nevery name ranking.\n\n\n## 🛑 Correction, made before this bean's first commit — the bucket table was inverted\n\nThe first version of this bean (and of the producer) reported bucket **C** —\nproducers that already import both `mpmath` and `_precision.fmt`, i.e. the\n*cheap* class — as **463 files / 15,189 fields, 45 % of the backlog**, and told\nthe reader to start there.\n\n**It is 81 files / 2,054 fields, 6.1 %.** The mass is in bucket **B**.\n\nCause: `binds_fmt` asked `\"_precision import\" in src` — a **substring**, which\n`from _precision import set_compute_dps` satisfies while binding only the dps\nsetter and never the serializer. **377 producers** were filed as \"already has\nboth halves, so this is only a boundary slip\" when they have no serializer at\nall. The predicate is now an AST walk requiring the name to be *bound*\n(`ImportFrom` from a `_precision` module with an alias `fmt` or `*`, or any\n`.fmt` attribute access), with a `--selftest` whose second case is exactly the\nline that misfiled the 377 — so a future narrowing cannot silently pass.\n\nThis is AGENTS.md's detector-blindness class verbatim — keying on how an author\n*spelled* something rather than on what it binds — committed inside an audit\nwhose entire subject is a precision detector.\n\n**Corrected table** (files / fields, from `computations/raw-float64-baseline.json`):\n\n| bucket | files | fields | share |\n|---|---|---|---|\n| **B. imports mpmath, does NOT bind `fmt`** | 456 | 14,867 | 44.1 % |\n| A. no mpmath at all | 181 | 8,600 | 25.5 % |\n| unresolved producer (resolver limit, not a defect class) | 297 | 8,181 | 24.3 % |\n| C. imports mpmath AND binds `fmt`, still dirty | 81 | 2,054 | 6.1 % |\n\n**The correction improves the campaign's prospects rather than worsening them.**\nB is the more tractable half: the arithmetic is already in mpmath and only the\n*write* is missing, so routing it through `fmt` is mechanical, where C's\nremaining dirt is a per-field slip in a producer that already knows the\ndiscipline.\n\n**But B is a CANDIDATE class, not a guaranteed-cheap one.** `import mpmath` at\nthe top of a file does not establish that the *dirty leaf* was computed in\n`mpf` — a producer can carry one quantity in `mpf` and compute another in\n`float`. Confirm per producer before claiming a fix is a re-serialization.\n\nEverything above the correction — the 1.6 % assertion-API refutation, the\n`_tolerance_literal` non-generalisation, the 10.3 % solver share, and the\nverdict that no central fix exists — is **unaffected**: none of it depends on\nthe bucket predicate.\n\nTwo figures not to repeat: **4,414** distinct leaf names (the producer measures\n**4,192**), and bucket C at 463/15,189."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-r47m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The 33,702-field raw-float64 backlog has no central fix — measured, and it refutes the assertion-API lever</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r47m--the-33702-field-raw-float64-backlog-has-no-central.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r47m--the-33702-field-raw-float64-backlog-has-no-central.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r47m</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-06T10:59:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-06T11:10:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The finding, stated as a negative</h2>
+<p><code>computations/raw-float64-baseline.json</code> tolerates <strong>33,702 raw-float64 fields
+across 1,015 witnesses</strong> (after this session's drain of 1,091 → 1,015 /
+35,225 → 33,702). The obvious question is whether one central change drains a
+large fraction of it. <strong>Measured: no.</strong> No lever above ~10 % exists, and the
+two candidates that looked like levers are both refuted below.</p>
+<p>Producer: <a href="computations/audits/raw_float64_backlog_structure.py"><code>computations/audits/raw_float64_backlog_structure.py</code></a>;
+witness <code>computations/audits/raw-float64-backlog-structure.witness.json</code>.</p>
+<h2>Refuted candidate 1 — the assertion API is 1.6 %, not a lever</h2>
+<p><code>WitnessBuilder.add_assertion</code> writes <code>expected</code> / <code>computed</code> / <code>tolerance</code> on
+every assertion, and <code>_tolerance_literal</code> already serializes the tolerance leg
+losslessly. It is tempting to read that as "extend the same mechanism to the
+other two legs and a large block of the backlog drains".</p>
+<p>The reading collapses once the population is counted the way the audit itself
+counts it. <code>witness_raw_float64_audit._count(obj, integral_is_exact=True)</code>
+<strong>excludes integral floats</strong> — they are exact in binary64 and are reported as a
+separate metric, not as dirt. Of the assertion legs, <strong>556 of 765 <code>expected</code>
+and 291 of 607 <code>computed</code> are integral</strong>, so most of what a naive scan counts
+there is not in the backlog at all.</p>
+<pre><code>under .assertions[]        589 fields   1.59 % of 36,945 non-integral leaves
+</code></pre>
+<h2>Refuted candidate 2 — <code>_tolerance_literal</code> cannot generalise to <code>expected</code></h2>
+<p><code>_tolerance_literal</code> serializes a <strong>declared</strong> tolerance as the author's own
+literal and <strong>refuses computed ones</strong>. Its 5-significant-digit cut is justified
+in its docstring by an <strong>empty bin at 6</strong> — the cut sits where no member lives,
+so it is a cluster boundary rather than a threshold chosen to hit a target.</p>
+<p><code>expected</code> has no such boundary. Measured, non-integral, by significant digits:</p>
+<pre><code>1:9  2:20  3:29  4:36  5:19  6:4  7:10  8:25  9:8  10:3
+11:7 12:7  13:2  15:3  16:17 17:10
+</code></pre>
+<p>Smeared across the whole range with no empty bin. Extending the mechanism would
+mean picking a threshold with no empirical justification — exactly what that
+docstring declines to do. <strong>The mechanism is correct where it is and must not be
+generalised on the analogy alone.</strong></p>
+<h2>What the backlog actually is</h2>
+<pre><code>solver-output field names   3,801   10.29 %
+</code></pre>
+<p>float64 because scipy and Clarabel are float64. Not a serialization slip; not
+fixed by carrying <code>mpf</code> to the boundary. Closing these means changing the solve,
+not the write.</p>
+<p>By producer bucket (files / fields):</p>
+<table>
+<thead>
+<tr>
+<th>bucket</th>
+<th>files</th>
+<th>fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C. imports mpmath AND <code>fmt</code>, still dirty</td>
+<td>463</td>
+<td>15,189</td>
+</tr>
+<tr>
+<td>A. no mpmath at all</td>
+<td>181</td>
+<td>8,600</td>
+</tr>
+<tr>
+<td>unresolved producer (resolver limit, not a defect class)</td>
+<td>297</td>
+<td>8,181</td>
+</tr>
+<tr>
+<td>B. mpmath, no <code>fmt</code></td>
+<td>74</td>
+<td>1,732</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C is the cheap class and the place to start.</strong> Those producers already have
+both halves imported, so specific fields slip at the serialization boundary —
+which is the shape of both fixes landed on 2026-09-06 (<code>mass_endomorphism</code>,
+<code>habiro_exact_mass_endomorphism</code>). <strong>A is expensive</strong>: the computation itself is
+f64, so fixing it moves recorded numbers and needs a re-derivation, not a
+re-serialization.</p>
+<h2>Consequence</h2>
+<p>The ratchet's design — tolerate what is there, never grow, drain as producers
+are touched — is the <strong>correct</strong> response to a backlog of this shape, not a
+stopgap awaiting a bulk pass. An agent looking for a bulk pass should read this
+bean instead of repeating the search.</p>
+<p>Two figures to not repeat: I reported <strong>4,414 distinct leaf names</strong> mid-session;
+the producer measures <strong>4,192</strong>. And the 1.6 % figure is only correct with
+integrals excluded — counting them gives a different population and inflates
+every name ranking.</p>
+<h2>🛑 Correction, made before this bean's first commit — the bucket table was inverted</h2>
+<p>The first version of this bean (and of the producer) reported bucket <strong>C</strong> —
+producers that already import both <code>mpmath</code> and <code>_precision.fmt</code>, i.e. the
+<em>cheap</em> class — as <strong>463 files / 15,189 fields, 45 % of the backlog</strong>, and told
+the reader to start there.</p>
+<p><strong>It is 81 files / 2,054 fields, 6.1 %.</strong> The mass is in bucket <strong>B</strong>.</p>
+<p>Cause: <code>binds_fmt</code> asked <code>"_precision import" in src</code> — a <strong>substring</strong>, which
+<code>from _precision import set_compute_dps</code> satisfies while binding only the dps
+setter and never the serializer. <strong>377 producers</strong> were filed as "already has
+both halves, so this is only a boundary slip" when they have no serializer at
+all. The predicate is now an AST walk requiring the name to be <em>bound</em>
+(<code>ImportFrom</code> from a <code>_precision</code> module with an alias <code>fmt</code> or <code>*</code>, or any
+<code>.fmt</code> attribute access), with a <code>--selftest</code> whose second case is exactly the
+line that misfiled the 377 — so a future narrowing cannot silently pass.</p>
+<p>This is AGENTS.md's detector-blindness class verbatim — keying on how an author
+<em>spelled</em> something rather than on what it binds — committed inside an audit
+whose entire subject is a precision detector.</p>
+<p><strong>Corrected table</strong> (files / fields, from <code>computations/raw-float64-baseline.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>bucket</th>
+<th>files</th>
+<th>fields</th>
+<th>share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B. imports mpmath, does NOT bind <code>fmt</code></strong></td>
+<td>456</td>
+<td>14,867</td>
+<td>44.1 %</td>
+</tr>
+<tr>
+<td>A. no mpmath at all</td>
+<td>181</td>
+<td>8,600</td>
+<td>25.5 %</td>
+</tr>
+<tr>
+<td>unresolved producer (resolver limit, not a defect class)</td>
+<td>297</td>
+<td>8,181</td>
+<td>24.3 %</td>
+</tr>
+<tr>
+<td>C. imports mpmath AND binds <code>fmt</code>, still dirty</td>
+<td>81</td>
+<td>2,054</td>
+<td>6.1 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The correction improves the campaign's prospects rather than worsening them.</strong>
+B is the more tractable half: the arithmetic is already in mpmath and only the
+<em>write</em> is missing, so routing it through <code>fmt</code> is mechanical, where C's
+remaining dirt is a per-field slip in a producer that already knows the
+discipline.</p>
+<p><strong>But B is a CANDIDATE class, not a guaranteed-cheap one.</strong> <code>import mpmath</code> at
+the top of a file does not establish that the <em>dirty leaf</em> was computed in
+<code>mpf</code> — a producer can carry one quantity in <code>mpf</code> and compute another in
+<code>float</code>. Confirm per producer before claiming a fix is a re-serialization.</p>
+<p>Everything above the correction — the 1.6 % assertion-API refutation, the
+<code>_tolerance_literal</code> non-generalisation, the 10.3 % solver share, and the
+verdict that no central fix exists — is <strong>unaffected</strong>: none of it depends on
+the bucket predicate.</p>
+<p>Two figures not to repeat: <strong>4,414</strong> distinct leaf names (the producer measures
+<strong>4,192</strong>), and bucket C at 463/15,189.</p>
+
+</section>
+</body>
+</html>

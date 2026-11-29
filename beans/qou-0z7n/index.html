@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MI-2: cauchyMul_order is FALSE as stated — refute, restate, prove the envelope upper bound (qou-0z7n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0z7n",
+  "dcterms:title": "MI-2: cauchyMul_order is FALSE as stated — refute, restate, prove the envelope upper bound",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T15:44:37Z",
+  "dcterms:modified": "2026-10-04T15:13:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0z7n--mi-2-cauchymul-order-is-false-as-stated-refute-res.md"
+  },
+  "dcterms:description": "Branch: `claude/sorry-audit-joo5` (qou).\nFile: `content/quantum-observable-universe/lean/QOU/Mathlib/QGevreyOrder.lean`.\n\n## The finding\n\n`cauchyMul_order` (the one cited `sorry` in the file) is **false as stated**, not\nmerely open. It quantifies over an arbitrary normed field `K` with no\nnon-cancellation hypothesis, and `IsQGevreyOrder` is a *limit* statement, so:\n\n    a := q^(s·n²/2)   (order s = 2, via the file's own `order_of_rpow_gaussian`)\n    b := 0            (order t = 0, since `Real.log 0 = 0` ⇒ every ratio is 0)\n    a ⋆ b = 0         (order 0)\n    cauchyEnvelope 2 0 = max 2 0 = 2 ≠ 0\n\nso the theorem would give `IsQGevreyOrder q 2 0`, contradicting `order_unique`.\nA `sorry` in front of a false proposition is worse than an open gap: closing it\nwould close `False`, and anything downstream of it is unsound. (Nothing in-tree\nimports this file's `cauchyMul_order` yet, so no live consumer is affected.)\n\nThe file's own docstring already half-flags this — \"the `≥` direction\nadditionally needs a non-cancellation hypothesis on the leading coefficients\"\nand the numerics were run with \"positive/no-cancel coefficients\" — but the\nhypothesis never made it into the statement.\n\n## Disposition\n\nMirrors the in-repo `SnWedderburnPartitionBridge.freeProjClaim_false`\nprecedent — refute the over-general form by machine proof, then state the true\none.\n\n1. `cauchyMul_order_unhypothesised_false` — machine-proved refutation. DONE\n2. Restate `cauchyMul_order` over `ℝ` with strictly positive coefficients (no\n   cancellation possible), which is exactly the regime the file's numerics\n   verified. Cited `sorry` retained — the Laplace/saddle assembly is still\n   genuine open work. DONE\n3. Convert as much of the gap as possible into sorry-free content:\n   - `cauchyEnvelope_add_le` — `E(s+ε,t+ε) ≤ E(s,t)+ε` (the four-branch case\n     analysis of the closed form). DONE\n   - `cauchyMul_norm_le_envelope` — global Gaussian bounds on `a`, `b` ⇒ the\n     envelope bound on `a ⋆ b`. Assembles the two existing sorry-free lemmas.\n     DONE\n   - `exists_global_gaussian_bound` — limit form ⇒ *global* (not just eventual)\n     Gaussian bound, by summing the finite initial segment. DONE\n   - `cauchyMul_norm_eventually_le` — **the whole `≤` direction, unconditional\n     and sorry-free**: for every `ε > 0`, eventually\n     `‖(a⋆b) n‖ ≤ q^((E(s,t)+ε)·n²/2)`. DONE\n\nAfter (3) the residual cited `sorry` is only the `≥` (lower / non-cancellation)\ndirection; the upper direction is no longer cited at all.\n\n## Note for whoever closes the residual sorry\n\nState the lower bound in *norm* form too, not in `logb` form: `Real.log 0 = 0`\nmakes `logb q ‖x‖` return `0` at `x = 0`, which is what lets the refutation\nabove go through and would silently poison any `logb`-shaped upper bound when\n`E(s,t) < 0`.\n\n## COLLISION (2026-08-08, on integrating `main`)\n\nA sibling found the **same falsity independently** and landed it first:\n`fd603a0270 lean(MI-2): cauchyMul_order was FALSE -- add the hypothesis, and\nprove the true half`. Merging `origin/main` conflicted on this file. Resolution:\n**take main's version wholesale**, then re-apply only what is genuinely mine.\n\nTheir fix is better in two ways and I kept it:\n\n* **Stronger witness.** They refute with `a n = q^{n²}` against its formal\n  inverse — *two factors of equal positive order whose product has order 0*.\n  That is normalization-robust: whatever positive order the convention assigns\n  `a` it assigns the same to `b`, and `cauchyEnvelope` is positive on `s,t > 0`,\n  so no rescaling of the definition rescues the statement. My witness (`b = 0`)\n  leans on the `Real.log 0 = 0` junk value and could be waved away as a\n  convention artefact.\n* **More general repair.** They added a `NoCancellation` predicate and kept the\n  theorem over an arbitrary normed field, rather than restricting to `ℝ` with\n  positive coefficients as I did. Strictly more useful — if it can be proved.\n\nThey also already had `envelope_shift_le` (my `cauchyEnvelope_add_le`) and\n`QGevreyBound` + `cauchyMul_bound` (a cleaner bound-form `≤`, absorbing the\n`(n+1)` term count via `n+1 ≤ 2ⁿ`), plus a whole q-Gevrey *level* layer my branch\nnever had.\n\n## What survives as mine\n\nKept, adapted to their names and definitions:\n\n* `cauchyMul_order_of_pos` — the law **proved** for positive real coefficients.\n  Their `cauchyMul_order` is still `sorry`; this is a genuine partial discharge\n  of it, not a parallel statement.\n* `noCancellation_of_pos` — positivity ⇒ their `NoCancellation`, with `c = 1`.\n  Pairs with their `not_noCancellation_of_cauchyMul_eventually_zero` (which shows\n  it can fail) to pin the hypothesis as a real side condition: neither vacuous\n  nor automatic. Neither of us had this.\n* `cauchyMul_order_unhypothesised_false` — a fully machine-checked Lean\n  refutation needing no external witness. Theirs proves the *hypothesis fails* on\n  a pair whose construction lives in a Python file; mine proves the *statement*\n  false inside Lean. Complementary, and both are now in the file with a note\n  saying which is stronger as evidence and which as proof.\n* The MI-4 `≥` machinery, and the two bridges `qGevreyBound_of_isQGevreyOrder` /\n  `coeff_le_of_qGevreyBound` that let the `≥` proof consume *their*\n  `cauchyMul_bound` rather than duplicating the `≤` analysis.\n\nDropped as duplicates of theirs: `cauchyEnvelope_add_le`,\n`cauchyMul_norm_le_envelope`, `eventually_linear_le_rpow_sq`,\n`cauchyMul_norm_eventually_le`.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 6723f1a2be 2026-08-08: 'beans: close qou-0z7n and qou-2tkh (cited-sorry falsity sweep)'; bean not touched after"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-0z7n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MI-2: cauchyMul_order is FALSE as stated — refute, restate, prove the envelope upper bound</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0z7n--mi-2-cauchymul-order-is-false-as-stated-refute-res.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0z7n--mi-2-cauchymul-order-is-false-as-stated-refute-res.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0z7n</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T15:44:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:13:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch: <code>claude/sorry-audit-joo5</code> (qou).
+File: <code>content/quantum-observable-universe/lean/QOU/Mathlib/QGevreyOrder.lean</code>.</p>
+<h2>The finding</h2>
+<p><code>cauchyMul_order</code> (the one cited <code>sorry</code> in the file) is <strong>false as stated</strong>, not
+merely open. It quantifies over an arbitrary normed field <code>K</code> with no
+non-cancellation hypothesis, and <code>IsQGevreyOrder</code> is a <em>limit</em> statement, so:</p>
+<pre><code>a := q^(s·n²/2)   (order s = 2, via the file's own `order_of_rpow_gaussian`)
+b := 0            (order t = 0, since `Real.log 0 = 0` ⇒ every ratio is 0)
+a ⋆ b = 0         (order 0)
+cauchyEnvelope 2 0 = max 2 0 = 2 ≠ 0
+</code></pre>
+<p>so the theorem would give <code>IsQGevreyOrder q 2 0</code>, contradicting <code>order_unique</code>.
+A <code>sorry</code> in front of a false proposition is worse than an open gap: closing it
+would close <code>False</code>, and anything downstream of it is unsound. (Nothing in-tree
+imports this file's <code>cauchyMul_order</code> yet, so no live consumer is affected.)</p>
+<p>The file's own docstring already half-flags this — "the <code>≥</code> direction
+additionally needs a non-cancellation hypothesis on the leading coefficients"
+and the numerics were run with "positive/no-cancel coefficients" — but the
+hypothesis never made it into the statement.</p>
+<h2>Disposition</h2>
+<p>Mirrors the in-repo <code>SnWedderburnPartitionBridge.freeProjClaim_false</code>
+precedent — refute the over-general form by machine proof, then state the true
+one.</p>
+<ol>
+<li><code>cauchyMul_order_unhypothesised_false</code> — machine-proved refutation. DONE</li>
+<li>Restate <code>cauchyMul_order</code> over <code>ℝ</code> with strictly positive coefficients (no
+cancellation possible), which is exactly the regime the file's numerics
+verified. Cited <code>sorry</code> retained — the Laplace/saddle assembly is still
+genuine open work. DONE</li>
+<li>Convert as much of the gap as possible into sorry-free content:
+<ul>
+<li><code>cauchyEnvelope_add_le</code> — <code>E(s+ε,t+ε) ≤ E(s,t)+ε</code> (the four-branch case
+analysis of the closed form). DONE</li>
+<li><code>cauchyMul_norm_le_envelope</code> — global Gaussian bounds on <code>a</code>, <code>b</code> ⇒ the
+envelope bound on <code>a ⋆ b</code>. Assembles the two existing sorry-free lemmas.
+DONE</li>
+<li><code>exists_global_gaussian_bound</code> — limit form ⇒ <em>global</em> (not just eventual)
+Gaussian bound, by summing the finite initial segment. DONE</li>
+<li><code>cauchyMul_norm_eventually_le</code> — <strong>the whole <code>≤</code> direction, unconditional
+and sorry-free</strong>: for every <code>ε > 0</code>, eventually
+<code>‖(a⋆b) n‖ ≤ q^((E(s,t)+ε)·n²/2)</code>. DONE</li>
+</ul>
+</li>
+</ol>
+<p>After (3) the residual cited <code>sorry</code> is only the <code>≥</code> (lower / non-cancellation)
+direction; the upper direction is no longer cited at all.</p>
+<h2>Note for whoever closes the residual sorry</h2>
+<p>State the lower bound in <em>norm</em> form too, not in <code>logb</code> form: <code>Real.log 0 = 0</code>
+makes <code>logb q ‖x‖</code> return <code>0</code> at <code>x = 0</code>, which is what lets the refutation
+above go through and would silently poison any <code>logb</code>-shaped upper bound when
+<code>E(s,t) &#x3C; 0</code>.</p>
+<h2>COLLISION (2026-08-08, on integrating <code>main</code>)</h2>
+<p>A sibling found the <strong>same falsity independently</strong> and landed it first:
+<code>fd603a0270 lean(MI-2): cauchyMul_order was FALSE -- add the hypothesis, and prove the true half</code>. Merging <code>origin/main</code> conflicted on this file. Resolution:
+<strong>take main's version wholesale</strong>, then re-apply only what is genuinely mine.</p>
+<p>Their fix is better in two ways and I kept it:</p>
+<ul>
+<li><strong>Stronger witness.</strong> They refute with <code>a n = q^{n²}</code> against its formal
+inverse — <em>two factors of equal positive order whose product has order 0</em>.
+That is normalization-robust: whatever positive order the convention assigns
+<code>a</code> it assigns the same to <code>b</code>, and <code>cauchyEnvelope</code> is positive on <code>s,t > 0</code>,
+so no rescaling of the definition rescues the statement. My witness (<code>b = 0</code>)
+leans on the <code>Real.log 0 = 0</code> junk value and could be waved away as a
+convention artefact.</li>
+<li><strong>More general repair.</strong> They added a <code>NoCancellation</code> predicate and kept the
+theorem over an arbitrary normed field, rather than restricting to <code>ℝ</code> with
+positive coefficients as I did. Strictly more useful — if it can be proved.</li>
+</ul>
+<p>They also already had <code>envelope_shift_le</code> (my <code>cauchyEnvelope_add_le</code>) and
+<code>QGevreyBound</code> + <code>cauchyMul_bound</code> (a cleaner bound-form <code>≤</code>, absorbing the
+<code>(n+1)</code> term count via <code>n+1 ≤ 2ⁿ</code>), plus a whole q-Gevrey <em>level</em> layer my branch
+never had.</p>
+<h2>What survives as mine</h2>
+<p>Kept, adapted to their names and definitions:</p>
+<ul>
+<li><code>cauchyMul_order_of_pos</code> — the law <strong>proved</strong> for positive real coefficients.
+Their <code>cauchyMul_order</code> is still <code>sorry</code>; this is a genuine partial discharge
+of it, not a parallel statement.</li>
+<li><code>noCancellation_of_pos</code> — positivity ⇒ their <code>NoCancellation</code>, with <code>c = 1</code>.
+Pairs with their <code>not_noCancellation_of_cauchyMul_eventually_zero</code> (which shows
+it can fail) to pin the hypothesis as a real side condition: neither vacuous
+nor automatic. Neither of us had this.</li>
+<li><code>cauchyMul_order_unhypothesised_false</code> — a fully machine-checked Lean
+refutation needing no external witness. Theirs proves the <em>hypothesis fails</em> on
+a pair whose construction lives in a Python file; mine proves the <em>statement</em>
+false inside Lean. Complementary, and both are now in the file with a note
+saying which is stronger as evidence and which as proof.</li>
+<li>The MI-4 <code>≥</code> machinery, and the two bridges <code>qGevreyBound_of_isQGevreyOrder</code> /
+<code>coeff_le_of_qGevreyBound</code> that let the <code>≥</code> proof consume <em>their</em>
+<code>cauchyMul_bound</code> rather than duplicating the <code>≤</code> analysis.</li>
+</ul>
+<p>Dropped as duplicates of theirs: <code>cauchyEnvelope_add_le</code>,
+<code>cauchyMul_norm_le_envelope</code>, <code>eventually_linear_le_rpow_sq</code>,
+<code>cauchyMul_norm_eventually_le</code>.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 6723f1a2be 2026-08-08: 'beans: close qou-0z7n and qou-2tkh (cited-sorry falsity sweep)'; bean not touched after</p>
+
+</section>
+</body>
+</html>

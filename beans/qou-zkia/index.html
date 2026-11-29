@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>887 sidecar entries claim a Lean sibling fails to compile; measured ~86% false (qou-zkia)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zkia",
+  "dcterms:title": "887 sidecar entries claim a Lean sibling fails to compile; measured ~86% false",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T10:39:37Z",
+  "dcterms:modified": "2026-11-28T15:29:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zkia--887-sidecar-entries-claim-a-lean-sibling-fails-to.md"
+  },
+  "dcterms:description": "## Measured\n\n`887` criteria entries across `258` blocks assert that a block's Lean sibling\nfails to compile. Found while deleting three shadowing stubs (`qou-lo1t`,\nPR #5533) whose sidecars made this claim — I checked out all three and built\nthem, and **all three compiled clean, exit 0**.\n\nBy criterion:\n\n| criterion | entries |\n|---|---|\n| `da-reproducibility` | 254 |\n| `da-lean-narrative-divergence` | 236 |\n| `da-referee-verdict` | 188 |\n| `da-overclaim` | 146 |\n| `da-vacuous` | 52 |\n| `wall-side-statement` | 11 |\n\n**Random sample of 14 of those blocks, compiled with `lean`-direct against a\nbuilt import cone: 12 compile, 2 fail.** With my three that is 15 of 17, so\nthe claim is false roughly 86% of the time.\n\n## Not stale — presenting as current\n\nThis is the part that matters. The sidecar staleness mechanism keys on\n`source_hashes.lean`, and for **241 of the 258** the recorded hash still\nmatches the file on disk. Only 14 have drifted, and 3 have no sibling. So\nthese are not stale entries awaiting a routine re-sweep — they are\nfresh-looking entries that a reader, a watcher, or an agent has no signal to\ndistrust. 188 of them have already hardened into `da-referee-verdict`\n\"open-objection\".\n\n## Cause: two environment artifacts, neither about the Lean\n\nOf the 413 entries carrying error text:\n\n- **83** record `object file '/Users/litlfred/space_cats/qou/.lake/packages/…'\n  does not exist` — a **missing-olean** error, from the author's own laptop\n  path. The checker ran without a built import cone, so every sibling that\n  imports anything failed.\n- **83** record `unexpected token 'section'; expected 'lemma'` — a **parse**\n  error, not a compile error. It is what a statement-extractor produces when\n  it expects a `lemma` and meets `noncomputable section`. The sidecars carry a\n  `source_hashes.lean_statement` field, so such an extraction step exists.\n\nThe remaining 474 carry no error text at all.\n\n## What would close it\n\nFix the checker to build the import cone (or skip rather than fail when it\ncannot), and to distinguish extractor-parse failure from sibling-compile\nfailure. Then invalidate and re-sweep the affected criteria across the 258\nblocks — `/integration-audit` is the mechanism. The checker lives on the\nfolio-assistant side, so this is not a qou-only change.\n\n## Do not confuse with\n\nTwo of the fourteen genuinely fail (`qou-exists-axiom-2.lean`,\n`neutrino-knot.lean`). The claim is wrong at scale, not always wrong; each\nblock still needs checking rather than a blanket clear.\n\n\n## CORRECTION to my own numbers above (2026-08-23)\n\nThe \"887 entries across 258 blocks\" and \"241 of 258 present as current\" figures\nare **wrong as a statement of impact**, and I am striking them rather than\nleaving them to be quoted.\n\n887 is entries-ever-written. Only **82 are the latest entry for their\ncriterion** — the live verdict. 805 were already superseded by a later entry.\nSo the live blast radius was **82 entries across 34 blocks**, not 887 across\n258. I measured sidecar lean-hash freshness and read it as \"this verdict is in\nforce\"; those are different questions, and conflating them inflated the finding\nroughly tenfold.\n\nAlso not new: the 2026-06-22 batch from the same `qa-agent-drain` procedure did\nthis on the `proof-*` axis (~76–86 % FP, drained in PR #2775). This is a\n**recurrence**, which is the part that justified acting.\n\n## Measured\n\n255 siblings compiled `lean`-direct against a built import cone, 3-way parallel:\n**225 clean (88.2 %), 27 genuine failures, 3 inconclusive** (missing olean in my\nenvironment — the same artifact the batch hit, so neither corrected nor\nconfirmed).\n\n## Done (PR #5533)\n\n- [`scripts/reaudit-da-compile-claims.py`](../scripts/reaudit-da-compile-claims.py)\n  — invalidated **95 entries across 46 blocks** to `n/a` pending re-review.\n  Follows #2775's policy: append never rewrite, `n/a` never `pass` (a false\n  ground leaves a judgment verdict unsupported, not disproven), genuine failures\n  untouched (4 kept).\n- [`scripts/qa-evidence-provenance-gate.py`](../scripts/qa-evidence-provenance-gate.py)\n  — deterministic, compiles nothing, flags three signatures that cannot bear on\n  this repo: a path under another machine's checkout, a missing olean, a\n  statement-extractor parse error. Live findings **24 → 2**; both remaining are\n  `frobenius-codim-universal`, which genuinely fails.\n- `local/devils-advocate-watcher` §\"The Lean sibling does not compile\" is a\n  claim about YOUR MACHINE — the procedure gap that let it recur.\n\nMy first drain pass keyed on the prose \"fails to compile\" and missed twelve\nentries that pasted the raw error instead; the gate caught them, and the drain\nnow keys on the gate's signatures rather than on wording.\n\n## Still open\n\n- **95 invalidated verdicts need genuine re-review.** They are `n/a`, not\n  cleared — the blocks may well be defective for reasons the false ground\n  obscured. That is a `qa-sweep` / agent re-audit job.\n- **4 genuine compile failures** need fixing on their merits:\n  `frobenius-codim-universal`, `hadron-half-life`, `q-value-transition`,\n  `local-q-zeta-function`.\n- **1 inconclusive**: `crossing-energy-decomposition.lean` — needs its cone built.\n- The gate is not wired into any workflow. CI is `workflow_dispatch`-only under\n  the Actions-billing directive, so it is a hand-run preflight like\n  `precision-gates.sh`.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10043` (`claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128` @ `3da1373c284e`) onto `origin/main` at `740a99bd6058f78f9afa99c782c3057755a3d148` (`MISSING: 0`, fixed dead `content/**/*.qa.json` glob across `3,611` sidecars). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zkia/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>887 sidecar entries claim a Lean sibling fails to compile; measured ~86% false</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zkia--887-sidecar-entries-claim-a-lean-sibling-fails-to.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zkia--887-sidecar-entries-claim-a-lean-sibling-fails-to.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zkia</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T10:39:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T15:29:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured</h2>
+<p><code>887</code> criteria entries across <code>258</code> blocks assert that a block's Lean sibling
+fails to compile. Found while deleting three shadowing stubs (<code>qou-lo1t</code>,
+PR #5533) whose sidecars made this claim — I checked out all three and built
+them, and <strong>all three compiled clean, exit 0</strong>.</p>
+<p>By criterion:</p>
+<table>
+<thead>
+<tr>
+<th>criterion</th>
+<th>entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>da-reproducibility</code></td>
+<td>254</td>
+</tr>
+<tr>
+<td><code>da-lean-narrative-divergence</code></td>
+<td>236</td>
+</tr>
+<tr>
+<td><code>da-referee-verdict</code></td>
+<td>188</td>
+</tr>
+<tr>
+<td><code>da-overclaim</code></td>
+<td>146</td>
+</tr>
+<tr>
+<td><code>da-vacuous</code></td>
+<td>52</td>
+</tr>
+<tr>
+<td><code>wall-side-statement</code></td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Random sample of 14 of those blocks, compiled with <code>lean</code>-direct against a
+built import cone: 12 compile, 2 fail.</strong> With my three that is 15 of 17, so
+the claim is false roughly 86% of the time.</p>
+<h2>Not stale — presenting as current</h2>
+<p>This is the part that matters. The sidecar staleness mechanism keys on
+<code>source_hashes.lean</code>, and for <strong>241 of the 258</strong> the recorded hash still
+matches the file on disk. Only 14 have drifted, and 3 have no sibling. So
+these are not stale entries awaiting a routine re-sweep — they are
+fresh-looking entries that a reader, a watcher, or an agent has no signal to
+distrust. 188 of them have already hardened into <code>da-referee-verdict</code>
+"open-objection".</p>
+<h2>Cause: two environment artifacts, neither about the Lean</h2>
+<p>Of the 413 entries carrying error text:</p>
+<ul>
+<li><strong>83</strong> record <code>object file '/Users/litlfred/space_cats/qou/.lake/packages/…' does not exist</code> — a <strong>missing-olean</strong> error, from the author's own laptop
+path. The checker ran without a built import cone, so every sibling that
+imports anything failed.</li>
+<li><strong>83</strong> record <code>unexpected token 'section'; expected 'lemma'</code> — a <strong>parse</strong>
+error, not a compile error. It is what a statement-extractor produces when
+it expects a <code>lemma</code> and meets <code>noncomputable section</code>. The sidecars carry a
+<code>source_hashes.lean_statement</code> field, so such an extraction step exists.</li>
+</ul>
+<p>The remaining 474 carry no error text at all.</p>
+<h2>What would close it</h2>
+<p>Fix the checker to build the import cone (or skip rather than fail when it
+cannot), and to distinguish extractor-parse failure from sibling-compile
+failure. Then invalidate and re-sweep the affected criteria across the 258
+blocks — <code>/integration-audit</code> is the mechanism. The checker lives on the
+folio-assistant side, so this is not a qou-only change.</p>
+<h2>Do not confuse with</h2>
+<p>Two of the fourteen genuinely fail (<code>qou-exists-axiom-2.lean</code>,
+<code>neutrino-knot.lean</code>). The claim is wrong at scale, not always wrong; each
+block still needs checking rather than a blanket clear.</p>
+<h2>CORRECTION to my own numbers above (2026-08-23)</h2>
+<p>The "887 entries across 258 blocks" and "241 of 258 present as current" figures
+are <strong>wrong as a statement of impact</strong>, and I am striking them rather than
+leaving them to be quoted.</p>
+<p>887 is entries-ever-written. Only <strong>82 are the latest entry for their
+criterion</strong> — the live verdict. 805 were already superseded by a later entry.
+So the live blast radius was <strong>82 entries across 34 blocks</strong>, not 887 across
+258. I measured sidecar lean-hash freshness and read it as "this verdict is in
+force"; those are different questions, and conflating them inflated the finding
+roughly tenfold.</p>
+<p>Also not new: the 2026-06-22 batch from the same <code>qa-agent-drain</code> procedure did
+this on the <code>proof-*</code> axis (~76–86 % FP, drained in PR #2775). This is a
+<strong>recurrence</strong>, which is the part that justified acting.</p>
+<h2>Measured</h2>
+<p>255 siblings compiled <code>lean</code>-direct against a built import cone, 3-way parallel:
+<strong>225 clean (88.2 %), 27 genuine failures, 3 inconclusive</strong> (missing olean in my
+environment — the same artifact the batch hit, so neither corrected nor
+confirmed).</p>
+<h2>Done (PR #5533)</h2>
+<ul>
+<li><a href="../scripts/reaudit-da-compile-claims.py"><code>scripts/reaudit-da-compile-claims.py</code></a>
+— invalidated <strong>95 entries across 46 blocks</strong> to <code>n/a</code> pending re-review.
+Follows #2775's policy: append never rewrite, <code>n/a</code> never <code>pass</code> (a false
+ground leaves a judgment verdict unsupported, not disproven), genuine failures
+untouched (4 kept).</li>
+<li><a href="../scripts/qa-evidence-provenance-gate.py"><code>scripts/qa-evidence-provenance-gate.py</code></a>
+— deterministic, compiles nothing, flags three signatures that cannot bear on
+this repo: a path under another machine's checkout, a missing olean, a
+statement-extractor parse error. Live findings <strong>24 → 2</strong>; both remaining are
+<code>frobenius-codim-universal</code>, which genuinely fails.</li>
+<li><code>local/devils-advocate-watcher</code> §"The Lean sibling does not compile" is a
+claim about YOUR MACHINE — the procedure gap that let it recur.</li>
+</ul>
+<p>My first drain pass keyed on the prose "fails to compile" and missed twelve
+entries that pasted the raw error instead; the gate caught them, and the drain
+now keys on the gate's signatures rather than on wording.</p>
+<h2>Still open</h2>
+<ul>
+<li>
+<p><strong>95 invalidated verdicts need genuine re-review.</strong> They are <code>n/a</code>, not
+cleared — the blocks may well be defective for reasons the false ground
+obscured. That is a <code>qa-sweep</code> / agent re-audit job.</p>
+</li>
+<li>
+<p><strong>4 genuine compile failures</strong> need fixing on their merits:
+<code>frobenius-codim-universal</code>, <code>hadron-half-life</code>, <code>q-value-transition</code>,
+<code>local-q-zeta-function</code>.</p>
+</li>
+<li>
+<p><strong>1 inconclusive</strong>: <code>crossing-energy-decomposition.lean</code> — needs its cone built.</p>
+</li>
+<li>
+<p>The gate is not wired into any workflow. CI is <code>workflow_dispatch</code>-only under
+the Actions-billing directive, so it is a hand-run preflight like
+<code>precision-gates.sh</code>.</p>
+</li>
+<li>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10043</code> (<code>claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128</code> @ <code>3da1373c284e</code>) onto <code>origin/main</code> at <code>740a99bd6058f78f9afa99c782c3057755a3d148</code> (<code>MISSING: 0</code>, fixed dead <code>content/**/*.qa.json</code> glob across <code>3,611</code> sidecars). Marked <code>completed</code>.</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

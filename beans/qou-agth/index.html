@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/ (qou-agth)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-agth",
+  "dcterms:title": "Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-22T11:00:00Z",
+  "dcterms:modified": "2026-11-28T22:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-2hc7/",
+      "dcterms:identifier": "qou-2hc7",
+      "dcterms:title": "CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-agth--antigravity-download-thurston-gt3m-and-ingest.md"
+  },
+  "dcterms:description": "Owner request 2026-11-22 (thread \"cite-intake\"): put the Thurston download as a\nbean for Antigravity. Owner ruling 2026-11-21 (docs/coordination/owner-rulings.md\nrow 33): work that fails here on resource limits goes to Antigravity.\n\nWhy it fails here: the cloud proxy returns 403 for library.msri.org / slmath, so\nthe PDFs cannot be fetched from a Claude Code remote session.\n\n## Sources (SLMath, formerly MSRI; free)\n- Index: http://library.msri.org/books/gt3m/\n- Ch. 4 (hyperbolic Dehn surgery, §4.5 gluing equations): http://library.msri.org/books/gt3m/PDF/4.pdf\n- Ch. 7 (Milnor, volumes / Lobachevsky function): http://library.msri.org/books/gt3m/PDF/7.pdf\n- Chapter URLs are from memory and unverified; if one fails, take the links\n  from the index page. Prefer the whole set of chapter PDFs.\n\n## Current state\n`library/thurston/Thurston.pdf` holds only Ch. 1-2 (33 pages). About 156 files\ncite `thurston1978`, mostly Lean `-- Ref:` locators to Ch. 7 and Ch. 4, which\ncannot be checked against the held excerpt. The `thurston1978` entry in\n`folio/references/` has a garbled `note` and some citing sites carry DOI\n10.1007/978-1-4612-9903-6, which is unverified for these notes.\n\n## To do\n1. Download the chapter PDFs (at least 4 and 7, ideally all 13).\n2. Ingest into `library/thurston/` (or a new doc-id) with the folio-assistant\n   `pdf-structure.py` + `extract-candidates.py` pipeline, then\n   `python3 scripts/summarize-library.py --apply`.\n3. Hand back to bean `qou-2hc7`: verify each Ch. 4 / Ch. 7 locator, fix the\n   `note` field, and confirm or drop the DOI.\n\n## Also ingest (owner OK 2026-11-22)\n- McPhail-Snyder 2025, *A quantization of the SL2(C) Chern-Simons invariant of\n  tangle exteriors*, arXiv:2509.02365 (v3): https://arxiv.org/abs/2509.02365 ,\n  PDF https://arxiv.org/pdf/2509.02365v3 . Registered as `mcphail-snyder-2025`\n  (PR #8861); cited by `QOU/QBeta/McPhailSnyderBridgeExclusion.lean`. After\n  ingesting, add a `library` block to `folio/references/mcphail-snyder-2025.json`.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 10 (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10180 (full 379-page Thurston GT3M + McPhail-Snyder + Boyer-Galicki + Sparks) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-agth/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-agth--antigravity-download-thurston-gt3m-and-ingest.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-agth--antigravity-download-thurston-gt3m-and-ingest.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-agth</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-2hc7/">CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations</a> <code>qou-2hc7</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-22T11:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T22:07:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner request 2026-11-22 (thread "cite-intake"): put the Thurston download as a
+bean for Antigravity. Owner ruling 2026-11-21 (docs/coordination/owner-rulings.md
+row 33): work that fails here on resource limits goes to Antigravity.</p>
+<p>Why it fails here: the cloud proxy returns 403 for library.msri.org / slmath, so
+the PDFs cannot be fetched from a Claude Code remote session.</p>
+<h2>Sources (SLMath, formerly MSRI; free)</h2>
+<ul>
+<li>Index: <a href="http://library.msri.org/books/gt3m/">http://library.msri.org/books/gt3m/</a></li>
+<li>Ch. 4 (hyperbolic Dehn surgery, §4.5 gluing equations): <a href="http://library.msri.org/books/gt3m/PDF/4.pdf">http://library.msri.org/books/gt3m/PDF/4.pdf</a></li>
+<li>Ch. 7 (Milnor, volumes / Lobachevsky function): <a href="http://library.msri.org/books/gt3m/PDF/7.pdf">http://library.msri.org/books/gt3m/PDF/7.pdf</a></li>
+<li>Chapter URLs are from memory and unverified; if one fails, take the links
+from the index page. Prefer the whole set of chapter PDFs.</li>
+</ul>
+<h2>Current state</h2>
+<p><code>library/thurston/Thurston.pdf</code> holds only Ch. 1-2 (33 pages). About 156 files
+cite <code>thurston1978</code>, mostly Lean <code>-- Ref:</code> locators to Ch. 7 and Ch. 4, which
+cannot be checked against the held excerpt. The <code>thurston1978</code> entry in
+<code>folio/references/</code> has a garbled <code>note</code> and some citing sites carry DOI
+10.1007/978-1-4612-9903-6, which is unverified for these notes.</p>
+<h2>To do</h2>
+<ol>
+<li>Download the chapter PDFs (at least 4 and 7, ideally all 13).</li>
+<li>Ingest into <code>library/thurston/</code> (or a new doc-id) with the folio-assistant
+<code>pdf-structure.py</code> + <code>extract-candidates.py</code> pipeline, then
+<code>python3 scripts/summarize-library.py --apply</code>.</li>
+<li>Hand back to bean <code>qou-2hc7</code>: verify each Ch. 4 / Ch. 7 locator, fix the
+<code>note</code> field, and confirm or drop the DOI.</li>
+</ol>
+<h2>Also ingest (owner OK 2026-11-22)</h2>
+<ul>
+<li>McPhail-Snyder 2025, <em>A quantization of the SL2(C) Chern-Simons invariant of
+tangle exteriors</em>, arXiv:2509.02365 (v3): <a href="https://arxiv.org/abs/2509.02365">https://arxiv.org/abs/2509.02365</a> ,
+PDF <a href="https://arxiv.org/pdf/2509.02365v3">https://arxiv.org/pdf/2509.02365v3</a> . Registered as <code>mcphail-snyder-2025</code>
+(PR #8861); cited by <code>QOU/QBeta/McPhailSnyderBridgeExclusion.lean</code>. After
+ingesting, add a <code>library</code> block to <code>folio/references/mcphail-snyder-2025.json</code>.</li>
+</ul>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 10 (<code>c2e3c1fb</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10180 (full 379-page Thurston GT3M + McPhail-Snyder + Boyer-Galicki + Sparks) (<code>5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

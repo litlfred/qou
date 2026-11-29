@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G5 colour-factor 2: it is the u1 part of gl_N; sl_N framing q^(-1/N) is forced by singlet transparency. Owner: adopt SU(N) frame for colour observables? (qou-sl3f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sl3f",
+  "dcterms:title": "G5 colour-factor 2: it is the u1 part of gl_N; sl_N framing q^(-1/N) is forced by singlet transparency. Owner: adopt SU(N) frame for colour observables?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T09:00:00Z",
+  "dcterms:modified": "2026-11-29T10:23:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sl3f--colour-factor-2-is-gl-n-u1-part-sl-n-framing.md"
+  },
+  "dcterms:description": "**Finding (verified, sorry-free Lean pending verification):**\n`level_three_colour_channel_probe` A4 misses the QCD ratio |C(3bar)/C(6)| = 2 by exactly 2.\nCause: the Hecke generator (eigenvalues q, -1/q) is the **gl_N** braiding. Its exponents are\n2c_R + 1/N, where c_R = (C2(R) - 2C_F)/2 is the one-gluon colour factor. The u1 part adds the\nsame 1/N to both channels, and that is what makes L_sym + L_anti = 0 (|det T| = 1). The SU(N)\nbraiding q^(-1/N) sigma has exponents exactly 2c_R, so the ratio is (N+1)/(N-1) = 2 at N=3.\n\n**Forced, not fitted:** in gl_N the monodromy of V around Lambda^N_q (the colour singlet /\nquantum determinant) is q^2. This was shown on explicit Jimbo matrices for N=2,3 and from Young\ncontents for all N. Requiring the singlet to braid trivially (the SU vs U condition) gives\nc^(2N) q^2 = 1, so c = q^(-1/N). The level-3 probe's A6 \"e = e_max/3 exactly\" is this value at N=3.\n\nProbe: computations/probes/sl_n_framing_colour_factor_probe.py (5/5).\nLean: QOU/Braiding/SlNFramingColourFactor.lean.\n\n**Re-scope of the probe's attribution (scope a):** \"det T = -1 caps colour\" is right as\narithmetic, but det T = -1 is itself the gl_N (u1-carrying) normalisation and not a structural\nobstruction. It is NOT the same mechanism as the nuclear cap in any sense that matters: sl_2\nframing gives the nuclear ratio 3, not 33.7. That nuclear negative is scope (a).\n\n**OPEN (owner decision):** should colour observables be read in the SU(N) frame (sigma_sl = q^(-1/N) sigma)?\nDefault if no ruling: nothing changes, the probe keeps reporting ratio 1, and the new probe records both arms.\nApplying it universally would shift the Markov parameter z -> q^(-1/N) z and every unnormalised\ntr_M(w) by q^(-writhe(w)/N). Writhe-0 words (Borromean) are untouched. Words with nonzero writhe\nare touched, including the convention-D decay channel. So it must not be applied outside colour\nobservables without a separate ruling.\n\n**Hypothesis only, not tested:** the stripped u1 factor q^(1/N) per crossing reads as charge\n(1/N)(1/N)·N, i.e. baryon number 1/N per quark.\n\n**2026-11-15 update: owner ruling G5 = (a)**, relayed by the qou-qs0e coordinator (session_01M5GA1LmsEf8tSMxFjMkmnn). I did not see it first-hand.\nRuling: adopt the SU(N) frame for colour observables ONLY. z, convention D and the writhe-normalised tr_M stay as ruled.\nImplemented on PR #7830:\n- Lean is verified at 9225bee9d.\n- New blocks in eightfold-way sec:color-algebra: prop:sl-n-color-framing (lean.ref forced_framing_eq_inv) and rem:sl-n-color-frame-scope, which holds the scoped convention, the det T re-scope and the 33.7 -> 3 fact.\n- level_three_colour_channel_probe: re-scope note at the top of the docstring, plus a caveat. Its producer was re-run; values are unchanged.\nRemaining: owner merge go. Sidecars (.qa.json / .jsonld) were not generated, because the folio-assistant pipeline is not available in this container.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-qs0e`: old parent `qou-qs4c` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-sl3f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>G5 colour-factor 2: it is the u1 part of gl_N; sl_N framing q^(-1/N) is forced by singlet transparency. Owner: adopt SU(N) frame for colour observables?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sl3f--colour-factor-2-is-gl-n-u1-part-sl-n-framing.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sl3f--colour-factor-2-is-gl-n-u1-part-sl-n-framing.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sl3f</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-15T09:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Finding (verified, sorry-free Lean pending verification):</strong>
+<code>level_three_colour_channel_probe</code> A4 misses the QCD ratio |C(3bar)/C(6)| = 2 by exactly 2.
+Cause: the Hecke generator (eigenvalues q, -1/q) is the <strong>gl_N</strong> braiding. Its exponents are
+2c_R + 1/N, where c_R = (C2(R) - 2C_F)/2 is the one-gluon colour factor. The u1 part adds the
+same 1/N to both channels, and that is what makes L_sym + L_anti = 0 (|det T| = 1). The SU(N)
+braiding q^(-1/N) sigma has exponents exactly 2c_R, so the ratio is (N+1)/(N-1) = 2 at N=3.</p>
+<p><strong>Forced, not fitted:</strong> in gl_N the monodromy of V around Lambda^N_q (the colour singlet /
+quantum determinant) is q^2. This was shown on explicit Jimbo matrices for N=2,3 and from Young
+contents for all N. Requiring the singlet to braid trivially (the SU vs U condition) gives
+c^(2N) q^2 = 1, so c = q^(-1/N). The level-3 probe's A6 "e = e_max/3 exactly" is this value at N=3.</p>
+<p>Probe: computations/probes/sl_n_framing_colour_factor_probe.py (5/5).
+Lean: QOU/Braiding/SlNFramingColourFactor.lean.</p>
+<p><strong>Re-scope of the probe's attribution (scope a):</strong> "det T = -1 caps colour" is right as
+arithmetic, but det T = -1 is itself the gl_N (u1-carrying) normalisation and not a structural
+obstruction. It is NOT the same mechanism as the nuclear cap in any sense that matters: sl_2
+framing gives the nuclear ratio 3, not 33.7. That nuclear negative is scope (a).</p>
+<p><strong>OPEN (owner decision):</strong> should colour observables be read in the SU(N) frame (sigma_sl = q^(-1/N) sigma)?
+Default if no ruling: nothing changes, the probe keeps reporting ratio 1, and the new probe records both arms.
+Applying it universally would shift the Markov parameter z -> q^(-1/N) z and every unnormalised
+tr_M(w) by q^(-writhe(w)/N). Writhe-0 words (Borromean) are untouched. Words with nonzero writhe
+are touched, including the convention-D decay channel. So it must not be applied outside colour
+observables without a separate ruling.</p>
+<p><strong>Hypothesis only, not tested:</strong> the stripped u1 factor q^(1/N) per crossing reads as charge
+(1/N)(1/N)·N, i.e. baryon number 1/N per quark.</p>
+<p><strong>2026-11-15 update: owner ruling G5 = (a)</strong>, relayed by the qou-qs0e coordinator (session_01M5GA1LmsEf8tSMxFjMkmnn). I did not see it first-hand.
+Ruling: adopt the SU(N) frame for colour observables ONLY. z, convention D and the writhe-normalised tr_M stay as ruled.
+Implemented on PR #7830:</p>
+<ul>
+<li>Lean is verified at 9225bee9d.</li>
+<li>New blocks in eightfold-way sec:color-algebra: prop:sl-n-color-framing (lean.ref forced_framing_eq_inv) and rem:sl-n-color-frame-scope, which holds the scoped convention, the det T re-scope and the 33.7 -> 3 fact.</li>
+<li>level_three_colour_channel_probe: re-scope note at the top of the docstring, plus a caveat. Its producer was re-run; values are unchanged.
+Remaining: owner merge go. Sidecars (.qa.json / .jsonld) were not generated, because the folio-assistant pipeline is not available in this container.</li>
+</ul>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-qs0e</code>: old parent <code>qou-qs4c</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

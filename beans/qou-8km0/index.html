@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2: Čech-level central-extension lifting obstruction (torsor over a cover) (qou-8km0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8km0",
+  "dcterms:title": "T2: Čech-level central-extension lifting obstruction (torsor over a cover)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-10-12T19:23:37Z",
+  "dcterms:modified": "2026-10-12T19:48:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-533l/",
+    "dcterms:identifier": "qou-533l",
+    "dcterms:title": "Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8km0--t2-%C4%8Dech-level-central-extension-lifting-obstructi.md"
+  },
+  "dcterms:description": "Tier T2 of qou-533l.\n\n**Goal.** Čech level: a central extension of sheaves of groups 1 -> A -> E -> G -> 1 on a space or site, a G-torsor given by a Čech 1-cocycle on a cover, and the obstruction to lifting it to an E-torsor as a Čech 2-cocycle in A. Prove \"lifts on that cover iff the 2-cocycle is a Čech coboundary\", reusing T1's algebra pointwise on overlaps.\n\n**Missing from Mathlib.** Mathlib has CechNerve, hypercovers, and NonabelianCohomology.H1 (H¹ over a family; its TODO is exactly this obstruction class). It has no Čech H² of sheaves. Start from NonabelianCohomology.H1, i.e. `Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1`, and check how much of its 1-cochain API can carry the obstruction.\n\n**Discipline.** Generic, sorry-free, and no iff as a field.\n\n## 2026-10-12: T2a done (constant coefficients); T2b remains\n`QOU/MathlibExt/CechCentralExtensionObstruction.lean` is sorry-free and generic. Lean-direct `-DautoImplicit=false -s 65536` exits 0; axioms are only `[propext, Classical.choice, Quot.sound]`. Given a G-valued Čech 1-cocycle g on an index set I, and lifts x through a central extension A -> E -> G:\n- `cechObstruction_cocycle`: c i j k * c i k l = c j k l * c i j l.\n- `cechObstruction_lift_change`: different lifts change c by a Čech coboundary.\n- `exists_cocycle_lift_iff`: g lifts to an E-valued Čech cocycle iff c = a i j * a j k / a i k.\n\n**Scope.** Constant coefficients: one group element per double overlap, i.e. a constant sheaf with connected overlaps. This is the torsor-gerbe case (Yekutieli exa:27).\n\n**T2b, next.** Make the coefficients a presheaf of groups on the cover (sections over U_ij, with restriction maps), so x, g and c are sections rather than elements. Mathlib's `Sites.NonabelianCohomology.H1` has the 1-cochain machinery to build on.\n\n## 2026-10-12: T2b done (presheaf coefficients); T2 core complete\n`QOU/MathlibExt/PresheafCentralExtensionObstruction.lean` builds on Mathlib's `Sites.NonabelianCohomology.H1` cochain style. It is sorry-free with no warnings; lean-direct exits 0; axioms are only [propext, Classical.choice, Quot.sound].\n- New: `TwoCochain`, and `PresheafCentralExtension` (ι injective, range ι = ker π, central, 𝒜 commutative, on every section group; π NOT assumed surjective).\n- Hypothesis: γ lifts on overlaps to a 1-cochain ξ. This is the analogue of Yekutieli's \"class is defined\", which the corpus omits.\n- `obstruction` (natural in T), `obstruction_cocycle`, and `exists_lift_iff`: γ lifts to an 𝓔-cocycle iff the obstruction = α_ij α_jk α_ik⁻¹ for a 1-cochain α of 𝒜.\n\n**Residuals, carried to T3:**\n- (a) Presheaf-level independence of the choice of ξ. T2a has it for constant coefficients; it is a straightforward port.\n- (b) Passage to a Grothendieck topology (colimit over covers, refinement).\n- (c) Gerbes proper."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-8km0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>T2: Čech-level central-extension lifting obstruction (torsor over a cover)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8km0--t2-%C4%8Dech-level-central-extension-lifting-obstructi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8km0--t2-%C4%8Dech-level-central-extension-lifting-obstructi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8km0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-12T19:23:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-12T19:48:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Tier T2 of qou-533l.</p>
+<p><strong>Goal.</strong> Čech level: a central extension of sheaves of groups 1 -> A -> E -> G -> 1 on a space or site, a G-torsor given by a Čech 1-cocycle on a cover, and the obstruction to lifting it to an E-torsor as a Čech 2-cocycle in A. Prove "lifts on that cover iff the 2-cocycle is a Čech coboundary", reusing T1's algebra pointwise on overlaps.</p>
+<p><strong>Missing from Mathlib.</strong> Mathlib has CechNerve, hypercovers, and NonabelianCohomology.H1 (H¹ over a family; its TODO is exactly this obstruction class). It has no Čech H² of sheaves. Start from NonabelianCohomology.H1, i.e. <code>Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1</code>, and check how much of its 1-cochain API can carry the obstruction.</p>
+<p><strong>Discipline.</strong> Generic, sorry-free, and no iff as a field.</p>
+<h2>2026-10-12: T2a done (constant coefficients); T2b remains</h2>
+<p><code>QOU/MathlibExt/CechCentralExtensionObstruction.lean</code> is sorry-free and generic. Lean-direct <code>-DautoImplicit=false -s 65536</code> exits 0; axioms are only <code>[propext, Classical.choice, Quot.sound]</code>. Given a G-valued Čech 1-cocycle g on an index set I, and lifts x through a central extension A -> E -> G:</p>
+<ul>
+<li><code>cechObstruction_cocycle</code>: c i j k * c i k l = c j k l * c i j l.</li>
+<li><code>cechObstruction_lift_change</code>: different lifts change c by a Čech coboundary.</li>
+<li><code>exists_cocycle_lift_iff</code>: g lifts to an E-valued Čech cocycle iff c = a i j * a j k / a i k.</li>
+</ul>
+<p><strong>Scope.</strong> Constant coefficients: one group element per double overlap, i.e. a constant sheaf with connected overlaps. This is the torsor-gerbe case (Yekutieli exa:27).</p>
+<p><strong>T2b, next.</strong> Make the coefficients a presheaf of groups on the cover (sections over U_ij, with restriction maps), so x, g and c are sections rather than elements. Mathlib's <code>Sites.NonabelianCohomology.H1</code> has the 1-cochain machinery to build on.</p>
+<h2>2026-10-12: T2b done (presheaf coefficients); T2 core complete</h2>
+<p><code>QOU/MathlibExt/PresheafCentralExtensionObstruction.lean</code> builds on Mathlib's <code>Sites.NonabelianCohomology.H1</code> cochain style. It is sorry-free with no warnings; lean-direct exits 0; axioms are only [propext, Classical.choice, Quot.sound].</p>
+<ul>
+<li>New: <code>TwoCochain</code>, and <code>PresheafCentralExtension</code> (ι injective, range ι = ker π, central, 𝒜 commutative, on every section group; π NOT assumed surjective).</li>
+<li>Hypothesis: γ lifts on overlaps to a 1-cochain ξ. This is the analogue of Yekutieli's "class is defined", which the corpus omits.</li>
+<li><code>obstruction</code> (natural in T), <code>obstruction_cocycle</code>, and <code>exists_lift_iff</code>: γ lifts to an 𝓔-cocycle iff the obstruction = α_ij α_jk α_ik⁻¹ for a 1-cochain α of 𝒜.</li>
+</ul>
+<p><strong>Residuals, carried to T3:</strong></p>
+<ul>
+<li>(a) Presheaf-level independence of the choice of ξ. T2a has it for constant coefficients; it is a straightforward port.</li>
+<li>(b) Passage to a Grothendieck topology (colimit over covers, refinement).</li>
+<li>(c) Gerbes proper.</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state (qou-unqc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-unqc",
+  "dcterms:title": "GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T17:31:15Z",
+  "dcterms:modified": "2026-11-29T10:26:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-unqc--gap-name-the-dynamics-that-makes-the-markov-trace.md"
+  },
+  "dcterms:description": "Opened from the literature check on qou-y0mc.\n\nThe binding law's block asserted the trace IS a temperature state, citing\njones1987. That citation does not support it, and the claim is now scoped in\nthe block (this branch). What remains is the actual mathematics.\n\nWHAT THE LIBRARY HOLDS (all five corpus-grep paths run):\n  arxiv-0911.4494v2       Webster-Williamson, geometry of the Jones-Ocneanu trace\n  arxiv-math-9806163v1    Orellana, weights of Markov traces at minimal idempotents\n                          -- these ARE the y_lambda\n  arxiv-math-0405508v1    Geck-Lambropoulou, Markov traces type B\nNone frames the Markov trace as a Gibbs or temperature state. Full-text search\nover the whole 24.7M-char library returns Gibbs/KMS/temperature-state hits in\nexactly ONE document, on superconducting black holes -- unrelated.\njones1987 is NOT ingested; it is 'Hecke algebra representations of braid groups\nand link polynomials' (Annals 126), a knot-polynomial paper. jones1985 is also a\nknot paper ('A polynomial invariant for knots via von Neumann algebras').\n\nTHE MATHEMATICAL GAP: a faithful normal tracial state has TRIVIAL modular\ndynamics, i.e. it is KMS at beta = 0 (infinite temperature). Reading E_0 as a\nFINITE temperature requires naming the dynamics whose equilibrium state this is.\nThe scale match beta ~ ln q identifies a parameter, not a dynamics.\n\nThis is prior to the S-vs-H question and survives its resolution: it would apply\nto whichever functional won.\n\nNot a refutation. The free-energy FORM may still be the right organising idea --\nbut as of now it is an analogy with a parameter match, not a derivation.\n\n\n## Candidate tested and EXCLUDED: the Coxeter-length scaling (PR #6395, 2026-08-31)\n\nThis bean had run all five corpus-grep paths and the library full-text search\nbut had not TESTED a candidate dynamics. One is now tested.\n\nCANDIDATE: sigma_t(T_w) = q^{i t l(w)}, l = Coxeter length (= the GS/jet-prefix\nfiltration degree). Obvious because the block's own scale match is beta ~ ln q,\nso q^l is exactly the Gibbs weight this grading produces, and because it is the\nsame filtration the binding-residual work uses as its reference.\n\nEXCLUDED. sigma_t is an algebra map only if it respects\nsigma_i^2 = (q - q^-1) sigma_i + 1, whose LHS has length 2 while the RHS is a\nlength-1 plus a length-0 term. Rewrite-then-scale vs scale-then-rewrite gives two\nconditions, both solved symbolically and both independently forcing t = 0:\n  length 0:  q^(2it) = 1      => t in [0]\n  length 1:  q^(2it) = q^(it) => t in [0]\nNot marginal: phase gap at the proton pin is t*ln q0 = 0.1043*t rad.\n\nScope (b), invariant named: THE HECKE QUADRATIC RELATION IS INHOMOGENEOUS IN\nCOXETER LENGTH -- the same fact that makes the GS/jet structure a FILTRATION\nrather than a grading (#6393 measured it from the other side).\n\nWHAT SURVIVES: the obstruction is on H_n(q), NOT on gr H_n(q), which is\nlength-graded by construction and on which the scaling IS an automorphism group.\nSo this bean's question sharpens from 'name the dynamics' (unbounded) to\n'does the Markov trace DESCEND to gr H_n(q), and is the descended state KMS at\nbeta = ln q there?' (bounded, yes/no). NOT answered here, and the descended state\nis NOT claimed to exist -- a trace need not descend to the associated graded.\n\nStill untouched: a Connes cocycle against a non-tracial weight; the\nRadon-Nikodym derivative of the y_lambda reweighting.\n\n\n### CORRECTION to the entry above (same session, PR #6395)\n\nThe 'what survives' line above -- descend to gr H_n(q) and ask whether the\ndescended state is KMS there -- is RETRACTED. It is answered NO.\n\nFor a state phi and a dynamics acting by a character of a grading,\nsigma_t(y) = q^{i t l(y)} y, KMS_beta reads q^{-beta l(y)} phi(xy) = phi(yx). If\nphi is TRACIAL the phi factors cancel, so q^{-beta l(y)} = 1 whenever\nphi(xy) != 0; take y = sigma_i, x = sigma_i^-1 (so phi(1) != 0) and beta = 0.\nSolved over beta > 0 as a gate: solution set EMPTY.\n\nHolds for ANY grading, ANY algebra, on H_n(q) or gr alike. The problem was never\nthe grading -- it is TRACIALITY, exactly what Tomita-Takesaki says.\n\nNET, and it is sharper than what it replaces: no character-of-a-grading flow\ngives finite beta against a tracial state, so BOTH obvious escapes (a different\ngrading; passing to gr) are closed. The requirement is structural --\nTHE FINITE-TEMPERATURE STATE CANNOT BE tr_M ITSELF; IT MUST BE NON-TRACIAL.\nSo no amount of grading-hunting will license B_sym.\n\nLIVE ROUTE, not attempted: phi(x) = tr_M(h x) for positive h, modular flow\nsigma_t(x) = h^{it} x h^{-it}. TRAP for whoever takes it: the y_lambda weighting\ndoes NOT supply h. A positive combination of characters is again a trace, so\ntr_M = sum y_lambda chi^lambda is tracial and reweighting blocks cannot escape\nthe argument. The h must come from OUTSIDE THE CENTRE.\n\n## 2026-11-17 — Markov Trace as a Finite-Temperature Central Gibbs State (`QOU.Foundations.CalibrationJMGibbsBarPoincare`, PR #8223)\n- Formalized `gibbsWeightedBlockTrace` and `markov_trace_as_central_gibbs_state` in `folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).\n- Commit: `71263060fde5e0d5c09fecd66cf05ada5b6cd208` | PR: `https://github.com/litlfred/qou/pull/8223`\n- Kept at `status: in-progress` per merge-manager protocol.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-unqc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-unqc--gap-name-the-dynamics-that-makes-the-markov-trace.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-unqc--gap-name-the-dynamics-that-makes-the-markov-trace.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-unqc</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T17:31:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Opened from the literature check on qou-y0mc.</p>
+<p>The binding law's block asserted the trace IS a temperature state, citing
+jones1987. That citation does not support it, and the claim is now scoped in
+the block (this branch). What remains is the actual mathematics.</p>
+<p>WHAT THE LIBRARY HOLDS (all five corpus-grep paths run):
+arxiv-0911.4494v2       Webster-Williamson, geometry of the Jones-Ocneanu trace
+arxiv-math-9806163v1    Orellana, weights of Markov traces at minimal idempotents
+-- these ARE the y_lambda
+arxiv-math-0405508v1    Geck-Lambropoulou, Markov traces type B
+None frames the Markov trace as a Gibbs or temperature state. Full-text search
+over the whole 24.7M-char library returns Gibbs/KMS/temperature-state hits in
+exactly ONE document, on superconducting black holes -- unrelated.
+jones1987 is NOT ingested; it is 'Hecke algebra representations of braid groups
+and link polynomials' (Annals 126), a knot-polynomial paper. jones1985 is also a
+knot paper ('A polynomial invariant for knots via von Neumann algebras').</p>
+<p>THE MATHEMATICAL GAP: a faithful normal tracial state has TRIVIAL modular
+dynamics, i.e. it is KMS at beta = 0 (infinite temperature). Reading E_0 as a
+FINITE temperature requires naming the dynamics whose equilibrium state this is.
+The scale match beta ~ ln q identifies a parameter, not a dynamics.</p>
+<p>This is prior to the S-vs-H question and survives its resolution: it would apply
+to whichever functional won.</p>
+<p>Not a refutation. The free-energy FORM may still be the right organising idea --
+but as of now it is an analogy with a parameter match, not a derivation.</p>
+<h2>Candidate tested and EXCLUDED: the Coxeter-length scaling (PR #6395, 2026-08-31)</h2>
+<p>This bean had run all five corpus-grep paths and the library full-text search
+but had not TESTED a candidate dynamics. One is now tested.</p>
+<p>CANDIDATE: sigma_t(T_w) = q^{i t l(w)}, l = Coxeter length (= the GS/jet-prefix
+filtration degree). Obvious because the block's own scale match is beta ~ ln q,
+so q^l is exactly the Gibbs weight this grading produces, and because it is the
+same filtration the binding-residual work uses as its reference.</p>
+<p>EXCLUDED. sigma_t is an algebra map only if it respects
+sigma_i^2 = (q - q^-1) sigma_i + 1, whose LHS has length 2 while the RHS is a
+length-1 plus a length-0 term. Rewrite-then-scale vs scale-then-rewrite gives two
+conditions, both solved symbolically and both independently forcing t = 0:
+length 0:  q^(2it) = 1      => t in [0]
+length 1:  q^(2it) = q^(it) => t in [0]
+Not marginal: phase gap at the proton pin is t<em>ln q0 = 0.1043</em>t rad.</p>
+<p>Scope (b), invariant named: THE HECKE QUADRATIC RELATION IS INHOMOGENEOUS IN
+COXETER LENGTH -- the same fact that makes the GS/jet structure a FILTRATION
+rather than a grading (#6393 measured it from the other side).</p>
+<p>WHAT SURVIVES: the obstruction is on H_n(q), NOT on gr H_n(q), which is
+length-graded by construction and on which the scaling IS an automorphism group.
+So this bean's question sharpens from 'name the dynamics' (unbounded) to
+'does the Markov trace DESCEND to gr H_n(q), and is the descended state KMS at
+beta = ln q there?' (bounded, yes/no). NOT answered here, and the descended state
+is NOT claimed to exist -- a trace need not descend to the associated graded.</p>
+<p>Still untouched: a Connes cocycle against a non-tracial weight; the
+Radon-Nikodym derivative of the y_lambda reweighting.</p>
+<h3>CORRECTION to the entry above (same session, PR #6395)</h3>
+<p>The 'what survives' line above -- descend to gr H_n(q) and ask whether the
+descended state is KMS there -- is RETRACTED. It is answered NO.</p>
+<p>For a state phi and a dynamics acting by a character of a grading,
+sigma_t(y) = q^{i t l(y)} y, KMS_beta reads q^{-beta l(y)} phi(xy) = phi(yx). If
+phi is TRACIAL the phi factors cancel, so q^{-beta l(y)} = 1 whenever
+phi(xy) != 0; take y = sigma_i, x = sigma_i^-1 (so phi(1) != 0) and beta = 0.
+Solved over beta > 0 as a gate: solution set EMPTY.</p>
+<p>Holds for ANY grading, ANY algebra, on H_n(q) or gr alike. The problem was never
+the grading -- it is TRACIALITY, exactly what Tomita-Takesaki says.</p>
+<p>NET, and it is sharper than what it replaces: no character-of-a-grading flow
+gives finite beta against a tracial state, so BOTH obvious escapes (a different
+grading; passing to gr) are closed. The requirement is structural --
+THE FINITE-TEMPERATURE STATE CANNOT BE tr_M ITSELF; IT MUST BE NON-TRACIAL.
+So no amount of grading-hunting will license B_sym.</p>
+<p>LIVE ROUTE, not attempted: phi(x) = tr_M(h x) for positive h, modular flow
+sigma_t(x) = h^{it} x h^{-it}. TRAP for whoever takes it: the y_lambda weighting
+does NOT supply h. A positive combination of characters is again a trace, so
+tr_M = sum y_lambda chi^lambda is tracial and reweighting blocks cannot escape
+the argument. The h must come from OUTSIDE THE CENTRE.</p>
+<h2>2026-11-17 — Markov Trace as a Finite-Temperature Central Gibbs State (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, PR #8223)</h2>
+<ul>
+<li>Formalized <code>gibbsWeightedBlockTrace</code> and <code>markov_trace_as_central_gibbs_state</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
+<li>Commit: <code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></li>
+<li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qbeta c_k ladder doc contract: mba sidecar names a canonical c_k compute that records no c_k (F1/F2 superseded by the red-team audit; F3a RETRACTED) (qou-a613)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a613",
+  "dcterms:title": "qbeta c_k ladder doc contract: mba sidecar names a canonical c_k compute that records no c_k (F1/F2 superseded by the red-team audit; F3a RETRACTED)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T16:47:05Z",
+  "dcterms:modified": "2026-11-24T09:21:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a613--qbeta-c-k-ladder-doc-contract-c-2-proved-is-a-ring.md"
+  },
+  "dcterms:description": "> **⚠ REWRITTEN 2026-08-16T21:05Z after `origin/main` moved.** The first version\n> of this bean claimed three findings. **Two were already recorded — by a better\n> audit, hours earlier — and the one I called NEW was wrong.** Original text is\n> superseded, not hidden; the corrections are §Corrections below. One finding\n> survives.\n\nVerification of a sibling's defect report on PR #5124 (comment 5308056155,\n`AGENTS.md:1062`). **No file was edited.**\n\n## The prior art I missed\n\n`docs/audits/2026-08-16-ck-ladder-red-team.md` — bean `qou-cds1`, landed on main\n14:26Z, **two hours and twenty minutes before I filed this bean at 16:47Z**. I did\nnot read it because I never re-fetched `main` between starting the verification\nand filing; it arrived in my checkout only at the 21:00Z check-in merge. It is a\nmerits red-team of the whole ladder and it contains both of my first two findings,\nwith line cites I did not have, plus consequences I did not reach.\n\nCheap habit that would have caught this: `git fetch origin main` **before**\nfiling, not only at check-in. A finding is only new relative to a checkout you\nhave actually refreshed.\n\n## F1 (superseded) — `c_2 = -1` \"PROVED Taylor-exact\" is a `ring` tautology\n\nCorrect, but **not mine and not new**. Red-team row 1 states it with the line\ncite I lacked:\n\n> Lean is a `ring` tautology `1 − b²ℏ⁴ = 1 − (bℏ²)²`\n> (`q-beta-c-2-eq-neg-one-structural.lean:50-53`). The load-bearing step — \"the\n> operator-valued N=2 correction factor *is* `(1 − b²ℏ_q⁴)`\" — is in the\n> **docstring, not the Lean** (`:2-12`).\n\nIt also goes a step further than I did: under D the *implied empirical*\nc₂ = **−9.299** (registry §9g:713), so **even c₂ is a C-frame object**. I had\nconcluded the \"PROVED\" label overstates the Lean; the audit had already concluded\nthat *and* that the value itself does not survive the convention ruling.\n\n## F2 (superseded) — the ladder closes at k=3; c_4 is identically zero\n\nCorrect, **and known twice over before me**. Red-team row 3:\n\n> c_4 reproduces as **identically 0** when c_3 is extracted exactly ⇒ the quoted\n> −0.972 is \"purely the truncation residual of a rounded c_3, zero independent\n> content\" (registry §3:112-124, **P4 entropy audit PR #3536**).\n\nSo this was recorded in the ck-dk registry and in PR #3536 well before today. My\nderivation (`c_3 := (Q_codata/Q_prev − 1)/u³` ⟹ `Q_N3 ≡ Q_codata` ⟹ the\n`EPS_RESIDUAL` guard is a tautology) is a correct independent rediscovery and\nnothing more. I described it on the PR as \"sharper than reported\" — it was not\nsharper than the record, only sharper than the sibling's one-line phrasing.\n\nStill-true details not stated in the audit, kept because they are concrete and\nmechanical: `structural_candidates` for k=4..7 is unreachable dead code, and the\nproducer prints `Q_N7 = …` while holding `Q_N3`.\n\n## F3a — **RETRACTED. My \"new\" finding was wrong.**\n\nI claimed `AGENTS.md:1062`'s *\"N=4 → N=5 non-monotonicity as the experimental\nsignature\"* cites a rung removed in #1416 under a \"Superseded (do not restore)\"\nbanner, and that two canonical docs therefore disagree. **They do not.**\n\nWhat #1416 removed is a **performance claim** — `docs/precision-goals.md:320-323`\nsupersedes *\"Q_β N=5 categorical meets Subgoal-1 (5.7 ppb)\"*, i.e. the assertion\nthat the fitted N=5 ladder **met a target**. It did not retire the observation\nthat the residual moves non-monotonically across those rungs.\n\nThe banner cites the non-monotonicity as a **fit tell** — evidence that the higher\n`c_k` are near-matches rather than Taylor coefficients. That is the *anti*-fit\nargument, pointing the same direction as #1416, not against it. The red-team audit\nuses it in exactly that sense (§(a-4)):\n\n> A convergent series with *exact* coefficients truncates monotonically. The\n> residual going +0.055 → +0.63 ppb from N=4 to N=5 is the ladder telling you its\n> c_4, c_5 are near-matches, not Taylor coefficients. The canonical framing\n> **states this explicitly** (Rule 3) and refuses to call the higher rungs proved.\n> That is the discipline working.\n\nSo the banner sentence is **correct as written** and must not be \"fixed\".\n\n**How I got it wrong — this is the campaign's own failure mode, in my reasoning.**\nI keyed on the shape *\"cites something that was removed\"* and fired on a citation\nwhose content is the **opposite** of the removed claim. I compared two strings\n(\"N=5 … removed\"; \"N=4→N=5 … signature\") without checking what the second was\nciting it **for**. That is detector-blindness of exactly the kind\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md` catalogues — *a detector\nis blind to the shape it keys on* — arriving inside the agent auditing for it,\nwhich is the same shape as the `qou-76a6` retraction on this branch.\n\nHad I acted on it unilaterally I would have deleted a correct anti-fit warning\nfrom a STRICT banner. The restraint (flag, do not edit) is what stopped a real\nregression, not a formality.\n\n## F3b — SURVIVES: the mba sidecar's Python API and witness contract are both wrong\n\nIndependent of the #1416 question, verified directly, and **not found in the\nred-team audit or the ck-dk registry** as a defect.\n\n`folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-ck-truncation-ladder.md`\nstates:\n\n> **Python API entry point.** *Canonical compute is the script\n> `computations/q_beta_predicted.py`, which records each $c_k$ with its tier in\n> the witness JSON.*\n>\n> **Witness contract.** *Canonical witness: `q-beta-predicted.witness.json`.\n> **Must** record each $c_k$ alongside its tier.*\n\nChecked:\n\n- `q_beta_predicted.py` has **no `c_k` logic at all** — it computes the base\n  `Q_β = m_e·|q₀²−2q₀−1|·(q₀+1)/(2q₀³)` plus the typed-crossings legacy\n  cross-check and the observable/virtual split.\n- `q-beta-predicted.witness.json` contains **no `c_k` key and no `tier` key**\n  anywhere (data keys: `energy_scale_E_0`, `q_beta_prediction`,\n  `q_beta_typed_crossings_legacy`, `observable_virtual_split`). The contract is\n  unsatisfied for `c_2` as well, not just `c_3+`.\n- The actual `c_k` producer is `computations/qbeta/qbeta_ck_cache.py`, which the\n  sidecar never names.\n\nThe canonical registry already records the underlying fact —\n`ck-dk-canonical-registry.md:211`: *\"**Q_β: c_2 only** (`Q_N2`-level).\n`q_beta_predicted.py` wires **no** c_3+\"* — so the sidecar is contradicted by the\nregistry it is supposed to bridge to.\n\nThis matters because the sidecar sits under the STRICT\nMass-and-Binding-Algorithms appendix-sync banner, whose stated job is keeping\npropositions ↔ Python API in sync, and whose enforcement is \"reviewers diff the\nappendix against the compute\". A reviewer following that pointer lands on a script\nthat implements none of the algorithm above it.\n\n## Corrections\n\n- **F3a retracted in full** (above) — the one I published as NEW, and it was the\n  one that was wrong.\n- **F1 and F2 reattributed** to `docs/audits/2026-08-16-ck-ladder-red-team.md`\n  (`qou-cds1`), the ck-dk registry §3, and PR #3536.\n- **\"Sharper than reported\" withdrawn** — sharper than the sibling's phrasing,\n  not than the record.\n- PR comment `5308539544` carries the uncorrected version; a correction comment\n  follows it.\n\n## Why still unclaimed / nothing edited\n\nF3b is a real doc-contract defect but the repair is a judgement call about what\nthe sidecar *should* point at (repoint to `qbeta_ck_cache.py` and relax the\ncontract to what it actually records, vs. make `q_beta_predicted.py` record the\ntiers), and it sits under a STRICT sync banner on a channel with a six-entry\nflip-flop history. Left `todo` and unclaimed: the verification is done, the\ndecision is the owner's, and claiming would block a sibling for nothing.\n\n`qou-cds1` is ACTIVE with a sibling — not claimed here. F2 bears on it only as\nalready-recorded context, not as new input.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** The doc-contract defect (F3b) is still live at sidecar lines 52-62. Repointing it is an owner call. It now also needs to say the only c_k artifact is the C-frame `qbeta-ck-cache.witness.json` (markov_convention: C).\n\nEvidence: F3b is still present. `folio/.../appendix-mass-binding-algorithms/mba-sidecar-ck-truncation-ladder.md:52-62` still names `computations/q_beta_predicted.py` as canonical c_k compute and says the witness \"must record each c_k alongside its tier\". `computations/q-beta-predicted.witness.json` has 0 c_k/tier keys, and `q_beta_predicted.py` has no c_k logic. The real producer `qbeta/qbeta_ck_cache.py` is unnamed. F1/F2 superseded and F3a retracted, as the bean says.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n\n\n2026-11-15: moved under epic `qou-wxhi` (c_k ladder under convention D). Previous parent kept in history.\n\n\n## Round 44 Update (2026-11-15 — Owner Ruling `Q-WXHI-1 = 1`, PR `litlfred/qou#8058`)\n\n- **Ruling executed (`Q-WXHI-1 = 1`)**: Repointed `folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-ck-truncation-ladder.md` and `mba-sidecar-ck-truncation-ladder.ts` to the canonical tiered $c_k$ producer `computations/qbeta/qbeta_ck_cache.py` (`computations/qbeta/qbeta-ck-cache.witness.json`, explicitly noting `markov_convention: \"C\"` pending `qou-cds1` / `qou-wxhi`) with `computations/q_beta_predicted.py` (`computations/q-beta-predicted.witness.json`) as the downstream $N=2$ consumer.\n- **PR**: [`litlfred/qou#8058`](https://github.com/litlfred/qou/pull/8058) (`cc8046889bb857a933d60f20c74e29d4c8739d8a`). Status kept `in-progress` pending PR merge.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-a613/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qbeta c_k ladder doc contract: mba sidecar names a canonical c_k compute that records no c_k (F1/F2 superseded by the red-team audit; F3a RETRACTED)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a613--qbeta-c-k-ladder-doc-contract-c-2-proved-is-a-ring.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a613--qbeta-c-k-ladder-doc-contract-c-2-proved-is-a-ring.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-a613</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T16:47:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:21:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<blockquote>
+<p><strong>⚠ REWRITTEN 2026-08-16T21:05Z after <code>origin/main</code> moved.</strong> The first version
+of this bean claimed three findings. <strong>Two were already recorded — by a better
+audit, hours earlier — and the one I called NEW was wrong.</strong> Original text is
+superseded, not hidden; the corrections are §Corrections below. One finding
+survives.</p>
+</blockquote>
+<p>Verification of a sibling's defect report on PR #5124 (comment 5308056155,
+<code>AGENTS.md:1062</code>). <strong>No file was edited.</strong></p>
+<h2>The prior art I missed</h2>
+<p><code>docs/audits/2026-08-16-ck-ladder-red-team.md</code> — bean <code>qou-cds1</code>, landed on main
+14:26Z, <strong>two hours and twenty minutes before I filed this bean at 16:47Z</strong>. I did
+not read it because I never re-fetched <code>main</code> between starting the verification
+and filing; it arrived in my checkout only at the 21:00Z check-in merge. It is a
+merits red-team of the whole ladder and it contains both of my first two findings,
+with line cites I did not have, plus consequences I did not reach.</p>
+<p>Cheap habit that would have caught this: <code>git fetch origin main</code> <strong>before</strong>
+filing, not only at check-in. A finding is only new relative to a checkout you
+have actually refreshed.</p>
+<h2>F1 (superseded) — <code>c_2 = -1</code> "PROVED Taylor-exact" is a <code>ring</code> tautology</h2>
+<p>Correct, but <strong>not mine and not new</strong>. Red-team row 1 states it with the line
+cite I lacked:</p>
+<blockquote>
+<p>Lean is a <code>ring</code> tautology <code>1 − b²ℏ⁴ = 1 − (bℏ²)²</code>
+(<code>q-beta-c-2-eq-neg-one-structural.lean:50-53</code>). The load-bearing step — "the
+operator-valued N=2 correction factor <em>is</em> <code>(1 − b²ℏ_q⁴)</code>" — is in the
+<strong>docstring, not the Lean</strong> (<code>:2-12</code>).</p>
+</blockquote>
+<p>It also goes a step further than I did: under D the <em>implied empirical</em>
+c₂ = <strong>−9.299</strong> (registry §9g:713), so <strong>even c₂ is a C-frame object</strong>. I had
+concluded the "PROVED" label overstates the Lean; the audit had already concluded
+that <em>and</em> that the value itself does not survive the convention ruling.</p>
+<h2>F2 (superseded) — the ladder closes at k=3; c_4 is identically zero</h2>
+<p>Correct, <strong>and known twice over before me</strong>. Red-team row 3:</p>
+<blockquote>
+<p>c_4 reproduces as <strong>identically 0</strong> when c_3 is extracted exactly ⇒ the quoted
+−0.972 is "purely the truncation residual of a rounded c_3, zero independent
+content" (registry §3:112-124, <strong>P4 entropy audit PR #3536</strong>).</p>
+</blockquote>
+<p>So this was recorded in the ck-dk registry and in PR #3536 well before today. My
+derivation (<code>c_3 := (Q_codata/Q_prev − 1)/u³</code> ⟹ <code>Q_N3 ≡ Q_codata</code> ⟹ the
+<code>EPS_RESIDUAL</code> guard is a tautology) is a correct independent rediscovery and
+nothing more. I described it on the PR as "sharper than reported" — it was not
+sharper than the record, only sharper than the sibling's one-line phrasing.</p>
+<p>Still-true details not stated in the audit, kept because they are concrete and
+mechanical: <code>structural_candidates</code> for k=4..7 is unreachable dead code, and the
+producer prints <code>Q_N7 = …</code> while holding <code>Q_N3</code>.</p>
+<h2>F3a — <strong>RETRACTED. My "new" finding was wrong.</strong></h2>
+<p>I claimed <code>AGENTS.md:1062</code>'s <em>"N=4 → N=5 non-monotonicity as the experimental
+signature"</em> cites a rung removed in #1416 under a "Superseded (do not restore)"
+banner, and that two canonical docs therefore disagree. <strong>They do not.</strong></p>
+<p>What #1416 removed is a <strong>performance claim</strong> — <code>docs/precision-goals.md:320-323</code>
+supersedes <em>"Q_β N=5 categorical meets Subgoal-1 (5.7 ppb)"</em>, i.e. the assertion
+that the fitted N=5 ladder <strong>met a target</strong>. It did not retire the observation
+that the residual moves non-monotonically across those rungs.</p>
+<p>The banner cites the non-monotonicity as a <strong>fit tell</strong> — evidence that the higher
+<code>c_k</code> are near-matches rather than Taylor coefficients. That is the <em>anti</em>-fit
+argument, pointing the same direction as #1416, not against it. The red-team audit
+uses it in exactly that sense (§(a-4)):</p>
+<blockquote>
+<p>A convergent series with <em>exact</em> coefficients truncates monotonically. The
+residual going +0.055 → +0.63 ppb from N=4 to N=5 is the ladder telling you its
+c_4, c_5 are near-matches, not Taylor coefficients. The canonical framing
+<strong>states this explicitly</strong> (Rule 3) and refuses to call the higher rungs proved.
+That is the discipline working.</p>
+</blockquote>
+<p>So the banner sentence is <strong>correct as written</strong> and must not be "fixed".</p>
+<p><strong>How I got it wrong — this is the campaign's own failure mode, in my reasoning.</strong>
+I keyed on the shape <em>"cites something that was removed"</em> and fired on a citation
+whose content is the <strong>opposite</strong> of the removed claim. I compared two strings
+("N=5 … removed"; "N=4→N=5 … signature") without checking what the second was
+citing it <strong>for</strong>. That is detector-blindness of exactly the kind
+<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> catalogues — <em>a detector
+is blind to the shape it keys on</em> — arriving inside the agent auditing for it,
+which is the same shape as the <code>qou-76a6</code> retraction on this branch.</p>
+<p>Had I acted on it unilaterally I would have deleted a correct anti-fit warning
+from a STRICT banner. The restraint (flag, do not edit) is what stopped a real
+regression, not a formality.</p>
+<h2>F3b — SURVIVES: the mba sidecar's Python API and witness contract are both wrong</h2>
+<p>Independent of the #1416 question, verified directly, and <strong>not found in the
+red-team audit or the ck-dk registry</strong> as a defect.</p>
+<p><code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-ck-truncation-ladder.md</code>
+states:</p>
+<blockquote>
+<p><strong>Python API entry point.</strong> <em>Canonical compute is the script
+<code>computations/q_beta_predicted.py</code>, which records each $c_k$ with its tier in
+the witness JSON.</em></p>
+<p><strong>Witness contract.</strong> <em>Canonical witness: <code>q-beta-predicted.witness.json</code>.
+<strong>Must</strong> record each $c_k$ alongside its tier.</em></p>
+</blockquote>
+<p>Checked:</p>
+<ul>
+<li><code>q_beta_predicted.py</code> has <strong>no <code>c_k</code> logic at all</strong> — it computes the base
+<code>Q_β = m_e·|q₀²−2q₀−1|·(q₀+1)/(2q₀³)</code> plus the typed-crossings legacy
+cross-check and the observable/virtual split.</li>
+<li><code>q-beta-predicted.witness.json</code> contains <strong>no <code>c_k</code> key and no <code>tier</code> key</strong>
+anywhere (data keys: <code>energy_scale_E_0</code>, <code>q_beta_prediction</code>,
+<code>q_beta_typed_crossings_legacy</code>, <code>observable_virtual_split</code>). The contract is
+unsatisfied for <code>c_2</code> as well, not just <code>c_3+</code>.</li>
+<li>The actual <code>c_k</code> producer is <code>computations/qbeta/qbeta_ck_cache.py</code>, which the
+sidecar never names.</li>
+</ul>
+<p>The canonical registry already records the underlying fact —
+<code>ck-dk-canonical-registry.md:211</code>: <em>"<strong>Q_β: c_2 only</strong> (<code>Q_N2</code>-level).
+<code>q_beta_predicted.py</code> wires <strong>no</strong> c_3+"</em> — so the sidecar is contradicted by the
+registry it is supposed to bridge to.</p>
+<p>This matters because the sidecar sits under the STRICT
+Mass-and-Binding-Algorithms appendix-sync banner, whose stated job is keeping
+propositions ↔ Python API in sync, and whose enforcement is "reviewers diff the
+appendix against the compute". A reviewer following that pointer lands on a script
+that implements none of the algorithm above it.</p>
+<h2>Corrections</h2>
+<ul>
+<li><strong>F3a retracted in full</strong> (above) — the one I published as NEW, and it was the
+one that was wrong.</li>
+<li><strong>F1 and F2 reattributed</strong> to <code>docs/audits/2026-08-16-ck-ladder-red-team.md</code>
+(<code>qou-cds1</code>), the ck-dk registry §3, and PR #3536.</li>
+<li><strong>"Sharper than reported" withdrawn</strong> — sharper than the sibling's phrasing,
+not than the record.</li>
+<li>PR comment <code>5308539544</code> carries the uncorrected version; a correction comment
+follows it.</li>
+</ul>
+<h2>Why still unclaimed / nothing edited</h2>
+<p>F3b is a real doc-contract defect but the repair is a judgement call about what
+the sidecar <em>should</em> point at (repoint to <code>qbeta_ck_cache.py</code> and relax the
+contract to what it actually records, vs. make <code>q_beta_predicted.py</code> record the
+tiers), and it sits under a STRICT sync banner on a channel with a six-entry
+flip-flop history. Left <code>todo</code> and unclaimed: the verification is done, the
+decision is the owner's, and claiming would block a sibling for nothing.</p>
+<p><code>qou-cds1</code> is ACTIVE with a sibling — not claimed here. F2 bears on it only as
+already-recorded context, not as new input.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: OPEN.</strong> The doc-contract defect (F3b) is still live at sidecar lines 52-62. Repointing it is an owner call. It now also needs to say the only c_k artifact is the C-frame <code>qbeta-ck-cache.witness.json</code> (markov_convention: C).</p>
+<p>Evidence: F3b is still present. <code>folio/.../appendix-mass-binding-algorithms/mba-sidecar-ck-truncation-ladder.md:52-62</code> still names <code>computations/q_beta_predicted.py</code> as canonical c_k compute and says the witness "must record each c_k alongside its tier". <code>computations/q-beta-predicted.witness.json</code> has 0 c_k/tier keys, and <code>q_beta_predicted.py</code> has no c_k logic. The real producer <code>qbeta/qbeta_ck_cache.py</code> is unnamed. F1/F2 superseded and F3a retracted, as the bean says.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<p>2026-11-15: moved under epic <code>qou-wxhi</code> (c_k ladder under convention D). Previous parent kept in history.</p>
+<h2>Round 44 Update (2026-11-15 — Owner Ruling <code>Q-WXHI-1 = 1</code>, PR <code>litlfred/qou#8058</code>)</h2>
+<ul>
+<li><strong>Ruling executed (<code>Q-WXHI-1 = 1</code>)</strong>: Repointed <code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-ck-truncation-ladder.md</code> and <code>mba-sidecar-ck-truncation-ladder.ts</code> to the canonical tiered $c_k$ producer <code>computations/qbeta/qbeta_ck_cache.py</code> (<code>computations/qbeta/qbeta-ck-cache.witness.json</code>, explicitly noting <code>markov_convention: "C"</code> pending <code>qou-cds1</code> / <code>qou-wxhi</code>) with <code>computations/q_beta_predicted.py</code> (<code>computations/q-beta-predicted.witness.json</code>) as the downstream $N=2$ consumer.</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8058"><code>litlfred/qou#8058</code></a> (<code>cc8046889bb857a933d60f20c74e29d4c8739d8a</code>). Status kept <code>in-progress</code> pending PR merge.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab).</p>
+
+</section>
+</body>
+</html>

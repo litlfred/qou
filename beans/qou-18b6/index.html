@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: chi_v21_matrix_trace_identity — the 11-crossing Hoefsmit matrix-product trace is stated, not proved (qou-18b6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-18b6",
+  "dcterms:title": "GAP: chi_v21_matrix_trace_identity — the 11-crossing Hoefsmit matrix-product trace is stated, not proved",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T04:40:15Z",
+  "dcterms:modified": "2026-09-04T13:29:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-18b6--gap-chi-v21-matrix-trace-identity-the-11-crossing.md"
+  },
+  "dcterms:description": "## What is open\n\n`content/quantum-observable-universe/mass-endomorphism/chi-v21-hoefsmit-matrix-derivation.lean`\n\n    theorem chi_v21_matrix_trace_identity (q : ℝ) (hq : q ≠ 0) :\n        chi_v21_on_word q beta_n_word_v21\n          - chi_v21_on_word q beta_p_word_v21\n          = chi_V21_difference_factored q\n\nThe trace of the Hoefsmit V_(2,1) matrix product over the canonical 11-crossing\ntyped-B₃ word for β_n − β_p equals `-(q⁴+1)(q²-1)/(4q³)`.\n\n**Empirically verified** via sympy (`q_character_on_braid_word` + `cancel` +\n`factor`) in `computations/probe_per_wedderburn_block_ck.py`; the bit-exact\nclosed form is in `per-wedderburn-block-ck.witness.json`. It is the Lean proof\nthat is missing, not the result.\n\n## Why the old state was worse than a `sorry`\n\nThe file carried a tactic script that **did not prove it and could not be seen\nto fail**: elaboration hit the 200 000-heartbeat `whnf` timeout before reaching\nthe failing step, so the file read as \"proof present, environment too slow\".\nRaised to 4 000 000, it completes in 28 s and reports the real error:\n\n    rewrite failed: Did not find an occurrence of the pattern\n      √(hoefsmit_v21_b_sq q) ^ 2\n\n— `ring_nf` had already normalised the square away, so `rw [h_sqrt]` never\napplied. Now `sorry` + `-- Ref:` (AGENTS.md §Zero-sorry default, state-and-queue).\n\nA second, independent defect in the same file: `hoefsmit_v21_b_sq_rational` was\ndeclared at the END of the file and consumed at line 247, so Lean reported\n`Unknown identifier hoefsmit_v21_b_sq_rational`. **A forward reference and a\nmissing declaration are indistinguishable from that error text.** Moved up;\nthat error is gone.\n\n## How far the proof gets — start here, not from scratch\n\nWith `b := √(hoefsmit_v21_b_sq q)` `set` before unfolding:\n\n    simp only [List.foldl, Matrix.trace_fin_two]   -- the rest of the old\n                                                   -- simp set is unused\n    field_simp\n\nreduces the goal to a **polynomial identity in `q` and `b` modulo the single\nquadratic relation**\n\n    b² = (q⁴ + q² + 1) / (q² + 1)²          (`hoefsmit_v21_b_sq_rational`)\n\nMissing: the elimination step. `nlinarith [h_sqrt, sq_nonneg b, sq_nonneg q]`\ndoes not close it, and `linear_combination` needs the polynomial coefficient of\nthat relation, which is not hand-guessable at degree 11.\n\n## The tractable route\n\nThe file's own `@[deprecated]` notice on `sigma1_v21_legacy` already names it:\nrestate over `sigma1_v21_gen d1 d2 b` with `b² = d1·d2 + 1` as an **explicit\nhypothesis** (Tier 2 of `docs/audits/2026-06-01-hoefsmit-tier2-migration-plan.md`).\nThen `b` is a free variable, the identity is polynomial in `(q, b)`, and the\nrelation applies by `ring`-level rewriting rather than by search.\n\n## Do NOT\n\n- Weaken the statement until it becomes provable — the claim is exactly the one\n  sympy verifies.\n- Assume it as a class field and project it out (§3b-cond item 5).\n- Re-add a tactic script whose failure mode is a heartbeat timeout; if you try\n  something, raise `maxHeartbeats` first so a failure is a *failure* and not a\n  timeout.\n\n## State after PR #6540\n\nlean-direct: **0 errors**, 3 warnings — 2 deliberate deprecation-use warnings\n(the legacy Hoefsmit form is used pending exactly this Tier-2 migration) and the\n`declaration uses 'sorry'` marker. Was 1 error + 21 warnings. Also fixed in\npassing: two `@[deprecated]` attributes missing `(since := ...)`, an unused\n`hq` on `sigma1_v21_param_sq_trace` (an unused hypothesis overstates what the\nstatement needs), and three unused simp arguments.\n\n\n---\n\n## RE-DIAGNOSED 2026-09-04 — this bean was wrong about the nature of the gap\n\n**The statement was FALSE, not merely unproved.** This bean said \"It is the\nLean proof that is missing, not the result\", and \"the claim is exactly the one\nsympy verifies\". Both are wrong about *these* definitions.\n\n`hoefsmit_v21_d1` and `hoefsmit_v21_d2` were **transposed**. With\n`sigma_0 = diag(q, -q⁻¹)` the pair failed the braid relation\n`σ₀σ₁σ₀ = σ₁σ₀σ₁`, so it was not a representation of `B_3` and the trace was\nof an object that does not exist. Measured: the file's own matrices give\n`chi_n - chi_p` larger than the closed form by exactly `(q⁴+q²+1)/q²`,\nconfirmed at `q = 2`, `3/2` and `1.1099`.\n\n**The closed form was right all along** — expanded at `q = 1+ε` it matches the\nwitness's ε-coefficients (`0, -1, 1/2, -5/2, 7/2, -5, 27/4, -35/4`); the\ntransposed matrices give `0, -3, 3/2, -23/2, ...`.\n\nFixed in PR #6662, with `hoefsmit_v21_braid_relation` added as the guard —\nsorry-free, and the cheapest statement that can see a transposition, since\n`b²`, the trace, the determinant and the Hecke quadratic are all **symmetric**\nin `d_1, d_2`.\n\n## What is still open, and it is a DIFFERENT problem\n\nThe identity is now true. The remaining gap is **compute size, measured**: the\nproof reaches a fully expanded scalar goal (`simp only` over the definitions\nand `List.foldl_cons`, then `Matrix.mul_fin_two` + `Matrix.trace_fin_two`), and\n`field_simp` then **exhausts 2 000 000 heartbeats** on it. Not a slow machine,\nnot a missing lemma — the 11-fold product of 2×2 matrices in `q, q⁻¹, b` is\nsimply too large to clear.\n\n**So the route this bean recorded — \"linear_combination needs the polynomial\ncoefficient, not hand-guessable at degree 11\" — is the wrong route.** No\ncertificate is needed at all.\n\n## The route that works (verified symbolically, not guessed)\n\nEvery index-0 crossing is DIAGONAL:\n\n    σ₀ - (q-q⁻¹)·I   = diag(q⁻¹, -q)            (= σ₀⁻¹)\n    σ₀ - (q-q⁻¹)/2·I = ((q+q⁻¹)/2)·diag(1,-1)\n\nso the seven index-0 factors collapse *before* any expansion:\n\n    beta_p index-0 block = ((q+q⁻¹)/2)  · diag(q⁶, -q⁻⁶)\n    beta_n index-0 block = ((q+q⁻¹)/2)² · diag(q⁵, -q⁻⁵)\n\none lemma each. What remains is `trace(D · M)` with `D` diagonal and `M` a\nproduct of only FOUR index-1 factors, i.e. `D₀₀·M₀₀ + D₁₁·M₁₁`. Each index-1\nfactor is symmetric with off-diagonal `b`, so only EVEN powers of `b` survive\nin `M₀₀` and `M₁₁`, and `b² = hoefsmit_v21_b_sq q` eliminates the square root\ndirectly.\n\nNext commit's work.\n\n## Also corrected\n\nThe `.md`'s \"Not yet formalised\" item 2 said the swap was known and that \"the\nclosed-form rational result is invariant under the swap\". That parenthetical is\nfalse and is what let the defect stand — `b²`, trace and determinant are\ninvariant; the result is not.\n\n\n---\n\n## CLOSED 2026-09-04 — proved sorry-free (PR #6662)\n\n`chi_v21_matrix_trace_identity` is proved. `#print axioms` =\n`[propext, Classical.choice, Quot.sound]`; no `sorryAx`. The statement is\nbyte-identical to the one that carried the `sorry` — only the matrices it is\nabout were corrected.\n\n**Mutation test:** changing the closed form's `q^4 + 1` to `q^4 + 2` makes the\nproof FAIL (exit 1, 4 errors). It is not closing vacuously.\n\n## The one tactic choice that decided it\n\nUse **`Matrix.trace_fin_two_of`**, which rewrites `trace !![a,b;c,d]` straight\nto `a + d`. NOT `Matrix.trace_fin_two`, which leaves `M 0 0 + M 1 1` as\n*applications* — with that, `field_simp` runs on the un-projected expression\nand exhausts 2,000,000 heartbeats. The two lemma names give no hint of this.\n\nWorking sequence:\n\n    simp only [defs..., List.foldl_cons, List.foldl_nil, if_true, hif, one_mul]\n    simp only [hsm, hsub, Matrix.mul_fin_two, Matrix.trace_fin_two_of]\n    generalize Real.sqrt (hoefsmit_v21_b_sq q) = b at hb2 ⊢\n    ring_nf\n    rw [hb4, hb2]        -- b^4 FIRST; rw [hb2] cannot see inside b^4\n    field_simp\n    ring\n\nwith three local helpers: `hif : ∀ A B, (if (1 : Fin 2) = 0 then A else B) = B`\n(by `norm_num` — `reduceIte` does NOT fire on this), `hsm : ∀ c, c • 1 =\n!![c,0;0,c]`, and `hsub` for the subtraction of two `!![...]` literals.\n\n## Corrections to my own earlier notes on this bean\n\n1. **\"linear_combination needs a coefficient not guessable at degree 11\" —\n   WRONG, no certificate is needed.** Only EVEN powers of `b` reach the trace:\n   each index-1 factor is symmetric with off-diagonal `b`, so a path from a\n   diagonal slot back to itself takes an even number of off-diagonal steps.\n   Odd powers DO occur — `b^3` appears 20 times in the normalised matrix — but\n   only in the OFF-DIAGONAL entries, which the trace discards. Projecting\n   first is what makes `b² ↦ (q⁴+q²+1)/(q²+1)²` sufficient alone.\n2. **\"`ring_nf` re-folds the matrix literals back into `Matrix.mul`\" —\n   RETRACTED.** I recorded that as a tactic property in a commit message. It\n   was an artifact of that run: `if (1 : Fin 2) = 0` was still unreduced, so\n   matrices genuinely remained for `ring_nf` to act on. With `hif` in place\n   there are none left and `ring_nf` behaves correctly. Do not avoid `ring_nf`\n   here — the proof needs it.\n3. **The structural decomposition I proposed as \"the route that works\"\n   (collapsing the seven diagonal index-0 factors first) was never needed.**\n   It is correct mathematics and would also work, but the flat expansion\n   closes once the projection is right. Cheaper to fix the projection than to\n   restructure.\n\n## Preceding correction (same PR)\n\nThe `sorry` had stood over a FALSE statement: `hoefsmit_v21_d1` and\n`hoefsmit_v21_d2` were transposed, failing the braid relation, so the pair was\nnot a `B_3` representation. See the earlier entry. `hoefsmit_v21_braid_relation`\nis now the guard."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-18b6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: chi_v21_matrix_trace_identity — the 11-crossing Hoefsmit matrix-product trace is stated, not proved</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-18b6--gap-chi-v21-matrix-trace-identity-the-11-crossing.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-18b6--gap-chi-v21-matrix-trace-identity-the-11-crossing.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-18b6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T04:40:15Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T13:29:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is open</h2>
+<p><code>content/quantum-observable-universe/mass-endomorphism/chi-v21-hoefsmit-matrix-derivation.lean</code></p>
+<pre><code>theorem chi_v21_matrix_trace_identity (q : ℝ) (hq : q ≠ 0) :
+    chi_v21_on_word q beta_n_word_v21
+      - chi_v21_on_word q beta_p_word_v21
+      = chi_V21_difference_factored q
+</code></pre>
+<p>The trace of the Hoefsmit V_(2,1) matrix product over the canonical 11-crossing
+typed-B₃ word for β_n − β_p equals <code>-(q⁴+1)(q²-1)/(4q³)</code>.</p>
+<p><strong>Empirically verified</strong> via sympy (<code>q_character_on_braid_word</code> + <code>cancel</code> +
+<code>factor</code>) in <code>computations/probe_per_wedderburn_block_ck.py</code>; the bit-exact
+closed form is in <code>per-wedderburn-block-ck.witness.json</code>. It is the Lean proof
+that is missing, not the result.</p>
+<h2>Why the old state was worse than a <code>sorry</code></h2>
+<p>The file carried a tactic script that <strong>did not prove it and could not be seen
+to fail</strong>: elaboration hit the 200 000-heartbeat <code>whnf</code> timeout before reaching
+the failing step, so the file read as "proof present, environment too slow".
+Raised to 4 000 000, it completes in 28 s and reports the real error:</p>
+<pre><code>rewrite failed: Did not find an occurrence of the pattern
+  √(hoefsmit_v21_b_sq q) ^ 2
+</code></pre>
+<p>— <code>ring_nf</code> had already normalised the square away, so <code>rw [h_sqrt]</code> never
+applied. Now <code>sorry</code> + <code>-- Ref:</code> (AGENTS.md §Zero-sorry default, state-and-queue).</p>
+<p>A second, independent defect in the same file: <code>hoefsmit_v21_b_sq_rational</code> was
+declared at the END of the file and consumed at line 247, so Lean reported
+<code>Unknown identifier hoefsmit_v21_b_sq_rational</code>. <strong>A forward reference and a
+missing declaration are indistinguishable from that error text.</strong> Moved up;
+that error is gone.</p>
+<h2>How far the proof gets — start here, not from scratch</h2>
+<p>With <code>b := √(hoefsmit_v21_b_sq q)</code> <code>set</code> before unfolding:</p>
+<pre><code>simp only [List.foldl, Matrix.trace_fin_two]   -- the rest of the old
+                                               -- simp set is unused
+field_simp
+</code></pre>
+<p>reduces the goal to a <strong>polynomial identity in <code>q</code> and <code>b</code> modulo the single
+quadratic relation</strong></p>
+<pre><code>b² = (q⁴ + q² + 1) / (q² + 1)²          (`hoefsmit_v21_b_sq_rational`)
+</code></pre>
+<p>Missing: the elimination step. <code>nlinarith [h_sqrt, sq_nonneg b, sq_nonneg q]</code>
+does not close it, and <code>linear_combination</code> needs the polynomial coefficient of
+that relation, which is not hand-guessable at degree 11.</p>
+<h2>The tractable route</h2>
+<p>The file's own <code>@[deprecated]</code> notice on <code>sigma1_v21_legacy</code> already names it:
+restate over <code>sigma1_v21_gen d1 d2 b</code> with <code>b² = d1·d2 + 1</code> as an <strong>explicit
+hypothesis</strong> (Tier 2 of <code>docs/audits/2026-06-01-hoefsmit-tier2-migration-plan.md</code>).
+Then <code>b</code> is a free variable, the identity is polynomial in <code>(q, b)</code>, and the
+relation applies by <code>ring</code>-level rewriting rather than by search.</p>
+<h2>Do NOT</h2>
+<ul>
+<li>Weaken the statement until it becomes provable — the claim is exactly the one
+sympy verifies.</li>
+<li>Assume it as a class field and project it out (§3b-cond item 5).</li>
+<li>Re-add a tactic script whose failure mode is a heartbeat timeout; if you try
+something, raise <code>maxHeartbeats</code> first so a failure is a <em>failure</em> and not a
+timeout.</li>
+</ul>
+<h2>State after PR #6540</h2>
+<p>lean-direct: <strong>0 errors</strong>, 3 warnings — 2 deliberate deprecation-use warnings
+(the legacy Hoefsmit form is used pending exactly this Tier-2 migration) and the
+<code>declaration uses 'sorry'</code> marker. Was 1 error + 21 warnings. Also fixed in
+passing: two <code>@[deprecated]</code> attributes missing <code>(since := ...)</code>, an unused
+<code>hq</code> on <code>sigma1_v21_param_sq_trace</code> (an unused hypothesis overstates what the
+statement needs), and three unused simp arguments.</p>
+<hr>
+<h2>RE-DIAGNOSED 2026-09-04 — this bean was wrong about the nature of the gap</h2>
+<p><strong>The statement was FALSE, not merely unproved.</strong> This bean said "It is the
+Lean proof that is missing, not the result", and "the claim is exactly the one
+sympy verifies". Both are wrong about <em>these</em> definitions.</p>
+<p><code>hoefsmit_v21_d1</code> and <code>hoefsmit_v21_d2</code> were <strong>transposed</strong>. With
+<code>sigma_0 = diag(q, -q⁻¹)</code> the pair failed the braid relation
+<code>σ₀σ₁σ₀ = σ₁σ₀σ₁</code>, so it was not a representation of <code>B_3</code> and the trace was
+of an object that does not exist. Measured: the file's own matrices give
+<code>chi_n - chi_p</code> larger than the closed form by exactly <code>(q⁴+q²+1)/q²</code>,
+confirmed at <code>q = 2</code>, <code>3/2</code> and <code>1.1099</code>.</p>
+<p><strong>The closed form was right all along</strong> — expanded at <code>q = 1+ε</code> it matches the
+witness's ε-coefficients (<code>0, -1, 1/2, -5/2, 7/2, -5, 27/4, -35/4</code>); the
+transposed matrices give <code>0, -3, 3/2, -23/2, ...</code>.</p>
+<p>Fixed in PR #6662, with <code>hoefsmit_v21_braid_relation</code> added as the guard —
+sorry-free, and the cheapest statement that can see a transposition, since
+<code>b²</code>, the trace, the determinant and the Hecke quadratic are all <strong>symmetric</strong>
+in <code>d_1, d_2</code>.</p>
+<h2>What is still open, and it is a DIFFERENT problem</h2>
+<p>The identity is now true. The remaining gap is <strong>compute size, measured</strong>: the
+proof reaches a fully expanded scalar goal (<code>simp only</code> over the definitions
+and <code>List.foldl_cons</code>, then <code>Matrix.mul_fin_two</code> + <code>Matrix.trace_fin_two</code>), and
+<code>field_simp</code> then <strong>exhausts 2 000 000 heartbeats</strong> on it. Not a slow machine,
+not a missing lemma — the 11-fold product of 2×2 matrices in <code>q, q⁻¹, b</code> is
+simply too large to clear.</p>
+<p><strong>So the route this bean recorded — "linear_combination needs the polynomial
+coefficient, not hand-guessable at degree 11" — is the wrong route.</strong> No
+certificate is needed at all.</p>
+<h2>The route that works (verified symbolically, not guessed)</h2>
+<p>Every index-0 crossing is DIAGONAL:</p>
+<pre><code>σ₀ - (q-q⁻¹)·I   = diag(q⁻¹, -q)            (= σ₀⁻¹)
+σ₀ - (q-q⁻¹)/2·I = ((q+q⁻¹)/2)·diag(1,-1)
+</code></pre>
+<p>so the seven index-0 factors collapse <em>before</em> any expansion:</p>
+<pre><code>beta_p index-0 block = ((q+q⁻¹)/2)  · diag(q⁶, -q⁻⁶)
+beta_n index-0 block = ((q+q⁻¹)/2)² · diag(q⁵, -q⁻⁵)
+</code></pre>
+<p>one lemma each. What remains is <code>trace(D · M)</code> with <code>D</code> diagonal and <code>M</code> a
+product of only FOUR index-1 factors, i.e. <code>D₀₀·M₀₀ + D₁₁·M₁₁</code>. Each index-1
+factor is symmetric with off-diagonal <code>b</code>, so only EVEN powers of <code>b</code> survive
+in <code>M₀₀</code> and <code>M₁₁</code>, and <code>b² = hoefsmit_v21_b_sq q</code> eliminates the square root
+directly.</p>
+<p>Next commit's work.</p>
+<h2>Also corrected</h2>
+<p>The <code>.md</code>'s "Not yet formalised" item 2 said the swap was known and that "the
+closed-form rational result is invariant under the swap". That parenthetical is
+false and is what let the defect stand — <code>b²</code>, trace and determinant are
+invariant; the result is not.</p>
+<hr>
+<h2>CLOSED 2026-09-04 — proved sorry-free (PR #6662)</h2>
+<p><code>chi_v21_matrix_trace_identity</code> is proved. <code>#print axioms</code> =
+<code>[propext, Classical.choice, Quot.sound]</code>; no <code>sorryAx</code>. The statement is
+byte-identical to the one that carried the <code>sorry</code> — only the matrices it is
+about were corrected.</p>
+<p><strong>Mutation test:</strong> changing the closed form's <code>q^4 + 1</code> to <code>q^4 + 2</code> makes the
+proof FAIL (exit 1, 4 errors). It is not closing vacuously.</p>
+<h2>The one tactic choice that decided it</h2>
+<p>Use <strong><code>Matrix.trace_fin_two_of</code></strong>, which rewrites <code>trace !![a,b;c,d]</code> straight
+to <code>a + d</code>. NOT <code>Matrix.trace_fin_two</code>, which leaves <code>M 0 0 + M 1 1</code> as
+<em>applications</em> — with that, <code>field_simp</code> runs on the un-projected expression
+and exhausts 2,000,000 heartbeats. The two lemma names give no hint of this.</p>
+<p>Working sequence:</p>
+<pre><code>simp only [defs..., List.foldl_cons, List.foldl_nil, if_true, hif, one_mul]
+simp only [hsm, hsub, Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+generalize Real.sqrt (hoefsmit_v21_b_sq q) = b at hb2 ⊢
+ring_nf
+rw [hb4, hb2]        -- b^4 FIRST; rw [hb2] cannot see inside b^4
+field_simp
+ring
+</code></pre>
+<p>with three local helpers: <code>hif : ∀ A B, (if (1 : Fin 2) = 0 then A else B) = B</code>
+(by <code>norm_num</code> — <code>reduceIte</code> does NOT fire on this), <code>hsm : ∀ c, c • 1 = !![c,0;0,c]</code>, and <code>hsub</code> for the subtraction of two <code>!![...]</code> literals.</p>
+<h2>Corrections to my own earlier notes on this bean</h2>
+<ol>
+<li><strong>"linear_combination needs a coefficient not guessable at degree 11" —
+WRONG, no certificate is needed.</strong> Only EVEN powers of <code>b</code> reach the trace:
+each index-1 factor is symmetric with off-diagonal <code>b</code>, so a path from a
+diagonal slot back to itself takes an even number of off-diagonal steps.
+Odd powers DO occur — <code>b^3</code> appears 20 times in the normalised matrix — but
+only in the OFF-DIAGONAL entries, which the trace discards. Projecting
+first is what makes <code>b² ↦ (q⁴+q²+1)/(q²+1)²</code> sufficient alone.</li>
+<li><strong>"<code>ring_nf</code> re-folds the matrix literals back into <code>Matrix.mul</code>" —
+RETRACTED.</strong> I recorded that as a tactic property in a commit message. It
+was an artifact of that run: <code>if (1 : Fin 2) = 0</code> was still unreduced, so
+matrices genuinely remained for <code>ring_nf</code> to act on. With <code>hif</code> in place
+there are none left and <code>ring_nf</code> behaves correctly. Do not avoid <code>ring_nf</code>
+here — the proof needs it.</li>
+<li><strong>The structural decomposition I proposed as "the route that works"
+(collapsing the seven diagonal index-0 factors first) was never needed.</strong>
+It is correct mathematics and would also work, but the flat expansion
+closes once the projection is right. Cheaper to fix the projection than to
+restructure.</li>
+</ol>
+<h2>Preceding correction (same PR)</h2>
+<p>The <code>sorry</code> had stood over a FALSE statement: <code>hoefsmit_v21_d1</code> and
+<code>hoefsmit_v21_d2</code> were transposed, failing the braid relation, so the pair was
+not a <code>B_3</code> representation. See the earlier entry. <code>hoefsmit_v21_braid_relation</code>
+is now the guard.</p>
+
+</section>
+</body>
+</html>

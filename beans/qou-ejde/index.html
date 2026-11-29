@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEYSTONE: heckeIncl is injective -- the single input to the colimit bridge (route mapped, all pieces sorry-free on main) (qou-ejde)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ejde",
+  "dcterms:title": "KEYSTONE: heckeIncl is injective -- the single input to the colimit bridge (route mapped, all pieces sorry-free on main)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T20:55:31Z",
+  "dcterms:modified": "2026-09-26T12:25:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ejde--keystone-heckeincl-is-injective-the-single-input-t.md"
+  },
+  "dcterms:description": "Parent: qou-0fmb (plan), epic qou-08a2. Opened 2026-09-12 after the plan re-scope\n(#7246) showed the epic funnels to ONE object.\n\n## Why this is the keystone\nMathlib's Algebra/Colimit/Ring.lean has DirectLimit.of_injective: the canonical\nmap into a direct limit is injective when the TRANSITION maps are. So with\nheckeIncl injective:\n  * colim_n Hecke K q q^-1 n exists with injective canonical maps;\n  * the TRACE descends for free -- MarkovTraceInstance.wtrace_incl\n    (tr_{n+1}(incl x) = tr_n x) IS the colimit-compatibility condition;\n  * the FILTRATION is strict, because dim Hecke n = (n+1)! is proved\n    (finrank_hecke_eq_factorial) and the levels then embed properly.\nThat single lemma therefore unlocks S2's bridge (qou-g8i1), S4 (qou-ss88) and\nstrict growth (qou-p8yg) together.\n\n## THE ROUTE -- every piece is already on main and CODE-sorry 0. UNVERIFIED as a\n## composition: this is a mapped route, NOT a result. Do not cite it as proved.\n\nStep 1. seminormalRep is FAITHFUL.\n  QOU/SchurWeyl/HeckeProductSurjective.lean:117\n    heckeProduct_surjective : Function.Surjective (heckeProduct q hq0 hq2 n)\n  QOU/SchurWeyl/HeckeWedderburnGeneral.lean:77\n    finrank_hecke_eq_factorial  : finrank K (Hecke K q q^-1 n) = (n+1)!\n  QOU/SchurWeyl/HeckeWedderburnGeneral.lean:65\n    finrank_blocks_eq_factorial : finrank K (block product)     = (n+1)!\n  A SURJECTIVE linear map between spaces of EQUAL FINITE dimension is bijective,\n  so heckeProduct is injective. Mathlib: LinearMap.injective_iff_surjective, or\n  the finrank rank-nullity route. This is the step that is genuinely missing --\n  everything else is citation.\n\nStep 2. blocks restrict along the inclusion.\n  QOU/SchurWeyl/SeminormalBlockEquality.lean:165\n    compress_seminormalRep_heckeIncl (hq0) (hq2) (m) (hN : mu.cells.card = m+2)\n      (c) (hc : IsCornerCell mu c) (hNs : (eraseCorner mu c hc).cells.card = m+1)\n      (y : Hecke R q q^-1 m) :\n      compress c hc (seminormalRep q hq0 hq2 (m+1) hN (heckeIncl R q q^-1 m y))\n        = seminormalRep q hq0 hq2 m hNs y\n\nStep 3. compose.\n  heckeIncl x = 0  =>  seminormalRep_{m+1} (heckeIncl x) = 0 for every mu\n                   =>  (step 2) seminormalRep_m x = 0 for every eraseCorner mu\n                   =>  heckeProduct_m x = 0\n                   =>  (step 1) x = 0.\n\n## THE GAP IN THE ROUTE -- state it, do not gloss it\nStep 3 quantifies over partitions of m+1 obtained as eraseCorner of a partition\nof m+2. That IS all of them (add a corner cell to any partition of m+1), but the\nsurjectivity of `eraseCorner` onto partitions of m+1 must be STATED and proved,\nnot assumed. SchurWeyl/SytInsertMaxTransport.lean carries insertMax machinery\nthat looks relevant; check it before building one.\n\n## Scope it inherits, to state and not gloss\nfinrank_hecke_eq_factorial needs [Field K] [CharZero K], q != 0 and\nNotRootOfUnity q. compress_seminormalRep_heckeIncl is stated over R (real) with\nqi = q^-1. So the resulting injectivity is at GENERIC q over a characteristic-zero\nfield, NOT over a bare CommRing, and every downstream consequence (the colimit,\nthe bridge, strict growth) inherits that.\n\n## Measured absent -- do not assume otherwise\nheckeIncl injectivity exists NOWHERE in the corpus today (the only \"inject\" hits\nalongside heckeIncl are docstrings in MathlibExt/HeckeTowerWitness). There is no\nDirectLimit of Hecke. Both re-measured 2026-09-12 on main b2843e4f2.\n\n## Discipline\nNo fit. This bean stays open until the composition is verified sorry-free by\nlean-direct; the route being mapped is not the theorem being proved. Five times\nthis session a \"build\" turned out to be a wire -- and once a narrowing that looked\nsafe was refuted by an interior case nobody checked (qou-p8yg). Compose it and\nRUN it before believing it.\n\n\n--------\n**2026-09-12: STEP 1 IS PROVED. The route's one genuinely-missing step is closed.**\n\n  QOU/SchurWeyl/HeckeProductInjective.lean\n    heckeProduct_injective  : Function.Injective (heckeProduct q hq0 hq2 n)\n    eq_of_seminormalRep_eq  : agreeing in every block implies equal\n\nProof is three lines: finiteDimensional_hecke, then\nfinrank_hecke_eq_factorial = finrank_blocks_eq_factorial = (n+1)!, then\nMathlib's LinearMap.injective_iff_surjective_of_finrank_eq_finrank applied to\nheckeProduct_surjective. So the seminormal family is FAITHFUL.\n\n**Not circular, and worth stating because it looks like it might be.**\nfinrank_hecke_eq_factorial obtains its LOWER bound from that same surjection and\nits UPPER bound from HeckeCoset.finrank_le_factorial. The dimension equality is\ntherefore not derived from injectivity, so using it to get injectivity is sound.\n\nVerified in-session: lean -DautoImplicit=false -s 65536, exit 0 (captured\ndirectly, not through a pipe), 0 errors, 0 warnings, first attempt. #print axioms\non both declarations: [propext, Classical.choice, Quot.sound]. No sorryAx.\n\nScope, inherited and to be stated downstream: [Field K] [CharZero K], q != 0,\nNotRootOfUnity q -- generic q over a characteristic-zero field, because\nfinrank_hecke_eq_factorial needs semisimplicity.\n\n## WHAT REMAINS on this bean -- steps 2 and 3, unchanged\nStep 2 (compress_seminormalRep_heckeIncl) is cited, not composed. Step 3 still\nneeds the eraseCorner-surjectivity gap recorded above: the quantification over\npartitions of m+1 arising as eraseCorner of one of m+2 is ALL of them, but that\nmust be proved (check SytInsertMaxTransport before building one). Then\nheckeIncl_injective, and only then Ring.DirectLimit.of_injective.\n\nBean stays OPEN. One of three steps is done; the composition is not.\n\n--------\n\n**2026-09-13 (measured from `qou-301d` / PR #7258): `heckeIncl` injectivity is the keystone for STRICT GROWTH, not for the colimit bridge. The bridge is not gated on it.**\n\n`qou-ejde` says injectivity is *\"the single input to the colimit bridge\"* and lists\nthree things it buys. Measured against the **pinned** Mathlib (v4.24.0, the\nrestored `lake-cache/qou-v4-24-0`), only the third needs it:\n\n```\n$ lean -DautoImplicit=false -s 65536   # import Mathlib.Algebra.Colimit.DirectLimit\n@DirectLimit : {ι : Type u_1} → [Preorder ι] → (F : ι → Type u_2) → {T : …} →\n  (f : (i j : ι) → (h : i ≤ j) → T h) → [FunLike …] →\n  [DirectedSystem F …] → [IsDirected ι …] → Type (max u_2 u_1)\n\n@DirectLimit.Ring.of : … [NonAssocSemiring (G i)] → [RingHomClass …] →\n  [Nonempty ι] → (i : ι) → G i →+* DirectLimit G f\n```\n\n**Neither carries an injectivity hypothesis.** The direct limit exists, and the\ncanonical ring homs `G i →+* DirectLimit G f` exist, for an arbitrary directed\nsystem. So:\n\n1. *\"colim exists with injective canonical maps\"* — **existence is free**;\n   injectivity of the canonical maps is the extra part.\n2. *\"the trace descends for free — `wtrace_incl` IS the colimit-compatibility\n   condition\"* — **correct, and independent of injectivity**: descent is the\n   universal property, which needs compatibility only.\n3. *\"the FILTRATION is strict\"* — **this is the one that needs it**, and it is\n   `qou-p8yg`'s question.\n\n**Consequence for the plan.** `OcneanuTrace.MarkovTrace` requires\n`H_mono : Monotone H` and **not** strictness (checked field by field:\n`H`, `H_mono`, `g`, `g_mem`, `ginv`, `ginv_mem`, `ginv_mul`, `mul_ginv`, `tr`,\n`tr_mul_comm`, `tr_one`, `z`, `zinv`, `markov`, `markov_inv` — no field mentions\ninjectivity or strict inclusion). Taking `H n := (DirectLimit.Ring.of _ _ n).range`\ngives a monotone filtration unconditionally, and `MarkovTraceInstance.wtrace_incl`\ndescends the trace. **So the bridge\n`HeckeCoset.MarkovTraceFamily → OcneanuTrace.MarkovTrace` can be built today,\nwithout `qou-ejde`** — and it is what would let `DisjointBlockTraceLaw` /\n`TowerSpanReduction` / `HeckeSandwichReduces` consume the genuine Ocneanu trace\nrather than `HeckeTowerWitness`'s collapse functional.\n\n**Two caveats on this measurement, stated because they bound it.**\n\n* **It is a signature check, not a build.** I verified that no injectivity\n  hypothesis appears in `@DirectLimit` / `@DirectLimit.Ring.of`; I did **not**\n  construct the bridge. An obstruction could still surface in the `MarkovTrace`\n  fields themselves (most plausibly in `ginv`, which needs `σ⁻¹` in the colimit —\n  available from the quadratic relation, but unchecked).\n* **`DirectLimit.of_injective` does not exist under that name in the pinned\n  Mathlib.** `qou-ejde` cites *\"Mathlib's Algebra/Colimit/Ring.lean has\n  DirectLimit.of_injective\"*. In v4.24.0 the namespace is unified\n  (`DirectLimit.Ring.of`, `DirectLimit.Ring.lift`, …), `Mathlib.Algebra.Colimit.Ring`\n  is not even in the restored cache (its olean is missing — the documented\n  cache-gap class), and the injectivity lemmas that DO exist are\n  `DirectLimit.lift_injective` and `DirectLimit.mk_injective`. Whoever works\n  `qou-ejde` should re-target the citation before building on it.\n\nNot taken — `qou-ejde` / `qou-p8yg` are a live arc. Handing the measurement over.\n\n--------\n\n**2026-09-13 — INTENT (from `qou-301d`, branch `claude/markovtrace-colimit-bridge-2026-09-13`): taking the colimit bridge, with the route named.**\n\nNo live branch on this arc and both beans are `todo`; the last commits landed\nstraight to `main` 11 h ago. Taking it rather than leaving it, per the\nstalled-claim rule. Say so and I will hand it straight back.\n\n**Why now.** Since `qou-301d` and `qou-gr3t` merged\n(`HeckeSandwichReduces.disjointBlock_of_braided`,\n`InteriorMarkovOfBraidedTower.tr_bondWord_of_braided`), this bridge is the\n**single blocker for both arcs**: the bond product and the disjoint-block law\nare theorems of every `BraidedTower`, and the only `OcneanuTrace.MarkovTrace`\nin the tree — `heckeTowerMarkovTrace` — factors through a rank-2 quotient and\nis not faithful. The production Ocneanu trace exists and is unique, but as a\n`HeckeCoset.MarkovTraceFamily`.\n\n**Route.** Build `OcneanuTrace.MarkovTrace` on the colimit of the Hecke tower:\n\n1. **Directed system.** `f i j (h : i ≤ j) : Hecke K q qi i →ₐ[K] Hecke K q qi j`\n   by `Nat.leRec` over `SchurWeyl.heckeIncl`, with `DirectedSystem` from\n   `Nat.leRec_self` / `Nat.leRec_succ`.\n2. **Carrier.** `A := DirectLimit (Hecke K q qi) f`. Per the measurement already\n   in these beans, `@DirectLimit` and `@DirectLimit.Ring.of` carry **no\n   injectivity hypothesis**, so this step does not wait on `qou-ejde`.\n3. **Filtration.** `H n := (DirectLimit.Ring.of … n).range`; `H_mono` from\n   `DirectLimit.Ring.of_f`. Only `Monotone` is required — **not** strictness,\n   which is `qou-p8yg`.\n4. **Trace.** descends by the universal property; `MarkovTraceFamily.tr_incl`\n   IS the compatibility condition (`DirectLimit.Module.lift`).\n5. **Generators.** `g n := of (n+1) (σ …)`, `ginv n := of (n+1) (σInv …)`;\n   `ginv_mul` / `mul_ginv` from `SchurWeyl.σUnit` under `q * qi = 1`.\n6. **Axioms.** `tr_mul_comm` ← `tr_cyclic`, `tr_one` ← `tr_one`,\n   `markov` ← `tr_markov`, at `z = q³/(q²+1)`.\n\n**What I expect to be hard, stated in advance so a failure is legible.** Step 5\nis the one I flagged as unchecked when I handed over the `DirectLimit`\nmeasurement — `ginv` needs `σ⁻¹` to survive into the colimit, and `σUnit`\nrequires `q * qi = 1`, which `ocneanuMarkovTrace` supplies only at\n`qi = q⁻¹` over `ℝ`. Step 4 needs a *linear* lift, not the ring lift. If either\nblocks, I will say which and leave the gap rather than axiomatise it.\n\n**Scope I am NOT claiming.** This bridges the abstractions; it does not make\n`heckeTowerMarkovTrace` faithful, prove strict growth (`qou-p8yg`), or derive\nthe bond product for the production atom word. Nothing here closes either bean\non its own.\n\n\n--------\n\n**2026-09-26 — STEP 3 IS COMPOSED. `heckeIncl_injective` is proved sorry-free.\nBranch `claude/ejde-heckeincl-injective-2026-09-26`. Bean stays IN-PROGRESS: it is\non a branch, not in the product.**\n\nAll three steps of the route now exist:\n\n    QOU/Mathlib/YoungDiagramEraseCornerSurjective.lean   (the stated gap)\n      isAddableCell_rowLen_zero  -- (0, rowLen 0) is addable to ANY diagram\n      exists_eraseCorner_eq      -- hence every diagram is some mu \\ c\n    QOU/SchurWeyl/HeckeInclInjective.lean                 (step 3)\n      seminormalRep_eq_of_heckeIncl_eq\n      heckeIncl_injective\n\n**The gap this bean stated was smaller than it looked, and the corpus already held\nmost of it.** The bean says the eraseCorner-surjectivity \"must be STATED and\nproved, not assumed\" and points at `SytInsertMaxTransport`. The pieces that close\nit are in `YoungDiagramAddCell` and `YoungDiagramAddable` instead:\n`eraseCorner_addCell` supplies the round-trip outright, and `addable_iff`\ncharacterises addability so that at row 0 the side condition is `0 = 0`. So the\nnew mathematics is two lines, and the empty diagram needs no case split.\n\nAlso worth recording for whoever reads the bean next: `SeminormalBlockEquality`'s\nown docstring points at `QOU.Mathlib.YoungDiagramCornerReindex`, which carries\n`cornerAddEquiv`, a full BIJECTION of pairs (diagram of n+1, removable corner) <->\n(diagram of n, addable cell). That is strictly sharper than the surjectivity. I\nused the bare surjectivity deliberately: a `forall nu` goal is discharged by\n`subst`, which wants an equation with the variable on one side, and the bijection's\nSigma form is the one the corpus notes produces `HEq`.\n\n**What made the composition two lines.** Step 2 concludes at the diagram\n`eraseCorner mu c hc` while the goal wants `nu`, and `seminormalRep`'s OUTPUT TYPE\ndepends on the diagram (a matrix indexed by its standard tableaux) -- so relating\nthem is a dependent rewrite and transporting lands in HEq. Stating the bridge with\n`nu` as a VARIABLE avoids it entirely: `exists_eraseCorner_eq` returns an equation\nwhose right side is that variable, `subst` rewrites it and carries `hnu` along, and\nstep 2 then applies on the nose with `hnu` itself as its `hNs`.\n\n**Verification, stated rather than implied.** `lean -DautoImplicit=false -s 65536`,\nexit 0 captured directly (not through a pipe), zero diagnostics, first attempt on\nthe composition. `#print axioms` on all four declarations: [propext,\nClassical.choice, Quot.sound] -- no sorryAx. No `sorry`, no `native_decide`, no new\naxiom. Mutant M1 (drop the hypothesis `h` from the rewrite) fails with `unsolved\ngoals`, so the proof consumes its hypothesis. `heckeIncl_injective` re-grepped by\nIDENTIFIER corpus-wide: no prior declaration -- the bean's 2026-09-12 \"measured\nabsent\" still holds.\n\nNOT run: the content sweep (needs a ~2.3 GB shadow; 1.2 GB free). These are library\nmodules with no .qa.json sidecar, so lean-direct plus the axiom audit is the whole\ngate available in this container.\n\n**What this does NOT close, and the bean's own later note is why.** This is NOT the\ncolimit bridge. The 2026-09-13 measurement in this bean records that @DirectLimit\nand @DirectLimit.Ring.of carry NO injectivity hypothesis, so the colimit and its\ncanonical maps exist without it. What injectivity unlocks is STRICT growth --\n`qou-p8yg`. It says nothing about `ofLim` being injective for\nheckeColimitMarkovTrace and does not make trLim faithful, so the faithfulness\nquestion that #7442 names as the surviving keystone is NOT answered by this.\n\nScope inherited: R, q != 0, NotRootOfUnity q -- generic q over a characteristic-zero\nfield, because finrank_hecke_eq_factorial needs semisimplicity. At a root of unity\nthe proof fails rather than weakens. Every downstream consequence inherits it.\n\n\n--------\n\n**2026-09-26 — MERGED to main as PR #7454 (rebase-merge, commits e82d718b9e / 1c79876082 /\n8d7a36ecb8). `heckeIncl_injective` is in the product, sorry-free. COMPLETING this bean.**\n\nRe-verified on main after the merge: both files `lean -DautoImplicit=false -s 65536` exit 0.\n\n**One claim of this bean is REFUTED by the follow-on work, and it is this bean's own\n\"what it unlocks\" list.** The Why-this-is-the-keystone section says injectivity gives, third,\n\"the FILTRATION is strict, because dim Hecke n = (n+1)! is proved and the levels then embed\nproperly\". Measured in PR #7456: non-surjectivity of `heckeIncl` needs NO injectivity at all --\n`finrank(range) <= finrank H_m = (m+1)! < (m+2)! = finrank H_{m+1}`, first step\n`LinearMap.finrank_range_le`, which has no injectivity hypothesis. The independence is enforced\nstructurally there: `HeckeTowerStrict` does not import `HeckeInclInjective` and compiles RC=0.\n\nSo of the three things this bean said injectivity unlocks, the 2026-09-13 note already withdrew\nthe first two (the colimit and the trace descent need no injectivity) and #7456 withdraws the\nthird. What injectivity actually buys is the SHARP value `finrank(range) = (m+1)!`\n(`finrank_range_heckeIncl`), which is a real strengthening but not the strictness.\n\nThat does not make the theorem less worth having -- it is the faithfulness of the tower at the\nlevel of the inclusion, and it is what pins the image dimension exactly. It does mean this bean's\nframing of WHY was wrong in all three of its stated consequences, which is worth recording where\nthe next reader will see it.\n\nCompleting rather than leaving open: the subject is a proved sorry-free theorem in the product,\nnot an open conjecture, so rule 13a does not hold it. The faithfulness question that #7442 names\nas the surviving keystone -- whether `ofLim n` is injective for `heckeColimitMarkovTrace`, and\nwhether `trLim` is faithful -- is NOT this bean and remains untouched.\n\n\n--------\n\n**2026-09-26, TWO HOURS AFTER COMPLETING THIS BEAN: `ofLim` faithfulness is PROVED\n(PR #7456, `QOU/SchurWeyl/HeckeColimitFaithful.lean`). And completing this bean when I\ndid was premature IN SCOPE -- my own note above got the bean's boundary wrong.**\n\nWhen I completed this I wrote: \"The faithfulness question that #7442 names as the\nsurviving keystone -- whether `ofLim n` is injective for `heckeColimitMarkovTrace` --\nis NOT this bean and remains untouched.\"\n\n**The corpus disagrees, and I should have checked it.** `HeckeColimit.lean` says three\ntimes, and `HeckeColimitMarkovTrace.lean` repeats, that `H n` is \"the image, not an\nisomorphic copy ... those coincide exactly when `ofLim n` is injective, **which is the\nopen question of bean `qou-ejde`**\". So this bean was the carrier for BOTH the one-step\ninclusion and `ofLim` faithfulness. The theorem it is titled for was genuinely done, so\nthe completion was not dishonest -- but the scope claim in that note was wrong, and it\nis the same class of error as the #7442 correction earlier today: a claim about what a\ncorpus object covers, asserted without grepping the corpus for it.\n\n**Now proved anyway**, so the bean is complete on both readings:\n\n    heckeInclLE_injective   every transition, by Nat.le_induction over heckeInclLE_succ\n    ofLim_injective         DirectLimit.mk_injective applied to it\n    finrank_H               finrank (H n) = (n+1)!\n    H_lt_succ               H n < H (n+1)\n\n**The dead citation in this bean's route is now confirmed dead and replaced.** This bean\ncites \"Mathlib's Algebra/Colimit/Ring.lean has DirectLimit.of_injective\". Grepping\ndeclaration names out of the pinned v4.24.0 oleans: no `of_injective` anywhere; only\n`DirectLimit.lift_injective` and `DirectLimit.mk_injective`. **`mk_injective` is the\nlemma**, and its hypothesis is exactly \"every transition map is injective\" -- which is\nwhat made this three lines once `heckeIncl_injective` existed. A later note on this bean\nalready flagged that the citation needed re-targeting; this is the re-target.\n\n**So this bean's \"what it unlocks\" list ends 1 for 3, not 0 for 3.** The 2026-09-13 note\nwithdrew the colimit-existence and trace-descent claims; #7456 withdrew strict growth of\nthe CONCRETE tower. But strict growth of the COLIMIT filtration (`H_lt_succ`) genuinely\ndoes need faithfulness, which genuinely does need this bean's theorem. The third claim\nwas right about the colimit and wrong about the concrete tower.\n\nStill NOT closed by any of this: `trLim` faithfulness (whether the TRACE separates\npoints) and `twH` in MathlibExt/HeckeTowerWitness."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ejde/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>KEYSTONE: heckeIncl is injective -- the single input to the colimit bridge (route mapped, all pieces sorry-free on main)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ejde--keystone-heckeincl-is-injective-the-single-input-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ejde--keystone-heckeincl-is-injective-the-single-input-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ejde</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T20:55:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T12:25:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: qou-0fmb (plan), epic qou-08a2. Opened 2026-09-12 after the plan re-scope
+(#7246) showed the epic funnels to ONE object.</p>
+<h2>Why this is the keystone</h2>
+<p>Mathlib's Algebra/Colimit/Ring.lean has DirectLimit.of_injective: the canonical
+map into a direct limit is injective when the TRANSITION maps are. So with
+heckeIncl injective:</p>
+<ul>
+<li>colim_n Hecke K q q^-1 n exists with injective canonical maps;</li>
+<li>the TRACE descends for free -- MarkovTraceInstance.wtrace_incl
+(tr_{n+1}(incl x) = tr_n x) IS the colimit-compatibility condition;</li>
+<li>the FILTRATION is strict, because dim Hecke n = (n+1)! is proved
+(finrank_hecke_eq_factorial) and the levels then embed properly.
+That single lemma therefore unlocks S2's bridge (qou-g8i1), S4 (qou-ss88) and
+strict growth (qou-p8yg) together.</li>
+</ul>
+<h2>THE ROUTE -- every piece is already on main and CODE-sorry 0. UNVERIFIED as a</h2>
+<h2>composition: this is a mapped route, NOT a result. Do not cite it as proved.</h2>
+<p>Step 1. seminormalRep is FAITHFUL.
+QOU/SchurWeyl/HeckeProductSurjective.lean:117
+heckeProduct_surjective : Function.Surjective (heckeProduct q hq0 hq2 n)
+QOU/SchurWeyl/HeckeWedderburnGeneral.lean:77
+finrank_hecke_eq_factorial  : finrank K (Hecke K q q^-1 n) = (n+1)!
+QOU/SchurWeyl/HeckeWedderburnGeneral.lean:65
+finrank_blocks_eq_factorial : finrank K (block product)     = (n+1)!
+A SURJECTIVE linear map between spaces of EQUAL FINITE dimension is bijective,
+so heckeProduct is injective. Mathlib: LinearMap.injective_iff_surjective, or
+the finrank rank-nullity route. This is the step that is genuinely missing --
+everything else is citation.</p>
+<p>Step 2. blocks restrict along the inclusion.
+QOU/SchurWeyl/SeminormalBlockEquality.lean:165
+compress_seminormalRep_heckeIncl (hq0) (hq2) (m) (hN : mu.cells.card = m+2)
+(c) (hc : IsCornerCell mu c) (hNs : (eraseCorner mu c hc).cells.card = m+1)
+(y : Hecke R q q^-1 m) :
+compress c hc (seminormalRep q hq0 hq2 (m+1) hN (heckeIncl R q q^-1 m y))
+= seminormalRep q hq0 hq2 m hNs y</p>
+<p>Step 3. compose.
+heckeIncl x = 0  =>  seminormalRep_{m+1} (heckeIncl x) = 0 for every mu
+=>  (step 2) seminormalRep_m x = 0 for every eraseCorner mu
+=>  heckeProduct_m x = 0
+=>  (step 1) x = 0.</p>
+<h2>THE GAP IN THE ROUTE -- state it, do not gloss it</h2>
+<p>Step 3 quantifies over partitions of m+1 obtained as eraseCorner of a partition
+of m+2. That IS all of them (add a corner cell to any partition of m+1), but the
+surjectivity of <code>eraseCorner</code> onto partitions of m+1 must be STATED and proved,
+not assumed. SchurWeyl/SytInsertMaxTransport.lean carries insertMax machinery
+that looks relevant; check it before building one.</p>
+<h2>Scope it inherits, to state and not gloss</h2>
+<p>finrank_hecke_eq_factorial needs [Field K] [CharZero K], q != 0 and
+NotRootOfUnity q. compress_seminormalRep_heckeIncl is stated over R (real) with
+qi = q^-1. So the resulting injectivity is at GENERIC q over a characteristic-zero
+field, NOT over a bare CommRing, and every downstream consequence (the colimit,
+the bridge, strict growth) inherits that.</p>
+<h2>Measured absent -- do not assume otherwise</h2>
+<p>heckeIncl injectivity exists NOWHERE in the corpus today (the only "inject" hits
+alongside heckeIncl are docstrings in MathlibExt/HeckeTowerWitness). There is no
+DirectLimit of Hecke. Both re-measured 2026-09-12 on main b2843e4f2.</p>
+<h2>Discipline</h2>
+<p>No fit. This bean stays open until the composition is verified sorry-free by
+lean-direct; the route being mapped is not the theorem being proved. Five times
+this session a "build" turned out to be a wire -- and once a narrowing that looked
+safe was refuted by an interior case nobody checked (qou-p8yg). Compose it and
+RUN it before believing it.</p>
+<hr>
+<p><strong>2026-09-12: STEP 1 IS PROVED. The route's one genuinely-missing step is closed.</strong></p>
+<p>QOU/SchurWeyl/HeckeProductInjective.lean
+heckeProduct_injective  : Function.Injective (heckeProduct q hq0 hq2 n)
+eq_of_seminormalRep_eq  : agreeing in every block implies equal</p>
+<p>Proof is three lines: finiteDimensional_hecke, then
+finrank_hecke_eq_factorial = finrank_blocks_eq_factorial = (n+1)!, then
+Mathlib's LinearMap.injective_iff_surjective_of_finrank_eq_finrank applied to
+heckeProduct_surjective. So the seminormal family is FAITHFUL.</p>
+<p><strong>Not circular, and worth stating because it looks like it might be.</strong>
+finrank_hecke_eq_factorial obtains its LOWER bound from that same surjection and
+its UPPER bound from HeckeCoset.finrank_le_factorial. The dimension equality is
+therefore not derived from injectivity, so using it to get injectivity is sound.</p>
+<p>Verified in-session: lean -DautoImplicit=false -s 65536, exit 0 (captured
+directly, not through a pipe), 0 errors, 0 warnings, first attempt. #print axioms
+on both declarations: [propext, Classical.choice, Quot.sound]. No sorryAx.</p>
+<p>Scope, inherited and to be stated downstream: [Field K] [CharZero K], q != 0,
+NotRootOfUnity q -- generic q over a characteristic-zero field, because
+finrank_hecke_eq_factorial needs semisimplicity.</p>
+<h2>WHAT REMAINS on this bean -- steps 2 and 3, unchanged</h2>
+<p>Step 2 (compress_seminormalRep_heckeIncl) is cited, not composed. Step 3 still
+needs the eraseCorner-surjectivity gap recorded above: the quantification over
+partitions of m+1 arising as eraseCorner of one of m+2 is ALL of them, but that
+must be proved (check SytInsertMaxTransport before building one). Then
+heckeIncl_injective, and only then Ring.DirectLimit.of_injective.</p>
+<p>Bean stays OPEN. One of three steps is done; the composition is not.</p>
+<hr>
+<p><strong>2026-09-13 (measured from <code>qou-301d</code> / PR #7258): <code>heckeIncl</code> injectivity is the keystone for STRICT GROWTH, not for the colimit bridge. The bridge is not gated on it.</strong></p>
+<p><code>qou-ejde</code> says injectivity is <em>"the single input to the colimit bridge"</em> and lists
+three things it buys. Measured against the <strong>pinned</strong> Mathlib (v4.24.0, the
+restored <code>lake-cache/qou-v4-24-0</code>), only the third needs it:</p>
+<pre><code>$ lean -DautoImplicit=false -s 65536   # import Mathlib.Algebra.Colimit.DirectLimit
+@DirectLimit : {ι : Type u_1} → [Preorder ι] → (F : ι → Type u_2) → {T : …} →
+  (f : (i j : ι) → (h : i ≤ j) → T h) → [FunLike …] →
+  [DirectedSystem F …] → [IsDirected ι …] → Type (max u_2 u_1)
+
+@DirectLimit.Ring.of : … [NonAssocSemiring (G i)] → [RingHomClass …] →
+  [Nonempty ι] → (i : ι) → G i →+* DirectLimit G f
+</code></pre>
+<p><strong>Neither carries an injectivity hypothesis.</strong> The direct limit exists, and the
+canonical ring homs <code>G i →+* DirectLimit G f</code> exist, for an arbitrary directed
+system. So:</p>
+<ol>
+<li><em>"colim exists with injective canonical maps"</em> — <strong>existence is free</strong>;
+injectivity of the canonical maps is the extra part.</li>
+<li><em>"the trace descends for free — <code>wtrace_incl</code> IS the colimit-compatibility
+condition"</em> — <strong>correct, and independent of injectivity</strong>: descent is the
+universal property, which needs compatibility only.</li>
+<li><em>"the FILTRATION is strict"</em> — <strong>this is the one that needs it</strong>, and it is
+<code>qou-p8yg</code>'s question.</li>
+</ol>
+<p><strong>Consequence for the plan.</strong> <code>OcneanuTrace.MarkovTrace</code> requires
+<code>H_mono : Monotone H</code> and <strong>not</strong> strictness (checked field by field:
+<code>H</code>, <code>H_mono</code>, <code>g</code>, <code>g_mem</code>, <code>ginv</code>, <code>ginv_mem</code>, <code>ginv_mul</code>, <code>mul_ginv</code>, <code>tr</code>,
+<code>tr_mul_comm</code>, <code>tr_one</code>, <code>z</code>, <code>zinv</code>, <code>markov</code>, <code>markov_inv</code> — no field mentions
+injectivity or strict inclusion). Taking <code>H n := (DirectLimit.Ring.of _ _ n).range</code>
+gives a monotone filtration unconditionally, and <code>MarkovTraceInstance.wtrace_incl</code>
+descends the trace. <strong>So the bridge
+<code>HeckeCoset.MarkovTraceFamily → OcneanuTrace.MarkovTrace</code> can be built today,
+without <code>qou-ejde</code></strong> — and it is what would let <code>DisjointBlockTraceLaw</code> /
+<code>TowerSpanReduction</code> / <code>HeckeSandwichReduces</code> consume the genuine Ocneanu trace
+rather than <code>HeckeTowerWitness</code>'s collapse functional.</p>
+<p><strong>Two caveats on this measurement, stated because they bound it.</strong></p>
+<ul>
+<li><strong>It is a signature check, not a build.</strong> I verified that no injectivity
+hypothesis appears in <code>@DirectLimit</code> / <code>@DirectLimit.Ring.of</code>; I did <strong>not</strong>
+construct the bridge. An obstruction could still surface in the <code>MarkovTrace</code>
+fields themselves (most plausibly in <code>ginv</code>, which needs <code>σ⁻¹</code> in the colimit —
+available from the quadratic relation, but unchecked).</li>
+<li><strong><code>DirectLimit.of_injective</code> does not exist under that name in the pinned
+Mathlib.</strong> <code>qou-ejde</code> cites <em>"Mathlib's Algebra/Colimit/Ring.lean has
+DirectLimit.of_injective"</em>. In v4.24.0 the namespace is unified
+(<code>DirectLimit.Ring.of</code>, <code>DirectLimit.Ring.lift</code>, …), <code>Mathlib.Algebra.Colimit.Ring</code>
+is not even in the restored cache (its olean is missing — the documented
+cache-gap class), and the injectivity lemmas that DO exist are
+<code>DirectLimit.lift_injective</code> and <code>DirectLimit.mk_injective</code>. Whoever works
+<code>qou-ejde</code> should re-target the citation before building on it.</li>
+</ul>
+<p>Not taken — <code>qou-ejde</code> / <code>qou-p8yg</code> are a live arc. Handing the measurement over.</p>
+<hr>
+<p><strong>2026-09-13 — INTENT (from <code>qou-301d</code>, branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>): taking the colimit bridge, with the route named.</strong></p>
+<p>No live branch on this arc and both beans are <code>todo</code>; the last commits landed
+straight to <code>main</code> 11 h ago. Taking it rather than leaving it, per the
+stalled-claim rule. Say so and I will hand it straight back.</p>
+<p><strong>Why now.</strong> Since <code>qou-301d</code> and <code>qou-gr3t</code> merged
+(<code>HeckeSandwichReduces.disjointBlock_of_braided</code>,
+<code>InteriorMarkovOfBraidedTower.tr_bondWord_of_braided</code>), this bridge is the
+<strong>single blocker for both arcs</strong>: the bond product and the disjoint-block law
+are theorems of every <code>BraidedTower</code>, and the only <code>OcneanuTrace.MarkovTrace</code>
+in the tree — <code>heckeTowerMarkovTrace</code> — factors through a rank-2 quotient and
+is not faithful. The production Ocneanu trace exists and is unique, but as a
+<code>HeckeCoset.MarkovTraceFamily</code>.</p>
+<p><strong>Route.</strong> Build <code>OcneanuTrace.MarkovTrace</code> on the colimit of the Hecke tower:</p>
+<ol>
+<li><strong>Directed system.</strong> <code>f i j (h : i ≤ j) : Hecke K q qi i →ₐ[K] Hecke K q qi j</code>
+by <code>Nat.leRec</code> over <code>SchurWeyl.heckeIncl</code>, with <code>DirectedSystem</code> from
+<code>Nat.leRec_self</code> / <code>Nat.leRec_succ</code>.</li>
+<li><strong>Carrier.</strong> <code>A := DirectLimit (Hecke K q qi) f</code>. Per the measurement already
+in these beans, <code>@DirectLimit</code> and <code>@DirectLimit.Ring.of</code> carry <strong>no
+injectivity hypothesis</strong>, so this step does not wait on <code>qou-ejde</code>.</li>
+<li><strong>Filtration.</strong> <code>H n := (DirectLimit.Ring.of … n).range</code>; <code>H_mono</code> from
+<code>DirectLimit.Ring.of_f</code>. Only <code>Monotone</code> is required — <strong>not</strong> strictness,
+which is <code>qou-p8yg</code>.</li>
+<li><strong>Trace.</strong> descends by the universal property; <code>MarkovTraceFamily.tr_incl</code>
+IS the compatibility condition (<code>DirectLimit.Module.lift</code>).</li>
+<li><strong>Generators.</strong> <code>g n := of (n+1) (σ …)</code>, <code>ginv n := of (n+1) (σInv …)</code>;
+<code>ginv_mul</code> / <code>mul_ginv</code> from <code>SchurWeyl.σUnit</code> under <code>q * qi = 1</code>.</li>
+<li><strong>Axioms.</strong> <code>tr_mul_comm</code> ← <code>tr_cyclic</code>, <code>tr_one</code> ← <code>tr_one</code>,
+<code>markov</code> ← <code>tr_markov</code>, at <code>z = q³/(q²+1)</code>.</li>
+</ol>
+<p><strong>What I expect to be hard, stated in advance so a failure is legible.</strong> Step 5
+is the one I flagged as unchecked when I handed over the <code>DirectLimit</code>
+measurement — <code>ginv</code> needs <code>σ⁻¹</code> to survive into the colimit, and <code>σUnit</code>
+requires <code>q * qi = 1</code>, which <code>ocneanuMarkovTrace</code> supplies only at
+<code>qi = q⁻¹</code> over <code>ℝ</code>. Step 4 needs a <em>linear</em> lift, not the ring lift. If either
+blocks, I will say which and leave the gap rather than axiomatise it.</p>
+<p><strong>Scope I am NOT claiming.</strong> This bridges the abstractions; it does not make
+<code>heckeTowerMarkovTrace</code> faithful, prove strict growth (<code>qou-p8yg</code>), or derive
+the bond product for the production atom word. Nothing here closes either bean
+on its own.</p>
+<hr>
+<p><strong>2026-09-26 — STEP 3 IS COMPOSED. <code>heckeIncl_injective</code> is proved sorry-free.
+Branch <code>claude/ejde-heckeincl-injective-2026-09-26</code>. Bean stays IN-PROGRESS: it is
+on a branch, not in the product.</strong></p>
+<p>All three steps of the route now exist:</p>
+<pre><code>QOU/Mathlib/YoungDiagramEraseCornerSurjective.lean   (the stated gap)
+  isAddableCell_rowLen_zero  -- (0, rowLen 0) is addable to ANY diagram
+  exists_eraseCorner_eq      -- hence every diagram is some mu \ c
+QOU/SchurWeyl/HeckeInclInjective.lean                 (step 3)
+  seminormalRep_eq_of_heckeIncl_eq
+  heckeIncl_injective
+</code></pre>
+<p><strong>The gap this bean stated was smaller than it looked, and the corpus already held
+most of it.</strong> The bean says the eraseCorner-surjectivity "must be STATED and
+proved, not assumed" and points at <code>SytInsertMaxTransport</code>. The pieces that close
+it are in <code>YoungDiagramAddCell</code> and <code>YoungDiagramAddable</code> instead:
+<code>eraseCorner_addCell</code> supplies the round-trip outright, and <code>addable_iff</code>
+characterises addability so that at row 0 the side condition is <code>0 = 0</code>. So the
+new mathematics is two lines, and the empty diagram needs no case split.</p>
+<p>Also worth recording for whoever reads the bean next: <code>SeminormalBlockEquality</code>'s
+own docstring points at <code>QOU.Mathlib.YoungDiagramCornerReindex</code>, which carries
+<code>cornerAddEquiv</code>, a full BIJECTION of pairs (diagram of n+1, removable corner) &#x3C;->
+(diagram of n, addable cell). That is strictly sharper than the surjectivity. I
+used the bare surjectivity deliberately: a <code>forall nu</code> goal is discharged by
+<code>subst</code>, which wants an equation with the variable on one side, and the bijection's
+Sigma form is the one the corpus notes produces <code>HEq</code>.</p>
+<p><strong>What made the composition two lines.</strong> Step 2 concludes at the diagram
+<code>eraseCorner mu c hc</code> while the goal wants <code>nu</code>, and <code>seminormalRep</code>'s OUTPUT TYPE
+depends on the diagram (a matrix indexed by its standard tableaux) -- so relating
+them is a dependent rewrite and transporting lands in HEq. Stating the bridge with
+<code>nu</code> as a VARIABLE avoids it entirely: <code>exists_eraseCorner_eq</code> returns an equation
+whose right side is that variable, <code>subst</code> rewrites it and carries <code>hnu</code> along, and
+step 2 then applies on the nose with <code>hnu</code> itself as its <code>hNs</code>.</p>
+<p><strong>Verification, stated rather than implied.</strong> <code>lean -DautoImplicit=false -s 65536</code>,
+exit 0 captured directly (not through a pipe), zero diagnostics, first attempt on
+the composition. <code>#print axioms</code> on all four declarations: [propext,
+Classical.choice, Quot.sound] -- no sorryAx. No <code>sorry</code>, no <code>native_decide</code>, no new
+axiom. Mutant M1 (drop the hypothesis <code>h</code> from the rewrite) fails with <code>unsolved goals</code>, so the proof consumes its hypothesis. <code>heckeIncl_injective</code> re-grepped by
+IDENTIFIER corpus-wide: no prior declaration -- the bean's 2026-09-12 "measured
+absent" still holds.</p>
+<p>NOT run: the content sweep (needs a ~2.3 GB shadow; 1.2 GB free). These are library
+modules with no .qa.json sidecar, so lean-direct plus the axiom audit is the whole
+gate available in this container.</p>
+<p><strong>What this does NOT close, and the bean's own later note is why.</strong> This is NOT the
+colimit bridge. The 2026-09-13 measurement in this bean records that @DirectLimit
+and @DirectLimit.Ring.of carry NO injectivity hypothesis, so the colimit and its
+canonical maps exist without it. What injectivity unlocks is STRICT growth --
+<code>qou-p8yg</code>. It says nothing about <code>ofLim</code> being injective for
+heckeColimitMarkovTrace and does not make trLim faithful, so the faithfulness
+question that #7442 names as the surviving keystone is NOT answered by this.</p>
+<p>Scope inherited: R, q != 0, NotRootOfUnity q -- generic q over a characteristic-zero
+field, because finrank_hecke_eq_factorial needs semisimplicity. At a root of unity
+the proof fails rather than weakens. Every downstream consequence inherits it.</p>
+<hr>
+<p><strong>2026-09-26 — MERGED to main as PR #7454 (rebase-merge, commits e82d718b9e / 1c79876082 /
+8d7a36ecb8). <code>heckeIncl_injective</code> is in the product, sorry-free. COMPLETING this bean.</strong></p>
+<p>Re-verified on main after the merge: both files <code>lean -DautoImplicit=false -s 65536</code> exit 0.</p>
+<p><strong>One claim of this bean is REFUTED by the follow-on work, and it is this bean's own
+"what it unlocks" list.</strong> The Why-this-is-the-keystone section says injectivity gives, third,
+"the FILTRATION is strict, because dim Hecke n = (n+1)! is proved and the levels then embed
+properly". Measured in PR #7456: non-surjectivity of <code>heckeIncl</code> needs NO injectivity at all --
+<code>finrank(range) &#x3C;= finrank H_m = (m+1)! &#x3C; (m+2)! = finrank H_{m+1}</code>, first step
+<code>LinearMap.finrank_range_le</code>, which has no injectivity hypothesis. The independence is enforced
+structurally there: <code>HeckeTowerStrict</code> does not import <code>HeckeInclInjective</code> and compiles RC=0.</p>
+<p>So of the three things this bean said injectivity unlocks, the 2026-09-13 note already withdrew
+the first two (the colimit and the trace descent need no injectivity) and #7456 withdraws the
+third. What injectivity actually buys is the SHARP value <code>finrank(range) = (m+1)!</code>
+(<code>finrank_range_heckeIncl</code>), which is a real strengthening but not the strictness.</p>
+<p>That does not make the theorem less worth having -- it is the faithfulness of the tower at the
+level of the inclusion, and it is what pins the image dimension exactly. It does mean this bean's
+framing of WHY was wrong in all three of its stated consequences, which is worth recording where
+the next reader will see it.</p>
+<p>Completing rather than leaving open: the subject is a proved sorry-free theorem in the product,
+not an open conjecture, so rule 13a does not hold it. The faithfulness question that #7442 names
+as the surviving keystone -- whether <code>ofLim n</code> is injective for <code>heckeColimitMarkovTrace</code>, and
+whether <code>trLim</code> is faithful -- is NOT this bean and remains untouched.</p>
+<hr>
+<p><strong>2026-09-26, TWO HOURS AFTER COMPLETING THIS BEAN: <code>ofLim</code> faithfulness is PROVED
+(PR #7456, <code>QOU/SchurWeyl/HeckeColimitFaithful.lean</code>). And completing this bean when I
+did was premature IN SCOPE -- my own note above got the bean's boundary wrong.</strong></p>
+<p>When I completed this I wrote: "The faithfulness question that #7442 names as the
+surviving keystone -- whether <code>ofLim n</code> is injective for <code>heckeColimitMarkovTrace</code> --
+is NOT this bean and remains untouched."</p>
+<p><strong>The corpus disagrees, and I should have checked it.</strong> <code>HeckeColimit.lean</code> says three
+times, and <code>HeckeColimitMarkovTrace.lean</code> repeats, that <code>H n</code> is "the image, not an
+isomorphic copy ... those coincide exactly when <code>ofLim n</code> is injective, <strong>which is the
+open question of bean <code>qou-ejde</code></strong>". So this bean was the carrier for BOTH the one-step
+inclusion and <code>ofLim</code> faithfulness. The theorem it is titled for was genuinely done, so
+the completion was not dishonest -- but the scope claim in that note was wrong, and it
+is the same class of error as the #7442 correction earlier today: a claim about what a
+corpus object covers, asserted without grepping the corpus for it.</p>
+<p><strong>Now proved anyway</strong>, so the bean is complete on both readings:</p>
+<pre><code>heckeInclLE_injective   every transition, by Nat.le_induction over heckeInclLE_succ
+ofLim_injective         DirectLimit.mk_injective applied to it
+finrank_H               finrank (H n) = (n+1)!
+H_lt_succ               H n &#x3C; H (n+1)
+</code></pre>
+<p><strong>The dead citation in this bean's route is now confirmed dead and replaced.</strong> This bean
+cites "Mathlib's Algebra/Colimit/Ring.lean has DirectLimit.of_injective". Grepping
+declaration names out of the pinned v4.24.0 oleans: no <code>of_injective</code> anywhere; only
+<code>DirectLimit.lift_injective</code> and <code>DirectLimit.mk_injective</code>. <strong><code>mk_injective</code> is the
+lemma</strong>, and its hypothesis is exactly "every transition map is injective" -- which is
+what made this three lines once <code>heckeIncl_injective</code> existed. A later note on this bean
+already flagged that the citation needed re-targeting; this is the re-target.</p>
+<p><strong>So this bean's "what it unlocks" list ends 1 for 3, not 0 for 3.</strong> The 2026-09-13 note
+withdrew the colimit-existence and trace-descent claims; #7456 withdrew strict growth of
+the CONCRETE tower. But strict growth of the COLIMIT filtration (<code>H_lt_succ</code>) genuinely
+does need faithfulness, which genuinely does need this bean's theorem. The third claim
+was right about the colimit and wrong about the concrete tower.</p>
+<p>Still NOT closed by any of this: <code>trLim</code> faithfulness (whether the TRACE separates
+points) and <code>twH</code> in MathlibExt/HeckeTowerWitness.</p>
+
+</section>
+</body>
+</html>

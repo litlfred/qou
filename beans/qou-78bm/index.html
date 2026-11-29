@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the qou-mass vendor mirror has RE-DRIFTED (7 modules, 2026-09-26) — qou-hp3g's drain does not hold, because nothing blocks on --check (qou-78bm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-78bm",
+  "dcterms:title": "GAP: the qou-mass vendor mirror has RE-DRIFTED (7 modules, 2026-09-26) — qou-hp3g's drain does not hold, because nothing blocks on --check",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T21:22:59Z",
+  "dcterms:modified": "2026-11-15T13:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-weeq/",
+    "dcterms:identifier": "qou-weeq",
+    "dcterms:title": "Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-78bm--gap-the-qou-mass-vendor-mirror-has-re-drifted-7-mo.md"
+  },
+  "dcterms:description": "## Measured 2026-09-26 on `main` `4bca933828`, while doing PR #7471\n\n`python3 scripts/sync-qou-mass-vendor.py --check` is **RED**. `--apply` rewrites **7**\n`qou-mass/src/qou_mass/_internal/` modules that no branch touched:\n\n    canonical_trm_reference   closed_form_tau_M        codata_2022_source\n    experimental_constants    mass_at_3A_proper        wedderburn_jones_markov\n    y_lambda_wenzl_bridge\n\nplus it creates an untracked `qou-mass/src/qou_mass/binding-canonical.witness.json`.\n\n**These are real source changes the mirror never picked up, not noise.** Sampled two:\n\n- `y_lambda_wenzl_bridge` — the source gained `-> mp.mpf` on\n  `y_lambda_wenzl_bridge_numeric`, and its own added comment says the annotation\n  **feeds a gate**: *\"`mpf_mixed_arithmetic_audit.py` builds a registry of corpus\n  functions from …\"*. So the mirror is behind on something a gate reads.\n- `closed_form_tau_M` — an inlined `mp.mpf(str(...))` concatenation replaced by a named\n  helper.\n\n**Why this is a NEW bean and not a reopen.** `qou-hp3g` is **completed** and correctly so —\nit measured *\"1 missing + 9 drifted\"* on 2026-08-21 and drained it. The finding here is the\n**recurrence**: five weeks later the mirror is drifted again, by 7, with no branch having\nhand-edited it. So the drain is not the fix; the mirror re-drifts the moment\n`computations/` moves, which is continuously. `qou-cdj8` covers what `--check` *sees*\n(42 `.py`, ignoring 157); this bean is about **nothing blocking on what it already sees**.\n\n**The actual question, and it is an owner call.** `--check` is described in AGENTS.md as\n\"the gate\", and it is a gate nobody invokes: it is not in a commit hook, and CI is\n`workflow_dispatch`-only repo-wide, so a drifted mirror reaches `main` unremarked. Options,\nnone started:\n\n1. **Leave it and drain periodically.** Cost: nothing now; the drift recurs, and each drain\n   is a large mechanical diff. Risk: a stale mirror silently diverges from a source a gate\n   reads (already true of `y_lambda_wenzl_bridge`). This is the status quo and the default.\n2. **Add `--check` to the warn-only pre-commit hook** beside\n   `precommit-precision-warn.sh`. Cost: one line plus the runtime. Risk: low — the existing\n   hook is warn-only by design because a bare container lacks `mpmath`/`numpy`, and the same\n   reasoning applies. Commits to `qou-mass` or `computations/` would print the drift.\n3. **Stop vendoring and import from `computations/`.** Cost: large, and `qou-mass` is the\n   external-researcher facade, so it presumably vendors deliberately. Forecloses the\n   facade's independence. Not recommended without knowing why vendoring was chosen.\n\n**Recommendation (my judgement, not a finding): option 2.** It makes the gate visible at the\nmoment the drift is created, at the cost of one hook line, and it does not require deciding\nanything about vendoring. Option 1 is safe and is what happens if nothing is done.\n\n**Why it is not fixed in #7471.** That PR is a citation-correction tranche. `--apply`\nregenerates all 51 modules at once, so fixing my one module swept all 7 in; I reverted them\nand left `--check` red exactly as it was, because carrying another arc's mechanical drain\ninside a prose PR is scope-widening. **`wedderburn_jones_markov` is in that PR's own arc\ncone**, which is why I looked rather than ignoring it.\n\n\n## 2026-09-27 — DRAINED. 7 drifted + 1 missing; exactly 7 files moved.\n\nCommit 5c6ed636b6 on claude/two-row-count-eq-dimhlf-2026-09-27 (PR #7481), its own\nscoped commit so it can be reverted alone. Bean stays open (rule 13a) -- see bottom.\n\n  BEFORE  MISSING 1: binding-canonical.witness.json\n          DRIFTED 7: canonical_trm_reference, closed_form_tau_M, codata_2022_source,\n                     experimental_constants, mass_at_3A_proper,\n                     wedderburn_jones_markov, y_lambda_wenzl_bridge\n  AFTER   \"vendored copies are in sync (51 modules, 26 witness JSON,\n           122 package-data witness JSON)\"\n\n### The bean's own warning, measured\n\nThis bean warns `--apply` regenerates ALL 51 modules and so sweeps in pre-existing\ndrift. Measured: exactly SEVEN files moved -- the seven named -- plus the one missing\nwitness added. The other 44 were already in sync and are byte-unchanged. So the\nwarning is about the MECHANISM, not about a realised blast radius here.\n\n### No number moves\n\nThe mirror is a generated copy of `computations/` into a package that is NOT published\n(PyPI 404, no dist/, no publish step) with 5 in-repo importers. Two spot-checks confirm\nthe regenerated copies ARE their sources: wedderburn_jones_markov 24369 B -> 24264 B,\nclosed_form_tau_M 28299 -> 28194, each with the source's tail verbatim in the mirror;\nthe ~105 B delta is the path bootstrap the vendoring strips.\n\nWorth noting one drift was a live hazard rather than cosmetic: a `-> mp.mpf`\nannotation that FEEDS a gate via `mpf_mixed_arithmetic_audit`.\n\n`canonical_braid_marshalling` reads \"not in cone\" before AND after -- pre-existing,\nuntouched.\n\n### WHY THIS BEAN STAYS OPEN\n\nThe drain is done; the RECURRENCE is the bean's subject and nothing here prevents it.\nThe mirror re-drifted once already, which is what this bean records. The standing\nrecommendation -- wire `sync-qou-mass-vendor.py --check` into the warn-only\npre-commit hook so drift is caught at the commit that causes it -- is UNTOUCHED and\nis an owner decision (it changes a hook, not a number, so neither exemption applies).\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-a0j7` (work-plan reorganisation 2026-10-04). Evidence: recurring \"qou-mass vendor mirror red/re-drifted\" observations of the same missing sync; 1 main commits\nContent is untouched; only this work item is closed.\n\n<!-- 2026-11-15 port note -->\n\nPort note, 2026-11-15: the entry above was ported from PR #7481, but the qou-mass mirror drain it describes (commit 5c6ed636b) was **not** ported. On `main` `0d3ee898f`, `scripts/sync-qou-mass-vendor.py --check` reports 1 missing and 13 drifted modules, so that drain is still owed. It is tracked by `qou-a0j7`, the bean this one was scrapped into.\n\n## Closed 2026-11-15 (owner tap, bean triage)\n\nStatus set to `scrapped`: its body already records it as scrapped, a duplicate of `qou-a0j7` (reorganisation 2026-10-04), but the status field still said todo. The qou-mass mirror drain it describes is owed under `qou-a0j7`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-78bm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: the qou-mass vendor mirror has RE-DRIFTED (7 modules, 2026-09-26) — qou-hp3g's drain does not hold, because nothing blocks on --check</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-78bm--gap-the-qou-mass-vendor-mirror-has-re-drifted-7-mo.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-78bm--gap-the-qou-mass-vendor-mirror-has-re-drifted-7-mo.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-78bm</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-weeq/">Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)</a> <code>qou-weeq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-26T21:22:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-09-26 on <code>main</code> <code>4bca933828</code>, while doing PR #7471</h2>
+<p><code>python3 scripts/sync-qou-mass-vendor.py --check</code> is <strong>RED</strong>. <code>--apply</code> rewrites <strong>7</strong>
+<code>qou-mass/src/qou_mass/_internal/</code> modules that no branch touched:</p>
+<pre><code>canonical_trm_reference   closed_form_tau_M        codata_2022_source
+experimental_constants    mass_at_3A_proper        wedderburn_jones_markov
+y_lambda_wenzl_bridge
+</code></pre>
+<p>plus it creates an untracked <code>qou-mass/src/qou_mass/binding-canonical.witness.json</code>.</p>
+<p><strong>These are real source changes the mirror never picked up, not noise.</strong> Sampled two:</p>
+<ul>
+<li><code>y_lambda_wenzl_bridge</code> — the source gained <code>-> mp.mpf</code> on
+<code>y_lambda_wenzl_bridge_numeric</code>, and its own added comment says the annotation
+<strong>feeds a gate</strong>: <em>"<code>mpf_mixed_arithmetic_audit.py</code> builds a registry of corpus
+functions from …"</em>. So the mirror is behind on something a gate reads.</li>
+<li><code>closed_form_tau_M</code> — an inlined <code>mp.mpf(str(...))</code> concatenation replaced by a named
+helper.</li>
+</ul>
+<p><strong>Why this is a NEW bean and not a reopen.</strong> <code>qou-hp3g</code> is <strong>completed</strong> and correctly so —
+it measured <em>"1 missing + 9 drifted"</em> on 2026-08-21 and drained it. The finding here is the
+<strong>recurrence</strong>: five weeks later the mirror is drifted again, by 7, with no branch having
+hand-edited it. So the drain is not the fix; the mirror re-drifts the moment
+<code>computations/</code> moves, which is continuously. <code>qou-cdj8</code> covers what <code>--check</code> <em>sees</em>
+(42 <code>.py</code>, ignoring 157); this bean is about <strong>nothing blocking on what it already sees</strong>.</p>
+<p><strong>The actual question, and it is an owner call.</strong> <code>--check</code> is described in AGENTS.md as
+"the gate", and it is a gate nobody invokes: it is not in a commit hook, and CI is
+<code>workflow_dispatch</code>-only repo-wide, so a drifted mirror reaches <code>main</code> unremarked. Options,
+none started:</p>
+<ol>
+<li><strong>Leave it and drain periodically.</strong> Cost: nothing now; the drift recurs, and each drain
+is a large mechanical diff. Risk: a stale mirror silently diverges from a source a gate
+reads (already true of <code>y_lambda_wenzl_bridge</code>). This is the status quo and the default.</li>
+<li><strong>Add <code>--check</code> to the warn-only pre-commit hook</strong> beside
+<code>precommit-precision-warn.sh</code>. Cost: one line plus the runtime. Risk: low — the existing
+hook is warn-only by design because a bare container lacks <code>mpmath</code>/<code>numpy</code>, and the same
+reasoning applies. Commits to <code>qou-mass</code> or <code>computations/</code> would print the drift.</li>
+<li><strong>Stop vendoring and import from <code>computations/</code>.</strong> Cost: large, and <code>qou-mass</code> is the
+external-researcher facade, so it presumably vendors deliberately. Forecloses the
+facade's independence. Not recommended without knowing why vendoring was chosen.</li>
+</ol>
+<p><strong>Recommendation (my judgement, not a finding): option 2.</strong> It makes the gate visible at the
+moment the drift is created, at the cost of one hook line, and it does not require deciding
+anything about vendoring. Option 1 is safe and is what happens if nothing is done.</p>
+<p><strong>Why it is not fixed in #7471.</strong> That PR is a citation-correction tranche. <code>--apply</code>
+regenerates all 51 modules at once, so fixing my one module swept all 7 in; I reverted them
+and left <code>--check</code> red exactly as it was, because carrying another arc's mechanical drain
+inside a prose PR is scope-widening. <strong><code>wedderburn_jones_markov</code> is in that PR's own arc
+cone</strong>, which is why I looked rather than ignoring it.</p>
+<h2>2026-09-27 — DRAINED. 7 drifted + 1 missing; exactly 7 files moved.</h2>
+<p>Commit 5c6ed636b6 on claude/two-row-count-eq-dimhlf-2026-09-27 (PR #7481), its own
+scoped commit so it can be reverted alone. Bean stays open (rule 13a) -- see bottom.</p>
+<p>BEFORE  MISSING 1: binding-canonical.witness.json
+DRIFTED 7: canonical_trm_reference, closed_form_tau_M, codata_2022_source,
+experimental_constants, mass_at_3A_proper,
+wedderburn_jones_markov, y_lambda_wenzl_bridge
+AFTER   "vendored copies are in sync (51 modules, 26 witness JSON,
+122 package-data witness JSON)"</p>
+<h3>The bean's own warning, measured</h3>
+<p>This bean warns <code>--apply</code> regenerates ALL 51 modules and so sweeps in pre-existing
+drift. Measured: exactly SEVEN files moved -- the seven named -- plus the one missing
+witness added. The other 44 were already in sync and are byte-unchanged. So the
+warning is about the MECHANISM, not about a realised blast radius here.</p>
+<h3>No number moves</h3>
+<p>The mirror is a generated copy of <code>computations/</code> into a package that is NOT published
+(PyPI 404, no dist/, no publish step) with 5 in-repo importers. Two spot-checks confirm
+the regenerated copies ARE their sources: wedderburn_jones_markov 24369 B -> 24264 B,
+closed_form_tau_M 28299 -> 28194, each with the source's tail verbatim in the mirror;
+the ~105 B delta is the path bootstrap the vendoring strips.</p>
+<p>Worth noting one drift was a live hazard rather than cosmetic: a <code>-> mp.mpf</code>
+annotation that FEEDS a gate via <code>mpf_mixed_arithmetic_audit</code>.</p>
+<p><code>canonical_braid_marshalling</code> reads "not in cone" before AND after -- pre-existing,
+untouched.</p>
+<h3>WHY THIS BEAN STAYS OPEN</h3>
+<p>The drain is done; the RECURRENCE is the bean's subject and nothing here prevents it.
+The mirror re-drifted once already, which is what this bean records. The standing
+recommendation -- wire <code>sync-qou-mass-vendor.py --check</code> into the warn-only
+pre-commit hook so drift is caught at the commit that causes it -- is UNTOUCHED and
+is an owner decision (it changes a hook, not a number, so neither exemption applies).</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-a0j7</code> (work-plan reorganisation 2026-10-04). Evidence: recurring "qou-mass vendor mirror red/re-drifted" observations of the same missing sync; 1 main commits
+Content is untouched; only this work item is closed.</p>
+<p>Port note, 2026-11-15: the entry above was ported from PR #7481, but the qou-mass mirror drain it describes (commit 5c6ed636b) was <strong>not</strong> ported. On <code>main</code> <code>0d3ee898f</code>, <code>scripts/sync-qou-mass-vendor.py --check</code> reports 1 missing and 13 drifted modules, so that drain is still owed. It is tracked by <code>qou-a0j7</code>, the bean this one was scrapped into.</p>
+<h2>Closed 2026-11-15 (owner tap, bean triage)</h2>
+<p>Status set to <code>scrapped</code>: its body already records it as scrapped, a duplicate of <code>qou-a0j7</code> (reorganisation 2026-10-04), but the status field still said todo. The qou-mass mirror drain it describes is owed under <code>qou-a0j7</code>.</p>
+
+</section>
+</body>
+</html>

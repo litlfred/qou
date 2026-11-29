@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: content multiset determines the Young diagram — last step of q-deformed pairwise inequivalence (qou-tho9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tho9",
+  "dcterms:title": "GAP: content multiset determines the Young diagram — last step of q-deformed pairwise inequivalence",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T16:10:43Z",
+  "dcterms:modified": "2026-08-21T16:20:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tho9--gap-content-multiset-determines-the-young-diagram.md"
+  },
+  "dcterms:description": "## What is open\n\nFor Young diagrams `μ`, `ν`:\n\n> if for every `d : ℤ` the number of cells of content `d` agrees\n> (`(μ.cells.filter (cellContent · = d)).card = (ν.cells.filter …).card`),\n> then `μ = ν`.\n\nClassical — a partition is determined by its multiset of contents (equivalently\nby its diagonal lengths). Open **in this corpus**.\n\n## Why it matters, and exactly what it unblocks\n\nIt is the **only** step between `QOU.SchurWeyl.contentCount_eq_of_matRepEquiv`\n(landed, PR #5370, sorry-free) and the unconditional\n\n> `μ ≠ ν → ¬ MatRepEquiv (seminormalRep … μ) (seminormalRep … ν)`\n\ni.e. the second half of SW-5 (`qou-jfr8`). Everything upstream is done: an\nequivalence already forces the two shapes to agree on the number of cells of\nevery content. Only the identification remains.\n\n## Corpus-grep (2026-08-21)\n\nName-based grep across `QOU/` for `contentMultiset` / `content_multiset` /\n`contents_determine` / `eq_of_content`: **nothing**. Twenty files mention\n`cellContent`; none concludes a diagram equality from a content hypothesis.\n\n**One genuine lead, which supplies part of the statement.**\n[`QOU/MathlibExt/TLContentStratification.lean`](../content/quantum-observable-universe/lean/QOU/MathlibExt/TLContentStratification.lean)\n(bean `qou-lcgj`) proves, for a genuine partition:\n\n* `hasContentCell_iff_lt_numCols` — for `N ≥ 0`, the diagram has a cell of\n  content `N` iff `N < numCols`;\n* `hasContentCell_iff_lt_length` — for `N < 0`, iff `-N < length`.\n\nSo the **support** of the content multiset already determines `numCols` (= `λ₁`)\nand `length` (the number of rows), both sorry-free. That is the outer envelope of\nthe diagram, not the diagram: it says where the nonzero multiplicities live, and\nsays nothing about what they are. The remaining content is that the\n*multiplicities* — the diagonal lengths — pin the rest.\n\nNote the type mismatch to budget for: `TLContentStratification` works on\n`Partition` (a sorted `List ℕ`) with a `HasContentCell` predicate, while\n`contentCount_eq_of_matRepEquiv` works on `YoungDiagram` with `Finset.filter`\ncounts. A bridge is needed either way; the corpus has `YoungDiagramCellsBridges`\nand `PartitionNatBridge`, unchecked for this purpose.\n\n## Route sketch (not yet attempted)\n\nDiagonal `d` of a Young diagram is an interval of cells, so its multiplicity is\nits length. Standard argument: recover the rows greedily from the diagonal\nlengths — `λ₁ = max{d : mult d > 0} + 1`, the number of rows is\n`-min{d : mult d > 0} + 1`, and the interior is fixed by induction on the\ndiagram with its first row/column peeled. Verify against Frobenius coordinates\nbefore committing: the Frobenius arm/leg encoding may make this a two-line\nconsequence rather than an induction, and the corpus may already carry Frobenius\ncoordinates.\n\n## Discipline note\n\nDo **not** close `qou-jfr8` on the strength of `contentCount_eq_of_matRepEquiv`.\nThat theorem is exactly what it says — equal content counts — and citing it as\npairwise inequivalence would be the \"conditional-proved ≠ premise-established\"\nfailure in its purest form.\n\n\n## CLOSED 2026-08-21, same session — and my route sketch above was wrong\n\n`youngDiagram_eq_of_contentCount_eq`, sorry-free, axiom-clean. With it,\n`seminormalRep_not_matRepEquiv_of_ne` makes pairwise inequivalence\n**unconditional**, closing the second half of `qou-jfr8`.\n\n**Retracting the route sketch above.** It proposed recovering the rows greedily\nfrom the diagonal lengths (`λ₁ = max{d : mult d > 0} + 1`, induction on the\npeeled diagram) and flagged Frobenius coordinates as a possible shortcut worth\nchecking first. **Neither is needed, and the Frobenius detour would have been\nwasted work.** The observation that collapses it:\n\n> each **diagonal** of a Young diagram is **downward-closed**, so its *length*\n> already decides membership.\n\nWith `diagIndex (i,j) = min i j` — a cell's position along its own diagonal —\n`(i,j) ∈ μ` iff `diagIndex (i,j) < #{cells of content j - i}`. Diagonal lengths\n*are* the content multiplicities, so equal counts give the same membership\npredicate, hence the same diagram. One `ext`, no induction on the diagram.\n\n**The `TLContentStratification` lead was also not needed** — and noting why is\nworth more than the lead was. It supplies the *support* (`numCols`, `length`)\non `Partition`, which would have required the `Partition`↔`YoungDiagram` bridge\nthis bean warned about. The direct argument never leaves `YoungDiagram` and uses\nexactly one fact about it, `up_left_mem`. I flagged the type mismatch as\nsomething to budget for; the right response to that flag was to avoid the type,\nnot to bridge it.\n\n**Sizing, for calibration.** I called this \"the one I would budget for\" and left\nthe roots argument as the cheaper half. That was backwards: the roots argument\ntook several iterations (`Finset.sum_boole` orientation, the `zpow_mul` tail, the\n`d + n < 0` branch), and this one compiled first try in ~90 lines. The signal I\nmisread was \"classical fact not in the corpus\" — absence from the corpus says\nnothing about difficulty when the object has as much structure as a Young\ndiagram.\n\nLanded: `mem_iff_lt_card_of_downward`, `diagIndex`,\n`cell_eq_of_content_of_diagIndex`, `diagOf`, `mem_diagOf`,\n`diagIndex_image_downward`, `mem_iff_diagIndex_lt`,\n`youngDiagram_eq_of_contentCount_eq`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-tho9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: content multiset determines the Young diagram — last step of q-deformed pairwise inequivalence</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tho9--gap-content-multiset-determines-the-young-diagram.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tho9--gap-content-multiset-determines-the-young-diagram.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-tho9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T16:10:43Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-21T16:20:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is open</h2>
+<p>For Young diagrams <code>μ</code>, <code>ν</code>:</p>
+<blockquote>
+<p>if for every <code>d : ℤ</code> the number of cells of content <code>d</code> agrees
+(<code>(μ.cells.filter (cellContent · = d)).card = (ν.cells.filter …).card</code>),
+then <code>μ = ν</code>.</p>
+</blockquote>
+<p>Classical — a partition is determined by its multiset of contents (equivalently
+by its diagonal lengths). Open <strong>in this corpus</strong>.</p>
+<h2>Why it matters, and exactly what it unblocks</h2>
+<p>It is the <strong>only</strong> step between <code>QOU.SchurWeyl.contentCount_eq_of_matRepEquiv</code>
+(landed, PR #5370, sorry-free) and the unconditional</p>
+<blockquote>
+<p><code>μ ≠ ν → ¬ MatRepEquiv (seminormalRep … μ) (seminormalRep … ν)</code></p>
+</blockquote>
+<p>i.e. the second half of SW-5 (<code>qou-jfr8</code>). Everything upstream is done: an
+equivalence already forces the two shapes to agree on the number of cells of
+every content. Only the identification remains.</p>
+<h2>Corpus-grep (2026-08-21)</h2>
+<p>Name-based grep across <code>QOU/</code> for <code>contentMultiset</code> / <code>content_multiset</code> /
+<code>contents_determine</code> / <code>eq_of_content</code>: <strong>nothing</strong>. Twenty files mention
+<code>cellContent</code>; none concludes a diagram equality from a content hypothesis.</p>
+<p><strong>One genuine lead, which supplies part of the statement.</strong>
+<a href="../content/quantum-observable-universe/lean/QOU/MathlibExt/TLContentStratification.lean"><code>QOU/MathlibExt/TLContentStratification.lean</code></a>
+(bean <code>qou-lcgj</code>) proves, for a genuine partition:</p>
+<ul>
+<li><code>hasContentCell_iff_lt_numCols</code> — for <code>N ≥ 0</code>, the diagram has a cell of
+content <code>N</code> iff <code>N &#x3C; numCols</code>;</li>
+<li><code>hasContentCell_iff_lt_length</code> — for <code>N &#x3C; 0</code>, iff <code>-N &#x3C; length</code>.</li>
+</ul>
+<p>So the <strong>support</strong> of the content multiset already determines <code>numCols</code> (= <code>λ₁</code>)
+and <code>length</code> (the number of rows), both sorry-free. That is the outer envelope of
+the diagram, not the diagram: it says where the nonzero multiplicities live, and
+says nothing about what they are. The remaining content is that the
+<em>multiplicities</em> — the diagonal lengths — pin the rest.</p>
+<p>Note the type mismatch to budget for: <code>TLContentStratification</code> works on
+<code>Partition</code> (a sorted <code>List ℕ</code>) with a <code>HasContentCell</code> predicate, while
+<code>contentCount_eq_of_matRepEquiv</code> works on <code>YoungDiagram</code> with <code>Finset.filter</code>
+counts. A bridge is needed either way; the corpus has <code>YoungDiagramCellsBridges</code>
+and <code>PartitionNatBridge</code>, unchecked for this purpose.</p>
+<h2>Route sketch (not yet attempted)</h2>
+<p>Diagonal <code>d</code> of a Young diagram is an interval of cells, so its multiplicity is
+its length. Standard argument: recover the rows greedily from the diagonal
+lengths — <code>λ₁ = max{d : mult d > 0} + 1</code>, the number of rows is
+<code>-min{d : mult d > 0} + 1</code>, and the interior is fixed by induction on the
+diagram with its first row/column peeled. Verify against Frobenius coordinates
+before committing: the Frobenius arm/leg encoding may make this a two-line
+consequence rather than an induction, and the corpus may already carry Frobenius
+coordinates.</p>
+<h2>Discipline note</h2>
+<p>Do <strong>not</strong> close <code>qou-jfr8</code> on the strength of <code>contentCount_eq_of_matRepEquiv</code>.
+That theorem is exactly what it says — equal content counts — and citing it as
+pairwise inequivalence would be the "conditional-proved ≠ premise-established"
+failure in its purest form.</p>
+<h2>CLOSED 2026-08-21, same session — and my route sketch above was wrong</h2>
+<p><code>youngDiagram_eq_of_contentCount_eq</code>, sorry-free, axiom-clean. With it,
+<code>seminormalRep_not_matRepEquiv_of_ne</code> makes pairwise inequivalence
+<strong>unconditional</strong>, closing the second half of <code>qou-jfr8</code>.</p>
+<p><strong>Retracting the route sketch above.</strong> It proposed recovering the rows greedily
+from the diagonal lengths (<code>λ₁ = max{d : mult d > 0} + 1</code>, induction on the
+peeled diagram) and flagged Frobenius coordinates as a possible shortcut worth
+checking first. <strong>Neither is needed, and the Frobenius detour would have been
+wasted work.</strong> The observation that collapses it:</p>
+<blockquote>
+<p>each <strong>diagonal</strong> of a Young diagram is <strong>downward-closed</strong>, so its <em>length</em>
+already decides membership.</p>
+</blockquote>
+<p>With <code>diagIndex (i,j) = min i j</code> — a cell's position along its own diagonal —
+<code>(i,j) ∈ μ</code> iff <code>diagIndex (i,j) &#x3C; #{cells of content j - i}</code>. Diagonal lengths
+<em>are</em> the content multiplicities, so equal counts give the same membership
+predicate, hence the same diagram. One <code>ext</code>, no induction on the diagram.</p>
+<p><strong>The <code>TLContentStratification</code> lead was also not needed</strong> — and noting why is
+worth more than the lead was. It supplies the <em>support</em> (<code>numCols</code>, <code>length</code>)
+on <code>Partition</code>, which would have required the <code>Partition</code>↔<code>YoungDiagram</code> bridge
+this bean warned about. The direct argument never leaves <code>YoungDiagram</code> and uses
+exactly one fact about it, <code>up_left_mem</code>. I flagged the type mismatch as
+something to budget for; the right response to that flag was to avoid the type,
+not to bridge it.</p>
+<p><strong>Sizing, for calibration.</strong> I called this "the one I would budget for" and left
+the roots argument as the cheaper half. That was backwards: the roots argument
+took several iterations (<code>Finset.sum_boole</code> orientation, the <code>zpow_mul</code> tail, the
+<code>d + n &#x3C; 0</code> branch), and this one compiled first try in ~90 lines. The signal I
+misread was "classical fact not in the corpus" — absence from the corpus says
+nothing about difficulty when the object has as much structure as a Young
+diagram.</p>
+<p>Landed: <code>mem_iff_lt_card_of_downward</code>, <code>diagIndex</code>,
+<code>cell_eq_of_content_of_diagIndex</code>, <code>diagOf</code>, <code>mem_diagOf</code>,
+<code>diagIndex_image_downward</code>, <code>mem_iff_diagIndex_lt</code>,
+<code>youngDiagram_eq_of_contentCount_eq</code>.</p>
+
+</section>
+</body>
+</html>

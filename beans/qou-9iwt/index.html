@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega_q denotes at least 3 different objects — one is a topological space (qou-9iwt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9iwt",
+  "dcterms:title": "Omega_q denotes at least 3 different objects — one is a topological space",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-31T07:29:49Z",
+  "dcterms:modified": "2026-10-04T15:10:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lv2z/",
+    "dcterms:identifier": "qou-lv2z",
+    "dcterms:title": "Notation register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9iwt--omega-q-denotes-at-least-3-different-objects-one-i.md"
+  },
+  "dcterms:description": "Found while trying to run the `6 ∣ Ω_q` test that\n`reeb_spectrum_pinned_by_periodicity` (bean `qou-qspc`) makes available. The\ntest could not be run, and the reason turned out to be more interesting than the\ntest.\n\n## `Ω_q` is overloaded across at least three genuinely distinct objects\n\n| # | where | what `Ω_q` IS |\n|---|---|---|\n| 1 | `quantum-observable-universes/categorical-reeb-derivation.md` + `.lean` | *\"the smallest positive **integer** `Ω_q` such that `ξ_q^{Ω_q} = id_A`\"*. Lean field `period : ℕ`. |\n| 2 | `observations/q-plancherel-asymptotic-skeleton.md` | *\"We define a topological **space** `Ω_q`\"* — the target of pushforwards `ι_n : {λ ⊢ n} → Ω_q`. |\n| 3 | `appendix-surreals/` — `rh-surreal-bound.md`, `collatz-surreal-bound.md`, `surreal-squeeze-interpretation.md`, `surreal-rate-calculus.md`, `p-vs-np-conjecture.md` | `Ω_q ≍ ε⁻¹` with `ε = 1/ω` the Reeb infinitesimal — an **infinite surreal**. |\n\n**(2) is not a variant reading, it is a different kind of thing.** A topological\nspace is not a natural number, and no property of one transfers to the other.\n(3) is equally hard: `ε⁻¹ ≍ ω` is infinite, so it is not the smallest positive\ninteger with `ξ^Ω = id` under any reading.\n\nA fourth, weaker site: `q-geometric-langlands/explicit-formula.md:25` writes\n`Ω_q = 1/2π`, but **in a deliberately unrelated datum used as a counterexample**\n— so it is an arbitrary constant in a negative example rather than a competing\ndefinition. Non-integer all the same.\n\nThis is the failure mode AGENTS.md names directly — *\"attributes do not transfer\nacross overloaded symbols … distinct objects sharing a glyph is a recurring root\ncause\"* — and the notation register exists to catch exactly it.\n\n## The immediate consequence, and it is mine\n\n`reeb_spectrum_pinned_by_periodicity` yields `6 ∣ Ω` for reading **(1)** only. A\nreader who carried it to the surreal `Ω_q ≍ ε⁻¹`, or to the topological space,\nwould be committing the category error the rule forbids. The Lean docstring has\nbeen scoped to say so explicitly.\n\n## And the test cannot be run at all\n\nMeasured: `CategoricalReebDerivation` has **zero instances** and there is **no\n`period :=` assignment anywhere** in the tree — its 5 `.lean` occurrences are 3\nin its own defining file and 2 in a docstring I wrote. So reading (1) has no\nvalue in the corpus, and there is nothing for 6 to divide.\n\n**I reported last turn that this was \"a question with a computable answer\".\nThat was wrong** — it is computable in principle, but the quantity it needs is\nnot pinned anywhere, so nothing can be computed today. Supplying a `period`\n(i.e. inhabiting `CategoricalReebDerivation`) is the prerequisite, and that is\na separate piece of work.\n\n## Suggested disposition\n\nRename per the notation register rather than unify: these are three objects. The\ninteger period and the surreal Reeb time are both legitimately \"Reeb period\"-ish\nand need distinct glyphs; the Plancherel space is unrelated and should not be\n`Ω_q` at all.\n\n## Re-measured 2026-09-04 — the headline is RESOLVED; two other readings are not\n\n**The disposition this bean recommends has been carried out.** The notation\nregister now rules on `Ω_q` explicitly\n([`notation-collisions.md`](../folio/quantum-observable-universe/notation/notation-collisions.md)):\n\n> **$\\Omega_q$** = the **Reeb period** only. … the $q$-deformed **Kerov\n> limit-shape space** — the target of the Plancherel pushforwards $\\iota_n$ —\n> is $\\mathcal{K}_q$ (calligraphic, per the space convention; **was written\n> $\\Omega_q$ before, colliding with the period**). A topological space is not a\n> period; do not carry $6 \\mid \\Omega_q$ to $\\mathcal{K}_q$ or to the surreal.\n\nSo reading **(2)**, the topological space, was renamed — and the register even\nrecords the history. Measured: `observations/q-plancherel-asymptotic-skeleton.md`,\nthe file this bean cites for that reading, now contains **0** occurrences of\n`Omega_q`. Readings **(1)** integer period and **(3)** infinite surreal are\nadjudicated as *\"the same period lifted, not a collision\"*, with the scope caveat\n(`6 ∣ Ω_q` is integer-regime only) stated in the register itself.\n\n### But the surface is LARGER than this bean recorded, and two readings survive\n\nThis bean enumerates ~8 files. Measured on `main`: **22 files** carry `Omega_q`.\nTwo of them use it for objects the register does not claim.\n\n**A. `Ω_q(ϱ)` — the $q$-holonomy residue — is a FOURTH object, undocumented.**\n`q-local-system.md` defines\n\n    L_q(ϱ) = id + (q − 1)·Ω_q(ϱ),   Ω_q(ϱ) ∈ End(τ(L_q))\n\nan **endomorphism**, a function of a loop — not the integer period, not the\nsurreal, not the space, not the differential. `q-gl-kummer-filtration.md` uses it\ntoo. The register contains **zero** occurrences of the word \"monodromy\", so this\nreading was never adjudicated.\n\n*Claimed rather than renamed*, because it already follows the register's own\ndisambiguation pattern: it is never written without its loop argument, exactly as\n$\\zeta(s)$ and $H_q(\\lambda)$ are. The register entry now says so, and says the\n`6 ∣ Ω_q` divisibility does not reach it either.\n\n**B. `q-oper.md:16` writes the differential TWO WAYS ON ONE LINE.** The\ntransversality condition uses $\\Omega^1_q$ — the register's superscripted\nspelling — and eight words later the same canonical-bundle object appears as\n$H^0(X, \\Omega_q^{\\otimes 2})$, a **bare** $\\Omega_q$ with a tensor power, which\nunder the register's own ruling reads as a power of the *period*. Corrected to\n$(\\Omega^1_q)^{\\otimes 2}$, and the register now states that tensor powers keep\nthe superscript.\n\n### The fourth site this bean flagged is fine as recorded\n\n`explicit-formula.md:25`'s `Ω_q = 1/2π` remains the deliberate counterexample\ndatum, and line 8 of the same file says *\"$\\Omega_q$ is the Reeb period\"* —\nconsistent with the register.\n\n### Note on the render battery\n\nChecking the edit, my own delimiter check reported `\\left 3 / \\right 0` on the\nregister. All three are `\\leftrightarrow`: `\\left` is a *prefix* of it. That is\nthe same prefix trap AGENTS.md documents for `\\begin{align` vs\n`\\begin{aligned}` — reproduced inside a checker written to enforce that very\nrule. Both files pass the battery once it is read correctly.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n2026-11-15 (owner cards): Omega_q = Reeb period only, one object in two regimes (integer period in the categorical model, surreal ~eps^-1 at the substrate) -- owner chose \"Keep: same period, two regimes\". The Plancherel space was already renamed K_q; Omega_q(rho) is the holonomy residue, disambiguated by its loop argument. q-torsion-leaf-minimum used an undefined ||Omega_q||: owner chose the curvature reading, now ||nabla_q^2|| (PR #7930, merged). explicit-formula sets Omega_q = 1/2pi only in a counterexample; left as is. The 6 | Omega_q test still needs an inhabited CategoricalReebDerivation."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9iwt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Omega_q denotes at least 3 different objects — one is a topological space</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9iwt--omega-q-denotes-at-least-3-different-objects-one-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9iwt--omega-q-denotes-at-least-3-different-objects-one-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9iwt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-lv2z/">Notation register</a> <code>qou-lv2z</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T07:29:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:10:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while trying to run the <code>6 ∣ Ω_q</code> test that
+<code>reeb_spectrum_pinned_by_periodicity</code> (bean <code>qou-qspc</code>) makes available. The
+test could not be run, and the reason turned out to be more interesting than the
+test.</p>
+<h2><code>Ω_q</code> is overloaded across at least three genuinely distinct objects</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>where</th>
+<th>what <code>Ω_q</code> IS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>quantum-observable-universes/categorical-reeb-derivation.md</code> + <code>.lean</code></td>
+<td><em>"the smallest positive <strong>integer</strong> <code>Ω_q</code> such that <code>ξ_q^{Ω_q} = id_A</code>"</em>. Lean field <code>period : ℕ</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>observations/q-plancherel-asymptotic-skeleton.md</code></td>
+<td><em>"We define a topological <strong>space</strong> <code>Ω_q</code>"</em> — the target of pushforwards <code>ι_n : {λ ⊢ n} → Ω_q</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>appendix-surreals/</code> — <code>rh-surreal-bound.md</code>, <code>collatz-surreal-bound.md</code>, <code>surreal-squeeze-interpretation.md</code>, <code>surreal-rate-calculus.md</code>, <code>p-vs-np-conjecture.md</code></td>
+<td><code>Ω_q ≍ ε⁻¹</code> with <code>ε = 1/ω</code> the Reeb infinitesimal — an <strong>infinite surreal</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(2) is not a variant reading, it is a different kind of thing.</strong> A topological
+space is not a natural number, and no property of one transfers to the other.
+(3) is equally hard: <code>ε⁻¹ ≍ ω</code> is infinite, so it is not the smallest positive
+integer with <code>ξ^Ω = id</code> under any reading.</p>
+<p>A fourth, weaker site: <code>q-geometric-langlands/explicit-formula.md:25</code> writes
+<code>Ω_q = 1/2π</code>, but <strong>in a deliberately unrelated datum used as a counterexample</strong>
+— so it is an arbitrary constant in a negative example rather than a competing
+definition. Non-integer all the same.</p>
+<p>This is the failure mode AGENTS.md names directly — <em>"attributes do not transfer
+across overloaded symbols … distinct objects sharing a glyph is a recurring root
+cause"</em> — and the notation register exists to catch exactly it.</p>
+<h2>The immediate consequence, and it is mine</h2>
+<p><code>reeb_spectrum_pinned_by_periodicity</code> yields <code>6 ∣ Ω</code> for reading <strong>(1)</strong> only. A
+reader who carried it to the surreal <code>Ω_q ≍ ε⁻¹</code>, or to the topological space,
+would be committing the category error the rule forbids. The Lean docstring has
+been scoped to say so explicitly.</p>
+<h2>And the test cannot be run at all</h2>
+<p>Measured: <code>CategoricalReebDerivation</code> has <strong>zero instances</strong> and there is <strong>no
+<code>period :=</code> assignment anywhere</strong> in the tree — its 5 <code>.lean</code> occurrences are 3
+in its own defining file and 2 in a docstring I wrote. So reading (1) has no
+value in the corpus, and there is nothing for 6 to divide.</p>
+<p><strong>I reported last turn that this was "a question with a computable answer".
+That was wrong</strong> — it is computable in principle, but the quantity it needs is
+not pinned anywhere, so nothing can be computed today. Supplying a <code>period</code>
+(i.e. inhabiting <code>CategoricalReebDerivation</code>) is the prerequisite, and that is
+a separate piece of work.</p>
+<h2>Suggested disposition</h2>
+<p>Rename per the notation register rather than unify: these are three objects. The
+integer period and the surreal Reeb time are both legitimately "Reeb period"-ish
+and need distinct glyphs; the Plancherel space is unrelated and should not be
+<code>Ω_q</code> at all.</p>
+<h2>Re-measured 2026-09-04 — the headline is RESOLVED; two other readings are not</h2>
+<p><strong>The disposition this bean recommends has been carried out.</strong> The notation
+register now rules on <code>Ω_q</code> explicitly
+(<a href="../folio/quantum-observable-universe/notation/notation-collisions.md"><code>notation-collisions.md</code></a>):</p>
+<blockquote>
+<p><strong>$\Omega_q$</strong> = the <strong>Reeb period</strong> only. … the $q$-deformed <strong>Kerov
+limit-shape space</strong> — the target of the Plancherel pushforwards $\iota_n$ —
+is $\mathcal{K}_q$ (calligraphic, per the space convention; <strong>was written
+$\Omega_q$ before, colliding with the period</strong>). A topological space is not a
+period; do not carry $6 \mid \Omega_q$ to $\mathcal{K}_q$ or to the surreal.</p>
+</blockquote>
+<p>So reading <strong>(2)</strong>, the topological space, was renamed — and the register even
+records the history. Measured: <code>observations/q-plancherel-asymptotic-skeleton.md</code>,
+the file this bean cites for that reading, now contains <strong>0</strong> occurrences of
+<code>Omega_q</code>. Readings <strong>(1)</strong> integer period and <strong>(3)</strong> infinite surreal are
+adjudicated as <em>"the same period lifted, not a collision"</em>, with the scope caveat
+(<code>6 ∣ Ω_q</code> is integer-regime only) stated in the register itself.</p>
+<h3>But the surface is LARGER than this bean recorded, and two readings survive</h3>
+<p>This bean enumerates ~8 files. Measured on <code>main</code>: <strong>22 files</strong> carry <code>Omega_q</code>.
+Two of them use it for objects the register does not claim.</p>
+<p><strong>A. <code>Ω_q(ϱ)</code> — the $q$-holonomy residue — is a FOURTH object, undocumented.</strong>
+<code>q-local-system.md</code> defines</p>
+<pre><code>L_q(ϱ) = id + (q − 1)·Ω_q(ϱ),   Ω_q(ϱ) ∈ End(τ(L_q))
+</code></pre>
+<p>an <strong>endomorphism</strong>, a function of a loop — not the integer period, not the
+surreal, not the space, not the differential. <code>q-gl-kummer-filtration.md</code> uses it
+too. The register contains <strong>zero</strong> occurrences of the word "monodromy", so this
+reading was never adjudicated.</p>
+<p><em>Claimed rather than renamed</em>, because it already follows the register's own
+disambiguation pattern: it is never written without its loop argument, exactly as
+$\zeta(s)$ and $H_q(\lambda)$ are. The register entry now says so, and says the
+<code>6 ∣ Ω_q</code> divisibility does not reach it either.</p>
+<p><strong>B. <code>q-oper.md:16</code> writes the differential TWO WAYS ON ONE LINE.</strong> The
+transversality condition uses $\Omega^1_q$ — the register's superscripted
+spelling — and eight words later the same canonical-bundle object appears as
+$H^0(X, \Omega_q^{\otimes 2})$, a <strong>bare</strong> $\Omega_q$ with a tensor power, which
+under the register's own ruling reads as a power of the <em>period</em>. Corrected to
+$(\Omega^1_q)^{\otimes 2}$, and the register now states that tensor powers keep
+the superscript.</p>
+<h3>The fourth site this bean flagged is fine as recorded</h3>
+<p><code>explicit-formula.md:25</code>'s <code>Ω_q = 1/2π</code> remains the deliberate counterexample
+datum, and line 8 of the same file says <em>"$\Omega_q$ is the Reeb period"</em> —
+consistent with the register.</p>
+<h3>Note on the render battery</h3>
+<p>Checking the edit, my own delimiter check reported <code>\left 3 / \right 0</code> on the
+register. All three are <code>\leftrightarrow</code>: <code>\left</code> is a <em>prefix</em> of it. That is
+the same prefix trap AGENTS.md documents for <code>\begin{align</code> vs
+<code>\begin{aligned}</code> — reproduced inside a checker written to enforce that very
+rule. Both files pass the battery once it is read correctly.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<p>2026-11-15 (owner cards): Omega_q = Reeb period only, one object in two regimes (integer period in the categorical model, surreal ~eps^-1 at the substrate) -- owner chose "Keep: same period, two regimes". The Plancherel space was already renamed K_q; Omega_q(rho) is the holonomy residue, disambiguated by its loop argument. q-torsion-leaf-minimum used an undefined ||Omega_q||: owner chose the curvature reading, now ||nabla_q^2|| (PR #7930, merged). explicit-formula sets Omega_q = 1/2pi only in a counterexample; left as is. The 6 | Omega_q test still needs an inhabited CategoricalReebDerivation.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>run_pipeline false staleness: q0 digit-length compare and _path_bridge drift (qou-cmii)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cmii",
+  "dcterms:title": "run_pipeline false staleness: q0 digit-length compare and _path_bridge drift",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-24T21:01:22Z",
+  "dcterms:modified": "2026-11-29T10:23:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cmii--run-pipeline-false-staleness-q0-digit-length-compa.md"
+  },
+  "dcterms:description": "## 2026-11-24 (agent, session 01Eucf)\n(1) The q0 width artifact is fixed in PR https://github.com/litlfred/qou/pull/9401 (02ef1d94019): matches_live_q0 now uses max(ulp_recorded, ulp_live), with a 5-test file. Corpus stale-q0 witnesses 452 -> 275; run_pipeline --content-only stale-q0 reason 35 -> 10 (the remaining 10 carry muon pins or q*).\n(2) MEASURED: the '_path_bridge' cascade (134 of 226 in --content-only --dry-run) is NOT drift. _path_bridge.py has not changed since 2026-10-10 (77b39c7d1f3). run_pipeline treats every imported local module as a script, and a module with no witness returns 'no witness file' -> stale. Every importer then inherits 'dependency _path_bridge.py is stale'. The same applies to lp_dual_solver, knot_braid_database and binding_canonical (1 each). The right rule, which is a POLICY CHANGE and so goes to the owner: a dependency that emits no witness should propagate staleness only through a source-hash change, as the INFRA_SCRIPTS mechanism already does, never through 'no witness file'. Note that .infra-hashes.json is gitignored and absent in fresh containers, so the infra mechanism also flags everything on a first run.\n\n## 2026-11-25 owner ruling 'Change it' implemented (https://github.com/litlfred/qou/pull/9404, 0fc223c65c0)\nA witness-less dependency propagates only if its last commit is newer than the dependent witness's computedAt, or it has uncommitted edits. Dry-run: 1422 -> 1250 stale (172 cleared, 0 new); content-only 225 -> 177. CORRECTION to my 2026-11-24 note: _path_bridge.py DID change after most of the cascaded witnesses (77b39c7d1f3, 2026-10-10, deprecated-witness fallback moved to the fsh-guts mount), so 457 flags (104 content-only) remain under the rule as ruled. Options A/B/C are framed on https://github.com/litlfred/qou/pull/9404. .infra-hashes.json is not tracked: its absence produces 0 flags (measured).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-cmii/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>run_pipeline false staleness: q0 digit-length compare and _path_bridge drift</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cmii--run-pipeline-false-staleness-q0-digit-length-compa.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cmii--run-pipeline-false-staleness-q0-digit-length-compa.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-cmii</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-24T21:01:22Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-11-24 (agent, session 01Eucf)</h2>
+<p>(1) The q0 width artifact is fixed in PR <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a> (02ef1d94019): matches_live_q0 now uses max(ulp_recorded, ulp_live), with a 5-test file. Corpus stale-q0 witnesses 452 -> 275; run_pipeline --content-only stale-q0 reason 35 -> 10 (the remaining 10 carry muon pins or q*).
+(2) MEASURED: the '_path_bridge' cascade (134 of 226 in --content-only --dry-run) is NOT drift. _path_bridge.py has not changed since 2026-10-10 (77b39c7d1f3). run_pipeline treats every imported local module as a script, and a module with no witness returns 'no witness file' -> stale. Every importer then inherits 'dependency _path_bridge.py is stale'. The same applies to lp_dual_solver, knot_braid_database and binding_canonical (1 each). The right rule, which is a POLICY CHANGE and so goes to the owner: a dependency that emits no witness should propagate staleness only through a source-hash change, as the INFRA_SCRIPTS mechanism already does, never through 'no witness file'. Note that .infra-hashes.json is gitignored and absent in fresh containers, so the infra mechanism also flags everything on a first run.</p>
+<h2>2026-11-25 owner ruling 'Change it' implemented (<a href="https://github.com/litlfred/qou/pull/9404">https://github.com/litlfred/qou/pull/9404</a>, 0fc223c65c0)</h2>
+<p>A witness-less dependency propagates only if its last commit is newer than the dependent witness's computedAt, or it has uncommitted edits. Dry-run: 1422 -> 1250 stale (172 cleared, 0 new); content-only 225 -> 177. CORRECTION to my 2026-11-24 note: _path_bridge.py DID change after most of the cascaded witnesses (77b39c7d1f3, 2026-10-10, deprecated-witness fallback moved to the fsh-guts mount), so 457 flags (104 content-only) remain under the rule as ruled. Options A/B/C are framed on <a href="https://github.com/litlfred/qou/pull/9404">https://github.com/litlfred/qou/pull/9404</a>. .infra-hashes.json is not tracked: its absence produces 0 flags (measured).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

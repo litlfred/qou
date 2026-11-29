@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel (vta3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vta3",
+  "dcterms:title": "Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-06T04:31:27Z",
+  "dcterms:modified": "2026-11-29T10:24:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vta3--derive-explicit-frobenius-hopf-kernel-k-fhq-to-wir.md"
+  },
+  "dcterms:description": "Blocked: needs q-Hodge-star -> classical Hodge-star reduction + Frobenius pairing -> SU(2) Killing form -> explicit K_FH kernel (q->1 gives 1/r^2). Lean is honest sorry+[manuscript]; no computations/ script. No faithful probe possible without inventing the kernel. Do NOT fabricate.\n\n## SCOPING 2026-08-23 — the load-bearing gap is NOT the q-Hodge star\n\nScoped for formalisation and stopped before writing definitions. The\nblocker recorded in this bean is real but is *downstream* of a more basic\none, and naming the wrong blocker sends the next agent at the wrong\nobject.\n\n**The kernel claim is not type-correct as written.** The target is\n\n    tr(Delta(gamma(s)) tensor Delta(gamma(t)))  ->  1/|gamma(s) - gamma(t)|^2\n\n`gamma(s)` is a point in a normed space (a point on the filament in R^3).\n`Delta` is a coalgebra map on the algebra A. So `Delta(gamma(s))` only\nmeans anything given a map\n\n    E  ->  A     (filament points -> algebra elements)\n\nand that map does not exist anywhere in the corpus. Measured 2026-08-23:\n\n- Every map found is algebra->algebra (`H_n(q) -> H_n(q)`: antipode S, bar\n  involution) or braid-group->algebra (`B_n -> H_n(R,q)`, IwahoriHecke/Tw).\n  Nothing maps SPACE into the algebra.\n- The block declares exactly one dependency, `def:frobenius-pairing`\n  (mba-step06). Its inputs are *Hecke normal forms* `a, b in H_n(q)`; its\n  value is `<a,b>_F = tr_M(a.b)` (`QOU/Hecke/Wedderburn.lean:197`,\n  `def frobPairing (a b : A) : R := MT.trace (a * b)`). Pure algebra.\n- In the whole `QOU/Hecke/` and `QOU/BraidsKnots/` trees, Euclidean\n  distance appears in exactly TWO files: `mobius_frobenius_kernel.lean`\n  and `nsi_q_deformed_kernel.lean` — i.e. only in the *conclusions* of the\n  two unproved kernel statements, never on the algebra side.\n\n**Consequence.** The Frobenius pairing cannot produce `1/r^2` because it\nhas no access to `gamma` at all. The distance dependence has to enter\nthrough the missing embedding, so that embedding — not the q-Hodge star —\nis the object that has to be defined first and is where the metric content\nactually lives. Formalising the q-Hodge star without it would still leave\nthe statement unstatable.\n\n**Also: the .md pins nothing.** The content block is two sentences and one\ndisplay equation. There is no definition of Delta, no q-Hodge star, no\nexplicit K_FH. So \"define it faithfully from the manuscript\" is not\navailable either — there is nothing to be faithful to beyond the words.\nThis is why both beans say do not fabricate: any concrete K_FH an agent\nwrites down would be invented, and the limit would then be a theorem about\nthe invention.\n\n**Recommended next step (NOT taken here):** decide whether the embedding\n`E -> A` is (a) a real piece of the framework that is simply unwritten, in\nwhich case it needs an owner-level statement of what it is, or (b) evidence\nthat the kernel blocks are informal-by-nature and should be re-scoped as\nconjecture/prose rather than carried as theorem-shaped sorries. That is a\nframework question, not a Lean question.\n\nScoped alongside `ne0m`, whose block `nsi_q_deformed_kernel.lean` is the\nsame pattern and the same missing object.\n\n\n## OPTION-2 ANSWERED 2026-08-23 — the connection is NOT determinate, and CS is excluded BY THE FRAMEWORK\n\nFollow-up to the scoping note above, which asked whether the missing\n`E -> A` is (a) a real unwritten piece or (b) evidence these blocks are\ninformal. Answer: **(a), but the route that would have made it tractable is\nclosed.**\n\n### Correction to my own scoping note\n\nThat note says \"no such map exists in the corpus\". **Too strong.** The\ninterface exists and is canonical-chain-sanctioned:\n\n    -- QOU/Mathlib/NonAbelianStokes.lean:49\n    structure LieValuedOneForm (M G : Type u) where\n      eval : M -> M -> G          -- two points of M |-> a group element\n\nExactly the shape `K_FH(q; s, t)` needs. My greps keyed on\n`def .*(embed|toAlgebra|...)` and `E -> A`, and missed it because it is a\nstructure FIELD named `eval` — the same name-gate blindness as the\nCONCLUSION_FIELD miss in the vacuity detector. Recorded as a correction, not\ndeleted: the diagnosis (a metric-carrying map is what is missing) stands; the\nclaim of total absence was wrong.\n\nIts status: an \"abstract carrier\" by its own docstring, and its ONLY instance\ncorpus-wide is `punitInstance` (NonAbelianStokes.lean:108) — the qou-6dzi /\nPUnit defect. The slot exists and has never carried anything.\n\n### Why the Chern-Simons route is closed\n\nThe tractable attack was to identify the connection with the Chern-Simons\nconnection: its two-point function has magnitude exactly `1/|x-y|^2`, the\nMobius kernel on the nose, and its Wilson loops give Jones, which is the\nchain the framework already runs on. `witten1989` is cited in references.ts\nas \"the bridge between QFT and knot theory used throughout the QOU braid /\nWRT material\".\n\n**The framework rejects this in writing.**\n`models-of-qous/categorical-action-vs-chern-simons.md`:\n\n- \"The bulk categorical action does not recover classical Chern-Simons.\"\n- \"(Here A_cl is a g-valued connection 1-form on a 3-manifold M, DISTINCT\n  from the QOU observable object A in C.)\"\n- CS \"enters the framework separately as a geometric knot invariant for\n  non-hyperbolic torus knots.\"\n\nPursuing the CS identification would not merely be fitting — it would\ncontradict an existing content block.\n\n### And the base connection is a free input anyway\n\n`def:categorical-q-connection` reads \"Let nabla be a categorical connection\non A\", then defines\n`nabla_q = q^-1 nabla + (1 - q^-1)(iota_xi nabla) Theta_A`, with\n`nabla_q = nabla` at `q = 1`. So nabla is universally quantified;\n`prop:categorical-connection-exists` / `-unique` pin it only up to gauge, with\nno formula anywhere. The `q -> 1` limit of any kernel built from `nabla_q` is\ntherefore the classical kernel built from nabla — and getting `1/r^2` out\nmeans CHOOSING nabla to produce it. That is the fit vta3 forbids.\n\n### The deeper reason it cannot work\n\n`predicted-spectra/three-knot-jet-order-independence.md`: \"The coloured-Jones\ninvariant J_K(q) acts as the holonomy of the categorical connection,\nparallel-transported along the SUBSTRATE q-DEFORMATION PATH on\nS = P x_G CP^1.\"\n\nThe framework transports along the **q-direction**, on the state fibre — not\nalong the filament in R^3. A connection whose holonomy is J_K(q) in q-space\nhas no two-point Euclidean data to give. `1/|gamma(s)-gamma(t)|^2` cannot come\nfrom it, whatever nabla is chosen.\n\n### Disposition\n\n- Option 1 (instantiate Stokes with a CS connection): **DROPPED.** Excluded by\n  the framework, not merely unsupported.\n- Option 3 (formalise the classical Mobius / Freedman-He-Wang side,\n  independent of the q-side): **live and safe.** It also unblocks\n  `mobius_energy_nonneg`, whose `energy_classical` is an opaque field today.\n- These beans stay open on the strength of the interface slot existing — but\n  the next agent should NOT go looking for a connection to instantiate it\n  with. That search is closed.\n\n## Round 72 Progress (PR #8491)\n- De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8491` (C1 `0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd`, C2 `a9b922df9d2baa717878dbac10e60b5a5c341c6e`, 80-dps mpmath witness verified, 0 static audit findings).\n\n## 2026-11-27: PR #8491 closed unmerged (stale reference)\n\nPR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The \"Round 72 Progress\" block above describes work that never reached main. Checked against main `22b1f41263`. Already on main in some form: `LiTwo_neg_one` (`QCalculus/LiTwoNegOne.lean`, `MathlibExt/DilogarithmArchimedeanLimit.lean`), `chord_le_arc` (`QOU/BringsSurface/MobiusKernel.lean`), `not_subsingleton_unit_hom_of_nontrivial` (`QOU/Core/WitnessObstruction.lean`). Not on main, and only corollaries or wrappers of the above: `twelve_mul_LiTwo_neg_one`, `twelve_mul_cLiTwoExt_neg_one`, `chord_sq_le_arc_sq`, `mobiusKernel_symm`, `moduleCat_not_subsingleton_unit_hom_of_ne_zero`, `qou_eulerChar_nonzero` (a projection of a class field), and two `decide` checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/vta3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vta3--derive-explicit-frobenius-hopf-kernel-k-fhq-to-wir.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/vta3--derive-explicit-frobenius-hopf-kernel-k-fhq-to-wir.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>vta3</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-06T04:31:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Blocked: needs q-Hodge-star -> classical Hodge-star reduction + Frobenius pairing -> SU(2) Killing form -> explicit K_FH kernel (q->1 gives 1/r^2). Lean is honest sorry+[manuscript]; no computations/ script. No faithful probe possible without inventing the kernel. Do NOT fabricate.</p>
+<h2>SCOPING 2026-08-23 — the load-bearing gap is NOT the q-Hodge star</h2>
+<p>Scoped for formalisation and stopped before writing definitions. The
+blocker recorded in this bean is real but is <em>downstream</em> of a more basic
+one, and naming the wrong blocker sends the next agent at the wrong
+object.</p>
+<p><strong>The kernel claim is not type-correct as written.</strong> The target is</p>
+<pre><code>tr(Delta(gamma(s)) tensor Delta(gamma(t)))  ->  1/|gamma(s) - gamma(t)|^2
+</code></pre>
+<p><code>gamma(s)</code> is a point in a normed space (a point on the filament in R^3).
+<code>Delta</code> is a coalgebra map on the algebra A. So <code>Delta(gamma(s))</code> only
+means anything given a map</p>
+<pre><code>E  ->  A     (filament points -> algebra elements)
+</code></pre>
+<p>and that map does not exist anywhere in the corpus. Measured 2026-08-23:</p>
+<ul>
+<li>Every map found is algebra->algebra (<code>H_n(q) -> H_n(q)</code>: antipode S, bar
+involution) or braid-group->algebra (<code>B_n -> H_n(R,q)</code>, IwahoriHecke/Tw).
+Nothing maps SPACE into the algebra.</li>
+<li>The block declares exactly one dependency, <code>def:frobenius-pairing</code>
+(mba-step06). Its inputs are <em>Hecke normal forms</em> <code>a, b in H_n(q)</code>; its
+value is <code>&#x3C;a,b>_F = tr_M(a.b)</code> (<code>QOU/Hecke/Wedderburn.lean:197</code>,
+<code>def frobPairing (a b : A) : R := MT.trace (a * b)</code>). Pure algebra.</li>
+<li>In the whole <code>QOU/Hecke/</code> and <code>QOU/BraidsKnots/</code> trees, Euclidean
+distance appears in exactly TWO files: <code>mobius_frobenius_kernel.lean</code>
+and <code>nsi_q_deformed_kernel.lean</code> — i.e. only in the <em>conclusions</em> of the
+two unproved kernel statements, never on the algebra side.</li>
+</ul>
+<p><strong>Consequence.</strong> The Frobenius pairing cannot produce <code>1/r^2</code> because it
+has no access to <code>gamma</code> at all. The distance dependence has to enter
+through the missing embedding, so that embedding — not the q-Hodge star —
+is the object that has to be defined first and is where the metric content
+actually lives. Formalising the q-Hodge star without it would still leave
+the statement unstatable.</p>
+<p><strong>Also: the .md pins nothing.</strong> The content block is two sentences and one
+display equation. There is no definition of Delta, no q-Hodge star, no
+explicit K_FH. So "define it faithfully from the manuscript" is not
+available either — there is nothing to be faithful to beyond the words.
+This is why both beans say do not fabricate: any concrete K_FH an agent
+writes down would be invented, and the limit would then be a theorem about
+the invention.</p>
+<p><strong>Recommended next step (NOT taken here):</strong> decide whether the embedding
+<code>E -> A</code> is (a) a real piece of the framework that is simply unwritten, in
+which case it needs an owner-level statement of what it is, or (b) evidence
+that the kernel blocks are informal-by-nature and should be re-scoped as
+conjecture/prose rather than carried as theorem-shaped sorries. That is a
+framework question, not a Lean question.</p>
+<p>Scoped alongside <code>ne0m</code>, whose block <code>nsi_q_deformed_kernel.lean</code> is the
+same pattern and the same missing object.</p>
+<h2>OPTION-2 ANSWERED 2026-08-23 — the connection is NOT determinate, and CS is excluded BY THE FRAMEWORK</h2>
+<p>Follow-up to the scoping note above, which asked whether the missing
+<code>E -> A</code> is (a) a real unwritten piece or (b) evidence these blocks are
+informal. Answer: <strong>(a), but the route that would have made it tractable is
+closed.</strong></p>
+<h3>Correction to my own scoping note</h3>
+<p>That note says "no such map exists in the corpus". <strong>Too strong.</strong> The
+interface exists and is canonical-chain-sanctioned:</p>
+<pre><code>-- QOU/Mathlib/NonAbelianStokes.lean:49
+structure LieValuedOneForm (M G : Type u) where
+  eval : M -> M -> G          -- two points of M |-> a group element
+</code></pre>
+<p>Exactly the shape <code>K_FH(q; s, t)</code> needs. My greps keyed on
+<code>def .*(embed|toAlgebra|...)</code> and <code>E -> A</code>, and missed it because it is a
+structure FIELD named <code>eval</code> — the same name-gate blindness as the
+CONCLUSION_FIELD miss in the vacuity detector. Recorded as a correction, not
+deleted: the diagnosis (a metric-carrying map is what is missing) stands; the
+claim of total absence was wrong.</p>
+<p>Its status: an "abstract carrier" by its own docstring, and its ONLY instance
+corpus-wide is <code>punitInstance</code> (NonAbelianStokes.lean:108) — the qou-6dzi /
+PUnit defect. The slot exists and has never carried anything.</p>
+<h3>Why the Chern-Simons route is closed</h3>
+<p>The tractable attack was to identify the connection with the Chern-Simons
+connection: its two-point function has magnitude exactly <code>1/|x-y|^2</code>, the
+Mobius kernel on the nose, and its Wilson loops give Jones, which is the
+chain the framework already runs on. <code>witten1989</code> is cited in references.ts
+as "the bridge between QFT and knot theory used throughout the QOU braid /
+WRT material".</p>
+<p><strong>The framework rejects this in writing.</strong>
+<code>models-of-qous/categorical-action-vs-chern-simons.md</code>:</p>
+<ul>
+<li>"The bulk categorical action does not recover classical Chern-Simons."</li>
+<li>"(Here A_cl is a g-valued connection 1-form on a 3-manifold M, DISTINCT
+from the QOU observable object A in C.)"</li>
+<li>CS "enters the framework separately as a geometric knot invariant for
+non-hyperbolic torus knots."</li>
+</ul>
+<p>Pursuing the CS identification would not merely be fitting — it would
+contradict an existing content block.</p>
+<h3>And the base connection is a free input anyway</h3>
+<p><code>def:categorical-q-connection</code> reads "Let nabla be a categorical connection
+on A", then defines
+<code>nabla_q = q^-1 nabla + (1 - q^-1)(iota_xi nabla) Theta_A</code>, with
+<code>nabla_q = nabla</code> at <code>q = 1</code>. So nabla is universally quantified;
+<code>prop:categorical-connection-exists</code> / <code>-unique</code> pin it only up to gauge, with
+no formula anywhere. The <code>q -> 1</code> limit of any kernel built from <code>nabla_q</code> is
+therefore the classical kernel built from nabla — and getting <code>1/r^2</code> out
+means CHOOSING nabla to produce it. That is the fit vta3 forbids.</p>
+<h3>The deeper reason it cannot work</h3>
+<p><code>predicted-spectra/three-knot-jet-order-independence.md</code>: "The coloured-Jones
+invariant J_K(q) acts as the holonomy of the categorical connection,
+parallel-transported along the SUBSTRATE q-DEFORMATION PATH on
+S = P x_G CP^1."</p>
+<p>The framework transports along the <strong>q-direction</strong>, on the state fibre — not
+along the filament in R^3. A connection whose holonomy is J_K(q) in q-space
+has no two-point Euclidean data to give. <code>1/|gamma(s)-gamma(t)|^2</code> cannot come
+from it, whatever nabla is chosen.</p>
+<h3>Disposition</h3>
+<ul>
+<li>Option 1 (instantiate Stokes with a CS connection): <strong>DROPPED.</strong> Excluded by
+the framework, not merely unsupported.</li>
+<li>Option 3 (formalise the classical Mobius / Freedman-He-Wang side,
+independent of the q-side): <strong>live and safe.</strong> It also unblocks
+<code>mobius_energy_nonneg</code>, whose <code>energy_classical</code> is an opaque field today.</li>
+<li>These beans stay open on the strength of the interface slot existing — but
+the next agent should NOT go looking for a connection to instantiate it
+with. That search is closed.</li>
+</ul>
+<h2>Round 72 Progress (PR #8491)</h2>
+<ul>
+<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <code>litlfred/qou#8491</code> (C1 <code>0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd</code>, C2 <code>a9b922df9d2baa717878dbac10e60b5a5c341c6e</code>, 80-dps mpmath witness verified, 0 static audit findings).</li>
+</ul>
+<h2>2026-11-27: PR #8491 closed unmerged (stale reference)</h2>
+<p>PR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main <code>22b1f41263</code>. Already on main in some form: <code>LiTwo_neg_one</code> (<code>QCalculus/LiTwoNegOne.lean</code>, <code>MathlibExt/DilogarithmArchimedeanLimit.lean</code>), <code>chord_le_arc</code> (<code>QOU/BringsSurface/MobiusKernel.lean</code>), <code>not_subsingleton_unit_hom_of_nontrivial</code> (<code>QOU/Core/WitnessObstruction.lean</code>). Not on main, and only corollaries or wrappers of the above: <code>twelve_mul_LiTwo_neg_one</code>, <code>twelve_mul_cLiTwoExt_neg_one</code>, <code>chord_sq_le_arc_sq</code>, <code>mobiusKernel_symm</code>, <code>moduleCat_not_subsingleton_unit_hom_of_ne_zero</code>, <code>qou_eulerChar_nonzero</code> (a projection of a class field), and two <code>decide</code> checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

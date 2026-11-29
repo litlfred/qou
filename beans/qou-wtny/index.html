@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK) (qou-wtny)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wtny",
+  "dcterms:title": "SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:30:46Z",
+  "dcterms:modified": "2026-10-04T15:30:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-rsbf/",
+      "dcterms:identifier": "qou-rsbf",
+      "dcterms:title": "SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-0h5k/",
+      "dcterms:identifier": "qou-0h5k",
+      "dcterms:title": "SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wtny--sw-3-dimension-identity-%CF%83-%CE%BBn-d-%CE%BB-n-rsk.md"
+  },
+  "dcterms:description": "Depends SW-2. The Robinson-Schensted-Knuth count Σ_λ (#SYT λ)² = n!. Mathlib may have RSK (Combinatorics.RSK?). This is the surjectivity/dimension anchor for the Wedderburn iso. Ref: [macdonald1995].\n\n## Refinement (2026-08-02, from SW-2 agent)\nPartly done in-repo: `QOU.Mathlib.rskBurnsideHolds_le12` proves Σ_{λ⊢n} dimSYT²=n!\nfor n≤12 by `decide` (via hook-length bridge dimSYT_eq_dimHLF); Schensted stack\n(SchenstedInsertion/Recording/RSKBridge) exists. General RSK (S_n ≃ Σ_λ SYT²) is\nthe missing piece — NOT in Mathlib v4.24.0. `sum_dLambda_sq_eq_iff` (YoungTableaux.lean)\nconnects the SW `dLambda` form to `QOU.Mathlib.RSKBurnsideHolds n`.\n\n\n## Measured 2026-08-19 — THREE routes exist; a sibling owns the closest one\n\nDo not start this cold. Corpus-grepped, the identity has three live attacks:\n\n1. **`OVTopAssembly.sum_numSYT_sq_eq_factorial`** (BraidKnot/OVTopAssembly.lean:222)\n   — *states* it, carries a `sorryAx` (the RSK bijection). `BurnsideDischarge`\n   consumes it and says so honestly. This is the thing to retire, not to reprove.\n2. **`qou-3c2j` (sibling, PRs #5139/#5151/#5156)** — representation-theoretic:\n   k[S_n] isotypic decomposition, m_mu = dim Hom_G(k[G], S^mu) = dim S^mu, so\n   n! = sum_mu (dim S^mu)^2. Both equalities landed sorry-free\n   (`SpechtSchurDiagonal.finrank_homG_specht`, `RegularHom.homGRegularEquiv`);\n   one brick left (sSup_isotypicComponents -> a finrank sum over PartitionIndex).\n   **Closest to done — this is the one to expect.**\n3. **`Mathlib/BurnsideViaBranching.lean`** — combinatorial, RSK-free. The\n   *reduction* is done and sorry-free (`sum_sq_step` for an abstract bipartite\n   incidence + `sum_sq_factorial_of_step`). Remaining: instantiate on the Young\n   lattice, i.e. **hdown** (f^lambda = sum over corners, easy) and **hup**\n   (sum_{lambda > mu} f^lambda = n . f^mu, the DU - UD = I identity — substantial).\n   That file's own header says hup is the LARGER of the two remaining obligations\n   and recommends this be a verification route, not the primary attack.\n\nSo SW-3 stays open but is **not unowned**. Anyone picking it up should either\nhelp land route 2's last brick, or take route 3's `hup` as a deliberate second\nindependent confirmation (permitted — open-outcome research) and say so.\n\n\n## 2026-08-21 (PR #5403) — diagonal of DU-UD=I landed; RSK confirmed absent\n\nRoute 3 (RSK-free). Landed sorry-free, axiom-clean, general mu:\nQOU/Mathlib/YoungDiagramAddable.lean, card_addableCells_eq_card_cornerCells_succ\n(#addable = #removable + 1) + IsAddableCell/addCell + the row-shift.\n\nTwo recon results, both now recorded in BurnsideViaBranching.lean's header:\n\n1. **Mathlib v4.24.0 has no RSK** — confirmed by enumerating the PINNED olean\n   tree (only YoungDiagram + SemistandardTableau under Combinatorics/Young).\n   Method note: do not use leansearch/loogle for this — often proxy-blocked, and\n   they index a CURRENT Mathlib, so their negative is not evidence about the\n   pinned version.\n2. **hdown is already proved** at general n by\n   QOU.Mathlib.numStandardYoungTableaux_branching. BurnsideViaBranching's header\n   listed hdown and hup as both-open; that was stale and is now corrected. hup is\n   the single remaining mathematical obligation.\n\nRemaining gap tracked as **qou-w0zn**: the off-diagonal of DU-UD=I, the\nassembling induction, and hdown's Finset-instantiation.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] SW-3 Σd_λ²=n! = rskBurnsideHolds: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSpli\n\n\n\n## Verify by build (2026-10-04)\n\nClosed on 'sorry-free on main' evidence, but the cited declaration could not be matched automatically to a file that a CI Lake target is known to compile (orphan census 2026-10-04: only 654 of 1,309 lean.refs resolve into the compiled library; ugb and fred2005 are separate required packages). Confirm with a build and `#print axioms`; reopen if it does not compile."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-wtny/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wtny--sw-3-dimension-identity-%CF%83-%CE%BBn-d-%CE%BB-n-rsk.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wtny--sw-3-dimension-identity-%CF%83-%CE%BBn-d-%CE%BB-n-rsk.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wtny</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <code>qou-rsbf</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <code>qou-0h5k</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-02T19:30:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:30:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Depends SW-2. The Robinson-Schensted-Knuth count Σ_λ (#SYT λ)² = n!. Mathlib may have RSK (Combinatorics.RSK?). This is the surjectivity/dimension anchor for the Wedderburn iso. Ref: [macdonald1995].</p>
+<h2>Refinement (2026-08-02, from SW-2 agent)</h2>
+<p>Partly done in-repo: <code>QOU.Mathlib.rskBurnsideHolds_le12</code> proves Σ_{λ⊢n} dimSYT²=n!
+for n≤12 by <code>decide</code> (via hook-length bridge dimSYT_eq_dimHLF); Schensted stack
+(SchenstedInsertion/Recording/RSKBridge) exists. General RSK (S_n ≃ Σ_λ SYT²) is
+the missing piece — NOT in Mathlib v4.24.0. <code>sum_dLambda_sq_eq_iff</code> (YoungTableaux.lean)
+connects the SW <code>dLambda</code> form to <code>QOU.Mathlib.RSKBurnsideHolds n</code>.</p>
+<h2>Measured 2026-08-19 — THREE routes exist; a sibling owns the closest one</h2>
+<p>Do not start this cold. Corpus-grepped, the identity has three live attacks:</p>
+<ol>
+<li><strong><code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code></strong> (BraidKnot/OVTopAssembly.lean:222)
+— <em>states</em> it, carries a <code>sorryAx</code> (the RSK bijection). <code>BurnsideDischarge</code>
+consumes it and says so honestly. This is the thing to retire, not to reprove.</li>
+<li><strong><code>qou-3c2j</code> (sibling, PRs #5139/#5151/#5156)</strong> — representation-theoretic:
+k[S_n] isotypic decomposition, m_mu = dim Hom_G(k[G], S^mu) = dim S^mu, so
+n! = sum_mu (dim S^mu)^2. Both equalities landed sorry-free
+(<code>SpechtSchurDiagonal.finrank_homG_specht</code>, <code>RegularHom.homGRegularEquiv</code>);
+one brick left (sSup_isotypicComponents -> a finrank sum over PartitionIndex).
+<strong>Closest to done — this is the one to expect.</strong></li>
+<li><strong><code>Mathlib/BurnsideViaBranching.lean</code></strong> — combinatorial, RSK-free. The
+<em>reduction</em> is done and sorry-free (<code>sum_sq_step</code> for an abstract bipartite
+incidence + <code>sum_sq_factorial_of_step</code>). Remaining: instantiate on the Young
+lattice, i.e. <strong>hdown</strong> (f^lambda = sum over corners, easy) and <strong>hup</strong>
+(sum_{lambda > mu} f^lambda = n . f^mu, the DU - UD = I identity — substantial).
+That file's own header says hup is the LARGER of the two remaining obligations
+and recommends this be a verification route, not the primary attack.</li>
+</ol>
+<p>So SW-3 stays open but is <strong>not unowned</strong>. Anyone picking it up should either
+help land route 2's last brick, or take route 3's <code>hup</code> as a deliberate second
+independent confirmation (permitted — open-outcome research) and say so.</p>
+<h2>2026-08-21 (PR #5403) — diagonal of DU-UD=I landed; RSK confirmed absent</h2>
+<p>Route 3 (RSK-free). Landed sorry-free, axiom-clean, general mu:
+QOU/Mathlib/YoungDiagramAddable.lean, card_addableCells_eq_card_cornerCells_succ
+(#addable = #removable + 1) + IsAddableCell/addCell + the row-shift.</p>
+<p>Two recon results, both now recorded in BurnsideViaBranching.lean's header:</p>
+<ol>
+<li><strong>Mathlib v4.24.0 has no RSK</strong> — confirmed by enumerating the PINNED olean
+tree (only YoungDiagram + SemistandardTableau under Combinatorics/Young).
+Method note: do not use leansearch/loogle for this — often proxy-blocked, and
+they index a CURRENT Mathlib, so their negative is not evidence about the
+pinned version.</li>
+<li><strong>hdown is already proved</strong> at general n by
+QOU.Mathlib.numStandardYoungTableaux_branching. BurnsideViaBranching's header
+listed hdown and hup as both-open; that was stale and is now corrected. hup is
+the single remaining mathematical obligation.</li>
+</ol>
+<p>Remaining gap tracked as <strong>qou-w0zn</strong>: the off-diagonal of DU-UD=I, the
+assembling induction, and hdown's Finset-instantiation.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] SW-3 Σd_λ²=n! = rskBurnsideHolds: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSpli</p>
+<h2>Verify by build (2026-10-04)</h2>
+<p>Closed on 'sorry-free on main' evidence, but the cited declaration could not be matched automatically to a file that a CI Lake target is known to compile (orphan census 2026-10-04: only 654 of 1,309 lean.refs resolve into the compiled library; ugb and fred2005 are separate required packages). Confirm with a build and <code>#print axioms</code>; reopen if it does not compile.</p>
+
+</section>
+</body>
+</html>

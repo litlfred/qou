@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth for every real algebraic number: the plumbing from IsAlgebraic to psi alpha_0 (qou-mjbr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mjbr",
+  "dcterms:title": "Roth for every real algebraic number: the plumbing from IsAlgebraic to psi alpha_0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:28:55Z",
+  "dcterms:modified": "2026-08-30T14:52:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mjbr--roth-for-every-real-algebraic-number-the-plumbing.md"
+  },
+  "dcterms:description": "Child of `qou-br3w`. The only gap between `not_approximable_of_algebraic` and the classical\nstatement that needs Lean work rather than prose. NO NEW ESTIMATE IS INVOLVED -- the analytic half\nis already done by `not_approximable_of_nsmul_eq` (QOU/Mathlib/RothFinalAssembly.lean), which takes\n`(n:R) * x = psi (algebraMap (O K) K alpha_0)` and concludes `x` is not approximable to order\n2+delta.\n\nWhat is left is construction:\n\n1. `IsAlgebraic Q x` for `x : R`  ->  `IsAlgebraic.exists_integral_multiple` gives `n != 0` with\n   `IsIntegral Z (n * x)`.\n2. `K := Q(n*x)` as a subfield of `R` -- IntermediateField.adjoin, plus the `NumberField K`\n   instance (finite-dimensional over Q because n*x is algebraic).\n3. `psi : K ->+* R` is the inclusion.\n4. `alpha_0 : O K` from step 1's integrality, with `psi (algebraMap (O K) K alpha_0) = n * x`.\n\nThen feed `not_approximable_of_nsmul_eq`.\n\nSECOND, SMALLER ITEM, worth doing at the same time because a reader will ask: the statement is in\nHEIGHT form, `max(|num|, den)`, not the classical denominator form. |alpha| <= B gives H <= (B+1)q,\nso q^{-(2+eps)} <= (B+1)^{2+eps} H^{-(2+eps)} <= H^{-(2+delta)} for large H and any delta < eps.\nBenign, one lemma, and currently unwritten -- flagged as R0 in\ndocs/audits/2026-08-30-roth-arc-ROAST.md.\n\n## Summary of Changes\n\nDONE. Roth's theorem in its classical form, axiom-clean:\n\n    #print axioms MvPolynomial.finite_approximations_of_isAlgebraic\n      -> [propext, Classical.choice, Quot.sound]\n\nFor a real algebraic x and any eps > 0, |x - p/q| <= q^{-(2+eps)} has only FINITELY MANY rational\nsolutions.\n\nTHREE ITEMS, and the third was not in this bean's original scope.\n\n1. HEIGHT -> DENOMINATOR (approximable_height_of_den). The gap runs in the HARDER direction and I\n   had not noticed until the roast: H >= q, so q^{-(2+eps)} >= H^{-(2+eps)}, i.e. the height form\n   is the STRONGER hypothesis and does not follow from the denominator form for free. What bridges\n   them is that a rational close to a bounded x has a bounded numerator, |p| <= (B+1)q.\n\n2. THE PLUMBING (not_approximable_of_isAlgebraic). As predicted, construction with no new estimate.\n   IsFractionRing.isAlgebraic_iff Z Q R is the bridge from IsAlgebraic Q x to IsAlgebraic Z x --\n   clearing denominators, packaged. Q(y) for y = |c|x is a number field: finite-dimensional because\n   y is integral over Q, characteristic zero because it sits in R. y need not be primitive; Q(y) is\n   used only as SOME number field containing y, never as Q(x). The one step that does not go the\n   obvious way is integrality descending from R to Q(y), which needs IsIntegral.tower_bot and the\n   injectivity of the embedding.\n\n3. THE CLASSICAL FORM (finite_approximations_of_isAlgebraic, finite_den_le). Added because the PR\n   listed it as a distance from the classical statement and leaving it would have been the same\n   defect the roast caught: a named gap nobody wrote down. THE STEP IS NOT BOOKKEEPING -- \"no family\n   of unbounded denominator\" and \"finitely many solutions\" differ by the DISCRETENESS OF Q, and\n   nothing earlier in the arc supplies it: every estimate in Roth is about how GOOD an approximation\n   is, none about how MANY there are. finite_den_le supplies it. What makes the two meet is that a\n   solution is automatically within 1 of x, since q^{-(2+eps)} <= 1.\n\nAll three verified with `lake env lean` on the whole module (zero errors, zero warnings) and\n`#print axioms` by name."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mjbr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Roth for every real algebraic number: the plumbing from IsAlgebraic to psi alpha_0</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mjbr--roth-for-every-real-algebraic-number-the-plumbing.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mjbr--roth-for-every-real-algebraic-number-the-plumbing.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mjbr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:28:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T14:52:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Child of <code>qou-br3w</code>. The only gap between <code>not_approximable_of_algebraic</code> and the classical
+statement that needs Lean work rather than prose. NO NEW ESTIMATE IS INVOLVED -- the analytic half
+is already done by <code>not_approximable_of_nsmul_eq</code> (QOU/Mathlib/RothFinalAssembly.lean), which takes
+<code>(n:R) * x = psi (algebraMap (O K) K alpha_0)</code> and concludes <code>x</code> is not approximable to order
+2+delta.</p>
+<p>What is left is construction:</p>
+<ol>
+<li><code>IsAlgebraic Q x</code> for <code>x : R</code>  ->  <code>IsAlgebraic.exists_integral_multiple</code> gives <code>n != 0</code> with
+<code>IsIntegral Z (n * x)</code>.</li>
+<li><code>K := Q(n*x)</code> as a subfield of <code>R</code> -- IntermediateField.adjoin, plus the <code>NumberField K</code>
+instance (finite-dimensional over Q because n*x is algebraic).</li>
+<li><code>psi : K ->+* R</code> is the inclusion.</li>
+<li><code>alpha_0 : O K</code> from step 1's integrality, with <code>psi (algebraMap (O K) K alpha_0) = n * x</code>.</li>
+</ol>
+<p>Then feed <code>not_approximable_of_nsmul_eq</code>.</p>
+<p>SECOND, SMALLER ITEM, worth doing at the same time because a reader will ask: the statement is in
+HEIGHT form, <code>max(|num|, den)</code>, not the classical denominator form. |alpha| &#x3C;= B gives H &#x3C;= (B+1)q,
+so q^{-(2+eps)} &#x3C;= (B+1)^{2+eps} H^{-(2+eps)} &#x3C;= H^{-(2+delta)} for large H and any delta &#x3C; eps.
+Benign, one lemma, and currently unwritten -- flagged as R0 in
+docs/audits/2026-08-30-roth-arc-ROAST.md.</p>
+<h2>Summary of Changes</h2>
+<p>DONE. Roth's theorem in its classical form, axiom-clean:</p>
+<pre><code>#print axioms MvPolynomial.finite_approximations_of_isAlgebraic
+  -> [propext, Classical.choice, Quot.sound]
+</code></pre>
+<p>For a real algebraic x and any eps > 0, |x - p/q| &#x3C;= q^{-(2+eps)} has only FINITELY MANY rational
+solutions.</p>
+<p>THREE ITEMS, and the third was not in this bean's original scope.</p>
+<ol>
+<li>
+<p>HEIGHT -> DENOMINATOR (approximable_height_of_den). The gap runs in the HARDER direction and I
+had not noticed until the roast: H >= q, so q^{-(2+eps)} >= H^{-(2+eps)}, i.e. the height form
+is the STRONGER hypothesis and does not follow from the denominator form for free. What bridges
+them is that a rational close to a bounded x has a bounded numerator, |p| &#x3C;= (B+1)q.</p>
+</li>
+<li>
+<p>THE PLUMBING (not_approximable_of_isAlgebraic). As predicted, construction with no new estimate.
+IsFractionRing.isAlgebraic_iff Z Q R is the bridge from IsAlgebraic Q x to IsAlgebraic Z x --
+clearing denominators, packaged. Q(y) for y = |c|x is a number field: finite-dimensional because
+y is integral over Q, characteristic zero because it sits in R. y need not be primitive; Q(y) is
+used only as SOME number field containing y, never as Q(x). The one step that does not go the
+obvious way is integrality descending from R to Q(y), which needs IsIntegral.tower_bot and the
+injectivity of the embedding.</p>
+</li>
+<li>
+<p>THE CLASSICAL FORM (finite_approximations_of_isAlgebraic, finite_den_le). Added because the PR
+listed it as a distance from the classical statement and leaving it would have been the same
+defect the roast caught: a named gap nobody wrote down. THE STEP IS NOT BOOKKEEPING -- "no family
+of unbounded denominator" and "finitely many solutions" differ by the DISCRETENESS OF Q, and
+nothing earlier in the arc supplies it: every estimate in Roth is about how GOOD an approximation
+is, none about how MANY there are. finite_den_le supplies it. What makes the two meet is that a
+solution is automatically within 1 of x, since q^{-(2+eps)} &#x3C;= 1.</p>
+</li>
+</ol>
+<p>All three verified with <code>lake env lean</code> on the whole module (zero errors, zero warnings) and
+<code>#print axioms</code> by name.</p>
+
+</section>
+</body>
+</html>

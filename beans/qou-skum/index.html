@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend the no-free-parameter certificate to the theta channel (qou-skum)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-skum",
+  "dcterms:title": "Extend the no-free-parameter certificate to the theta channel",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T15:16:34Z",
+  "dcterms:modified": "2026-08-07T20:45:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skum--extend-the-no-free-parameter-certificate-to-the-th.md"
+  },
+  "dcterms:description": "The T5 no-free-parameter certificate (`computations/no_free_parameter_certificate.py`,\nbean qou-s16e, epic qou-8lxd) makes \"every number is traceable to a calibration,\na derived constant, or combinatorics\" MECHANICAL rather than agent-policed. Its\nown scope note is explicit: **\"Scope of the certificate is the mass path only —\nother observables are not yet covered.\"**\n\nThe theta/Q_beta channel is exactly such an uncovered observable, and it is\nknown to contain a free parameter.\n\nPR #4513 proves in Lean (`QOU/QBeta/AfreeThetaConstraint.lean`, sorry-free) that\nthe channel `S_K = A_omega * kappa * (ln^2 q0 - theta_K^2)` has two anchor\nequations in three unknowns, so `A_omega` is a genuine free parameter — one\ndegree of freedom that nothing internal pins beyond a one-sided `A >= 2.05`.\n`ratio_attained` gives an explicit witness `A = (y*S1 - S2)/(kappa*L*(y-1))`\nrealising ANY ratio `y > 1`, so the underdetermination is proved, not sampled.\n\n`A_omega = 3` is a hardcoded literal in `qbeta_t4_stokes3_crux_probe.py`,\nimported from GGM rather than derived. Every theta value in the corpus is\ninverted through it and is therefore A_omega-conditioned.\n\nTASK: extend the certificate's import-closure walk beyond the canonical mass\nfacade to the theta/Q_beta path, so `A_omega = 3` gets classified. Expected\noutcome is `UNTRACEABLE` (a bare literal in arithmetic with no calibration tag,\nno witness read, no structural identification) — which is the CORRECT answer,\nand would turn the circularity into a standing CI-visible fact rather than a\nnote someone has to remember.\n\nWHY THIS IS THE HIGHEST-LEVERAGE ITEM ON THE ARC: the arc has produced three\nconsecutive structural negatives (rdmr refuted; ratio-shaped offl candidates\nproved unfalsifiable; A_omega = 3 shown to rest only on the literature value).\nNone of it is enforceable today. The certificate is the mechanism that makes it\nenforceable, and it already exists — it just does not reach this channel.\n\nCaveat to carry: the certificate is a high-recall STATIC detector, not a proof\n(its own epistemic-scope section). A clean run is evidence, never a theorem.\n\nCross-refs: PR #4513; docs/scope/2026-08-01-t4-anchor-circularity.md;\ndocs/scope/2026-08-01-theta-independent-routes.md; beans qou-qnnq, qou-offl,\nqou-i3yg, qou-s16e.\n\n\n---\n\n## 2026-08-07 DONE — and the extension found a detector bug worth more than the extension\n\nCertificate now covers the theta channel. It flags all four literals:\n`q0 = 1.11020`, `A_omega = 3`, `S_muon`, `S_proton`. Mass-path entry points\nstay at 0 untraceable; self-test passes (14 synthetic cases).\n\n**BUG FOUND — bare numeric assignments were invisible.** The classifier's own\ncomment said a literal counts as arithmetic if it is \"operand of a BinOp, OR a\nbare module-level constant assignment\", but NO code path implemented the second\ncase. Consequence:\n\n    S_muon = +0.00968298   -> UnaryOp -> CAUGHT\n    q0     =  1.11020      -> bare Constant -> INVISIBLE\n\nIdentical values, opposite verdicts, purely on a redundant leading sign — and\nthe bare form is the commonest way to type a magic number. Demonstrated with a\nminimal AST test, then fixed.\n\nClosing it took untraceable from 2 to 72. Nearly all of the new hits were\n`experimental_constants.py`, a tagged CODATA/PDG/SnapPy reference module with\nper-entry uncertainties — the same \"calibration by construction\" category as the\nalready-whitelisted `codata_*` modules; it had simply never been added, because\nevery entry in it is a plain `NAME = <literal>` and so was invisible. Added.\nBack to 4, all in the theta channel.\n\n**SECOND GAP — `A_omega = 3` was waved through as `structural`** because\n3 is in STRUCTURAL_INTS. That whitelist is for rep dimensions, group orders,\nexponents and indices; a physical channel coefficient is none of those. Added an\n`ADJUDICATED_FREE` mechanism (keyed by assigned name, each entry stating why)\nthat overrides the small-int whitelist. A_omega is now correctly UNTRACEABLE,\nciting the Lean proof that it is a genuine free parameter.\n\nNET EFFECT: the circularity is now CI-visible. `--strict` would fail on the\ntheta channel until A_omega is either derived or explicitly tagged.\n\nNote `q0 = 1.11020` is untraceable AND wrong — canonical is ~1.1099786. That\nbelongs with the other hardcoded-literal issues in qou-i3yg."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-skum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Extend the no-free-parameter certificate to the theta channel</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-skum--extend-the-no-free-parameter-certificate-to-the-th.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-skum--extend-the-no-free-parameter-certificate-to-the-th.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-skum</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T15:16:34Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-07T20:45:29Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The T5 no-free-parameter certificate (<code>computations/no_free_parameter_certificate.py</code>,
+bean qou-s16e, epic qou-8lxd) makes "every number is traceable to a calibration,
+a derived constant, or combinatorics" MECHANICAL rather than agent-policed. Its
+own scope note is explicit: <strong>"Scope of the certificate is the mass path only —
+other observables are not yet covered."</strong></p>
+<p>The theta/Q_beta channel is exactly such an uncovered observable, and it is
+known to contain a free parameter.</p>
+<p>PR #4513 proves in Lean (<code>QOU/QBeta/AfreeThetaConstraint.lean</code>, sorry-free) that
+the channel <code>S_K = A_omega * kappa * (ln^2 q0 - theta_K^2)</code> has two anchor
+equations in three unknowns, so <code>A_omega</code> is a genuine free parameter — one
+degree of freedom that nothing internal pins beyond a one-sided <code>A >= 2.05</code>.
+<code>ratio_attained</code> gives an explicit witness <code>A = (y*S1 - S2)/(kappa*L*(y-1))</code>
+realising ANY ratio <code>y > 1</code>, so the underdetermination is proved, not sampled.</p>
+<p><code>A_omega = 3</code> is a hardcoded literal in <code>qbeta_t4_stokes3_crux_probe.py</code>,
+imported from GGM rather than derived. Every theta value in the corpus is
+inverted through it and is therefore A_omega-conditioned.</p>
+<p>TASK: extend the certificate's import-closure walk beyond the canonical mass
+facade to the theta/Q_beta path, so <code>A_omega = 3</code> gets classified. Expected
+outcome is <code>UNTRACEABLE</code> (a bare literal in arithmetic with no calibration tag,
+no witness read, no structural identification) — which is the CORRECT answer,
+and would turn the circularity into a standing CI-visible fact rather than a
+note someone has to remember.</p>
+<p>WHY THIS IS THE HIGHEST-LEVERAGE ITEM ON THE ARC: the arc has produced three
+consecutive structural negatives (rdmr refuted; ratio-shaped offl candidates
+proved unfalsifiable; A_omega = 3 shown to rest only on the literature value).
+None of it is enforceable today. The certificate is the mechanism that makes it
+enforceable, and it already exists — it just does not reach this channel.</p>
+<p>Caveat to carry: the certificate is a high-recall STATIC detector, not a proof
+(its own epistemic-scope section). A clean run is evidence, never a theorem.</p>
+<p>Cross-refs: PR #4513; docs/scope/2026-08-01-t4-anchor-circularity.md;
+docs/scope/2026-08-01-theta-independent-routes.md; beans qou-qnnq, qou-offl,
+qou-i3yg, qou-s16e.</p>
+<hr>
+<h2>2026-08-07 DONE — and the extension found a detector bug worth more than the extension</h2>
+<p>Certificate now covers the theta channel. It flags all four literals:
+<code>q0 = 1.11020</code>, <code>A_omega = 3</code>, <code>S_muon</code>, <code>S_proton</code>. Mass-path entry points
+stay at 0 untraceable; self-test passes (14 synthetic cases).</p>
+<p><strong>BUG FOUND — bare numeric assignments were invisible.</strong> The classifier's own
+comment said a literal counts as arithmetic if it is "operand of a BinOp, OR a
+bare module-level constant assignment", but NO code path implemented the second
+case. Consequence:</p>
+<pre><code>S_muon = +0.00968298   -> UnaryOp -> CAUGHT
+q0     =  1.11020      -> bare Constant -> INVISIBLE
+</code></pre>
+<p>Identical values, opposite verdicts, purely on a redundant leading sign — and
+the bare form is the commonest way to type a magic number. Demonstrated with a
+minimal AST test, then fixed.</p>
+<p>Closing it took untraceable from 2 to 72. Nearly all of the new hits were
+<code>experimental_constants.py</code>, a tagged CODATA/PDG/SnapPy reference module with
+per-entry uncertainties — the same "calibration by construction" category as the
+already-whitelisted <code>codata_*</code> modules; it had simply never been added, because
+every entry in it is a plain <code>NAME = &#x3C;literal></code> and so was invisible. Added.
+Back to 4, all in the theta channel.</p>
+<p><strong>SECOND GAP — <code>A_omega = 3</code> was waved through as <code>structural</code></strong> because
+3 is in STRUCTURAL_INTS. That whitelist is for rep dimensions, group orders,
+exponents and indices; a physical channel coefficient is none of those. Added an
+<code>ADJUDICATED_FREE</code> mechanism (keyed by assigned name, each entry stating why)
+that overrides the small-int whitelist. A_omega is now correctly UNTRACEABLE,
+citing the Lean proof that it is a genuine free parameter.</p>
+<p>NET EFFECT: the circularity is now CI-visible. <code>--strict</code> would fail on the
+theta channel until A_omega is either derived or explicitly tagged.</p>
+<p>Note <code>q0 = 1.11020</code> is untraceable AND wrong — canonical is ~1.1099786. That
+belongs with the other hardcoded-literal issues in qou-i3yg.</p>
+
+</section>
+</body>
+</html>

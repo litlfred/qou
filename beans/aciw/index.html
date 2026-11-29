@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q_β P-C15 survivor: 4_1 order-2 qZeilberger operator clears bar-parity gate as fibre kernel R(q,ξ) candidate; gated next = H4 Hoefsmit c4^even build (8we6) (aciw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "aciw",
+  "dcterms:title": "Q_β P-C15 survivor: 4_1 order-2 qZeilberger operator clears bar-parity gate as fibre kernel R(q,ξ) candidate; gated next = H4 Hoefsmit c4^even build (8we6)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:12:19Z",
+  "dcterms:modified": "2026-11-28T16:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/aciw--q-%CE%B2-p-c15-survivor-4-1-order-2-qzeilberger-operat.md"
+  },
+  "dcterms:description": "Probe P-C15 (2026-07-03, main @ 746a5091): the 4_1 order-2 colored-Jones\nqZeilberger operator (aj_figure_eight_certificate.py, exact N=1..12) is a\ncandidate for the Q_β fibre kernel R(q,ξ). Its Casoratian ratio\nW_{N+1}/W_N = a0/a2 = (q^3 x^3 − q^3 x^2 − x + 1)/(q^3 x^3 − q^2 x − q x^2 + 1)\nis EXACTLY bar-self-reciprocal (twist=1) under q→1/q, x→1/x, and its q→1\nclassical shadow = 1 > 0 (consistent with measured even-channel W2 = +102.674).\nBar-parity gate PASSED → NOT excluded. First survivor vs all refuted C1–C14.\nScope-(a) positive: NOT a closure, NOT a c_k value, nothing wired.\n\nGATED NEXT STEP (this bean): the H4 Hoefsmit c4^even build (bean 8we6) supplies a\ngenuine c4 rung, which plugs into the already-machine-checked sibling gate\nsigma3_lift_kill_test (StageCSigma3LiftObligation.lean) to evaluate the anchor\nCasoratian W3/W2. P-C15 de-risks that build. Do NOT run an anchor sweep before c4.\n\nRefs:\n- computations/qbeta/qbeta_pc15_casoratian_bar_parity_probe.py (+ .witness.json)\n- docs/audits/2026-07-03-qbeta-pc15-casoratian-bar-parity.md\n- docs/coordination/1ppq-qbeta.md (P-C15 section)\n- Part of the 2026-07-03 path-to-1ppQ reanalysis (artifact): Identity I ≠ keystone\n  unlock; Σ(2,3,5) WRT geometric leg refuted 2026-07-02; Q_β is the one near-term\n  needle-mover above the CAL-2 floor.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: BLOCKED.** The P-C15 structural result (the 4₁ Casoratian ratio is exactly bar-self-reciprocal) is convention-independent and reproduces. Everything it is compared against (W2, c2^even, c3^even) is convention C. The next step waits on 8we6 and on the D-frame ladder re-derivation (qou-cds1). Separately, the witness's a1_note contradicts its own a1 field and should be reconciled.\n\nEvidence: `computations/qbeta/qbeta_pc15_casoratian_bar_parity_probe.py` re-run: exit 0, payload reproduces (twist = 1, exact sympy). The witness `qbeta-pc15-casoratian-bar-parity.witness.json` has a stale `scriptHash` (f80535476adf vs live db2068a05d67), and its `a1_note` (\"a1 bar-ratio is x^7/q^5\") contradicts its own `coeff_bar_ratios.a1 = x**9/q**3`. Gate bean `8we6` is still `todo`. The \"consistent with W2 = +102.674\" comparison uses c_k^even from the KC21 net-route ladder, which evaluates z_C (`qou-cds1` §\"Live C sites\": `qbeta_ck_sseries_exact_rational.py:20,248`).\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10049` (`claude/drain-ztod-cyclic-faddeev-and-aciw-41-qzeilberger-20261128` @ `e3f4aa044f22`) onto `origin/main` at `5105d1f2e24a896484ee26018075a2e7a52a8ae1` (`MISSING: 0`). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/aciw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Q_β P-C15 survivor: 4_1 order-2 qZeilberger operator clears bar-parity gate as fibre kernel R(q,ξ) candidate; gated next = H4 Hoefsmit c4^even build (8we6)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/aciw--q-%CE%B2-p-c15-survivor-4-1-order-2-qzeilberger-operat.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/aciw--q-%CE%B2-p-c15-survivor-4-1-order-2-qzeilberger-operat.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>aciw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-03T19:12:19Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T16:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Probe P-C15 (2026-07-03, main @ 746a5091): the 4_1 order-2 colored-Jones
+qZeilberger operator (aj_figure_eight_certificate.py, exact N=1..12) is a
+candidate for the Q_β fibre kernel R(q,ξ). Its Casoratian ratio
+W_{N+1}/W_N = a0/a2 = (q^3 x^3 − q^3 x^2 − x + 1)/(q^3 x^3 − q^2 x − q x^2 + 1)
+is EXACTLY bar-self-reciprocal (twist=1) under q→1/q, x→1/x, and its q→1
+classical shadow = 1 > 0 (consistent with measured even-channel W2 = +102.674).
+Bar-parity gate PASSED → NOT excluded. First survivor vs all refuted C1–C14.
+Scope-(a) positive: NOT a closure, NOT a c_k value, nothing wired.</p>
+<p>GATED NEXT STEP (this bean): the H4 Hoefsmit c4^even build (bean 8we6) supplies a
+genuine c4 rung, which plugs into the already-machine-checked sibling gate
+sigma3_lift_kill_test (StageCSigma3LiftObligation.lean) to evaluate the anchor
+Casoratian W3/W2. P-C15 de-risks that build. Do NOT run an anchor sweep before c4.</p>
+<p>Refs:</p>
+<ul>
+<li>computations/qbeta/qbeta_pc15_casoratian_bar_parity_probe.py (+ .witness.json)</li>
+<li>docs/audits/2026-07-03-qbeta-pc15-casoratian-bar-parity.md</li>
+<li>docs/coordination/1ppq-qbeta.md (P-C15 section)</li>
+<li>Part of the 2026-07-03 path-to-1ppQ reanalysis (artifact): Identity I ≠ keystone
+unlock; Σ(2,3,5) WRT geometric leg refuted 2026-07-02; Q_β is the one near-term
+needle-mover above the CAL-2 floor.</li>
+</ul>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: BLOCKED.</strong> The P-C15 structural result (the 4₁ Casoratian ratio is exactly bar-self-reciprocal) is convention-independent and reproduces. Everything it is compared against (W2, c2^even, c3^even) is convention C. The next step waits on 8we6 and on the D-frame ladder re-derivation (qou-cds1). Separately, the witness's a1_note contradicts its own a1 field and should be reconciled.</p>
+<p>Evidence: <code>computations/qbeta/qbeta_pc15_casoratian_bar_parity_probe.py</code> re-run: exit 0, payload reproduces (twist = 1, exact sympy). The witness <code>qbeta-pc15-casoratian-bar-parity.witness.json</code> has a stale <code>scriptHash</code> (f80535476adf vs live db2068a05d67), and its <code>a1_note</code> ("a1 bar-ratio is x^7/q^5") contradicts its own <code>coeff_bar_ratios.a1 = x**9/q**3</code>. Gate bean <code>8we6</code> is still <code>todo</code>. The "consistent with W2 = +102.674" comparison uses c_k^even from the KC21 net-route ladder, which evaluates z_C (<code>qou-cds1</code> §"Live C sites": <code>qbeta_ck_sseries_exact_rational.py:20,248</code>).</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<ul>
+<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10049</code> (<code>claude/drain-ztod-cyclic-faddeev-and-aciw-41-qzeilberger-20261128</code> @ <code>e3f4aa044f22</code>) onto <code>origin/main</code> at <code>5105d1f2e24a896484ee26018075a2e7a52a8ae1</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
+</ul>
+
+</section>
+</body>
+</html>

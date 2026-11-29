@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyhecke/atom.py:691 is the last convention-C site in the producer layer — and it reaches the mass table (qou-11wz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-11wz",
+  "dcterms:title": "pyhecke/atom.py:691 is the last convention-C site in the producer layer — and it reaches the mass table",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T11:18:21Z",
+  "dcterms:modified": "2026-08-16T15:06:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-11wz--pyheckeatompy691-is-the-last-convention-c-site-in.md"
+  },
+  "dcterms:description": "Parent: qou-cdx1. Surfaced by qou-2ixd's producer-audit bucket split; left open\nby qou-cdh2 and qou-cds2, both of which closed around it.\n\n## The site\n\n    tools/pyhecke/python/pyhecke/atom.py:691   z_mark = 1.0 / (q0 ** 0.5 + qi ** 0.5)\n                                        :713   Vs = z_mark * a_arr[i] + b_arr[i]\n\nConvention C, float64, live, inside `atom_per_generator_volumes(Z, N, ...)`.\nIt is in `pyhecke.atom` — a DIFFERENT module from `pyhecke.gram`, which is why\n`intra_module_split_waivers` never covered it and why the blanket\n\"tools/pyhecke — unexplained\" bucket hid it behind gram.py's three until the\naudit's buckets were split.\n\nAfter qou-cds2 migrated the gram mpmath path, this is the **only** actionable\nconvention-C site left in the producer layer: `convention-c-producer-audit.py`\nreports `1 site / 1 file`, ACTIONABLE.\n\n## Why it was not migrated with the rest — measured blast radius\n\nUnlike the gram mpmath path (4 consumers, all probes/demos), this reaches\nproduction. Live callers, excluding `_deprecated/`:\n\n    computations/mass_table_comprehensive.py:337\n    computations/brane_tower_isospin_diagnosis.py:177\n    computations/li2q_fbor_expansion_probe.py:174\n    computations/probes/adjacent_vs_full_probe.py:276,278,287\n\nLive witnesses naming the path:\n\n    computations/pyhecke-h3-vs-h3a-impact-comparison.witness.json\n    computations/hecke-core-symbolic-migration.witness.json\n    computations/vhat-per-crossing-chain.witness.json\n    computations/p2-5-symbolic-q-audit.witness.json\n    computations/rho-k-graded-atomic-mass.witness.json\n\nAnd it reaches the SHIPPED package: `gram.py` exports the function in `__all__`\n(:501) and falls back to this Python implementation (:888-891), which\n`hecke_core.py:138` and the generated `qou-mass/src/qou_mass/_internal/hecke_core.py`\nboth import.\n\n## Two gates before touching it\n\n1. **The native/Python pair is the qou-j6il shape.** `gram.py:888-891` dispatches\n   to `pyhecke_native` and falls back to this. qou-j6il was the trap where the\n   installed .so returned `markov_z(q0) = 0.4993203341836945` (C) while its Rust\n   source read D. Compare both implementations at q0 BEFORE migrating either, or\n   you will migrate one arm of a pair and not know it.\n2. **Order the cascade.** qou-eea0's lesson: producers read each other's\n   witnesses, so a stale upstream propagates into a freshly-migrated downstream\n   and the downstream output looks clean. Five live witnesses here, at least one\n   (`rho-k-graded-atomic-mass`) in the mass chain.\n\n## Why this needs sign-off rather than a hygiene pass\n\nIt moves mass-table numbers. The 2026-08-15 ruling makes D canonical, so the\nDIRECTION is not in question — but the binding channel already got worse on\naggregate under D (mean |err| 37.39% -> 43.85%, recorded in the ruling audit as\nthe anti-fit discipline working as designed), and a mass-table movement should\nbe measured and reported deliberately, not arrive as a side effect.\n\n\n---\n\n## 2026-08-16 — migrated, and gate 1 found something bigger than a stale site\n\n**Gate 1 (the `qou-j6il` shape) fired.** The installed `pyhecke_native` returns\n`markov_z(q₀) = 0.6126880371464652` — convention **D**, matching its Rust source,\nso the stale-`.so` trap itself is resolved. But comparing the two *arms of this\nfunction* at q₀ for (Z,N) = (1,0), before any change:\n\n| component | python | native |\n|---|---|---|\n| `sym` | 1.88038767606 | 1.88038780844 | agree |\n| `alt` | −0.537616027272 | −0.537615990711 | agree |\n| **`std`** | **1.14610143246** | **1.2824205802** | **DIFFER** |\n| **`full`** | **0.989007228447** | **1.08021529448** | **DIFFER** |\n\n`std` is exactly `z_mark * a + b`, and `sym`/`alt` — which never touch `z_mark` —\nagree to float64 noise. So the divergence tracked the convention precisely.\n\n**And it was not merely native-vs-fallback.** The two import routes are\npermanently split, because `hecke_core` bypasses the dispatcher:\n\n```\ncomputations/substrate/hecke_core.py:132   from pyhecke.atom import (... atom_per_generator_volumes ...)\n```\n\n- `from hecke_core import …` — `mass_table_comprehensive.py`,\n  `brane_tower_isospin_diagnosis.py`, `li2q_fbor_expansion_probe.py` → the raw\n  **Python** implementation → **convention C**\n- `from pyhecke.gram import …` — `probes/adjacent_vs_full_probe.py` → native\n  dispatch → **convention D**\n\nTwo callers of the same named function, getting different physics, decided by\nwhich module they imported it through. The shipped\n`qou-mass/src/qou_mass/_internal/hecke_core.py:131` carries the same direct\nimport, so the package was on the C route too — and since it imports the real\nlibrary rather than vendoring `atom.py`, this fix reaches it.\n\n**After the migration the arms converge:** worst |python − native| across\n(1,0), (0,1), (1,1), (2,1), (2,2) and all four components is **1.3e-7** —\nfloat64 noise.\n\n`convention-c-producer-audit.py` now reports **ACTIONABLE: 0 sites**. That is a\nmeasured zero from the detector that scans return forms, closed-form\nspecialisations, half-argument reciprocals and registry-derived buckets — not\nthe 2026-08-09 \"0 actionable\" that this campaign spent a week retracting. The\none remaining closed-form flag, `qbeta_5two…probe.py:132 ocneanu_weights`, is\nthe documented false positive: the file declares `t = symbols(\"t\"); q = t**2`,\nso the `sqrt` is its working variable and its `z` is D.\n\n## STILL OPEN — the artifact cascade\n\nThe code is consistent; the artifacts are not yet. Five live witnesses name this\nproducer and were generated through the **C** route:\n\n```\ncomputations/pyhecke-h3-vs-h3a-impact-comparison.witness.json\ncomputations/hecke-core-symbolic-migration.witness.json\ncomputations/vhat-per-crossing-chain.witness.json\ncomputations/p2-5-symbolic-q-audit.witness.json\ncomputations/rho-k-graded-atomic-mass.witness.json\n```\n\nMovement is material: per-generator `std` moves ~+11.9 % at (1,0). Not\nregenerated here — gate 2 (qou-eea0 ordering: producers read each other's\nwitnesses, so a stale upstream propagates into a freshly-migrated downstream and\nlooks clean) needs a deliberate cascade, and `rho-k-graded-atomic-mass` is in the\nmass chain. Leaving them stale is taxonomy row 10 and is tracked, not ignored.\n\nNote also: `atom_per_generator_volumes` emits a `DeprecationWarning` for A ≥ 2\n(\"H_3 weights for an A=2 atom; H_{3A}=6 weights are correct — migrate to\n`mass_at_3A_proper.per_generator_V_hat_3A`\"), so part of this cascade may be\nbetter served by retiring callers than by regenerating them.\n\n\n---\n\n## CORRECTION 2026-08-16 — the cascade is TWO witnesses, not five\n\nI wrote \"five live witnesses name this producer and were generated through the C\nroute\" in the commit and above. **Three of the five are not in the cascade at\nall**, and I would have regenerated them without checking:\n\n| witness | status |\n|---|---|\n| `pyhecke-h3-vs-h3a-impact-comparison` | **affected** — `pyhecke_h3_vs_h3a_impact_comparison.py:54` does `from hecke_core import atom_per_generator_volumes`, calls it at `:92`. The C route. |\n| `rho-k-graded-atomic-mass` | **affected** — same import at `:54`, called at `:68`. The C route. |\n| `vhat-per-crossing-chain` | **not affected.** Its only hit is a *note string* at `:253` naming `terms_2_3_atom_per_gen_mpfr_50dps.atom_per_generator_volumes_mpfr` — a different function in a different module. It imports `_PROTON_G0/_G1`, `_NEUTRON_G0/_G1`, `vertex_volume` from `pyhecke.atom` and never touches the changed surface; `z_mark` is function-local. |\n| `hecke-core-symbolic-migration` | **cannot be regenerated** — its own provenance reads *\"legacy — no matching producer found; provenance pending manual triage\"*. |\n| `p2-5-symbolic-q-audit` | **cannot be regenerated** — `scriptFile: None`. |\n\n### The error, and it is the third of its kind today\n\nThe list came from `grep -rl \"atom_per_generator_volumes\" --include=*.witness.json`.\nThat matches a **mention**. It does not distinguish:\n\n- a witness whose producer *calls* the function (2),\n- a witness whose producer merely *names* it in a note (1),\n- a witness with **no producer at all** (2).\n\nThree instances this session of the same disease — **a count taken from a text\nmatch rather than a dependency check**:\n\n1. *\"151 fully coverable\"* — coverage by numeric match, which is not provenance. Real: 2.\n2. *\"two mpmath consumers\"* — grepped `tr_m_mp*` and missed the `gram_matrix_mp` callers. Real: 4. (**Under**-count.)\n3. *\"five stale witnesses\"* — `grep -rl` on a name. Real: 2. (**Over**-count.)\n\nText matching is wrong in **both directions**, which is why \"the grep looked\nabout right\" is never evidence. The fix each time was the same and is cheap:\nresolve the import, then check the call site.\n\nTwo of the three published counts in this campaign that turned out wrong were\nmine and were caught by me before anyone acted on them; the discipline that\ncatches them is checking a suggestion that looks *right*, not only one that\nlooks wrong.\n\n\n---\n\n## CASCADE COMPLETE 2026-08-16 — both C-route consumers regenerated\n\n| witness | result |\n|---|---|\n| `pyhecke-h3-vs-h3a-impact-comparison` | regenerated after **2 h** of compute (D, T, ³He, ⁴He at H₁₂). Ten payload fields moved: `max_rel_pct` 32.115 → 37.847, `max_abs_delta` +28.7 %. |\n| `rho-k-graded-atomic-mass` | regenerated in seconds. All five assertions pass. |\n\nBoth verified: `scriptHash` matches `sha256(producer)[:12]`, shape guard 1\nmodified / 0 collapsed, each diffed against a scratchpad snapshot taken before\nany other command ran.\n\n### The fit got worse, and that is the honest headline\n\n`rho-k-graded-atomic-mass`'s two numeric assertions are **error metrics against\nan expected 0.0**, and both degraded:\n\n```\nsingle_gen_mean_abs_err_pct   0.19417797975754 -> 0.31012197793723\nsingle_gen_max_abs_err_pct    0.29598094064313 -> 0.41310743187684\n```\n\nThey still pass, on a tolerance loose enough to absorb it. This matches what the\nruling audit already records for the binding channel under D (mean |err| 37.39 %\n→ 43.85 %) and the reason it gives: the convention was chosen on a structural\nforcing **against** the aggregate fit. A migration that improved every number\nwould have been the surprising outcome.\n\n### Three sources were conflated in that diff and are separated in the commit\n\nOf 68 changed fields: the two error metrics are mine; `engineVersion` /\n`environment.mpmath` `1.3.0 → 1.4.1` is the container (pre-existing — `pip\ninstall gmpy2` reported only gmpy2, and the *committed* witness is the one from\nthe older environment); and `m_p_facade_MeV` moving `938.2720881603788 →\n938.2720894273243` is a **calibrated facade** shifting at rel 1.35e-11, not the\nCODATA input (`M_P_MEV = 938.27208816`, unchanged).\n\n### What this cost, and what it bought — taxonomy row 13\n\n`scriptHash` on `pyhecke-h3-vs-h3a-impact-comparison` read **`2b01c1d6a433`\nbefore and `2b01c1d6a433` after**. The producer file never changed; the\nstaleness came through `pyhecke/atom.py`, a **dependency**. So the corpus's\nstaleness check answered *\"current\"* about a witness that was materially wrong —\ncorrectly by its own definition, and wrongly in fact.\n\nThat is worse than rows 6 and 10 rather than another instance of them: those are\na record and an artifact going stale, both catchable by asking a checker. This\nis the **checker** going stale. Recorded as row 13, with the repair — hash the\ntransitive import closure, not the entry file — and the interim rule: a matching\n`scriptHash` is evidence the producer is unchanged, **never** that the witness is\ncurrent."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-11wz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>pyhecke/atom.py:691 is the last convention-C site in the producer layer — and it reaches the mass table</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-11wz--pyheckeatompy691-is-the-last-convention-c-site-in.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-11wz--pyheckeatompy691-is-the-last-convention-c-site-in.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-11wz</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T11:18:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-16T15:06:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: qou-cdx1. Surfaced by qou-2ixd's producer-audit bucket split; left open
+by qou-cdh2 and qou-cds2, both of which closed around it.</p>
+<h2>The site</h2>
+<pre><code>tools/pyhecke/python/pyhecke/atom.py:691   z_mark = 1.0 / (q0 ** 0.5 + qi ** 0.5)
+                                    :713   Vs = z_mark * a_arr[i] + b_arr[i]
+</code></pre>
+<p>Convention C, float64, live, inside <code>atom_per_generator_volumes(Z, N, ...)</code>.
+It is in <code>pyhecke.atom</code> — a DIFFERENT module from <code>pyhecke.gram</code>, which is why
+<code>intra_module_split_waivers</code> never covered it and why the blanket
+"tools/pyhecke — unexplained" bucket hid it behind gram.py's three until the
+audit's buckets were split.</p>
+<p>After qou-cds2 migrated the gram mpmath path, this is the <strong>only</strong> actionable
+convention-C site left in the producer layer: <code>convention-c-producer-audit.py</code>
+reports <code>1 site / 1 file</code>, ACTIONABLE.</p>
+<h2>Why it was not migrated with the rest — measured blast radius</h2>
+<p>Unlike the gram mpmath path (4 consumers, all probes/demos), this reaches
+production. Live callers, excluding <code>_deprecated/</code>:</p>
+<pre><code>computations/mass_table_comprehensive.py:337
+computations/brane_tower_isospin_diagnosis.py:177
+computations/li2q_fbor_expansion_probe.py:174
+computations/probes/adjacent_vs_full_probe.py:276,278,287
+</code></pre>
+<p>Live witnesses naming the path:</p>
+<pre><code>computations/pyhecke-h3-vs-h3a-impact-comparison.witness.json
+computations/hecke-core-symbolic-migration.witness.json
+computations/vhat-per-crossing-chain.witness.json
+computations/p2-5-symbolic-q-audit.witness.json
+computations/rho-k-graded-atomic-mass.witness.json
+</code></pre>
+<p>And it reaches the SHIPPED package: <code>gram.py</code> exports the function in <code>__all__</code>
+(:501) and falls back to this Python implementation (:888-891), which
+<code>hecke_core.py:138</code> and the generated <code>qou-mass/src/qou_mass/_internal/hecke_core.py</code>
+both import.</p>
+<h2>Two gates before touching it</h2>
+<ol>
+<li><strong>The native/Python pair is the qou-j6il shape.</strong> <code>gram.py:888-891</code> dispatches
+to <code>pyhecke_native</code> and falls back to this. qou-j6il was the trap where the
+installed .so returned <code>markov_z(q0) = 0.4993203341836945</code> (C) while its Rust
+source read D. Compare both implementations at q0 BEFORE migrating either, or
+you will migrate one arm of a pair and not know it.</li>
+<li><strong>Order the cascade.</strong> qou-eea0's lesson: producers read each other's
+witnesses, so a stale upstream propagates into a freshly-migrated downstream
+and the downstream output looks clean. Five live witnesses here, at least one
+(<code>rho-k-graded-atomic-mass</code>) in the mass chain.</li>
+</ol>
+<h2>Why this needs sign-off rather than a hygiene pass</h2>
+<p>It moves mass-table numbers. The 2026-08-15 ruling makes D canonical, so the
+DIRECTION is not in question — but the binding channel already got worse on
+aggregate under D (mean |err| 37.39% -> 43.85%, recorded in the ruling audit as
+the anti-fit discipline working as designed), and a mass-table movement should
+be measured and reported deliberately, not arrive as a side effect.</p>
+<hr>
+<h2>2026-08-16 — migrated, and gate 1 found something bigger than a stale site</h2>
+<p><strong>Gate 1 (the <code>qou-j6il</code> shape) fired.</strong> The installed <code>pyhecke_native</code> returns
+<code>markov_z(q₀) = 0.6126880371464652</code> — convention <strong>D</strong>, matching its Rust source,
+so the stale-<code>.so</code> trap itself is resolved. But comparing the two <em>arms of this
+function</em> at q₀ for (Z,N) = (1,0), before any change:</p>
+<table>
+<thead>
+<tr>
+<th>component</th>
+<th>python</th>
+<th>native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sym</code></td>
+<td>1.88038767606</td>
+<td>1.88038780844</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td>−0.537616027272</td>
+<td>−0.537615990711</td>
+</tr>
+<tr>
+<td><strong><code>std</code></strong></td>
+<td><strong>1.14610143246</strong></td>
+<td><strong>1.2824205802</strong></td>
+</tr>
+<tr>
+<td><strong><code>full</code></strong></td>
+<td><strong>0.989007228447</strong></td>
+<td><strong>1.08021529448</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>std</code> is exactly <code>z_mark * a + b</code>, and <code>sym</code>/<code>alt</code> — which never touch <code>z_mark</code> —
+agree to float64 noise. So the divergence tracked the convention precisely.</p>
+<p><strong>And it was not merely native-vs-fallback.</strong> The two import routes are
+permanently split, because <code>hecke_core</code> bypasses the dispatcher:</p>
+<pre><code>computations/substrate/hecke_core.py:132   from pyhecke.atom import (... atom_per_generator_volumes ...)
+</code></pre>
+<ul>
+<li><code>from hecke_core import …</code> — <code>mass_table_comprehensive.py</code>,
+<code>brane_tower_isospin_diagnosis.py</code>, <code>li2q_fbor_expansion_probe.py</code> → the raw
+<strong>Python</strong> implementation → <strong>convention C</strong></li>
+<li><code>from pyhecke.gram import …</code> — <code>probes/adjacent_vs_full_probe.py</code> → native
+dispatch → <strong>convention D</strong></li>
+</ul>
+<p>Two callers of the same named function, getting different physics, decided by
+which module they imported it through. The shipped
+<code>qou-mass/src/qou_mass/_internal/hecke_core.py:131</code> carries the same direct
+import, so the package was on the C route too — and since it imports the real
+library rather than vendoring <code>atom.py</code>, this fix reaches it.</p>
+<p><strong>After the migration the arms converge:</strong> worst |python − native| across
+(1,0), (0,1), (1,1), (2,1), (2,2) and all four components is <strong>1.3e-7</strong> —
+float64 noise.</p>
+<p><code>convention-c-producer-audit.py</code> now reports <strong>ACTIONABLE: 0 sites</strong>. That is a
+measured zero from the detector that scans return forms, closed-form
+specialisations, half-argument reciprocals and registry-derived buckets — not
+the 2026-08-09 "0 actionable" that this campaign spent a week retracting. The
+one remaining closed-form flag, <code>qbeta_5two…probe.py:132 ocneanu_weights</code>, is
+the documented false positive: the file declares <code>t = symbols("t"); q = t**2</code>,
+so the <code>sqrt</code> is its working variable and its <code>z</code> is D.</p>
+<h2>STILL OPEN — the artifact cascade</h2>
+<p>The code is consistent; the artifacts are not yet. Five live witnesses name this
+producer and were generated through the <strong>C</strong> route:</p>
+<pre><code>computations/pyhecke-h3-vs-h3a-impact-comparison.witness.json
+computations/hecke-core-symbolic-migration.witness.json
+computations/vhat-per-crossing-chain.witness.json
+computations/p2-5-symbolic-q-audit.witness.json
+computations/rho-k-graded-atomic-mass.witness.json
+</code></pre>
+<p>Movement is material: per-generator <code>std</code> moves ~+11.9 % at (1,0). Not
+regenerated here — gate 2 (qou-eea0 ordering: producers read each other's
+witnesses, so a stale upstream propagates into a freshly-migrated downstream and
+looks clean) needs a deliberate cascade, and <code>rho-k-graded-atomic-mass</code> is in the
+mass chain. Leaving them stale is taxonomy row 10 and is tracked, not ignored.</p>
+<p>Note also: <code>atom_per_generator_volumes</code> emits a <code>DeprecationWarning</code> for A ≥ 2
+("H_3 weights for an A=2 atom; H_{3A}=6 weights are correct — migrate to
+<code>mass_at_3A_proper.per_generator_V_hat_3A</code>"), so part of this cascade may be
+better served by retiring callers than by regenerating them.</p>
+<hr>
+<h2>CORRECTION 2026-08-16 — the cascade is TWO witnesses, not five</h2>
+<p>I wrote "five live witnesses name this producer and were generated through the C
+route" in the commit and above. <strong>Three of the five are not in the cascade at
+all</strong>, and I would have regenerated them without checking:</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyhecke-h3-vs-h3a-impact-comparison</code></td>
+<td><strong>affected</strong> — <code>pyhecke_h3_vs_h3a_impact_comparison.py:54</code> does <code>from hecke_core import atom_per_generator_volumes</code>, calls it at <code>:92</code>. The C route.</td>
+</tr>
+<tr>
+<td><code>rho-k-graded-atomic-mass</code></td>
+<td><strong>affected</strong> — same import at <code>:54</code>, called at <code>:68</code>. The C route.</td>
+</tr>
+<tr>
+<td><code>vhat-per-crossing-chain</code></td>
+<td><strong>not affected.</strong> Its only hit is a <em>note string</em> at <code>:253</code> naming <code>terms_2_3_atom_per_gen_mpfr_50dps.atom_per_generator_volumes_mpfr</code> — a different function in a different module. It imports <code>_PROTON_G0/_G1</code>, <code>_NEUTRON_G0/_G1</code>, <code>vertex_volume</code> from <code>pyhecke.atom</code> and never touches the changed surface; <code>z_mark</code> is function-local.</td>
+</tr>
+<tr>
+<td><code>hecke-core-symbolic-migration</code></td>
+<td><strong>cannot be regenerated</strong> — its own provenance reads <em>"legacy — no matching producer found; provenance pending manual triage"</em>.</td>
+</tr>
+<tr>
+<td><code>p2-5-symbolic-q-audit</code></td>
+<td><strong>cannot be regenerated</strong> — <code>scriptFile: None</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>The error, and it is the third of its kind today</h3>
+<p>The list came from <code>grep -rl "atom_per_generator_volumes" --include=*.witness.json</code>.
+That matches a <strong>mention</strong>. It does not distinguish:</p>
+<ul>
+<li>a witness whose producer <em>calls</em> the function (2),</li>
+<li>a witness whose producer merely <em>names</em> it in a note (1),</li>
+<li>a witness with <strong>no producer at all</strong> (2).</li>
+</ul>
+<p>Three instances this session of the same disease — <strong>a count taken from a text
+match rather than a dependency check</strong>:</p>
+<ol>
+<li><em>"151 fully coverable"</em> — coverage by numeric match, which is not provenance. Real: 2.</li>
+<li><em>"two mpmath consumers"</em> — grepped <code>tr_m_mp*</code> and missed the <code>gram_matrix_mp</code> callers. Real: 4. (<strong>Under</strong>-count.)</li>
+<li><em>"five stale witnesses"</em> — <code>grep -rl</code> on a name. Real: 2. (<strong>Over</strong>-count.)</li>
+</ol>
+<p>Text matching is wrong in <strong>both directions</strong>, which is why "the grep looked
+about right" is never evidence. The fix each time was the same and is cheap:
+resolve the import, then check the call site.</p>
+<p>Two of the three published counts in this campaign that turned out wrong were
+mine and were caught by me before anyone acted on them; the discipline that
+catches them is checking a suggestion that looks <em>right</em>, not only one that
+looks wrong.</p>
+<hr>
+<h2>CASCADE COMPLETE 2026-08-16 — both C-route consumers regenerated</h2>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyhecke-h3-vs-h3a-impact-comparison</code></td>
+<td>regenerated after <strong>2 h</strong> of compute (D, T, ³He, ⁴He at H₁₂). Ten payload fields moved: <code>max_rel_pct</code> 32.115 → 37.847, <code>max_abs_delta</code> +28.7 %.</td>
+</tr>
+<tr>
+<td><code>rho-k-graded-atomic-mass</code></td>
+<td>regenerated in seconds. All five assertions pass.</td>
+</tr>
+</tbody>
+</table>
+<p>Both verified: <code>scriptHash</code> matches <code>sha256(producer)[:12]</code>, shape guard 1
+modified / 0 collapsed, each diffed against a scratchpad snapshot taken before
+any other command ran.</p>
+<h3>The fit got worse, and that is the honest headline</h3>
+<p><code>rho-k-graded-atomic-mass</code>'s two numeric assertions are <strong>error metrics against
+an expected 0.0</strong>, and both degraded:</p>
+<pre><code>single_gen_mean_abs_err_pct   0.19417797975754 -> 0.31012197793723
+single_gen_max_abs_err_pct    0.29598094064313 -> 0.41310743187684
+</code></pre>
+<p>They still pass, on a tolerance loose enough to absorb it. This matches what the
+ruling audit already records for the binding channel under D (mean |err| 37.39 %
+→ 43.85 %) and the reason it gives: the convention was chosen on a structural
+forcing <strong>against</strong> the aggregate fit. A migration that improved every number
+would have been the surprising outcome.</p>
+<h3>Three sources were conflated in that diff and are separated in the commit</h3>
+<p>Of 68 changed fields: the two error metrics are mine; <code>engineVersion</code> /
+<code>environment.mpmath</code> <code>1.3.0 → 1.4.1</code> is the container (pre-existing — <code>pip install gmpy2</code> reported only gmpy2, and the <em>committed</em> witness is the one from
+the older environment); and <code>m_p_facade_MeV</code> moving <code>938.2720881603788 → 938.2720894273243</code> is a <strong>calibrated facade</strong> shifting at rel 1.35e-11, not the
+CODATA input (<code>M_P_MEV = 938.27208816</code>, unchanged).</p>
+<h3>What this cost, and what it bought — taxonomy row 13</h3>
+<p><code>scriptHash</code> on <code>pyhecke-h3-vs-h3a-impact-comparison</code> read <strong><code>2b01c1d6a433</code>
+before and <code>2b01c1d6a433</code> after</strong>. The producer file never changed; the
+staleness came through <code>pyhecke/atom.py</code>, a <strong>dependency</strong>. So the corpus's
+staleness check answered <em>"current"</em> about a witness that was materially wrong —
+correctly by its own definition, and wrongly in fact.</p>
+<p>That is worse than rows 6 and 10 rather than another instance of them: those are
+a record and an artifact going stale, both catchable by asking a checker. This
+is the <strong>checker</strong> going stale. Recorded as row 13, with the repair — hash the
+transitive import closure, not the entry file — and the interim rule: a matching
+<code>scriptHash</code> is evidence the producer is unchanged, <strong>never</strong> that the witness is
+current.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>y_lambda_at's FIRST call raises global mp.dps 40-&gt;50 via a lazy module-scope import (y_lambda_su_n:269, deliberate) — cache-served straddle since RESOLVED (qou-janf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-janf",
+  "dcterms:title": "y_lambda_at's FIRST call raises global mp.dps 40->50 via a lazy module-scope import (y_lambda_su_n:269, deliberate) — cache-served straddle since RESOLVED",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T11:09:11Z",
+  "dcterms:modified": "2026-08-18T21:09:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-janf--y-lambda-at-raises-global-mpdps-40-50-and-the-old.md"
+  },
+  "dcterms:description": "## Corrected finding (3rd measurement — supersedes the body this bean had)\n\nThe 40 → 50 shift is real, but **both my earlier accounts of the cause were\nwrong, in opposite directions**, and this one is traced rather than inferred.\n\n### What is actually true\n\nTraced with a watcher on every write to `mp.mp.dps`:\n\n```\nfirst write -> dps=50\n    <frozen importlib._bootstrap> _find_and_load_unlocked\n    y_lambda_su_n.py:269 <module>\n    precision.py:125 set_compute_dps\n```\n\n1. **It is a LAZY IMPORT, not the call's arithmetic.** The first\n   `y_lambda_at(...)` pulls `y_lambda_su_n`, whose **module scope** runs\n   `set_compute_dps(50)`.\n2. **It is first-call-only.** Measured: `n=6` first call → 50; `n=6` again →\n   stays 40; `n=3` → stays 40. Once-per-process, not per-call.\n3. **The `set_compute_dps(50)` is DELIBERATE AND CORRECT — do not remove it.**\n   Its own comment says why: it must precede the `mpf()` registry literals or\n   `REG_ZC` / `REG_ZD` are parsed at mpmath's default 15 dps, rounded to 53\n   bits, and are **already wrong when built**. It names\n   `module_const_precision_audit --strict`, which flags exactly those two.\n   This is a **fix** for the `qou-j6gb` module-const defect class, not an\n   instance of it.\n\n### Correction history — three passes, and read this before trusting any of them\n\n| where | claim | verdict |\n|---|---|---|\n| commit `40b89a61d` | 40→50 because importing `q_parameter` pulls `set_compute_dps` | **mechanism right, module wrong** — it is module-scope `set_compute_dps` on import, but in `y_lambda_su_n`, not `q_parameter` |\n| PR #4975 body | \"the effect **does not occur**\" | **wrong** — measured `mp.dps` across an import of the *innocent* module |\n| this bean, 1st body | \"it is the **call**, on the live path — not any import\" | **wrong the other way** — it IS an import, a *lazy* one fired by the first call |\n| this body | lazy import of `y_lambda_su_n`, module-scope, first-call-only | **traced** (stack above) |\n\nMy first bisect missed it because I called `_load_y_lambda_at_q0_witness()`\nexplicitly as step one, which consumed the one-time effect; every later step\nthen showed 40 and looked innocent. A once-per-process side effect is invisible\nto exactly the probe you would reach for first.\n\n### The cache-served straddle has been RESOLVED at the source\n\nThe original body's larger claim — that the cached witness is muon-built and was\nbeing served to proton-anchored callers — **no longer holds**. Measured now:\n\n```\n_Y_LAMBDA_AT_Q0_WITNESS_Q0 = 1.1099785827513808   (PROTON pin)\ngate hit for Q_MP          = True\n```\n\nThe witness has since been regenerated at the proton pin, so the gate hits and\nserves *experimental*-layer data to an *experimental*-layer caller. No straddle.\nThe guard fix (gating on the witness's own recorded q₀ rather than\n`q_parameter.Q`) plus the re-pinned witness together closed it.\n\n## Landed in this bean\n\nDocumentation only — nothing behavioural, because nothing here is broken:\n\n- `wedderburn_jones_markov.y_lambda_at` docstring: the first-call dps side\n  effect, its real cause, why the cause must not be removed, and the concrete\n  consequence (a producer declaring 40 records `compute_dps: 50`).\n- `substrate/_precision` docstring: **importing it does not set `mp.dps`** —\n  measured, it stays at mpmath's default 15. Requested twice by the #5023\n  sibling; closes their half. Both directions noted together, since they\n  present identically (\"the number looks fine, at the wrong precision\").\n\n## Not done here\n\n**Making `y_lambda_at` restore the caller's dps.** Tempting, but it is a\nbehavioural change with witness churn: producers that currently finish at 50\nwould drop to 40 and their recorded values would move. That deserves its own\nscoped change, not a drive-by on a documentation bean.\n\n## Item 2 (audit which witnesses were cache-served) — downgraded, with the reason\n\nI called this \"the one with reach\". It is worth less than I said:\n\n- The straddle it was chasing is **resolved at the source** (above), so the\n  ideal-layer-under-experimental-heading hazard is closed going forward.\n- `qou-j6gb` has since landed a **gate** for the causally-related defect\n  (module-scope `mpf` built before precision is raised, now in\n  `precision-gates.sh`'s `GATES` array).\n- My proposed tell — \"recorded `compute_dps` differs from declared `mp.dps`\" —\n  returned **74** witnesses on a raw pass. That is high-recall: as this very\n  bean shows, a deliberate module-scope raise produces the mismatch with\n  nothing wrong. Publishing 74 as a defect count would repeat the error this\n  bean is about.\n- The #5022 sibling adds a real refinement: `qbeta-c3-phib-saddle-state-integral`\n  and `qbeta-c3-qstar-k31-repin` record both anchors in `data` with **no\n  top-level `q0Anchor`**, so an anchor-key scan misses them. Any formalised\n  audit needs that second tell too.\n\nHonest next step if anyone picks it up: intersect the 74 against `qou-j6gb`'s\ncoverage and against the top-level-`q0Anchor` scan, and triage the residue by\nhand. Do not report the raw count."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-janf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>y_lambda_at's FIRST call raises global mp.dps 40-&gt;50 via a lazy module-scope import (y_lambda_su_n:269, deliberate) — cache-served straddle since RESOLVED</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-janf--y-lambda-at-raises-global-mpdps-40-50-and-the-old.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-janf--y-lambda-at-raises-global-mpdps-40-50-and-the-old.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-janf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T11:09:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-18T21:09:59Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Corrected finding (3rd measurement — supersedes the body this bean had)</h2>
+<p>The 40 → 50 shift is real, but <strong>both my earlier accounts of the cause were
+wrong, in opposite directions</strong>, and this one is traced rather than inferred.</p>
+<h3>What is actually true</h3>
+<p>Traced with a watcher on every write to <code>mp.mp.dps</code>:</p>
+<pre><code>first write -> dps=50
+    &#x3C;frozen importlib._bootstrap> _find_and_load_unlocked
+    y_lambda_su_n.py:269 &#x3C;module>
+    precision.py:125 set_compute_dps
+</code></pre>
+<ol>
+<li><strong>It is a LAZY IMPORT, not the call's arithmetic.</strong> The first
+<code>y_lambda_at(...)</code> pulls <code>y_lambda_su_n</code>, whose <strong>module scope</strong> runs
+<code>set_compute_dps(50)</code>.</li>
+<li><strong>It is first-call-only.</strong> Measured: <code>n=6</code> first call → 50; <code>n=6</code> again →
+stays 40; <code>n=3</code> → stays 40. Once-per-process, not per-call.</li>
+<li><strong>The <code>set_compute_dps(50)</code> is DELIBERATE AND CORRECT — do not remove it.</strong>
+Its own comment says why: it must precede the <code>mpf()</code> registry literals or
+<code>REG_ZC</code> / <code>REG_ZD</code> are parsed at mpmath's default 15 dps, rounded to 53
+bits, and are <strong>already wrong when built</strong>. It names
+<code>module_const_precision_audit --strict</code>, which flags exactly those two.
+This is a <strong>fix</strong> for the <code>qou-j6gb</code> module-const defect class, not an
+instance of it.</li>
+</ol>
+<h3>Correction history — three passes, and read this before trusting any of them</h3>
+<table>
+<thead>
+<tr>
+<th>where</th>
+<th>claim</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>commit <code>40b89a61d</code></td>
+<td>40→50 because importing <code>q_parameter</code> pulls <code>set_compute_dps</code></td>
+<td><strong>mechanism right, module wrong</strong> — it is module-scope <code>set_compute_dps</code> on import, but in <code>y_lambda_su_n</code>, not <code>q_parameter</code></td>
+</tr>
+<tr>
+<td>PR #4975 body</td>
+<td>"the effect <strong>does not occur</strong>"</td>
+<td><strong>wrong</strong> — measured <code>mp.dps</code> across an import of the <em>innocent</em> module</td>
+</tr>
+<tr>
+<td>this bean, 1st body</td>
+<td>"it is the <strong>call</strong>, on the live path — not any import"</td>
+<td><strong>wrong the other way</strong> — it IS an import, a <em>lazy</em> one fired by the first call</td>
+</tr>
+<tr>
+<td>this body</td>
+<td>lazy import of <code>y_lambda_su_n</code>, module-scope, first-call-only</td>
+<td><strong>traced</strong> (stack above)</td>
+</tr>
+</tbody>
+</table>
+<p>My first bisect missed it because I called <code>_load_y_lambda_at_q0_witness()</code>
+explicitly as step one, which consumed the one-time effect; every later step
+then showed 40 and looked innocent. A once-per-process side effect is invisible
+to exactly the probe you would reach for first.</p>
+<h3>The cache-served straddle has been RESOLVED at the source</h3>
+<p>The original body's larger claim — that the cached witness is muon-built and was
+being served to proton-anchored callers — <strong>no longer holds</strong>. Measured now:</p>
+<pre><code>_Y_LAMBDA_AT_Q0_WITNESS_Q0 = 1.1099785827513808   (PROTON pin)
+gate hit for Q_MP          = True
+</code></pre>
+<p>The witness has since been regenerated at the proton pin, so the gate hits and
+serves <em>experimental</em>-layer data to an <em>experimental</em>-layer caller. No straddle.
+The guard fix (gating on the witness's own recorded q₀ rather than
+<code>q_parameter.Q</code>) plus the re-pinned witness together closed it.</p>
+<h2>Landed in this bean</h2>
+<p>Documentation only — nothing behavioural, because nothing here is broken:</p>
+<ul>
+<li><code>wedderburn_jones_markov.y_lambda_at</code> docstring: the first-call dps side
+effect, its real cause, why the cause must not be removed, and the concrete
+consequence (a producer declaring 40 records <code>compute_dps: 50</code>).</li>
+<li><code>substrate/_precision</code> docstring: <strong>importing it does not set <code>mp.dps</code></strong> —
+measured, it stays at mpmath's default 15. Requested twice by the #5023
+sibling; closes their half. Both directions noted together, since they
+present identically ("the number looks fine, at the wrong precision").</li>
+</ul>
+<h2>Not done here</h2>
+<p><strong>Making <code>y_lambda_at</code> restore the caller's dps.</strong> Tempting, but it is a
+behavioural change with witness churn: producers that currently finish at 50
+would drop to 40 and their recorded values would move. That deserves its own
+scoped change, not a drive-by on a documentation bean.</p>
+<h2>Item 2 (audit which witnesses were cache-served) — downgraded, with the reason</h2>
+<p>I called this "the one with reach". It is worth less than I said:</p>
+<ul>
+<li>The straddle it was chasing is <strong>resolved at the source</strong> (above), so the
+ideal-layer-under-experimental-heading hazard is closed going forward.</li>
+<li><code>qou-j6gb</code> has since landed a <strong>gate</strong> for the causally-related defect
+(module-scope <code>mpf</code> built before precision is raised, now in
+<code>precision-gates.sh</code>'s <code>GATES</code> array).</li>
+<li>My proposed tell — "recorded <code>compute_dps</code> differs from declared <code>mp.dps</code>" —
+returned <strong>74</strong> witnesses on a raw pass. That is high-recall: as this very
+bean shows, a deliberate module-scope raise produces the mismatch with
+nothing wrong. Publishing 74 as a defect count would repeat the error this
+bean is about.</li>
+<li>The #5022 sibling adds a real refinement: <code>qbeta-c3-phib-saddle-state-integral</code>
+and <code>qbeta-c3-qstar-k31-repin</code> record both anchors in <code>data</code> with <strong>no
+top-level <code>q0Anchor</code></strong>, so an anchor-key scan misses them. Any formalised
+audit needs that second tell too.</li>
+</ul>
+<p>Honest next step if anyone picks it up: intersect the 74 against <code>qou-j6gb</code>'s
+coverage and against the top-level-<code>q0Anchor</code> scan, and triage the residue by
+hand. Do not report the raw count.</p>
+
+</section>
+</body>
+</html>

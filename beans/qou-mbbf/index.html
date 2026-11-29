@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The A+1 component law: the atom word's Markov closure misses every census carrier, and 7db032fb48 did NOT invalidate that (qou-mbbf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mbbf",
+  "dcterms:title": "The A+1 component law: the atom word's Markov closure misses every census carrier, and 7db032fb48 did NOT invalidate that",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T15:47:03Z",
+  "dcterms:modified": "2026-11-29T10:24:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mbbf--the-a1-component-law-the-atom-words-markov-closure.md"
+  },
+  "dcterms:description": "## What was asked, and what I nearly got wrong\n\nThe question was \"where is the EM-linking arc (`qou-o6ml`)\". That arc closed its\nroute (2) on a refutation recorded in `he4-link-volume-braid-closure.witness.json`:\nthe Markov closure of the canonical atomic braid word gives **4** components at\nA = 3, where the census-assigned binding carriers have **1** (`8_11`, for 3H) and\n**3** (`L6a4` = Borromean, for 3He). The bean states it as *\"refuted at the two\nisotopes where the answer is checkable\"*.\n\n**That witness is dated 2026-07-04, and its import cone changed after it.** The\nchain is `he4_link_volume_braid_closure` -> `canonical_braid_crossings.atom_canonical_crossings`\n-> `mass_at_3A_proper.atom_braid_word_3A`, and commit `7db032fb48` (2026-09-05)\nchanged that word's default `intra_order` to `\"borromean\"`, so each nucleon's\nconfinement core became the alternating `(s0 s1^-1)^3`. The same change moved\n`tr_M(p)` by 45 % and `tr_M(n)` by 52 % and left >= 8 committed witnesses carrying\nthe retired values (bean `qou-sikd`).\n\nSo the natural conclusion -- and the one I was writing -- is that the arc's closing\nmeasurement is stale, which would reopen route (2).\n\n## MEASURED, AND THE CONCLUSION IS THE OPPOSITE\n\n`computations/probes/atom_closure_component_count_probe.py`, 5/5:\n\n```\nisotope   A intra_order  letters strands comps\n2H        2 borromean         23       6     3\n2H        2 grouped           23       6     3\n3H        3 borromean         35       9     4\n3H        3 grouped           35       9     4\n3He       3 borromean         35       9     4\n3He       3 grouped           35       9     4\n4He       4 borromean         47      12     5\n4He       4 grouped           47      12     5\n6Li       6 borromean         71      18     7\n6Li       6 grouped           71      18     7\n```\n\nThe two words **are** genuinely different (asserted, so the invariance below is\nnot vacuous -- the `: True := trivial` shape that produced four vacuous\ndeclarations in `QOU.MobiusEnergy`). The component count is **identical** under\nboth. So the refutation's load-bearing half is **NOT stale**, and re-running it\nwould have changed nothing.\n\n**Why it cannot be stale**, which is the reusable half: the closure's component\ncount is the orbit count of the permutation the braid induces on its strands, and\n**crossing sign does not enter it**. The two intra-orderings differ in sign pattern\nand letter order within each nucleon's core, not in which transpositions occur. So\nno re-ordering of this kind can move the count. That is a structural reason, not\nan empirical coincidence over four isotopes.\n\n## AND IT IS STRONGER THAN THE ARC BEAN STATES\n\nNot two isotopes -- **every** A tested: the closure has exactly `A + 1` components\non `3A` strands, at A = 2, 3, 4, 6, under both orderings. A 4-component closure is\nnot a 1-component knot (`8_11`) and not a 3-component link (`L6a4`), and no re-run\nat any word ordering makes it one. The census carriers are 1 and 3 components; the\nclosure is `A + 1`; the two families agree at **no** A (`A + 1 = 3` needs A = 2,\nwhere the assigned carrier is the Hopf link and Owner Ruling A says the deuteron\nbinding is not a volume term anyway).\n\n## SCOPE -- read this before citing it\n\n**Scope (b) on the component count**, invariant cited: the orbit count of the\ninduced permutation is a topological invariant of the closure and is insensitive\nto crossing sign. This is a structural exclusion of *this* identification, not of\nknot energy, not of route (2)'s machinery, and not of the census assignment's own\ncorrectness (`qou-5vhf` handles that separately, and independently finds it an\nadmitted AME-driven fit).\n\n**NOT re-measured**: the witness's `geometric: no` and `Vol: 0` rows. `snappy` and\n`spherogram` are absent in this container, so those are neither confirmed nor\ndenied here. The component count alone is decisive for the identification question,\nwhich is why this probe does not need them.\n\n**NOT claimed**: that `A + 1` is the *wrong* answer. It is wrong for the census\ncarriers. Whether a nucleus should close to a `A + 1`-component link at all is the\nopen question -- and it is the more interesting reading of this result, since the\ncensus assignment is itself an admitted fit that the owner ruled out on 2026-09-08\n(`qou-ales`). Two objects disagree and only one of them was ever derived.\n\n## Cross-links\n\n- `qou-o6ml` -- the arc; its route (2) closure rests on this measurement. It has\n  **zero** mention of `qou-ales` or the 2026-09-08 gamma-gamma ruling, so it is\n  blind to its own successor.\n- `qou-sikd` -- the same `7db032fb48` change, on the trace side, where it *did*\n  invalidate the recorded numbers. Same commit, opposite verdict: worth holding\n  both, because \"the element changed\" is not by itself an answer about any\n  particular quantity.\n- `qou-5vhf` -- carriers are an admitted AME-driven census search.\n- `qou-ales` -- the owner's replacement selection route (gamma-gamma + confinement\n  SDP), now at step 10.\n\n## 2026-09-13 (later) — THE CARRIER QUESTION IS ANSWERED BY MEASUREMENT, not left to the owner\n\nThe entry above closed with *\"whether a nucleus should close to an `A + 1`-component\nlink at all is the open question\"* and named one missing input: **is the closure\nhyperbolic?** I could not get it — `snappy`/`spherogram` were absent. They\n`pip install` cleanly (`snappy 3.3.2`, `spherogram 2.4.1`); the assumption that\nthey were unavailable was never tested.\n\n`computations/probes/atom_closure_geometry_probe.py`, 5/5, calibrated against\n`Vol(4_1) = 2.0298832128` before trusting any of its output:\n\n**Every ATOM is non-geometric with volume exactly 0, in all SIX settings** — both\nintra-orderings crossed with all three averaging modes (`averaged -> +sigma`,\n`-> -sigma`, `-> drop`). 3H, 3He and 4He all return `contains degenerate\ntetrahedra` on 12/12 randomised attempts.\n\nSo the 2026-07-04 witness's atom rows **reproduce exactly under the live word**,\nand the option of promoting the `A + 1` closure to a binding carrier is not an\nowner judgement call — it is **closed by measurement**. The closure has no\nhyperbolic volume, so it cannot feed the volume-based binding route at all.\nRetiring the census assignment in its favour would not re-base the binding\nnumbers; it would delete their input.\n\n**What that leaves for `qou-o6ml`.** The census carrier survives as the framework's\nbinding input by default — but it survives as an object the owner ruled out as a\nSELECTION mechanism (2026-09-08) with no derived replacement available from this\ndirection. That is a sharper statement of the arc's blocker than \"which of two\nobjects is the target\": there is only one candidate, and it is the fitted one.\nThe `A + 1` closure is not a rival; it is not a carrier at all.\n\n## By-product: two rows of the producer's own baked table are stale\n\nThe NUCLEON rows flipped. Under the live `\"borromean\"` word the proton and\nneutron closures are **hyperbolic in all three modes**, where the baked\n`CLOSURE` dict records `geometric: False, vol 0.0` — and the producer's comment\n*\"Every mode gives the same non-geometric outcome\"* is now false for them. It\nholds under `\"grouped\"`, which reproduces the baked table exactly, all five rows.\n\n🛑 The volume is **mode-dependent** (proton 9.966512 / 11.942872 / 10.215606 —\na 2x spread), so it is NOT a derived nucleon volume and must not be quoted as\none. Only the qualitative flip is mode-independent. Filed as `qou-v5sr`, not\nfixed — it is a producer-output change gated by the ask-first rule, and it is\nthe same commit and the same open question as `qou-sikd`.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mbbf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The A+1 component law: the atom word's Markov closure misses every census carrier, and 7db032fb48 did NOT invalidate that</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mbbf--the-a1-component-law-the-atom-words-markov-closure.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mbbf--the-a1-component-law-the-atom-words-markov-closure.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mbbf</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T15:47:03Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was asked, and what I nearly got wrong</h2>
+<p>The question was "where is the EM-linking arc (<code>qou-o6ml</code>)". That arc closed its
+route (2) on a refutation recorded in <code>he4-link-volume-braid-closure.witness.json</code>:
+the Markov closure of the canonical atomic braid word gives <strong>4</strong> components at
+A = 3, where the census-assigned binding carriers have <strong>1</strong> (<code>8_11</code>, for 3H) and
+<strong>3</strong> (<code>L6a4</code> = Borromean, for 3He). The bean states it as <em>"refuted at the two
+isotopes where the answer is checkable"</em>.</p>
+<p><strong>That witness is dated 2026-07-04, and its import cone changed after it.</strong> The
+chain is <code>he4_link_volume_braid_closure</code> -> <code>canonical_braid_crossings.atom_canonical_crossings</code>
+-> <code>mass_at_3A_proper.atom_braid_word_3A</code>, and commit <code>7db032fb48</code> (2026-09-05)
+changed that word's default <code>intra_order</code> to <code>"borromean"</code>, so each nucleon's
+confinement core became the alternating <code>(s0 s1^-1)^3</code>. The same change moved
+<code>tr_M(p)</code> by 45 % and <code>tr_M(n)</code> by 52 % and left >= 8 committed witnesses carrying
+the retired values (bean <code>qou-sikd</code>).</p>
+<p>So the natural conclusion -- and the one I was writing -- is that the arc's closing
+measurement is stale, which would reopen route (2).</p>
+<h2>MEASURED, AND THE CONCLUSION IS THE OPPOSITE</h2>
+<p><code>computations/probes/atom_closure_component_count_probe.py</code>, 5/5:</p>
+<pre><code>isotope   A intra_order  letters strands comps
+2H        2 borromean         23       6     3
+2H        2 grouped           23       6     3
+3H        3 borromean         35       9     4
+3H        3 grouped           35       9     4
+3He       3 borromean         35       9     4
+3He       3 grouped           35       9     4
+4He       4 borromean         47      12     5
+4He       4 grouped           47      12     5
+6Li       6 borromean         71      18     7
+6Li       6 grouped           71      18     7
+</code></pre>
+<p>The two words <strong>are</strong> genuinely different (asserted, so the invariance below is
+not vacuous -- the <code>: True := trivial</code> shape that produced four vacuous
+declarations in <code>QOU.MobiusEnergy</code>). The component count is <strong>identical</strong> under
+both. So the refutation's load-bearing half is <strong>NOT stale</strong>, and re-running it
+would have changed nothing.</p>
+<p><strong>Why it cannot be stale</strong>, which is the reusable half: the closure's component
+count is the orbit count of the permutation the braid induces on its strands, and
+<strong>crossing sign does not enter it</strong>. The two intra-orderings differ in sign pattern
+and letter order within each nucleon's core, not in which transpositions occur. So
+no re-ordering of this kind can move the count. That is a structural reason, not
+an empirical coincidence over four isotopes.</p>
+<h2>AND IT IS STRONGER THAN THE ARC BEAN STATES</h2>
+<p>Not two isotopes -- <strong>every</strong> A tested: the closure has exactly <code>A + 1</code> components
+on <code>3A</code> strands, at A = 2, 3, 4, 6, under both orderings. A 4-component closure is
+not a 1-component knot (<code>8_11</code>) and not a 3-component link (<code>L6a4</code>), and no re-run
+at any word ordering makes it one. The census carriers are 1 and 3 components; the
+closure is <code>A + 1</code>; the two families agree at <strong>no</strong> A (<code>A + 1 = 3</code> needs A = 2,
+where the assigned carrier is the Hopf link and Owner Ruling A says the deuteron
+binding is not a volume term anyway).</p>
+<h2>SCOPE -- read this before citing it</h2>
+<p><strong>Scope (b) on the component count</strong>, invariant cited: the orbit count of the
+induced permutation is a topological invariant of the closure and is insensitive
+to crossing sign. This is a structural exclusion of <em>this</em> identification, not of
+knot energy, not of route (2)'s machinery, and not of the census assignment's own
+correctness (<code>qou-5vhf</code> handles that separately, and independently finds it an
+admitted AME-driven fit).</p>
+<p><strong>NOT re-measured</strong>: the witness's <code>geometric: no</code> and <code>Vol: 0</code> rows. <code>snappy</code> and
+<code>spherogram</code> are absent in this container, so those are neither confirmed nor
+denied here. The component count alone is decisive for the identification question,
+which is why this probe does not need them.</p>
+<p><strong>NOT claimed</strong>: that <code>A + 1</code> is the <em>wrong</em> answer. It is wrong for the census
+carriers. Whether a nucleus should close to a <code>A + 1</code>-component link at all is the
+open question -- and it is the more interesting reading of this result, since the
+census assignment is itself an admitted fit that the owner ruled out on 2026-09-08
+(<code>qou-ales</code>). Two objects disagree and only one of them was ever derived.</p>
+<h2>Cross-links</h2>
+<ul>
+<li><code>qou-o6ml</code> -- the arc; its route (2) closure rests on this measurement. It has
+<strong>zero</strong> mention of <code>qou-ales</code> or the 2026-09-08 gamma-gamma ruling, so it is
+blind to its own successor.</li>
+<li><code>qou-sikd</code> -- the same <code>7db032fb48</code> change, on the trace side, where it <em>did</em>
+invalidate the recorded numbers. Same commit, opposite verdict: worth holding
+both, because "the element changed" is not by itself an answer about any
+particular quantity.</li>
+<li><code>qou-5vhf</code> -- carriers are an admitted AME-driven census search.</li>
+<li><code>qou-ales</code> -- the owner's replacement selection route (gamma-gamma + confinement
+SDP), now at step 10.</li>
+</ul>
+<h2>2026-09-13 (later) — THE CARRIER QUESTION IS ANSWERED BY MEASUREMENT, not left to the owner</h2>
+<p>The entry above closed with <em>"whether a nucleus should close to an <code>A + 1</code>-component
+link at all is the open question"</em> and named one missing input: <strong>is the closure
+hyperbolic?</strong> I could not get it — <code>snappy</code>/<code>spherogram</code> were absent. They
+<code>pip install</code> cleanly (<code>snappy 3.3.2</code>, <code>spherogram 2.4.1</code>); the assumption that
+they were unavailable was never tested.</p>
+<p><code>computations/probes/atom_closure_geometry_probe.py</code>, 5/5, calibrated against
+<code>Vol(4_1) = 2.0298832128</code> before trusting any of its output:</p>
+<p><strong>Every ATOM is non-geometric with volume exactly 0, in all SIX settings</strong> — both
+intra-orderings crossed with all three averaging modes (<code>averaged -> +sigma</code>,
+<code>-> -sigma</code>, <code>-> drop</code>). 3H, 3He and 4He all return <code>contains degenerate tetrahedra</code> on 12/12 randomised attempts.</p>
+<p>So the 2026-07-04 witness's atom rows <strong>reproduce exactly under the live word</strong>,
+and the option of promoting the <code>A + 1</code> closure to a binding carrier is not an
+owner judgement call — it is <strong>closed by measurement</strong>. The closure has no
+hyperbolic volume, so it cannot feed the volume-based binding route at all.
+Retiring the census assignment in its favour would not re-base the binding
+numbers; it would delete their input.</p>
+<p><strong>What that leaves for <code>qou-o6ml</code>.</strong> The census carrier survives as the framework's
+binding input by default — but it survives as an object the owner ruled out as a
+SELECTION mechanism (2026-09-08) with no derived replacement available from this
+direction. That is a sharper statement of the arc's blocker than "which of two
+objects is the target": there is only one candidate, and it is the fitted one.
+The <code>A + 1</code> closure is not a rival; it is not a carrier at all.</p>
+<h2>By-product: two rows of the producer's own baked table are stale</h2>
+<p>The NUCLEON rows flipped. Under the live <code>"borromean"</code> word the proton and
+neutron closures are <strong>hyperbolic in all three modes</strong>, where the baked
+<code>CLOSURE</code> dict records <code>geometric: False, vol 0.0</code> — and the producer's comment
+<em>"Every mode gives the same non-geometric outcome"</em> is now false for them. It
+holds under <code>"grouped"</code>, which reproduces the baked table exactly, all five rows.</p>
+<p>🛑 The volume is <strong>mode-dependent</strong> (proton 9.966512 / 11.942872 / 10.215606 —
+a 2x spread), so it is NOT a derived nucleon volume and must not be quoted as
+one. Only the qualitative flip is mode-independent. Filed as <code>qou-v5sr</code>, not
+fixed — it is a producer-output change gated by the ask-first rule, and it is
+the same commit and the same open question as <code>qou-sikd</code>.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

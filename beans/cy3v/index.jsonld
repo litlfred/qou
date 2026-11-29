@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cy3v",
+  "dcterms:title": "de-axiom FrobeniusSelfDuality — instantiate τ with real Markov trace + non-degeneracy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:10:20Z",
+  "dcterms:modified": "2026-07-06T04:37:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cy3v--de-axiom-frobeniusselfduality-instantiate-%CF%84-with.md"
+  },
+  "dcterms:description": "MED. Wire τ to the real Markov trace; MathlibExt/FrobeniusInnerProduct may supply non-degeneracy."
+}

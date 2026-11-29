@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strong_unified_binding_probe inverts all three AME anchors and its verdict claims 1ppq; mba-step09b cites it as where B_unified lives (qou-kjik)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kjik",
+  "dcterms:title": "strong_unified_binding_probe inverts all three AME anchors and its verdict claims 1ppq; mba-step09b cites it as where B_unified lives",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-19T06:32:38Z",
+  "dcterms:modified": "2026-11-24T09:44:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kjik--strong-unified-binding-probe-inverts-all-three-ame.md"
+  },
+  "dcterms:description": "## Found while scoping `tbl:unified-iterative-correction-table-data` (bean `qou-ypq6`, PR #7439)\n\nHunting that table's producer, the one live lead was\n`content/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.md:44-48`,\na correction landed 2026-08-25 (PR #5765):\n\n> `computations.mass_binding_dashboard._row` ... has ZERO occurrences of\n> `B_unified` -- the `B_unified` model lives in\n> `computations/probes/strong_unified_binding_probe.py`, which emits no witness.\n\nThat correction is right that the old pointer was wrong. What it points at\ninstead is a **different object**, and reading it is the finding.\n\n## The probe's accuracy is an arithmetic identity, not a result\n\n`computations/probes/strong_unified_binding_probe.py` (55 lines, last touched\n2026-09-04). Lines 29-32 solve all three weights out of the AME table it is\nthen scored against:\n\n```python\nw_2 = AME_B[\"D\"] / (M_E * a_D(2))\nB_3_avg = (AME_B[\"T\"] + AME_B[\"3He\"]) / 2\nw_3 = (B_3_avg - M_E * a_D(2) * w_2) / (M_E * a_D(3))\nw_4 = (AME_B[\"4He\"] - M_E * (a_D(2) * w_2 + a_D(3) * w_3)) / (M_E * a_D(4))\n```\n\nSubstituting back into the scoring loop (lines 41-46):\n\n| row | `B_unified` | `err` |\n|---|---|---|\n| D (A=2) | `= AME_B[\"D\"]` identically | **0 by construction** |\n| T, 3He (A=3) | `= B_3_avg` identically | `+/-` half the T-3He split, by construction |\n| 4He (A=4) | `= AME_B[\"4He\"]` identically | **0 by construction** |\n\nThree free parameters solved against four data points. The source says so in\nits own words -- *\"We reverse-evaluate the required sequence to show the exact\nscale rule closure\"* -- and then the verdict block (lines 49-52) says the\nopposite:\n\n> The mass gaps are completely closed. ... to yield 1ppq accuracy for the\n> strong sector.\n\nThere is no closure and no 1 ppQ. There is `x - x = 0`.\n\n## The two \"derived\" inputs the verdict credits are never used\n\n`na_stokes_gluonic = 3` and `na_stokes_residual = 2.5` are assigned at lines\n20-21, printed at 23-24, and **appear nowhere else in the file**. They do not\nenter `w_2`/`w_3`/`w_4` and they do not enter `B_unified`. The verdict\nattributes the closure to them specifically (\"the exact NA-Stokes generating\nfunction anchors (3 and 2.5) feed the q-difference recursion\"). They feed\nnothing. Decorative provenance on a tautology is worse than no provenance:\nit makes the fit look derived.\n\n## Two smaller defects in the same file\n\n- `mp.mpf(2.5)` (line 21) is `mpf(<float literal>)`, one of the three\n  source-level gates in `scripts/precision-gates.sh`. Cosmetic here only\n  because the value is never consumed.\n- `import json` (line 5) is unused.\n\n## Why this is not the UIC table's producer either\n\nConfirms the `qou-ypq6` negative from the other side. This object is not\n`tbl:unified-iterative-correction-table-data`'s:\n\n- **Its D row is 2.2246 MeV (= AME) by construction; the table's D row is\n  `-16.45`.** Not a discrepancy to reconcile -- opposite constructions.\n- It spans **four** atoms (D, T, 3He, 4He); the table has **seven**\n  (D, 4He, 14C, 20Ne, 28Si, 40Ca, 208Pb) and none of T / 3He.\n- It has no `B_dedi` column and no per-lambda sum.\n\nSo `qou-ypq6` stays open and unaffected; this is a sibling finding, not its\nanswer.\n\n## What is open, and what is NOT being proposed\n\nOpen: (1) whether `mba-step09b`'s Python-API pointer should name this probe at\nall, given it is a fit; (2) whether the probe should carry a banner saying its\n`err` column is identically zero by construction, or be retired.\n\n**Not proposed here:** deleting or rewriting the probe. Under the 2026-09-07\nASK-THE-OWNER directive this is neither exemption -- it does not increase\nprecision and the corpus does not already fix the answer -- and\n`mba-step09b` sits under the mandatory appendix-sync rule, so an edit there\nis a contract change. Measured and recorded; the change is the owner's call.\n\nAn honest negative result is worth keeping. The defect is the **verdict text**\nand the **citation**, not the existence of an anchor-inversion experiment.\n\n## Ported to the authoritative store 2026-11-20, and re-verified before porting\n\nThis bean existed only on the branch of PR #7439, which was closed on 2026-11-15\nduring the cleanup of PRs left by idle sessions -- its closing comment gives the\nreason (\"it edits content/ files that have since moved\") and invites exactly this:\n\"If beans qou-5eg1, kjik and tv74 are still wanted, they can be ported to\nbeans/defs/ separately.\" The bean store is now the branch-mounted\n`cat/cat-harness/beans`, which is gitignored on main, so this is a store write\nrather than a repo commit.\n\nPaths in the body above predate the `content/` -> `folio/` tree rename\n(2026-09-27) and the `.beans/` -> `beans/defs/` move; read `content/...` as\n`folio/...`. The findings themselves were re-checked against main at\n`cacbddcffb1` and hold.\n\nThe two owner-selected fixes this bean carried are re-landed in\nhttps://github.com/litlfred/qou/pull/8560.\n\n**Re-verified 2026-11-20 against main `cacbddcffb1`**, on a file byte-identical\nto the one originally read: `w_2` at `:29`, `B_3_avg`/`w_3` at `:30-31`, `w_4`\nat `:32`, the \"reverse-evaluate the required sequence\" comment at `:26-28`,\n`na_stokes_gluonic`/`na_stokes_residual` assigned at `:19-20` and printed at\n`:23-24` and occurring nowhere else, **0** importers, **0** occurrences of\n`witness`. The banner and the `mba-step09b` re-correction are in #8560; the\nprobe's code is deliberately untouched.\n\n**Stays open** per rule 13a: whether the appendix should point somewhere else\nentirely is unresolved, and nobody has established what it *should* name.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-trd0`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-kjik/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>strong_unified_binding_probe inverts all three AME anchors and its verdict claims 1ppq; mba-step09b cites it as where B_unified lives</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kjik--strong-unified-binding-probe-inverts-all-three-ame.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kjik--strong-unified-binding-probe-inverts-all-three-ame.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kjik</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-19T06:32:38Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:44:23Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Found while scoping <code>tbl:unified-iterative-correction-table-data</code> (bean <code>qou-ypq6</code>, PR #7439)</h2>
+<p>Hunting that table's producer, the one live lead was
+<code>content/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.md:44-48</code>,
+a correction landed 2026-08-25 (PR #5765):</p>
+<blockquote>
+<p><code>computations.mass_binding_dashboard._row</code> ... has ZERO occurrences of
+<code>B_unified</code> -- the <code>B_unified</code> model lives in
+<code>computations/probes/strong_unified_binding_probe.py</code>, which emits no witness.</p>
+</blockquote>
+<p>That correction is right that the old pointer was wrong. What it points at
+instead is a <strong>different object</strong>, and reading it is the finding.</p>
+<h2>The probe's accuracy is an arithmetic identity, not a result</h2>
+<p><code>computations/probes/strong_unified_binding_probe.py</code> (55 lines, last touched
+2026-09-04). Lines 29-32 solve all three weights out of the AME table it is
+then scored against:</p>
+<pre><code class="language-python">w_2 = AME_B["D"] / (M_E * a_D(2))
+B_3_avg = (AME_B["T"] + AME_B["3He"]) / 2
+w_3 = (B_3_avg - M_E * a_D(2) * w_2) / (M_E * a_D(3))
+w_4 = (AME_B["4He"] - M_E * (a_D(2) * w_2 + a_D(3) * w_3)) / (M_E * a_D(4))
+</code></pre>
+<p>Substituting back into the scoring loop (lines 41-46):</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th><code>B_unified</code></th>
+<th><code>err</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D (A=2)</td>
+<td><code>= AME_B["D"]</code> identically</td>
+<td><strong>0 by construction</strong></td>
+</tr>
+<tr>
+<td>T, 3He (A=3)</td>
+<td><code>= B_3_avg</code> identically</td>
+<td><code>+/-</code> half the T-3He split, by construction</td>
+</tr>
+<tr>
+<td>4He (A=4)</td>
+<td><code>= AME_B["4He"]</code> identically</td>
+<td><strong>0 by construction</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three free parameters solved against four data points. The source says so in
+its own words -- <em>"We reverse-evaluate the required sequence to show the exact
+scale rule closure"</em> -- and then the verdict block (lines 49-52) says the
+opposite:</p>
+<blockquote>
+<p>The mass gaps are completely closed. ... to yield 1ppq accuracy for the
+strong sector.</p>
+</blockquote>
+<p>There is no closure and no 1 ppQ. There is <code>x - x = 0</code>.</p>
+<h2>The two "derived" inputs the verdict credits are never used</h2>
+<p><code>na_stokes_gluonic = 3</code> and <code>na_stokes_residual = 2.5</code> are assigned at lines
+20-21, printed at 23-24, and <strong>appear nowhere else in the file</strong>. They do not
+enter <code>w_2</code>/<code>w_3</code>/<code>w_4</code> and they do not enter <code>B_unified</code>. The verdict
+attributes the closure to them specifically ("the exact NA-Stokes generating
+function anchors (3 and 2.5) feed the q-difference recursion"). They feed
+nothing. Decorative provenance on a tautology is worse than no provenance:
+it makes the fit look derived.</p>
+<h2>Two smaller defects in the same file</h2>
+<ul>
+<li><code>mp.mpf(2.5)</code> (line 21) is <code>mpf(&#x3C;float literal>)</code>, one of the three
+source-level gates in <code>scripts/precision-gates.sh</code>. Cosmetic here only
+because the value is never consumed.</li>
+<li><code>import json</code> (line 5) is unused.</li>
+</ul>
+<h2>Why this is not the UIC table's producer either</h2>
+<p>Confirms the <code>qou-ypq6</code> negative from the other side. This object is not
+<code>tbl:unified-iterative-correction-table-data</code>'s:</p>
+<ul>
+<li><strong>Its D row is 2.2246 MeV (= AME) by construction; the table's D row is
+<code>-16.45</code>.</strong> Not a discrepancy to reconcile -- opposite constructions.</li>
+<li>It spans <strong>four</strong> atoms (D, T, 3He, 4He); the table has <strong>seven</strong>
+(D, 4He, 14C, 20Ne, 28Si, 40Ca, 208Pb) and none of T / 3He.</li>
+<li>It has no <code>B_dedi</code> column and no per-lambda sum.</li>
+</ul>
+<p>So <code>qou-ypq6</code> stays open and unaffected; this is a sibling finding, not its
+answer.</p>
+<h2>What is open, and what is NOT being proposed</h2>
+<p>Open: (1) whether <code>mba-step09b</code>'s Python-API pointer should name this probe at
+all, given it is a fit; (2) whether the probe should carry a banner saying its
+<code>err</code> column is identically zero by construction, or be retired.</p>
+<p><strong>Not proposed here:</strong> deleting or rewriting the probe. Under the 2026-09-07
+ASK-THE-OWNER directive this is neither exemption -- it does not increase
+precision and the corpus does not already fix the answer -- and
+<code>mba-step09b</code> sits under the mandatory appendix-sync rule, so an edit there
+is a contract change. Measured and recorded; the change is the owner's call.</p>
+<p>An honest negative result is worth keeping. The defect is the <strong>verdict text</strong>
+and the <strong>citation</strong>, not the existence of an anchor-inversion experiment.</p>
+<h2>Ported to the authoritative store 2026-11-20, and re-verified before porting</h2>
+<p>This bean existed only on the branch of PR #7439, which was closed on 2026-11-15
+during the cleanup of PRs left by idle sessions -- its closing comment gives the
+reason ("it edits content/ files that have since moved") and invites exactly this:
+"If beans qou-5eg1, kjik and tv74 are still wanted, they can be ported to
+beans/defs/ separately." The bean store is now the branch-mounted
+<code>cat/cat-harness/beans</code>, which is gitignored on main, so this is a store write
+rather than a repo commit.</p>
+<p>Paths in the body above predate the <code>content/</code> -> <code>folio/</code> tree rename
+(2026-09-27) and the <code>.beans/</code> -> <code>beans/defs/</code> move; read <code>content/...</code> as
+<code>folio/...</code>. The findings themselves were re-checked against main at
+<code>cacbddcffb1</code> and hold.</p>
+<p>The two owner-selected fixes this bean carried are re-landed in
+<a href="https://github.com/litlfred/qou/pull/8560">https://github.com/litlfred/qou/pull/8560</a>.</p>
+<p><strong>Re-verified 2026-11-20 against main <code>cacbddcffb1</code></strong>, on a file byte-identical
+to the one originally read: <code>w_2</code> at <code>:29</code>, <code>B_3_avg</code>/<code>w_3</code> at <code>:30-31</code>, <code>w_4</code>
+at <code>:32</code>, the "reverse-evaluate the required sequence" comment at <code>:26-28</code>,
+<code>na_stokes_gluonic</code>/<code>na_stokes_residual</code> assigned at <code>:19-20</code> and printed at
+<code>:23-24</code> and occurring nowhere else, <strong>0</strong> importers, <strong>0</strong> occurrences of
+<code>witness</code>. The banner and the <code>mba-step09b</code> re-correction are in #8560; the
+probe's code is deliberately untouched.</p>
+<p><strong>Stays open</strong> per rule 13a: whether the appendix should point somewhere else
+entirely is unresolved, and nobody has established what it <em>should</em> name.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-trd0</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+
+</section>
+</body>
+</html>

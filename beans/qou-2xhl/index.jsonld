@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2xhl",
+  "dcterms:title": "trace-convention registry JSON does not exist — 6 corpus sites reference it narratively",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T13:28:06Z",
+  "dcterms:modified": "2026-11-15T13:31:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2xhl--trace-convention-registry-json-does-not-exist-6-co.md"
+  },
+  "dcterms:description": "## Closed 2026-11-15 (owner tap, ops bean triage)\n\nStatus set to `completed`: `docs/coordination/trace-convention-registry.json` now exists on `main`, so the defect this bean names (the JSON did not exist) is gone."
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFRA: build Lean + Mathlib in a sandbox where release.lean-lang.org and the olean cache are blocked (qou-lnbk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lnbk",
+  "dcterms:title": "INFRA: build Lean + Mathlib in a sandbox where release.lean-lang.org and the olean cache are blocked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T18:40:00Z",
+  "dcterms:modified": "2026-08-07T18:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lnbk--lean-toolchain-and-mathlib-without-the-blocked-hosts.md"
+  },
+  "dcterms:description": "## Problem\n\nAgent sandboxes for this repo often have an egress policy that **denies**:\n\n* `release.lean-lang.org:443` — so `elan` cannot install a toolchain\n  (`error during download … CONNECT tunnel failed, response 403`)\n* `mathlib4.blob.core.windows.net` — so `lake exe cache get` downloads **0 of\n  7335** files and every attempt fails\n\n`github.com` **is** reachable (it is how the repo itself is cloned). That is the\nwhole opening. Earlier beans (`qou-clx8`) recorded \"Lean unavailable here\" and\nthat conclusion was **wrong** — it was a missing workaround, not a hard block.\n\n## Recipe (verified end-to-end 2026-08-07)\n\n**1. Toolchain from the GitHub mirror.** `lean-toolchain` pins\n`leanprover/lean4:v4.24.0`; the same build is a GitHub release asset.\n\n```sh\ncurl -sS -L -o lean.tar.zst \\\n  https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst\n```\n\n⚠ Only `.tar.zst` exists (`.tar.gz` 404s), and **there is no `zstd` binary and\nno `tar --zstd` support** on the image. Decompress in Python:\n\n```sh\npython3 -m pip install zstandard\npython3 - <<'PY'\nimport zstandard, tarfile\nwith open('lean.tar.zst','rb') as f:\n    with zstandard.ZstdDecompressor().stream_reader(f) as r:\n        tarfile.open(fileobj=r, mode='r|').extractall('toolchain')\nPY\nexport PATH=\"$PWD/toolchain/lean-4.24.0-linux/bin:$PATH\"\nlean --version     # 4.24.0\n```\n\n**2. Mathlib source from GitHub, then a TARGETED build.** `lake update` fetches\nsources fine (the cache step inside it fails noisily — ignore it, or kill the\n`cache get` child, it retries 7335 times).\n\n**Do not run `lake build` bare** — that builds the world. Build the module you\nneed:\n\n```sh\nlake build Mathlib.Tactic.LinearCombination     # 708 jobs, minutes\n```\n\n**3. Reuse the build across projects.** The scratch project and this repo pin the\n*same* Mathlib rev (`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`, checked in both\n`lakefile.toml` and `lake-manifest.json`), so the packages hardlink straight in:\n\n```sh\ncp -al /path/to/scratch/.lake/packages content/quantum-observable-universe/lean/.lake/packages\n```\n\n`content/*/lean/.lake/` is gitignored (`.gitignore:64`) — confirm with\n`git check-ignore -v <path>/.lake/` **and note it only reports correctly once the\ndirectory exists**, which is an easy way to scare yourself into thinking it is\nuntracked.\n\n## Result\n\n`lake build QOU.QBeta.FiveTwoCyclotomicBloch` — **707 jobs, success, in-tree**,\nwith `#print axioms` clean. So a sandbox agent *can* write and verify Lean here.\n\n## Known snag\n\nThe in-tree build stops to clone `doc-gen4` because the lakefile's `[[require]]`\nfor it is active despite its comment saying otherwise. Costly but not fatal.\n**Tracked separately as `qou-dg4x`, which also explains why the obvious fix\nbreaks the docs CI.**\n\n## What this does NOT solve\n\nOnly *targeted* builds are practical. A full `lake build` of `QOU` still means\ncompiling Mathlib from source with no cache — hours. If a session needs the whole\nlibrary, it needs the cache host unblocked, not this recipe.\n\n## Refs\n\n* corrects `qou-clx8`'s \"Lean is blocked here\" note\n* `qou-dg4x` (doc-gen4 lakefile/CI bug), PR #4658"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-lnbk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>INFRA: build Lean + Mathlib in a sandbox where release.lean-lang.org and the olean cache are blocked</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lnbk--lean-toolchain-and-mathlib-without-the-blocked-hosts.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lnbk--lean-toolchain-and-mathlib-without-the-blocked-hosts.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-lnbk</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T18:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-07T18:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Problem</h2>
+<p>Agent sandboxes for this repo often have an egress policy that <strong>denies</strong>:</p>
+<ul>
+<li><code>release.lean-lang.org:443</code> — so <code>elan</code> cannot install a toolchain
+(<code>error during download … CONNECT tunnel failed, response 403</code>)</li>
+<li><code>mathlib4.blob.core.windows.net</code> — so <code>lake exe cache get</code> downloads <strong>0 of
+7335</strong> files and every attempt fails</li>
+</ul>
+<p><code>github.com</code> <strong>is</strong> reachable (it is how the repo itself is cloned). That is the
+whole opening. Earlier beans (<code>qou-clx8</code>) recorded "Lean unavailable here" and
+that conclusion was <strong>wrong</strong> — it was a missing workaround, not a hard block.</p>
+<h2>Recipe (verified end-to-end 2026-08-07)</h2>
+<p><strong>1. Toolchain from the GitHub mirror.</strong> <code>lean-toolchain</code> pins
+<code>leanprover/lean4:v4.24.0</code>; the same build is a GitHub release asset.</p>
+<pre><code class="language-sh">curl -sS -L -o lean.tar.zst \
+  https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+</code></pre>
+<p>⚠ Only <code>.tar.zst</code> exists (<code>.tar.gz</code> 404s), and <strong>there is no <code>zstd</code> binary and
+no <code>tar --zstd</code> support</strong> on the image. Decompress in Python:</p>
+<pre><code class="language-sh">python3 -m pip install zstandard
+python3 - &#x3C;&#x3C;'PY'
+import zstandard, tarfile
+with open('lean.tar.zst','rb') as f:
+    with zstandard.ZstdDecompressor().stream_reader(f) as r:
+        tarfile.open(fileobj=r, mode='r|').extractall('toolchain')
+PY
+export PATH="$PWD/toolchain/lean-4.24.0-linux/bin:$PATH"
+lean --version     # 4.24.0
+</code></pre>
+<p><strong>2. Mathlib source from GitHub, then a TARGETED build.</strong> <code>lake update</code> fetches
+sources fine (the cache step inside it fails noisily — ignore it, or kill the
+<code>cache get</code> child, it retries 7335 times).</p>
+<p><strong>Do not run <code>lake build</code> bare</strong> — that builds the world. Build the module you
+need:</p>
+<pre><code class="language-sh">lake build Mathlib.Tactic.LinearCombination     # 708 jobs, minutes
+</code></pre>
+<p><strong>3. Reuse the build across projects.</strong> The scratch project and this repo pin the
+<em>same</em> Mathlib rev (<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>, checked in both
+<code>lakefile.toml</code> and <code>lake-manifest.json</code>), so the packages hardlink straight in:</p>
+<pre><code class="language-sh">cp -al /path/to/scratch/.lake/packages content/quantum-observable-universe/lean/.lake/packages
+</code></pre>
+<p><code>content/*/lean/.lake/</code> is gitignored (<code>.gitignore:64</code>) — confirm with
+<code>git check-ignore -v &#x3C;path>/.lake/</code> <strong>and note it only reports correctly once the
+directory exists</strong>, which is an easy way to scare yourself into thinking it is
+untracked.</p>
+<h2>Result</h2>
+<p><code>lake build QOU.QBeta.FiveTwoCyclotomicBloch</code> — <strong>707 jobs, success, in-tree</strong>,
+with <code>#print axioms</code> clean. So a sandbox agent <em>can</em> write and verify Lean here.</p>
+<h2>Known snag</h2>
+<p>The in-tree build stops to clone <code>doc-gen4</code> because the lakefile's <code>[[require]]</code>
+for it is active despite its comment saying otherwise. Costly but not fatal.
+<strong>Tracked separately as <code>qou-dg4x</code>, which also explains why the obvious fix
+breaks the docs CI.</strong></p>
+<h2>What this does NOT solve</h2>
+<p>Only <em>targeted</em> builds are practical. A full <code>lake build</code> of <code>QOU</code> still means
+compiling Mathlib from source with no cache — hours. If a session needs the whole
+library, it needs the cache host unblocked, not this recipe.</p>
+<h2>Refs</h2>
+<ul>
+<li>corrects <code>qou-clx8</code>'s "Lean is blocked here" note</li>
+<li><code>qou-dg4x</code> (doc-gen4 lakefile/CI bug), PR #4658</li>
+</ul>
+
+</section>
+</body>
+</html>

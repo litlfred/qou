@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM/Eightfold Worker Pkg 3 (Q-Gap-9): Categorical Higgs Mechanism, EWSB Scale v_EW &amp; m_H, and UV-to-M_Z RG Thresholds (sin^2 theta_W, alpha_s) (qou-ewsb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ewsb",
+  "dcterms:title": "SM/Eightfold Worker Pkg 3 (Q-Gap-9): Categorical Higgs Mechanism, EWSB Scale v_EW & m_H, and UV-to-M_Z RG Thresholds (sin^2 theta_W, alpha_s)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:06:00Z",
+  "dcterms:modified": "2026-11-24T09:20:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sm8w/",
+    "dcterms:identifier": "qou-sm8w",
+    "dcterms:title": "EPIC: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ewsb--worker-pkg-categorical-higgs-ewsb-scale-v-and-mz-r.md"
+  },
+  "dcterms:description": "## Scope & Linked Legacy Beans (`qou-ukqh`, `qou-z3x8`, `qou-zd6l`, `qou-5iaz`, `qou-0whz`)\n\n1. **Instantiate `CategoricalHiggsMechanism` & Reconcile `W` Carrier (`qou-ukqh`, `qou-0whz`):** Formalize the longitudinal-mode Goldstone-linking map on `F = V_2 oplus W_3^*` breaking `su(2)_L oplus u(1)_Y -> u(1)_EM`, and reconcile `T(2,4)` (`W` propagator) vs `T(3,5)` (4-fermion weak vertex).\n2. **Pin `v_EW` and `m_H / M_W / M_Z` from Sweedler `(q_0^2-1)^8` + Toroidal Habiro/Schur Invariants (`qou-z3x8`):** Combine `#9204`'s proved `(q_0^2 - 1)^8 = 8.408e-6` scaling (`G_F m_p^2 = 1.027e-5`) with toroidal Schur/Jones evaluations on `T(2,4), T(2,6), T(2,8)` at 80 dps (`PREREGISTRATION.md` first).\n3. **Categorical UV-to-`M_Z` & `Lambda_QCD` Threshold Ratio (`qou-zd6l`, `qou-5iaz`):** Using the proved 1-loop slopes `(b_3, b_2, b_1) = (7, 19/6, -41/10)` and `sin^2 theta_W^{UV} = 3/8`, test whether the categorical UV-to-EWSB ratio `ln(mu_UV / M_Z)` derived from `(q_0^2 - 1)^{-4}` simultaneously runs `sin^2 theta_W -> 0.23122` and pins `alpha_s(M_Z) ~ 0.1179` from `m_p / Lambda_QCD` without free parameters.\n\n## Additional Lean Targets from Analyst 10 Audit\n- Reconcile `ElectroweakBringSchwingerBridge.lean` (`v_EW` at `-29.37 ppb`, `m_Z/m_W` at `+174.7 ppm`, `m_H = 124.26 GeV` at `-0.67%`) with `ElectroweakVevGaps.su2_coupling_not_selfConsistent` by testing whether `#9204`'s Sweedler weak-jet Frobenius norm `(q_0^2 - 1)^8` (`(q_0^2 - 1)^{-4} = 344.87` vs `v/m_p = 262.42`) supplies the self-consistent `alpha_v` without importing `alpha_2`; fix `catalanG` rational literal in `HiggsCategoricalMassFormula.lean:96` (`qou-3nva`) and sync `sm-params-higgs.md`.\n\n\n## 2026-11-23 Worker 23 Delivery (PR #9227, Issue #9226, Branch `claude/sm8w-ewsb-vew-mh-mz-rg-20261123`)\n- **Pre-Registration**: `computations/probes/sm8w_ewsb_vew_mh_mz_rg/PREREGISTRATION.md` committed first (`bdfaf539356`).\n- **Lean 4 (`0 sorry`, standard axioms only, wired into `QOU.lean`)**:\n  - Remediated `QOU.BraidKnot.catalanG` decimal literal in `HiggsCategoricalMassFormula.lean` to exact `QOU.Archimedean.Catalan_constant = Cl_2 (Real.pi / 2)` + certified rational bracket `(87/100, 96/100)` (`qou-3nva`).\n  - Added `QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean` proving Sweedler `(q^2-1)^k` ↔ `(G_F, v_EW)` bridges, `EwVevGaps` loop compatibility (`0 < (q^2-1)^4 < 1/256 < 1/30`) vs tree non-coincidence (`ewDressedTreeComplexity q < 287 < 300 < (q^2-1)^{-4}`), `su(2)_L + u(1)_Y -> u(1)_EM` Goldstone rank `3`, Higgs potential stability (`lambda_H > 0, m_H^2 = 2 lambda_H v^2`), representation-derived 1-loop `(41/10, -19/6, -7)` & 2-loop `b_{ij}` matrix, and `sin^2 theta_W^0 = 3/8` Georgi-Quinn-Weinberg / coupling-triangle RG theorems.\n- **80-dps Probe & Stamped Witness**: `computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.{py,witness.json}` (`5/5` assertions passed, `scriptCommitSha = 9f5084e881b`, synced `sm-params-higgs.{md,ts}`). Held `in-progress` per reviewer-separated closure discipline pending owner merge of #9227.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9227 (7e2ce8e1918)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ewsb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SM/Eightfold Worker Pkg 3 (Q-Gap-9): Categorical Higgs Mechanism, EWSB Scale v_EW &amp; m_H, and UV-to-M_Z RG Thresholds (sin^2 theta_W, alpha_s)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ewsb--worker-pkg-categorical-higgs-ewsb-scale-v-and-mz-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ewsb--worker-pkg-categorical-higgs-ewsb-scale-v-and-mz-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ewsb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <code>qou-sm8w</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T20:06:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:20:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope &#x26; Linked Legacy Beans (<code>qou-ukqh</code>, <code>qou-z3x8</code>, <code>qou-zd6l</code>, <code>qou-5iaz</code>, <code>qou-0whz</code>)</h2>
+<ol>
+<li><strong>Instantiate <code>CategoricalHiggsMechanism</code> &#x26; Reconcile <code>W</code> Carrier (<code>qou-ukqh</code>, <code>qou-0whz</code>):</strong> Formalize the longitudinal-mode Goldstone-linking map on <code>F = V_2 oplus W_3^*</code> breaking <code>su(2)_L oplus u(1)_Y -> u(1)_EM</code>, and reconcile <code>T(2,4)</code> (<code>W</code> propagator) vs <code>T(3,5)</code> (4-fermion weak vertex).</li>
+<li><strong>Pin <code>v_EW</code> and <code>m_H / M_W / M_Z</code> from Sweedler <code>(q_0^2-1)^8</code> + Toroidal Habiro/Schur Invariants (<code>qou-z3x8</code>):</strong> Combine <code>#9204</code>'s proved <code>(q_0^2 - 1)^8 = 8.408e-6</code> scaling (<code>G_F m_p^2 = 1.027e-5</code>) with toroidal Schur/Jones evaluations on <code>T(2,4), T(2,6), T(2,8)</code> at 80 dps (<code>PREREGISTRATION.md</code> first).</li>
+<li><strong>Categorical UV-to-<code>M_Z</code> &#x26; <code>Lambda_QCD</code> Threshold Ratio (<code>qou-zd6l</code>, <code>qou-5iaz</code>):</strong> Using the proved 1-loop slopes <code>(b_3, b_2, b_1) = (7, 19/6, -41/10)</code> and <code>sin^2 theta_W^{UV} = 3/8</code>, test whether the categorical UV-to-EWSB ratio <code>ln(mu_UV / M_Z)</code> derived from <code>(q_0^2 - 1)^{-4}</code> simultaneously runs <code>sin^2 theta_W -> 0.23122</code> and pins <code>alpha_s(M_Z) ~ 0.1179</code> from <code>m_p / Lambda_QCD</code> without free parameters.</li>
+</ol>
+<h2>Additional Lean Targets from Analyst 10 Audit</h2>
+<ul>
+<li>Reconcile <code>ElectroweakBringSchwingerBridge.lean</code> (<code>v_EW</code> at <code>-29.37 ppb</code>, <code>m_Z/m_W</code> at <code>+174.7 ppm</code>, <code>m_H = 124.26 GeV</code> at <code>-0.67%</code>) with <code>ElectroweakVevGaps.su2_coupling_not_selfConsistent</code> by testing whether <code>#9204</code>'s Sweedler weak-jet Frobenius norm <code>(q_0^2 - 1)^8</code> (<code>(q_0^2 - 1)^{-4} = 344.87</code> vs <code>v/m_p = 262.42</code>) supplies the self-consistent <code>alpha_v</code> without importing <code>alpha_2</code>; fix <code>catalanG</code> rational literal in <code>HiggsCategoricalMassFormula.lean:96</code> (<code>qou-3nva</code>) and sync <code>sm-params-higgs.md</code>.</li>
+</ul>
+<h2>2026-11-23 Worker 23 Delivery (PR #9227, Issue #9226, Branch <code>claude/sm8w-ewsb-vew-mh-mz-rg-20261123</code>)</h2>
+<ul>
+<li><strong>Pre-Registration</strong>: <code>computations/probes/sm8w_ewsb_vew_mh_mz_rg/PREREGISTRATION.md</code> committed first (<code>bdfaf539356</code>).</li>
+<li><strong>Lean 4 (<code>0 sorry</code>, standard axioms only, wired into <code>QOU.lean</code>)</strong>:
+<ul>
+<li>Remediated <code>QOU.BraidKnot.catalanG</code> decimal literal in <code>HiggsCategoricalMassFormula.lean</code> to exact <code>QOU.Archimedean.Catalan_constant = Cl_2 (Real.pi / 2)</code> + certified rational bracket <code>(87/100, 96/100)</code> (<code>qou-3nva</code>).</li>
+<li>Added <code>QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean</code> proving Sweedler <code>(q^2-1)^k</code> ↔ <code>(G_F, v_EW)</code> bridges, <code>EwVevGaps</code> loop compatibility (<code>0 &#x3C; (q^2-1)^4 &#x3C; 1/256 &#x3C; 1/30</code>) vs tree non-coincidence (<code>ewDressedTreeComplexity q &#x3C; 287 &#x3C; 300 &#x3C; (q^2-1)^{-4}</code>), <code>su(2)_L + u(1)_Y -> u(1)_EM</code> Goldstone rank <code>3</code>, Higgs potential stability (<code>lambda_H > 0, m_H^2 = 2 lambda_H v^2</code>), representation-derived 1-loop <code>(41/10, -19/6, -7)</code> &#x26; 2-loop <code>b_{ij}</code> matrix, and <code>sin^2 theta_W^0 = 3/8</code> Georgi-Quinn-Weinberg / coupling-triangle RG theorems.</li>
+</ul>
+</li>
+<li><strong>80-dps Probe &#x26; Stamped Witness</strong>: <code>computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.{py,witness.json}</code> (<code>5/5</code> assertions passed, <code>scriptCommitSha = 9f5084e881b</code>, synced <code>sm-params-higgs.{md,ts}</code>). Held <code>in-progress</code> per reviewer-separated closure discipline pending owner merge of #9227.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #9227 (7e2ce8e1918).</p>
+
+</section>
+</body>
+</html>

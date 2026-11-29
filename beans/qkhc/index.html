@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q_β kernel hunt — Stage C (fibre-level Habiro/recurrence kernel for c_k) (qkhc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qkhc",
+  "dcterms:title": "Q_β kernel hunt — Stage C (fibre-level Habiro/recurrence kernel for c_k)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-16T02:14:00Z",
+  "dcterms:modified": "2026-06-21T19:39:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qz9k/",
+    "dcterms:identifier": "qz9k",
+    "dcterms:title": "Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qkhc--qbeta-kernel-hunt-stage-c.md"
+  },
+  "dcterms:description": "## Result (2026-06-16) — Stage C scoped + formalize-first pruning; pending human close\n\nScope doc delivered:\n[`docs/scope/2026-06-16-qbeta-kernel-hunt-stage-c-scope.md`](../docs/scope/2026-06-16-qbeta-kernel-hunt-stage-c-scope.md).\n\n- **Stage C defined:** with C1–C12 refuted, target the **fibre-level q-difference\n  kernel R(q,ξ)** in `F(qξ)=R(q,ξ)·F(ξ)` directly (the one open decay-side axis);\n  formalization target is R(q,ξ), not another c_k value.\n- **Formalize-first pruning (value-add):** the corpus-map agent's \"use the q-Lommel\n  ORDER recurrence (binding Δ_λ ladder, constant b=q₀¹⁰+q₀⁻¹⁰) as the c_k template\"\n  is a **double category error** — (i) wrong recurrence: c_k are k-indexed →\n  *argument*/contiguity recurrence (`QBesselContiguityRecurrence.lean`), not the\n  *order* recurrence (`QLommelOrderRecurrence.lean`, which the docstring binds to the\n  binding ladder); (ii) wrong class: c_k are **q-holonomic** (first-order (★), q^k-dep\n  coeffs), NOT C-finite — the constant-b recurrence is the degeneration PR #1839\n  already falsified. Confirming numeric: constant-b predicts c_4≈−5.38 vs empirical\n  c_4≈−0.97.\n- **No probe run** — fibre-Habiro axis is owner-gated multi-session research;\n  coordinate before any probe branch. Hoefsmit Stage-B localization noted as a\n  separate, now-unblocked narrowing input.\n- Disambiguated the two overloaded \"Stage X\" lineages (Hoefsmit per-block infra vs\n  kernel hunt).\n\n## Goal\n\nContinue the Q_β kernel hunt into **Stage C**. Target: a **fibre-level**\nHabiro element / recurrence kernel $F(q)\\in$ Habiro ring whose archimedean\nevaluation at the substrate $q_0$ reproduces the precision-ladder coefficients\n$c_k$ in $Q_\\beta = Q_{\\text{base}}\\cdot\\prod_k (1 + c_k u^k)$,\n$u = b\\,\\hbar_q^2 \\approx 0.00852$.\n\n## Corpus state (session start)\n\nMaster ledger: [`docs/coordination/1ppq-qbeta.md`](../docs/coordination/1ppq-qbeta.md).\nStage B is defined in\n[`docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md`](../docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md).\nRelevant audits:\n- `docs/audits/2026-05-30-qbeta-recursive-pair-rules-and-habiro-pde.md`\n- `docs/audits/2026-06-04-qbeta-1ppq-keystone-exact-construction-recipe.md`\n\n(Background Explore agent reconstructing Stage A/B exactly + the refuted-mechanism\nlist + canonical scripts; results to be folded in before Stage C is fixed.)\n\n## Discipline (read before any wire/un-wire)\n\n- `c_2 = -1` PROVED Taylor-exact; `c_3` is a q_0-dependent **NEAR-MATCH**\n  (NOT Taylor-exact) — settled 5×, flip-flop history in the ledger. `c_4..c_7`\n  are §3b-cond classes (PR #1587). Report TIERED, never binary.\n- **Fibre vs observable**: the c_k live in the fibre (formal q, possibly\n  complex). Do NOT hunt a real closed form `c_3 = f(q_0_real)` — already known\n  to fail. Hunt a fibre element whose evaluation at each anchor gives that\n  anchor's c_3 (parallels α_EM `[2]_q·(1-h²α)`, PR #1511).\n- Do NOT repeat already-refuted mechanisms (#1..#7+; e.g. Li_2^q × spectral\n  combiner = mech #7, refuted PR #1609).\n\n## Plan (formalize-first)\n\n1. Pin Stage A and Stage B definitions precisely (from the scope doc) so\n   Stage C is the genuine next increment, not a re-run.\n2. Tabulate the refuted kernel mechanisms; pick the most promising UNTRIED\n   structural angle (q-Lommel 3-term recurrence is the current candidate per\n   beans v3po/vwpi — verify).\n3. Formalize the invariant the kernel must satisfy (parity / bar-symmetry /\n   recurrence order) to prune the class before any wide PSLQ-style scan.\n4. Run only the survivors; report tiered.\n\n## Acceptance\n\nA scoped Stage-C definition + at least one formalize-first pruning result\n(kills or constrains a kernel sub-class), recorded in the ledger with tiered\nstatus. NO production wire/un-wire flip without ledger + tiered justification.\n\n> **LEAN CONTRIBUTION 2026-06-20 (PR #2555).** Formalized invariant (b) bar-evenness as a\n> sorry-free lemma: the (★) coefficient ratio ρ_k = c_{k+1}/c_k satisfies, under the bar\n> involution q↦q⁻¹/a↦a⁻¹, a k-INDEPENDENT twist ρ_k(q⁻¹,a⁻¹) = (a q)·ρ_k(q,a) (a q =\n> q^{ν+2}). So bar-evenness of the whole ladder collapses to ONE global normalization, a\n> necessary-condition gate. `QOU/QBeta/QBesselBarCovariance.lean` (heckeCoeffRatio +\n> heckeCoeffRatio_bar_covariance, [Field K], axioms [propext,Classical.choice,Quot.sound];\n> wired into QOU.lean). Complements the sibling NUMERICAL bar-parity gate (qbeta-D, Type-B\n> refuted) with the proved STRUCTURAL covariance. Machinery / necessary-condition lemma —\n> NOT the kernel construction (owner-gated multi-session) and NOT a c_k value. No fit.\n\nTRIAGE VERDICT (2026-06-20, formalize-first, session intelligent-pasteur): CONSTRAINED — do NOT run a wide scan. 7 hard invariants prune the class up front: (1) argument q-difference recurrence (q-holonomic, q^k-dependent), NOT constant-b order recurrence — kills constant-kernel fits; (2) fibre-level (complex/root-of-unity), NOT real-q — real c_3=f(q0) provably impossible (dc_3/dq≈4.6e6); (3) bar-even q↔q⁻¹; (4) q=1 classical-shadow integer; (5) anchor-stability <1%; (6) PSLQ entropy bound; (7) direction sanity. Trivial Hahn-Exton kernel already REFUTED (C14, docs/audits/2026-06-20-qbeta-hahn-exton-kernel-test.md — r_2=+2 in forbidden gap, classical shadow sign-flip). NEXT (not done): formalize the kernel-pole + bar-even ⟹ anchor-independent-rationals narrowing lemma as a Lean conditional class (refs QOU/QBeta/QBesselContiguityRecurrence.lean, RationalCoeffRecurrence.lean), then run only against the two unblocked inputs (Hoefsmit Stage-B localization + Δtr_M forward constraint C13). No c_k wired until F(q) constructed + passes all 7.\n\nCORPUS-GREP UPDATE (2026-06-20, before authoring): the recommended formalize-first lemma is ALREADY in the corpus — do NOT re-author (would be a duplicate).\n- Kernel-pole half: QOU/QBeta/RationalCoeffRecurrence.lean::pole_reciprocal_is_char_root (\"a root u₀ of the denominator is a characteristic root\" — the load-bearing algebraic fact). Sorry-free on main.\n- Bar-even half: the Type-B bar-parity gate landed via PR #2549 (docs/scope/2026-06-20-qbeta-chain-d-typeb-bar-parity-gate.md) — GATE RUN, refutes Type-B as the single kernel; \"prune, not closure; nothing wired; c_k stay cal-anchored.\"\n- Remaining OPEN piece (active sibling sub-task, infra-gated): the coefficient of the bar-covariant ℏ_q² term via symbolic-b(q) extraction (Hoefsmit Stage-B). This is the qbk2/qbeta-D sibling's claimed next step — do not collide.\nVERDICT: qkhc formalize-first deliverable is effectively DONE by siblings; the open frontier is contested + research/infra-gated. Defer to the active sibling / owner-gated research on the s5-so3 keystone + Hoefsmit Stage-B."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qkhc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Q_β kernel hunt — Stage C (fibre-level Habiro/recurrence kernel for c_k)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qkhc--qbeta-kernel-hunt-stage-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qkhc--qbeta-kernel-hunt-stage-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qkhc</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-16T02:14:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-06-21T19:39:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result (2026-06-16) — Stage C scoped + formalize-first pruning; pending human close</h2>
+<p>Scope doc delivered:
+<a href="../docs/scope/2026-06-16-qbeta-kernel-hunt-stage-c-scope.md"><code>docs/scope/2026-06-16-qbeta-kernel-hunt-stage-c-scope.md</code></a>.</p>
+<ul>
+<li><strong>Stage C defined:</strong> with C1–C12 refuted, target the <strong>fibre-level q-difference
+kernel R(q,ξ)</strong> in <code>F(qξ)=R(q,ξ)·F(ξ)</code> directly (the one open decay-side axis);
+formalization target is R(q,ξ), not another c_k value.</li>
+<li><strong>Formalize-first pruning (value-add):</strong> the corpus-map agent's "use the q-Lommel
+ORDER recurrence (binding Δ_λ ladder, constant b=q₀¹⁰+q₀⁻¹⁰) as the c_k template"
+is a <strong>double category error</strong> — (i) wrong recurrence: c_k are k-indexed →
+<em>argument</em>/contiguity recurrence (<code>QBesselContiguityRecurrence.lean</code>), not the
+<em>order</em> recurrence (<code>QLommelOrderRecurrence.lean</code>, which the docstring binds to the
+binding ladder); (ii) wrong class: c_k are <strong>q-holonomic</strong> (first-order (★), q^k-dep
+coeffs), NOT C-finite — the constant-b recurrence is the degeneration PR #1839
+already falsified. Confirming numeric: constant-b predicts c_4≈−5.38 vs empirical
+c_4≈−0.97.</li>
+<li><strong>No probe run</strong> — fibre-Habiro axis is owner-gated multi-session research;
+coordinate before any probe branch. Hoefsmit Stage-B localization noted as a
+separate, now-unblocked narrowing input.</li>
+<li>Disambiguated the two overloaded "Stage X" lineages (Hoefsmit per-block infra vs
+kernel hunt).</li>
+</ul>
+<h2>Goal</h2>
+<p>Continue the Q_β kernel hunt into <strong>Stage C</strong>. Target: a <strong>fibre-level</strong>
+Habiro element / recurrence kernel $F(q)\in$ Habiro ring whose archimedean
+evaluation at the substrate $q_0$ reproduces the precision-ladder coefficients
+$c_k$ in $Q_\beta = Q_{\text{base}}\cdot\prod_k (1 + c_k u^k)$,
+$u = b,\hbar_q^2 \approx 0.00852$.</p>
+<h2>Corpus state (session start)</h2>
+<p>Master ledger: <a href="../docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a>.
+Stage B is defined in
+<a href="../docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md"><code>docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md</code></a>.
+Relevant audits:</p>
+<ul>
+<li><code>docs/audits/2026-05-30-qbeta-recursive-pair-rules-and-habiro-pde.md</code></li>
+<li><code>docs/audits/2026-06-04-qbeta-1ppq-keystone-exact-construction-recipe.md</code></li>
+</ul>
+<p>(Background Explore agent reconstructing Stage A/B exactly + the refuted-mechanism
+list + canonical scripts; results to be folded in before Stage C is fixed.)</p>
+<h2>Discipline (read before any wire/un-wire)</h2>
+<ul>
+<li><code>c_2 = -1</code> PROVED Taylor-exact; <code>c_3</code> is a q_0-dependent <strong>NEAR-MATCH</strong>
+(NOT Taylor-exact) — settled 5×, flip-flop history in the ledger. <code>c_4..c_7</code>
+are §3b-cond classes (PR #1587). Report TIERED, never binary.</li>
+<li><strong>Fibre vs observable</strong>: the c_k live in the fibre (formal q, possibly
+complex). Do NOT hunt a real closed form <code>c_3 = f(q_0_real)</code> — already known
+to fail. Hunt a fibre element whose evaluation at each anchor gives that
+anchor's c_3 (parallels α_EM <code>[2]_q·(1-h²α)</code>, PR #1511).</li>
+<li>Do NOT repeat already-refuted mechanisms (#1..#7+; e.g. Li_2^q × spectral
+combiner = mech #7, refuted PR #1609).</li>
+</ul>
+<h2>Plan (formalize-first)</h2>
+<ol>
+<li>Pin Stage A and Stage B definitions precisely (from the scope doc) so
+Stage C is the genuine next increment, not a re-run.</li>
+<li>Tabulate the refuted kernel mechanisms; pick the most promising UNTRIED
+structural angle (q-Lommel 3-term recurrence is the current candidate per
+beans v3po/vwpi — verify).</li>
+<li>Formalize the invariant the kernel must satisfy (parity / bar-symmetry /
+recurrence order) to prune the class before any wide PSLQ-style scan.</li>
+<li>Run only the survivors; report tiered.</li>
+</ol>
+<h2>Acceptance</h2>
+<p>A scoped Stage-C definition + at least one formalize-first pruning result
+(kills or constrains a kernel sub-class), recorded in the ledger with tiered
+status. NO production wire/un-wire flip without ledger + tiered justification.</p>
+<blockquote>
+<p><strong>LEAN CONTRIBUTION 2026-06-20 (PR #2555).</strong> Formalized invariant (b) bar-evenness as a
+sorry-free lemma: the (★) coefficient ratio ρ_k = c_{k+1}/c_k satisfies, under the bar
+involution q↦q⁻¹/a↦a⁻¹, a k-INDEPENDENT twist ρ_k(q⁻¹,a⁻¹) = (a q)·ρ_k(q,a) (a q =
+q^{ν+2}). So bar-evenness of the whole ladder collapses to ONE global normalization, a
+necessary-condition gate. <code>QOU/QBeta/QBesselBarCovariance.lean</code> (heckeCoeffRatio +
+heckeCoeffRatio_bar_covariance, [Field K], axioms [propext,Classical.choice,Quot.sound];
+wired into QOU.lean). Complements the sibling NUMERICAL bar-parity gate (qbeta-D, Type-B
+refuted) with the proved STRUCTURAL covariance. Machinery / necessary-condition lemma —
+NOT the kernel construction (owner-gated multi-session) and NOT a c_k value. No fit.</p>
+</blockquote>
+<p>TRIAGE VERDICT (2026-06-20, formalize-first, session intelligent-pasteur): CONSTRAINED — do NOT run a wide scan. 7 hard invariants prune the class up front: (1) argument q-difference recurrence (q-holonomic, q^k-dependent), NOT constant-b order recurrence — kills constant-kernel fits; (2) fibre-level (complex/root-of-unity), NOT real-q — real c_3=f(q0) provably impossible (dc_3/dq≈4.6e6); (3) bar-even q↔q⁻¹; (4) q=1 classical-shadow integer; (5) anchor-stability &#x3C;1%; (6) PSLQ entropy bound; (7) direction sanity. Trivial Hahn-Exton kernel already REFUTED (C14, docs/audits/2026-06-20-qbeta-hahn-exton-kernel-test.md — r_2=+2 in forbidden gap, classical shadow sign-flip). NEXT (not done): formalize the kernel-pole + bar-even ⟹ anchor-independent-rationals narrowing lemma as a Lean conditional class (refs QOU/QBeta/QBesselContiguityRecurrence.lean, RationalCoeffRecurrence.lean), then run only against the two unblocked inputs (Hoefsmit Stage-B localization + Δtr_M forward constraint C13). No c_k wired until F(q) constructed + passes all 7.</p>
+<p>CORPUS-GREP UPDATE (2026-06-20, before authoring): the recommended formalize-first lemma is ALREADY in the corpus — do NOT re-author (would be a duplicate).</p>
+<ul>
+<li>Kernel-pole half: QOU/QBeta/RationalCoeffRecurrence.lean::pole_reciprocal_is_char_root ("a root u₀ of the denominator is a characteristic root" — the load-bearing algebraic fact). Sorry-free on main.</li>
+<li>Bar-even half: the Type-B bar-parity gate landed via PR #2549 (docs/scope/2026-06-20-qbeta-chain-d-typeb-bar-parity-gate.md) — GATE RUN, refutes Type-B as the single kernel; "prune, not closure; nothing wired; c_k stay cal-anchored."</li>
+<li>Remaining OPEN piece (active sibling sub-task, infra-gated): the coefficient of the bar-covariant ℏ_q² term via symbolic-b(q) extraction (Hoefsmit Stage-B). This is the qbk2/qbeta-D sibling's claimed next step — do not collide.
+VERDICT: qkhc formalize-first deliverable is effectively DONE by siblings; the open frontier is contested + research/infra-gated. Defer to the active sibling / owner-gated research on the s5-so3 keystone + Hoefsmit Stage-B.</li>
+</ul>
+
+</section>
+</body>
+</html>

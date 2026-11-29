@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the validate gate cannot RUN in a stock container — bun fails to resolve unist-util-visit-parents, so qou-mwmn and qou-mln9 are uncheckable (qou-wdh9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wdh9",
+  "dcterms:title": "GAP: the validate gate cannot RUN in a stock container — bun fails to resolve unist-util-visit-parents, so qou-mwmn and qou-mln9 are uncheckable",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T11:26:51Z",
+  "dcterms:modified": "2026-09-13T12:14:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wdh9--gap-the-validate-gate-cannot-run-in-a-stock-contai.md"
+  },
+  "dcterms:description": "## Measured 2026-09-13\n\n`bun run scripts/run-validate.ts content/quantum-observable-universe` **exits 1\nwithout validating anything**:\n\n```\nerror: Cannot find module 'unist-util-visit-parents/do-not-use-color'\n  from '/root/.bun/install/cache/unist-util-visit-parents@6.0.2@@@1/lib/index.js'\nBun v1.3.11 (Linux x64)\n```\n\nThree lines of output, no validation performed. **`bun install` does NOT fix\nit** — measured: ran it (exit 0), re-ran validate, byte-identical failure.\n\n## Why it matters more than an ordinary tooling nit\n\nTwo open beans assert `main` is broken **and neither can be checked**:\n\n- `qou-mwmn` (`todo`) — *\"main is currently INVALID: 4 eightfold-way\n  unresolved-uses errors\"*\n- `qou-mln9` (`todo`) — *\"main validate gate RED: 20 unresolved-ref errors\"*\n\nBoth are claims about the validate gate's output. With the gate unable to run in\na stock container, they can be neither confirmed nor cleared, and an agent that\ntries will get `exit 1` and may read it as *\"validate is red\"* — which is the\nsame word for a completely different thing. **`exit 1` here means the checker\nnever started**, not that the corpus failed.\n\n## What is NOT established\n\n- Whether this is container-specific or reproduces for the owner. Not tested\n  elsewhere.\n- Whether it is the pinned platform. `.folio-assistant-pin` is `df28d02` and the\n  clone matches it, so this is the intended platform — but the pin note records\n  `df28d02` measuring \"3 issue(s)\" against a 2026-09-07 corpus, i.e. the gate DID\n  run then. So either the container or something since has changed.\n- Whether other bun entry points are affected. Only `run-validate.ts` was tried.\n\n## Diagnosis, as far as it goes\n\n`unist-util-visit-parents@6` exposes `./do-not-use-color` as a **conditional\nsubpath export**. Bun is resolving the dependency straight out of its global\ninstall cache rather than a materialised `node_modules` (there is none in either\n`qou/` or the `folio-assistant/` clone), and does not honour that subpath there.\nSo it is a resolver/packaging interaction, not a missing package — the package\nis present in the cache.\n\nNext honest step: materialise `node_modules` in the **`folio-assistant/` clone**\n(not just `qou/`, which is where `bun install` was run) and retry; if that fixes\nit, the fix belongs in `scripts/setup-folio-assistant.sh`.\n\n\n## RESOLVED 2026-09-13T12:0xZ — the gate runs, and my own \"where the fix goes\" was WRONG\n\n**The fix.** `bun install` in the **folio-assistant clone** (`/home/user/folio-assistant`),\nnot in `qou/`. 335 packages, 3.6 s, exit 0. The gate then runs end to end.\n\n```\nbun run scripts/run-validate.ts content/quantum-observable-universe\n  platform (folio-assistant): df28d02 (/home/user/folio-assistant)\n  bibliography: 870 entries, parses\n  ℹ [(bibliography)]: no reference registry configured — cites-resolve did not run\n  ⚠ [piece-a-corner-removal-obligation]: no Lean declaration yet\n✓ Valid — 2 issue(s)                                    exit 0, 3m33s wall\n```\n\nWhy `bun install` in `qou/` could not have worked: the remark/unified family that\ntransitively pulls `unist-util-visit-parents@6` is declared in the **platform's**\n`package.json` (`remark ^15.0.1`, `remark-directive ^4.0.0`, `remark-html ^16.0.1`,\n`remark-math ^6.0.0`, `@unified-latex/unified-latex-util-parse ^1.8.4`) and nowhere\nin this repo. With no `node_modules` in the clone, bun resolved straight out of its\nglobal install cache, where it does not honour the `./do-not-use-color` conditional\nsubpath export.\n\n## 🛑 CORRECTION to this bean's own next-step: the fix does NOT belong in setup-folio-assistant.sh\n\nThis bean said *\"if that fixes it, the fix belongs in `scripts/setup-folio-assistant.sh`\"*.\n**It is already there** — lines 261-267 do exactly this `bun install`, documented at\nline 32 (`FOLIO_SKIP_INSTALL`). So \"add the install step\" is a no-op recommendation.\n\nWhat actually happened, measured rather than assumed:\n\n| observation | value |\n|---|---|\n| clone `package.json` / `bun.lock` mtime | Sep 13 **08:40** (this container's setup) |\n| in-repo symlink `folio-assistant -> ../folio-assistant` | Sep 13 **08:40** — the script's own artifact, so **the script ran** |\n| `bun` on PATH | yes, `/root/.bun/bin/bun` 1.3.11 |\n| `FOLIO_SKIP_INSTALL` | unset |\n| `node_modules` | **absent until 11:55**, when I created it by hand |\n| early `exit` before the install block | none (`awk` over lines 1-261: zero hits) |\n| `set -e` | no — `set -uo pipefail` only, so a failing command does not abort |\n\nSo the script reached its install step with every guard satisfied and left no\n`node_modules`. **Why is NOT recoverable**: the step is best-effort\n(`(cd \"$CLONE_ABS\" && bun install) || info \"bun install failed — run it manually\"`),\nit is not a SessionStart hook, and no log survives — `/tmp` holds no `*folio*` log.\nTwo candidates remain and this measurement does not separate them: the install ran\nand failed at 08:40 (network/proxy at provisioning time), or the clone was\nmaterialised by container provisioning through some path that skipped the step.\n\n## The durable defect, which is independent of which candidate is true\n\n**A best-effort install whose failure is invisible three hours later.** The\nconsequence is not a missing package — it is that the failure resurfaces as\n\n```\nerror: Cannot find module 'unist-util-visit-parents/do-not-use-color'\n  from '/root/.bun/install/cache/unist-util-visit-parents@6.0.2@@@1/lib/index.js'\n```\n\nwhich points at bun's global cache and names neither the platform clone nor setup.\nAn agent reading it reasonably concludes the *gate* is broken and runs\n`bun install` in `qou/` — which is what happened here, and which cannot work.\n\nCandidate fix (**NOT applied — needs owner sign-off**): have the script *verify*\n`node_modules` after the attempt and fail loudly, or drop a marker file the gate\ncan name in its error path. Under AGENTS.md §\"ASK THE OWNER BEFORE CHANGING\nTHINGS\" (2026-09-07) this is neither a precision increase nor corpus-derived, so\nit waits.\n\n## Downstream: both beans this one blocked are now checkable — and both are GREEN\n\nSee `qou-mwmn` and `qou-mln9`. Main measures **✓ Valid — 2 issue(s), 0 errors**."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-wdh9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: the validate gate cannot RUN in a stock container — bun fails to resolve unist-util-visit-parents, so qou-mwmn and qou-mln9 are uncheckable</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wdh9--gap-the-validate-gate-cannot-run-in-a-stock-contai.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wdh9--gap-the-validate-gate-cannot-run-in-a-stock-contai.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wdh9</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T11:26:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T12:14:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-09-13</h2>
+<p><code>bun run scripts/run-validate.ts content/quantum-observable-universe</code> <strong>exits 1
+without validating anything</strong>:</p>
+<pre><code>error: Cannot find module 'unist-util-visit-parents/do-not-use-color'
+  from '/root/.bun/install/cache/unist-util-visit-parents@6.0.2@@@1/lib/index.js'
+Bun v1.3.11 (Linux x64)
+</code></pre>
+<p>Three lines of output, no validation performed. <strong><code>bun install</code> does NOT fix
+it</strong> — measured: ran it (exit 0), re-ran validate, byte-identical failure.</p>
+<h2>Why it matters more than an ordinary tooling nit</h2>
+<p>Two open beans assert <code>main</code> is broken <strong>and neither can be checked</strong>:</p>
+<ul>
+<li><code>qou-mwmn</code> (<code>todo</code>) — <em>"main is currently INVALID: 4 eightfold-way
+unresolved-uses errors"</em></li>
+<li><code>qou-mln9</code> (<code>todo</code>) — <em>"main validate gate RED: 20 unresolved-ref errors"</em></li>
+</ul>
+<p>Both are claims about the validate gate's output. With the gate unable to run in
+a stock container, they can be neither confirmed nor cleared, and an agent that
+tries will get <code>exit 1</code> and may read it as <em>"validate is red"</em> — which is the
+same word for a completely different thing. <strong><code>exit 1</code> here means the checker
+never started</strong>, not that the corpus failed.</p>
+<h2>What is NOT established</h2>
+<ul>
+<li>Whether this is container-specific or reproduces for the owner. Not tested
+elsewhere.</li>
+<li>Whether it is the pinned platform. <code>.folio-assistant-pin</code> is <code>df28d02</code> and the
+clone matches it, so this is the intended platform — but the pin note records
+<code>df28d02</code> measuring "3 issue(s)" against a 2026-09-07 corpus, i.e. the gate DID
+run then. So either the container or something since has changed.</li>
+<li>Whether other bun entry points are affected. Only <code>run-validate.ts</code> was tried.</li>
+</ul>
+<h2>Diagnosis, as far as it goes</h2>
+<p><code>unist-util-visit-parents@6</code> exposes <code>./do-not-use-color</code> as a <strong>conditional
+subpath export</strong>. Bun is resolving the dependency straight out of its global
+install cache rather than a materialised <code>node_modules</code> (there is none in either
+<code>qou/</code> or the <code>folio-assistant/</code> clone), and does not honour that subpath there.
+So it is a resolver/packaging interaction, not a missing package — the package
+is present in the cache.</p>
+<p>Next honest step: materialise <code>node_modules</code> in the <strong><code>folio-assistant/</code> clone</strong>
+(not just <code>qou/</code>, which is where <code>bun install</code> was run) and retry; if that fixes
+it, the fix belongs in <code>scripts/setup-folio-assistant.sh</code>.</p>
+<h2>RESOLVED 2026-09-13T12:0xZ — the gate runs, and my own "where the fix goes" was WRONG</h2>
+<p><strong>The fix.</strong> <code>bun install</code> in the <strong>folio-assistant clone</strong> (<code>/home/user/folio-assistant</code>),
+not in <code>qou/</code>. 335 packages, 3.6 s, exit 0. The gate then runs end to end.</p>
+<pre><code>bun run scripts/run-validate.ts content/quantum-observable-universe
+  platform (folio-assistant): df28d02 (/home/user/folio-assistant)
+  bibliography: 870 entries, parses
+  ℹ [(bibliography)]: no reference registry configured — cites-resolve did not run
+  ⚠ [piece-a-corner-removal-obligation]: no Lean declaration yet
+✓ Valid — 2 issue(s)                                    exit 0, 3m33s wall
+</code></pre>
+<p>Why <code>bun install</code> in <code>qou/</code> could not have worked: the remark/unified family that
+transitively pulls <code>unist-util-visit-parents@6</code> is declared in the <strong>platform's</strong>
+<code>package.json</code> (<code>remark ^15.0.1</code>, <code>remark-directive ^4.0.0</code>, <code>remark-html ^16.0.1</code>,
+<code>remark-math ^6.0.0</code>, <code>@unified-latex/unified-latex-util-parse ^1.8.4</code>) and nowhere
+in this repo. With no <code>node_modules</code> in the clone, bun resolved straight out of its
+global install cache, where it does not honour the <code>./do-not-use-color</code> conditional
+subpath export.</p>
+<h2>🛑 CORRECTION to this bean's own next-step: the fix does NOT belong in setup-folio-assistant.sh</h2>
+<p>This bean said <em>"if that fixes it, the fix belongs in <code>scripts/setup-folio-assistant.sh</code>"</em>.
+<strong>It is already there</strong> — lines 261-267 do exactly this <code>bun install</code>, documented at
+line 32 (<code>FOLIO_SKIP_INSTALL</code>). So "add the install step" is a no-op recommendation.</p>
+<p>What actually happened, measured rather than assumed:</p>
+<table>
+<thead>
+<tr>
+<th>observation</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clone <code>package.json</code> / <code>bun.lock</code> mtime</td>
+<td>Sep 13 <strong>08:40</strong> (this container's setup)</td>
+</tr>
+<tr>
+<td>in-repo symlink <code>folio-assistant -> ../folio-assistant</code></td>
+<td>Sep 13 <strong>08:40</strong> — the script's own artifact, so <strong>the script ran</strong></td>
+</tr>
+<tr>
+<td><code>bun</code> on PATH</td>
+<td>yes, <code>/root/.bun/bin/bun</code> 1.3.11</td>
+</tr>
+<tr>
+<td><code>FOLIO_SKIP_INSTALL</code></td>
+<td>unset</td>
+</tr>
+<tr>
+<td><code>node_modules</code></td>
+<td><strong>absent until 11:55</strong>, when I created it by hand</td>
+</tr>
+<tr>
+<td>early <code>exit</code> before the install block</td>
+<td>none (<code>awk</code> over lines 1-261: zero hits)</td>
+</tr>
+<tr>
+<td><code>set -e</code></td>
+<td>no — <code>set -uo pipefail</code> only, so a failing command does not abort</td>
+</tr>
+</tbody>
+</table>
+<p>So the script reached its install step with every guard satisfied and left no
+<code>node_modules</code>. <strong>Why is NOT recoverable</strong>: the step is best-effort
+(<code>(cd "$CLONE_ABS" &#x26;&#x26; bun install) || info "bun install failed — run it manually"</code>),
+it is not a SessionStart hook, and no log survives — <code>/tmp</code> holds no <code>*folio*</code> log.
+Two candidates remain and this measurement does not separate them: the install ran
+and failed at 08:40 (network/proxy at provisioning time), or the clone was
+materialised by container provisioning through some path that skipped the step.</p>
+<h2>The durable defect, which is independent of which candidate is true</h2>
+<p><strong>A best-effort install whose failure is invisible three hours later.</strong> The
+consequence is not a missing package — it is that the failure resurfaces as</p>
+<pre><code>error: Cannot find module 'unist-util-visit-parents/do-not-use-color'
+  from '/root/.bun/install/cache/unist-util-visit-parents@6.0.2@@@1/lib/index.js'
+</code></pre>
+<p>which points at bun's global cache and names neither the platform clone nor setup.
+An agent reading it reasonably concludes the <em>gate</em> is broken and runs
+<code>bun install</code> in <code>qou/</code> — which is what happened here, and which cannot work.</p>
+<p>Candidate fix (<strong>NOT applied — needs owner sign-off</strong>): have the script <em>verify</em>
+<code>node_modules</code> after the attempt and fail loudly, or drop a marker file the gate
+can name in its error path. Under AGENTS.md §"ASK THE OWNER BEFORE CHANGING
+THINGS" (2026-09-07) this is neither a precision increase nor corpus-derived, so
+it waits.</p>
+<h2>Downstream: both beans this one blocked are now checkable — and both are GREEN</h2>
+<p>See <code>qou-mwmn</code> and <code>qou-mln9</code>. Main measures <strong>✓ Valid — 2 issue(s), 0 errors</strong>.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1 disagreement on main: onepb dashboard says within_1ppb True, cross-check says False 6/6 (qou-wgaw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wgaw",
+  "dcterms:title": "L1 disagreement on main: onepb dashboard says within_1ppb True, cross-check says False 6/6",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T04:23:18Z",
+  "dcterms:modified": "2026-09-05T09:43:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wgaw--l1-disagreement-on-main-onepb-dashboard-says-withi.md"
+  },
+  "dcterms:description": "Measured on origin/main, read-only, 2026-08-29.\n\nTwo committed witnesses disagree about whether the trace cross-check is within\n1 ppb:\n\n  computations/onepb-status-dashboard.witness.json\n    data/summary/markov_trace_consistency/all_within_1ppb = TRUE\n\n  computations/cross-check-trM-1ppb.witness.json   (q0Anchor: muon)\n    within_1ppb = FALSE on 6 of 6 entries\n    within_peel_tolerance = FALSE as well\n\nThis matters because AGENTS.md sends agents to the FIRST of these for L1\nstatus ('Where to check status: L1: computations/onepb-status-dashboard.\nwitness.json') and documents the L1 leg as MET. The dedicated cross-check\nproducer disagrees.\n\nNOT YET ESTABLISHED, and this is the honest limit of the finding:\n\n  - Whether the two fields measure the SAME quantity. The dashboard's field\n    sits under markov_trace_consistency and may be a method-vs-method\n    agreement check, while cross-check-trM-1ppb is per-atom against a peel\n    reference. They could both be correct about different things.\n  - Which one is stale. cross-check-trM-1ppb is muon-stamped and refuses a\n    proton run by design ('L1 cross-check must run under the MUON q0 pin'),\n    so it is NOT simply an unmigrated witness.\n  - Whether the drain on PR #5950 changes either. Both readings above are\n    from origin/main, taken BEFORE that branch merges.\n\nSeparately: both fields are named '1ppb' while AGENTS.md states the L1 target\nwas upgraded from 1 ppb to 1 ppQ (1e-15) on 2026-05-26. So the field names are\nstale against the stated goal regardless of which verdict is right, and a\nreader checking 'is L1 met' against a field named for the superseded threshold\nis not measuring the current target either way.\n\nSurfaced by the qou-3f7a drain agent, which reported all_atoms_within_1ppQ was\nalready False on main; the above is an independent re-measurement that\nconfirms a disagreement exists but scopes it differently from that report.\n\n\n---\n\n## SETTLED 2026-08-29 (PR #5962) — same quantity, and the dashboard is wrong TWICE\n\nThis bean's stated open question was *whether the two fields measure the same\nquantity*. They do, and it is not a close call.\n\n`onepb_status_dashboard.py:143-172` reads\n`cross-check-trM-1ppb.witness.json` and reduces over its own `data.deltas`.\nIt is not a method-vs-method check standing beside the per-atom one — it is a\n**projection of the very witness that reports False**. One source, one of the\ntwo readings wrong.\n\n### Defect 1 — a key-miss, and this is the one that matters\n\n    \"max_rel_delta\": max((float(d.get(\"rel_delta\", 0)) for d in ...), default=0.0)\n\n**No delta entry has ever carried `rel_delta`.** Measured, the keys present are\n`rel_delta_max`, `peel_rel_delta`, `exact_method_rel_delta`,\n`pairwise_rel_deltas`. So `.get(..., 0)` returned 0 for all six atoms and\n`max_rel_delta` was `0.0` **by key-miss, not by measurement**.\n\nThat field feeds the **gating** assertion `markov_trace_max_rel_delta`\n(expected 0.0, tolerance 1e-9). So the L1 Markov-trace gate **could not fail**,\nwhatever the cross-check found. AGENTS.md sends agents to this witness for L1\nstatus.\n\nTrue value from the key that exists: **2.90663e-7** (helium-4) — 290x the\ngate's own tolerance, on 6 of 6 atoms.\n\nStaleness drains on a re-run; a key-miss does not. This one would have survived\nevery future regeneration.\n\n### Defect 2 — staleness\n\n`all_within_1ppb` and `any_diverge` are passed straight through and were simply\nstale: dashboard computed 2026-07-20, cross-check 2026-08-29. Replaying the\nreduction on today's source yields False for both.\n\n### Result\n\n    max_rel_delta    0.0   -> 2.90663064970691e-7\n    any_diverge      False -> True\n    all_within_1ppb  True  -> False\n    allPassed        True  -> False\n\nTolerance UNCHANGED at 1e-9. No baseline widened.\n\n### On the naming — the bean was right and it is now actionable\n\nBoth fields are named `1ppb` while L1's target has been **1 ppQ (1e-15)** since\n2026-05-26. The fix was mechanical because the source witness **already carries\n`within_1ppQ`** (False on all 6). Added `all_within_1ppQ` plus an\n`l1_target_note` saying which to quote; `*_1ppb` kept for consumer\ncompatibility. Also recorded `max_rel_delta_source_key` so a future key rename\nsurfaces as a changed field instead of silently reading 0.0 again.\n\n### Method note\n\nThe decisive step was not reading the code — it was **replaying the dashboard's\nexact reduction against today's source witness**. That separates \"stale\" from\n\"structurally wrong\" in one command, and the two defects here are one of each.\n\n\n---\n\n## CLOSED 2026-09-05 — both sides agree on `main`, and the fix was a real repair rather than a re-label\n\nVerified on `main` `262ee53eeea`, reading both witnesses this bean set against\neach other:\n\n| | field | value |\n|---|---|---|\n| dashboard `onepb-status-dashboard` | `all_within_1ppQ` | **True** |\n| | `max_rel_delta` | **1.2081923737e-49** |\n| | `any_diverge` | False |\n| cross-check `cross-check-trM-1ppb` | `within_1ppQ`, all 6 rows | **True** |\n| | `allPassed` | True |\n\nThe disagreement this bean was opened on — dashboard True against cross-check\n**False 6/6** — is gone, and gone in the *right* direction.\n\n### It was NOT closed by reporting False\n\nThe bean's own fix predicted `all_within_1ppb True → False`, `allPassed True →\nFalse`. Main shows True. That is not the bean being ignored: `93888aa4311`\nfound and fixed the **root cause** — the χ combiner's numerical cache\n(`chi-<atom>-h<n>-at-q0-50dps`) is pinned at the **proton** q₀ while the muon\nL1 cross-check was combining it with **muon**-pinned `y_λ`. A pin straddle,\ni.e. the hazard AGENTS.md names verbatim. `canonical_tr_m()` now falls back to\nthe symbolic path (χ evaluated at the *runtime* q₀) when the numerical cache's\n`q0Value` ≠ the runtime pin — but only when the symbolic cache is COMPLETE, so\nthe partial-cache atoms (T / ³He / ⁴He) keep their complete numerical cache\nrather than regressing.\n\nSo the 2.9e-7 peel↔χ gap was a layer straddle, not a real L1 failure, and\nremoving it recovers agreement to **3e-50**. Tolerance unchanged at 1e-9; no\nbaseline widened.\n\n### The naming half also landed\n\n`all_within_1ppQ`, `l1_target_note` (\"L1 target is 1 ppQ (1e-15) since\n2026-05-26; the `*_1ppb` field names predate that upgrade and are kept for\ncompatibility. Quote `all_within_1ppQ` for L1 status.\") and\n`max_rel_delta_source_key` (= `exact_method_rel_delta`) are all present in the\ncommitted dashboard. That last one is the durable part: a future key rename now\nsurfaces as a changed field instead of silently reading 0.0 again.\n\n### One observation, deliberately NOT folded in\n\n`computations/cross-check-trM-cw-seminormal.witness.json` reads `allPassed:\nFalse` with `within_1ppQ` False on all 6 rows. That is a **different**\ncross-check — the colour-weighted Wedderburn/seminormal third method, a\ngenuinely independent decomposition — not the one this bean names, and it is\nalready tracked in bean `qou-2wtx`. Recorded here so a reader seeing a red L1\ncross-check on main does not reopen this bean for it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-wgaw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>L1 disagreement on main: onepb dashboard says within_1ppb True, cross-check says False 6/6</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wgaw--l1-disagreement-on-main-onepb-dashboard-says-withi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wgaw--l1-disagreement-on-main-onepb-dashboard-says-withi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wgaw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T04:23:18Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:43:43Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured on origin/main, read-only, 2026-08-29.</p>
+<p>Two committed witnesses disagree about whether the trace cross-check is within
+1 ppb:</p>
+<p>computations/onepb-status-dashboard.witness.json
+data/summary/markov_trace_consistency/all_within_1ppb = TRUE</p>
+<p>computations/cross-check-trM-1ppb.witness.json   (q0Anchor: muon)
+within_1ppb = FALSE on 6 of 6 entries
+within_peel_tolerance = FALSE as well</p>
+<p>This matters because AGENTS.md sends agents to the FIRST of these for L1
+status ('Where to check status: L1: computations/onepb-status-dashboard.
+witness.json') and documents the L1 leg as MET. The dedicated cross-check
+producer disagrees.</p>
+<p>NOT YET ESTABLISHED, and this is the honest limit of the finding:</p>
+<ul>
+<li>Whether the two fields measure the SAME quantity. The dashboard's field
+sits under markov_trace_consistency and may be a method-vs-method
+agreement check, while cross-check-trM-1ppb is per-atom against a peel
+reference. They could both be correct about different things.</li>
+<li>Which one is stale. cross-check-trM-1ppb is muon-stamped and refuses a
+proton run by design ('L1 cross-check must run under the MUON q0 pin'),
+so it is NOT simply an unmigrated witness.</li>
+<li>Whether the drain on PR #5950 changes either. Both readings above are
+from origin/main, taken BEFORE that branch merges.</li>
+</ul>
+<p>Separately: both fields are named '1ppb' while AGENTS.md states the L1 target
+was upgraded from 1 ppb to 1 ppQ (1e-15) on 2026-05-26. So the field names are
+stale against the stated goal regardless of which verdict is right, and a
+reader checking 'is L1 met' against a field named for the superseded threshold
+is not measuring the current target either way.</p>
+<p>Surfaced by the qou-3f7a drain agent, which reported all_atoms_within_1ppQ was
+already False on main; the above is an independent re-measurement that
+confirms a disagreement exists but scopes it differently from that report.</p>
+<hr>
+<h2>SETTLED 2026-08-29 (PR #5962) — same quantity, and the dashboard is wrong TWICE</h2>
+<p>This bean's stated open question was <em>whether the two fields measure the same
+quantity</em>. They do, and it is not a close call.</p>
+<p><code>onepb_status_dashboard.py:143-172</code> reads
+<code>cross-check-trM-1ppb.witness.json</code> and reduces over its own <code>data.deltas</code>.
+It is not a method-vs-method check standing beside the per-atom one — it is a
+<strong>projection of the very witness that reports False</strong>. One source, one of the
+two readings wrong.</p>
+<h3>Defect 1 — a key-miss, and this is the one that matters</h3>
+<pre><code>"max_rel_delta": max((float(d.get("rel_delta", 0)) for d in ...), default=0.0)
+</code></pre>
+<p><strong>No delta entry has ever carried <code>rel_delta</code>.</strong> Measured, the keys present are
+<code>rel_delta_max</code>, <code>peel_rel_delta</code>, <code>exact_method_rel_delta</code>,
+<code>pairwise_rel_deltas</code>. So <code>.get(..., 0)</code> returned 0 for all six atoms and
+<code>max_rel_delta</code> was <code>0.0</code> <strong>by key-miss, not by measurement</strong>.</p>
+<p>That field feeds the <strong>gating</strong> assertion <code>markov_trace_max_rel_delta</code>
+(expected 0.0, tolerance 1e-9). So the L1 Markov-trace gate <strong>could not fail</strong>,
+whatever the cross-check found. AGENTS.md sends agents to this witness for L1
+status.</p>
+<p>True value from the key that exists: <strong>2.90663e-7</strong> (helium-4) — 290x the
+gate's own tolerance, on 6 of 6 atoms.</p>
+<p>Staleness drains on a re-run; a key-miss does not. This one would have survived
+every future regeneration.</p>
+<h3>Defect 2 — staleness</h3>
+<p><code>all_within_1ppb</code> and <code>any_diverge</code> are passed straight through and were simply
+stale: dashboard computed 2026-07-20, cross-check 2026-08-29. Replaying the
+reduction on today's source yields False for both.</p>
+<h3>Result</h3>
+<pre><code>max_rel_delta    0.0   -> 2.90663064970691e-7
+any_diverge      False -> True
+all_within_1ppb  True  -> False
+allPassed        True  -> False
+</code></pre>
+<p>Tolerance UNCHANGED at 1e-9. No baseline widened.</p>
+<h3>On the naming — the bean was right and it is now actionable</h3>
+<p>Both fields are named <code>1ppb</code> while L1's target has been <strong>1 ppQ (1e-15)</strong> since
+2026-05-26. The fix was mechanical because the source witness <strong>already carries
+<code>within_1ppQ</code></strong> (False on all 6). Added <code>all_within_1ppQ</code> plus an
+<code>l1_target_note</code> saying which to quote; <code>*_1ppb</code> kept for consumer
+compatibility. Also recorded <code>max_rel_delta_source_key</code> so a future key rename
+surfaces as a changed field instead of silently reading 0.0 again.</p>
+<h3>Method note</h3>
+<p>The decisive step was not reading the code — it was <strong>replaying the dashboard's
+exact reduction against today's source witness</strong>. That separates "stale" from
+"structurally wrong" in one command, and the two defects here are one of each.</p>
+<hr>
+<h2>CLOSED 2026-09-05 — both sides agree on <code>main</code>, and the fix was a real repair rather than a re-label</h2>
+<p>Verified on <code>main</code> <code>262ee53eeea</code>, reading both witnesses this bean set against
+each other:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>field</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dashboard <code>onepb-status-dashboard</code></td>
+<td><code>all_within_1ppQ</code></td>
+<td><strong>True</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>max_rel_delta</code></td>
+<td><strong>1.2081923737e-49</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>any_diverge</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td>cross-check <code>cross-check-trM-1ppb</code></td>
+<td><code>within_1ppQ</code>, all 6 rows</td>
+<td><strong>True</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>allPassed</code></td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<p>The disagreement this bean was opened on — dashboard True against cross-check
+<strong>False 6/6</strong> — is gone, and gone in the <em>right</em> direction.</p>
+<h3>It was NOT closed by reporting False</h3>
+<p>The bean's own fix predicted <code>all_within_1ppb True → False</code>, <code>allPassed True → False</code>. Main shows True. That is not the bean being ignored: <code>93888aa4311</code>
+found and fixed the <strong>root cause</strong> — the χ combiner's numerical cache
+(<code>chi-&#x3C;atom>-h&#x3C;n>-at-q0-50dps</code>) is pinned at the <strong>proton</strong> q₀ while the muon
+L1 cross-check was combining it with <strong>muon</strong>-pinned <code>y_λ</code>. A pin straddle,
+i.e. the hazard AGENTS.md names verbatim. <code>canonical_tr_m()</code> now falls back to
+the symbolic path (χ evaluated at the <em>runtime</em> q₀) when the numerical cache's
+<code>q0Value</code> ≠ the runtime pin — but only when the symbolic cache is COMPLETE, so
+the partial-cache atoms (T / ³He / ⁴He) keep their complete numerical cache
+rather than regressing.</p>
+<p>So the 2.9e-7 peel↔χ gap was a layer straddle, not a real L1 failure, and
+removing it recovers agreement to <strong>3e-50</strong>. Tolerance unchanged at 1e-9; no
+baseline widened.</p>
+<h3>The naming half also landed</h3>
+<p><code>all_within_1ppQ</code>, <code>l1_target_note</code> ("L1 target is 1 ppQ (1e-15) since
+2026-05-26; the <code>*_1ppb</code> field names predate that upgrade and are kept for
+compatibility. Quote <code>all_within_1ppQ</code> for L1 status.") and
+<code>max_rel_delta_source_key</code> (= <code>exact_method_rel_delta</code>) are all present in the
+committed dashboard. That last one is the durable part: a future key rename now
+surfaces as a changed field instead of silently reading 0.0 again.</p>
+<h3>One observation, deliberately NOT folded in</h3>
+<p><code>computations/cross-check-trM-cw-seminormal.witness.json</code> reads <code>allPassed: False</code> with <code>within_1ppQ</code> False on all 6 rows. That is a <strong>different</strong>
+cross-check — the colour-weighted Wedderburn/seminormal third method, a
+genuinely independent decomposition — not the one this bean names, and it is
+already tracked in bean <code>qou-2wtx</code>. Recorded here so a reader seeing a red L1
+cross-check on main does not reopen this bean for it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ngac",
+  "dcterms:title": "Conjecture: motivic_perpetual_obstruction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T20:02:49Z",
+  "dcterms:modified": "2026-08-22T21:33:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ngac--conjecture-motivic-perpetual-obstruction.md"
+  },
+  "dcterms:description": "lifting-and-descent/motivic-perpetual-obstruction.lean: genuinely open conjecture.\n\n\n## Closed 2026-08-22 — the file was right, the conclusion was not\n\nThis bean reads: *\"lifting-and-descent/motivic-perpetual-obstruction.lean:\ngenuinely open conjecture.\"* The file did contain a `sorry`. But the block's\n`lean.ref` was meant for\n`lean/QOU/LiftingDescent/MotivicPerpetualObstruction.lean`, which proves it\nsorry-free (`#print axioms` -> propext / Classical.choice / Quot.sound, no\n`sorryAx`); the sibling was a **shadowing stub** carrying a superseded\ntwo-parameter signature, and AGENTS.md §0a forbids keeping one when the real\nformalisation exists.\n\nDeleted in PR #5502, along with completing the `conj:` -> `thm:` rename the\nowner's `1d3988bc31` had half-applied.\n\n**Scope, so nobody over-reads this.** The theorem is *conditional*: it takes\nthe trace-growth bound as an explicit hypothesis. The empty-exception-set form\nis discharged only for the concrete QOU instances (proton C=4, deuteron\nC=-32). \"Proved\" here means the implication, not the premise.\n\nDuplicate-in-substance of `qou-a5dr`, closed together."
+}

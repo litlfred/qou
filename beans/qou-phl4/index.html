@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVE(lean): YoungTableauStandard.lean — 3 cited sorries [cited sagan2001] (qou-phl4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-phl4",
+  "dcterms:title": "PROVE(lean): YoungTableauStandard.lean — 3 cited sorries [cited sagan2001]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:03Z",
+  "dcterms:modified": "2026-10-04T15:22:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-phl4--provelean-youngtableaustandardlean-3-cited-sorries.md"
+  },
+  "dcterms:description": "**File:** `QOU/BraidKnot/YoungTableauStandard.lean` (QOU)  ·  3 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidKnot/YoungTableauStandard.lean\n\n### `branching_two_one`  —  line 121  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem branching_two_one (k : ℕ) (hk : 3 ≤ k) : 3 * (∑ p : Nat.Partition k, dimSYT p * fDimSkew (partitionShape p) mu21) = Nat.factorial k `\n- **Cited:** `[sagan2001]`\n  - [sagan2001] Sagan (2001), *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions* — (no DOI/URL)\n- **Tractability:** Branching identity 3·Σ_p dimSYT·fDimSkew = k!; combinatorial, repo SYT infra.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n### `skew_le_straight`  —  line 129  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem skew_le_straight (k : ℕ) : (∑ p : Nat.Partition k, fDimSkew (partitionShape p) mu21) ≤ (∑ p : Nat.Partition k, dimSYT p) `\n- **Cited:** `[sagan2001]`, `[sagan2001]`\n  - [sagan2001] Sagan (2001), *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions* — (no DOI/URL)\n- **Tractability:** Skew ≤ straight dimension inequality; combinatorial, repo SYT infra.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n### `sum_dimSYT_eq_involution`  —  line 136  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem sum_dimSYT_eq_involution (k : ℕ) : (∑ p : Nat.Partition k, dimSYT p) = involutionNumber k `\n- **Cited:** `[sagan2001]`, `[sagan2001]`\n  - [sagan2001] Sagan (2001), *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions* — (no DOI/URL)\n- **Tractability:** Σ_λ f^λ = involution number; RSK-corollary, Mathlib lacks the RSK correspondence.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n\n## UPDATE 2026-08-30 (PR #6164) — `sum_dimSYT_eq_involution` is PROVED; this bean stays OPEN\n\n`QOU.Mass.sum_dimSYT_eq_involution_keystone` proves that entry's exact statement, sorry-free\n(QOU/Mass/SumSYTEqInvolution.lean). Its \"Next step\" above -- \"Infra-blocked: needs Mathlib\ntheory that does not exist\" -- was WRONG: the identity does not need RSK at all. Young's\nlattice is a 1-differential poset, and that route proves it with finite combinatorics on\nYoungDiagram. See bean qou-m3xr for the full chain and the lesson.\n\nThis bean tracks THREE entries and is NOT closed by that: `branching_two_one` and\n`skew_le_straight`'s sibling entry are untouched. Also note the header framing here is stale\nin a second way -- these were re-carried as `RSKIdentitiesContext` class fields, so they are\nnot `sorry`s and `#print axioms` on their consumers was already clean.\n\n\n## ALL THREE ENTRIES ACCOUNTED FOR, 2026-08-31 — and the tiers were the informative part\n\n* `sum_dimSYT_eq_involution` (tier **B**, infra-blocked) — **PROVED** (#6164/#6249), needing no\n  RSK. The tier was wrong.\n* `skew_le_straight` (tier **P**, repo-infra-dependent) — **PROVED unconditionally**, and has\n  been for some time: `YoungTableauStandard.lean:587`, a four-line `Finset.sum_le_sum` split on\n  the containment guard. No class, no sorry. The tier was RIGHT and the work got done.\n* `branching_two_one` (tier **P**, repo-infra-dependent) — still open, but with a checked\n  non-RSK route (bean `qou-b21r`). Tier RIGHT again.\n\n**The cataloguer assigned tiers PER ENTRY and only the tier-B entries got the \"Track upstream\"\nverdict.** That is the sharper statement of the defect: the failure is not that every item was\nlumped together, it is that some genuinely in-repo items were **mis-tiered into B**, and B\ncarries advice (\"track upstream\") that is actively wrong for in-repo work.\n\nWorked contrast, in this one file: `skew_le_straight` (P) is proved; `sum_dimSYT_eq_involution`\n(B) sat, and turned out to need nothing upstream at all. Same file, same session, same author.\nThe tier decided the advice, and the advice decided whether anyone tried.\n\n`qou-fj8u` (the hook-length formula) is the same mis-tiering: tier B, but the corpus has\n`YoungDiagram`, `StandardYoungTableau`, branching and `upSum_eq` — it is tier-P work.\n\nThis bean stays OPEN on `branching_two_one` alone.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] YoungTableauStandard.lean: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, whic"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-phl4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PROVE(lean): YoungTableauStandard.lean — 3 cited sorries [cited sagan2001]</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-phl4--provelean-youngtableaustandardlean-3-cited-sorries.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-phl4--provelean-youngtableaustandardlean-3-cited-sorries.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-phl4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <code>qou-k1mq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T23:31:03Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:22:48Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>File:</strong> <code>QOU/BraidKnot/YoungTableauStandard.lean</code> (QOU)  ·  3 cited sorry(s)
+<strong>GitHub:</strong> <a href="https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidKnot/YoungTableauStandard.lean">https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidKnot/YoungTableauStandard.lean</a></p>
+<h3><code>branching_two_one</code>  —  line 121  ·  tier <strong>P</strong> (repo-infra-dependent)</h3>
+<ul>
+<li><strong>Proposition:</strong> <code>theorem branching_two_one (k : ℕ) (hk : 3 ≤ k) : 3 * (∑ p : Nat.Partition k, dimSYT p * fDimSkew (partitionShape p) mu21) = Nat.factorial k </code></li>
+<li><strong>Cited:</strong> <code>[sagan2001]</code>
+<ul>
+<li>[sagan2001] Sagan (2001), <em>The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions</em> — (no DOI/URL)</li>
+</ul>
+</li>
+<li><strong>Tractability:</strong> Branching identity 3·Σ_p dimSYT·fDimSkew = k!; combinatorial, repo SYT infra.</li>
+<li><strong>Next step:</strong> Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.</li>
+</ul>
+<h3><code>skew_le_straight</code>  —  line 129  ·  tier <strong>P</strong> (repo-infra-dependent)</h3>
+<ul>
+<li><strong>Proposition:</strong> <code>theorem skew_le_straight (k : ℕ) : (∑ p : Nat.Partition k, fDimSkew (partitionShape p) mu21) ≤ (∑ p : Nat.Partition k, dimSYT p) </code></li>
+<li><strong>Cited:</strong> <code>[sagan2001]</code>, <code>[sagan2001]</code>
+<ul>
+<li>[sagan2001] Sagan (2001), <em>The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions</em> — (no DOI/URL)</li>
+</ul>
+</li>
+<li><strong>Tractability:</strong> Skew ≤ straight dimension inequality; combinatorial, repo SYT infra.</li>
+<li><strong>Next step:</strong> Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.</li>
+</ul>
+<h3><code>sum_dimSYT_eq_involution</code>  —  line 136  ·  tier <strong>B</strong> (infra-blocked / open-conjecture)</h3>
+<ul>
+<li><strong>Proposition:</strong> <code>theorem sum_dimSYT_eq_involution (k : ℕ) : (∑ p : Nat.Partition k, dimSYT p) = involutionNumber k </code></li>
+<li><strong>Cited:</strong> <code>[sagan2001]</code>, <code>[sagan2001]</code>
+<ul>
+<li>[sagan2001] Sagan (2001), <em>The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions</em> — (no DOI/URL)</li>
+</ul>
+</li>
+<li><strong>Tractability:</strong> Σ_λ f^λ = involution number; RSK-corollary, Mathlib lacks the RSK correspondence.</li>
+<li><strong>Next step:</strong> Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.</li>
+</ul>
+<h2>UPDATE 2026-08-30 (PR #6164) — <code>sum_dimSYT_eq_involution</code> is PROVED; this bean stays OPEN</h2>
+<p><code>QOU.Mass.sum_dimSYT_eq_involution_keystone</code> proves that entry's exact statement, sorry-free
+(QOU/Mass/SumSYTEqInvolution.lean). Its "Next step" above -- "Infra-blocked: needs Mathlib
+theory that does not exist" -- was WRONG: the identity does not need RSK at all. Young's
+lattice is a 1-differential poset, and that route proves it with finite combinatorics on
+YoungDiagram. See bean qou-m3xr for the full chain and the lesson.</p>
+<p>This bean tracks THREE entries and is NOT closed by that: <code>branching_two_one</code> and
+<code>skew_le_straight</code>'s sibling entry are untouched. Also note the header framing here is stale
+in a second way -- these were re-carried as <code>RSKIdentitiesContext</code> class fields, so they are
+not <code>sorry</code>s and <code>#print axioms</code> on their consumers was already clean.</p>
+<h2>ALL THREE ENTRIES ACCOUNTED FOR, 2026-08-31 — and the tiers were the informative part</h2>
+<ul>
+<li><code>sum_dimSYT_eq_involution</code> (tier <strong>B</strong>, infra-blocked) — <strong>PROVED</strong> (#6164/#6249), needing no
+RSK. The tier was wrong.</li>
+<li><code>skew_le_straight</code> (tier <strong>P</strong>, repo-infra-dependent) — <strong>PROVED unconditionally</strong>, and has
+been for some time: <code>YoungTableauStandard.lean:587</code>, a four-line <code>Finset.sum_le_sum</code> split on
+the containment guard. No class, no sorry. The tier was RIGHT and the work got done.</li>
+<li><code>branching_two_one</code> (tier <strong>P</strong>, repo-infra-dependent) — still open, but with a checked
+non-RSK route (bean <code>qou-b21r</code>). Tier RIGHT again.</li>
+</ul>
+<p><strong>The cataloguer assigned tiers PER ENTRY and only the tier-B entries got the "Track upstream"
+verdict.</strong> That is the sharper statement of the defect: the failure is not that every item was
+lumped together, it is that some genuinely in-repo items were <strong>mis-tiered into B</strong>, and B
+carries advice ("track upstream") that is actively wrong for in-repo work.</p>
+<p>Worked contrast, in this one file: <code>skew_le_straight</code> (P) is proved; <code>sum_dimSYT_eq_involution</code>
+(B) sat, and turned out to need nothing upstream at all. Same file, same session, same author.
+The tier decided the advice, and the advice decided whether anyone tried.</p>
+<p><code>qou-fj8u</code> (the hook-length formula) is the same mis-tiering: tier B, but the corpus has
+<code>YoungDiagram</code>, <code>StandardYoungTableau</code>, branching and <code>upSum_eq</code> — it is tier-P work.</p>
+<p>This bean stays OPEN on <code>branching_two_one</code> alone.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] YoungTableauStandard.lean: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, whic</p>
+
+</section>
+</body>
+</html>

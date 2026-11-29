@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined (qou-qbe9x)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qbe9x",
+  "dcterms:title": "Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T10:10:00Z",
+  "dcterms:modified": "2026-11-29T10:25:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-frzo/",
+    "dcterms:identifier": "qou-frzo",
+    "dcterms:title": "EPIC: q-native alien calculus — the C1 successor route the RSZ closure names"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbe9x--geometry-gap-c1-has-a-third-singular-site-at-x-q-2-o.md"
+  },
+  "dcterms:description": "**Raised by the owner 2026-08-08:** \"are we missing a pair? where are you looking\non one affine chart? do we know its geometry fully?\" The answer to the last is\n**no**, and here is the concrete thing that was missed.\n\n## What was actually examined\n\nAll C1 infinity work -- the 08-01 audits, and everything I did this session --\nlooked at **one affine chart**: the Newton polygon at `x = infinity` via `deg_x`,\nplus the observation that `x = 0` is Fuchsian. Both are LOCAL objects at the two\nends of `C*`.\n\n## The site nobody looked at\n\n`L1 = (q^2 x - 1) sigma^2 - (q-1) sigma - (q-1)`. The LEADING coefficient\ndegenerates inside `C*`:\n\n    a_2(x) = q^2 x - 1  ->  vanishes at x = q^-2     <-- neither 0 nor infinity\n    a_1 = a_0 = -(q-1)  ->  no zeros (q != 1)\n\nSo the singular locus is **not** `{0, infinity}`. There is a third site at\n`x = q^-2`. On the elliptic curve `E_q = C*/q^Z` -- which is the actual geometry\nfor a q-difference module, not `P^1` -- that is the class `[q^-2] = [1]`, since\n`q^-2` lies in `q^Z`. The **identity orbit**: a distinguished marked point.\n\n## Why this matters for the F(P1,P2) question\n\nThe corpus wanted a pair `(P1,P2)`. RSZ (§3.3, integral) and Bugeaud (`bugeaud2011`,\nnon-integral) both require two slopes **at one point**, and C1 has one slope at\neach end -- see `qou-qbp5`. But the geometry is richer than the two ends, and the\nrichness was never inventoried. Two distinct questions follow:\n\n1. **Is `[1]` an apparent or a genuine singularity?** For q-difference equations a\n   zero of the leading coefficient can often be removed by a shearing/gauge\n   transformation; the standard normalisation asks that `a_0` and `a_n` not vanish\n   in a fundamental annulus. **Do not assume either way** -- this is exactly the\n   sort of unchecked assumption that produced the level-`d` error. CHECK IT.\n2. **If genuine, what local data does it carry?** and does the global connection\n   datum on `E_q` (the surviving rescue-1 Birkhoff route) run between three sites\n   rather than two? That would change the expected dimension count, and the\n   corpus's `C^2` would need re-deriving from the actual configuration.\n\n## Method note\n\nThis was found by asking what the geometry IS rather than re-reading what was\ncomputed. The Newton polygon is a local invariant; computing it correctly at\ninfinity says nothing about whether infinity is the only interesting place. The\ngeneralisable lesson: **inventory the singular locus before classifying at any\none point of it.**\n\n## Deliverable\n\nA short, exact write-up of C1's singular locus on `E_q`: every site, its type\n(Fuchsian / irregular with slope / apparent), and whether `[1]` survives\nnormalisation. Exact arithmetic; no fitting. Blocks nothing, informs `qou-qbp5`\n(the F(P1,P2) objection) and `qou-qbq6` (A1,A2).\n\n## ANSWERED 2026-08-08: the site is GENUINE, not apparent\n\nCompanion form `Y(qx) = A(x) Y(x)` with `Y = (y(x), y(qx))^T`:\n\n    A(x) = [[0, 1], [a, a]],   a := (q-1)/(q^2 x - 1)\n    det A(x) = -a = -(q-1)/(q^2 x - 1)\n\nOn `C*` (q generic): the numerator is a nonzero constant, the denominator has a\nsimple zero at `x = q^-2`, so `det A` has a **simple pole** there and no zeros:\n\n    div(det A)|_{C*} = -[q^-2],   DEGREE -1\n\n**Degree is a gauge invariant.** Under `Y -> F Y` we get `A -> (sigma F) A F^{-1}`,\nso `det A -> (sigma g / g) det A` with `g = det F in C(x)*`. For\n`g = x^k prod (x - c_i)^{m_i}`,\n\n    div(sigma g / g)|_{C*} = sum_i m_i ( [c_i/q] - [c_i] )   -- degree 0, always.\n\nSo `deg div(det A)|_{C*}` cannot be changed by any gauge transformation. Here it\nis `-1 != 0`. **No gauge clears the singularity out of `C*`: the site is not\nremovable.**\n\n*Precision on the claim.* This shows the MODULE is genuinely singular somewhere in\n`C*` (the connection matrix necessarily degenerates on the orbit). It is not by\nitself a statement that the local solution space drops rank -- \"apparent\nsingularity\" in the classical sense is a finer question. What is settled is that\nthe site cannot be normalised away, so it must appear in any inventory of C1's\ngeometry.\n\n## The (0, ?, infinity) structure — owner's question, and a deflation\n\nOwner asked whether `(0, [1], infinity)` aligns with Bring's spacetime `P^1`, and\nwhether the middle site is `z_q` or `[1]_q`.\n\n- `[1]_q = (q-1)/(q-1) = 1` **identically**, for every `q`. So `[1]_q` and `1` are\n  the same object; that refinement adds no structure.\n- As a point of `C*` the site is `x = q^-2`. As a class on `E_q = C*/q^Z` it is\n  `[q^-2] = [1]`, since `q^-2 in q^Z`. Both descriptions are correct, at different\n  levels.\n\n**Deflation (important).** Any three distinct points of `P^1` are Mobius-equivalent\nto `(0,1,infinity)`. Three points admit no cross-ratio, hence no modulus. So\n\"C1 has three marked points, therefore Bring's `P^1`\" carries **no information**\non its own -- it is exactly the shape of coincidence the anti-numerology\ndiscipline targets. Do NOT record such an alignment as evidence.\n\n**What does survive, and is better.** In the q-setting the symmetry is not `PGL_2`\nbut the dilation `x -> qx`. Under THAT group:\n\n- `0` and `infinity` are precisely its **two fixed points**;\n- the third site is a full **q-orbit**, and it is the orbit of the **identity**.\n\nSo the triple is *(fixed point, identity orbit, fixed point)* -- canonical rather\nthan chosen. That is why `q^-2` \"is\" `1` here: the actual symmetry, not a numerical\ncoincidence.\n\n**To make the Bring link substantive you need a MAP, not a count.** Concretely:\nwhat are the marked points of Bring's `P^1` in the corpus, and is there a morphism\nrelating `E_q` (or `C*` with its dilation) to that base which carries the identity\norbit to the corpus's marked point? Until such a map is exhibited, treat the\nthree-point alignment as unsupported.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress (PR #8195)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean` (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 advisory` across all 7 static vacuity/borrowed-name audits) and wired into `QOU.lean`.\n- [x] Verified exact rational witness in `computations/probes/c1-singular-locus-and-slope-level-bridge.witness.json` (`scriptHash: fc315c730706`, `scriptCommitSha: 17c1b41227b6c499979110fb6c31637514935ccf`, `allPassed: true`, `0` raw `float64` fields).\n- [ ] Awaiting Merge Manager merge of PR #8195 (`4d59250dbada4070a6545f88b8d6f14fb94d89f6`).\n\nThird singular site x = q^-2 gauge-invariant torus degree -1 proved sorry-free at 8bddf72a4dd.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qbe9x/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbe9x--geometry-gap-c1-has-a-third-singular-site-at-x-q-2-o.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qbe9x--geometry-gap-c1-has-a-third-singular-site-at-x-q-2-o.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qbe9x</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T10:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:29Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Raised by the owner 2026-08-08:</strong> "are we missing a pair? where are you looking
+on one affine chart? do we know its geometry fully?" The answer to the last is
+<strong>no</strong>, and here is the concrete thing that was missed.</p>
+<h2>What was actually examined</h2>
+<p>All C1 infinity work -- the 08-01 audits, and everything I did this session --
+looked at <strong>one affine chart</strong>: the Newton polygon at <code>x = infinity</code> via <code>deg_x</code>,
+plus the observation that <code>x = 0</code> is Fuchsian. Both are LOCAL objects at the two
+ends of <code>C*</code>.</p>
+<h2>The site nobody looked at</h2>
+<p><code>L1 = (q^2 x - 1) sigma^2 - (q-1) sigma - (q-1)</code>. The LEADING coefficient
+degenerates inside <code>C*</code>:</p>
+<pre><code>a_2(x) = q^2 x - 1  ->  vanishes at x = q^-2     &#x3C;-- neither 0 nor infinity
+a_1 = a_0 = -(q-1)  ->  no zeros (q != 1)
+</code></pre>
+<p>So the singular locus is <strong>not</strong> <code>{0, infinity}</code>. There is a third site at
+<code>x = q^-2</code>. On the elliptic curve <code>E_q = C*/q^Z</code> -- which is the actual geometry
+for a q-difference module, not <code>P^1</code> -- that is the class <code>[q^-2] = [1]</code>, since
+<code>q^-2</code> lies in <code>q^Z</code>. The <strong>identity orbit</strong>: a distinguished marked point.</p>
+<h2>Why this matters for the F(P1,P2) question</h2>
+<p>The corpus wanted a pair <code>(P1,P2)</code>. RSZ (§3.3, integral) and Bugeaud (<code>bugeaud2011</code>,
+non-integral) both require two slopes <strong>at one point</strong>, and C1 has one slope at
+each end -- see <code>qou-qbp5</code>. But the geometry is richer than the two ends, and the
+richness was never inventoried. Two distinct questions follow:</p>
+<ol>
+<li><strong>Is <code>[1]</code> an apparent or a genuine singularity?</strong> For q-difference equations a
+zero of the leading coefficient can often be removed by a shearing/gauge
+transformation; the standard normalisation asks that <code>a_0</code> and <code>a_n</code> not vanish
+in a fundamental annulus. <strong>Do not assume either way</strong> -- this is exactly the
+sort of unchecked assumption that produced the level-<code>d</code> error. CHECK IT.</li>
+<li><strong>If genuine, what local data does it carry?</strong> and does the global connection
+datum on <code>E_q</code> (the surviving rescue-1 Birkhoff route) run between three sites
+rather than two? That would change the expected dimension count, and the
+corpus's <code>C^2</code> would need re-deriving from the actual configuration.</li>
+</ol>
+<h2>Method note</h2>
+<p>This was found by asking what the geometry IS rather than re-reading what was
+computed. The Newton polygon is a local invariant; computing it correctly at
+infinity says nothing about whether infinity is the only interesting place. The
+generalisable lesson: <strong>inventory the singular locus before classifying at any
+one point of it.</strong></p>
+<h2>Deliverable</h2>
+<p>A short, exact write-up of C1's singular locus on <code>E_q</code>: every site, its type
+(Fuchsian / irregular with slope / apparent), and whether <code>[1]</code> survives
+normalisation. Exact arithmetic; no fitting. Blocks nothing, informs <code>qou-qbp5</code>
+(the F(P1,P2) objection) and <code>qou-qbq6</code> (A1,A2).</p>
+<h2>ANSWERED 2026-08-08: the site is GENUINE, not apparent</h2>
+<p>Companion form <code>Y(qx) = A(x) Y(x)</code> with <code>Y = (y(x), y(qx))^T</code>:</p>
+<pre><code>A(x) = [[0, 1], [a, a]],   a := (q-1)/(q^2 x - 1)
+det A(x) = -a = -(q-1)/(q^2 x - 1)
+</code></pre>
+<p>On <code>C*</code> (q generic): the numerator is a nonzero constant, the denominator has a
+simple zero at <code>x = q^-2</code>, so <code>det A</code> has a <strong>simple pole</strong> there and no zeros:</p>
+<pre><code>div(det A)|_{C*} = -[q^-2],   DEGREE -1
+</code></pre>
+<p><strong>Degree is a gauge invariant.</strong> Under <code>Y -> F Y</code> we get <code>A -> (sigma F) A F^{-1}</code>,
+so <code>det A -> (sigma g / g) det A</code> with <code>g = det F in C(x)*</code>. For
+<code>g = x^k prod (x - c_i)^{m_i}</code>,</p>
+<pre><code>div(sigma g / g)|_{C*} = sum_i m_i ( [c_i/q] - [c_i] )   -- degree 0, always.
+</code></pre>
+<p>So <code>deg div(det A)|_{C*}</code> cannot be changed by any gauge transformation. Here it
+is <code>-1 != 0</code>. <strong>No gauge clears the singularity out of <code>C*</code>: the site is not
+removable.</strong></p>
+<p><em>Precision on the claim.</em> This shows the MODULE is genuinely singular somewhere in
+<code>C*</code> (the connection matrix necessarily degenerates on the orbit). It is not by
+itself a statement that the local solution space drops rank -- "apparent
+singularity" in the classical sense is a finer question. What is settled is that
+the site cannot be normalised away, so it must appear in any inventory of C1's
+geometry.</p>
+<h2>The (0, ?, infinity) structure — owner's question, and a deflation</h2>
+<p>Owner asked whether <code>(0, [1], infinity)</code> aligns with Bring's spacetime <code>P^1</code>, and
+whether the middle site is <code>z_q</code> or <code>[1]_q</code>.</p>
+<ul>
+<li><code>[1]_q = (q-1)/(q-1) = 1</code> <strong>identically</strong>, for every <code>q</code>. So <code>[1]_q</code> and <code>1</code> are
+the same object; that refinement adds no structure.</li>
+<li>As a point of <code>C*</code> the site is <code>x = q^-2</code>. As a class on <code>E_q = C*/q^Z</code> it is
+<code>[q^-2] = [1]</code>, since <code>q^-2 in q^Z</code>. Both descriptions are correct, at different
+levels.</li>
+</ul>
+<p><strong>Deflation (important).</strong> Any three distinct points of <code>P^1</code> are Mobius-equivalent
+to <code>(0,1,infinity)</code>. Three points admit no cross-ratio, hence no modulus. So
+"C1 has three marked points, therefore Bring's <code>P^1</code>" carries <strong>no information</strong>
+on its own -- it is exactly the shape of coincidence the anti-numerology
+discipline targets. Do NOT record such an alignment as evidence.</p>
+<p><strong>What does survive, and is better.</strong> In the q-setting the symmetry is not <code>PGL_2</code>
+but the dilation <code>x -> qx</code>. Under THAT group:</p>
+<ul>
+<li><code>0</code> and <code>infinity</code> are precisely its <strong>two fixed points</strong>;</li>
+<li>the third site is a full <strong>q-orbit</strong>, and it is the orbit of the <strong>identity</strong>.</li>
+</ul>
+<p>So the triple is <em>(fixed point, identity orbit, fixed point)</em> -- canonical rather
+than chosen. That is why <code>q^-2</code> "is" <code>1</code> here: the actual symmetry, not a numerical
+coincidence.</p>
+<p><strong>To make the Bring link substantive you need a MAP, not a count.</strong> Concretely:
+what are the marked points of Bring's <code>P^1</code> in the corpus, and is there a morphism
+relating <code>E_q</code> (or <code>C*</code> with its dilation) to that base which carries the identity
+orbit to the corpus's marked point? Until such a map is exhibited, treat the
+three-point alignment as unsupported.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress (PR #8195)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/c1-singular-locus-and-slope-level-bridge.witness.json</code> (<code>scriptHash: fc315c730706</code>, <code>scriptCommitSha: 17c1b41227b6c499979110fb6c31637514935ccf</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8195 (<code>4d59250dbada4070a6545f88b8d6f14fb94d89f6</code>).</li>
+</ul>
+<p>Third singular site x = q^-2 gauge-invariant torus degree -1 proved sorry-free at 8bddf72a4dd.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

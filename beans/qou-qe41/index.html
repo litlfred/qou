@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Align 29 sibling stubs whose lean.ref has no candidate-2 resolution (MISMATCH/NEEDED) (qou-qe41)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qe41",
+  "dcterms:title": "Align 29 sibling stubs whose lean.ref has no candidate-2 resolution (MISMATCH/NEEDED)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T00:12:11Z",
+  "dcterms:modified": "2026-11-29T10:25:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qe41--align-29-sibling-stubs-whose-leanref-has-no-candid.md"
+  },
+  "dcterms:description": "## Scope\n\n29 sibling-resolution stubs whose `lean.ref` decl path has **no\ncandidate-2 resolution** (`<lakeRoot>/<Decl/Path>.lean` does not exist).\nThese are the `MISMATCH` (decl sits in a mis-named library file) and\n`NEEDED` (genuinely unformalised) classes of the\n[`2026-06-14-lean-vacuous-proof-audit.md`](../docs/audits/2026-06-14-lean-vacuous-proof-audit.md)\nmanifest.\n\n## Why this is NOT a delete sweep\n\nAGENTS.md §0a prescribes **align** for MISMATCH, not delete: rename the\nlibrary file (or move the decl) so the decl path resolves. Deleting a\nstub whose ref has no candidate-2 leaves the block relying on the\nresolver's grep fallback, or resolving to nothing at all.\n\nRenames touch imports, so each is a real change, not a sweep.\n\n## Method that works (from the 7 + 4 already drained)\n\n1. Confirm the sibling is genuinely vacuous — **reading it, not matching\n   its name.** `mass-theory/reidemeister-mass-invariance.lean` matched a\n   library decl by name and carries a real proof; a name-match\n   classifier would have deleted working Lean.\n2. Confirm the library decl exists and is substantive — check under the\n   **ref's leaf name**, not the class name (that error inflated the\n   orphan count by 4).\n3. Apply the change, then `bun run scripts/run-validate.ts\n   folio/quantum-observable-universe` and **diff the warning set**\n   against the pre-change run. A broken `lean.ref` surfaces as a new\n   *\"no Lean declaration yet\"* warning on the affected block; an\n   identical warning set is the pass condition.\n\n## Round 86 Formalization (`litlfred/qou#8463`)\n- Formalized in `QOU.Foundations.CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking` (`folio/quantum-observable-universe/lean/QOU/Foundations/CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`8c2d0febf29bb89e22f415f36e99b433db4a6e8c` -> `7db0f2c21353c4c150810bb9822c963b3c0ed80d`, `scriptHash = scriptSha256 = c68b728f98350112bedd3f85302ce46d7d3318d556c2797c1bfab1197342b290`).\n- PR: https://github.com/litlfred/qou/pull/8463\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qe41/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Align 29 sibling stubs whose lean.ref has no candidate-2 resolution (MISMATCH/NEEDED)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qe41--align-29-sibling-stubs-whose-leanref-has-no-candid.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qe41--align-29-sibling-stubs-whose-leanref-has-no-candid.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qe41</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T00:12:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope</h2>
+<p>29 sibling-resolution stubs whose <code>lean.ref</code> decl path has <strong>no
+candidate-2 resolution</strong> (<code>&#x3C;lakeRoot>/&#x3C;Decl/Path>.lean</code> does not exist).
+These are the <code>MISMATCH</code> (decl sits in a mis-named library file) and
+<code>NEEDED</code> (genuinely unformalised) classes of the
+<a href="../docs/audits/2026-06-14-lean-vacuous-proof-audit.md"><code>2026-06-14-lean-vacuous-proof-audit.md</code></a>
+manifest.</p>
+<h2>Why this is NOT a delete sweep</h2>
+<p>AGENTS.md §0a prescribes <strong>align</strong> for MISMATCH, not delete: rename the
+library file (or move the decl) so the decl path resolves. Deleting a
+stub whose ref has no candidate-2 leaves the block relying on the
+resolver's grep fallback, or resolving to nothing at all.</p>
+<p>Renames touch imports, so each is a real change, not a sweep.</p>
+<h2>Method that works (from the 7 + 4 already drained)</h2>
+<ol>
+<li>Confirm the sibling is genuinely vacuous — <strong>reading it, not matching
+its name.</strong> <code>mass-theory/reidemeister-mass-invariance.lean</code> matched a
+library decl by name and carries a real proof; a name-match
+classifier would have deleted working Lean.</li>
+<li>Confirm the library decl exists and is substantive — check under the
+<strong>ref's leaf name</strong>, not the class name (that error inflated the
+orphan count by 4).</li>
+<li>Apply the change, then <code>bun run scripts/run-validate.ts folio/quantum-observable-universe</code> and <strong>diff the warning set</strong>
+against the pre-change run. A broken <code>lean.ref</code> surfaces as a new
+<em>"no Lean declaration yet"</em> warning on the affected block; an
+identical warning set is the pass condition.</li>
+</ol>
+<h2>Round 86 Formalization (<code>litlfred/qou#8463</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/CemeteryBoundaryExclusionCandidateResolutionAlignmentVacuityGateCompletenessDetectorSeededDisjointnessSiblingFieldDriftMasking.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>8c2d0febf29bb89e22f415f36e99b433db4a6e8c</code> -> <code>7db0f2c21353c4c150810bb9822c963b3c0ed80d</code>, <code>scriptHash = scriptSha256 = c68b728f98350112bedd3f85302ce46d7d3318d556c2797c1bfab1197342b290</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8463">https://github.com/litlfred/qou/pull/8463</a></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

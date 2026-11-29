@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean: hook-sum closed form on YoungDiagram — Sum_c h(c) = Sum_i C(lambda_i,2) + Sum_j C(lambda-conj_j,2) + n (qou-9fm8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9fm8",
+  "dcterms:title": "Lean: hook-sum closed form on YoungDiagram — Sum_c h(c) = Sum_i C(lambda_i,2) + Sum_j C(lambda-conj_j,2) + n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T07:15:16Z",
+  "dcterms:modified": "2026-08-30T07:16:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9fm8--lean-hook-sum-closed-form-on-youngdiagram-sum-c-hc.md"
+  },
+  "dcterms:description": "`QOU/BraidKnot/HookSumClosedForm.lean` — the linear hook sum in closed form on\nMathlib's `YoungDiagram`, over the integers, on `PieceAGeneral`'s own\n`armZ`/`legZ`/`hookZ`.\n\nSorry-free; `#print axioms` on every theorem gives exactly\n`[propext, Classical.choice, Quot.sound]`. Verified by direct `lean` invocation\n(v4.24.0) against the restored Mathlib olean cache — no `lake build`, which\nwould evict it (trace coverage is 0%).\n\nTheorems:\n- `sum_cells_eq_sum_rows` — cells-to-rows decomposition, for any `N` with\n  `mu.colLen 0 <= N`. Built on `Finset.sum_fiberwise_of_maps_to` plus\n  `YoungDiagram.row_eq_prod`; Mathlib has no `cells_eq_biUnion_rows`.\n- `two_mul_sum_snd` / `two_mul_sum_fst` — the two coordinate sums; the second\n  by transpose through `PieceA.sum_swap_transpose`.\n- `sum_hookZ_eq` — hook sum = the two coordinate sums + n, from\n  `PieceA.sum_armZ_generic` / `sum_legZ_generic` at F = id.\n- `two_mul_sum_hookZ` — the binomial form, doubled to stay in the integers.\n- `two_mul_sum_hookZ_eq_sum_sq` — `2 Sum_h = p2(lambda) + p2(lambda-conj)`, the\n  conjugation-symmetric form. This is the input to the A1 argument (parent\n  qou-470y): free cumulants have parity `R_k(conj) = (-1)^k R_k`, so a\n  conjugation-invariant element of Lambda-star carries no odd-degree part,\n  while Sum_h grows like n^(3/2).\n- `sum_hookZ_eq_bStat` — the same identity in the `b(conj) + b(lambda) + n`\n  shape, stated so it reads term-for-term against the prior art below.\n\nIndependently checked numerically: all 271 partitions of n = 1..12, both forms\nexact, 0 failures.\n\nPRIOR ART, found during this work and not before it:\n`QOU.Common.HookSumComplete.hookSum_eq` already proves this identity,\nsorry-free, over a sorted list of naturals with its own shadow\n`colLen`/`bStat`/`armPart`/`legPart`/`hookSum` (truncated subtraction) and an\nexplicit sortedness hypothesis. It is disconnected from `YoungDiagram` and from\nthe corpus's `hookZ`, so it composes with nothing else in `QOU.BraidKnot`. That\nis why this restatement exists, and the module docstring says so. Bridging the\ntwo registers is a separate bean.\n\nWired into `QOU/BraidKnot.lean` so it is not an import orphan. The three\n`QOU.Common.HookSum*` modules remain pre-existing orphans (qou-kljb,\nowner-scoped), untouched here.\n\n\nParent (the A1 result this feeds): qou-470y — beans refuses a task-to-task\nparent link, so it is recorded here rather than in the parent field.\nFollow-up: qou-8r18 (bridge the list register to the YoungDiagram register)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9fm8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Lean: hook-sum closed form on YoungDiagram — Sum_c h(c) = Sum_i C(lambda_i,2) + Sum_j C(lambda-conj_j,2) + n</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9fm8--lean-hook-sum-closed-form-on-youngdiagram-sum-c-hc.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9fm8--lean-hook-sum-closed-form-on-youngdiagram-sum-c-hc.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9fm8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T07:15:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T07:16:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/BraidKnot/HookSumClosedForm.lean</code> — the linear hook sum in closed form on
+Mathlib's <code>YoungDiagram</code>, over the integers, on <code>PieceAGeneral</code>'s own
+<code>armZ</code>/<code>legZ</code>/<code>hookZ</code>.</p>
+<p>Sorry-free; <code>#print axioms</code> on every theorem gives exactly
+<code>[propext, Classical.choice, Quot.sound]</code>. Verified by direct <code>lean</code> invocation
+(v4.24.0) against the restored Mathlib olean cache — no <code>lake build</code>, which
+would evict it (trace coverage is 0%).</p>
+<p>Theorems:</p>
+<ul>
+<li><code>sum_cells_eq_sum_rows</code> — cells-to-rows decomposition, for any <code>N</code> with
+<code>mu.colLen 0 &#x3C;= N</code>. Built on <code>Finset.sum_fiberwise_of_maps_to</code> plus
+<code>YoungDiagram.row_eq_prod</code>; Mathlib has no <code>cells_eq_biUnion_rows</code>.</li>
+<li><code>two_mul_sum_snd</code> / <code>two_mul_sum_fst</code> — the two coordinate sums; the second
+by transpose through <code>PieceA.sum_swap_transpose</code>.</li>
+<li><code>sum_hookZ_eq</code> — hook sum = the two coordinate sums + n, from
+<code>PieceA.sum_armZ_generic</code> / <code>sum_legZ_generic</code> at F = id.</li>
+<li><code>two_mul_sum_hookZ</code> — the binomial form, doubled to stay in the integers.</li>
+<li><code>two_mul_sum_hookZ_eq_sum_sq</code> — <code>2 Sum_h = p2(lambda) + p2(lambda-conj)</code>, the
+conjugation-symmetric form. This is the input to the A1 argument (parent
+qou-470y): free cumulants have parity <code>R_k(conj) = (-1)^k R_k</code>, so a
+conjugation-invariant element of Lambda-star carries no odd-degree part,
+while Sum_h grows like n^(3/2).</li>
+<li><code>sum_hookZ_eq_bStat</code> — the same identity in the <code>b(conj) + b(lambda) + n</code>
+shape, stated so it reads term-for-term against the prior art below.</li>
+</ul>
+<p>Independently checked numerically: all 271 partitions of n = 1..12, both forms
+exact, 0 failures.</p>
+<p>PRIOR ART, found during this work and not before it:
+<code>QOU.Common.HookSumComplete.hookSum_eq</code> already proves this identity,
+sorry-free, over a sorted list of naturals with its own shadow
+<code>colLen</code>/<code>bStat</code>/<code>armPart</code>/<code>legPart</code>/<code>hookSum</code> (truncated subtraction) and an
+explicit sortedness hypothesis. It is disconnected from <code>YoungDiagram</code> and from
+the corpus's <code>hookZ</code>, so it composes with nothing else in <code>QOU.BraidKnot</code>. That
+is why this restatement exists, and the module docstring says so. Bridging the
+two registers is a separate bean.</p>
+<p>Wired into <code>QOU/BraidKnot.lean</code> so it is not an import orphan. The three
+<code>QOU.Common.HookSum*</code> modules remain pre-existing orphans (qou-kljb,
+owner-scoped), untouched here.</p>
+<p>Parent (the A1 result this feeds): qou-470y — beans refuses a task-to-task
+parent link, so it is recorded here rather than in the parent field.
+Follow-up: qou-8r18 (bridge the list register to the YoungDiagram register).</p>
+
+</section>
+</body>
+</html>

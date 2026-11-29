@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>main is RED: def:qou-motivic-galois-instance lost its .lean sibling in 73a21ac34a (qou-oy4r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-oy4r",
+  "dcterms:title": "main is RED: def:qou-motivic-galois-instance lost its .lean sibling in 73a21ac34a",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T22:06:16Z",
+  "dcterms:modified": "2026-08-22T20:26:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oy4r--main-is-red-defqou-motivic-galois-instance-lost-it.md"
+  },
+  "dcterms:description": "MEASURED 2026-08-21, on a CLEAN checkout of main (ffd5c5e819) with no local\nchanges:\n\n    bun run scripts/run-validate.ts content/quantum-observable-universe\n    -> ✗ Invalid — 28 issue(s)      (1 error, 27 warnings)\n\nThe single error:\n\n    ✗ [qou-motivic-galois-instance]: Definition\n      \"def:qou-motivic-galois-instance\" requires Lean formalization.\n      Expected sibling file: .../mass-endomorphism/qou-motivic-galois-instance.lean\n      (or Lake-tree resolution from lean.ref\n       \"qou:QOU.LiftingDescent.QOUInstance.qouMotivicGaloisChar\")\n\nCAUSE — commit 73a21ac34a (Carl Leitner, 2026-08-21):\n'refactor(motivic): demote almost_everywhere_nontrivial from class field to\nstandalone theorem, delete broken instance'. It deleted\ncontent/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.lean\nand left the block's .ts and .md in place. Exactly one .lean under a content\ndirectory was deleted in that window, and it is this one.\n`qouMotivicGaloisChar` now exists nowhere in the Lean tree.\n\nThe refactor's own reasoning is right and is not in question — encoding the\nobstruction as a class field 'forced every instance to either prove it or\nlaunder an axiom', which is the §Axiomatization-is-NOT-a-Proof rule. What is\nleft over is the CONTENT block describing an instance that deliberately no\nlonger exists.\n\nNOT FIXED HERE because the disposition is an authoring call, not a mechanical\none, and it is the same author's refactor. Three options:\n  a) delete the block, if the instance was its whole subject;\n  b) demote it from `definition` (which REQUIRES a Lean sibling per the\n     type system) to `remark`/`prose` interpreting the new standalone\n     theorem;\n  c) retarget `lean.ref` at the standalone theorem the same commit created,\n     if the block's claim survives the demotion.\n\nTimeline note: this is NOT from PR #5384. The sibling .lean was present at\nthat branch's tip 13bd56a35e, where run-validate was green at\n'✓ Valid — 27 issue(s)'; 73a21ac34a landed among the 162 commits main gained\nbefore the rebase-merge.\n\nCLOSED 2026-08-22. main validates green again: '✓ Valid — 27 issue(s)', 0\nerrors, on a clean checkout.\n\nDisposition chosen by the owner: option A, demote def: -> rem:. The block\nasserted a formalized instance the corpus no longer carries — its .lean was\nthe axiom-laundering instance 73a21ac34a deleted — so the claim was withdrawn\nrather than re-backed.\n\nNOT retargeted at MotivicPerpetualObstructionFromTrace.lean, which the\nblock's own .md names as where the formalization went. Those theorems\nconclude 'not IsUnit (4 : Z)' and 'not IsUnit (-32 : Z)', whose types mention\nneither p nor S; pointing a definition at them would have recorded it as\nformalized by something saying nothing about it. Separate bean qou-lrnd,\nwhere p-dependent replacements have since landed.\n\nCascade handled: 6 references across 4 files repointed, QA sidecar label and\nkind updated, foreshadows.json regenerated (514 blocks, 878 derived). All\nthree blocks' interprets targets resolve; find-dangling-remarks flags none."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-oy4r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>main is RED: def:qou-motivic-galois-instance lost its .lean sibling in 73a21ac34a</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-oy4r--main-is-red-defqou-motivic-galois-instance-lost-it.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-oy4r--main-is-red-defqou-motivic-galois-instance-lost-it.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-oy4r</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T22:06:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-22T20:26:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED 2026-08-21, on a CLEAN checkout of main (ffd5c5e819) with no local
+changes:</p>
+<pre><code>bun run scripts/run-validate.ts content/quantum-observable-universe
+-> ✗ Invalid — 28 issue(s)      (1 error, 27 warnings)
+</code></pre>
+<p>The single error:</p>
+<pre><code>✗ [qou-motivic-galois-instance]: Definition
+  "def:qou-motivic-galois-instance" requires Lean formalization.
+  Expected sibling file: .../mass-endomorphism/qou-motivic-galois-instance.lean
+  (or Lake-tree resolution from lean.ref
+   "qou:QOU.LiftingDescent.QOUInstance.qouMotivicGaloisChar")
+</code></pre>
+<p>CAUSE — commit 73a21ac34a (Carl Leitner, 2026-08-21):
+'refactor(motivic): demote almost_everywhere_nontrivial from class field to
+standalone theorem, delete broken instance'. It deleted
+content/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.lean
+and left the block's .ts and .md in place. Exactly one .lean under a content
+directory was deleted in that window, and it is this one.
+<code>qouMotivicGaloisChar</code> now exists nowhere in the Lean tree.</p>
+<p>The refactor's own reasoning is right and is not in question — encoding the
+obstruction as a class field 'forced every instance to either prove it or
+launder an axiom', which is the §Axiomatization-is-NOT-a-Proof rule. What is
+left over is the CONTENT block describing an instance that deliberately no
+longer exists.</p>
+<p>NOT FIXED HERE because the disposition is an authoring call, not a mechanical
+one, and it is the same author's refactor. Three options:
+a) delete the block, if the instance was its whole subject;
+b) demote it from <code>definition</code> (which REQUIRES a Lean sibling per the
+type system) to <code>remark</code>/<code>prose</code> interpreting the new standalone
+theorem;
+c) retarget <code>lean.ref</code> at the standalone theorem the same commit created,
+if the block's claim survives the demotion.</p>
+<p>Timeline note: this is NOT from PR #5384. The sibling .lean was present at
+that branch's tip 13bd56a35e, where run-validate was green at
+'✓ Valid — 27 issue(s)'; 73a21ac34a landed among the 162 commits main gained
+before the rebase-merge.</p>
+<p>CLOSED 2026-08-22. main validates green again: '✓ Valid — 27 issue(s)', 0
+errors, on a clean checkout.</p>
+<p>Disposition chosen by the owner: option A, demote def: -> rem:. The block
+asserted a formalized instance the corpus no longer carries — its .lean was
+the axiom-laundering instance 73a21ac34a deleted — so the claim was withdrawn
+rather than re-backed.</p>
+<p>NOT retargeted at MotivicPerpetualObstructionFromTrace.lean, which the
+block's own .md names as where the formalization went. Those theorems
+conclude 'not IsUnit (4 : Z)' and 'not IsUnit (-32 : Z)', whose types mention
+neither p nor S; pointing a definition at them would have recorded it as
+formalized by something saying nothing about it. Separate bean qou-lrnd,
+where p-dependent replacements have since landed.</p>
+<p>Cascade handled: 6 references across 4 files repointed, QA sidecar label and
+kind updated, foreshadows.json regenerated (514 blocks, 878 derived). All
+three blocks' interprets targets resolve; find-dangling-remarks flags none.</p>
+
+</section>
+</body>
+</html>

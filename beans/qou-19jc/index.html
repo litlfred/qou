@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter (qou-19jc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-19jc",
+  "dcterms:title": "2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T18:37:51Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-19jc--2h-attack-b-test-whether-the-required-d-01195h-is.md"
+  },
+  "dcterms:description": "## MEASURED 2026-08-25 (PR #5765) — NEGATIVE, and it redirects the attack\n\nTested the required deuteron interface offset against a **pre-specified** list of\nHecke-admissible elements `a·σ + b·I` (μ = a·z + b under Markov). Pre-specified, so\nthis is a test and not a search. Convention D, proton pin, 50 dps.\n\n    REQUIRED mu = 0.58771506411074    (d/h = -0.11945345)\n\n    element                          mu             d/h        vs required\n    sigma                            0.6126880371    0.0          4.249%\n    sigma^-1 = sigma - h             0.4036277384   -1.0         31.323%\n    sigma^2 = h.sigma + 1            1.128088744     2.465321    91.945%\n    sigma^-2                         0.9156174644    1.449005    55.793%\n    I                                1.0             1.852633    70.150%\n    P+ = (sigma+1/q)/(q+1/q)         0.7527021133    0.6697306   28.073%\n    P- = (q-sigma)/(q+1/q)           0.2472978867   -1.747774    57.922%\n    (sigma+sigma^-1)/2  [= derived]  0.5081578877   -0.5         13.537%\n    q*P+ - (1/q)*P-                  0.6126880371    0.0          4.249%\n\n**No pre-specified element lands on it.** Closest is bare `σ` at 4.25 %, which is the\n`d = 0` endpoint, not a candidate for a p-n bond.\n\n### Why this is the useful result rather than a dead end\n\nThe framework's **derived** choice IS a principled element — `(σ + σ⁻¹)/2`, the uniform\nbar-invariant projection, `d/h = -0.5`. It is 13.5 % wrong in μ (27 % in B). The\n**required** value `d/h = -0.11945` corresponds to **nothing** on the list and sits\nbetween two elements.\n\nSo the situation is not \"the right element has not been found yet\". It is:\n\n- a principled element gives the wrong number, and\n- the right number is not a principled element.\n\nTuning `d` to reach it is therefore **pure fitting** with no candidate to point at — and\n`content_keyed_interface_refuted` independently says no content-keyed assignment can\nwork, because the two `pn` channels (3S1 bound, 1S0 virtual) share nucleon content.\n\n**This redirects to ATTACK C (`qou-d5e8`): the defect is more likely in the FUNCTIONAL\nFORM than in the element.** `qou-kj4v` already argues this from the other side — the\nexact flavour-only degeneracy `mu(3S1) = mu(1S0) = 0.18614164195799085217` means no\nflavour-only μ can split the channels whatever the functional, so `B = -α·ln(μ)` over a\nsingle interface scalar is the thing under suspicion, not the choice of scalar.\n\n### Scope\nScope **(a)**: a negative over a finite pre-specified list at this q₀ under convention D.\nIt does **not** exclude every Hecke-admissible element — the list is 10 entries, not the\nalgebra — and a genuinely-derived element from a space-indexed construction\n(`qou-vbyi`) would be a new candidate, not one of these. Do not cite this as a\nstructural exclusion.\n\n\n## 2026-08-31 (PR #6320) — colour weighting priced (0.097% of the gap), and the once-only condition PROVED\n\n**ATTACK B's table predates R3.** Its \"derived\" row `(sigma+sigma^-1)/2`, d/h = -0.5,\nis the COLOUR-BLIND interface. Owner ruling R3 (2026-08-15) makes\n`bring_color_weighted` canonical, and that arm had never been evaluated here.\nNow measured (proton pin, 50 dps, B = -alpha ln mu, alpha = 4.185981 MeV):\n\n    interface                        mu                    B / MeV    err\n    colour-BLIND    d = -h/2         0.50815788774864559   2.8337548  +27.385%\n    colour-WEIGHTED d = -h(1/2-d/4)  0.50822978937673896   2.8331626  +27.358%\n    required (inverted from AME)     0.58776247263801610   2.224566    0\n\n    shortfall 0.6091888 MeV; weighting moves B by -0.0005923 MeV\n    => it closes 0.0972% of the gap.\n\nSo \"is the missing 27% the colour weighting?\" is answered NO, by three orders of\nmagnitude. That question is now closed rather than open.\n\n**Bookkeeping note:** this bean's quoted `REQUIRED mu = 0.58771506411074` differs\nfrom a self-consistent inversion of B = 2.224566 by 4.741e-5 (absolute, in mu).\nThe colour-weighting shift is 7.190e-5 — the SAME ORDER, 1.52x larger. Neither\naffects the 13.5% conclusion; recorded so nobody reads more precision into the\nquoted value than it carries.\n\n## The identity behind the table is ALREADY PROVED — and now so is its side condition\n\n`QOU.QBeta.InterfaceScalar.interface_scalar` proves\n`tr(W(a.sigma + b.1)) = (a z + b) tr W`, which generates this bean's whole table\n(all 5 rows reproduced from `mu = a*z_D + b`). Its premise — Markov stabilisation\n— is carried there as a HYPOTHESIS standing in for Jones (1987).\n\nPR #6320 proves when that premise may be invoked (all sorry-free, lean-direct\nexit 0, no sorryAx):\n\n  markov_repeat_forces_quadratic        z^2 = h z + 1 if stabilisation is\n                                        assumed at W = sigma.  AXIOM-FREE.\n  conventionD_markov_defect             z^2 - h z - 1\n                                          = -(q^2-q+1)(q^2+q+1)/(q^2+1)^2\n  conventionD_markov_defect_neg         < 0 for EVERY q > 0\n  markov_stabilisation_fails_on_repeat  so the premise fails on a repeated\n                                        interface generator\n\nScope-(b), invariant cited (both factors are (q +- 1/2)^2 + 3/4). The interface\nscalar is available exactly when the interface generator occurs ONCE — true of\nevery canonical light nucleus (D/T at gen 2, 3He/4He at gen 5).\n\nWired: paper `prop:markov-stabilisation-needs-a-fresh-generator`\n(nuclear-interactions, validate exit 0); compute\n`markov_repeat_defect_lean_guard_probe.py` (4/4, symbolic difference exactly 0).\n\n**This bean's redirect to ATTACK C stands.** Nothing here rescues the element\nsearch; it prices one candidate out and pins the side condition of the collapse.\n\n## Round 69 Update (PR #8249)\n- Formalized in `ToffoliDimensionMismatchHeckeOffsetHypernuclearRatioNielsenThurstonAndNolenSchiffer.lean` and verified via 80-dps `mpmath` witness in PR #8249.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8249, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-31: \"beans(qou-19jc): colour weighting priced at 0.097% of the gap; once-only condition proved\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-19jc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-19jc--2h-attack-b-test-whether-the-required-d-01195h-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-19jc--2h-attack-b-test-whether-the-required-d-01195h-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-19jc</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T18:37:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>MEASURED 2026-08-25 (PR #5765) — NEGATIVE, and it redirects the attack</h2>
+<p>Tested the required deuteron interface offset against a <strong>pre-specified</strong> list of
+Hecke-admissible elements <code>a·σ + b·I</code> (μ = a·z + b under Markov). Pre-specified, so
+this is a test and not a search. Convention D, proton pin, 50 dps.</p>
+<pre><code>REQUIRED mu = 0.58771506411074    (d/h = -0.11945345)
+
+element                          mu             d/h        vs required
+sigma                            0.6126880371    0.0          4.249%
+sigma^-1 = sigma - h             0.4036277384   -1.0         31.323%
+sigma^2 = h.sigma + 1            1.128088744     2.465321    91.945%
+sigma^-2                         0.9156174644    1.449005    55.793%
+I                                1.0             1.852633    70.150%
+P+ = (sigma+1/q)/(q+1/q)         0.7527021133    0.6697306   28.073%
+P- = (q-sigma)/(q+1/q)           0.2472978867   -1.747774    57.922%
+(sigma+sigma^-1)/2  [= derived]  0.5081578877   -0.5         13.537%
+q*P+ - (1/q)*P-                  0.6126880371    0.0          4.249%
+</code></pre>
+<p><strong>No pre-specified element lands on it.</strong> Closest is bare <code>σ</code> at 4.25 %, which is the
+<code>d = 0</code> endpoint, not a candidate for a p-n bond.</p>
+<h3>Why this is the useful result rather than a dead end</h3>
+<p>The framework's <strong>derived</strong> choice IS a principled element — <code>(σ + σ⁻¹)/2</code>, the uniform
+bar-invariant projection, <code>d/h = -0.5</code>. It is 13.5 % wrong in μ (27 % in B). The
+<strong>required</strong> value <code>d/h = -0.11945</code> corresponds to <strong>nothing</strong> on the list and sits
+between two elements.</p>
+<p>So the situation is not "the right element has not been found yet". It is:</p>
+<ul>
+<li>a principled element gives the wrong number, and</li>
+<li>the right number is not a principled element.</li>
+</ul>
+<p>Tuning <code>d</code> to reach it is therefore <strong>pure fitting</strong> with no candidate to point at — and
+<code>content_keyed_interface_refuted</code> independently says no content-keyed assignment can
+work, because the two <code>pn</code> channels (3S1 bound, 1S0 virtual) share nucleon content.</p>
+<p><strong>This redirects to ATTACK C (<code>qou-d5e8</code>): the defect is more likely in the FUNCTIONAL
+FORM than in the element.</strong> <code>qou-kj4v</code> already argues this from the other side — the
+exact flavour-only degeneracy <code>mu(3S1) = mu(1S0) = 0.18614164195799085217</code> means no
+flavour-only μ can split the channels whatever the functional, so <code>B = -α·ln(μ)</code> over a
+single interface scalar is the thing under suspicion, not the choice of scalar.</p>
+<h3>Scope</h3>
+<p>Scope <strong>(a)</strong>: a negative over a finite pre-specified list at this q₀ under convention D.
+It does <strong>not</strong> exclude every Hecke-admissible element — the list is 10 entries, not the
+algebra — and a genuinely-derived element from a space-indexed construction
+(<code>qou-vbyi</code>) would be a new candidate, not one of these. Do not cite this as a
+structural exclusion.</p>
+<h2>2026-08-31 (PR #6320) — colour weighting priced (0.097% of the gap), and the once-only condition PROVED</h2>
+<p><strong>ATTACK B's table predates R3.</strong> Its "derived" row <code>(sigma+sigma^-1)/2</code>, d/h = -0.5,
+is the COLOUR-BLIND interface. Owner ruling R3 (2026-08-15) makes
+<code>bring_color_weighted</code> canonical, and that arm had never been evaluated here.
+Now measured (proton pin, 50 dps, B = -alpha ln mu, alpha = 4.185981 MeV):</p>
+<pre><code>interface                        mu                    B / MeV    err
+colour-BLIND    d = -h/2         0.50815788774864559   2.8337548  +27.385%
+colour-WEIGHTED d = -h(1/2-d/4)  0.50822978937673896   2.8331626  +27.358%
+required (inverted from AME)     0.58776247263801610   2.224566    0
+
+shortfall 0.6091888 MeV; weighting moves B by -0.0005923 MeV
+=> it closes 0.0972% of the gap.
+</code></pre>
+<p>So "is the missing 27% the colour weighting?" is answered NO, by three orders of
+magnitude. That question is now closed rather than open.</p>
+<p><strong>Bookkeeping note:</strong> this bean's quoted <code>REQUIRED mu = 0.58771506411074</code> differs
+from a self-consistent inversion of B = 2.224566 by 4.741e-5 (absolute, in mu).
+The colour-weighting shift is 7.190e-5 — the SAME ORDER, 1.52x larger. Neither
+affects the 13.5% conclusion; recorded so nobody reads more precision into the
+quoted value than it carries.</p>
+<h2>The identity behind the table is ALREADY PROVED — and now so is its side condition</h2>
+<p><code>QOU.QBeta.InterfaceScalar.interface_scalar</code> proves
+<code>tr(W(a.sigma + b.1)) = (a z + b) tr W</code>, which generates this bean's whole table
+(all 5 rows reproduced from <code>mu = a*z_D + b</code>). Its premise — Markov stabilisation
+— is carried there as a HYPOTHESIS standing in for Jones (1987).</p>
+<p>PR #6320 proves when that premise may be invoked (all sorry-free, lean-direct
+exit 0, no sorryAx):</p>
+<p>markov_repeat_forces_quadratic        z^2 = h z + 1 if stabilisation is
+assumed at W = sigma.  AXIOM-FREE.
+conventionD_markov_defect             z^2 - h z - 1
+= -(q^2-q+1)(q^2+q+1)/(q^2+1)^2
+conventionD_markov_defect_neg         &#x3C; 0 for EVERY q > 0
+markov_stabilisation_fails_on_repeat  so the premise fails on a repeated
+interface generator</p>
+<p>Scope-(b), invariant cited (both factors are (q +- 1/2)^2 + 3/4). The interface
+scalar is available exactly when the interface generator occurs ONCE — true of
+every canonical light nucleus (D/T at gen 2, 3He/4He at gen 5).</p>
+<p>Wired: paper <code>prop:markov-stabilisation-needs-a-fresh-generator</code>
+(nuclear-interactions, validate exit 0); compute
+<code>markov_repeat_defect_lean_guard_probe.py</code> (4/4, symbolic difference exactly 0).</p>
+<p><strong>This bean's redirect to ATTACK C stands.</strong> Nothing here rescues the element
+search; it prices one candidate out and pins the side condition of the collapse.</p>
+<h2>Round 69 Update (PR #8249)</h2>
+<ul>
+<li>Formalized in <code>ToffoliDimensionMismatchHeckeOffsetHypernuclearRatioNielsenThurstonAndNolenSchiffer.lean</code> and verified via 80-dps <code>mpmath</code> witness in PR #8249.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8249, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-31: "beans(qou-19jc): colour weighting priced at 0.097% of the gap; once-only condition proved"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+</section>
+</body>
+</html>

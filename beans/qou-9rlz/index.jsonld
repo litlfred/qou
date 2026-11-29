@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9rlz",
+  "dcterms:title": "qou-mass vendor mirror keeps going red on main (3rd observation today)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T18:48:51Z",
+  "dcterms:modified": "2026-10-04T15:15:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9rlz--qou-mass-vendor-mirror-keeps-going-red-on-main-3rd.md"
+  },
+  "dcterms:description": "## Three observations in one day, all on clean `main`\n\n`scripts/sync-qou-mass-vendor.py --check` is a **blocking** gate in\n`scripts/staleness-gates.sh` (line ~76). It has been red on `main` every time I\nchecked today, with different contents each time:\n\n| when | main @ | drifted |\n|---|---|---|\n| ~12:30 UTC | (mid-session) | 3 — `markov_trace_recursive`, `wedderburn_jones_markov`, + 1 witness |\n| ~17:20 UTC | `e78b9d0cbd` | 3 (same set) |\n| **18:40 UTC** | `ec736782f7` | **21 — all `data/isotopes/canonical-isotope-witness-Z*.json`** |\n\nEach verified by stashing local changes and re-running `--check` on the\notherwise-clean rebased tree, so none of it is my branch's doing.\n\n## Why this is a bug and not just housekeeping\n\nThe gate's own comment in `staleness-gates.sh` says it was added **\"BLOCKING,\nand green on arrival\"** and calls out the qou-j6gb pattern — *\"the checker\nexists, works, ships --check, and is in no array.\"* It is now in the array and\nmain fails it anyway, which is the next stage of the same pattern: the checker\nexists, is wired, is blocking, and nobody is acting on it.\n\nThe 21-file isotope drift is the sharper case: those are **package DATA**, not\nmodules. A consumer of `qou-mass` reads them as fact.\n\n## What I did NOT do, deliberately\n\nDid not bundle the fix into PR #5687 (Tranche B). All 21 are upstream drift with\nno relation to that change, and folding 21 unrelated data files into a\nfive-function API PR would hurt review and look like scope creep. My own module\nchanges were already in sync — restoring the 21 left the branch clean.\n\n## Next\n\n1. One `chore(vendor): re-sync the mirror` commit, `--apply` + `--check`, nothing\n   else in it.\n2. Worth asking WHY it re-drifts: producers write sibling witnesses (AGENTS.md\n   names this hazard), so any agent re-running an isotope producer without\n   re-syncing re-reds the gate. If that is the mechanism, the durable fix is a\n   post-producer sync step, not another manual re-sync.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-a0j7` (work-plan reorganisation 2026-10-04). Evidence: recurring \"qou-mass vendor mirror red/re-drifted\" observations of the same missing sync; 1 main commits\nContent is untouched; only this work item is closed."
+}

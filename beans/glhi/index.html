@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean gluing proofs: degrees 7–14, cusp equations, and wiring to SatisfiesEdgeEquations (glhi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "glhi",
+  "dcterms:title": "Lean gluing proofs: degrees 7–14, cusp equations, and wiring to SatisfiesEdgeEquations",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T07:00:00Z",
+  "dcterms:modified": "2026-08-10T07:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../m015/",
+    "dcterms:identifier": "m015",
+    "dcterms:title": "m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/glhi--lean-gluing-proofs-for-degrees-7-14-cusp-equations.md"
+  },
+  "dcterms:description": "The successor to `glnl`, which delivered 312 Lean theorems across 19 manifolds at shape\nfield degrees 2–6 and is **completed** for that scope. Three things it deliberately did\nnot do.\n\n## 1. Degrees 7–14\n\nRoute 75 verifies these exactly in Python; Lean has nothing for them:\n\n| manifold | degree |\n|---|---|\n| 9₂ | 7 |\n| 10₁, 7₅, 8₂, 8₃ | 8 |\n| 7₆ | 9 |\n| t12000 | 13 |\n| 10₁₀₀ | 14 |\n\n`scripts/gen-gluing-lean.py` handles them in principle — the method does not care about\ndegree. What grows is the **cofactor size**: each edge equation's certificate is\n`(LHS − RHS)/P`, and at degree 14 with 16 equations the emitted `linear_combination`\nterms get large. Measure before committing to it; a file that takes an hour to compile is\nworse than no file.\n\n## 2. Cusp equations\n\n`glnl` covered **edge** equations only, because those have non-negative exponents and\nclear to a polynomial identity. Cusp equations carry **negative** exponents — 5₂'s are\n`[-1,0,0, 0,0,1, 0,0,0]` and `[2,0,-3, 1,0,-2, 0,0,1]` — so they need each parameter's\ninverse as an explicit polynomial in `θ` (available: the parameters are units in\n`ℚ(θ)`, and `sympy.invert` already computes exactly this for the Bézout certificates),\nplus `zpow` handling in the statement.\n\nRoute 75 verifies all cusp equations symbolically in Python. Lean does not.\n\n## 3. Wire the generated theorems to `SatisfiesEdgeEquations`\n\n`glnl`'s own bean asked for this and it was not done: the generated theorems are\n**standalone**, when `QOU/MathlibExt/IdealTriangulation.lean` already has `GluingData n e`\nand `SatisfiesEdgeEquations`. Landing them as instances of that structure turns the\ngenerated file from a parallel pile of identities into **certification of the corpus's\nexisting triangulation objects**, which is what makes it compose with\n`FiveTwoVolumeConstant`, `FigureEightTriangulation` and the volume functor.\n\nNote the flat-shape generalisation from `m015`: `SatisfiesEdgeEquations` currently lives\non `IdealTriangulation`, which carries `im_pos`. `QOU/Knot/FlatTetrahedra.lean` added\n`ShapedTriangulation.SatisfiesEdgeEquations` over possibly-flat shapes. Wiring should\ntarget the **weaker** one — the generated identities hold for an arbitrary root of the\nminimal polynomial, which is exactly the flat-tolerant setting, and pinning them to\n`im_pos` would re-import a hypothesis the proofs do not use.\n\n## Method, unchanged and known to work\n\nVerbatim from `glnl`, because it held up: state each identity for an **arbitrary root** of\nthe minimal polynomial (the verification lives in `ℚ[x]/(P)`, so it holds at every root,\nwhich sidesteps root selection); prove non-vanishing by Bézout certificate; prove each\ncleared edge equation by one `linear_combination` with a cofactor from exact polynomial\ndivision. **Do not reach for `field_simp`** — its normal form is unpredictable and cannot\nbe code-generated.\n\n---\n**2026-08-10 — item 3 (the wiring) is DONE, generically. `QOU/Knot/GluingBridge.lean`.**\n\nSorry-free, standard axioms.\n\n### The bridge, proved once instead of per knot\n\n`GeneratedGluing` proves identities in **cleared** form; `SatisfiesEdgeEquations` is in\n**product** form. The passage between them is exactly the `field_simp` step `glnl`\nrefused to code-generate. Doing it **once, generically**, removes the problem entirely:\n\n| lemma | content |\n|---|---|\n| `Shape.param_pow_prod` | `z^a·(1/(1−z))^b·(1−1/z)^c = z^a(z−1)^c / ((1−z)^b z^c)` |\n| `satisfies_of_cleared_one` | cleared ⟹ product, one tetrahedron |\n| `satisfies_of_cleared_two` | cleared ⟹ product, two tetrahedra |\n\n**No per-knot cofactor is ever needed again.** A generated cleared identity plus\nnon-vanishing now gives the product form by `rw` and `div_self`.\n\n⚠ **A trap inside the bridge itself.** The obvious proof — `simp only [param_*]` then\n`field_simp` — fails, leaving `(1−z)⁻¹^b * (1−z)^b` uncancelled: `field_simp` does not\ncancel an inverse against a power when **the exponent is a variable**. The fix is to\nrewrite each parameter to an explicit quotient *first* (`div_pow`), so the inverses become\nsingle atoms. Recorded in the proof, since the failure mode is invisible from the\nstatement.\n\n### Worked instance: the trefoil, certifying the structure\n\n`trefoil_satisfiesEdgeEquations : trefoilTriangulation.SatisfiesEdgeEquations trefoilGluing`\n\nThe identities stop being standalone and start certifying a `ShapedTriangulation` — which\nis what this bean asked for. The trefoil is the right first case *because its shapes are\nflat*: it exercises the flat-tolerant structure that an `IdealTriangulation` cannot\nrepresent at all, confirming the design note above that the wiring must target `Shape`\nrather than `IdealTetrahedron`.\n\n### Remaining on this bean\n\n1. **Degrees 7–14** — untouched.\n2. **Cusp equations** — untouched.\n3. ~~Wiring~~ — **done generically**; what is left is *applying* it to the 19 manifolds in\n   `GeneratedGluing`, which needs a `Shape` per tetrahedron (the `z_j_ne_zero` and\n   `one_sub_z_j_ne_zero` lemmas are already generated for exactly this) and an\n   `n`-tetrahedron composition lemma beyond the `n = 2` case written here.\n   `Finset.prod_div_distrib` makes that routine; it was not needed for the trefoil.\n\n---\n**2026-08-10 (later) — the path is validated end to end on a GENERATED manifold. 6₁ is\ncertified.**\n\n`QOU/Knot/SixOneCertified.lean`, sorry-free, standard axioms:\n\n    satisfiesEdgeEquations : (triangulation ht).SatisfiesEdgeEquations gluing\n\nfor an arbitrary root `t` of `x⁴ − 3x³ + 6x² − 5x + 2`. Four tetrahedra, four edges, all\nfour generated identities consumed. The 312 theorems now have a demonstrated route from\nstandalone equations to structure certification.\n\nTwo general lemmas added to `GluingBridge`:\n\n- `satisfies_edge_of_cleared` — cleared ⟹ product, **at any `n`**, via\n  `Finset.prod_div_distrib`;\n- `satisfiesEdgeEquations_of_cleared` — the whole edge system from the cleared identity\n  at every edge.\n\n### ⚠ Two traps, both invisible from the statements\n\n**1. `fin_cases` breaks the exponent matrix.** Under `fin_cases k` the index becomes\n`⟨0, ⋯⟩`, on which `Matrix.cons_val_zero` and friends **do not fire** — so the exponent\nmatrix never reduces and `linear_combination` is handed an unreduced goal with the entire\n`GluingData` literal still in the exponent. It fails with a bare \"ring expressions not\nequal\", which reads like a wrong cofactor rather than a stuck `simp`. Adding `Fin.isValue`\nand `Fin.mk_zero` did **not** help.\n\nFix: prove one cleared lemma **per literal edge index**, where the matrix application\nreduces, and only then `fin_cases` and `exact` them. This is why `SixOneCertified` has\nfour `private theorem cleared_k` rather than one tactic block.\n\nI found this only by dumping the goal with `trace_state`. The failure message points at\n`ring`, which is the wrong place to look.\n\n**2. `field_simp` and variable exponents** — recorded with `param_pow_prod`: it does not\ncancel `(1−z)⁻¹^b` against `(1−z)^b` when `b` is a variable. Rewrite to explicit quotients\nvia `div_pow` first.\n\n### Generator improvement this exposes\n\n`GeneratedGluing` emits the cleared identity **flattened**; the whole\n`simp only [Fin.prod_univ_four, …]` step exists only to bridge that to the `∏` form.\n**Emitting it directly as a `Finset` product would delete that step**, and with it trap 1\n— there would be no `Matrix` application to reduce. Worth doing before generating the\nremaining 18, since it removes the fiddliest part of the template.\n\n### Remaining\n\n1. Degrees 7–14 — untouched.\n2. Cusp equations — untouched.\n3. The other 18 manifolds — now **mechanical**: `SixOneCertified` is the template, and\n   the generator can emit it. Recommend the `∏`-form change above first.\n\n---\n**2026-08-10 (later still) — 16 manifolds certified, generated. Item 3 is DONE.**\n\n`QOU/Knot/GeneratedCertified.lean` — **16 `SatisfiesEdgeEquations` certifications**,\nmachine-generated from the `SixOneCertified` template, sorry-free on standard axioms:\n4₁ 5₂ 7₂ 6₂ 8₂₀ 9₄₂ 7₄ 12n242 v3227 s776 m371 7₇ 8₂₁ 6₃ 7₃ 8₁. Emitter added to\n`scripts/gen-gluing-lean.py` as `emit_certification`.\n\nThe generated identities from `glnl` are no longer standalone: each now certifies a\n`ShapedTriangulation` the rest of the corpus can consume.\n\n### ⚠ My proposed \"generator improvement\" was WRONG, and I checked before building on it\n\nThe previous entry recommended emitting the cleared identity as a `Finset` product to\ndelete the bridging step. **That does not work**: the ∏ form still indexes the shapes by\n`Fin n`, so the `Matrix` application survives and the reduction problem is unchanged. The\nrecommendation is withdrawn; the validated flattened-plus-bridge template is what shipped.\n\n### ⚠ THE TRAP THAT COST THE MOST, and it hides at exactly n = 5\n\nA curated `simp only [Matrix.cons_val_zero, cons_val_one, cons_val_two, cons_val_three,\n…]` works perfectly **up to n = 4** and then silently stops:\n\n- Mathlib names `cons_val_zero/one/two/three` and **no `cons_val_four`**;\n- `cons_val_succ` does **not** fire on a literal `4 : Fin 5`, because that is not\n  syntactically a `Fin.succ`.\n\nSo the matrix application survives into the goal and the proof fails with a bare\n**\"ring failed, ring expressions not equal\"** — which reads as a *wrong cofactor*, sending\nyou to check the arithmetic, when the arithmetic is fine and a `simp` is stuck.\n\n**This is the second time in this bean that an unreduced `simp` disguised itself as a\n`ring` failure.** The first was `fin_cases` leaving `⟨0, ⋯⟩`. Both were found only by\ndumping the goal; neither error message points anywhere useful.\n\nFix: **full `simp`, not `simp only`**. Measured — `n ≤ 4` passes either way, `n ≥ 5`\nneeds it. Recorded as a comment at the emission site, since a future editor \"tightening\"\nit back to `simp only` would break every `n ≥ 5` manifold and get a misleading error.\n\n### A process note\n\nThe first generation run emitted 23 lines and I nearly missed it: I had piped stderr to\n`/dev/null`, so a `KeyError: 'edges'` — my emitter assumed a key the real `build()` does\nnot return — vanished silently. **Suppressing stderr on a code generator turns a crash\ninto an empty file.**\n\n### Remaining on this bean\n\n1. **Degrees 7–14** — untouched.\n2. **Cusp equations** — untouched.\n3. ~~Wiring~~ — **done**: generic bridge, hand-validated template, 16 generated.\n   The three manifolds with `n = 9` (9₃₅, o9_00000) and `n ≥ 9` generally are **not**\n   emitted: Mathlib stops at `Fin.prod_univ_eight`, and the emitter says so rather than\n   emitting something broken.\n\n---\n**2026-08-10 — item 2 (cusp equations) DONE. `QOU/Knot/GeneratedCusp.lean`.**\n\n**42 cusp theorems across 17 manifolds**, machine-generated, sorry-free on standard\naxioms. Emitter added as `emit_cusp`.\n\n### The negative exponents never became `zpow`\n\nThis bean assumed cusp equations would need \"inverses as explicit polynomials plus `zpow`\nhandling\". They do not. Every edge parameter is a unit, so\n\n    ∏ paramᵉ = 1   ⟺   ∏_{e>0} paramᵉ  =  ∏_{e<0} param^{−e}\n\nand **both sides now have natural exponents**. Clearing denominators turns the whole\nthing into one polynomial identity — exactly the edge case — so the same exact-division\ncofactor works. `zpow` appears nowhere, and no invertibility bookkeeping is threaded\nthrough the statements.\n\nThat is a strictly simpler design than this bean anticipated, and worth recording as the\nreason cusp equations turned out cheap rather than expensive.\n\n### ⚠ Three of forty-two need a different tactic shape, and it is not visible in advance\n\nWhen the cofactor is **0** the cusp identity is a plain ring identity, and the preceding\n`simp only [zⱼ]` closes the goal outright — so a bare `linear_combination` fails with\n**\"No goals to be solved\"**. Measured: 3 of 42.\n\nFix: emit `all_goals linear_combination …`, which succeeds on zero goals, so **one\nemission shape covers both cases**. Recorded at the emission site.\n\nThis is the third time in this bean a generated proof failed for a reason that is a\nproperty of the *tactic state* rather than the mathematics:\n\n1. `fin_cases` leaving `⟨0, ⋯⟩` unreduced → looked like a wrong cofactor;\n2. no `Matrix.cons_val_four`, so `simp only` silently stops at n ≥ 5 → looked like a\n   wrong cofactor;\n3. cofactor 0 closing the goal early → looked like a broken emission.\n\nIn all three the mathematics was already correct and asserted exact in the generator\n*before* emission. **That assertion is what made each one cheap to diagnose** — it ruled\nout the arithmetic immediately, leaving only the tactic state.\n\n### Remaining on this bean\n\n1. **Degrees 7–14** — the only item left untouched. Route 75 verifies them in Python;\n   Lean has nothing.\n2. ~~Cusp equations~~ — done.\n3. ~~Wiring~~ — done.\n\nCusp equations are the **completeness** condition on the cusp, not the edge condition;\nsatisfying them still says nothing about whether any of this is a triangulation *of* a\nknot complement.\n\n---\n**2026-08-15 — item 1 (degrees 7–14) DONE. All three items are now closed.**\n\n`QOU/Knot/GeneratedGluingHigh.lean` — **180 theorems across 8 manifolds**, degrees 7\nthrough 14: 9₂ (7), 10₁ 7₅ 8₂ 8₃ (8), 7₆ (9), t12000 (13), 10₁₀₀ (14). Sorry-free; all\n180 verified `#print axioms` = `[propext, Classical.choice, Quot.sound]`;\n`lake build QOU.Knot.GeneratedGluingHigh` exit 0 with the `.olean` deleted first.\n\n### ⚠ THIS BEAN'S CENTRAL PREDICTION WAS WRONG, and the number is the interesting part\n\nThe bean said: \"the cofactors grow and the emitted file would be large … **Measure before\ncommitting to it; a file that takes an hour to compile is worse than no file.**\" The\nmeasurement was the right precondition and I did it first. It came out the other way:\n\n| what | size | `lake build` |\n|---|---|---|\n| degrees 7–9, 6 manifolds | 91 KB | **95 s** |\n| t12000, degree 13 | 56 KB | **60 s** |\n| 10₁₀₀, degree 14, 14 tets | 384 KB | **131 s** |\n| all eight together | 532 KB | **264 s** |\n\n`10₁₀₀` alone is **2.5× the character count of the entire degree 2–6 module** and carries\na single `linear_combination` cofactor **30,193 characters long** — and it compiles in\nabout two minutes.\n\n**Why the extrapolation from degree 9 overshoots.** Cost tracks the *number* of `ring`\nnormalisations far more than the size of any one of them. `10₁₀₀` has 14 equations of\nenormous individual width; six degree-8/9 manifolds have 40 equations of moderate width,\nand cost more per byte. So \"cofactor size\" — the quantity this bean identified as the\nthing that grows — is **not** the quantity that predicts compile time. That is the\ngeneralisable lesson: for `linear_combination`-shaped proofs, count the calls, not the\ncharacters.\n\nNothing in the 7–14 range needed abandoning. The degree ceiling for this method is not\nwhere this bean placed it, and no ceiling was found at all within the range Route 75\ncovers.\n\n### Unchanged scope, and one real limit\n\nEdge equations only, at an **arbitrary root** — flat shapes permitted, hyperbolicity not\nestablished (that needs `Im z > 0`). Nothing says any of this is a triangulation *of* a\nknot complement.\n\n`10₁₀₀`'s **14 tetrahedra exceed the `SatisfiesEdgeEquations` certification template**,\nwhich stops at 8 because Mathlib provides `Fin.prod_univ_{two..eight}` and no further —\nthe same limit already recorded for 9₃₅ and o9_00000. The standalone identities are\nunaffected; only the certification wrapper is. Lifting it needs iterated\n`Fin.prod_univ_succ`, and that is a separate job from this bean.\n\n### Method note\n\nNothing about the method changed with degree, which is worth stating because it was the\nopen question: still exact polynomial division with residual asserted zero *before*\nemission, still one `linear_combination` per equation, still Bézout certificates for\nnon-vanishing, still no numerics at any step. Degree 14 uses the identical generator path\nas degree 2.\n\n### Status\n\nAll three items delivered — degrees 7–14, cusp equations, and the wiring. Setting\n**completed**. Two things deliberately left for successors, neither a defect of this\nbean's scope:\n\n1. `Fin.prod_univ_succ` iteration to certify `n ≥ 9` triangulations (9₃₅, o9_00000, 10₁₀₀).\n2. Degrees beyond 14 — untested, and now worth testing, since the ceiling this bean\n   predicted did not appear where expected."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/glhi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Lean gluing proofs: degrees 7–14, cusp equations, and wiring to SatisfiesEdgeEquations</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/glhi--lean-gluing-proofs-for-degrees-7-14-cusp-equations.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/glhi--lean-gluing-proofs-for-degrees-7-14-cusp-equations.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>glhi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <code>m015</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T07:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T07:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The successor to <code>glnl</code>, which delivered 312 Lean theorems across 19 manifolds at shape
+field degrees 2–6 and is <strong>completed</strong> for that scope. Three things it deliberately did
+not do.</p>
+<h2>1. Degrees 7–14</h2>
+<p>Route 75 verifies these exactly in Python; Lean has nothing for them:</p>
+<table>
+<thead>
+<tr>
+<th>manifold</th>
+<th>degree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9₂</td>
+<td>7</td>
+</tr>
+<tr>
+<td>10₁, 7₅, 8₂, 8₃</td>
+<td>8</td>
+</tr>
+<tr>
+<td>7₆</td>
+<td>9</td>
+</tr>
+<tr>
+<td>t12000</td>
+<td>13</td>
+</tr>
+<tr>
+<td>10₁₀₀</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p><code>scripts/gen-gluing-lean.py</code> handles them in principle — the method does not care about
+degree. What grows is the <strong>cofactor size</strong>: each edge equation's certificate is
+<code>(LHS − RHS)/P</code>, and at degree 14 with 16 equations the emitted <code>linear_combination</code>
+terms get large. Measure before committing to it; a file that takes an hour to compile is
+worse than no file.</p>
+<h2>2. Cusp equations</h2>
+<p><code>glnl</code> covered <strong>edge</strong> equations only, because those have non-negative exponents and
+clear to a polynomial identity. Cusp equations carry <strong>negative</strong> exponents — 5₂'s are
+<code>[-1,0,0, 0,0,1, 0,0,0]</code> and <code>[2,0,-3, 1,0,-2, 0,0,1]</code> — so they need each parameter's
+inverse as an explicit polynomial in <code>θ</code> (available: the parameters are units in
+<code>ℚ(θ)</code>, and <code>sympy.invert</code> already computes exactly this for the Bézout certificates),
+plus <code>zpow</code> handling in the statement.</p>
+<p>Route 75 verifies all cusp equations symbolically in Python. Lean does not.</p>
+<h2>3. Wire the generated theorems to <code>SatisfiesEdgeEquations</code></h2>
+<p><code>glnl</code>'s own bean asked for this and it was not done: the generated theorems are
+<strong>standalone</strong>, when <code>QOU/MathlibExt/IdealTriangulation.lean</code> already has <code>GluingData n e</code>
+and <code>SatisfiesEdgeEquations</code>. Landing them as instances of that structure turns the
+generated file from a parallel pile of identities into <strong>certification of the corpus's
+existing triangulation objects</strong>, which is what makes it compose with
+<code>FiveTwoVolumeConstant</code>, <code>FigureEightTriangulation</code> and the volume functor.</p>
+<p>Note the flat-shape generalisation from <code>m015</code>: <code>SatisfiesEdgeEquations</code> currently lives
+on <code>IdealTriangulation</code>, which carries <code>im_pos</code>. <code>QOU/Knot/FlatTetrahedra.lean</code> added
+<code>ShapedTriangulation.SatisfiesEdgeEquations</code> over possibly-flat shapes. Wiring should
+target the <strong>weaker</strong> one — the generated identities hold for an arbitrary root of the
+minimal polynomial, which is exactly the flat-tolerant setting, and pinning them to
+<code>im_pos</code> would re-import a hypothesis the proofs do not use.</p>
+<h2>Method, unchanged and known to work</h2>
+<p>Verbatim from <code>glnl</code>, because it held up: state each identity for an <strong>arbitrary root</strong> of
+the minimal polynomial (the verification lives in <code>ℚ[x]/(P)</code>, so it holds at every root,
+which sidesteps root selection); prove non-vanishing by Bézout certificate; prove each
+cleared edge equation by one <code>linear_combination</code> with a cofactor from exact polynomial
+division. <strong>Do not reach for <code>field_simp</code></strong> — its normal form is unpredictable and cannot
+be code-generated.</p>
+<hr>
+<p><strong>2026-08-10 — item 3 (the wiring) is DONE, generically. <code>QOU/Knot/GluingBridge.lean</code>.</strong></p>
+<p>Sorry-free, standard axioms.</p>
+<h3>The bridge, proved once instead of per knot</h3>
+<p><code>GeneratedGluing</code> proves identities in <strong>cleared</strong> form; <code>SatisfiesEdgeEquations</code> is in
+<strong>product</strong> form. The passage between them is exactly the <code>field_simp</code> step <code>glnl</code>
+refused to code-generate. Doing it <strong>once, generically</strong>, removes the problem entirely:</p>
+<table>
+<thead>
+<tr>
+<th>lemma</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shape.param_pow_prod</code></td>
+<td><code>z^a·(1/(1−z))^b·(1−1/z)^c = z^a(z−1)^c / ((1−z)^b z^c)</code></td>
+</tr>
+<tr>
+<td><code>satisfies_of_cleared_one</code></td>
+<td>cleared ⟹ product, one tetrahedron</td>
+</tr>
+<tr>
+<td><code>satisfies_of_cleared_two</code></td>
+<td>cleared ⟹ product, two tetrahedra</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No per-knot cofactor is ever needed again.</strong> A generated cleared identity plus
+non-vanishing now gives the product form by <code>rw</code> and <code>div_self</code>.</p>
+<p>⚠ <strong>A trap inside the bridge itself.</strong> The obvious proof — <code>simp only [param_*]</code> then
+<code>field_simp</code> — fails, leaving <code>(1−z)⁻¹^b * (1−z)^b</code> uncancelled: <code>field_simp</code> does not
+cancel an inverse against a power when <strong>the exponent is a variable</strong>. The fix is to
+rewrite each parameter to an explicit quotient <em>first</em> (<code>div_pow</code>), so the inverses become
+single atoms. Recorded in the proof, since the failure mode is invisible from the
+statement.</p>
+<h3>Worked instance: the trefoil, certifying the structure</h3>
+<p><code>trefoil_satisfiesEdgeEquations : trefoilTriangulation.SatisfiesEdgeEquations trefoilGluing</code></p>
+<p>The identities stop being standalone and start certifying a <code>ShapedTriangulation</code> — which
+is what this bean asked for. The trefoil is the right first case <em>because its shapes are
+flat</em>: it exercises the flat-tolerant structure that an <code>IdealTriangulation</code> cannot
+represent at all, confirming the design note above that the wiring must target <code>Shape</code>
+rather than <code>IdealTetrahedron</code>.</p>
+<h3>Remaining on this bean</h3>
+<ol>
+<li><strong>Degrees 7–14</strong> — untouched.</li>
+<li><strong>Cusp equations</strong> — untouched.</li>
+<li><del>Wiring</del> — <strong>done generically</strong>; what is left is <em>applying</em> it to the 19 manifolds in
+<code>GeneratedGluing</code>, which needs a <code>Shape</code> per tetrahedron (the <code>z_j_ne_zero</code> and
+<code>one_sub_z_j_ne_zero</code> lemmas are already generated for exactly this) and an
+<code>n</code>-tetrahedron composition lemma beyond the <code>n = 2</code> case written here.
+<code>Finset.prod_div_distrib</code> makes that routine; it was not needed for the trefoil.</li>
+</ol>
+<hr>
+<p><strong>2026-08-10 (later) — the path is validated end to end on a GENERATED manifold. 6₁ is
+certified.</strong></p>
+<p><code>QOU/Knot/SixOneCertified.lean</code>, sorry-free, standard axioms:</p>
+<pre><code>satisfiesEdgeEquations : (triangulation ht).SatisfiesEdgeEquations gluing
+</code></pre>
+<p>for an arbitrary root <code>t</code> of <code>x⁴ − 3x³ + 6x² − 5x + 2</code>. Four tetrahedra, four edges, all
+four generated identities consumed. The 312 theorems now have a demonstrated route from
+standalone equations to structure certification.</p>
+<p>Two general lemmas added to <code>GluingBridge</code>:</p>
+<ul>
+<li><code>satisfies_edge_of_cleared</code> — cleared ⟹ product, <strong>at any <code>n</code></strong>, via
+<code>Finset.prod_div_distrib</code>;</li>
+<li><code>satisfiesEdgeEquations_of_cleared</code> — the whole edge system from the cleared identity
+at every edge.</li>
+</ul>
+<h3>⚠ Two traps, both invisible from the statements</h3>
+<p><strong>1. <code>fin_cases</code> breaks the exponent matrix.</strong> Under <code>fin_cases k</code> the index becomes
+<code>⟨0, ⋯⟩</code>, on which <code>Matrix.cons_val_zero</code> and friends <strong>do not fire</strong> — so the exponent
+matrix never reduces and <code>linear_combination</code> is handed an unreduced goal with the entire
+<code>GluingData</code> literal still in the exponent. It fails with a bare "ring expressions not
+equal", which reads like a wrong cofactor rather than a stuck <code>simp</code>. Adding <code>Fin.isValue</code>
+and <code>Fin.mk_zero</code> did <strong>not</strong> help.</p>
+<p>Fix: prove one cleared lemma <strong>per literal edge index</strong>, where the matrix application
+reduces, and only then <code>fin_cases</code> and <code>exact</code> them. This is why <code>SixOneCertified</code> has
+four <code>private theorem cleared_k</code> rather than one tactic block.</p>
+<p>I found this only by dumping the goal with <code>trace_state</code>. The failure message points at
+<code>ring</code>, which is the wrong place to look.</p>
+<p><strong>2. <code>field_simp</code> and variable exponents</strong> — recorded with <code>param_pow_prod</code>: it does not
+cancel <code>(1−z)⁻¹^b</code> against <code>(1−z)^b</code> when <code>b</code> is a variable. Rewrite to explicit quotients
+via <code>div_pow</code> first.</p>
+<h3>Generator improvement this exposes</h3>
+<p><code>GeneratedGluing</code> emits the cleared identity <strong>flattened</strong>; the whole
+<code>simp only [Fin.prod_univ_four, …]</code> step exists only to bridge that to the <code>∏</code> form.
+<strong>Emitting it directly as a <code>Finset</code> product would delete that step</strong>, and with it trap 1
+— there would be no <code>Matrix</code> application to reduce. Worth doing before generating the
+remaining 18, since it removes the fiddliest part of the template.</p>
+<h3>Remaining</h3>
+<ol>
+<li>Degrees 7–14 — untouched.</li>
+<li>Cusp equations — untouched.</li>
+<li>The other 18 manifolds — now <strong>mechanical</strong>: <code>SixOneCertified</code> is the template, and
+the generator can emit it. Recommend the <code>∏</code>-form change above first.</li>
+</ol>
+<hr>
+<p><strong>2026-08-10 (later still) — 16 manifolds certified, generated. Item 3 is DONE.</strong></p>
+<p><code>QOU/Knot/GeneratedCertified.lean</code> — <strong>16 <code>SatisfiesEdgeEquations</code> certifications</strong>,
+machine-generated from the <code>SixOneCertified</code> template, sorry-free on standard axioms:
+4₁ 5₂ 7₂ 6₂ 8₂₀ 9₄₂ 7₄ 12n242 v3227 s776 m371 7₇ 8₂₁ 6₃ 7₃ 8₁. Emitter added to
+<code>scripts/gen-gluing-lean.py</code> as <code>emit_certification</code>.</p>
+<p>The generated identities from <code>glnl</code> are no longer standalone: each now certifies a
+<code>ShapedTriangulation</code> the rest of the corpus can consume.</p>
+<h3>⚠ My proposed "generator improvement" was WRONG, and I checked before building on it</h3>
+<p>The previous entry recommended emitting the cleared identity as a <code>Finset</code> product to
+delete the bridging step. <strong>That does not work</strong>: the ∏ form still indexes the shapes by
+<code>Fin n</code>, so the <code>Matrix</code> application survives and the reduction problem is unchanged. The
+recommendation is withdrawn; the validated flattened-plus-bridge template is what shipped.</p>
+<h3>⚠ THE TRAP THAT COST THE MOST, and it hides at exactly n = 5</h3>
+<p>A curated <code>simp only [Matrix.cons_val_zero, cons_val_one, cons_val_two, cons_val_three, …]</code> works perfectly <strong>up to n = 4</strong> and then silently stops:</p>
+<ul>
+<li>Mathlib names <code>cons_val_zero/one/two/three</code> and <strong>no <code>cons_val_four</code></strong>;</li>
+<li><code>cons_val_succ</code> does <strong>not</strong> fire on a literal <code>4 : Fin 5</code>, because that is not
+syntactically a <code>Fin.succ</code>.</li>
+</ul>
+<p>So the matrix application survives into the goal and the proof fails with a bare
+<strong>"ring failed, ring expressions not equal"</strong> — which reads as a <em>wrong cofactor</em>, sending
+you to check the arithmetic, when the arithmetic is fine and a <code>simp</code> is stuck.</p>
+<p><strong>This is the second time in this bean that an unreduced <code>simp</code> disguised itself as a
+<code>ring</code> failure.</strong> The first was <code>fin_cases</code> leaving <code>⟨0, ⋯⟩</code>. Both were found only by
+dumping the goal; neither error message points anywhere useful.</p>
+<p>Fix: <strong>full <code>simp</code>, not <code>simp only</code></strong>. Measured — <code>n ≤ 4</code> passes either way, <code>n ≥ 5</code>
+needs it. Recorded as a comment at the emission site, since a future editor "tightening"
+it back to <code>simp only</code> would break every <code>n ≥ 5</code> manifold and get a misleading error.</p>
+<h3>A process note</h3>
+<p>The first generation run emitted 23 lines and I nearly missed it: I had piped stderr to
+<code>/dev/null</code>, so a <code>KeyError: 'edges'</code> — my emitter assumed a key the real <code>build()</code> does
+not return — vanished silently. <strong>Suppressing stderr on a code generator turns a crash
+into an empty file.</strong></p>
+<h3>Remaining on this bean</h3>
+<ol>
+<li><strong>Degrees 7–14</strong> — untouched.</li>
+<li><strong>Cusp equations</strong> — untouched.</li>
+<li><del>Wiring</del> — <strong>done</strong>: generic bridge, hand-validated template, 16 generated.
+The three manifolds with <code>n = 9</code> (9₃₅, o9_00000) and <code>n ≥ 9</code> generally are <strong>not</strong>
+emitted: Mathlib stops at <code>Fin.prod_univ_eight</code>, and the emitter says so rather than
+emitting something broken.</li>
+</ol>
+<hr>
+<p><strong>2026-08-10 — item 2 (cusp equations) DONE. <code>QOU/Knot/GeneratedCusp.lean</code>.</strong></p>
+<p><strong>42 cusp theorems across 17 manifolds</strong>, machine-generated, sorry-free on standard
+axioms. Emitter added as <code>emit_cusp</code>.</p>
+<h3>The negative exponents never became <code>zpow</code></h3>
+<p>This bean assumed cusp equations would need "inverses as explicit polynomials plus <code>zpow</code>
+handling". They do not. Every edge parameter is a unit, so</p>
+<pre><code>∏ paramᵉ = 1   ⟺   ∏_{e>0} paramᵉ  =  ∏_{e&#x3C;0} param^{−e}
+</code></pre>
+<p>and <strong>both sides now have natural exponents</strong>. Clearing denominators turns the whole
+thing into one polynomial identity — exactly the edge case — so the same exact-division
+cofactor works. <code>zpow</code> appears nowhere, and no invertibility bookkeeping is threaded
+through the statements.</p>
+<p>That is a strictly simpler design than this bean anticipated, and worth recording as the
+reason cusp equations turned out cheap rather than expensive.</p>
+<h3>⚠ Three of forty-two need a different tactic shape, and it is not visible in advance</h3>
+<p>When the cofactor is <strong>0</strong> the cusp identity is a plain ring identity, and the preceding
+<code>simp only [zⱼ]</code> closes the goal outright — so a bare <code>linear_combination</code> fails with
+<strong>"No goals to be solved"</strong>. Measured: 3 of 42.</p>
+<p>Fix: emit <code>all_goals linear_combination …</code>, which succeeds on zero goals, so <strong>one
+emission shape covers both cases</strong>. Recorded at the emission site.</p>
+<p>This is the third time in this bean a generated proof failed for a reason that is a
+property of the <em>tactic state</em> rather than the mathematics:</p>
+<ol>
+<li><code>fin_cases</code> leaving <code>⟨0, ⋯⟩</code> unreduced → looked like a wrong cofactor;</li>
+<li>no <code>Matrix.cons_val_four</code>, so <code>simp only</code> silently stops at n ≥ 5 → looked like a
+wrong cofactor;</li>
+<li>cofactor 0 closing the goal early → looked like a broken emission.</li>
+</ol>
+<p>In all three the mathematics was already correct and asserted exact in the generator
+<em>before</em> emission. <strong>That assertion is what made each one cheap to diagnose</strong> — it ruled
+out the arithmetic immediately, leaving only the tactic state.</p>
+<h3>Remaining on this bean</h3>
+<ol>
+<li><strong>Degrees 7–14</strong> — the only item left untouched. Route 75 verifies them in Python;
+Lean has nothing.</li>
+<li><del>Cusp equations</del> — done.</li>
+<li><del>Wiring</del> — done.</li>
+</ol>
+<p>Cusp equations are the <strong>completeness</strong> condition on the cusp, not the edge condition;
+satisfying them still says nothing about whether any of this is a triangulation <em>of</em> a
+knot complement.</p>
+<hr>
+<p><strong>2026-08-15 — item 1 (degrees 7–14) DONE. All three items are now closed.</strong></p>
+<p><code>QOU/Knot/GeneratedGluingHigh.lean</code> — <strong>180 theorems across 8 manifolds</strong>, degrees 7
+through 14: 9₂ (7), 10₁ 7₅ 8₂ 8₃ (8), 7₆ (9), t12000 (13), 10₁₀₀ (14). Sorry-free; all
+180 verified <code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code>;
+<code>lake build QOU.Knot.GeneratedGluingHigh</code> exit 0 with the <code>.olean</code> deleted first.</p>
+<h3>⚠ THIS BEAN'S CENTRAL PREDICTION WAS WRONG, and the number is the interesting part</h3>
+<p>The bean said: "the cofactors grow and the emitted file would be large … <strong>Measure before
+committing to it; a file that takes an hour to compile is worse than no file.</strong>" The
+measurement was the right precondition and I did it first. It came out the other way:</p>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>size</th>
+<th><code>lake build</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>degrees 7–9, 6 manifolds</td>
+<td>91 KB</td>
+<td><strong>95 s</strong></td>
+</tr>
+<tr>
+<td>t12000, degree 13</td>
+<td>56 KB</td>
+<td><strong>60 s</strong></td>
+</tr>
+<tr>
+<td>10₁₀₀, degree 14, 14 tets</td>
+<td>384 KB</td>
+<td><strong>131 s</strong></td>
+</tr>
+<tr>
+<td>all eight together</td>
+<td>532 KB</td>
+<td><strong>264 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>10₁₀₀</code> alone is <strong>2.5× the character count of the entire degree 2–6 module</strong> and carries
+a single <code>linear_combination</code> cofactor <strong>30,193 characters long</strong> — and it compiles in
+about two minutes.</p>
+<p><strong>Why the extrapolation from degree 9 overshoots.</strong> Cost tracks the <em>number</em> of <code>ring</code>
+normalisations far more than the size of any one of them. <code>10₁₀₀</code> has 14 equations of
+enormous individual width; six degree-8/9 manifolds have 40 equations of moderate width,
+and cost more per byte. So "cofactor size" — the quantity this bean identified as the
+thing that grows — is <strong>not</strong> the quantity that predicts compile time. That is the
+generalisable lesson: for <code>linear_combination</code>-shaped proofs, count the calls, not the
+characters.</p>
+<p>Nothing in the 7–14 range needed abandoning. The degree ceiling for this method is not
+where this bean placed it, and no ceiling was found at all within the range Route 75
+covers.</p>
+<h3>Unchanged scope, and one real limit</h3>
+<p>Edge equations only, at an <strong>arbitrary root</strong> — flat shapes permitted, hyperbolicity not
+established (that needs <code>Im z > 0</code>). Nothing says any of this is a triangulation <em>of</em> a
+knot complement.</p>
+<p><code>10₁₀₀</code>'s <strong>14 tetrahedra exceed the <code>SatisfiesEdgeEquations</code> certification template</strong>,
+which stops at 8 because Mathlib provides <code>Fin.prod_univ_{two..eight}</code> and no further —
+the same limit already recorded for 9₃₅ and o9_00000. The standalone identities are
+unaffected; only the certification wrapper is. Lifting it needs iterated
+<code>Fin.prod_univ_succ</code>, and that is a separate job from this bean.</p>
+<h3>Method note</h3>
+<p>Nothing about the method changed with degree, which is worth stating because it was the
+open question: still exact polynomial division with residual asserted zero <em>before</em>
+emission, still one <code>linear_combination</code> per equation, still Bézout certificates for
+non-vanishing, still no numerics at any step. Degree 14 uses the identical generator path
+as degree 2.</p>
+<h3>Status</h3>
+<p>All three items delivered — degrees 7–14, cusp equations, and the wiring. Setting
+<strong>completed</strong>. Two things deliberately left for successors, neither a defect of this
+bean's scope:</p>
+<ol>
+<li><code>Fin.prod_univ_succ</code> iteration to certify <code>n ≥ 9</code> triangulations (9₃₅, o9_00000, 10₁₀₀).</li>
+<li>Degrees beyond 14 — untested, and now worth testing, since the ceiling this bean
+predicted did not appear where expected.</li>
+</ol>
+
+</section>
+</body>
+</html>

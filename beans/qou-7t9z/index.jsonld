@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7t9z",
+  "dcterms:title": "Library doc-id mis-stamp: arxiv-2111.06645/ holds 2304.09377v2.pdf — two different works whose dirs differ only by a v3 suffix",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T09:03:34Z",
+  "dcterms:modified": "2026-11-24T13:43:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7t9z--library-doc-id-mis-stamp-arxiv-211106645-holds-230.md"
+  },
+  "dcterms:description": "Found 2026-09-07 during the corpus-grep for `qou-17mq`. Verified directly\nagainst the committed tree, not taken on report.\n\nTwo **different works** sit in directories whose names differ only by a `v3`\nsuffix, which reads as a version pair and is not one:\n\n| dir | PDF it holds | actual arXiv | `structure.json` stamp | title | pp |\n|---|---|---|---|---|---|\n| `library/arxiv-2111.06645/` | `2304.09377v2.pdf` | **2304.09377** | `id: 2111.06645, version: None` ❌ | *Knots and Their Related q-Series* | 39 |\n| `library/arxiv-2111.06645v3/` | `2111.06645v3.pdf` | 2111.06645v3 | `id: 2111.06645, version: 3` ✓ | *Knots, Perturbative Series and Quantum Modularity* | 87 |\n\nThe defect is confined to the **directory name** of the 39-page paper, its\n`structure.json` arXiv stamp, and the `library.arxiv: \"2111.06645\"` field that\nrepeats it (`content/schema/references.ts:6704`). Its bibliographic fields are\ncorrect — DOI `10.3842/SIGMA.2023.082`, `URL .../abs/2304.09377`\n(`references.ts:6718`) — and each `references.ts` entry points at its own\ndirectory, so **nothing resolves to the wrong paper today**. This is a\nprovenance defect, not a live mis-citation.\n\n## Why it matters for corpus-grep path 5\n\nA hit in one of these directories is easily read as a hit in the other. This\nis the INVERSE of the duplicate trap AGENTS.md already documents — that one\nwarns that *two hits on one work are not two sources*; here **one doc-id\nspelling covers two works**. Neither directory is `duplicate_of`-marked and\nneither is in `docs/audits/library-duplicate-ledger.json`, correctly, because\nthey are not duplicates. So no existing guard sees this.\n\nBoth are live sources on the knot side: the 87-page one is where the\n\"only their product is canonically defined\" precedent cited in\n`docs/audits/2026-09-07-em-linking-kernel-and-exponent-are-degenerate.md`\ncomes from.\n\n## Fix\n\nRename `library/arxiv-2111.06645/` to `library/arxiv-2304.09377v2/`, correct\nits `structure.json` metadata.arxiv stamp, and update\n`references.ts:6698-6704` (`docId`, `dir`, `pdf`, `library.arxiv`). Mechanical\nand low-risk; no content block cites the directory path directly.\n\n## Detection shape worth generalising\n\nThe stamp is derived from page-1 text (`pdf-structure.py` prefers the arXiv\nmargin stamp over DocInfo, deliberately and for good reasons). This document\npresumably carries a stale or cited stamp on its first page. A cheap guard:\nassert that `metadata.arxiv.id` is consistent with the PDF **filename** where\nthe filename itself looks like an arXiv id, and flag the mismatch rather than\nsilently preferring one. Nothing in the corpus checks this.\n\nClosed post-merge: landed on origin/main in PR #9342 (74429fd5f00)."
+}

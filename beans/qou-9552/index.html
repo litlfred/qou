@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descartes knot eigenbasis: all_summands_detected discards the summand index (qou-9552)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9552",
+  "dcterms:title": "Descartes knot eigenbasis: all_summands_detected discards the summand index",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T21:19:44Z",
+  "dcterms:modified": "2026-09-08T07:45:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9552--descartes-knot-eigenbasis-all-summands-detected-di.md"
+  },
+  "dcterms:description": "Found while repairing `braids-and-knots/knot-eigenbasis-complete.lean` on\n`claude/sap-sibling-tree-2026-09-03` (PR #6539). Recorded rather than fixed:\ndifferent block, and its own docstring already discloses the gap.\n\n**Where.** `content/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis.lean:215`\n\n```lean\n  all_summands_detected : ∀ (n : ℕ) (hn : n ≥ 1),\n    let sw := schurWeyl n hn\n    ∀ (_ : Fin sw.numSummands),\n    ∃ (jonesVal : ℝ), jonesVal ≠ 0\n```\n\n**What is wrong.** Two things, and the second is worse than the one fixed next door:\n\n1. The summand index is bound as `_` — explicitly discarded, so nothing is said *per summand*.\n2. `jonesVal` is a **free real** tied to no trace, no braid and no character. So the field asserts that `ℝ` has a non-zero element. Any instance discharges it with `⟨1, one_ne_zero⟩` — and `descartes_knot_eigenbasis` at line 246 does exactly that for the trace it constructs (`tr := fun _ _ => 1`).\n\nThe sibling defect in `knot-eigenbasis-complete.lean::summands_detected` was milder: `μ` was bound and unused, but the detected quantity was at least the real `markov.tr (braid_rep β)`.\n\n**What the file already admits.** `descartes_knot_eigenbasis`'s docstring is honest that the detector is one constant for every summand: *\"Full per-summand completeness — the distinct character value on each irreducible for general `n` — is the concrete `n = 3` content of `descartes_n3_both_detected` below; the general-`n` character formula is upstream.\"* So this is a known gap the *type* does not reflect, not a hidden one.\n\n**Shape of the fix**, mirroring what landed next door (commit `c85cd09a591`): give `DescartesMarkovTrace` a per-summand component and quantify detection over it, so the `Fin sw.numSummands` argument occurs in the body. That will make `descartes_knot_eigenbasis`'s current proof (`⟨-(D.q + D.q⁻¹), _⟩`, the same value for every index) fail — which is the point: the general-`n` character formula is what is missing, and it is upstream.\n\n**Not urgent.** Nothing downstream depends on the vacuous field being true, because it is true of everything.\n\n\n## 2026-09-04 — done, and it grew (PR #6547)\n\nBoth fields repaired as scoped: `trSummand` component constrained by\n`tr_eq_sum_summands`, detection restated over it, index occurs in every body.\nPlus `schurWeyl_level`, a missing consistency field — `DescartesSchurWeyl`\ncarries its own `n` and nothing tied it to the level it was requested at.\n\n**The scope note above was wrong in the direction that matters.** It said the\ngap was \"known\" because `descartes_knot_eigenbasis`'s docstring pointed at\n`descartes_n3_both_detected` as the concrete `n = 3` content. That theorem was\n`∃ (j_sym j_mix : ℝ), j_sym ≠ 0 ∧ j_mix ≠ 0` — the same defect, in the file's\nown designated fallback. So the disclosure I cited as the reason not to touch\nthe file was itself resting on a vacuous statement.\n\n**Naming the two values exposed a negative.** With `jonesSymmetric = -(q+q⁻¹)`\nand `jonesMixed = -q⁻⁴(1-q²+q⁴)` written down, equality reduces over `q > 0`\nto `q⁵ - q⁴ + q³ + q² - 1 = 0`, which has a root in `[7/10, 4/5]`. Hence\n`jones_channels_not_separating`: **a Descartes universe exists in which the\ntwo `n = 3` channel values are the same number** — `q ≈\n0.779544663820934968877573423932`, both `≈ -2.0623447988`, measured at 50 dps\nbefore any Lean was written, and `0 < q`, `q ≠ 1`.\n\nSo exhibiting two non-zero values does not establish the summands are\ndistinguished. Scope-(a): a negative about this pair as a separator, not about\neigenbasis completeness — separation may hold via `trSummand`, whose\ngeneral-`n` character values are upstream.\n\nThree theorems carry it: `jonesSymmetric_eq_jonesMixed_iff` (the reduction,\nproved), `jones_channels_coincide` (IVT), `jones_channels_not_separating`.\nThe first exists because the draft stated the reduction in prose only — the\nsame defect class, inside the commit repairing it.\n\n**Left open, and it is the real one:** the per-summand character values for\ngeneral `n`. Not opened as a bean — it is the upstream gap the file has always\nnamed, not a defect introduced by anything here.\n\n## 2026-09-08: twin qou-0xmm (identical title, empty body, still todo) cross-referenced; this bean is the record. Audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9552/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Descartes knot eigenbasis: all_summands_detected discards the summand index</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9552--descartes-knot-eigenbasis-all-summands-detected-di.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9552--descartes-knot-eigenbasis-all-summands-detected-di.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9552</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T21:19:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T07:45:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while repairing <code>braids-and-knots/knot-eigenbasis-complete.lean</code> on
+<code>claude/sap-sibling-tree-2026-09-03</code> (PR #6539). Recorded rather than fixed:
+different block, and its own docstring already discloses the gap.</p>
+<p><strong>Where.</strong> <code>content/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis.lean:215</code></p>
+<pre><code class="language-lean">  all_summands_detected : ∀ (n : ℕ) (hn : n ≥ 1),
+    let sw := schurWeyl n hn
+    ∀ (_ : Fin sw.numSummands),
+    ∃ (jonesVal : ℝ), jonesVal ≠ 0
+</code></pre>
+<p><strong>What is wrong.</strong> Two things, and the second is worse than the one fixed next door:</p>
+<ol>
+<li>The summand index is bound as <code>_</code> — explicitly discarded, so nothing is said <em>per summand</em>.</li>
+<li><code>jonesVal</code> is a <strong>free real</strong> tied to no trace, no braid and no character. So the field asserts that <code>ℝ</code> has a non-zero element. Any instance discharges it with <code>⟨1, one_ne_zero⟩</code> — and <code>descartes_knot_eigenbasis</code> at line 246 does exactly that for the trace it constructs (<code>tr := fun _ _ => 1</code>).</li>
+</ol>
+<p>The sibling defect in <code>knot-eigenbasis-complete.lean::summands_detected</code> was milder: <code>μ</code> was bound and unused, but the detected quantity was at least the real <code>markov.tr (braid_rep β)</code>.</p>
+<p><strong>What the file already admits.</strong> <code>descartes_knot_eigenbasis</code>'s docstring is honest that the detector is one constant for every summand: <em>"Full per-summand completeness — the distinct character value on each irreducible for general <code>n</code> — is the concrete <code>n = 3</code> content of <code>descartes_n3_both_detected</code> below; the general-<code>n</code> character formula is upstream."</em> So this is a known gap the <em>type</em> does not reflect, not a hidden one.</p>
+<p><strong>Shape of the fix</strong>, mirroring what landed next door (commit <code>c85cd09a591</code>): give <code>DescartesMarkovTrace</code> a per-summand component and quantify detection over it, so the <code>Fin sw.numSummands</code> argument occurs in the body. That will make <code>descartes_knot_eigenbasis</code>'s current proof (<code>⟨-(D.q + D.q⁻¹), _⟩</code>, the same value for every index) fail — which is the point: the general-<code>n</code> character formula is what is missing, and it is upstream.</p>
+<p><strong>Not urgent.</strong> Nothing downstream depends on the vacuous field being true, because it is true of everything.</p>
+<h2>2026-09-04 — done, and it grew (PR #6547)</h2>
+<p>Both fields repaired as scoped: <code>trSummand</code> component constrained by
+<code>tr_eq_sum_summands</code>, detection restated over it, index occurs in every body.
+Plus <code>schurWeyl_level</code>, a missing consistency field — <code>DescartesSchurWeyl</code>
+carries its own <code>n</code> and nothing tied it to the level it was requested at.</p>
+<p><strong>The scope note above was wrong in the direction that matters.</strong> It said the
+gap was "known" because <code>descartes_knot_eigenbasis</code>'s docstring pointed at
+<code>descartes_n3_both_detected</code> as the concrete <code>n = 3</code> content. That theorem was
+<code>∃ (j_sym j_mix : ℝ), j_sym ≠ 0 ∧ j_mix ≠ 0</code> — the same defect, in the file's
+own designated fallback. So the disclosure I cited as the reason not to touch
+the file was itself resting on a vacuous statement.</p>
+<p><strong>Naming the two values exposed a negative.</strong> With <code>jonesSymmetric = -(q+q⁻¹)</code>
+and <code>jonesMixed = -q⁻⁴(1-q²+q⁴)</code> written down, equality reduces over <code>q > 0</code>
+to <code>q⁵ - q⁴ + q³ + q² - 1 = 0</code>, which has a root in <code>[7/10, 4/5]</code>. Hence
+<code>jones_channels_not_separating</code>: <strong>a Descartes universe exists in which the
+two <code>n = 3</code> channel values are the same number</strong> — <code>q ≈ 0.779544663820934968877573423932</code>, both <code>≈ -2.0623447988</code>, measured at 50 dps
+before any Lean was written, and <code>0 &#x3C; q</code>, <code>q ≠ 1</code>.</p>
+<p>So exhibiting two non-zero values does not establish the summands are
+distinguished. Scope-(a): a negative about this pair as a separator, not about
+eigenbasis completeness — separation may hold via <code>trSummand</code>, whose
+general-<code>n</code> character values are upstream.</p>
+<p>Three theorems carry it: <code>jonesSymmetric_eq_jonesMixed_iff</code> (the reduction,
+proved), <code>jones_channels_coincide</code> (IVT), <code>jones_channels_not_separating</code>.
+The first exists because the draft stated the reduction in prose only — the
+same defect class, inside the commit repairing it.</p>
+<p><strong>Left open, and it is the real one:</strong> the per-summand character values for
+general <code>n</code>. Not opened as a bean — it is the upstream gap the file has always
+named, not a defect introduced by anything here.</p>
+<h2>2026-09-08: twin qou-0xmm (identical title, empty body, still todo) cross-referenced; this bean is the record. Audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7.</h2>
+
+</section>
+</body>
+</html>

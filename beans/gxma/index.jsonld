@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "gxma",
+  "dcterms:title": "Author input needed on atom-knot-unique-proof isomer violation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-28T23:24:29Z",
+  "dcterms:modified": "2026-06-28T23:24:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/gxma--author-input-needed-on-atom-knot-unique-proof-isom.md"
+  },
+  "dcterms:description": ""
+}

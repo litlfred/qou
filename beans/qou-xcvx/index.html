@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETRACTED: the 'universe blocker' was a stale olean cache — and it hid a red main (qou-xcvx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xcvx",
+  "dcterms:title": "RETRACTED: the 'universe blocker' was a stale olean cache — and it hid a red main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-05T06:21:29Z",
+  "dcterms:modified": "2026-09-05T07:09:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xcvx--blocker-retiring-descartesmarkovtrace-is-blocked-b.md"
+  },
+  "dcterms:description": "Opened after attempting the refactor `qou-ah2l` scoped. The refactor is NOT\nthe mechanical job it looked like; it is blocked on one specific error, and\nthat error is the whole cost.\n\n## The blocker, verbatim\n\n    (kernel) incorrect number of universe levels parameters for\n    'QOU.SchurWeyl.SeminormalRep.seminormalRep', #1 expected, #0 provided\n\nNaming `seminormalRep` from\n`content/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis.lean`\nat `K := ℝ` **elaborates**, and the **kernel** then rejects the definition.\n\n## What was tried\n\n| attempt | result |\n|---|---|\n| both implicits inferred | kernel universe error on the def; term-mode proof also fails |\n| `(μ := ν.1)` | same |\n| `(μ := ν.1) (K := ℝ)` | **worse** — supplying `K` explicitly is what drives the universe count to 0 |\n| tactic mode, `rw [wtrace_apply]` then `rfl` | `rw` closes the shape; `rfl` fails on two sums printing identically apart from elided proof terms |\n\n## Why §7d does not apply\n\n`seminormalRep` is universe-polymorphic in its field:\n`{μ : YoungDiagram} → {K : Type u_1} → [Field K] → …`. This is the\nuniverse-carrying problem of AGENTS.md §7d, but **across a package boundary**\nrather than inside one file, so §7d's remedy (name the universes, tie them at\neach use site) does not reach it — the parameter belongs to a declaration\nelsewhere.\n\n## What this changes about the refactor's cost\n\n`qou-ah2l` closed with \"the remaining work is wiring, not derivation\", and\nlisted the element type (`ℝ` vs `Hecke ℝ q q⁻¹ n`) and the summand indexing\n(`Fin (n/2+1)` vs Young diagrams) as the two changes. Both of those ARE\nmechanical. **This is not**, and it gates them: without naming\n`seminormalRep` from the content-block file there is no per-summand component\nto replace `trSummand` with.\n\n## What already works and is merged\n\n`descartesWtrace`, `descartesWtrace_markov` (the Markov property at\n`z_D = q³/(q²+1)`), `descartesWtrace_one`, and `descartes_notRootOfUnity` —\nall off the library, all sorry-free (#6684). Those name `wtrace`, which is\nNOT universe-polymorphic in the offending way (`wtrace : (q : ℝ) → …`), which\nis exactly why they compile and the per-summand version does not.\n\n**That is the likely route to a fix**: get a monomorphic-at-`ℝ` accessor for\nthe per-summand component into the library, beside `wtrace`, rather than\nnaming `seminormalRep` from the content tree. Not attempted.\n\n\n---\n\n## RETRACTED 2026-09-05 — the blocker does not exist\n\nEverything above is withdrawn. The claim that naming `seminormalRep` from\n`descartes-knot-eigenbasis.lean` at `K := ℝ` is rejected by the kernel **does\nnot reproduce**. Written into that same file, inside `namespace\nQOU.Archimedean`, against the real `DescartesData` and `descartes_notRootOfUnity`:\n\n    noncomputable def descartesWtraceSummand (D : DescartesData) (n : ℕ)\n        (ν : {ν : YoungDiagram // ν.cells.card = n + 1})\n        (x : QOU.SchurWeyl.Hecke ℝ D.q D.q⁻¹ n) : ℝ :=\n      QOU.SchurWeyl.ocneanuWeight D.q (D.q ^ 3 / (D.q ^ 2 + 1)) ν.1 *\n        ((QOU.SchurWeyl.SeminormalRep.seminormalRep D.q D.q_ne_zero\n          (descartes_notRootOfUnity D) n ν.2) x).trace\n\ncompiles, `exit 0`, sorry-free, `[propext, Classical.choice, Quot.sound]`. So\ndoes `descartesWtrace_eq_sum`, the decomposition the note said could not be\nproved from `wtrace_apply` — it is `wtrace_apply` applied, one term, no tactic.\n\n**Also withdrawn: the §7d explanation.** \"Universe-carrying across a package\nboundary, so §7d’s remedy does not reach it\" was constructed from the error\ntext and never tested. Two isolation probes (`seminormalRep` at ℝ with plain\nparameters; the same behind a `DescartesData`-shaped structure) both compile.\n\n## What was actually wrong: the VERIFICATION, not the mathematics\n\nThe restored `lake-cache/qou-v4-24-0` olean tree was built **2026-08-30**. In\nthat snapshot `SeminormalRep.wtrace` takes `hq2 : q ^ 2 ≠ 1`. Commit\n`794c34897d7` (2026-09-03, \"port the NotRootOfUnity retype to its 7 downstream\nconsumers\") retyped it to `GenericParameter.NotRootOfUnity q`. Those seven\nconsumers are all library files; `descartes-knot-eigenbasis.lean` is a\ncontent-block sibling and was not among them.\n\nSo `descartesWtrace` (#6684, 2026-09-05) and `descartesWtrace_markov` passed\n`descartes_sq_ne_one D : q ^ 2 ≠ 1`, matched the **snapshot** signature,\nrecorded `lean`-direct `exit 0`, and **landed on main red against the library\nsource they call.**\n\nMeasured, not inferred. Rebuilding the 27-module dirty cone from source into a\nshadow tree first on `LEAN_PATH` and recompiling gives exactly:\n\n    descartes-knot-eigenbasis.lean:398:53: error: Application type mismatch\n    descartes-knot-eigenbasis.lean:413:60: error: Application type mismatch\n\nand nothing else. Passing `descartes_notRootOfUnity D` clears both; the file\nis then `exit 0` with the two new declarations added.\n\n## Why the universe error was seen at all\n\nNot established, and I am not going to invent a second explanation for it. The\nsnapshot/source split is sufficient to explain the *false green*; the\ntransient kernel error is unreproduced and undiagnosed. What is settled is\nthat it is **not** a property of naming `seminormalRep` from a content block,\nbecause that is now done and compiles.\n\n## Carried forward\n\n* Fix + retraction note: PR opened from\n  `claude/retract-universe-blocker-stale-cache-2026-09-05`.\n* The blind spot itself — 305 QOU modules have both a prebuilt olean and a\n  source change since the snapshot — is bean `qou-56qy`, with\n  `scripts/lean-shadow-verify.sh` as the remedy.\n* `qou-ah2l`’s original scope stands after all: the remaining work on\n  `DescartesMarkovTrace` is wiring. Its “blocked” status from this bean is void."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-xcvx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>RETRACTED: the 'universe blocker' was a stale olean cache — and it hid a red main</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xcvx--blocker-retiring-descartesmarkovtrace-is-blocked-b.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xcvx--blocker-retiring-descartesmarkovtrace-is-blocked-b.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xcvx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-05T06:21:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T07:09:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Opened after attempting the refactor <code>qou-ah2l</code> scoped. The refactor is NOT
+the mechanical job it looked like; it is blocked on one specific error, and
+that error is the whole cost.</p>
+<h2>The blocker, verbatim</h2>
+<pre><code>(kernel) incorrect number of universe levels parameters for
+'QOU.SchurWeyl.SeminormalRep.seminormalRep', #1 expected, #0 provided
+</code></pre>
+<p>Naming <code>seminormalRep</code> from
+<code>content/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis.lean</code>
+at <code>K := ℝ</code> <strong>elaborates</strong>, and the <strong>kernel</strong> then rejects the definition.</p>
+<h2>What was tried</h2>
+<table>
+<thead>
+<tr>
+<th>attempt</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>both implicits inferred</td>
+<td>kernel universe error on the def; term-mode proof also fails</td>
+</tr>
+<tr>
+<td><code>(μ := ν.1)</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>(μ := ν.1) (K := ℝ)</code></td>
+<td><strong>worse</strong> — supplying <code>K</code> explicitly is what drives the universe count to 0</td>
+</tr>
+<tr>
+<td>tactic mode, <code>rw [wtrace_apply]</code> then <code>rfl</code></td>
+<td><code>rw</code> closes the shape; <code>rfl</code> fails on two sums printing identically apart from elided proof terms</td>
+</tr>
+</tbody>
+</table>
+<h2>Why §7d does not apply</h2>
+<p><code>seminormalRep</code> is universe-polymorphic in its field:
+<code>{μ : YoungDiagram} → {K : Type u_1} → [Field K] → …</code>. This is the
+universe-carrying problem of AGENTS.md §7d, but <strong>across a package boundary</strong>
+rather than inside one file, so §7d's remedy (name the universes, tie them at
+each use site) does not reach it — the parameter belongs to a declaration
+elsewhere.</p>
+<h2>What this changes about the refactor's cost</h2>
+<p><code>qou-ah2l</code> closed with "the remaining work is wiring, not derivation", and
+listed the element type (<code>ℝ</code> vs <code>Hecke ℝ q q⁻¹ n</code>) and the summand indexing
+(<code>Fin (n/2+1)</code> vs Young diagrams) as the two changes. Both of those ARE
+mechanical. <strong>This is not</strong>, and it gates them: without naming
+<code>seminormalRep</code> from the content-block file there is no per-summand component
+to replace <code>trSummand</code> with.</p>
+<h2>What already works and is merged</h2>
+<p><code>descartesWtrace</code>, <code>descartesWtrace_markov</code> (the Markov property at
+<code>z_D = q³/(q²+1)</code>), <code>descartesWtrace_one</code>, and <code>descartes_notRootOfUnity</code> —
+all off the library, all sorry-free (#6684). Those name <code>wtrace</code>, which is
+NOT universe-polymorphic in the offending way (<code>wtrace : (q : ℝ) → …</code>), which
+is exactly why they compile and the per-summand version does not.</p>
+<p><strong>That is the likely route to a fix</strong>: get a monomorphic-at-<code>ℝ</code> accessor for
+the per-summand component into the library, beside <code>wtrace</code>, rather than
+naming <code>seminormalRep</code> from the content tree. Not attempted.</p>
+<hr>
+<h2>RETRACTED 2026-09-05 — the blocker does not exist</h2>
+<p>Everything above is withdrawn. The claim that naming <code>seminormalRep</code> from
+<code>descartes-knot-eigenbasis.lean</code> at <code>K := ℝ</code> is rejected by the kernel <strong>does
+not reproduce</strong>. Written into that same file, inside <code>namespace QOU.Archimedean</code>, against the real <code>DescartesData</code> and <code>descartes_notRootOfUnity</code>:</p>
+<pre><code>noncomputable def descartesWtraceSummand (D : DescartesData) (n : ℕ)
+    (ν : {ν : YoungDiagram // ν.cells.card = n + 1})
+    (x : QOU.SchurWeyl.Hecke ℝ D.q D.q⁻¹ n) : ℝ :=
+  QOU.SchurWeyl.ocneanuWeight D.q (D.q ^ 3 / (D.q ^ 2 + 1)) ν.1 *
+    ((QOU.SchurWeyl.SeminormalRep.seminormalRep D.q D.q_ne_zero
+      (descartes_notRootOfUnity D) n ν.2) x).trace
+</code></pre>
+<p>compiles, <code>exit 0</code>, sorry-free, <code>[propext, Classical.choice, Quot.sound]</code>. So
+does <code>descartesWtrace_eq_sum</code>, the decomposition the note said could not be
+proved from <code>wtrace_apply</code> — it is <code>wtrace_apply</code> applied, one term, no tactic.</p>
+<p><strong>Also withdrawn: the §7d explanation.</strong> "Universe-carrying across a package
+boundary, so §7d’s remedy does not reach it" was constructed from the error
+text and never tested. Two isolation probes (<code>seminormalRep</code> at ℝ with plain
+parameters; the same behind a <code>DescartesData</code>-shaped structure) both compile.</p>
+<h2>What was actually wrong: the VERIFICATION, not the mathematics</h2>
+<p>The restored <code>lake-cache/qou-v4-24-0</code> olean tree was built <strong>2026-08-30</strong>. In
+that snapshot <code>SeminormalRep.wtrace</code> takes <code>hq2 : q ^ 2 ≠ 1</code>. Commit
+<code>794c34897d7</code> (2026-09-03, "port the NotRootOfUnity retype to its 7 downstream
+consumers") retyped it to <code>GenericParameter.NotRootOfUnity q</code>. Those seven
+consumers are all library files; <code>descartes-knot-eigenbasis.lean</code> is a
+content-block sibling and was not among them.</p>
+<p>So <code>descartesWtrace</code> (#6684, 2026-09-05) and <code>descartesWtrace_markov</code> passed
+<code>descartes_sq_ne_one D : q ^ 2 ≠ 1</code>, matched the <strong>snapshot</strong> signature,
+recorded <code>lean</code>-direct <code>exit 0</code>, and <strong>landed on main red against the library
+source they call.</strong></p>
+<p>Measured, not inferred. Rebuilding the 27-module dirty cone from source into a
+shadow tree first on <code>LEAN_PATH</code> and recompiling gives exactly:</p>
+<pre><code>descartes-knot-eigenbasis.lean:398:53: error: Application type mismatch
+descartes-knot-eigenbasis.lean:413:60: error: Application type mismatch
+</code></pre>
+<p>and nothing else. Passing <code>descartes_notRootOfUnity D</code> clears both; the file
+is then <code>exit 0</code> with the two new declarations added.</p>
+<h2>Why the universe error was seen at all</h2>
+<p>Not established, and I am not going to invent a second explanation for it. The
+snapshot/source split is sufficient to explain the <em>false green</em>; the
+transient kernel error is unreproduced and undiagnosed. What is settled is
+that it is <strong>not</strong> a property of naming <code>seminormalRep</code> from a content block,
+because that is now done and compiles.</p>
+<h2>Carried forward</h2>
+<ul>
+<li>Fix + retraction note: PR opened from
+<code>claude/retract-universe-blocker-stale-cache-2026-09-05</code>.</li>
+<li>The blind spot itself — 305 QOU modules have both a prebuilt olean and a
+source change since the snapshot — is bean <code>qou-56qy</code>, with
+<code>scripts/lean-shadow-verify.sh</code> as the remedy.</li>
+<li><code>qou-ah2l</code>’s original scope stands after all: the remaining work on
+<code>DescartesMarkovTrace</code> is wiring. Its “blocked” status from this bean is void.</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 stalled PRs carry live unlanded work — needs per-PR disposition (not supersession) (qou-0hu2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0hu2",
+  "dcterms:title": "15 stalled PRs carry live unlanded work — needs per-PR disposition (not supersession)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T03:05:31Z",
+  "dcterms:modified": "2026-11-15T13:31:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0hu2--15-stalled-prs-carry-live-unlanded-work-needs-per.md"
+  },
+  "dcterms:description": "METHOD CONSTRAINT (learned from #4834): the unique-lines heuristic is UNSOUND for disposition. It measures textual difference, not unlanded substance - when main rewrites the same claim better, every rewritten line counts as branch-unique and a fully-superseded PR scores 'live'. #4834 scored 29/29 files live and was totally superseded. So '15 live' is an UPPER BOUND. Per-PR disposition must read content, not count lines. Blob-hash identity (used for #4589) remains sound.\n\nDISPOSITION ANALYSIS DONE (sound method: explicit origin/<branch> refs, main deepened to 1500 so merge-bases resolve; classify each file absent/identical/differs vs main).\n\nSTRONG LIVE (files absent from main - cannot be a rewrite artifact): #4600 absent=26 (7 Lean modules incl HeckeAlgebra, HoefsmitRep, QSchurWeyl, QExpEntire, VirtualProjection, YoungTableaux, QBetaEnergyDictionary); #4584 absent=8 (charm probes+witnesses, complex-mass-constituent-functional); #4614 absent=5; #4656 absent=5; #4684 absent=4 (BalancedThetaLimit.lean, baldfn_theta_limit_probe.py); #4617 absent=3; #4618 absent=3; #4561 absent=2; #4588 absent=2; #4562 absent=1; #4564 absent=1 (ColourHeckeRegularHost.lean); #4682 absent=1.\nMOSTLY LANDED: #4565 identical=46 differs=31 absent=5 - narrow to the 5 absent before doing anything.\nPARTIAL: #4608 identical=2 differs=2 absent=0.\nLIVE BY CONTENT READ despite absent=0: #4582 - main still says T_{3,5} 'mediates the weak interaction'; branch disfavours that via W=T_{2,4} collision. Branch is AHEAD of main. Flagged, incl. an internal inconsistency (branch writes 'muon, bottom' where its own prose implies second-generation = charm).\n\nMETHOD, distilled: only two signals are sound - IDENTICAL blob => landed; ABSENT file => unlanded. Both 'many unique lines' (#4834: 29/29 live, actually superseded) and 'zero absent files' (#4582: looked superseded, actually ahead of main) are UNRELIABLE. Anything in between needs a content read.\n\nMETHOD CORRECTION 3 (from #4565): 'absent file => unlanded' is ALSO WRONG. #4565 scored absent=5; all five are landed or superseded. Three are byte-identical blobs at a renamed chapter path (particle-interactions/ -> knots-particles-confinement/). The headline Lean file lepton_continuant_divisibility_general.lean is absent BY FILENAME but its theorems (morganVoyceB_add, morganVoyceB_dvd_of_dvd) are verbatim on main inside lepton_continuant_divisibility_reverse.lean, which ALSO proves the converse (morganVoyceB_dvd_reverse) and the full equivalence morganVoyceB_dvd_iff. main is AHEAD. Only morganVoyceB_three_dvd_nine is novel - a one-line corollary.\n\nCONTENT-HASH RE-RUN (31649 main blobs indexed, immune to relocation): #4565 content-on-main=49 novel=33 (headline superseded); #4608 2/2; #4600 novel=34; #4584 9; #4656 6; #4588 5; #4614 5; #4561 4; #4618 4; #4684 4; #4617 3; #4562 2; #4564 1; #4582 1; #4682 1. Upper bound only - content-hash does NOT catch rewrite-supersession.\n\nFINAL METHOD STATE: three cheap proxies, three failures, three directions. many-unique-lines=>live failed on #4834; zero-absent=>superseded failed on #4582; absent=>unlanded failed on #4565. ONLY 'identical blob => landed' survives, and it undercounts unless hashed against the WHOLE tree. There is no cheap screen: each PR needs its novel files read, asking 'does main prove this under another name?' - i.e. the AGENTS.md corpus-grep discipline. NEXT: #4600 (34 novel, 7 Lean modules), least likely to be a relocation artifact.\n\n#4600 DISPOSITIONED - the first sweep PR confirmed WORTH LANDING. 14 novel non-bean files (content-hashed vs 29424 main blobs), 7 Lean. Declaration-level check by NAME across all main .lean: ~32 of 53 decls have no name match. Breakdown: QSchurWeyl 4/4 novel (HeckeWedderburnData, markov_add/one_eq/smul); VirtualProjection 3/3 novel (pi0, pi0_offshell, pi0_eq_zero_iff); QExpEntire 8/10; QBetaEnergyDictionary 6/7; HoefsmitRep 8/13; YoungTableaux 2/9; HeckeAlgebra 1/7 (last two largely duplicative vs QOU/Hecke + QOU/Mathlib - check for redundancy). QUALITY: 1 tactic sorry across all 7 files, 0 trivial-True, 0 native_decide. The sorry (HoefsmitRep:247) is honest state-and-queue with 6 lines naming Hoefsmit's braid relation as the gap + beans SW-4/SW-5. NOT COMPILED - adds a new QOU/SchurWeyl/ dir and edits QOU.lean imports, so the cone does not exist on main; lean-direct pass is the gate before landing. Docstring-sorry trap hit a 4th time (grep -c sorry = 7 and 13 on two files, all prose).\n\n## 2026-08-10 (evening) — the OLD PRs are not stale-and-landed. Measured.\n\nTen of the oldest undispositioned PRs (2026-06-19 .. 2026-08-02) tested by the\nonly method that has held up: rebase onto `main` and count surviving commits.\nZero surviving = the work landed (that is what closed #4608).\n\n| PR | result | branch files |\n|---|---|---|\n| #2503 | rebases, **2 commits survive** | 1 |\n| #3805 | rebases, **2 survive** | 2 |\n| #3807 | 1-file conflict | 13 |\n| #3808 | rebases, **1 survives** | 3 |\n| #4133 | 1-file conflict | 110 |\n| #4409 | 1-file conflict | 3 |\n| #4451 | rebases, **6 survive** | 8 |\n| #4515 | 1-file conflict | 3 |\n| #4557 | rebases, **2 survive** | 7 |\n| #4568 | rebases, **1 survives** | 1 |\n\n**Not one rebased to zero.** Every one carries live unlanded work, and every\nconflict is a *single file*. The intuition that months-old PRs are mostly\nsuperseded is wrong for this corpus — the two supersessions found today\n(#4565, #4608) were both from the *recent* cohort, not the old one.\n\nPractical consequence: there is no bulk close available here. Each needs\nverification and a 1-file conflict resolution, i.e. the same per-PR treatment\nthe recent cohort got. Budget accordingly rather than expecting a sweep.\n\n### A method trap that cost two passes today\n\n`--depth=100` is NOT enough to resolve merge-bases for June/July branches\nagainst current `main`. The first run reported **CONFLICT on 10 of 12** with\n`files=0` and `fatal: no merge base` — pure artifact. `--deepen=4000` fixed it\nand the picture inverted (8 of 10 rebase cleanly).\n\nThis is the *third* form of the same underlying trap, and they should be read\nas one rule: **a shallow clone cannot answer questions about branch\nrelationships.** It has now produced (1) `merge-tree` CONFLICT on every branch,\n(2) unresolvable merge-bases in file classification, and (3) this. Deepen\nfirst, then measure.\n\n## Closed 2026-11-15 (owner tap, ops bean triage)\n\nStatus set to `scrapped`: its 15 stalled PRs are now 16 merged and 11 closed among the PRs it cites; superseded by the 2026-11-15 idle-PR triage."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-0hu2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>15 stalled PRs carry live unlanded work — needs per-PR disposition (not supersession)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0hu2--15-stalled-prs-carry-live-unlanded-work-needs-per.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0hu2--15-stalled-prs-carry-live-unlanded-work-needs-per.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0hu2</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T03:05:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:31:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>METHOD CONSTRAINT (learned from #4834): the unique-lines heuristic is UNSOUND for disposition. It measures textual difference, not unlanded substance - when main rewrites the same claim better, every rewritten line counts as branch-unique and a fully-superseded PR scores 'live'. #4834 scored 29/29 files live and was totally superseded. So '15 live' is an UPPER BOUND. Per-PR disposition must read content, not count lines. Blob-hash identity (used for #4589) remains sound.</p>
+<p>DISPOSITION ANALYSIS DONE (sound method: explicit origin/ refs, main deepened to 1500 so merge-bases resolve; classify each file absent/identical/differs vs main).</p>
+<p>STRONG LIVE (files absent from main - cannot be a rewrite artifact): #4600 absent=26 (7 Lean modules incl HeckeAlgebra, HoefsmitRep, QSchurWeyl, QExpEntire, VirtualProjection, YoungTableaux, QBetaEnergyDictionary); #4584 absent=8 (charm probes+witnesses, complex-mass-constituent-functional); #4614 absent=5; #4656 absent=5; #4684 absent=4 (BalancedThetaLimit.lean, baldfn_theta_limit_probe.py); #4617 absent=3; #4618 absent=3; #4561 absent=2; #4588 absent=2; #4562 absent=1; #4564 absent=1 (ColourHeckeRegularHost.lean); #4682 absent=1.
+MOSTLY LANDED: #4565 identical=46 differs=31 absent=5 - narrow to the 5 absent before doing anything.
+PARTIAL: #4608 identical=2 differs=2 absent=0.
+LIVE BY CONTENT READ despite absent=0: #4582 - main still says T_{3,5} 'mediates the weak interaction'; branch disfavours that via W=T_{2,4} collision. Branch is AHEAD of main. Flagged, incl. an internal inconsistency (branch writes 'muon, bottom' where its own prose implies second-generation = charm).</p>
+<p>METHOD, distilled: only two signals are sound - IDENTICAL blob => landed; ABSENT file => unlanded. Both 'many unique lines' (#4834: 29/29 live, actually superseded) and 'zero absent files' (#4582: looked superseded, actually ahead of main) are UNRELIABLE. Anything in between needs a content read.</p>
+<p>METHOD CORRECTION 3 (from #4565): 'absent file => unlanded' is ALSO WRONG. #4565 scored absent=5; all five are landed or superseded. Three are byte-identical blobs at a renamed chapter path (particle-interactions/ -> knots-particles-confinement/). The headline Lean file lepton_continuant_divisibility_general.lean is absent BY FILENAME but its theorems (morganVoyceB_add, morganVoyceB_dvd_of_dvd) are verbatim on main inside lepton_continuant_divisibility_reverse.lean, which ALSO proves the converse (morganVoyceB_dvd_reverse) and the full equivalence morganVoyceB_dvd_iff. main is AHEAD. Only morganVoyceB_three_dvd_nine is novel - a one-line corollary.</p>
+<p>CONTENT-HASH RE-RUN (31649 main blobs indexed, immune to relocation): #4565 content-on-main=49 novel=33 (headline superseded); #4608 2/2; #4600 novel=34; #4584 9; #4656 6; #4588 5; #4614 5; #4561 4; #4618 4; #4684 4; #4617 3; #4562 2; #4564 1; #4582 1; #4682 1. Upper bound only - content-hash does NOT catch rewrite-supersession.</p>
+<p>FINAL METHOD STATE: three cheap proxies, three failures, three directions. many-unique-lines=>live failed on #4834; zero-absent=>superseded failed on #4582; absent=>unlanded failed on #4565. ONLY 'identical blob => landed' survives, and it undercounts unless hashed against the WHOLE tree. There is no cheap screen: each PR needs its novel files read, asking 'does main prove this under another name?' - i.e. the AGENTS.md corpus-grep discipline. NEXT: #4600 (34 novel, 7 Lean modules), least likely to be a relocation artifact.</p>
+<p>#4600 DISPOSITIONED - the first sweep PR confirmed WORTH LANDING. 14 novel non-bean files (content-hashed vs 29424 main blobs), 7 Lean. Declaration-level check by NAME across all main .lean: ~32 of 53 decls have no name match. Breakdown: QSchurWeyl 4/4 novel (HeckeWedderburnData, markov_add/one_eq/smul); VirtualProjection 3/3 novel (pi0, pi0_offshell, pi0_eq_zero_iff); QExpEntire 8/10; QBetaEnergyDictionary 6/7; HoefsmitRep 8/13; YoungTableaux 2/9; HeckeAlgebra 1/7 (last two largely duplicative vs QOU/Hecke + QOU/Mathlib - check for redundancy). QUALITY: 1 tactic sorry across all 7 files, 0 trivial-True, 0 native_decide. The sorry (HoefsmitRep:247) is honest state-and-queue with 6 lines naming Hoefsmit's braid relation as the gap + beans SW-4/SW-5. NOT COMPILED - adds a new QOU/SchurWeyl/ dir and edits QOU.lean imports, so the cone does not exist on main; lean-direct pass is the gate before landing. Docstring-sorry trap hit a 4th time (grep -c sorry = 7 and 13 on two files, all prose).</p>
+<h2>2026-08-10 (evening) — the OLD PRs are not stale-and-landed. Measured.</h2>
+<p>Ten of the oldest undispositioned PRs (2026-06-19 .. 2026-08-02) tested by the
+only method that has held up: rebase onto <code>main</code> and count surviving commits.
+Zero surviving = the work landed (that is what closed #4608).</p>
+<table>
+<thead>
+<tr>
+<th>PR</th>
+<th>result</th>
+<th>branch files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#2503</td>
+<td>rebases, <strong>2 commits survive</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>#3805</td>
+<td>rebases, <strong>2 survive</strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td>#3807</td>
+<td>1-file conflict</td>
+<td>13</td>
+</tr>
+<tr>
+<td>#3808</td>
+<td>rebases, <strong>1 survives</strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td>#4133</td>
+<td>1-file conflict</td>
+<td>110</td>
+</tr>
+<tr>
+<td>#4409</td>
+<td>1-file conflict</td>
+<td>3</td>
+</tr>
+<tr>
+<td>#4451</td>
+<td>rebases, <strong>6 survive</strong></td>
+<td>8</td>
+</tr>
+<tr>
+<td>#4515</td>
+<td>1-file conflict</td>
+<td>3</td>
+</tr>
+<tr>
+<td>#4557</td>
+<td>rebases, <strong>2 survive</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td>#4568</td>
+<td>rebases, <strong>1 survives</strong></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not one rebased to zero.</strong> Every one carries live unlanded work, and every
+conflict is a <em>single file</em>. The intuition that months-old PRs are mostly
+superseded is wrong for this corpus — the two supersessions found today
+(#4565, #4608) were both from the <em>recent</em> cohort, not the old one.</p>
+<p>Practical consequence: there is no bulk close available here. Each needs
+verification and a 1-file conflict resolution, i.e. the same per-PR treatment
+the recent cohort got. Budget accordingly rather than expecting a sweep.</p>
+<h3>A method trap that cost two passes today</h3>
+<p><code>--depth=100</code> is NOT enough to resolve merge-bases for June/July branches
+against current <code>main</code>. The first run reported <strong>CONFLICT on 10 of 12</strong> with
+<code>files=0</code> and <code>fatal: no merge base</code> — pure artifact. <code>--deepen=4000</code> fixed it
+and the picture inverted (8 of 10 rebase cleanly).</p>
+<p>This is the <em>third</em> form of the same underlying trap, and they should be read
+as one rule: <strong>a shallow clone cannot answer questions about branch
+relationships.</strong> It has now produced (1) <code>merge-tree</code> CONFLICT on every branch,
+(2) unresolvable merge-bases in file classification, and (3) this. Deepen
+first, then measure.</p>
+<h2>Closed 2026-11-15 (owner tap, ops bean triage)</h2>
+<p>Status set to <code>scrapped</code>: its 15 stalled PRs are now 16 merged and 11 closed among the PRs it cites; superseded by the 2026-11-15 idle-PR triage.</p>
+
+</section>
+</body>
+</html>

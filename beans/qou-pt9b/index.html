@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFRA (measured): 4 of 4 changed-file collectors were narrower than the branch (qou-pt9b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pt9b",
+  "dcterms:title": "INFRA (measured): 4 of 4 changed-file collectors were narrower than the branch",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T20:49:54Z",
+  "dcterms:modified": "2026-08-22T21:22:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pt9b--infra-measured-4-of-4-changed-file-collectors-were.md"
+  },
+  "dcterms:description": "Recorded from PR #5474 so the finding survives the branch.\n\nSwept every script in the repo that computes a changed-file set from git.\nThere are exactly four, and ALL FOUR collected something narrower than\n\"what this branch changed\":\n\n  scripts/precision-gates.sh      working tree only  -> false all-clear post-commit\n  scripts/check-sidecars.sh       working tree only  -> same, AND it is the\n                                                        Phase-4 merge gate, where\n                                                        changes are always committed\n  scripts/staleness-gates.sh      working tree only  -> same\n  scripts/lean-verify-changed.sh  HEAD~1             -> verifies the last commit only\n\nAll four fixed on #5474. Measured under-coverage for the Lean one across six\nlive sibling branches (HEAD~1 vs merge-base):\n\n  q407-self-assuming-projections   12 commits    0  vs  26\n  cat3-decl-relocation              3 commits    3  vs   9\n  schensted-qside-corners          33 commits    2  vs   9\n  fivetwo-level7-ladder            25 commits    2  vs   9\n  prefix-self-similarity           11 commits    0  vs   1\n  two-particle-yang-baxter          8 commits    0  vs   0\n\nFive of six under-covered. On q407 it prints \"no .lean files to check\" and\nexits 0 over TWENTY-SIX changed Lean files.\n\nWHY THIS IS A BEAN RATHER THAN JUST A FIX. The four were written at\ndifferent times by different agents and every one independently chose a\nworking-tree or last-commit read. That is not four mistakes; it is a\ndefault that looks right when you write it and is wrong given\nAGENTS.md rule 3 (one commit per logically distinct change) and rule 0\n(commit early, commit often). Any NEW gate script will reach for the same\nidiom.\n\nSuggested follow-up (not done): a shared helper — scripts/lib/changed-files.sh\n— so the next gate cannot get it wrong, and so the merge-base fallback\n(origin/main unfetched) is handled in one place instead of four."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-pt9b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>INFRA (measured): 4 of 4 changed-file collectors were narrower than the branch</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pt9b--infra-measured-4-of-4-changed-file-collectors-were.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pt9b--infra-measured-4-of-4-changed-file-collectors-were.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pt9b</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T20:49:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-22T21:22:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Recorded from PR #5474 so the finding survives the branch.</p>
+<p>Swept every script in the repo that computes a changed-file set from git.
+There are exactly four, and ALL FOUR collected something narrower than
+"what this branch changed":</p>
+<p>scripts/precision-gates.sh      working tree only  -> false all-clear post-commit
+scripts/check-sidecars.sh       working tree only  -> same, AND it is the
+Phase-4 merge gate, where
+changes are always committed
+scripts/staleness-gates.sh      working tree only  -> same
+scripts/lean-verify-changed.sh  HEAD~1             -> verifies the last commit only</p>
+<p>All four fixed on #5474. Measured under-coverage for the Lean one across six
+live sibling branches (HEAD~1 vs merge-base):</p>
+<p>q407-self-assuming-projections   12 commits    0  vs  26
+cat3-decl-relocation              3 commits    3  vs   9
+schensted-qside-corners          33 commits    2  vs   9
+fivetwo-level7-ladder            25 commits    2  vs   9
+prefix-self-similarity           11 commits    0  vs   1
+two-particle-yang-baxter          8 commits    0  vs   0</p>
+<p>Five of six under-covered. On q407 it prints "no .lean files to check" and
+exits 0 over TWENTY-SIX changed Lean files.</p>
+<p>WHY THIS IS A BEAN RATHER THAN JUST A FIX. The four were written at
+different times by different agents and every one independently chose a
+working-tree or last-commit read. That is not four mistakes; it is a
+default that looks right when you write it and is wrong given
+AGENTS.md rule 3 (one commit per logically distinct change) and rule 0
+(commit early, commit often). Any NEW gate script will reach for the same
+idiom.</p>
+<p>Suggested follow-up (not done): a shared helper — scripts/lib/changed-files.sh
+— so the next gate cannot get it wrong, and so the merge-base fallback
+(origin/main unfetched) is handled in one place instead of four.</p>
+
+</section>
+</body>
+</html>

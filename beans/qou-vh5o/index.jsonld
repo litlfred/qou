@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vh5o",
+  "dcterms:title": "B3b: Jacobson radical nilpotent for fin-dim/Artinian — locate/prove in Mathlib (Ring.jacobson, IsArtinianRing, IsSemiprimaryRing). [track3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:38Z",
+  "dcterms:modified": "2026-07-24T20:43:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vh5o--b3b-jacobson-radical-nilpotent-for-fin-dimartinian.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ds78",
+  "dcterms:title": "Read phase-4 + #1444 zero-mode proof: extract the EXACT measure derivation chain (what is proved vs identified)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-14T02:13:47Z",
+  "dcterms:modified": "2026-07-14T02:13:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-folk/",
+    "dcterms:identifier": "qou-folk",
+    "dcterms:title": "Session: alpha_EM phase-4 measure — derive 1/(8pi) per-loop = 1/(pi dim H1(M_Bring))"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ds78--read-phase-4-1444-zero-mode-proof-extract-the-exac.md"
+  },
+  "dcterms:description": ""
+}

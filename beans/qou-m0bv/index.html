@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 4 particle-existence blocks prove a degenerate witness (zero-mass proton, two-unknot hadron) (qou-m0bv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m0bv",
+  "dcterms:title": "GAP: 4 particle-existence blocks prove a degenerate witness (zero-mass proton, two-unknot hadron)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T19:26:21Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m0bv--gap-4-particle-existence-blocks-prove-a-degenerate.md"
+  },
+  "dcterms:description": "Full analysis:\n[`docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md`](docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md).\n\n## The four\n\n| block | witness actually proved |\n|---|---|\n| `predicted-spectra/categorical-proton-exists` | zero-mass degenerate proton |\n| `predicted-spectra/categorical-neutron-exists` | zero-mass degenerate neutron |\n| `knots-particles-confinement/hadron-exists` | a \"hadron\" made of two unknots |\n| `lifting-and-descent/quantum-characteristic-classes-exists` | zero obstruction class over ℤ |\n\nEvery one is honestly commented (\"Trivial witness…\", \"The intended … witness\nis sharper but requires the Hecke NF reduction infrastructure\"). The defect is\nthat a degenerate witness sits under a headline theorem name —\n`CategoricalProton.exists` reads as \"the categorical proton exists\".\n\n## Why a better witness is not the fix\n\n`CategoricalProton` has four fields (`skein_uu`, `skein_ud`, `mass`,\n`chirality`) and **no properties**. The Lean docstring claims the witness has\n\"negative crossing energy and Frobenius stability\"; the `.md` claims an\nelement of $H_3(q)$ with Frobenius stability $G x[\\gamma] \\ge 0$. The\nstructure has no field for any of it, so those claims are **unstatable**, not\nmerely unproved.\n\nSo the order is:\n\n1. Give the structures fields carrying their defining properties (crossing\n   energy, Frobenius stability, the Borromean B₃ relation).\n2. *Then* the existence theorem is a real obligation, and the intended\n   Borromean witness discharges it.\n\nStep 1 is the formalisation project. Both steps need the Hecke NF reduction\ninfrastructure the comments already name, so this is correctly **blocked**,\nnot merely undone.\n\n## Do not delete the theorems\n\nFor what the statements currently say, the proofs are correct. Deleting them\nwould misrepresent trivial statements as open conjectures — the mirror of the\ndefect fixed in #4797. Same rule as `qou-g4x1`.\n\n## Follow-up pass (2026-08-08, same day) — the narrative side\n\nThe pass above compared each proof term to the **Lean docstring** above it,\nnot to the `.md` sibling. Reading the four `.md` files changed two things:\n\n- **`quantum-characteristic-classes-exists` is Class A + Class B.** Its `.md`\n  asserts existence *for every $n \\ge 0$*; the Lean is `Nonempty` at a single\n  level. Restoring the quantifier is statable (`level : ℕ` exists) and one\n  line, and was **deliberately not done** — every such class has `κ = 0`, so a\n  `∀ n` over them is equally vacuous and would only make the theorem read as\n  stronger.\n- **`hadron-exists` is the sharper worked case**, not the proton: its `.md`\n  asserts $\\mathfrak{E}_{\\mathrm{cross}} < 0$ flatly, with no hedge, while\n  `Hadron` has no energy field at all.\n\n**Unblocked repair applied:** all four `.ts` manifests now carry an §4d\n`authorNotes` caveat naming the degenerate witness and the blocker. The Lean\nitself remains correctly blocked.\n\n## Detector note\n\nThis class is invisible to every existing audit — no `sorry`, no `True`, no\nunsound quantifier, and the statements are *true*. Found by scanning for\nkernels whose entire content is `Nonempty X`, then asking whether `X` is\nsubstantive. Triage rules that make the signal usable (376 raw hits → 14 real,\n4 findings): strip comments first, exclude `.lake` and `have`/`haveI`/`letI`,\nand treat `Nonempty` fields *inside content-bearing structures*\n(`fibre_nonempty`, `exceptional_nonempty`, …) as legitimate non-degeneracy\nside-conditions rather than findings.\n\n## 2026-11-15 — re-scoped by the γγ rule\n\nThe owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of `atom_braid_word_3A` (`d_k`, `μ_e`, the chain law `∏(z_D + d_k)`, the `b₃` magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: `docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`. The bean stays open.\n\n## Progress Update (Round 90 — lane-cf11)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/QBeta/BipartitionTransseriesAndCubicDimensionKernelBrick.lean` with 80-dps probe `computations/probes/bipartition_transseries_and_cubic_dimension_kernel_brick_probe.py` and witness `computations/probes/bipartition-transseries-and-cubic-dimension-kernel-brick.witness.json`.\n- PR: https://github.com/litlfred/qou/pull/8339 (`feat/qou-b9cj-m0bv-m6gp-mbz4-mdbh-mssy`, HEAD `8369032c8c6c736ecfb79467000a84fa918a7d04`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8339, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-m0bv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: 4 particle-existence blocks prove a degenerate witness (zero-mass proton, two-unknot hadron)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m0bv--gap-4-particle-existence-blocks-prove-a-degenerate.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m0bv--gap-4-particle-existence-blocks-prove-a-degenerate.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-m0bv</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T19:26:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Full analysis:
+<a href="docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md"><code>docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md</code></a>.</p>
+<h2>The four</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>witness actually proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>predicted-spectra/categorical-proton-exists</code></td>
+<td>zero-mass degenerate proton</td>
+</tr>
+<tr>
+<td><code>predicted-spectra/categorical-neutron-exists</code></td>
+<td>zero-mass degenerate neutron</td>
+</tr>
+<tr>
+<td><code>knots-particles-confinement/hadron-exists</code></td>
+<td>a "hadron" made of two unknots</td>
+</tr>
+<tr>
+<td><code>lifting-and-descent/quantum-characteristic-classes-exists</code></td>
+<td>zero obstruction class over ℤ</td>
+</tr>
+</tbody>
+</table>
+<p>Every one is honestly commented ("Trivial witness…", "The intended … witness
+is sharper but requires the Hecke NF reduction infrastructure"). The defect is
+that a degenerate witness sits under a headline theorem name —
+<code>CategoricalProton.exists</code> reads as "the categorical proton exists".</p>
+<h2>Why a better witness is not the fix</h2>
+<p><code>CategoricalProton</code> has four fields (<code>skein_uu</code>, <code>skein_ud</code>, <code>mass</code>,
+<code>chirality</code>) and <strong>no properties</strong>. The Lean docstring claims the witness has
+"negative crossing energy and Frobenius stability"; the <code>.md</code> claims an
+element of $H_3(q)$ with Frobenius stability $G x[\gamma] \ge 0$. The
+structure has no field for any of it, so those claims are <strong>unstatable</strong>, not
+merely unproved.</p>
+<p>So the order is:</p>
+<ol>
+<li>Give the structures fields carrying their defining properties (crossing
+energy, Frobenius stability, the Borromean B₃ relation).</li>
+<li><em>Then</em> the existence theorem is a real obligation, and the intended
+Borromean witness discharges it.</li>
+</ol>
+<p>Step 1 is the formalisation project. Both steps need the Hecke NF reduction
+infrastructure the comments already name, so this is correctly <strong>blocked</strong>,
+not merely undone.</p>
+<h2>Do not delete the theorems</h2>
+<p>For what the statements currently say, the proofs are correct. Deleting them
+would misrepresent trivial statements as open conjectures — the mirror of the
+defect fixed in #4797. Same rule as <code>qou-g4x1</code>.</p>
+<h2>Follow-up pass (2026-08-08, same day) — the narrative side</h2>
+<p>The pass above compared each proof term to the <strong>Lean docstring</strong> above it,
+not to the <code>.md</code> sibling. Reading the four <code>.md</code> files changed two things:</p>
+<ul>
+<li><strong><code>quantum-characteristic-classes-exists</code> is Class A + Class B.</strong> Its <code>.md</code>
+asserts existence <em>for every $n \ge 0$</em>; the Lean is <code>Nonempty</code> at a single
+level. Restoring the quantifier is statable (<code>level : ℕ</code> exists) and one
+line, and was <strong>deliberately not done</strong> — every such class has <code>κ = 0</code>, so a
+<code>∀ n</code> over them is equally vacuous and would only make the theorem read as
+stronger.</li>
+<li><strong><code>hadron-exists</code> is the sharper worked case</strong>, not the proton: its <code>.md</code>
+asserts $\mathfrak{E}_{\mathrm{cross}} &#x3C; 0$ flatly, with no hedge, while
+<code>Hadron</code> has no energy field at all.</li>
+</ul>
+<p><strong>Unblocked repair applied:</strong> all four <code>.ts</code> manifests now carry an §4d
+<code>authorNotes</code> caveat naming the degenerate witness and the blocker. The Lean
+itself remains correctly blocked.</p>
+<h2>Detector note</h2>
+<p>This class is invisible to every existing audit — no <code>sorry</code>, no <code>True</code>, no
+unsound quantifier, and the statements are <em>true</em>. Found by scanning for
+kernels whose entire content is <code>Nonempty X</code>, then asking whether <code>X</code> is
+substantive. Triage rules that make the signal usable (376 raw hits → 14 real,
+4 findings): strip comments first, exclude <code>.lake</code> and <code>have</code>/<code>haveI</code>/<code>letI</code>,
+and treat <code>Nonempty</code> fields <em>inside content-bearing structures</em>
+(<code>fibre_nonempty</code>, <code>exceptional_nonempty</code>, …) as legitimate non-degeneracy
+side-conditions rather than findings.</p>
+<h2>2026-11-15 — re-scoped by the γγ rule</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<h2>Progress Update (Round 90 — lane-cf11)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/QBeta/BipartitionTransseriesAndCubicDimensionKernelBrick.lean</code> with 80-dps probe <code>computations/probes/bipartition_transseries_and_cubic_dimension_kernel_brick_probe.py</code> and witness <code>computations/probes/bipartition-transseries-and-cubic-dimension-kernel-brick.witness.json</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8339">https://github.com/litlfred/qou/pull/8339</a> (<code>feat/qou-b9cj-m0bv-m6gp-mbz4-mdbh-mssy</code>, HEAD <code>8369032c8c6c736ecfb79467000a84fa918a7d04</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8339, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

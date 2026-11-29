@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iars",
+  "dcterms:title": "10 \\operatorname sites in content/ violate the render-QA gate",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T06:01:00Z",
+  "dcterms:modified": "2026-11-15T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iars--10-operatorname-sites-in-content-violate-the-rende.md"
+  },
+  "dcterms:description": "AGENTS.md's render-QA gate lists, among the mandatory preflight greps, *\"no\n`\\operatorname{}` (KaTeX rejects → use `\\mathrm{}`)\"*. Measured on `main`\n2026-08-31: **10 sites** — 9 in `.ts` block titles, 1 in `.md`.\n\nFound incidentally: regenerating `definition-index.md` produced a one-line diff\nwhere a title's `\\mathrm{Re}`/`\\mathrm{Im}` read `\\operatorname{Re}`/`\\operatorname{Im}`.\nThe index was faithfully carrying its source; the source is what violates the\nrule.\n\n**My first read was that main had just regressed. It had not** — the population\nis pre-existing and spread across five files, and only one of the ten happens to\nsit in a block *title*, which is the only place the index can see. A generated\nfile surfaces exactly the subset of a defect that it happens to carry, and that\nsubset is not the defect's size.\n\nKnown sites:\n\n- `observations/observations.ts:183`\n- `mass-theory/mass-theory.ts:196` (×2 on the line), `:1190` (×2)\n- `mass-endomorphism/mass-endomorphism.ts:99` (×2)\n- `mass-theory/c1-theta-zero-locus-and-pole-divisor.ts:153` — note this one is\n  `\\operatorname{re}`, **lowercase**, and probably means Lean's `Complex.re`\n  rather than the operator. Do not sweep it with the others without reading it.\n\n**Not fixed here, deliberately.** Ten sites across five files of content this PR\ndoes not otherwise touch is widening, and the fix is a judgement about each\ntitle's intent rather than a substitution.\n\n**One thing NOT established, and it matters for priority:** whether these\nactually break rendering today. The AGENTS.md rule asserts KaTeX rejects\n`\\operatorname`, but current KaTeX does support it, so the rule may predate that\nor may be about the LaTeX path rather than KaTeX. I did not run the renderer.\nSo this is *\"violates a stated repo rule, ten times\"* — not *\"the paper renders\nwrong\"*. Someone should settle which before spending effort on it.\n\nSUPERSEDED 2026-11-15. AGENTS.md (corrected 2026-09-03, citing this bean) rules that \\operatorname is NOT a violation: the viewer loads KaTeX 0.16.11, which supports it, and pdflatex/amsmath always did. Nothing to fix."
+}

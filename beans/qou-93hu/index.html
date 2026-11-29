@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecture carrier: CriticalExponent — fabricated trivial-zero instance, asserts nothing (qou-93hu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-93hu",
+  "dcterms:title": "Conjecture carrier: CriticalExponent — fabricated trivial-zero instance, asserts nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:46:35Z",
+  "dcterms:modified": "2026-08-30T03:33:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rq9n/",
+    "dcterms:identifier": "qou-rq9n",
+    "dcterms:title": "Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-93hu--conjecture-carrier-criticalexponent-fabricated-tri.md"
+  },
+  "dcterms:description": "Carrier at ConditionalClasses.lean:68; instance `critical_exponent_canonical` at :110, discharged `rfl`.\nField, in full: `alpha_three_eq_four : (3 * 4 : N) = 12`.\n\nThe entire content of a class named for the q-NS critical exponent is the\nnumeral identity 3*4=12. **No exponent variable occurs in it.** The docstring\nclaims the field is \"the scaling-exponent identity 3 * alpha_num = 4 (cleared\nform of alpha = 4/3)\" -- but the numerals are already substituted in, so\nnothing constrains alpha. A class whose field is a closed true numeral\nstatement cannot constrain anything; `rfl` proves it and would prove it\nwhatever the physics.\n\nOf the five this is the least defensible, because unlike the other four it is\nnot even the right SHAPE -- there is no quantifier and no free variable.\n\nBound as `[CriticalExponent]` in 5 files. Ledger entries: 0.\nParent: qou-rq9n.\n\n\n\n## RESOLVED 2026-08-30 (PR #6068)\n\n    class CriticalExponent (alpha : R) : Prop where\n      alpha_eq : alpha = 4 / 3\n\nTranscription of the class's own docstring, not new mathematics. A Prop class\ncannot carry data, so alpha is a PARAMETER.\n\n**Content verified, not asserted** -- the old field was 'the right shape' too:\n- `example : CriticalExponent (4/3) := <rfl>` — inhabitable at the value\n- `example : not (CriticalExponent 2)` — **refutable elsewhere**, which the old\n  `(3*4 : N) = 12` could never be: it excluded no alpha at all\n- `example (a : R) [h : CriticalExponent a] : a = 4/3 := h.alpha_eq` — the\n  hypothesis is real, not free\n\n**The fix created a second defect, caught on the next detector run.** Once the\nfield is typed `alpha = 4/3`, a theorem concluding it and proving it by\n`h.alpha_eq` is a §3b-cond item 5 self-assuming projection —\n`proof-no-self-assuming-projection` flagged `critical_exponent_identity` and\n`qNS_critical_exponent_with_compactness` as NEW. Note what that means: the\n**vacuous version was invisible to the projection detector precisely by being\nvacuous**, since a closed numeral is not character-identical to any field type.\n\nResolved by the cleared form the original docstring already promised:\n`3 * alpha = 4`, proved `rw [h.alpha_eq]; norm_num`. Conclusion is not the\nfield's type; the proof does arithmetic. Both flags clear.\n\n**Left the vacuous population.** Probe baseline 23 -> 22; the carrier 'no longer\nmatches the filter' — the first in this arc to leave by being fixed rather than\nby being re-adjudicated.\n\n**Still NOT encoded, so do not over-read this**: nothing ties this alpha to the\nq-NS scaling regime. That needs the scaling definition, which is open. This is\nthe conjecture's VALUE claim conditional on naming the exponent, not the whole\nconjecture. Stated in the class docstring.\n\n**Flagged, deliberately not fixed here**: `qNS_enstrophy_cube_bound` proves\n`0 <= Z^3` by `pow_nonneg h_Z 3` and uses NONE of its five class\nhypotheses; `qNS_reeb_period_bound` and `qNS_rogue_zero_cost_nonneg` are the\nsame shape. Decorative hypotheses on an unconditionally-true claim — a\ndifferent defect, noted at the site.\n\n**Same defect, different carrier, still open**: `fluid-dynamics/core-levi-form.lean:59`\ndeclares a SEPARATE `CriticalExponent` still carrying `alpha_three_eq_four :\n(3 * 4 : N) = 12`. Content sibling, different namespace, its own baseline\nentry. Not covered by this bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-93hu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Conjecture carrier: CriticalExponent — fabricated trivial-zero instance, asserts nothing</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-93hu--conjecture-carrier-criticalexponent-fabricated-tri.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-93hu--conjecture-carrier-criticalexponent-fabricated-tri.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-93hu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rq9n/">Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance</a> <code>qou-rq9n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T19:46:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T03:33:48Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Carrier at ConditionalClasses.lean:68; instance <code>critical_exponent_canonical</code> at :110, discharged <code>rfl</code>.
+Field, in full: <code>alpha_three_eq_four : (3 * 4 : N) = 12</code>.</p>
+<p>The entire content of a class named for the q-NS critical exponent is the
+numeral identity 3*4=12. <strong>No exponent variable occurs in it.</strong> The docstring
+claims the field is "the scaling-exponent identity 3 * alpha_num = 4 (cleared
+form of alpha = 4/3)" -- but the numerals are already substituted in, so
+nothing constrains alpha. A class whose field is a closed true numeral
+statement cannot constrain anything; <code>rfl</code> proves it and would prove it
+whatever the physics.</p>
+<p>Of the five this is the least defensible, because unlike the other four it is
+not even the right SHAPE -- there is no quantifier and no free variable.</p>
+<p>Bound as <code>[CriticalExponent]</code> in 5 files. Ledger entries: 0.
+Parent: qou-rq9n.</p>
+<h2>RESOLVED 2026-08-30 (PR #6068)</h2>
+<pre><code>class CriticalExponent (alpha : R) : Prop where
+  alpha_eq : alpha = 4 / 3
+</code></pre>
+<p>Transcription of the class's own docstring, not new mathematics. A Prop class
+cannot carry data, so alpha is a PARAMETER.</p>
+<p><strong>Content verified, not asserted</strong> -- the old field was 'the right shape' too:</p>
+<ul>
+<li><code>example : CriticalExponent (4/3) := &#x3C;rfl></code> — inhabitable at the value</li>
+<li><code>example : not (CriticalExponent 2)</code> — <strong>refutable elsewhere</strong>, which the old
+<code>(3*4 : N) = 12</code> could never be: it excluded no alpha at all</li>
+<li><code>example (a : R) [h : CriticalExponent a] : a = 4/3 := h.alpha_eq</code> — the
+hypothesis is real, not free</li>
+</ul>
+<p><strong>The fix created a second defect, caught on the next detector run.</strong> Once the
+field is typed <code>alpha = 4/3</code>, a theorem concluding it and proving it by
+<code>h.alpha_eq</code> is a §3b-cond item 5 self-assuming projection —
+<code>proof-no-self-assuming-projection</code> flagged <code>critical_exponent_identity</code> and
+<code>qNS_critical_exponent_with_compactness</code> as NEW. Note what that means: the
+<strong>vacuous version was invisible to the projection detector precisely by being
+vacuous</strong>, since a closed numeral is not character-identical to any field type.</p>
+<p>Resolved by the cleared form the original docstring already promised:
+<code>3 * alpha = 4</code>, proved <code>rw [h.alpha_eq]; norm_num</code>. Conclusion is not the
+field's type; the proof does arithmetic. Both flags clear.</p>
+<p><strong>Left the vacuous population.</strong> Probe baseline 23 -> 22; the carrier 'no longer
+matches the filter' — the first in this arc to leave by being fixed rather than
+by being re-adjudicated.</p>
+<p><strong>Still NOT encoded, so do not over-read this</strong>: nothing ties this alpha to the
+q-NS scaling regime. That needs the scaling definition, which is open. This is
+the conjecture's VALUE claim conditional on naming the exponent, not the whole
+conjecture. Stated in the class docstring.</p>
+<p><strong>Flagged, deliberately not fixed here</strong>: <code>qNS_enstrophy_cube_bound</code> proves
+<code>0 &#x3C;= Z^3</code> by <code>pow_nonneg h_Z 3</code> and uses NONE of its five class
+hypotheses; <code>qNS_reeb_period_bound</code> and <code>qNS_rogue_zero_cost_nonneg</code> are the
+same shape. Decorative hypotheses on an unconditionally-true claim — a
+different defect, noted at the site.</p>
+<p><strong>Same defect, different carrier, still open</strong>: <code>fluid-dynamics/core-levi-form.lean:59</code>
+declares a SEPARATE <code>CriticalExponent</code> still carrying <code>alpha_three_eq_four : (3 * 4 : N) = 12</code>. Content sibling, different namespace, its own baseline
+entry. Not covered by this bean.</p>
+
+</section>
+</body>
+</html>

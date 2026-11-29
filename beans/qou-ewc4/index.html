@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: LieValuedStokes + NonAbelianStokes are self-certifying carriers (Prop field + its own witness) (qou-ewc4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ewc4",
+  "dcterms:title": "GAP: LieValuedStokes + NonAbelianStokes are self-certifying carriers (Prop field + its own witness)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T17:00:30Z",
+  "dcterms:modified": "2026-11-29T10:23:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ewc4--gap-lievaluedstokes-nonabelianstokes-are-self-cert.md"
+  },
+  "dcterms:description": "Found while draining the 22 small-category vacuity defects (qou-h3ly).\n\n**The defect class.** A carrier declared as\n\n    class C ... where\n      p : Prop            -- the claim, as a FIELD\n      p_witness : p       -- and its proof, as a FIELD\n\nis inhabited by choosing `p := True`. So **no** existence / `Nonempty`\nstatement about such a class is falsifiable, and any theorem of the form\n`∃ _ : C, True` or `Nonempty C` is vacuous no matter how it is spelled.\nThis is why such defects cannot be fixed by de-`True`-ing them — swapping\n`∃ _, True` for `Nonempty` only silences the detector (AGENTS §1a\naudit-dodging).\n\n**Two live instances** (QOU/Mathlib/NonAbelianStokes.lean):\n- `NonAbelianStokes`: `stokes_holds : Prop` + `stokes_holds_witness`;\n  `punitInstance` sets both `stokes_holds` and `finite_slice` to `True`.\n- `LieValuedStokes`: `stokes_identity : Prop` + `stokes_identity_witness`;\n  `LieValuedStokes_canonical` sets `stokes_identity := (0 : 𝔤) = 0` with\n  `rfl`, its own comment conceding 'Holds tautologically'.\n\n**Consequence already actioned in qou-h3ly:** `lie_valued_stokes_discharged`\nwas DROPPED (not restated) and its conjunct removed from\n`extended_upstream_discharge`; `yekutieli_finite_slice_substrate` was\nrestated against the *content-bearing* `YekutieliFiniteSliceMultTrace`\nclass instead (`trace n = z ^ n` for an arbitrary instance).\n\n**The fix here:** replace the `Prop`+witness pairs with genuine Prop\nfields stating the actual Stokes identity, then re-derive the instances.\nUntil then the Lie-valued Stokes obligation is NOT discharged; do not\nwrite a theorem asserting that it is.\n\n\n---\n\n## 2026-09-07 — the encoding landed (PR #7116); the bean stays open for ONE thing\n\n**Done, and do not redo it.** Both `Prop`+witness pairs are gone. The fields\nnow state the identities:\n\n- `NonAbelianStokes.stokes` — `MI₁(α; ∂σ) = MI₂(α, d_α β; σ)`, with\n  `boundary`, `covariantD` and `slice` carried as fields (the class had\n  integrals and no boundary, no covariant derivative and no slicing, which is\n  why it could not state its own subject).\n- `NonAbelianStokes.finite_slice` — the multiplicative integral IS\n  `piecewiseAffineLineIntegral (slice γ)`, which this file already proves\n  theorems about.\n- `LieValuedStokes.stokes_identity` — `∫_{∂σ} α = ∫_σ d_α β`, with the three\n  integrals carried.\n\nThe instances were re-derived as the bean asks. `punitInstance` survives and\nis now honest: it *satisfies* `1 = 1` and `piecewiseAffineLineIntegral [] = 1`\nby `rfl` rather than choosing them.\n\n**Two things found while doing it that the bean did not name.**\n\n1. `LieValuedStokes_canonical` was a global **`instance`**, so\n   `[LieValuedStokes M 𝔤]` was discharged corpus-wide with `(0 : 𝔤) = 0` —\n   the same defect `punitInstance` was demoted for on 2026-08-24, one class\n   up in the same file, left live. Demoted to `def`.\n2. `closedCellStokesIdentity` / `content_bearing_stokes` were a second model\n   holding a differently-spelled tautology (`(1 : G) = 1`). With the field\n   encoded there is no `Prop` field left for it to differ from\n   `punitInstance` in, so it had become that model under another name.\n   Deleted; nothing referenced either outside the file.\n\n## 🛑 STILL OPEN — and this is now the whole bean\n\n**The only model of `LieValuedStokes` is the zero one** (every integral\nconstantly `0`). By the `qou-z9ws` inhabitation discriminator that is\nevidence the axioms are consistent and none that they constrain anything, so\n`Nonempty (LieValuedStokes M 𝔤)` is still as empty as the `∃ _, True` that\n`UpstreamSubstrateBridge.lean` deleted.\n\n**So the bean's closing instruction is UNCHANGED: the Lie-valued Stokes\nobligation is NOT discharged; do not write a theorem asserting that it is, and\ndo not restore `lie_valued_stokes_discharged`.** What changed is that the\ncarrier can now be *contradicted* by a non-zero model. What has not changed is\nthat no such model exists here.\n\nWhat closing it needs: a `LieValuedStokes` model with a non-zero integral\nsatisfying the identity — i.e. the analytic theory this file abstracts away, or\na finite/combinatorial model on the braid surface where the integrals are\nliteral finite products. The same gap applies to `NonAbelianStokes`, whose\nonly model is likewise `punitInstance`. Related: `qou-ghc6` (build\nLie-algebra-valued 1-forms on a normed space).\n\n\n## Progress (Round 52 — PR #8218)\n- Resolved in PR `litlfred/qou#8218` (`claude/round52-devacuify-6qbv-uot9`, HEAD `31f749976663905d17c11fe898c73116da2e8d1b`) with 80-dps mpmath witness `computations/probes/round52-devacuify-6qbv-uot9.witness.json` (`scriptCommitSha = 5355a18ce7a60c5cabb79019663bff82e103d505`).\n\n## 2026-11-21 — partial (PR #8700)\n\n`NonAbelianStokes` boundary + curvature are now definitions, not class fields; the integrals, slicing and Stokes identity remain a §3b-cond class whose only models are degenerate (`punitInstance`, all 1). `LieValuedStokes` with additive real integrals likely has ONLY the zero model: `∫_{∂σ} α = ∫_σ (dβ + [α∧β])` is not classical Stokes. Stays open.\n\n\n\n## 2026-11-23 — WS4 Consolidation Update (PR #9191)\n- Rebased Group 8 (`#8761`: `non_abelian_stokes.lean`, `stokes_holonomy_surface_ordering.lean`) onto `main` in Ready PR https://github.com/litlfred/qou/pull/9191 (`b2871d936cd`).\n\n\n## 2026-11-23 Merge Update (Rule 13a Guard)\n\nPR #9191 (`b52f24ae74`) merged Group 8 `non_abelian_stokes.lean` & `stokes_holonomy_surface_ordering.lean`; kept open per Rule 13a (`LieValuedStokes` / `NonAbelianStokes` non-degenerate model remains open).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ewc4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: LieValuedStokes + NonAbelianStokes are self-certifying carriers (Prop field + its own witness)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ewc4--gap-lievaluedstokes-nonabelianstokes-are-self-cert.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ewc4--gap-lievaluedstokes-nonabelianstokes-are-self-cert.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ewc4</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T17:00:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while draining the 22 small-category vacuity defects (qou-h3ly).</p>
+<p><strong>The defect class.</strong> A carrier declared as</p>
+<pre><code>class C ... where
+  p : Prop            -- the claim, as a FIELD
+  p_witness : p       -- and its proof, as a FIELD
+</code></pre>
+<p>is inhabited by choosing <code>p := True</code>. So <strong>no</strong> existence / <code>Nonempty</code>
+statement about such a class is falsifiable, and any theorem of the form
+<code>∃ _ : C, True</code> or <code>Nonempty C</code> is vacuous no matter how it is spelled.
+This is why such defects cannot be fixed by de-<code>True</code>-ing them — swapping
+<code>∃ _, True</code> for <code>Nonempty</code> only silences the detector (AGENTS §1a
+audit-dodging).</p>
+<p><strong>Two live instances</strong> (QOU/Mathlib/NonAbelianStokes.lean):</p>
+<ul>
+<li><code>NonAbelianStokes</code>: <code>stokes_holds : Prop</code> + <code>stokes_holds_witness</code>;
+<code>punitInstance</code> sets both <code>stokes_holds</code> and <code>finite_slice</code> to <code>True</code>.</li>
+<li><code>LieValuedStokes</code>: <code>stokes_identity : Prop</code> + <code>stokes_identity_witness</code>;
+<code>LieValuedStokes_canonical</code> sets <code>stokes_identity := (0 : 𝔤) = 0</code> with
+<code>rfl</code>, its own comment conceding 'Holds tautologically'.</li>
+</ul>
+<p><strong>Consequence already actioned in qou-h3ly:</strong> <code>lie_valued_stokes_discharged</code>
+was DROPPED (not restated) and its conjunct removed from
+<code>extended_upstream_discharge</code>; <code>yekutieli_finite_slice_substrate</code> was
+restated against the <em>content-bearing</em> <code>YekutieliFiniteSliceMultTrace</code>
+class instead (<code>trace n = z ^ n</code> for an arbitrary instance).</p>
+<p><strong>The fix here:</strong> replace the <code>Prop</code>+witness pairs with genuine Prop
+fields stating the actual Stokes identity, then re-derive the instances.
+Until then the Lie-valued Stokes obligation is NOT discharged; do not
+write a theorem asserting that it is.</p>
+<hr>
+<h2>2026-09-07 — the encoding landed (PR #7116); the bean stays open for ONE thing</h2>
+<p><strong>Done, and do not redo it.</strong> Both <code>Prop</code>+witness pairs are gone. The fields
+now state the identities:</p>
+<ul>
+<li><code>NonAbelianStokes.stokes</code> — <code>MI₁(α; ∂σ) = MI₂(α, d_α β; σ)</code>, with
+<code>boundary</code>, <code>covariantD</code> and <code>slice</code> carried as fields (the class had
+integrals and no boundary, no covariant derivative and no slicing, which is
+why it could not state its own subject).</li>
+<li><code>NonAbelianStokes.finite_slice</code> — the multiplicative integral IS
+<code>piecewiseAffineLineIntegral (slice γ)</code>, which this file already proves
+theorems about.</li>
+<li><code>LieValuedStokes.stokes_identity</code> — <code>∫_{∂σ} α = ∫_σ d_α β</code>, with the three
+integrals carried.</li>
+</ul>
+<p>The instances were re-derived as the bean asks. <code>punitInstance</code> survives and
+is now honest: it <em>satisfies</em> <code>1 = 1</code> and <code>piecewiseAffineLineIntegral [] = 1</code>
+by <code>rfl</code> rather than choosing them.</p>
+<p><strong>Two things found while doing it that the bean did not name.</strong></p>
+<ol>
+<li><code>LieValuedStokes_canonical</code> was a global <strong><code>instance</code></strong>, so
+<code>[LieValuedStokes M 𝔤]</code> was discharged corpus-wide with <code>(0 : 𝔤) = 0</code> —
+the same defect <code>punitInstance</code> was demoted for on 2026-08-24, one class
+up in the same file, left live. Demoted to <code>def</code>.</li>
+<li><code>closedCellStokesIdentity</code> / <code>content_bearing_stokes</code> were a second model
+holding a differently-spelled tautology (<code>(1 : G) = 1</code>). With the field
+encoded there is no <code>Prop</code> field left for it to differ from
+<code>punitInstance</code> in, so it had become that model under another name.
+Deleted; nothing referenced either outside the file.</li>
+</ol>
+<h2>🛑 STILL OPEN — and this is now the whole bean</h2>
+<p><strong>The only model of <code>LieValuedStokes</code> is the zero one</strong> (every integral
+constantly <code>0</code>). By the <code>qou-z9ws</code> inhabitation discriminator that is
+evidence the axioms are consistent and none that they constrain anything, so
+<code>Nonempty (LieValuedStokes M 𝔤)</code> is still as empty as the <code>∃ _, True</code> that
+<code>UpstreamSubstrateBridge.lean</code> deleted.</p>
+<p><strong>So the bean's closing instruction is UNCHANGED: the Lie-valued Stokes
+obligation is NOT discharged; do not write a theorem asserting that it is, and
+do not restore <code>lie_valued_stokes_discharged</code>.</strong> What changed is that the
+carrier can now be <em>contradicted</em> by a non-zero model. What has not changed is
+that no such model exists here.</p>
+<p>What closing it needs: a <code>LieValuedStokes</code> model with a non-zero integral
+satisfying the identity — i.e. the analytic theory this file abstracts away, or
+a finite/combinatorial model on the braid surface where the integrals are
+literal finite products. The same gap applies to <code>NonAbelianStokes</code>, whose
+only model is likewise <code>punitInstance</code>. Related: <code>qou-ghc6</code> (build
+Lie-algebra-valued 1-forms on a normed space).</p>
+<h2>Progress (Round 52 — PR #8218)</h2>
+<ul>
+<li>Resolved in PR <code>litlfred/qou#8218</code> (<code>claude/round52-devacuify-6qbv-uot9</code>, HEAD <code>31f749976663905d17c11fe898c73116da2e8d1b</code>) with 80-dps mpmath witness <code>computations/probes/round52-devacuify-6qbv-uot9.witness.json</code> (<code>scriptCommitSha = 5355a18ce7a60c5cabb79019663bff82e103d505</code>).</li>
+</ul>
+<h2>2026-11-21 — partial (PR #8700)</h2>
+<p><code>NonAbelianStokes</code> boundary + curvature are now definitions, not class fields; the integrals, slicing and Stokes identity remain a §3b-cond class whose only models are degenerate (<code>punitInstance</code>, all 1). <code>LieValuedStokes</code> with additive real integrals likely has ONLY the zero model: <code>∫_{∂σ} α = ∫_σ (dβ + [α∧β])</code> is not classical Stokes. Stays open.</p>
+<h2>2026-11-23 — WS4 Consolidation Update (PR #9191)</h2>
+<ul>
+<li>Rebased Group 8 (<code>#8761</code>: <code>non_abelian_stokes.lean</code>, <code>stokes_holonomy_surface_ordering.lean</code>) onto <code>main</code> in Ready PR <a href="https://github.com/litlfred/qou/pull/9191">https://github.com/litlfred/qou/pull/9191</a> (<code>b2871d936cd</code>).</li>
+</ul>
+<h2>2026-11-23 Merge Update (Rule 13a Guard)</h2>
+<p>PR #9191 (<code>b52f24ae74</code>) merged Group 8 <code>non_abelian_stokes.lean</code> &#x26; <code>stokes_holonomy_surface_ordering.lean</code>; kept open per Rule 13a (<code>LieValuedStokes</code> / <code>NonAbelianStokes</code> non-degenerate model remains open).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

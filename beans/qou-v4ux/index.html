@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: two qbeta probes now record retracted findings — nucleon-crossing-count-contradiction and nl84-provenance are stale on their own terms (qou-v4ux)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v4ux",
+  "dcterms:title": "GAP: two qbeta probes now record retracted findings — nucleon-crossing-count-contradiction and nl84-provenance are stale on their own terms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:34:40Z",
+  "dcterms:modified": "2026-11-27T14:18:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v4ux--gap-two-qbeta-probes-now-record-retracted-findings.md"
+  },
+  "dcterms:description": "Surfaced while draining `qou-srvu` slice E; branch\n`claude/srvu-drain-e-2026-08-30`.\n\nBoth probes are now honestly RED (their assertions were added, so `allPassed`\nreflects their real exit code instead of claiming green over nothing). What is\nopen is whether the probes themselves should be rescoped or retired — a\njudgement about the corpus, not about the drain.\n\n## 1. `qbeta_nucleon_crossing_count_contradiction_probe.py` — 3 of 7 fail\n\nThe committed witness recorded, alongside `allPassed: true` and zero\nassertions:\n\n    THE_CONTRADICTION_neutron_derived_13_implemented_11: true\n    corpus_derives_a_thirteen_crossing_neutron: true\n\nBoth are now **false**. Commit `272ea9b009` (\"QOU: withdraw the nucleon LP\ninstability\") rewrote\n`folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.md`,\nwhich now reads:\n\n> for a total of **11 crossings** (6 from B_3, 3 from quarks, 2 from gluons)\n> ... The earlier \"$L_+ \\to L_-$, 4 gluon crossings, 13 total\" was wrong on its\n> own terms, independently of anything below.\n\nSo the contradiction the probe exists to report has been **resolved in the\ncorpus** — the corpus now says 11, matching `hecke_core`. The witness has been\ncarrying a retracted finding as current.\n\nThree of its checks are corpus-greps whose PASS means *\"the documented defect\nis still present\"*. That polarity is worth naming: once the corpus is fixed,\nsuch a check fails on CORRECT behaviour, which is the same shape the `qou-srvu`\nbean already flags for `intermediate_knot_detection`.\n\n## 2. `qbeta_nl84_provenance_probe.py` — 1 of 4 fails\n\nSame shape, milder. `neither_the_block_nor_what_it_uses_declares_a_producer`\nnow computes **false** (the block gained a producer), and its corpus-grep count\nmoved 50 -> 51. Its headline `N_l_eq_84_is_an_UNSOURCED_FIGURE` therefore fails.\n\n## The decision, and why it is not the drain's to make\n\nThree options, none of them free:\n\n1. **Rescope each probe** so the check asserts the CURRENT corpus state\n   (e.g. \"the corpus and hecke_core agree at 11\") rather than the defect. Turns\n   a finding-recorder into a genuine regression guard. Cost: rewriting the\n   probe's premise and its prose.\n2. **Retire them**, recording the resolution in an audit doc. Cheapest, loses\n   the guard.\n3. **Leave them red.** Honest and zero-cost, but a permanently-red witness\n   trains readers to ignore red.\n\nRecommendation, marked as judgement rather than finding: **(1) for the nucleon\none**, because the 11-vs-13 question is live enough that a guard against\nregression is worth having, and **(2) for nl84**, whose subject (an unsourced\nfigure) is simply no longer unsourced. Default if nobody acts: they stay red,\nwhich is safe but noisy.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** Still red, and the defect detectors now fail on corrected corpus behaviour. nl84 fails 2 of 4 checks, not 1. The rescope-or-retire decision is still the owner's. Until it is made, both witnesses record retracted findings.\n\nEvidence: Re-ran both probes (exit 1 each). `qbeta_nucleon_crossing_count_contradiction_probe.py`: 4/7, failing `corpus_derives_a_thirteen_crossing_neutron`, `THE_CONTRADICTION_…`, `the_citation_does_not_say_what_it_is_cited_for`. `qbeta_nl84_provenance_probe.py`: **2/4** (not 1/4 as the bean says), failing `neither_the_block_…declares_a_producer` and `N_l_eq_84_is_an_UNSOURCED_FIGURE`. Its corpus grep count is now 59 (witness 51). Neither probe has been rescoped or retired. Witnesses `computations/qbeta/qbeta-{nucleon-crossing-count-contradiction,nl84-provenance}.witness.json` are allPassed false, computedAt 2026-08-30.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## 2026-10-10 — follow-up review (re-check of the `qou-avtq` sweep flags)\n\n**The nl84 \"producer added\" result is a false positive.** `has_computation()` in `qbeta_nl84_provenance_probe.py:118` is a substring test, and it matches caveat prose in `ilp-solution-count-unwrap.ts`, which has no `computation` field. So N_ℓ = 84 is **still unsourced**, and retiring nl84 on the strength of that check would be wrong.\n\nThe nucleon fix is real: the corpus now says 11 crossings.\n\n**Open steps:** fix the detector to test for a `computation` field (code, needs owner OK); rescope-or-retire of the nucleon probe stays the owner's call.\n\nChecked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged.\n\n## Round 55 Implementation Progress (PR #8277)\n- **Status:** `in-progress` (per no-unilateral-closure policy)\n- **PR:** https://github.com/litlfred/qou/pull/8277 (head `8f4f568482d5a937ac700b4605cc7c48271faae8`, Commit 1 `0a62bee9d3e501101e220bcafa8c3a9fee1d0d25`)\n- **Lean 4 Module & Theorems:** `QOU/AlphaEM/TauLoopWeightMarkovGramAndNucleonCrossingAudit.lean` (`nucleon_crossing_count_11_vs_retracted_13_and_nl84_decomposition`)\n- **80-dps Witness:** `computations/probes/round55-tau-loop-markov-nucleon-stokes-monodromy.witness.json` (`scriptHash: 1de39a3b3d7c`, `allPassed: true`, `0` raw `float64`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8277, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-v4ux/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: two qbeta probes now record retracted findings — nucleon-crossing-count-contradiction and nl84-provenance are stale on their own terms</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v4ux--gap-two-qbeta-probes-now-record-retracted-findings.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v4ux--gap-two-qbeta-probes-now-record-retracted-findings.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v4ux</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:34:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced while draining <code>qou-srvu</code> slice E; branch
+<code>claude/srvu-drain-e-2026-08-30</code>.</p>
+<p>Both probes are now honestly RED (their assertions were added, so <code>allPassed</code>
+reflects their real exit code instead of claiming green over nothing). What is
+open is whether the probes themselves should be rescoped or retired — a
+judgement about the corpus, not about the drain.</p>
+<h2>1. <code>qbeta_nucleon_crossing_count_contradiction_probe.py</code> — 3 of 7 fail</h2>
+<p>The committed witness recorded, alongside <code>allPassed: true</code> and zero
+assertions:</p>
+<pre><code>THE_CONTRADICTION_neutron_derived_13_implemented_11: true
+corpus_derives_a_thirteen_crossing_neutron: true
+</code></pre>
+<p>Both are now <strong>false</strong>. Commit <code>272ea9b009</code> ("QOU: withdraw the nucleon LP
+instability") rewrote
+<code>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.md</code>,
+which now reads:</p>
+<blockquote>
+<p>for a total of <strong>11 crossings</strong> (6 from B_3, 3 from quarks, 2 from gluons)
+... The earlier "$L_+ \to L_-$, 4 gluon crossings, 13 total" was wrong on its
+own terms, independently of anything below.</p>
+</blockquote>
+<p>So the contradiction the probe exists to report has been <strong>resolved in the
+corpus</strong> — the corpus now says 11, matching <code>hecke_core</code>. The witness has been
+carrying a retracted finding as current.</p>
+<p>Three of its checks are corpus-greps whose PASS means <em>"the documented defect
+is still present"</em>. That polarity is worth naming: once the corpus is fixed,
+such a check fails on CORRECT behaviour, which is the same shape the <code>qou-srvu</code>
+bean already flags for <code>intermediate_knot_detection</code>.</p>
+<h2>2. <code>qbeta_nl84_provenance_probe.py</code> — 1 of 4 fails</h2>
+<p>Same shape, milder. <code>neither_the_block_nor_what_it_uses_declares_a_producer</code>
+now computes <strong>false</strong> (the block gained a producer), and its corpus-grep count
+moved 50 -> 51. Its headline <code>N_l_eq_84_is_an_UNSOURCED_FIGURE</code> therefore fails.</p>
+<h2>The decision, and why it is not the drain's to make</h2>
+<p>Three options, none of them free:</p>
+<ol>
+<li><strong>Rescope each probe</strong> so the check asserts the CURRENT corpus state
+(e.g. "the corpus and hecke_core agree at 11") rather than the defect. Turns
+a finding-recorder into a genuine regression guard. Cost: rewriting the
+probe's premise and its prose.</li>
+<li><strong>Retire them</strong>, recording the resolution in an audit doc. Cheapest, loses
+the guard.</li>
+<li><strong>Leave them red.</strong> Honest and zero-cost, but a permanently-red witness
+trains readers to ignore red.</li>
+</ol>
+<p>Recommendation, marked as judgement rather than finding: <strong>(1) for the nucleon
+one</strong>, because the 11-vs-13 question is live enough that a guard against
+regression is worth having, and <strong>(2) for nl84</strong>, whose subject (an unsourced
+figure) is simply no longer unsourced. Default if nobody acts: they stay red,
+which is safe but noisy.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: OPEN.</strong> Still red, and the defect detectors now fail on corrected corpus behaviour. nl84 fails 2 of 4 checks, not 1. The rescope-or-retire decision is still the owner's. Until it is made, both witnesses record retracted findings.</p>
+<p>Evidence: Re-ran both probes (exit 1 each). <code>qbeta_nucleon_crossing_count_contradiction_probe.py</code>: 4/7, failing <code>corpus_derives_a_thirteen_crossing_neutron</code>, <code>THE_CONTRADICTION_…</code>, <code>the_citation_does_not_say_what_it_is_cited_for</code>. <code>qbeta_nl84_provenance_probe.py</code>: <strong>2/4</strong> (not 1/4 as the bean says), failing <code>neither_the_block_…declares_a_producer</code> and <code>N_l_eq_84_is_an_UNSOURCED_FIGURE</code>. Its corpus grep count is now 59 (witness 51). Neither probe has been rescoped or retired. Witnesses <code>computations/qbeta/qbeta-{nucleon-crossing-count-contradiction,nl84-provenance}.witness.json</code> are allPassed false, computedAt 2026-08-30.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
+<p><strong>The nl84 "producer added" result is a false positive.</strong> <code>has_computation()</code> in <code>qbeta_nl84_provenance_probe.py:118</code> is a substring test, and it matches caveat prose in <code>ilp-solution-count-unwrap.ts</code>, which has no <code>computation</code> field. So N_ℓ = 84 is <strong>still unsourced</strong>, and retiring nl84 on the strength of that check would be wrong.</p>
+<p>The nucleon fix is real: the corpus now says 11 crossings.</p>
+<p><strong>Open steps:</strong> fix the detector to test for a <code>computation</code> field (code, needs owner OK); rescope-or-retire of the nucleon probe stays the owner's call.</p>
+<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+<h2>Round 55 Implementation Progress (PR #8277)</h2>
+<ul>
+<li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8277">https://github.com/litlfred/qou/pull/8277</a> (head <code>8f4f568482d5a937ac700b4605cc7c48271faae8</code>, Commit 1 <code>0a62bee9d3e501101e220bcafa8c3a9fee1d0d25</code>)</li>
+<li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/AlphaEM/TauLoopWeightMarkovGramAndNucleonCrossingAudit.lean</code> (<code>nucleon_crossing_count_11_vs_retracted_13_and_nl84_decomposition</code>)</li>
+<li><strong>80-dps Witness:</strong> <code>computations/probes/round55-tau-loop-markov-nucleon-stokes-monodromy.witness.json</code> (<code>scriptHash: 1de39a3b3d7c</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8277, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

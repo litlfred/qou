@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDING: nitrogen-14-threading calls q^{-1} = 0.901 'the negative weight'; it is the NEGATIVE-CROSSING weight and is positive (numbers are correct, do not add a minus) (qou-652e)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-652e",
+  "dcterms:title": "WORDING: nitrogen-14-threading calls q^{-1} = 0.901 'the negative weight'; it is the NEGATIVE-CROSSING weight and is positive (numbers are correct, do not add a minus)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:14:01Z",
+  "dcterms:modified": "2026-10-10T10:18:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-652e--wording-nitrogen-14-threading-calls-q-1-0901-the-n.md"
+  },
+  "dcterms:description": "Split out of `qou-6766` on 2026-10-10 (seven findings in one title). Residual\nitem (3) of four. **One-line wording fix; the mathematics does not move.**\n\n## The sentence\n\n`folio/quantum-observable-universe/observations/nitrogen-14-threading.md:13`\n(block kind `example`):\n\n> \"The mixed crossing weight $(q + q^{-1})/2 \\approx 1.005$ averages **the\n> positive weight $q = q_0$ and the negative weight $q^{-1} = 0.901$**.\"\n\n`q^{-1} = 0.901` is a **positive number**. Read as sign-of-the-number the\nsentence is simply false; it is only correct read as sign-of-the-*crossing*.\n\n## What it means, established from the corpus\n\nAGENTS.md §7a (Hecke-Skein convention) fixes the dictionary: `σ_i` is the\n**positive crossing** `L_+`, `σ_i^{-1}` the **negative crossing** `L_-`. And\n`mass-endomorphism/chi-v3-closed-form-proof.md:17` gives the mixed weight's\nprovenance explicitly — `averaged = ½(σ + σ^{-1}) ↦ (q + q^{-1})/2` — so the\n\"average\" is over the two *crossing types*, not over two signed numbers. The\nblock's own line 1 already says it correctly: same-species crossings carry\n\"weight $q$ or $q^{-1}$\", mixed carry \"$(q + q^{-1})/2$\".\n\n## The numbers are right — do NOT \"fix\" them\n\nAt the proton `q_0 = 1.10998`, `q_0^{-1} = 0.90091`:\n`(q + q^{-1})/2 = 1.00545` ✓ matches \"≈ 1.005\";\n`(q − q^{-1})/2 = 0.10454` ✓ matches \"≈ 0.105\".\n\n**A hypothesis this bean considered and REJECTED**, recorded so the next reader\ndoes not enact it: that a minus sign had been dropped, because the Hecke\ngenerator's *eigenvalues* are `q` and `−q^{-1}` (§7a), which would make\n`−q^{-1} = −0.901` genuinely negative. That is not what this block computes — it\nweights crossings, it does not use the σ eigenvalues — and substituting `−q^{-1}`\nwould break both arithmetic checks above. The defect is in the adjective only.\n\n## Drafted replacement (one clause, two words)\n\n> \"… averages the **positive-crossing** weight $q = q_0$ and the\n> **negative-crossing** weight $q^{-1} = 0.901$.\"\n\n## Options\n\n1. **Enact the draft.** Cost: one clause in one block. Risk: none measurable —\n   no number, no witness, no Lean, no label.\n2. **Enact it and sweep the same phrasing** wherever else a weight is called\n   \"negative\". Measured: the phrase occurs only here (`\\mathrm{dem}`-style grep\n   over `.md` for \"negative weight\" returns this one site).\n3. **Nothing.**\n\n**Recommendation (agent judgement):** (1). It is corpus-derived — §7a and the\nblock's own line 1 both fix the reading — but it is still prose in a chapter this\nbean's author was not sent to, so it waits under the ask-first rule.\n\n**Default if unanswered: (3).** The sentence keeps a false literal reading of a\ncorrect computation.\n\n**Blast radius:** `ex:nitrogen-14-threading` only.\n\n\n## ENACTED 2026-10-10 — owner picked it; the draft went in verbatim\n\n`nitrogen-14-threading.md:13` now reads *\"averages the positive-crossing weight\n$q = q_0$ and the negative-crossing weight $q^{-1} = 0.901$.\"*\n\n**The numbers were not touched and must stay untouched.** Re-verified after the\nedit: $(q+q^{-1})/2 = 1.00545$ against the block's \"≈ 1.005\", and\n$(q-q^{-1})/2 = 0.10454$ against its \"≈ 0.105\". The rejected repair — restoring\na minus from the Hecke eigenvalues $q$, $-q^{-1}$ — would break both, and that\nrejection is recorded in the body above so it is not re-attempted.\n\n`qa-sweep` on the block after the edit: **0 critical, 0 major, 0 minor**."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-652e/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>WORDING: nitrogen-14-threading calls q^{-1} = 0.901 'the negative weight'; it is the NEGATIVE-CROSSING weight and is positive (numbers are correct, do not add a minus)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-652e--wording-nitrogen-14-threading-calls-q-1-0901-the-n.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-652e--wording-nitrogen-14-threading-calls-q-1-0901-the-n.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-652e</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T08:14:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T10:18:48Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out of <code>qou-6766</code> on 2026-10-10 (seven findings in one title). Residual
+item (3) of four. <strong>One-line wording fix; the mathematics does not move.</strong></p>
+<h2>The sentence</h2>
+<p><code>folio/quantum-observable-universe/observations/nitrogen-14-threading.md:13</code>
+(block kind <code>example</code>):</p>
+<blockquote>
+<p>"The mixed crossing weight $(q + q^{-1})/2 \approx 1.005$ averages <strong>the
+positive weight $q = q_0$ and the negative weight $q^{-1} = 0.901$</strong>."</p>
+</blockquote>
+<p><code>q^{-1} = 0.901</code> is a <strong>positive number</strong>. Read as sign-of-the-number the
+sentence is simply false; it is only correct read as sign-of-the-<em>crossing</em>.</p>
+<h2>What it means, established from the corpus</h2>
+<p>AGENTS.md §7a (Hecke-Skein convention) fixes the dictionary: <code>σ_i</code> is the
+<strong>positive crossing</strong> <code>L_+</code>, <code>σ_i^{-1}</code> the <strong>negative crossing</strong> <code>L_-</code>. And
+<code>mass-endomorphism/chi-v3-closed-form-proof.md:17</code> gives the mixed weight's
+provenance explicitly — <code>averaged = ½(σ + σ^{-1}) ↦ (q + q^{-1})/2</code> — so the
+"average" is over the two <em>crossing types</em>, not over two signed numbers. The
+block's own line 1 already says it correctly: same-species crossings carry
+"weight $q$ or $q^{-1}$", mixed carry "$(q + q^{-1})/2$".</p>
+<h2>The numbers are right — do NOT "fix" them</h2>
+<p>At the proton <code>q_0 = 1.10998</code>, <code>q_0^{-1} = 0.90091</code>:
+<code>(q + q^{-1})/2 = 1.00545</code> ✓ matches "≈ 1.005";
+<code>(q − q^{-1})/2 = 0.10454</code> ✓ matches "≈ 0.105".</p>
+<p><strong>A hypothesis this bean considered and REJECTED</strong>, recorded so the next reader
+does not enact it: that a minus sign had been dropped, because the Hecke
+generator's <em>eigenvalues</em> are <code>q</code> and <code>−q^{-1}</code> (§7a), which would make
+<code>−q^{-1} = −0.901</code> genuinely negative. That is not what this block computes — it
+weights crossings, it does not use the σ eigenvalues — and substituting <code>−q^{-1}</code>
+would break both arithmetic checks above. The defect is in the adjective only.</p>
+<h2>Drafted replacement (one clause, two words)</h2>
+<blockquote>
+<p>"… averages the <strong>positive-crossing</strong> weight $q = q_0$ and the
+<strong>negative-crossing</strong> weight $q^{-1} = 0.901$."</p>
+</blockquote>
+<h2>Options</h2>
+<ol>
+<li><strong>Enact the draft.</strong> Cost: one clause in one block. Risk: none measurable —
+no number, no witness, no Lean, no label.</li>
+<li><strong>Enact it and sweep the same phrasing</strong> wherever else a weight is called
+"negative". Measured: the phrase occurs only here (<code>\mathrm{dem}</code>-style grep
+over <code>.md</code> for "negative weight" returns this one site).</li>
+<li><strong>Nothing.</strong></li>
+</ol>
+<p><strong>Recommendation (agent judgement):</strong> (1). It is corpus-derived — §7a and the
+block's own line 1 both fix the reading — but it is still prose in a chapter this
+bean's author was not sent to, so it waits under the ask-first rule.</p>
+<p><strong>Default if unanswered: (3).</strong> The sentence keeps a false literal reading of a
+correct computation.</p>
+<p><strong>Blast radius:</strong> <code>ex:nitrogen-14-threading</code> only.</p>
+<h2>ENACTED 2026-10-10 — owner picked it; the draft went in verbatim</h2>
+<p><code>nitrogen-14-threading.md:13</code> now reads <em>"averages the positive-crossing weight
+$q = q_0$ and the negative-crossing weight $q^{-1} = 0.901$."</em></p>
+<p><strong>The numbers were not touched and must stay untouched.</strong> Re-verified after the
+edit: $(q+q^{-1})/2 = 1.00545$ against the block's "≈ 1.005", and
+$(q-q^{-1})/2 = 0.10454$ against its "≈ 0.105". The rejected repair — restoring
+a minus from the Hecke eigenvalues $q$, $-q^{-1}$ — would break both, and that
+rejection is recorded in the body above so it is not re-attempted.</p>
+<p><code>qa-sweep</code> on the block after the edit: <strong>0 critical, 0 major, 0 minor</strong>.</p>
+
+</section>
+</body>
+</html>

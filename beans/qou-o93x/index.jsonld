@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o93x",
+  "dcterms:title": "Session: attack keystone conjectures — assemble explicit V_41(u) to reduce SDeformedVolumeChannel; test S=Im V channel",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-26T20:31:56Z",
+  "dcterms:modified": "2026-07-26T20:31:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o93x--session-attack-keystone-conjectures-assemble-expli.md"
+  },
+  "dcterms:description": ""
+}

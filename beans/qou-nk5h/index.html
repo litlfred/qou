@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: HeckeCompletion.lean's header says the completed-system GS basis is NOT established, 18,663 lines above the theorem that proves it (qou-nk5h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nk5h",
+  "dcterms:title": "DEFECT: HeckeCompletion.lean's header says the completed-system GS basis is NOT established, 18,663 lines above the theorem that proves it",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T14:03:26Z",
+  "dcterms:modified": "2026-09-13T14:40:35Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk5h--defect-heckecompletionleans-header-says-the-comple.md"
+  },
+  "dcterms:description": "## The defect\n\n`content/unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeCompletion.lean`\nopens with a section headed **\"What is not established here\"**. At **line 60**\nit still lists:\n\n```\n* * that the completed system **is** a Gröbner–Shirshov basis. That is the whole\n  of Bokut & Shiao's theorem, and it needs the overlap analysis re-run against\n  the completed rule set — a strictly larger set of compositions, since the new\n  family overlaps itself. Resolving the one overlap that refutes the\n  uncompleted system is necessary, not sufficient.\n```\n\n**That statement is proved, in this same file, 18,663 lines below it.**\n`heckeCompleted_isGrobnerShirshovBasis` at **line 18723** is unconditional —\nthe `_of_deep` variant at 17280 carries the `hdeep` hypothesis and\n`deep_selfOverlap_resolves` (18576) discharges it. Bean `qou-auq3` records the\nverification on 2026-08-24: `[propext, Classical.choice, Quot.sound]`, sorry-free,\nfor every `n` and every `HeckeParams`. A `grep` for a real `sorry` across the\nwhole `UGB/GrobnerShirshov/` tree returns **zero**.\n\n## Why this is worth fixing rather than shrugging at\n\nA file header is what a reader reads. This one tells them the file's headline\nresult is **not** established, when the file proves it — the reader concludes the\nopposite of the truth and stops. That is the same class as every other staleness\ntrap in this corpus, with the aggravating factor that the correct answer is in\nthe same file.\n\n**The malformed bullet is the tell.** The list item reads `* * that the completed\nsystem…` — a doubled marker. Its sibling immediately above was updated in place\nto `* **DONE (§4h).** The general leading monomial …`, and this one was not: the\n`**DONE** ` was spliced onto the wrong line, leaving `* *` behind. So the header\nwas *partially* maintained, which is worse than not maintained at all — a reader\nsees one item marked DONE and reasonably infers the unmarked one is still open.\n\n## What the repair is\n\nMark the item done, pointing at `heckeCompleted_isGrobnerShirshovBasis` (line\n18723) and `deep_selfOverlap_resolves` (18576), and fix the `* *` bullet.\n\nKeep the **third** tier honest while doing it, because it is a real distinction\nand the header is the right place for it:\n\n| claim | status |\n|---|---|\n| completed system is a GS basis | **unconditional**, sorry-free |\n| completed system has unique normal forms | `heckeCompleted_normalForm_unique` (18766) routes through `normal_form_unique`, which rides on the Diamond-Lemma **axioms** `reduction_well_founded` (`Basic.lean:800`) and `local_confluence` (`CompositionLemma.lean:77`, Bergman 1978 §3 Thm 1.2) |\n\nThe GS-basis criterion does **not** depend on those two axioms; the uniqueness\ncorollary does. `qou-auq3`'s closing note already states this correctly, so the\nwording can be lifted from there.\n\n## Scope\n\nNOT done in the `qou-43co` fix that found it: different paper\n(`unital-groebner-bases`, not `quantum-observable-universe`) and out of that\nbean's scope. Editing an 18.8k-line Lean file's header also wants a `lean`-direct\nre-verify of the file, which is its own cost.\n\n## How it was found\n\nWriting the corrected `def:hecke-normal-form` block (`qou-43co`). The header was\nread first and taken at face value — the block was about to say the `H_n(q)`\ncompletion theorem is not established in this folio, which would have been a\nfalse \"open\" declaration in a content block. The corpus-grep checklist caught it:\nbean `qou-auq3` is `completed` and its body names the theorem.\n\n\n## FIXED 2026-09-13\n\n`HeckeCompletion.lean`'s header section is rewritten. `## What is **not**\nestablished here` → `## What is established here`, both items marked as the\nproved results they are, plus a new `## What is still assumed` carrying the one\nthing that genuinely remains.\n\n### What the header now says, per tier\n\n| item | status | where |\n|---|---|---|\n| general leading monomial `bokutShiaoRelation_lm` | proved | §4h |\n| **completed system IS a GS basis** | **proved, unconditional**, every `n`, every `HeckeParams` | §4bw, `heckeCompleted_isGrobnerShirshovBasis` |\n| `hdeep` obligation of the `_of_deep` form (§4bn) | discharged | §4bw, `deep_selfOverlap_resolves` |\n| unique normal forms | **assumed** — rides on the Diamond-Lemma axioms `reduction_well_founded` (`Basic.lean`) + `local_confluence` (`CompositionLemma.lean`, Bergman 1978 §3 Thm 1.2) | §4bx |\n\nThe last row is the point of splitting the section rather than simply flipping\nthe heading: the GS-basis criterion does **not** depend on those two axioms and\nthe uniqueness corollary does. Collapsing both into \"established\" would have\ntraded one wrong header for another. The wording is lifted from `qou-auq3`'s own\nclosing note, which already states it correctly.\n\nThe malformed `* *` bullet is gone, and the new text says in one line why the\nsection is worth re-reading rather than remembering — the failure mode here was a\nreader stopping at a header that had been *partially* maintained.\n\n### Verification\n\n```\nlean -DautoImplicit=false -s 65536 HeckeCompletion.lean   →  LEAN_EXIT=0\n                                                             3m25s, zero output\n```\n\nRun twice: the first pass confirmed no diagnostics (45-byte log, `time` only),\nthe second captured the exit code explicitly rather than inferring success from\nsilence. `LEAN_PATH` via `scripts/lean-direct-env.sh`, which covers both the root\npackages and `content/*/lean/.lake/build/lib/lean`, so UGB resolves.\n\nA structural pre-check ran first — the module docstring's `/-!` … `-/` are\nbalanced 1:1 across the header, so the edit could not have swallowed the file.\n\n### Scope note\n\nDocstring-only. No declaration, statement or proof term is touched, so nothing\ndownstream can move; the verification above is about the file still parsing and\nelaborating, not about any mathematical claim changing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-nk5h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: HeckeCompletion.lean's header says the completed-system GS basis is NOT established, 18,663 lines above the theorem that proves it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk5h--defect-heckecompletionleans-header-says-the-comple.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nk5h--defect-heckecompletionleans-header-says-the-comple.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nk5h</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T14:03:26Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T14:40:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect</h2>
+<p><code>content/unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeCompletion.lean</code>
+opens with a section headed <strong>"What is not established here"</strong>. At <strong>line 60</strong>
+it still lists:</p>
+<pre><code>* * that the completed system **is** a Gröbner–Shirshov basis. That is the whole
+  of Bokut &#x26; Shiao's theorem, and it needs the overlap analysis re-run against
+  the completed rule set — a strictly larger set of compositions, since the new
+  family overlaps itself. Resolving the one overlap that refutes the
+  uncompleted system is necessary, not sufficient.
+</code></pre>
+<p><strong>That statement is proved, in this same file, 18,663 lines below it.</strong>
+<code>heckeCompleted_isGrobnerShirshovBasis</code> at <strong>line 18723</strong> is unconditional —
+the <code>_of_deep</code> variant at 17280 carries the <code>hdeep</code> hypothesis and
+<code>deep_selfOverlap_resolves</code> (18576) discharges it. Bean <code>qou-auq3</code> records the
+verification on 2026-08-24: <code>[propext, Classical.choice, Quot.sound]</code>, sorry-free,
+for every <code>n</code> and every <code>HeckeParams</code>. A <code>grep</code> for a real <code>sorry</code> across the
+whole <code>UGB/GrobnerShirshov/</code> tree returns <strong>zero</strong>.</p>
+<h2>Why this is worth fixing rather than shrugging at</h2>
+<p>A file header is what a reader reads. This one tells them the file's headline
+result is <strong>not</strong> established, when the file proves it — the reader concludes the
+opposite of the truth and stops. That is the same class as every other staleness
+trap in this corpus, with the aggravating factor that the correct answer is in
+the same file.</p>
+<p><strong>The malformed bullet is the tell.</strong> The list item reads <code>* * that the completed system…</code> — a doubled marker. Its sibling immediately above was updated in place
+to <code>* **DONE (§4h).** The general leading monomial …</code>, and this one was not: the
+<code>**DONE** </code> was spliced onto the wrong line, leaving <code>* *</code> behind. So the header
+was <em>partially</em> maintained, which is worse than not maintained at all — a reader
+sees one item marked DONE and reasonably infers the unmarked one is still open.</p>
+<h2>What the repair is</h2>
+<p>Mark the item done, pointing at <code>heckeCompleted_isGrobnerShirshovBasis</code> (line
+18723) and <code>deep_selfOverlap_resolves</code> (18576), and fix the <code>* *</code> bullet.</p>
+<p>Keep the <strong>third</strong> tier honest while doing it, because it is a real distinction
+and the header is the right place for it:</p>
+<table>
+<thead>
+<tr>
+<th>claim</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>completed system is a GS basis</td>
+<td><strong>unconditional</strong>, sorry-free</td>
+</tr>
+<tr>
+<td>completed system has unique normal forms</td>
+<td><code>heckeCompleted_normalForm_unique</code> (18766) routes through <code>normal_form_unique</code>, which rides on the Diamond-Lemma <strong>axioms</strong> <code>reduction_well_founded</code> (<code>Basic.lean:800</code>) and <code>local_confluence</code> (<code>CompositionLemma.lean:77</code>, Bergman 1978 §3 Thm 1.2)</td>
+</tr>
+</tbody>
+</table>
+<p>The GS-basis criterion does <strong>not</strong> depend on those two axioms; the uniqueness
+corollary does. <code>qou-auq3</code>'s closing note already states this correctly, so the
+wording can be lifted from there.</p>
+<h2>Scope</h2>
+<p>NOT done in the <code>qou-43co</code> fix that found it: different paper
+(<code>unital-groebner-bases</code>, not <code>quantum-observable-universe</code>) and out of that
+bean's scope. Editing an 18.8k-line Lean file's header also wants a <code>lean</code>-direct
+re-verify of the file, which is its own cost.</p>
+<h2>How it was found</h2>
+<p>Writing the corrected <code>def:hecke-normal-form</code> block (<code>qou-43co</code>). The header was
+read first and taken at face value — the block was about to say the <code>H_n(q)</code>
+completion theorem is not established in this folio, which would have been a
+false "open" declaration in a content block. The corpus-grep checklist caught it:
+bean <code>qou-auq3</code> is <code>completed</code> and its body names the theorem.</p>
+<h2>FIXED 2026-09-13</h2>
+<p><code>HeckeCompletion.lean</code>'s header section is rewritten. <code>## What is **not** established here</code> → <code>## What is established here</code>, both items marked as the
+proved results they are, plus a new <code>## What is still assumed</code> carrying the one
+thing that genuinely remains.</p>
+<h3>What the header now says, per tier</h3>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>status</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>general leading monomial <code>bokutShiaoRelation_lm</code></td>
+<td>proved</td>
+<td>§4h</td>
+</tr>
+<tr>
+<td><strong>completed system IS a GS basis</strong></td>
+<td><strong>proved, unconditional</strong>, every <code>n</code>, every <code>HeckeParams</code></td>
+<td>§4bw, <code>heckeCompleted_isGrobnerShirshovBasis</code></td>
+</tr>
+<tr>
+<td><code>hdeep</code> obligation of the <code>_of_deep</code> form (§4bn)</td>
+<td>discharged</td>
+<td>§4bw, <code>deep_selfOverlap_resolves</code></td>
+</tr>
+<tr>
+<td>unique normal forms</td>
+<td><strong>assumed</strong> — rides on the Diamond-Lemma axioms <code>reduction_well_founded</code> (<code>Basic.lean</code>) + <code>local_confluence</code> (<code>CompositionLemma.lean</code>, Bergman 1978 §3 Thm 1.2)</td>
+<td>§4bx</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the point of splitting the section rather than simply flipping
+the heading: the GS-basis criterion does <strong>not</strong> depend on those two axioms and
+the uniqueness corollary does. Collapsing both into "established" would have
+traded one wrong header for another. The wording is lifted from <code>qou-auq3</code>'s own
+closing note, which already states it correctly.</p>
+<p>The malformed <code>* *</code> bullet is gone, and the new text says in one line why the
+section is worth re-reading rather than remembering — the failure mode here was a
+reader stopping at a header that had been <em>partially</em> maintained.</p>
+<h3>Verification</h3>
+<pre><code>lean -DautoImplicit=false -s 65536 HeckeCompletion.lean   →  LEAN_EXIT=0
+                                                             3m25s, zero output
+</code></pre>
+<p>Run twice: the first pass confirmed no diagnostics (45-byte log, <code>time</code> only),
+the second captured the exit code explicitly rather than inferring success from
+silence. <code>LEAN_PATH</code> via <code>scripts/lean-direct-env.sh</code>, which covers both the root
+packages and <code>content/*/lean/.lake/build/lib/lean</code>, so UGB resolves.</p>
+<p>A structural pre-check ran first — the module docstring's <code>/-!</code> … <code>-/</code> are
+balanced 1:1 across the header, so the edit could not have swallowed the file.</p>
+<h3>Scope note</h3>
+<p>Docstring-only. No declaration, statement or proof term is touched, so nothing
+downstream can move; the verification above is about the file still parsing and
+elaborating, not about any mathematical claim changing.</p>
+
+</section>
+</body>
+</html>

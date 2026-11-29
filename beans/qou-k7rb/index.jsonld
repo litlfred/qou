@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k7rb",
+  "dcterms:title": "GAP: vacuous carriers part B — residuals after PR #8690",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-20T21:28:46Z",
+  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dxbw/",
+    "dcterms:identifier": "qou-dxbw",
+    "dcterms:title": "EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k7rb--gap-vacuous-carriers-part-b-residuals.md"
+  },
+  "dcterms:description": "PR #8690 tied part-B carriers to corpus definitions where they exist. Open:\n\n1. **HyperbolicVolumeBridge** — no manifold side: M is a bare type. Needs a combinatorial\n   knot-complement type with canonical triangulations (4₁, 5₂ first).\n2. **Kashaev.VolumeConjecture** — invariant and volume pinned only on 4₁ and 𝓑₃; needs a\n   Kashaev-invariant definition from the R-matrix state sum.\n3. **Topological mass terms** (TopologicalMassDecomposition, ArchimedeanMassFormula) — totalMass,\n   baseline, exceptional are free reals; need trace norms on End(A_{n+1}) with the vortex γ as data.\n   Norm equality itself open (qou-27ys).\n4. **InstantonConnection** — needs Ad(P)-valued 2-forms on H, Webster Hodge star on Λ²H, YM\n   integral minimised over the gauge orbit.\n5. **TrefoilElectronMassConj** — T not tied to σ₀³ (HeckeElement 2 has no generators); port to\n   OcneanuTrace.MarkovTrace.\n6. Smaller: VacuumState (G_q not constructed), NonSelfIntersection (ambientDist not a metric),\n   ObservationEnergy (𝔖_q undefined as a function of q).\n7. **DiscreteVortexSpectrumContext** — main's #8180 repair (qou-klr1) leaves qInt a free field and\n   classical_limit vacuous for q ≠ 1. Replace qInt with QInteger.qIntBalCl, require q > 1.\n8. docs/audits/lean-vacuity-review-ledger.json entries for the changed files are sha-stale.\n\n## 2026-11-21T04:33:19Z — which trace (owner prompt, PR #8726)\n\nItems 3 and 5 were worded around a single trace. The corpus's mass functional is the two-term\nLagrangian trace tau(L) = tau(D^2) + tau(psi* D psi) (qou-7xl8), with tau the Jimbo quantum\ntrace = convention-D Markov trace. A real repair of TopologicalMassDecomposition and\nTrefoilElectronMassConj must state both terms; the matter term for the electron is not formalised.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-dxbw`: old parent `qou-dx7g` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status."
+}

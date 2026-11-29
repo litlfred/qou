@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance) (qou-zd6l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zd6l",
+  "dcterms:title": "GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T09:08:29Z",
+  "dcterms:modified": "2026-11-24T17:36:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-20sx/",
+    "dcterms:identifier": "qou-20sx",
+    "dcterms:title": "Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zd6l--gap-weinberg-angle-higgs-vev-automorphism-of-the-h.md"
+  },
+  "dcterms:description": "Class B (mathematical) gap left as a content-bearing carrier with NO instance. Found in the SM-surface Lean sweep of bean qou-08zf (2026-09-03); report: docs/audits/2026-09-03-sm-surface-lean-best-practices-sweep.md.\n\nWHAT IS FORMALISED: folio/quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.lean — EWHoefsmitData (Markov trace functional, Hoefsmit idempotents e_W, e_B, generators σ₁, σ₅) and class WeinbergAngleCategorical R q A d cotW with fields trM_cyclic, eW_idem, eB_idem, hecke_σ₁, hecke_σ₅, trB_ne_zero and the identification cot θ_W · tr_M(e_B σ₅⁸) = tr_M(e_W σ₁⁴). Generic [Field R] (§7c). Inlined copy in mass-theory/categorical-higgs-mechanism.lean. Previously the class had four True fields closed by a global trivial instance.\n\nWHAT IS OPEN: (1) the Higgs-vev automorphism of the Hoefsmit projector decomposition whose restriction to the (W³,B) plane is the θ_W rotation — a trace-preserving automorphism exists trivially (the identity), so an existential field would be the Round-11 vacuity; it needs the actual change-of-basis formula; (2) the corrected ratio: the .md records that the pure-pattern evaluation gives cot θ_W = q⁻⁴ (about 0.659 at q₀) against the CODATA 1.823, so the non-uniform pure-pattern multiplicities, the categorical-linking operation and the vev weighting must be derived before the class can be instantiated at the physical data. Tower status ORDER-ZERO-ONLY (single ratio at n = 6; the owner ruling of 2026-09-03 asks for the full tower).\n\nNEXT HONEST STEP: derive the vev rotation as an explicit R-algebra automorphism of H₆(q) acting on the Hoefsmit decomposition; compute tr_M(e_W σ₁⁴) and tr_M(e_B σ₅⁸) with non-uniform multiplicities (pyhecke) in exact arithmetic; compare at the boundary only. Do not add an instance.\n\n## 2026-10-10 — reparented under qou-20sx\n\nOwner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are grouped under `qou-20sx`, the electroweak front's node, instead of directly under the epic `qou-8lxd`. Only the parent changed. Status, scope and body are untouched.\n\n## Progress (2026-11-16, PR #8211)\n- [x] Non-vacuous Lean 4 theorem proved (`0` `sorry`, `0` vacuity advisories) in `folio/quantum-observable-universe/lean/QOU/Eightfold/ElectroweakWeinbergTraceLeptonFiltrationHiggsAndVevScale.lean`\n- [x] 50-dps `mpmath` probe and witness stamped (`8ca6e00d291446c4a5427c3266d272e793c16d8e`, `scriptHash: f6006da25e32`)\n- [ ] Awaiting Merge Manager merge of `litlfred/qou#8211`\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nClaimed 2026-11-24 by Worker 53 on branch `claude/electroweak-mw-mz-weinberg-higgs-thresholds-20261124` (first-principles 80-dps , M_Z, \\sin^2\\theta_W(M_Z), m_H$ evaluation atop QOU-derived {\\mathrm{weak}}$ & $\\alpha_{\\mathrm{EM}}$ + `QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean`).\n\nProgress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c573 / 749a28f2775): landed QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean (0 sorry, [Field K] zero-spread W/Z-anchor Higgs unification, v-independent Higgs quartic lambda_H, ordered-field 0 < sin^2 theta_W^Planch < 1, non-vacuous §3b-cond ElectroweakBosonThresholdSystemClass + def trivialModel) and 80-dps self-consistent threshold probe computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py (L2a M_W = 80.2471 GeV [-0.152%], M_Z = 91.0650 GeV [-0.134%]; L2b M_W = 80.5362 GeV [+0.208%], M_Z = 91.3931 GeV [+0.225%]; reconciled m_H = 125.3007 GeV [+0.92 sigma] / 125.0816 GeV [-1.08 sigma] with |m_H^(W) - m_H^(Z)| = 0). Categorical functor / H_6 Hoefsmit automorphism instance intentionally kept open (status -> todo)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zd6l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zd6l--gap-weinberg-angle-higgs-vev-automorphism-of-the-h.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zd6l--gap-weinberg-angle-higgs-vev-automorphism-of-the-h.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zd6l</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T09:08:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T17:36:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Class B (mathematical) gap left as a content-bearing carrier with NO instance. Found in the SM-surface Lean sweep of bean qou-08zf (2026-09-03); report: docs/audits/2026-09-03-sm-surface-lean-best-practices-sweep.md.</p>
+<p>WHAT IS FORMALISED: folio/quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.lean — EWHoefsmitData (Markov trace functional, Hoefsmit idempotents e_W, e_B, generators σ₁, σ₅) and class WeinbergAngleCategorical R q A d cotW with fields trM_cyclic, eW_idem, eB_idem, hecke_σ₁, hecke_σ₅, trB_ne_zero and the identification cot θ_W · tr_M(e_B σ₅⁸) = tr_M(e_W σ₁⁴). Generic [Field R] (§7c). Inlined copy in mass-theory/categorical-higgs-mechanism.lean. Previously the class had four True fields closed by a global trivial instance.</p>
+<p>WHAT IS OPEN: (1) the Higgs-vev automorphism of the Hoefsmit projector decomposition whose restriction to the (W³,B) plane is the θ_W rotation — a trace-preserving automorphism exists trivially (the identity), so an existential field would be the Round-11 vacuity; it needs the actual change-of-basis formula; (2) the corrected ratio: the .md records that the pure-pattern evaluation gives cot θ_W = q⁻⁴ (about 0.659 at q₀) against the CODATA 1.823, so the non-uniform pure-pattern multiplicities, the categorical-linking operation and the vev weighting must be derived before the class can be instantiated at the physical data. Tower status ORDER-ZERO-ONLY (single ratio at n = 6; the owner ruling of 2026-09-03 asks for the full tower).</p>
+<p>NEXT HONEST STEP: derive the vev rotation as an explicit R-algebra automorphism of H₆(q) acting on the Hoefsmit decomposition; compute tr_M(e_W σ₁⁴) and tr_M(e_B σ₅⁸) with non-uniform multiplicities (pyhecke) in exact arithmetic; compare at the boundary only. Do not add an instance.</p>
+<h2>2026-10-10 — reparented under qou-20sx</h2>
+<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <code>qou-20sx</code>, the electroweak front's node, instead of directly under the epic <code>qou-8lxd</code>. Only the parent changed. Status, scope and body are untouched.</p>
+<h2>Progress (2026-11-16, PR #8211)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 theorem proved (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ElectroweakWeinbergTraceLeptonFiltrationHiggsAndVevScale.lean</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe and witness stamped (<code>8ca6e00d291446c4a5427c3266d272e793c16d8e</code>, <code>scriptHash: f6006da25e32</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <code>litlfred/qou#8211</code></li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8211, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Claimed 2026-11-24 by Worker 53 on branch <code>claude/electroweak-mw-mz-weinberg-higgs-thresholds-20261124</code> (first-principles 80-dps , M_Z, \sin^2\theta_W(M_Z), m_H$ evaluation atop QOU-derived {\mathrm{weak}}$ &#x26; $\alpha_{\mathrm{EM}}$ + <code>QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean</code>).</p>
+<p>Progress 2026-11-24 (<a href="https://github.com/litlfred/qou/pull/9390">https://github.com/litlfred/qou/pull/9390</a>, commits 05766e3c573 / 749a28f2775): landed QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean (0 sorry, [Field K] zero-spread W/Z-anchor Higgs unification, v-independent Higgs quartic lambda_H, ordered-field 0 &#x3C; sin^2 theta_W^Planch &#x3C; 1, non-vacuous §3b-cond ElectroweakBosonThresholdSystemClass + def trivialModel) and 80-dps self-consistent threshold probe computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py (L2a M_W = 80.2471 GeV [-0.152%], M_Z = 91.0650 GeV [-0.134%]; L2b M_W = 80.5362 GeV [+0.208%], M_Z = 91.3931 GeV [+0.225%]; reconciled m_H = 125.3007 GeV [+0.92 sigma] / 125.0816 GeV [-1.08 sigma] with |m_H^(W) - m_H^(Z)| = 0). Categorical functor / H_6 Hoefsmit automorphism instance intentionally kept open (status -> todo).</p>
+
+</section>
+</body>
+</html>

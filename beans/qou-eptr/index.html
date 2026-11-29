@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end (qou-eptr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eptr",
+  "dcterms:title": "EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-06T10:56:11Z",
+  "dcterms:modified": "2026-11-22T21:54:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eptr--canonical-decomposition-as-the-non-pair-local-extensive-carrier-for-b3.md"
+  },
+  "dcterms:description": "WHY IT IS WELL-AIMED at the ONE open piece of the binding gap\n(qou-brng; audit 2026-09-05-binding-gap-groupoids-derived-categories-full-tower\n§1.2 row 4: measured b_3 = +1.4262 MeV, model exactly 0):\n  * EXTENSIVE by construction — a sum over cells, not a per-block lambda weight,\n    so it is not blocked by exchangeDet_pow_two_le_four (intensive -/-> extensive).\n  * NOT PAIR-LOCAL — a tetrahedron couples FOUR vertices, and\n    CrossingModelPairLocality.b3_eq_zero_of_pairLocal says pair-locality is\n    exactly what forces the model's zero. A 2-3 Pachner move is literally a\n    body-order-changing move.\n  * CANONICAL, so no selection-against-the-target: EP is unique, no census\n    search, no fitted cutoff. Satisfies the NO-FITTING directive.\n  * BOUNDED DEGREE is the regime CoordinationSaturation forces, and a\n    triangulation supplies a bond graph rather than assuming one.\n\nCANDIDATE OBSERVABLE (proposal, NOT a result): Pachner distance between the\nlayered triangulation derived from the braid word (2026-09-06 audit: #tetrahedra\n= #letters of the LR word) and the CANONICAL EP triangulation. Both the log law\n(B = E_0 x #Markov reduction steps) and the layered functor are word-length\ncounts; their difference is a Pachner-graph distance, which is global, not\npair-local.\n\nHARD BLOCKER, stated up front: EP requires a COMPLETE FINITE-VOLUME HYPERBOLIC\nstructure. The owner's 2026-08-29 deuteron ruling puts the deuteron on the\ncanonical braid closure (trefoil / Hopf) with Vol = 0 — Seifert-fibred and\nT^2 x I respectively, neither hyperbolic — so NO EP decomposition exists for\n^2H. The route cannot reach the light end where the data is best. Whether it\nreaches B_3 (hyperbolic, Vol 7.3277) and the A>=3 chain is the first thing to\nmeasure. Do NOT read \"Pachner count\" as \"volume\": the 2026-08-29 Bloch-volume\nleg proved 0 kills a VOLUME term, not a combinatorial count.\n\n## MEASURED 2026-09-06 — the route reaches the atoms and cannot separate them\n\nSTAYS OPEN. The subject is the binding gap's irreducibly many-body term, which\nis open (qou-brng). Per AGENTS.md 13a this bean is not closeable by having\nmeasured something about it.\n\nep_decomposition_reachability_probe (9/9), commit 43d6ddd46:\n  * 15 of 16 atoms with non-zero binding ARE hyperbolic -- the route is not\n    blocked by hyperbolicity above the deuteron. My earlier framing that \"the\n    light end is unreachable\" over-generalised from the deuteron; A>=3 is fine.\n  * BUT the dictionary uses only 2 distinct manifolds, and 13 atoms share L6a4\n    with binding spanning 1.667e9. An EP invariant is a function of the\n    manifold, so it is constant on that class. Scope-(b).\n  * deuteron excluded twice over: labelled SATELLITE, and Thurston's trichotomy\n    makes a satellite complement non-hyperbolic. Agrees with the 2026-08-29\n    ruling without depending on it.\n  * classify_nuclear_knot factors through A (30x34 grid), discards the braid\n    word, one consumer, in hecke_core_legacy.py.\n\ncanonical_cell_structure_probe (7/7):\n  * the Pachner-distance candidate is 0 on 4_1 -- the derived Floyd-Hatcher\n    layering IS the canonical decomposition (both 2 regular ideal tetrahedra).\n  * Vol(L6a4)/V_oct = 2.0 exactly, Vol(L6a4)/V_tet = 7.2198 not an integer, so\n    the principal manifold's canonical decomposition is not a triangulation.\n\nWHAT IS STILL LIVE. The exclusion is of EP-of-the-DICTIONARY-knot. EP of the\nactual per-atom braid closure is untested and needs that closure identified\nfirst -- the same modelling decision qou-imkb records as blocked for Model B.\nAttacking a better invariant of a collapsed knot cannot help.\n\n## 2026-09-06 SELF-CORRECTION — the per-atom closure EXISTS; this was NOT blocked\n\nI wrote that identifying the per-atom closure is something \"the corpus does not\ncurrently do\" and framed it as an owner decision blocked on qou-imkb. Both wrong.\n\nMEASURED (per_atom_braid_closure_probe, 5/5):\n  canonical_braid_crossings.atom_canonical_crossings(Z, N) computes a per-atom\n  canonical braid word LIVE for any (Z, N). Over a 10-atom sample the words are\n  pairwise distinct 10/10. Sharp case: tritium (1,2) vs he3 (2,1) -- same A,\n  same 35 crossings -- differ at 4 positions with different crossing TYPES and\n  exponent sums 4 vs 8. Word LENGTH factors through A (12 crossings/nucleon),\n  the word does not.\n\nqou-imkb governs Model B's T1 registry, a different question.\n\nALSO CORRECTED, on owner challenge (\"are you saying that you can't distinguish\natoms with A >= 4?????\"): NO. Over the 13 atoms with A >= 4, exactly ONE field\nis constant -- knot_type, 1/13. net, ln|tr_M|, B_MeV and V_per_gen are all\n13/13 distinct. The framework distinguishes them completely; only the LOOKUP\nLABEL collapses. My phrasing \"collapses every atom with A >= 4 onto one knot\"\nwas true of classify_nuclear_knot and read as a claim about the framework.\n\nTHREE OPEN QUESTIONS, in dependency order, none needing a ruling:\n  1. are the per-atom closures distinct LINKS? (distinct words need not close\n     to distinct links -- Markov moves, conjugation). Cheapest killer.\n  2. are they hyperbolic?\n  3. does the canonical decomposition then vary across atoms? (the original\n     route, downstream of both)\n\n\n---\n\n## 2026-09-07 CORRECTION — `atom_canonical_crossings` is NOT a braid word either, so all three open questions are ill-posed\n\nThe 2026-09-06 self-correction above says:\n\n  \"canonical_braid_crossings.atom_canonical_crossings(Z, N) computes a per-atom\n   canonical BRAID WORD live for any (Z, N).\"\n\n**The distinctness half stands. The phrase \"braid word\" is wrong, and I wrote it.**\n\nThat function's own docstring names its source of truth as\n`mass_at_3A_proper.atom_braid_word_3A` -- the object PR #6952 established is a\nHECKE ELEMENT. Deriving `(gen_idx, ctype)` pairs from it does not launder the\nHecke letters away.\n\nMEASURED (`atom_canonical_crossings_not_a_braid_probe`, 12/12):\n\n  atom        A   len  braid  averaged  avg_wtd\n  protium     1    11      9         2        0\n  deuteron    2    23     18         4        1\n  tritium     3    35     28         6        1\n  he3         3    35     28         6        1\n  he4         4    47     38         8        1\n  li6         6    71     58        12        1\n  c12        12   143    118        24        1\n  fe56       56   671    558       112        1\n\n  * EVERY atom carries `averaged` letters -- 0 of 11 are clean.\n  * The count GROWS with A (2 -> 112), so it is not a boundary artifact.\n  * EVERY BOUND atom carries exactly one `averaged_weighted`; protium, unbound,\n    carries none.\n  * ctype alphabet is {averaged, averaged_weighted, sigma, sigma_inv} --\n    strictly larger than the braid alphabet {sigma, sigma_inv}.\n\n### Why this voids the three open questions\n\nAn `averaged` letter is `(sigma + sigma^-1)/2`: a proper linear combination in\n`H_n(q)`, NOT in the image of `B_n -> H_n(q)`, which is generated by products\nof `sigma_i^{+-1}`. Alexander/Markov closure is defined for BRAIDS. A linear\ncombination has no closure.\n\nSo question 1 (\"are the per-atom closures distinct LINKS?\") -- flagged above as\nthe cheapest killer -- **cannot be asked**, and 2 and 3 are moot. There is no\nlink to test for distinctness, hyperbolicity, or canonical decomposition.\n\n### How the error happened, since the pattern is the reusable part\n\nPR #6942's `canonical_word_is_not_a_braid_probe` measured `atom_braid_word_3A`\nand found 0 of 14 atoms free of averaged letters. The bean then asserted\n`atom_canonical_crossings` was a braid word **without re-running that test on\nit** -- treating a derived function as inheriting a property its source does\nnot have. Running the same test on the derived function is all this took.\n\n### WHAT IS NOT CLAIMED\n\nThis bounds the EP ROUTE, not the framework. `tr_M` of a Hecke element is a\nwell-defined NUMBER and is exactly what the corpus computes; the per-atom\ndistinctness (10/10, and tritium vs he3 differing at 4 of 35 positions) is\nreal and unaffected. What has no definition is `Hecke element -> 3-manifold`,\nand Epstein-Penner needs a manifold.\n\nScope (a) with a proved obstruction to the specific route: the reason is that\nthe object is not in the image of `B_n -> H_n(q)`, not a failed search. It says\nnothing about reaching `qou-brng`'s extensive term by some other route.\n\n### THE BEAN STAYS OPEN (AGENTS.md 13a)\n\nIts subject is the binding gap's irreducibly many-body term (`b_3 = +1.4262`\nMeV measured, model exactly 0), which is open. What is now closed is one route\nto it, for a stated structural reason.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-16 — Verified on `main` and cross-linked with `qou-sgv5` / `qou-dx1t` (PR #8145)\n\n- Re-verified `computations/probes/atom_canonical_crossings_not_a_braid_probe.py` on `main` (12/12 checks pass, `computations/probes/atom-canonical-crossings-not-a-braid-probe.witness.json`), confirming that every atom carries non-braid `averaged` letters (`2*A` per atom) and every bound atom (`A >= 2`) carries `1` `averaged_weighted` letter, while tritium and helium-3 differ at 4 of 35 positions (`[11, 18, 20, 23]`).\n- Cross-verified in `computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py` (`qou-sgv5`, PR #8145 at `ed78b60a0ffe233f132df45a37bb1456ec237832`) how dropping the `d` field in `(c, d, gen) -> (sign, gen)` collapses the 4 differing tritium/helium-3 positions and all `averaged`/`averaged_weighted` letters to `+1`, whereas the exact-triple Hoefsmit / closed-form Wenzl bridge routes preserve them.\n- Status stays `in-progress` per §\"THE BEAN STAYS OPEN (AGENTS.md 13a)\".\n\n\n\n## Claim reset 2026-11-22\nIn-progress only through an untouched batch PR / no live branch (applicability review, thread \"Coordinate the L2 1-ppQ derivation plan\"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-eptr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eptr--canonical-decomposition-as-the-non-pair-local-extensive-carrier-for-b3.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-eptr--canonical-decomposition-as-the-non-pair-local-extensive-carrier-for-b3.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-eptr</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-06T10:56:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:54:17Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>WHY IT IS WELL-AIMED at the ONE open piece of the binding gap
+(qou-brng; audit 2026-09-05-binding-gap-groupoids-derived-categories-full-tower
+§1.2 row 4: measured b_3 = +1.4262 MeV, model exactly 0):</p>
+<ul>
+<li>EXTENSIVE by construction — a sum over cells, not a per-block lambda weight,
+so it is not blocked by exchangeDet_pow_two_le_four (intensive -/-> extensive).</li>
+<li>NOT PAIR-LOCAL — a tetrahedron couples FOUR vertices, and
+CrossingModelPairLocality.b3_eq_zero_of_pairLocal says pair-locality is
+exactly what forces the model's zero. A 2-3 Pachner move is literally a
+body-order-changing move.</li>
+<li>CANONICAL, so no selection-against-the-target: EP is unique, no census
+search, no fitted cutoff. Satisfies the NO-FITTING directive.</li>
+<li>BOUNDED DEGREE is the regime CoordinationSaturation forces, and a
+triangulation supplies a bond graph rather than assuming one.</li>
+</ul>
+<p>CANDIDATE OBSERVABLE (proposal, NOT a result): Pachner distance between the
+layered triangulation derived from the braid word (2026-09-06 audit: #tetrahedra
+= #letters of the LR word) and the CANONICAL EP triangulation. Both the log law
+(B = E_0 x #Markov reduction steps) and the layered functor are word-length
+counts; their difference is a Pachner-graph distance, which is global, not
+pair-local.</p>
+<p>HARD BLOCKER, stated up front: EP requires a COMPLETE FINITE-VOLUME HYPERBOLIC
+structure. The owner's 2026-08-29 deuteron ruling puts the deuteron on the
+canonical braid closure (trefoil / Hopf) with Vol = 0 — Seifert-fibred and
+T^2 x I respectively, neither hyperbolic — so NO EP decomposition exists for
+^2H. The route cannot reach the light end where the data is best. Whether it
+reaches B_3 (hyperbolic, Vol 7.3277) and the A>=3 chain is the first thing to
+measure. Do NOT read "Pachner count" as "volume": the 2026-08-29 Bloch-volume
+leg proved 0 kills a VOLUME term, not a combinatorial count.</p>
+<h2>MEASURED 2026-09-06 — the route reaches the atoms and cannot separate them</h2>
+<p>STAYS OPEN. The subject is the binding gap's irreducibly many-body term, which
+is open (qou-brng). Per AGENTS.md 13a this bean is not closeable by having
+measured something about it.</p>
+<p>ep_decomposition_reachability_probe (9/9), commit 43d6ddd46:</p>
+<ul>
+<li>15 of 16 atoms with non-zero binding ARE hyperbolic -- the route is not
+blocked by hyperbolicity above the deuteron. My earlier framing that "the
+light end is unreachable" over-generalised from the deuteron; A>=3 is fine.</li>
+<li>BUT the dictionary uses only 2 distinct manifolds, and 13 atoms share L6a4
+with binding spanning 1.667e9. An EP invariant is a function of the
+manifold, so it is constant on that class. Scope-(b).</li>
+<li>deuteron excluded twice over: labelled SATELLITE, and Thurston's trichotomy
+makes a satellite complement non-hyperbolic. Agrees with the 2026-08-29
+ruling without depending on it.</li>
+<li>classify_nuclear_knot factors through A (30x34 grid), discards the braid
+word, one consumer, in hecke_core_legacy.py.</li>
+</ul>
+<p>canonical_cell_structure_probe (7/7):</p>
+<ul>
+<li>the Pachner-distance candidate is 0 on 4_1 -- the derived Floyd-Hatcher
+layering IS the canonical decomposition (both 2 regular ideal tetrahedra).</li>
+<li>Vol(L6a4)/V_oct = 2.0 exactly, Vol(L6a4)/V_tet = 7.2198 not an integer, so
+the principal manifold's canonical decomposition is not a triangulation.</li>
+</ul>
+<p>WHAT IS STILL LIVE. The exclusion is of EP-of-the-DICTIONARY-knot. EP of the
+actual per-atom braid closure is untested and needs that closure identified
+first -- the same modelling decision qou-imkb records as blocked for Model B.
+Attacking a better invariant of a collapsed knot cannot help.</p>
+<h2>2026-09-06 SELF-CORRECTION — the per-atom closure EXISTS; this was NOT blocked</h2>
+<p>I wrote that identifying the per-atom closure is something "the corpus does not
+currently do" and framed it as an owner decision blocked on qou-imkb. Both wrong.</p>
+<p>MEASURED (per_atom_braid_closure_probe, 5/5):
+canonical_braid_crossings.atom_canonical_crossings(Z, N) computes a per-atom
+canonical braid word LIVE for any (Z, N). Over a 10-atom sample the words are
+pairwise distinct 10/10. Sharp case: tritium (1,2) vs he3 (2,1) -- same A,
+same 35 crossings -- differ at 4 positions with different crossing TYPES and
+exponent sums 4 vs 8. Word LENGTH factors through A (12 crossings/nucleon),
+the word does not.</p>
+<p>qou-imkb governs Model B's T1 registry, a different question.</p>
+<p>ALSO CORRECTED, on owner challenge ("are you saying that you can't distinguish
+atoms with A >= 4?????"): NO. Over the 13 atoms with A >= 4, exactly ONE field
+is constant -- knot_type, 1/13. net, ln|tr_M|, B_MeV and V_per_gen are all
+13/13 distinct. The framework distinguishes them completely; only the LOOKUP
+LABEL collapses. My phrasing "collapses every atom with A >= 4 onto one knot"
+was true of classify_nuclear_knot and read as a claim about the framework.</p>
+<p>THREE OPEN QUESTIONS, in dependency order, none needing a ruling:</p>
+<ol>
+<li>are the per-atom closures distinct LINKS? (distinct words need not close
+to distinct links -- Markov moves, conjugation). Cheapest killer.</li>
+<li>are they hyperbolic?</li>
+<li>does the canonical decomposition then vary across atoms? (the original
+route, downstream of both)</li>
+</ol>
+<hr>
+<h2>2026-09-07 CORRECTION — <code>atom_canonical_crossings</code> is NOT a braid word either, so all three open questions are ill-posed</h2>
+<p>The 2026-09-06 self-correction above says:</p>
+<p>"canonical_braid_crossings.atom_canonical_crossings(Z, N) computes a per-atom
+canonical BRAID WORD live for any (Z, N)."</p>
+<p><strong>The distinctness half stands. The phrase "braid word" is wrong, and I wrote it.</strong></p>
+<p>That function's own docstring names its source of truth as
+<code>mass_at_3A_proper.atom_braid_word_3A</code> -- the object PR #6952 established is a
+HECKE ELEMENT. Deriving <code>(gen_idx, ctype)</code> pairs from it does not launder the
+Hecke letters away.</p>
+<p>MEASURED (<code>atom_canonical_crossings_not_a_braid_probe</code>, 12/12):</p>
+<p>atom        A   len  braid  averaged  avg_wtd
+protium     1    11      9         2        0
+deuteron    2    23     18         4        1
+tritium     3    35     28         6        1
+he3         3    35     28         6        1
+he4         4    47     38         8        1
+li6         6    71     58        12        1
+c12        12   143    118        24        1
+fe56       56   671    558       112        1</p>
+<ul>
+<li>EVERY atom carries <code>averaged</code> letters -- 0 of 11 are clean.</li>
+<li>The count GROWS with A (2 -> 112), so it is not a boundary artifact.</li>
+<li>EVERY BOUND atom carries exactly one <code>averaged_weighted</code>; protium, unbound,
+carries none.</li>
+<li>ctype alphabet is {averaged, averaged_weighted, sigma, sigma_inv} --
+strictly larger than the braid alphabet {sigma, sigma_inv}.</li>
+</ul>
+<h3>Why this voids the three open questions</h3>
+<p>An <code>averaged</code> letter is <code>(sigma + sigma^-1)/2</code>: a proper linear combination in
+<code>H_n(q)</code>, NOT in the image of <code>B_n -> H_n(q)</code>, which is generated by products
+of <code>sigma_i^{+-1}</code>. Alexander/Markov closure is defined for BRAIDS. A linear
+combination has no closure.</p>
+<p>So question 1 ("are the per-atom closures distinct LINKS?") -- flagged above as
+the cheapest killer -- <strong>cannot be asked</strong>, and 2 and 3 are moot. There is no
+link to test for distinctness, hyperbolicity, or canonical decomposition.</p>
+<h3>How the error happened, since the pattern is the reusable part</h3>
+<p>PR #6942's <code>canonical_word_is_not_a_braid_probe</code> measured <code>atom_braid_word_3A</code>
+and found 0 of 14 atoms free of averaged letters. The bean then asserted
+<code>atom_canonical_crossings</code> was a braid word <strong>without re-running that test on
+it</strong> -- treating a derived function as inheriting a property its source does
+not have. Running the same test on the derived function is all this took.</p>
+<h3>WHAT IS NOT CLAIMED</h3>
+<p>This bounds the EP ROUTE, not the framework. <code>tr_M</code> of a Hecke element is a
+well-defined NUMBER and is exactly what the corpus computes; the per-atom
+distinctness (10/10, and tritium vs he3 differing at 4 of 35 positions) is
+real and unaffected. What has no definition is <code>Hecke element -> 3-manifold</code>,
+and Epstein-Penner needs a manifold.</p>
+<p>Scope (a) with a proved obstruction to the specific route: the reason is that
+the object is not in the image of <code>B_n -> H_n(q)</code>, not a failed search. It says
+nothing about reaching <code>qou-brng</code>'s extensive term by some other route.</p>
+<h3>THE BEAN STAYS OPEN (AGENTS.md 13a)</h3>
+<p>Its subject is the binding gap's irreducibly many-body term (<code>b_3 = +1.4262</code>
+MeV measured, model exactly 0), which is open. What is now closed is one route
+to it, for a stated structural reason.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-16 — Verified on <code>main</code> and cross-linked with <code>qou-sgv5</code> / <code>qou-dx1t</code> (PR #8145)</h2>
+<ul>
+<li>Re-verified <code>computations/probes/atom_canonical_crossings_not_a_braid_probe.py</code> on <code>main</code> (12/12 checks pass, <code>computations/probes/atom-canonical-crossings-not-a-braid-probe.witness.json</code>), confirming that every atom carries non-braid <code>averaged</code> letters (<code>2*A</code> per atom) and every bound atom (<code>A >= 2</code>) carries <code>1</code> <code>averaged_weighted</code> letter, while tritium and helium-3 differ at 4 of 35 positions (<code>[11, 18, 20, 23]</code>).</li>
+<li>Cross-verified in <code>computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py</code> (<code>qou-sgv5</code>, PR #8145 at <code>ed78b60a0ffe233f132df45a37bb1456ec237832</code>) how dropping the <code>d</code> field in <code>(c, d, gen) -> (sign, gen)</code> collapses the 4 differing tritium/helium-3 positions and all <code>averaged</code>/<code>averaged_weighted</code> letters to <code>+1</code>, whereas the exact-triple Hoefsmit / closed-form Wenzl bridge routes preserve them.</li>
+<li>Status stays <code>in-progress</code> per §"THE BEAN STAYS OPEN (AGENTS.md 13a)".</li>
+</ul>
+<h2>Claim reset 2026-11-22</h2>
+<p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
+
+</section>
+</body>
+</html>

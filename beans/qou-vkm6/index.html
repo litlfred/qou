@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:sl2-prolongation-recurrence: tau is circular, and its geometric growth is refuted past n=5 (qou-vkm6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vkm6",
+  "dcterms:title": "prop:sl2-prolongation-recurrence: tau is circular, and its geometric growth is refuted past n=5",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T07:00:33Z",
+  "dcterms:modified": "2026-08-29T09:54:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vkm6--propsl2-prolongation-recurrence-tau-is-circular-an.md"
+  },
+  "dcterms:description": "## The defect (found 2026-08-29, bean qou-1xne, PR #5967)\n\n`content/quantum-observable-universe/mass-theory/sl2-prolongation-recurrence.md`\nis a live PROPOSITION block ending:\n\n  \"pinning theta is the last open number of the depth correspondence, and is\n   solvable from three residue weights via tau = (a_D^(2) + a_D^(4))/a_D^(3).\"\n\nTwo problems, both measured in computations/w3_closeability_audit.py (R2):\n\n1. CIRCULAR. That formula is the n=2 instance of the block's own recurrence\n   a_D^(n+2) = tau*a_D^(n+1) - a_D^(n) rearranged, so it CONSUMES a_D^(3) as an\n   input rather than determining anything. Measured: define tau that way and the\n   a_D^(4) residual is 0 to full working precision for EVERY value substituted\n   for a_D^(3) -- 1.337, 0.668, 4.011, 1.0, 0.001 all give residual 0.0. It is an\n   identity, not a solve. So \"the last open number\" is not pinned by it.\n\n2. THE GROWTH CLASS IS REFUTED, and the block does not say so.\n   docs/audits/2026-06-25-sw-jet-prolongation-explicit-and-fork.md settled the\n   fork: a_D^(n) grows SUPER-EXPONENTIALLY (branch-point exponent 1/2 - n gives\n   period ratios n - 1/2, unbounded), so the depth-2 SL2 form -- which is\n   necessarily geometric, ratio -> lambda_+ -- is \"an n<=4 effective fit\".\n   Re-measured at the proton pin, iterating from the true a_D^(2), a_D^(3):\n\n     n=4   0.0%     (by construction -- tau was solved on it)\n     n=5  -0.38%\n     n=6 -14.31%\n     n=7 -32.17%\n     n=8 -52.21%\n\n   grep'd: neither \"super-exp\" nor \"effective fit\" nor the fork appears in\n   sl2-prolongation-recurrence.md or its -proof sibling. A reader of the block\n   alone would take the recurrence as the live prolongation law.\n\n## What to do\n\nNOT a deletion -- the det B = 1 / Sp(2) polarisation argument stands, and the\ndepth-2 form is correct where it was solved (n <= 4). This needs SCOPING per\nAGENTS.md \"Before declaring refuted\": record it as a scope-(a) n<=4 effective\nform, drop or qualify the \"solvable from three residue weights\" sentence (it is\ncircular as written), and cite the 2026-06-25 fork audit. Check the .qa.json\nsidecar and any downstream uses[] consumers before editing.\n\n## RESOLVED — PR #5993, branch `claude/sl2-prolongation-scoping-2026-08-29`\n\nVerified independently rather than inherited, and **one part of this bean's framing\nwas too strong**.\n\n### Corrected: \"CIRCULAR\" is not right; the CHECK is vacuous, the VALUE is not\n\n`a_D^(n) = S(n)/n` with `S(n) = Σ_{λ⊢n} dim_q λ` is a **closed form** — the\naudit script's own R1 prints it and says so. So `a_D^(2)`, `a_D^(3)`, `a_D^(4)` are\neach independently computable, and `τ = (a_D^(2)+a_D^(4))/a_D^(3)` therefore\nevaluates to a **well-defined number** (2.642386309). It is not circular in the sense\nof determining nothing.\n\nWhat the `residual = 0 for every substituted a_D^(3)` measurement actually shows is\nthat the **n=4 consistency check is vacuous** — true by construction, since τ was\nsolved on it. That is a different (and correct) claim from \"τ is undetermined\".\n\n### Strengthened: the PREMISE is false, which is worse\n\nThe block called θ \"the last open number of the depth correspondence\". Since\n`a_D^(n)` is closed-form for **every** n, there was never an open number there at\nall. τ is a summary of three terms of an already-determined sequence. So the sentence\nfails on its premise, not merely on its method.\n\n### Confirmed as the bean recorded\n\nGrowth class refuted past n=4, re-measured at the proton pin: n=5 −0.38%, n=6\n−14.31%, n=7 −32.17%, n=8 −52.21%. Scoped to an **n≤4 effective germ** per\nAGENTS.md scope-(a), not deleted. The det B = 1 / Sp(2) argument stands.\n\n### Found in passing — the corpus had caught this TWICE, in two places that never met\n\n1. The `.qa.json` carried a **live agent verdict** (`trap-superlative`, 2026-08-22,\n   `agent:f01`) flagging this exact sentence, with a PROPOSED fix of \"re-scope and\n   cross-reference the fork\". Both done; recorded as resolved with a fresh verdict.\n2. `prop:sl2-period-conserved-quantity`, which **uses** this block, already states\n   the true period \"satisfies NO depth-2 recurrence\" and that this τ \"is an\n   effective germ matching n ≤ 4\". The block carried no pointer to its own\n   consumer's correction. Now cross-referenced in prose and in `uses[]`.\n\n### Lean unchanged, and that is the point\n\n`QOU.Mass.sl2_prolongation_recurrence` proves the **implication** (Cayley–Hamilton\npropagation) for every n. The premise — that the physical periods are generated by a\ndepth-2 symplectic operator — is what fails from n=5. Textbook\n**conditional-proved ≠ premise-established**; the .md now says so explicitly.\n\n### Verification\n\nPipeline available (folio-assistant set up), so machine-validated not grep-only:\n`run-validate.ts` exit 0 / 13 issues none mine / both new cross-refs resolve;\n`qa-sweep` full block **0 critical, 0 major, 0 minor**. The sweep caught **two MAJOR\nfindings on my own first draft** — a dated audit reference in prose\n(`voice-author-notes-pollution`) and an informal opener\n(`voice-scholarly-default`) — both fixed, revision narrative moved to `.ts`\n`authorNotes` per §4d."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-vkm6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>prop:sl2-prolongation-recurrence: tau is circular, and its geometric growth is refuted past n=5</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vkm6--propsl2-prolongation-recurrence-tau-is-circular-an.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vkm6--propsl2-prolongation-recurrence-tau-is-circular-an.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vkm6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T07:00:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T09:54:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect (found 2026-08-29, bean qou-1xne, PR #5967)</h2>
+<p><code>content/quantum-observable-universe/mass-theory/sl2-prolongation-recurrence.md</code>
+is a live PROPOSITION block ending:</p>
+<p>"pinning theta is the last open number of the depth correspondence, and is
+solvable from three residue weights via tau = (a_D^(2) + a_D^(4))/a_D^(3)."</p>
+<p>Two problems, both measured in computations/w3_closeability_audit.py (R2):</p>
+<ol>
+<li>
+<p>CIRCULAR. That formula is the n=2 instance of the block's own recurrence
+a_D^(n+2) = tau*a_D^(n+1) - a_D^(n) rearranged, so it CONSUMES a_D^(3) as an
+input rather than determining anything. Measured: define tau that way and the
+a_D^(4) residual is 0 to full working precision for EVERY value substituted
+for a_D^(3) -- 1.337, 0.668, 4.011, 1.0, 0.001 all give residual 0.0. It is an
+identity, not a solve. So "the last open number" is not pinned by it.</p>
+</li>
+<li>
+<p>THE GROWTH CLASS IS REFUTED, and the block does not say so.
+docs/audits/2026-06-25-sw-jet-prolongation-explicit-and-fork.md settled the
+fork: a_D^(n) grows SUPER-EXPONENTIALLY (branch-point exponent 1/2 - n gives
+period ratios n - 1/2, unbounded), so the depth-2 SL2 form -- which is
+necessarily geometric, ratio -> lambda_+ -- is "an n&#x3C;=4 effective fit".
+Re-measured at the proton pin, iterating from the true a_D^(2), a_D^(3):</p>
+<p>n=4   0.0%     (by construction -- tau was solved on it)
+n=5  -0.38%
+n=6 -14.31%
+n=7 -32.17%
+n=8 -52.21%</p>
+<p>grep'd: neither "super-exp" nor "effective fit" nor the fork appears in
+sl2-prolongation-recurrence.md or its -proof sibling. A reader of the block
+alone would take the recurrence as the live prolongation law.</p>
+</li>
+</ol>
+<h2>What to do</h2>
+<p>NOT a deletion -- the det B = 1 / Sp(2) polarisation argument stands, and the
+depth-2 form is correct where it was solved (n &#x3C;= 4). This needs SCOPING per
+AGENTS.md "Before declaring refuted": record it as a scope-(a) n&#x3C;=4 effective
+form, drop or qualify the "solvable from three residue weights" sentence (it is
+circular as written), and cite the 2026-06-25 fork audit. Check the .qa.json
+sidecar and any downstream uses[] consumers before editing.</p>
+<h2>RESOLVED — PR #5993, branch <code>claude/sl2-prolongation-scoping-2026-08-29</code></h2>
+<p>Verified independently rather than inherited, and <strong>one part of this bean's framing
+was too strong</strong>.</p>
+<h3>Corrected: "CIRCULAR" is not right; the CHECK is vacuous, the VALUE is not</h3>
+<p><code>a_D^(n) = S(n)/n</code> with <code>S(n) = Σ_{λ⊢n} dim_q λ</code> is a <strong>closed form</strong> — the
+audit script's own R1 prints it and says so. So <code>a_D^(2)</code>, <code>a_D^(3)</code>, <code>a_D^(4)</code> are
+each independently computable, and <code>τ = (a_D^(2)+a_D^(4))/a_D^(3)</code> therefore
+evaluates to a <strong>well-defined number</strong> (2.642386309). It is not circular in the sense
+of determining nothing.</p>
+<p>What the <code>residual = 0 for every substituted a_D^(3)</code> measurement actually shows is
+that the <strong>n=4 consistency check is vacuous</strong> — true by construction, since τ was
+solved on it. That is a different (and correct) claim from "τ is undetermined".</p>
+<h3>Strengthened: the PREMISE is false, which is worse</h3>
+<p>The block called θ "the last open number of the depth correspondence". Since
+<code>a_D^(n)</code> is closed-form for <strong>every</strong> n, there was never an open number there at
+all. τ is a summary of three terms of an already-determined sequence. So the sentence
+fails on its premise, not merely on its method.</p>
+<h3>Confirmed as the bean recorded</h3>
+<p>Growth class refuted past n=4, re-measured at the proton pin: n=5 −0.38%, n=6
+−14.31%, n=7 −32.17%, n=8 −52.21%. Scoped to an <strong>n≤4 effective germ</strong> per
+AGENTS.md scope-(a), not deleted. The det B = 1 / Sp(2) argument stands.</p>
+<h3>Found in passing — the corpus had caught this TWICE, in two places that never met</h3>
+<ol>
+<li>The <code>.qa.json</code> carried a <strong>live agent verdict</strong> (<code>trap-superlative</code>, 2026-08-22,
+<code>agent:f01</code>) flagging this exact sentence, with a PROPOSED fix of "re-scope and
+cross-reference the fork". Both done; recorded as resolved with a fresh verdict.</li>
+<li><code>prop:sl2-period-conserved-quantity</code>, which <strong>uses</strong> this block, already states
+the true period "satisfies NO depth-2 recurrence" and that this τ "is an
+effective germ matching n ≤ 4". The block carried no pointer to its own
+consumer's correction. Now cross-referenced in prose and in <code>uses[]</code>.</li>
+</ol>
+<h3>Lean unchanged, and that is the point</h3>
+<p><code>QOU.Mass.sl2_prolongation_recurrence</code> proves the <strong>implication</strong> (Cayley–Hamilton
+propagation) for every n. The premise — that the physical periods are generated by a
+depth-2 symplectic operator — is what fails from n=5. Textbook
+<strong>conditional-proved ≠ premise-established</strong>; the .md now says so explicitly.</p>
+<h3>Verification</h3>
+<p>Pipeline available (folio-assistant set up), so machine-validated not grep-only:
+<code>run-validate.ts</code> exit 0 / 13 issues none mine / both new cross-refs resolve;
+<code>qa-sweep</code> full block <strong>0 critical, 0 major, 0 minor</strong>. The sweep caught <strong>two MAJOR
+findings on my own first draft</strong> — a dated audit reference in prose
+(<code>voice-author-notes-pollution</code>) and an informal opener
+(<code>voice-scholarly-default</code>) — both fixed, revision narrative moved to <code>.ts</code>
+<code>authorNotes</code> per §4d.</p>
+
+</section>
+</body>
+</html>

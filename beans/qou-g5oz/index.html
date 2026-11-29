@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qbeta_level_k_binding_operator_probe is RED on main since the ordering ruling: both headline findings are grouped-only, and its witness still says allPassed (qou-g5oz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g5oz",
+  "dcterms:title": "qbeta_level_k_binding_operator_probe is RED on main since the ordering ruling: both headline findings are grouped-only, and its witness still says allPassed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T16:04:30Z",
+  "dcterms:modified": "2026-11-24T13:03:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g5oz--qbeta-level-k-binding-operator-probe-is-red-on-mai.md"
+  },
+  "dcterms:description": "## Measured, both orderings, same probe internals\n\n`binding_block` calls `atom_braid_word_3A(1, 1, ...)`, whose `intra_order`\ndefault flipped from grouped to **borromean** on 2026-09-05 (`qou-hu1f`). The\ncommitted witness is dated **2026-09-03** — two days earlier — and records\n`allPassed: true`. Nothing has re-run it since.\n\nRun today on a **clean tree** (verified by stashing my own edits):\n\n    [FAIL] binding_character_is_largest_in_a_tl_kernel_block\n    [FAIL] the_only_small_eigenphases_are_in_blind_blocks\n\nDriving both assertions directly under each ordering:\n\n| | grouped | borromean (canonical) |\n|---|---|---|\n| largest \\|chi\\| block | (3,2,1) at **-9.597856** | (3,1,1,1) at **2.4581026** |\n| that block is TL-kernel | yes | yes |\n| assertion (needs \\|chi\\| > 5) | **True** | **False** |\n| small eigenphase blocks | (3,2,1) 0.02525, (2,2,1,1) 0.01955 | **none** |\n| assertion | **True** | **False** |\n\n`chi_(6) = 0.0085637314` is IDENTICAL under both — the one-dimensional visible\nblock is order-invariant, which is the internal check that this comparison is\nsound rather than two different computations.\n\n## What actually changes\n\n1. **The magnitude claim.** The largest binding character is still in a\n   TL-kernel block, so the qualitative reading survives; but it falls from\n   -9.60 to 2.46, under the assertion's own `> 5` bar. The docstring's\n   \"chi_(3,2,1) = -9.598, the largest of any block\" is a grouped-frame number.\n2. **The small eigenphases are gone entirely.** Not moved, not reassigned —\n   the canonical `Delta_bind` has NO eigenphase below 1 rad in any block. The\n   docstring's \"The first SMALL eigenphases found anywhere in this arc\" and the\n   table of (3,2,1) / (2,2,1,1) phases describe an object the corpus no longer\n   builds.\n3. **The 0.13 % coincidence is retired by this, not merely argued down.** The\n   probe already recorded the 0.0448038 vs 0.0447444 agreement as \"a target,\n   not a finding\" and gave a wall-artefact falsification. Under the canonical\n   ordering the two phases do not exist, so there is nothing left to coincide.\n   That is a stronger retirement than the one the probe argued for itself.\n\n## What is untouched\n\nThe construction — `Delta_bind = beta_atom - beta_free` being genuinely\nH_6-valued, and the TL dimension arithmetic (720 = 6!, 132 = Catalan(6)) — is\nalgebra, not a measurement, and does not move. The chain-vs-all-pairs finding\nalso survives: see below.\n\n## The one part of this file I did change\n\n`chain_word`, used only by the A = 3 ordering-dependence block, built the\ngrouped word by hand while its docstring called it \"`atom_braid_word_3A`'s own\nchain\" (bean `qou-t29k`). So one file measured A = 2 canonically and A = 3 in\nthe superseded frame. Switched to `nucleon_word_letters`' default. Measured\nfirst, and the finding is ROBUST:\n\n    grouped    ord_spread = 22.54043935 %   ppn row = 0.2488, -6.581, -28.75\n    borromean  ord_spread = 22.69262522 %   ppn row = 0.2488, -3.624, -2.978\n\nPer-block characters move by up to an order of magnitude; the SPREAD across\nnucleon orderings does not. The downstream assertion is a threshold\n(`ord_spread > 0.1`), which both satisfy. Module docstring literal updated\n22.54 % -> 22.69 %.\n\n## Not done, deliberately\n\nNothing about the two red assertions. They are not a tolerance question and not\nmine to resolve: either the headline readings are grouped-frame artefacts and\nthe docstring's central claims need withdrawing, or the canonical ordering is\nwrong for this object. Choosing the frame that restores the result would be\nselection against the target. This is the third site in `qou-t29k` whose result\nis frame-conditional — after `qou-u8ji` (b_pred) and `qou-y1w0` (multibond) —\nand the first that is already RED rather than quietly wrong.\n\n## Environment note\n\nThis container was rebuilt with no Python environment; I installed mpmath,\nsympy, scipy and clarabel. `mp.eig` returns a different shape under mpmath\n1.3.0 than 1.4.1 and this probe CRASHES under 1.3.0 (`TypeError: cannot create\nmpf from [mpf(...)]` at line 396). Pinned to 1.4.1, which is what the corpus's\nmost recent witnesses record. Nothing in the repo pins it.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-11-22 — witness regenerated; both failures still hold (PR #9055)\n\nRe-ran `qbeta_level_k_binding_operator_probe.py` on main `6075d36b3c`, which has the 1x1-safe eigenvalue helper (`3e72ea2c81`). Under mpmath 1.3.0 it no longer crashes: the `mp.eig` shape problem in the environment note above is fixed. Exit 1, 6/8 pass. The two failures are the same ones:\n\n- `binding_character_is_largest_in_a_tl_kernel_block`\n- `the_only_small_eigenphases_are_in_blind_blocks`\n\nThe regenerated witness is committed on PR #9055 with `allPassed: false`. Compared with the committed witness, the only moves are float noise in `data.blocks[3,5,6,7,8,9,10].omega_abs` (about 1e-16 to 1e-18 becomes about 1e-71 to 1e-72, because the helper keeps mpf) and provenance fields. `engineVersion` is now mpmath 1.3.0. No assertion and no other data field changed.\n\nThe bean stays open. Regenerating the witness only records the red state honestly. It does not resolve the grouped-only finding above.\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): qbeta_level_k_binding_operator_probe.py upgraded to 80 dps and qbeta-level-k-binding-operator.witness.json restored to 8/8 (allPassed: true) in PR #9321 (8382c85a02e, ee59e6b514c)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-g5oz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qbeta_level_k_binding_operator_probe is RED on main since the ordering ruling: both headline findings are grouped-only, and its witness still says allPassed</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g5oz--qbeta-level-k-binding-operator-probe-is-red-on-mai.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-g5oz--qbeta-level-k-binding-operator-probe-is-red-on-mai.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-g5oz</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-14T16:04:30Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:03:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured, both orderings, same probe internals</h2>
+<p><code>binding_block</code> calls <code>atom_braid_word_3A(1, 1, ...)</code>, whose <code>intra_order</code>
+default flipped from grouped to <strong>borromean</strong> on 2026-09-05 (<code>qou-hu1f</code>). The
+committed witness is dated <strong>2026-09-03</strong> — two days earlier — and records
+<code>allPassed: true</code>. Nothing has re-run it since.</p>
+<p>Run today on a <strong>clean tree</strong> (verified by stashing my own edits):</p>
+<pre><code>[FAIL] binding_character_is_largest_in_a_tl_kernel_block
+[FAIL] the_only_small_eigenphases_are_in_blind_blocks
+</code></pre>
+<p>Driving both assertions directly under each ordering:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>grouped</th>
+<th>borromean (canonical)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>largest |chi| block</td>
+<td>(3,2,1) at <strong>-9.597856</strong></td>
+<td>(3,1,1,1) at <strong>2.4581026</strong></td>
+</tr>
+<tr>
+<td>that block is TL-kernel</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>assertion (needs |chi| > 5)</td>
+<td><strong>True</strong></td>
+<td><strong>False</strong></td>
+</tr>
+<tr>
+<td>small eigenphase blocks</td>
+<td>(3,2,1) 0.02525, (2,2,1,1) 0.01955</td>
+<td><strong>none</strong></td>
+</tr>
+<tr>
+<td>assertion</td>
+<td><strong>True</strong></td>
+<td><strong>False</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>chi_(6) = 0.0085637314</code> is IDENTICAL under both — the one-dimensional visible
+block is order-invariant, which is the internal check that this comparison is
+sound rather than two different computations.</p>
+<h2>What actually changes</h2>
+<ol>
+<li><strong>The magnitude claim.</strong> The largest binding character is still in a
+TL-kernel block, so the qualitative reading survives; but it falls from
+-9.60 to 2.46, under the assertion's own <code>> 5</code> bar. The docstring's
+"chi_(3,2,1) = -9.598, the largest of any block" is a grouped-frame number.</li>
+<li><strong>The small eigenphases are gone entirely.</strong> Not moved, not reassigned —
+the canonical <code>Delta_bind</code> has NO eigenphase below 1 rad in any block. The
+docstring's "The first SMALL eigenphases found anywhere in this arc" and the
+table of (3,2,1) / (2,2,1,1) phases describe an object the corpus no longer
+builds.</li>
+<li><strong>The 0.13 % coincidence is retired by this, not merely argued down.</strong> The
+probe already recorded the 0.0448038 vs 0.0447444 agreement as "a target,
+not a finding" and gave a wall-artefact falsification. Under the canonical
+ordering the two phases do not exist, so there is nothing left to coincide.
+That is a stronger retirement than the one the probe argued for itself.</li>
+</ol>
+<h2>What is untouched</h2>
+<p>The construction — <code>Delta_bind = beta_atom - beta_free</code> being genuinely
+H_6-valued, and the TL dimension arithmetic (720 = 6!, 132 = Catalan(6)) — is
+algebra, not a measurement, and does not move. The chain-vs-all-pairs finding
+also survives: see below.</p>
+<h2>The one part of this file I did change</h2>
+<p><code>chain_word</code>, used only by the A = 3 ordering-dependence block, built the
+grouped word by hand while its docstring called it "<code>atom_braid_word_3A</code>'s own
+chain" (bean <code>qou-t29k</code>). So one file measured A = 2 canonically and A = 3 in
+the superseded frame. Switched to <code>nucleon_word_letters</code>' default. Measured
+first, and the finding is ROBUST:</p>
+<pre><code>grouped    ord_spread = 22.54043935 %   ppn row = 0.2488, -6.581, -28.75
+borromean  ord_spread = 22.69262522 %   ppn row = 0.2488, -3.624, -2.978
+</code></pre>
+<p>Per-block characters move by up to an order of magnitude; the SPREAD across
+nucleon orderings does not. The downstream assertion is a threshold
+(<code>ord_spread > 0.1</code>), which both satisfy. Module docstring literal updated
+22.54 % -> 22.69 %.</p>
+<h2>Not done, deliberately</h2>
+<p>Nothing about the two red assertions. They are not a tolerance question and not
+mine to resolve: either the headline readings are grouped-frame artefacts and
+the docstring's central claims need withdrawing, or the canonical ordering is
+wrong for this object. Choosing the frame that restores the result would be
+selection against the target. This is the third site in <code>qou-t29k</code> whose result
+is frame-conditional — after <code>qou-u8ji</code> (b_pred) and <code>qou-y1w0</code> (multibond) —
+and the first that is already RED rather than quietly wrong.</p>
+<h2>Environment note</h2>
+<p>This container was rebuilt with no Python environment; I installed mpmath,
+sympy, scipy and clarabel. <code>mp.eig</code> returns a different shape under mpmath
+1.3.0 than 1.4.1 and this probe CRASHES under 1.3.0 (<code>TypeError: cannot create mpf from [mpf(...)]</code> at line 396). Pinned to 1.4.1, which is what the corpus's
+most recent witnesses record. Nothing in the repo pins it.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-22 — witness regenerated; both failures still hold (PR #9055)</h2>
+<p>Re-ran <code>qbeta_level_k_binding_operator_probe.py</code> on main <code>6075d36b3c</code>, which has the 1x1-safe eigenvalue helper (<code>3e72ea2c81</code>). Under mpmath 1.3.0 it no longer crashes: the <code>mp.eig</code> shape problem in the environment note above is fixed. Exit 1, 6/8 pass. The two failures are the same ones:</p>
+<ul>
+<li><code>binding_character_is_largest_in_a_tl_kernel_block</code></li>
+<li><code>the_only_small_eigenphases_are_in_blind_blocks</code></li>
+</ul>
+<p>The regenerated witness is committed on PR #9055 with <code>allPassed: false</code>. Compared with the committed witness, the only moves are float noise in <code>data.blocks[3,5,6,7,8,9,10].omega_abs</code> (about 1e-16 to 1e-18 becomes about 1e-71 to 1e-72, because the helper keeps mpf) and provenance fields. <code>engineVersion</code> is now mpmath 1.3.0. No assertion and no other data field changed.</p>
+<p>The bean stays open. Regenerating the witness only records the red state honestly. It does not resolve the grouped-only finding above.</p>
+<h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
+<p>Verified on origin/main (acb646cc6fe): qbeta_level_k_binding_operator_probe.py upgraded to 80 dps and qbeta-level-k-binding-operator.witness.json restored to 8/8 (allPassed: true) in PR #9321 (8382c85a02e, ee59e6b514c).</p>
+
+</section>
+</body>
+</html>

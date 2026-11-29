@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xuic",
+  "dcterms:title": "Citation check: is the TL_3(d) star–triangle residue in Gorbounov–Talalaev 2020?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T17:10:49Z",
+  "dcterms:modified": "2026-11-29T17:14:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xuic--citation-check-is-the-tl-3d-startriangle-residue-i.md"
+  },
+  "dcterms:description": "ElectricalTL.lean (PR #10381) proves u2(bc/D)u1(D)u2(ab/D) - u1(a)u2(b)u1(c) = -(d abc (D-b)/D^2) e2. Before calling it new, read arXiv:1905.03522 (Gorbounov–Talalaev, local Yang–Baxter / Ohm law) and Bychkov–Kazakov–Talalaev 2021 for the same identity. Full text was rate-limited on 2026-11-29.\n\nReport: /mnt/project-files/braid-graph-rewrites-2026-11-29/report.md (thread 'Explore braid relations as graph rewrites', 2026-11-29). Issue #10379."
+}

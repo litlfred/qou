@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S0: level-d q-Borel kernel in Lean — generalize QBorelKernel from d=1, prove the closed-form degree law (qou-qbk1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qbk1",
+  "dcterms:title": "S0: level-d q-Borel kernel in Lean — generalize QBorelKernel from d=1, prove the closed-form degree law",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T08:05:00Z",
+  "dcterms:modified": "2026-08-08T08:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbk1--s0-level-d-q-borel-kernel-in-lean-generalize-qborelk.md"
+  },
+  "dcterms:description": "Generalize `QOU/MathlibExt/QBorelKernel.lean` (currently level `d = 1`,\n`t_n = q^C(n,2)`) to general level `d`, per RSZ §3.3: `t_n = q^{n-d} * t_{n-d}`,\ngrowth `q^{n^2/2d}`.\n\n**Deliverable (sorry-free, `#print axioms` clean):**\n- `qBorelKernelLevel d q n`\n- the recurrence lemma `t_n = q^{n-d} * t_{n-d}`\n- the **closed-form degree law**. For `d = 2` the even/odd chains give\n  `deg t_{2m} = m(m-1)`, i.e. `~ n^2/4`. General `d`: the sum over the chain.\n\n**Why cheap and why first.** Pure algebra, no analysis. It is the Lean statement\nof the growth table in the plan doc, and it is the same shape as the already-proved\n`cCoeff_natDegree` (`QOU/QBeta/C1InfDegreeLaw.lean`) -- reuse that pattern:\ndegrees add over a domain, no-cancellation on the top term.\n\n**Falsifiable:** the closed form either satisfies the recurrence or it does not.\n\nPlan: `docs/audits/2026-08-08-w2-stokes-qborel-attack-plan.md` (stage S0).\n\n## DONE 2026-08-08 — sorry-free\n\n`QOU/MathlibExt/QBorelKernelLevel.lean`. Closed form\n`qBorelExp d n = (n/d)*(n%d) + d*C(n/d, 2)`, with the RSZ recurrence PROVED from\nit rather than defining by recursion on `n-d` (no well-founded recursion, so\ndownstream rewrites stay clean).\n\n- `qBorelExp_rec`            : `exp(d,n) = (n-d) + exp(d,n-d)` for `d <= n`\n- `qBorelKernelLevel_rec`    : `t_n = q^{n-d} * t_{n-d}`  (the RSZ family relation)\n- `qBorelKernelLevel_one_eq` : level 1 IS the existing `qBorelKernel` (conservative)\n- `qBorelExp_mul`            : `exp(d, d*m) = d*C(m,2)`  — the `q^{n^2/2d}` growth\n- `qBorelExp_two_even`       : `exp(2, 2m) = m(m-1)`      — the concrete C1 case\n\n`lean`-direct exit 0. Axioms: `[propext, Quot.sound]` (no `Classical.choice`).\nZero sorry / admit / native_decide."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qbk1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>S0: level-d q-Borel kernel in Lean — generalize QBorelKernel from d=1, prove the closed-form degree law</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qbk1--s0-level-d-q-borel-kernel-in-lean-generalize-qborelk.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qbk1--s0-level-d-q-borel-kernel-in-lean-generalize-qborelk.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qbk1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T08:05:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T08:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Generalize <code>QOU/MathlibExt/QBorelKernel.lean</code> (currently level <code>d = 1</code>,
+<code>t_n = q^C(n,2)</code>) to general level <code>d</code>, per RSZ §3.3: <code>t_n = q^{n-d} * t_{n-d}</code>,
+growth <code>q^{n^2/2d}</code>.</p>
+<p><strong>Deliverable (sorry-free, <code>#print axioms</code> clean):</strong></p>
+<ul>
+<li><code>qBorelKernelLevel d q n</code></li>
+<li>the recurrence lemma <code>t_n = q^{n-d} * t_{n-d}</code></li>
+<li>the <strong>closed-form degree law</strong>. For <code>d = 2</code> the even/odd chains give
+<code>deg t_{2m} = m(m-1)</code>, i.e. <code>~ n^2/4</code>. General <code>d</code>: the sum over the chain.</li>
+</ul>
+<p><strong>Why cheap and why first.</strong> Pure algebra, no analysis. It is the Lean statement
+of the growth table in the plan doc, and it is the same shape as the already-proved
+<code>cCoeff_natDegree</code> (<code>QOU/QBeta/C1InfDegreeLaw.lean</code>) -- reuse that pattern:
+degrees add over a domain, no-cancellation on the top term.</p>
+<p><strong>Falsifiable:</strong> the closed form either satisfies the recurrence or it does not.</p>
+<p>Plan: <code>docs/audits/2026-08-08-w2-stokes-qborel-attack-plan.md</code> (stage S0).</p>
+<h2>DONE 2026-08-08 — sorry-free</h2>
+<p><code>QOU/MathlibExt/QBorelKernelLevel.lean</code>. Closed form
+<code>qBorelExp d n = (n/d)*(n%d) + d*C(n/d, 2)</code>, with the RSZ recurrence PROVED from
+it rather than defining by recursion on <code>n-d</code> (no well-founded recursion, so
+downstream rewrites stay clean).</p>
+<ul>
+<li><code>qBorelExp_rec</code>            : <code>exp(d,n) = (n-d) + exp(d,n-d)</code> for <code>d &#x3C;= n</code></li>
+<li><code>qBorelKernelLevel_rec</code>    : <code>t_n = q^{n-d} * t_{n-d}</code>  (the RSZ family relation)</li>
+<li><code>qBorelKernelLevel_one_eq</code> : level 1 IS the existing <code>qBorelKernel</code> (conservative)</li>
+<li><code>qBorelExp_mul</code>            : <code>exp(d, d*m) = d*C(m,2)</code>  — the <code>q^{n^2/2d}</code> growth</li>
+<li><code>qBorelExp_two_even</code>       : <code>exp(2, 2m) = m(m-1)</code>      — the concrete C1 case</li>
+</ul>
+<p><code>lean</code>-direct exit 0. Axioms: <code>[propext, Quot.sound]</code> (no <code>Classical.choice</code>).
+Zero sorry / admit / native_decide.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4uk9",
+  "dcterms:title": "Item 1: cumulant→MeV map reconciliation — deuteron B=5g (linear) vs b₄=−ln det (log); which is the observable, how sub-critical(deut) & at-pole(⁴He) share one scale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:32:43Z",
+  "dcterms:modified": "2026-07-19T13:42:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4uk9--item-1-cumulant-mev-map-reconciliation-deuteron-b5.md"
+  },
+  "dcterms:description": ""
+}

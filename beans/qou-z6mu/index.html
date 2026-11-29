@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sublemma_2_1_h9_tritium_verify loads the H6 extract, and provably cannot use it: reconstruct_chi_h6_via_sublemma is never called (qou-z6mu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z6mu",
+  "dcterms:title": "sublemma_2_1_h9_tritium_verify loads the H6 extract, and provably cannot use it: reconstruct_chi_h6_via_sublemma is never called",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T10:01:37Z",
+  "dcterms:modified": "2026-08-22T12:27:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z6mu--sublemma-2-1-h9-tritium-verify-loads-the-h6-extrac.md"
+  },
+  "dcterms:description": "## What\n\n`computations/sublemma_2_1_h9_tritium_verify.py`:\n\n- **loads** the H6 deuteron extract at runtime —\n  `h6_data = json.loads(h6_path.read_text())` (line ~223), with a\n  dedicated `--h6` CLI flag defaulting to\n  `sublemma-2-1-A-operator-extract.witness.json` (line ~196);\n- **opens with** a module docstring saying it \"Loads the H_6 deuteron\n  A^ξ_{μν'}(I_pn) extraction ... and the new H_9 A^λ_{ξν}(I_2)\n  extraction\";\n- and the **only** consumer of that data, `reconstruct_chi_h6_via_sublemma`\n  (line ~120), **is never called** — not in this file, not anywhere in the\n  repo (grep across `--include=*.py`, excluding `_deprecated/` and\n  worktree mirrors: one hit, the `def` itself).\n\n## Measured, not inferred\n\nThe H6 extract's A matrices differ materially between the colour-blind\nand colour-weighted p-n interface — **1.2e-4** worst relative, and the\ndeuteron `tr_M` moves `0.5750908 -> 0.5751722` on the same change.\n\nRan the verifier against both extracts and diffed every leaf field of the\nemitted witness (excluding `computedAt` / `commitSha` / `durationMs` /\n`scriptHash` / `environment`):\n\n    differing leaf fields: 0\n\nBit-identical. The H6 input cannot reach the output.\n\n## Scope — narrower than it first looks\n\nThe **emitted witness `description` is accurate**: it says Path B uses\n`sublemma-2-1-A-operator-extract-h9-nn.witness.json`, and it does not\nclaim the H6 extract is consumed. So this is NOT a false witness claim\nand NOT hollow verification of what the witness asserts — Path A vs\nPath B at H_9 is a real check and really passes (30/30 over-determined,\nmax rel res 1.22e-13).\n\nWhat is wrong is the **source**: a loaded-but-unused input, a CLI flag\nthat changes nothing, and a module docstring describing a computation\nthat does not run. A reader (or an agent tracing convention propagation,\nwhich is how this surfaced) reasonably concludes the H6 pn interface is\ncross-checked at H_9. It is not.\n\n## How it surfaced\n\nPorting `sublemma_2_1_A_operator_extract.py` off float64 (`qou-zck8`,\nPR #5427) changed that witness's matrices from JSON numbers to decimal\nstrings. I traced every consumer for the string/number break and patched\nthe two bare `np.array(A_info[\"matrix_re\"])` sites here — then noticed\nthe committed witness predated the weighted extract yet matched a fresh\nrun exactly, which is what prompted the swap experiment above.\n\nNote the `dtype=float` fix at line ~171 is inside the dead function. It\nis correct and kept, but it is currently inert; the live fix is the\nsecond site (~line 299), which reads the H9 extract.\n\n## Next honest step\n\nDecide which of these it is:\n\n1. **Revive it** — call `reconstruct_chi_h6_via_sublemma` and add its\n   result as a third compared path. Then the H6 interface genuinely is\n   cross-checked, and the `dtype=float` fix becomes live. This is the\n   option that matches the docstring's intent.\n2. **Remove it** — drop the function, the `--h6` flag and the load, and\n   correct the module docstring. Cheaper, and honest.\n\nDo not leave it as-is: the current state reads as option 1 while\nbehaving as option 2.\n\n\n---\n\n## RESOLVED (2026-08-22, PR #5427) — revived, not removed\n\nThe bean offered two dispositions. **Option 1 (revive)** was taken, because\nmeasurement settled it: the function was never broken.\n\n`reconstruct_chi_h6_via_sublemma` reproduces all 11 chi^xi from the\nextracted A matrices to **5.5e-15**. Wired in as a guard on the CONSUMED\nEXTRACT, it discriminates the exact defect this arc chased:\n\n    canonical (colour-weighted) extract -> 5.51e-15   assertion passes\n    colour-blind (pre-fix) extract      -> 9.17e-05   assertion FAILS\n\nVerified end to end against both extracts, not in isolation: under the\nblind one the witness goes `allPassed: false`, which the failed-assertion\nratchet would then catch.\n\n**What it buys that the existing check cannot.** Under the blind extract\n`overdetermined_path_a_eq_path_b_machine_eps` still passes 30/30. Path A\nvs Path B is a structural identity holding for ANY word — convention-\nagnostic by construction, and structurally incapable of seeing a frame\nmismatch. This guard is the first thing in the file that can.\n\n## Correction to this bean's framing\n\nThe bean implied the file's hardcoded `-H/2` inner was an off-convention\ncrossing to be fixed alongside. **It is not**, and I was wrong to read it\nthat way. Measured positionally against `atom_canonical_crossings`:\n\n| atom | file len | canon len | gen-index mismatches | `d` mismatches |\n|---|---|---|---|---|\n| tritium | 35 | 35 | 18 | 25 |\n| he3 | 35 | 35 | 18 | 25 |\n\nThe equal lengths are coincidence. `tritium_braid()` / `he3_braid()` build\na **different braid**, not a drifted one — `_proton_body()` carries its own\nquark/gluon structure and claims to mirror `build_atom_nf`, not\n`atom_canonical_crossings`. Since Path A = Path B is convention-agnostic,\nthat divergence costs the file's verification claim nothing, and \"fixing\"\nthe interface to weighted would have been wrong-headed.\n\n**Left open, not settled here:** whether that 18/25 divergence is an\nintentional independent test braid or drift from an older `build_atom_nf`.\nCheap to state, not cheap to resolve. Worth its own bean if anyone intends\nthis file to verify the *canonical* tritium rather than the sub-lemma.\n\n## Also fixed in passing\n\nFirst version serialized the guard residual as `fmt(mp.mpf(...))`, padding\na float64 to 50 digits; `witness_float64_padding_audit` caught it verbatim\n(\"claims 0.0000000000000055131896... really 5.5131896097107105e-15\"). The\nvalue is genuinely float64 — the reconstruction is numpy and\n`chi_lambda_fast` returns complex — so there is no mpf to carry from the\nsource. Now `.17g`, true float64 precision. Importing mpmath for it also\ntripped the never-raises-dps ratchet; both imports removed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-z6mu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>sublemma_2_1_h9_tritium_verify loads the H6 extract, and provably cannot use it: reconstruct_chi_h6_via_sublemma is never called</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z6mu--sublemma-2-1-h9-tritium-verify-loads-the-h6-extrac.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-z6mu--sublemma-2-1-h9-tritium-verify-loads-the-h6-extrac.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-z6mu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T10:01:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-22T12:27:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p><code>computations/sublemma_2_1_h9_tritium_verify.py</code>:</p>
+<ul>
+<li><strong>loads</strong> the H6 deuteron extract at runtime —
+<code>h6_data = json.loads(h6_path.read_text())</code> (line ~223), with a
+dedicated <code>--h6</code> CLI flag defaulting to
+<code>sublemma-2-1-A-operator-extract.witness.json</code> (line ~196);</li>
+<li><strong>opens with</strong> a module docstring saying it "Loads the H_6 deuteron
+A^ξ_{μν'}(I_pn) extraction ... and the new H_9 A^λ_{ξν}(I_2)
+extraction";</li>
+<li>and the <strong>only</strong> consumer of that data, <code>reconstruct_chi_h6_via_sublemma</code>
+(line ~120), <strong>is never called</strong> — not in this file, not anywhere in the
+repo (grep across <code>--include=*.py</code>, excluding <code>_deprecated/</code> and
+worktree mirrors: one hit, the <code>def</code> itself).</li>
+</ul>
+<h2>Measured, not inferred</h2>
+<p>The H6 extract's A matrices differ materially between the colour-blind
+and colour-weighted p-n interface — <strong>1.2e-4</strong> worst relative, and the
+deuteron <code>tr_M</code> moves <code>0.5750908 -> 0.5751722</code> on the same change.</p>
+<p>Ran the verifier against both extracts and diffed every leaf field of the
+emitted witness (excluding <code>computedAt</code> / <code>commitSha</code> / <code>durationMs</code> /
+<code>scriptHash</code> / <code>environment</code>):</p>
+<pre><code>differing leaf fields: 0
+</code></pre>
+<p>Bit-identical. The H6 input cannot reach the output.</p>
+<h2>Scope — narrower than it first looks</h2>
+<p>The <strong>emitted witness <code>description</code> is accurate</strong>: it says Path B uses
+<code>sublemma-2-1-A-operator-extract-h9-nn.witness.json</code>, and it does not
+claim the H6 extract is consumed. So this is NOT a false witness claim
+and NOT hollow verification of what the witness asserts — Path A vs
+Path B at H_9 is a real check and really passes (30/30 over-determined,
+max rel res 1.22e-13).</p>
+<p>What is wrong is the <strong>source</strong>: a loaded-but-unused input, a CLI flag
+that changes nothing, and a module docstring describing a computation
+that does not run. A reader (or an agent tracing convention propagation,
+which is how this surfaced) reasonably concludes the H6 pn interface is
+cross-checked at H_9. It is not.</p>
+<h2>How it surfaced</h2>
+<p>Porting <code>sublemma_2_1_A_operator_extract.py</code> off float64 (<code>qou-zck8</code>,
+PR #5427) changed that witness's matrices from JSON numbers to decimal
+strings. I traced every consumer for the string/number break and patched
+the two bare <code>np.array(A_info["matrix_re"])</code> sites here — then noticed
+the committed witness predated the weighted extract yet matched a fresh
+run exactly, which is what prompted the swap experiment above.</p>
+<p>Note the <code>dtype=float</code> fix at line ~171 is inside the dead function. It
+is correct and kept, but it is currently inert; the live fix is the
+second site (~line 299), which reads the H9 extract.</p>
+<h2>Next honest step</h2>
+<p>Decide which of these it is:</p>
+<ol>
+<li><strong>Revive it</strong> — call <code>reconstruct_chi_h6_via_sublemma</code> and add its
+result as a third compared path. Then the H6 interface genuinely is
+cross-checked, and the <code>dtype=float</code> fix becomes live. This is the
+option that matches the docstring's intent.</li>
+<li><strong>Remove it</strong> — drop the function, the <code>--h6</code> flag and the load, and
+correct the module docstring. Cheaper, and honest.</li>
+</ol>
+<p>Do not leave it as-is: the current state reads as option 1 while
+behaving as option 2.</p>
+<hr>
+<h2>RESOLVED (2026-08-22, PR #5427) — revived, not removed</h2>
+<p>The bean offered two dispositions. <strong>Option 1 (revive)</strong> was taken, because
+measurement settled it: the function was never broken.</p>
+<p><code>reconstruct_chi_h6_via_sublemma</code> reproduces all 11 chi^xi from the
+extracted A matrices to <strong>5.5e-15</strong>. Wired in as a guard on the CONSUMED
+EXTRACT, it discriminates the exact defect this arc chased:</p>
+<pre><code>canonical (colour-weighted) extract -> 5.51e-15   assertion passes
+colour-blind (pre-fix) extract      -> 9.17e-05   assertion FAILS
+</code></pre>
+<p>Verified end to end against both extracts, not in isolation: under the
+blind one the witness goes <code>allPassed: false</code>, which the failed-assertion
+ratchet would then catch.</p>
+<p><strong>What it buys that the existing check cannot.</strong> Under the blind extract
+<code>overdetermined_path_a_eq_path_b_machine_eps</code> still passes 30/30. Path A
+vs Path B is a structural identity holding for ANY word — convention-
+agnostic by construction, and structurally incapable of seeing a frame
+mismatch. This guard is the first thing in the file that can.</p>
+<h2>Correction to this bean's framing</h2>
+<p>The bean implied the file's hardcoded <code>-H/2</code> inner was an off-convention
+crossing to be fixed alongside. <strong>It is not</strong>, and I was wrong to read it
+that way. Measured positionally against <code>atom_canonical_crossings</code>:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>file len</th>
+<th>canon len</th>
+<th>gen-index mismatches</th>
+<th><code>d</code> mismatches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tritium</td>
+<td>35</td>
+<td>35</td>
+<td>18</td>
+<td>25</td>
+</tr>
+<tr>
+<td>he3</td>
+<td>35</td>
+<td>35</td>
+<td>18</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<p>The equal lengths are coincidence. <code>tritium_braid()</code> / <code>he3_braid()</code> build
+a <strong>different braid</strong>, not a drifted one — <code>_proton_body()</code> carries its own
+quark/gluon structure and claims to mirror <code>build_atom_nf</code>, not
+<code>atom_canonical_crossings</code>. Since Path A = Path B is convention-agnostic,
+that divergence costs the file's verification claim nothing, and "fixing"
+the interface to weighted would have been wrong-headed.</p>
+<p><strong>Left open, not settled here:</strong> whether that 18/25 divergence is an
+intentional independent test braid or drift from an older <code>build_atom_nf</code>.
+Cheap to state, not cheap to resolve. Worth its own bean if anyone intends
+this file to verify the <em>canonical</em> tritium rather than the sub-lemma.</p>
+<h2>Also fixed in passing</h2>
+<p>First version serialized the guard residual as <code>fmt(mp.mpf(...))</code>, padding
+a float64 to 50 digits; <code>witness_float64_padding_audit</code> caught it verbatim
+("claims 0.0000000000000055131896... really 5.5131896097107105e-15"). The
+value is genuinely float64 — the reconstruction is numpy and
+<code>chi_lambda_fast</code> returns complex — so there is no mpf to carry from the
+source. Now <code>.17g</code>, true float64 precision. Importing mpmath for it also
+tripped the never-raises-dps ratchet; both imports removed.</p>
+
+</section>
+</body>
+</html>

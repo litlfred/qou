@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>free-neutron-decay.py writes its witness relative to CWD, so re-runs silently orphan at the repo root (qou-nxxw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nxxw",
+  "dcterms:title": "free-neutron-decay.py writes its witness relative to CWD, so re-runs silently orphan at the repo root",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T02:06:23Z",
+  "dcterms:modified": "2026-08-25T02:40:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxxw--free-neutron-decaypy-writes-its-witness-relative-t.md"
+  },
+  "dcterms:description": "## What\n\n`computations/free-neutron-decay.py` writes `free-neutron-decay.witness.json`\nrelative to the **current working directory**, not to its own directory. Run\nfrom the repo root — which is how every agent runs producers — it creates an\nuntracked orphan at `./free-neutron-decay.witness.json` and leaves the tracked\n`computations/free-neutron-decay.witness.json` untouched.\n\nEvery other producer uses `HERE / \"<name>.witness.json\"` or `_pb.witness_path`.\n\n## Why it matters more than a stray file\n\n**It makes a re-run look like a reproduction.** Measured this session, three\ntimes in a row on this one witness:\n\n    committed  computations/free-neutron-decay.witness.json  q0 = 1.1099785955541805  (value B)\n    re-run     ./free-neutron-decay.witness.json             q0 = 1.1099785827513808  (proton)\n\nI concluded twice that \"a fresh re-run reproduces B, so the witness is not\nstale.\" Both times the run had written somewhere else and I was diffing the\ncommitted file against itself. The witness IS stale, by the full 11.5 ppb mu-p\ntension, and the producer computes at proton today (`from q_parameter import Q\nas q0`, and `q_parameter.Q` resolves proton for this stem — it is in no\nmanifest list).\n\nThe first of those two wrong conclusions was compounded by a second defect\nbelow, so it took three runs to see.\n\n## Second defect on the same witness: `scriptFile` names a CONSUMER\n\n`computations/free-neutron-decay.witness.json` carries\n`scriptFile: \"derived_masses.py\"`. `derived_masses.py` only READS this witness\n(line 148, `_FREE_NEUTRON_WITNESS`, for typed-crossing net coefficients); the\nwriter is `free-neutron-decay.py`. So the provenance field points at a\nconsumer, and any tool that resolves producer-from-witness — including the\ntriage I was running — re-runs the wrong script and gets a no-op it reads as\na reproduction.\n\n## Do NOT drain the staleness here\n\nRe-running this producer moves every number by ~11.54 ppb. `derived_masses.py`\n`_q_0()` says so in its own docstring: *\"Changing the read would move every\nnumber this module emits by ~11.54 ppb, which is the `qou-1c4y` sweep.\"* That\nsweep is the gated bulk migration. Fix the two mechanical defects (write path,\n`scriptFile`); leave the value alone.\n\n## Likely the same mechanism elsewhere\n\nSeven untracked `chi-*-at-qca0128e8-50dps.witness.json` files were sitting in\nthe tree this session, present when an earlier audit ran and absent later — I\nattributed them to someone's cleanup. Same shape: producers writing witnesses\ninto the cwd. Worth a sweep of write paths, not just read paths. A grep for\ncwd-relative `.witness.json` opens finds 5 live files, but 4 are audits READING\nby name; `free-neutron-decay.py` is the only confirmed writer so far.\n\n\n## CORRECTION 2026-08-25 — the \"likely wider class\" is measured at ZERO, and my\n## `chi-*` speculation was wrong\n\nThe section above says the seven untracked `chi-*-at-qca0128e8-50dps.witness.json`\nfiles are \"same shape\" as this defect and suggests a sweep. **Both claims are\nnow measured and both are wrong.**\n\n**The CWD-write class is size 1.** An AST scan in WRITE CONTEXT ONLY -- across\n`computations/`, `tools/`, `scripts/` and `qou-mass/` -- finds **0** producers\nwriting a witness to a caller-relative path. `free-neutron-decay.py` was the\nonly one and it is fixed here.\n\nThe scan is worth trusting only because of what it pins. A first version\nexcluded any target containing `/`, which silently drops\n`Path(\"computations/x.witness.json\")` -- equally cwd-relative, and it orphans\nfrom any cwd but the root. Widened, and three cases are now selftested: the\nbare form, the directory-prefixed form, and `open(literal, \"w\")`, plus a\nnegative pinning the fixed form. Without those, a \"0\" could just mean the\nwidening did nothing. Remaining blind spot, stated: literal string targets\nonly, so an f-string or computed name is invisible.\n\n**And that blind spot is exactly what the `chi-*` files were.** They are NOT a\ncwd defect. `chi_at_q0_via_hoefsmit_mpfr.py:232` does:\n\n    _anchor = anchor_of_q0(q_str)\n    if _anchor is None:\n        _tag = sha256(q_str)[:8]\n        out_path = HERE / f\"chi-{atom}-h{n}-at-q{_tag}-50dps.witness.json\"\n    else:\n        out_path = HERE / f\"chi-{atom}-h{n}-at-q0-50dps.witness.json\"\n\n`HERE /`, not cwd-relative. The hash name is DELIBERATE: when q0 matches no\nknown anchor the cache is quarantined under a tagged filename so it cannot\ncontaminate the canonical `-at-q0-` file, and the comment above it records\nthat decision being checked before rather than after. So those seven were a\nscratch run at a non-anchor q0, correctly isolated by design.\n\nWhich q0? Not identified. `ca0128e8` matches none of anchor A, proton, B, C,\nor their 17-digit truncations. It is some other value -- which is precisely\nthe case the branch exists to handle.\n\n**No sweep is needed.** Do not open one off the original paragraph.\n\n\n## CORRECTION 2 (2026-08-25) — the \"measured at ZERO\" above is WRONG. It is 16.\n\nThe section immediately above states the CWD-write class is size 1 and that no\nsweep is needed. Both are wrong. `computations/audits/cwd_relative_witness_write_audit.py`\n(landed, commit `a94c99a75a5`) reports:\n\n    scanned 3897 .py files under 4 roots\n    producers writing a CWD-relative witness: 16\n\nAll 16 are the ROOT-RELATIVE form -- `open(\"computations/x.witness.json\", \"w\")`\n-- which works from the repo root, the normal case, and orphans from anywhere\nelse. The BARE form, the severe one that orphans on EVERY invocation, is\ngenuinely 0 now that this bean's fix landed. So the earlier claim was right\nabout the severe class and wrong about the class as a whole.\n\n**How the zero happened.** The scratchpad version had RELATIVE roots\n(`Path(\"computations\")`). Several runs executed from the scratchpad directory,\nwhere that path does not exist, so `rglob` yielded an empty set and the scan\nreported 0 having opened nothing. The selftests passed throughout -- they run\non synthetic source strings, so they prove the matcher works and say nothing\nabout whether the corpus was reached. Correction 1 above literally warns that\n\"a 0 could just mean the widening did nothing\" and adds selftests for it; they\ncould not catch this, because it was not the matcher that was empty, it was the\ninput.\n\nThe script now refuses to report a zero it cannot back (`sys.exit(2)` on an\nempty file set) and prints the file count beside every result.\n\n**Unaffected:** the `chi-*-at-qca0128e8` finding in Correction 1 stands. Those\nare not this defect -- `HERE /`-based, hash tag deliberately quarantines a\nnon-anchor cache. That file is also the standing blind spot: LITERAL targets\nonly, so an f-string name is invisible.\n\n## Open: the 16\n\n    charm_composite_volume_probe                     charm_mass_tower_probe\n    deltalambda/wlambda_covariance_epic_A2_*  (x4)   hecke/hecke_engine\n    markov/hecke_regular_nf_table                    neutrino_mass_volume_exclusion\n    probes/aomega_bps_sector_nondegeneracy           probes/cgz_cyclic_qdilog_unit_probe\n    probes/gswz_coleman_li2_full_precision_probe     probes/gswz_epsm_5adic_cyclic_qdilog_probe\n    probes/gswz_epsm_global_symbols_probe            probes/habiro_tail_membership_gate_probe\n    probes/zeta4_zeta8_habiro_gluing_probe\n\nOne line each, four clusters, each wanting re-run evidence. Own branch.\n\n\n## CLOSED 2026-08-25 — all 17 sites fixed, audit reports 0\n\n    bare-name form (orphans on EVERY run)   1  -> 0   free-neutron-decay.py\n    root-relative form (orphans off-root)  16  -> 0   sweep 0ac393f5440\n    audit                                             computations/audits/cwd_relative_witness_write_audit.py\n\nBehaviour-preserving by construction: from the repo root old and new paths\nresolve to the same file. Verified end to end on `neutrino_mass_volume_exclusion`\n-- from the root, witness byte-identical; from /tmp/cwdtest, zero files created\nthere and the tracked witness untouched.\n\nTwo traps, both caught by tooling rather than by inspection:\n`hecke/hecke_engine.py` needed `_HERE_W.parent /` (its target is one level UP),\nand a line-based edit silently did 9 of 16 because seven targets are split\nacross source lines. Fixed with exact AST-span replacement.\n\nStanding blind spot, unchanged and stated in the audit docstring: LITERAL\ntargets only, so an f-string name is invisible. The one known instance is\ncorrect anyway (`chi_at_q0_via_hoefsmit_mpfr.py`, `HERE /`-based, hash tag\ndeliberately quarantines a non-anchor cache)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-nxxw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>free-neutron-decay.py writes its witness relative to CWD, so re-runs silently orphan at the repo root</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxxw--free-neutron-decaypy-writes-its-witness-relative-t.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nxxw--free-neutron-decaypy-writes-its-witness-relative-t.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nxxw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T02:06:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T02:40:52Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p><code>computations/free-neutron-decay.py</code> writes <code>free-neutron-decay.witness.json</code>
+relative to the <strong>current working directory</strong>, not to its own directory. Run
+from the repo root — which is how every agent runs producers — it creates an
+untracked orphan at <code>./free-neutron-decay.witness.json</code> and leaves the tracked
+<code>computations/free-neutron-decay.witness.json</code> untouched.</p>
+<p>Every other producer uses <code>HERE / "&#x3C;name>.witness.json"</code> or <code>_pb.witness_path</code>.</p>
+<h2>Why it matters more than a stray file</h2>
+<p><strong>It makes a re-run look like a reproduction.</strong> Measured this session, three
+times in a row on this one witness:</p>
+<pre><code>committed  computations/free-neutron-decay.witness.json  q0 = 1.1099785955541805  (value B)
+re-run     ./free-neutron-decay.witness.json             q0 = 1.1099785827513808  (proton)
+</code></pre>
+<p>I concluded twice that "a fresh re-run reproduces B, so the witness is not
+stale." Both times the run had written somewhere else and I was diffing the
+committed file against itself. The witness IS stale, by the full 11.5 ppb mu-p
+tension, and the producer computes at proton today (<code>from q_parameter import Q as q0</code>, and <code>q_parameter.Q</code> resolves proton for this stem — it is in no
+manifest list).</p>
+<p>The first of those two wrong conclusions was compounded by a second defect
+below, so it took three runs to see.</p>
+<h2>Second defect on the same witness: <code>scriptFile</code> names a CONSUMER</h2>
+<p><code>computations/free-neutron-decay.witness.json</code> carries
+<code>scriptFile: "derived_masses.py"</code>. <code>derived_masses.py</code> only READS this witness
+(line 148, <code>_FREE_NEUTRON_WITNESS</code>, for typed-crossing net coefficients); the
+writer is <code>free-neutron-decay.py</code>. So the provenance field points at a
+consumer, and any tool that resolves producer-from-witness — including the
+triage I was running — re-runs the wrong script and gets a no-op it reads as
+a reproduction.</p>
+<h2>Do NOT drain the staleness here</h2>
+<p>Re-running this producer moves every number by ~11.54 ppb. <code>derived_masses.py</code>
+<code>_q_0()</code> says so in its own docstring: <em>"Changing the read would move every
+number this module emits by ~11.54 ppb, which is the <code>qou-1c4y</code> sweep."</em> That
+sweep is the gated bulk migration. Fix the two mechanical defects (write path,
+<code>scriptFile</code>); leave the value alone.</p>
+<h2>Likely the same mechanism elsewhere</h2>
+<p>Seven untracked <code>chi-*-at-qca0128e8-50dps.witness.json</code> files were sitting in
+the tree this session, present when an earlier audit ran and absent later — I
+attributed them to someone's cleanup. Same shape: producers writing witnesses
+into the cwd. Worth a sweep of write paths, not just read paths. A grep for
+cwd-relative <code>.witness.json</code> opens finds 5 live files, but 4 are audits READING
+by name; <code>free-neutron-decay.py</code> is the only confirmed writer so far.</p>
+<h2>CORRECTION 2026-08-25 — the "likely wider class" is measured at ZERO, and my</h2>
+<h2><code>chi-*</code> speculation was wrong</h2>
+<p>The section above says the seven untracked <code>chi-*-at-qca0128e8-50dps.witness.json</code>
+files are "same shape" as this defect and suggests a sweep. <strong>Both claims are
+now measured and both are wrong.</strong></p>
+<p><strong>The CWD-write class is size 1.</strong> An AST scan in WRITE CONTEXT ONLY -- across
+<code>computations/</code>, <code>tools/</code>, <code>scripts/</code> and <code>qou-mass/</code> -- finds <strong>0</strong> producers
+writing a witness to a caller-relative path. <code>free-neutron-decay.py</code> was the
+only one and it is fixed here.</p>
+<p>The scan is worth trusting only because of what it pins. A first version
+excluded any target containing <code>/</code>, which silently drops
+<code>Path("computations/x.witness.json")</code> -- equally cwd-relative, and it orphans
+from any cwd but the root. Widened, and three cases are now selftested: the
+bare form, the directory-prefixed form, and <code>open(literal, "w")</code>, plus a
+negative pinning the fixed form. Without those, a "0" could just mean the
+widening did nothing. Remaining blind spot, stated: literal string targets
+only, so an f-string or computed name is invisible.</p>
+<p><strong>And that blind spot is exactly what the <code>chi-*</code> files were.</strong> They are NOT a
+cwd defect. <code>chi_at_q0_via_hoefsmit_mpfr.py:232</code> does:</p>
+<pre><code>_anchor = anchor_of_q0(q_str)
+if _anchor is None:
+    _tag = sha256(q_str)[:8]
+    out_path = HERE / f"chi-{atom}-h{n}-at-q{_tag}-50dps.witness.json"
+else:
+    out_path = HERE / f"chi-{atom}-h{n}-at-q0-50dps.witness.json"
+</code></pre>
+<p><code>HERE /</code>, not cwd-relative. The hash name is DELIBERATE: when q0 matches no
+known anchor the cache is quarantined under a tagged filename so it cannot
+contaminate the canonical <code>-at-q0-</code> file, and the comment above it records
+that decision being checked before rather than after. So those seven were a
+scratch run at a non-anchor q0, correctly isolated by design.</p>
+<p>Which q0? Not identified. <code>ca0128e8</code> matches none of anchor A, proton, B, C,
+or their 17-digit truncations. It is some other value -- which is precisely
+the case the branch exists to handle.</p>
+<p><strong>No sweep is needed.</strong> Do not open one off the original paragraph.</p>
+<h2>CORRECTION 2 (2026-08-25) — the "measured at ZERO" above is WRONG. It is 16.</h2>
+<p>The section immediately above states the CWD-write class is size 1 and that no
+sweep is needed. Both are wrong. <code>computations/audits/cwd_relative_witness_write_audit.py</code>
+(landed, commit <code>a94c99a75a5</code>) reports:</p>
+<pre><code>scanned 3897 .py files under 4 roots
+producers writing a CWD-relative witness: 16
+</code></pre>
+<p>All 16 are the ROOT-RELATIVE form -- <code>open("computations/x.witness.json", "w")</code>
+-- which works from the repo root, the normal case, and orphans from anywhere
+else. The BARE form, the severe one that orphans on EVERY invocation, is
+genuinely 0 now that this bean's fix landed. So the earlier claim was right
+about the severe class and wrong about the class as a whole.</p>
+<p><strong>How the zero happened.</strong> The scratchpad version had RELATIVE roots
+(<code>Path("computations")</code>). Several runs executed from the scratchpad directory,
+where that path does not exist, so <code>rglob</code> yielded an empty set and the scan
+reported 0 having opened nothing. The selftests passed throughout -- they run
+on synthetic source strings, so they prove the matcher works and say nothing
+about whether the corpus was reached. Correction 1 above literally warns that
+"a 0 could just mean the widening did nothing" and adds selftests for it; they
+could not catch this, because it was not the matcher that was empty, it was the
+input.</p>
+<p>The script now refuses to report a zero it cannot back (<code>sys.exit(2)</code> on an
+empty file set) and prints the file count beside every result.</p>
+<p><strong>Unaffected:</strong> the <code>chi-*-at-qca0128e8</code> finding in Correction 1 stands. Those
+are not this defect -- <code>HERE /</code>-based, hash tag deliberately quarantines a
+non-anchor cache. That file is also the standing blind spot: LITERAL targets
+only, so an f-string name is invisible.</p>
+<h2>Open: the 16</h2>
+<pre><code>charm_composite_volume_probe                     charm_mass_tower_probe
+deltalambda/wlambda_covariance_epic_A2_*  (x4)   hecke/hecke_engine
+markov/hecke_regular_nf_table                    neutrino_mass_volume_exclusion
+probes/aomega_bps_sector_nondegeneracy           probes/cgz_cyclic_qdilog_unit_probe
+probes/gswz_coleman_li2_full_precision_probe     probes/gswz_epsm_5adic_cyclic_qdilog_probe
+probes/gswz_epsm_global_symbols_probe            probes/habiro_tail_membership_gate_probe
+probes/zeta4_zeta8_habiro_gluing_probe
+</code></pre>
+<p>One line each, four clusters, each wanting re-run evidence. Own branch.</p>
+<h2>CLOSED 2026-08-25 — all 17 sites fixed, audit reports 0</h2>
+<pre><code>bare-name form (orphans on EVERY run)   1  -> 0   free-neutron-decay.py
+root-relative form (orphans off-root)  16  -> 0   sweep 0ac393f5440
+audit                                             computations/audits/cwd_relative_witness_write_audit.py
+</code></pre>
+<p>Behaviour-preserving by construction: from the repo root old and new paths
+resolve to the same file. Verified end to end on <code>neutrino_mass_volume_exclusion</code>
+-- from the root, witness byte-identical; from /tmp/cwdtest, zero files created
+there and the tracked witness untouched.</p>
+<p>Two traps, both caught by tooling rather than by inspection:
+<code>hecke/hecke_engine.py</code> needed <code>_HERE_W.parent /</code> (its target is one level UP),
+and a line-based edit silently did 9 of 16 because seven targets are split
+across source lines. Fixed with exact AST-span replacement.</p>
+<p>Standing blind spot, unchanged and stated in the audit docstring: LITERAL
+targets only, so an f-string name is invisible. The one known instance is
+correct anyway (<code>chi_at_q0_via_hoefsmit_mpfr.py</code>, <code>HERE /</code>-based, hash tag
+deliberately quarantines a non-anchor cache).</p>
+
+</section>
+</body>
+</html>

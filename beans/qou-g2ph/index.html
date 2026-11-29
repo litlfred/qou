@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-photon model: chiral and anti-chiral q-tetrahedra glued on a shared face (qou-g2ph)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g2ph",
+  "dcterms:title": "Two-photon model: chiral and anti-chiral q-tetrahedra glued on a shared face",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-29T19:45:00Z",
+  "dcterms:modified": "2026-11-29T20:18:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md"
+  },
+  "dcterms:description": "Write-up: docs/audits/2026-11-29-bring-icosahedral-volume-options.md section 6. Lean: QOU/BraidsAndKnots/QTetrahedronChirality.lean. Proved: oriented face gluing forces chiral against anti-chiral; photon face selection {0,2,4} with 9 two-to-two channels; quantum integers are bar-invariant, so the 6j weight is blind to chirality and the twist is not; the 2-3 move keeps the boundary but changes the apex resistance from 2/3 to 2/5. Cited: TV = RT times mirror RT. Open, as items a to e in section 6: 6j values for the 9 channels, a twist-weighted chiral transfer, an invariant interaction count compared with the gamma-gamma count 3, Kron-exact transfer on the Bring tower, and the ILP as face-weight positivity. The physical reading is speculative and stays out of proofs.\n\nInterface for item (f), from the Kirchhoff thread: MathlibExt.Electrical TriLevel, TriLevel.next, TriLevel.towerExact and KronTower.effRes_tower (StellarTower.lean); copy liftLevel from BringLiftedTower.lean for the icosahedron sphere. Two gaps remain. There is no 3D Kennelly lemma: eliminating a tetrahedron centroid gives a K4 mesh, which is exact only with matching edge shares. And nothing links the braid-relation current (electrical_braid in NonabelianKron.lean) to the TL/QTetrahedron side. Also, the tower is over an ordered field; over a ring there are only one-vertex steps.\n\n## Progress 19:50Z\n- **3D Kennelly lemma: proved.** QOU/BraidsAndKnots/StellarTetrahedron.lean, PR to the merge train. `star_mesh_equal`: a star with n equal legs w reduces to a mesh of conductance w/n (n = 3 is Kennelly's rule, n = 4 the tetrahedron). `stellar_tet_exact`: the 1→4 refinement (centroid legs w, each of the six edges reduced by w/4) Kron-reduces exactly back to K4 with conductance g. `refined_positive`: the refinement stays positive for 0 < w < 4g.\n- **Consequence.** A q-ball is a triangulated sphere surface with inner tetrahedra. Refining it by 1→3 on faces (Kirchhoff thread, stellar_refine_exact) and 1→4 on cells gives a Kron-exact tower, so effective resistances between old vertices are the same at every level. The photon-to-photon transfer is then well defined at the limit, and the 2–3 move ambiguity is removed by fixing the refinement scheme. Still to check: doing both steps in one level. Cell centroids form an independent set, so eliminate them first, then the face centres. A shared face must be refined identically from both sides.\n- **The braid-current to TL link exists in the corpus. The earlier \"gap\" was wrong.** QOU/GrobnerShirshov/ElectricalTL.lean (#10381, thread \"Explore braid relations as graph rewrites\") shows that the Lam–Pylyavskyy electrical relation u1(a)u2(b)u1(c) = u2(bc/D)u1(D)u2(ab/D), which is the star–triangle (Kron) move, holds in TL3(d) exactly when d = 0, or on the locus D = b. For a = b = c that locus is 1 + d a + a^2 = 0, the uniform Kauffman-bracket crossing. MathlibExt/Electrical/NonabelianKron.lean has `electrical_braid` (#10404). The Kauffman–Lins recoupling behind the q-tetrahedron 6j lives in the same TL algebra, with d = −(A^2 + A^−2). So braid relation, star–triangle and one Kron step are the same relation on that locus. Next: state it for the QTet face, and check whether the photon colour-2 channel lies on that locus.\n\n## Review of an external analysis (owner-forwarded, 19:55Z), checked 20:00Z\n- **(a) The 9-channel matrix is CONFIRMED numerically.** The unitary recoupling matrix for four colour-2 legs, channels {0,2,4}, with d = q + 1/q and Δ2 = d²−1, Δ4 = d⁴−3d²+1:\n  - U00 = 1/Δ2, U02 = 1/√Δ2, U04 = √Δ4/Δ2;\n  - U22 = (d²−3)/(d²−2), U24 = −√Δ4/(√Δ2 (d²−2)), U44 = 1/(Δ2 (d²−2)).\n  \n  It matches the exact quantum Racah 6j at q = 3/2 and q = 5/4, and U·Uᵀ = I there (/tmp script; port to computations/probes). At d² = 3 the channel U22 vanishes. Next: Lean orthogonality over ℚ(d), with s2² = Δ2 and s4² = Δ4 as hypotheses, so no Real.sqrt is needed.\n- **Coupled 1→3 + 1→4 leakage: CORRECT, and standard.** The Schur complement onto the old vertices puts a positive entry between any two old vertices joined through eliminated vertices. When both cells and the shared face are refined, the interior new vertices form one connected set that touches both apexes, so a 4L–4R coupling appears that the original lacks. That refinement is not Kron-exact. Use 1→4 on cells only, or 1→3 on surface faces only.\n- **\"2–3 move cured by reweighting\": WRONG as stated.** Both complexes have the same 5 vertices and no interior vertex. Their response matrices are their Laplacians, and these are equal only if the new axial conductance is 0. Matching the single apex resistance (g0 + 3/2·g' = 3/2) is a tuning of one number, not an invariance. The 2–3 move is not a Kron move.\n- **(e) \"ILP ⇔ QTet positivity is literal\": OVERSTATED.** It is true that the two-row Hecke irreps are the ones that survive in TL, with trunk colour n−2k, so both sides live in the same TL sectors. It is also true that Δc > 0 for real q > 1. But the ILP asks for the signs of characters of specific words, and positive quantum dimensions do not imply those. Plausible route, unproved.\n- **(b) twist.** θ_c − θ_c⁻¹ = 0 for generic A only when c = 0: correct. Their θ2 = q², θ4 = q⁶ uses q = A⁴. With θ_c = (−1)^c A^{c(c+2)} the values are A⁸ and A²⁴, so fix one convention before use. The link to writhe in the γγ reduction is [S].\n\n## Progress 20:05Z\n- (a) proved, PR #10439: QOU/BraidsAndKnots/PhotonSixJ.lean. `F_sq` shows the rational conjugate F = D^(1/2) U D^(-1/2) satisfies F*F = 1 over any field with d^2-1 and d^2-2 nonzero. `F_twentytwo_zero`: the self-exchange entry is zero iff d^2 = 3. Probe: computations/probes/photon_6j/photon_channels_6j.py. Deep link until per-bean IRIs exist: https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md\n\n## Review of second external analysis (q-sphere triangulations, owner-forwarded 20:01Z)\n- **Correct.**\n  - GC(a,b) counts: T = a²+ab+b², V = 10T+2, E = 30T, F = 20T. Chiral iff a ≠ b with b > 0.\n  - 7 = (2+ω)(3−ω) with ω = e^{iπ/3}, and the two factors are coprime conjugates.\n  - **Case A** is right once scaled: fine vertices are (1/z)ℤ[ω] for GC(z) and (1/z̄)ℤ[ω] for GC(z̄). Their intersection is (1/zz̄)(zℤ[ω] ∩ z̄ℤ[ω]) = ℤ[ω], so concentric chiral and mirror spheres share only the 12 icosahedral vertices, with no fine vertex, edge or facet. [L, elementary]\n- **Case B is correct and is the key point.** Suppose two balls meet on a flat face whose fine pattern is chiral in the plane, that is, has no line-reflection symmetry. An isometry that swaps the two sides of the plane restricts to the plane either preserving its orientation (then the 3D map has det −1, so the second ball is the MIRROR) or reversing it (a 3D rotation, which mirrors the planar pattern, so the faces mismatch). Exact facet contact between chiral GC balls therefore forces chiral against anti-chiral, a geometric version of the orientation rule in #10435. For achiral patterns (1→3, 1→4 towers) both cases are allowed. To prove: a 2D lemma on the GC(2,1) face patch.\n- **Wrong.**\n  - \"GC(2,1) is the snub dodecahedron triangulation\" is false. The snub dodecahedron has 60 vertices, 150 edges, 92 faces; the T = 7 geodesic sphere has 72 vertices, 210 edges, 140 triangles (its dual is the Goldberg GP(2,1)).\n  - The \"1→4\" of #10438 is the CELL centroid split, not the face-midpoint split (Loop subdivision). The midpoint split joins new midpoints to each other, and it is not known to be Kron-exact; check before use.\n  - The twist θ2 = q² again uses a variable equal to q² in the QOU convention; see the Conventions section of the options doc.\n- **Overstated [S].**\n  - \"The 3-sheeted Bring cover IS a 3-strand braid state\": its monodromy is an S3-valued permutation representation of the 12-punctured sphere. A lift to B3, and hence to the photon, is not canonical.\n  - The links between the number 7 and Bring's spectrum are numerology.\n\n## Progress 20:12Z (owner: A and B)\nAll in QOU/BraidsAndKnots/QSphereChiralPatch.lean, which builds.\n- **A. Proved.** The GC(2,1) coarse pattern z Z[w], with z = 2 + w, is invariant under 60-degree rotation (`rotation_invariant`). Reflection maps it to the mirror pattern zbar Z[w] (`conj_maps_to_mirror`) and never to itself (`not_self_mirror`), so the patch is chiral and matches facet for facet only its mirror. Concentric GC(2,1) and GC(1,2) share only the coarse lattice (`concentric_only_coarse`). Also `seven_split`: 7 = (2+w)(3-w).\n- **B. Answered: midpoint 1->4 is NOT Kron-exact.** For two unit triangles sharing an edge, eliminating the 5 midpoints gives the coupling -2/21 between the two non-adjacent apices (`midpoint_leak`, an exact rational certificate for unit weights). For general positive weights the same holds by M-matrix positivity of the inverse [L, cited]. Use 1->3 face centres or 1->4 cell centroids, whose new vertices are pairwise non-adjacent.\n- **Photon matrix without division.** `M_sq`: M^2 = ((d^2-1)(d^2-2))^2 times I, and `M_selfadjoint`: M D = D M^T. Both hold over any CommRing.\n\n## Progress 20:18Z\n- #10442 (A, B, CommRing matrix) merged.\n- **(b) proved**, QOU/BraidsAndKnots/ChiralTwistTransfer.lean. In the Hecke convention, T(q) = F diag(1, q^4, q^12) F has vacuum entry T00(q) = (1/D2)(1/D2 + q^4 + q^12 D4/D2). `vacuum_odd_pos` shows T00(q) - T00(1/q) > 0 for real q > 1: the transfer is not mirror-symmetric, and handedness passes through the twist.\n- **Scalene chirality proved**, `scalene_not_self_mirror`: three distinct edge conductances in cyclic order are not a rotation of their reverse. With `glue_cancels_iff`, balls whose faces all show the same cyclic labelling from outside can share a face only with their mirror. This gives Case B on an achiral mesh that the Kron tower can refine, which removes the need for GC(2,1).\n- **Forwarded analysis 20:06Z.**\n  - Its claim that eliminating the 60 hexavalent vertices of GC(2,1) onto the 12 leaks is correct: they form one connected set touching all 12.\n  - Its correction that the capped snub dodecahedron (72 vertices, 140 triangles) is combinatorially GC(2,1) is plausible but unchecked.\n  - Its scalene plus cell-centroid design is sound: the cell 1->4 step leaves boundary faces untouched."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-g2ph/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two-photon model: chiral and anti-chiral q-tetrahedra glued on a shared face</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-g2ph</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-29T19:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T20:18:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Write-up: docs/audits/2026-11-29-bring-icosahedral-volume-options.md section 6. Lean: QOU/BraidsAndKnots/QTetrahedronChirality.lean. Proved: oriented face gluing forces chiral against anti-chiral; photon face selection {0,2,4} with 9 two-to-two channels; quantum integers are bar-invariant, so the 6j weight is blind to chirality and the twist is not; the 2-3 move keeps the boundary but changes the apex resistance from 2/3 to 2/5. Cited: TV = RT times mirror RT. Open, as items a to e in section 6: 6j values for the 9 channels, a twist-weighted chiral transfer, an invariant interaction count compared with the gamma-gamma count 3, Kron-exact transfer on the Bring tower, and the ILP as face-weight positivity. The physical reading is speculative and stays out of proofs.</p>
+<p>Interface for item (f), from the Kirchhoff thread: MathlibExt.Electrical TriLevel, TriLevel.next, TriLevel.towerExact and KronTower.effRes_tower (StellarTower.lean); copy liftLevel from BringLiftedTower.lean for the icosahedron sphere. Two gaps remain. There is no 3D Kennelly lemma: eliminating a tetrahedron centroid gives a K4 mesh, which is exact only with matching edge shares. And nothing links the braid-relation current (electrical_braid in NonabelianKron.lean) to the TL/QTetrahedron side. Also, the tower is over an ordered field; over a ring there are only one-vertex steps.</p>
+<h2>Progress 19:50Z</h2>
+<ul>
+<li><strong>3D Kennelly lemma: proved.</strong> QOU/BraidsAndKnots/StellarTetrahedron.lean, PR to the merge train. <code>star_mesh_equal</code>: a star with n equal legs w reduces to a mesh of conductance w/n (n = 3 is Kennelly's rule, n = 4 the tetrahedron). <code>stellar_tet_exact</code>: the 1→4 refinement (centroid legs w, each of the six edges reduced by w/4) Kron-reduces exactly back to K4 with conductance g. <code>refined_positive</code>: the refinement stays positive for 0 &#x3C; w &#x3C; 4g.</li>
+<li><strong>Consequence.</strong> A q-ball is a triangulated sphere surface with inner tetrahedra. Refining it by 1→3 on faces (Kirchhoff thread, stellar_refine_exact) and 1→4 on cells gives a Kron-exact tower, so effective resistances between old vertices are the same at every level. The photon-to-photon transfer is then well defined at the limit, and the 2–3 move ambiguity is removed by fixing the refinement scheme. Still to check: doing both steps in one level. Cell centroids form an independent set, so eliminate them first, then the face centres. A shared face must be refined identically from both sides.</li>
+<li><strong>The braid-current to TL link exists in the corpus. The earlier "gap" was wrong.</strong> QOU/GrobnerShirshov/ElectricalTL.lean (#10381, thread "Explore braid relations as graph rewrites") shows that the Lam–Pylyavskyy electrical relation u1(a)u2(b)u1(c) = u2(bc/D)u1(D)u2(ab/D), which is the star–triangle (Kron) move, holds in TL3(d) exactly when d = 0, or on the locus D = b. For a = b = c that locus is 1 + d a + a^2 = 0, the uniform Kauffman-bracket crossing. MathlibExt/Electrical/NonabelianKron.lean has <code>electrical_braid</code> (#10404). The Kauffman–Lins recoupling behind the q-tetrahedron 6j lives in the same TL algebra, with d = −(A^2 + A^−2). So braid relation, star–triangle and one Kron step are the same relation on that locus. Next: state it for the QTet face, and check whether the photon colour-2 channel lies on that locus.</li>
+</ul>
+<h2>Review of an external analysis (owner-forwarded, 19:55Z), checked 20:00Z</h2>
+<ul>
+<li>
+<p><strong>(a) The 9-channel matrix is CONFIRMED numerically.</strong> The unitary recoupling matrix for four colour-2 legs, channels {0,2,4}, with d = q + 1/q and Δ2 = d²−1, Δ4 = d⁴−3d²+1:</p>
+<ul>
+<li>U00 = 1/Δ2, U02 = 1/√Δ2, U04 = √Δ4/Δ2;</li>
+<li>U22 = (d²−3)/(d²−2), U24 = −√Δ4/(√Δ2 (d²−2)), U44 = 1/(Δ2 (d²−2)).</li>
+</ul>
+<p>It matches the exact quantum Racah 6j at q = 3/2 and q = 5/4, and U·Uᵀ = I there (/tmp script; port to computations/probes). At d² = 3 the channel U22 vanishes. Next: Lean orthogonality over ℚ(d), with s2² = Δ2 and s4² = Δ4 as hypotheses, so no Real.sqrt is needed.</p>
+</li>
+<li>
+<p><strong>Coupled 1→3 + 1→4 leakage: CORRECT, and standard.</strong> The Schur complement onto the old vertices puts a positive entry between any two old vertices joined through eliminated vertices. When both cells and the shared face are refined, the interior new vertices form one connected set that touches both apexes, so a 4L–4R coupling appears that the original lacks. That refinement is not Kron-exact. Use 1→4 on cells only, or 1→3 on surface faces only.</p>
+</li>
+<li>
+<p><strong>"2–3 move cured by reweighting": WRONG as stated.</strong> Both complexes have the same 5 vertices and no interior vertex. Their response matrices are their Laplacians, and these are equal only if the new axial conductance is 0. Matching the single apex resistance (g0 + 3/2·g' = 3/2) is a tuning of one number, not an invariance. The 2–3 move is not a Kron move.</p>
+</li>
+<li>
+<p><strong>(e) "ILP ⇔ QTet positivity is literal": OVERSTATED.</strong> It is true that the two-row Hecke irreps are the ones that survive in TL, with trunk colour n−2k, so both sides live in the same TL sectors. It is also true that Δc > 0 for real q > 1. But the ILP asks for the signs of characters of specific words, and positive quantum dimensions do not imply those. Plausible route, unproved.</p>
+</li>
+<li>
+<p><strong>(b) twist.</strong> θ_c − θ_c⁻¹ = 0 for generic A only when c = 0: correct. Their θ2 = q², θ4 = q⁶ uses q = A⁴. With θ_c = (−1)^c A^{c(c+2)} the values are A⁸ and A²⁴, so fix one convention before use. The link to writhe in the γγ reduction is [S].</p>
+</li>
+</ul>
+<h2>Progress 20:05Z</h2>
+<ul>
+<li>(a) proved, PR #10439: QOU/BraidsAndKnots/PhotonSixJ.lean. <code>F_sq</code> shows the rational conjugate F = D^(1/2) U D^(-1/2) satisfies F*F = 1 over any field with d^2-1 and d^2-2 nonzero. <code>F_twentytwo_zero</code>: the self-exchange entry is zero iff d^2 = 3. Probe: computations/probes/photon_6j/photon_channels_6j.py. Deep link until per-bean IRIs exist: <a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md">https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md</a></li>
+</ul>
+<h2>Review of second external analysis (q-sphere triangulations, owner-forwarded 20:01Z)</h2>
+<ul>
+<li><strong>Correct.</strong>
+<ul>
+<li>GC(a,b) counts: T = a²+ab+b², V = 10T+2, E = 30T, F = 20T. Chiral iff a ≠ b with b > 0.</li>
+<li>7 = (2+ω)(3−ω) with ω = e^{iπ/3}, and the two factors are coprime conjugates.</li>
+<li><strong>Case A</strong> is right once scaled: fine vertices are (1/z)ℤ[ω] for GC(z) and (1/z̄)ℤ[ω] for GC(z̄). Their intersection is (1/zz̄)(zℤ[ω] ∩ z̄ℤ[ω]) = ℤ[ω], so concentric chiral and mirror spheres share only the 12 icosahedral vertices, with no fine vertex, edge or facet. [L, elementary]</li>
+</ul>
+</li>
+<li><strong>Case B is correct and is the key point.</strong> Suppose two balls meet on a flat face whose fine pattern is chiral in the plane, that is, has no line-reflection symmetry. An isometry that swaps the two sides of the plane restricts to the plane either preserving its orientation (then the 3D map has det −1, so the second ball is the MIRROR) or reversing it (a 3D rotation, which mirrors the planar pattern, so the faces mismatch). Exact facet contact between chiral GC balls therefore forces chiral against anti-chiral, a geometric version of the orientation rule in #10435. For achiral patterns (1→3, 1→4 towers) both cases are allowed. To prove: a 2D lemma on the GC(2,1) face patch.</li>
+<li><strong>Wrong.</strong>
+<ul>
+<li>"GC(2,1) is the snub dodecahedron triangulation" is false. The snub dodecahedron has 60 vertices, 150 edges, 92 faces; the T = 7 geodesic sphere has 72 vertices, 210 edges, 140 triangles (its dual is the Goldberg GP(2,1)).</li>
+<li>The "1→4" of #10438 is the CELL centroid split, not the face-midpoint split (Loop subdivision). The midpoint split joins new midpoints to each other, and it is not known to be Kron-exact; check before use.</li>
+<li>The twist θ2 = q² again uses a variable equal to q² in the QOU convention; see the Conventions section of the options doc.</li>
+</ul>
+</li>
+<li><strong>Overstated [S].</strong>
+<ul>
+<li>"The 3-sheeted Bring cover IS a 3-strand braid state": its monodromy is an S3-valued permutation representation of the 12-punctured sphere. A lift to B3, and hence to the photon, is not canonical.</li>
+<li>The links between the number 7 and Bring's spectrum are numerology.</li>
+</ul>
+</li>
+</ul>
+<h2>Progress 20:12Z (owner: A and B)</h2>
+<p>All in QOU/BraidsAndKnots/QSphereChiralPatch.lean, which builds.</p>
+<ul>
+<li><strong>A. Proved.</strong> The GC(2,1) coarse pattern z Z[w], with z = 2 + w, is invariant under 60-degree rotation (<code>rotation_invariant</code>). Reflection maps it to the mirror pattern zbar Z[w] (<code>conj_maps_to_mirror</code>) and never to itself (<code>not_self_mirror</code>), so the patch is chiral and matches facet for facet only its mirror. Concentric GC(2,1) and GC(1,2) share only the coarse lattice (<code>concentric_only_coarse</code>). Also <code>seven_split</code>: 7 = (2+w)(3-w).</li>
+<li><strong>B. Answered: midpoint 1->4 is NOT Kron-exact.</strong> For two unit triangles sharing an edge, eliminating the 5 midpoints gives the coupling -2/21 between the two non-adjacent apices (<code>midpoint_leak</code>, an exact rational certificate for unit weights). For general positive weights the same holds by M-matrix positivity of the inverse [L, cited]. Use 1->3 face centres or 1->4 cell centroids, whose new vertices are pairwise non-adjacent.</li>
+<li><strong>Photon matrix without division.</strong> <code>M_sq</code>: M^2 = ((d^2-1)(d^2-2))^2 times I, and <code>M_selfadjoint</code>: M D = D M^T. Both hold over any CommRing.</li>
+</ul>
+<h2>Progress 20:18Z</h2>
+<ul>
+<li>#10442 (A, B, CommRing matrix) merged.</li>
+<li><strong>(b) proved</strong>, QOU/BraidsAndKnots/ChiralTwistTransfer.lean. In the Hecke convention, T(q) = F diag(1, q^4, q^12) F has vacuum entry T00(q) = (1/D2)(1/D2 + q^4 + q^12 D4/D2). <code>vacuum_odd_pos</code> shows T00(q) - T00(1/q) > 0 for real q > 1: the transfer is not mirror-symmetric, and handedness passes through the twist.</li>
+<li><strong>Scalene chirality proved</strong>, <code>scalene_not_self_mirror</code>: three distinct edge conductances in cyclic order are not a rotation of their reverse. With <code>glue_cancels_iff</code>, balls whose faces all show the same cyclic labelling from outside can share a face only with their mirror. This gives Case B on an achiral mesh that the Kron tower can refine, which removes the need for GC(2,1).</li>
+<li><strong>Forwarded analysis 20:06Z.</strong>
+<ul>
+<li>Its claim that eliminating the 60 hexavalent vertices of GC(2,1) onto the 12 leaks is correct: they form one connected set touching all 12.</li>
+<li>Its correction that the capped snub dodecahedron (72 vertices, 140 triangles) is combinatorially GC(2,1) is plausible but unchecked.</li>
+<li>Its scalene plus cell-centroid design is sound: the cell 1->4 step leaves boundary faces untouched.</li>
+</ul>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

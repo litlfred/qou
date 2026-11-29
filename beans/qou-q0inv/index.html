@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q0_consistency_audit labels the LIVE canonical q0 as &quot;stale&quot; — and contradicts itself (qou-q0inv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q0inv",
+  "dcterms:title": "q0_consistency_audit labels the LIVE canonical q0 as \"stale\" — and contradicts itself",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T17:25:00Z",
+  "dcterms:modified": "2026-11-15T13:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0inv--q0-consistency-audit-labels-inverted.md"
+  },
+  "dcterms:description": "`computations/audits/q0_consistency_audit.py` scans `computations/**/*.py` and\nflags scripts that hardcode what it calls the \"stale\" q₀. Its committed witness\ncarries three fields that cannot all be true at once:\n\n```\ncanonical_q0_source : \"q_parameter.q_at() / Q_50_DIGIT_STR (proton pin, habiro-refined)\"\nstale_pre_habiro_q0 : \"1.10997858275138080759…\"\ncanonical_proton_q0 : \"1.10997859555733471989…\"\n```\n\nMeasured live:\n\n```\nq_parameter.Q          = 1.1099785827513808\nq_parameter.Q_50_DIGIT = 1.1099785827513808075916690956107688798744991218736\n```\n\n**`Q_50_DIGIT_STR` IS the value the witness labels `stale_pre_habiro_q0`.** The\naudit names that constant as its canonical source and, in the same payload,\ncalls its value stale. The value it calls `canonical_proton_q0` is the one\nAGENTS.md calls the **muon / ideal-CAL-2** pin.\n\nThe docstring says the same thing (lines 6–11): *\"Canonical q₀ is the\nproton-anchored, habiro-refined value C = 1.10997859555733471… (`q_parameter.Q`)\"*\n— `q_parameter.Q` is not that value.\n\n## Why this matters more than a comment typo\n\nThis is a **live tree-scanning audit**. If its labels are inverted, it is\ntelling every agent who runs it to migrate *away* from the pin AGENTS.md makes\ncanonical for all new compute (owner directive 2026-08-07).\n\n## What I did NOT do, and why\n\nI did not flip the labels. Doing so changes what the audit flags across the\nwhole tree — a convention migration, which AGENTS.md scopes as a tracked sweep\nneeding sign-off, not a drive-by inside a drain PR. Same reason `qou-akdup` was\nbeaned rather than fixed.\n\n## A possible innocent reading, to check before flipping\n\nWithin `computations/`, the **muon** pin was historically called \"canonical\"\n(the q0-value-drift audit still buckets 607 muon-pinned fields as `canonical`).\nThis audit may be using that older sense while *also* saying \"proton pin\" — in\nwhich case the fix is to disambiguate the words, not swap the numbers. Either\nway the current payload is self-contradictory.\n\n## Also: the same root/subdir duplication as `qou-akdup`\n\nTwo witnesses, two paths, different payloads:\n\n- `computations/audits/q0-consistency-audit.witness.json` — has all three fields\n- `computations/q0-consistency-audit.witness.json` — has `canonical_q0_source`\n  (without \"habiro-refined\") and **neither** of the two value fields\n\n## Suggested disposition\n\n1. Decide whether the numbers or the words are wrong.\n2. Re-run and re-emit; deprecate the superseded root copy.\n3. Re-check what the audit has been flagging in the meantime — anything it\n   \"migrated\" may have been moved off the canonical pin.\n\nFound while draining tier C (bean `dgpc`), PR #5289.\n\n---\n\n## 2026-08-23 — measured. The arithmetic is RIGHT; the naming and the conclusion are wrong.\n\nI said \"the labels are inverted.\" That was too blunt, and the correction matters\nbecause it changes the fix.\n\n### The audit's empirical claim checks out\n\nIt justifies itself with *\"only C reproduces m_p/m_e to 10 sig-figs.\"* Tested at\n50 dps via `m_μ/m_e = Vol(4₁)/ℏ_q²`:\n\n| | q₀ | `m_μ/m_e` |\n|---|---|---|\n| **M** (audit calls this canonical) | 1.10997859555733471… | **206.768282989** |\n| **A** = `q_parameter.Q` (audit calls this stale) | 1.10997858275138080… | 206.768326371 |\n| CODATA | | 206.7682827 |\n\nM matches to ~10 sig figs; A misses in the 8th digit. **The arithmetic is\ncorrect.** That is not the defect.\n\n### The defect is that M is the MUON pin, not \"the proton-anchored value\"\n\nM is exactly the value obtained by inverting `m_μ/m_e = Vol(4₁)/ℏ_q²` — it\nreproduces the muon ratio *because it is defined by it*. The audit calls it\n*\"the proton-anchored, habiro-refined value (`q_parameter.Q`)\"*, and\n`q_parameter.Q` is **A**, not M.\n\nSo A's 8th-digit miss on `m_μ/m_e` is not staleness. It is the **μ–p substrate\ntension** — the framework's own documented 9.5σ prediction gap (AGENTS.md,\n§q₀ anchor convention). The audit reads a predicted tension as a bug.\n\n### Why this is now urgent rather than cosmetic\n\nRun on current main: **251 hits, 186 \"production-hardcode\"**. The flagged sites\ninclude the canonical constant's **own regression tests**:\n\n```\ntools/qou-substrate/tests/test_codata_table.py:112\n    assert repr(constants.Q) == \"1.1099785827513808\"\ntools/qou-substrate/tests/test_vol_4_1_exact.py:48\n    assert C.Q == 1.1099785827513808\ntools/qou-substrate/tests/test_q0_anchor.py:248,318\n    b.add_data(\"q0\", \"1.1099785827513808075916690956107688798744991218736\")\n```\n\nActing on those flags means editing the tests that pin `q_parameter.Q` to its\ncorrect value — i.e. changing them to assert the muon value. The audit is\ntelling agents to migrate 186 production sites **off** the pin the 2026-08-07\nowner directive makes canonical for all new compute.\n\n### So the fix is naming + conclusion, not the numbers\n\n1. Rename: M is the **ideal-CAL-2 / muon** pin, not \"proton-anchored\".\n2. Reverse the verdict: hardcoding **A** is *correct* under the owner directive.\n   What deserves flagging is hardcoding **either** value instead of importing\n   `q_parameter` — a different and much smaller finding.\n3. Re-check what it has flagged historically; anything \"migrated\" on its advice\n   may have been moved off the canonical pin.\n\nStill not applied here — this is a policy inversion in a tree-wide audit and\nwants owner sign-off, not a drive-by. But the decision no longer needs guessing:\nthe numbers are right, the words and the conclusion are not.\n\n---\n\n## Addendum — the glob-hazard survey, and a number I withdrew\n\nHaving found four instances of \"audit tool's repo-wide glob picks up files it\nshould not\", I surveyed the audit layer for the same class. **Two corrections\nto my own framing came out of it, and the second reverses the emphasis.**\n\n### 1. I withdrew a \"55 exposed tools\" figure\n\nA regex heuristic (`parents[\\d]|parent.parent`) counted 61 globs as\n\"repo-rooted\", of which 55 lacked a `.claude` exclusion. That number is\n**unsound and is not claimed**: from `computations/audits/x.py`,\n`parent.parent` resolves to `computations/`, **not** the repo root. The\nheuristic conflates the two, which is precisely the distinction that decides\nwhether a glob can see `.claude/` at all. Publishing it would have been the\nover-fire class this bean is otherwise about.\n\n### 2. The two hazards are not equally live — and the one I emphasised is the weaker\n\n| | status | scope |\n|---|---|---|\n| `.claude/worktrees/` | **ABSENT in a fresh container** | only bites a session that spawned sub-agent worktrees |\n| `computations/_deprecated/` | **PRESENT, 893 entries** | every checkout, always |\n\nAll four instances I found were in a container carrying five stale sub-agent\nworktrees. A fresh clone has none — so the `.claude` exclusion is **defensive\nand conditional**, not a standing defect in 55 tools.\n\n`_deprecated/` is the opposite: 893 retired copies sitting in-tree in every\ncheckout, reachable by any repo-wide name-match glob. From the survey,\n**roughly 9 of ~32 audit tools with globs carry no `_deprecated` exclusion** —\nincluding `ab_methodology_metrics`, `content_block_label_audit`,\n`field_typeclass_audit`, `lean_ref_resolution_audit`,\n`q0_declared_vs_recorded_sweep`, `q0_producer_pin_classifier`,\n`tnjb_stale_stamp_migrate`.\n\nThat is the always-live exposure, and it is the one worth draining. It is also\nthe exact shape of the `resolve()` bug fixed in #5289: a live producer with a\n`_deprecated` twin resolved to `None` because a uniqueness test counted both.\n\n**Not claimed:** that those ~9 are currently producing wrong answers. Whether a\nmissing exclusion *bites* depends on the glob's root and on whether a name\ncollides with a retired copy — that needs per-tool measurement, which this\naddendum does not do.\n\n---\n\n## Drain result — 2 resolvers fixed, 3 misresolutions measured\n\nFollowed the addendum's own recommendation. The `_deprecated` surface is **37\ncollisions**, not 890 files; of the 8 colliding `.py`, `__init__.py` is a\npackage marker, leaving **7 substantive**.\n\n**Enumeration vs resolution.** Six unguarded tools only `rglob(\"*.ext\")` —\nretired files show up as extra findings, a mild problem. **Two** do bare-name\nresolution unguarded, which can return the *wrong file*:\n\n- `audits/q0_producer_pin_classifier.py:168` — `REPO.rglob(script_name)`\n- `audits/tnjb_stale_stamp_migrate.py:160` — `REPO.rglob(sp.name)`\n\nBoth sort `(computations-first, fewest parts)` and take `hits[0]` — which\n**ties** when the live copy is as deeply nested as the retired one.\n\n**Replaying that exact tie-break: 3 of 7 pick `_deprecated/`** —\n`path_b_habiro_mass_probe`, `rho_k_markov_multiplicativity_probe`,\n`term5_aK_audit`. The other four are correct *only* because their live copy is\none level shallower; neither tool intends that.\n\n`rho_k_markov_multiplicativity_probe.py` is the same file that broke\n`witness_producer_executes_audit.resolve()` in #5289 — **third tool, same\ncollision**, because the fix keeps being applied per-tool rather than centrally.\n\nFixed both. Verified all three now resolve live.\n\n**Not claimed:** that the misresolutions produced wrong committed output — that\nneeds a per-tool re-run and diff.\n\n### Worth doing centrally\n\nThree tools have now needed the same one-line guard. A shared\n`resolve_producer(name)` helper — excluding `_deprecated`, `.claude`, `.git`,\n`node_modules` — would end the recurrence. Not attempted here.\n\n## Closed 2026-11-15 (owner tap, precision epic triage)\n\nBoth misresolving audits were fixed and checked to resolve the live copy. Follow-up idea, not a defect: a shared resolve_producer(name) helper that excludes _deprecated, .claude, .git and node_modules, so the one-line guard stops being re-applied per tool."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-q0inv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q0_consistency_audit labels the LIVE canonical q0 as &quot;stale&quot; — and contradicts itself</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0inv--q0-consistency-audit-labels-inverted.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q0inv--q0-consistency-audit-labels-inverted.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q0inv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T17:25:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>computations/audits/q0_consistency_audit.py</code> scans <code>computations/**/*.py</code> and
+flags scripts that hardcode what it calls the "stale" q₀. Its committed witness
+carries three fields that cannot all be true at once:</p>
+<pre><code>canonical_q0_source : "q_parameter.q_at() / Q_50_DIGIT_STR (proton pin, habiro-refined)"
+stale_pre_habiro_q0 : "1.10997858275138080759…"
+canonical_proton_q0 : "1.10997859555733471989…"
+</code></pre>
+<p>Measured live:</p>
+<pre><code>q_parameter.Q          = 1.1099785827513808
+q_parameter.Q_50_DIGIT = 1.1099785827513808075916690956107688798744991218736
+</code></pre>
+<p><strong><code>Q_50_DIGIT_STR</code> IS the value the witness labels <code>stale_pre_habiro_q0</code>.</strong> The
+audit names that constant as its canonical source and, in the same payload,
+calls its value stale. The value it calls <code>canonical_proton_q0</code> is the one
+AGENTS.md calls the <strong>muon / ideal-CAL-2</strong> pin.</p>
+<p>The docstring says the same thing (lines 6–11): <em>"Canonical q₀ is the
+proton-anchored, habiro-refined value C = 1.10997859555733471… (<code>q_parameter.Q</code>)"</em>
+— <code>q_parameter.Q</code> is not that value.</p>
+<h2>Why this matters more than a comment typo</h2>
+<p>This is a <strong>live tree-scanning audit</strong>. If its labels are inverted, it is
+telling every agent who runs it to migrate <em>away</em> from the pin AGENTS.md makes
+canonical for all new compute (owner directive 2026-08-07).</p>
+<h2>What I did NOT do, and why</h2>
+<p>I did not flip the labels. Doing so changes what the audit flags across the
+whole tree — a convention migration, which AGENTS.md scopes as a tracked sweep
+needing sign-off, not a drive-by inside a drain PR. Same reason <code>qou-akdup</code> was
+beaned rather than fixed.</p>
+<h2>A possible innocent reading, to check before flipping</h2>
+<p>Within <code>computations/</code>, the <strong>muon</strong> pin was historically called "canonical"
+(the q0-value-drift audit still buckets 607 muon-pinned fields as <code>canonical</code>).
+This audit may be using that older sense while <em>also</em> saying "proton pin" — in
+which case the fix is to disambiguate the words, not swap the numbers. Either
+way the current payload is self-contradictory.</p>
+<h2>Also: the same root/subdir duplication as <code>qou-akdup</code></h2>
+<p>Two witnesses, two paths, different payloads:</p>
+<ul>
+<li><code>computations/audits/q0-consistency-audit.witness.json</code> — has all three fields</li>
+<li><code>computations/q0-consistency-audit.witness.json</code> — has <code>canonical_q0_source</code>
+(without "habiro-refined") and <strong>neither</strong> of the two value fields</li>
+</ul>
+<h2>Suggested disposition</h2>
+<ol>
+<li>Decide whether the numbers or the words are wrong.</li>
+<li>Re-run and re-emit; deprecate the superseded root copy.</li>
+<li>Re-check what the audit has been flagging in the meantime — anything it
+"migrated" may have been moved off the canonical pin.</li>
+</ol>
+<p>Found while draining tier C (bean <code>dgpc</code>), PR #5289.</p>
+<hr>
+<h2>2026-08-23 — measured. The arithmetic is RIGHT; the naming and the conclusion are wrong.</h2>
+<p>I said "the labels are inverted." That was too blunt, and the correction matters
+because it changes the fix.</p>
+<h3>The audit's empirical claim checks out</h3>
+<p>It justifies itself with <em>"only C reproduces m_p/m_e to 10 sig-figs."</em> Tested at
+50 dps via <code>m_μ/m_e = Vol(4₁)/ℏ_q²</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>q₀</th>
+<th><code>m_μ/m_e</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M</strong> (audit calls this canonical)</td>
+<td>1.10997859555733471…</td>
+<td><strong>206.768282989</strong></td>
+</tr>
+<tr>
+<td><strong>A</strong> = <code>q_parameter.Q</code> (audit calls this stale)</td>
+<td>1.10997858275138080…</td>
+<td>206.768326371</td>
+</tr>
+<tr>
+<td>CODATA</td>
+<td></td>
+<td>206.7682827</td>
+</tr>
+</tbody>
+</table>
+<p>M matches to ~10 sig figs; A misses in the 8th digit. <strong>The arithmetic is
+correct.</strong> That is not the defect.</p>
+<h3>The defect is that M is the MUON pin, not "the proton-anchored value"</h3>
+<p>M is exactly the value obtained by inverting <code>m_μ/m_e = Vol(4₁)/ℏ_q²</code> — it
+reproduces the muon ratio <em>because it is defined by it</em>. The audit calls it
+<em>"the proton-anchored, habiro-refined value (<code>q_parameter.Q</code>)"</em>, and
+<code>q_parameter.Q</code> is <strong>A</strong>, not M.</p>
+<p>So A's 8th-digit miss on <code>m_μ/m_e</code> is not staleness. It is the <strong>μ–p substrate
+tension</strong> — the framework's own documented 9.5σ prediction gap (AGENTS.md,
+§q₀ anchor convention). The audit reads a predicted tension as a bug.</p>
+<h3>Why this is now urgent rather than cosmetic</h3>
+<p>Run on current main: <strong>251 hits, 186 "production-hardcode"</strong>. The flagged sites
+include the canonical constant's <strong>own regression tests</strong>:</p>
+<pre><code>tools/qou-substrate/tests/test_codata_table.py:112
+    assert repr(constants.Q) == "1.1099785827513808"
+tools/qou-substrate/tests/test_vol_4_1_exact.py:48
+    assert C.Q == 1.1099785827513808
+tools/qou-substrate/tests/test_q0_anchor.py:248,318
+    b.add_data("q0", "1.1099785827513808075916690956107688798744991218736")
+</code></pre>
+<p>Acting on those flags means editing the tests that pin <code>q_parameter.Q</code> to its
+correct value — i.e. changing them to assert the muon value. The audit is
+telling agents to migrate 186 production sites <strong>off</strong> the pin the 2026-08-07
+owner directive makes canonical for all new compute.</p>
+<h3>So the fix is naming + conclusion, not the numbers</h3>
+<ol>
+<li>Rename: M is the <strong>ideal-CAL-2 / muon</strong> pin, not "proton-anchored".</li>
+<li>Reverse the verdict: hardcoding <strong>A</strong> is <em>correct</em> under the owner directive.
+What deserves flagging is hardcoding <strong>either</strong> value instead of importing
+<code>q_parameter</code> — a different and much smaller finding.</li>
+<li>Re-check what it has flagged historically; anything "migrated" on its advice
+may have been moved off the canonical pin.</li>
+</ol>
+<p>Still not applied here — this is a policy inversion in a tree-wide audit and
+wants owner sign-off, not a drive-by. But the decision no longer needs guessing:
+the numbers are right, the words and the conclusion are not.</p>
+<hr>
+<h2>Addendum — the glob-hazard survey, and a number I withdrew</h2>
+<p>Having found four instances of "audit tool's repo-wide glob picks up files it
+should not", I surveyed the audit layer for the same class. <strong>Two corrections
+to my own framing came out of it, and the second reverses the emphasis.</strong></p>
+<h3>1. I withdrew a "55 exposed tools" figure</h3>
+<p>A regex heuristic (<code>parents[\d]|parent.parent</code>) counted 61 globs as
+"repo-rooted", of which 55 lacked a <code>.claude</code> exclusion. That number is
+<strong>unsound and is not claimed</strong>: from <code>computations/audits/x.py</code>,
+<code>parent.parent</code> resolves to <code>computations/</code>, <strong>not</strong> the repo root. The
+heuristic conflates the two, which is precisely the distinction that decides
+whether a glob can see <code>.claude/</code> at all. Publishing it would have been the
+over-fire class this bean is otherwise about.</p>
+<h3>2. The two hazards are not equally live — and the one I emphasised is the weaker</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>status</th>
+<th>scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.claude/worktrees/</code></td>
+<td><strong>ABSENT in a fresh container</strong></td>
+<td>only bites a session that spawned sub-agent worktrees</td>
+</tr>
+<tr>
+<td><code>computations/_deprecated/</code></td>
+<td><strong>PRESENT, 893 entries</strong></td>
+<td>every checkout, always</td>
+</tr>
+</tbody>
+</table>
+<p>All four instances I found were in a container carrying five stale sub-agent
+worktrees. A fresh clone has none — so the <code>.claude</code> exclusion is <strong>defensive
+and conditional</strong>, not a standing defect in 55 tools.</p>
+<p><code>_deprecated/</code> is the opposite: 893 retired copies sitting in-tree in every
+checkout, reachable by any repo-wide name-match glob. From the survey,
+<strong>roughly 9 of ~32 audit tools with globs carry no <code>_deprecated</code> exclusion</strong> —
+including <code>ab_methodology_metrics</code>, <code>content_block_label_audit</code>,
+<code>field_typeclass_audit</code>, <code>lean_ref_resolution_audit</code>,
+<code>q0_declared_vs_recorded_sweep</code>, <code>q0_producer_pin_classifier</code>,
+<code>tnjb_stale_stamp_migrate</code>.</p>
+<p>That is the always-live exposure, and it is the one worth draining. It is also
+the exact shape of the <code>resolve()</code> bug fixed in #5289: a live producer with a
+<code>_deprecated</code> twin resolved to <code>None</code> because a uniqueness test counted both.</p>
+<p><strong>Not claimed:</strong> that those ~9 are currently producing wrong answers. Whether a
+missing exclusion <em>bites</em> depends on the glob's root and on whether a name
+collides with a retired copy — that needs per-tool measurement, which this
+addendum does not do.</p>
+<hr>
+<h2>Drain result — 2 resolvers fixed, 3 misresolutions measured</h2>
+<p>Followed the addendum's own recommendation. The <code>_deprecated</code> surface is <strong>37
+collisions</strong>, not 890 files; of the 8 colliding <code>.py</code>, <code>__init__.py</code> is a
+package marker, leaving <strong>7 substantive</strong>.</p>
+<p><strong>Enumeration vs resolution.</strong> Six unguarded tools only <code>rglob("*.ext")</code> —
+retired files show up as extra findings, a mild problem. <strong>Two</strong> do bare-name
+resolution unguarded, which can return the <em>wrong file</em>:</p>
+<ul>
+<li><code>audits/q0_producer_pin_classifier.py:168</code> — <code>REPO.rglob(script_name)</code></li>
+<li><code>audits/tnjb_stale_stamp_migrate.py:160</code> — <code>REPO.rglob(sp.name)</code></li>
+</ul>
+<p>Both sort <code>(computations-first, fewest parts)</code> and take <code>hits[0]</code> — which
+<strong>ties</strong> when the live copy is as deeply nested as the retired one.</p>
+<p><strong>Replaying that exact tie-break: 3 of 7 pick <code>_deprecated/</code></strong> —
+<code>path_b_habiro_mass_probe</code>, <code>rho_k_markov_multiplicativity_probe</code>,
+<code>term5_aK_audit</code>. The other four are correct <em>only</em> because their live copy is
+one level shallower; neither tool intends that.</p>
+<p><code>rho_k_markov_multiplicativity_probe.py</code> is the same file that broke
+<code>witness_producer_executes_audit.resolve()</code> in #5289 — <strong>third tool, same
+collision</strong>, because the fix keeps being applied per-tool rather than centrally.</p>
+<p>Fixed both. Verified all three now resolve live.</p>
+<p><strong>Not claimed:</strong> that the misresolutions produced wrong committed output — that
+needs a per-tool re-run and diff.</p>
+<h3>Worth doing centrally</h3>
+<p>Three tools have now needed the same one-line guard. A shared
+<code>resolve_producer(name)</code> helper — excluding <code>_deprecated</code>, <code>.claude</code>, <code>.git</code>,
+<code>node_modules</code> — would end the recurrence. Not attempted here.</p>
+<h2>Closed 2026-11-15 (owner tap, precision epic triage)</h2>
+<p>Both misresolving audits were fixed and checked to resolve the live copy. Follow-up idea, not a defect: a shared resolve_producer(name) helper that excludes _deprecated, .claude, .git and node_modules, so the one-line guard stops being re-applied per tool.</p>
+
+</section>
+</body>
+</html>

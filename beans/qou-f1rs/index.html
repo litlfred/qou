@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 bare producers the qou-4un2 AST migration cannot handle: 3 inline dict literals at the write site, 2 with no write call (qou-f1rs)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f1rs",
+  "dcterms:title": "5 bare producers the qou-4un2 AST migration cannot handle: 3 inline dict literals at the write site, 2 with no write call",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T20:19:49Z",
+  "dcterms:modified": "2026-11-29T10:14:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f1rs--5-bare-producers-the-qou-4un2-ast-migration-cannot.md"
+  },
+  "dcterms:description": "## Context\n\n`scripts/migrate_bare_producer_provenance.py` stamps provenance on the bare\nproducers by inserting, immediately before the write statement:\n\n    WitnessBuilder.stamp_staleness_metadata(\n        <payload>, script_path=__file__, q0_anchor=<None|False>)\n\nIt planned 282 of the 287 and applied them. These 5 are the remainder, held\nback deliberately rather than force-fitted.\n\n## The 5, by cause\n\n### A. Payload is an inline dict literal at the write site (3)\n\n    computations/bar_pairing_binding_observable.py\n    computations/codata_truncation_audit.py\n    computations/audits/witness_producer_executes_audit.py\n\nShape:\n\n    out.write_text(json.dumps({ ... }))\n\nThere is no variable to stamp. Fixing one means binding the literal to a name\nfirst:\n\n    payload = { ... }\n    WitnessBuilder.stamp_staleness_metadata(payload, script_path=__file__, ...)\n    out.write_text(json.dumps(payload))\n\nThat is a real edit to the producer's structure rather than an insertion, so it\nis three hand edits, not a pass. `bar_pairing_binding_observable.py` writes\nTWO witnesses (a `legacy` path and an `out` path), so it needs both sites done\nand is the least trivial of the three.\n\n### B. No `json.dump` / `write_text` call the AST can find (2)\n\n    computations/derived_masses.py\n    computations/per_irrep_pole_proton_h3.py\n\nNot yet diagnosed. Both contain the string `json.dump` in `code_only`'d source\n-- that is how they entered the population -- so the write is presumably\nreached through a shape the finder does not model (a helper it calls, a write\ninside a comprehension or a `try`, or an assignment rather than a bare `Expr`).\n\nWorth diagnosing before hand-editing: if it is a *shape*, the finder should\nlearn it and the fix is one more case in the planner rather than two manual\nedits. The BinOp case earlier in this migration was exactly that, and modelling\nit recovered 78 files.\n\n**`per_irrep_pole_proton_h3.py` is a special case regardless**: it is one of the\ntwo producers bean `qou-okl8` is about (two producers writing one witness name\nwith different schemas), and `_check_producer_takeover` guards it. Read that\nbean before touching it -- a naive stamp could interact with the takeover guard.\n\n## Why this is not urgent\n\nThe guard merged in #5883 already prevents a re-run of any of these five from\nDELETING provenance a downstream pass added, because it keys on the file rather\nthan the producer. What is missing is only that they do not yet emit their own.\nSo this is drain, not containment.\n\n## Next step\n\n1. Diagnose the 2 in class B: is it one unmodelled shape, or two one-offs? If\n   one shape, extend the planner instead of hand-editing.\n2. Hand-edit the 3 in class A, `bar_pairing_binding_observable.py` last since\n   it has two write sites.\n3. Re-run the planner; it should report 0 remaining.\n\n\n---\n\n## CORRECTED 2026-08-28 -- both of the \"class B\" entries were mine, not the corpus's\n\nThis bean said the 2 class-B producers were reached \"through a shape the finder\ndoes not model\" and suggested extending the planner. **That diagnosis was a\nguess and it is wrong.** Neither file writes a witness at all:\n\n* `computations/derived_masses.py` has **no** `json.dump` / `write_text` to a\n  witness. It READS three (`_Q_PINNING_WITNESS`, `_BETA_DECAY_WITNESS`,\n  `_FREE_NEUTRON_WITNESS`) and prints a summary to stdout. It entered the\n  population because `free-neutron-decay.witness.json` records\n  `scriptFile: derived_masses.py` -- naming a **consumer**. The real producer is\n  `computations/free-neutron-decay.py`, a bare `json.dump` at line 535.\n* `computations/per_irrep_pole_proton_h3.py` has **zero** write calls of any\n  kind. It is a 98-line shim that delegates to `per_irrep_pole_atom.run_atom`,\n  and `per_irrep_pole_atom.py` does use `WitnessBuilder`. The witness's\n  `scriptFile` is the attribution from before the `qou-okl8` consolidation. Its\n  own docstring says the two witnesses now record\n  `scriptFile: per_irrep_pole_atom.py`.\n\nSo the remaining genuine bare producers in that pass were **3, not 5** -- all\nclass A (inline dict at the write site).\n\n## The finding underneath, which is much larger than these two\n\nBoth false positives have the same root cause, and chasing it showed the\n**population itself was built the wrong way round**.\n\nThe first pass was WITNESS-FIRST: walk every `*.witness.json`, read `scriptFile`,\nresolve to a producer. That can only ever see a producer some witness *names*,\nso it misses three classes:\n\n1. **A witness with no provenance field at all.** Nothing to resolve, producer\n   invisible. **248 of 2842 witnesses (8.7 %) are in exactly this state** -- so\n   the scan is blindest to precisely the defect this bean is about.\n2. **A witness whose `scriptFile` names the wrong file** (free-neutron-decay).\n3. **A witness naming a shim** whose write is delegated (per_irrep_pole_proton_h3).\n\nWRITER-FIRST is the correct construction: walk every `computations/**/*.py`,\nkeep those with a witness write and no `WitnessBuilder`. It asks the actual\nquestion and depends on no witness field. Measured: it finds **287 more bare\nproducers, disjoint from the 282 already migrated** -- the first pass\nundercounted by ~48 %.\n\n`--scan {writer,witness}` now selects; `writer` is the default and `witness`\nexists only to reproduce the first pass.\n\n## Two further planner defects the second pass exposed\n\n* **Payload type was never checked.** `stamp_staleness_metadata` does\n  `payload[\"scriptHash\"] = ...`, so a non-dict raises `TypeError` at run time.\n  13 producers bind the write payload to a **list** and 8 more to a string /\n  bytes / opaque call -- a file that merely READS a witness passes a \"mentions\n  `.witness.json`\" filter while its `write_text` emits markdown or a text\n  report. Stamping those 21 would have broken 21 working scripts. Gated by\n  `payload_is_dict`.\n* **The gate has to be nearest-preceding, not any-binding.** `out = []` (an\n  accumulator in an earlier function) then `out = {...}` (the witness) is a\n  common idiom here -- 11 of the 13 list-bound payloads look like that. An\n  \"any binding is a dict\" test passes them for the right reason by accident and\n  would equally pass the reverse order, where the live value really is a list.\n\n## Live remainder after the second pass\n\n* **30 inline-dict producers** (3 from pass 1 + 27 from pass 2). Still a\n  different migration: the literal must be bound to a name first, so it is a\n  structural edit per file rather than an insertion.\n* **10 non-dict payloads**, correctly excluded. Most are not witness producers\n  at all (they write `.md` / text) and should be dropped from the population\n  rather than stamped; `doorv_barparity_guardrail.py` (`witness` bound to a\n  call) is the one worth a look.\n\n## Method note\n\nThe two false positives here, and the two \"payload never assigned\" false\npositives in the verification pass (both were tuple unpacking, which a\n`targets[0]` test cannot see), were all **measurement bugs, not corpus\ndefects**. Every one was found by checking the finding rather than reporting\nit. Diagnose before extending the tool.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): The bean's 5 are resolved: class A (bar_pairing_binding_observable.py x2, codata_truncation_audit.py, witness_producer_executes_audit.py) call stamp_staleness_metadata, and class B was a misdiagnosis, corrected in the bean. But 'migrate_bare_producer_provenance.py --dry-run' now finds 308 bare producers: 239 transformable, 53 inline-dict.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-f1rs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>5 bare producers the qou-4un2 AST migration cannot handle: 3 inline dict literals at the write site, 2 with no write call</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f1rs--5-bare-producers-the-qou-4un2-ast-migration-cannot.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-f1rs--5-bare-producers-the-qou-4un2-ast-migration-cannot.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-f1rs</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-28T20:19:49Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:14:58Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Context</h2>
+<p><code>scripts/migrate_bare_producer_provenance.py</code> stamps provenance on the bare
+producers by inserting, immediately before the write statement:</p>
+<pre><code>WitnessBuilder.stamp_staleness_metadata(
+    &#x3C;payload>, script_path=__file__, q0_anchor=&#x3C;None|False>)
+</code></pre>
+<p>It planned 282 of the 287 and applied them. These 5 are the remainder, held
+back deliberately rather than force-fitted.</p>
+<h2>The 5, by cause</h2>
+<h3>A. Payload is an inline dict literal at the write site (3)</h3>
+<pre><code>computations/bar_pairing_binding_observable.py
+computations/codata_truncation_audit.py
+computations/audits/witness_producer_executes_audit.py
+</code></pre>
+<p>Shape:</p>
+<pre><code>out.write_text(json.dumps({ ... }))
+</code></pre>
+<p>There is no variable to stamp. Fixing one means binding the literal to a name
+first:</p>
+<pre><code>payload = { ... }
+WitnessBuilder.stamp_staleness_metadata(payload, script_path=__file__, ...)
+out.write_text(json.dumps(payload))
+</code></pre>
+<p>That is a real edit to the producer's structure rather than an insertion, so it
+is three hand edits, not a pass. <code>bar_pairing_binding_observable.py</code> writes
+TWO witnesses (a <code>legacy</code> path and an <code>out</code> path), so it needs both sites done
+and is the least trivial of the three.</p>
+<h3>B. No <code>json.dump</code> / <code>write_text</code> call the AST can find (2)</h3>
+<pre><code>computations/derived_masses.py
+computations/per_irrep_pole_proton_h3.py
+</code></pre>
+<p>Not yet diagnosed. Both contain the string <code>json.dump</code> in <code>code_only</code>'d source
+-- that is how they entered the population -- so the write is presumably
+reached through a shape the finder does not model (a helper it calls, a write
+inside a comprehension or a <code>try</code>, or an assignment rather than a bare <code>Expr</code>).</p>
+<p>Worth diagnosing before hand-editing: if it is a <em>shape</em>, the finder should
+learn it and the fix is one more case in the planner rather than two manual
+edits. The BinOp case earlier in this migration was exactly that, and modelling
+it recovered 78 files.</p>
+<p><strong><code>per_irrep_pole_proton_h3.py</code> is a special case regardless</strong>: it is one of the
+two producers bean <code>qou-okl8</code> is about (two producers writing one witness name
+with different schemas), and <code>_check_producer_takeover</code> guards it. Read that
+bean before touching it -- a naive stamp could interact with the takeover guard.</p>
+<h2>Why this is not urgent</h2>
+<p>The guard merged in #5883 already prevents a re-run of any of these five from
+DELETING provenance a downstream pass added, because it keys on the file rather
+than the producer. What is missing is only that they do not yet emit their own.
+So this is drain, not containment.</p>
+<h2>Next step</h2>
+<ol>
+<li>Diagnose the 2 in class B: is it one unmodelled shape, or two one-offs? If
+one shape, extend the planner instead of hand-editing.</li>
+<li>Hand-edit the 3 in class A, <code>bar_pairing_binding_observable.py</code> last since
+it has two write sites.</li>
+<li>Re-run the planner; it should report 0 remaining.</li>
+</ol>
+<hr>
+<h2>CORRECTED 2026-08-28 -- both of the "class B" entries were mine, not the corpus's</h2>
+<p>This bean said the 2 class-B producers were reached "through a shape the finder
+does not model" and suggested extending the planner. <strong>That diagnosis was a
+guess and it is wrong.</strong> Neither file writes a witness at all:</p>
+<ul>
+<li><code>computations/derived_masses.py</code> has <strong>no</strong> <code>json.dump</code> / <code>write_text</code> to a
+witness. It READS three (<code>_Q_PINNING_WITNESS</code>, <code>_BETA_DECAY_WITNESS</code>,
+<code>_FREE_NEUTRON_WITNESS</code>) and prints a summary to stdout. It entered the
+population because <code>free-neutron-decay.witness.json</code> records
+<code>scriptFile: derived_masses.py</code> -- naming a <strong>consumer</strong>. The real producer is
+<code>computations/free-neutron-decay.py</code>, a bare <code>json.dump</code> at line 535.</li>
+<li><code>computations/per_irrep_pole_proton_h3.py</code> has <strong>zero</strong> write calls of any
+kind. It is a 98-line shim that delegates to <code>per_irrep_pole_atom.run_atom</code>,
+and <code>per_irrep_pole_atom.py</code> does use <code>WitnessBuilder</code>. The witness's
+<code>scriptFile</code> is the attribution from before the <code>qou-okl8</code> consolidation. Its
+own docstring says the two witnesses now record
+<code>scriptFile: per_irrep_pole_atom.py</code>.</li>
+</ul>
+<p>So the remaining genuine bare producers in that pass were <strong>3, not 5</strong> -- all
+class A (inline dict at the write site).</p>
+<h2>The finding underneath, which is much larger than these two</h2>
+<p>Both false positives have the same root cause, and chasing it showed the
+<strong>population itself was built the wrong way round</strong>.</p>
+<p>The first pass was WITNESS-FIRST: walk every <code>*.witness.json</code>, read <code>scriptFile</code>,
+resolve to a producer. That can only ever see a producer some witness <em>names</em>,
+so it misses three classes:</p>
+<ol>
+<li><strong>A witness with no provenance field at all.</strong> Nothing to resolve, producer
+invisible. <strong>248 of 2842 witnesses (8.7 %) are in exactly this state</strong> -- so
+the scan is blindest to precisely the defect this bean is about.</li>
+<li><strong>A witness whose <code>scriptFile</code> names the wrong file</strong> (free-neutron-decay).</li>
+<li><strong>A witness naming a shim</strong> whose write is delegated (per_irrep_pole_proton_h3).</li>
+</ol>
+<p>WRITER-FIRST is the correct construction: walk every <code>computations/**/*.py</code>,
+keep those with a witness write and no <code>WitnessBuilder</code>. It asks the actual
+question and depends on no witness field. Measured: it finds <strong>287 more bare
+producers, disjoint from the 282 already migrated</strong> -- the first pass
+undercounted by ~48 %.</p>
+<p><code>--scan {writer,witness}</code> now selects; <code>writer</code> is the default and <code>witness</code>
+exists only to reproduce the first pass.</p>
+<h2>Two further planner defects the second pass exposed</h2>
+<ul>
+<li><strong>Payload type was never checked.</strong> <code>stamp_staleness_metadata</code> does
+<code>payload["scriptHash"] = ...</code>, so a non-dict raises <code>TypeError</code> at run time.
+13 producers bind the write payload to a <strong>list</strong> and 8 more to a string /
+bytes / opaque call -- a file that merely READS a witness passes a "mentions
+<code>.witness.json</code>" filter while its <code>write_text</code> emits markdown or a text
+report. Stamping those 21 would have broken 21 working scripts. Gated by
+<code>payload_is_dict</code>.</li>
+<li><strong>The gate has to be nearest-preceding, not any-binding.</strong> <code>out = []</code> (an
+accumulator in an earlier function) then <code>out = {...}</code> (the witness) is a
+common idiom here -- 11 of the 13 list-bound payloads look like that. An
+"any binding is a dict" test passes them for the right reason by accident and
+would equally pass the reverse order, where the live value really is a list.</li>
+</ul>
+<h2>Live remainder after the second pass</h2>
+<ul>
+<li><strong>30 inline-dict producers</strong> (3 from pass 1 + 27 from pass 2). Still a
+different migration: the literal must be bound to a name first, so it is a
+structural edit per file rather than an insertion.</li>
+<li><strong>10 non-dict payloads</strong>, correctly excluded. Most are not witness producers
+at all (they write <code>.md</code> / text) and should be dropped from the population
+rather than stamped; <code>doorv_barparity_guardrail.py</code> (<code>witness</code> bound to a
+call) is the one worth a look.</li>
+</ul>
+<h2>Method note</h2>
+<p>The two false positives here, and the two "payload never assigned" false
+positives in the verification pass (both were tuple unpacking, which a
+<code>targets[0]</code> test cannot see), were all <strong>measurement bugs, not corpus
+defects</strong>. Every one was found by checking the finding rather than reporting
+it. Diagnose before extending the tool.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): The bean's 5 are resolved: class A (bar_pairing_binding_observable.py x2, codata_truncation_audit.py, witness_producer_executes_audit.py) call stamp_staleness_metadata, and class B was a misdiagnosis, corrected in the bean. But 'migrate_bare_producer_provenance.py --dry-run' now finds 308 bare producers: 239 transformable, 53 inline-dict.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

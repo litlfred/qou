@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bsgu",
+  "dcterms:title": "Cross the E_unit bridge: open-bond/loop dichotomy (Lean) + scale-free structural argument",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T11:39:19Z",
+  "dcterms:modified": "2026-07-07T11:45:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../il97/",
+    "dcterms:identifier": "il97",
+    "dcterms:title": "Session: norm-mass-binding-gap — post-reset workplan 2026-07-06 (branch restarted from main)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bsgu--cross-the-e-unit-bridge-open-bondloop-dichotomy-le.md"
+  },
+  "dcterms:description": "2026-07-07 DONE (PR pending). Bridge crossed as far as honest:\nPOSITIVE (Lean, sorry-free): open-bond/loop dichotomy — ssMatrix_trace_zero\n+ ss_det_no_linear_term prove det(1+gM)=1+g²det M (no linear term, M\ntraceless). The deuteron = 1 open pn bond → O(g) linear (5g, matches AME);\nthe closed loop → O(g²) det (0.93, under-binds). Explains WHY linear beats\ndet; upgrades the law from asserted → physically-motivated (g-order derived).\nLIMIT (scope-a): exchange sector is scale-free; nearest canonical E_unit\ncandidate is 2m_e at +2.6% (6× the law's 0.41% residual). Unit NOT\ninternally derivable. Linear law = physically-motivated near-match w/\nexternal unit. Remaining routes: external ~1 MeV scale (framework lacks) or\nA-flattened counit (§2f). Written §2h. NOT a (b) impossibility."
+}

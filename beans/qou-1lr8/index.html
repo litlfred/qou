@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-operator H_9 extracts: precision_tier float64 — and the two wrong reachability answers I gave first (qou-1lr8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1lr8",
+  "dcterms:title": "A-operator H_9 extracts: precision_tier float64 — and the two wrong reachability answers I gave first",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T07:32:44Z",
+  "dcterms:modified": "2026-11-29T10:24:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1lr8--a-operator-h-9-extracts-precision-tier-float64-and.md"
+  },
+  "dcterms:description": "## The question\n\nThe four H_9 A-operator witnesses are 80,578 raw float64 fields — 63 % of the\nlive backlog after the 2026-08-28/29 drain arc took the corpus from 487,597 to\n127,388. They are `engine: numpy`, `np.linalg.lstsq` on dense complex systems\nwith residual ~1e-14: a genuine float64 COMPUTATION, not a float64 exit.\n\n    A-operator-extract-h9-pp                22,750\n    A-operator-extract-h9-pn                22,738\n    sublemma-2-1-A-operator-extract-h9-pn   17,559\n    sublemma-2-1-A-operator-extract-h9-nn   17,531\n\n## An mpmath rewrite is not available at any budget — measured\n\n`mp.qr_solve` at 50 dps on complex matrices:\n\n    n_unknowns   64     96    128    192\n    seconds    2.62   8.91  21.32  76.65\n\nFitted exponent **3.07** (clean cubic, as QR should be). Real block sizes come\nfrom the witness: 30 blocks, largest **3,390** unknowns. Extrapolated:\n**~145 h for one block**, upper bound ~17,000 h across 30 blocks x 4 witnesses.\nRobust to the exponent — even at n^2 it is ~500 h.\n\n## I gave TWO WRONG reachability answers before the right one\n\nThis is the part worth keeping. The question \"does anything scored against\nexperiment depend on these\" got three different answers from three different\ninstruments, and the first two were mine and wrong.\n\n**Wrong answer 1 — grep, too weak.** `grep -lE \"B_AME|M_AME|_MeV\"` across the\nthree consumers returned nothing, and I concluded \"nothing scored depends on\nthese\". A grep answers *does this file mention that string*. It cannot see a\ndependency arriving through an import.\n\n**Wrong answer 2 — import cone, too strong.** A BFS over import edges (3,352\nmodules, seven production seeds) found\n\n    canonical_mass_table_extended -> canonical_tr_m_via_branching\n\na DIRECT import, one hop, into a file with 31 AME/MeV references that the\ncorpus calls canonical for A >= 2. I concluded the opposite: two of the four\nare live inputs to a scored mass table. **Module reachability is not code-path\nreachability**, and I over-read it exactly as far in one direction as the grep\nhad in the other.\n\n**The right instrument was reading the control flow**, and bean `qou-8chw`\nhad already done it. Confirmed on TODAY's code rather than taken from the\nrecord:\n\n    n = 3 * A\n    if A < 2:  return ... \"branching combiner inapplicable\"\n    if A >= 3: ... return via the fine-Bratteli transfer   # <-- before the load\n    ...\n    extract = build_A_extract_at_q(n, iface, q_val)        # line ~584\n\nThe extract load is reached only when `A == 2`, so `n` is ALWAYS 6 there. **No\nH_9 entry is reachable from `compute_tr_m_via_branching` at all** — only the\nH_6 pn deuteron. The mass table cannot see these four.\n\n## qou-8chw's surviving item, now closed\n\nThat bean left one thing open: *\"the unstamped file IS consumed by\n`sublemma_2_1_h9_tritium_verify.py` and `sublemma_2_1_h12_helium_4_framework.py`.\nWhether either threads q or is anchor-only is unexamined.\"*\n\nMeasured: **both are anchor-only.** Neither file contains `q_val`, `q0`,\n`Q_MP` or `Q_50_DIGIT` anywhere — zero q-threading. They read `A_per_pair` and\nuse it as stamped. So the hybrid-off-anchor failure mode `qou-8chw` fixed for\nthe deuteron (+0.0332 vs the transfer's -0.00148, *\"not even the same sign,\nand it degenerated to the right answer exactly at q_0, so it failed TOWARD\nagreement where it is tested\"*) cannot arise in either consumer.\n\n`sublemma-2-1-h12-helium-4-framework`'s own witness is a PLAN, not a result:\nits data keys are `prerequisite_witnesses`, `all_prerequisites_present`,\n`deferred_compute_plan`, `lean_uniqueness_ref`.\n\n## Disposition\n\n`precision_tier: \"float64\"` + `deprecated`, per the ratchet's own opt-in. The\ngate's comment states the test — *\"a producer that reaches none of the named\nproduction locations ... is EXPLORATORY\"* — and the control-flow trace above\nis exactly the `not_production` evidence it asks be put on the record rather\nthan taken on faith.\n\nNOT `float64-integrator`: that tier means f64 by construction with no\nhigher-precision source. Here a 50-dps source exists and numpy was simply\ncheaper for the matrix algebra, which is the blur that carve-out's own comment\nsays it must be designed against.\n\n## What I am NOT doing, and why the premise dissolved\n\nI had proposed extending `build_A_extract_at_q` to cover `pp` and `nn` — it\ncovers only `pn` (`if interface != \"pn\" or n_outer % 3 != 0: return None`,\nline 154). Under wrong answer 2 that looked like the real fix: kill 40,281\nlive float64 fields and retire a known-bad frozen path.\n\nIt is unmotivated. H_9 is unreachable from the mass table whatever the\ninterface, and the two real consumers are anchor-only, so extending the closed\nform would serve no reachable code path. Recorded so the next reader does not\nre-derive the idea and act on it.\n\n## Progress Update (2026-11-16, PR #8190)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/float64_engine_reachability_and_gram_inverse_probe.py` and stamped witness `computations/probes/float64-engine-reachability-and-gram-inverse.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8190`](https://github.com/litlfred/qou/pull/8190) (`345a3f9ff4ba913bb465b8884e861bfccde997ca`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-1lr8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>A-operator H_9 extracts: precision_tier float64 — and the two wrong reachability answers I gave first</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1lr8--a-operator-h-9-extracts-precision-tier-float64-and.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1lr8--a-operator-h-9-extracts-precision-tier-float64-and.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1lr8</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T07:32:44Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:55Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The question</h2>
+<p>The four H_9 A-operator witnesses are 80,578 raw float64 fields — 63 % of the
+live backlog after the 2026-08-28/29 drain arc took the corpus from 487,597 to
+127,388. They are <code>engine: numpy</code>, <code>np.linalg.lstsq</code> on dense complex systems
+with residual ~1e-14: a genuine float64 COMPUTATION, not a float64 exit.</p>
+<pre><code>A-operator-extract-h9-pp                22,750
+A-operator-extract-h9-pn                22,738
+sublemma-2-1-A-operator-extract-h9-pn   17,559
+sublemma-2-1-A-operator-extract-h9-nn   17,531
+</code></pre>
+<h2>An mpmath rewrite is not available at any budget — measured</h2>
+<p><code>mp.qr_solve</code> at 50 dps on complex matrices:</p>
+<pre><code>n_unknowns   64     96    128    192
+seconds    2.62   8.91  21.32  76.65
+</code></pre>
+<p>Fitted exponent <strong>3.07</strong> (clean cubic, as QR should be). Real block sizes come
+from the witness: 30 blocks, largest <strong>3,390</strong> unknowns. Extrapolated:
+<strong>~145 h for one block</strong>, upper bound ~17,000 h across 30 blocks x 4 witnesses.
+Robust to the exponent — even at n^2 it is ~500 h.</p>
+<h2>I gave TWO WRONG reachability answers before the right one</h2>
+<p>This is the part worth keeping. The question "does anything scored against
+experiment depend on these" got three different answers from three different
+instruments, and the first two were mine and wrong.</p>
+<p><strong>Wrong answer 1 — grep, too weak.</strong> <code>grep -lE "B_AME|M_AME|_MeV"</code> across the
+three consumers returned nothing, and I concluded "nothing scored depends on
+these". A grep answers <em>does this file mention that string</em>. It cannot see a
+dependency arriving through an import.</p>
+<p><strong>Wrong answer 2 — import cone, too strong.</strong> A BFS over import edges (3,352
+modules, seven production seeds) found</p>
+<pre><code>canonical_mass_table_extended -> canonical_tr_m_via_branching
+</code></pre>
+<p>a DIRECT import, one hop, into a file with 31 AME/MeV references that the
+corpus calls canonical for A >= 2. I concluded the opposite: two of the four
+are live inputs to a scored mass table. <strong>Module reachability is not code-path
+reachability</strong>, and I over-read it exactly as far in one direction as the grep
+had in the other.</p>
+<p><strong>The right instrument was reading the control flow</strong>, and bean <code>qou-8chw</code>
+had already done it. Confirmed on TODAY's code rather than taken from the
+record:</p>
+<pre><code>n = 3 * A
+if A &#x3C; 2:  return ... "branching combiner inapplicable"
+if A >= 3: ... return via the fine-Bratteli transfer   # &#x3C;-- before the load
+...
+extract = build_A_extract_at_q(n, iface, q_val)        # line ~584
+</code></pre>
+<p>The extract load is reached only when <code>A == 2</code>, so <code>n</code> is ALWAYS 6 there. <strong>No
+H_9 entry is reachable from <code>compute_tr_m_via_branching</code> at all</strong> — only the
+H_6 pn deuteron. The mass table cannot see these four.</p>
+<h2>qou-8chw's surviving item, now closed</h2>
+<p>That bean left one thing open: <em>"the unstamped file IS consumed by
+<code>sublemma_2_1_h9_tritium_verify.py</code> and <code>sublemma_2_1_h12_helium_4_framework.py</code>.
+Whether either threads q or is anchor-only is unexamined."</em></p>
+<p>Measured: <strong>both are anchor-only.</strong> Neither file contains <code>q_val</code>, <code>q0</code>,
+<code>Q_MP</code> or <code>Q_50_DIGIT</code> anywhere — zero q-threading. They read <code>A_per_pair</code> and
+use it as stamped. So the hybrid-off-anchor failure mode <code>qou-8chw</code> fixed for
+the deuteron (+0.0332 vs the transfer's -0.00148, <em>"not even the same sign,
+and it degenerated to the right answer exactly at q_0, so it failed TOWARD
+agreement where it is tested"</em>) cannot arise in either consumer.</p>
+<p><code>sublemma-2-1-h12-helium-4-framework</code>'s own witness is a PLAN, not a result:
+its data keys are <code>prerequisite_witnesses</code>, <code>all_prerequisites_present</code>,
+<code>deferred_compute_plan</code>, <code>lean_uniqueness_ref</code>.</p>
+<h2>Disposition</h2>
+<p><code>precision_tier: "float64"</code> + <code>deprecated</code>, per the ratchet's own opt-in. The
+gate's comment states the test — <em>"a producer that reaches none of the named
+production locations ... is EXPLORATORY"</em> — and the control-flow trace above
+is exactly the <code>not_production</code> evidence it asks be put on the record rather
+than taken on faith.</p>
+<p>NOT <code>float64-integrator</code>: that tier means f64 by construction with no
+higher-precision source. Here a 50-dps source exists and numpy was simply
+cheaper for the matrix algebra, which is the blur that carve-out's own comment
+says it must be designed against.</p>
+<h2>What I am NOT doing, and why the premise dissolved</h2>
+<p>I had proposed extending <code>build_A_extract_at_q</code> to cover <code>pp</code> and <code>nn</code> — it
+covers only <code>pn</code> (<code>if interface != "pn" or n_outer % 3 != 0: return None</code>,
+line 154). Under wrong answer 2 that looked like the real fix: kill 40,281
+live float64 fields and retire a known-bad frozen path.</p>
+<p>It is unmotivated. H_9 is unreachable from the mass table whatever the
+interface, and the two real consumers are anchor-only, so extending the closed
+form would serve no reachable code path. Recorded so the next reader does not
+re-derive the idea and act on it.</p>
+<h2>Progress Update (2026-11-16, PR #8190)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/float64_engine_reachability_and_gram_inverse_probe.py</code> and stamped witness <code>computations/probes/float64-engine-reachability-and-gram-inverse.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

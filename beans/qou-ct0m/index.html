@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity &amp; Ohtsuki Asymptotics (qou-ct0m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ct0m",
+  "dcterms:title": "M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T08:19:50Z",
+  "dcterms:modified": "2026-11-29T10:25:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dxbw/",
+    "dcterms:identifier": "qou-dxbw",
+    "dcterms:title": "EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ct0m--m3-mathlib4-infra-hyperbolic-2d3d-geometry-triangl.md"
+  },
+  "dcterms:description": "## Scope & Audit Metrics (`M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS`)\n\n- **Source Witness:** `computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json`\n- **Mathlib4 Target Surface:** Hyperbolic 2D/3D manifolds, Fuchsian/Kleinian triangle groups Delta(p,q,r) & Poincare uniformization, Thurston hyperbolization & Mostow rigidity, Casson–Rivin constrained angle-structure concavity, SL(2,C) Chern–Simons invariant, and Ohtsuki stationary-phase / steepest-descent saddle-point asymptotics\n- **Cross-Linked Existing Beans:** `qou-5gai`, `qou-322e`, `qou-h2mb`, `qou-i0sr`, `qou-m8xt`, `qou-sd8y`, `qou-6x4m`, `qou-c8p8`, `qou-rtxm`\n- **Uninstantiated / Toy Carriers:** **60** (`41` uninstantiated `class`es, `16` uninstantiated `structure`s, `3` `TOY_ONLY_INSTANCE`) across `53` `.lean` files\n- **Total `Prop` Fields:** `119`  |  **Downstream Theorem/Def Consumers:** `116`\n- **Standalone `axiom` / `opaque` Declarations in Cluster:** `0` `axiom`, `1` `opaque`\n\n---\n\n## Concrete Mathlib4 / QOU Build Plan\n\n1. **Hyperbolic 2D/3D Metric & Fuchsian Triangle Groups $\\Delta(p,q,r)$:** Re-base `QOU/Archimedean/HyperbolicMetric.lean` on Mathlib's `UpperHalfPlane` Riemannian metric (`qou-sd8y`, `qou-m8xt`) and construct concrete Fuchsian $\\Delta(2,3,5) / \\Delta(2,4,5)$ fundamental domains & Poincaré uniformization.\n2. **Casson–Rivin Constrained Angle-Structure Concavity & Gluing Completeness:** Prove strict concavity of $\\sum \\Lambda(\\theta_i)$ on the affine gluing subspace (`AngleStructure`, `mlgp` Gap 3) and bridge `IdealTriangulation` to cusped 3-manifold volume invariance (`HyperbolicVolumeBridge`, Thurston/Mostow interface).\n3. **1D/3D Saddle-Point / Stationary-Phase Estimates for Ohtsuki & Kashaev:** Formalize quantitative Euler–Maclaurin with constant term + quadratic saddle-point bounds to instantiate `OhtsukiAsymptotic` (`FiveTwoOhtsukiBridge.lean`) and `VolumeConjecture` on concrete knots.\n\n---\n\n## Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)\n\n| Status | Kind | Carrier (`class` / `structure`) | Consumers | Prop Flds | Data Flds | Location (`folio/quantum-observable-universe/...`) |\n|---|---|---|---:|---:|---:|---|\n| `UNINST` | `class` | `QOU.MathlibExt.HyperbolicVolumeBridge` | 15 | 3 | 1 | `lean/QOU/MathlibExt/ManifoldVolumeBridge.lean:174` |\n| `UNINST` | `structure` | `QOU.Archimedean.TorusKnot` | 7 | 3 | 2 | `lean/QOU/Archimedean/TorusKnotGenusFourUnique.lean:23` |\n| `UNINST` | `class` | `QOU.Archimedean.FiveTwoOhtsukiBridge.OhtsukiAsymptotic` | 6 | 2 | 1 | `lean/QOU/Archimedean/FiveTwoOhtsukiBridge.lean:901` |\n| `UNINST` | `class` | `QOU.Archimedean.IntegerStabilityContext` | 5 | 4 | 5 | `lean/QOU/Archimedean/integer_stability.lean:33` |\n| `UNINST` | `class` | `QOU.Kashaev.VolumeConjecture` | 5 | 3 | 3 | `lean/QOU/Kashaev.lean:57` |\n| `UNINST` | `structure` | `QOU.Optimization.AngleStructure` | 4 | 4 | 0 | `lean/QOU/Optimization/AngleStructureFeasibility.lean:83` |\n| `UNINST` | `structure` | `QOU.Archimedean.IsHypMinimizer` | 4 | 2 | 1 | `lean/QOU/Archimedean/HyperbolicGeodesic.lean:87` |\n| `UNINST` | `class` | `QOU.Kashaev.VolumeConjecture` | 4 | 2 | 2 | `mass-theory/kashaev-volume-conjecture.lean:51` |\n| `UNINST` | `structure` | `QOU.BraidKnot.KnotAssignment` | 4 | 1 | 2 | `lean/QOU/BraidKnot/ZeqNRhoCorrection.lean:44` |\n| `UNINST` | `class` | `QOU.BraidsKnots.AtomicJSJDecomposition` | 4 | 1 | 0 | `lean/QOU/BraidsKnots/LinearJSJVolume.lean:71` |\n| `UNINST` | `structure` | `QOU.Archimedean.TypedGarsideElement` | 3 | 5 | 4 | `lean/QOU/Archimedean/TypedGarsideElement.lean:32` |\n| `UNINST` | `structure` | `QOU.Archimedean.QMomentum` | 3 | 2 | 2 | `lean/QOU/Archimedean/QMomentum.lean:46` |\n| `UNINST` | `class` | `QOU.Archimedean.PeriodMapWeightReduction.PeriodMapWeight` | 3 | 1 | 0 | `lean/QOU/Archimedean/PeriodMapWeightReduction.lean:85` |\n| `UNINST` | `class` | `QOU.Knot.FigureEightVolume.VdVWhiteheadLemma4` | 3 | 1 | 0 | `lean/QOU/Knot/WhiteheadLinkScaffold.lean:135` |\n| `UNINST` | `structure` | `QOU.Archimedean.BreitWheelerPairProduction` | 2 | 4 | 4 | `lean/QOU/Archimedean/BreitWheelerPairProduction.lean:24` |\n| `UNINST` | `class` | `QOU.Archimedean.BorelProperTimeMoment.BindingKernelSchwingerRepresentation` | 2 | 3 | 0 | `lean/QOU/Archimedean/BorelProperTimeMoment.lean:217` |\n| `SHIM_UNIN` | `structure` | `QOU.Archimedean.VolumeTowerDecomposition` | 2 | 3 | 4 | `lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean:300` |\n| `UNINST` | `structure` | `QOU.Archimedean.SpectralRing` | 2 | 2 | 3 | `lean/QOU/Archimedean/EmSpectralCompleteness.lean:37` |\n| `UNINST` | `structure` | `QOU.Archimedean.CSEvaluationFaithful` | 2 | 2 | 2 | `lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean:401` |\n| `UNINST` | `structure` | `QOU.Archimedean.TauS5EquivarianceReduction.GeneratorIntertwiner` | 2 | 2 | 1 | `lean/QOU/Archimedean/TauS5EquivarianceReduction.lean:91` |\n\n---\n\n## Standalone `axiom` / `opaque` Declarations in `M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS` (Sample up to 15)\n\n- `opaque QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.Hyperbolic3Manifold` (`mass-theory/gb-depth-period-correspondence.lean:130`)\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)\n- **Holder:** ws3-l2-physics (`d24ec6e1`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`\n- **Branch:** `claude/drain-ct0m-hurwitz-84-triangle-groups-20261128`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ct0m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity &amp; Ohtsuki Asymptotics</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ct0m--m3-mathlib4-infra-hyperbolic-2d3d-geometry-triangl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ct0m--m3-mathlib4-infra-hyperbolic-2d3d-geometry-triangl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ct0m</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T08:19:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Scope &#x26; Audit Metrics (<code>M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS</code>)</h2>
+<ul>
+<li><strong>Source Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Mathlib4 Target Surface:</strong> Hyperbolic 2D/3D manifolds, Fuchsian/Kleinian triangle groups Delta(p,q,r) &#x26; Poincare uniformization, Thurston hyperbolization &#x26; Mostow rigidity, Casson–Rivin constrained angle-structure concavity, SL(2,C) Chern–Simons invariant, and Ohtsuki stationary-phase / steepest-descent saddle-point asymptotics</li>
+<li><strong>Cross-Linked Existing Beans:</strong> <code>qou-5gai</code>, <code>qou-322e</code>, <code>qou-h2mb</code>, <code>qou-i0sr</code>, <code>qou-m8xt</code>, <code>qou-sd8y</code>, <code>qou-6x4m</code>, <code>qou-c8p8</code>, <code>qou-rtxm</code></li>
+<li><strong>Uninstantiated / Toy Carriers:</strong> <strong>60</strong> (<code>41</code> uninstantiated <code>class</code>es, <code>16</code> uninstantiated <code>structure</code>s, <code>3</code> <code>TOY_ONLY_INSTANCE</code>) across <code>53</code> <code>.lean</code> files</li>
+<li><strong>Total <code>Prop</code> Fields:</strong> <code>119</code>  |  <strong>Downstream Theorem/Def Consumers:</strong> <code>116</code></li>
+<li><strong>Standalone <code>axiom</code> / <code>opaque</code> Declarations in Cluster:</strong> <code>0</code> <code>axiom</code>, <code>1</code> <code>opaque</code></li>
+</ul>
+<hr>
+<h2>Concrete Mathlib4 / QOU Build Plan</h2>
+<ol>
+<li><strong>Hyperbolic 2D/3D Metric &#x26; Fuchsian Triangle Groups $\Delta(p,q,r)$:</strong> Re-base <code>QOU/Archimedean/HyperbolicMetric.lean</code> on Mathlib's <code>UpperHalfPlane</code> Riemannian metric (<code>qou-sd8y</code>, <code>qou-m8xt</code>) and construct concrete Fuchsian $\Delta(2,3,5) / \Delta(2,4,5)$ fundamental domains &#x26; Poincaré uniformization.</li>
+<li><strong>Casson–Rivin Constrained Angle-Structure Concavity &#x26; Gluing Completeness:</strong> Prove strict concavity of $\sum \Lambda(\theta_i)$ on the affine gluing subspace (<code>AngleStructure</code>, <code>mlgp</code> Gap 3) and bridge <code>IdealTriangulation</code> to cusped 3-manifold volume invariance (<code>HyperbolicVolumeBridge</code>, Thurston/Mostow interface).</li>
+<li><strong>1D/3D Saddle-Point / Stationary-Phase Estimates for Ohtsuki &#x26; Kashaev:</strong> Formalize quantitative Euler–Maclaurin with constant term + quadratic saddle-point bounds to instantiate <code>OhtsukiAsymptotic</code> (<code>FiveTwoOhtsukiBridge.lean</code>) and <code>VolumeConjecture</code> on concrete knots.</li>
+</ol>
+<hr>
+<h2>Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Kind</th>
+<th>Carrier (<code>class</code> / <code>structure</code>)</th>
+<th align="right">Consumers</th>
+<th align="right">Prop Flds</th>
+<th align="right">Data Flds</th>
+<th>Location (<code>folio/quantum-observable-universe/...</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.MathlibExt.HyperbolicVolumeBridge</code></td>
+<td align="right">15</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td><code>lean/QOU/MathlibExt/ManifoldVolumeBridge.lean:174</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.TorusKnot</code></td>
+<td align="right">7</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td><code>lean/QOU/Archimedean/TorusKnotGenusFourUnique.lean:23</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Archimedean.FiveTwoOhtsukiBridge.OhtsukiAsymptotic</code></td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Archimedean/FiveTwoOhtsukiBridge.lean:901</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Archimedean.IntegerStabilityContext</code></td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td><code>lean/QOU/Archimedean/integer_stability.lean:33</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Kashaev.VolumeConjecture</code></td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td><code>lean/QOU/Kashaev.lean:57</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Optimization.AngleStructure</code></td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Optimization/AngleStructureFeasibility.lean:83</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.IsHypMinimizer</code></td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Archimedean/HyperbolicGeodesic.lean:87</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Kashaev.VolumeConjecture</code></td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>mass-theory/kashaev-volume-conjecture.lean:51</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.BraidKnot.KnotAssignment</code></td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td><code>lean/QOU/BraidKnot/ZeqNRhoCorrection.lean:44</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.BraidsKnots.AtomicJSJDecomposition</code></td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/BraidsKnots/LinearJSJVolume.lean:71</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.TypedGarsideElement</code></td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td><code>lean/QOU/Archimedean/TypedGarsideElement.lean:32</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.QMomentum</code></td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>lean/QOU/Archimedean/QMomentum.lean:46</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Archimedean.PeriodMapWeightReduction.PeriodMapWeight</code></td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Archimedean/PeriodMapWeightReduction.lean:85</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Knot.FigureEightVolume.VdVWhiteheadLemma4</code></td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Knot/WhiteheadLinkScaffold.lean:135</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.BreitWheelerPairProduction</code></td>
+<td align="right">2</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td><code>lean/QOU/Archimedean/BreitWheelerPairProduction.lean:24</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>class</code></td>
+<td><code>QOU.Archimedean.BorelProperTimeMoment.BindingKernelSchwingerRepresentation</code></td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td><code>lean/QOU/Archimedean/BorelProperTimeMoment.lean:217</code></td>
+</tr>
+<tr>
+<td><code>SHIM_UNIN</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.VolumeTowerDecomposition</code></td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td><code>lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean:300</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.SpectralRing</code></td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td><code>lean/QOU/Archimedean/EmSpectralCompleteness.lean:37</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.CSEvaluationFaithful</code></td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean:401</code></td>
+</tr>
+<tr>
+<td><code>UNINST</code></td>
+<td><code>structure</code></td>
+<td><code>QOU.Archimedean.TauS5EquivarianceReduction.GeneratorIntertwiner</code></td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>lean/QOU/Archimedean/TauS5EquivarianceReduction.lean:91</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Standalone <code>axiom</code> / <code>opaque</code> Declarations in <code>M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS</code> (Sample up to 15)</h2>
+<ul>
+<li><code>opaque QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.Hyperbolic3Manifold</code> (<code>mass-theory/gb-depth-period-correspondence.lean:130</code>)</li>
+</ul>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<ul>
+<li><strong>Holder:</strong> ws3-l2-physics (<code>d24ec6e1</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws3-l2-physics</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-ct0m-hurwitz-84-triangle-groups-20261128</code></li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

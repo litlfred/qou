@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAZARD: the H_3 transition cache is q-BLIND — a second q silently gets the first q's amplitudes (qou-h3qk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h3qk",
+  "dcterms:title": "HAZARD: the H_3 transition cache is q-BLIND — a second q silently gets the first q's amplitudes",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T06:40:00Z",
+  "dcterms:modified": "2026-09-04T07:35:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h3qk--hazard-the-h3-transition-cache-is-q-blind.md"
+  },
+  "dcterms:description": "## The defect\n\n`reduced_block_kernel.get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc)`\ncaches on\n\n    key = (ab0, ab1, ab2, shape_in, c_in)\n\n**`q` is not in the key.** The body demonstrably uses it — `hq = q - qi`, and\n`D(delta) = hq / (1 - q**(-2*delta))` — so two calls with the same `ab`/shape but\ndifferent `q` return the SAME amplitudes, computed at whichever `q` arrived first.\n\nDemonstrated directly, not inferred:\n\n    cache cleared, call at q = 1.11, then call at q = 1.9 (same ab/shape)\n      call2 (warm) == call1 (q=1.11)      -> True\n      call2 (warm) == q=1.9 on COLD cache -> False\n\nSo the second `q` received the first `q`'s numbers, silently. No raise, no warning.\n\n## When it fires, and when it does not\n\nThe `ab` tuples are themselves computed from `q` (`_alpha_beta(ds, q, qi)`), so for\nmost pairs of `q` the key differs and the cache correctly misses. The bug fires only\nwhere two different `q` yield the SAME `ab` tuples.\n\nMeasured: the ab key **changes at every step** of an eta sweep\n(1e-7 -> 1e-9 -> 1e-10 -> 1e-11 -> 1e-13 -> 1e-15, all distinct), so a plain\nq-sweep in one process is not silently frozen.\n\nIt is still a live hazard for any process that evaluates at two `q` values reachable\nwith equal `ab` — and the cache is module-level, so it persists for the life of the\ninterpreter across unrelated callers.\n\n## This is NOT the cause of qou-v1cp\n\nStated explicitly because the two look alike and conflating them would send the next\nagent down a closed path. `qou-v1cp` is the eta < 1e-10 flavour collapse in\n`tr_m_atom_zn`. This cache does not explain it:\n\n  * the `pp`/`nn` key collision is present at **every** eta INCLUDING 1e-3, where\n    the results are correct and distinct (2.38617 vs 2.26361) — so key collision\n    alone does not produce the discontinuity;\n  * the key changes at every eta step, so a warm cache does not freeze the answer\n    below the threshold.\n\nBoth were tested for and both came back negative. The cache defect is real on its\nown evidence; the v1cp cause remains open.\n\n## Fix\n\nPut `q` in the key. Because `q` is an `mpf` whose precision can vary, key on its\nexact decimal string at a fixed precision (`mp.nstr(q, 50)`) rather than the object,\nand consider keying on `mp.mp.dps` too — a block computed at 50 dps and reused at 90\nis the same class of silent staleness one level down.\n\nAdd a regression test that is the demonstration above: same ab/shape, two `q`, assert\nthe warm result differs from the first and equals the cold-cache result.\n\n\n## FIXED 2026-09-04\n\nThe key is now `((mp.nstr(q, 50), mp.mp.dps), ab0, ab1, ab2, shape_in, c_in)`\nvia a new `_q_key(q)` helper.\n\n`q` is keyed by its exact 50-digit decimal rather than by the mpf object: an\nmpf carries the precision it was CREATED at, so two mpf equal in value can be\ndistinct objects, and `mp.nstr` gives a stable hashable identity. `mp.mp.dps`\njoins it for the reason the \"Fix\" section above anticipated -- a block computed\nat 50 dps and reused at 90 is the same silent staleness one level down, and it\nwas measurably happening: pre-fix, a 90-dps call on the same `q` was served the\n50-dps block byte-identically.\n\n### Verification\n\nGuard: `computations/audits/h3_transition_cache_q_key_audit.py`. It does not\nwait for a natural collision -- it FORCES one, calling `get_h3_transitions`\ntwice with identical `(ab, shape, c)` and different `q`, which is precisely the\nstate the old key could not distinguish.\n\n  * Run against the PRE-FIX key it exits 1 with three findings: `q_B` received\n    `q_A`'s amplitudes, warm `q_B` differs from cold `q_B`, and the 90-dps call\n    was served the 50-dps block. Post-fix it passes.\n  * Production unmoved: D / T / 3He / 4He atom and free traces byte-identical\n    (expected -- production uses one `q` per process, so the old key was never\n    wrong there; that is why this was survivable and not why it was safe).\n  * Cost measured, not assumed: 6Li cold 1.359 s after vs 1.484 s before, warm\n    0.461 s vs 0.482 s. The `mp.nstr` in the hot loop is inside run-to-run\n    variation, so the key is NOT hoisted out of `get_h3_transitions` -- keeping\n    it at the point of use is what makes it impossible to bypass.\n\n### Standing negative, unchanged\n\nThis is still NOT the cause of `qou-v1cp` (see the section above). That was an\nabsolute `_TOL` in `chi_monotone_transfer.word_to_mpfr` applied to templates\nthat all scale with `h = q - 1/q`; fixed separately in the same PR. The two\nwere tested for a causal link twice -- by key-collision analysis and then by\nthe decisive cold-cache experiment -- and cleared both times."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-h3qk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>HAZARD: the H_3 transition cache is q-BLIND — a second q silently gets the first q's amplitudes</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h3qk--hazard-the-h3-transition-cache-is-q-blind.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-h3qk--hazard-the-h3-transition-cache-is-q-blind.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-h3qk</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T06:40:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T07:35:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect</h2>
+<p><code>reduced_block_kernel.get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc)</code>
+caches on</p>
+<pre><code>key = (ab0, ab1, ab2, shape_in, c_in)
+</code></pre>
+<p><strong><code>q</code> is not in the key.</strong> The body demonstrably uses it — <code>hq = q - qi</code>, and
+<code>D(delta) = hq / (1 - q**(-2*delta))</code> — so two calls with the same <code>ab</code>/shape but
+different <code>q</code> return the SAME amplitudes, computed at whichever <code>q</code> arrived first.</p>
+<p>Demonstrated directly, not inferred:</p>
+<pre><code>cache cleared, call at q = 1.11, then call at q = 1.9 (same ab/shape)
+  call2 (warm) == call1 (q=1.11)      -> True
+  call2 (warm) == q=1.9 on COLD cache -> False
+</code></pre>
+<p>So the second <code>q</code> received the first <code>q</code>'s numbers, silently. No raise, no warning.</p>
+<h2>When it fires, and when it does not</h2>
+<p>The <code>ab</code> tuples are themselves computed from <code>q</code> (<code>_alpha_beta(ds, q, qi)</code>), so for
+most pairs of <code>q</code> the key differs and the cache correctly misses. The bug fires only
+where two different <code>q</code> yield the SAME <code>ab</code> tuples.</p>
+<p>Measured: the ab key <strong>changes at every step</strong> of an eta sweep
+(1e-7 -> 1e-9 -> 1e-10 -> 1e-11 -> 1e-13 -> 1e-15, all distinct), so a plain
+q-sweep in one process is not silently frozen.</p>
+<p>It is still a live hazard for any process that evaluates at two <code>q</code> values reachable
+with equal <code>ab</code> — and the cache is module-level, so it persists for the life of the
+interpreter across unrelated callers.</p>
+<h2>This is NOT the cause of qou-v1cp</h2>
+<p>Stated explicitly because the two look alike and conflating them would send the next
+agent down a closed path. <code>qou-v1cp</code> is the eta &#x3C; 1e-10 flavour collapse in
+<code>tr_m_atom_zn</code>. This cache does not explain it:</p>
+<ul>
+<li>the <code>pp</code>/<code>nn</code> key collision is present at <strong>every</strong> eta INCLUDING 1e-3, where
+the results are correct and distinct (2.38617 vs 2.26361) — so key collision
+alone does not produce the discontinuity;</li>
+<li>the key changes at every eta step, so a warm cache does not freeze the answer
+below the threshold.</li>
+</ul>
+<p>Both were tested for and both came back negative. The cache defect is real on its
+own evidence; the v1cp cause remains open.</p>
+<h2>Fix</h2>
+<p>Put <code>q</code> in the key. Because <code>q</code> is an <code>mpf</code> whose precision can vary, key on its
+exact decimal string at a fixed precision (<code>mp.nstr(q, 50)</code>) rather than the object,
+and consider keying on <code>mp.mp.dps</code> too — a block computed at 50 dps and reused at 90
+is the same class of silent staleness one level down.</p>
+<p>Add a regression test that is the demonstration above: same ab/shape, two <code>q</code>, assert
+the warm result differs from the first and equals the cold-cache result.</p>
+<h2>FIXED 2026-09-04</h2>
+<p>The key is now <code>((mp.nstr(q, 50), mp.mp.dps), ab0, ab1, ab2, shape_in, c_in)</code>
+via a new <code>_q_key(q)</code> helper.</p>
+<p><code>q</code> is keyed by its exact 50-digit decimal rather than by the mpf object: an
+mpf carries the precision it was CREATED at, so two mpf equal in value can be
+distinct objects, and <code>mp.nstr</code> gives a stable hashable identity. <code>mp.mp.dps</code>
+joins it for the reason the "Fix" section above anticipated -- a block computed
+at 50 dps and reused at 90 is the same silent staleness one level down, and it
+was measurably happening: pre-fix, a 90-dps call on the same <code>q</code> was served the
+50-dps block byte-identically.</p>
+<h3>Verification</h3>
+<p>Guard: <code>computations/audits/h3_transition_cache_q_key_audit.py</code>. It does not
+wait for a natural collision -- it FORCES one, calling <code>get_h3_transitions</code>
+twice with identical <code>(ab, shape, c)</code> and different <code>q</code>, which is precisely the
+state the old key could not distinguish.</p>
+<ul>
+<li>Run against the PRE-FIX key it exits 1 with three findings: <code>q_B</code> received
+<code>q_A</code>'s amplitudes, warm <code>q_B</code> differs from cold <code>q_B</code>, and the 90-dps call
+was served the 50-dps block. Post-fix it passes.</li>
+<li>Production unmoved: D / T / 3He / 4He atom and free traces byte-identical
+(expected -- production uses one <code>q</code> per process, so the old key was never
+wrong there; that is why this was survivable and not why it was safe).</li>
+<li>Cost measured, not assumed: 6Li cold 1.359 s after vs 1.484 s before, warm
+0.461 s vs 0.482 s. The <code>mp.nstr</code> in the hot loop is inside run-to-run
+variation, so the key is NOT hoisted out of <code>get_h3_transitions</code> -- keeping
+it at the point of use is what makes it impossible to bypass.</li>
+</ul>
+<h3>Standing negative, unchanged</h3>
+<p>This is still NOT the cause of <code>qou-v1cp</code> (see the section above). That was an
+absolute <code>_TOL</code> in <code>chi_monotone_transfer.word_to_mpfr</code> applied to templates
+that all scale with <code>h = q - 1/q</code>; fixed separately in the same PR. The two
+were tested for a causal link twice -- by key-collision analysis and then by
+the decisive cold-cache experiment -- and cleared both times.</p>
+
+</section>
+</body>
+</html>

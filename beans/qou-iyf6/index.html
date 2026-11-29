@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIT (qnnq): 1-loop = adjoint Reidemeister torsion — PROVED 2024 for 2-bridge knots (4₁,5₂ ARE 2-bridge). The torsion IS the geometric-connection density = candidate for QOU ρ_F. Two findings: (A) concrete cross-check ρ_F(4₁/5₂) =? adjoint torsion vs the existing conj:kashaev-density-equals-sdp-multiplicity; (B) TENSION — geometric cusp shape ϑ_K is a FIXED knot invariant (4₁→e^{iπ/3}, √-3), not a free per-particle DOF, so 'different particles = different ϑ same knot' is suspect. (qou-iyf6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iyf6",
+  "dcterms:title": "LIT (qnnq): 1-loop = adjoint Reidemeister torsion — PROVED 2024 for 2-bridge knots (4₁,5₂ ARE 2-bridge). The torsion IS the geometric-connection density = candidate for QOU ρ_F. Two findings: (A) concrete cross-check ρ_F(4₁/5₂) =? adjoint torsion vs the existing conj:kashaev-density-equals-sdp-multiplicity; (B) TENSION — geometric cusp shape ϑ_K is a FIXED knot invariant (4₁→e^{iπ/3}, √-3), not a free per-particle DOF, so 'different particles = different ϑ same knot' is suspect.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-01T19:00:51Z",
+  "dcterms:modified": "2026-08-01T19:00:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iyf6--lit-qnnq-1-loop-adjoint-reidemeister-torsion-prove.md"
+  },
+  "dcterms:description": "## Literature (verify authors before any references.ts registration — I mis-attributed twice today)\n\n- **arXiv:2411.03801**, *1-loop equals torsion for two-bridge knots* (Nov 2024).\n  Proves the Dimofte–Garoufalidis **1-loop conjecture** for **hyperbolic\n  two-bridge knots**. Both **4₁ and 5₂ are two-bridge**, so the theorem covers\n  exactly the QOU anchor knots.\n- **Ohtsuki–Takata, Geom. Topol. 19 (2015) 853**, *On the Kashaev invariant\n  and the twisted Reidemeister torsion of two-bridge knots*: the **second**\n  coefficient of the Kashaev-invariant asymptotic expansion is a constant\n  multiple of **√(twisted Reidemeister torsion)** at the holonomy\n  representation of the hyperbolic structure (first coefficient = complex\n  volume).\n- **arXiv:2404.19155**, *Octahedral coordinates from the Wirtinger\n  presentation* (2024): builds the hyperbolic shape/flat-connection data\n  directly from a knot **diagram** (Wirtinger = crossing/braid presentation) —\n  a braid→holonomy map, companion to the McPhail-Snyder route (`qou-t7az`).\n- Context: Dimofte–Garoufalidis 1-loop invariant (from an ideal\n  triangulation, CS perturbation theory); the adjoint Reidemeister torsion\n  extends to a **rational function on the geometric component of the SL₂(ℂ)\n  character variety**.\n\n## Why this matters for qnnq / the Δ_λ chain\n\n**Finding A — the torsion is a rigorous candidate for the QOU density ρ_F,\nand gives a decisive cross-check.**\nThe corpus already conjectures (`conj:kashaev-density-equals-sdp-multiplicity`,\n[`.md`](../content/quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.md))\nthat the binding density prefactor `ρ_F` in\n`B_pred(K_w) = ρ_F · m_e · Vol_hyp(K_w)` equals the joint-tower **SDP\nWedderburn multiplicity** `ν_SDP`. The literature says the *topological*\ndensity selecting the geometric connection — the constant/second term of the\nKashaev asymptotics — **is the adjoint Reidemeister torsion**, now\n**proved = the 1-loop invariant for 2-bridge knots (4₁, 5₂)**.\n→ **Concrete, decisive test:** compute the adjoint Reidemeister torsion of\n`4₁` and `5₂` (closed forms are in Ohtsuki–Takata / SnapPy) and compare to the\nQOU `ρ_F = ν_SDP`. Agreement = a strong *independent* confirmation of the\ndensity identity; disagreement = the SDP-multiplicity identification is in\ntension with the topological density and must be re-scoped. Either outcome is\npublishable signal. **This is the highest-value next step off this bean.**\n\n**Finding B — adversarial: the geometric cusp shape ϑ_K is knot-FIXED, which\ntensions the qnnq premise.**\nThe reframed qnnq gap treats `ϑ_K` as a \"particle-specific\" free DOF. But the\n**geometric** cusp shape is a *fixed topological invariant* of the knot: the\ncorpus's own `cusp-shape-bar-parity`\n([`.md`](../content/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md))\nrecords `4₁ → ω = e^{iπ/3}` (Φ₆ root, trace field ℚ(√−3)), computable by\nNeumann–Zagier / SnapPy. So if the proton and muon are **both** 4₁-based they\nhave the **same** geometric cusp shape — contradicting \"different particles =\ndifferent ϑ.\" The probed off-lattice values (`ϑ_{4₁}(proton)=0.203`,\n`ϑ_{4₁}(muon)=0.059`) are therefore **not** the geometric cusp shape; they can\nonly be a *deformed / incomplete-structure* (Dehn-filling) cusp datum, or the\nparticles are *different knots*. **The qnnq bean should state this fork\nexplicitly** — right now it silently assumes a same-knot per-particle ϑ, which\nthe geometric invariant forbids. (Consistent with the `meridian-holonomy-boost`\nobservation that at real q₀>1 the meridian turn is a *boost of rapidity ln q₀*,\nnot a compact spin — the incomplete-structure regime, not the complete one.)\n\n## Next steps\n1. **(A)** adjoint Reidemeister torsion of 4₁, 5₂ vs `ρ_F = ν_SDP` — the\n   cross-check. Coordinate with `conj:kashaev-density-equals-sdp-multiplicity`.\n2. **(B)** edit `qou-qnnq` to state the fork (geometric cusp shape is\n   knot-fixed ⇒ per-particle same-knot ϑ is either deformed-structure or\n   different-knot); do not leave the free-per-particle framing unqualified.\n3. Verify authors + register the 3 refs in `references.ts` (deferred —\n   burned twice today guessing author lists).\nNo fit, nothing wired."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-iyf6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>LIT (qnnq): 1-loop = adjoint Reidemeister torsion — PROVED 2024 for 2-bridge knots (4₁,5₂ ARE 2-bridge). The torsion IS the geometric-connection density = candidate for QOU ρ_F. Two findings: (A) concrete cross-check ρ_F(4₁/5₂) =? adjoint torsion vs the existing conj:kashaev-density-equals-sdp-multiplicity; (B) TENSION — geometric cusp shape ϑ_K is a FIXED knot invariant (4₁→e^{iπ/3}, √-3), not a free per-particle DOF, so 'different particles = different ϑ same knot' is suspect.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iyf6--lit-qnnq-1-loop-adjoint-reidemeister-torsion-prove.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-iyf6--lit-qnnq-1-loop-adjoint-reidemeister-torsion-prove.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-iyf6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T19:00:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-01T19:00:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Literature (verify authors before any references.ts registration — I mis-attributed twice today)</h2>
+<ul>
+<li><strong>arXiv:2411.03801</strong>, <em>1-loop equals torsion for two-bridge knots</em> (Nov 2024).
+Proves the Dimofte–Garoufalidis <strong>1-loop conjecture</strong> for <strong>hyperbolic
+two-bridge knots</strong>. Both <strong>4₁ and 5₂ are two-bridge</strong>, so the theorem covers
+exactly the QOU anchor knots.</li>
+<li><strong>Ohtsuki–Takata, Geom. Topol. 19 (2015) 853</strong>, <em>On the Kashaev invariant
+and the twisted Reidemeister torsion of two-bridge knots</em>: the <strong>second</strong>
+coefficient of the Kashaev-invariant asymptotic expansion is a constant
+multiple of <strong>√(twisted Reidemeister torsion)</strong> at the holonomy
+representation of the hyperbolic structure (first coefficient = complex
+volume).</li>
+<li><strong>arXiv:2404.19155</strong>, <em>Octahedral coordinates from the Wirtinger
+presentation</em> (2024): builds the hyperbolic shape/flat-connection data
+directly from a knot <strong>diagram</strong> (Wirtinger = crossing/braid presentation) —
+a braid→holonomy map, companion to the McPhail-Snyder route (<code>qou-t7az</code>).</li>
+<li>Context: Dimofte–Garoufalidis 1-loop invariant (from an ideal
+triangulation, CS perturbation theory); the adjoint Reidemeister torsion
+extends to a <strong>rational function on the geometric component of the SL₂(ℂ)
+character variety</strong>.</li>
+</ul>
+<h2>Why this matters for qnnq / the Δ_λ chain</h2>
+<p><strong>Finding A — the torsion is a rigorous candidate for the QOU density ρ_F,
+and gives a decisive cross-check.</strong>
+The corpus already conjectures (<code>conj:kashaev-density-equals-sdp-multiplicity</code>,
+<a href="../content/quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.md"><code>.md</code></a>)
+that the binding density prefactor <code>ρ_F</code> in
+<code>B_pred(K_w) = ρ_F · m_e · Vol_hyp(K_w)</code> equals the joint-tower <strong>SDP
+Wedderburn multiplicity</strong> <code>ν_SDP</code>. The literature says the <em>topological</em>
+density selecting the geometric connection — the constant/second term of the
+Kashaev asymptotics — <strong>is the adjoint Reidemeister torsion</strong>, now
+<strong>proved = the 1-loop invariant for 2-bridge knots (4₁, 5₂)</strong>.
+→ <strong>Concrete, decisive test:</strong> compute the adjoint Reidemeister torsion of
+<code>4₁</code> and <code>5₂</code> (closed forms are in Ohtsuki–Takata / SnapPy) and compare to the
+QOU <code>ρ_F = ν_SDP</code>. Agreement = a strong <em>independent</em> confirmation of the
+density identity; disagreement = the SDP-multiplicity identification is in
+tension with the topological density and must be re-scoped. Either outcome is
+publishable signal. <strong>This is the highest-value next step off this bean.</strong></p>
+<p><strong>Finding B — adversarial: the geometric cusp shape ϑ_K is knot-FIXED, which
+tensions the qnnq premise.</strong>
+The reframed qnnq gap treats <code>ϑ_K</code> as a "particle-specific" free DOF. But the
+<strong>geometric</strong> cusp shape is a <em>fixed topological invariant</em> of the knot: the
+corpus's own <code>cusp-shape-bar-parity</code>
+(<a href="../content/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md"><code>.md</code></a>)
+records <code>4₁ → ω = e^{iπ/3}</code> (Φ₆ root, trace field ℚ(√−3)), computable by
+Neumann–Zagier / SnapPy. So if the proton and muon are <strong>both</strong> 4₁-based they
+have the <strong>same</strong> geometric cusp shape — contradicting "different particles =
+different ϑ." The probed off-lattice values (<code>ϑ_{4₁}(proton)=0.203</code>,
+<code>ϑ_{4₁}(muon)=0.059</code>) are therefore <strong>not</strong> the geometric cusp shape; they can
+only be a <em>deformed / incomplete-structure</em> (Dehn-filling) cusp datum, or the
+particles are <em>different knots</em>. <strong>The qnnq bean should state this fork
+explicitly</strong> — right now it silently assumes a same-knot per-particle ϑ, which
+the geometric invariant forbids. (Consistent with the <code>meridian-holonomy-boost</code>
+observation that at real q₀>1 the meridian turn is a <em>boost of rapidity ln q₀</em>,
+not a compact spin — the incomplete-structure regime, not the complete one.)</p>
+<h2>Next steps</h2>
+<ol>
+<li><strong>(A)</strong> adjoint Reidemeister torsion of 4₁, 5₂ vs <code>ρ_F = ν_SDP</code> — the
+cross-check. Coordinate with <code>conj:kashaev-density-equals-sdp-multiplicity</code>.</li>
+<li><strong>(B)</strong> edit <code>qou-qnnq</code> to state the fork (geometric cusp shape is
+knot-fixed ⇒ per-particle same-knot ϑ is either deformed-structure or
+different-knot); do not leave the free-per-particle framing unqualified.</li>
+<li>Verify authors + register the 3 refs in <code>references.ts</code> (deferred —
+burned twice today guessing author lists).
+No fit, nothing wired.</li>
+</ol>
+
+</section>
+</body>
+</html>

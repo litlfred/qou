@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hkz1",
+  "dcterms:title": "Session: qou-awpk per-winding Stokes 4_1 (PR #4433)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T21:20:30Z",
+  "dcterms:modified": "2026-08-01T01:42:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hkz1--session-qou-awpk-per-winding-stokes-4-1-branch-cla.md"
+  },
+  "dcterms:description": ""
+}

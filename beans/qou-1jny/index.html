@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>convention-C detector counts a deliberate C-vs-D switch as actionable (he4_body_order probe) (qou-1jny)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1jny",
+  "dcterms:title": "convention-C detector counts a deliberate C-vs-D switch as actionable (he4_body_order probe)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:35:51Z",
+  "dcterms:modified": "2026-08-29T17:56:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1jny--convention-c-detector-counts-a-deliberate-c-vs-d-s.md"
+  },
+  "dcterms:description": "## What this is\n\n`scripts/convention-c-producer-audit.py` classifies the Markov-parameter\nbinding at `computations/probes/he4_body_order_shortfall_location_probe.py:102`\nas ACTIONABLE, in the \"probes / exploratory\" bucket. Measured on main\n2026-08-29 it is not a defect: the enclosing function takes a `convention`\nparameter and branches,\n\n    if convention == \"D\": return markov_z(q)          # q**3 / (q**2 + 1)\n    if convention == \"C\": return mp.sqrt(q) / (q + 1)\n\ni.e. it is a deliberate C-vs-D comparison helper, the same class the audit\nalready recognises in its 63-site \"deliberately C-named — labelled\ncomparisons, not defects\" bucket. The docstring says the difference is\n\"never wired\".\n\n## Why it matters (small, but it is the count everyone quotes)\n\nACTIONABLE is the number the convention-C drain arc reports as remaining\nwork. It reads 9 on main today. One of those 9 is this false positive, and\n7 of the rest are registry-blocked on `qou-cds1`. So the count overstates\nthe drainable surface by more than it looks: the genuinely drainable\nfigure is ~0-1, not 9.\n\n## Fix\n\nRegister the site in the audit's deliberate-comparison registry (the same\nmechanism `qou-ze9n` used for `markov_reduction_h3_to_h4_verify`, landed in\nPR #5754), so it moves out of ACTIONABLE and into the labelled-comparison\nbucket. Do NOT edit the probe — the C branch is load-bearing for the\ncomparison it exists to make.\n\n## Caution\n\nVerify by RUNNING the audit, not by reading it. This detector has a\ndocumented history of blind spots in both directions\n(`docs/audits/2026-08-15-detector-blindness-taxonomy.md`, thirteen\nspellings), and the file already carries one entry annotated\n\"[detector false positive -- MEASURED, not argued]\" for a different site\nin the same probe family.\n\nRESOLVED 2026-08-29 — and the cause was one level deeper than this bean assumed.\n\nThe site is not merely 'unregistered'; it FAILS the dispatcher exemption that\nshould have covered it automatically. `_returns_convention_d` matched only the\ninline `q**3/(q**2+1)`, and z_of's D arm is `markov_z(q)` — a call. The same\nD-arm-as-call defeats the value audit's co-binding hint, so `--propose-ledger`\ndoes not stub the site either: no drain pass would ever have adjudicated it.\n\nFixed by resolving the callee to its definition and testing the SHAPE there\n(never the name — mu4_rhoF_cluster_derivation_probe.markov_z was privately\nconvention C while sharing the name). Unresolvable callee stays actionable.\nLedger entry added; taxonomy row 17.\n\nACTIONABLE 9 -> 8, selftest 144/144. Also repaired a selftest assertion that\nwent stale the same day (registry pinned at exactly 7 rows)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-1jny/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>convention-C detector counts a deliberate C-vs-D switch as actionable (he4_body_order probe)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1jny--convention-c-detector-counts-a-deliberate-c-vs-d-s.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1jny--convention-c-detector-counts-a-deliberate-c-vs-d-s.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1jny</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T16:35:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T17:56:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What this is</h2>
+<p><code>scripts/convention-c-producer-audit.py</code> classifies the Markov-parameter
+binding at <code>computations/probes/he4_body_order_shortfall_location_probe.py:102</code>
+as ACTIONABLE, in the "probes / exploratory" bucket. Measured on main
+2026-08-29 it is not a defect: the enclosing function takes a <code>convention</code>
+parameter and branches,</p>
+<pre><code>if convention == "D": return markov_z(q)          # q**3 / (q**2 + 1)
+if convention == "C": return mp.sqrt(q) / (q + 1)
+</code></pre>
+<p>i.e. it is a deliberate C-vs-D comparison helper, the same class the audit
+already recognises in its 63-site "deliberately C-named — labelled
+comparisons, not defects" bucket. The docstring says the difference is
+"never wired".</p>
+<h2>Why it matters (small, but it is the count everyone quotes)</h2>
+<p>ACTIONABLE is the number the convention-C drain arc reports as remaining
+work. It reads 9 on main today. One of those 9 is this false positive, and
+7 of the rest are registry-blocked on <code>qou-cds1</code>. So the count overstates
+the drainable surface by more than it looks: the genuinely drainable
+figure is ~0-1, not 9.</p>
+<h2>Fix</h2>
+<p>Register the site in the audit's deliberate-comparison registry (the same
+mechanism <code>qou-ze9n</code> used for <code>markov_reduction_h3_to_h4_verify</code>, landed in
+PR #5754), so it moves out of ACTIONABLE and into the labelled-comparison
+bucket. Do NOT edit the probe — the C branch is load-bearing for the
+comparison it exists to make.</p>
+<h2>Caution</h2>
+<p>Verify by RUNNING the audit, not by reading it. This detector has a
+documented history of blind spots in both directions
+(<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, thirteen
+spellings), and the file already carries one entry annotated
+"[detector false positive -- MEASURED, not argued]" for a different site
+in the same probe family.</p>
+<p>RESOLVED 2026-08-29 — and the cause was one level deeper than this bean assumed.</p>
+<p>The site is not merely 'unregistered'; it FAILS the dispatcher exemption that
+should have covered it automatically. <code>_returns_convention_d</code> matched only the
+inline <code>q**3/(q**2+1)</code>, and z_of's D arm is <code>markov_z(q)</code> — a call. The same
+D-arm-as-call defeats the value audit's co-binding hint, so <code>--propose-ledger</code>
+does not stub the site either: no drain pass would ever have adjudicated it.</p>
+<p>Fixed by resolving the callee to its definition and testing the SHAPE there
+(never the name — mu4_rhoF_cluster_derivation_probe.markov_z was privately
+convention C while sharing the name). Unresolvable callee stays actionable.
+Ledger entry added; taxonomy row 17.</p>
+<p>ACTIONABLE 9 -> 8, selftest 144/144. Also repaired a selftest assertion that
+went stale the same day (registry pinned at exactly 7 rows).</p>
+
+</section>
+</body>
+</html>

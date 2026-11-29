@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S_n / Specht / SYT / RSK residuals (programme sp00 completed) (qou-1oif)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1oif",
+  "dcterms:title": "S_n / Specht / SYT / RSK residuals (programme sp00 completed)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-10-04T15:10:06Z",
+  "dcterms:modified": "2026-11-18T09:09:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1oif--s-n-specht-syt-rsk-residuals-programme-sp00-comple.md"
+  },
+  "dcterms:description": "Sub-epic P3.SN of Lean / Mathlib foundations (work-plan reorganisation 2026-10-04).\n\n\n## Round 58 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8276 (`1909a7bd3bec6ebbdc594cc42f836c8a59fb6451`)\n- **Module:** `QOU.Foundations.IsotypicBlockSpolyLaurentHolonomy` (`folio/quantum-observable-universe/lean/QOU/Foundations/IsotypicBlockSpolyLaurentHolonomy.lean`), wired into `QOU.lean`.\n- **Theorem:** `hook_three_content_sum_and_cubic_factor` — proves three-box hook diagram content sum vanishing `0 + (1 + (-1)) = 0` and cubic spectral factorization `x · ((x + 1) · (x - 1)) = x³ - x` over generic `CommRingCarrier R`, with `S_4` Burnside dimension sum `1² + 3² + 2² + 3² + 1² = 24 = 4!` verified in `isotypic-block-spoly-laurent-holonomy.witness.json`.\n- **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.\n\n## Round 64 Progress (`lane-e667`)\n- Formalized `qou-7xt3`, `qou-ck0g`, `qou-em1j`, `qou-kbjc`, `qou-w0zn` in `QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = 13e718201144523610e11912018cdb123e6155b3`, `COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979`, `scriptHash = 01e1202f7b26`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8323 (`ready-to-merge`, `release`, `ready: 06940a10b90934e8a8d7233d592147be01aa5979`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## Progress 2026-11-17 (Round 65 — PR #8331)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/CumulativeSwapCentralityTabloidTransitionCellProductFactorialCurlTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/cumulative-swap-centrality-tabloid-transition-cell-product-factorial-curl-trace.witness.json` (`scriptHash = 9e4c62bb8c28`, `scriptCommitSha = 4331c3d6858037c7a16d08f2202e77af0fee8a52`, `HEAD = 69f8f329d2048eae2ceddcc8d14985dd544d587f`).\n- PR: https://github.com/litlfred/qou/pull/8331 (`ready: 69f8f329d2048eae2ceddcc8d14985dd544d587f`).\n\n## Progress 2026-11-17 (Round 66 — PR #8340)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json` (`scriptHash = 0309390e769d`, `scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea`, `HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a`).\n- PR: https://github.com/litlfred/qou/pull/8340 (`ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a`).\n\n### Progress Update (Round 67 — PR litlfred/qou#8346)\n- **PR:** https://github.com/litlfred/qou/pull/8346 (`2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13`)\n- **Lean 4 Module:** `QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonalTrace` (`LEAN_EXIT=0`, `0` warnings, `0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits)\n- **Numerical Probe & Witness:** `computations/probes/projector_branching_three_row_corner_deletion_genericity_equivalence_quotient_pairing_diagonal_trace_probe.py` & `computations/probes/projector-branching-three-row-corner-deletion-genericity-equivalence-quotient-pairing-diagonal-trace.witness.json` (`COMMIT1 = cb6750d2375a33fa0ecc4e3b1af425657b51686d`, `scriptHash = fc06654c2e67`, `allPassed = True`, `dps = 80`)\n\n### Progress Update (Round 68 — PR litlfred/qou#8356)\n- **PR:** https://github.com/litlfred/qou/pull/8356 (`2c058b5e380e076d0aec9233aad57fa6af43d018`)\n- **Lean 4 Module:** `QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling` (`LEAN_EXIT=0`, `0` warnings, `0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all directory-mode static vacuity & borrowed-name audits)\n- **Numerical Probe & Witness:** `computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py` & `computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json` (`COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb`, `scriptHash = 326bd13833f0`, `allPassed = True`, `dps = 80`)\n\n- Round 77 (`lane-e667`): Formalized `qou-36vh`, `qou-3xjy`, `qou-73kb`, `qou-anpu`, `qou-gjnc` in `QOU.Foundations.AdjacentTranspositionCubicRelationInvolutionDimensionSumTransversalStraighteningHookMajorSumConstructiveWitness` with 80-dps `mpmath` 2-commit witness stamp (`c2f43250f36bb1472f334747f1e3f42a638aaf1a` -> `6468c3e40bc53533ddba78077856ee22a25a5470`, `scriptHash=a0c911e409e04bd978c286aa2f965a1d976cceeb8269e851ecc38f2b6e89b43c`) in PR `litlfred/qou#8414` (`status: in-progress`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-1oif/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>S_n / Specht / SYT / RSK residuals (programme sp00 completed)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1oif--s-n-specht-syt-rsk-residuals-programme-sp00-comple.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1oif--s-n-specht-syt-rsk-residuals-programme-sp00-comple.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1oif</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../8ed2/">OV brick-5: seminormalVector_data_exists de-abstraction (piece 3)</a> <code>8ed2</code></li><li><a href="../qou-0pe3/">GAP: SpechtDimension assumes a dimension that Partition.dimIrrep already proves -- blocked by a Partition type collision</a> <code>qou-0pe3</code></li><li><a href="../qou-36vh/">TL_n: A_n presents S_n as a Mathlib contribution</a> <code>qou-36vh</code></li><li><a href="../qou-3quc/">GAP(lean): general-n Molien/fake-degree q-analogue -- concrete n&lt;=4 proved, general blocked on #SYT + coinvariant grading</a> <code>qou-3quc</code></li><li><a href="../qou-3xjy/">F1: full first-principles S(n)=Σ_λ dim_q(λ) Lean formalization — HLF-unlocked (606c6749bb); upgrade CyclotomicBoundaryKeystone from hardcoded D(n) to genuine q-involution tail. MINE, foreground, non-dup.</a> <code>qou-3xjy</code></li><li><a href="../qou-7c50/">Prove JucysMurphy.syt_adjacentSwap_connected</a> <code>qou-7c50</code></li><li><a href="../qou-7xt3/">Orbit-size classification: the 3-cell configuration to size map (1/2/3/6) with the size-2 hook</a> <code>qou-7xt3</code></li><li><a href="../qou-921z/">qJM_commute: prove algebraic commutativity of Murphy elements</a> <code>qou-921z</code></li><li><a href="../qou-anpu/">F1-infra: build Mathlib-absent Stanley q-hook/major-index + RSK machinery for general-n involution identity</a> <code>qou-anpu</code></li><li><a href="../qou-ck0g/">INFRA: q-deformed Jucys-Murphy family L_k in H_n(q) + seminormal eigenvalues</a> <code>qou-ck0g</code></li><li><a href="../qou-d6ns/">Prove JucysMurphy.syt_content_tuple_injective</a> <code>qou-d6ns</code></li><li><a href="../qou-em1j/">twwf n=3: Poincaré poly ∑_{w∈S_n} q^ℓ(w) = [n]_q! — the T_w Gram RHS</a> <code>qou-em1j</code></li><li><a href="../qou-kbjc/">B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5]</a> <code>qou-kbjc</code></li><li><a href="../qou-mhx0/">Polytabloid/base-vector machinery toward seminormalVector_base_exists</a> <code>qou-mhx0</code></li><li><a href="../qou-pha4/">Infra: Jucys-Murphy central elements proof</a> <code>qou-pha4</code></li><li><a href="../qou-r0xk/">GAP (qou-bvpp follow-up): general-n proof of (†) n(λ)=Σ_i C(λ'_i,2) — nStatList=sumChoose2∘conjugate</a> <code>qou-r0xk</code></li><li><a href="../qou-su6h/">Scaffold Jucys-Murphy</a> <code>qou-su6h</code></li><li><a href="../qou-tqab/">Infra 5: wire seminormal-sum into QHeckeSeminormalCharacterClosure + PieceASpechtCharacter downstream</a> <code>qou-tqab</code></li><li><a href="../qou-w0zn/">GAP: hup off-diagonal (DU-UD=I) on the Young lattice — the last brick of the RSK-free SW-3 route</a> <code>qou-w0zn</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-10-04T15:10:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-18T09:09:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Sub-epic P3.SN of Lean / Mathlib foundations (work-plan reorganisation 2026-10-04).</p>
+<h2>Round 58 Progress (lane-e667)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8276">https://github.com/litlfred/qou/pull/8276</a> (<code>1909a7bd3bec6ebbdc594cc42f836c8a59fb6451</code>)</li>
+<li><strong>Module:</strong> <code>QOU.Foundations.IsotypicBlockSpolyLaurentHolonomy</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/IsotypicBlockSpolyLaurentHolonomy.lean</code>), wired into <code>QOU.lean</code>.</li>
+<li><strong>Theorem:</strong> <code>hook_three_content_sum_and_cubic_factor</code> — proves three-box hook diagram content sum vanishing <code>0 + (1 + (-1)) = 0</code> and cubic spectral factorization <code>x · ((x + 1) · (x - 1)) = x³ - x</code> over generic <code>CommRingCarrier R</code>, with <code>S_4</code> Burnside dimension sum <code>1² + 3² + 2² + 3² + 1² = 24 = 4!</code> verified in <code>isotypic-block-spoly-laurent-holonomy.witness.json</code>.</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager merge and full dependency verification.</li>
+</ul>
+<h2>Round 64 Progress (<code>lane-e667</code>)</h2>
+<ul>
+<li>Formalized <code>qou-7xt3</code>, <code>qou-ck0g</code>, <code>qou-em1j</code>, <code>qou-kbjc</code>, <code>qou-w0zn</code> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
+<li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = 13e718201144523610e11912018cdb123e6155b3</code>, <code>COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979</code>, <code>scriptHash = 01e1202f7b26</code>, <code>allPassed = true</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8323">https://github.com/litlfred/qou/pull/8323</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 06940a10b90934e8a8d7233d592147be01aa5979</code>).</li>
+<li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
+</ul>
+<h2>Progress 2026-11-17 (Round 65 — PR #8331)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/CumulativeSwapCentralityTabloidTransitionCellProductFactorialCurlTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
+<li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/cumulative-swap-centrality-tabloid-transition-cell-product-factorial-curl-trace.witness.json</code> (<code>scriptHash = 9e4c62bb8c28</code>, <code>scriptCommitSha = 4331c3d6858037c7a16d08f2202e77af0fee8a52</code>, <code>HEAD = 69f8f329d2048eae2ceddcc8d14985dd544d587f</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8331">https://github.com/litlfred/qou/pull/8331</a> (<code>ready: 69f8f329d2048eae2ceddcc8d14985dd544d587f</code>).</li>
+</ul>
+<h2>Progress 2026-11-17 (Round 66 — PR #8340)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
+<li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json</code> (<code>scriptHash = 0309390e769d</code>, <code>scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea</code>, <code>HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8340">https://github.com/litlfred/qou/pull/8340</a> (<code>ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
+</ul>
+<h3>Progress Update (Round 67 — PR litlfred/qou#8346)</h3>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8346">https://github.com/litlfred/qou/pull/8346</a> (<code>2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13</code>)</li>
+<li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonalTrace</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits)</li>
+<li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/projector_branching_three_row_corner_deletion_genericity_equivalence_quotient_pairing_diagonal_trace_probe.py</code> &#x26; <code>computations/probes/projector-branching-three-row-corner-deletion-genericity-equivalence-quotient-pairing-diagonal-trace.witness.json</code> (<code>COMMIT1 = cb6750d2375a33fa0ecc4e3b1af425657b51686d</code>, <code>scriptHash = fc06654c2e67</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
+</ul>
+<h3>Progress Update (Round 68 — PR litlfred/qou#8356)</h3>
+<ul>
+<li>
+<p><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<code>2c058b5e380e076d0aec9233aad57fa6af43d018</code>)</p>
+</li>
+<li>
+<p><strong>Lean 4 Module:</strong> <code>QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all directory-mode static vacuity &#x26; borrowed-name audits)</p>
+</li>
+<li>
+<p><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py</code> &#x26; <code>computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json</code> (<code>COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb</code>, <code>scriptHash = 326bd13833f0</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</p>
+</li>
+<li>
+<p>Round 77 (<code>lane-e667</code>): Formalized <code>qou-36vh</code>, <code>qou-3xjy</code>, <code>qou-73kb</code>, <code>qou-anpu</code>, <code>qou-gjnc</code> in <code>QOU.Foundations.AdjacentTranspositionCubicRelationInvolutionDimensionSumTransversalStraighteningHookMajorSumConstructiveWitness</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c2f43250f36bb1472f334747f1e3f42a638aaf1a</code> -> <code>6468c3e40bc53533ddba78077856ee22a25a5470</code>, <code>scriptHash=a0c911e409e04bd978c286aa2f965a1d976cceeb8269e851ecc38f2b6e89b43c</code>) in PR <code>litlfred/qou#8414</code> (<code>status: in-progress</code>).</p>
+</li>
+</ul>
+
+</section>
+</body>
+</html>

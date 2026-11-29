@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "clab",
+  "dcterms:title": "Clarity: clarity-defn-misplaced bucket assessment — all 11 candidates are false positives (do not restructure)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T00:30:00Z",
+  "dcterms:modified": "2026-07-12T00:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/clab--clarity-defn-misplaced-11-false-positives-assessment.md"
+  },
+  "dcterms:description": "## Assessment (2026-07-12) — clarity-defn-misplaced, all 11 fails read + verdicted\n\n`definition-clarity-audit.ts clarity-defn-misplaced` reported 11 fails. Read every\none; **all 11 are FALSE POSITIVES** — none is a genuinely misplaced first-class\ndefinition. Restructuring any would only game a high-recall heuristic (forbidden,\nsame spirit as the anti-audit-dodging rule). Verdict per block = **legit**:\n\n| block | kind | why false positive |\n|---|---|---|\n| `sec:spectral-gauge-intro` | prose | \"We define X\" = roadmap preview of downstream `definition` blocks |\n| `sec:yekutieli-lifting-intro` | prose | roadmap preview |\n| `ssec:descent-prelim-intro` | prose | roadmap preview |\n| `sec:hadron-algebra-intro` | prose | roadmap preview |\n| `conj:q-aubin-lions` | conjecture | \"We define $\\mathcal{H}=\\dots$\" = inline local notation |\n| `prop:q-spectral-sobolev` | proposition | inline local notation |\n| `prop:he4-channel-active-set` | proposition | \"We define the channel binding residual\" = prop-local construct |\n| `cor:jet-prolongation-C` | corollary | \"Let $P'$ define …\" = hypothesis binding (standard statement structure) |\n| `rem:vortex-intensity-modes` | remark | defining phrasing in interpretation, no registered term |\n| `rem:breit-wheeler-pair-production-derivation` | remark | defining phrasing, no registered term |\n| `rem:observable-beable-correspondence` | remark | `:defterm[Cellular Automaton Interpretation]` names 't Hooft's EXTERNAL cited concept (for the table's `:refterm[CAI]`); promoting to a `definition` would demand a nonsensical `.lean` sibling — correctly a remark |\n\nAll 10 \"soft\" ones have `definesCount: 0` (no registered term is misplaced); the\none with `definesCount: 1` (`observable-beable`) is an external-concept defterm.\n\n## Infrastructure gap (why no sidecar verdict was written)\n\n`definition-clarity-audit.ts` is a **standalone advisory scanner** — NOT wired into\n`qa-sweep.ts` and NOT present in any `<block>.qa.json` sidecar (grep-confirmed: no\nsidecar carries a `clarity-defn-misplaced` entry; qa-sweep has no `definition-clarity`\nimport). It also has **no opt-out / allowlist / suppression** mechanism (only the\nstructural glossary exemption). So there is nowhere to persist a per-block \"legit\"\nverdict. This bean IS the durable record of the assessment.\n\n**Follow-up infra option (owner call, not done here):** add a per-block opt-out to\n`definition-clarity-audit.ts` (e.g. an `@clarity-ok:<crit>` annotation or a\nsuppressions list) so agent-confirmed false-positives stop counting against the\nhigh-recall bucket — would improve signal-to-noise on the clarity EPIC. Not\nimplemented unilaterally (it changes how the audit gates).\n\n## Definition of done\n\nDone: all 11 read + verdicted legit; no source restructure (correct — they're not\nmisplaced definitions). The clarity EPIC should skip this bucket."
+}

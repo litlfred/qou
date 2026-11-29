@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivative-only mixed-shift D_q: can it carry the C1 kernel L_K as its symbol? (W2 dictionary test) (qou-33hb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-33hb",
+  "dcterms:title": "Derivative-only mixed-shift D_q: can it carry the C1 kernel L_K as its symbol? (W2 dictionary test)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T03:31:01Z",
+  "dcterms:modified": "2026-09-04T10:42:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-33hb--derivative-only-mixed-shift-d-q-can-it-carry-the-c.md"
+  },
+  "dcterms:description": "PLAN (2026-09-04). Owner: \"the derivative-only mixed-shift D_q\". Route: read the\nC1 kernel L_K = (q^2 x - 1) sigma^2 - (q-1) sigma - (q-1) in the ramified shift\ncalculus, in the two natural dictionaries (sigma = unit t-shift; sigma = t-shift 2\non the double cover), and test the derivative-only class against it via the\nconstant-seed invariant. Formalize first (QOU.Mass.C1KernelAsShiftSum), then\nexact probe, then audit doc + a scope sentence on the conjecture block.\n\n\n## RESULT (2026-09-04, PR #6582, commits c830ce8a40 + 59cdfad6b6)\n\n**No derivative-only mixed-shift D_q can have the C1 kernel as its symbol** — scope-(b), invariant named: a derivative-only sum kills the constant seed t⁰ (`sumOp_derivativeOnly_const`, generic CommRing), the kernel's zeroth-order term evaluates it to −(q−1) (dictionary (a): σ = unit t-shift, x = q^e) / −(u²−1) (dictionary (b): double cover, σ = t-shift 2). `derivativeOnly_ne_c1KernelOp` / `derivativeOnly_ne_c1KernelOpCover` in `QOU.Mass.C1KernelAsShiftSum`, sorry-free, axioms propext/choice/Quot.sound. If the conjecture holds, D_q has a non-derivative component — #6474's clause by a third route (kernel shape), independent of residue (#6498) and residual (#6523).\n\nWhere the kernel sits: under (a) it is literally the corpus recurrence `[m+2]_q b_{m+2} = b_{m+1} + b_m` in the geometric qint × (q−1) (`c1KernelOp_eq_recurrence`), in the #6474 admissible class (odd shift, constant weight −(q−1)); residue dead at level 1, alive at level 2 = (q−1)²(a₀−a₁) — reads the branch value, which the derivative-only candidate (level-2 residue −a₁) cannot. Under (b) all shifts even, commutes with covering monodromy, residue −(u²−1)a₀ at level 1. The two dictionaries disagree on parity = W2 in its sharpest form; not settled here.\n\nHonest scope: D_q NOT constructed; conditional on kernel = symbol; dictionary not derived. Probe over-claim corrected before commit (L(t⁰) supported on {−1,0}, not {0}).\n\nArtifacts: `content/quantum-observable-universe/lean/QOU/Mass/C1KernelAsShiftSum.lean`, `computations/probes/derivative_only_dq_vs_c1_kernel_probe.py`, `docs/audits/2026-09-04-derivative-only-dq-vs-c1-kernel.md`, scope paragraph on `mass-theory/qdifference-kernel-prolongation-symbol.md` (sidecar re-swept).\n\nWaiting on: owner merge permission for #6582.\n\n\n\nMerged as PR #6582 (rebase-merge, main b16d5da1db, 2026-09-04). Follow-on: the dictionary/parity question (which t-shift σ is) opened as its own bean.\n\n\n\n## CORRECTION (2026-09-04, level-reading bean): #6582 read σ as a t-shift; the conjecture's x = q^m is the body order = jet level. The theorems stand; the sentence 'if the conjecture holds D_q has a non-derivative component' is re-derived on the correct axis in the level-reading tranche (derivative-like shift-2 ⇒ level-1 residue vanishes)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-33hb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Derivative-only mixed-shift D_q: can it carry the C1 kernel L_K as its symbol? (W2 dictionary test)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-33hb--derivative-only-mixed-shift-d-q-can-it-carry-the-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-33hb--derivative-only-mixed-shift-d-q-can-it-carry-the-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-33hb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T03:31:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T10:42:56Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>PLAN (2026-09-04). Owner: "the derivative-only mixed-shift D_q". Route: read the
+C1 kernel L_K = (q^2 x - 1) sigma^2 - (q-1) sigma - (q-1) in the ramified shift
+calculus, in the two natural dictionaries (sigma = unit t-shift; sigma = t-shift 2
+on the double cover), and test the derivative-only class against it via the
+constant-seed invariant. Formalize first (QOU.Mass.C1KernelAsShiftSum), then
+exact probe, then audit doc + a scope sentence on the conjecture block.</p>
+<h2>RESULT (2026-09-04, PR #6582, commits c830ce8a40 + 59cdfad6b6)</h2>
+<p><strong>No derivative-only mixed-shift D_q can have the C1 kernel as its symbol</strong> — scope-(b), invariant named: a derivative-only sum kills the constant seed t⁰ (<code>sumOp_derivativeOnly_const</code>, generic CommRing), the kernel's zeroth-order term evaluates it to −(q−1) (dictionary (a): σ = unit t-shift, x = q^e) / −(u²−1) (dictionary (b): double cover, σ = t-shift 2). <code>derivativeOnly_ne_c1KernelOp</code> / <code>derivativeOnly_ne_c1KernelOpCover</code> in <code>QOU.Mass.C1KernelAsShiftSum</code>, sorry-free, axioms propext/choice/Quot.sound. If the conjecture holds, D_q has a non-derivative component — #6474's clause by a third route (kernel shape), independent of residue (#6498) and residual (#6523).</p>
+<p>Where the kernel sits: under (a) it is literally the corpus recurrence <code>[m+2]_q b_{m+2} = b_{m+1} + b_m</code> in the geometric qint × (q−1) (<code>c1KernelOp_eq_recurrence</code>), in the #6474 admissible class (odd shift, constant weight −(q−1)); residue dead at level 1, alive at level 2 = (q−1)²(a₀−a₁) — reads the branch value, which the derivative-only candidate (level-2 residue −a₁) cannot. Under (b) all shifts even, commutes with covering monodromy, residue −(u²−1)a₀ at level 1. The two dictionaries disagree on parity = W2 in its sharpest form; not settled here.</p>
+<p>Honest scope: D_q NOT constructed; conditional on kernel = symbol; dictionary not derived. Probe over-claim corrected before commit (L(t⁰) supported on {−1,0}, not {0}).</p>
+<p>Artifacts: <code>content/quantum-observable-universe/lean/QOU/Mass/C1KernelAsShiftSum.lean</code>, <code>computations/probes/derivative_only_dq_vs_c1_kernel_probe.py</code>, <code>docs/audits/2026-09-04-derivative-only-dq-vs-c1-kernel.md</code>, scope paragraph on <code>mass-theory/qdifference-kernel-prolongation-symbol.md</code> (sidecar re-swept).</p>
+<p>Waiting on: owner merge permission for #6582.</p>
+<p>Merged as PR #6582 (rebase-merge, main b16d5da1db, 2026-09-04). Follow-on: the dictionary/parity question (which t-shift σ is) opened as its own bean.</p>
+<h2>CORRECTION (2026-09-04, level-reading bean): #6582 read σ as a t-shift; the conjecture's x = q^m is the body order = jet level. The theorems stand; the sentence 'if the conjecture holds D_q has a non-derivative component' is re-derived on the correct axis in the level-reading tranche (derivative-like shift-2 ⇒ level-1 residue vanishes).</h2>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canonical_trm_reference validates the pin but not the intra-nucleon ordering (qou-y4gi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y4gi",
+  "dcterms:title": "canonical_trm_reference validates the pin but not the intra-nucleon ordering",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T11:12:50Z",
+  "dcterms:modified": "2026-09-13T11:54:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y4gi--canonical-trm-reference-validates-the-pin-but-not.md"
+  },
+  "dcterms:description": "## The gap\n\n`computations/canonical_trm_reference.py` exists so that callers stop\nhardcoding |tr_M| — its own docstring calls `tr_m_proton()` \"the value 15 files\nused to hardcode\". It selects its witness by **recorded q₀**, and refuses\nrather than falling back:\n\n> \"Raises rather than falling back to the other pin: a 78 ppb cross-layer error\n> that reads as a successful load is worse than a stack trace.\"\n\nThat guard is good and it works. **It is also the only guard.** The module has\nno notion of the intra-nucleon ordering, so a witness at the right pin in the\nwrong ordering frame loads silently and cleanly.\n\n## This is not hypothetical — it happened, and it took three commits to notice\n\nMeasured 2026-09-13 under `qou-4383`: the module was returning the **grouped**\nvalues for all five atoms, five weeks after the 2026-09-05 ruling\n(`qou-hu1f`) made the borromean word canonical. Its input,\n`atomic-tr-m-mpfr-50dps-proton.witness.json`, was dated 2026-08-19.\n\nI recommended this module in three separate commits as the durable alternative\nto a hardcoded constant, on the stated grounds that it \"cannot silently serve\nthe wrong frame\" — while it was doing exactly that. Regenerating the input\nfixed the values (`52b154af6e1`); it did not fix the gap.\n\n**Why it went unseen** is worth keeping: the CANONICAL-pin witness was the stale\none (proton, 2026-08-19) and the RETIRED-pin witness was the fresh one (muon,\n2026-09-07). Every check that asks \"is the recent artifact canonical?\" passes,\nand the file that matters is the other one.\n\n## The fix\n\nRecord the ordering in the witness and assert it on load. Concretely:\n\n1. Have `atomic_tr_m_mpfr_50dps.py` stamp `intra_ordering_frame: \"borromean\"`\n   (the same field `path_b_defect_binding_probe` now carries — see `qou-4383`).\n2. Have `_rows_for_pin()` require it, and raise on absent-or-wrong with the\n   same voice the pin guard already uses. An undeclared frame must NOT default\n   to canonical: every pre-ruling witness is undeclared, so defaulting would\n   wave through precisely the population this exists to catch.\n3. Backfill the field on the witnesses in `_WITNESSES` only. A corpus-wide\n   backfill is a different, larger job (`qou-4383` counts 48 candidate\n   witnesses and 55 undeclared `y_lambda` columns).\n\n## Why it is worth doing rather than relying on regeneration\n\nRegenerating a stale witness fixes today's values. It does not stop the next\nruling from doing the same thing again — and the evidence that it recurs is\nalready in the corpus: `derivation_chain.TR_M_AT_Q0` was corrected from the\nconvention-C value and went stale again within five days, and\n`path_b_defect_binding_probe` records the identical two-step in its own\ncomments. A loader that checks the frame turns a silent wrong answer into a\nstack trace, which is the trade the pin guard already made and justified.\n\n## Related\n\n`qou-4383` (where it surfaced), `qou-72f8` (the `qou_mass` copy of this module\ncannot find its witness at all), `qou-hu1f` (the ruling).\n\n\n## DONE 2026-09-13 — `0db2f5c731b`\n\nImplemented as scoped, with one addition the scope did not name: a self-test.\n\n### What landed\n\n1. **The producer stamps, derived not asserted.** `atomic_tr_m_mpfr_50dps.py`\n   records `intra_ordering_frame` read from `atom_braid_word_3A`'s own default\n   via `inspect.signature` — it calls that function with no override, so the\n   default *is* the frame it used. A literal `\"borromean\"` here would have been\n   the same defect one level up: a constant that does not track a ruling. The\n   loader derives its notion of canonical the same way.\n2. **The loader refuses.** `_require_canonical_ordering` raises on a wrong\n   frame and, critically, on an **absent** one.\n3. **Both `_WITNESSES` regenerated** so they carry the stamp — including the\n   muon-pin file, whose frame I verified rather than assumed. It was already\n   canonical. `qou-mass` mirror re-synced, both files byte-identical.\n\n### The self-test, which was not in the plan and should have been\n\nA guard nobody has watched reject is indistinguishable from a no-op — and *this\nmodule shipped for five weeks with a docstring promising a protection it did\nnot provide*. So `--self-test` now proves all three branches: canonical passes,\na wrong frame raises, an absent frame raises, and the committed witnesses still\nload under it (1 must-pass, 2 must-raise, 1 live load; PASS).\n\n### Two standing reds went green, downstream of the same stale witness\n\n    graded-hecke-energy-probe   expected 1.14575969245730087 -> 0.62932840220292192\n                                passed  false -> TRUE\n    skein-proton-canonical      residual 0.4507326393606963 -> 1.6266846192e-50\n                                passed  false -> TRUE\n\n**Checked that neither hardcodes its target** before claiming this — a moving\n`expected` is exactly what should make a reader suspicious. Both call\n`canonical_trm_reference.tr_m_nucleon()`, so the target moved because the\n*reference* moved. The skein one is the stronger evidence: an independent\natlas-vs-Layer-1 cross-check whose residual collapsed to numerical zero, i.e.\ntwo routes that disagreed by 0.45 now agree to 50 digits. That is corroboration\nof the regeneration from a direction that had nothing to do with it.\n\n### The design decision worth keeping\n\n**Absent must raise, and must not default to canonical.** Every pre-ruling\nwitness is undeclared, so a permissive default waves through exactly the\npopulation the guard exists to catch — including the file that motivated it.\nThe cost is real: a stale witness now stops a caller instead of quietly\nmisinforming it. That is the same trade the pin guard makes and justifies two\nfunctions down in this file, so the module is at least self-consistent about\nwhat it is willing to break.\n\n### Left open\n\n- The `qou-mass` copy of this module has neither the guard nor a working data\n  path — bean `qou-72f8`.\n- Corpus-wide backfill of `intra_ordering_frame` is NOT done and was\n  deliberately out of scope: only the two files in `_WITNESSES` are stamped.\n  `qou-4383` counts 48 candidate witnesses undeclared on this axis.\n- The `derivation_chain.TR_M_AT_Q0` migration is now **safe to start**, which\n  was the point of doing this first: migrating twelve consumers onto a loader\n  that could still serve the wrong frame would only have relocated the problem."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-y4gi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>canonical_trm_reference validates the pin but not the intra-nucleon ordering</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y4gi--canonical-trm-reference-validates-the-pin-but-not.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-y4gi--canonical-trm-reference-validates-the-pin-but-not.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-y4gi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T11:12:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T11:54:47Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gap</h2>
+<p><code>computations/canonical_trm_reference.py</code> exists so that callers stop
+hardcoding |tr_M| — its own docstring calls <code>tr_m_proton()</code> "the value 15 files
+used to hardcode". It selects its witness by <strong>recorded q₀</strong>, and refuses
+rather than falling back:</p>
+<blockquote>
+<p>"Raises rather than falling back to the other pin: a 78 ppb cross-layer error
+that reads as a successful load is worse than a stack trace."</p>
+</blockquote>
+<p>That guard is good and it works. <strong>It is also the only guard.</strong> The module has
+no notion of the intra-nucleon ordering, so a witness at the right pin in the
+wrong ordering frame loads silently and cleanly.</p>
+<h2>This is not hypothetical — it happened, and it took three commits to notice</h2>
+<p>Measured 2026-09-13 under <code>qou-4383</code>: the module was returning the <strong>grouped</strong>
+values for all five atoms, five weeks after the 2026-09-05 ruling
+(<code>qou-hu1f</code>) made the borromean word canonical. Its input,
+<code>atomic-tr-m-mpfr-50dps-proton.witness.json</code>, was dated 2026-08-19.</p>
+<p>I recommended this module in three separate commits as the durable alternative
+to a hardcoded constant, on the stated grounds that it "cannot silently serve
+the wrong frame" — while it was doing exactly that. Regenerating the input
+fixed the values (<code>52b154af6e1</code>); it did not fix the gap.</p>
+<p><strong>Why it went unseen</strong> is worth keeping: the CANONICAL-pin witness was the stale
+one (proton, 2026-08-19) and the RETIRED-pin witness was the fresh one (muon,
+2026-09-07). Every check that asks "is the recent artifact canonical?" passes,
+and the file that matters is the other one.</p>
+<h2>The fix</h2>
+<p>Record the ordering in the witness and assert it on load. Concretely:</p>
+<ol>
+<li>Have <code>atomic_tr_m_mpfr_50dps.py</code> stamp <code>intra_ordering_frame: "borromean"</code>
+(the same field <code>path_b_defect_binding_probe</code> now carries — see <code>qou-4383</code>).</li>
+<li>Have <code>_rows_for_pin()</code> require it, and raise on absent-or-wrong with the
+same voice the pin guard already uses. An undeclared frame must NOT default
+to canonical: every pre-ruling witness is undeclared, so defaulting would
+wave through precisely the population this exists to catch.</li>
+<li>Backfill the field on the witnesses in <code>_WITNESSES</code> only. A corpus-wide
+backfill is a different, larger job (<code>qou-4383</code> counts 48 candidate
+witnesses and 55 undeclared <code>y_lambda</code> columns).</li>
+</ol>
+<h2>Why it is worth doing rather than relying on regeneration</h2>
+<p>Regenerating a stale witness fixes today's values. It does not stop the next
+ruling from doing the same thing again — and the evidence that it recurs is
+already in the corpus: <code>derivation_chain.TR_M_AT_Q0</code> was corrected from the
+convention-C value and went stale again within five days, and
+<code>path_b_defect_binding_probe</code> records the identical two-step in its own
+comments. A loader that checks the frame turns a silent wrong answer into a
+stack trace, which is the trade the pin guard already made and justified.</p>
+<h2>Related</h2>
+<p><code>qou-4383</code> (where it surfaced), <code>qou-72f8</code> (the <code>qou_mass</code> copy of this module
+cannot find its witness at all), <code>qou-hu1f</code> (the ruling).</p>
+<h2>DONE 2026-09-13 — <code>0db2f5c731b</code></h2>
+<p>Implemented as scoped, with one addition the scope did not name: a self-test.</p>
+<h3>What landed</h3>
+<ol>
+<li><strong>The producer stamps, derived not asserted.</strong> <code>atomic_tr_m_mpfr_50dps.py</code>
+records <code>intra_ordering_frame</code> read from <code>atom_braid_word_3A</code>'s own default
+via <code>inspect.signature</code> — it calls that function with no override, so the
+default <em>is</em> the frame it used. A literal <code>"borromean"</code> here would have been
+the same defect one level up: a constant that does not track a ruling. The
+loader derives its notion of canonical the same way.</li>
+<li><strong>The loader refuses.</strong> <code>_require_canonical_ordering</code> raises on a wrong
+frame and, critically, on an <strong>absent</strong> one.</li>
+<li><strong>Both <code>_WITNESSES</code> regenerated</strong> so they carry the stamp — including the
+muon-pin file, whose frame I verified rather than assumed. It was already
+canonical. <code>qou-mass</code> mirror re-synced, both files byte-identical.</li>
+</ol>
+<h3>The self-test, which was not in the plan and should have been</h3>
+<p>A guard nobody has watched reject is indistinguishable from a no-op — and <em>this
+module shipped for five weeks with a docstring promising a protection it did
+not provide</em>. So <code>--self-test</code> now proves all three branches: canonical passes,
+a wrong frame raises, an absent frame raises, and the committed witnesses still
+load under it (1 must-pass, 2 must-raise, 1 live load; PASS).</p>
+<h3>Two standing reds went green, downstream of the same stale witness</h3>
+<pre><code>graded-hecke-energy-probe   expected 1.14575969245730087 -> 0.62932840220292192
+                            passed  false -> TRUE
+skein-proton-canonical      residual 0.4507326393606963 -> 1.6266846192e-50
+                            passed  false -> TRUE
+</code></pre>
+<p><strong>Checked that neither hardcodes its target</strong> before claiming this — a moving
+<code>expected</code> is exactly what should make a reader suspicious. Both call
+<code>canonical_trm_reference.tr_m_nucleon()</code>, so the target moved because the
+<em>reference</em> moved. The skein one is the stronger evidence: an independent
+atlas-vs-Layer-1 cross-check whose residual collapsed to numerical zero, i.e.
+two routes that disagreed by 0.45 now agree to 50 digits. That is corroboration
+of the regeneration from a direction that had nothing to do with it.</p>
+<h3>The design decision worth keeping</h3>
+<p><strong>Absent must raise, and must not default to canonical.</strong> Every pre-ruling
+witness is undeclared, so a permissive default waves through exactly the
+population the guard exists to catch — including the file that motivated it.
+The cost is real: a stale witness now stops a caller instead of quietly
+misinforming it. That is the same trade the pin guard makes and justifies two
+functions down in this file, so the module is at least self-consistent about
+what it is willing to break.</p>
+<h3>Left open</h3>
+<ul>
+<li>The <code>qou-mass</code> copy of this module has neither the guard nor a working data
+path — bean <code>qou-72f8</code>.</li>
+<li>Corpus-wide backfill of <code>intra_ordering_frame</code> is NOT done and was
+deliberately out of scope: only the two files in <code>_WITNESSES</code> are stamped.
+<code>qou-4383</code> counts 48 candidate witnesses undeclared on this axis.</li>
+<li>The <code>derivation_chain.TR_M_AT_Q0</code> migration is now <strong>safe to start</strong>, which
+was the point of doing this first: migrating twelve consumers onto a loader
+that could still serve the wrong frame would only have relocated the problem.</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koide tau-forcing derivation — is Q=2/3 a categorical constraint or a fit? (k9td)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "k9td",
+  "dcterms:title": "Koide tau-forcing derivation — is Q=2/3 a categorical constraint or a fit?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-16T02:14:00Z",
+  "dcterms:modified": "2026-06-21T19:39:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qz9k/",
+    "dcterms:identifier": "qz9k",
+    "dcterms:title": "Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/k9td--koide-tau-forcing-derivation.md"
+  },
+  "dcterms:description": "## Result (2026-06-16) — refuted against a fit (acceptance b); pending human close\n\nTiered finding delivered:\n[`docs/audits/2026-06-16-koide-tau-forcing-assessment.md`](../docs/audits/2026-06-16-koide-tau-forcing-assessment.md).\n\n- **TIER A (fact):** Koide forces m_τ ≈ 1776.97 MeV (62 ppm vs PDG 1776.86) —\n  ~200× better than QOU's *own* structural attempt, which was exhaustively\n  falsified at 1.33% (`2026-06-03-m-tau-knot-prediction-falsification.md`).\n- **TIER B (verdict):** QOU derives no Z/3 generation democracy, no √m-amplitude,\n  no categorical 2/3 for generations. Forcing m_τ from Koide is a **CAL-4 import**,\n  not a derivation → out of scope for production.\n- **TIER C (open):** the non-fitting route to m_τ is Path A (derive ξ_ℓ(q)) per\n  `lepton-mass-tower-canonical.md`; Koide is at most an external check on a future\n  derived ξ_ℓ, never an input.\n- Corrected the first corpus-map agent's overstated \"torus-Vol=0 dictionary\n  inconsistency\": canonical conjecture uses the per-braid q-volume (nonzero on\n  torus braids; → hyperbolic vol only in Kashaev q→1 limit) and the electron is\n  the calibration unit, so its hyperbolic Vol never enters. The Vol=0 fact bites\n  only the SUPERSEDED Skein LO form.\n\n## Goal\n\nThe Koide relation for charged leptons:\n$$ Q \\;=\\; \\frac{m_e + m_\\mu + m_\\tau}{\\left(\\sqrt{m_e}+\\sqrt{m_\\mu}+\\sqrt{m_\\tau}\\right)^2} \\;=\\; \\tfrac{2}{3}. $$\n\"Tau forcing\" = using a structural constraint to **predict / derive** $m_\\tau$\nfrom the framework (given $m_e$, $m_\\mu$), OR checking whether the framework's\nown $(m_e, m_\\mu, m_\\tau)$ predictions land on $Q=2/3$.\n\n## Corpus state (session start)\n\n`grep -rli koide` over `content/ docs/ computations/`\nreturns **ZERO** — this is **greenfield**. (Background Explore agent\nconfirming/widening; results to be folded in.)\n\n## Discipline (this bean is HIGH numerology-risk)\n\nKoide $Q=2/3$ is famously numerology-adjacent. Per the repo critical-distance\nlicense + three-calibration discipline:\n\n- A Koide \"derivation\" that just **fits** $m_\\tau$ to make $Q=2/3$ is a CAL-4\n  in disguise and will be caught. Do NOT do that.\n- The bar to clear: $Q=2/3$ (or whatever the framework predicts) must fall out\n  of an **independent** categorical structure (generation $\\mathbb{Z}/3$\n  symmetry, $\\sqrt{m}$-democracy, a brane-tower level rule) that was fixed for\n  other reasons — not reverse-engineered from the lepton masses.\n\n## Plan (formalize-first)\n\n1. Confirm corpus greenfield + locate how $m_\\mu$, $m_\\tau$ are currently\n   obtained (knot/braid assignment per lepton, if any).\n2. State the hypothesis: is there a categorical object whose archimedean\n   evaluation forces a $\\sqrt{m}$-democracy / $2/3$ ratio?\n3. Find the pruning invariant. If none exists, the honest verdict is\n   \"no structural hook — would be a fit\", recorded as a TIER:fitted finding.\n4. Only if a structural hook survives: a small probe + Lean/sketch.\n\n## Acceptance\n\nEither (a) a tiered finding doc establishing whether Koide can be a canonical\nQOU constraint, with the structural hook (or its absence) made explicit; or\n(b) a refutation that closes the question against a fit. NO fitted $m_\\tau$.\n\nTRIAGE VERDICT (2026-06-20, session intelligent-pasteur): REFUTED — Q=2/3 is a CAL-4 fit, NOT a categorical derivation. Three required ingredients all absent: (1) no Z/3 generation orbit (leptons are a braid tower in increasing H_n(q), not a cyclic orbit), (2) no √m-amplitude democracy, (3) the 2/3 ratio nowhere attaches to lepton generations. Already documented in docs/audits/2026-06-16-koide-tau-forcing-assessment.md. Koide can serve only as a post-hoc consistency check on a future DERIVED ξ_ℓ (Path A, operator-valued ℓ=3 branching), never as an input. The bean's question (\"constraint or fit?\") is ANSWERED: fit. Real m_τ route (Path A) is blocked on the conj:s5-so3-fiber-action q-closure (bean s5bb)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/k9td/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Koide tau-forcing derivation — is Q=2/3 a categorical constraint or a fit?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/k9td--koide-tau-forcing-derivation.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/k9td--koide-tau-forcing-derivation.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>k9td</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-16T02:14:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-06-21T19:39:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Result (2026-06-16) — refuted against a fit (acceptance b); pending human close</h2>
+<p>Tiered finding delivered:
+<a href="../docs/audits/2026-06-16-koide-tau-forcing-assessment.md"><code>docs/audits/2026-06-16-koide-tau-forcing-assessment.md</code></a>.</p>
+<ul>
+<li><strong>TIER A (fact):</strong> Koide forces m_τ ≈ 1776.97 MeV (62 ppm vs PDG 1776.86) —
+~200× better than QOU's <em>own</em> structural attempt, which was exhaustively
+falsified at 1.33% (<code>2026-06-03-m-tau-knot-prediction-falsification.md</code>).</li>
+<li><strong>TIER B (verdict):</strong> QOU derives no Z/3 generation democracy, no √m-amplitude,
+no categorical 2/3 for generations. Forcing m_τ from Koide is a <strong>CAL-4 import</strong>,
+not a derivation → out of scope for production.</li>
+<li><strong>TIER C (open):</strong> the non-fitting route to m_τ is Path A (derive ξ_ℓ(q)) per
+<code>lepton-mass-tower-canonical.md</code>; Koide is at most an external check on a future
+derived ξ_ℓ, never an input.</li>
+<li>Corrected the first corpus-map agent's overstated "torus-Vol=0 dictionary
+inconsistency": canonical conjecture uses the per-braid q-volume (nonzero on
+torus braids; → hyperbolic vol only in Kashaev q→1 limit) and the electron is
+the calibration unit, so its hyperbolic Vol never enters. The Vol=0 fact bites
+only the SUPERSEDED Skein LO form.</li>
+</ul>
+<h2>Goal</h2>
+<p>The Koide relation for charged leptons:
+$$ Q ;=; \frac{m_e + m_\mu + m_\tau}{\left(\sqrt{m_e}+\sqrt{m_\mu}+\sqrt{m_\tau}\right)^2} ;=; \tfrac{2}{3}. $$
+"Tau forcing" = using a structural constraint to <strong>predict / derive</strong> $m_\tau$
+from the framework (given $m_e$, $m_\mu$), OR checking whether the framework's
+own $(m_e, m_\mu, m_\tau)$ predictions land on $Q=2/3$.</p>
+<h2>Corpus state (session start)</h2>
+<p><code>grep -rli koide</code> over <code>content/ docs/ computations/</code>
+returns <strong>ZERO</strong> — this is <strong>greenfield</strong>. (Background Explore agent
+confirming/widening; results to be folded in.)</p>
+<h2>Discipline (this bean is HIGH numerology-risk)</h2>
+<p>Koide $Q=2/3$ is famously numerology-adjacent. Per the repo critical-distance
+license + three-calibration discipline:</p>
+<ul>
+<li>A Koide "derivation" that just <strong>fits</strong> $m_\tau$ to make $Q=2/3$ is a CAL-4
+in disguise and will be caught. Do NOT do that.</li>
+<li>The bar to clear: $Q=2/3$ (or whatever the framework predicts) must fall out
+of an <strong>independent</strong> categorical structure (generation $\mathbb{Z}/3$
+symmetry, $\sqrt{m}$-democracy, a brane-tower level rule) that was fixed for
+other reasons — not reverse-engineered from the lepton masses.</li>
+</ul>
+<h2>Plan (formalize-first)</h2>
+<ol>
+<li>Confirm corpus greenfield + locate how $m_\mu$, $m_\tau$ are currently
+obtained (knot/braid assignment per lepton, if any).</li>
+<li>State the hypothesis: is there a categorical object whose archimedean
+evaluation forces a $\sqrt{m}$-democracy / $2/3$ ratio?</li>
+<li>Find the pruning invariant. If none exists, the honest verdict is
+"no structural hook — would be a fit", recorded as a TIER:fitted finding.</li>
+<li>Only if a structural hook survives: a small probe + Lean/sketch.</li>
+</ol>
+<h2>Acceptance</h2>
+<p>Either (a) a tiered finding doc establishing whether Koide can be a canonical
+QOU constraint, with the structural hook (or its absence) made explicit; or
+(b) a refutation that closes the question against a fit. NO fitted $m_\tau$.</p>
+<p>TRIAGE VERDICT (2026-06-20, session intelligent-pasteur): REFUTED — Q=2/3 is a CAL-4 fit, NOT a categorical derivation. Three required ingredients all absent: (1) no Z/3 generation orbit (leptons are a braid tower in increasing H_n(q), not a cyclic orbit), (2) no √m-amplitude democracy, (3) the 2/3 ratio nowhere attaches to lepton generations. Already documented in docs/audits/2026-06-16-koide-tau-forcing-assessment.md. Koide can serve only as a post-hoc consistency check on a future DERIVED ξ_ℓ (Path A, operator-valued ℓ=3 branching), never as an input. The bean's question ("constraint or fit?") is ANSWERED: fit. Real m_τ route (Path A) is blocked on the conj:s5-so3-fiber-action q-closure (bean s5bb).</p>
+
+</section>
+</body>
+</html>

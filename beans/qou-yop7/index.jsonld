@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yop7",
+  "dcterms:title": "T3 rho-equivariance theorem: conjugation swaps chi=+-i eigenspaces anti-linearly (Chevalley-Weil conjugation) — F o rho = conj o F derived",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:58:09Z",
+  "dcterms:modified": "2026-07-19T03:23:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a46k/",
+    "dcterms:identifier": "qou-a46k",
+    "dcterms:title": "F-construction: archimedean tau-functor via cyclic-cover monodromy (McMullen route)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yop7--t3-rho-equivariance-theorem-conjugation-swaps-chi.md"
+  },
+  "dcterms:description": ""
+}

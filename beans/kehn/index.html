@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q_β c_k/Habiro keystone — improve m_n (lever 1) (kehn)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "kehn",
+  "dcterms:title": "Q_β c_k/Habiro keystone — improve m_n (lever 1)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T03:18:40Z",
+  "dcterms:modified": "2026-11-27T14:18:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/kehn--q-%CE%B2-c-khabiro-keystone-improve-m-n-lever-1.md"
+  },
+  "dcterms:description": "## 2026-06-24 — PR #2723: Kashiwara b² Q_β wired into production neutron\n\nWired the parameter-free Kashiwara b² truncation `Q_N2`\n(`derived_masses.q_beta_kashiwara_n2_mev`) into the canonical neutron\n(`m_n = m_p + Q_β + m_e`) via `canonical_mass.py` +\n`m_p_substrate_identity_50dps.py`.\n\n- **m_n: −1759 → +1.04 ppb; Q_β: −2112 ppm → +1.25 ppm** (both ~1690× better).\n- De-circularized the old Q_AME \"Path C\"; flavor-split demoted to a secondary diagnostic.\n- Gemini review (3 comments) addressed; L1/L2 dashboards reported (no regression);\n  `mba-step11` appendix + `appendix-qvalues` content synced.\n- TIER: **near-match**. Exact closure still open — gated on the s5-so3 / Habiro\n  keystone (bean `s5bb`; siblings #2409, #2524). This is lever 1's near-match\n  milestone, not the exact-derivation close.\n\nPR: https://github.com/litlfred/qou/pull/2723\n\n## Lever-2 sharpening (2026-08-09, PR #4860) — target contamination found; miss is GENUINE\n\nRan the 'is the residual what it claims to be?' check on Q_beta (the same one\nthat dissolved the m_p row). Probe computations/codata_registry_triangulation_probe.py\nleg 5; audit docs/audits/2026-08-09-codata-registry-vintage-straddle.md.\n\n**Q_beta's miss is REAL — this does NOT close or shrink the lever.** But its\ncomparison target was contaminated:\n\n- The corpus holds TWO experimental Q_beta determinations: Q_BETA_MEV_AME and\n  m_n(direct) - m_p - m_e. The second is built on M_P_MEV, a mislabelled\n  CODATA-2018 proton.\n- They disagreed by 1814 ppb (2.33 sigma). With a consistent proton: 194 ppb\n  (0.249 sigma). The stale proton explains 89.3%; the two then AGREE.\n- Prediction vs each: AME 163.98x | consistent 139.06x | STALE 68.69x.\n\n**Trap removed:** anyone scoring Q_beta against the stale-derived target sees\n68.7x and could conclude Q_beta is within ~1.4 sigma of passing. It is not —\n139x-164x against every legitimate target.\n\nSo lever 2's true size is 139x-164x, and the honest experimental spread on\nQ_beta is now ~194 ppb rather than 1814 ppb (which matters if anyone was\ntreating the determination spread as headroom).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: EVIDENCE-UNRELIABLE.** The 1.04 ppb / 139–164× figures belong to the retired z=1 base and convention C. They say nothing about m_n under the 2026-09-08 ruling (dashboard: 1.389e5 ppb). The lever has to be re-sized on the ruled base before any gain is quoted. Work overlaps qou-iagg.\n\nEvidence: Numbers in the bean: m_n +1.04 ppb, Q_β +1.25 ppm (Kashiwara b² Q_N2), lever-2 139–164×. All are C-frame on the retired z=1 base (Q_A·cos·(1−u²)). The live dashboard `computations/per-observable-100x-status.witness.json` (2026-09-14) scores m_n err_ppb 1.389e+5 and Q_β 1.668e+8 with `ck_rungs_applied: 0` and `ladder_on_admissible_base_exists: false`.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n\n## 2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of `qou-avtq`)\n\nThe headline `m_n: −1759 → +1.04 ppb` (via `m_p_substrate_identity_50dps.py`, PR #2723) no longer holds on main: `computations/m-p-substrate-identity-50dps.witness.json` (2026-08-29, proton q0) fails `m_n_matches_codata_within_10ppb` at **501.43 ppb** (tolerance 10). `qou-khue` records the 501 ppb move. Cite `qou-khue`, not the 1.04 ppb figure.\n\n## 2026-10-10 — follow-up review (re-check of the `qou-avtq` sweep flags)\n\nThe 1.04 ppb and 139–164× figures are from the **retired z = 1 base, convention C**. The `m-p-substrate-identity-50dps` witness fails at 501 ppb, and the dashboard gives m_n at 1.389e5 ppb with no ladder on the ruled base. These figures should be read as superseded (see `qou-khue`). Whether to rescope this bean or fold it into `qou-iagg`/`qou-cds1` is the owner's call.\n\nChecked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/kehn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Q_β c_k/Habiro keystone — improve m_n (lever 1)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/kehn--q-%CE%B2-c-khabiro-keystone-improve-m-n-lever-1.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/kehn--q-%CE%B2-c-khabiro-keystone-improve-m-n-lever-1.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>kehn</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-24T03:18:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-06-24 — PR #2723: Kashiwara b² Q_β wired into production neutron</h2>
+<p>Wired the parameter-free Kashiwara b² truncation <code>Q_N2</code>
+(<code>derived_masses.q_beta_kashiwara_n2_mev</code>) into the canonical neutron
+(<code>m_n = m_p + Q_β + m_e</code>) via <code>canonical_mass.py</code> +
+<code>m_p_substrate_identity_50dps.py</code>.</p>
+<ul>
+<li><strong>m_n: −1759 → +1.04 ppb; Q_β: −2112 ppm → +1.25 ppm</strong> (both ~1690× better).</li>
+<li>De-circularized the old Q_AME "Path C"; flavor-split demoted to a secondary diagnostic.</li>
+<li>Gemini review (3 comments) addressed; L1/L2 dashboards reported (no regression);
+<code>mba-step11</code> appendix + <code>appendix-qvalues</code> content synced.</li>
+<li>TIER: <strong>near-match</strong>. Exact closure still open — gated on the s5-so3 / Habiro
+keystone (bean <code>s5bb</code>; siblings #2409, #2524). This is lever 1's near-match
+milestone, not the exact-derivation close.</li>
+</ul>
+<p>PR: <a href="https://github.com/litlfred/qou/pull/2723">https://github.com/litlfred/qou/pull/2723</a></p>
+<h2>Lever-2 sharpening (2026-08-09, PR #4860) — target contamination found; miss is GENUINE</h2>
+<p>Ran the 'is the residual what it claims to be?' check on Q_beta (the same one
+that dissolved the m_p row). Probe computations/codata_registry_triangulation_probe.py
+leg 5; audit docs/audits/2026-08-09-codata-registry-vintage-straddle.md.</p>
+<p><strong>Q_beta's miss is REAL — this does NOT close or shrink the lever.</strong> But its
+comparison target was contaminated:</p>
+<ul>
+<li>The corpus holds TWO experimental Q_beta determinations: Q_BETA_MEV_AME and
+m_n(direct) - m_p - m_e. The second is built on M_P_MEV, a mislabelled
+CODATA-2018 proton.</li>
+<li>They disagreed by 1814 ppb (2.33 sigma). With a consistent proton: 194 ppb
+(0.249 sigma). The stale proton explains 89.3%; the two then AGREE.</li>
+<li>Prediction vs each: AME 163.98x | consistent 139.06x | STALE 68.69x.</li>
+</ul>
+<p><strong>Trap removed:</strong> anyone scoring Q_beta against the stale-derived target sees
+68.7x and could conclude Q_beta is within ~1.4 sigma of passing. It is not —
+139x-164x against every legitimate target.</p>
+<p>So lever 2's true size is 139x-164x, and the honest experimental spread on
+Q_beta is now ~194 ppb rather than 1814 ppb (which matters if anyone was
+treating the determination spread as headroom).</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> The 1.04 ppb / 139–164× figures belong to the retired z=1 base and convention C. They say nothing about m_n under the 2026-09-08 ruling (dashboard: 1.389e5 ppb). The lever has to be re-sized on the ruled base before any gain is quoted. Work overlaps qou-iagg.</p>
+<p>Evidence: Numbers in the bean: m_n +1.04 ppb, Q_β +1.25 ppm (Kashiwara b² Q_N2), lever-2 139–164×. All are C-frame on the retired z=1 base (Q_A·cos·(1−u²)). The live dashboard <code>computations/per-observable-100x-status.witness.json</code> (2026-09-14) scores m_n err_ppb 1.389e+5 and Q_β 1.668e+8 with <code>ck_rungs_applied: 0</code> and <code>ladder_on_admissible_base_exists: false</code>.</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <code>qou-avtq</code>)</h2>
+<p>The headline <code>m_n: −1759 → +1.04 ppb</code> (via <code>m_p_substrate_identity_50dps.py</code>, PR #2723) no longer holds on main: <code>computations/m-p-substrate-identity-50dps.witness.json</code> (2026-08-29, proton q0) fails <code>m_n_matches_codata_within_10ppb</code> at <strong>501.43 ppb</strong> (tolerance 10). <code>qou-khue</code> records the 501 ppb move. Cite <code>qou-khue</code>, not the 1.04 ppb figure.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
+<p>The 1.04 ppb and 139–164× figures are from the <strong>retired z = 1 base, convention C</strong>. The <code>m-p-substrate-identity-50dps</code> witness fails at 501 ppb, and the dashboard gives m_n at 1.389e5 ppb with no ladder on the ruled base. These figures should be read as superseded (see <code>qou-khue</code>). Whether to rescope this bean or fold it into <code>qou-iagg</code>/<code>qou-cds1</code> is the owner's call.</p>
+<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+
+</section>
+</body>
+</html>

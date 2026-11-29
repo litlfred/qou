@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: bichon2003 / etingof-ostrik2004 metadata is still UNVERIFIED — M — egress 403 again 2026-09-04; consumed by FibreFunctorDimensionNotCategorical (qou-zx95)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zx95",
+  "dcterms:title": "CITE: bichon2003 / etingof-ostrik2004 metadata is still UNVERIFIED — M — egress 403 again 2026-09-04; consumed by FibreFunctorDimensionNotCategorical",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:07:37Z",
+  "dcterms:modified": "2026-11-24T12:21:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zx95--cite-bichon2003-etingof-ostrik2004-metadata-is-sti.md"
+  },
+  "dcterms:description": "**Class M — two entries added on 2026-09-03 with their metadata explicitly marked\nunverified; egress is still 403, so they are still unverified.**\n\n`references.ts:8137` (`bichon2003`) and `:8150` (`etingof-ostrik2004`) both carry,\nverbatim in their own `note`:\n\n> *\"NO DOI RECORDED and volume/issue/pages NOT verified against the publisher\n> record: doi.org and arxiv.org are blocked by the sandbox egress proxy in this\n> session … Verify before citing in print.\"*\n\n**Re-attempted 2026-09-04 and it failed the same way.** `curl` to\n`api.crossref.org` and `export.arxiv.org` both return\n`CONNECT tunnel failed, response 403`; the proxy status endpoint confirms\n`connect_rejected — gateway answered 403 to CONNECT (policy denial)` for\n`api.crossref.org`. **So this bean records that the gap is unchanged, not that it\nwas re-checked and found wrong.**\n\n**Neither entry appears in `content/bib-qa-verifications.json`** (442 entries) — so\nthere is no ledger row either, and nothing will flag them.\n\n**What is claimed, and needs checking:**\n\n- **Bichon, Julien**, *The representation category of the quantum group of a\n  non-degenerate bilinear form*, Communications in Algebra **31** (2003) issue 10,\n  pp. 4831–4851. arXiv preprint given as `math/0207256`. No DOI.\n- **Etingof, Pavel & Ostrik, Viktor**, *Module categories over representations of\n  `SL_q(2)` and graphs*, Mathematical Research Letters **11** (2004) issue 1,\n  pp. 103–114. arXiv preprint given as `math/0302130`. No DOI.\n\n**Where they bite.** Both are consumed by the eightfold front-2 result that a fibre\nfunctor changes dimensions but not fusion rules —\n`lean/QOU/Eightfold/FibreFunctorDimensionNotCategorical.lean` and\n`computations/.../fibre_functor_dimension_not_categorical_probe.py`. That is an\n*asserted* structural claim resting on a classification result, so the citation is\nload-bearing, not decorative.\n\n**Neither is held**: no `library:` block, and `library/INDEX.md` has no row for\neither (`Bichon` 0; the three `Etingof` rows are Etingof–Nikshych–Ostrik on fusion\ncategories and the quantum Kazhdan–Lusztig functor — **different papers**, do not\nsubstitute).\n\n**Fix, when egress allows** (or from a machine that has it): confirm\nvolume/issue/pages, add DOIs (`10.1081/AGB-120022455` is the plausible Comm. Alg.\nDOI shape — *unverified, do not paste it in without checking*), add a\n`bib-qa-verifications.json` row, and ingest the two arXiv preprints so the\nclassification statements are greppable.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## 2026-11-22 — verified (branch claude/bib-verify-bichon-etingof-ostrik-2026-11-22, commit dca5214104, issue #9028)\n\n- bichon2003: the recorded arXiv id math/0207256 is WRONG. The arXiv page for math/0111114 (v1, 2001-11-09) carries this title. Comm. Algebra 31(10) (2003) 4831–4851 is confirmed by Aubriot, arXiv:math/0606147, ref [Bi1]. No DOI was found; the guessed 10.1081/AGB-120022455 was not used.\n- etingof-ostrik2004: DOI 10.4310/MRL.2004.v11.n1.a10 from the MaRDI record (zbMATH 1053.17010), confirming vol. 11, issue 1, year 2004. Pages 103–114 are still unconfirmed.\n- Open: Etingof–Ostrik pages; Bichon DOI; ingest of both arXiv preprints (arXiv is blocked from this container).\n\nClosed post-merge: landed on origin/main in PR #9333 (b6a2ddb1d66)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zx95/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: bichon2003 / etingof-ostrik2004 metadata is still UNVERIFIED — M — egress 403 again 2026-09-04; consumed by FibreFunctorDimensionNotCategorical</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zx95--cite-bichon2003-etingof-ostrik2004-metadata-is-sti.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zx95--cite-bichon2003-etingof-ostrik2004-metadata-is-sti.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zx95</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:07:37Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T12:21:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class M — two entries added on 2026-09-03 with their metadata explicitly marked
+unverified; egress is still 403, so they are still unverified.</strong></p>
+<p><code>references.ts:8137</code> (<code>bichon2003</code>) and <code>:8150</code> (<code>etingof-ostrik2004</code>) both carry,
+verbatim in their own <code>note</code>:</p>
+<blockquote>
+<p><em>"NO DOI RECORDED and volume/issue/pages NOT verified against the publisher
+record: doi.org and arxiv.org are blocked by the sandbox egress proxy in this
+session … Verify before citing in print."</em></p>
+</blockquote>
+<p><strong>Re-attempted 2026-09-04 and it failed the same way.</strong> <code>curl</code> to
+<code>api.crossref.org</code> and <code>export.arxiv.org</code> both return
+<code>CONNECT tunnel failed, response 403</code>; the proxy status endpoint confirms
+<code>connect_rejected — gateway answered 403 to CONNECT (policy denial)</code> for
+<code>api.crossref.org</code>. <strong>So this bean records that the gap is unchanged, not that it
+was re-checked and found wrong.</strong></p>
+<p><strong>Neither entry appears in <code>content/bib-qa-verifications.json</code></strong> (442 entries) — so
+there is no ledger row either, and nothing will flag them.</p>
+<p><strong>What is claimed, and needs checking:</strong></p>
+<ul>
+<li><strong>Bichon, Julien</strong>, <em>The representation category of the quantum group of a
+non-degenerate bilinear form</em>, Communications in Algebra <strong>31</strong> (2003) issue 10,
+pp. 4831–4851. arXiv preprint given as <code>math/0207256</code>. No DOI.</li>
+<li><strong>Etingof, Pavel &#x26; Ostrik, Viktor</strong>, <em>Module categories over representations of
+<code>SL_q(2)</code> and graphs</em>, Mathematical Research Letters <strong>11</strong> (2004) issue 1,
+pp. 103–114. arXiv preprint given as <code>math/0302130</code>. No DOI.</li>
+</ul>
+<p><strong>Where they bite.</strong> Both are consumed by the eightfold front-2 result that a fibre
+functor changes dimensions but not fusion rules —
+<code>lean/QOU/Eightfold/FibreFunctorDimensionNotCategorical.lean</code> and
+<code>computations/.../fibre_functor_dimension_not_categorical_probe.py</code>. That is an
+<em>asserted</em> structural claim resting on a classification result, so the citation is
+load-bearing, not decorative.</p>
+<p><strong>Neither is held</strong>: no <code>library:</code> block, and <code>library/INDEX.md</code> has no row for
+either (<code>Bichon</code> 0; the three <code>Etingof</code> rows are Etingof–Nikshych–Ostrik on fusion
+categories and the quantum Kazhdan–Lusztig functor — <strong>different papers</strong>, do not
+substitute).</p>
+<p><strong>Fix, when egress allows</strong> (or from a machine that has it): confirm
+volume/issue/pages, add DOIs (<code>10.1081/AGB-120022455</code> is the plausible Comm. Alg.
+DOI shape — <em>unverified, do not paste it in without checking</em>), add a
+<code>bib-qa-verifications.json</code> row, and ingest the two arXiv preprints so the
+classification statements are greppable.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>2026-11-22 — verified (branch claude/bib-verify-bichon-etingof-ostrik-2026-11-22, commit dca5214104, issue #9028)</h2>
+<ul>
+<li>bichon2003: the recorded arXiv id math/0207256 is WRONG. The arXiv page for math/0111114 (v1, 2001-11-09) carries this title. Comm. Algebra 31(10) (2003) 4831–4851 is confirmed by Aubriot, arXiv:math/0606147, ref [Bi1]. No DOI was found; the guessed 10.1081/AGB-120022455 was not used.</li>
+<li>etingof-ostrik2004: DOI 10.4310/MRL.2004.v11.n1.a10 from the MaRDI record (zbMATH 1053.17010), confirming vol. 11, issue 1, year 2004. Pages 103–114 are still unconfirmed.</li>
+<li>Open: Etingof–Ostrik pages; Bichon DOI; ingest of both arXiv preprints (arXiv is blocked from this container).</li>
+</ul>
+<p>Closed post-merge: landed on origin/main in PR #9333 (b6a2ddb1d66).</p>
+
+</section>
+</body>
+</html>

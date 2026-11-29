@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formalize a reusable saddle/potential pipeline (triangulation -&gt; potential -&gt; critical value) for QOU and for chipping at unproved knot volumes (qou-vnqe)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vnqe",
+  "dcterms:title": "Formalize a reusable saddle/potential pipeline (triangulation -> potential -> critical value) for QOU and for chipping at unproved knot volumes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:01:39Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vnqe--formalize-a-reusable-saddlepotential-pipeline-tria.md"
+  },
+  "dcterms:description": "## Ask\n\nOwner: can the saddle/potential infrastructure be formalized so it serves both\nQOU's own needs and an attack on the unproved knot volumes?\n\n## First, roast the version of this I said in session\n\n> \"Automating the first three [potential, critical value, saddle location] so\n> human/Lean effort lands only on the homotopy is a real reduction.\"\n\nTwo defects.\n\n**(a) I asserted a page-count split I never measured.** `ki6c` is 72 pp / 37\nsections; the per-knot sections are \"Proof of Theorem 1.1\", \"Estimate of the\nrange of Δ′\", \"Calculation of the critical value\", \"Verifying the assumption of\nthe Poisson summation formula\", \"Verifying the assumption of the saddle point\nmethod\". Whether the pages sit in the *verifying* sections or the *estimate*\nsections decides whether my claim is true, and I did not open the PDF to check.\nDo that before quoting this.\n\n**(b) It conflates two different costs.** Ohtsuki does not spend pages\nevaluating Li₂ at a saddle — that is a line for him. Automating it reduces the\n**formalizer's** burden, not the **mathematician's**. My sentence claimed a\nreduction in the 50–150 pp, and the argument only supports a reduction in the\nLean effort to *re-do* it. Those are different projects with different\ncustomers, and only the second is ours.\n\nThere is also a trap: \"certified numerics to locate the saddle\" discharges\nnothing. Knowing numerically where a saddle sits does not prove the contour can\nbe moved there. Numeric saddle-hunting against a known target is exactly the\nfailure mode already measured on 8₁₁ — 1200 convention choices, 1184 distinct\nvalues, 19 within 5 % of Vol **by chance**.\n\n## What is actually reusable, and what QOU already has\n\n| stage | reusable? | in-repo today |\n|---|---|---|\n| triangulation → shape field | yes, mechanical | `six_crossing_shape_field_discriminant.py` stores 6₁/6₂ shapes at 90 dp **with minimal polynomials** |\n| potential function `Σ Li₂(z_i)` | yes | `_li_2_q_util`, Clausen in Lean (`QOU/Knot/Clausen.lean`) |\n| critical value / saddle | yes, numerically | `fivetwo_stokes_matrix_zq.py`, `qbeta_5two_stokes_population_bridge_probe.py` (per-saddle Gaussians `1/√(V₀'')`, phases `e^{iV_σ/x₀}`, resummed `φ_σ`) |\n| transseries / Stokes weights | partly | same probes; Sauzin mould calculus in `library/` |\n| **domain homotopy / assumption verification** | **no** | nothing — this is the irreducible part |\n\nSo three of five stages exist in some form, scattered across probes written for\nother purposes. The build item is not new mathematics; it is **consolidation**:\none module that takes a knot and returns (shapes, potential, saddles, critical\nvalue, per-saddle amplitudes) with provenance, instead of five probes each\nrebuilding a piece.\n\n## Proposed scope, preflight-gated\n\n1. **Preflight first** (cheap, decisive): for each target knot, does a positive\n   sum exist at the Kashaev point? If yes → squeeze route, skip all of this.\n   If no → this pipeline is the only route, and the homotopy is still open.\n   Do not skip this gate; see bean `qou-okh4`.\n2. Consolidate stages 1–3 into one module with a per-knot registry, reusing\n   `knot_volumes.vol_at` for the target value.\n3. Keep the numerics **advisory**: the module must not emit an assertion of the\n   form \"saddle matches volume\", which is the numerology trap. It should emit\n   the saddle data and let a proof consume it.\n4. Only then ask what Lean can carry.\n\n## Honest expectation\n\nThis does **not** close 8₁₁ or any 8/10-crossing knot. The obstruction is the\ndomain homotopy, which is exactly the stage that does not automate — and\nOhtsuki–Yokota reportedly describe their homotopy step as \"quite non-trivial\"\n(recorded in `qou-b5h9` from the 2026-08-25 audit; **not independently verified\nfrom the PDF here** — verify before citing). What it buys is that the mechanical\nstages stop being re-derived per probe, and that the Stokes/transseries data QOU\nalready computes for 5₂ becomes available uniformly.\n\n\n## Round 80 Execution Note (2026-11-17T08:30:05Z)\n\n- **Status**: `in-progress` (PR awaiting merge; no unilateral closure).\n- **PR**: [`litlfred/qou#8281`](https://github.com/litlfred/qou/pull/8281) (`feat/qou-b9cj-2g9j-mf2v-ql68-vnqe-yaz9`, HEAD `a1a5cc9d31f5e1ebdd07e681f60c9089a97bff5f`).\n- **Lean Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/QJetProlongationSymbolAndMellorMelvinMilnorBrick.lean` (wired into `QOU.lean`, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).\n- **80-dps Probe & Witness**: `computations/probes/q_jet_prolongation_symbol_and_mellor_melvin_milnor_brick_probe.py` & `computations/probes/q-jet-prolongation-symbol-and-mellor-melvin-milnor-brick.witness.json` (`scriptCommitSha = 806124de41e190e32fc1067832d4c70dbfefebc0`, `outputHash = b877931046495a3920ba02d962916c3947a2eeb70cc28395bac6afca4f75490d`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8281, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-vnqe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Formalize a reusable saddle/potential pipeline (triangulation -&gt; potential -&gt; critical value) for QOU and for chipping at unproved knot volumes</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vnqe--formalize-a-reusable-saddlepotential-pipeline-tria.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vnqe--formalize-a-reusable-saddlepotential-pipeline-tria.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vnqe</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:01:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Ask</h2>
+<p>Owner: can the saddle/potential infrastructure be formalized so it serves both
+QOU's own needs and an attack on the unproved knot volumes?</p>
+<h2>First, roast the version of this I said in session</h2>
+<blockquote>
+<p>"Automating the first three [potential, critical value, saddle location] so
+human/Lean effort lands only on the homotopy is a real reduction."</p>
+</blockquote>
+<p>Two defects.</p>
+<p><strong>(a) I asserted a page-count split I never measured.</strong> <code>ki6c</code> is 72 pp / 37
+sections; the per-knot sections are "Proof of Theorem 1.1", "Estimate of the
+range of Δ′", "Calculation of the critical value", "Verifying the assumption of
+the Poisson summation formula", "Verifying the assumption of the saddle point
+method". Whether the pages sit in the <em>verifying</em> sections or the <em>estimate</em>
+sections decides whether my claim is true, and I did not open the PDF to check.
+Do that before quoting this.</p>
+<p><strong>(b) It conflates two different costs.</strong> Ohtsuki does not spend pages
+evaluating Li₂ at a saddle — that is a line for him. Automating it reduces the
+<strong>formalizer's</strong> burden, not the <strong>mathematician's</strong>. My sentence claimed a
+reduction in the 50–150 pp, and the argument only supports a reduction in the
+Lean effort to <em>re-do</em> it. Those are different projects with different
+customers, and only the second is ours.</p>
+<p>There is also a trap: "certified numerics to locate the saddle" discharges
+nothing. Knowing numerically where a saddle sits does not prove the contour can
+be moved there. Numeric saddle-hunting against a known target is exactly the
+failure mode already measured on 8₁₁ — 1200 convention choices, 1184 distinct
+values, 19 within 5 % of Vol <strong>by chance</strong>.</p>
+<h2>What is actually reusable, and what QOU already has</h2>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>reusable?</th>
+<th>in-repo today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>triangulation → shape field</td>
+<td>yes, mechanical</td>
+<td><code>six_crossing_shape_field_discriminant.py</code> stores 6₁/6₂ shapes at 90 dp <strong>with minimal polynomials</strong></td>
+</tr>
+<tr>
+<td>potential function <code>Σ Li₂(z_i)</code></td>
+<td>yes</td>
+<td><code>_li_2_q_util</code>, Clausen in Lean (<code>QOU/Knot/Clausen.lean</code>)</td>
+</tr>
+<tr>
+<td>critical value / saddle</td>
+<td>yes, numerically</td>
+<td><code>fivetwo_stokes_matrix_zq.py</code>, <code>qbeta_5two_stokes_population_bridge_probe.py</code> (per-saddle Gaussians <code>1/√(V₀'')</code>, phases <code>e^{iV_σ/x₀}</code>, resummed <code>φ_σ</code>)</td>
+</tr>
+<tr>
+<td>transseries / Stokes weights</td>
+<td>partly</td>
+<td>same probes; Sauzin mould calculus in <code>library/</code></td>
+</tr>
+<tr>
+<td><strong>domain homotopy / assumption verification</strong></td>
+<td><strong>no</strong></td>
+<td>nothing — this is the irreducible part</td>
+</tr>
+</tbody>
+</table>
+<p>So three of five stages exist in some form, scattered across probes written for
+other purposes. The build item is not new mathematics; it is <strong>consolidation</strong>:
+one module that takes a knot and returns (shapes, potential, saddles, critical
+value, per-saddle amplitudes) with provenance, instead of five probes each
+rebuilding a piece.</p>
+<h2>Proposed scope, preflight-gated</h2>
+<ol>
+<li><strong>Preflight first</strong> (cheap, decisive): for each target knot, does a positive
+sum exist at the Kashaev point? If yes → squeeze route, skip all of this.
+If no → this pipeline is the only route, and the homotopy is still open.
+Do not skip this gate; see bean <code>qou-okh4</code>.</li>
+<li>Consolidate stages 1–3 into one module with a per-knot registry, reusing
+<code>knot_volumes.vol_at</code> for the target value.</li>
+<li>Keep the numerics <strong>advisory</strong>: the module must not emit an assertion of the
+form "saddle matches volume", which is the numerology trap. It should emit
+the saddle data and let a proof consume it.</li>
+<li>Only then ask what Lean can carry.</li>
+</ol>
+<h2>Honest expectation</h2>
+<p>This does <strong>not</strong> close 8₁₁ or any 8/10-crossing knot. The obstruction is the
+domain homotopy, which is exactly the stage that does not automate — and
+Ohtsuki–Yokota reportedly describe their homotopy step as "quite non-trivial"
+(recorded in <code>qou-b5h9</code> from the 2026-08-25 audit; <strong>not independently verified
+from the PDF here</strong> — verify before citing). What it buys is that the mechanical
+stages stop being re-derived per probe, and that the Stokes/transseries data QOU
+already computes for 5₂ becomes available uniformly.</p>
+<h2>Round 80 Execution Note (2026-11-17T08:30:05Z)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8281"><code>litlfred/qou#8281</code></a> (<code>feat/qou-b9cj-2g9j-mf2v-ql68-vnqe-yaz9</code>, HEAD <code>a1a5cc9d31f5e1ebdd07e681f60c9089a97bff5f</code>).</li>
+<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/QJetProlongationSymbolAndMellorMelvinMilnorBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/q_jet_prolongation_symbol_and_mellor_melvin_milnor_brick_probe.py</code> &#x26; <code>computations/probes/q-jet-prolongation-symbol-and-mellor-melvin-milnor-brick.witness.json</code> (<code>scriptCommitSha = 806124de41e190e32fc1067832d4c70dbfefebc0</code>, <code>outputHash = b877931046495a3920ba02d962916c3947a2eeb70cc28395bac6afca4f75490d</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8281, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ok51",
+  "dcterms:title": "SM status: fix sm-gating-objects 4-C 'third flavour grade' contradiction vs orderedContent_injective (PR #5744 vs #5770)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:42:59Z",
+  "dcterms:modified": "2026-09-03T04:57:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ggdk/",
+    "dcterms:identifier": "qou-ggdk",
+    "dcterms:title": "Session: SM 26-term status — report, ledger + cheat-sheet refresh, in-paper 4-C contradiction, Lean hygiene, per-term beans (claude/standard-model-terms-status-ftoejr)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ok51--sm-status-fix-sm-gating-objects-4-c-third-flavour.md"
+  },
+  "dcterms:description": "Done 2026-09-03: section retitled 'The content-to-braid map', rewritten to orderedContent_injective; render-latex exit 0, qa-sweep clean. Commit 736d9d59."
+}

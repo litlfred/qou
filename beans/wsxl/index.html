@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib-gap: prove the super-exponential lower bound on w_std(k)=E_Planch[f^{lambda/(2,1)}] (closes GAP-A-3 level-selection conditional) (wsxl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "wsxl",
+  "dcterms:title": "Mathlib-gap: prove the super-exponential lower bound on w_std(k)=E_Planch[f^{lambda/(2,1)}] (closes GAP-A-3 level-selection conditional)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T18:45:00Z",
+  "dcterms:modified": "2026-09-02T21:49:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/wsxl--mathlib-gap-super-exponential-lower-bound-eplanch-fskew21.md"
+  },
+  "dcterms:description": "## What\n\nDischarge the one open input of `QOU/Mass/LevelSelectionLogarithmic.lean`\n(formalized as the conditional GAP-A-3 result in PR #3568, open at time of\nseeding): the §3b conjecture class\n`TowerGeometricLowerBound` — a super-exponential (a fortiori geometric)\n**lower bound** on the branched tower weight\n\n    w_std(k) = Σ_{λ⊢k, λ⊇(2,1)} W_λ · f^{λ/(2,1)} = E_Planch[ f^{λ/(2,1)} ]   (at q=1, ΣW_λ=1)\n\n= the Plancherel-expected number of standard skew tableaux of shape λ/(2,1).\nProving `∀ k, c·r^k ≤ w_std(k)` (r>1, c>0) upgrades `level_geometric_bound` /\n`linear_selection_bound` from *conditional* to *unconditional*, so the\nlevel-selection rule k(A) is proved logarithmic (k∝A, k∝bond-count excluded)\noutright.\n\n## Status\n\n- **Numerically verified, NOT proved.** Exact-integer, k≤10: successive ratios\n  strictly increasing (1.38→2.88, super-exponential / factorial class); q₀\n  preserves the class. Witness: `computations/deltalambda/wlambda-wstd-growth-bound.witness.json`\n  (probe `wlambda_wstd_growth_bound_probe.py`).\n- **Faithful Lean proof = Mathlib gap.** Needs SYT + skew-tableau (`f^{λ/μ}`) +\n  Plancherel-measure infrastructure that is not in Mathlib in usable form —\n  a multi-session build, NOT a single lemma. Do NOT fabricate an instance\n  (audit-dodge; AGENTS.md §\"Axiomatization is NOT a Proof\").\n\n## Candidate proof route (recorded so a future session need not re-derive)\n\nA Cauchy–Schwarz + falling-factorial identity gives a super-exponential lower\nbound WITHOUT full asymptotics:\n\n1. **Identity (single-f):** `Σ_{λ⊢k} f^λ · f^{λ/μ} = (k!/m!)·f^μ`, `m=|μ|`.\n   For μ=(2,1): `Σ_{λ⊢k} f^λ f^{λ/(2,1)} = k!/3` (f^{(2,1)}=2, m=3).\n   [verified numerically here; standard branching identity.]\n2. **Cauchy–Schwarz:** `(Σ_λ f^λ f^{λ/(2,1)})² ≤ (Σ_λ (f^λ)² f^{λ/(2,1)})·(Σ_λ f^{λ/(2,1)})`.\n   ⇒ `Σ_λ (f^λ)² f^{λ/(2,1)} ≥ (k!/3)² / (Σ_λ f^{λ/(2,1)})`.\n3. **Denominator bound:** `Σ_{λ⊢k} f^{λ/(2,1)}` = #up-paths of length k−3 from (2,1)\n   in Young's lattice ≤ ∏_{j=3}^{k-1}(#addable corners of a size-j partition)\n   ≤ ∏ O(√j) = O(√(k!)·poly). [needs an addable-corner ≤ c·√j bound.]\n4. ⇒ `w_std(k)|_{q=1} = (1/k!)·Σ_λ (f^λ)² f^{λ/(2,1)} ≥ (k!/9)/(√(k!)·poly) = √(k!)/poly`\n   → super-exponential. Even a WEAKER geometric bound `c·r^k` suffices for the\n   downstream theorem (`level_geometric_bound` only needs `r>1`).\n\nThe Mathlib gap is: `f^{λ/μ}` (skew hook-length / SYT count), the branching\nidentity in step 1, and the addable-corner bound in step 3. A `q≠1` (q-deformed)\nversion needs `d_q`/`[k]_q!`; but the downstream theorem is stated over generic\n`ℝ` with the bound as a hypothesis, so proving the `q=1` (real) bound + the\n`q₀`-preserves-class fact (probe-verified) discharges the class instance for the\nsubstrate.\n\n## Files / anchors\n\n- Lean (conditional, PR #3568 — open at seeding, not yet on `main`): `content/quantum-observable-universe/lean/QOU/Mass/LevelSelectionLogarithmic.lean`\n- Structural note: `docs/audits/2026-07-11-wlambda-level-selection-log-structural.md`\n- Keystone cross-link (C8 gate): `docs/audits/2026-07-11-keystone-wlambda-superexp-necessary-condition.md`\n- Probe + witness: `computations/deltalambda/wlambda_wstd_growth_bound_probe.py`\n\n## Definition of done\n\n`TowerGeometricLowerBound (w_std) r c` has a **proved** instance (sorry-free) for\nsome concrete `r>1, c>0` at the substrate — OR a rigorous symbolic argument that\nthe corpus accepts in lieu of full Mathlib SYT infra — at which point the GAP-A-3\nlevel-selection conditional theorems become unconditional. Advance only via\ngenuine derivation; not a fit.\n\n\n## 2026-08-31 — the C8 bound is no longer conditional; whether that closes THIS bean is unchecked\n\n`QOU.BraidKnot.YoungTableauStandard.c8_superexp` gives\n\n    k! / (9 * I(k))  ≤  (Σ_{λ⊢k} (f^λ)² * f^{λ/(2,1)}) / k!\n\nand its right-hand side is exactly the Plancherel expectation `w_std(k)` this bean is about\n(weights `(f^λ)²/k!`). Until today that theorem carried an `[RSKIdentitiesContext]` hypothesis\nwith **no instance anywhere in the corpus**, so it could not be applied at any concrete k.\n`QOU.Mathlib.SkewBranchingTwoOne.rskIdentitiesContextInstance` (bean `qou-b21r`, PR #6363)\ndischarges that class, so `c8_superexp k hk` now applies for every k ≥ 3.\n\n**What I have NOT checked, and am not claiming:** whether `k!/(9·I(k))` is super-exponential in\nthe sense `TowerGeometricLowerBound` demands, and whether the algebra from there to\n`level_geometric_bound` is already written. `I(k) ~ k^{k/2} e^{-k/2+√k}` grows slower than `k!`,\nso the ratio does grow super-exponentially — but that asymptotic is not in the corpus as far as I\nlooked, and 'the input is unconditional' is not 'the bean is closed'. Bean stays `todo`; someone\nshould check the remaining chain before closing it.\n\n\n## 2026-08-31 — w_std DEFINED in Lean for the first time; square bound unconditional; the class as stated is REFUTED\n\n`QOU/Mass/WStdSuperExponential.lean` (new, sorry-free, lean-direct exit 0).\n\n**1. `w_std` had no Lean definition at all.** Three files reason about it —\n`LevelSelectionLogarithmic`, `CubeMomentLowerBound`, `BindingGevreyHalf` — and in every one\nit is either an abstract function parameter `w : ℕ → ℝ` or a pair of hypotheses. The name\nexisted only in docstrings. `QOU.Mass.WStd.wStd` is now the definition.\n\n**2. The square bound is unconditional.** `BindingGevreyHalf.wstd_superexp_sq` proves\n`k!/(81·2^k) ≤ w_std(k)²` from two hypotheses its own docstring calls 'the open combinatorial\ncore'. Both are now theorems: (A) `Σ f g = k!/3` is `branching_two_one_holds` (bean\n`qou-b21r`, PR #6363); (C) `Σ g ≤ I(k)` is `skew_le_straight` + `sum_dimSYT_eq_involution`,\nalready unconditional. So `wStd_sq_lower k (hk : 3 ≤ k)` carries **no hypotheses but k ≥ 3**.\n\n**3. `TowerGeometricLowerBound wStd r c` is FALSE for every r, c — proved, not searched.**\n`not_towerGeometricLowerBound_wStd`. The class demands `c·r^k ≤ w k` for EVERY k; at k = 0 that\nreads `c ≤ w_std 0 = 0`, against `c_pos`. `w_std(k) = 0` for k < 3 because no diagram of fewer\nthan three cells contains (2,1) and `fDimSkew` guards on containment\n(`wStd_eq_zero_of_lt_three`). This is a scope-(b) structural exclusion with a named invariant:\nno choice of r, c repairs it, and the fix has to be a **threshold in the class**, not a better\nconstant.\n\n**4. The positive result is a threshold bound.** `wStd_geometric_from_nine`:\n`(1/9)·(√2)^k ≤ w_std(k)` for k ≥ 9 — exactly the class's `lower_bound` field with r = √2 > 1,\nc = 1/9 > 0, on that tail. Everything downstream (`no_linear_selection`,\n`no_superlinear_selection`) already works on a tail — both pick their A from an `atTop` filter\n— so a threshold class would serve them unchanged.\n\n## What is left, and what the file header was wrong about\n\n* **The class needs editing** (add a threshold `k₀`, or index the bound from it). Left to the\n  author; this file does not touch `LevelSelectionLogarithmic.lean`.\n* **The threshold 9 is my artifact, not the mathematics.** It comes from the crude step\n  `4^k ≤ k!` (false at k = 8: 65536 > 40320). The true `w_std` is positive from k = 3. Lowering\n  it needs the six values w_std(3)…w_std(8), a finite computation not done here.\n* **`LevelSelectionLogarithmic.lean`'s stated blocker is wrong.** It says a faithful proof\n  'needs SYT + skew-tableau + Plancherel-measure Mathlib infrastructure that does not yet exist\n  (a multi-session build)'. It did not: the square bound was already in the corpus, waiting on\n  two SYT identities that turned out not to need RSK. Same mis-diagnosis class as `qou-jlam`\n  and `qou-b21r` — that is now three.\n\n\n## 2026-08-31 (later) — threshold lowered 9 → 3, and my own stated remedy was wrong\n\n`wStd_geometric_from_three`: `(1/30)·(√2)^k ≤ w_std(k)` for **k ≥ 3**, sorry-free, axioms clean.\nThat covers the whole range on which any bound is possible, since `w_std` vanishes below 3.\n\n**The correction is the point.** The note above said the threshold 9 was 'an artifact of the crude\nstep 4^k ≤ k!' and could be lowered only by computing the six values w_std(3)…w_std(8) — 'a finite\ncomputation this file does not do'. Right about the artifact, **wrong about the remedy**. No value\nof w_std is needed. The threshold is set by the *constant*: weakening c from 1/9 to 1/30 moves the\ninteger step from `4^k ≤ k!` (first true at k = 9; fails at k = 8, 65536 > 40320) to\n`9·4^k ≤ 100·k!` (first true at k = 3, and tight there — 576 ≤ 600). The optimum over k ≥ 3 of\nk!/(81·4^k) is at k = 3 and equals 1/864, so any c ≤ 1/√864 ≈ 0.0340 works; 1/30 is the round\nnumber under it.\n\nSo the remaining work on this bean is **only the class edit** — adding a threshold k₀ to\n`TowerGeometricLowerBound`, which `not_towerGeometricLowerBound_wStd` shows is necessary and\nwhich is the author's call. The combinatorial side is done.\n\n\n## 2026-08-31 — blast radius of the class edit, MEASURED, and both migration routes verified compiling\n\nAsked by the author: what are the downstream implications of adopting the threshold assumption.\nMeasured rather than estimated; both routes were patched into scratch copies, compiled, and the\nscratch deleted (repo tree clean).\n\n### Reframe: it REMOVES an assumption\n\nToday the class has no instance anywhere AND is false at the real w_std\n(`not_towerGeometricLowerBound_wStd`). So every downstream result is conditional on a proposition\nthat cannot be satisfied. Thresholding turns the conjecture into a theorem.\n\n### Blast radius\n\n| surface | count | note |\n|---|---|---|\n| Lean declarations BINDING the class | **4** | all in `LevelSelectionLogarithmic.lean` |\n| Lean files merely mentioning it | 2 | `CubeMomentLowerBound`, `SWPeriodSuperExponential` — **0 binders**, prose only |\n| Lean consumers of its 4 theorems outside that file | **0** | so 2 signature changes are free |\n| content blocks | 2 | `conj:tower-geometric-lower-bound`, `prop:level-selection-not-linear` |\n| further uses[]/sidecar edges | 2 | `unified-curvature-rank-mass-formula-table-data`, generated `definition-index.md` |\n| QA criteria on the two blocks | 63 + 74 | hash-keyed; touched ones go stale on any .md/.ts edit |\n| beans / docs | 5 | `wsxl`, `qou-x66y`, `qou-mcgt`, 2026-07-11 audit, 2026-07-13 coordination ledger |\n\n### Route A — threshold the class (k₀ parameter). VERIFIED, compiled clean first try.\n\n* `level_geometric_bound`, `linear_selection_bound` — gain an explicit `k₀ ≤ …` hypothesis.\n  Signature change, but ZERO consumers, so free.\n* `no_linear_selection`, `no_superlinear_selection` — **statements unchanged**; each needs one\n  widened `eventually_atTop` witness and one threaded hypothesis, ~6 lines.\n* Then verified inhabited: `TowerGeometricLowerBound wStd (√2) (1/30) 3` discharged by\n  `wStd_geometric_from_three`, and `no_linear_selection` fires **at the real wStd, no abstract w**.\n\n### Route B — shift the index instead. VERIFIED, ZERO edits to the class or its 4 theorems.\n\n`w'(k) := wStd (k+3)` satisfies the **unmodified** ∀-k class at `r = √2`, `c = (√2)³/30`.\nCompiles, and the exclusion fires on the real object.\n**Trap:** the level index then differs from the physical one by 3, so `no_superlinear_selection`'s\n`kA` and the paper's `k(A)` silently disagree. That is the off-by-a-constant class this corpus's\nown history says gets quoted wrong months later.\n\n### Paper-facing consequences (the part that matters)\n\n1. **`conj:tower-geometric-lower-bound`'s .md is FALSE as written**, not merely open — it states the\n   bound *'for every jet level k'*. Once restated with the threshold it is **proved**, so the block\n   stops being a `conjecture` and becomes a `proposition`: a §3b block-kind change with uses[]\n   propagation effects.\n2. **`prop:level-selection-not-linear` drops its §3b-cond conditional banner.** Sidecar criteria\n   `proof-conditional-class-banner`, `proof-no-conj-propagation-violation`, `uses-formal-coverage`,\n   `lean-ref-owns-decl` all need re-sweeping.\n3. **One paragraph in that .md is wrong in its DIAGNOSIS, and it is the paragraph that should have\n   caught this.** It reads: *'The A = 0 case is a boundary artifact — the tower bound forces\n   w(0) ≥ c > 0 while M·0 = 0.'* The tower bound does not force that; w_std(0) = 0, so the\n   antecedent is false there. Same observation, opposite reading — filed as a nuisance of the\n   conclusion rather than as evidence against the hypothesis.\n4. The conjecture's authorNotes claim *'a faithful proof needs SYT / skew-tableau /\n   Plancherel-measure Mathlib infrastructure'* — third instance of the mis-diagnosis class.\n\n### What it does NOT buy (honest limits)\n\n* **The witness is weak**: r = √2 ≈ 1.414 against measured ratios 1.38 → 2.88. The class is\n  parameterised by (r, c), so a sharper instance can land later without touching anything.\n* **The super-exponential claim is not proved — only its geometric shadow.** `wStd_sq_lower`\n  genuinely carries super-exponential content (w_std ≥ √(k!)/(9·2^{k/2})), but it is not stated in\n  'for every r there is a c' form. Honest gap, cheap follow-up.\n* Route A adds a permanent small ergonomic cost: two theorems gain a hypothesis.\n\n### Recommendation (judgement, not a finding)\n\n**Route A.** Route B is cheaper in Lean and worse everywhere else — it buys tidiness by hiding a\nconstant offset in the index, and the defect being fixed here is precisely a statement that was\ntidy and wrong. Route C (do nothing) is safe, but leaves a paper block asserting a false\nproposition. Awaiting the author.\n\n\n## 2026-09-02 — ROUTE A ADOPTED (author said 'Go'). The combinatorial side of this bean is CLOSED.\n\n`TowerGeometricLowerBound` now carries a threshold `k₀` and **is inhabited** at `k₀ = 3` by\n`QOU.Mass.WStd.towerGeometricLowerBound_wStd`. Everything this bean was about is proved.\n\n**Lean.** The measured cost matched the prediction exactly. `no_linear_selection` and\n`no_superlinear_selection` keep their statements verbatim (one widened `eventually_atTop`\nwitness each); `level_geometric_bound` and `linear_selection_bound` gained a `k₀ ≤ _`\nhypothesis, free because neither has a consumer anywhere. New:\n`not_towerGeometricLowerBound_wStd_of_lt_three` (refutes EVERY `k₀ < 3`, all `r, c` — so the\nthreshold is forced, not chosen), the instance, and `no_linear_selection_wStd` /\n`no_superlinear_selection_wStd` — the two exclusions at the ACTUAL `w_std` with nothing\nconditional left. lean-direct exit 0 on all three touched modules; `#print axioms` clean.\n\n**Paper.** `conj:tower-geometric-lower-bound` → `prop:tower-geometric-lower-bound`. Its `.md`\nstated the bound 'for every jet level k', which was false; it now states the threshold form plus\nthe vanishing below it. `prop:level-selection-not-linear` drops its conditional banner, and its\n'Restriction to A ≥ 1' paragraph — which justified the restriction by 'the tower bound forces\nw(0) ≥ c > 0' — now records that the reading was **backwards**: w_std(0) = 0, so that case was a\nfalsity in the antecedent, not a nuisance of the conclusion.\n\n**Content validation 15 → 14 issues**, the delta being a dangling xref I introduced and fixed.\n\n## What is NOT done, and why\n\n* **The two epistemic-status audits could not be run.**\n  `conjectural-propagation-audit.ts` and `conditional-class-banner-audit.ts` both call\n  `requirePaper()` with **no argument**, and `requirePaper` throws unless the folio has exactly\n  one paper. This folio has five (bach2013-double-slit, fred2005-formal-groups,\n  quantum-observable-universe, unital-groebner-bases, visualizer), and there is no CLI flag or\n  env var to disambiguate — `argv[2]` is the witness path. So these two checkers are\n  **structurally unrunnable against this folio**, and their verdicts on my change are UNKNOWN\n  rather than green. Platform-side (`litlfred/folio-assistant`); out of scope here. New bean.\n* **The 137 QA sidecar criteria are stale** (both blocks' `.md` and `.ts` changed, so every\n  `source_hashes` entry drifted). Not re-swept.\n* **`definition-index.md` is generated and was hand-edited** — one row moved section. A\n  regeneration will re-sort it.\n* **The witness is weak**: `r = √2` against measured ratios 1.38 → 2.88. The class is\n  parameterised by `(r, c, k₀)`, so a sharper instance can land later without touching anything.\n* **The super-exponential claim is still only proved in its geometric shadow.** `wStd_sq_lower`\n  carries the super-exponential content (`w_std ≥ √(k!)/(9·2^{k/2})`) but is not stated in\n  'for every r there is a c' form."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/wsxl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Mathlib-gap: prove the super-exponential lower bound on w_std(k)=E_Planch[f^{lambda/(2,1)}] (closes GAP-A-3 level-selection conditional)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/wsxl--mathlib-gap-super-exponential-lower-bound-eplanch-fskew21.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/wsxl--mathlib-gap-super-exponential-lower-bound-eplanch-fskew21.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>wsxl</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-11T18:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-02T21:49:25Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p>Discharge the one open input of <code>QOU/Mass/LevelSelectionLogarithmic.lean</code>
+(formalized as the conditional GAP-A-3 result in PR #3568, open at time of
+seeding): the §3b conjecture class
+<code>TowerGeometricLowerBound</code> — a super-exponential (a fortiori geometric)
+<strong>lower bound</strong> on the branched tower weight</p>
+<pre><code>w_std(k) = Σ_{λ⊢k, λ⊇(2,1)} W_λ · f^{λ/(2,1)} = E_Planch[ f^{λ/(2,1)} ]   (at q=1, ΣW_λ=1)
+</code></pre>
+<p>= the Plancherel-expected number of standard skew tableaux of shape λ/(2,1).
+Proving <code>∀ k, c·r^k ≤ w_std(k)</code> (r>1, c>0) upgrades <code>level_geometric_bound</code> /
+<code>linear_selection_bound</code> from <em>conditional</em> to <em>unconditional</em>, so the
+level-selection rule k(A) is proved logarithmic (k∝A, k∝bond-count excluded)
+outright.</p>
+<h2>Status</h2>
+<ul>
+<li><strong>Numerically verified, NOT proved.</strong> Exact-integer, k≤10: successive ratios
+strictly increasing (1.38→2.88, super-exponential / factorial class); q₀
+preserves the class. Witness: <code>computations/deltalambda/wlambda-wstd-growth-bound.witness.json</code>
+(probe <code>wlambda_wstd_growth_bound_probe.py</code>).</li>
+<li><strong>Faithful Lean proof = Mathlib gap.</strong> Needs SYT + skew-tableau (<code>f^{λ/μ}</code>) +
+Plancherel-measure infrastructure that is not in Mathlib in usable form —
+a multi-session build, NOT a single lemma. Do NOT fabricate an instance
+(audit-dodge; AGENTS.md §"Axiomatization is NOT a Proof").</li>
+</ul>
+<h2>Candidate proof route (recorded so a future session need not re-derive)</h2>
+<p>A Cauchy–Schwarz + falling-factorial identity gives a super-exponential lower
+bound WITHOUT full asymptotics:</p>
+<ol>
+<li><strong>Identity (single-f):</strong> <code>Σ_{λ⊢k} f^λ · f^{λ/μ} = (k!/m!)·f^μ</code>, <code>m=|μ|</code>.
+For μ=(2,1): <code>Σ_{λ⊢k} f^λ f^{λ/(2,1)} = k!/3</code> (f^{(2,1)}=2, m=3).
+[verified numerically here; standard branching identity.]</li>
+<li><strong>Cauchy–Schwarz:</strong> <code>(Σ_λ f^λ f^{λ/(2,1)})² ≤ (Σ_λ (f^λ)² f^{λ/(2,1)})·(Σ_λ f^{λ/(2,1)})</code>.
+⇒ <code>Σ_λ (f^λ)² f^{λ/(2,1)} ≥ (k!/3)² / (Σ_λ f^{λ/(2,1)})</code>.</li>
+<li><strong>Denominator bound:</strong> <code>Σ_{λ⊢k} f^{λ/(2,1)}</code> = #up-paths of length k−3 from (2,1)
+in Young's lattice ≤ ∏_{j=3}^{k-1}(#addable corners of a size-j partition)
+≤ ∏ O(√j) = O(√(k!)·poly). [needs an addable-corner ≤ c·√j bound.]</li>
+<li>⇒ <code>w_std(k)|_{q=1} = (1/k!)·Σ_λ (f^λ)² f^{λ/(2,1)} ≥ (k!/9)/(√(k!)·poly) = √(k!)/poly</code>
+→ super-exponential. Even a WEAKER geometric bound <code>c·r^k</code> suffices for the
+downstream theorem (<code>level_geometric_bound</code> only needs <code>r>1</code>).</li>
+</ol>
+<p>The Mathlib gap is: <code>f^{λ/μ}</code> (skew hook-length / SYT count), the branching
+identity in step 1, and the addable-corner bound in step 3. A <code>q≠1</code> (q-deformed)
+version needs <code>d_q</code>/<code>[k]_q!</code>; but the downstream theorem is stated over generic
+<code>ℝ</code> with the bound as a hypothesis, so proving the <code>q=1</code> (real) bound + the
+<code>q₀</code>-preserves-class fact (probe-verified) discharges the class instance for the
+substrate.</p>
+<h2>Files / anchors</h2>
+<ul>
+<li>Lean (conditional, PR #3568 — open at seeding, not yet on <code>main</code>): <code>content/quantum-observable-universe/lean/QOU/Mass/LevelSelectionLogarithmic.lean</code></li>
+<li>Structural note: <code>docs/audits/2026-07-11-wlambda-level-selection-log-structural.md</code></li>
+<li>Keystone cross-link (C8 gate): <code>docs/audits/2026-07-11-keystone-wlambda-superexp-necessary-condition.md</code></li>
+<li>Probe + witness: <code>computations/deltalambda/wlambda_wstd_growth_bound_probe.py</code></li>
+</ul>
+<h2>Definition of done</h2>
+<p><code>TowerGeometricLowerBound (w_std) r c</code> has a <strong>proved</strong> instance (sorry-free) for
+some concrete <code>r>1, c>0</code> at the substrate — OR a rigorous symbolic argument that
+the corpus accepts in lieu of full Mathlib SYT infra — at which point the GAP-A-3
+level-selection conditional theorems become unconditional. Advance only via
+genuine derivation; not a fit.</p>
+<h2>2026-08-31 — the C8 bound is no longer conditional; whether that closes THIS bean is unchecked</h2>
+<p><code>QOU.BraidKnot.YoungTableauStandard.c8_superexp</code> gives</p>
+<pre><code>k! / (9 * I(k))  ≤  (Σ_{λ⊢k} (f^λ)² * f^{λ/(2,1)}) / k!
+</code></pre>
+<p>and its right-hand side is exactly the Plancherel expectation <code>w_std(k)</code> this bean is about
+(weights <code>(f^λ)²/k!</code>). Until today that theorem carried an <code>[RSKIdentitiesContext]</code> hypothesis
+with <strong>no instance anywhere in the corpus</strong>, so it could not be applied at any concrete k.
+<code>QOU.Mathlib.SkewBranchingTwoOne.rskIdentitiesContextInstance</code> (bean <code>qou-b21r</code>, PR #6363)
+discharges that class, so <code>c8_superexp k hk</code> now applies for every k ≥ 3.</p>
+<p><strong>What I have NOT checked, and am not claiming:</strong> whether <code>k!/(9·I(k))</code> is super-exponential in
+the sense <code>TowerGeometricLowerBound</code> demands, and whether the algebra from there to
+<code>level_geometric_bound</code> is already written. <code>I(k) ~ k^{k/2} e^{-k/2+√k}</code> grows slower than <code>k!</code>,
+so the ratio does grow super-exponentially — but that asymptotic is not in the corpus as far as I
+looked, and 'the input is unconditional' is not 'the bean is closed'. Bean stays <code>todo</code>; someone
+should check the remaining chain before closing it.</p>
+<h2>2026-08-31 — w_std DEFINED in Lean for the first time; square bound unconditional; the class as stated is REFUTED</h2>
+<p><code>QOU/Mass/WStdSuperExponential.lean</code> (new, sorry-free, lean-direct exit 0).</p>
+<p><strong>1. <code>w_std</code> had no Lean definition at all.</strong> Three files reason about it —
+<code>LevelSelectionLogarithmic</code>, <code>CubeMomentLowerBound</code>, <code>BindingGevreyHalf</code> — and in every one
+it is either an abstract function parameter <code>w : ℕ → ℝ</code> or a pair of hypotheses. The name
+existed only in docstrings. <code>QOU.Mass.WStd.wStd</code> is now the definition.</p>
+<p><strong>2. The square bound is unconditional.</strong> <code>BindingGevreyHalf.wstd_superexp_sq</code> proves
+<code>k!/(81·2^k) ≤ w_std(k)²</code> from two hypotheses its own docstring calls 'the open combinatorial
+core'. Both are now theorems: (A) <code>Σ f g = k!/3</code> is <code>branching_two_one_holds</code> (bean
+<code>qou-b21r</code>, PR #6363); (C) <code>Σ g ≤ I(k)</code> is <code>skew_le_straight</code> + <code>sum_dimSYT_eq_involution</code>,
+already unconditional. So <code>wStd_sq_lower k (hk : 3 ≤ k)</code> carries <strong>no hypotheses but k ≥ 3</strong>.</p>
+<p><strong>3. <code>TowerGeometricLowerBound wStd r c</code> is FALSE for every r, c — proved, not searched.</strong>
+<code>not_towerGeometricLowerBound_wStd</code>. The class demands <code>c·r^k ≤ w k</code> for EVERY k; at k = 0 that
+reads <code>c ≤ w_std 0 = 0</code>, against <code>c_pos</code>. <code>w_std(k) = 0</code> for k &#x3C; 3 because no diagram of fewer
+than three cells contains (2,1) and <code>fDimSkew</code> guards on containment
+(<code>wStd_eq_zero_of_lt_three</code>). This is a scope-(b) structural exclusion with a named invariant:
+no choice of r, c repairs it, and the fix has to be a <strong>threshold in the class</strong>, not a better
+constant.</p>
+<p><strong>4. The positive result is a threshold bound.</strong> <code>wStd_geometric_from_nine</code>:
+<code>(1/9)·(√2)^k ≤ w_std(k)</code> for k ≥ 9 — exactly the class's <code>lower_bound</code> field with r = √2 > 1,
+c = 1/9 > 0, on that tail. Everything downstream (<code>no_linear_selection</code>,
+<code>no_superlinear_selection</code>) already works on a tail — both pick their A from an <code>atTop</code> filter
+— so a threshold class would serve them unchanged.</p>
+<h2>What is left, and what the file header was wrong about</h2>
+<ul>
+<li><strong>The class needs editing</strong> (add a threshold <code>k₀</code>, or index the bound from it). Left to the
+author; this file does not touch <code>LevelSelectionLogarithmic.lean</code>.</li>
+<li><strong>The threshold 9 is my artifact, not the mathematics.</strong> It comes from the crude step
+<code>4^k ≤ k!</code> (false at k = 8: 65536 > 40320). The true <code>w_std</code> is positive from k = 3. Lowering
+it needs the six values w_std(3)…w_std(8), a finite computation not done here.</li>
+<li><strong><code>LevelSelectionLogarithmic.lean</code>'s stated blocker is wrong.</strong> It says a faithful proof
+'needs SYT + skew-tableau + Plancherel-measure Mathlib infrastructure that does not yet exist
+(a multi-session build)'. It did not: the square bound was already in the corpus, waiting on
+two SYT identities that turned out not to need RSK. Same mis-diagnosis class as <code>qou-jlam</code>
+and <code>qou-b21r</code> — that is now three.</li>
+</ul>
+<h2>2026-08-31 (later) — threshold lowered 9 → 3, and my own stated remedy was wrong</h2>
+<p><code>wStd_geometric_from_three</code>: <code>(1/30)·(√2)^k ≤ w_std(k)</code> for <strong>k ≥ 3</strong>, sorry-free, axioms clean.
+That covers the whole range on which any bound is possible, since <code>w_std</code> vanishes below 3.</p>
+<p><strong>The correction is the point.</strong> The note above said the threshold 9 was 'an artifact of the crude
+step 4^k ≤ k!' and could be lowered only by computing the six values w_std(3)…w_std(8) — 'a finite
+computation this file does not do'. Right about the artifact, <strong>wrong about the remedy</strong>. No value
+of w_std is needed. The threshold is set by the <em>constant</em>: weakening c from 1/9 to 1/30 moves the
+integer step from <code>4^k ≤ k!</code> (first true at k = 9; fails at k = 8, 65536 > 40320) to
+<code>9·4^k ≤ 100·k!</code> (first true at k = 3, and tight there — 576 ≤ 600). The optimum over k ≥ 3 of
+k!/(81·4^k) is at k = 3 and equals 1/864, so any c ≤ 1/√864 ≈ 0.0340 works; 1/30 is the round
+number under it.</p>
+<p>So the remaining work on this bean is <strong>only the class edit</strong> — adding a threshold k₀ to
+<code>TowerGeometricLowerBound</code>, which <code>not_towerGeometricLowerBound_wStd</code> shows is necessary and
+which is the author's call. The combinatorial side is done.</p>
+<h2>2026-08-31 — blast radius of the class edit, MEASURED, and both migration routes verified compiling</h2>
+<p>Asked by the author: what are the downstream implications of adopting the threshold assumption.
+Measured rather than estimated; both routes were patched into scratch copies, compiled, and the
+scratch deleted (repo tree clean).</p>
+<h3>Reframe: it REMOVES an assumption</h3>
+<p>Today the class has no instance anywhere AND is false at the real w_std
+(<code>not_towerGeometricLowerBound_wStd</code>). So every downstream result is conditional on a proposition
+that cannot be satisfied. Thresholding turns the conjecture into a theorem.</p>
+<h3>Blast radius</h3>
+<table>
+<thead>
+<tr>
+<th>surface</th>
+<th>count</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lean declarations BINDING the class</td>
+<td><strong>4</strong></td>
+<td>all in <code>LevelSelectionLogarithmic.lean</code></td>
+</tr>
+<tr>
+<td>Lean files merely mentioning it</td>
+<td>2</td>
+<td><code>CubeMomentLowerBound</code>, <code>SWPeriodSuperExponential</code> — <strong>0 binders</strong>, prose only</td>
+</tr>
+<tr>
+<td>Lean consumers of its 4 theorems outside that file</td>
+<td><strong>0</strong></td>
+<td>so 2 signature changes are free</td>
+</tr>
+<tr>
+<td>content blocks</td>
+<td>2</td>
+<td><code>conj:tower-geometric-lower-bound</code>, <code>prop:level-selection-not-linear</code></td>
+</tr>
+<tr>
+<td>further uses[]/sidecar edges</td>
+<td>2</td>
+<td><code>unified-curvature-rank-mass-formula-table-data</code>, generated <code>definition-index.md</code></td>
+</tr>
+<tr>
+<td>QA criteria on the two blocks</td>
+<td>63 + 74</td>
+<td>hash-keyed; touched ones go stale on any .md/.ts edit</td>
+</tr>
+<tr>
+<td>beans / docs</td>
+<td>5</td>
+<td><code>wsxl</code>, <code>qou-x66y</code>, <code>qou-mcgt</code>, 2026-07-11 audit, 2026-07-13 coordination ledger</td>
+</tr>
+</tbody>
+</table>
+<h3>Route A — threshold the class (k₀ parameter). VERIFIED, compiled clean first try.</h3>
+<ul>
+<li><code>level_geometric_bound</code>, <code>linear_selection_bound</code> — gain an explicit <code>k₀ ≤ …</code> hypothesis.
+Signature change, but ZERO consumers, so free.</li>
+<li><code>no_linear_selection</code>, <code>no_superlinear_selection</code> — <strong>statements unchanged</strong>; each needs one
+widened <code>eventually_atTop</code> witness and one threaded hypothesis, ~6 lines.</li>
+<li>Then verified inhabited: <code>TowerGeometricLowerBound wStd (√2) (1/30) 3</code> discharged by
+<code>wStd_geometric_from_three</code>, and <code>no_linear_selection</code> fires <strong>at the real wStd, no abstract w</strong>.</li>
+</ul>
+<h3>Route B — shift the index instead. VERIFIED, ZERO edits to the class or its 4 theorems.</h3>
+<p><code>w'(k) := wStd (k+3)</code> satisfies the <strong>unmodified</strong> ∀-k class at <code>r = √2</code>, <code>c = (√2)³/30</code>.
+Compiles, and the exclusion fires on the real object.
+<strong>Trap:</strong> the level index then differs from the physical one by 3, so <code>no_superlinear_selection</code>'s
+<code>kA</code> and the paper's <code>k(A)</code> silently disagree. That is the off-by-a-constant class this corpus's
+own history says gets quoted wrong months later.</p>
+<h3>Paper-facing consequences (the part that matters)</h3>
+<ol>
+<li><strong><code>conj:tower-geometric-lower-bound</code>'s .md is FALSE as written</strong>, not merely open — it states the
+bound <em>'for every jet level k'</em>. Once restated with the threshold it is <strong>proved</strong>, so the block
+stops being a <code>conjecture</code> and becomes a <code>proposition</code>: a §3b block-kind change with uses[]
+propagation effects.</li>
+<li><strong><code>prop:level-selection-not-linear</code> drops its §3b-cond conditional banner.</strong> Sidecar criteria
+<code>proof-conditional-class-banner</code>, <code>proof-no-conj-propagation-violation</code>, <code>uses-formal-coverage</code>,
+<code>lean-ref-owns-decl</code> all need re-sweeping.</li>
+<li><strong>One paragraph in that .md is wrong in its DIAGNOSIS, and it is the paragraph that should have
+caught this.</strong> It reads: <em>'The A = 0 case is a boundary artifact — the tower bound forces
+w(0) ≥ c > 0 while M·0 = 0.'</em> The tower bound does not force that; w_std(0) = 0, so the
+antecedent is false there. Same observation, opposite reading — filed as a nuisance of the
+conclusion rather than as evidence against the hypothesis.</li>
+<li>The conjecture's authorNotes claim <em>'a faithful proof needs SYT / skew-tableau /
+Plancherel-measure Mathlib infrastructure'</em> — third instance of the mis-diagnosis class.</li>
+</ol>
+<h3>What it does NOT buy (honest limits)</h3>
+<ul>
+<li><strong>The witness is weak</strong>: r = √2 ≈ 1.414 against measured ratios 1.38 → 2.88. The class is
+parameterised by (r, c), so a sharper instance can land later without touching anything.</li>
+<li><strong>The super-exponential claim is not proved — only its geometric shadow.</strong> <code>wStd_sq_lower</code>
+genuinely carries super-exponential content (w_std ≥ √(k!)/(9·2^{k/2})), but it is not stated in
+'for every r there is a c' form. Honest gap, cheap follow-up.</li>
+<li>Route A adds a permanent small ergonomic cost: two theorems gain a hypothesis.</li>
+</ul>
+<h3>Recommendation (judgement, not a finding)</h3>
+<p><strong>Route A.</strong> Route B is cheaper in Lean and worse everywhere else — it buys tidiness by hiding a
+constant offset in the index, and the defect being fixed here is precisely a statement that was
+tidy and wrong. Route C (do nothing) is safe, but leaves a paper block asserting a false
+proposition. Awaiting the author.</p>
+<h2>2026-09-02 — ROUTE A ADOPTED (author said 'Go'). The combinatorial side of this bean is CLOSED.</h2>
+<p><code>TowerGeometricLowerBound</code> now carries a threshold <code>k₀</code> and <strong>is inhabited</strong> at <code>k₀ = 3</code> by
+<code>QOU.Mass.WStd.towerGeometricLowerBound_wStd</code>. Everything this bean was about is proved.</p>
+<p><strong>Lean.</strong> The measured cost matched the prediction exactly. <code>no_linear_selection</code> and
+<code>no_superlinear_selection</code> keep their statements verbatim (one widened <code>eventually_atTop</code>
+witness each); <code>level_geometric_bound</code> and <code>linear_selection_bound</code> gained a <code>k₀ ≤ _</code>
+hypothesis, free because neither has a consumer anywhere. New:
+<code>not_towerGeometricLowerBound_wStd_of_lt_three</code> (refutes EVERY <code>k₀ &#x3C; 3</code>, all <code>r, c</code> — so the
+threshold is forced, not chosen), the instance, and <code>no_linear_selection_wStd</code> /
+<code>no_superlinear_selection_wStd</code> — the two exclusions at the ACTUAL <code>w_std</code> with nothing
+conditional left. lean-direct exit 0 on all three touched modules; <code>#print axioms</code> clean.</p>
+<p><strong>Paper.</strong> <code>conj:tower-geometric-lower-bound</code> → <code>prop:tower-geometric-lower-bound</code>. Its <code>.md</code>
+stated the bound 'for every jet level k', which was false; it now states the threshold form plus
+the vanishing below it. <code>prop:level-selection-not-linear</code> drops its conditional banner, and its
+'Restriction to A ≥ 1' paragraph — which justified the restriction by 'the tower bound forces
+w(0) ≥ c > 0' — now records that the reading was <strong>backwards</strong>: w_std(0) = 0, so that case was a
+falsity in the antecedent, not a nuisance of the conclusion.</p>
+<p><strong>Content validation 15 → 14 issues</strong>, the delta being a dangling xref I introduced and fixed.</p>
+<h2>What is NOT done, and why</h2>
+<ul>
+<li><strong>The two epistemic-status audits could not be run.</strong>
+<code>conjectural-propagation-audit.ts</code> and <code>conditional-class-banner-audit.ts</code> both call
+<code>requirePaper()</code> with <strong>no argument</strong>, and <code>requirePaper</code> throws unless the folio has exactly
+one paper. This folio has five (bach2013-double-slit, fred2005-formal-groups,
+quantum-observable-universe, unital-groebner-bases, visualizer), and there is no CLI flag or
+env var to disambiguate — <code>argv[2]</code> is the witness path. So these two checkers are
+<strong>structurally unrunnable against this folio</strong>, and their verdicts on my change are UNKNOWN
+rather than green. Platform-side (<code>litlfred/folio-assistant</code>); out of scope here. New bean.</li>
+<li><strong>The 137 QA sidecar criteria are stale</strong> (both blocks' <code>.md</code> and <code>.ts</code> changed, so every
+<code>source_hashes</code> entry drifted). Not re-swept.</li>
+<li><strong><code>definition-index.md</code> is generated and was hand-edited</strong> — one row moved section. A
+regeneration will re-sort it.</li>
+<li><strong>The witness is weak</strong>: <code>r = √2</code> against measured ratios 1.38 → 2.88. The class is
+parameterised by <code>(r, c, k₀)</code>, so a sharper instance can land later without touching anything.</li>
+<li><strong>The super-exponential claim is still only proved in its geometric shadow.</strong> <code>wStd_sq_lower</code>
+carries the super-exponential content (<code>w_std ≥ √(k!)/(9·2^{k/2})</code>) but is not stated in
+'for every r there is a c' form.</li>
+</ul>
+
+</section>
+</body>
+</html>

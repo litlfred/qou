@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gab9",
+  "dcterms:title": "Probe: argument identification for S(muon)/S(proton) — predeclared candidates + inversion measurement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T13:52:34Z",
+  "dcterms:modified": "2026-07-12T22:27:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gab9--probe-argument-identification-for-smuonsproton-pre.md"
+  },
+  "dcterms:description": ""
+}

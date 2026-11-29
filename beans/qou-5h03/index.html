@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-x631: conditional-mean monotonicity is FALSE — a fifth monotone route dies; E[f|C2] is hump-shaped and the negativity is a high-C2 tail effect (qou-5h03)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5h03",
+  "dcterms:title": "qou-x631: conditional-mean monotonicity is FALSE — a fifth monotone route dies; E[f|C2] is hump-shaped and the negativity is a high-C2 tail effect",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T12:30:53Z",
+  "dcterms:modified": "2026-09-07T12:31:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5h03--qou-x631-conditional-mean-monotonicity-is-false-a.md"
+  },
+  "dcterms:description": "Probe: `computations/qbeta/qbeta_covariance_kernel_monotone_probe.py`, 6 assertions.\nFollows `qou-dnev` (~40% slack ⟹ a lossy bound suffices). This tests the sharpest\nlossy route available and eliminates it.\n\n## The route, and why it looked like the one\n\n`C_2(lam) = SUM_box c(box)^2`, and `chi^lam(3)/f^lam = (C_2 − C(k,2))/|C_3|`, so\n`G(1) = (k!/|C_3|) · Cov_P(f, C_2)`. By the tower property\n`Cov_P(f, C_2) = Cov_P(E[f|C_2], C_2)`, and `Cov(h(X), X) <= 0` for any\n**decreasing** h. So:\n\n> `c -> E_P[f^lam | C_2 = c]` monotone decreasing **⟹ the conjecture, outright.**\n\nOne-dimensional, so the k=18/26 failures that killed FSD and ICV don't apply. It\nis also exactly the geometric intuition the epic has leaned on: rounder shapes\ncarry larger dimension and smaller content spread.\n\n## It is false, and not narrowly\n\nExact rationals, `E[f|C_2=c] = SUM f^3 / SUM f^2` over each level set:\n\n| k | levels | inversions | worst jump |\n|---|---|---|---|\n| 10 | 18 | 7 | 2.05× |\n| 18 | 100 | 49 | 3.04× |\n| 26 | 384 | **184** | **64.05×** |\n\nAbout **half** of all consecutive pairs are inversions. Different failure mode\nfrom FSD/ICV, which missed by 0.0161 and 0.0011 at two isolated k.\n\n## And it survives no coarse-graining\n\nEqual-Plancherel-mass bins, relative to bin 0 — non-monotone at 8 bins and even\nat 4:\n\n    k=26, 4 bins:  1.000  1.361  1.222  0.742\n    k=26, 8 bins:  1.000  1.072  1.701  1.076  1.324  1.202  0.976  0.551\n\nNot a noisy decrease — a **hump**. `E[f|C_2]` rises through the middle and falls\nonly in the top bin (asserted: for k>=14 the max is at an interior bin, the min at\nthe last).\n\n## Where the negativity actually lives\n\n`Cov_P(f,C_2) = SUM P(lam) f (C_2 − mu)`. The weight `(C_2 − mu)` is ~0 in the\nmiddle, so the interior hump contributes almost nothing. **The negativity comes\nfrom the top C_2 bin**, where the weight is most positive and `E[f|C_2]` is most\nsuppressed — high-spread partitions fail to supply the positive mass their weight\nwould otherwise give.\n\n**So the target is a one-sided tail estimate: an upper bound on `E_P[f|C_2=c]`\nfor large c.** Strictly weaker than monotonicity, it is the shape Vershik–Kerov\nlarge-deviation machinery actually produces, and it is not what any of the five\neliminated routes was trying to prove.\n\n## An implementation cross-check, NOT independent evidence\n\nSplitting by `sign(C_2 − mu)` gives 0.6008, 0.5727, 0.6223, 0.5779, 0.6068 at\nk=12,16,20,24,28 — matching `qou-dnev`'s A/B to every printed digit. **That\nagreement is guaranteed**: since `sign chi = sign(C_2 − mu)` the two sign classes\nare the same partition of the lambdas and the ratios are equal by identity. It\nchecks that two separately written implementations agree, and nothing more.\nRecorded because *\"reproduced by an independent route\"* is the natural and wrong\nthing to say.\n\n## The tally\n\nMonotone-flavoured routes eliminated on this epic: **FKG** (`qou-r91v` item 2),\n**Chebyshev comonotonicity** (item 3), **first-order** and **increasing-concave\ndominance** (`qou-vilx`), and **conditional-mean monotonicity** (here). *The\nconjecture is not a monotonicity phenomenon* — now a measured statement rather\nthan a run of bad luck."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5h03/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-x631: conditional-mean monotonicity is FALSE — a fifth monotone route dies; E[f|C2] is hump-shaped and the negativity is a high-C2 tail effect</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5h03--qou-x631-conditional-mean-monotonicity-is-false-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5h03--qou-x631-conditional-mean-monotonicity-is-false-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5h03</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T12:30:53Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T12:31:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Probe: <code>computations/qbeta/qbeta_covariance_kernel_monotone_probe.py</code>, 6 assertions.
+Follows <code>qou-dnev</code> (~40% slack ⟹ a lossy bound suffices). This tests the sharpest
+lossy route available and eliminates it.</p>
+<h2>The route, and why it looked like the one</h2>
+<p><code>C_2(lam) = SUM_box c(box)^2</code>, and <code>chi^lam(3)/f^lam = (C_2 − C(k,2))/|C_3|</code>, so
+<code>G(1) = (k!/|C_3|) · Cov_P(f, C_2)</code>. By the tower property
+<code>Cov_P(f, C_2) = Cov_P(E[f|C_2], C_2)</code>, and <code>Cov(h(X), X) &#x3C;= 0</code> for any
+<strong>decreasing</strong> h. So:</p>
+<blockquote>
+<p><code>c -> E_P[f^lam | C_2 = c]</code> monotone decreasing <strong>⟹ the conjecture, outright.</strong></p>
+</blockquote>
+<p>One-dimensional, so the k=18/26 failures that killed FSD and ICV don't apply. It
+is also exactly the geometric intuition the epic has leaned on: rounder shapes
+carry larger dimension and smaller content spread.</p>
+<h2>It is false, and not narrowly</h2>
+<p>Exact rationals, <code>E[f|C_2=c] = SUM f^3 / SUM f^2</code> over each level set:</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>levels</th>
+<th>inversions</th>
+<th>worst jump</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>18</td>
+<td>7</td>
+<td>2.05×</td>
+</tr>
+<tr>
+<td>18</td>
+<td>100</td>
+<td>49</td>
+<td>3.04×</td>
+</tr>
+<tr>
+<td>26</td>
+<td>384</td>
+<td><strong>184</strong></td>
+<td><strong>64.05×</strong></td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>half</strong> of all consecutive pairs are inversions. Different failure mode
+from FSD/ICV, which missed by 0.0161 and 0.0011 at two isolated k.</p>
+<h2>And it survives no coarse-graining</h2>
+<p>Equal-Plancherel-mass bins, relative to bin 0 — non-monotone at 8 bins and even
+at 4:</p>
+<pre><code>k=26, 4 bins:  1.000  1.361  1.222  0.742
+k=26, 8 bins:  1.000  1.072  1.701  1.076  1.324  1.202  0.976  0.551
+</code></pre>
+<p>Not a noisy decrease — a <strong>hump</strong>. <code>E[f|C_2]</code> rises through the middle and falls
+only in the top bin (asserted: for k>=14 the max is at an interior bin, the min at
+the last).</p>
+<h2>Where the negativity actually lives</h2>
+<p><code>Cov_P(f,C_2) = SUM P(lam) f (C_2 − mu)</code>. The weight <code>(C_2 − mu)</code> is ~0 in the
+middle, so the interior hump contributes almost nothing. <strong>The negativity comes
+from the top C_2 bin</strong>, where the weight is most positive and <code>E[f|C_2]</code> is most
+suppressed — high-spread partitions fail to supply the positive mass their weight
+would otherwise give.</p>
+<p><strong>So the target is a one-sided tail estimate: an upper bound on <code>E_P[f|C_2=c]</code>
+for large c.</strong> Strictly weaker than monotonicity, it is the shape Vershik–Kerov
+large-deviation machinery actually produces, and it is not what any of the five
+eliminated routes was trying to prove.</p>
+<h2>An implementation cross-check, NOT independent evidence</h2>
+<p>Splitting by <code>sign(C_2 − mu)</code> gives 0.6008, 0.5727, 0.6223, 0.5779, 0.6068 at
+k=12,16,20,24,28 — matching <code>qou-dnev</code>'s A/B to every printed digit. <strong>That
+agreement is guaranteed</strong>: since <code>sign chi = sign(C_2 − mu)</code> the two sign classes
+are the same partition of the lambdas and the ratios are equal by identity. It
+checks that two separately written implementations agree, and nothing more.
+Recorded because <em>"reproduced by an independent route"</em> is the natural and wrong
+thing to say.</p>
+<h2>The tally</h2>
+<p>Monotone-flavoured routes eliminated on this epic: <strong>FKG</strong> (<code>qou-r91v</code> item 2),
+<strong>Chebyshev comonotonicity</strong> (item 3), <strong>first-order</strong> and <strong>increasing-concave
+dominance</strong> (<code>qou-vilx</code>), and <strong>conditional-mean monotonicity</strong> (here). <em>The
+conjecture is not a monotonicity phenomenon</em> — now a measured statement rather
+than a run of bad luck.</p>
+
+</section>
+</body>
+</html>

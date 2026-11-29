@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:substrate-parameter-locality — q_0 is observed-local (not derived); state d log(O_i)/d log q_0 co-variation as the falsifiable varying-constants signature (Webb alpha / quasar mu bounds). NOT yet in corpus. (qou-1u7x)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1u7x",
+  "dcterms:title": "conj:substrate-parameter-locality — q_0 is observed-local (not derived); state d log(O_i)/d log q_0 co-variation as the falsifiable varying-constants signature (Webb alpha / quasar mu bounds). NOT yet in corpus.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T11:30:59Z",
+  "dcterms:modified": "2026-11-29T10:26:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1u7x--conjsubstrate-parameter-locality-q-0-is-observed-l.md"
+  },
+  "dcterms:description": "## Resolution (2026-11-16, PR [`litlfred/qou#8158`](https://github.com/litlfred/qou/pull/8158), commit `75b6b451ceab7004d7b1dbd5350d3c71eff04c1c`)\n\n- Formalised in Lean 4 at `folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean` (wired into `QOU.lean`, `0` `sorry`):\n  - `kappaMu_eq_neg_two_cq`: $\\kappa_\\mu(q) = \\frac{d\\ln(\\hbar_q^{-2})}{d\\ln q} = -\\frac{2}{q - 1} = -2\\,c_q(q)$.\n  - `linear_response_covariation_eliminates_dq`: any local perturbation $\\delta\\ln q_0(x)$ cancels out of $\\frac{\\delta\\ln\\mathcal{O}_1}{\\delta\\ln\\mathcal{O}_2} = \\frac{\\kappa_1(q_0)}{\\kappa_2(q_0)}$.\n  - `covariation_ratio_alpha3`, `covariation_ratio_alpha2`, and `covariation_ratio_alpha2_pos_of_gt_one`: closed-form co-variation slopes $R_{\\mu/\\alpha}^{[3]}(q) = \\frac{q^2 + 1 + q^{-2}}{(q - 1)(q^2 - q^{-2})}$ and $R_{\\mu/\\alpha}^{[2]}(q) = \\frac{2(q + q^{-1})}{(q - 1)(q - q^{-1})} > 0$ for $q > 1$.\n- Verified at 50 dps in `computations/probes/substrate_parameter_locality_varying_constants_probe.py` (+ witness `computations/probes/substrate-parameter-locality-varying-constants-probe.witness.json`):\n  - At $q_0$: $\\kappa_\\mu(q_0) = -18.1853589123\\dots$, $\\kappa_\\alpha^{[3]}(q_0) = -0.276241313056\\dots$, $\\kappa_\\alpha^{[2]}(q_0) = -0.103963709937\\dots$, giving $R_{\\mu/\\alpha}^{[3]}(q_0) = +65.8314236604\\dots$ and $R_{\\mu/\\alpha}^{[2]}(q_0) = +174.920257301\\dots$ (with quasar $|\\Delta\\mu/\\mu| < 10^{-7}$ bounding $|\\delta q_0 / q_0| < 5.4989 \\times 10^{-9}$ and $|\\Delta\\alpha/\\alpha| < 1.519 \\times 10^{-9}$).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-1u7x/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>conj:substrate-parameter-locality — q_0 is observed-local (not derived); state d log(O_i)/d log q_0 co-variation as the falsifiable varying-constants signature (Webb alpha / quasar mu bounds). NOT yet in corpus.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1u7x--conjsubstrate-parameter-locality-q-0-is-observed-l.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1u7x--conjsubstrate-parameter-locality-q-0-is-observed-l.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1u7x</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T11:30:59Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8158"><code>litlfred/qou#8158</code></a>, commit <code>75b6b451ceab7004d7b1dbd5350d3c71eff04c1c</code>)</h2>
+<ul>
+<li>Formalised in Lean 4 at <code>folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>):
+<ul>
+<li><code>kappaMu_eq_neg_two_cq</code>: $\kappa_\mu(q) = \frac{d\ln(\hbar_q^{-2})}{d\ln q} = -\frac{2}{q - 1} = -2,c_q(q)$.</li>
+<li><code>linear_response_covariation_eliminates_dq</code>: any local perturbation $\delta\ln q_0(x)$ cancels out of $\frac{\delta\ln\mathcal{O}_1}{\delta\ln\mathcal{O}_2} = \frac{\kappa_1(q_0)}{\kappa_2(q_0)}$.</li>
+<li><code>covariation_ratio_alpha3</code>, <code>covariation_ratio_alpha2</code>, and <code>covariation_ratio_alpha2_pos_of_gt_one</code>: closed-form co-variation slopes $R_{\mu/\alpha}^{[3]}(q) = \frac{q^2 + 1 + q^{-2}}{(q - 1)(q^2 - q^{-2})}$ and $R_{\mu/\alpha}^{[2]}(q) = \frac{2(q + q^{-1})}{(q - 1)(q - q^{-1})} > 0$ for $q > 1$.</li>
+</ul>
+</li>
+<li>Verified at 50 dps in <code>computations/probes/substrate_parameter_locality_varying_constants_probe.py</code> (+ witness <code>computations/probes/substrate-parameter-locality-varying-constants-probe.witness.json</code>):
+<ul>
+<li>At $q_0$: $\kappa_\mu(q_0) = -18.1853589123\dots$, $\kappa_\alpha^{[3]}(q_0) = -0.276241313056\dots$, $\kappa_\alpha^{[2]}(q_0) = -0.103963709937\dots$, giving $R_{\mu/\alpha}^{[3]}(q_0) = +65.8314236604\dots$ and $R_{\mu/\alpha}^{[2]}(q_0) = +174.920257301\dots$ (with quasar $|\Delta\mu/\mu| &#x3C; 10^{-7}$ bounding $|\delta q_0 / q_0| &#x3C; 5.4989 \times 10^{-9}$ and $|\Delta\alpha/\alpha| &#x3C; 1.519 \times 10^{-9}$).</li>
+</ul>
+</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

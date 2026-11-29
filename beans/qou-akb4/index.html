@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check-sidecars §7c detector: two false-positive classes (qou-akb4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-akb4",
+  "dcterms:title": "check-sidecars §7c detector: two false-positive classes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T11:40:05Z",
+  "dcterms:modified": "2026-08-23T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-akb4--check-sidecars-7c-detector-two-false-positive-clas.md"
+  },
+  "dcterms:description": "Worked instance: `qou-7cmk` (a §7c mixed-file advisory judged cosmetic and\ndeliberately deferred). This bean is about the **detector**, not that file.\n\n## Two false-positive classes, both hit in a single merge pipeline\n\n`scripts/check-sidecars.sh` runs the §7c base-ring check on un-sidecar'd\nlibrary Lean. Two of its flags are not archimedean leaks.\n\n### 1. `norm_num` on pure-ℕ arithmetic counts as archimedean\n\nThe marker regex (`scripts/check-sidecars.sh:35`) is:\n\n    ARCH='(\\(q : ℝ\\)|: ℝ\\b|\\(ℝ\\)|Real\\.(sqrt|rpow|log|exp|cos|sin|pi)|\\blinarith\\b|\\bpositivity\\b|\\bnlinarith\\b|\\bnorm_num\\b|LinearOrderedField|0 < q\\b|\\bCODATA\\b|MeV)'\n\n`\\bnorm_num\\b` is in the alternation. But `norm_num` is the ordinary tactic\nfor discharging a concrete numeric goal over **any** semiring — closing\n`2 + 2 = 4` in ℕ is not crossing the substrate→archimedean wall, and the\n§7c harm model is *archimedean ℝ leakage*, which a ℕ-arithmetic goal cannot\nproduce. `linarith` / `positivity` / `nlinarith` are defensible markers\n(they want an order); `norm_num` on its own is not.\n\n### 2. A generic result beside its `_real` specialisation reads as mixing\n\nThe `MIXED generic + archimedean` branch (`:87`) fires when one file\ncontains both a generic-`R` declaration and an archimedean one. It cannot\ndistinguish:\n\n- **the prescribed pattern** — a generic-`Field` result placed next to its\n  `_real` specialisation, which is how §7c says to write the wall crossing;\n  from\n- **accidental mixing** — an archimedean assumption silently inherited by\n  generic downstream code, which is the thing §7c exists to catch.\n\nBoth look identical to a per-file marker scan. Only reading the\ndeclarations separates them.\n\n## Evidence: two false positives, one pipeline\n\n- **PR #5185.** Flagged; the §7c judgement was that the flag did not\n  indicate a base-ring defect.\n- **PR #5187.** Flagged on the same file family; the merge write-up records\n  the disposition in full — *\"the file is inherently archimedean (`zC` needs\n  `Real.sqrt`, the sign theorems need ordering), and the 'generic' half is\n  the deliberate §7c pattern of a generic-`Field` result\n  (`zD_eq_qsq_div_bracketTwo`) beside its `_real` specialisation. Splitting\n  the file would be churn; flagged here rather than silently passed.\"*\n\n`qou-7cmk` reaches the same verdict from the other direction, on\n`MarkovZFullBarCondition.lean`: *\"the §7c harm model is archimedean ℝ\nleakage across the substrate wall. This file has none.\"*\n\nThree independent agents have now hand-adjudicated the same two classes to\n\"not a defect\". That is the signal that the detector, not the code, is what\nneeds the edit.\n\n## Why it matters\n\nA checker whose flags are routinely dispositioned as \"acceptable, not a\ndefect\" trains agents to wave through §7c output — and the *next* flag may\nbe a real leak. The 2026-06-25 history that created this gate is precisely a\ngratuitous `(q : ℝ)` reaching an algebraic τ-kernel lemma unswept. Recall is\nthe point; but recall that is never trusted is not recall.\n\n## What to do\n\n1. Drop `\\bnorm_num\\b` from `ARCH`, **or** gate it: only count it when the\n   file also mentions `ℝ` / a `Real.*` construct. Prefer the gate — a\n   `norm_num` inside a genuinely archimedean file is still weak evidence.\n2. For class 2, teach the MIXED branch the `_real`-suffix convention: a\n   generic declaration `foo` sitting beside `foo_real` is the prescribed\n   pattern and should downgrade to informational, not advisory.\n3. Re-run over the corpus and record how many of the current advisories\n   survive — if the count drops sharply, that is the measure of the noise\n   the two classes were adding.\n4. Do **not** simply silence the MIXED branch. The class-2 discrimination is\n   the useful half; only the undiscriminated version is noise.\n\n## Provenance\n\nFiled 2026-08-16 from an agent that could not reach the `beans` CLI. Regex\nquoted from `scripts/check-sidecars.sh:35` at merge `36080a4e21`; PR #5187\ndisposition quoted from its merged body.\n\n---\n\n## RESOLVED 2026-08-23 — and the bean's own prediction was wrong\n\nAll four steps done, but the headline finding is a **third class the bean did\nnot name**, which turned out to be the dominant one — and it runs in the\n*opposite* direction to what step 3 predicted.\n\n### Class 1 (`norm_num`) — the regex was already dead\n\n`ARCH` had **one** occurrence in the whole script: its own definition. No\n`eval`, no indirect expansion, nothing read it. The live §7c checks use `JUST`,\nwhich already omits `norm_num`. So class 1 was producing zero advisories and the\nthree hand-adjudications it was blamed for came from elsewhere. Removed rather\nthan repaired (with a comment saying why), so it cannot be wired back in and\nsilently reintroduce the false positive.\n\n### Class 2 (`foo` beside `foo_real`) — real, and small\n\nImplemented as step 2 asks: extract declaration names from the file, and if any\n`foo_real` has a `foo` sibling, downgrade MIXED to informational. Corpus-wide it\nmoves **4 files**.\n\n### Class 3 (NEW) — the comment stripper was deleting code\n\n`body=$(sed '\\#/-#,\\#-/#d' …)` is a **range** delete. Given a complete one-line\ndocstring `/-- Archimedean shim of markovZ. -/` it opens the range on that line\nand then looks for `-/` on *subsequent* lines — the closer on the same line does\nnot end it. Everything from a one-line docstring to the next block-comment\nterminator was deleted as if it were comment.\n\nMeasured over the 3037 `.lean` files under `content/`:\n\n| | |\n|---|---|\n| files losing ≥1 declaration | **1578** (52%) |\n| declarations deleted | **5723** |\n| code lines deleted | **54213** |\n\nThis is also why class 2 could not be tested at first: on\n`BraidKnot/HoefsmitV21CosSymmetrization.lean` (329 lines → 161) the stripper ate\n`noncomputable def markovZ_real (q : ℝ) (_hq : 0 < q)` itself, so the file read\nas archimedean-only and flagged MIXED while in fact carrying the exact prescribed\npattern. The `_real` fix looked broken; the input was.\n\nFixed with a pass-1 `sed -E 's@/-([^-]|-+[^-/])*-+/@@g'` that removes complete\none-line blocks before the range delete sees them.\n\n### Step 3 measurement — the count did NOT drop\n\nThe bean says *\"if the count drops sharply, that is the measure of the noise\"*.\nIt rose. Over all 3037 files:\n\n| verdict | before | after |\n|---|---|---|\n| ⚠ MIXED | 242 | **255** |\n| ⚠ base-ring-minimal | 177 | **171** |\n| generic + `_real`, informational | 0 | **4** |\n| total ⚠ | 419 | 426 |\n\n60 file verdicts changed, in **both** directions:\n\n- **33 false advisories removed** — 29 files ⚠ → clean (the stripper had hidden\n  the archimedean construct that justifies their `ℝ`), plus the 4 `_real`\n  downgrades.\n- **27 previously-invisible real ones surfaced** — files that read clean only\n  because the declarations that would have flagged them had been deleted.\n\nSo the detector's dominant problem was **false negatives**, not the noise the\nbean was filed about. A near-flat total conceals that 60 of 3037 verdicts were\nsimply wrong. Step 4 (don't silence the MIXED branch) is respected — the branch\nis unchanged apart from the `_real` discrimination.\n\n### Not done\n\nThe 27 newly-surfaced MIXED files are **not** adjudicated here; they are real\ndetector output that nobody has read yet, because until now nobody could. They\nare ordinary §7c backlog, not a regression from this change."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-akb4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>check-sidecars §7c detector: two false-positive classes</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-akb4--check-sidecars-7c-detector-two-false-positive-clas.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-akb4--check-sidecars-7c-detector-two-false-positive-clas.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-akb4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T11:40:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T00:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Worked instance: <code>qou-7cmk</code> (a §7c mixed-file advisory judged cosmetic and
+deliberately deferred). This bean is about the <strong>detector</strong>, not that file.</p>
+<h2>Two false-positive classes, both hit in a single merge pipeline</h2>
+<p><code>scripts/check-sidecars.sh</code> runs the §7c base-ring check on un-sidecar'd
+library Lean. Two of its flags are not archimedean leaks.</p>
+<h3>1. <code>norm_num</code> on pure-ℕ arithmetic counts as archimedean</h3>
+<p>The marker regex (<code>scripts/check-sidecars.sh:35</code>) is:</p>
+<pre><code>ARCH='(\(q : ℝ\)|: ℝ\b|\(ℝ\)|Real\.(sqrt|rpow|log|exp|cos|sin|pi)|\blinarith\b|\bpositivity\b|\bnlinarith\b|\bnorm_num\b|LinearOrderedField|0 &#x3C; q\b|\bCODATA\b|MeV)'
+</code></pre>
+<p><code>\bnorm_num\b</code> is in the alternation. But <code>norm_num</code> is the ordinary tactic
+for discharging a concrete numeric goal over <strong>any</strong> semiring — closing
+<code>2 + 2 = 4</code> in ℕ is not crossing the substrate→archimedean wall, and the
+§7c harm model is <em>archimedean ℝ leakage</em>, which a ℕ-arithmetic goal cannot
+produce. <code>linarith</code> / <code>positivity</code> / <code>nlinarith</code> are defensible markers
+(they want an order); <code>norm_num</code> on its own is not.</p>
+<h3>2. A generic result beside its <code>_real</code> specialisation reads as mixing</h3>
+<p>The <code>MIXED generic + archimedean</code> branch (<code>:87</code>) fires when one file
+contains both a generic-<code>R</code> declaration and an archimedean one. It cannot
+distinguish:</p>
+<ul>
+<li><strong>the prescribed pattern</strong> — a generic-<code>Field</code> result placed next to its
+<code>_real</code> specialisation, which is how §7c says to write the wall crossing;
+from</li>
+<li><strong>accidental mixing</strong> — an archimedean assumption silently inherited by
+generic downstream code, which is the thing §7c exists to catch.</li>
+</ul>
+<p>Both look identical to a per-file marker scan. Only reading the
+declarations separates them.</p>
+<h2>Evidence: two false positives, one pipeline</h2>
+<ul>
+<li><strong>PR #5185.</strong> Flagged; the §7c judgement was that the flag did not
+indicate a base-ring defect.</li>
+<li><strong>PR #5187.</strong> Flagged on the same file family; the merge write-up records
+the disposition in full — <em>"the file is inherently archimedean (<code>zC</code> needs
+<code>Real.sqrt</code>, the sign theorems need ordering), and the 'generic' half is
+the deliberate §7c pattern of a generic-<code>Field</code> result
+(<code>zD_eq_qsq_div_bracketTwo</code>) beside its <code>_real</code> specialisation. Splitting
+the file would be churn; flagged here rather than silently passed."</em></li>
+</ul>
+<p><code>qou-7cmk</code> reaches the same verdict from the other direction, on
+<code>MarkovZFullBarCondition.lean</code>: <em>"the §7c harm model is archimedean ℝ
+leakage across the substrate wall. This file has none."</em></p>
+<p>Three independent agents have now hand-adjudicated the same two classes to
+"not a defect". That is the signal that the detector, not the code, is what
+needs the edit.</p>
+<h2>Why it matters</h2>
+<p>A checker whose flags are routinely dispositioned as "acceptable, not a
+defect" trains agents to wave through §7c output — and the <em>next</em> flag may
+be a real leak. The 2026-06-25 history that created this gate is precisely a
+gratuitous <code>(q : ℝ)</code> reaching an algebraic τ-kernel lemma unswept. Recall is
+the point; but recall that is never trusted is not recall.</p>
+<h2>What to do</h2>
+<ol>
+<li>Drop <code>\bnorm_num\b</code> from <code>ARCH</code>, <strong>or</strong> gate it: only count it when the
+file also mentions <code>ℝ</code> / a <code>Real.*</code> construct. Prefer the gate — a
+<code>norm_num</code> inside a genuinely archimedean file is still weak evidence.</li>
+<li>For class 2, teach the MIXED branch the <code>_real</code>-suffix convention: a
+generic declaration <code>foo</code> sitting beside <code>foo_real</code> is the prescribed
+pattern and should downgrade to informational, not advisory.</li>
+<li>Re-run over the corpus and record how many of the current advisories
+survive — if the count drops sharply, that is the measure of the noise
+the two classes were adding.</li>
+<li>Do <strong>not</strong> simply silence the MIXED branch. The class-2 discrimination is
+the useful half; only the undiscriminated version is noise.</li>
+</ol>
+<h2>Provenance</h2>
+<p>Filed 2026-08-16 from an agent that could not reach the <code>beans</code> CLI. Regex
+quoted from <code>scripts/check-sidecars.sh:35</code> at merge <code>36080a4e21</code>; PR #5187
+disposition quoted from its merged body.</p>
+<hr>
+<h2>RESOLVED 2026-08-23 — and the bean's own prediction was wrong</h2>
+<p>All four steps done, but the headline finding is a <strong>third class the bean did
+not name</strong>, which turned out to be the dominant one — and it runs in the
+<em>opposite</em> direction to what step 3 predicted.</p>
+<h3>Class 1 (<code>norm_num</code>) — the regex was already dead</h3>
+<p><code>ARCH</code> had <strong>one</strong> occurrence in the whole script: its own definition. No
+<code>eval</code>, no indirect expansion, nothing read it. The live §7c checks use <code>JUST</code>,
+which already omits <code>norm_num</code>. So class 1 was producing zero advisories and the
+three hand-adjudications it was blamed for came from elsewhere. Removed rather
+than repaired (with a comment saying why), so it cannot be wired back in and
+silently reintroduce the false positive.</p>
+<h3>Class 2 (<code>foo</code> beside <code>foo_real</code>) — real, and small</h3>
+<p>Implemented as step 2 asks: extract declaration names from the file, and if any
+<code>foo_real</code> has a <code>foo</code> sibling, downgrade MIXED to informational. Corpus-wide it
+moves <strong>4 files</strong>.</p>
+<h3>Class 3 (NEW) — the comment stripper was deleting code</h3>
+<p><code>body=$(sed '\#/-#,\#-/#d' …)</code> is a <strong>range</strong> delete. Given a complete one-line
+docstring <code>/-- Archimedean shim of markovZ. -/</code> it opens the range on that line
+and then looks for <code>-/</code> on <em>subsequent</em> lines — the closer on the same line does
+not end it. Everything from a one-line docstring to the next block-comment
+terminator was deleted as if it were comment.</p>
+<p>Measured over the 3037 <code>.lean</code> files under <code>content/</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>files losing ≥1 declaration</td>
+<td><strong>1578</strong> (52%)</td>
+</tr>
+<tr>
+<td>declarations deleted</td>
+<td><strong>5723</strong></td>
+</tr>
+<tr>
+<td>code lines deleted</td>
+<td><strong>54213</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is also why class 2 could not be tested at first: on
+<code>BraidKnot/HoefsmitV21CosSymmetrization.lean</code> (329 lines → 161) the stripper ate
+<code>noncomputable def markovZ_real (q : ℝ) (_hq : 0 &#x3C; q)</code> itself, so the file read
+as archimedean-only and flagged MIXED while in fact carrying the exact prescribed
+pattern. The <code>_real</code> fix looked broken; the input was.</p>
+<p>Fixed with a pass-1 <code>sed -E 's@/-([^-]|-+[^-/])*-+/@@g'</code> that removes complete
+one-line blocks before the range delete sees them.</p>
+<h3>Step 3 measurement — the count did NOT drop</h3>
+<p>The bean says <em>"if the count drops sharply, that is the measure of the noise"</em>.
+It rose. Over all 3037 files:</p>
+<table>
+<thead>
+<tr>
+<th>verdict</th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚠ MIXED</td>
+<td>242</td>
+<td><strong>255</strong></td>
+</tr>
+<tr>
+<td>⚠ base-ring-minimal</td>
+<td>177</td>
+<td><strong>171</strong></td>
+</tr>
+<tr>
+<td>generic + <code>_real</code>, informational</td>
+<td>0</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>total ⚠</td>
+<td>419</td>
+<td>426</td>
+</tr>
+</tbody>
+</table>
+<p>60 file verdicts changed, in <strong>both</strong> directions:</p>
+<ul>
+<li><strong>33 false advisories removed</strong> — 29 files ⚠ → clean (the stripper had hidden
+the archimedean construct that justifies their <code>ℝ</code>), plus the 4 <code>_real</code>
+downgrades.</li>
+<li><strong>27 previously-invisible real ones surfaced</strong> — files that read clean only
+because the declarations that would have flagged them had been deleted.</li>
+</ul>
+<p>So the detector's dominant problem was <strong>false negatives</strong>, not the noise the
+bean was filed about. A near-flat total conceals that 60 of 3037 verdicts were
+simply wrong. Step 4 (don't silence the MIXED branch) is respected — the branch
+is unchanged apart from the <code>_real</code> discrimination.</p>
+<h3>Not done</h3>
+<p>The 27 newly-surfaced MIXED files are <strong>not</strong> adjudicated here; they are real
+detector output that nobody has read yet, because until now nobody could. They
+are ordinary §7c backlog, not a regression from this change.</p>
+
+</section>
+</body>
+</html>

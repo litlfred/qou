@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECIDE: metadata vocabulary beyond Dublin Core (PREMIS fixity, CSVW tabular) (qou-mp5u)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mp5u",
+  "dcterms:title": "DECIDE: metadata vocabulary beyond Dublin Core (PREMIS fixity, CSVW tabular)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T21:51:48Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mp5u--decide-metadata-vocabulary-beyond-dublin-core-prem.md"
+  },
+  "dcterms:description": "## The method is already decided in the corpus — read it before proposing one (2026-09-15)\n\nI first answered this from memory, proposing \"DC for description + PREMIS for\nfixity + CSVW for tabular + a small folio: namespace\". That framing is wrong in\nan instructive way: it presents as a NEW proposal something the project already\ndoes, and it skips the house rule that governs how a term gets added.\n\n`folio-assistant/schemas/jsonld.ts`, `CONTENT_CONTEXT`, already composes SIX\nvocabularies — `folio`, `doco`, `deo`, `cito`, `oa`, `prov`, `skos`, `dcterms`,\n`fhir`. So \"compose several vocabularies\" is not a decision to take; it is the\nestablished shape. What is open is only WHICH TERMS.\n\nAnd the rule for that is written into the file, in its own words, at the\n`contains` mapping:\n\n> `contains` maps to `dcterms:hasPart` rather than DoCO's own containment\n> property. DoCO does not define one: it imports `po:contains` from the Pattern\n> Ontology, which is documented as a sub-property of `dcterms:hasPart`. The\n> Pattern Ontology namespace could not be verified from this sandbox\n> (`sparontologies.github.io` is egress-blocked), and a published context is\n> the wrong place to guess an IRI — so this uses the verified super-property.\n> **Generalising is sound; inventing is not.** Narrow it to `po:contains` once\n> the namespace can be checked.\n\nA second instance, same rule: there is no `certainty` term yet, because \"the\nexact predicate wants checking against a real IG rather than guessed\", deferred\nto the writer that first emits one.\n\n### What that means for this bean\n\n1. **Do not write PREMIS or CSVW IRIs into the context from memory.** That is\n   precisely what the `contains` note refuses. The pattern is: use a verified\n   broader term now, record the narrower one to adopt later, and say why.\n2. **`folio:` is the sanctioned escape hatch** when no vocabulary models the\n   thing — already used for `uses`, `interprets`, `foreshadows`, `provenance`,\n   `pageStart`/`pageEnd`. A checksum or a sheet name can live under `folio:`\n   honestly while PREMIS/CSVW remain unverifiable, and that is a smaller lie\n   than a guessed external IRI.\n3. **The egress constraint is not new.** Measured again 2026-09-15:\n   `dublincore.org` and `w3.org` are blocked (000); `raw.githubusercontent.com`\n   IS reachable (200 on `dcmi/dctap`) — an earlier session-note of mine that\n   raw.githubusercontent was blocked was wrong, it was a 404 on a mistyped path.\n   So a future session CAN verify a term given a known raw URL; it cannot find\n   one by browsing, and `github.com/dcmi/dcmi-terms` and `dcmi/vocabularies` do\n   not exist under those names.\n\n### Still open, and still not to be guessed\n\nWhich specific IRIs carry: a checksum, a row/column structure, a sheet name, a\ntranscript-to-audio relation, and a localized description's provenance. The\n`dcterms:description` half is safe — it is already in the context and JSON-LD\nlanguage tags handle localization natively.\n\n**This bean stays open.** Recording the method is not deciding the terms.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mp5u/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DECIDE: metadata vocabulary beyond Dublin Core (PREMIS fixity, CSVW tabular)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mp5u--decide-metadata-vocabulary-beyond-dublin-core-prem.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mp5u--decide-metadata-vocabulary-beyond-dublin-core-prem.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mp5u</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-15T21:51:48Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T13:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The method is already decided in the corpus — read it before proposing one (2026-09-15)</h2>
+<p>I first answered this from memory, proposing "DC for description + PREMIS for
+fixity + CSVW for tabular + a small folio: namespace". That framing is wrong in
+an instructive way: it presents as a NEW proposal something the project already
+does, and it skips the house rule that governs how a term gets added.</p>
+<p><code>folio-assistant/schemas/jsonld.ts</code>, <code>CONTENT_CONTEXT</code>, already composes SIX
+vocabularies — <code>folio</code>, <code>doco</code>, <code>deo</code>, <code>cito</code>, <code>oa</code>, <code>prov</code>, <code>skos</code>, <code>dcterms</code>,
+<code>fhir</code>. So "compose several vocabularies" is not a decision to take; it is the
+established shape. What is open is only WHICH TERMS.</p>
+<p>And the rule for that is written into the file, in its own words, at the
+<code>contains</code> mapping:</p>
+<blockquote>
+<p><code>contains</code> maps to <code>dcterms:hasPart</code> rather than DoCO's own containment
+property. DoCO does not define one: it imports <code>po:contains</code> from the Pattern
+Ontology, which is documented as a sub-property of <code>dcterms:hasPart</code>. The
+Pattern Ontology namespace could not be verified from this sandbox
+(<code>sparontologies.github.io</code> is egress-blocked), and a published context is
+the wrong place to guess an IRI — so this uses the verified super-property.
+<strong>Generalising is sound; inventing is not.</strong> Narrow it to <code>po:contains</code> once
+the namespace can be checked.</p>
+</blockquote>
+<p>A second instance, same rule: there is no <code>certainty</code> term yet, because "the
+exact predicate wants checking against a real IG rather than guessed", deferred
+to the writer that first emits one.</p>
+<h3>What that means for this bean</h3>
+<ol>
+<li><strong>Do not write PREMIS or CSVW IRIs into the context from memory.</strong> That is
+precisely what the <code>contains</code> note refuses. The pattern is: use a verified
+broader term now, record the narrower one to adopt later, and say why.</li>
+<li><strong><code>folio:</code> is the sanctioned escape hatch</strong> when no vocabulary models the
+thing — already used for <code>uses</code>, <code>interprets</code>, <code>foreshadows</code>, <code>provenance</code>,
+<code>pageStart</code>/<code>pageEnd</code>. A checksum or a sheet name can live under <code>folio:</code>
+honestly while PREMIS/CSVW remain unverifiable, and that is a smaller lie
+than a guessed external IRI.</li>
+<li><strong>The egress constraint is not new.</strong> Measured again 2026-09-15:
+<code>dublincore.org</code> and <code>w3.org</code> are blocked (000); <code>raw.githubusercontent.com</code>
+IS reachable (200 on <code>dcmi/dctap</code>) — an earlier session-note of mine that
+raw.githubusercontent was blocked was wrong, it was a 404 on a mistyped path.
+So a future session CAN verify a term given a known raw URL; it cannot find
+one by browsing, and <code>github.com/dcmi/dcmi-terms</code> and <code>dcmi/vocabularies</code> do
+not exist under those names.</li>
+</ol>
+<h3>Still open, and still not to be guessed</h3>
+<p>Which specific IRIs carry: a checksum, a row/column structure, a sheet name, a
+transcript-to-audio relation, and a localized description's provenance. The
+<code>dcterms:description</code> half is safe — it is already in the context and JSON-LD
+language tags handle localization natively.</p>
+<p><strong>This bean stays open.</strong> Recording the method is not deciding the terms.</p>
+<h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<ul>
+<li>Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.</li>
+</ul>
+
+</section>
+</body>
+</html>

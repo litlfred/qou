@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean cache consolidation: full lean-direct cone green, refresh addon reseeded, gap addon extended (PRs #9398 #9412 #9413) (qou-om0t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-om0t",
+  "dcterms:title": "Lean cache consolidation: full lean-direct cone green, refresh addon reseeded, gap addon extended (PRs #9398 #9412 #9413)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-25T11:02:54Z",
+  "dcterms:modified": "2026-11-25T11:02:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-om0t--lean-cache-consolidation-full-cone-refresh-addon-reseed.md"
+  },
+  "dcterms:description": "Logged after the fact: this work ran without a bean (session 2026-11-24/25).\nMechanical cache infrastructure only; no mathematics changed.\n\n## Merged\n- #9398 -> 1e75378ad38: lean-cache-restore.sh layers the gap and refresh\n  addons over the base seed; lean-verifier memory traps.\n- #9413 (folded into #9398): the gap restore reads mathlib-gap-oleans.tgz\n  plus mathlib-gap-oleans-NN.tgz, original first. The next gap addition must\n  go in mathlib-gap-oleans-02.tgz; the original is 80.6 MB.\n- #9412 -> 4c79c33026f: lean-library-sweep --report decides freshness by the\n  .srcsha stamp when present.\n\n## Cache branches (child commits, no force-push)\n- gap: fe45a7c5b63 -> fd6c1e47a21 (+19) -> 91643168ca5 (+11; 335 entries).\n- refresh: 4b44063549a -> bedc1a000a1. 3961 oleans, each stamped against its\n  source at 74a6167bd: the whole qou graph (3913) + UGB 45 + Fred2005 3.\n\n## Measured\n- Full cone at 74a6167bd (main 327f01818 merged): 3913/3913 green.\n  HeckeTemperleyLieb.HeckeH4Semisimple was OOM-killed at -j2 (8.3 GB RSS,\n  15 GB cgroup) and is ok alone at -j1 in 847 s.\n- A fresh restore in a clean worktree: lean-direct-cone --all reports\n  3913 up to date in 1 s; BorromeanWordForcing.lean is exit 0.\n\n## Left open\n- UGB.GrobnerShirshov.HeckeGSThree is not in the refresh addon. It is a leaf\n  that nothing imports and builds in 2.7 s.\n- The base seed's Lake-traced reseed: see qou-ag7m."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-om0t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Lean cache consolidation: full lean-direct cone green, refresh addon reseeded, gap addon extended (PRs #9398 #9412 #9413)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-om0t--lean-cache-consolidation-full-cone-refresh-addon-reseed.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-om0t--lean-cache-consolidation-full-cone-refresh-addon-reseed.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-om0t</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-25T11:02:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-25T11:02:54Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Logged after the fact: this work ran without a bean (session 2026-11-24/25).
+Mechanical cache infrastructure only; no mathematics changed.</p>
+<h2>Merged</h2>
+<ul>
+<li>#9398 -> 1e75378ad38: lean-cache-restore.sh layers the gap and refresh
+addons over the base seed; lean-verifier memory traps.</li>
+<li>#9413 (folded into #9398): the gap restore reads mathlib-gap-oleans.tgz
+plus mathlib-gap-oleans-NN.tgz, original first. The next gap addition must
+go in mathlib-gap-oleans-02.tgz; the original is 80.6 MB.</li>
+<li>#9412 -> 4c79c33026f: lean-library-sweep --report decides freshness by the
+.srcsha stamp when present.</li>
+</ul>
+<h2>Cache branches (child commits, no force-push)</h2>
+<ul>
+<li>gap: fe45a7c5b63 -> fd6c1e47a21 (+19) -> 91643168ca5 (+11; 335 entries).</li>
+<li>refresh: 4b44063549a -> bedc1a000a1. 3961 oleans, each stamped against its
+source at 74a6167bd: the whole qou graph (3913) + UGB 45 + Fred2005 3.</li>
+</ul>
+<h2>Measured</h2>
+<ul>
+<li>Full cone at 74a6167bd (main 327f01818 merged): 3913/3913 green.
+HeckeTemperleyLieb.HeckeH4Semisimple was OOM-killed at -j2 (8.3 GB RSS,
+15 GB cgroup) and is ok alone at -j1 in 847 s.</li>
+<li>A fresh restore in a clean worktree: lean-direct-cone --all reports
+3913 up to date in 1 s; BorromeanWordForcing.lean is exit 0.</li>
+</ul>
+<h2>Left open</h2>
+<ul>
+<li>UGB.GrobnerShirshov.HeckeGSThree is not in the refresh addon. It is a leaf
+that nothing imports and builds in 2.7 s.</li>
+<li>The base seed's Lake-traced reseed: see qou-ag7m.</li>
+</ul>
+
+</section>
+</body>
+</html>

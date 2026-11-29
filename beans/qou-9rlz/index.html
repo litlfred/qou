@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-mass vendor mirror keeps going red on main (3rd observation today) (qou-9rlz)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9rlz",
+  "dcterms:title": "qou-mass vendor mirror keeps going red on main (3rd observation today)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T18:48:51Z",
+  "dcterms:modified": "2026-10-04T15:15:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9rlz--qou-mass-vendor-mirror-keeps-going-red-on-main-3rd.md"
+  },
+  "dcterms:description": "## Three observations in one day, all on clean `main`\n\n`scripts/sync-qou-mass-vendor.py --check` is a **blocking** gate in\n`scripts/staleness-gates.sh` (line ~76). It has been red on `main` every time I\nchecked today, with different contents each time:\n\n| when | main @ | drifted |\n|---|---|---|\n| ~12:30 UTC | (mid-session) | 3 — `markov_trace_recursive`, `wedderburn_jones_markov`, + 1 witness |\n| ~17:20 UTC | `e78b9d0cbd` | 3 (same set) |\n| **18:40 UTC** | `ec736782f7` | **21 — all `data/isotopes/canonical-isotope-witness-Z*.json`** |\n\nEach verified by stashing local changes and re-running `--check` on the\notherwise-clean rebased tree, so none of it is my branch's doing.\n\n## Why this is a bug and not just housekeeping\n\nThe gate's own comment in `staleness-gates.sh` says it was added **\"BLOCKING,\nand green on arrival\"** and calls out the qou-j6gb pattern — *\"the checker\nexists, works, ships --check, and is in no array.\"* It is now in the array and\nmain fails it anyway, which is the next stage of the same pattern: the checker\nexists, is wired, is blocking, and nobody is acting on it.\n\nThe 21-file isotope drift is the sharper case: those are **package DATA**, not\nmodules. A consumer of `qou-mass` reads them as fact.\n\n## What I did NOT do, deliberately\n\nDid not bundle the fix into PR #5687 (Tranche B). All 21 are upstream drift with\nno relation to that change, and folding 21 unrelated data files into a\nfive-function API PR would hurt review and look like scope creep. My own module\nchanges were already in sync — restoring the 21 left the branch clean.\n\n## Next\n\n1. One `chore(vendor): re-sync the mirror` commit, `--apply` + `--check`, nothing\n   else in it.\n2. Worth asking WHY it re-drifts: producers write sibling witnesses (AGENTS.md\n   names this hazard), so any agent re-running an isotope producer without\n   re-syncing re-reds the gate. If that is the mechanism, the durable fix is a\n   post-producer sync step, not another manual re-sync.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-a0j7` (work-plan reorganisation 2026-10-04). Evidence: recurring \"qou-mass vendor mirror red/re-drifted\" observations of the same missing sync; 1 main commits\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9rlz/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-mass vendor mirror keeps going red on main (3rd observation today)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9rlz--qou-mass-vendor-mirror-keeps-going-red-on-main-3rd.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9rlz--qou-mass-vendor-mirror-keeps-going-red-on-main-3rd.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9rlz</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T18:48:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:15:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Three observations in one day, all on clean <code>main</code></h2>
+<p><code>scripts/sync-qou-mass-vendor.py --check</code> is a <strong>blocking</strong> gate in
+<code>scripts/staleness-gates.sh</code> (line ~76). It has been red on <code>main</code> every time I
+checked today, with different contents each time:</p>
+<table>
+<thead>
+<tr>
+<th>when</th>
+<th>main @</th>
+<th>drifted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~12:30 UTC</td>
+<td>(mid-session)</td>
+<td>3 — <code>markov_trace_recursive</code>, <code>wedderburn_jones_markov</code>, + 1 witness</td>
+</tr>
+<tr>
+<td>~17:20 UTC</td>
+<td><code>e78b9d0cbd</code></td>
+<td>3 (same set)</td>
+</tr>
+<tr>
+<td><strong>18:40 UTC</strong></td>
+<td><code>ec736782f7</code></td>
+<td><strong>21 — all <code>data/isotopes/canonical-isotope-witness-Z*.json</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Each verified by stashing local changes and re-running <code>--check</code> on the
+otherwise-clean rebased tree, so none of it is my branch's doing.</p>
+<h2>Why this is a bug and not just housekeeping</h2>
+<p>The gate's own comment in <code>staleness-gates.sh</code> says it was added <strong>"BLOCKING,
+and green on arrival"</strong> and calls out the qou-j6gb pattern — <em>"the checker
+exists, works, ships --check, and is in no array."</em> It is now in the array and
+main fails it anyway, which is the next stage of the same pattern: the checker
+exists, is wired, is blocking, and nobody is acting on it.</p>
+<p>The 21-file isotope drift is the sharper case: those are <strong>package DATA</strong>, not
+modules. A consumer of <code>qou-mass</code> reads them as fact.</p>
+<h2>What I did NOT do, deliberately</h2>
+<p>Did not bundle the fix into PR #5687 (Tranche B). All 21 are upstream drift with
+no relation to that change, and folding 21 unrelated data files into a
+five-function API PR would hurt review and look like scope creep. My own module
+changes were already in sync — restoring the 21 left the branch clean.</p>
+<h2>Next</h2>
+<ol>
+<li>One <code>chore(vendor): re-sync the mirror</code> commit, <code>--apply</code> + <code>--check</code>, nothing
+else in it.</li>
+<li>Worth asking WHY it re-drifts: producers write sibling witnesses (AGENTS.md
+names this hazard), so any agent re-running an isotope producer without
+re-syncing re-reds the gate. If that is the mechanism, the durable fix is a
+post-producer sync step, not another manual re-sync.</li>
+</ol>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-a0j7</code> (work-plan reorganisation 2026-10-04). Evidence: recurring "qou-mass vendor mirror red/re-drifted" observations of the same missing sync; 1 main commits
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

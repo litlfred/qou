@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>writhe-parity test: are the physically-unbound two-nucleon channels at even-negative stacked powers while the deuteron is not? (qou-0pzi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0pzi",
+  "dcterms:title": "writhe-parity test: are the physically-unbound two-nucleon channels at even-negative stacked powers while the deuteron is not?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T00:11:01Z",
+  "dcterms:modified": "2026-11-27T14:18:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pzi--writhe-parity-test-are-the-physically-unbound-two.md"
+  },
+  "dcterms:description": "## Answer: the parity question is premature — the sector fails on SIGN first\n\nThe test was going to ask whether the physically-unbound channels sit at\neven-negative stacked powers. Running the framework's own two-nucleon\npredictions first:\n\n| system | B_framework | nature | verdict |\n|---|---:|---:|---|\n| pn (deuteron) | +2.8328 | +2.2246 BOUND | bound, +27.3 % over |\n| pp (diproton) | **+2.5416** | ≈ −0.10 **UNBOUND** | **WRONG SIGN** |\n| nn (dineutron) | **+3.3069** | ≈ −0.10 **UNBOUND** | **WRONG SIGN** |\n\n**2 of 3 two-nucleon systems are qualitatively wrong.** Not a normalisation\nartifact — the un-normalised exact traces are +2.0507 and +3.7978, same sign.\n\nThe comparison is fair by the framework's own construction: `_bond_type_L`\ndefines `L_pp` as the isolated `(Z,N)=(2,0)` log-trace-ratio, so `L_pp` **is** the\ndiproton. There is no many-body reasoning in between to appeal to.\n\nSo `pp = sigma`, `nn = sigma^-1` cannot be the right assignment, and asking which\nstacked power they sit at presumes an assignment that is already falsified. The\nparity question survives as a repair *direction* (`qou-pjx4` shows unbinding is\navailable at even-negative powers) but not as a test of the current one.\n\n## Consequences\n\n- The chirality ordering `b_nn > b_pn > b_pp`, reported as a positive structural\n  result (2026-06-16 audit), is an ordering among three numbers **two of which\n  have the wrong sign**.\n- Not confined to the two-nucleon rows: every `B_sym` with `Z >= 2` or `N >= 2`\n  consumes `(Z-1)` pp and `(N-1)` nn bonds at these values.\n- The magnitude framings I have been building (3.01x low at the asymptote,\n  27.3 % over at the deuteron) **understate** the problem. A magnitude residual\n  invites a missing additive term; a sign error says the per-bond object is not\n  the two-nucleon interaction.\n\n## Scope\n\nScope-(a). Does not refute the chain's additivity (1.78e-15 against the exact\np(3A) trace), any Lean theorem, or the framework at large — a statement about the\nper-bond VALUES. Corpus already knew nature's pp/nn are unbound and that\nprojectors cannot unbind (`mu_+ + mu_- = 1`); what is new is that production does\nnot merely fail to unbind them, it binds them at +2.54 / +3.31 and feeds those\ninto every multi-nucleon B_sym.\n\n\n## Progress Update (PR #8205)\n- [x] Pure Lean 4 formalization wired into `QOU.lean` (`AtomNFQDegreeBondSetDichotomy.lean`, `TwoNucleonChannelSignObstruction.lean`, `PairLayerLinearRampParity.lean`, `ChainMirrorSplittingChargeSymmetry.lean`; 0 `sorry`, 0 vacuity advisories across all 6 static audits)\n- [x] 50-dps `mpmath` + exact `TL_3` Laurent polynomial probe (`computations/probes/atom_nf_qdegree_pair_ramp_mirror_probe.py`) and stamped witness (`computations/probes/atom-nf-qdegree-pair-ramp-mirror-probe.witness.json`, 0 raw `float64` fields)\n- [ ] Awaiting adversarial review and Merge Manager merge of PR #8205 (`ready: ed5c0c87c86301f2666c843555cc576831d17a74`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-0pzi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>writhe-parity test: are the physically-unbound two-nucleon channels at even-negative stacked powers while the deuteron is not?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pzi--writhe-parity-test-are-the-physically-unbound-two.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0pzi--writhe-parity-test-are-the-physically-unbound-two.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0pzi</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T00:11:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:14Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Answer: the parity question is premature — the sector fails on SIGN first</h2>
+<p>The test was going to ask whether the physically-unbound channels sit at
+even-negative stacked powers. Running the framework's own two-nucleon
+predictions first:</p>
+<table>
+<thead>
+<tr>
+<th>system</th>
+<th align="right">B_framework</th>
+<th align="right">nature</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pn (deuteron)</td>
+<td align="right">+2.8328</td>
+<td align="right">+2.2246 BOUND</td>
+<td>bound, +27.3 % over</td>
+</tr>
+<tr>
+<td>pp (diproton)</td>
+<td align="right"><strong>+2.5416</strong></td>
+<td align="right">≈ −0.10 <strong>UNBOUND</strong></td>
+<td><strong>WRONG SIGN</strong></td>
+</tr>
+<tr>
+<td>nn (dineutron)</td>
+<td align="right"><strong>+3.3069</strong></td>
+<td align="right">≈ −0.10 <strong>UNBOUND</strong></td>
+<td><strong>WRONG SIGN</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2 of 3 two-nucleon systems are qualitatively wrong.</strong> Not a normalisation
+artifact — the un-normalised exact traces are +2.0507 and +3.7978, same sign.</p>
+<p>The comparison is fair by the framework's own construction: <code>_bond_type_L</code>
+defines <code>L_pp</code> as the isolated <code>(Z,N)=(2,0)</code> log-trace-ratio, so <code>L_pp</code> <strong>is</strong> the
+diproton. There is no many-body reasoning in between to appeal to.</p>
+<p>So <code>pp = sigma</code>, <code>nn = sigma^-1</code> cannot be the right assignment, and asking which
+stacked power they sit at presumes an assignment that is already falsified. The
+parity question survives as a repair <em>direction</em> (<code>qou-pjx4</code> shows unbinding is
+available at even-negative powers) but not as a test of the current one.</p>
+<h2>Consequences</h2>
+<ul>
+<li>The chirality ordering <code>b_nn > b_pn > b_pp</code>, reported as a positive structural
+result (2026-06-16 audit), is an ordering among three numbers <strong>two of which
+have the wrong sign</strong>.</li>
+<li>Not confined to the two-nucleon rows: every <code>B_sym</code> with <code>Z >= 2</code> or <code>N >= 2</code>
+consumes <code>(Z-1)</code> pp and <code>(N-1)</code> nn bonds at these values.</li>
+<li>The magnitude framings I have been building (3.01x low at the asymptote,
+27.3 % over at the deuteron) <strong>understate</strong> the problem. A magnitude residual
+invites a missing additive term; a sign error says the per-bond object is not
+the two-nucleon interaction.</li>
+</ul>
+<h2>Scope</h2>
+<p>Scope-(a). Does not refute the chain's additivity (1.78e-15 against the exact
+p(3A) trace), any Lean theorem, or the framework at large — a statement about the
+per-bond VALUES. Corpus already knew nature's pp/nn are unbound and that
+projectors cannot unbind (<code>mu_+ + mu_- = 1</code>); what is new is that production does
+not merely fail to unbind them, it binds them at +2.54 / +3.31 and feeds those
+into every multi-nucleon B_sym.</p>
+<h2>Progress Update (PR #8205)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>AtomNFQDegreeBondSetDichotomy.lean</code>, <code>TwoNucleonChannelSignObstruction.lean</code>, <code>PairLayerLinearRampParity.lean</code>, <code>ChainMirrorSplittingChargeSymmetry.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> + exact <code>TL_3</code> Laurent polynomial probe (<code>computations/probes/atom_nf_qdegree_pair_ramp_mirror_probe.py</code>) and stamped witness (<code>computations/probes/atom-nf-qdegree-pair-ramp-mirror-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8205 (<code>ready: ed5c0c87c86301f2666c843555cc576831d17a74</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check-ledger does not gate probe-seeded verdicts: a stale genuine verdict passes (qou-jr5r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jr5r",
+  "dcterms:title": "check-ledger does not gate probe-seeded verdicts: a stale genuine verdict passes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T09:53:46Z",
+  "dcterms:modified": "2026-08-30T10:03:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jr5r--check-ledger-does-not-gate-probe-seeded-verdicts-a.md"
+  },
+  "dcterms:description": "## The gap\n\n`proof-carrier-inhabited-by-probe` is the category I added in `qou-rq9n` for\ncarriers a source-reading scanner cannot decide, adjudicated only via the\nvacuity review ledger. **Its candidates never reach `--check-ledger`'s check\npath**, so an adjudicated verdict in that category can go stale and the gate\nstill exits 0. That is the one guarantee the ledger exists to provide:\n\"a verdict goes stale the moment the file changes -- the machine can flag, only\nan agent can clear.\"\n\n## Measured on `origin/main` and on a branch, 2026-08-30\n\nWorked case, `QOU.AlgebraicSubstrate.BlowupYekutieli`:\n\n| fact | value |\n|---|---|\n| in `docs/audits/vacuous-prop-carrier-baseline.json` | yes, `proved-vacuous` |\n| its file exists, decl present | yes / yes (regex-verified) |\n| ledger verdict | `genuine`, `file_sha: 3f4362244eaf` |\n| live `sha256(file)[:12]` (= `hashFile`, line 2402) | `4d855ce423f8` |\n| verdict fresh? | **NO** |\n| `--check-ledger` exit | **0** |\n\nAnd the carrier really is still vacuous -- `∃ r, 0 ≤ r ∧ r ≤ 1 + T`, satisfied\nby `r = 0`. It is the exact case the category was created for.\n\nTwo independent confirmations that this is not branch-local:\n\n- `proof-carrier-inhabited-by-probe` appears **0 times** in the audit's own\n  output JSON, both freshly regenerated and as committed on `origin/main`,\n  while the ledger carries **5** adjudicated entries in that category.\n- The console summary's per-category breakdown (112 + 1 + 2 + 6 + 3 + 12 = 136)\n  accounts for every reported defect and contains no row for it.\n\n## Where it goes wrong (read, not yet fixed)\n\n`content/pipeline/lean-vacuity-axiom-audit.ts:2985`\n\n    candidates.push(...seedProbeInhabitedCandidates(shaCache));\n\nfeeds the ledger-seeding path -- which is why the 5 ledger entries exist at all\n-- but those candidates do not appear in the reporting/checking path. So\n`--review-ledger` can CREATE a verdict in this category and `--check-ledger`\nwill never ASK for it again.\n\n## Caveat on my own measurement\n\nI first asserted the staleness from a hash computed with an assumed algorithm.\nThat was not evidence. `hashFile` at line 2402 is\n`createHash(\"sha256\").update(readFileSync(p)).digest(\"hex\").slice(0, 12)` --\nthe same function -- so the comparison above is now like-for-like and the\nmismatch holds. Recorded because the first version of this finding was one\nguessed hash away from being wrong.\n\n## Relation to the sibling guard\n\nNOT the same hazard as `qou-rep6` / PR #6162 (a rebase resolution deleting\nadjudicated verdicts wholesale), and not the same as the `--review-ledger`\ndelete loop guarded by `lean-vacuity-ledger-foreign-entries.test.ts`. Those two\nare about verdicts being DESTROYED. This is about a surviving verdict never\nbeing RE-CHECKED. Three mechanisms, one ledger.\n\n## Proposed fix, not attempted here\n\nRoute the probe-seeded candidates into the same freshness check as the scanner\ncandidates, then re-run `--check-ledger` and expect it to exit 1 on the current\ntree with `BlowupYekutieli` named. A regression test should pin exactly that:\nedit a file carrying a probe-seeded `genuine` verdict, assert the gate fails.\nDeliberately not done on `claude/critical-exponent-deboxing-2026-08-30`, which\nis a Lean content change and should stay reviewable on its own.\n\n## 🛑 RETRACTED — the finding is FALSE. The gate works; I never ran it.\n\n`--check-ledger` takes a **required path argument** (`--check-ledger F`,\nline 2741: `else if (a === \"--check-ledger\") checkLedger = argv[++i];`). I ran\nit bare. `checkLedger` was therefore `undefined`, the enclosing\n`if (reviewLedger || checkLedger)` at line 2943 was false, the whole block was\nskipped, and the process exited 0 having **never run the gate at all**.\n\nRun correctly:\n\n    bun run content/pipeline/lean-vacuity-axiom-audit.ts \\\n      --check-ledger docs/audits/lean-vacuity-review-ledger.json\n    -> EXIT 1\n\n    ✗ agent-inspection gate: 4 candidate(s) lack a fresh agent verdict:\n      ...ConditionalClasses.lean:244 [proof-carrier-inhabited-by-probe/\n         lean-inhabited-no-hypotheses] QOU.AlgebraicSubstrate.BlowupYekutieli\n\nIt names the exact declaration, in the exact category, on the exact staleness\nI claimed it could not see. The gate does compare `e.file_sha !== c.file_sha`\n(line 3097) and probe-seeded candidates DO reach it — they are pushed at 2985,\ninside the block that runs for `--check-ledger` as well as `--review-ledger`.\n\n**Both legs of the finding collapse to the same cause.** The\n\"`carrier-inhabited-by-probe` appears 0 times in the audit JSON, on my branch\nand on origin/main\" observation is not evidence of a blind detector: without\nthe flag the probe candidates are never seeded, so of course the category is\nabsent. The committed artifact was generated the same way.\n\n## What this actually was\n\n**I mistook \"the gate did not run\" for \"the gate passed\"** — the precise\nfailure mode the sibling documented as their E2BIG TRAP on PR #6162\n(*\"a guard that reports OK when it did not run is worse than no guard\"*),\nwhich I had quoted approvingly to them in the same comment where I reported\nthis non-existent gap. An empty result read as a clean one. The tool was\nhonest; it printed no gate line at all, and I did not notice the absence.\n\nThe one methodological point that survives: **check for the affirmative\nsignal, not the absence of a negative one.** A passing run prints\n`✓ agent-inspection gate: all N candidate(s) carry a fresh agent verdict`.\nI never saw that line and should have asked why.\n\n## What IS true, and is not mine\n\nRun correctly, the gate is **red on `main`** with 4 candidates:\n\n- `ConditionalClasses.lean:244` `BlowupYekutieli` — **mine**, staled by the\n  #6161 edit; needs re-adjudication, and its existing `agent_note` also\n  repeats the \"conjecture block does not exist\" claim corrected in `qou-88nf`.\n- `root-of-unity-truncation.lean:31` `RootOfUnityTruncationContext`\n- `magic-A-binding-formula.lean:107` `MagicABindingFormula`\n- `phi-q-aj-machinery-identification.lean:167` `QuantumAPolynomial`\n\nThe last three are `proof-dependent-conjecture-not-conditional`, in files I\nhave never touched, and are seeded as `needs-agent` by a fresh\n`--review-ledger` — i.e. they are new candidates from someone else's change,\nnot from mine. Tracked separately as `qou-s3zd`; not adjudicated here, since\nclearing them requires reading three unfamiliar blocks.\n\nAlso observed while measuring, minor: a `--review-ledger` run on the current\ntree takes the ledger 385 -> 383. All 5 deletions are legitimate\n(\"declaration is genuinely gone\"): three are the `QAubinLions` /\n`NSCounterexample` / `RegularityBreakdown` carriers I re-encoded, which are no\nlonger vacuous and so no longer candidates; two are declarations siblings have\nsince fixed. Verified by diffing the entry sets, not by the count. The reseed\nwas reverted rather than committed, because landing a partial adjudication\nwould be worse than the current red."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-jr5r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>check-ledger does not gate probe-seeded verdicts: a stale genuine verdict passes</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jr5r--check-ledger-does-not-gate-probe-seeded-verdicts-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jr5r--check-ledger-does-not-gate-probe-seeded-verdicts-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jr5r</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T09:53:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T10:03:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The gap</h2>
+<p><code>proof-carrier-inhabited-by-probe</code> is the category I added in <code>qou-rq9n</code> for
+carriers a source-reading scanner cannot decide, adjudicated only via the
+vacuity review ledger. <strong>Its candidates never reach <code>--check-ledger</code>'s check
+path</strong>, so an adjudicated verdict in that category can go stale and the gate
+still exits 0. That is the one guarantee the ledger exists to provide:
+"a verdict goes stale the moment the file changes -- the machine can flag, only
+an agent can clear."</p>
+<h2>Measured on <code>origin/main</code> and on a branch, 2026-08-30</h2>
+<p>Worked case, <code>QOU.AlgebraicSubstrate.BlowupYekutieli</code>:</p>
+<table>
+<thead>
+<tr>
+<th>fact</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in <code>docs/audits/vacuous-prop-carrier-baseline.json</code></td>
+<td>yes, <code>proved-vacuous</code></td>
+</tr>
+<tr>
+<td>its file exists, decl present</td>
+<td>yes / yes (regex-verified)</td>
+</tr>
+<tr>
+<td>ledger verdict</td>
+<td><code>genuine</code>, <code>file_sha: 3f4362244eaf</code></td>
+</tr>
+<tr>
+<td>live <code>sha256(file)[:12]</code> (= <code>hashFile</code>, line 2402)</td>
+<td><code>4d855ce423f8</code></td>
+</tr>
+<tr>
+<td>verdict fresh?</td>
+<td><strong>NO</strong></td>
+</tr>
+<tr>
+<td><code>--check-ledger</code> exit</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>And the carrier really is still vacuous -- <code>∃ r, 0 ≤ r ∧ r ≤ 1 + T</code>, satisfied
+by <code>r = 0</code>. It is the exact case the category was created for.</p>
+<p>Two independent confirmations that this is not branch-local:</p>
+<ul>
+<li><code>proof-carrier-inhabited-by-probe</code> appears <strong>0 times</strong> in the audit's own
+output JSON, both freshly regenerated and as committed on <code>origin/main</code>,
+while the ledger carries <strong>5</strong> adjudicated entries in that category.</li>
+<li>The console summary's per-category breakdown (112 + 1 + 2 + 6 + 3 + 12 = 136)
+accounts for every reported defect and contains no row for it.</li>
+</ul>
+<h2>Where it goes wrong (read, not yet fixed)</h2>
+<p><code>content/pipeline/lean-vacuity-axiom-audit.ts:2985</code></p>
+<pre><code>candidates.push(...seedProbeInhabitedCandidates(shaCache));
+</code></pre>
+<p>feeds the ledger-seeding path -- which is why the 5 ledger entries exist at all
+-- but those candidates do not appear in the reporting/checking path. So
+<code>--review-ledger</code> can CREATE a verdict in this category and <code>--check-ledger</code>
+will never ASK for it again.</p>
+<h2>Caveat on my own measurement</h2>
+<p>I first asserted the staleness from a hash computed with an assumed algorithm.
+That was not evidence. <code>hashFile</code> at line 2402 is
+<code>createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 12)</code> --
+the same function -- so the comparison above is now like-for-like and the
+mismatch holds. Recorded because the first version of this finding was one
+guessed hash away from being wrong.</p>
+<h2>Relation to the sibling guard</h2>
+<p>NOT the same hazard as <code>qou-rep6</code> / PR #6162 (a rebase resolution deleting
+adjudicated verdicts wholesale), and not the same as the <code>--review-ledger</code>
+delete loop guarded by <code>lean-vacuity-ledger-foreign-entries.test.ts</code>. Those two
+are about verdicts being DESTROYED. This is about a surviving verdict never
+being RE-CHECKED. Three mechanisms, one ledger.</p>
+<h2>Proposed fix, not attempted here</h2>
+<p>Route the probe-seeded candidates into the same freshness check as the scanner
+candidates, then re-run <code>--check-ledger</code> and expect it to exit 1 on the current
+tree with <code>BlowupYekutieli</code> named. A regression test should pin exactly that:
+edit a file carrying a probe-seeded <code>genuine</code> verdict, assert the gate fails.
+Deliberately not done on <code>claude/critical-exponent-deboxing-2026-08-30</code>, which
+is a Lean content change and should stay reviewable on its own.</p>
+<h2>🛑 RETRACTED — the finding is FALSE. The gate works; I never ran it.</h2>
+<p><code>--check-ledger</code> takes a <strong>required path argument</strong> (<code>--check-ledger F</code>,
+line 2741: <code>else if (a === "--check-ledger") checkLedger = argv[++i];</code>). I ran
+it bare. <code>checkLedger</code> was therefore <code>undefined</code>, the enclosing
+<code>if (reviewLedger || checkLedger)</code> at line 2943 was false, the whole block was
+skipped, and the process exited 0 having <strong>never run the gate at all</strong>.</p>
+<p>Run correctly:</p>
+<pre><code>bun run content/pipeline/lean-vacuity-axiom-audit.ts \
+  --check-ledger docs/audits/lean-vacuity-review-ledger.json
+-> EXIT 1
+
+✗ agent-inspection gate: 4 candidate(s) lack a fresh agent verdict:
+  ...ConditionalClasses.lean:244 [proof-carrier-inhabited-by-probe/
+     lean-inhabited-no-hypotheses] QOU.AlgebraicSubstrate.BlowupYekutieli
+</code></pre>
+<p>It names the exact declaration, in the exact category, on the exact staleness
+I claimed it could not see. The gate does compare <code>e.file_sha !== c.file_sha</code>
+(line 3097) and probe-seeded candidates DO reach it — they are pushed at 2985,
+inside the block that runs for <code>--check-ledger</code> as well as <code>--review-ledger</code>.</p>
+<p><strong>Both legs of the finding collapse to the same cause.</strong> The
+"<code>carrier-inhabited-by-probe</code> appears 0 times in the audit JSON, on my branch
+and on origin/main" observation is not evidence of a blind detector: without
+the flag the probe candidates are never seeded, so of course the category is
+absent. The committed artifact was generated the same way.</p>
+<h2>What this actually was</h2>
+<p><strong>I mistook "the gate did not run" for "the gate passed"</strong> — the precise
+failure mode the sibling documented as their E2BIG TRAP on PR #6162
+(<em>"a guard that reports OK when it did not run is worse than no guard"</em>),
+which I had quoted approvingly to them in the same comment where I reported
+this non-existent gap. An empty result read as a clean one. The tool was
+honest; it printed no gate line at all, and I did not notice the absence.</p>
+<p>The one methodological point that survives: <strong>check for the affirmative
+signal, not the absence of a negative one.</strong> A passing run prints
+<code>✓ agent-inspection gate: all N candidate(s) carry a fresh agent verdict</code>.
+I never saw that line and should have asked why.</p>
+<h2>What IS true, and is not mine</h2>
+<p>Run correctly, the gate is <strong>red on <code>main</code></strong> with 4 candidates:</p>
+<ul>
+<li><code>ConditionalClasses.lean:244</code> <code>BlowupYekutieli</code> — <strong>mine</strong>, staled by the
+#6161 edit; needs re-adjudication, and its existing <code>agent_note</code> also
+repeats the "conjecture block does not exist" claim corrected in <code>qou-88nf</code>.</li>
+<li><code>root-of-unity-truncation.lean:31</code> <code>RootOfUnityTruncationContext</code></li>
+<li><code>magic-A-binding-formula.lean:107</code> <code>MagicABindingFormula</code></li>
+<li><code>phi-q-aj-machinery-identification.lean:167</code> <code>QuantumAPolynomial</code></li>
+</ul>
+<p>The last three are <code>proof-dependent-conjecture-not-conditional</code>, in files I
+have never touched, and are seeded as <code>needs-agent</code> by a fresh
+<code>--review-ledger</code> — i.e. they are new candidates from someone else's change,
+not from mine. Tracked separately as <code>qou-s3zd</code>; not adjudicated here, since
+clearing them requires reading three unfamiliar blocks.</p>
+<p>Also observed while measuring, minor: a <code>--review-ledger</code> run on the current
+tree takes the ledger 385 -> 383. All 5 deletions are legitimate
+("declaration is genuinely gone"): three are the <code>QAubinLions</code> /
+<code>NSCounterexample</code> / <code>RegularityBreakdown</code> carriers I re-encoded, which are no
+longer vacuous and so no longer candidates; two are declarations siblings have
+since fixed. Verified by diffing the entry sets, not by the count. The reseed
+was reverted rather than committed, because landing a partial adjudication
+would be worse than the current red.</p>
+
+</section>
+</body>
+</html>

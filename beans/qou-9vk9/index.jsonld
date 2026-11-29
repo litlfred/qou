@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9vk9",
+  "dcterms:title": "Trajectory-level sup composition: rung_equilibrium chained by induction on rungs — closes amplitude-repair remainder (a) (epic qou-a3n3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T02:51:47Z",
+  "dcterms:modified": "2026-08-15T03:04:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9vk9--trajectory-level-sup-composition-rung-equilibrium.md"
+  },
+  "dcterms:description": ""
+}

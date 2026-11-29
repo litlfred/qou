@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulant hierarchy: measure the tower decay rate from order-zero correlations (qou-441t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-441t",
+  "dcterms:title": "Cumulant hierarchy: measure the tower decay rate from order-zero correlations",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-02T21:49:31Z",
+  "dcterms:modified": "2026-09-02T21:55:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-441t--cumulant-hierarchy-measure-the-tower-decay-rate-fr.md"
+  },
+  "dcterms:description": "RESOLVED 2026-09-02 -- computations/probes/cumulant_hierarchy_does_not_converge_probe.py,\n6/6. The measurement is legitimate AND it corrects two of my own claims.\n\nWHY IT IS A MEASUREMENT (owner's framing, now made precise). The Markov trace is\nthe order-zero observable and higher graded orders are not readable from it. But\nthe higher orders are reachable INDIRECTLY through correlations BETWEEN\norder-zero observables -- subtract the parts from the whole and what remains is\nthe correlation, and the correlation is indicative of higher-order behaviour.\n\nTHE IDENTIFICATION IS EXACT, NOT AN ANALOGY. The Markov trace is multiplicative\non disjoint strand blocks, so L = log(tr_free/tr_atom) is ADDITIVE on them.\nMeasured with bonds only INSIDE each part and no cross bonds:\n    L[{0,1}]          = 0.676821592386\n    L[{3,4}]          = 0.907262265533\n    L[both, no cross] = 1.584083857920   residual 0.000e+00\nAdditivity on disjoint blocks is EXACTLY the condition making a Moebius\ninversion over subsets a CUMULANT expansion. So c_k is the k-th cumulant -- what\nthe k-body correlation contributes beyond every lower one -- not a loosely-named\n\"many-body term\". Verified two independent ways (recursive vs direct Moebius),\nagreeing to 2.7e-15 across all 26 subsets.\n\n(NOTE: my first additivity test was mis-specified -- the \"union\" subset included\nthe CROSS bonds, giving residual 1.227. Fixed by placing bonds only within each\npart.)\n\nTHE HIERARCHY AT A=5 (5He, pnpnn, n=15):\n    k   terms   sum c_k          MeV        ratio     partial sum\n    2   10      +7.272615735    +30.44303   --        7.272615735\n    3   10      -3.786046394    -15.84832   0.520589  3.486569341\n    4    5      -1.230795704     -5.15209   0.325087  2.255773637\n    5    1      +1.604498983     +6.71640   1.303627  3.860272620\n    reconstruction sum_k c_k = L_full = 3.860272620 exactly\n\nIT DOES NOT CONVERGE. Ratios fall 0.52, 0.33, then RISE PAST ONE to 1.30. c_5 is\nlarger than c_4 and comparable to c_3; partial sums oscillate rather than settle.\n\nAND c_5 FLIPS SIGN POSITIVE. Signs: c_2 +, c_3 -, c_4 -, c_5 +.\n\nTHIS CORRECTS qou-bc09 AND qou-38i9, both mine. Both reported EVERY measured\nmany-body term as negative and used it to argue a naive pairwise sum is an UPPER\nbound on binding. Both stopped at c_4 -- because 4He is A=4 and HAS no fifth\norder. At A=5 the sign flips.\n  * 4He IS UNAFFECTED: orders 2,3,4 exhaust A=4, all were measured negative, and\n    the bound argument there stands.\n  * THE GENERAL CLAIM DOES NOT: \"every many-body term is negative\" and \"the naive\n    sum is an upper bound\" are false from A=5 onward.\n\nc_5 IS NOT NOISE. 32 signed terms, sum of |terms| = 42.179648 so cancellation is\nonly 26.3x; largest single term 3.860273; f64 floor ~9.3e-15; c_5 sits 1.7e14x\nabove it.\n\nWHAT IT SAYS ABOUT THE TOWER: the higher orders are NOT SUPPRESSED. A convergent\ncumulant hierarchy would say the tower is dominated by low orders and truncation\nis safe; this says the opposite at the first order testable beyond c_4.\nCONSEQUENCE: everything in this arc computed at A <= 4 is complete for its own A\n(the expansion terminates at k = A) but gives NO licence to extrapolate. Any\nclaim of the form \"the many-body terms behave like X, so at larger A ...\" is\nunsupported, including several of mine.\n\nCAVEATS:\n - ONE ordering and ONE bond order (production 'pnpnn', interleaved). qou-38i9\n   measured bond order worth 38-40 % at A=4, so MAGNITUDES here are\n   convention-dependent at that level. The SIGN of c_5 and the non-convergence\n   are NOT re-tested across orderings and should be before either is quoted as\n   ordering-independent.\n - A=5 is the FIRST AND ONLY order tested beyond c_4. One non-convergent step is\n   not an asymptotic statement; c_6 needs A=6 (n=18, ~172 s/trace x 64 subsets,\n   ~3 hours). \"Does not converge\" means the ratio exceeds one at the first\n   opportunity to test it.\n - Still an evaluation at q = q0. The cumulants are correlations BETWEEN\n   order-zero observables -- the intended indirect route -- but no graded piece\n   is computed and none is claimed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-441t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cumulant hierarchy: measure the tower decay rate from order-zero correlations</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-441t--cumulant-hierarchy-measure-the-tower-decay-rate-fr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-441t--cumulant-hierarchy-measure-the-tower-decay-rate-fr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-441t</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-02T21:49:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-02T21:55:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED 2026-09-02 -- computations/probes/cumulant_hierarchy_does_not_converge_probe.py,
+6/6. The measurement is legitimate AND it corrects two of my own claims.</p>
+<p>WHY IT IS A MEASUREMENT (owner's framing, now made precise). The Markov trace is
+the order-zero observable and higher graded orders are not readable from it. But
+the higher orders are reachable INDIRECTLY through correlations BETWEEN
+order-zero observables -- subtract the parts from the whole and what remains is
+the correlation, and the correlation is indicative of higher-order behaviour.</p>
+<p>THE IDENTIFICATION IS EXACT, NOT AN ANALOGY. The Markov trace is multiplicative
+on disjoint strand blocks, so L = log(tr_free/tr_atom) is ADDITIVE on them.
+Measured with bonds only INSIDE each part and no cross bonds:
+L[{0,1}]          = 0.676821592386
+L[{3,4}]          = 0.907262265533
+L[both, no cross] = 1.584083857920   residual 0.000e+00
+Additivity on disjoint blocks is EXACTLY the condition making a Moebius
+inversion over subsets a CUMULANT expansion. So c_k is the k-th cumulant -- what
+the k-body correlation contributes beyond every lower one -- not a loosely-named
+"many-body term". Verified two independent ways (recursive vs direct Moebius),
+agreeing to 2.7e-15 across all 26 subsets.</p>
+<p>(NOTE: my first additivity test was mis-specified -- the "union" subset included
+the CROSS bonds, giving residual 1.227. Fixed by placing bonds only within each
+part.)</p>
+<p>THE HIERARCHY AT A=5 (5He, pnpnn, n=15):
+k   terms   sum c_k          MeV        ratio     partial sum
+2   10      +7.272615735    +30.44303   --        7.272615735
+3   10      -3.786046394    -15.84832   0.520589  3.486569341
+4    5      -1.230795704     -5.15209   0.325087  2.255773637
+5    1      +1.604498983     +6.71640   1.303627  3.860272620
+reconstruction sum_k c_k = L_full = 3.860272620 exactly</p>
+<p>IT DOES NOT CONVERGE. Ratios fall 0.52, 0.33, then RISE PAST ONE to 1.30. c_5 is
+larger than c_4 and comparable to c_3; partial sums oscillate rather than settle.</p>
+<p>AND c_5 FLIPS SIGN POSITIVE. Signs: c_2 +, c_3 -, c_4 -, c_5 +.</p>
+<p>THIS CORRECTS qou-bc09 AND qou-38i9, both mine. Both reported EVERY measured
+many-body term as negative and used it to argue a naive pairwise sum is an UPPER
+bound on binding. Both stopped at c_4 -- because 4He is A=4 and HAS no fifth
+order. At A=5 the sign flips.</p>
+<ul>
+<li>4He IS UNAFFECTED: orders 2,3,4 exhaust A=4, all were measured negative, and
+the bound argument there stands.</li>
+<li>THE GENERAL CLAIM DOES NOT: "every many-body term is negative" and "the naive
+sum is an upper bound" are false from A=5 onward.</li>
+</ul>
+<p>c_5 IS NOT NOISE. 32 signed terms, sum of |terms| = 42.179648 so cancellation is
+only 26.3x; largest single term 3.860273; f64 floor ~9.3e-15; c_5 sits 1.7e14x
+above it.</p>
+<p>WHAT IT SAYS ABOUT THE TOWER: the higher orders are NOT SUPPRESSED. A convergent
+cumulant hierarchy would say the tower is dominated by low orders and truncation
+is safe; this says the opposite at the first order testable beyond c_4.
+CONSEQUENCE: everything in this arc computed at A &#x3C;= 4 is complete for its own A
+(the expansion terminates at k = A) but gives NO licence to extrapolate. Any
+claim of the form "the many-body terms behave like X, so at larger A ..." is
+unsupported, including several of mine.</p>
+<p>CAVEATS:</p>
+<ul>
+<li>ONE ordering and ONE bond order (production 'pnpnn', interleaved). qou-38i9
+measured bond order worth 38-40 % at A=4, so MAGNITUDES here are
+convention-dependent at that level. The SIGN of c_5 and the non-convergence
+are NOT re-tested across orderings and should be before either is quoted as
+ordering-independent.</li>
+<li>A=5 is the FIRST AND ONLY order tested beyond c_4. One non-convergent step is
+not an asymptotic statement; c_6 needs A=6 (n=18, ~172 s/trace x 64 subsets,
+~3 hours). "Does not converge" means the ratio exceeds one at the first
+opportunity to test it.</li>
+<li>Still an evaluation at q = q0. The cumulants are correlations BETWEEN
+order-zero observables -- the intended indirect route -- but no graded piece
+is computed and none is claimed.</li>
+</ul>
+
+</section>
+</body>
+</html>

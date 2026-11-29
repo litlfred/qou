@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "g3pl",
+  "dcterms:title": "GAP-A-3 binding P_λ probe → already run/exhausted; converges on conj:s5-so3-fiber-action",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-16T02:45:00Z",
+  "dcterms:modified": "2026-06-21T19:39:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qz9k/",
+    "dcterms:identifier": "qz9k",
+    "dcterms:title": "Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/g3pl--gap-a3-binding-converges-s5so3.md"
+  },
+  "dcterms:description": "User pick (option 3): \"open the GAP-A-3 P_λ probe as a workplan\".\n\n## Result (2026-06-16) — already run + axis closed; redirected; pending human close\n\nFinding: [`docs/audits/2026-06-16-mtau-and-binding-converge-on-s5so3-keystone.md`](../docs/audits/2026-06-16-mtau-and-binding-converge-on-s5so3-keystone.md).\n\n- **The GAP-A-3 P_λ probe is NOT fresh:** the §4 spin channel `m_{1/2}(λ)^4` was run and\n  REFUTED (rel_err 3211×, PR #1870, `gap_a3_deuteron_mixed_plethystic_probe.py`). The\n  GAP-A-4 mass-multiplier axis is CLOSED across all probe layers (22 no-fit closures, T2–T18,\n  `2026-06-05-gap-a4-final-retrospective.md`).\n- **Do NOT open a fresh GAP-A-3 workplan** — it would redo refuted work. The binding-side\n  open math = the keystone `conj:s5-so3-fiber-action` (same as `mtxi`).\n- Recorded a **critical-distance flag**: the 2026-06-13 operator-branching §5 \"Formal\n  Resolution / closes CCR-9/10 / 1ppq closed\" language is overstated vs the same doc's §4 open\n  proof obligations; the χ^{(1,1,1)}(β_Bor)=1 identity is correct but necessary-not-sufficient.\n- Linked the §5.3 \"(1,1,1,1) sign-block subtraction for c_k\" as a candidate `qkhc` Stage-C\n  mechanism that must clear the formalize-first gate (refuted-class C12 check, anchor-stability,\n  bar-evenness, q-holonomic-not-C-finite).\n- **No probe run, no fit, no 7th ansatz.**"
+}

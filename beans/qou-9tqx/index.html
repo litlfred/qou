@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The artifact-level tolerance drain is undone by any producer re-run — 26 of 33 producers hand-build (qou-9tqx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9tqx",
+  "dcterms:title": "The artifact-level tolerance drain is undone by any producer re-run — 26 of 33 producers hand-build",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T20:54:48Z",
+  "dcterms:modified": "2026-09-05T08:56:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9tqx--the-artifact-level-tolerance-drain-is-undone-by-an.md"
+  },
+  "dcterms:description": "## What is true\n\nPR **#5910** / commit **`bc8131bd58`** (\"drain(float64): 1232 declared tolerances\nin 499 witnesses\") converted declared assertion tolerances from JSON floats to\nstrings across 499 witnesses. It is a **good change, honestly described** — its\nown message says *\"Applied `computations/normalize_assertion_tolerance.py\n--apply`\"* and *\"No producer was re-run and no computed number moved.\"*\n\nMeasured on `origin/main` `46a986c804`, the drain overwhelmingly HOLDS:\n\n    drained witnesses on main:  still-string 489 | float-again 10 | unreadable 0\n\n## The finding: it is a SWEEP, not a fix, and the corpus will undo it\n\n`normalize_assertion_tolerance.py` edits the ARTIFACT. The guard that would\nmake it permanent — `qou_substrate.witness._tolerance_literal` — runs at\n`Assertion.to_dict`, i.e. only for a producer that constructs an `Assertion`.\n\n**Measured: 26 of 33 producers carrying a float-literal `\"tolerance\":` in\nsource hand-build their witness (`json.dump`, no `add_assertion`).** For each\nof those, the next re-run re-emits the float and silently undoes the drain for\nthat file. Verified end-to-end on one: I re-ran\n`qbeta_ck_basis_constrained_pslq.py` after the drain and the float came back.\n\nMethod (re-run before quoting; both numbers move as producers are migrated):\n\n    grep -rln '\"tolerance\":[[:space:]]*[0-9]' --include=*.py computations/ \\\n      | grep -v _deprecated                 # 33 files, 110 sites\n    # of those, hand-building = has json.dump AND no add_assertion  -> 26\n\n## The 10 already reverted on main, and why\n\nTwo mechanisms, both observed:\n\n- **A merge from a stale branch.** `qbeta-ck-basis-constrained-pslq` went\n  18 -> 17 (the drain) -> 18, reverted by `9350fe0df4`, a merge of main into\n  `claude/q-riemann-hypothesis-gaps-zgxd8m` carrying a pre-drain copy. Same\n  shape as the `arc-count`/`bpp` case flagged on #5891 — but NOT the same fix:\n  there the sibling had fixed the PRODUCER so a re-run restored it; here a\n  re-run does not.\n- **A producer re-run** (the structural case above).\n\nThe ten, as of `46a986c804`:\n\n    codata-reconciliation                       1.225887470365857e-06\n    delta-lambda-categorical-verification       0.0222456607\n    mass-from-q-symbolic                        8.486312831226684e-06\n    molecular-trefoil-scan                      4.968, 5.37\n    probes/aoperator_a5_crosscheck              1.917721844744708e-06\n    probes/qbeta-5two-masbaum-block-row         1.4397054075439577\n    probes/qbeta-5two-v3-from-borel-poles       1.8078250278728225\n    probes/qbeta-ck-basis-constrained-pslq      1e-08     <- fixed, PR #6453\n    q-beta-predicted                            0.013661951235981984\n    qbeta/qbeta-meridian-holonomy-anchor-swing  1e-40, 1e-05  <- fixed, PR #6453\n\n**Two are fixed at the producer on PR #6453**; the other **eight are open**.\n\n## What to do (NOT claimed as decided)\n\nThe durable fix is to migrate the 26 hand-building producers to\n`add_assertion`, so the guard runs and the drain cannot be undone. That is a\nreal tranche and is NOT in #6453's scope — #6453 fixed only the two that were\nRED on the raw-float64 ratchet, at the producer, with exactly the string the\nguard emits.\n\nRe-running `normalize_assertion_tolerance.py --apply` periodically would keep\nthe artifacts clean and is cheap, but it treats the symptom: every re-run of a\nhand-building producer re-dirties its file between sweeps.\n\n## Why this matters beyond tidiness\n\nA declared tolerance is a THRESHOLD, not a measurement — that is #5910's own\nframing and it is right. The hazard is that the corpus now LOOKS drained\n(489/499) while the mechanism that produced that state is not self-sustaining,\nso a future reader can reasonably conclude the class is closed when it is one\nproducer re-run away from reopening, one file at a time, invisibly.\n\n\n## RESOLVED — 2026-09-05, PR #6760. The counts in this bean were wrong.\n\nCorrected by `computations/audits/tolerance_guard_bypass_audit.py`, which asks\nthe ARTIFACT and imports `qou_substrate.witness._tolerance_literal` so its\nverdict IS the guard's rather than a restatement.\n\n**1. \"Eight open\" is ZERO from this list; the true live count was 1, elsewhere.**\nCorpus-wide over 3226 committed witnesses, exactly one carried a tolerance the\nguard would stringify: `computations/audits/weight-factor-audit.witness.json`\n(11 x `1e-12`). It is not on the ten. Fixed at the producer in #6760.\n\n**2. Seven of the ten were NEVER reverted drains.** Their tolerances are\nCOMPUTED — >5 significant digits — which #5910 deliberately left alone and\nwhich the guard refuses on purpose, because stringifying a computed value\nwould hide a real precision defect behind a convention:\n`1.225887470365857e-06`, `0.0222456607`, `8.486312831226684e-06`,\n`1.917721844744708e-06`, `1.4397054075439577`, `1.8078250278728225`,\n`0.013661951235981984`.\n\n**The eighth is the same error one step subtler.** This bean records\n`molecular-trefoil-scan` at `4.968, 5.37`. On disk they are\n`4.967999999999999` and `5.369999999999999` — DIFFERENT doubles, 16 sig, also\ncomputed. `repr(4.968)` is `'4.968'`, so these were never the literals recorded\nhere. The remaining two were genuine and both were fixed on #6453.\n\n**Root cause of all three errors: this bean asked \"is it a float\". The\nquestion is \"would the guard change it\".**\n\n## TRAP — the hand-building test EXCLUDES the only live offender\n\n\"`json.dump` AND no `add_assertion`\" over- AND under-counts, and the\nunder-count is what matters. `weight_factor_audit.py` uses `WitnessBuilder`\nand `add_assertion` CORRECTLY — its one `assertions[]` entry has\n`tolerance: None`. The eleven floats are assertion-SHAPED rows in the **data\npayload** (`{check, n, computed, expected, tolerance, passed}`), a third\nstructure `Assertion.to_dict` cannot reach. So the narrowing filtered out the\none file that was actually dirty.\n\nThe over-count is the mirror: two of the 26 \"hand-building producers\" are the\ndrain script's own DOCSTRING and the ratchet's own SELF-TEST FIXTURE.\n\n## TRAP — a declared threshold under a different KEY is invisible to everything\n\n`weight_factor_audit.py:160` carries `\"tolerance_at_n12\": 0.05`. That is a\ndeclared threshold, 1 significant digit, and would be stringified if the key\nwere `tolerance` — but the guard, the drain and every audit here key on the\nexact name, so it is unreachable to all of them. Deliberately NOT changed:\nrenaming a payload key to satisfy an audit would break consumers to make a\nnumber look better. Recorded so the next reader knows the key-name surface is\nunmeasured rather than clean.\n\n## Still open (NOT fixed here)\n\n- **LATENT: 24 producers** carry a float literal in source whose witness is\n  clean today. Each re-run re-dirties its file. This is the bean's real\n  finding and it survives intact — only the counts were wrong.\n- **UNRESOLVED: 7** sources name a witness the audit cannot locate\n  (`qbeta_habiro_p8_deep_probe` writes one that is not committed;\n  `knot_volumes` writes to `substrate/`). A tool limit, not a clean bill.\n- The durable fix — migrating payload rows to `add_assertion` — remains a\n  tranche of its own and is not attempted here.\n\n## BASELINE (re-run before quoting; the command is the entry)\n\n    PYTHONPATH=computations:tools/qou-substrate/python \\\n      python3 computations/audits/tolerance_guard_bypass_audit.py --strict\n\n2026-09-05 on `58ab6f8563`: 3226 scanned, LIVE-DIRTY 1 (now 0), LATENT 24,\nNO-TOLERANCE 1, UNRESOLVED 7.\n\n\n---\n\n## CLOSED at source, not at the artifact — #6760\n\nThe fix is **not** the migration to `add_assertion` I originally proposed\n(which would have restructured 24 producers' witness payloads). It is one line\nper site: route each declared tolerance through\n`qou_substrate.witness.declared_tolerance`, a new public wrapper on the guard.\nThat changes no witness structure, no number, and **no artifact** — the\nartifacts already carry these strings from #5910. It makes each producer\n*agree* with its own committed witness, so a re-run becomes a no-op instead of\na re-dirtying.\n\n**Nine producers, 44 sites.** Verified against the artifacts rather than\nasserted: for all **52 assertions** across the nine, the value the rewritten\nsource would emit is already the value on disk — **52 OK, 0 mismatch**.\n\n## TRAP — three of this bean's own numbers were wrong the same way\n\n| | this bean claimed | measured |\n|---|---|---|\n| LIVE-DIRTY | 8 | **1** |\n| \"reverted drains\" | 10 | **3** (7 are computed tolerances the guard refuses *by design*) |\n| LATENT (the audit's first run) | 24 | **8** |\n\nOne root cause: **asking \"is it a float\" instead of \"would the guard change\nit\".** `0`, `0.0`, and values already serialized as strings all match the\nshape and are not defects. Two of the 24 were producers *already fixed at\nsource* and still being reported.\n\nThe audit imports `_tolerance_literal` and asks the guard's own question — in\npass 1. It did **not** in pass 2, because pass 2 was carried over unrewritten\nfrom this bean's grep. **The defect survived inside the tool written to fix\nit.** Both halves now import the guard.\n\n## TRAP — `UNRESOLVED` is not a clean bill, and it hid a real producer\n\nThe resolver required the witness path to be **quoted** in the source.\n`knot-volumes.py` names its output only in its docstring, unquoted, and writes\nto `computations/substrate/` which the stem convention cannot reach. So a\ngenuine latent producer with **11 sites** sat under a \"tool limit\" verdict.\nRelaxed to unquoted paths; the path must still exist on disk, so it cannot\ninvent a candidate. Four `UNRESOLVED` remain and are triaged in the docstring\nas not-work: three self-test fixtures whose floats *are* the case under test,\nand one that writes to stdout.\n\n## STILL OPEN (own class, not this bean)\n\n`weight_factor_audit.py:160` carries `\"tolerance_at_n12\": 0.05` — a declared\nthreshold under a **different key name**, invisible to the guard, to the drain\nand to every audit here. Renaming a payload key to satisfy an audit would\nbreak its consumers.\n\n## BASELINE (2026-09-05, `ac084287a0`)\n\n    PYTHONPATH=computations:tools/qou-substrate/python \\\n      python3 computations/audits/tolerance_guard_bypass_audit.py --strict\n\n  -> exit 0; 3240 witnesses scanned; LIVE-DIRTY 0; LATENT 0; UNRESOLVED 4."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9tqx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The artifact-level tolerance drain is undone by any producer re-run — 26 of 33 producers hand-build</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9tqx--the-artifact-level-tolerance-drain-is-undone-by-an.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9tqx--the-artifact-level-tolerance-drain-is-undone-by-an.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9tqx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T20:54:48Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T08:56:47Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What is true</h2>
+<p>PR <strong>#5910</strong> / commit <strong><code>bc8131bd58</code></strong> ("drain(float64): 1232 declared tolerances
+in 499 witnesses") converted declared assertion tolerances from JSON floats to
+strings across 499 witnesses. It is a <strong>good change, honestly described</strong> — its
+own message says <em>"Applied <code>computations/normalize_assertion_tolerance.py --apply</code>"</em> and <em>"No producer was re-run and no computed number moved."</em></p>
+<p>Measured on <code>origin/main</code> <code>46a986c804</code>, the drain overwhelmingly HOLDS:</p>
+<pre><code>drained witnesses on main:  still-string 489 | float-again 10 | unreadable 0
+</code></pre>
+<h2>The finding: it is a SWEEP, not a fix, and the corpus will undo it</h2>
+<p><code>normalize_assertion_tolerance.py</code> edits the ARTIFACT. The guard that would
+make it permanent — <code>qou_substrate.witness._tolerance_literal</code> — runs at
+<code>Assertion.to_dict</code>, i.e. only for a producer that constructs an <code>Assertion</code>.</p>
+<p><strong>Measured: 26 of 33 producers carrying a float-literal <code>"tolerance":</code> in
+source hand-build their witness (<code>json.dump</code>, no <code>add_assertion</code>).</strong> For each
+of those, the next re-run re-emits the float and silently undoes the drain for
+that file. Verified end-to-end on one: I re-ran
+<code>qbeta_ck_basis_constrained_pslq.py</code> after the drain and the float came back.</p>
+<p>Method (re-run before quoting; both numbers move as producers are migrated):</p>
+<pre><code>grep -rln '"tolerance":[[:space:]]*[0-9]' --include=*.py computations/ \
+  | grep -v _deprecated                 # 33 files, 110 sites
+# of those, hand-building = has json.dump AND no add_assertion  -> 26
+</code></pre>
+<h2>The 10 already reverted on main, and why</h2>
+<p>Two mechanisms, both observed:</p>
+<ul>
+<li><strong>A merge from a stale branch.</strong> <code>qbeta-ck-basis-constrained-pslq</code> went
+18 -> 17 (the drain) -> 18, reverted by <code>9350fe0df4</code>, a merge of main into
+<code>claude/q-riemann-hypothesis-gaps-zgxd8m</code> carrying a pre-drain copy. Same
+shape as the <code>arc-count</code>/<code>bpp</code> case flagged on #5891 — but NOT the same fix:
+there the sibling had fixed the PRODUCER so a re-run restored it; here a
+re-run does not.</li>
+<li><strong>A producer re-run</strong> (the structural case above).</li>
+</ul>
+<p>The ten, as of <code>46a986c804</code>:</p>
+<pre><code>codata-reconciliation                       1.225887470365857e-06
+delta-lambda-categorical-verification       0.0222456607
+mass-from-q-symbolic                        8.486312831226684e-06
+molecular-trefoil-scan                      4.968, 5.37
+probes/aoperator_a5_crosscheck              1.917721844744708e-06
+probes/qbeta-5two-masbaum-block-row         1.4397054075439577
+probes/qbeta-5two-v3-from-borel-poles       1.8078250278728225
+probes/qbeta-ck-basis-constrained-pslq      1e-08     &#x3C;- fixed, PR #6453
+q-beta-predicted                            0.013661951235981984
+qbeta/qbeta-meridian-holonomy-anchor-swing  1e-40, 1e-05  &#x3C;- fixed, PR #6453
+</code></pre>
+<p><strong>Two are fixed at the producer on PR #6453</strong>; the other <strong>eight are open</strong>.</p>
+<h2>What to do (NOT claimed as decided)</h2>
+<p>The durable fix is to migrate the 26 hand-building producers to
+<code>add_assertion</code>, so the guard runs and the drain cannot be undone. That is a
+real tranche and is NOT in #6453's scope — #6453 fixed only the two that were
+RED on the raw-float64 ratchet, at the producer, with exactly the string the
+guard emits.</p>
+<p>Re-running <code>normalize_assertion_tolerance.py --apply</code> periodically would keep
+the artifacts clean and is cheap, but it treats the symptom: every re-run of a
+hand-building producer re-dirties its file between sweeps.</p>
+<h2>Why this matters beyond tidiness</h2>
+<p>A declared tolerance is a THRESHOLD, not a measurement — that is #5910's own
+framing and it is right. The hazard is that the corpus now LOOKS drained
+(489/499) while the mechanism that produced that state is not self-sustaining,
+so a future reader can reasonably conclude the class is closed when it is one
+producer re-run away from reopening, one file at a time, invisibly.</p>
+<h2>RESOLVED — 2026-09-05, PR #6760. The counts in this bean were wrong.</h2>
+<p>Corrected by <code>computations/audits/tolerance_guard_bypass_audit.py</code>, which asks
+the ARTIFACT and imports <code>qou_substrate.witness._tolerance_literal</code> so its
+verdict IS the guard's rather than a restatement.</p>
+<p><strong>1. "Eight open" is ZERO from this list; the true live count was 1, elsewhere.</strong>
+Corpus-wide over 3226 committed witnesses, exactly one carried a tolerance the
+guard would stringify: <code>computations/audits/weight-factor-audit.witness.json</code>
+(11 x <code>1e-12</code>). It is not on the ten. Fixed at the producer in #6760.</p>
+<p><strong>2. Seven of the ten were NEVER reverted drains.</strong> Their tolerances are
+COMPUTED — >5 significant digits — which #5910 deliberately left alone and
+which the guard refuses on purpose, because stringifying a computed value
+would hide a real precision defect behind a convention:
+<code>1.225887470365857e-06</code>, <code>0.0222456607</code>, <code>8.486312831226684e-06</code>,
+<code>1.917721844744708e-06</code>, <code>1.4397054075439577</code>, <code>1.8078250278728225</code>,
+<code>0.013661951235981984</code>.</p>
+<p><strong>The eighth is the same error one step subtler.</strong> This bean records
+<code>molecular-trefoil-scan</code> at <code>4.968, 5.37</code>. On disk they are
+<code>4.967999999999999</code> and <code>5.369999999999999</code> — DIFFERENT doubles, 16 sig, also
+computed. <code>repr(4.968)</code> is <code>'4.968'</code>, so these were never the literals recorded
+here. The remaining two were genuine and both were fixed on #6453.</p>
+<p><strong>Root cause of all three errors: this bean asked "is it a float". The
+question is "would the guard change it".</strong></p>
+<h2>TRAP — the hand-building test EXCLUDES the only live offender</h2>
+<p>"<code>json.dump</code> AND no <code>add_assertion</code>" over- AND under-counts, and the
+under-count is what matters. <code>weight_factor_audit.py</code> uses <code>WitnessBuilder</code>
+and <code>add_assertion</code> CORRECTLY — its one <code>assertions[]</code> entry has
+<code>tolerance: None</code>. The eleven floats are assertion-SHAPED rows in the <strong>data
+payload</strong> (<code>{check, n, computed, expected, tolerance, passed}</code>), a third
+structure <code>Assertion.to_dict</code> cannot reach. So the narrowing filtered out the
+one file that was actually dirty.</p>
+<p>The over-count is the mirror: two of the 26 "hand-building producers" are the
+drain script's own DOCSTRING and the ratchet's own SELF-TEST FIXTURE.</p>
+<h2>TRAP — a declared threshold under a different KEY is invisible to everything</h2>
+<p><code>weight_factor_audit.py:160</code> carries <code>"tolerance_at_n12": 0.05</code>. That is a
+declared threshold, 1 significant digit, and would be stringified if the key
+were <code>tolerance</code> — but the guard, the drain and every audit here key on the
+exact name, so it is unreachable to all of them. Deliberately NOT changed:
+renaming a payload key to satisfy an audit would break consumers to make a
+number look better. Recorded so the next reader knows the key-name surface is
+unmeasured rather than clean.</p>
+<h2>Still open (NOT fixed here)</h2>
+<ul>
+<li><strong>LATENT: 24 producers</strong> carry a float literal in source whose witness is
+clean today. Each re-run re-dirties its file. This is the bean's real
+finding and it survives intact — only the counts were wrong.</li>
+<li><strong>UNRESOLVED: 7</strong> sources name a witness the audit cannot locate
+(<code>qbeta_habiro_p8_deep_probe</code> writes one that is not committed;
+<code>knot_volumes</code> writes to <code>substrate/</code>). A tool limit, not a clean bill.</li>
+<li>The durable fix — migrating payload rows to <code>add_assertion</code> — remains a
+tranche of its own and is not attempted here.</li>
+</ul>
+<h2>BASELINE (re-run before quoting; the command is the entry)</h2>
+<pre><code>PYTHONPATH=computations:tools/qou-substrate/python \
+  python3 computations/audits/tolerance_guard_bypass_audit.py --strict
+</code></pre>
+<p>2026-09-05 on <code>58ab6f8563</code>: 3226 scanned, LIVE-DIRTY 1 (now 0), LATENT 24,
+NO-TOLERANCE 1, UNRESOLVED 7.</p>
+<hr>
+<h2>CLOSED at source, not at the artifact — #6760</h2>
+<p>The fix is <strong>not</strong> the migration to <code>add_assertion</code> I originally proposed
+(which would have restructured 24 producers' witness payloads). It is one line
+per site: route each declared tolerance through
+<code>qou_substrate.witness.declared_tolerance</code>, a new public wrapper on the guard.
+That changes no witness structure, no number, and <strong>no artifact</strong> — the
+artifacts already carry these strings from #5910. It makes each producer
+<em>agree</em> with its own committed witness, so a re-run becomes a no-op instead of
+a re-dirtying.</p>
+<p><strong>Nine producers, 44 sites.</strong> Verified against the artifacts rather than
+asserted: for all <strong>52 assertions</strong> across the nine, the value the rewritten
+source would emit is already the value on disk — <strong>52 OK, 0 mismatch</strong>.</p>
+<h2>TRAP — three of this bean's own numbers were wrong the same way</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>this bean claimed</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIVE-DIRTY</td>
+<td>8</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>"reverted drains"</td>
+<td>10</td>
+<td><strong>3</strong> (7 are computed tolerances the guard refuses <em>by design</em>)</td>
+</tr>
+<tr>
+<td>LATENT (the audit's first run)</td>
+<td>24</td>
+<td><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>One root cause: <strong>asking "is it a float" instead of "would the guard change
+it".</strong> <code>0</code>, <code>0.0</code>, and values already serialized as strings all match the
+shape and are not defects. Two of the 24 were producers <em>already fixed at
+source</em> and still being reported.</p>
+<p>The audit imports <code>_tolerance_literal</code> and asks the guard's own question — in
+pass 1. It did <strong>not</strong> in pass 2, because pass 2 was carried over unrewritten
+from this bean's grep. <strong>The defect survived inside the tool written to fix
+it.</strong> Both halves now import the guard.</p>
+<h2>TRAP — <code>UNRESOLVED</code> is not a clean bill, and it hid a real producer</h2>
+<p>The resolver required the witness path to be <strong>quoted</strong> in the source.
+<code>knot-volumes.py</code> names its output only in its docstring, unquoted, and writes
+to <code>computations/substrate/</code> which the stem convention cannot reach. So a
+genuine latent producer with <strong>11 sites</strong> sat under a "tool limit" verdict.
+Relaxed to unquoted paths; the path must still exist on disk, so it cannot
+invent a candidate. Four <code>UNRESOLVED</code> remain and are triaged in the docstring
+as not-work: three self-test fixtures whose floats <em>are</em> the case under test,
+and one that writes to stdout.</p>
+<h2>STILL OPEN (own class, not this bean)</h2>
+<p><code>weight_factor_audit.py:160</code> carries <code>"tolerance_at_n12": 0.05</code> — a declared
+threshold under a <strong>different key name</strong>, invisible to the guard, to the drain
+and to every audit here. Renaming a payload key to satisfy an audit would
+break its consumers.</p>
+<h2>BASELINE (2026-09-05, <code>ac084287a0</code>)</h2>
+<pre><code>PYTHONPATH=computations:tools/qou-substrate/python \
+  python3 computations/audits/tolerance_guard_bypass_audit.py --strict
+</code></pre>
+<p>-> exit 0; 3240 witnesses scanned; LIVE-DIRTY 0; LATENT 0; UNRESOLVED 4.</p>
+
+</section>
+</body>
+</html>

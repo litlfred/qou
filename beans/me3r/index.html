@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data-integrity: reconcile three m_e CODATA registries (two truncated) (me3r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "me3r",
+  "dcterms:title": "Data-integrity: reconcile three m_e CODATA registries (two truncated)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-23T16:10:00Z",
+  "dcterms:modified": "2026-06-29T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/me3r--reconcile-three-m-e-codata-registries-truncation.md"
+  },
+  "dcterms:description": "> **CLOSED 2026-06-29 (owner-directed)** — verified resolved on `main`: both package m_e copies now `0.51099895069` (`qou-substrate/.../constants.py:283`, `qou-mass/.../codata_constants.py:99`; PR #2725). Audit: `docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md`.\n\n## Progress 2026-06-24 (PR #2735) — finding documented; fix REVERTED per owner (owner to apply)\n\nConfirmed the truncation is an **oversight** (both copies' comments cite the full value / claim \"values\nmatch\", but the literals are short by 3). A candidate fix (route both to `0.51099895069`) was prepared,\nverified, then **reverted at the owner's request** — the owner will apply the package-constant change\nthemselves. **No package source is changed by this branch.** The analysis stands as the rationale:\n\n- Recommended: `qou-substrate constants.py:283` → `0.51099895069`; `qou-mass codata_constants.py:99`\n  → `mp.mpf(\"0.51099895069\")` (acceptance (a); third registry already imports the full value).\n- **Proven low-risk:** `M_P_MEV` hardcoded separately (no cascade); **isolation test** — old vs full\n  package `m_e` gives bit-identical `per_observable_100x_status` output (m_μ pred `105.658375644`) ⇒ the\n  in-repo dashboards read the `computations/substrate` source, not the package copies, so the fix moves\n  **no in-repo number**; only external PyPI consumers are affected. The pyhecke_native dashboards weren't\n  runnable in-sandbox.\n\nAudit `2026-06-24-me3r-m-e-codata-registry-reconcile.md`. Owner closes (§4a).\n\n## Finding (surfaced 2026-06-23, session nifty-cerf, while triaging bean 46ke)\n\nThe electron-mass CODATA-2022 anchor `M_E_MEV` is defined in **three**\nseparate registries with **two distinct (truncated) values**:\n\n| Registry | Value | Sig figs | Status |\n|---|---|---|---|\n| `computations/substrate/codata_constants.py` | `0.51099895069` (imported from `codata_2022_source`) | 11 (full) | ✅ correct |\n| `tools/qou-substrate/python/qou_substrate/constants.py:283` | `0.51099895000` | 8 + zero-pad | ⚠ truncated by 3 |\n| `qou-mass/src/qou_mass/_internal/codata_constants.py:99` | `0.51099895` | 8 | ⚠ truncated by 3 |\n\nCODATA-2022: `m_e = 0.51099895069(15)` MeV. The two truncated copies differ\nfrom the correct value by `≈ 1.35 × 10⁻⁹` relative — **above the L1 1 ppQ\n(10⁻¹⁵) compute-precision floor** and above the m_e CAL-1 experimental error\nband, so any chain that pins on the truncated copy carries avoidable error.\n\nThe `computations/substrate` registry already documents the hazard\n(`codata_constants.py:105-110`): *\"Prior hardcoded literal was 0.51099895\n(8 sig figs, truncated by 3) … this import unifies them.\"* — but that fix was\napplied only to the computations layer, not to the two package layers.\n\n## Why this is its own bean (not 46ke)\n\n46ke is the *hidden-codata-literal rollup* for `computations/` scripts. This is\ndifferent: it touches **published package source** (`qou-substrate` Layer 2a,\n`qou-mass` external PyPI facade). Changing a package's precision contract is\nhigher-stakes (versioning, downstream importers, possible intentional\nprecision pinning) and is out of 46ke's scope. Needs deliberate handling +\nowner awareness before editing package constants.\n\n## Plan (formalize-first / verify-before-edit)\n\n1. **Confirm intent.** Check whether `qou_substrate` / `qou-mass` truncate m_e\n   *deliberately* (a documented package precision contract) or by oversight.\n   Grep each package's CHANGELOG / docstrings / precision docs.\n2. **Map blast radius.** `grep -rl 'M_E_MEV' tools/ qou-mass/` + transitive\n   importers (`qou-substrate` has ~7 direct, ~67% transitive via `pyhecke`;\n   `qou-mass` is the external facade). Identify every consumer that pins on the\n   truncated copy.\n3. **Decide direction.** Either (a) route both package copies to the same\n   `codata_2022_source` full-precision value (preferred — single source of\n   truth), or (b) if truncation is an intentional package contract, document it\n   explicitly so it stops looking like a bug.\n4. **Verify no L1/L2 regression.** Re-run `onepb-status-dashboard` +\n   `per-observable-100x-status` dashboards; m_e-pinned observables (m_p, m_e)\n   must not regress.\n\n## Acceptance\n\nEither (a) all three registries agree on `0.51099895069` (full CODATA-2022) with\na single documented source of truth, or (b) a documented rationale for any\nintentional per-package truncation, with the dashboards confirming no\nprecision regression. Touches package source — get owner nod before editing\npublished constants.\n\n## Evidence pointers\n- `computations/substrate/codata_constants.py:105-111` (the documented prior fix)\n- `tools/qou-substrate/python/qou_substrate/constants.py:283`\n- `qou-mass/src/qou_mass/_internal/codata_constants.py:99`\n\n## RESOLVED 2026-06-24 (owner-approved, PR #2725, branch claude/me-codata-reconcile-2026-06-24)\n\nFixed both truncated copies to full CODATA-2022 `0.51099895069` (option a, single\nsource of truth). Verified:\n- All 3 registries agree; both package copies import the full value cleanly\n  (qou_mass full import has a pre-existing unrelated `cal-3-q-beta.witness.json`\n  path quirk, not introduced here).\n- **No L2 regression** — controlled A/B run of `per_observable_100x_status`\n  (with vs without the change) gives identical numbers; dashboards import the\n  computations/substrate codata (already full), so provably unaffected.\n- Side-finding (separate bean): committed `per-observable-100x-status.witness.json`\n  on main is STALE vs current code (m_mu 963.6×→0.2374×, Q_β/m_n drifted).\n\nAwaiting review + merge; close after merge (human verifies)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/me3r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Data-integrity: reconcile three m_e CODATA registries (two truncated)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/me3r--reconcile-three-m-e-codata-registries-truncation.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/me3r--reconcile-three-m-e-codata-registries-truncation.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>me3r</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-06-23T16:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-06-29T20:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<blockquote>
+<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: both package m_e copies now <code>0.51099895069</code> (<code>qou-substrate/.../constants.py:283</code>, <code>qou-mass/.../codata_constants.py:99</code>; PR #2725). Audit: <code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code>.</p>
+</blockquote>
+<h2>Progress 2026-06-24 (PR #2735) — finding documented; fix REVERTED per owner (owner to apply)</h2>
+<p>Confirmed the truncation is an <strong>oversight</strong> (both copies' comments cite the full value / claim "values
+match", but the literals are short by 3). A candidate fix (route both to <code>0.51099895069</code>) was prepared,
+verified, then <strong>reverted at the owner's request</strong> — the owner will apply the package-constant change
+themselves. <strong>No package source is changed by this branch.</strong> The analysis stands as the rationale:</p>
+<ul>
+<li>Recommended: <code>qou-substrate constants.py:283</code> → <code>0.51099895069</code>; <code>qou-mass codata_constants.py:99</code>
+→ <code>mp.mpf("0.51099895069")</code> (acceptance (a); third registry already imports the full value).</li>
+<li><strong>Proven low-risk:</strong> <code>M_P_MEV</code> hardcoded separately (no cascade); <strong>isolation test</strong> — old vs full
+package <code>m_e</code> gives bit-identical <code>per_observable_100x_status</code> output (m_μ pred <code>105.658375644</code>) ⇒ the
+in-repo dashboards read the <code>computations/substrate</code> source, not the package copies, so the fix moves
+<strong>no in-repo number</strong>; only external PyPI consumers are affected. The pyhecke_native dashboards weren't
+runnable in-sandbox.</li>
+</ul>
+<p>Audit <code>2026-06-24-me3r-m-e-codata-registry-reconcile.md</code>. Owner closes (§4a).</p>
+<h2>Finding (surfaced 2026-06-23, session nifty-cerf, while triaging bean 46ke)</h2>
+<p>The electron-mass CODATA-2022 anchor <code>M_E_MEV</code> is defined in <strong>three</strong>
+separate registries with <strong>two distinct (truncated) values</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Registry</th>
+<th>Value</th>
+<th>Sig figs</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/substrate/codata_constants.py</code></td>
+<td><code>0.51099895069</code> (imported from <code>codata_2022_source</code>)</td>
+<td>11 (full)</td>
+<td>✅ correct</td>
+</tr>
+<tr>
+<td><code>tools/qou-substrate/python/qou_substrate/constants.py:283</code></td>
+<td><code>0.51099895000</code></td>
+<td>8 + zero-pad</td>
+<td>⚠ truncated by 3</td>
+</tr>
+<tr>
+<td><code>qou-mass/src/qou_mass/_internal/codata_constants.py:99</code></td>
+<td><code>0.51099895</code></td>
+<td>8</td>
+<td>⚠ truncated by 3</td>
+</tr>
+</tbody>
+</table>
+<p>CODATA-2022: <code>m_e = 0.51099895069(15)</code> MeV. The two truncated copies differ
+from the correct value by <code>≈ 1.35 × 10⁻⁹</code> relative — <strong>above the L1 1 ppQ
+(10⁻¹⁵) compute-precision floor</strong> and above the m_e CAL-1 experimental error
+band, so any chain that pins on the truncated copy carries avoidable error.</p>
+<p>The <code>computations/substrate</code> registry already documents the hazard
+(<code>codata_constants.py:105-110</code>): <em>"Prior hardcoded literal was 0.51099895
+(8 sig figs, truncated by 3) … this import unifies them."</em> — but that fix was
+applied only to the computations layer, not to the two package layers.</p>
+<h2>Why this is its own bean (not 46ke)</h2>
+<p>46ke is the <em>hidden-codata-literal rollup</em> for <code>computations/</code> scripts. This is
+different: it touches <strong>published package source</strong> (<code>qou-substrate</code> Layer 2a,
+<code>qou-mass</code> external PyPI facade). Changing a package's precision contract is
+higher-stakes (versioning, downstream importers, possible intentional
+precision pinning) and is out of 46ke's scope. Needs deliberate handling +
+owner awareness before editing package constants.</p>
+<h2>Plan (formalize-first / verify-before-edit)</h2>
+<ol>
+<li><strong>Confirm intent.</strong> Check whether <code>qou_substrate</code> / <code>qou-mass</code> truncate m_e
+<em>deliberately</em> (a documented package precision contract) or by oversight.
+Grep each package's CHANGELOG / docstrings / precision docs.</li>
+<li><strong>Map blast radius.</strong> <code>grep -rl 'M_E_MEV' tools/ qou-mass/</code> + transitive
+importers (<code>qou-substrate</code> has ~7 direct, ~67% transitive via <code>pyhecke</code>;
+<code>qou-mass</code> is the external facade). Identify every consumer that pins on the
+truncated copy.</li>
+<li><strong>Decide direction.</strong> Either (a) route both package copies to the same
+<code>codata_2022_source</code> full-precision value (preferred — single source of
+truth), or (b) if truncation is an intentional package contract, document it
+explicitly so it stops looking like a bug.</li>
+<li><strong>Verify no L1/L2 regression.</strong> Re-run <code>onepb-status-dashboard</code> +
+<code>per-observable-100x-status</code> dashboards; m_e-pinned observables (m_p, m_e)
+must not regress.</li>
+</ol>
+<h2>Acceptance</h2>
+<p>Either (a) all three registries agree on <code>0.51099895069</code> (full CODATA-2022) with
+a single documented source of truth, or (b) a documented rationale for any
+intentional per-package truncation, with the dashboards confirming no
+precision regression. Touches package source — get owner nod before editing
+published constants.</p>
+<h2>Evidence pointers</h2>
+<ul>
+<li><code>computations/substrate/codata_constants.py:105-111</code> (the documented prior fix)</li>
+<li><code>tools/qou-substrate/python/qou_substrate/constants.py:283</code></li>
+<li><code>qou-mass/src/qou_mass/_internal/codata_constants.py:99</code></li>
+</ul>
+<h2>RESOLVED 2026-06-24 (owner-approved, PR #2725, branch claude/me-codata-reconcile-2026-06-24)</h2>
+<p>Fixed both truncated copies to full CODATA-2022 <code>0.51099895069</code> (option a, single
+source of truth). Verified:</p>
+<ul>
+<li>All 3 registries agree; both package copies import the full value cleanly
+(qou_mass full import has a pre-existing unrelated <code>cal-3-q-beta.witness.json</code>
+path quirk, not introduced here).</li>
+<li><strong>No L2 regression</strong> — controlled A/B run of <code>per_observable_100x_status</code>
+(with vs without the change) gives identical numbers; dashboards import the
+computations/substrate codata (already full), so provably unaffected.</li>
+<li>Side-finding (separate bean): committed <code>per-observable-100x-status.witness.json</code>
+on main is STALE vs current code (m_mu 963.6×→0.2374×, Q_β/m_n drifted).</li>
+</ul>
+<p>Awaiting review + merge; close after merge (human verifies).</p>
+
+</section>
+</body>
+</html>

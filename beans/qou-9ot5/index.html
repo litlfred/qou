@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session: low-isotope mass+binding dashboard — error provenance, convention-D migration audit, cheat-sheet alignment, work plan (qou-9ot5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9ot5",
+  "dcterms:title": "Session: low-isotope mass+binding dashboard — error provenance, convention-D migration audit, cheat-sheet alignment, work plan",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T16:28:09Z",
+  "dcterms:modified": "2026-10-04T15:11:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9ot5--session-low-isotope-massbinding-dashboard-error-pr.md"
+  },
+  "dcterms:description": "## Session state 2026-08-25 (PR #5765)\n\n### Delivered\n- **Dashboard run fresh** (`--group low`, exit 0). The checked-in\n  `dashboard_raw_output_low.md` was stale in both its column set and its pin;\n  dated by arithmetic attribution to **pre-2026-08-08** (its header\n  `pp=0.695 pn=0.534 nn=1.237` matches z_C + Reeb-override + no-writhe exactly,\n  3/3; live matches z_D + writhe + trace-pn exactly). Blast radius downstream: zero.\n- **`docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md`**\n- **`docs/audits/2026-08-25-cheat-sheet-paper-alignment.md`**\n- **`docs/workplans/2026-08-25-mass-binding-compute-update-workplan.md`** (5 tiers)\n- **Tier 0 mechanical fixes** to `docs/canonical-derivation-cheat-sheet.md`: the\n  `beats_100x_count` STRICT violation, four numerics recomputed at >=40 dps, three\n  dead labels.\n- **Tier 0.1**: Step 2 downgraded from \"proved\" with the `§2a` substantiation.\n\n### The headline answer\nStaleness is **<= 10 %** of the binding error and **0 % at 4He**; **>= 90 %** is a\nmissing term. The live cone is already convention-D + proton + `bring_color_weighted`\n(runtime trace, three independent arithmetic confirmations). The one lever with real\nleverage - convention D - is already pulled and moved A>=3 accuracy **against** the\ntarget by 27-40 %.\n\n### Three corrections I made to my own claims this session\nRecorded because the pattern is the point, not the individual errors.\n\n1. **GAP-1 \"cheapest derivation item\" - RETRACTED.** Reachability under D is real\n   (d_req/h = -0.119453446, reproduced to 9 digits) but closing it by choosing `d`\n   is a fit, and `content_keyed_interface_refuted` + the exact flavour-only\n   3S1/1S0 degeneracy (`mu(3S1) = mu(1S0) = 0.18614164195799085217`, verified)\n   bar the route. Full correction in `qou-5d6k`.\n2. **Tier 2 \"11 sites to migrate\" - RE-SCOPED.** #5767 measured the same 11\n   independently and showed it is a **floor**: 9 are in the qbeta/decay cone where a\n   z-swap is invalid (`decayLadder_zC_threeRow_ne_zero`), needing `qou-cds1`.\n3. **Tier 1.4 \"ADJUDICATE, do not flip\" - WRONG.** #5767 found\n   `binding_canonical.py`'s convention line was the *symptom*; its symbolic path had\n   no branch at all for the weighted interface. Leaving it alone would have been the\n   error my caution invited.\n\nAlso qualified my own **`Q0_FLIP = 0`** reading: it does not establish a witness was\n*computed* at its stamped anchor (the audit compares stamp fields to each other).\nVerified against `q0_anchor_consistency_audit.py`; the instance #5500 named is closed\non the current tree, so cite the mechanism not the example.\n\n### Coordination\nPosted on **#5767** (mutual convention-C findings), **#4804** (deuteron + K_A\npairwise ceiling), **#5755** (the Q0_OK mechanism), **#5500** (two asks, no reply),\n**#5770** (confirmed no file overlap - different cheat sheet).\n\n### Open, needing the owner\n1. Ordering: remaining Tier 0 items vs Tier 3.1 vs Tier 4.\n2. Whether to open **a space index on the interface carrying L** as a construction -\n   the only route past the 3S1/1S0 degeneracy, and a substantial build.\n\n### Child beans\n`qou-fdjp`, `qou-ahbz`, `qou-04cj`, `qou-5d6k` (carries the GAP-1 retraction),\n`qou-ib3g`.\n\n\n## 2026-09-07 — the blocking q0-anchor gate is RED on main, and re-running one witness surfaced a 45 % drift\n\nRe-measured this bean's `Q0_FLIP` reading. Live: **`Q0_OK 1429`, `Q0_FLIP 1`,\n`Q0_ANCHOR_UNRECOGNISED 4`** — and `q0_anchor_consistency_audit.py --strict`\n**exits 1** on either, with `precision-gates.sh` registering that gate\n**blocking**. So the gate is red on `main` today.\n\n**Root cause of the 4: two vocabularies for one concept.** `physical_proton`\nis the **manifest** token (`q0_anchor_manifest.json`); the witness field wants\n`proton`. A producer author writing the manifest spelling does the natural\nthing and fails the gate.\n\n**Two wrong hypotheses of mine, recorded because the shape recurs.** I first\nsupposed `stamp_staleness_metadata` concatenated anchor+reason — it writes the\nargument verbatim. Then that a payload `q0Anchor` won — no such key exists in\nthe producers. `git log` settled it: at `2e68bb647d` (09-03) two producers\nliterally passed `q0_anchor=\"proton (experimental pin)\"`, and `c415d81fe7`\n(09-04, *\"fix the 13 producers, not the witnesses\"*) fixed those two and\n**missed the other two**, which still passed `physical_proton`. That miss is\nwhy the drain refilled.\n\n**Also recorded: a re-run that timed out is not a measurement.** My first\nattempt returned `exit=124` at 900 s having written nothing, and the\n`q0Anchor` I read back was the unchanged on-disk value. I nearly reported it\nas fresh.\n\n### Outcome, 4 witnesses\n\n| witness | result |\n|---|---|\n| `d-eigenphase-projection-through-ladder` | producer fixed, re-run **allPassed**, diff **anchor-only** — committed |\n| `habiro-pochhammer-convention` | producer fixed; **witness re-run REVERTED, see below** |\n| `derived-w-overdetermined-test` | **cannot re-run** — `RuntimeError: tr_m_word_lq: Case C (multiple top-1 in segment) not implemented; word=[1,0,0,1], n=3` |\n| `interface-w-deciding-test` | long-compute (>15 min), still running |\n\n**The `habiro` finding is the substantive one.** Its re-run moved every number\nby 45–52 % — `witness_tr_M_at_q0` proton `1.145759692457300816435` →\n`0.6293284022029219051444`, neutron `0.987743688115809530983` →\n`0.4751335171556822112807`; `rel_err_1_minus_u_2k` `5.075 → 3.596` and\n`3.622 → 2.015`. **My edit was one line of metadata and cannot do that.** So\nthe committed witness (computed 2026-09-06) disagrees with today's import cone\n— textbook `cosmetic_import_cone_drift`, the one bucket measured growing 4 → 9\nthis same session (`qou-e9pp`).\n\nWorse, the witness's own assertion prose is hardcoded: it still reads *\"Not a\nrounding question: **507 % and 362 %**\"* beside recomputed values of **359.6 %\nand 201.5 %**. The qualitative conclusion survives; the quoted figures do not.\n\n**So its witness was REVERTED and only its producer fix committed** — the same\nproducer-without-witness split I criticise above, taken deliberately here\nbecause baking a 45 % undiagnosed move into a metadata PR would be laundering.\nThat witness stays `Q0_ANCHOR_UNRECOGNISED` for a **documented** reason.\n\n**Not drainable, and do not try:** the remaining `Q0_FLIP: 1` is\n`hadron-knot-table.witness.json` on the retired muon anchor; AGENTS.md records\nthat producer needs >50 min for one bound atom of nineteen and will not finish.\n\n**Follow-ups (none attempted):** adjudicate the habiro drift; implement or\nguard `tr_m_word_lq` Case C; reconcile the manifest vs witness anchor\nvocabulary at the source so the two spellings cannot diverge again.\n\n\n### Correction, same day — the Case-C crash is DOCUMENTED, and my proposed fix was wrong\n\nI recorded `derived-w-overdetermined-test` as *\"cannot re-run\"* with the\n`RuntimeError`, and proposed *\"implement or guard `tr_m_word_lq` Case C\"*.\nCorpus-grep (path 6 + the producer's own source) says otherwise on both counts.\n\n**Not a discovery.** The probe's own docstring carries a heading —\n`*** 🛑 THE DECIDING TEST IS BLOCKED, AND NO CONCLUSION IS DRAWN FROM ONE ATOM ***`\n— and states that `tr_m_atomic_mpfr` raises exactly this on interface-suffixed\nwords at `n = 9`, so 3H and 3He cannot be evaluated on the fast exact path, and\n*\"2H alone is one atom and one free constant: fitted by construction, and it\nproves nothing.\"* The crash stands as the reason the witness cannot be\nregenerated; it is not a new defect.\n\n**And the fix I proposed is the wrong one.** The probe names the right one:\n*\"The seminormal-matrix route has no Case C and would settle it at `n = 9`;\nthat is the next step.\"*\n\n**A near-miss worth keeping.** The message originates in Rust\n(`tools/hecke-engine/src/tr_m_word_lq.rs:325`) and PyO3 surfaces it as\n`RuntimeError`, while the documented Case-C contract names\n`NotImplementedError` — `laurent_q_trace.py:25` (*\"callers route the WHOLE\nelement through `markov_trace_canonical.tr_M_element`\"*) and\n`markov_peel_rust_bridge.py:349` (*\"caller routes to\n`markov_peel.tr_M_atomic`\"*). I nearly filed that exception-type mismatch as a\ndefect silently disabling a designed fallback. It is a real hazard in the\nabstract and is **not** what is happening here: that contract governs those two\npaths, not `tr_m_atomic_mpfr`, and no handler on this path attempts the catch.\nCorrected on the PR before it could mislead.\n\n\n### Correction 2026-09-07 (2) — my reason for leaving the last `Q0_FLIP` alone was REFUTED by a sibling, before I wrote it\n\nI recorded the residual `Q0_FLIP: 1` as *\"`hadron-knot-table.witness.json` on\nthe retired muon anchor; AGENTS.md records that producer takes > 50 min for one\nbound atom of nineteen and will not finish.\"* **The conclusion (do not re-run\nit) is right. Both halves of the reason are wrong**, and `qou-i7ju` had already\nestablished that.\n\n1. **The anchor attribution is refuted.** `qou-i7ju` §\"RESOLVED 2026-09-05\":\n   *\"the anchor hypothesis is REFUTED. It is a stale extension build.\"* The\n   11.6 ppb anchor move does not explain the disagreement; a stale\n   `pyhecke_native` kernel does.\n2. **\"Cannot finish\" is obsolete.** `0c957c179b` (2026-09-05) made the producer\n   **checkpoint per atom** — its own message names my reason and retires it:\n   *\"The witness was written ONCE, after all 19 atoms, so a run that did not\n   reach the end produced NOTHING … That — not the difficulty of the numbers —\n   is why it sat stale on main.\"*\n\n**And the real reason not to touch it is stronger than either.** `qou-i7ju`\nrecords that the producer currently yields a quantity **of the wrong sign**, at\n~840 s per bound atom, so a bounded run would replace a **complete** committed\ntable — verified today: 19 atoms, 23 assertions, `computedAt 2026-06-17` — with\na partial one flagged `NON-CANONICAL ROSTER`, publishing *\"19 wrong-signed\nnumbers that look freshly computed.\"*\n\nSo: **not mine to drain, and not drainable by re-running.** `qou-i7ju` (high,\ntodo) owns it; this is settled mechanical work with one owner and I am recording\nthe correction, not duplicating the analysis.\n\nLive counts on `main` `2a6e0828b2` after the session's merges plus sibling\ndrain: `Q0_OK` **1451**, `Q0_ANCHOR_UNRECOGNISED` **1**, `Q0_FLIP` **1**.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9ot5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Session: low-isotope mass+binding dashboard — error provenance, convention-D migration audit, cheat-sheet alignment, work plan</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9ot5--session-low-isotope-massbinding-dashboard-error-pr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9ot5--session-low-isotope-massbinding-dashboard-error-pr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9ot5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-ib3g/">GAP-2: missing additive extensive term - B_sym/A saturates at 2.998 MeV/nucleon vs nature's 8.790</a> <code>qou-ib3g</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T16:28:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:11:28Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Session state 2026-08-25 (PR #5765)</h2>
+<h3>Delivered</h3>
+<ul>
+<li><strong>Dashboard run fresh</strong> (<code>--group low</code>, exit 0). The checked-in
+<code>dashboard_raw_output_low.md</code> was stale in both its column set and its pin;
+dated by arithmetic attribution to <strong>pre-2026-08-08</strong> (its header
+<code>pp=0.695 pn=0.534 nn=1.237</code> matches z_C + Reeb-override + no-writhe exactly,
+3/3; live matches z_D + writhe + trace-pn exactly). Blast radius downstream: zero.</li>
+<li><strong><code>docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md</code></strong></li>
+<li><strong><code>docs/audits/2026-08-25-cheat-sheet-paper-alignment.md</code></strong></li>
+<li><strong><code>docs/workplans/2026-08-25-mass-binding-compute-update-workplan.md</code></strong> (5 tiers)</li>
+<li><strong>Tier 0 mechanical fixes</strong> to <code>docs/canonical-derivation-cheat-sheet.md</code>: the
+<code>beats_100x_count</code> STRICT violation, four numerics recomputed at >=40 dps, three
+dead labels.</li>
+<li><strong>Tier 0.1</strong>: Step 2 downgraded from "proved" with the <code>§2a</code> substantiation.</li>
+</ul>
+<h3>The headline answer</h3>
+<p>Staleness is <strong>&#x3C;= 10 %</strong> of the binding error and <strong>0 % at 4He</strong>; <strong>>= 90 %</strong> is a
+missing term. The live cone is already convention-D + proton + <code>bring_color_weighted</code>
+(runtime trace, three independent arithmetic confirmations). The one lever with real
+leverage - convention D - is already pulled and moved A>=3 accuracy <strong>against</strong> the
+target by 27-40 %.</p>
+<h3>Three corrections I made to my own claims this session</h3>
+<p>Recorded because the pattern is the point, not the individual errors.</p>
+<ol>
+<li><strong>GAP-1 "cheapest derivation item" - RETRACTED.</strong> Reachability under D is real
+(d_req/h = -0.119453446, reproduced to 9 digits) but closing it by choosing <code>d</code>
+is a fit, and <code>content_keyed_interface_refuted</code> + the exact flavour-only
+3S1/1S0 degeneracy (<code>mu(3S1) = mu(1S0) = 0.18614164195799085217</code>, verified)
+bar the route. Full correction in <code>qou-5d6k</code>.</li>
+<li><strong>Tier 2 "11 sites to migrate" - RE-SCOPED.</strong> #5767 measured the same 11
+independently and showed it is a <strong>floor</strong>: 9 are in the qbeta/decay cone where a
+z-swap is invalid (<code>decayLadder_zC_threeRow_ne_zero</code>), needing <code>qou-cds1</code>.</li>
+<li><strong>Tier 1.4 "ADJUDICATE, do not flip" - WRONG.</strong> #5767 found
+<code>binding_canonical.py</code>'s convention line was the <em>symptom</em>; its symbolic path had
+no branch at all for the weighted interface. Leaving it alone would have been the
+error my caution invited.</li>
+</ol>
+<p>Also qualified my own <strong><code>Q0_FLIP = 0</code></strong> reading: it does not establish a witness was
+<em>computed</em> at its stamped anchor (the audit compares stamp fields to each other).
+Verified against <code>q0_anchor_consistency_audit.py</code>; the instance #5500 named is closed
+on the current tree, so cite the mechanism not the example.</p>
+<h3>Coordination</h3>
+<p>Posted on <strong>#5767</strong> (mutual convention-C findings), <strong>#4804</strong> (deuteron + K_A
+pairwise ceiling), <strong>#5755</strong> (the Q0_OK mechanism), <strong>#5500</strong> (two asks, no reply),
+<strong>#5770</strong> (confirmed no file overlap - different cheat sheet).</p>
+<h3>Open, needing the owner</h3>
+<ol>
+<li>Ordering: remaining Tier 0 items vs Tier 3.1 vs Tier 4.</li>
+<li>Whether to open <strong>a space index on the interface carrying L</strong> as a construction -
+the only route past the 3S1/1S0 degeneracy, and a substantial build.</li>
+</ol>
+<h3>Child beans</h3>
+<p><code>qou-fdjp</code>, <code>qou-ahbz</code>, <code>qou-04cj</code>, <code>qou-5d6k</code> (carries the GAP-1 retraction),
+<code>qou-ib3g</code>.</p>
+<h2>2026-09-07 — the blocking q0-anchor gate is RED on main, and re-running one witness surfaced a 45 % drift</h2>
+<p>Re-measured this bean's <code>Q0_FLIP</code> reading. Live: <strong><code>Q0_OK 1429</code>, <code>Q0_FLIP 1</code>,
+<code>Q0_ANCHOR_UNRECOGNISED 4</code></strong> — and <code>q0_anchor_consistency_audit.py --strict</code>
+<strong>exits 1</strong> on either, with <code>precision-gates.sh</code> registering that gate
+<strong>blocking</strong>. So the gate is red on <code>main</code> today.</p>
+<p><strong>Root cause of the 4: two vocabularies for one concept.</strong> <code>physical_proton</code>
+is the <strong>manifest</strong> token (<code>q0_anchor_manifest.json</code>); the witness field wants
+<code>proton</code>. A producer author writing the manifest spelling does the natural
+thing and fails the gate.</p>
+<p><strong>Two wrong hypotheses of mine, recorded because the shape recurs.</strong> I first
+supposed <code>stamp_staleness_metadata</code> concatenated anchor+reason — it writes the
+argument verbatim. Then that a payload <code>q0Anchor</code> won — no such key exists in
+the producers. <code>git log</code> settled it: at <code>2e68bb647d</code> (09-03) two producers
+literally passed <code>q0_anchor="proton (experimental pin)"</code>, and <code>c415d81fe7</code>
+(09-04, <em>"fix the 13 producers, not the witnesses"</em>) fixed those two and
+<strong>missed the other two</strong>, which still passed <code>physical_proton</code>. That miss is
+why the drain refilled.</p>
+<p><strong>Also recorded: a re-run that timed out is not a measurement.</strong> My first
+attempt returned <code>exit=124</code> at 900 s having written nothing, and the
+<code>q0Anchor</code> I read back was the unchanged on-disk value. I nearly reported it
+as fresh.</p>
+<h3>Outcome, 4 witnesses</h3>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d-eigenphase-projection-through-ladder</code></td>
+<td>producer fixed, re-run <strong>allPassed</strong>, diff <strong>anchor-only</strong> — committed</td>
+</tr>
+<tr>
+<td><code>habiro-pochhammer-convention</code></td>
+<td>producer fixed; <strong>witness re-run REVERTED, see below</strong></td>
+</tr>
+<tr>
+<td><code>derived-w-overdetermined-test</code></td>
+<td><strong>cannot re-run</strong> — <code>RuntimeError: tr_m_word_lq: Case C (multiple top-1 in segment) not implemented; word=[1,0,0,1], n=3</code></td>
+</tr>
+<tr>
+<td><code>interface-w-deciding-test</code></td>
+<td>long-compute (>15 min), still running</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>habiro</code> finding is the substantive one.</strong> Its re-run moved every number
+by 45–52 % — <code>witness_tr_M_at_q0</code> proton <code>1.145759692457300816435</code> →
+<code>0.6293284022029219051444</code>, neutron <code>0.987743688115809530983</code> →
+<code>0.4751335171556822112807</code>; <code>rel_err_1_minus_u_2k</code> <code>5.075 → 3.596</code> and
+<code>3.622 → 2.015</code>. <strong>My edit was one line of metadata and cannot do that.</strong> So
+the committed witness (computed 2026-09-06) disagrees with today's import cone
+— textbook <code>cosmetic_import_cone_drift</code>, the one bucket measured growing 4 → 9
+this same session (<code>qou-e9pp</code>).</p>
+<p>Worse, the witness's own assertion prose is hardcoded: it still reads <em>"Not a
+rounding question: <strong>507 % and 362 %</strong>"</em> beside recomputed values of <strong>359.6 %
+and 201.5 %</strong>. The qualitative conclusion survives; the quoted figures do not.</p>
+<p><strong>So its witness was REVERTED and only its producer fix committed</strong> — the same
+producer-without-witness split I criticise above, taken deliberately here
+because baking a 45 % undiagnosed move into a metadata PR would be laundering.
+That witness stays <code>Q0_ANCHOR_UNRECOGNISED</code> for a <strong>documented</strong> reason.</p>
+<p><strong>Not drainable, and do not try:</strong> the remaining <code>Q0_FLIP: 1</code> is
+<code>hadron-knot-table.witness.json</code> on the retired muon anchor; AGENTS.md records
+that producer needs >50 min for one bound atom of nineteen and will not finish.</p>
+<p><strong>Follow-ups (none attempted):</strong> adjudicate the habiro drift; implement or
+guard <code>tr_m_word_lq</code> Case C; reconcile the manifest vs witness anchor
+vocabulary at the source so the two spellings cannot diverge again.</p>
+<h3>Correction, same day — the Case-C crash is DOCUMENTED, and my proposed fix was wrong</h3>
+<p>I recorded <code>derived-w-overdetermined-test</code> as <em>"cannot re-run"</em> with the
+<code>RuntimeError</code>, and proposed <em>"implement or guard <code>tr_m_word_lq</code> Case C"</em>.
+Corpus-grep (path 6 + the producer's own source) says otherwise on both counts.</p>
+<p><strong>Not a discovery.</strong> The probe's own docstring carries a heading —
+<code>*** 🛑 THE DECIDING TEST IS BLOCKED, AND NO CONCLUSION IS DRAWN FROM ONE ATOM ***</code>
+— and states that <code>tr_m_atomic_mpfr</code> raises exactly this on interface-suffixed
+words at <code>n = 9</code>, so 3H and 3He cannot be evaluated on the fast exact path, and
+<em>"2H alone is one atom and one free constant: fitted by construction, and it
+proves nothing."</em> The crash stands as the reason the witness cannot be
+regenerated; it is not a new defect.</p>
+<p><strong>And the fix I proposed is the wrong one.</strong> The probe names the right one:
+<em>"The seminormal-matrix route has no Case C and would settle it at <code>n = 9</code>;
+that is the next step."</em></p>
+<p><strong>A near-miss worth keeping.</strong> The message originates in Rust
+(<code>tools/hecke-engine/src/tr_m_word_lq.rs:325</code>) and PyO3 surfaces it as
+<code>RuntimeError</code>, while the documented Case-C contract names
+<code>NotImplementedError</code> — <code>laurent_q_trace.py:25</code> (<em>"callers route the WHOLE
+element through <code>markov_trace_canonical.tr_M_element</code>"</em>) and
+<code>markov_peel_rust_bridge.py:349</code> (<em>"caller routes to
+<code>markov_peel.tr_M_atomic</code>"</em>). I nearly filed that exception-type mismatch as a
+defect silently disabling a designed fallback. It is a real hazard in the
+abstract and is <strong>not</strong> what is happening here: that contract governs those two
+paths, not <code>tr_m_atomic_mpfr</code>, and no handler on this path attempts the catch.
+Corrected on the PR before it could mislead.</p>
+<h3>Correction 2026-09-07 (2) — my reason for leaving the last <code>Q0_FLIP</code> alone was REFUTED by a sibling, before I wrote it</h3>
+<p>I recorded the residual <code>Q0_FLIP: 1</code> as <em>"<code>hadron-knot-table.witness.json</code> on
+the retired muon anchor; AGENTS.md records that producer takes > 50 min for one
+bound atom of nineteen and will not finish."</em> <strong>The conclusion (do not re-run
+it) is right. Both halves of the reason are wrong</strong>, and <code>qou-i7ju</code> had already
+established that.</p>
+<ol>
+<li><strong>The anchor attribution is refuted.</strong> <code>qou-i7ju</code> §"RESOLVED 2026-09-05":
+<em>"the anchor hypothesis is REFUTED. It is a stale extension build."</em> The
+11.6 ppb anchor move does not explain the disagreement; a stale
+<code>pyhecke_native</code> kernel does.</li>
+<li><strong>"Cannot finish" is obsolete.</strong> <code>0c957c179b</code> (2026-09-05) made the producer
+<strong>checkpoint per atom</strong> — its own message names my reason and retires it:
+<em>"The witness was written ONCE, after all 19 atoms, so a run that did not
+reach the end produced NOTHING … That — not the difficulty of the numbers —
+is why it sat stale on main."</em></li>
+</ol>
+<p><strong>And the real reason not to touch it is stronger than either.</strong> <code>qou-i7ju</code>
+records that the producer currently yields a quantity <strong>of the wrong sign</strong>, at
+~840 s per bound atom, so a bounded run would replace a <strong>complete</strong> committed
+table — verified today: 19 atoms, 23 assertions, <code>computedAt 2026-06-17</code> — with
+a partial one flagged <code>NON-CANONICAL ROSTER</code>, publishing <em>"19 wrong-signed
+numbers that look freshly computed."</em></p>
+<p>So: <strong>not mine to drain, and not drainable by re-running.</strong> <code>qou-i7ju</code> (high,
+todo) owns it; this is settled mechanical work with one owner and I am recording
+the correction, not duplicating the analysis.</p>
+<p>Live counts on <code>main</code> <code>2a6e0828b2</code> after the session's merges plus sibling
+drain: <code>Q0_OK</code> <strong>1451</strong>, <code>Q0_ANCHOR_UNRECOGNISED</code> <strong>1</strong>, <code>Q0_FLIP</code> <strong>1</strong>.</p>
+<h2>Summary of Changes</h2>
+<p>Session log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.</p>
+
+</section>
+</body>
+</html>

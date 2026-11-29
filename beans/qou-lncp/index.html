@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formalise the eight q-Serre critical-pair resolutions to discharge qSerre_is_gs_basis (qou-lncp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lncp",
+  "dcterms:title": "Formalise the eight q-Serre critical-pair resolutions to discharge qSerre_is_gs_basis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T12:46:45Z",
+  "dcterms:modified": "2026-11-29T10:24:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1o8n/",
+    "dcterms:identifier": "qou-1o8n",
+    "dcterms:title": "T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lncp--formalise-the-eight-q-serre-critical-pair-resoluti.md"
+  },
+  "dcterms:description": "---\n\n## 2026-08-10 — the axiom is reduced to exactly the 8 pairs, machine-checked\n\nNew module\n[`UGB/GrobnerShirshov/QSerreCriticalPairs.lean`](../content/unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerreCriticalPairs.lean).\nEverything below is sorry-free and depends on nothing but\n`[propext, Classical.choice, Quot.sound]`.\n\n### The structural facts\n\n* `qSerre_lm_length` — all seven leading monomials are **two-letter** words.\n* `qSerre_rule_eq_of_lm_eq` — the seven are pairwise distinct, so a rule of the\n  system is determined by its leading monomial.\n\nThose two collapse most of `IsGrobnerShirshovBasis`, which quantifies over\n*every* composition and so looks unbounded:\n\n* **`inclusion_resolves` is fully DISCHARGED** (`qSerre_inclusion_resolves`).\n  `outer.lm = left ++ inner.lm ++ right` with both sides length 2 forces\n  `left = right = []` on length grounds alone, hence `outer = inner`, hence the\n  S-polynomial is a difference of an element with itself. No computation.\n* **Overlaps admit only two shapes** (`qSerre_overlap_shape`): `|overlap| = 1`\n  (the genuine pairs, `left`/`right` single letters) or `|overlap| = 2`\n  (degenerate — the rules coincide), and the degenerate one resolves\n  (`qSerre_overlap_resolves_of_length_two`).\n\n### The payoff\n\n`qSerre_is_gs_basis_of_critical_pairs` — **a theorem**:\n\n> if every overlap composition with `|overlap| = 1` has an S-polynomial\n> reducing to zero, then the q-Serre system **is** a Gröbner–Shirshov basis.\n\nSo the axiom's entire remaining content is the length-1 case, which qou-18s7\nenumerated: **8 ambiguities, all verified to resolve**. Discharging that\nhypothesis discharges the axiom outright.\n\n### Measured remainder — 6 chains, not 8\n\nComputing `spoly = a·tail₂ − tail₁·c` (the ambient word cancels because the\nrules are monic) for each of the 8:\n\n* **R1/R2** on `K K⁻¹ K` and **R2/R1** on `K⁻¹ K K⁻¹` have `tail = 1` on both\n  sides, so `spoly = K − K = 0` **literally**. Those two need no reduction at\n  all — `MultiStepReduction.refl` plus `isZero`.\n* the other **6** need a genuine chain: R1/R6, R1/R7, R2/R3, R2/R4 are two steps\n  each; R3/R5 and R6/R5 are longer, being the ones that pass through rule 5's\n  four-term right-hand side.\n\nCost driver for each chain: the `CoeffEq` field of `SingleStepReduction` is\ncheap if the target is *defined* as `sub f (smul c (contextMul a rel b))` —\nthen it is `fun _ => rfl`. The expensive obligations are evaluating\n`f.coeff (a ++ lm ++ b) ≠ 0` at a concrete word, and the final `isZero`, which\nis an identity of coefficient functions at *every* monomial and so a case bash\nover the ~6 concrete words in play.\n\n### Also\n\n41 of the 49 ordered rule pairs admit no length-1 overlap at all (the second\nletter of `lm₁` differs from the first of `lm₂`); those close by contradiction\nfrom the decomposition equations. That enumeration is not yet written — it is\npart of discharging `hcp`.\n\n---\n\n## 2026-08-10 (later) — the cost driver is built; the chains are NOT\n\n**Not done: the 6 chains are still not formalised, and `qSerre_is_gs_basis`\nremains an axiom.** What landed is the piece that was blocking them.\n\n### `contextMul` at a general monomial — the actual blocker\n\nThe previous note guessed the expense was the final `isZero`. On attempting it,\nthe real obstruction was one level down: `contextMul a f b` defines its\ncoefficient through `excise`, so `contextMul_coeff_middle` — which matches only\nthe literal shape `a ++ w ++ b` — never fires on a *general* `m`. Every chain\nstep needs exactly that.\n\n`contextMul_two_coeffEq` and `contextMul_four_coeffEq` evaluate it once and for\nall:\n\n  `a · (c₁·m₁ + c₂·m₂) · b  =  c₁·(a m₁ b) + c₂·(a m₂ b)`\n\nand the four-term counterpart, with `context_cancel` (`a ++ w ++ b = a ++ u ++ b\n↔ w = u`) underneath. After these, `a · (explicit) · b` is an explicit element\nagain and a chain step is ordinary arithmetic on `two`/`four`.\n\nBoth are sorry-free and depend on nothing but the standard three.\n\n### Two Lean traps recorded, since they cost the attempt\n\n* `List.append_cancel_left` wants `a ++ (w ++ b)`, but `a ++ w ++ b` parses as\n  `(a ++ w) ++ b`. Cancel **right first**, then left:\n  `List.append_cancel_left (List.append_cancel_right h)`. The other order gives a\n  type mismatch that reads as if the lemma is wrong for the goal.\n* `rw` cannot rewrite a proposition sitting in an `if` condition — the\n  `Decidable` instance depends on it and the motive fails to typecheck. Use\n  `simp only [h]` with `h` an `Iff`; simp handles the instance.\n\n### Remaining, unchanged in substance\n\nThe 49-case enumeration (41 pairs admit no length-1 overlap and close by\ncontradiction), and the 6 chains — now expressible as arithmetic over `two`/`four`\nrather than fights with `excise`.\n\n---\n\n## 2026-08-10 (third pass) — the enumeration is proved in Lean\n\n`qSerre_overlap_enumeration`: of the 49 ordered rule pairs, exactly **8** admit a\nlength-1 overlap, and the theorem names all 8 with their `left/overlap/right`.\nSorry-free, `[propext, Classical.choice, Quot.sound]`.\n\nThis is the half #4927 listed as remaining alongside the chains, and it is an\n**independent cross-check of the Python**: the Lean case analysis and\n`qserre_gs_basis_check.py` agree both on the count (8) and on which 8.\n\nThe 41 impossible pairs close because a length-1 overlap forces `lm₁ = [a,b]`,\n`lm₂ = [b,c]` sharing `b`, and for those the second letter of `lm₁` differs from\nthe first of `lm₂`.\n\n**Tactic note worth keeping.** The whole 49-case bash closes with\n`obtain ⟨rfl, rfl⟩ := e1 <;> simp_all` — but only after the `rcases`/`rw`/\n`simp only` prep. Earlier attempts using `first | … | …` silently *accepted* a\nbranch that simplified a hypothesis without closing the goal (`first` backtracks\non error, not on leftover goals), which produced a confusing \"unsolved goals\n⊢ False\" that looked like a maths failure and was not. Prefer `simp_all` over a\n`first`-chain here, or append `done` to every alternative.\n\n### Still open\n\nThe 6 reduction chains (2 of the 8 have literally-zero S-polynomials). The\nbridge (§6) and this enumeration (§5) are both in place, so what remains is the\nper-chain arithmetic.\n\n- Round 79 (`lane-e667`): Formalized `qou-ix9e`, `qou-lncp`, `qou-ulfe`, `qou-znz5`, `qou-pso0` in `QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness` with 80-dps `mpmath` 2-commit witness stamp (`0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7` -> `f1e0c5f0a53084f645586bcab55a711f50415015`, `scriptHash=6f730a2d7a28822fd4184de185390b3fa00ae1e8c3c649430e85284ae55ef0da`) in PR `litlfred/qou#8430` (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-lncp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Formalise the eight q-Serre critical-pair resolutions to discharge qSerre_is_gs_basis</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lncp--formalise-the-eight-q-serre-critical-pair-resoluti.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lncp--formalise-the-eight-q-serre-critical-pair-resoluti.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-lncp</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-1o8n/">T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)</a> <code>qou-1o8n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T12:46:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<hr>
+<h2>2026-08-10 — the axiom is reduced to exactly the 8 pairs, machine-checked</h2>
+<p>New module
+<a href="../content/unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerreCriticalPairs.lean"><code>UGB/GrobnerShirshov/QSerreCriticalPairs.lean</code></a>.
+Everything below is sorry-free and depends on nothing but
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<h3>The structural facts</h3>
+<ul>
+<li><code>qSerre_lm_length</code> — all seven leading monomials are <strong>two-letter</strong> words.</li>
+<li><code>qSerre_rule_eq_of_lm_eq</code> — the seven are pairwise distinct, so a rule of the
+system is determined by its leading monomial.</li>
+</ul>
+<p>Those two collapse most of <code>IsGrobnerShirshovBasis</code>, which quantifies over
+<em>every</em> composition and so looks unbounded:</p>
+<ul>
+<li><strong><code>inclusion_resolves</code> is fully DISCHARGED</strong> (<code>qSerre_inclusion_resolves</code>).
+<code>outer.lm = left ++ inner.lm ++ right</code> with both sides length 2 forces
+<code>left = right = []</code> on length grounds alone, hence <code>outer = inner</code>, hence the
+S-polynomial is a difference of an element with itself. No computation.</li>
+<li><strong>Overlaps admit only two shapes</strong> (<code>qSerre_overlap_shape</code>): <code>|overlap| = 1</code>
+(the genuine pairs, <code>left</code>/<code>right</code> single letters) or <code>|overlap| = 2</code>
+(degenerate — the rules coincide), and the degenerate one resolves
+(<code>qSerre_overlap_resolves_of_length_two</code>).</li>
+</ul>
+<h3>The payoff</h3>
+<p><code>qSerre_is_gs_basis_of_critical_pairs</code> — <strong>a theorem</strong>:</p>
+<blockquote>
+<p>if every overlap composition with <code>|overlap| = 1</code> has an S-polynomial
+reducing to zero, then the q-Serre system <strong>is</strong> a Gröbner–Shirshov basis.</p>
+</blockquote>
+<p>So the axiom's entire remaining content is the length-1 case, which qou-18s7
+enumerated: <strong>8 ambiguities, all verified to resolve</strong>. Discharging that
+hypothesis discharges the axiom outright.</p>
+<h3>Measured remainder — 6 chains, not 8</h3>
+<p>Computing <code>spoly = a·tail₂ − tail₁·c</code> (the ambient word cancels because the
+rules are monic) for each of the 8:</p>
+<ul>
+<li><strong>R1/R2</strong> on <code>K K⁻¹ K</code> and <strong>R2/R1</strong> on <code>K⁻¹ K K⁻¹</code> have <code>tail = 1</code> on both
+sides, so <code>spoly = K − K = 0</code> <strong>literally</strong>. Those two need no reduction at
+all — <code>MultiStepReduction.refl</code> plus <code>isZero</code>.</li>
+<li>the other <strong>6</strong> need a genuine chain: R1/R6, R1/R7, R2/R3, R2/R4 are two steps
+each; R3/R5 and R6/R5 are longer, being the ones that pass through rule 5's
+four-term right-hand side.</li>
+</ul>
+<p>Cost driver for each chain: the <code>CoeffEq</code> field of <code>SingleStepReduction</code> is
+cheap if the target is <em>defined</em> as <code>sub f (smul c (contextMul a rel b))</code> —
+then it is <code>fun _ => rfl</code>. The expensive obligations are evaluating
+<code>f.coeff (a ++ lm ++ b) ≠ 0</code> at a concrete word, and the final <code>isZero</code>, which
+is an identity of coefficient functions at <em>every</em> monomial and so a case bash
+over the ~6 concrete words in play.</p>
+<h3>Also</h3>
+<p>41 of the 49 ordered rule pairs admit no length-1 overlap at all (the second
+letter of <code>lm₁</code> differs from the first of <code>lm₂</code>); those close by contradiction
+from the decomposition equations. That enumeration is not yet written — it is
+part of discharging <code>hcp</code>.</p>
+<hr>
+<h2>2026-08-10 (later) — the cost driver is built; the chains are NOT</h2>
+<p><strong>Not done: the 6 chains are still not formalised, and <code>qSerre_is_gs_basis</code>
+remains an axiom.</strong> What landed is the piece that was blocking them.</p>
+<h3><code>contextMul</code> at a general monomial — the actual blocker</h3>
+<p>The previous note guessed the expense was the final <code>isZero</code>. On attempting it,
+the real obstruction was one level down: <code>contextMul a f b</code> defines its
+coefficient through <code>excise</code>, so <code>contextMul_coeff_middle</code> — which matches only
+the literal shape <code>a ++ w ++ b</code> — never fires on a <em>general</em> <code>m</code>. Every chain
+step needs exactly that.</p>
+<p><code>contextMul_two_coeffEq</code> and <code>contextMul_four_coeffEq</code> evaluate it once and for
+all:</p>
+<p><code>a · (c₁·m₁ + c₂·m₂) · b  =  c₁·(a m₁ b) + c₂·(a m₂ b)</code></p>
+<p>and the four-term counterpart, with <code>context_cancel</code> (<code>a ++ w ++ b = a ++ u ++ b ↔ w = u</code>) underneath. After these, <code>a · (explicit) · b</code> is an explicit element
+again and a chain step is ordinary arithmetic on <code>two</code>/<code>four</code>.</p>
+<p>Both are sorry-free and depend on nothing but the standard three.</p>
+<h3>Two Lean traps recorded, since they cost the attempt</h3>
+<ul>
+<li><code>List.append_cancel_left</code> wants <code>a ++ (w ++ b)</code>, but <code>a ++ w ++ b</code> parses as
+<code>(a ++ w) ++ b</code>. Cancel <strong>right first</strong>, then left:
+<code>List.append_cancel_left (List.append_cancel_right h)</code>. The other order gives a
+type mismatch that reads as if the lemma is wrong for the goal.</li>
+<li><code>rw</code> cannot rewrite a proposition sitting in an <code>if</code> condition — the
+<code>Decidable</code> instance depends on it and the motive fails to typecheck. Use
+<code>simp only [h]</code> with <code>h</code> an <code>Iff</code>; simp handles the instance.</li>
+</ul>
+<h3>Remaining, unchanged in substance</h3>
+<p>The 49-case enumeration (41 pairs admit no length-1 overlap and close by
+contradiction), and the 6 chains — now expressible as arithmetic over <code>two</code>/<code>four</code>
+rather than fights with <code>excise</code>.</p>
+<hr>
+<h2>2026-08-10 (third pass) — the enumeration is proved in Lean</h2>
+<p><code>qSerre_overlap_enumeration</code>: of the 49 ordered rule pairs, exactly <strong>8</strong> admit a
+length-1 overlap, and the theorem names all 8 with their <code>left/overlap/right</code>.
+Sorry-free, <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>This is the half #4927 listed as remaining alongside the chains, and it is an
+<strong>independent cross-check of the Python</strong>: the Lean case analysis and
+<code>qserre_gs_basis_check.py</code> agree both on the count (8) and on which 8.</p>
+<p>The 41 impossible pairs close because a length-1 overlap forces <code>lm₁ = [a,b]</code>,
+<code>lm₂ = [b,c]</code> sharing <code>b</code>, and for those the second letter of <code>lm₁</code> differs from
+the first of <code>lm₂</code>.</p>
+<p><strong>Tactic note worth keeping.</strong> The whole 49-case bash closes with
+<code>obtain ⟨rfl, rfl⟩ := e1 &#x3C;;> simp_all</code> — but only after the <code>rcases</code>/<code>rw</code>/
+<code>simp only</code> prep. Earlier attempts using <code>first | … | …</code> silently <em>accepted</em> a
+branch that simplified a hypothesis without closing the goal (<code>first</code> backtracks
+on error, not on leftover goals), which produced a confusing "unsolved goals
+⊢ False" that looked like a maths failure and was not. Prefer <code>simp_all</code> over a
+<code>first</code>-chain here, or append <code>done</code> to every alternative.</p>
+<h3>Still open</h3>
+<p>The 6 reduction chains (2 of the 8 have literally-zero S-polynomials). The
+bridge (§6) and this enumeration (§5) are both in place, so what remains is the
+per-chain arithmetic.</p>
+<ul>
+<li>Round 79 (<code>lane-e667</code>): Formalized <code>qou-ix9e</code>, <code>qou-lncp</code>, <code>qou-ulfe</code>, <code>qou-znz5</code>, <code>qou-pso0</code> in <code>QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7</code> -> <code>f1e0c5f0a53084f645586bcab55a711f50415015</code>, <code>scriptHash=6f730a2d7a28822fd4184de185390b3fa00ae1e8c3c649430e85284ae55ef0da</code>) in PR <code>litlfred/qou#8430</code> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

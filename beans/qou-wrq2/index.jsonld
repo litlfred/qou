@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wrq2",
+  "dcterms:title": "OPTION: He-4 joint-tower SDP extension — read he4-nu-sdp definition-gate + saturation-obstruction audits FIRST; derive-then-check the Kashaev density prefactor vs Wedderburn multiplicity (honest negative acceptable)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:24:54Z",
+  "dcterms:modified": "2026-08-01T11:23:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wrq2--option-he-4-joint-tower-sdp-extension-read-he4-nu.md"
+  },
+  "dcterms:description": ""
+}

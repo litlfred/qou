@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ≥ 6: the trace's dominant block is two-row — typed Ursell decomposition of its log-weight on ⁶Li/⁷Li (qou-brng remainder after qou-m8f3) (qou-vn6h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vn6h",
+  "dcterms:title": "A ≥ 6: the trace's dominant block is two-row — typed Ursell decomposition of its log-weight on ⁶Li/⁷Li (qou-brng remainder after qou-m8f3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T11:28:36Z",
+  "dcterms:modified": "2026-09-12T12:04:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vn6h--a-6-the-traces-dominant-block-is-two-row-typed-urs.md"
+  },
+  "dcterms:description": "Claimed by branch claude/two-row-dominant-block-a6-2026-09-12 (2026-09-12). Scope: the A ≥ 6 remainder of qou-brng after qou-m8f3 (PR #7200): at 6Li the trace's dominant summand is the two-row block [15,3] whose character is not a ring homomorphism, so PR #7200's letter-product argument (scope (b) at A ≤ 4) does not reach it. This session: all typed clusters (Z,N) with Z+N ≤ 6 (+ 7Li if the path-sum kernel makes n = 21 feasible), live alternating-core word, proton pin, convention D; the dominant summand as the trace defines it; per-block chain-edge additivity at FIXED n across the 7 typed words on 18 strands; typed Ursell inversion to order 6 against uniform-e2 and typed AME targets; a generic-ring Lean lemma on when a Hecke character with mixed sigma-spectrum cannot be letter-multiplicative. Report only; nothing wired.\n\n2026-09-12 RESULT (PR #7211, audit docs/audits/2026-09-12-two-row-dominant-block-a6.md, probe computations/brng_two_row_dominant_block_a6_probe.py, Lean QOU/Mass/MixedSpectrumCharacterNotLetterMultiplicative.lean sorry-free, 5 decls, lean-direct exit 0).\nCLAIM. The trace's dominant summand argmax|y chi| is two-row from A = 5 on (not 6): [12,3] at every A = 5 composition, [15,3] at every A = 6, [18,3] for Z >= 3 and [15,6] for Z <= 2 at A = 7; margins runner-up/dominant 0.71-0.99 (6Li 0.718, 7Li 0.971). Its log-weight is NOT letter-multiplicative: at fixed n exactly 2 of p(n) blocks are chain-edge additive to 1e-40 — the two one-dimensional characters [n] and [1^n] — and the two-row dominant block misses by 0.09-0.10 log units on every mixed composition. Moebius cumulants of log|chi^{[15,3]}| over all 32 interface subsets of the 6Li word: per-edge pp -0.352 / pn -0.516 / nn -0.691; pair cumulants -0.003 (adjacent pp-pp) to -0.070 (every NON-adjacent pp-nn, 22x the adjacent one — non-local); triples/quadruples +0.02..+0.18; quintuple -0.235. Sums (binding sign, E0 x): edges +10.89 MeV, pairs +1.79, order>=3 -5.30 ⇒ net connected -3.50 MeV at 6Li; -3.62 MeV at 7Li (block [18,3], pairs +3.11, higher -6.73). Controls: one-row block and full trace cumulants <= 4e-50; full-trace per-edge = ln z_D. AME shortfall beyond E0.dL is +23.5 (6Li) / +27.8 MeV (7Li); B/A of the dominant summand rises 0.98, 1.26, 1.43, 1.63 at A = 4..7 with no plateau vs AME 4.1-7.1.\nSCOPE. (b) the #7200 one-row argument does not extend past A = 4 — invariant: mixedSpectrum_not_rightLetterMultiplicative (a character with both Hecke eigenvalues admits no per-letter factor) + measured two-row dominance at 5 <= A <= 7. (a) the two-row dominant summand's connected content, alone, is anti-binding and ~7x too small for the shortfall; not an exclusion of a two-row block from a multi-term closure. Classes B/D untouched. Nothing wired.\nNOTE. The only committed 6Li per-partition cache (chi-lithium-6-h18-at-q0-50dps-matrix-m) is the sign-only wire (pn_split_carried False, qou-sgv5) and differs from the live word by up to 3.3e3 in chi; it is not a provenance check. Also: chi_all_lambda_any defaults to dps=50 regardless of ambient mp.dps (memory TRAP added).\nBean stays in-progress until the witness/gates land; then completed — the question asked was answered (yes, a connected term exists; no, it is not the extensive term). qou-brng stays open (rule 13a).\n\n2026-09-12 close-out: witness 21/21 committed (e5a77b21178), precision-gates run (tree-wide reds only; none of this PR's three files in any detail list; NEW dirty 0, REGRESSED 0; contended audit witnesses reverted per qou-v0t8), branch rebased onto main after #7200 merged. The bean's question — does the two-row dominant block's log-weight carry the extensive term at A >= 6 — is answered (it carries connected terms; they are anti-binding and ~7x too small), so this measurement bean completes. The CONJECTURE it serves (a positive extensive term exists) lives in qou-brng and stays OPEN (rule 13a); nothing here closes it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-vn6h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>A ≥ 6: the trace's dominant block is two-row — typed Ursell decomposition of its log-weight on ⁶Li/⁷Li (qou-brng remainder after qou-m8f3)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vn6h--a-6-the-traces-dominant-block-is-two-row-typed-urs.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vn6h--a-6-the-traces-dominant-block-is-two-row-typed-urs.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vn6h</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T11:28:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-12T12:04:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Claimed by branch claude/two-row-dominant-block-a6-2026-09-12 (2026-09-12). Scope: the A ≥ 6 remainder of qou-brng after qou-m8f3 (PR #7200): at 6Li the trace's dominant summand is the two-row block [15,3] whose character is not a ring homomorphism, so PR #7200's letter-product argument (scope (b) at A ≤ 4) does not reach it. This session: all typed clusters (Z,N) with Z+N ≤ 6 (+ 7Li if the path-sum kernel makes n = 21 feasible), live alternating-core word, proton pin, convention D; the dominant summand as the trace defines it; per-block chain-edge additivity at FIXED n across the 7 typed words on 18 strands; typed Ursell inversion to order 6 against uniform-e2 and typed AME targets; a generic-ring Lean lemma on when a Hecke character with mixed sigma-spectrum cannot be letter-multiplicative. Report only; nothing wired.</p>
+<p>2026-09-12 RESULT (PR #7211, audit docs/audits/2026-09-12-two-row-dominant-block-a6.md, probe computations/brng_two_row_dominant_block_a6_probe.py, Lean QOU/Mass/MixedSpectrumCharacterNotLetterMultiplicative.lean sorry-free, 5 decls, lean-direct exit 0).
+CLAIM. The trace's dominant summand argmax|y chi| is two-row from A = 5 on (not 6): [12,3] at every A = 5 composition, [15,3] at every A = 6, [18,3] for Z >= 3 and [15,6] for Z &#x3C;= 2 at A = 7; margins runner-up/dominant 0.71-0.99 (6Li 0.718, 7Li 0.971). Its log-weight is NOT letter-multiplicative: at fixed n exactly 2 of p(n) blocks are chain-edge additive to 1e-40 — the two one-dimensional characters [n] and [1^n] — and the two-row dominant block misses by 0.09-0.10 log units on every mixed composition. Moebius cumulants of log|chi^{[15,3]}| over all 32 interface subsets of the 6Li word: per-edge pp -0.352 / pn -0.516 / nn -0.691; pair cumulants -0.003 (adjacent pp-pp) to -0.070 (every NON-adjacent pp-nn, 22x the adjacent one — non-local); triples/quadruples +0.02..+0.18; quintuple -0.235. Sums (binding sign, E0 x): edges +10.89 MeV, pairs +1.79, order>=3 -5.30 ⇒ net connected -3.50 MeV at 6Li; -3.62 MeV at 7Li (block [18,3], pairs +3.11, higher -6.73). Controls: one-row block and full trace cumulants &#x3C;= 4e-50; full-trace per-edge = ln z_D. AME shortfall beyond E0.dL is +23.5 (6Li) / +27.8 MeV (7Li); B/A of the dominant summand rises 0.98, 1.26, 1.43, 1.63 at A = 4..7 with no plateau vs AME 4.1-7.1.
+SCOPE. (b) the #7200 one-row argument does not extend past A = 4 — invariant: mixedSpectrum_not_rightLetterMultiplicative (a character with both Hecke eigenvalues admits no per-letter factor) + measured two-row dominance at 5 &#x3C;= A &#x3C;= 7. (a) the two-row dominant summand's connected content, alone, is anti-binding and ~7x too small for the shortfall; not an exclusion of a two-row block from a multi-term closure. Classes B/D untouched. Nothing wired.
+NOTE. The only committed 6Li per-partition cache (chi-lithium-6-h18-at-q0-50dps-matrix-m) is the sign-only wire (pn_split_carried False, qou-sgv5) and differs from the live word by up to 3.3e3 in chi; it is not a provenance check. Also: chi_all_lambda_any defaults to dps=50 regardless of ambient mp.dps (memory TRAP added).
+Bean stays in-progress until the witness/gates land; then completed — the question asked was answered (yes, a connected term exists; no, it is not the extensive term). qou-brng stays open (rule 13a).</p>
+<p>2026-09-12 close-out: witness 21/21 committed (e5a77b21178), precision-gates run (tree-wide reds only; none of this PR's three files in any detail list; NEW dirty 0, REGRESSED 0; contended audit witnesses reverted per qou-v0t8), branch rebased onto main after #7200 merged. The bean's question — does the two-row dominant block's log-weight carry the extensive term at A >= 6 — is answered (it carries connected terms; they are anti-binding and ~7x too small), so this measurement bean completes. The CONJECTURE it serves (a positive extensive term exists) lives in qou-brng and stays OPEN (rule 13a); nothing here closes it.</p>
+
+</section>
+</body>
+</html>

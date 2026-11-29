@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: no CR / contact / Sasakian source is held OR registered — U — 34 content files, 10 uncited blocks, ContactDistributionRank.lean:91 (qou-iryu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iryu",
+  "dcterms:title": "CITE: no CR / contact / Sasakian source is held OR registered — U — 34 content files, 10 uncited blocks, ContactDistributionRank.lean:91",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T09:04:09Z",
+  "dcterms:modified": "2026-11-28T22:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iryu--cite-no-cr-contact-sasakian-source-is-held-or-regi.md"
+  },
+  "dcterms:description": "**Class U — and this is the strongest absence on the arc: nothing is held AND\nnothing is registered.**\n\n**Measured 2026-09-04, both directions.**\n\n*Library, all four tiers (`INDEX.md`, `summary.json`, `sections/`, `ocr/`):*\n`Sasakian` **0/0**, `Sasaki-Einstein` and `Sasaki–Einstein` **0/0**,\n`CR manifold` / `CR structure` / `CR-manifold` **0/0**, `7-manifold` /\n`seven-manifold` **0/0**, `quaternionic contact` **0/0**, `quaternionic-Kähler` /\n`hyperkähler` **0/0**, `G_2 holonomy` / `nearly Kähler` **0/0**, `S^7` **0/0**;\n`pseudoconvex` 1, `exceptional holonomy` 1. `INDEX.md` returns **0** rows for any\nof them. (Bare `sasaki` matches 5 section files — **all surnames in\nbibliographies**. Grep `Sasakian`, not `Sasaki`.)\n\n*`references.ts`, 828 entries:* **zero** CR-geometry, contact-geometry, Sasakian,\npseudohermitian, Webster-metric or Tanaka sources. No `blair`, `boyer`, `galicki`,\n`dragomir`, `tomassini`, `geiges`, `tanaka`, `webster`, `fefferman`, `jerison`.\n(`webster-williamson-2014-markov` is a Markov-chain paper, unrelated.)\n\n**Against a corpus that uses the vocabulary in 34 `content/` files.** The blocks\nthat build the layer carry **no `cites` field at all**:\n`models-of-qous/ale`, `models-of-qous/calabi-yau`, `models-of-qous/instanton`,\n`models-of-qous/self-dual-curvature`, `quantum-observable-universes/levi-generalisation`,\n`brings-surface/defect-legendrian-knot`, `brings-surface/brings-qou-4tuple`,\n`quantum-observable-universes/c-quantum-universe`,\n`quantum-observable-universes/archimedean-realisations`,\n`brings-surface/brings-qou-axiom-map`.\n\n**Where it bites hardest.**\n`folio/quantum-observable-universe/lean/QOU/Eightfold/ContactDistributionRank.lean:91`\ndefers explicitly — *\"that is a cited fact about contact geometry, not something\n[proved here]\"* — and the file carries **zero `-- Ref:` lines**. That file is the\nformal backbone of the CR-dimension decision\n(`docs/audits/2026-09-04-the-cr-dimension-decision-full-context.md`), i.e. of a\nlive modelling decision with a 23-block / 90-consumer blast radius.\n\n**Named works, cheapest first.** The fact actually being deferred to is\nelementary — Darboux, `dim M = 2n+1`, `rank_ℝ H = 2n` for hypersurface type —\nso the cheapest adequate source is not the big monograph:\n\n1. **Blair, D. E., *Riemannian Geometry of Contact and Symplectic Manifolds*,\n   Birkhäuser Progress in Mathematics 203, 2nd ed. 2010** — Ch. 3 covers contact\n   structures, `dim = 2n+1`, the Reeb field and the almost-complex structure on\n   the distribution. This alone closes `ContactDistributionRank.lean:91`.\n2. **Dragomir, S. & Tomassini, G., *Differential Geometry and Analysis on CR\n   Manifolds*, Birkhäuser Progress in Mathematics 246, 2006** — the\n   pseudohermitian / Webster-metric / Levi-form package the corpus uses by name\n   (`L_Θ = −i dΘ|_H`, signature `(r,s)`, strict pseudoconvexity).\n3. **Boyer, C. P. & Galicki, K., *Sasakian Geometry*, Oxford Mathematical\n   Monographs, OUP 2008** — needed only if the 5- or 7-dimensional Sasakian route\n   (`docs/audits/2026-09-04-contact-distribution-complex-rank-and-dimension-seven.md`\n   §2.4) is pursued.\n\n**Two of the three are books, so \"upload\" may mean \"register with ISBN/DOI and no\nPDF\"** — which is a legitimate outcome here and is what `fulton-harris1991` and\n`ratcliffe` already do. The point is that *nothing at all* currently stands behind\nthe layer.\n\n**Path 6 is empty too:** `Levi distribution`, `ker Θ`, `contact distribution`,\n`Levi form`, `CR complex structure` all return **zero** bean files; `Boyer`,\n`Galicki`, `Dragomir`, `Bryant` return 0. No agent has worked this.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 10 (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10180 (6 CR/contact/Sasakian references & 9 uncited blocks wired) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-iryu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: no CR / contact / Sasakian source is held OR registered — U — 34 content files, 10 uncited blocks, ContactDistributionRank.lean:91</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iryu--cite-no-cr-contact-sasakian-source-is-held-or-regi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-iryu--cite-no-cr-contact-sasakian-source-is-held-or-regi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-iryu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:04:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T22:07:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class U — and this is the strongest absence on the arc: nothing is held AND
+nothing is registered.</strong></p>
+<p><strong>Measured 2026-09-04, both directions.</strong></p>
+<p><em>Library, all four tiers (<code>INDEX.md</code>, <code>summary.json</code>, <code>sections/</code>, <code>ocr/</code>):</em>
+<code>Sasakian</code> <strong>0/0</strong>, <code>Sasaki-Einstein</code> and <code>Sasaki–Einstein</code> <strong>0/0</strong>,
+<code>CR manifold</code> / <code>CR structure</code> / <code>CR-manifold</code> <strong>0/0</strong>, <code>7-manifold</code> /
+<code>seven-manifold</code> <strong>0/0</strong>, <code>quaternionic contact</code> <strong>0/0</strong>, <code>quaternionic-Kähler</code> /
+<code>hyperkähler</code> <strong>0/0</strong>, <code>G_2 holonomy</code> / <code>nearly Kähler</code> <strong>0/0</strong>, <code>S^7</code> <strong>0/0</strong>;
+<code>pseudoconvex</code> 1, <code>exceptional holonomy</code> 1. <code>INDEX.md</code> returns <strong>0</strong> rows for any
+of them. (Bare <code>sasaki</code> matches 5 section files — <strong>all surnames in
+bibliographies</strong>. Grep <code>Sasakian</code>, not <code>Sasaki</code>.)</p>
+<p><em><code>references.ts</code>, 828 entries:</em> <strong>zero</strong> CR-geometry, contact-geometry, Sasakian,
+pseudohermitian, Webster-metric or Tanaka sources. No <code>blair</code>, <code>boyer</code>, <code>galicki</code>,
+<code>dragomir</code>, <code>tomassini</code>, <code>geiges</code>, <code>tanaka</code>, <code>webster</code>, <code>fefferman</code>, <code>jerison</code>.
+(<code>webster-williamson-2014-markov</code> is a Markov-chain paper, unrelated.)</p>
+<p><strong>Against a corpus that uses the vocabulary in 34 <code>content/</code> files.</strong> The blocks
+that build the layer carry <strong>no <code>cites</code> field at all</strong>:
+<code>models-of-qous/ale</code>, <code>models-of-qous/calabi-yau</code>, <code>models-of-qous/instanton</code>,
+<code>models-of-qous/self-dual-curvature</code>, <code>quantum-observable-universes/levi-generalisation</code>,
+<code>brings-surface/defect-legendrian-knot</code>, <code>brings-surface/brings-qou-4tuple</code>,
+<code>quantum-observable-universes/c-quantum-universe</code>,
+<code>quantum-observable-universes/archimedean-realisations</code>,
+<code>brings-surface/brings-qou-axiom-map</code>.</p>
+<p><strong>Where it bites hardest.</strong>
+<code>folio/quantum-observable-universe/lean/QOU/Eightfold/ContactDistributionRank.lean:91</code>
+defers explicitly — <em>"that is a cited fact about contact geometry, not something
+[proved here]"</em> — and the file carries <strong>zero <code>-- Ref:</code> lines</strong>. That file is the
+formal backbone of the CR-dimension decision
+(<code>docs/audits/2026-09-04-the-cr-dimension-decision-full-context.md</code>), i.e. of a
+live modelling decision with a 23-block / 90-consumer blast radius.</p>
+<p><strong>Named works, cheapest first.</strong> The fact actually being deferred to is
+elementary — Darboux, <code>dim M = 2n+1</code>, <code>rank_ℝ H = 2n</code> for hypersurface type —
+so the cheapest adequate source is not the big monograph:</p>
+<ol>
+<li><strong>Blair, D. E., <em>Riemannian Geometry of Contact and Symplectic Manifolds</em>,
+Birkhäuser Progress in Mathematics 203, 2nd ed. 2010</strong> — Ch. 3 covers contact
+structures, <code>dim = 2n+1</code>, the Reeb field and the almost-complex structure on
+the distribution. This alone closes <code>ContactDistributionRank.lean:91</code>.</li>
+<li><strong>Dragomir, S. &#x26; Tomassini, G., <em>Differential Geometry and Analysis on CR
+Manifolds</em>, Birkhäuser Progress in Mathematics 246, 2006</strong> — the
+pseudohermitian / Webster-metric / Levi-form package the corpus uses by name
+(<code>L_Θ = −i dΘ|_H</code>, signature <code>(r,s)</code>, strict pseudoconvexity).</li>
+<li><strong>Boyer, C. P. &#x26; Galicki, K., <em>Sasakian Geometry</em>, Oxford Mathematical
+Monographs, OUP 2008</strong> — needed only if the 5- or 7-dimensional Sasakian route
+(<code>docs/audits/2026-09-04-contact-distribution-complex-rank-and-dimension-seven.md</code>
+§2.4) is pursued.</li>
+</ol>
+<p><strong>Two of the three are books, so "upload" may mean "register with ISBN/DOI and no
+PDF"</strong> — which is a legitimate outcome here and is what <code>fulton-harris1991</code> and
+<code>ratcliffe</code> already do. The point is that <em>nothing at all</em> currently stands behind
+the layer.</p>
+<p><strong>Path 6 is empty too:</strong> <code>Levi distribution</code>, <code>ker Θ</code>, <code>contact distribution</code>,
+<code>Levi form</code>, <code>CR complex structure</code> all return <strong>zero</strong> bean files; <code>Boyer</code>,
+<code>Galicki</code>, <code>Dragomir</code>, <code>Bryant</code> return 0. No agent has worked this.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 10 (<code>c2e3c1fb</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10180 (6 CR/contact/Sasakian references &#x26; 9 uncited blocks wired) (<code>5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

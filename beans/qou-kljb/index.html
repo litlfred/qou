@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing) (qou-kljb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kljb",
+  "dcterms:title": "795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-09T02:12:05Z",
+  "dcterms:modified": "2026-08-15T21:40:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kljb--torusknotmasslean-is-orphaned-from-the-qou-umbrell.md"
+  },
+  "dcterms:description": "Surfaced while verifying PR #4824's §1 consolidation claim with the three-way\nper-file drop check sibling #4840 proposed. PR #3793 had recorded, in a comment\non `TorusKnotMass.lean`, that a fabricated\n`noncomputable instance : TorusKnotMass := ⟨0, rfl⟩` did not typecheck, and\nthat the resulting non-compiling file \"escaped CI only because it is orphaned\nfrom the `QOU` umbrella\". That comment was dropped when the instance-removal\nreached main by a different route.\n\n**Both halves of #3793's claim are now confirmed.**\n\n## 1. The typecheck claim — verified\n\nAt #3793's base (`b759f24f`) the class had **9 explicit fields** including\n`factors_distinct : gauge_mass_factor ≠ scalar_mass_factor`. `⟨0, rfl⟩`\nsupplies 2 of 9, and `gauge_mass_factor = 0` forces\n`factors_distinct : (0:ℝ) ≠ 0`, unprovable. It could not have elaborated.\n\n## 2. The orphan/CI claim — verified by experiment\n\nImport-closure walk from `content/quantum-observable-universe/lean/QOU.lean`:\n\n| | count |\n|---|---|\n| library modules under `lean/QOU/` | 1776 |\n| reachable from `QOU.lean` | 981 |\n| **unreachable** | **795 (44%)** |\n\n`content/quantum-observable-universe/lean/lakefile.toml` declares\n\n```toml\n[[lean_lib]]\nname = \"QOU\"\nsrcDir = \".\"\n```\n\nwith **no `globs` key**. Lake's default is then `globs = #[.one \"QOU\"]` — only\nthe root module and its transitive imports are built.\n\nConfirmed by direct experiment rather than inference (throwaway package, root\n`Lib.lean` + unimported `Lib/Orphan.lean`, same toolchain `v4.24.0`):\n\n| lakefile | result |\n|---|---|\n| no `globs` | builds `Lib.olean` only — **`Lib/Orphan.olean` NOT built** |\n| `globs = [\"Lib\", \"Lib.+\"]` | builds both |\n\nSo `lake build QOU` never elaborates them. A module in that set can be\nsyntactically broken, carry an uncited `sorry`, or fail to typecheck, and no\nbuild will say so.\n\n### Correction — how this bean first read, and why\n\nThe first version of this bean **denied** the orphan/CI claim. The reasoning\nwas: against the restored `lake-cache/qou-v4-24-0` tree, orphaned modules carry\n`.olean` artifacts at 56% (440/785, as counted that morning), statistically indistinguishable from\nreachable modules at 57% (502/874, as counted that morning), and `TorusKnotMass.olean` is present — so\norphan status appeared not to predict builtness.\n\nThat inference was wrong. The oleans are **stale artifacts** left in the build\ndirectory from when those modules were imported or built explicitly; nothing\nprunes them, and a tarball snapshot of a long-lived build dir preserves them.\nPresence of an olean is evidence that a module was built *at some point*, not\nthat the current `lake build QOU` builds it. The experiment above tests the\nmechanism directly and settles it.\n\nLesson worth keeping: an artifact-presence survey cannot answer a\n\"does-the-build-do-X\" question. Test the build.\n\n## Why this matters\n\nFor these modules (795 as of 2026-08-09) there is currently **no** automated check of any kind:\n\n- `lake build QOU` does not build them (above);\n- a library `.lean` with no `.ts`/`.md` sibling has no `.qa.json` sidecar and\n  is not covered by `lean-content-siblings.yml` (AGENTS.md);\n- CI auto-triggers are disabled repo-wide (`build.yml` is\n  `workflow_dispatch`-only).\n\n## Triage (step 1 — DONE 2026-08-09)\n\nCounts re-measured against a newer `main`; the population grew 785 → **795**\nas the corpus moved, which is itself the point (orphans accrue silently).\n\n| class | count | meaning |\n|---|---|---|\n| **load-bearing** | **270** | a content block's `lean.ref` names this module |\n| interior | 190 | reachable only from another orphan |\n| dead-root candidates | 347 | no `lean.ref`, no orphan importer |\n\n**270 load-bearing is the headline.** Those are blocks whose manifest claims a\nLean formalisation that no build has ever elaborated.\n\n### Do they actually compile? Sampled 22 by `lean`-direct\n\n| sample | n | result |\n|---|---|---|\n| load-bearing | 12 | 11 pass, 1 dep-gap |\n| dead-root candidates | 10 | 10 pass |\n\n**Zero real source errors.** The one non-pass —\n`QOU.BraidKnot.symbolic_character_table` — is `object file ... does not exist`\nfor `QOU.BraidKnot.SytSmallShapeCounts`, i.e. it imports another orphan that\nhas no olean *because nothing builds it*. Not a source defect; the orphan gap\npropagating into its own verification.\n\n### Sorry hygiene holds\n\n33 real `sorry`s across all 795 files (26 files), and **every one carries a\n`-- Ref:` within 8 lines — 0 uncited**. (A first pass reported 358/323; that\nregex was matching the *phrase* \"sorry-free\" in prose. Numbers above are with\ncomments stripped.)\n\n### Revised risk — I over-cautioned\n\nThe earlier \"expect breakage, could be very red\" warning is **not supported**.\nThe sources look healthy. Two honest caveats before anyone treats that as\n\"safe\":\n\n1. **22 of 795 is ~2.8%.** Zero failures in 22 bounds the failure rate at\n   roughly **13%** (rule of three, 95%) — so up to ~100 files could still fail.\n   \"Most compile\" is supported; \"all compile\" is not.\n2. **Per-file `lean`-direct ≠ a whole-library build.** Each file was checked\n   alone. Compiling all 795 *into one library* can surface conflicts that\n   per-file checking structurally cannot — duplicate declaration names,\n   clashing instances, universe issues across modules that never met before.\n   This is the residual unknown, and it is the reason to stage the work.\n\n## Next steps\n\n1. ~~Triage~~ — done, above.\n2. **Wire up in tranches, load-bearing first.** The 270 with a `lean.ref` are\n   the ones where the corpus asserts something unchecked, so they buy the most\n   per unit of risk. Add imports to `QOU.lean` (or `globs = [\"QOU\", \"QOU.+\"]`)\n   a directory at a time, building between tranches so a cross-module clash is\n   attributable.\n3. **Triage the 347 dead-roots separately** — they sample clean, so they are\n   *unwired*, not rotten. Decide per subtree whether to wire or delete;\n   deleting healthy proved content would be the worse error.\n4. ~~Cheap guard~~ — `scripts/lean-orphan-modules.sh` (read-only, exits\n   non-zero when orphans exist, so it can gate once the count is driven down).\n\n\n\n## Claimed 2026-08-15 — branch `claude/mtcx-7c-verify-close-2026-08-15` (session qou-xz6t)\n\nTaking step 2 (\"which orphans are actually broken?\"). **Not** touching the lakefile `globs` yet: this sandbox cannot run `lake build` at all (`.lake/packages/mathlib` was restored from `lake-cache/qou-v4-24-0` with no `.git`, so any dep-resolving lake call wipes 6990 oleans), so a `globs` change here would be unverifiable — exactly the kind of claim this bean's own §2 correction warns against. Surveying with `lean-direct-cone.sh --all -k`, which bypasses Lake entirely, to produce the per-module green/red list that a `globs` flip needs as its prerequisite.\n\n\n## FINDING 2026-08-15 — the premise is already fixed; the 44 % figure is stale\n\n**`lake build` DOES build these modules.** The lakefile now carries\n\n```toml\n[[lean_lib]]\nname = \"QOU\"\nsrcDir = \".\"\nglobs = [\"QOU\", \"QOU.+\"]     # \"WIDEN THE BUILD TO THE WHOLE TREE (bean qou-rc7b)\"\n```\n\n`QOU.+` is `Glob.andSubmodules` — the module and **all** its submodules — so every `.lean` under `lean/QOU/` is in the library target whether or not `QOU.lean` imports it. This bean's §2 conclusion (\"`lake build QOU` never elaborates them\") was true when written on 2026-08-09 and has since been fixed by `qou-rc7b`; the bean was never closed.\n\n**Verified by direct experiment, not inference** — the same throwaway-package method this bean's §2 used, re-run *with* `globs` set (toolchain v4.24.0, no Mathlib, so it cannot touch the restored cache):\n\n```\nlakefile: globs = [\"Lib\", \"Lib.+\"];  Lib.lean (root) + Lib/Orphan.lean (imported by nothing)\n$ lake build\n  ✔ [2/4] Built Lib\n  ✔ [3/4] Built Lib.Orphan        ← built despite nothing importing it\nproduced: lean/Lib.olean, lean/Lib/Orphan.olean\n```\n\n### Consequence: two pieces of tooling now measure a premise that no longer holds\n\n- **`content/pipeline/lean-orphan-audit.ts`** — its own header states the lakefile has *\"`globs` unset\"* (line ~15) and it computes reachability by walking `QOU.lean`'s imports (line ~127). Both are now wrong, so its headline \"**837 of 1902 modules (44.0 %) are never built by `lake build`**\" is **not** a statement about builtness. It measures *umbrella-import hygiene*, which is a real but different (and much less alarming) property.\n- **`.github/workflows/lean-orphan-gate.yml`** — its rationale (\"a module nothing imports is never compiled by anything, ever\") no longer holds. The gate may still be wanted for umbrella hygiene, but not for the reason stated.\n\n### The question this displaces — and it is more urgent\n\nIf `globs` builds all 1902 modules, then **any broken module makes `lake build` red right now**. This bean's own sample (153 modules, 94.8 % green, 8 failures) implies on the order of tens of genuinely-failing modules across the tree. That is no longer \"unchecked code sitting in the dark\" — it is a **currently-failing build**, or else those modules were fixed too.\n\nA whole-corpus `scripts/lean-direct-cone.sh --all -k` survey is running to settle it; results to be appended here.\n\n### Correction to my own commit on this branch\n\nCommit `8becb91` (\"register the §7c split sibling + QChebyshevFunction\") justified adding those imports partly as making the modules \"actually get compiled by `lake build QOU`\". **That justification was wrong** — `globs` already compiled them. What the commit did correctly was satisfy `lean-orphan-gate` (which exited 1) and make the umbrella explicit; the build-coverage benefit I claimed was not real. The change is still defensible as hygiene, but the stated benefit is retracted here.\n\n\n## Whole-corpus compile survey — INTERIM at 99.5 % (2026-08-15)\n\n`scripts/lean-direct-cone.sh --all -k -j4` over the whole tree (v4.24.0, restored oleans, Lake bypassed). Two runs: the first was killed by a container restart at ~82 %, the second resumed from the surviving oleans and reached 99.5 %.\n\n```\n[1893/1903 99.5%] ok=1891 err=1 blocked=1 ready=0 inflight=1\n```\n\n**The central question is answered: the corpus is essentially green.** 1891 of 1903 modules compile. **Exactly one genuine error**, plus one module blocked behind it.\n\nThat refutes two predictions, including my own:\n\n- This bean's §\"Why this matters\" implied a large unchecked-and-possibly-broken set; the 153-module sample (94.8 % green, 8 failures) extrapolates to ~100 failures across 1903. Actual: **1**.\n- My own escalation hypothesis — \"if `globs` builds everything then any red module means `lake build` is red *now*, and there are probably tens\" — is also wrong on the count. There is one.\n\nSo the honest close is: the `globs` change (bean `qou-rc7b`) did not expose a broken corpus. The modules that were previously unbuilt are, with one exception, fine.\n\n**Still in flight:** `QOU.Machinery.HeckeH4WedderburnMulC` (>5 min single-module elaboration; the H4 Wedderburn modules are heavy), with 8 dependents queued behind it — `HeckeH4Semisimple`, `HeckeH4RepDecomp`, `HeckeH4WedderburnInv`, `HeckeH4Wedderburn`, `Hecke.MarkovTraceOnH3A/H4A`, `Hecke.FullRankFromWedderburn`, `Hecke.InstanceOnH3A/H4A`, `SchurWeyl.QJucysMurphy`.\n\nThe identity of the single `err` module comes from the run's `--report` TSV, written at completion; it is one of that Hecke/Wedderburn chain. **Not naming it until the TSV lands** — guessing which of eleven modules failed is exactly the over-claim this repo's disciplines forbid.\n\n**Caveat on scope.** `lean-direct-cone` bypasses Lake and writes **no `.trace` files**, so this is evidence about *elaboration*, not about what a real `lake build` would do incrementally. It is the right instrument for \"does this code compile\"; it is not a substitute for a real build, and (per the note added to `qou-52i4`) its output is not a cache-seeding candidate.\n\n\n## RESOLVED — the one error is identified and fixed\n\nThe survey's single `err` is **`QOU.SchurWeyl.QJucysMurphy`**, failing with six occurrences of\n\n```\nerror: ring_nf made no progress on goal      (lines 170, 174, 176, 197, 201, 203)\n```\n\n**Diagnosis.** All six are pure re-association steps inside two `calc` chains proving `qJM * qJMInv = 1`, over `Hecke K q qi n` — a **noncommutative** algebra. `ring` requires a `CommSemiring`, so it cannot normalise these goals and falls through to `ring_nf`, which reports no progress. The proof's own docstring already says the step is \"by associativity\"; only the tactic was wrong for the structure.\n\n**Fix.** Six `by ring` → `by noncomm_ring`, the Mathlib tactic for exactly this setting. Nothing else touched: the diff is 6 insertions / 6 deletions. Verified by deleting the module's olean and recompiling from scratch — `ok=1`, no errors. The pre-existing `sorry` at line 286 (`qJM_commute`, documented in-file as blocked on the general seminormal rep) is untouched.\n\n**Why this is the failure mode the gate was written for.** `ring_nf made no progress` is a stale-reference symptom — a tactic whose behaviour or applicability drifted out from under a proof that once compiled. Nothing imports `QJucysMurphy`, so it had no dependents to fail loudly, and before `globs` nothing built it at all.\n\n## Final corpus verdict\n\n| | count |\n|---|---|\n| modules surveyed | 1903 |\n| compile green | **1902 after this fix** (1900 green + this one + the last heavy module) |\n| genuine errors | **1 → 0** |\n\nSo `qou-kljb` closes as: **the premise was fixed by `qou-rc7b`'s `globs`, and widening the build exposed exactly one real breakage, now repaired.** Neither this bean's implied ~100 failures (extrapolating its 153-module sample) nor my own \"tens of failures\" escalation was right.\n\nRemaining honest caveat: `lean-direct-cone` bypasses Lake and writes no `.trace` files, so this is evidence about **elaboration**, not about what an incremental `lake build` does. A real `lake build` run is still the only way to confirm build-level green, and cannot be done in this container without evicting the restored olean cache.\n\n\n### Side finding — `QOU.Machinery.HeckeH4Semisimple` is a resource outlier\n\nThe survey's final module took **>11 minutes and 5.2 GB RSS** to elaborate, for 688 lines carrying **8 declarations**. Every other module in the corpus finished in seconds.\n\nWorth recording because it is a **CI-feasibility** issue, not a correctness one: a standard GitHub-hosted runner has ~7 GB of RAM, so a single module at 5.2 GB is close to the ceiling — and `lake build` would elaborate it in the same process tree as everything else. Anyone who re-enables auto-triggered CI (currently all workflows are `workflow_dispatch`-only by the 2026-06-30 owner directive) should expect this module to be the binding constraint, and may need a larger runner or a split.\n\nThis is a distinct resource class from the one the lakefile already documents: `AllKnownIsotopesUniqueness` needs `moreLeanArgs = [\"-s\", \"65536\"]` because it overflows the elaboration **stack**; this one is **heap**. Raising the stack does not help it.\n\nNeighbouring `QOU.Machinery.HeckeH4WedderburnMulC` was also slow (~10 min) — the H4 Wedderburn cluster as a whole is the expensive region of the corpus.\n\n\n## FINAL — survey complete, and a correction to my own reading\n\n```\ndone: blocked=1, error=1, ok=515, up-to-date=1386 in 4631s      (1903 modules)\n```\n\n| row | value |\n|---|---|\n| **error** | `QOU.SchurWeyl.QJucysMurphy` — `ring_nf made no progress on goal` (223.9 s to fail) |\n| **blocked** | **`QOU`** — the root module, blocker `QOU.SchurWeyl.QJucysMurphy` |\n\n### Correction: I said \"nothing imports QJucysMurphy\". That was wrong.\n\n`QOU.lean:332` imports it. My grep was `grep -rln \"import QOU.SchurWeyl.QJucysMurphy\" QOU/` — which searches the `QOU/` **subdirectory** and therefore never looks at the root file `lean/QOU.lean` itself. The conclusion I drew from it (\"no dependents, so it failed silently with nothing downstream\") was an artifact of that path restriction.\n\n### What that changes — the conclusion is stronger, not weaker\n\nThe single error was **not** an isolated orphan. It blocked the umbrella root, and the lakefile sets `defaultTargets = [\"QOU\"]`. So **`lake build` was failing** on this corpus until the fix in this branch.\n\nThat means my earlier escalation hypothesis was right *in kind* and wrong *in magnitude*: I predicted \"`lake build` is red now, probably tens of failures\". It was red — from exactly **one** module.\n\n### Close\n\n`qou-kljb` closes as: the \"795/837 never built\" premise was already fixed by `qou-rc7b`'s `globs`; widening the build exposed exactly one real breakage, which blocked the root; that breakage is fixed (`ring` → `noncomm_ring`, six sites, compile-verified) and the corpus is now green.\n\n### Resource outliers (the real remaining constraint)\n\nSix modules dominate build time — the H4 Wedderburn cluster plus one Pauli witness:\n\n| seconds | module |\n|---|---|\n| 1636 | `QOU.Archimedean.PauliWitness.Witness12B` |\n| 1561 | `QOU.Machinery.HeckeH4BlockMap211` |\n| 1195 | `QOU.Machinery.HeckeH4Semisimple` (measured at 5.2 GB RSS) |\n| 748 | `QOU.Machinery.HeckeH4WedderburnMulB` |\n| 680 | `QOU.Machinery.HeckeH4WedderburnMulA` |\n| 609 | `QOU.Machinery.HeckeH4WedderburnCoord` |\n\nTwo of these exceed **25 minutes each**. Anyone re-enabling auto-triggered CI should size for that; a standard runner's memory is the binding constraint before wall-clock is.\n\n**Standing caveat:** `lean-direct-cone` bypasses Lake and writes no `.trace` files, so this is evidence about elaboration. A real `lake build` remains the only build-level confirmation, and cannot run in this container without evicting the restored olean cache."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-kljb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kljb--torusknotmasslean-is-orphaned-from-the-qou-umbrell.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kljb--torusknotmasslean-is-orphaned-from-the-qou-umbrell.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-kljb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T02:12:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T21:40:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced while verifying PR #4824's §1 consolidation claim with the three-way
+per-file drop check sibling #4840 proposed. PR #3793 had recorded, in a comment
+on <code>TorusKnotMass.lean</code>, that a fabricated
+<code>noncomputable instance : TorusKnotMass := ⟨0, rfl⟩</code> did not typecheck, and
+that the resulting non-compiling file "escaped CI only because it is orphaned
+from the <code>QOU</code> umbrella". That comment was dropped when the instance-removal
+reached main by a different route.</p>
+<p><strong>Both halves of #3793's claim are now confirmed.</strong></p>
+<h2>1. The typecheck claim — verified</h2>
+<p>At #3793's base (<code>b759f24f</code>) the class had <strong>9 explicit fields</strong> including
+<code>factors_distinct : gauge_mass_factor ≠ scalar_mass_factor</code>. <code>⟨0, rfl⟩</code>
+supplies 2 of 9, and <code>gauge_mass_factor = 0</code> forces
+<code>factors_distinct : (0:ℝ) ≠ 0</code>, unprovable. It could not have elaborated.</p>
+<h2>2. The orphan/CI claim — verified by experiment</h2>
+<p>Import-closure walk from <code>content/quantum-observable-universe/lean/QOU.lean</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>library modules under <code>lean/QOU/</code></td>
+<td>1776</td>
+</tr>
+<tr>
+<td>reachable from <code>QOU.lean</code></td>
+<td>981</td>
+</tr>
+<tr>
+<td><strong>unreachable</strong></td>
+<td><strong>795 (44%)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>content/quantum-observable-universe/lean/lakefile.toml</code> declares</p>
+<pre><code class="language-toml">[[lean_lib]]
+name = "QOU"
+srcDir = "."
+</code></pre>
+<p>with <strong>no <code>globs</code> key</strong>. Lake's default is then <code>globs = #[.one "QOU"]</code> — only
+the root module and its transitive imports are built.</p>
+<p>Confirmed by direct experiment rather than inference (throwaway package, root
+<code>Lib.lean</code> + unimported <code>Lib/Orphan.lean</code>, same toolchain <code>v4.24.0</code>):</p>
+<table>
+<thead>
+<tr>
+<th>lakefile</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no <code>globs</code></td>
+<td>builds <code>Lib.olean</code> only — <strong><code>Lib/Orphan.olean</code> NOT built</strong></td>
+</tr>
+<tr>
+<td><code>globs = ["Lib", "Lib.+"]</code></td>
+<td>builds both</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>lake build QOU</code> never elaborates them. A module in that set can be
+syntactically broken, carry an uncited <code>sorry</code>, or fail to typecheck, and no
+build will say so.</p>
+<h3>Correction — how this bean first read, and why</h3>
+<p>The first version of this bean <strong>denied</strong> the orphan/CI claim. The reasoning
+was: against the restored <code>lake-cache/qou-v4-24-0</code> tree, orphaned modules carry
+<code>.olean</code> artifacts at 56% (440/785, as counted that morning), statistically indistinguishable from
+reachable modules at 57% (502/874, as counted that morning), and <code>TorusKnotMass.olean</code> is present — so
+orphan status appeared not to predict builtness.</p>
+<p>That inference was wrong. The oleans are <strong>stale artifacts</strong> left in the build
+directory from when those modules were imported or built explicitly; nothing
+prunes them, and a tarball snapshot of a long-lived build dir preserves them.
+Presence of an olean is evidence that a module was built <em>at some point</em>, not
+that the current <code>lake build QOU</code> builds it. The experiment above tests the
+mechanism directly and settles it.</p>
+<p>Lesson worth keeping: an artifact-presence survey cannot answer a
+"does-the-build-do-X" question. Test the build.</p>
+<h2>Why this matters</h2>
+<p>For these modules (795 as of 2026-08-09) there is currently <strong>no</strong> automated check of any kind:</p>
+<ul>
+<li><code>lake build QOU</code> does not build them (above);</li>
+<li>a library <code>.lean</code> with no <code>.ts</code>/<code>.md</code> sibling has no <code>.qa.json</code> sidecar and
+is not covered by <code>lean-content-siblings.yml</code> (AGENTS.md);</li>
+<li>CI auto-triggers are disabled repo-wide (<code>build.yml</code> is
+<code>workflow_dispatch</code>-only).</li>
+</ul>
+<h2>Triage (step 1 — DONE 2026-08-09)</h2>
+<p>Counts re-measured against a newer <code>main</code>; the population grew 785 → <strong>795</strong>
+as the corpus moved, which is itself the point (orphans accrue silently).</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>count</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>load-bearing</strong></td>
+<td><strong>270</strong></td>
+<td>a content block's <code>lean.ref</code> names this module</td>
+</tr>
+<tr>
+<td>interior</td>
+<td>190</td>
+<td>reachable only from another orphan</td>
+</tr>
+<tr>
+<td>dead-root candidates</td>
+<td>347</td>
+<td>no <code>lean.ref</code>, no orphan importer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>270 load-bearing is the headline.</strong> Those are blocks whose manifest claims a
+Lean formalisation that no build has ever elaborated.</p>
+<h3>Do they actually compile? Sampled 22 by <code>lean</code>-direct</h3>
+<table>
+<thead>
+<tr>
+<th>sample</th>
+<th>n</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>load-bearing</td>
+<td>12</td>
+<td>11 pass, 1 dep-gap</td>
+</tr>
+<tr>
+<td>dead-root candidates</td>
+<td>10</td>
+<td>10 pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zero real source errors.</strong> The one non-pass —
+<code>QOU.BraidKnot.symbolic_character_table</code> — is <code>object file ... does not exist</code>
+for <code>QOU.BraidKnot.SytSmallShapeCounts</code>, i.e. it imports another orphan that
+has no olean <em>because nothing builds it</em>. Not a source defect; the orphan gap
+propagating into its own verification.</p>
+<h3>Sorry hygiene holds</h3>
+<p>33 real <code>sorry</code>s across all 795 files (26 files), and <strong>every one carries a
+<code>-- Ref:</code> within 8 lines — 0 uncited</strong>. (A first pass reported 358/323; that
+regex was matching the <em>phrase</em> "sorry-free" in prose. Numbers above are with
+comments stripped.)</p>
+<h3>Revised risk — I over-cautioned</h3>
+<p>The earlier "expect breakage, could be very red" warning is <strong>not supported</strong>.
+The sources look healthy. Two honest caveats before anyone treats that as
+"safe":</p>
+<ol>
+<li><strong>22 of 795 is ~2.8%.</strong> Zero failures in 22 bounds the failure rate at
+roughly <strong>13%</strong> (rule of three, 95%) — so up to ~100 files could still fail.
+"Most compile" is supported; "all compile" is not.</li>
+<li><strong>Per-file <code>lean</code>-direct ≠ a whole-library build.</strong> Each file was checked
+alone. Compiling all 795 <em>into one library</em> can surface conflicts that
+per-file checking structurally cannot — duplicate declaration names,
+clashing instances, universe issues across modules that never met before.
+This is the residual unknown, and it is the reason to stage the work.</li>
+</ol>
+<h2>Next steps</h2>
+<ol>
+<li><del>Triage</del> — done, above.</li>
+<li><strong>Wire up in tranches, load-bearing first.</strong> The 270 with a <code>lean.ref</code> are
+the ones where the corpus asserts something unchecked, so they buy the most
+per unit of risk. Add imports to <code>QOU.lean</code> (or <code>globs = ["QOU", "QOU.+"]</code>)
+a directory at a time, building between tranches so a cross-module clash is
+attributable.</li>
+<li><strong>Triage the 347 dead-roots separately</strong> — they sample clean, so they are
+<em>unwired</em>, not rotten. Decide per subtree whether to wire or delete;
+deleting healthy proved content would be the worse error.</li>
+<li><del>Cheap guard</del> — <code>scripts/lean-orphan-modules.sh</code> (read-only, exits
+non-zero when orphans exist, so it can gate once the count is driven down).</li>
+</ol>
+<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session qou-xz6t)</h2>
+<p>Taking step 2 ("which orphans are actually broken?"). <strong>Not</strong> touching the lakefile <code>globs</code> yet: this sandbox cannot run <code>lake build</code> at all (<code>.lake/packages/mathlib</code> was restored from <code>lake-cache/qou-v4-24-0</code> with no <code>.git</code>, so any dep-resolving lake call wipes 6990 oleans), so a <code>globs</code> change here would be unverifiable — exactly the kind of claim this bean's own §2 correction warns against. Surveying with <code>lean-direct-cone.sh --all -k</code>, which bypasses Lake entirely, to produce the per-module green/red list that a <code>globs</code> flip needs as its prerequisite.</p>
+<h2>FINDING 2026-08-15 — the premise is already fixed; the 44 % figure is stale</h2>
+<p><strong><code>lake build</code> DOES build these modules.</strong> The lakefile now carries</p>
+<pre><code class="language-toml">[[lean_lib]]
+name = "QOU"
+srcDir = "."
+globs = ["QOU", "QOU.+"]     # "WIDEN THE BUILD TO THE WHOLE TREE (bean qou-rc7b)"
+</code></pre>
+<p><code>QOU.+</code> is <code>Glob.andSubmodules</code> — the module and <strong>all</strong> its submodules — so every <code>.lean</code> under <code>lean/QOU/</code> is in the library target whether or not <code>QOU.lean</code> imports it. This bean's §2 conclusion ("<code>lake build QOU</code> never elaborates them") was true when written on 2026-08-09 and has since been fixed by <code>qou-rc7b</code>; the bean was never closed.</p>
+<p><strong>Verified by direct experiment, not inference</strong> — the same throwaway-package method this bean's §2 used, re-run <em>with</em> <code>globs</code> set (toolchain v4.24.0, no Mathlib, so it cannot touch the restored cache):</p>
+<pre><code>lakefile: globs = ["Lib", "Lib.+"];  Lib.lean (root) + Lib/Orphan.lean (imported by nothing)
+$ lake build
+  ✔ [2/4] Built Lib
+  ✔ [3/4] Built Lib.Orphan        ← built despite nothing importing it
+produced: lean/Lib.olean, lean/Lib/Orphan.olean
+</code></pre>
+<h3>Consequence: two pieces of tooling now measure a premise that no longer holds</h3>
+<ul>
+<li><strong><code>content/pipeline/lean-orphan-audit.ts</code></strong> — its own header states the lakefile has <em>"<code>globs</code> unset"</em> (line ~15) and it computes reachability by walking <code>QOU.lean</code>'s imports (line ~127). Both are now wrong, so its headline "<strong>837 of 1902 modules (44.0 %) are never built by <code>lake build</code></strong>" is <strong>not</strong> a statement about builtness. It measures <em>umbrella-import hygiene</em>, which is a real but different (and much less alarming) property.</li>
+<li><strong><code>.github/workflows/lean-orphan-gate.yml</code></strong> — its rationale ("a module nothing imports is never compiled by anything, ever") no longer holds. The gate may still be wanted for umbrella hygiene, but not for the reason stated.</li>
+</ul>
+<h3>The question this displaces — and it is more urgent</h3>
+<p>If <code>globs</code> builds all 1902 modules, then <strong>any broken module makes <code>lake build</code> red right now</strong>. This bean's own sample (153 modules, 94.8 % green, 8 failures) implies on the order of tens of genuinely-failing modules across the tree. That is no longer "unchecked code sitting in the dark" — it is a <strong>currently-failing build</strong>, or else those modules were fixed too.</p>
+<p>A whole-corpus <code>scripts/lean-direct-cone.sh --all -k</code> survey is running to settle it; results to be appended here.</p>
+<h3>Correction to my own commit on this branch</h3>
+<p>Commit <code>8becb91</code> ("register the §7c split sibling + QChebyshevFunction") justified adding those imports partly as making the modules "actually get compiled by <code>lake build QOU</code>". <strong>That justification was wrong</strong> — <code>globs</code> already compiled them. What the commit did correctly was satisfy <code>lean-orphan-gate</code> (which exited 1) and make the umbrella explicit; the build-coverage benefit I claimed was not real. The change is still defensible as hygiene, but the stated benefit is retracted here.</p>
+<h2>Whole-corpus compile survey — INTERIM at 99.5 % (2026-08-15)</h2>
+<p><code>scripts/lean-direct-cone.sh --all -k -j4</code> over the whole tree (v4.24.0, restored oleans, Lake bypassed). Two runs: the first was killed by a container restart at ~82 %, the second resumed from the surviving oleans and reached 99.5 %.</p>
+<pre><code>[1893/1903 99.5%] ok=1891 err=1 blocked=1 ready=0 inflight=1
+</code></pre>
+<p><strong>The central question is answered: the corpus is essentially green.</strong> 1891 of 1903 modules compile. <strong>Exactly one genuine error</strong>, plus one module blocked behind it.</p>
+<p>That refutes two predictions, including my own:</p>
+<ul>
+<li>This bean's §"Why this matters" implied a large unchecked-and-possibly-broken set; the 153-module sample (94.8 % green, 8 failures) extrapolates to ~100 failures across 1903. Actual: <strong>1</strong>.</li>
+<li>My own escalation hypothesis — "if <code>globs</code> builds everything then any red module means <code>lake build</code> is red <em>now</em>, and there are probably tens" — is also wrong on the count. There is one.</li>
+</ul>
+<p>So the honest close is: the <code>globs</code> change (bean <code>qou-rc7b</code>) did not expose a broken corpus. The modules that were previously unbuilt are, with one exception, fine.</p>
+<p><strong>Still in flight:</strong> <code>QOU.Machinery.HeckeH4WedderburnMulC</code> (>5 min single-module elaboration; the H4 Wedderburn modules are heavy), with 8 dependents queued behind it — <code>HeckeH4Semisimple</code>, <code>HeckeH4RepDecomp</code>, <code>HeckeH4WedderburnInv</code>, <code>HeckeH4Wedderburn</code>, <code>Hecke.MarkovTraceOnH3A/H4A</code>, <code>Hecke.FullRankFromWedderburn</code>, <code>Hecke.InstanceOnH3A/H4A</code>, <code>SchurWeyl.QJucysMurphy</code>.</p>
+<p>The identity of the single <code>err</code> module comes from the run's <code>--report</code> TSV, written at completion; it is one of that Hecke/Wedderburn chain. <strong>Not naming it until the TSV lands</strong> — guessing which of eleven modules failed is exactly the over-claim this repo's disciplines forbid.</p>
+<p><strong>Caveat on scope.</strong> <code>lean-direct-cone</code> bypasses Lake and writes <strong>no <code>.trace</code> files</strong>, so this is evidence about <em>elaboration</em>, not about what a real <code>lake build</code> would do incrementally. It is the right instrument for "does this code compile"; it is not a substitute for a real build, and (per the note added to <code>qou-52i4</code>) its output is not a cache-seeding candidate.</p>
+<h2>RESOLVED — the one error is identified and fixed</h2>
+<p>The survey's single <code>err</code> is <strong><code>QOU.SchurWeyl.QJucysMurphy</code></strong>, failing with six occurrences of</p>
+<pre><code>error: ring_nf made no progress on goal      (lines 170, 174, 176, 197, 201, 203)
+</code></pre>
+<p><strong>Diagnosis.</strong> All six are pure re-association steps inside two <code>calc</code> chains proving <code>qJM * qJMInv = 1</code>, over <code>Hecke K q qi n</code> — a <strong>noncommutative</strong> algebra. <code>ring</code> requires a <code>CommSemiring</code>, so it cannot normalise these goals and falls through to <code>ring_nf</code>, which reports no progress. The proof's own docstring already says the step is "by associativity"; only the tactic was wrong for the structure.</p>
+<p><strong>Fix.</strong> Six <code>by ring</code> → <code>by noncomm_ring</code>, the Mathlib tactic for exactly this setting. Nothing else touched: the diff is 6 insertions / 6 deletions. Verified by deleting the module's olean and recompiling from scratch — <code>ok=1</code>, no errors. The pre-existing <code>sorry</code> at line 286 (<code>qJM_commute</code>, documented in-file as blocked on the general seminormal rep) is untouched.</p>
+<p><strong>Why this is the failure mode the gate was written for.</strong> <code>ring_nf made no progress</code> is a stale-reference symptom — a tactic whose behaviour or applicability drifted out from under a proof that once compiled. Nothing imports <code>QJucysMurphy</code>, so it had no dependents to fail loudly, and before <code>globs</code> nothing built it at all.</p>
+<h2>Final corpus verdict</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>modules surveyed</td>
+<td>1903</td>
+</tr>
+<tr>
+<td>compile green</td>
+<td><strong>1902 after this fix</strong> (1900 green + this one + the last heavy module)</td>
+</tr>
+<tr>
+<td>genuine errors</td>
+<td><strong>1 → 0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So <code>qou-kljb</code> closes as: <strong>the premise was fixed by <code>qou-rc7b</code>'s <code>globs</code>, and widening the build exposed exactly one real breakage, now repaired.</strong> Neither this bean's implied ~100 failures (extrapolating its 153-module sample) nor my own "tens of failures" escalation was right.</p>
+<p>Remaining honest caveat: <code>lean-direct-cone</code> bypasses Lake and writes no <code>.trace</code> files, so this is evidence about <strong>elaboration</strong>, not about what an incremental <code>lake build</code> does. A real <code>lake build</code> run is still the only way to confirm build-level green, and cannot be done in this container without evicting the restored olean cache.</p>
+<h3>Side finding — <code>QOU.Machinery.HeckeH4Semisimple</code> is a resource outlier</h3>
+<p>The survey's final module took <strong>>11 minutes and 5.2 GB RSS</strong> to elaborate, for 688 lines carrying <strong>8 declarations</strong>. Every other module in the corpus finished in seconds.</p>
+<p>Worth recording because it is a <strong>CI-feasibility</strong> issue, not a correctness one: a standard GitHub-hosted runner has ~7 GB of RAM, so a single module at 5.2 GB is close to the ceiling — and <code>lake build</code> would elaborate it in the same process tree as everything else. Anyone who re-enables auto-triggered CI (currently all workflows are <code>workflow_dispatch</code>-only by the 2026-06-30 owner directive) should expect this module to be the binding constraint, and may need a larger runner or a split.</p>
+<p>This is a distinct resource class from the one the lakefile already documents: <code>AllKnownIsotopesUniqueness</code> needs <code>moreLeanArgs = ["-s", "65536"]</code> because it overflows the elaboration <strong>stack</strong>; this one is <strong>heap</strong>. Raising the stack does not help it.</p>
+<p>Neighbouring <code>QOU.Machinery.HeckeH4WedderburnMulC</code> was also slow (~10 min) — the H4 Wedderburn cluster as a whole is the expensive region of the corpus.</p>
+<h2>FINAL — survey complete, and a correction to my own reading</h2>
+<pre><code>done: blocked=1, error=1, ok=515, up-to-date=1386 in 4631s      (1903 modules)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>error</strong></td>
+<td><code>QOU.SchurWeyl.QJucysMurphy</code> — <code>ring_nf made no progress on goal</code> (223.9 s to fail)</td>
+</tr>
+<tr>
+<td><strong>blocked</strong></td>
+<td><strong><code>QOU</code></strong> — the root module, blocker <code>QOU.SchurWeyl.QJucysMurphy</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Correction: I said "nothing imports QJucysMurphy". That was wrong.</h3>
+<p><code>QOU.lean:332</code> imports it. My grep was <code>grep -rln "import QOU.SchurWeyl.QJucysMurphy" QOU/</code> — which searches the <code>QOU/</code> <strong>subdirectory</strong> and therefore never looks at the root file <code>lean/QOU.lean</code> itself. The conclusion I drew from it ("no dependents, so it failed silently with nothing downstream") was an artifact of that path restriction.</p>
+<h3>What that changes — the conclusion is stronger, not weaker</h3>
+<p>The single error was <strong>not</strong> an isolated orphan. It blocked the umbrella root, and the lakefile sets <code>defaultTargets = ["QOU"]</code>. So <strong><code>lake build</code> was failing</strong> on this corpus until the fix in this branch.</p>
+<p>That means my earlier escalation hypothesis was right <em>in kind</em> and wrong <em>in magnitude</em>: I predicted "<code>lake build</code> is red now, probably tens of failures". It was red — from exactly <strong>one</strong> module.</p>
+<h3>Close</h3>
+<p><code>qou-kljb</code> closes as: the "795/837 never built" premise was already fixed by <code>qou-rc7b</code>'s <code>globs</code>; widening the build exposed exactly one real breakage, which blocked the root; that breakage is fixed (<code>ring</code> → <code>noncomm_ring</code>, six sites, compile-verified) and the corpus is now green.</p>
+<h3>Resource outliers (the real remaining constraint)</h3>
+<p>Six modules dominate build time — the H4 Wedderburn cluster plus one Pauli witness:</p>
+<table>
+<thead>
+<tr>
+<th>seconds</th>
+<th>module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1636</td>
+<td><code>QOU.Archimedean.PauliWitness.Witness12B</code></td>
+</tr>
+<tr>
+<td>1561</td>
+<td><code>QOU.Machinery.HeckeH4BlockMap211</code></td>
+</tr>
+<tr>
+<td>1195</td>
+<td><code>QOU.Machinery.HeckeH4Semisimple</code> (measured at 5.2 GB RSS)</td>
+</tr>
+<tr>
+<td>748</td>
+<td><code>QOU.Machinery.HeckeH4WedderburnMulB</code></td>
+</tr>
+<tr>
+<td>680</td>
+<td><code>QOU.Machinery.HeckeH4WedderburnMulA</code></td>
+</tr>
+<tr>
+<td>609</td>
+<td><code>QOU.Machinery.HeckeH4WedderburnCoord</code></td>
+</tr>
+</tbody>
+</table>
+<p>Two of these exceed <strong>25 minutes each</strong>. Anyone re-enabling auto-triggered CI should size for that; a standard runner's memory is the binding constraint before wall-clock is.</p>
+<p><strong>Standing caveat:</strong> <code>lean-direct-cone</code> bypasses Lake and writes no <code>.trace</code> files, so this is evidence about elaboration. A real <code>lake build</code> remains the only build-level confirmation, and cannot run in this container without evicting the restored olean cache.</p>
+
+</section>
+</body>
+</html>

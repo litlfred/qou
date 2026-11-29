@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAP: checkout -B from origin/main silently discards beans committed on the old branch (qou-keu7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-keu7",
+  "dcterms:title": "TRAP: checkout -B from origin/main silently discards beans committed on the old branch",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T10:41:27Z",
+  "dcterms:modified": "2026-10-04T15:15:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-keu7--trap-checkout-b-from-originmain-silently-discards.md"
+  },
+  "dcterms:description": "## TRAP — measured, 2026-08-30, cost: two beans lost from main for ~40 minutes\n\nThe AGENTS.md merged-PR rule says to restart the designated branch from the\nlatest default branch:\n\n    git checkout -B <branch> origin/<default>\n\nThat is correct for CODE and **destructive for `.beans/`**, because a bean\ncommitted on the old branch but not yet merged is a TRACKED file absent from\n`main`, so the checkout DELETES it from the worktree with no warning. It is not\nan untracked file and it is not stashed; it is simply gone from the tree, and\n`git status` afterwards is clean, which is what makes it invisible.\n\n## What it cost here\n\nTwo bean files, both written and pushed on `claude/bring-surface-categorical-trace-wtrwtb`\nat `9b8409bf2a9`, never merged, then erased from the worktree by a restart:\n\n| bean | on main after the restart | actual state |\n|---|---|---|\n| `qou-jr5r` | 3495 bytes, `status: todo` | should be 7159 bytes, `scrapped` |\n| `qou-s3zd` | **absent** | created, later `completed` |\n\n`qou-jr5r` is the one that bites: main carried my FALSE finding as an open,\nhigh-priority item, with the retraction stranded on an unmerged branch. A\nsibling reading main would have found a live bug report for a defect that does\nnot exist. (It had already cost a wrong comment on PR #6162, corrected there.)\n\n## The second-order failure, which is the real lesson\n\nThe next commit was `git add -A && git commit` on the new branch. It landed\n**two files** — the ledger and the audit JSON — and no `.beans/` at all,\nbecause there was nothing left to stage. `git add -A` cannot re-add a file the\ncheckout removed. So the merged PR #6177 cites `qou-s3zd` in its commit message\nand body while that bean exists nowhere on main, and my own `beans update\nqou-s3zd --status completed` earlier in that same command chain wrote a body\nthat was never committed and had to be reconstructed by hand.\n\n**`git add -A` looks like a safety net and is not one.** It stages what is in\nthe worktree; it says nothing about what the worktree lost.\n\n## Detection\n\n    git log --oneline origin/main..<old-branch-tip>\n\nbefore restarting. Non-empty means unmerged work. The stop-hook's \"N unpushed\ncommits\" DOES fire, but it reports against the stale remote branch pointer, so\nthe count is dominated by main's own commits (36 here, of which 1 was mine) and\nreads as noise.\n\nSharper: `git merge-base --is-ancestor <old-remote-tip> HEAD`. Exit 1 means the\nold tip carries something main does not. That is the check that found this.\n\n## Fix\n\nLand the beans BEFORE restarting the branch, or cherry-pick the bean commit\nonto the new branch immediately after. Recovery here was\n`git checkout <old-tip> -- .beans/<files>` onto a fresh branch off main, plus\nrewriting the `completed` body that was never committed anywhere.\n\nWorth considering as a guard: warn when `checkout -B`/`switch -C` would drop\n`.beans/` files present on the outgoing branch and absent from the target —\nsame family as `scripts/precommit-ledger-shrink-warn.sh`, and the same\nunderlying hazard (an agent-authored record with no producer, silently lost).\n\n\n## Recovered 2026-09-06 from a duplicate-ID file (`qou-keu7--trap-checkout-b-from-originmain-silently-discard.md`, no front matter; merged here and deleted)\n\n## Guarded 2026-09-04 — the detection is now a hook, not a paragraph\n\nThis bean recorded a sharp detection rule and nothing ran it. That is the same\nfinding [`precommit-bean-id-warn.sh`](../scripts/precommit-bean-id-warn.sh)\nstates one directory over about `check-beans.sh`: **a gate nobody invokes is\ndocumentation.** Six PreToolUse warn hooks now exist; this is the sixth.\n\n[`scripts/prebranch-bean-loss-warn.sh`](../scripts/prebranch-bean-loss-warn.sh)\nfires on a branch-creation tool call that names an explicit base, and prints the\nbeans that would vanish, the beans that would revert, and the recovery command\nwith the current sha already filled in.\n\n### Two design choices worth keeping\n\n**It matches `-b` as well as `-B`.** This bean names `checkout -B`, but `-B` is\nnot what does the damage — *moving the worktree to a commit lacking files HEAD\nhas* is. Plain `git checkout -b <new> origin/main` from a branch carrying\nunmerged beans loses them identically, and that is the far more common shape in\npractice: this session alone created five branches that way. A branch created\nwith **no** explicit base cannot lose anything and is ignored.\n\n**It reports ADDED and MODIFIED separately.** An added bean *vanishes*; a\nmodified one silently *reverts to the base's version*, which is the subtler half\nand is exactly what happened to `qou-jr5r` — main kept the stale `todo` body\nwhile the retraction sat unmerged. A guard that only counted deletions would\nhave missed it.\n\n### Verified four ways\n\n- `--selftest` builds a throwaway repo and asserts all four behaviours: added\n  bean reported, modified bean reported as a revert, silent on a branch with no\n  bean delta, silent (not erroring) on an unknown base ref.\n- Argument parsing checked on five realistic command strings, including the two\n  that must **not** fire (`checkout -b` with no base, `git commit`).\n- Fired against a real branch of this session and correctly named the single\n  bean that would vanish, with the recovery sha.\n- Silent on a control branch carrying no bean delta.\n\n### It demonstrated the trap on itself\n\nWhile testing, checking out another branch to reach a bean-carrying HEAD\n**removed the guard script from the worktree** — it was committed on its own\nbranch and absent from the target — so the real-world case had to be re-run from\na copy outside the repo. Exactly the mechanism this bean documents, met while\nbuilding the thing that warns about it.\n\n### What it does NOT do\n\nIt warns; it never blocks (always exits 0), per the posture the owner chose for\nthe precision hook on 2026-08-25 — warn-on-commit, push-side block offered and\ndeclined. Do not upgrade it without asking. And it covers `.beans/` only:\n**any** tracked file committed on an unmerged branch is lost the same way by the\nsame checkout. Beans are singled out because they are the case that has actually\ncost this repo, and because a lost bean is silent in a way lost code is not — a\nmissing source file breaks a build.\n\n### Follow-up the same session — the first matcher had a false positive\n\nRe-reading the guard's own diff adversarially turned up a defect in it. The\nmatcher was a **substring** test, so a command that merely *quotes* the\ninvocation fired it. Measured:\n\n    git commit -m 'docs: explains git checkout -b claude/foo origin/main and why'\n    -> WARNED\n\nand the commit documenting this very guard is exactly such a message. **A guard\nthat cries on the commit describing it is noise, and noise is what gets guards\nignored** — which would have reproduced this bean's own root failure (a check\nthat exists and is not heeded) by a different route.\n\nFixed by matching at a **command position**: split the string on separators\n(`;`, `&&`, `||`, `|`, backtick, `$(`) and require the fragment to *begin* with\n`git checkout|switch`. A quoted mention sits mid-fragment and is skipped. A base\nref that does not resolve now exits early too, so a prose placeholder like\n`origin/<default>` cannot reach the git layer.\n\n**The matcher is now covered by `--selftest`**, which previously exercised only\nthe diff logic. Nine rows: four true positives (`-b`, `-B`, `switch -C`, and a\ncompound `git fetch … && git checkout -b …`) and five that must stay silent\n(no explicit base; the quoted-in-a-commit-message case; a `grep` for the string;\nan `echo` of it; a plain `git commit`). A new class whose selftest does not cover\nit is the trap this session kept finding elsewhere.\n\n### Clarification: git DOES protect uncommitted work\n\nWhile testing, `git checkout` **refused** to switch branches because the guard\nscript had uncommitted edits. That is the boundary of this trap and is worth\nstating plainly: git blocks a checkout that would overwrite *uncommitted*\nchanges. The silent loss happens only for work that is **committed on the branch\nand absent from the target** — which is why it is invisible, and why `git status`\nis clean afterwards.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] trap documented in f-a cat-harness/skills/sdlc/sdlc-core/bean-coordination.md:398 and pickup.md:121"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-keu7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>TRAP: checkout -B from origin/main silently discards beans committed on the old branch</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-keu7--trap-checkout-b-from-originmain-silently-discards.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-keu7--trap-checkout-b-from-originmain-silently-discards.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-keu7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T10:41:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:15:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>TRAP — measured, 2026-08-30, cost: two beans lost from main for ~40 minutes</h2>
+<p>The AGENTS.md merged-PR rule says to restart the designated branch from the
+latest default branch:</p>
+<pre><code>git checkout -B &#x3C;branch> origin/&#x3C;default>
+</code></pre>
+<p>That is correct for CODE and <strong>destructive for <code>.beans/</code></strong>, because a bean
+committed on the old branch but not yet merged is a TRACKED file absent from
+<code>main</code>, so the checkout DELETES it from the worktree with no warning. It is not
+an untracked file and it is not stashed; it is simply gone from the tree, and
+<code>git status</code> afterwards is clean, which is what makes it invisible.</p>
+<h2>What it cost here</h2>
+<p>Two bean files, both written and pushed on <code>claude/bring-surface-categorical-trace-wtrwtb</code>
+at <code>9b8409bf2a9</code>, never merged, then erased from the worktree by a restart:</p>
+<table>
+<thead>
+<tr>
+<th>bean</th>
+<th>on main after the restart</th>
+<th>actual state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qou-jr5r</code></td>
+<td>3495 bytes, <code>status: todo</code></td>
+<td>should be 7159 bytes, <code>scrapped</code></td>
+</tr>
+<tr>
+<td><code>qou-s3zd</code></td>
+<td><strong>absent</strong></td>
+<td>created, later <code>completed</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>qou-jr5r</code> is the one that bites: main carried my FALSE finding as an open,
+high-priority item, with the retraction stranded on an unmerged branch. A
+sibling reading main would have found a live bug report for a defect that does
+not exist. (It had already cost a wrong comment on PR #6162, corrected there.)</p>
+<h2>The second-order failure, which is the real lesson</h2>
+<p>The next commit was <code>git add -A &#x26;&#x26; git commit</code> on the new branch. It landed
+<strong>two files</strong> — the ledger and the audit JSON — and no <code>.beans/</code> at all,
+because there was nothing left to stage. <code>git add -A</code> cannot re-add a file the
+checkout removed. So the merged PR #6177 cites <code>qou-s3zd</code> in its commit message
+and body while that bean exists nowhere on main, and my own <code>beans update qou-s3zd --status completed</code> earlier in that same command chain wrote a body
+that was never committed and had to be reconstructed by hand.</p>
+<p><strong><code>git add -A</code> looks like a safety net and is not one.</strong> It stages what is in
+the worktree; it says nothing about what the worktree lost.</p>
+<h2>Detection</h2>
+<pre><code>git log --oneline origin/main..&#x3C;old-branch-tip>
+</code></pre>
+<p>before restarting. Non-empty means unmerged work. The stop-hook's "N unpushed
+commits" DOES fire, but it reports against the stale remote branch pointer, so
+the count is dominated by main's own commits (36 here, of which 1 was mine) and
+reads as noise.</p>
+<p>Sharper: <code>git merge-base --is-ancestor &#x3C;old-remote-tip> HEAD</code>. Exit 1 means the
+old tip carries something main does not. That is the check that found this.</p>
+<h2>Fix</h2>
+<p>Land the beans BEFORE restarting the branch, or cherry-pick the bean commit
+onto the new branch immediately after. Recovery here was
+<code>git checkout &#x3C;old-tip> -- .beans/&#x3C;files></code> onto a fresh branch off main, plus
+rewriting the <code>completed</code> body that was never committed anywhere.</p>
+<p>Worth considering as a guard: warn when <code>checkout -B</code>/<code>switch -C</code> would drop
+<code>.beans/</code> files present on the outgoing branch and absent from the target —
+same family as <code>scripts/precommit-ledger-shrink-warn.sh</code>, and the same
+underlying hazard (an agent-authored record with no producer, silently lost).</p>
+<h2>Recovered 2026-09-06 from a duplicate-ID file (<code>qou-keu7--trap-checkout-b-from-originmain-silently-discard.md</code>, no front matter; merged here and deleted)</h2>
+<h2>Guarded 2026-09-04 — the detection is now a hook, not a paragraph</h2>
+<p>This bean recorded a sharp detection rule and nothing ran it. That is the same
+finding <a href="../scripts/precommit-bean-id-warn.sh"><code>precommit-bean-id-warn.sh</code></a>
+states one directory over about <code>check-beans.sh</code>: <strong>a gate nobody invokes is
+documentation.</strong> Six PreToolUse warn hooks now exist; this is the sixth.</p>
+<p><a href="../scripts/prebranch-bean-loss-warn.sh"><code>scripts/prebranch-bean-loss-warn.sh</code></a>
+fires on a branch-creation tool call that names an explicit base, and prints the
+beans that would vanish, the beans that would revert, and the recovery command
+with the current sha already filled in.</p>
+<h3>Two design choices worth keeping</h3>
+<p><strong>It matches <code>-b</code> as well as <code>-B</code>.</strong> This bean names <code>checkout -B</code>, but <code>-B</code> is
+not what does the damage — <em>moving the worktree to a commit lacking files HEAD
+has</em> is. Plain <code>git checkout -b &#x3C;new> origin/main</code> from a branch carrying
+unmerged beans loses them identically, and that is the far more common shape in
+practice: this session alone created five branches that way. A branch created
+with <strong>no</strong> explicit base cannot lose anything and is ignored.</p>
+<p><strong>It reports ADDED and MODIFIED separately.</strong> An added bean <em>vanishes</em>; a
+modified one silently <em>reverts to the base's version</em>, which is the subtler half
+and is exactly what happened to <code>qou-jr5r</code> — main kept the stale <code>todo</code> body
+while the retraction sat unmerged. A guard that only counted deletions would
+have missed it.</p>
+<h3>Verified four ways</h3>
+<ul>
+<li><code>--selftest</code> builds a throwaway repo and asserts all four behaviours: added
+bean reported, modified bean reported as a revert, silent on a branch with no
+bean delta, silent (not erroring) on an unknown base ref.</li>
+<li>Argument parsing checked on five realistic command strings, including the two
+that must <strong>not</strong> fire (<code>checkout -b</code> with no base, <code>git commit</code>).</li>
+<li>Fired against a real branch of this session and correctly named the single
+bean that would vanish, with the recovery sha.</li>
+<li>Silent on a control branch carrying no bean delta.</li>
+</ul>
+<h3>It demonstrated the trap on itself</h3>
+<p>While testing, checking out another branch to reach a bean-carrying HEAD
+<strong>removed the guard script from the worktree</strong> — it was committed on its own
+branch and absent from the target — so the real-world case had to be re-run from
+a copy outside the repo. Exactly the mechanism this bean documents, met while
+building the thing that warns about it.</p>
+<h3>What it does NOT do</h3>
+<p>It warns; it never blocks (always exits 0), per the posture the owner chose for
+the precision hook on 2026-08-25 — warn-on-commit, push-side block offered and
+declined. Do not upgrade it without asking. And it covers <code>.beans/</code> only:
+<strong>any</strong> tracked file committed on an unmerged branch is lost the same way by the
+same checkout. Beans are singled out because they are the case that has actually
+cost this repo, and because a lost bean is silent in a way lost code is not — a
+missing source file breaks a build.</p>
+<h3>Follow-up the same session — the first matcher had a false positive</h3>
+<p>Re-reading the guard's own diff adversarially turned up a defect in it. The
+matcher was a <strong>substring</strong> test, so a command that merely <em>quotes</em> the
+invocation fired it. Measured:</p>
+<pre><code>git commit -m 'docs: explains git checkout -b claude/foo origin/main and why'
+-> WARNED
+</code></pre>
+<p>and the commit documenting this very guard is exactly such a message. <strong>A guard
+that cries on the commit describing it is noise, and noise is what gets guards
+ignored</strong> — which would have reproduced this bean's own root failure (a check
+that exists and is not heeded) by a different route.</p>
+<p>Fixed by matching at a <strong>command position</strong>: split the string on separators
+(<code>;</code>, <code>&#x26;&#x26;</code>, <code>||</code>, <code>|</code>, backtick, <code>$(</code>) and require the fragment to <em>begin</em> with
+<code>git checkout|switch</code>. A quoted mention sits mid-fragment and is skipped. A base
+ref that does not resolve now exits early too, so a prose placeholder like
+<code>origin/&#x3C;default></code> cannot reach the git layer.</p>
+<p><strong>The matcher is now covered by <code>--selftest</code></strong>, which previously exercised only
+the diff logic. Nine rows: four true positives (<code>-b</code>, <code>-B</code>, <code>switch -C</code>, and a
+compound <code>git fetch … &#x26;&#x26; git checkout -b …</code>) and five that must stay silent
+(no explicit base; the quoted-in-a-commit-message case; a <code>grep</code> for the string;
+an <code>echo</code> of it; a plain <code>git commit</code>). A new class whose selftest does not cover
+it is the trap this session kept finding elsewhere.</p>
+<h3>Clarification: git DOES protect uncommitted work</h3>
+<p>While testing, <code>git checkout</code> <strong>refused</strong> to switch branches because the guard
+script had uncommitted edits. That is the boundary of this trap and is worth
+stating plainly: git blocks a checkout that would overwrite <em>uncommitted</em>
+changes. The silent loss happens only for work that is <strong>committed on the branch
+and absent from the target</strong> — which is why it is invisible, and why <code>git status</code>
+is clean afterwards.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] trap documented in f-a cat-harness/skills/sdlc/sdlc-core/bean-coordination.md:398 and pickup.md:121</p>
+
+</section>
+</body>
+</html>

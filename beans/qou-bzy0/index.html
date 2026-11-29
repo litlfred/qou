@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three blocks in knots-particles-confinement are unregistered and never render (qou-bzy0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bzy0",
+  "dcterms:title": "Three blocks in knots-particles-confinement are unregistered and never render",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-24T21:01:32Z",
+  "dcterms:modified": "2026-08-24T21:01:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bzy0--three-blocks-in-knots-particles-confinement-are-un.md"
+  },
+  "dcterms:description": "Found while closing qou-1ngr, 2026-08-24.\n\n`content/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts` is the gate: a block whose slug is not in some section's `blocks[]` does not render, and its label does not resolve — any other block that links it fails validation with \"Unresolved uses\".\n\nSweep of the directory (~200 blocks) found exactly two stragglers, both committed and both complete:\n\n  pion-mass-hyperbolic-threshold   (rem:pion-mass-hyperbolic-threshold)\n  antiquark-channel-ledger         (rem:antiquark-channel-ledger, commit c8f1d436098)\n\nConfirmed the hard way: adding `rem:antiquark-channel-ledger` to a new block's uses[] turned validate from \"Valid — 26 issues\" into \"Invalid — 28\", one of them an error. The reference was dropped instead, so rem:gluon-stabiliser-ledger states the volume contrast without linking the sibling remark that makes it.\n\nNot just a registration edit — it needs an ordering decision. `antiquark-channel-ledger.ts` has `uses: [\"rem:pion-mass-hyperbolic-threshold\"]`, and the natural homes are sec:nucleon-derivation (it interprets def:derived-atom, section 2) for the ledger and the meson material (section 12) for the pion remark. Registering them in those spots makes the ledger point forward, which detangler-no-forward-ref will flag. Decide the placement, register both, then restore the cross-link from rem:gluon-stabiliser-ledger.\n\n(The third unregistered slug is gluon-stabiliser-ledger itself, registered as part of qou-1ngr.)\n\n\n## Resolved 2026-08-24 — the detangler picked the order, and it picked against the obvious answer\n\nThe bean framed this as \"decide the placement\", expecting a taste call between\n`sec:nucleon-derivation` (the ledger `interprets: def:derived-atom`) and the\nmeson material. Measured instead, against the same forward-ref metric\n`detangler-no-forward-ref` uses: same-chapter `uses[]` + `interprets` edges\nthat point at a block appearing later.\n\nScored every insertion point for both blocks jointly (the ledger `uses` the\npion remark, so they cannot be placed independently):\n\n    chapter as authored, both unregistered ........... 10 forward refs\n    best achievable with both registered ............. 10   (6 tied placements)\n    the bean's feared placement (ledger §2, pion §12) . 12\n\nSo **both blocks register for free**, and the feared split costs exactly the\ntwo edges the bean predicted — `rem:antiquark-channel-ledger ->\ndef:categorical-meson` and `-> rem:pion-mass-hyperbolic-threshold`.\n\nAll six zero-cost placements put **both** blocks in `sec:categorical-hadrons`.\nAmong the six, exactly one does not split the `meson-scale-independence`\nstatement / calibration / proof triple, so that is the one taken:\n\n    ... meson-scale-independence-proof\n        pion-mass-hyperbolic-threshold\n        antiquark-channel-ledger\n\nThe bean's instinct that the ledger belongs in §2 was reasonable and wrong.\n`interprets` is a dependency, not a location: it says what the block reads\nagainst, and a dependency pointing backward across ten sections is exactly\nwhat it should do.\n\n### The cross-link, restored without laundering\n\n`rem:gluon-stabiliser-ledger` states the volume contrast at line 11 and the\nlink was dropped when the ledger landed. Restored as a **`.md` link only**, not\na `uses[]` entry. The reason is in `checkForeshadowsPointForward`'s docstring:\nmoving a genuine prerequisite into `foreshadows[]` to clear a red is\nlaundering. This is the other case — the gluon ledger is complete without the\nantiquark ledger, and points forward at where the contrast gets worked out.\n`deriveForeshadows` classifies an `.md` ref to a later block as a derived\nforeshadow, and `checkDetanglerNoForwardRef` reads `usesGraph` only, so the\nlink costs nothing and nothing was moved to make it cost nothing.\n\n### Second finding: the gluon ledger's own placement, moved\n\nNot part of this bean, found by running the same scan on it. In §2 it emitted\ntwo forward refs (`-> rem:ilp-solution-count-unwrap` pos 144,\n`-> rem:categorical-proton-properties` pos 158). Scanned: §12 clears both,\nchapter total **10 -> 8**.\n\nThree things decided it over leaving a sibling's fresh placement alone:\n\n1. **No §2 block references it.** Its only two referrers,\n   `categorical-proton-properties` and `categorical-neutron-properties`, are\n   both in §12. It was holding no thread where it sat.\n2. Both blocks it `uses` are in §12.\n3. Ran **all nine** detangler criteria before and after on the five affected\n   blocks. Nothing new appears. `section-band`, `topic-coherence`,\n   `no-dependency-cycle` and `archimedean-wall` pass either way, and\n   `categorical-proton-properties`'s lone `block-tanglement` warn\n   (`-> conj:borromean-quark`, cross-chapter) is identical in both layouts —\n   verified by restoring the original manifest and re-measuring rather than\n   assuming.\n\nRecorded in the manifest at both the old and the new site, with the reason and\nan explicit \"revert if the editorial call outweighs the measurement\". It\noverrides a sibling agent's same-day decision on one signal (`interprets`)\nusing several, so it should be easy to undo if the owner disagrees.\n\n### Residual, not fixed\n\nFour cross-chapter `block-tanglement` warns survive, all inherent to what the\nblocks depend on rather than to where they sit: the gluon ledger to\n`nuclear-interactions` and `predicted-spectra` (3), the antiquark ledger to\n`mass-theory` (1). No within-chapter ordering can reach them."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-bzy0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Three blocks in knots-particles-confinement are unregistered and never render</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bzy0--three-blocks-in-knots-particles-confinement-are-un.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bzy0--three-blocks-in-knots-particles-confinement-are-un.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-bzy0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>—</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T21:01:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T21:01:32Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while closing qou-1ngr, 2026-08-24.</p>
+<p><code>content/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts</code> is the gate: a block whose slug is not in some section's <code>blocks[]</code> does not render, and its label does not resolve — any other block that links it fails validation with "Unresolved uses".</p>
+<p>Sweep of the directory (~200 blocks) found exactly two stragglers, both committed and both complete:</p>
+<p>pion-mass-hyperbolic-threshold   (rem:pion-mass-hyperbolic-threshold)
+antiquark-channel-ledger         (rem:antiquark-channel-ledger, commit c8f1d436098)</p>
+<p>Confirmed the hard way: adding <code>rem:antiquark-channel-ledger</code> to a new block's uses[] turned validate from "Valid — 26 issues" into "Invalid — 28", one of them an error. The reference was dropped instead, so rem:gluon-stabiliser-ledger states the volume contrast without linking the sibling remark that makes it.</p>
+<p>Not just a registration edit — it needs an ordering decision. <code>antiquark-channel-ledger.ts</code> has <code>uses: ["rem:pion-mass-hyperbolic-threshold"]</code>, and the natural homes are sec:nucleon-derivation (it interprets def:derived-atom, section 2) for the ledger and the meson material (section 12) for the pion remark. Registering them in those spots makes the ledger point forward, which detangler-no-forward-ref will flag. Decide the placement, register both, then restore the cross-link from rem:gluon-stabiliser-ledger.</p>
+<p>(The third unregistered slug is gluon-stabiliser-ledger itself, registered as part of qou-1ngr.)</p>
+<h2>Resolved 2026-08-24 — the detangler picked the order, and it picked against the obvious answer</h2>
+<p>The bean framed this as "decide the placement", expecting a taste call between
+<code>sec:nucleon-derivation</code> (the ledger <code>interprets: def:derived-atom</code>) and the
+meson material. Measured instead, against the same forward-ref metric
+<code>detangler-no-forward-ref</code> uses: same-chapter <code>uses[]</code> + <code>interprets</code> edges
+that point at a block appearing later.</p>
+<p>Scored every insertion point for both blocks jointly (the ledger <code>uses</code> the
+pion remark, so they cannot be placed independently):</p>
+<pre><code>chapter as authored, both unregistered ........... 10 forward refs
+best achievable with both registered ............. 10   (6 tied placements)
+the bean's feared placement (ledger §2, pion §12) . 12
+</code></pre>
+<p>So <strong>both blocks register for free</strong>, and the feared split costs exactly the
+two edges the bean predicted — <code>rem:antiquark-channel-ledger -> def:categorical-meson</code> and <code>-> rem:pion-mass-hyperbolic-threshold</code>.</p>
+<p>All six zero-cost placements put <strong>both</strong> blocks in <code>sec:categorical-hadrons</code>.
+Among the six, exactly one does not split the <code>meson-scale-independence</code>
+statement / calibration / proof triple, so that is the one taken:</p>
+<pre><code>... meson-scale-independence-proof
+    pion-mass-hyperbolic-threshold
+    antiquark-channel-ledger
+</code></pre>
+<p>The bean's instinct that the ledger belongs in §2 was reasonable and wrong.
+<code>interprets</code> is a dependency, not a location: it says what the block reads
+against, and a dependency pointing backward across ten sections is exactly
+what it should do.</p>
+<h3>The cross-link, restored without laundering</h3>
+<p><code>rem:gluon-stabiliser-ledger</code> states the volume contrast at line 11 and the
+link was dropped when the ledger landed. Restored as a <strong><code>.md</code> link only</strong>, not
+a <code>uses[]</code> entry. The reason is in <code>checkForeshadowsPointForward</code>'s docstring:
+moving a genuine prerequisite into <code>foreshadows[]</code> to clear a red is
+laundering. This is the other case — the gluon ledger is complete without the
+antiquark ledger, and points forward at where the contrast gets worked out.
+<code>deriveForeshadows</code> classifies an <code>.md</code> ref to a later block as a derived
+foreshadow, and <code>checkDetanglerNoForwardRef</code> reads <code>usesGraph</code> only, so the
+link costs nothing and nothing was moved to make it cost nothing.</p>
+<h3>Second finding: the gluon ledger's own placement, moved</h3>
+<p>Not part of this bean, found by running the same scan on it. In §2 it emitted
+two forward refs (<code>-> rem:ilp-solution-count-unwrap</code> pos 144,
+<code>-> rem:categorical-proton-properties</code> pos 158). Scanned: §12 clears both,
+chapter total <strong>10 -> 8</strong>.</p>
+<p>Three things decided it over leaving a sibling's fresh placement alone:</p>
+<ol>
+<li><strong>No §2 block references it.</strong> Its only two referrers,
+<code>categorical-proton-properties</code> and <code>categorical-neutron-properties</code>, are
+both in §12. It was holding no thread where it sat.</li>
+<li>Both blocks it <code>uses</code> are in §12.</li>
+<li>Ran <strong>all nine</strong> detangler criteria before and after on the five affected
+blocks. Nothing new appears. <code>section-band</code>, <code>topic-coherence</code>,
+<code>no-dependency-cycle</code> and <code>archimedean-wall</code> pass either way, and
+<code>categorical-proton-properties</code>'s lone <code>block-tanglement</code> warn
+(<code>-> conj:borromean-quark</code>, cross-chapter) is identical in both layouts —
+verified by restoring the original manifest and re-measuring rather than
+assuming.</li>
+</ol>
+<p>Recorded in the manifest at both the old and the new site, with the reason and
+an explicit "revert if the editorial call outweighs the measurement". It
+overrides a sibling agent's same-day decision on one signal (<code>interprets</code>)
+using several, so it should be easy to undo if the owner disagrees.</p>
+<h3>Residual, not fixed</h3>
+<p>Four cross-chapter <code>block-tanglement</code> warns survive, all inherent to what the
+blocks depend on rather than to where they sit: the gluon ledger to
+<code>nuclear-interactions</code> and <code>predicted-spectra</code> (3), the antiquark ledger to
+<code>mass-theory</code> (1). No within-chapter ordering can reach them.</p>
+
+</section>
+</body>
+</html>

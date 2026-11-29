@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REFUTED: bypassing WitnessBuilder does not predict raw-float64 dirt — 1 of 84 vs 132 of 957 (qou-1y5d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1y5d",
+  "dcterms:title": "REFUTED: bypassing WitnessBuilder does not predict raw-float64 dirt — 1 of 84 vs 132 of 957",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T08:27:41Z",
+  "dcterms:modified": "2026-09-07T08:28:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1y5d--refuted-bypassing-witnessbuilder-does-not-predict.md"
+  },
+  "dcterms:description": "## What I proposed, and why it is wrong\n\nAt the end of the previous turn I wrote that `qou-x631` \"has now produced three\ndirty witnesses in two days\" and that \"the durable fix is at that epic's probe\ntemplate\". I then found what looked like the mechanism: **all six probes in that\nfamily write their witness with raw `json.dumps` and none uses\n`WitnessBuilder`** — so they never touch `_precision.fmt`, which is exactly why\ntheir floats reached the record.\n\nThat story is coherent, it fits all three cases, and it is **false as a general\nmechanism.** Measured corpus-wide over every `computations/*.py` that writes a\n`*.witness.json` (excluding `_deprecated/`):\n\n| route | producers | with a baselined dirty witness | dirty fields |\n|---|---|---|---|\n| hand-rolled `json.dumps` | 106 | **0** (0.0 %) | **0** |\n| via `WitnessBuilder` | 957 | **132** (13.8 %) | **6,129** |\n\nThe correlation runs the **opposite** way to my hypothesis. Bypassing the\ncanonical builder does not predict dirt; the dirt is overwhelmingly in\nproducers that *do* use it.\n\n## Ruled out as a resolver artifact\n\nThe first table resolves producer→witness by filename stem, which could hide\nhand-rolled producers that name their witness differently. Re-measured by\nreading the **literal witness filename out of each source**: of the 106,\n**84 name their witness as a string literal** (22 build it dynamically), and of\nthose 84 exactly **one** has a baselined dirty witness —\n`derived_masses.py` → `free-neutron-decay.witness.json`, 19 fields.\n\nSo the 0 is real, not a measurement gap. **1 of 84 against 132 of 957.**\n\n## What this means\n\n- **There is no template fix to make.** The three `qou-x631` probes were\n  hand-rolled *and* dirty; that is a property of those three, not of the route.\n  Building a \"producers that bypass WitnessBuilder\" detector would flag 105\n  clean files to catch 1.\n- **`WitnessBuilder` is not a precision guarantee either**, which is the more\n  useful half of this. 132 of its 957 users still write raw float64 — the\n  builder serializes what it is handed, and `fmt` is the author's call at each\n  field. That is consistent with everything drained this session: every fix was\n  at a `float(...)` **call site**, never at the writer.\n- **The existing guard is the right shape and is already wired.**\n  `scripts/precommit-precision-warn.sh` is a `PreToolUse` hook in\n  `.claude/settings.json` (line 44) running the raw-float64 ratchet on\n  witness-touching commits. It is **warn-only by owner ruling (2026-08-25)** —\n  the push-side block was offered and declined. So new dirt landing is the\n  designed behaviour, not a hole.\n\n## The honest residual\n\nThree dirty witnesses from one epic in two days is still a real rate, and I\ndrained them after the fact each time. But the mechanism is not the witness\nwriter, so a structural fix would have to key on something else — and I do not\nhave a candidate that survives measurement. Recording the refutation rather\nthan shipping a detector built on a story that does not hold."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-1y5d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>REFUTED: bypassing WitnessBuilder does not predict raw-float64 dirt — 1 of 84 vs 132 of 957</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1y5d--refuted-bypassing-witnessbuilder-does-not-predict.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1y5d--refuted-bypassing-witnessbuilder-does-not-predict.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1y5d</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T08:27:41Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T08:28:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What I proposed, and why it is wrong</h2>
+<p>At the end of the previous turn I wrote that <code>qou-x631</code> "has now produced three
+dirty witnesses in two days" and that "the durable fix is at that epic's probe
+template". I then found what looked like the mechanism: <strong>all six probes in that
+family write their witness with raw <code>json.dumps</code> and none uses
+<code>WitnessBuilder</code></strong> — so they never touch <code>_precision.fmt</code>, which is exactly why
+their floats reached the record.</p>
+<p>That story is coherent, it fits all three cases, and it is <strong>false as a general
+mechanism.</strong> Measured corpus-wide over every <code>computations/*.py</code> that writes a
+<code>*.witness.json</code> (excluding <code>_deprecated/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>route</th>
+<th>producers</th>
+<th>with a baselined dirty witness</th>
+<th>dirty fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hand-rolled <code>json.dumps</code></td>
+<td>106</td>
+<td><strong>0</strong> (0.0 %)</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>via <code>WitnessBuilder</code></td>
+<td>957</td>
+<td><strong>132</strong> (13.8 %)</td>
+<td><strong>6,129</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The correlation runs the <strong>opposite</strong> way to my hypothesis. Bypassing the
+canonical builder does not predict dirt; the dirt is overwhelmingly in
+producers that <em>do</em> use it.</p>
+<h2>Ruled out as a resolver artifact</h2>
+<p>The first table resolves producer→witness by filename stem, which could hide
+hand-rolled producers that name their witness differently. Re-measured by
+reading the <strong>literal witness filename out of each source</strong>: of the 106,
+<strong>84 name their witness as a string literal</strong> (22 build it dynamically), and of
+those 84 exactly <strong>one</strong> has a baselined dirty witness —
+<code>derived_masses.py</code> → <code>free-neutron-decay.witness.json</code>, 19 fields.</p>
+<p>So the 0 is real, not a measurement gap. <strong>1 of 84 against 132 of 957.</strong></p>
+<h2>What this means</h2>
+<ul>
+<li><strong>There is no template fix to make.</strong> The three <code>qou-x631</code> probes were
+hand-rolled <em>and</em> dirty; that is a property of those three, not of the route.
+Building a "producers that bypass WitnessBuilder" detector would flag 105
+clean files to catch 1.</li>
+<li><strong><code>WitnessBuilder</code> is not a precision guarantee either</strong>, which is the more
+useful half of this. 132 of its 957 users still write raw float64 — the
+builder serializes what it is handed, and <code>fmt</code> is the author's call at each
+field. That is consistent with everything drained this session: every fix was
+at a <code>float(...)</code> <strong>call site</strong>, never at the writer.</li>
+<li><strong>The existing guard is the right shape and is already wired.</strong>
+<code>scripts/precommit-precision-warn.sh</code> is a <code>PreToolUse</code> hook in
+<code>.claude/settings.json</code> (line 44) running the raw-float64 ratchet on
+witness-touching commits. It is <strong>warn-only by owner ruling (2026-08-25)</strong> —
+the push-side block was offered and declined. So new dirt landing is the
+designed behaviour, not a hole.</li>
+</ul>
+<h2>The honest residual</h2>
+<p>Three dirty witnesses from one epic in two days is still a real rate, and I
+drained them after the fact each time. But the mechanism is not the witness
+writer, so a structural fix would have to key on something else — and I do not
+have a candidate that survives measurement. Recording the refutation rather
+than shipping a detector built on a story that does not hold.</p>
+
+</section>
+</body>
+</html>

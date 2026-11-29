@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: sv8b — base vector CLOSED; the residual is sn_isotypic_specht_split (sv8b-step5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sv8b-step5",
+  "dcterms:title": "GAP: sv8b — base vector CLOSED; the residual is sn_isotypic_specht_split",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T09:00:00Z",
+  "dcterms:modified": "2026-08-08T09:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sv8b-step5--gap-the-garnir-annihilation-assembly-is-the-last-piece.md"
+  },
+  "dcterms:description": "## Why this bean exists\n\nAfter #4702 and #4719 merged (2026-08-08), every ingredient of\n`JucysMurphy.seminormalVector_base_exists` is on `main` **except one gluing\nlemma**. This bean states that lemma precisely, because the surrounding\nwrite-ups (bean `sv8b`, the two PR bodies) each describe their own half and\nnone states the residue as a single closed obligation.\n\n`seminormalVector_base_exists` gates **both** `PlancherelSnData` axioms —\naxiom (ii) (`ω = Σc²`) as originally filed, and axiom (i) (`Σ_λ dim² = n!`)\nsince #4710, whose `burnside_proved` residual `sorryAx` traces to\n`JucysMurphy:865` and `SnWedderburnPartitionBridge:234`.\n\n## What is already on main\n\n| Piece | Source |\n|---|---|\n| `jm_polytabloid_split` — the JM action splits into same-column + off-column | pre-existing |\n| `sameColumn_count` — same-column count = `row(s)` (the `−i` half) | #4716 |\n| `offColumn_sum` — off-column sum = `col(s)·e_{T₀}` (the `+j` half) | #4719, **conditional on the annihilation** |\n| `jm_eigen_colSuperstandard` — both halves assembled to the OV eigenvalue | #4719, same hypothesis |\n| `colPattern_smul_of_mem_colStab` — `ρ ∈ colStab t ⟹ colPattern (ρ•t) = colPattern t` | #4702 |\n| `exists_collision_earlier_col` — for `c < c'`, a label `x ≠ s` in column `c` shares `s`'s row | #4702 |\n| `colGarnir_single_column_of_annihilation` — annihilation ⟹ single-column relation | pre-existing |\n| `sum_sign_rep_polytabloid_eq_zero_of_family` — `hfam` ⟹ rep-level annihilation | pre-existing |\n| `mtab_sum_sign_smul_of_eq_zero` — a sign-reversing row transposition ⟹ tabloid sum is 0 | pre-existing |\n\n## The one remaining obligation\n\nDischarge the `hann` hypothesis carried by `offColumn_sum` /\n`jm_eigen_colSuperstandard`: for each `c < (colSuperstandard μ s).2`,\n\n```\n∑ σ ∈ permFixingOutside (insert s (colLabels μ c)),\n    sgn(σ) • Mtab.rep μ σ (polytabloid (colSuperstandard μ)) = 0\n```\n\nRoute — every input exists, nothing new is needed mathematically:\n\n1. Apply `sum_sign_rep_polytabloid_eq_zero_of_family` with\n   `G := permFixingOutside (insert s (colLabels μ c))`. It reduces the goal to\n   `hfam`: for **every** `ρ : colStab T₀`, the tabloid-level sum over `ρ • T₀` vanishes.\n2. Fix `ρ`. Apply `exists_collision_earlier_col` at `t := ρ • T₀`, with `c < c_s`.\n   Its hypothesis `colPattern (ρ•T₀) s = c_s` comes from\n   `colPattern_smul_of_mem_colStab` + `colPattern_colSuperstandard`.\n   This yields `x ≠ s` with `colPattern (ρ•T₀) x = c` and\n   `rowPattern (ρ•T₀) x = rowPattern (ρ•T₀) s`.\n3. Apply `mtab_sum_sign_smul_of_eq_zero` with `τ := Equiv.swap x s`:\n   - `hτ2` — `Equiv.swap_mul_self`\n   - `hτsign` — `Equiv.Perm.sign_swap` (needs `x ≠ s`, from step 2)\n   - `hτrow` — `Specht.mem_rowStab` from the row equality of step 2\n   - `hGclosed` — `G` is closed under right-multiplication by `τ` because both\n     `x` and `s` lie in `insert s (colLabels μ c)`; `x ∈ colLabels μ c` follows\n     from step 2's column equality together with\n     `colPattern_smul_of_mem_colStab` (the column-`c` label set is\n     `colStab`-invariant, i.e. `colLabels_smul_of_mem_colStab`).\n\nThen feed the discharged `hann` into `jm_eigen_colSuperstandard` and close\n`seminormalVector_base_exists` with the two side conjuncts\n(`polytabloid_mem_specht`, and `≠ 0` from standard-basis independence).\n\n## Honest scoping\n\nThis is stated as a **route, not a completed proof**. It has not been attempted\nin Lean. The step that could still bite is (3)'s `hGclosed`: `permFixingOutside`\nis defined by \"fixes everything outside `D`\", and closure under right-multiplication\nby `swap x s` needs both points inside `D` — which the route supplies, but the\nLean bookkeeping around `permFixingOutside`'s membership lemma is where an\nunexpected obligation would appear. Do not record this bean as \"closed pending\ntyping\"; it is open until it elaborates.\n\nBase ring is genuinely `[Field k] [CharZero k]` — the `[CommRing k]` form is\n**false** (contents collide mod `p`). Do not \"generalize\" it.\n\n## Method rule (carry forward)\n\nVerify with `scripts/lean-direct-cone.sh` (recovered on #4730), **not**\n`lake build` — the latter evicts the restored `lake-cache` oleans. The script\npasses `-DautoImplicit=false` to match the lakefiles; an axiom query is only as\ntrustworthy as the olean tree under it (bean `qou-4r5y`).\n\n---\n\n## RESOLVED 2026-08-08 — and this bean's framing was wrong\n\n**Closed.** `seminormalVector_base_exists` is sorry-free:\n`#print axioms` → `[propext, Classical.choice, Quot.sound]`. `JucysMurphy.lean`\nnow has **zero** sorries.\n\n**What this bean got wrong.** It said the Garnir annihilation \"has not been\nattempted in Lean\" and was \"the ONLY piece left\". By the time it was read, the\nannihilation had already landed (`colGarnir_annihilation`,\n`jm_eigen_colSuperstandard'`, both unconditional). What was actually left was\nnever named here:\n\n1. **A type bridge.** `colSuperstandard μ` is a bare `Fin (nOf μ) ≃ μ.cells`;\n   the OV statement quantifies over `StandardYoungTableau μ`. Closed by\n   `ColSuperstandardSYT.colSuperstandardSYT` via the *pre-existing*\n   `sytOfStrict` / `sytToTableau_sytOfStrict`.\n2. **`polytabloid ≠ 0`.** No such lemma existed. It falls out of\n   `standardPolytabloid_linearIndependent .ne_zero`.\n3. **An import inversion.** The statement sat four modules *upstream* of its own\n   proof, so it could not be discharged in place. Fixed by splitting\n   `JucysMurphy.lean` at line 829 into `JucysMurphy` + `JucysMurphyOV`.\n\nThe bean's honest-scoping paragraph flagged `hGclosed` as the risk. It was not\nthe risk; none of the three items above appear in this bean at all.\n\n## The residual — a DIFFERENT and larger obligation\n\nThis bean claimed the base vector gates **both** `PlancherelSnData` axioms. It\ngates them, but it is not the only thing that does. Measured after the fix:\n\n```\n#print axioms OVTopAssembly.sum_numSYT_sq_eq_factorial\n  → [propext, sorryAx, Classical.choice, Quot.sound]\n```\n\nThe surviving `sorryAx` is `sn_isotypic_specht_split`\n(`SnWedderburnPartitionBridge.lean:250`) — the characteristic-0 rational\nWedderburn split of `R[S_n]` indexed by partitions, with the isotypic alignment\nthat sends `C₂` to the block-scalar family. Its own `-- Ref:` says Mathlib does\nnot package this. That is a substantially bigger obligation than the base\nvector was, and it is now the sole blocker on the Plancherel axioms.\n\nNext agent: attack `sn_isotypic_specht_split`, not the OV base vector."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/sv8b-step5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: sv8b — base vector CLOSED; the residual is sn_isotypic_specht_split</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sv8b-step5--gap-the-garnir-annihilation-assembly-is-the-last-piece.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/sv8b-step5--gap-the-garnir-annihilation-assembly-is-the-last-piece.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>sv8b-step5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T09:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T09:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why this bean exists</h2>
+<p>After #4702 and #4719 merged (2026-08-08), every ingredient of
+<code>JucysMurphy.seminormalVector_base_exists</code> is on <code>main</code> <strong>except one gluing
+lemma</strong>. This bean states that lemma precisely, because the surrounding
+write-ups (bean <code>sv8b</code>, the two PR bodies) each describe their own half and
+none states the residue as a single closed obligation.</p>
+<p><code>seminormalVector_base_exists</code> gates <strong>both</strong> <code>PlancherelSnData</code> axioms —
+axiom (ii) (<code>ω = Σc²</code>) as originally filed, and axiom (i) (<code>Σ_λ dim² = n!</code>)
+since #4710, whose <code>burnside_proved</code> residual <code>sorryAx</code> traces to
+<code>JucysMurphy:865</code> and <code>SnWedderburnPartitionBridge:234</code>.</p>
+<h2>What is already on main</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jm_polytabloid_split</code> — the JM action splits into same-column + off-column</td>
+<td>pre-existing</td>
+</tr>
+<tr>
+<td><code>sameColumn_count</code> — same-column count = <code>row(s)</code> (the <code>−i</code> half)</td>
+<td>#4716</td>
+</tr>
+<tr>
+<td><code>offColumn_sum</code> — off-column sum = <code>col(s)·e_{T₀}</code> (the <code>+j</code> half)</td>
+<td>#4719, <strong>conditional on the annihilation</strong></td>
+</tr>
+<tr>
+<td><code>jm_eigen_colSuperstandard</code> — both halves assembled to the OV eigenvalue</td>
+<td>#4719, same hypothesis</td>
+</tr>
+<tr>
+<td><code>colPattern_smul_of_mem_colStab</code> — <code>ρ ∈ colStab t ⟹ colPattern (ρ•t) = colPattern t</code></td>
+<td>#4702</td>
+</tr>
+<tr>
+<td><code>exists_collision_earlier_col</code> — for <code>c &#x3C; c'</code>, a label <code>x ≠ s</code> in column <code>c</code> shares <code>s</code>'s row</td>
+<td>#4702</td>
+</tr>
+<tr>
+<td><code>colGarnir_single_column_of_annihilation</code> — annihilation ⟹ single-column relation</td>
+<td>pre-existing</td>
+</tr>
+<tr>
+<td><code>sum_sign_rep_polytabloid_eq_zero_of_family</code> — <code>hfam</code> ⟹ rep-level annihilation</td>
+<td>pre-existing</td>
+</tr>
+<tr>
+<td><code>mtab_sum_sign_smul_of_eq_zero</code> — a sign-reversing row transposition ⟹ tabloid sum is 0</td>
+<td>pre-existing</td>
+</tr>
+</tbody>
+</table>
+<h2>The one remaining obligation</h2>
+<p>Discharge the <code>hann</code> hypothesis carried by <code>offColumn_sum</code> /
+<code>jm_eigen_colSuperstandard</code>: for each <code>c &#x3C; (colSuperstandard μ s).2</code>,</p>
+<pre><code>∑ σ ∈ permFixingOutside (insert s (colLabels μ c)),
+    sgn(σ) • Mtab.rep μ σ (polytabloid (colSuperstandard μ)) = 0
+</code></pre>
+<p>Route — every input exists, nothing new is needed mathematically:</p>
+<ol>
+<li>Apply <code>sum_sign_rep_polytabloid_eq_zero_of_family</code> with
+<code>G := permFixingOutside (insert s (colLabels μ c))</code>. It reduces the goal to
+<code>hfam</code>: for <strong>every</strong> <code>ρ : colStab T₀</code>, the tabloid-level sum over <code>ρ • T₀</code> vanishes.</li>
+<li>Fix <code>ρ</code>. Apply <code>exists_collision_earlier_col</code> at <code>t := ρ • T₀</code>, with <code>c &#x3C; c_s</code>.
+Its hypothesis <code>colPattern (ρ•T₀) s = c_s</code> comes from
+<code>colPattern_smul_of_mem_colStab</code> + <code>colPattern_colSuperstandard</code>.
+This yields <code>x ≠ s</code> with <code>colPattern (ρ•T₀) x = c</code> and
+<code>rowPattern (ρ•T₀) x = rowPattern (ρ•T₀) s</code>.</li>
+<li>Apply <code>mtab_sum_sign_smul_of_eq_zero</code> with <code>τ := Equiv.swap x s</code>:
+<ul>
+<li><code>hτ2</code> — <code>Equiv.swap_mul_self</code></li>
+<li><code>hτsign</code> — <code>Equiv.Perm.sign_swap</code> (needs <code>x ≠ s</code>, from step 2)</li>
+<li><code>hτrow</code> — <code>Specht.mem_rowStab</code> from the row equality of step 2</li>
+<li><code>hGclosed</code> — <code>G</code> is closed under right-multiplication by <code>τ</code> because both
+<code>x</code> and <code>s</code> lie in <code>insert s (colLabels μ c)</code>; <code>x ∈ colLabels μ c</code> follows
+from step 2's column equality together with
+<code>colPattern_smul_of_mem_colStab</code> (the column-<code>c</code> label set is
+<code>colStab</code>-invariant, i.e. <code>colLabels_smul_of_mem_colStab</code>).</li>
+</ul>
+</li>
+</ol>
+<p>Then feed the discharged <code>hann</code> into <code>jm_eigen_colSuperstandard</code> and close
+<code>seminormalVector_base_exists</code> with the two side conjuncts
+(<code>polytabloid_mem_specht</code>, and <code>≠ 0</code> from standard-basis independence).</p>
+<h2>Honest scoping</h2>
+<p>This is stated as a <strong>route, not a completed proof</strong>. It has not been attempted
+in Lean. The step that could still bite is (3)'s <code>hGclosed</code>: <code>permFixingOutside</code>
+is defined by "fixes everything outside <code>D</code>", and closure under right-multiplication
+by <code>swap x s</code> needs both points inside <code>D</code> — which the route supplies, but the
+Lean bookkeeping around <code>permFixingOutside</code>'s membership lemma is where an
+unexpected obligation would appear. Do not record this bean as "closed pending
+typing"; it is open until it elaborates.</p>
+<p>Base ring is genuinely <code>[Field k] [CharZero k]</code> — the <code>[CommRing k]</code> form is
+<strong>false</strong> (contents collide mod <code>p</code>). Do not "generalize" it.</p>
+<h2>Method rule (carry forward)</h2>
+<p>Verify with <code>scripts/lean-direct-cone.sh</code> (recovered on #4730), <strong>not</strong>
+<code>lake build</code> — the latter evicts the restored <code>lake-cache</code> oleans. The script
+passes <code>-DautoImplicit=false</code> to match the lakefiles; an axiom query is only as
+trustworthy as the olean tree under it (bean <code>qou-4r5y</code>).</p>
+<hr>
+<h2>RESOLVED 2026-08-08 — and this bean's framing was wrong</h2>
+<p><strong>Closed.</strong> <code>seminormalVector_base_exists</code> is sorry-free:
+<code>#print axioms</code> → <code>[propext, Classical.choice, Quot.sound]</code>. <code>JucysMurphy.lean</code>
+now has <strong>zero</strong> sorries.</p>
+<p><strong>What this bean got wrong.</strong> It said the Garnir annihilation "has not been
+attempted in Lean" and was "the ONLY piece left". By the time it was read, the
+annihilation had already landed (<code>colGarnir_annihilation</code>,
+<code>jm_eigen_colSuperstandard'</code>, both unconditional). What was actually left was
+never named here:</p>
+<ol>
+<li><strong>A type bridge.</strong> <code>colSuperstandard μ</code> is a bare <code>Fin (nOf μ) ≃ μ.cells</code>;
+the OV statement quantifies over <code>StandardYoungTableau μ</code>. Closed by
+<code>ColSuperstandardSYT.colSuperstandardSYT</code> via the <em>pre-existing</em>
+<code>sytOfStrict</code> / <code>sytToTableau_sytOfStrict</code>.</li>
+<li><strong><code>polytabloid ≠ 0</code>.</strong> No such lemma existed. It falls out of
+<code>standardPolytabloid_linearIndependent .ne_zero</code>.</li>
+<li><strong>An import inversion.</strong> The statement sat four modules <em>upstream</em> of its own
+proof, so it could not be discharged in place. Fixed by splitting
+<code>JucysMurphy.lean</code> at line 829 into <code>JucysMurphy</code> + <code>JucysMurphyOV</code>.</li>
+</ol>
+<p>The bean's honest-scoping paragraph flagged <code>hGclosed</code> as the risk. It was not
+the risk; none of the three items above appear in this bean at all.</p>
+<h2>The residual — a DIFFERENT and larger obligation</h2>
+<p>This bean claimed the base vector gates <strong>both</strong> <code>PlancherelSnData</code> axioms. It
+gates them, but it is not the only thing that does. Measured after the fix:</p>
+<pre><code>#print axioms OVTopAssembly.sum_numSYT_sq_eq_factorial
+  → [propext, sorryAx, Classical.choice, Quot.sound]
+</code></pre>
+<p>The surviving <code>sorryAx</code> is <code>sn_isotypic_specht_split</code>
+(<code>SnWedderburnPartitionBridge.lean:250</code>) — the characteristic-0 rational
+Wedderburn split of <code>R[S_n]</code> indexed by partitions, with the isotypic alignment
+that sends <code>C₂</code> to the block-scalar family. Its own <code>-- Ref:</code> says Mathlib does
+not package this. That is a substantially bigger obligation than the base
+vector was, and it is now the sole blocker on the Plancherel axioms.</p>
+<p>Next agent: attack <code>sn_isotypic_specht_split</code>, not the OV base vector.</p>
+
+</section>
+</body>
+</html>

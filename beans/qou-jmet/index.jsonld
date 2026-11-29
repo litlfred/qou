@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jmet",
+  "dcterms:title": "precision-gates.sh double-run clobbers 3 corpus-wide audit witnesses (shared output path, NOT --changed) — CLOSED",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:05:15Z",
+  "dcterms:modified": "2026-08-21T17:02:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jmet--gap-precision-gatessh-changed-clobbers-3-corpus-wi.md"
+  },
+  "dcterms:description": "## Closed — landed by a sibling (`qou-pgdw`), whose fix was better\n\nA sibling session found the same bug independently and landed it first:\n`70835094` + `7668b998` on main. My PR #5147 carried the same idea and is\nwithdrawn to a doc-only change.\n\n**Their version is strictly better, in two ways I missed:**\n\n1. **Self-exclusion.** `SELF_OUTPUT_PREFIX` keeps the derived witness out of\n   the scan. Mine wrote a new witness under `computations/` that the NEXT run\n   would then scan and re-detect as the audit's own output.\n2. **The `-audit.witness.json` suffix is load-bearing.** `AUDIT_SUFFIXES` in\n   `computations/audits/q0_anchor_consistency_audit.py` classifies audit\n   self-outputs by SUFFIX. My name ended in the scan slug, which would have\n   filed it as `Q0_ANCHOR_MISSING` — they measured the consequence, 1889 →\n   1890. They infix the slug instead.\n\nBoth are real defects in mine, not stylistic differences.\n\n**My title for this bean was also wrong**: it says `--changed` clobbers.\n`--changed` is only a short-circuit deciding whether to run at all and scopes\nno gate; the mechanism is the shared output path, which is why it also fired\non full runs. Corrected in `local/compute-author` §5.1, which still carried\nmy wrong version on main after their code fix landed — the docs were the one\nthing the sibling did not touch, and the only part of #5147 worth keeping.\n\nLesson for the overlap rule: this was **mechanical** work, which AGENTS.md\nsays has one owner. I did not check whether a sibling was on it before\nstarting. A `git log origin/main --since` on the touched file would have cost\nseconds and saved the duplicate.\n\n\n\n## Update 2026-08-21 — doc half confirmed closed\n\nVerified: `.claude/skills/local/compute-author.md` §5.1 and the §7 gotchas\ntable row already carry the corrected mechanism on `main`\n(`git diff origin/main -- .claude/skills/local/compute-author.md` is\n0 lines against this branch's checkout). The corrected text — \"The cause is\na shared output path, not a scoping flag\" / \"`--changed` is NOT the\nmechanism\" — matches the reference wording in `qou-pgdw`. No other site in\n`.claude/skills/`, `docs/`, or other beans carries the wrong\n(`--changed`-clobbers) description; a repo-wide grep for that phrasing\nreturns only this bean's own (retrospective, correct-in-context) title and\nbody text. Title corrected above to name the real mechanism, since titles\nare what people grep. Both the code half (landed by `qou-pgdw`,\n`70835094` + `7668b998`) and the doc half are now closed; no code or\nwitness files were touched for this update."
+}

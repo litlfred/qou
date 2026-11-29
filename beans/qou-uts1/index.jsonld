@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uts1",
+  "dcterms:title": "KSEL2-ID follow-up: promote the u≡1 Friedrichs/Krein alignment from measured to derived/certified",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T11:26:23Z",
+  "dcterms:modified": "2026-10-04T15:21:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uts1--ksel2-id-follow-up-promote-the-u1-friedrichskrein.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-ml55` (work-plan reorganisation 2026-10-04). Evidence: [M] identical title; uts1 empty body, ml55 completed\nContent is untouched; only this work item is closed."
+}

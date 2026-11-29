@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GENERALISE?: three blocks justified their base field / R codomain by a square root convention D does not have (qou-hms1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hms1",
+  "dcterms:title": "GENERALISE?: three blocks justified their base field / R codomain by a square root convention D does not have",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T21:10:17Z",
+  "dcterms:modified": "2026-11-29T12:15:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hms1--generalise-three-blocks-justified-their-base-field.md"
+  },
+  "dcterms:description": "## The pattern\n\nConvention C's `z = 1/(q^{1/2} + q^{-1/2})` needs a square root of `q`. Convention\nD's `z = q^3/(q^2+1)` is a rational function of `q` and never leaves `ℚ(q)`.\nSeveral blocks had built base-field or codomain arguments on that square root.\n\n`markov-trace-frobenius-selection-proof` already retired its own instance:\n\n> The older $\\mathbb{Q}(q^{1/2})$ hypothesis was an artefact of convention C,\n> whose $z = 1/(q^{1/2}+q^{-1/2})$ needs the square root; convention D's\n> $z = q^{3}/(q^{2}+1)$ does not, and nothing below leaves $\\mathbb{Q}(q)$.\n\n**That correction was propagated to exactly one of four places.** The other three\nwere invisible to any value-based sweep, because none of them quotes a number —\nthey were found only by the `c-formula-unlabelled` detector added in `e6c7d599b`.\n\n## Status of each\n\n| block | state | commit |\n|---|---|---|\n| `markov-trace-frobenius-selection-proof` | already correct | pre-existing |\n| `qvalue-derivation-chain` | **RESOLVED** — `V̂_i` exact in `ℚ(q)`, not `ℚ(q^{1/2})`; `z` was its only √q source, the transfer matrix `T` is over `ℚ(q)` | `a5ca7e073` |\n| `per-braid-mass-tower` | **RESOLVED** — √q was one of three reasons for `ℝ`; the other two (absolute values, `Φ_q`) stand, conclusion unchanged, no Lean signature moves | `48040f71e` |\n| `hecke-satisfies-blitvic-hypothesis` | **OPEN — this bean** | `48040f71e` flagged it |\n\n## The open question\n\n`HeckeSatisfiesBlitvicHypothesisContext` types its trace codomain as `ℝ`\n(`tr_M : A → ℝ`, `z_real : ℝ`, `pairWeight : ℕ → List ℕ → ℕ → ℝ`,\n`centredMoment : List ℕ → ℝ`). The carrier `A` is already a generic `Type u` with\nits own `ringA`, so only the *scalar field* is specialised.\n\nIts §7c note gives exactly one reason for that specialisation, and says so:\n\n> That codomain is `ℝ` because of what `z_real` is: the class docstring defines\n> the Markov parameter as `z = 1/(q^{1/2} + q^{-1/2})`, i.e. it requires a\n> **square root of `q`** … The odd-length vanishing itself would generalise to\n> any `AddCommMonoid` codomain, so this is a specialisation of the *scalar\n> field*, not of the algebra — **and it is the square root, not the ordering,\n> that forces it.**\n\nUnder D there is no square root. By the note's own reasoning the stated\nobstruction is gone.\n\n**Do not treat that as a licence to generalise.** Losing the stated reason is not\nproving no reason exists. Before touching the signature:\n\n- [ ] Audit `pairWeight` for a hidden order or completeness dependence — it is\n      `ℕ → List ℕ → ℕ → ℝ` and nothing yet says it lands in `ℚ(q)`.\n- [ ] Audit `centredMoment` likewise (a *centred* moment subtracts a mean; check\n      whether that needs division only, or ordering).\n- [ ] Check whether `z_real` is used anywhere in a way that needs `ℝ`'s\n      completeness or order (comparisons, `abs`, limits) rather than just its\n      field structure.\n- [ ] If all three come back clean, restate the class over a `CommRing`\n      (or `Field`) `R` with `z : R` and re-run the Blitvič-hypothesis proof.\n- [ ] If any does not, replace the §7c note's justification with the real one —\n      the current note would still be wrong even though the conclusion stands,\n      which is the `per-braid-mass-tower` situation.\n\n## Why it is worth doing\n\nThe Blitvič hypothesis is the odd-length vanishing result. If it holds over a\ngeneric commutative ring it is a statement about the algebra rather than about\nevaluated real numbers, and it stops being stranded on the archimedean side of\nthe §7c wall. That is a genuine strengthening, not tidying.\n\n## Do NOT\n\nDo not \"fix\" this by deleting the §7c note. It records what was claimed and why;\nthe correction note added in `48040f71e` sits beside it. Bean `qou-emyt` has the\nwider excision context.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-09: \"bean qou-hms1: the sqrt-justified base fields -- two resolved, one open Lean question\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-29 — superseded (q-CLT staleness fixes, issue #10321)\n\nThe open row (`hecke-satisfies-blitvic-hypothesis`) targets `HeckeSatisfiesBlitvicHypothesisContext`, its `ℝ` codomain and `pairWeight` / `centredMoment`. That class no longer exists: the Lean file `HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean` now works over a generic field `K` (`HeckeGenTrace`), and on branch `claude/qclt-staleness-fixes-2026-11-29` it proves the centred cube non-zero for every `q > 0` in any ordered field (`centred_cube_conventionD`, `markovTrace_centred_cube_ne_zero_of_pos`; lean-direct exit 0, no `sorryAx`). The block's 2026-08-08/09 notes are marked superseded there. Nothing is left to generalise for this row, so this bean's open question is moot; status left unchanged for the owner or the merging agent to close once that branch lands."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-hms1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GENERALISE?: three blocks justified their base field / R codomain by a square root convention D does not have</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hms1--generalise-three-blocks-justified-their-base-field.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hms1--generalise-three-blocks-justified-their-base-field.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hms1</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T21:10:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T12:15:16Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The pattern</h2>
+<p>Convention C's <code>z = 1/(q^{1/2} + q^{-1/2})</code> needs a square root of <code>q</code>. Convention
+D's <code>z = q^3/(q^2+1)</code> is a rational function of <code>q</code> and never leaves <code>ℚ(q)</code>.
+Several blocks had built base-field or codomain arguments on that square root.</p>
+<p><code>markov-trace-frobenius-selection-proof</code> already retired its own instance:</p>
+<blockquote>
+<p>The older $\mathbb{Q}(q^{1/2})$ hypothesis was an artefact of convention C,
+whose $z = 1/(q^{1/2}+q^{-1/2})$ needs the square root; convention D's
+$z = q^{3}/(q^{2}+1)$ does not, and nothing below leaves $\mathbb{Q}(q)$.</p>
+</blockquote>
+<p><strong>That correction was propagated to exactly one of four places.</strong> The other three
+were invisible to any value-based sweep, because none of them quotes a number —
+they were found only by the <code>c-formula-unlabelled</code> detector added in <code>e6c7d599b</code>.</p>
+<h2>Status of each</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>state</th>
+<th>commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>markov-trace-frobenius-selection-proof</code></td>
+<td>already correct</td>
+<td>pre-existing</td>
+</tr>
+<tr>
+<td><code>qvalue-derivation-chain</code></td>
+<td><strong>RESOLVED</strong> — <code>V̂_i</code> exact in <code>ℚ(q)</code>, not <code>ℚ(q^{1/2})</code>; <code>z</code> was its only √q source, the transfer matrix <code>T</code> is over <code>ℚ(q)</code></td>
+<td><code>a5ca7e073</code></td>
+</tr>
+<tr>
+<td><code>per-braid-mass-tower</code></td>
+<td><strong>RESOLVED</strong> — √q was one of three reasons for <code>ℝ</code>; the other two (absolute values, <code>Φ_q</code>) stand, conclusion unchanged, no Lean signature moves</td>
+<td><code>48040f71e</code></td>
+</tr>
+<tr>
+<td><code>hecke-satisfies-blitvic-hypothesis</code></td>
+<td><strong>OPEN — this bean</strong></td>
+<td><code>48040f71e</code> flagged it</td>
+</tr>
+</tbody>
+</table>
+<h2>The open question</h2>
+<p><code>HeckeSatisfiesBlitvicHypothesisContext</code> types its trace codomain as <code>ℝ</code>
+(<code>tr_M : A → ℝ</code>, <code>z_real : ℝ</code>, <code>pairWeight : ℕ → List ℕ → ℕ → ℝ</code>,
+<code>centredMoment : List ℕ → ℝ</code>). The carrier <code>A</code> is already a generic <code>Type u</code> with
+its own <code>ringA</code>, so only the <em>scalar field</em> is specialised.</p>
+<p>Its §7c note gives exactly one reason for that specialisation, and says so:</p>
+<blockquote>
+<p>That codomain is <code>ℝ</code> because of what <code>z_real</code> is: the class docstring defines
+the Markov parameter as <code>z = 1/(q^{1/2} + q^{-1/2})</code>, i.e. it requires a
+<strong>square root of <code>q</code></strong> … The odd-length vanishing itself would generalise to
+any <code>AddCommMonoid</code> codomain, so this is a specialisation of the <em>scalar
+field</em>, not of the algebra — <strong>and it is the square root, not the ordering,
+that forces it.</strong></p>
+</blockquote>
+<p>Under D there is no square root. By the note's own reasoning the stated
+obstruction is gone.</p>
+<p><strong>Do not treat that as a licence to generalise.</strong> Losing the stated reason is not
+proving no reason exists. Before touching the signature:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Audit <code>pairWeight</code> for a hidden order or completeness dependence — it is
+<code>ℕ → List ℕ → ℕ → ℝ</code> and nothing yet says it lands in <code>ℚ(q)</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Audit <code>centredMoment</code> likewise (a <em>centred</em> moment subtracts a mean; check
+whether that needs division only, or ordering).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Check whether <code>z_real</code> is used anywhere in a way that needs <code>ℝ</code>'s
+completeness or order (comparisons, <code>abs</code>, limits) rather than just its
+field structure.</li>
+<li class="task-list-item"><input type="checkbox" disabled> If all three come back clean, restate the class over a <code>CommRing</code>
+(or <code>Field</code>) <code>R</code> with <code>z : R</code> and re-run the Blitvič-hypothesis proof.</li>
+<li class="task-list-item"><input type="checkbox" disabled> If any does not, replace the §7c note's justification with the real one —
+the current note would still be wrong even though the conclusion stands,
+which is the <code>per-braid-mass-tower</code> situation.</li>
+</ul>
+<h2>Why it is worth doing</h2>
+<p>The Blitvič hypothesis is the odd-length vanishing result. If it holds over a
+generic commutative ring it is a statement about the algebra rather than about
+evaluated real numbers, and it stops being stranded on the archimedean side of
+the §7c wall. That is a genuine strengthening, not tidying.</p>
+<h2>Do NOT</h2>
+<p>Do not "fix" this by deleting the §7c note. It records what was claimed and why;
+the correction note added in <code>48040f71e</code> sits beside it. Bean <code>qou-emyt</code> has the
+wider excision context.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-09: "bean qou-hms1: the sqrt-justified base fields -- two resolved, one open Lean question"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-29 — superseded (q-CLT staleness fixes, issue #10321)</h2>
+<p>The open row (<code>hecke-satisfies-blitvic-hypothesis</code>) targets <code>HeckeSatisfiesBlitvicHypothesisContext</code>, its <code>ℝ</code> codomain and <code>pairWeight</code> / <code>centredMoment</code>. That class no longer exists: the Lean file <code>HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean</code> now works over a generic field <code>K</code> (<code>HeckeGenTrace</code>), and on branch <code>claude/qclt-staleness-fixes-2026-11-29</code> it proves the centred cube non-zero for every <code>q > 0</code> in any ordered field (<code>centred_cube_conventionD</code>, <code>markovTrace_centred_cube_ne_zero_of_pos</code>; lean-direct exit 0, no <code>sorryAx</code>). The block's 2026-08-08/09 notes are marked superseded there. Nothing is left to generalise for this row, so this bean's open question is moot; status left unchanged for the owner or the merging agent to close once that branch lands.</p>
+
+</section>
+</body>
+</html>

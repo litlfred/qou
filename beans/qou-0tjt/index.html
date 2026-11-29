@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean LP model drops the box constraints, so its dual is an equality not an inequality (qou-0tjt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0tjt",
+  "dcterms:title": "Lean LP model drops the box constraints, so its dual is an equality not an inequality",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T12:35:00Z",
+  "dcterms:modified": "2026-08-16T12:35:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0tjt--lean-lp-model-drops-the-box-constraints-so-its-dua.md"
+  },
+  "dcterms:description": "Found while checking whether the substrate's `x*`/`y₀*` satisfy the hypotheses\nadded in `k4ul` (#5216). They may not, and the reason is a **model mismatch**\nbetween the narrative and the formalisation.\n\n## The two programs differ\n\n`operator-selection-lp.md` states the primal with a box constraint `xᵢ ≥ -M`\n(\"where `M > 0` is a constant large enough to ensure boundedness\"), and derives\nthe dual constraint as an **inequality**:\n\n```\ny₀ + Σᵢ G_{ji} yᵢ  ≤  t_j\n```\n\nThe Lean `IsFeasible` **drops the box**, keeping only\n\n```\nΣᵢ xᵢ = n_target        and        ∀i, (G x)ᵢ ≥ 0\n```\n\n— its own docstring says so: *\"Boundedness `xᵢ ≥ -M` is absorbed into the\nexistence of a large `M`; we keep the two binding constraints.\"*\n\nWith the box gone, `x` is a **free** variable, and the dual constraint for a\nfree primal variable is an **equality**, not `≤`. That is why `k4ul`'s\n`dual_feasible` field reads\n\n```\n∀ j, t j = y_0_star + Σᵢ sᵢ * G i j\n```\n\nand it is the correct hypothesis *for the Lean model*: weak duality needs the\nequality here. With `≤` and `x` free the bound fails, because `Σⱼ tⱼxⱼ ≥ …`\nrequires `xⱼ ≥ 0`, which the Lean model does not assume.\n\n(The index order `G i j` vs the narrative's `G_{ji}` is **not** a discrepancy:\n`G` is a Gram matrix, `Gᵢⱼ = tr_M(bᵢbⱼ)`, hence symmetric.)\n\n## Why this matters\n\nAnyone instantiating the class from the narrative's dual certificate will\nsupply a `≤` witness and **fail to satisfy** `dual_feasible`. The proof in\n#5216 is sound; the risk is that the substrate's actual certificate does not\nmeet its hypotheses, in which case the claimed optimum is unproved for the\nprogram the paper states.\n\nThree ways out, and they are not equivalent:\n\n1. **Restore the box constraint in the Lean model** so the two programs agree,\n   and weaken `dual_feasible` to `≤` plus the box multipliers. Most faithful;\n   more work, and the box constant `M` has to enter the class.\n2. **Keep the free-variable model** and state in the narrative that the\n   formalised program drops the box, so its dual is an equality. Cheapest, but\n   the paper then describes a different LP from the one verified.\n3. **Show the box is non-binding at `x*`** — if `x*ᵢ > -M` strictly for all `i`,\n   the two programs have the same optimum and the equality dual is the right\n   one. This is probably true by construction and would reconcile them\n   properly.\n\nOption 3 is the one worth checking first, and it is a question about the\nsubstrate values rather than about Lean.\n\n## Not yet done\n\nThe concrete `x*`/`y₀*` were not located: `operator-selection-lp.md` states the\nprogram generically in `n` and `d = n!` and does not pin numeric values in the\nprose. Whether a witness carries them was not established.\n\n- [ ] Locate the concrete `x*`, `y₀*`, `t`, `G` for the substrate instance\n- [ ] Check `x*ᵢ > -M` (option 3), or pick between 1 and 2\n- [ ] Verify the three `k4ul` hypotheses hold at those values\n\n## 2026-08-16 — RESOLVED, and this bean overstated the problem\n\nOption 3 is what the narrative already asserts. `operator-selection-lp.md`:\n\n> \"For large $M$, the slack variables $s_i$ are **driven to zero at\n> optimality**. The effective dual simplifies to …\"\n\nThose `sᵢ` are the multipliers on the box constraints `xᵢ ≥ -M`. In the dual of\n`min tᵀx  s.t.  Σxᵢ = n_target, (Gx)ᵢ ≥ 0, xⱼ ≥ -M`, the box multiplier `μⱼ ≥ 0`\nenters as\n\n```\ny₀ + Σᵢ Gⱼᵢ yᵢ + μⱼ = tⱼ        hence        y₀ + Σᵢ Gⱼᵢ yᵢ ≤ tⱼ\n```\n\nso the narrative's `≤` **is** the equality with the box multiplier carried. The\npaper then says those multipliers vanish at the optimum — which is the box being\nnon-binding, and which makes the `≤` **tight**:\n\n```\ntⱼ = y₀ + Σᵢ Gⱼᵢ yᵢ\n```\n\nThat is exactly `k4ul`'s `dual_feasible`. There is no conflict: the equality is\nthe *optimality* condition the paper itself asserts, and dropping the box in the\nLean model is the faithful reduction rather than a divergence.\n\n**What this bean got wrong.** It framed the `≤`/`=` difference as \"two different\nprograms\", implying the Lean theorem verifies something other than the paper's\nclaim. It does not — it verifies the paper's claim under the paper's own stated\ncondition. The three options are moot; option 3 was already in the text and I\ndid not read far enough before filing.\n\n**What remains true and worth keeping.** \"Driven to zero for large `M`\" is an\n*assertion*, not a derivation — the paper does not exhibit an `M`, prove the\npolyhedron bounded, or show the multipliers vanish. `k4ul`'s `dual_feasible` is\nthe formal counterpart of that assertion, so the Lean layer now states the\nassumption explicitly where the prose left it implicit. That is an improvement\nin honesty, not a gap.\n\nStill unlocated, and still worth knowing: no computation or witness pins the\nconcrete `x*`, `y₀*`, `t`, `G`, or `M` — the narrative is generic in `n` and\n`d = n!`, and the only LP script in the repo (`computations/_deprecated/\nsymbolic-lp.py`) is deprecated. So the hypotheses cannot be *checked* against\nsubstrate values, only assumed. That is the real open item, and it is smaller\nthan this bean originally claimed.\n\n---\n\n## 2026-08-22 — correction: the box IS active at the solver's optimum\n\nLeft `completed`; the conclusion stands, the stated reason does not.\n\nThis bean closed on \"the paper says the multipliers vanish at the optimum,\nwhich is the box being non-binding, and which makes the `≤` tight\". Two things\nare wrong with that, found while working `qou/8na1`.\n\n**1. \"The box is non-binding\" is false at the optimum the corpus actually\ncommitted.** This bean ended saying no computation or witness pins the concrete\n`x*`, `y₀*`, `t`, `G`, `M`. One does, and did at the time:\n`computations/a-K-via-lp-dual-hecke-basis.witness.json` reports, for both\natoms,\n\n    x*₀ = -1000000.0 = -M   exactly.\n\nThe box at index 0 is **active** there. The claim is true of the radical\noptimum `x* = c·v` this bean reasoned about; the LP has many optima and the\nsolver returned a different one.\n\n**2. Non-binding and zero-multiplier are not the same condition, and it is the\nsecond one that matters.** Complementary slackness lets a multiplier vanish on\nan *active* constraint — that is primal degeneracy, and it is what happens\nhere. With `y = e₀` and `y₀ = 0`,\n\n    μⱼ = tⱼ - y₀ - Σᵢ Gⱼᵢ yᵢ = tⱼ - Gⱼ₀ = 0    for every j,\n\nbecause `t` is row 0 of `G` and `G` is symmetric. So the `≤` is tight, the\nequality `dual_feasible` of `k4ul` is right, and this bean's conclusion holds —\nvia zero multipliers on an active constraint, not via an inactive one.\n\n**3. The mechanism is not the paper's.** The narrative says the multipliers are\n\"driven to zero for large `M`\". They are zero for the structural reason\n`t = G₀·`, at any `M`. Same answer, different cause, and the paper's stated\ncause is not the operative one.\n\n`operator_selection_lp.lean`'s `IsFeasible` docstring cited this bean when\ndropping the box. Re-worded 2026-08-22 to justify the drop by two facts\nindependent of where the optimum sits: dropping a constraint only *enlarges*\nthe feasible set (so every optimality/lower-bound theorem in the file is\nstrengthened, not weakened), and `dual_bound_le_objective` supplies the\nboundedness the box was introduced for, using nothing but the net constraint,\nFrobenius positivity and `s ≥ 0`.\n\nNo status change: the disposition was correct and remains so."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-0tjt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Lean LP model drops the box constraints, so its dual is an equality not an inequality</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0tjt--lean-lp-model-drops-the-box-constraints-so-its-dua.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0tjt--lean-lp-model-drops-the-box-constraints-so-its-dua.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-0tjt</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T12:35:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-16T12:35:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while checking whether the substrate's <code>x*</code>/<code>y₀*</code> satisfy the hypotheses
+added in <code>k4ul</code> (#5216). They may not, and the reason is a <strong>model mismatch</strong>
+between the narrative and the formalisation.</p>
+<h2>The two programs differ</h2>
+<p><code>operator-selection-lp.md</code> states the primal with a box constraint <code>xᵢ ≥ -M</code>
+("where <code>M > 0</code> is a constant large enough to ensure boundedness"), and derives
+the dual constraint as an <strong>inequality</strong>:</p>
+<pre><code>y₀ + Σᵢ G_{ji} yᵢ  ≤  t_j
+</code></pre>
+<p>The Lean <code>IsFeasible</code> <strong>drops the box</strong>, keeping only</p>
+<pre><code>Σᵢ xᵢ = n_target        and        ∀i, (G x)ᵢ ≥ 0
+</code></pre>
+<p>— its own docstring says so: <em>"Boundedness <code>xᵢ ≥ -M</code> is absorbed into the
+existence of a large <code>M</code>; we keep the two binding constraints."</em></p>
+<p>With the box gone, <code>x</code> is a <strong>free</strong> variable, and the dual constraint for a
+free primal variable is an <strong>equality</strong>, not <code>≤</code>. That is why <code>k4ul</code>'s
+<code>dual_feasible</code> field reads</p>
+<pre><code>∀ j, t j = y_0_star + Σᵢ sᵢ * G i j
+</code></pre>
+<p>and it is the correct hypothesis <em>for the Lean model</em>: weak duality needs the
+equality here. With <code>≤</code> and <code>x</code> free the bound fails, because <code>Σⱼ tⱼxⱼ ≥ …</code>
+requires <code>xⱼ ≥ 0</code>, which the Lean model does not assume.</p>
+<p>(The index order <code>G i j</code> vs the narrative's <code>G_{ji}</code> is <strong>not</strong> a discrepancy:
+<code>G</code> is a Gram matrix, <code>Gᵢⱼ = tr_M(bᵢbⱼ)</code>, hence symmetric.)</p>
+<h2>Why this matters</h2>
+<p>Anyone instantiating the class from the narrative's dual certificate will
+supply a <code>≤</code> witness and <strong>fail to satisfy</strong> <code>dual_feasible</code>. The proof in
+#5216 is sound; the risk is that the substrate's actual certificate does not
+meet its hypotheses, in which case the claimed optimum is unproved for the
+program the paper states.</p>
+<p>Three ways out, and they are not equivalent:</p>
+<ol>
+<li><strong>Restore the box constraint in the Lean model</strong> so the two programs agree,
+and weaken <code>dual_feasible</code> to <code>≤</code> plus the box multipliers. Most faithful;
+more work, and the box constant <code>M</code> has to enter the class.</li>
+<li><strong>Keep the free-variable model</strong> and state in the narrative that the
+formalised program drops the box, so its dual is an equality. Cheapest, but
+the paper then describes a different LP from the one verified.</li>
+<li><strong>Show the box is non-binding at <code>x*</code></strong> — if <code>x*ᵢ > -M</code> strictly for all <code>i</code>,
+the two programs have the same optimum and the equality dual is the right
+one. This is probably true by construction and would reconcile them
+properly.</li>
+</ol>
+<p>Option 3 is the one worth checking first, and it is a question about the
+substrate values rather than about Lean.</p>
+<h2>Not yet done</h2>
+<p>The concrete <code>x*</code>/<code>y₀*</code> were not located: <code>operator-selection-lp.md</code> states the
+program generically in <code>n</code> and <code>d = n!</code> and does not pin numeric values in the
+prose. Whether a witness carries them was not established.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Locate the concrete <code>x*</code>, <code>y₀*</code>, <code>t</code>, <code>G</code> for the substrate instance</li>
+<li class="task-list-item"><input type="checkbox" disabled> Check <code>x*ᵢ > -M</code> (option 3), or pick between 1 and 2</li>
+<li class="task-list-item"><input type="checkbox" disabled> Verify the three <code>k4ul</code> hypotheses hold at those values</li>
+</ul>
+<h2>2026-08-16 — RESOLVED, and this bean overstated the problem</h2>
+<p>Option 3 is what the narrative already asserts. <code>operator-selection-lp.md</code>:</p>
+<blockquote>
+<p>"For large $M$, the slack variables $s_i$ are <strong>driven to zero at
+optimality</strong>. The effective dual simplifies to …"</p>
+</blockquote>
+<p>Those <code>sᵢ</code> are the multipliers on the box constraints <code>xᵢ ≥ -M</code>. In the dual of
+<code>min tᵀx  s.t.  Σxᵢ = n_target, (Gx)ᵢ ≥ 0, xⱼ ≥ -M</code>, the box multiplier <code>μⱼ ≥ 0</code>
+enters as</p>
+<pre><code>y₀ + Σᵢ Gⱼᵢ yᵢ + μⱼ = tⱼ        hence        y₀ + Σᵢ Gⱼᵢ yᵢ ≤ tⱼ
+</code></pre>
+<p>so the narrative's <code>≤</code> <strong>is</strong> the equality with the box multiplier carried. The
+paper then says those multipliers vanish at the optimum — which is the box being
+non-binding, and which makes the <code>≤</code> <strong>tight</strong>:</p>
+<pre><code>tⱼ = y₀ + Σᵢ Gⱼᵢ yᵢ
+</code></pre>
+<p>That is exactly <code>k4ul</code>'s <code>dual_feasible</code>. There is no conflict: the equality is
+the <em>optimality</em> condition the paper itself asserts, and dropping the box in the
+Lean model is the faithful reduction rather than a divergence.</p>
+<p><strong>What this bean got wrong.</strong> It framed the <code>≤</code>/<code>=</code> difference as "two different
+programs", implying the Lean theorem verifies something other than the paper's
+claim. It does not — it verifies the paper's claim under the paper's own stated
+condition. The three options are moot; option 3 was already in the text and I
+did not read far enough before filing.</p>
+<p><strong>What remains true and worth keeping.</strong> "Driven to zero for large <code>M</code>" is an
+<em>assertion</em>, not a derivation — the paper does not exhibit an <code>M</code>, prove the
+polyhedron bounded, or show the multipliers vanish. <code>k4ul</code>'s <code>dual_feasible</code> is
+the formal counterpart of that assertion, so the Lean layer now states the
+assumption explicitly where the prose left it implicit. That is an improvement
+in honesty, not a gap.</p>
+<p>Still unlocated, and still worth knowing: no computation or witness pins the
+concrete <code>x*</code>, <code>y₀*</code>, <code>t</code>, <code>G</code>, or <code>M</code> — the narrative is generic in <code>n</code> and
+<code>d = n!</code>, and the only LP script in the repo (<code>computations/_deprecated/ symbolic-lp.py</code>) is deprecated. So the hypotheses cannot be <em>checked</em> against
+substrate values, only assumed. That is the real open item, and it is smaller
+than this bean originally claimed.</p>
+<hr>
+<h2>2026-08-22 — correction: the box IS active at the solver's optimum</h2>
+<p>Left <code>completed</code>; the conclusion stands, the stated reason does not.</p>
+<p>This bean closed on "the paper says the multipliers vanish at the optimum,
+which is the box being non-binding, and which makes the <code>≤</code> tight". Two things
+are wrong with that, found while working <code>qou/8na1</code>.</p>
+<p><strong>1. "The box is non-binding" is false at the optimum the corpus actually
+committed.</strong> This bean ended saying no computation or witness pins the concrete
+<code>x*</code>, <code>y₀*</code>, <code>t</code>, <code>G</code>, <code>M</code>. One does, and did at the time:
+<code>computations/a-K-via-lp-dual-hecke-basis.witness.json</code> reports, for both
+atoms,</p>
+<pre><code>x*₀ = -1000000.0 = -M   exactly.
+</code></pre>
+<p>The box at index 0 is <strong>active</strong> there. The claim is true of the radical
+optimum <code>x* = c·v</code> this bean reasoned about; the LP has many optima and the
+solver returned a different one.</p>
+<p><strong>2. Non-binding and zero-multiplier are not the same condition, and it is the
+second one that matters.</strong> Complementary slackness lets a multiplier vanish on
+an <em>active</em> constraint — that is primal degeneracy, and it is what happens
+here. With <code>y = e₀</code> and <code>y₀ = 0</code>,</p>
+<pre><code>μⱼ = tⱼ - y₀ - Σᵢ Gⱼᵢ yᵢ = tⱼ - Gⱼ₀ = 0    for every j,
+</code></pre>
+<p>because <code>t</code> is row 0 of <code>G</code> and <code>G</code> is symmetric. So the <code>≤</code> is tight, the
+equality <code>dual_feasible</code> of <code>k4ul</code> is right, and this bean's conclusion holds —
+via zero multipliers on an active constraint, not via an inactive one.</p>
+<p><strong>3. The mechanism is not the paper's.</strong> The narrative says the multipliers are
+"driven to zero for large <code>M</code>". They are zero for the structural reason
+<code>t = G₀·</code>, at any <code>M</code>. Same answer, different cause, and the paper's stated
+cause is not the operative one.</p>
+<p><code>operator_selection_lp.lean</code>'s <code>IsFeasible</code> docstring cited this bean when
+dropping the box. Re-worded 2026-08-22 to justify the drop by two facts
+independent of where the optimum sits: dropping a constraint only <em>enlarges</em>
+the feasible set (so every optimality/lower-bound theorem in the file is
+strengthened, not weakened), and <code>dual_bound_le_objective</code> supplies the
+boundedness the box was introduced for, using nothing but the net constraint,
+Frobenius positivity and <code>s ≥ 0</code>.</p>
+<p>No status change: the disposition was correct and remains so.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "c370",
+  "dcterms:title": "Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T20:02:32Z",
+  "dcterms:modified": "2026-11-28T16:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/c370--finish-pre-existing-structural-cleanup-deferred-it.md"
+  },
+  "dcterms:description": "## Context\nFollow-up to the atomic-content drain (PRs #2982, #3117) + first pre-existing\nfix (PR #3133: 3 missing definition .lean siblings) + this PR\n(sec:enveloping-algebras cross-chapter block-label dedup).\n\nRemaining pre-existing structural items, each DEFERRED with its blocker:\n\n1. **q-Bessel proof cluster** — `proof:jackson-q-bessel-contiguity`,\n   `proof:q-bessel-c-k-recurrence-cfinite`, `proof:q-bessel-second-order-qdifference`\n   (no .md, unregistered) + `rem:brings-q-hyperbolic-geometry` (unregistered, the\n   `of:`/interprets target). NOT dead — active Lean refs (QOU.QBeta.*) + compute\n   witnesses (computations/qbeta/), `BindingQBesselKernel.lean` on main.\n   BLOCKER: in-progress feature in the sibling-churned mass-theory/brings-surface\n   area (active PRs #3032, #3134, #3126). Completing = feature authoring (write 3\n   proof .md narratives + register 4 blocks). Owner/qbeta-keystone (bean kehn) call.\n\n2. **UGB superseded parallel set** — `def:leading-terms`, `lem:ugb-generator-choice`,\n   `def:remainder-modules`, `proof:ugb-main`, `def:unital-groebner-basis` in\n   unital-groebner-bases-chapter/ (unregistered; names map to the registered\n   canonical set leading-term-data/generator-choice-lemma/remainder-module/\n   groebner-basis). 4/5 have 0 external refs; `def:unital-groebner-basis` is\n   referenced by an UNREGISTERED parallel paper structure (introduction/,\n   buchberger-and-pbw/ — chapters not in the paper manifest).\n   BLOCKER: all 5 have .lean siblings → in the orphan-drain PRs' (#3134/#3126)\n   active scope; AND the introduction/buchberger parallel paper org needs author\n   judgment (remove the old set + its parallel chapters, or register them).\n\n3. **3 orphan remarks** — `rem:isospin-mirror-v9-empirical-near-match`,\n   `rem:substrate-anchor-alternatives` (observations), `rem:inductive-gb-complexity`\n   (particle-interactions). Unregistered; the first two `interprets` parents\n   (`rem:option-e-isospin-test`, `prop:proton-mass-substrate-identity`) are NOT\n   live in their chapter; the third has no `interprets`.\n   BLOCKER: parked research-status drafts — registering would interpret absent\n   parents. Author call: revive (restore parents) or delete.\n\n4. **382 broken content-sibling .lean orphans** — tracked by bean `2ti7`; actively\n   drained by sibling sessions (r13b/r13d, PRs #3134/#3126). Not ours.\n\n## Done in this line of work\n- PR #3133: 3 definition .lean siblings (q-reeb-flow-on-color-coords,\n  embeddable-knot-operator, algebraic-primality) — sorry-free, lean-direct verified.\n- This PR: sec:enveloping-algebras block-label dedup (models block renamed\n  sec:enveloping-algebras-models; braids section keeps sec:enveloping-algebras).\n\n- **Round 94 PR (`litlfred/qou#8500`)**: Formalized `DeferredStructuralCleanupLedger`, `canonicalDeferredStructuralCleanupLedger`, `structural_cleanup_trinomial_square`, and `structural_cleanup_cluster_recovery` in `QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot` with 80-dps witness (`HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736`).\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10051` (`claude/drain-zlra-binding-sign-and-c370-b3pe-20261128` @ `15586ea37bc4`) onto `origin/main` at `effc413854ae358bf6fd87b9691c1117b71de90a` (`MISSING: 0`). Marked `completed`."
+}

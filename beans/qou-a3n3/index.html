@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺ (qou-a3n3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a3n3",
+  "dcterms:title": "EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:32:00Z",
+  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a3n3--epic-gevrey-persistence-does-the-internal-q-ns-dyn.md"
+  },
+  "dcterms:description": "GP1 landed (PR #4193): discrete Gronwall + finite-rate horizon persistence. Epic stays OPEN — next bricks: GP2 rate improvement (does the q-damping [k]_q dissipation term cut Λ_q from ε⁻¹ to finite effective G — the analytic core), GP3 radius non-collapse (track the Gevrey radius r(t) itself, not just Ω).\n\nGP1+GP2+GP3 all landed on PR #4193 (12 sorry-free theorems). Epic's tractable tranche COMPLETE: local persistence proved ε-free (bootstrap horizon ~1/(cΩ₀)); high modes damped (q-threshold); low modes bounded (quadratic bootstrap). Honest remainder = GLOBAL persistence past the bootstrap horizon at the finite-dim low-mode block (the classical local-vs-global gap, reproduced in-QOU). Epic stays open on that single named item.\n\nSF1 landed: unforced DN q-shell (k_n=[n]_q) shows a TRANSITION — eps≥1e-3 decays, eps=1e-4 sustains 30 turnovers (Om_max/Om0~3.9 transient). Confound flagged (viscous time >> horizon at small eps). Next bean: SF2 discriminator — horizon scaled to viscous time + classical same-nu comparison; that decides whether the sustained channel truly activates as eps→0.\n\nSF2 DISCRIMINATOR DECIDED: at T=1.5·t_visc the q-system tracks the classical same-ν control (R=0.565/0.947/0.995 for eps=1e-1/2/3, →1 as eps→0). SF1's small-eps sustainment was the viscous timescale, NOT q-self-forcing. The unforced finite core decays at every eps on its own clock ⇒ the sustained-forcing blow-up channel requires EXTERNAL or infinite-dimensional sustainment. Hard core sharpened again: no finite unforced structure in the program blows up, in-model. Remaining: infinite-dim sustainment analysis / PDE-uniformity / large-data global.\n\nSF3 DECIDED: N-sweep (8..24) at eps=1e-2 — survival S_q DECREASES monotonically with N (1.35e-8→1.14e-9), R(N)~0.9. The infinite-dimensional escape does NOT open at the shell-model level; unforced decay is N-uniform (improves with N). In-model conclusion: the ONLY route to the sustained channel is EXTERNAL FORCING — but the Clay problem is unforced, so in-model the program now points to global regularity for all unforced channels examined. Remaining honest gaps: shell-model fidelity (DN is a caricature of full NS transfer — no backscatter/nonlocal interactions), PDE-uniformity, large-data global proof.\n\n## 2026-08-14: millennium-core opening brick (low_mode_block_global.lean)\n\nLarge-data global persistence AT THE FIXED BLOCK is now proved\n(no smallness hypothesis): energy monotonicity + finite-block norm\nequivalence give Omega_n <= kmax^2 * E_0 forever; plus the discrete\nLeray inequality delta*nu*sum Omega_i <= E_0. The honest millennium\nremainder is sharpened to: UNIFORMITY of these bounds as the block\nwidens (kmax = [m]_{1+eps}, m ~ 1/eps) into the classical limit —\nthe flux through the receding damping threshold. Nothing resolves that;\nit is the epic's remaining open item, now precisely localized.\n\n## 2026-08-14: eps-uniformity reduction (low_mode_block_uniformity.lean)\n\nThe millennium remainder is now ONE named spectral hypothesis:\n\"no enstrophy pile-up at the receding damping threshold\" — the\nabove-fixed-band tail enstrophy Omega_{>B} uniformly bounded in eps.\nProved: split Omega <= kB^2*E + tail (banded half eps-uniform);\ntrivial converse (equivalence). Also proved: leray_bound_scaling —\nnu_q = eps/(2(1+eps)) makes the in-QOU classical limit a\nVANISHING-VISCOSITY limit (Leray control degrades ~1/eps); mapping to\nthe fixed-nu millennium formulation needs an explicit\nsubstrate-to-physical rescaling (owner flag). Candidate SF5 probe:\nmeasure the above-fixed-band enstrophy fraction as eps -> 0 in the\nshell models.\n\n## 2026-08-14: SF5 pile-up probe DECIDED — and the answer is unit-dependent\n\nSubstrate units: pile-up REAL (sup tail ~ (1/eps)^0.83 asymptotic,\nfraction -> 0.99) — the Euler-type limit fills the receding dissipation\nrange; scope-(a) refutation of the substrate-unit tail hypothesis.\nc_q-rescaled (fixed-nu) units: tail VANISHES (~eps^1.17) — the\nfixed-nu-unit hypothesis HOLDS in-model. The two normalizations give\nOPPOSITE answers: the rescaling decision (audit\n2026-08-14-qns-model-to-pde-uniformity-decomposition.md §5, owner\nbrief A/B/C) is now LOAD-BEARING for the millennium framing. Epic\nblocks on that owner call.\n\n## 2026-08-14: physical-layer Leray UNIFORM (physical_layer_leray.lean)\n\nnu_phys = 1/(2q) >= 1/4 for q <= 2, so the discrete Leray control is\neps-UNIFORM in the physical layer: (delta/4)*sum Omega_phys <= E0 and\nthe same for any above-band tail — the TIME-AVERAGED no-pile-up bound\nis PROVED. Remainder in the physical layer now has exactly the\nclassical shape: energy uniform + Leray uniform + sup-in-time OPEN\n(= the classical weak-vs-strong gap, discrete/graded image). That\nsup-in-time bound is the epic's single remaining analytic item.\n\n## 2026-08-15: eventual regularity FULLY COMPOSED — no unproved link\n\nquadratic_basin_invariant (GP4's mechanism, layer-agnostic algebra) +\neventual_regularity_quadratic: Leray hypotheses + damped quadratic\nstep => enstrophy enters and stays in the d/c basin after an\neps-uniform entry time. The chain energy -> Leray -> epochs ->\neventual regularity now has NO unproved hypothesis. The epic's sole\nremaining open item: sup-in-time behaviour INSIDE the eps-uniform\ninitial window [0, 4E0/(delta*theta*)] — the classical weak-vs-strong\ngap at its narrowest in-QOU form.\n\n## 2026-08-15 (2): initial window closed for ENERGY-SMALL data\n\nbad_count_le + sup_bound_of_chaining: epochs bad-count + GP3-shaped\nbootstrap hypothesis + Nbad+1 <= H (arithmetically ~ 8cE0 <~ 1, an\nENERGY-smallness condition, eps-uniform) => sup_n Omega_n <= 2*lam\nEVERYWHERE — latest-good-step pigeonhole, no induction. Extends the\nglobal class from GP4's enstrophy-small basin to energy-small data.\nHonest boundary named in the docstring: in-model c is fixed; classical\nsupercriticality lives in c growing with resolution. Remaining open\ncore: large data 8cE0 > 1 inside the initial window + the exact-form\nGP3 bootstrap instantiation (hboot hypothesis).\n\n## 2026-08-15 (3): GP3 wired — energy_small_global, every link a theorem\n\nquadratic_step_of_damped (damped => undamped step) +\nhboot_of_local_bootstrap (GP3 applied to the shifted sequence from\neach good step) + energy_small_global (full composition): Leray +\ndamped quadratic step + smallness arithmetic (4E0/delta <= Nbad*lam,\nH*delta*c*lam <= 1/4, Nbad+1 <= H, i.e. ~8cE0 <~ 1) => Omega_n <=\n2*lam for ALL n, eps-uniform. NO named hypothesis remains in the\nchain — only the model's discrete dynamics and the smallness\narithmetic. THE open core of the epic, final form: large data\n8cE0 > 1 inside the eps-uniform initial window of the physical layer.\n\n## 2026-08-15 (4): energy-drain route proved — and the core is INFRARED\n\nenergy_geometric_decay: discrete Poincare (g*E <= Omega, g = kmin^2)\nturns the dissipation step into geometric decay E_n <= (1-delta*nu*g)^n E0.\nHonest scaling: the physical-layer gap is kmin = eps (def:qns-unit-layers),\nso the rate ~delta*eps^2/4 is eps-NON-uniform — entry into the\nenergy-small class diverges as q -> 1+. Correct discrete image of the\nclassical no-Poincare-on-unbounded-domain fact (the physical domain\ngrows like c_q). LOCALIZATION COMPLETE: UV side tamed (tail Leray,\nepochs, chaining, all eps-uniform); the surviving large-data\nobstruction is INFRARED — the continuum limit's vanishing spectral\ngap. Open core, sharpest form: large data, eps-uniformly in time,\nagainst a spectral gap closing like eps.\n\n## 2026-08-15 (5): the damped-forced tail bound — the arc's synthesis\n\ntail_damped_forced_bound: seen from above the fixed band, the tail is\na strongly damped system (rate nu*kB^2, eps-FREE — the band is fixed)\nforced through a fixed boundary (amplitudes eps-uniformly controlled\nby the banded bound). With ONE named hypothesis — boundary flux <= Phi\nuniform — the invariant gives sup_t Omega_tail <= max(Omega_tail_0,\nPhi/(nu*kB^2)) for ALL data, eps-uniform: the sup-in-time tail bound,\nclosed in-model conditional on Phi. The flux hypothesis carries ALL\nremaining uncertainty: in-model it reduces to local shell transfer +\nthe band bound (follow-up algebra, not assumed); for full NS it is\nEXACTLY the nonlocal-transfer caveat the SF arc named. One hypothesis,\none caveat, one place. Epic state: everything proved except (a) the\nin-model Phi derivation (algebra follow-up) and (b) full-NS transfer\nlocality (the standing fidelity caveat = the honest research frontier).\n\n## 2026-08-15 (6): Phi chip — constant-flux hypothesis discharged\n\nsqrt_forced_to_damped_forced (AM-GM on squares, no sqrt — generic\nfield kept): the amplitude-form flux F*a(n) (the DN boundary coupling,\nF band-controlled, kB2*a^2 <= Omega_tail) absorbs into half the\ndamping. boundary_flux_tail_bound composes with the invariant:\nsup_t Omega_tail <= max(Omega_tail_0, F^2/(D^2*kB2)) — all data,\neps-uniform, explicit equilibrium. FINAL epic remainder: (a) the\namplitude-form step IS the DN tail evolution (model-specific,\nprobe-able); (b) full-NS transfer nonlocality (the standing caveat).\nThe Lean chain is otherwise complete end to end.\n\n## 2026-08-15 (7): SF6 — the amplitude-form step is REFUTED for small eps\n\nHonest negative, the arc's first: D_eff = (F*a - dOmt/dt)/Omt holds at\neps=1e-1 (min +14.8, 0 violations) but goes to -22/-23 at eps=1e-2 and\n1e-3 during the cascade-front transient (t~0.32; 19% of steps at\n1e-3): interior tail production beats dissipation + boundary\naccounting. Scope (a): this step form, this band, alone. The\nboundary_flux_tail_bound Lean theorem STANDS as a conditional; its\nin-model instantiation via the naive single-amplitude form is refuted.\nEpic honest state: the final link's instantiation is genuinely open —\nthe correct effective step must account interior cascade production\n(candidate routes: front-following band; production-vs-dissipation\nGrashof condition; time-integrated form only). Full-NS nonlocality\ncaveat unchanged.\n\n## 2026-08-15 (8): Amplitude repair — SF6's failure was the aggregate, not the structure\n\nThe refutation dissolves at per-amplitude resolution: DN inflow to\nrung n is only from below (k_n*u_{n-1}^2); the interior term\n-k_{n+1}*u_n*u_{n+1} is NONPOSITIVE for nonnegative amplitudes. SF6\nmeasured the enstrophy AGGREGATE Omega_tail, where the cascade-front\ninterior production shows up; the per-rung scalar has no such term.\nTwo new sorry-free theorems (physical_layer_leray.lean, bean\nqou-2y1i): rung_equilibrium (tail_damped_forced_bound at one rung,\nPhi = kn*P^2, D = nu*kn^2, equilibrium P^2/(nu*kn)) and\namplitude_ladder_collapse (beta j <= theta^j * beta 0 under the\ndissipation-scale condition beta j <= theta*nu*kk j). eps-uniform\nphysical-layer reading: nu_phys >= 1/4, k_phys = q^n - 1 <= e-1.\nHonest remainders: (a) trajectory-level sup composition across rungs\n(bounds-level only so far); (b) the band-at-dissipation-scale\ncondition — probe-able, SF7 candidate; (c) full-NS nonlocality\n(standing).\n\n## 2026-08-15 (9): SF7 validates the repair; trajectory composition closes remainder (a)\n\nSF7 (qns_dissipation_scale_probe, bean qou-qzh2): all 3 assertions\npass. (i) The dissipation-scale crossing B* exists at every eps once\nthe ladder reaches the physical dissipation scale (eps-scaled ladder,\ncap 400 rungs). (ii) The crossing's physical wavenumber is bounded by\nthe Kolmogorov prediction 2^{3/4} eps^{1/4} and DECREASES with eps\n(0.949 / 0.220 / 0.104 at 1e-1 / 1e-2 / 3e-3, ~eps^0.6) — the\ncondition gets EASIER toward the classical limit. (iii) The per-rung\ntrajectory equilibrium ratio r_n <= 1 on every excited empty-start\nrung at every eps (max 0.901) — rung_equilibrium holds along actual\ntrajectories, empirically. Lean side (bean qou-9vk9):\ntrajectory_ladder_bounds (rung-by-rung induction upgrading trajectory\nforcing to its uniform bound, then rung_equilibrium) +\ntrajectory_tail_collapse (compose with amplitude_ladder_collapse:\nu n t <= theta^n * P) — sorry-free, closes remainder (a) AT THE MODEL\nLEVEL. Remaining: full-NS transfer nonlocality (standing caveat) —\nnow the ONLY open link in the in-model chain. Witness float64 debt\nbeaned (qou-xwjs, joins the 4 sibling probe witnesses).\n\n## 2026-08-15 (10): SF8 — the per-amplitude route survives second-neighbor nonlocality\n\nThe standing full-NS caveat attacked at probe + Lean level. SF8\n(qns_nonlocal_transfer_probe): DN + energy-conserving second-neighbor\nchannel gamma (inflow gamma*k_n*u_{n-2}^2 paired with outflow\n-gamma*k_{n+2}*u_n*u_{n+2}, exact telescoping — drift ~1e-5 inviscid).\n3/3 assertions at gamma = 0.5 AND 1.0 (equal-strength, harsher than NS\ntriad decay): two-source trajectory equilibrium r_n <= 1 everywhere\n(max 0.90); dissipation-scale crossing exists at every (gamma, eps)\nand still decreases with eps (shifts up modestly with gamma:\n0.22 -> 0.32 at 1e-2, still under the Kolmogorov bound). Lean (bean\nqou-dxva, sorry-free): rung_equilibrium_two_source (Phi = kn*(P1^2 +\ngamma*P2^2)); two_source_ladder_collapse (pair-maximum induction,\nrate theta per pair); rungBound2 + trajectory_two_source_bounds (pair\ninduction on rungs — trajectory-level composition for the nonlocal\nclass too). Honest scope: this covers the SECOND-NEIGHBOR nonlocality\nclass; full NS triad structure (all k+p+q=0 interactions,\nsweeping/backscatter of distant modes) remains the standing caveat —\nnow with evidence it is not fragile to the first nonlocal extension.\n\n## 2026-08-15 (11): SF9 — the route survives ALL-PAIRS geometric nonlocality\n\nThe closest shell image of full NS triads: every pair (m,n) coupled\nwith weight lam^{n-m-1}, per-pair energy-conserving; the geometric\nstructure telescopes into O(N) recursions so no truncation anywhere.\n3/3 assertions at lam = 0.5 AND 0.9 (10 rungs at >38% weight — far\nmore delocalized than NS): all-source equilibrium r_n <= 1 everywhere\n(max 0.84 over 363 excited rungs at 3e-3); crossing exists and still\ndecreases with eps (0.27 at 3e-3 for lam=0.9). Lean (sorry-free):\nrung_equilibrium_forced (arbitrary nonneg forcing — subsumes the P^2,\ntwo-source, and geometric-sum instances); multi_source_ladder_uniform\n(strong induction + sum_range_reflect + geom_sum_mul: uniform\ntheta-suppression under B <= theta*(1-lam)*nu*k_n). Honest remainders:\ngeometric-decay version of the all-pairs collapse (the pair-maximum\nargument does not lift verbatim — follow-up); sweeping/phase\ndecorrelation — NOT representable in any real-amplitude shell model,\nnow the irreducible caveat of the whole SF arc.\n\n## 2026-08-15 (12): SF10 — phases: route survives, naive comparison refuted\n\nComplex Sabra q-shell (per-triad exact conservation derived and\nLean-free-verified in the docstring: c_{n+2} = a_n + b_{n+1}; first\ndraft had the c-sign wrong -> 133% drift, caught and fixed, both\nrecorded). POSITIVE: the modulus damped-forced form holds along\ntrajectories at every (seed, eps) — r_n <= 1 (max 0.957) with the\ntriangle forcing; B* exists everywhere, k_phys(B*) decreasing\n(0.77/0.20/0.094) — the per-amplitude route (the\nrung_equilibrium_forced instance, no new Lean needed) SURVIVES in the\nphase-dynamical class. HONEST NEGATIVE: the coherence ratio\nsup|u_n|(Sabra)/sup u_n(DN) > 1 at every (seed, eps) (~1.2-1.4x at\neps <= 1e-2; huge at 1e-1 where both tails are sub-dissipation) — the\nnaive \"phases weaken the tail\" hypothesis is REFUTED in this\ncross-model comparison, scope (a). Named confound: Sabra triads\ninclude inflow-from-above, so c_n mixes phase dynamics with\ntriad-structure difference. Follow-up beaned (qou-ougq): Sabra vs\nphase-scrambled Sabra isolates the phase effect.\n\n## 2026-08-15 (13): SF11 — decorrelation weakens; coherence is the worst case\n\nThe clean phase-only comparison (Sabra vs itself, hash-scrambled\nphases, moduli untouched): s_n = sup|u_n|(scr)/sup|u_n|(coh) <= 0.25\nat EVERY (cadence, eps) — full-cadence scrambling suppresses the tail\n40-90x, partial (0.1 eddy) 4-7x. r_n <= 1 on scrambled runs too (the\ntriangle bound is phase-free, as predicted). Resolution of SF10's\nconfound: the cross-model amplification was TRIAD STRUCTURE, not\nphase coherence; the coherent evolution is the in-model worst case,\nso the SF arc's fully-coherent real-amplitude models are CONSERVATIVE\nw.r.t. sweeping/decorrelation. Epic caveat state after SF8-SF11: the\nirreducible remainder is SPATIAL ADVECTION (sweeping moves structures\nin space — no shell model represents it), with in-model evidence that\nboth delocalized transfer AND phase decorrelation only ever weaken\nthe tail relative to the proved coherent bounds.\n\n## 2026-08-15 (14): the arc is citable content\n\nprop:qns-shell-tail-collapse (four clauses: equilibrium, trajectory\ncomposition, geometric collapse, nonlocal stability; lean.ref ->\ntrajectory_tail_collapse library decl, six declarations listed) +\nrem:qns-shell-tail-collapse-interpretation (eps-free physical-layer\nreading, five probe witnesses, spatial-advection boundary). Wired\ninto sec:ns-approaches after def:qns-unit-layers. PR #5095.\n\n## 2026-09-08 — reopened: `status` disagreed with this bean's OWN body (§13a sweep, `qou-7sin`)\n\nThis bean was `completed` while the text above says, in its author's own words,\nthat the bean itself is still open. Nothing about its mathematics was judged\nhere and no finding was revisited — only the `status` field was made to agree\nwith the body.\n\nFound by the `qou-7sin` sweep of the tracker against AGENTS.md **§13a** (owner,\n2026-09-06: *\"Don't close beans with open conjectures!!!\"*), which landed after\nmost of these were closed. 18 of 2627 completed beans carry this\nself-contradiction. It is decidable without judgement — the discriminator is\nthe bean asserting *its own* openness, not merely mentioning something open.\n\nRe-close it when the work its body names is actually done.\n\n\n\n## Reorganisation 2026-10-04\n\nNow the epic for P2.QNS under UMBRELLA: open conjectures (formal mathematics only).\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Consistent with the 2026-11-21 Part A (the energy-small class diverges as q -> 1+). \"Leray\" here is the Leray energy inequality, not the DSS profile, so the 2026-11-22 Galerkin dead end does not touch it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-a3n3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a3n3--epic-gevrey-persistence-does-the-internal-q-ns-dyn.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a3n3--epic-gevrey-persistence-does-the-internal-q-ns-dyn.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-a3n3</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-1imo/">GP1: discrete Gronwall + finite-horizon persistence + honest rate-wall (naive Λ~ε⁻¹ gives grade-exponential bound)</a> <code>qou-1imo</code></li><li><a href="../qou-8g5y/">GP3: low-mode bootstrap — discrete quadratic Riccati local persistence (horizon ~ 1/(cΩ₀), ε-free)</a> <code>qou-8g5y</code></li><li><a href="../qou-8wbk/">GAP: q-NS item 6, DSS singular set inside CKN parabolic dimension &lt;= 1</a> <code>qou-8wbk</code></li><li><a href="../qou-a6vt/">OPEN PATH (q-NS leg): smoothness Lyapunov. The bridge Regular/BlowsUp (bounded len in time) + regular_of_len_nonincreasing + q_bkm_criterion. Next: a monotone/decaying enstrophy filtration bound =&gt; no finite-time blow-up. Magnitude axis (analysis), distinct from the P-vs-NP quantifier wall -- do NOT conflate.</a> <code>qou-a6vt</code></li><li><a href="../qou-d2tt/">GAP: q-NS item 5, true blowup exponent alpha from the q-NS spectrum</a> <code>qou-d2tt</code></li><li><a href="../qou-h9xx/">SF1: self-sustainment check — unforced q-shell model (k_n=[n]_q, DN transfer): does the finite core sustain its own cascade?</a> <code>qou-h9xx</code></li><li><a href="../qou-innq/">q-NS classical: remaining WALLS (Clay-level, not code-closable)</a> <code>qou-innq</code></li><li><a href="../qou-joia/">q-NS probe arithmetic: 16 of 17 compute in float64 — wider than the two witness-tier beans, and the directive that scopes it postdates them</a> <code>qou-joia</code></li><li><a href="../qou-ohaz/">GAP: model-to-PDE uniformity of the two-regime pair-collision model — the surviving lock-uniformity caveat. Phase-1 ODE calculus is theorem-grade (pair_phase1_riccati.lean); Gamma-growth escape closed in-model; what is NOT established is that the NS/q-NS PDE dynamics follows the two-regime ODE through the approach (strain locality, core deformation, V1-d2 phase-plane fidelity). Next honest step: derive the ODE system as a controlled reduction of the vortex-filament/Biot-Savart PDE with error bounds, or find the PDE effect that breaks it.</a> <code>qou-ohaz</code></li><li><a href="../qou-ozeg/">GP2: mode-splitting — damping threshold (high modes non-growing) + split Gronwall persistence</a> <code>qou-ozeg</code></li><li><a href="../qou-p2km/">SF3: N-scaling — does self-sustainment re-emerge as truncation N grows (the infinite-dim escape test)?</a> <code>qou-p2km</code></li><li><a href="../qou-p5az/">GP5: Riccati lower growth (Lean) + Levi-lock ladder-scaling probe (corpus κ²=πν/Γ ⇒ β=1 tension)</a> <code>qou-p5az</code></li><li><a href="../qou-qhah/">SF2: discriminator — viscous-time-scaled horizon + classical same-ν control (decides true self-sustainment)</a> <code>qou-qhah</code></li><li><a href="../qou-r8d4/">GP4: small-data GLOBAL persistence — sub-threshold basin cΩ₀ ≤ νμ ⇒ Ω non-increasing forever</a> <code>qou-r8d4</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-07-25T03:32:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:58:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>GP1 landed (PR #4193): discrete Gronwall + finite-rate horizon persistence. Epic stays OPEN — next bricks: GP2 rate improvement (does the q-damping [k]_q dissipation term cut Λ_q from ε⁻¹ to finite effective G — the analytic core), GP3 radius non-collapse (track the Gevrey radius r(t) itself, not just Ω).</p>
+<p>GP1+GP2+GP3 all landed on PR #4193 (12 sorry-free theorems). Epic's tractable tranche COMPLETE: local persistence proved ε-free (bootstrap horizon ~1/(cΩ₀)); high modes damped (q-threshold); low modes bounded (quadratic bootstrap). Honest remainder = GLOBAL persistence past the bootstrap horizon at the finite-dim low-mode block (the classical local-vs-global gap, reproduced in-QOU). Epic stays open on that single named item.</p>
+<p>SF1 landed: unforced DN q-shell (k_n=[n]_q) shows a TRANSITION — eps≥1e-3 decays, eps=1e-4 sustains 30 turnovers (Om_max/Om0~3.9 transient). Confound flagged (viscous time >> horizon at small eps). Next bean: SF2 discriminator — horizon scaled to viscous time + classical same-nu comparison; that decides whether the sustained channel truly activates as eps→0.</p>
+<p>SF2 DISCRIMINATOR DECIDED: at T=1.5·t_visc the q-system tracks the classical same-ν control (R=0.565/0.947/0.995 for eps=1e-1/2/3, →1 as eps→0). SF1's small-eps sustainment was the viscous timescale, NOT q-self-forcing. The unforced finite core decays at every eps on its own clock ⇒ the sustained-forcing blow-up channel requires EXTERNAL or infinite-dimensional sustainment. Hard core sharpened again: no finite unforced structure in the program blows up, in-model. Remaining: infinite-dim sustainment analysis / PDE-uniformity / large-data global.</p>
+<p>SF3 DECIDED: N-sweep (8..24) at eps=1e-2 — survival S_q DECREASES monotonically with N (1.35e-8→1.14e-9), R(N)~0.9. The infinite-dimensional escape does NOT open at the shell-model level; unforced decay is N-uniform (improves with N). In-model conclusion: the ONLY route to the sustained channel is EXTERNAL FORCING — but the Clay problem is unforced, so in-model the program now points to global regularity for all unforced channels examined. Remaining honest gaps: shell-model fidelity (DN is a caricature of full NS transfer — no backscatter/nonlocal interactions), PDE-uniformity, large-data global proof.</p>
+<h2>2026-08-14: millennium-core opening brick (low_mode_block_global.lean)</h2>
+<p>Large-data global persistence AT THE FIXED BLOCK is now proved
+(no smallness hypothesis): energy monotonicity + finite-block norm
+equivalence give Omega_n &#x3C;= kmax^2 * E_0 forever; plus the discrete
+Leray inequality delta<em>nu</em>sum Omega_i &#x3C;= E_0. The honest millennium
+remainder is sharpened to: UNIFORMITY of these bounds as the block
+widens (kmax = [m]_{1+eps}, m ~ 1/eps) into the classical limit —
+the flux through the receding damping threshold. Nothing resolves that;
+it is the epic's remaining open item, now precisely localized.</p>
+<h2>2026-08-14: eps-uniformity reduction (low_mode_block_uniformity.lean)</h2>
+<p>The millennium remainder is now ONE named spectral hypothesis:
+"no enstrophy pile-up at the receding damping threshold" — the
+above-fixed-band tail enstrophy Omega_{>B} uniformly bounded in eps.
+Proved: split Omega &#x3C;= kB^2*E + tail (banded half eps-uniform);
+trivial converse (equivalence). Also proved: leray_bound_scaling —
+nu_q = eps/(2(1+eps)) makes the in-QOU classical limit a
+VANISHING-VISCOSITY limit (Leray control degrades ~1/eps); mapping to
+the fixed-nu millennium formulation needs an explicit
+substrate-to-physical rescaling (owner flag). Candidate SF5 probe:
+measure the above-fixed-band enstrophy fraction as eps -> 0 in the
+shell models.</p>
+<h2>2026-08-14: SF5 pile-up probe DECIDED — and the answer is unit-dependent</h2>
+<p>Substrate units: pile-up REAL (sup tail ~ (1/eps)^0.83 asymptotic,
+fraction -> 0.99) — the Euler-type limit fills the receding dissipation
+range; scope-(a) refutation of the substrate-unit tail hypothesis.
+c_q-rescaled (fixed-nu) units: tail VANISHES (~eps^1.17) — the
+fixed-nu-unit hypothesis HOLDS in-model. The two normalizations give
+OPPOSITE answers: the rescaling decision (audit
+2026-08-14-qns-model-to-pde-uniformity-decomposition.md §5, owner
+brief A/B/C) is now LOAD-BEARING for the millennium framing. Epic
+blocks on that owner call.</p>
+<h2>2026-08-14: physical-layer Leray UNIFORM (physical_layer_leray.lean)</h2>
+<p>nu_phys = 1/(2q) >= 1/4 for q &#x3C;= 2, so the discrete Leray control is
+eps-UNIFORM in the physical layer: (delta/4)*sum Omega_phys &#x3C;= E0 and
+the same for any above-band tail — the TIME-AVERAGED no-pile-up bound
+is PROVED. Remainder in the physical layer now has exactly the
+classical shape: energy uniform + Leray uniform + sup-in-time OPEN
+(= the classical weak-vs-strong gap, discrete/graded image). That
+sup-in-time bound is the epic's single remaining analytic item.</p>
+<h2>2026-08-15: eventual regularity FULLY COMPOSED — no unproved link</h2>
+<p>quadratic_basin_invariant (GP4's mechanism, layer-agnostic algebra) +
+eventual_regularity_quadratic: Leray hypotheses + damped quadratic
+step => enstrophy enters and stays in the d/c basin after an
+eps-uniform entry time. The chain energy -> Leray -> epochs ->
+eventual regularity now has NO unproved hypothesis. The epic's sole
+remaining open item: sup-in-time behaviour INSIDE the eps-uniform
+initial window [0, 4E0/(delta<em>theta</em>)] — the classical weak-vs-strong
+gap at its narrowest in-QOU form.</p>
+<h2>2026-08-15 (2): initial window closed for ENERGY-SMALL data</h2>
+<p>bad_count_le + sup_bound_of_chaining: epochs bad-count + GP3-shaped
+bootstrap hypothesis + Nbad+1 &#x3C;= H (arithmetically ~ 8cE0 &#x3C;~ 1, an
+ENERGY-smallness condition, eps-uniform) => sup_n Omega_n &#x3C;= 2*lam
+EVERYWHERE — latest-good-step pigeonhole, no induction. Extends the
+global class from GP4's enstrophy-small basin to energy-small data.
+Honest boundary named in the docstring: in-model c is fixed; classical
+supercriticality lives in c growing with resolution. Remaining open
+core: large data 8cE0 > 1 inside the initial window + the exact-form
+GP3 bootstrap instantiation (hboot hypothesis).</p>
+<h2>2026-08-15 (3): GP3 wired — energy_small_global, every link a theorem</h2>
+<p>quadratic_step_of_damped (damped => undamped step) +
+hboot_of_local_bootstrap (GP3 applied to the shifted sequence from
+each good step) + energy_small_global (full composition): Leray +
+damped quadratic step + smallness arithmetic (4E0/delta &#x3C;= Nbad<em>lam,
+H</em>delta<em>c</em>lam &#x3C;= 1/4, Nbad+1 &#x3C;= H, i.e. <del>8cE0 &#x3C;</del> 1) => Omega_n &#x3C;=
+2*lam for ALL n, eps-uniform. NO named hypothesis remains in the
+chain — only the model's discrete dynamics and the smallness
+arithmetic. THE open core of the epic, final form: large data
+8cE0 > 1 inside the eps-uniform initial window of the physical layer.</p>
+<h2>2026-08-15 (4): energy-drain route proved — and the core is INFRARED</h2>
+<p>energy_geometric_decay: discrete Poincare (g<em>E &#x3C;= Omega, g = kmin^2)
+turns the dissipation step into geometric decay E_n &#x3C;= (1-delta</em>nu<em>g)^n E0.
+Honest scaling: the physical-layer gap is kmin = eps (def:qns-unit-layers),
+so the rate ~delta</em>eps^2/4 is eps-NON-uniform — entry into the
+energy-small class diverges as q -> 1+. Correct discrete image of the
+classical no-Poincare-on-unbounded-domain fact (the physical domain
+grows like c_q). LOCALIZATION COMPLETE: UV side tamed (tail Leray,
+epochs, chaining, all eps-uniform); the surviving large-data
+obstruction is INFRARED — the continuum limit's vanishing spectral
+gap. Open core, sharpest form: large data, eps-uniformly in time,
+against a spectral gap closing like eps.</p>
+<h2>2026-08-15 (5): the damped-forced tail bound — the arc's synthesis</h2>
+<p>tail_damped_forced_bound: seen from above the fixed band, the tail is
+a strongly damped system (rate nu<em>kB^2, eps-FREE — the band is fixed)
+forced through a fixed boundary (amplitudes eps-uniformly controlled
+by the banded bound). With ONE named hypothesis — boundary flux &#x3C;= Phi
+uniform — the invariant gives sup_t Omega_tail &#x3C;= max(Omega_tail_0,
+Phi/(nu</em>kB^2)) for ALL data, eps-uniform: the sup-in-time tail bound,
+closed in-model conditional on Phi. The flux hypothesis carries ALL
+remaining uncertainty: in-model it reduces to local shell transfer +
+the band bound (follow-up algebra, not assumed); for full NS it is
+EXACTLY the nonlocal-transfer caveat the SF arc named. One hypothesis,
+one caveat, one place. Epic state: everything proved except (a) the
+in-model Phi derivation (algebra follow-up) and (b) full-NS transfer
+locality (the standing fidelity caveat = the honest research frontier).</p>
+<h2>2026-08-15 (6): Phi chip — constant-flux hypothesis discharged</h2>
+<p>sqrt_forced_to_damped_forced (AM-GM on squares, no sqrt — generic
+field kept): the amplitude-form flux F<em>a(n) (the DN boundary coupling,
+F band-controlled, kB2</em>a^2 &#x3C;= Omega_tail) absorbs into half the
+damping. boundary_flux_tail_bound composes with the invariant:
+sup_t Omega_tail &#x3C;= max(Omega_tail_0, F^2/(D^2*kB2)) — all data,
+eps-uniform, explicit equilibrium. FINAL epic remainder: (a) the
+amplitude-form step IS the DN tail evolution (model-specific,
+probe-able); (b) full-NS transfer nonlocality (the standing caveat).
+The Lean chain is otherwise complete end to end.</p>
+<h2>2026-08-15 (7): SF6 — the amplitude-form step is REFUTED for small eps</h2>
+<p>Honest negative, the arc's first: D_eff = (F*a - dOmt/dt)/Omt holds at
+eps=1e-1 (min +14.8, 0 violations) but goes to -22/-23 at eps=1e-2 and
+1e-3 during the cascade-front transient (t~0.32; 19% of steps at
+1e-3): interior tail production beats dissipation + boundary
+accounting. Scope (a): this step form, this band, alone. The
+boundary_flux_tail_bound Lean theorem STANDS as a conditional; its
+in-model instantiation via the naive single-amplitude form is refuted.
+Epic honest state: the final link's instantiation is genuinely open —
+the correct effective step must account interior cascade production
+(candidate routes: front-following band; production-vs-dissipation
+Grashof condition; time-integrated form only). Full-NS nonlocality
+caveat unchanged.</p>
+<h2>2026-08-15 (8): Amplitude repair — SF6's failure was the aggregate, not the structure</h2>
+<p>The refutation dissolves at per-amplitude resolution: DN inflow to
+rung n is only from below (k_n<em>u_{n-1}^2); the interior term
+-k_{n+1}<em>u_n</em>u_{n+1} is NONPOSITIVE for nonnegative amplitudes. SF6
+measured the enstrophy AGGREGATE Omega_tail, where the cascade-front
+interior production shows up; the per-rung scalar has no such term.
+Two new sorry-free theorems (physical_layer_leray.lean, bean
+qou-2y1i): rung_equilibrium (tail_damped_forced_bound at one rung,
+Phi = kn</em>P^2, D = nu<em>kn^2, equilibrium P^2/(nu</em>kn)) and
+amplitude_ladder_collapse (beta j &#x3C;= theta^j * beta 0 under the
+dissipation-scale condition beta j &#x3C;= theta<em>nu</em>kk j). eps-uniform
+physical-layer reading: nu_phys >= 1/4, k_phys = q^n - 1 &#x3C;= e-1.
+Honest remainders: (a) trajectory-level sup composition across rungs
+(bounds-level only so far); (b) the band-at-dissipation-scale
+condition — probe-able, SF7 candidate; (c) full-NS nonlocality
+(standing).</p>
+<h2>2026-08-15 (9): SF7 validates the repair; trajectory composition closes remainder (a)</h2>
+<p>SF7 (qns_dissipation_scale_probe, bean qou-qzh2): all 3 assertions
+pass. (i) The dissipation-scale crossing B* exists at every eps once
+the ladder reaches the physical dissipation scale (eps-scaled ladder,
+cap 400 rungs). (ii) The crossing's physical wavenumber is bounded by
+the Kolmogorov prediction 2^{3/4} eps^{1/4} and DECREASES with eps
+(0.949 / 0.220 / 0.104 at 1e-1 / 1e-2 / 3e-3, ~eps^0.6) — the
+condition gets EASIER toward the classical limit. (iii) The per-rung
+trajectory equilibrium ratio r_n &#x3C;= 1 on every excited empty-start
+rung at every eps (max 0.901) — rung_equilibrium holds along actual
+trajectories, empirically. Lean side (bean qou-9vk9):
+trajectory_ladder_bounds (rung-by-rung induction upgrading trajectory
+forcing to its uniform bound, then rung_equilibrium) +
+trajectory_tail_collapse (compose with amplitude_ladder_collapse:
+u n t &#x3C;= theta^n * P) — sorry-free, closes remainder (a) AT THE MODEL
+LEVEL. Remaining: full-NS transfer nonlocality (standing caveat) —
+now the ONLY open link in the in-model chain. Witness float64 debt
+beaned (qou-xwjs, joins the 4 sibling probe witnesses).</p>
+<h2>2026-08-15 (10): SF8 — the per-amplitude route survives second-neighbor nonlocality</h2>
+<p>The standing full-NS caveat attacked at probe + Lean level. SF8
+(qns_nonlocal_transfer_probe): DN + energy-conserving second-neighbor
+channel gamma (inflow gamma<em>k_n</em>u_{n-2}^2 paired with outflow
+-gamma<em>k_{n+2}<em>u_n</em>u_{n+2}, exact telescoping — drift ~1e-5 inviscid).
+3/3 assertions at gamma = 0.5 AND 1.0 (equal-strength, harsher than NS
+triad decay): two-source trajectory equilibrium r_n &#x3C;= 1 everywhere
+(max 0.90); dissipation-scale crossing exists at every (gamma, eps)
+and still decreases with eps (shifts up modestly with gamma:
+0.22 -> 0.32 at 1e-2, still under the Kolmogorov bound). Lean (bean
+qou-dxva, sorry-free): rung_equilibrium_two_source (Phi = kn</em>(P1^2 +
+gamma*P2^2)); two_source_ladder_collapse (pair-maximum induction,
+rate theta per pair); rungBound2 + trajectory_two_source_bounds (pair
+induction on rungs — trajectory-level composition for the nonlocal
+class too). Honest scope: this covers the SECOND-NEIGHBOR nonlocality
+class; full NS triad structure (all k+p+q=0 interactions,
+sweeping/backscatter of distant modes) remains the standing caveat —
+now with evidence it is not fragile to the first nonlocal extension.</p>
+<h2>2026-08-15 (11): SF9 — the route survives ALL-PAIRS geometric nonlocality</h2>
+<p>The closest shell image of full NS triads: every pair (m,n) coupled
+with weight lam^{n-m-1}, per-pair energy-conserving; the geometric
+structure telescopes into O(N) recursions so no truncation anywhere.
+3/3 assertions at lam = 0.5 AND 0.9 (10 rungs at >38% weight — far
+more delocalized than NS): all-source equilibrium r_n &#x3C;= 1 everywhere
+(max 0.84 over 363 excited rungs at 3e-3); crossing exists and still
+decreases with eps (0.27 at 3e-3 for lam=0.9). Lean (sorry-free):
+rung_equilibrium_forced (arbitrary nonneg forcing — subsumes the P^2,
+two-source, and geometric-sum instances); multi_source_ladder_uniform
+(strong induction + sum_range_reflect + geom_sum_mul: uniform
+theta-suppression under B &#x3C;= theta*(1-lam)<em>nu</em>k_n). Honest remainders:
+geometric-decay version of the all-pairs collapse (the pair-maximum
+argument does not lift verbatim — follow-up); sweeping/phase
+decorrelation — NOT representable in any real-amplitude shell model,
+now the irreducible caveat of the whole SF arc.</p>
+<h2>2026-08-15 (12): SF10 — phases: route survives, naive comparison refuted</h2>
+<p>Complex Sabra q-shell (per-triad exact conservation derived and
+Lean-free-verified in the docstring: c_{n+2} = a_n + b_{n+1}; first
+draft had the c-sign wrong -> 133% drift, caught and fixed, both
+recorded). POSITIVE: the modulus damped-forced form holds along
+trajectories at every (seed, eps) — r_n &#x3C;= 1 (max 0.957) with the
+triangle forcing; B* exists everywhere, k_phys(B*) decreasing
+(0.77/0.20/0.094) — the per-amplitude route (the
+rung_equilibrium_forced instance, no new Lean needed) SURVIVES in the
+phase-dynamical class. HONEST NEGATIVE: the coherence ratio
+sup|u_n|(Sabra)/sup u_n(DN) > 1 at every (seed, eps) (~1.2-1.4x at
+eps &#x3C;= 1e-2; huge at 1e-1 where both tails are sub-dissipation) — the
+naive "phases weaken the tail" hypothesis is REFUTED in this
+cross-model comparison, scope (a). Named confound: Sabra triads
+include inflow-from-above, so c_n mixes phase dynamics with
+triad-structure difference. Follow-up beaned (qou-ougq): Sabra vs
+phase-scrambled Sabra isolates the phase effect.</p>
+<h2>2026-08-15 (13): SF11 — decorrelation weakens; coherence is the worst case</h2>
+<p>The clean phase-only comparison (Sabra vs itself, hash-scrambled
+phases, moduli untouched): s_n = sup|u_n|(scr)/sup|u_n|(coh) &#x3C;= 0.25
+at EVERY (cadence, eps) — full-cadence scrambling suppresses the tail
+40-90x, partial (0.1 eddy) 4-7x. r_n &#x3C;= 1 on scrambled runs too (the
+triangle bound is phase-free, as predicted). Resolution of SF10's
+confound: the cross-model amplification was TRIAD STRUCTURE, not
+phase coherence; the coherent evolution is the in-model worst case,
+so the SF arc's fully-coherent real-amplitude models are CONSERVATIVE
+w.r.t. sweeping/decorrelation. Epic caveat state after SF8-SF11: the
+irreducible remainder is SPATIAL ADVECTION (sweeping moves structures
+in space — no shell model represents it), with in-model evidence that
+both delocalized transfer AND phase decorrelation only ever weaken
+the tail relative to the proved coherent bounds.</p>
+<h2>2026-08-15 (14): the arc is citable content</h2>
+<p>prop:qns-shell-tail-collapse (four clauses: equilibrium, trajectory
+composition, geometric collapse, nonlocal stability; lean.ref ->
+trajectory_tail_collapse library decl, six declarations listed) +
+rem:qns-shell-tail-collapse-interpretation (eps-free physical-layer
+reading, five probe witnesses, spatial-advection boundary). Wired
+into sec:ns-approaches after def:qns-unit-layers. PR #5095.</p>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<p>This bean was <code>completed</code> while the text above says, in its author's own words,
+that the bean itself is still open. Nothing about its mathematics was judged
+here and no finding was revisited — only the <code>status</code> field was made to agree
+with the body.</p>
+<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
+most of these were closed. 18 of 2627 completed beans carry this
+self-contradiction. It is decidable without judgement — the discriminator is
+the bean asserting <em>its own</em> openness, not merely mentioning something open.</p>
+<p>Re-close it when the work its body names is actually done.</p>
+<h2>Reorganisation 2026-10-04</h2>
+<p>Now the epic for P2.QNS under UMBRELLA: open conjectures (formal mathematics only).</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Consistent with the 2026-11-21 Part A (the energy-small class diverges as q -> 1+). "Leray" here is the Leray energy inequality, not the DSS profile, so the 2026-11-22 Galerkin dead end does not touch it.</p>
+
+</section>
+</body>
+</html>

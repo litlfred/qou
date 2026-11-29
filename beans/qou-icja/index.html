@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prior art &amp; dual-certificate gap closure: MPFR LP/SDP bootstrap (Kantorovich, Gatermann-Parrilo, Viazovska, van Aggelen, Boldo-Mahboubi, Goulart-Chen, Dvorak-Kolmogorov) + extremal-functional uniqueness in Lean (qou-icja)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-icja",
+  "dcterms:title": "Prior art & dual-certificate gap closure: MPFR LP/SDP bootstrap (Kantorovich, Gatermann-Parrilo, Viazovska, van Aggelen, Boldo-Mahboubi, Goulart-Chen, Dvorak-Kolmogorov) + extremal-functional uniqueness in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T19:27:02Z",
+  "dcterms:modified": "2026-11-24T13:03:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qzvs/",
+    "dcterms:identifier": "qou-qzvs",
+    "dcterms:title": "Epic: CFT and Nakayama-Twisted Frobenius L2 Closure Wave (Charge, Binding, Beta, Mass, Downstream Audit)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-icja--prior-art-dual-certificate-gap-closure-mpfr-lpsdp.md"
+  },
+  "dcterms:description": "## Summary & Purpose\n\n1. **Prior-art & equitable multi-author attribution** for QOU's symmetry-reduced arbitrary-precision LP/SDP (`clarabel-mpfr`), Schrijver/Gatermann–Parrilo Young-diagram shadow prices ($u_\\lambda, u_0$), complementary-slackness operator selection, and `.witness.json` $\\to$ `sorry`-free Lean 4 dual-certificate verification pipeline.\n2. **Methodological gap-closure application**: apply (a) **Dvořák–Kolmogorov / Farkas / Viazovska strict complementary-slackness uniqueness** (`unique_primal_of_strict_dual_slack`), (b) **Gatermann–Parrilo / Schrijver centralizer block reduction**, and (c) **Verstichel–van Aggelen–Mazziotti $(D,Q,G)$ positivity + Kazakov–Zheng inhomogeneous skein-loop equations** to attack QOU's open discrete-selection and normalization gaps (`g_A(q_0)` colour-spin expectation in `hadron-half-life-verification.md`, discrete scan-index uniqueness on `m_K/m_pi`, and `A=4` normal-form uniqueness).\n\n---\n\n## Five Prior-Art Pillars & Mandatory Full-Eponym Attributions\n\n1. **MPFR Conformal / S-Matrix / Sphere-Packing Bootstrap & Extremal Functionals:**\n   - **Riccardo Rattazzi, Vyacheslav S. Rychkov, Erik Tonni & Alessandro Vichi (2008)** (*JHEP* 12, 031): LP primal operator weights vs dual shadow-price exclusion certificates.\n   - **Sheer El-Showk, Miguel F. Paulos, David Poland, Slava Rychkov, David Simmons-Duffin & Alessandro Vichi (2012, 2014)**: extremal functional method (physical states locked at zeros of optimal dual slack).\n   - **David Simmons-Duffin (2015)** (*JHEP* 06, 174) & **Walter Landry & David Simmons-Duffin (2019)** (`SDPB` native GNU MPFR primal-dual interior-point solver for ill-conditioned polynomial blocks), alongside **Paul J. Goulart & Yuwen Chen (2024)** (*arXiv:2405.12762*, Clarabel interior-point conic algorithm).\n   - **Henry Cohn & Noam Elkies (2003)** (*Ann. of Math.* 157, 689–714), **Maryna S. Viazovska (2017)** (*Ann. of Math.* 185, 991–1016), and **Henry Cohn, Abhinav Kumar, Stephen D. Miller, Danylo Radchenko & Maryna Viazovska (2017)**: zero-gap complementary slackness pinning unique algebraic structures ($E_8$, Leech lattice).\n\n2. **Symmetry-Reduced Representation-Theoretic Block LP/SDP (`u_λ` Shadow Prices):**\n   - **Philippe Delsarte (1973)** (*Philips Res. Rep. Suppl.* 10): association-scheme character reduction to LP.\n   - **Alexander Schrijver (1979, 2005)** (*IEEE Trans. Inform. Theory* 51, 2859–2866) & **Dion Gijswijt, Alexander Schrijver & Hajime Tanaka (2006)** (*J. Combin. Theory Ser. A* 113, 1719–1731): noncommutative centralizer $*$-algebra block-diagonalization.\n   - **Karin Gatermann & Pablo A. Parrilo (2004)** (*J. Pure Appl. Algebra* 192, 95–128): general isotypic Peter–Weyl / Young-diagram decomposition of invariant conic/SOS programs.\n\n3. **Nuclear v2RDM & Noncommutative Trace / Wilson-Loop Bootstrap:**\n   - **A. John Coleman (1963)**, **Claude Garrod & Jerome K. Percus (1964)**, **Maho Nakata, Hiroshi Nakatsuji, Mitsuhiro Fukuda, Katsuki Fujisawa & Masakazu Kojima (2001)**, **David A. Mazziotti (2004, 2012)**.\n   - **Brecht Verstichel, Helen van Aggelen, Dimitri Van Neck, Paul W. Ayers & Patrick Bultinck (2009)** (*Phys. Rev. C* 80, 034308): $(J,T)$-coupled SDP positivity directly in nuclear pairing and shell-model binding.\n   - **Miguel Navascués, Stefano Pironio & Antonio Acín (2007, 2008)** (NPA noncommutative trace Gram hierarchy $\\tau(b_i^* b_j) \\succeq 0$), **Xizhi Han, Sean A. Hartnoll & Jorrit Kruthoff (2020)**, **Scott Lawrence (2021–2023)**, and **Vladimir Kazakov & Zechuan Zheng (2022–2024)** (*JHEP*, Wilson-loop skein/Makeenko–Migdal equations + Gram positivity).\n\n4. **Certified Rational LP/SDP Dual Certificates in Proof Assistants (`.witness.json` $\\to$ Lean 4):**\n   - **Gyula Farkas (1902)**, **Leonid Vitaliyevich Kantorovich (1939)** (*resolving multipliers / shadow prices*), **Tjalling C. Koopmans**, **John von Neumann (1947)**, **George B. Dantzig (1951)**.\n   - **Thomas C. Hales et al. (2017)** & **Alexey Solovyev (2011)** (Flyspeck external LP $\\to$ formal HOL Light dual verification), **Xavier Allamigeon & Ricardo D. Katz (2019)**, **Sylvie Boldo, Catherine Lelay, Guillaume Melquiond, Assia Mahboubi & Pierre Roux** (Coq certified SDP/positivity witnesses), and **Martin Dvořák & Vladimir Kolmogorov (2024/2026)** (*arXiv:2409.08119*, Lean 4 linear optimization duality).\n\n5. **QOU-Distinctive Synthesis:** Unlike continuum CFT/QCD bootstraps that bound infinite-dimensional correlator islands, QOU solves MPFR conic programs on finite-dimensional Hecke/Temperley–Lieb Young-diagram strata (`Delsarte–Schrijver` + `Gatermann–Parrilo`) to select minimum-action normal forms and verify exact rational dual certificates in Lean 4 (`Hales–Solovyev` + `Dvořák–Kolmogorov`).\n\n\nClaimed by claude/lp-bootstrap-prior-art-dual-gaps-20261123 (2026-11-23)\nPR #9210 opened on claude/lp-bootstrap-prior-art-dual-gaps-20261123 (f89375881ae6)\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): lp-sdp-bootstrap-prior-art.{md,ts}, 36 reference JSONs, NuclearChamberGS.lean & SymmetryReducedDualCertificate.lean (0 sorry), and lp-bootstrap-dual-gaps / chamber-gs-model-a-b witnesses (allPassed: true) landed in PR #9210 (9ce8d04d27a)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-icja/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Prior art &amp; dual-certificate gap closure: MPFR LP/SDP bootstrap (Kantorovich, Gatermann-Parrilo, Viazovska, van Aggelen, Boldo-Mahboubi, Goulart-Chen, Dvorak-Kolmogorov) + extremal-functional uniqueness in Lean</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-icja--prior-art-dual-certificate-gap-closure-mpfr-lpsdp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-icja--prior-art-dual-certificate-gap-closure-mpfr-lpsdp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-icja</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qzvs/">Epic: CFT and Nakayama-Twisted Frobenius L2 Closure Wave (Charge, Binding, Beta, Mass, Downstream Audit)</a> <code>qou-qzvs</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T19:27:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T13:03:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Summary &#x26; Purpose</h2>
+<ol>
+<li><strong>Prior-art &#x26; equitable multi-author attribution</strong> for QOU's symmetry-reduced arbitrary-precision LP/SDP (<code>clarabel-mpfr</code>), Schrijver/Gatermann–Parrilo Young-diagram shadow prices ($u_\lambda, u_0$), complementary-slackness operator selection, and <code>.witness.json</code> $\to$ <code>sorry</code>-free Lean 4 dual-certificate verification pipeline.</li>
+<li><strong>Methodological gap-closure application</strong>: apply (a) <strong>Dvořák–Kolmogorov / Farkas / Viazovska strict complementary-slackness uniqueness</strong> (<code>unique_primal_of_strict_dual_slack</code>), (b) <strong>Gatermann–Parrilo / Schrijver centralizer block reduction</strong>, and (c) <strong>Verstichel–van Aggelen–Mazziotti $(D,Q,G)$ positivity + Kazakov–Zheng inhomogeneous skein-loop equations</strong> to attack QOU's open discrete-selection and normalization gaps (<code>g_A(q_0)</code> colour-spin expectation in <code>hadron-half-life-verification.md</code>, discrete scan-index uniqueness on <code>m_K/m_pi</code>, and <code>A=4</code> normal-form uniqueness).</li>
+</ol>
+<hr>
+<h2>Five Prior-Art Pillars &#x26; Mandatory Full-Eponym Attributions</h2>
+<ol>
+<li>
+<p><strong>MPFR Conformal / S-Matrix / Sphere-Packing Bootstrap &#x26; Extremal Functionals:</strong></p>
+<ul>
+<li><strong>Riccardo Rattazzi, Vyacheslav S. Rychkov, Erik Tonni &#x26; Alessandro Vichi (2008)</strong> (<em>JHEP</em> 12, 031): LP primal operator weights vs dual shadow-price exclusion certificates.</li>
+<li><strong>Sheer El-Showk, Miguel F. Paulos, David Poland, Slava Rychkov, David Simmons-Duffin &#x26; Alessandro Vichi (2012, 2014)</strong>: extremal functional method (physical states locked at zeros of optimal dual slack).</li>
+<li><strong>David Simmons-Duffin (2015)</strong> (<em>JHEP</em> 06, 174) &#x26; <strong>Walter Landry &#x26; David Simmons-Duffin (2019)</strong> (<code>SDPB</code> native GNU MPFR primal-dual interior-point solver for ill-conditioned polynomial blocks), alongside <strong>Paul J. Goulart &#x26; Yuwen Chen (2024)</strong> (<em>arXiv:2405.12762</em>, Clarabel interior-point conic algorithm).</li>
+<li><strong>Henry Cohn &#x26; Noam Elkies (2003)</strong> (<em>Ann. of Math.</em> 157, 689–714), <strong>Maryna S. Viazovska (2017)</strong> (<em>Ann. of Math.</em> 185, 991–1016), and <strong>Henry Cohn, Abhinav Kumar, Stephen D. Miller, Danylo Radchenko &#x26; Maryna Viazovska (2017)</strong>: zero-gap complementary slackness pinning unique algebraic structures ($E_8$, Leech lattice).</li>
+</ul>
+</li>
+<li>
+<p><strong>Symmetry-Reduced Representation-Theoretic Block LP/SDP (<code>u_λ</code> Shadow Prices):</strong></p>
+<ul>
+<li><strong>Philippe Delsarte (1973)</strong> (<em>Philips Res. Rep. Suppl.</em> 10): association-scheme character reduction to LP.</li>
+<li><strong>Alexander Schrijver (1979, 2005)</strong> (<em>IEEE Trans. Inform. Theory</em> 51, 2859–2866) &#x26; <strong>Dion Gijswijt, Alexander Schrijver &#x26; Hajime Tanaka (2006)</strong> (<em>J. Combin. Theory Ser. A</em> 113, 1719–1731): noncommutative centralizer $*$-algebra block-diagonalization.</li>
+<li><strong>Karin Gatermann &#x26; Pablo A. Parrilo (2004)</strong> (<em>J. Pure Appl. Algebra</em> 192, 95–128): general isotypic Peter–Weyl / Young-diagram decomposition of invariant conic/SOS programs.</li>
+</ul>
+</li>
+<li>
+<p><strong>Nuclear v2RDM &#x26; Noncommutative Trace / Wilson-Loop Bootstrap:</strong></p>
+<ul>
+<li><strong>A. John Coleman (1963)</strong>, <strong>Claude Garrod &#x26; Jerome K. Percus (1964)</strong>, <strong>Maho Nakata, Hiroshi Nakatsuji, Mitsuhiro Fukuda, Katsuki Fujisawa &#x26; Masakazu Kojima (2001)</strong>, <strong>David A. Mazziotti (2004, 2012)</strong>.</li>
+<li><strong>Brecht Verstichel, Helen van Aggelen, Dimitri Van Neck, Paul W. Ayers &#x26; Patrick Bultinck (2009)</strong> (<em>Phys. Rev. C</em> 80, 034308): $(J,T)$-coupled SDP positivity directly in nuclear pairing and shell-model binding.</li>
+<li><strong>Miguel Navascués, Stefano Pironio &#x26; Antonio Acín (2007, 2008)</strong> (NPA noncommutative trace Gram hierarchy $\tau(b_i^* b_j) \succeq 0$), <strong>Xizhi Han, Sean A. Hartnoll &#x26; Jorrit Kruthoff (2020)</strong>, <strong>Scott Lawrence (2021–2023)</strong>, and <strong>Vladimir Kazakov &#x26; Zechuan Zheng (2022–2024)</strong> (<em>JHEP</em>, Wilson-loop skein/Makeenko–Migdal equations + Gram positivity).</li>
+</ul>
+</li>
+<li>
+<p><strong>Certified Rational LP/SDP Dual Certificates in Proof Assistants (<code>.witness.json</code> $\to$ Lean 4):</strong></p>
+<ul>
+<li><strong>Gyula Farkas (1902)</strong>, <strong>Leonid Vitaliyevich Kantorovich (1939)</strong> (<em>resolving multipliers / shadow prices</em>), <strong>Tjalling C. Koopmans</strong>, <strong>John von Neumann (1947)</strong>, <strong>George B. Dantzig (1951)</strong>.</li>
+<li><strong>Thomas C. Hales et al. (2017)</strong> &#x26; <strong>Alexey Solovyev (2011)</strong> (Flyspeck external LP $\to$ formal HOL Light dual verification), <strong>Xavier Allamigeon &#x26; Ricardo D. Katz (2019)</strong>, <strong>Sylvie Boldo, Catherine Lelay, Guillaume Melquiond, Assia Mahboubi &#x26; Pierre Roux</strong> (Coq certified SDP/positivity witnesses), and <strong>Martin Dvořák &#x26; Vladimir Kolmogorov (2024/2026)</strong> (<em>arXiv:2409.08119</em>, Lean 4 linear optimization duality).</li>
+</ul>
+</li>
+<li>
+<p><strong>QOU-Distinctive Synthesis:</strong> Unlike continuum CFT/QCD bootstraps that bound infinite-dimensional correlator islands, QOU solves MPFR conic programs on finite-dimensional Hecke/Temperley–Lieb Young-diagram strata (<code>Delsarte–Schrijver</code> + <code>Gatermann–Parrilo</code>) to select minimum-action normal forms and verify exact rational dual certificates in Lean 4 (<code>Hales–Solovyev</code> + <code>Dvořák–Kolmogorov</code>).</p>
+</li>
+</ol>
+<p>Claimed by claude/lp-bootstrap-prior-art-dual-gaps-20261123 (2026-11-23)
+PR #9210 opened on claude/lp-bootstrap-prior-art-dual-gaps-20261123 (f89375881ae6)</p>
+<h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
+<p>Verified on origin/main (acb646cc6fe): lp-sdp-bootstrap-prior-art.{md,ts}, 36 reference JSONs, NuclearChamberGS.lean &#x26; SymmetryReducedDualCertificate.lean (0 sorry), and lp-bootstrap-dual-gaps / chamber-gs-model-a-b witnesses (allPassed: true) landed in PR #9210 (9ce8d04d27a).</p>
+
+</section>
+</body>
+</html>

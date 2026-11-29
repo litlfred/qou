@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan: split qou into public qou + private qou-private (library PDFs) (qou-vluq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vluq",
+  "dcterms:title": "Plan: split qou into public qou + private qou-private (library PDFs)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-23T21:44:05Z",
+  "dcterms:modified": "2026-11-23T22:04:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5bkr/",
+    "dcterms:identifier": "qou-5bkr",
+    "dcterms:title": "Session: prepare qou for public release (PR #9194)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vluq--plan-split-qou-into-public-qou-private-qou-private.md"
+  },
+  "dcterms:description": "Owner request 2026-11-23: move library PDFs to private repo litlfred/qou-private (same as qou, stays private). Plan doc: https://claude.ai/artifact/3njuXb33bTdSonhSnFJAED\nKey fact: PDFs (820 on main, 728 MB, 872 ever added) and extracted full text (sections/, ocr/, ~94k files) are in history on all 8,849 branches, so deleting on main is not enough; history rewrite (git filter-repo) or fresh public repo needed. GitHub forks of public repos cannot be private, so qou-private = private mirror with qou as upstream.\nSteps: 1 mirror-push qou to qou-private; 2 choose removed paths; 3 filter-repo; 4 trim public branches; 5 point corpus-grep path 5 + ingest at qou-private; 6 sync; 7 scans then go public on owner word.\nNeeds: access to qou-private in the environment; owner decisions 1-4 in the doc. Nothing public yet (owner).\n\n2026-11-23 21:55Z: backup step 1 PARTIAL. main (53e92f765e, full history incl. library PDFs) pushed to qou-private. Other 7,864 branches + 3 tags: push refused by this session's git proxy (HTTP 403, branch policy), so the owner pushes them from their machine:\ncd ~/space_cats && git clone --mirror https://github.com/litlfred/qou qou-mirror.git && cd qou-mirror.git && git push https://github.com/litlfred/qou-private 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'\n(mirror is 16 GB)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-vluq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Plan: split qou into public qou + private qou-private (library PDFs)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vluq--plan-split-qou-into-public-qou-private-qou-private.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vluq--plan-split-qou-into-public-qou-private-qou-private.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-vluq</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5bkr/">Session: prepare qou for public release (PR #9194)</a> <code>qou-5bkr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T21:44:05Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-23T22:04:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner request 2026-11-23: move library PDFs to private repo litlfred/qou-private (same as qou, stays private). Plan doc: <a href="https://claude.ai/artifact/3njuXb33bTdSonhSnFJAED">https://claude.ai/artifact/3njuXb33bTdSonhSnFJAED</a>
+Key fact: PDFs (820 on main, 728 MB, 872 ever added) and extracted full text (sections/, ocr/, ~94k files) are in history on all 8,849 branches, so deleting on main is not enough; history rewrite (git filter-repo) or fresh public repo needed. GitHub forks of public repos cannot be private, so qou-private = private mirror with qou as upstream.
+Steps: 1 mirror-push qou to qou-private; 2 choose removed paths; 3 filter-repo; 4 trim public branches; 5 point corpus-grep path 5 + ingest at qou-private; 6 sync; 7 scans then go public on owner word.
+Needs: access to qou-private in the environment; owner decisions 1-4 in the doc. Nothing public yet (owner).</p>
+<p>2026-11-23 21:55Z: backup step 1 PARTIAL. main (53e92f765e, full history incl. library PDFs) pushed to qou-private. Other 7,864 branches + 3 tags: push refused by this session's git proxy (HTTP 403, branch policy), so the owner pushes them from their machine:
+cd ~/space_cats &#x26;&#x26; git clone --mirror <a href="https://github.com/litlfred/qou">https://github.com/litlfred/qou</a> qou-mirror.git &#x26;&#x26; cd qou-mirror.git &#x26;&#x26; git push <a href="https://github.com/litlfred/qou-private">https://github.com/litlfred/qou-private</a> 'refs/heads/<em>:refs/heads/</em>' 'refs/tags/<em>:refs/tags/</em>'
+(mirror is 16 GB).</p>
+
+</section>
+</body>
+</html>

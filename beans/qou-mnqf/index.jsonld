@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mnqf",
+  "dcterms:title": "awpk-1: close deferred e-sum — per-winding I(0,e) reproduces rotated index exactly",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T21:20:30Z",
+  "dcterms:modified": "2026-08-01T00:37:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mnqf--awpk-1-close-deferred-e-sum-per-winding-i0e-reprod.md"
+  },
+  "dcterms:description": ""
+}

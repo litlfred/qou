@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: complex Li₂ — extend LiTwo to ℂ and |z|&gt;1, with the complex reflection identity (qou-ph1k)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ph1k",
+  "dcterms:title": "GAP: complex Li₂ — extend LiTwo to ℂ and |z|>1, with the complex reflection identity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-03T14:48:28Z",
+  "dcterms:modified": "2026-11-15T13:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ph1k--gap-complex-li-extend-litwo-to-%E2%84%82-and-z1-with-the.md"
+  },
+  "dcterms:description": "## What exists already — do NOT start from scratch\n\n**Mathlib has no polylogarithm** (checked 2026-08-03: no `Polylog`, no `dilog`,\nno `Real.dilog`). But **QOU has its own**, and it is substantial:\n\n- `QOU/Archimedean/DilogarithmArchimedeanLimit.lean` —\n  `noncomputable def LiTwo (x : ℝ) : ℝ := ∑' k, x^(k+1)/((k:ℝ)+1)^2`\n- `QOU/Archimedean/DilogReflection.lean` — **sorry-free**, and proves the Euler\n  reflection identity:\n\n      LiTwo_reflection' (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :\n        LiTwo x + LiTwo (1 - x) = π^2/6 - log x * log (1 - x)\n\n  plus the derivative infra Mathlib lacks (`hasDerivAt_LiTwo`,\n  `dilogDerivSeries_tsum`), boundary limits, and `LiTwo_half`.\n\nThere is also extensive **quantum** dilogarithm infra (`li2_q`, Faddeev `Φ_b`,\n`QuantumDilogarithm*`, ~20 files) — a *different* object; do not conflate.\n\n## The actual gap\n\n`LiTwo` is `ℝ → ℝ` and the proved reflection identity is restricted to\n`0 < x < 1`. The 5₂ saddle sum rule (bean `qou-0yqu`) needs `Li₂` at the three\nroots of `y³−2y²+3y−1`:\n\n| root | value | covered by `LiTwo`? |\n|---|---|---|\n| `y₃` | `0.430159709…` | **YES** — in `(0,1)`, `LiTwo_reflection'` applies directly |\n| `y₁` | `0.78492 + 1.30714i` | no — complex, and `\\|y₁\\| = 1.52 > 1` |\n| `y₂` | `conj(y₁)` | no |\n\nSo the gap is precisely: **a complex `Li₂` (or at minimum `|z| > 1` via the\ninversion formula) together with the complex reflection identity.** One of the\nthree roots is already in range — this is an extension, not a rebuild.\n\n## Why it is worth doing\n\nIt is the blocker on the Lean side for `qou-0yqu`. `QOU/QBeta/FiveTwoSaddleSumRule.lean`\ncurrently proves the reflection reduction with `Li : ℂ → ℂ` **abstract** and the\nreflection identity as an explicit hypothesis. With a complex `LiTwo` that\nhypothesis becomes dischargeable and the theorem stops being conditional.\n\nCost is real but bounded: branch cuts on `(1,∞)` are the hard part, and the\ninversion formula `Li₂(z) + Li₂(1/z) = −π²/6 − (1/2)log²(−z)` is what carries\n`|z| > 1`.\n\n## Not required for\n\nThe Kubert/distribution relation (the *second* missing relation in `qou-0yqu`)\nwould need further infra beyond this. This bean unblocks the reduction, not the\nwhole sum rule.\n\n## Refs\n\n- `QOU/Archimedean/DilogReflection.lean` (sorry-free, the exemplar to extend)\n- `QOU/QBeta/FiveTwoSaddleSumRule.lean` (the abstract-`Li` consumer)\n- bean `qou-0yqu` (the sum-rule proof gap this unblocks)\n\n## 2026-11-15 — closed (branch `claude/volume-dilog-bricks-2026-11-15`)\n\nProved: `cLiTwoExt_reflection` in `QOU/Archimedean/ComplexDilogReflectionExt.lean` — Li₂(z)+Li₂(1−z)=π²/6−log z·log(1−z) on ℂ∖((−∞,0]∪[1,∞)) (principal log), by the identity theorem from the ball(½,½) case. Sorry-free, axioms [propext, Classical.choice, Quot.sound]."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ph1k/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: complex Li₂ — extend LiTwo to ℂ and |z|&gt;1, with the complex reflection identity</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ph1k--gap-complex-li-extend-litwo-to-%E2%84%82-and-z1-with-the.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ph1k--gap-complex-li-extend-litwo-to-%E2%84%82-and-z1-with-the.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ph1k</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-03T14:48:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T13:50:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What exists already — do NOT start from scratch</h2>
+<p><strong>Mathlib has no polylogarithm</strong> (checked 2026-08-03: no <code>Polylog</code>, no <code>dilog</code>,
+no <code>Real.dilog</code>). But <strong>QOU has its own</strong>, and it is substantial:</p>
+<ul>
+<li>
+<p><code>QOU/Archimedean/DilogarithmArchimedeanLimit.lean</code> —
+<code>noncomputable def LiTwo (x : ℝ) : ℝ := ∑' k, x^(k+1)/((k:ℝ)+1)^2</code></p>
+</li>
+<li>
+<p><code>QOU/Archimedean/DilogReflection.lean</code> — <strong>sorry-free</strong>, and proves the Euler
+reflection identity:</p>
+<pre><code>LiTwo_reflection' (x : ℝ) (hx0 : 0 &#x3C; x) (hx1 : x &#x3C; 1) :
+  LiTwo x + LiTwo (1 - x) = π^2/6 - log x * log (1 - x)
+</code></pre>
+<p>plus the derivative infra Mathlib lacks (<code>hasDerivAt_LiTwo</code>,
+<code>dilogDerivSeries_tsum</code>), boundary limits, and <code>LiTwo_half</code>.</p>
+</li>
+</ul>
+<p>There is also extensive <strong>quantum</strong> dilogarithm infra (<code>li2_q</code>, Faddeev <code>Φ_b</code>,
+<code>QuantumDilogarithm*</code>, ~20 files) — a <em>different</em> object; do not conflate.</p>
+<h2>The actual gap</h2>
+<p><code>LiTwo</code> is <code>ℝ → ℝ</code> and the proved reflection identity is restricted to
+<code>0 &#x3C; x &#x3C; 1</code>. The 5₂ saddle sum rule (bean <code>qou-0yqu</code>) needs <code>Li₂</code> at the three
+roots of <code>y³−2y²+3y−1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>root</th>
+<th>value</th>
+<th>covered by <code>LiTwo</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y₃</code></td>
+<td><code>0.430159709…</code></td>
+<td><strong>YES</strong> — in <code>(0,1)</code>, <code>LiTwo_reflection'</code> applies directly</td>
+</tr>
+<tr>
+<td><code>y₁</code></td>
+<td><code>0.78492 + 1.30714i</code></td>
+<td>no — complex, and <code>|y₁| = 1.52 > 1</code></td>
+</tr>
+<tr>
+<td><code>y₂</code></td>
+<td><code>conj(y₁)</code></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>So the gap is precisely: <strong>a complex <code>Li₂</code> (or at minimum <code>|z| > 1</code> via the
+inversion formula) together with the complex reflection identity.</strong> One of the
+three roots is already in range — this is an extension, not a rebuild.</p>
+<h2>Why it is worth doing</h2>
+<p>It is the blocker on the Lean side for <code>qou-0yqu</code>. <code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code>
+currently proves the reflection reduction with <code>Li : ℂ → ℂ</code> <strong>abstract</strong> and the
+reflection identity as an explicit hypothesis. With a complex <code>LiTwo</code> that
+hypothesis becomes dischargeable and the theorem stops being conditional.</p>
+<p>Cost is real but bounded: branch cuts on <code>(1,∞)</code> are the hard part, and the
+inversion formula <code>Li₂(z) + Li₂(1/z) = −π²/6 − (1/2)log²(−z)</code> is what carries
+<code>|z| > 1</code>.</p>
+<h2>Not required for</h2>
+<p>The Kubert/distribution relation (the <em>second</em> missing relation in <code>qou-0yqu</code>)
+would need further infra beyond this. This bean unblocks the reduction, not the
+whole sum rule.</p>
+<h2>Refs</h2>
+<ul>
+<li><code>QOU/Archimedean/DilogReflection.lean</code> (sorry-free, the exemplar to extend)</li>
+<li><code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code> (the abstract-<code>Li</code> consumer)</li>
+<li>bean <code>qou-0yqu</code> (the sum-rule proof gap this unblocks)</li>
+</ul>
+<h2>2026-11-15 — closed (branch <code>claude/volume-dilog-bricks-2026-11-15</code>)</h2>
+<p>Proved: <code>cLiTwoExt_reflection</code> in <code>QOU/Archimedean/ComplexDilogReflectionExt.lean</code> — Li₂(z)+Li₂(1−z)=π²/6−log z·log(1−z) on ℂ∖((−∞,0]∪[1,∞)) (principal log), by the identity theorem from the ball(½,½) case. Sorry-free, axioms [propext, Classical.choice, Quot.sound].</p>
+
+</section>
+</body>
+</html>

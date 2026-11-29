@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4kr1",
+  "dcterms:title": "The hypersensitivity crux: where does slope k≈2.2e6 (S vs ~1e-8 anchor gap) come from geometrically? resonance/near-degeneracy? — the open frontier, no fit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-27T02:54:47Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4kr1--the-hypersensitivity-crux-where-does-slope-k22e6-s.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: CLOSED-REFUTED.** The slope is not geometric. It is the O(1) log-derivative of the smooth N=2 ladder prediction times the extractor's 1/u³ ≈ 1.6e6 (dc3/dq = 3.838e6 reproduced to 3e-5 from c3_target_at). Any \"resonance\" search is explaining the inversion's amplification.\n\nEvidence: `dc3/dq = 3.83841e6` equals `-(d ln Q_N2/dq)/u³ = 3.83831e6` to 3e-5 (mpmath 60 dps, `qbeta/qbeta_utils.c3_target_at`). `d ln Q_N2/dq = -2.37`, `1/u³ = 1.618e6`. This follows from the definition `c3=(Q_codata/Q_N2−1)/u³`.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

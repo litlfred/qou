@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zlvq",
+  "dcterms:title": "Scope doc: define Φ_b 2-loop b-dictionary vs Kashaev-face probe; open PR",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T10:22:56Z",
+  "dcterms:modified": "2026-07-18T10:26:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zlvq--scope-doc-define-%CF%86-b-2-loop-b-dictionary-vs-kasha.md"
+  },
+  "dcterms:description": ""
+}

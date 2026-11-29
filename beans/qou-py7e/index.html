@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: lake-cache/qou-v4-24-0-new olean set is incomplete (missing Mathlib.Algebra.Module.LinearMap.Polynomial) (qou-py7e)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-py7e",
+  "dcterms:title": "GAP: lake-cache/qou-v4-24-0-new olean set is incomplete (missing Mathlib.Algebra.Module.LinearMap.Polynomial)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T15:19:39Z",
+  "dcterms:modified": "2026-11-21T14:33:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-py7e--gap-lake-cacheqou-v4-24-0-new-olean-set-is-incompl.md"
+  },
+  "dcterms:description": "Found while re-verifying PR #4913 (2026-08-10, branch\n`claude/stalled-prs-wrap-up-uja5th`).\n\n`content/.../QOU/MathlibExt/EndBaseChange.lean` imports\n`Mathlib.Algebra.Module.LinearMap.Polynomial` directly. That olean is **absent**\nfrom the restored set, so `lean`-direct fails with\n\n    error: object file '.../Mathlib/Algebra/Module/LinearMap/Polynomial.olean'\n    of module Mathlib.Algebra.Module.LinearMap.Polynomial does not exist\n\nwhich is a **cache gap, not a defect in the file**. Confirmed the import is not\ngratuitous: deleting it leaves `Algebra.TensorProduct.basis` and\n`LinearMap.toMatrix_baseChange` unknown and the proof with unsolved goals.\n\nMathlib *sources* are not in the cache either (`.lake/packages/mathlib/Mathlib/`\ndoes not exist), so the missing module cannot be rebuilt locally — restoring the\ncache does not make you able to fill its own holes.\n\nConsequences for other agents:\n\n- Read `does not exist` on a **Mathlib** module as a cache gap. Do not report\n  the file under test as failing to compile.\n- The H4 cone is missing from this same cache branch (see `qou-x64l`), so this\n  is not an isolated hole.\n\nNext step: re-seed the cache branch from a build that includes the missing\nmodules, or record the covered module set alongside the tarball so a restoring\nagent can tell up front what is not in it.\n\n## 2026-08-10 — quantified, and the blocked verification is now DONE\n\n**The gap is 58%, not \"a module\".** At the pinned rev\n(`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`) Mathlib has **6996** modules;\n`lake-cache/qou-v4-24-0-new` carries **2970**. **4026 absent.** The seed captures\nthe import cone QOU needed at seed time, so any file importing outside it hits\n`object file ... does not exist`.\n\n**`EndBaseChange.lean` now verifies.** This was the concrete cost of the gap — a\nfile merged in #4913 that no one had checked. Cloned Mathlib sources at the\npinned rev (github egress works; the cache ships oleans only, so it cannot fill\nits own holes), built the missing cone, and ran it:\n\n- `lean`-direct **exit 0**\n- `#print axioms QOU.MathlibExt.endBaseChangeEquiv` → `[propext, Classical.choice, Quot.sound]`\n- same for `endBaseChangeEquiv_tmul`\n\nSo #4913's own reported verification is confirmed independently. Closing the\ngap took **13 modules, 0 failures** against 46 of its cone already present.\n\n**Delivered instead of a re-seed:** `scripts/build-missing-oleans.py` — walks the\nimport graph from a target and builds bottom-up only what is absent. A re-seed\nwould push a 2.1 GB tarball to a load-bearing infra branch to add 13 modules,\nand would go stale the next time anyone imports outside the new cone; the script\nfixes the whole class for the cost of one file. Documented in\n`local/lean-environment-setup` §\"The restored cache is PARTIAL\".\n\nThree traps recorded there, each of which cost time:\n1. symlinking the source tree fails — `lean` rejects inputs resolving outside root;\n2. running `lean` from outside the repo hits `no default toolchain configured`\n   (elan's override is per-directory) — call the toolchain binary by path;\n3. these sandboxes run as **root**, so `~` is `/root`, not `/home/user`. My own\n   first draft defaulted to `~/mathlib-src` and reported \"sources not found\" on\n   the machine that had them. Caught by the script's self-check, not by review.\n\n**Still open:** whether to re-seed at all. Recommendation: don't re-seed on\ndemand — instead record the covered module set alongside the tarball so a\nrestoring agent can see the 58% up front rather than discovering it as a\nmystery build error.\n\n## 2026-11-21 — lean-build-red drain (issue #8817, session https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu)\n\n**Completed.** The restored `lake-cache/qou-v4-24-0` now carries `Mathlib/Algebra/Module/LinearMap/Polynomial.olean` (checked after a fresh restore, 3631 mathlib oleans)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-py7e/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: lake-cache/qou-v4-24-0-new olean set is incomplete (missing Mathlib.Algebra.Module.LinearMap.Polynomial)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-py7e--gap-lake-cacheqou-v4-24-0-new-olean-set-is-incompl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-py7e--gap-lake-cacheqou-v4-24-0-new-olean-set-is-incompl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-py7e</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T15:19:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T14:33:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while re-verifying PR #4913 (2026-08-10, branch
+<code>claude/stalled-prs-wrap-up-uja5th</code>).</p>
+<p><code>content/.../QOU/MathlibExt/EndBaseChange.lean</code> imports
+<code>Mathlib.Algebra.Module.LinearMap.Polynomial</code> directly. That olean is <strong>absent</strong>
+from the restored set, so <code>lean</code>-direct fails with</p>
+<pre><code>error: object file '.../Mathlib/Algebra/Module/LinearMap/Polynomial.olean'
+of module Mathlib.Algebra.Module.LinearMap.Polynomial does not exist
+</code></pre>
+<p>which is a <strong>cache gap, not a defect in the file</strong>. Confirmed the import is not
+gratuitous: deleting it leaves <code>Algebra.TensorProduct.basis</code> and
+<code>LinearMap.toMatrix_baseChange</code> unknown and the proof with unsolved goals.</p>
+<p>Mathlib <em>sources</em> are not in the cache either (<code>.lake/packages/mathlib/Mathlib/</code>
+does not exist), so the missing module cannot be rebuilt locally — restoring the
+cache does not make you able to fill its own holes.</p>
+<p>Consequences for other agents:</p>
+<ul>
+<li>Read <code>does not exist</code> on a <strong>Mathlib</strong> module as a cache gap. Do not report
+the file under test as failing to compile.</li>
+<li>The H4 cone is missing from this same cache branch (see <code>qou-x64l</code>), so this
+is not an isolated hole.</li>
+</ul>
+<p>Next step: re-seed the cache branch from a build that includes the missing
+modules, or record the covered module set alongside the tarball so a restoring
+agent can tell up front what is not in it.</p>
+<h2>2026-08-10 — quantified, and the blocked verification is now DONE</h2>
+<p><strong>The gap is 58%, not "a module".</strong> At the pinned rev
+(<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>) Mathlib has <strong>6996</strong> modules;
+<code>lake-cache/qou-v4-24-0-new</code> carries <strong>2970</strong>. <strong>4026 absent.</strong> The seed captures
+the import cone QOU needed at seed time, so any file importing outside it hits
+<code>object file ... does not exist</code>.</p>
+<p><strong><code>EndBaseChange.lean</code> now verifies.</strong> This was the concrete cost of the gap — a
+file merged in #4913 that no one had checked. Cloned Mathlib sources at the
+pinned rev (github egress works; the cache ships oleans only, so it cannot fill
+its own holes), built the missing cone, and ran it:</p>
+<ul>
+<li><code>lean</code>-direct <strong>exit 0</strong></li>
+<li><code>#print axioms QOU.MathlibExt.endBaseChangeEquiv</code> → <code>[propext, Classical.choice, Quot.sound]</code></li>
+<li>same for <code>endBaseChangeEquiv_tmul</code></li>
+</ul>
+<p>So #4913's own reported verification is confirmed independently. Closing the
+gap took <strong>13 modules, 0 failures</strong> against 46 of its cone already present.</p>
+<p><strong>Delivered instead of a re-seed:</strong> <code>scripts/build-missing-oleans.py</code> — walks the
+import graph from a target and builds bottom-up only what is absent. A re-seed
+would push a 2.1 GB tarball to a load-bearing infra branch to add 13 modules,
+and would go stale the next time anyone imports outside the new cone; the script
+fixes the whole class for the cost of one file. Documented in
+<code>local/lean-environment-setup</code> §"The restored cache is PARTIAL".</p>
+<p>Three traps recorded there, each of which cost time:</p>
+<ol>
+<li>symlinking the source tree fails — <code>lean</code> rejects inputs resolving outside root;</li>
+<li>running <code>lean</code> from outside the repo hits <code>no default toolchain configured</code>
+(elan's override is per-directory) — call the toolchain binary by path;</li>
+<li>these sandboxes run as <strong>root</strong>, so <code>~</code> is <code>/root</code>, not <code>/home/user</code>. My own
+first draft defaulted to <code>~/mathlib-src</code> and reported "sources not found" on
+the machine that had them. Caught by the script's self-check, not by review.</li>
+</ol>
+<p><strong>Still open:</strong> whether to re-seed at all. Recommendation: don't re-seed on
+demand — instead record the covered module set alongside the tarball so a
+restoring agent can see the 58% up front rather than discovering it as a
+mystery build error.</p>
+<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed.</strong> The restored <code>lake-cache/qou-v4-24-0</code> now carries <code>Mathlib/Algebra/Module/LinearMap/Polynomial.olean</code> (checked after a fresh restore, 3631 mathlib oleans).</p>
+
+</section>
+</body>
+</html>

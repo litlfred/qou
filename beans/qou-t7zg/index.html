@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: Markov-trace axioms had forall-bound parameters that collapsed tr_M to zero (qou-t7zg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t7zg",
+  "dcterms:title": "GAP: Markov-trace axioms had forall-bound parameters that collapsed tr_M to zero",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T15:43:35Z",
+  "dcterms:modified": "2026-11-29T10:26:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t7zg--gap-markov-trace-axioms-had-forall-bound-parameter.md"
+  },
+  "dcterms:description": "## The defect\n\n`QOU/HeckeAlgebra/MarkovTrace.lean` carried\n\n```lean\naxiom MarkovTrace_markov_axiom :\n    ∀ {n : ℕ} (x : HeckeElement n) (z : ℝ),\n    markovTrace (n + 1) (heckeStab x) = z * markovTrace n x\n```\n\n`z` is `∀`-bound, so it can be instantiated twice:\n\n```\nz := 0  ⟹  markovTrace (n+1) (heckeStab x) = 0\nz := 1  ⟹  markovTrace (n+1) (heckeStab x) = markovTrace n x\n```\n\nhence **`markovTrace n x = 0` for every `n` and every `x`**. Proved in\nLean against the pre-fix corpus (`exit 0`), not inferred by reading.\n\n`tr_M` is the central object of the mass chain\n`M = ρ · m_e · |tr_M(T_w)|`, so every Lean statement downstream of this\nwas vacuously a statement about `0`.\n\n**Scope, stated carefully (AGENTS.md §\"Before declaring refuted\"): this\nis a scope-(a) finding about the Lean corpus, not a claim about the\nframework.** The corpus stayed *consistent* — the zero map satisfies\n`markovTrace_linear`, the only other constraint on `markovTrace` — so\nnothing false was derivable and no published result is affected. The\nPython compute layer (`wedderburn_jones_markov.py`,\n`tr_m_q_hecke_seminormal.py`) computes `tr_M` independently and is\nuntouched. What was lost was only the Lean side's *content*: the axioms\npinned the object they were meant to characterise.\n\nThe docstring already read *\"z is the Markov parameter; for the QOU\nsubstrate z := QSubstrate.markovParameter\"*. The author knew what `z`\nwas. Only the binder was wrong.\n\n## Same defect, second site\n\n```lean\naxiom wenzlBridge :\n    ∀ {n : ℕ} (q : ℝ) (x : WedderburnDecomposition n),\n    markovTraceOnWedderburn x = ∑ lam ∈ …, JonesMarkovCoefficient lam q * (x lam).trace\n```\n\nThe left side does not mention `q`, so `∀ q` makes the weighted\nblock-sum **provably independent of `q`** — and the `q`-dependence of\n`y_λ(q)` is the entire content of the Wenzl bridge. The axiom asserted\nthe negation of its own purpose. `WedderburnDecomposition n` is defined\nin `Wedderburn.lean` as the decomposition of `H_n(q_0)`, so `q_0` is the\nonly `q` the statement can honestly mean.\n\n## Fix (landed)\n\nBoth binders replaced by the intended constants —\n`QSubstrate.markovParameter` and `QSubstrate.q_0` — plus two regression\nwitnesses in the same file that are **vacuous against the pre-fix\naxioms** and so fail loudly if either binder is re-universalised:\n\n- `markovParameter_pos : 0 < QSubstrate.markovParameter`\n- `markovTrace_stab_pos : 0 < markovTrace n x → 0 < markovTrace (n+1) (heckeStab x)`\n\nThe second had an unsatisfiable hypothesis before the fix (nothing was\npositive) and a `0 < 0` conclusion.\n\nNeither axiom had any consumer in the corpus, so the fix broke nothing —\nwhich is also why the defect survived: nothing exercised these axioms.\n\n## Generalise this — the `∀`-bound-constant scan\n\nThis is a **new vacuity class**, distinct from the three already\ncatalogued (trivial-true, collapsed-definition, placeholder-carrier). The\nshape:\n\n> an `axiom` or `theorem` whose statement universally quantifies a\n> variable that appears on only **one** side of an equation, where the\n> intended reading is a fixed constant.\n\nAny such statement forces the other side to be constant / zero. It is\ninvisible to every existing detector: no `sorry`, no trivial `True`, no\n`native_decide`, and `#print axioms` looks normal.\n\nSuggested detector, for `scripts/lean-definition-collapsed-audit.py`:\nflag `∀ (v : τ) …, lhs = rhs` where `v` occurs in exactly one of\n`lhs`/`rhs`. Expect false positives (genuine \"for all `ε`\" statements),\nso this is an agent-confirmed candidate class like the others.\n\n**Nobody has run this scan.** The two hits here were found by reading one\nfile. There are 29 axiom-bearing library files (bean `qou-i6cn`) that\nhave not been read.\n\n## 2026-11-17 — `∀`-Bound Markov Parameter Collapse vs Fixed-Parameter Non-Collapse (`litlfred/qou#8234`)\n- Formalized `forall_bound_markov_param_collapses` and `canonicalFixedParamWitness_nondegenerate` over generic `CommRingOps R` in `folio/quantum-observable-universe/lean/QOU/Foundations/SpechtH4MarkovCascadeFoundations.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `586d33b13c7ee8fa730d8f63e5c0a4eab181c898`, PR [https://github.com/litlfred/qou/pull/8234](https://github.com/litlfred/qou/pull/8234)).\n- Kept `status: in-progress` per no-unilateral-closure policy.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-t7zg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: Markov-trace axioms had forall-bound parameters that collapsed tr_M to zero</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t7zg--gap-markov-trace-axioms-had-forall-bound-parameter.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-t7zg--gap-markov-trace-axioms-had-forall-bound-parameter.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-t7zg</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T15:43:35Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:10Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The defect</h2>
+<p><code>QOU/HeckeAlgebra/MarkovTrace.lean</code> carried</p>
+<pre><code class="language-lean">axiom MarkovTrace_markov_axiom :
+    ∀ {n : ℕ} (x : HeckeElement n) (z : ℝ),
+    markovTrace (n + 1) (heckeStab x) = z * markovTrace n x
+</code></pre>
+<p><code>z</code> is <code>∀</code>-bound, so it can be instantiated twice:</p>
+<pre><code>z := 0  ⟹  markovTrace (n+1) (heckeStab x) = 0
+z := 1  ⟹  markovTrace (n+1) (heckeStab x) = markovTrace n x
+</code></pre>
+<p>hence <strong><code>markovTrace n x = 0</code> for every <code>n</code> and every <code>x</code></strong>. Proved in
+Lean against the pre-fix corpus (<code>exit 0</code>), not inferred by reading.</p>
+<p><code>tr_M</code> is the central object of the mass chain
+<code>M = ρ · m_e · |tr_M(T_w)|</code>, so every Lean statement downstream of this
+was vacuously a statement about <code>0</code>.</p>
+<p><strong>Scope, stated carefully (AGENTS.md §"Before declaring refuted"): this
+is a scope-(a) finding about the Lean corpus, not a claim about the
+framework.</strong> The corpus stayed <em>consistent</em> — the zero map satisfies
+<code>markovTrace_linear</code>, the only other constraint on <code>markovTrace</code> — so
+nothing false was derivable and no published result is affected. The
+Python compute layer (<code>wedderburn_jones_markov.py</code>,
+<code>tr_m_q_hecke_seminormal.py</code>) computes <code>tr_M</code> independently and is
+untouched. What was lost was only the Lean side's <em>content</em>: the axioms
+pinned the object they were meant to characterise.</p>
+<p>The docstring already read <em>"z is the Markov parameter; for the QOU
+substrate z := QSubstrate.markovParameter"</em>. The author knew what <code>z</code>
+was. Only the binder was wrong.</p>
+<h2>Same defect, second site</h2>
+<pre><code class="language-lean">axiom wenzlBridge :
+    ∀ {n : ℕ} (q : ℝ) (x : WedderburnDecomposition n),
+    markovTraceOnWedderburn x = ∑ lam ∈ …, JonesMarkovCoefficient lam q * (x lam).trace
+</code></pre>
+<p>The left side does not mention <code>q</code>, so <code>∀ q</code> makes the weighted
+block-sum <strong>provably independent of <code>q</code></strong> — and the <code>q</code>-dependence of
+<code>y_λ(q)</code> is the entire content of the Wenzl bridge. The axiom asserted
+the negation of its own purpose. <code>WedderburnDecomposition n</code> is defined
+in <code>Wedderburn.lean</code> as the decomposition of <code>H_n(q_0)</code>, so <code>q_0</code> is the
+only <code>q</code> the statement can honestly mean.</p>
+<h2>Fix (landed)</h2>
+<p>Both binders replaced by the intended constants —
+<code>QSubstrate.markovParameter</code> and <code>QSubstrate.q_0</code> — plus two regression
+witnesses in the same file that are <strong>vacuous against the pre-fix
+axioms</strong> and so fail loudly if either binder is re-universalised:</p>
+<ul>
+<li><code>markovParameter_pos : 0 &#x3C; QSubstrate.markovParameter</code></li>
+<li><code>markovTrace_stab_pos : 0 &#x3C; markovTrace n x → 0 &#x3C; markovTrace (n+1) (heckeStab x)</code></li>
+</ul>
+<p>The second had an unsatisfiable hypothesis before the fix (nothing was
+positive) and a <code>0 &#x3C; 0</code> conclusion.</p>
+<p>Neither axiom had any consumer in the corpus, so the fix broke nothing —
+which is also why the defect survived: nothing exercised these axioms.</p>
+<h2>Generalise this — the <code>∀</code>-bound-constant scan</h2>
+<p>This is a <strong>new vacuity class</strong>, distinct from the three already
+catalogued (trivial-true, collapsed-definition, placeholder-carrier). The
+shape:</p>
+<blockquote>
+<p>an <code>axiom</code> or <code>theorem</code> whose statement universally quantifies a
+variable that appears on only <strong>one</strong> side of an equation, where the
+intended reading is a fixed constant.</p>
+</blockquote>
+<p>Any such statement forces the other side to be constant / zero. It is
+invisible to every existing detector: no <code>sorry</code>, no trivial <code>True</code>, no
+<code>native_decide</code>, and <code>#print axioms</code> looks normal.</p>
+<p>Suggested detector, for <code>scripts/lean-definition-collapsed-audit.py</code>:
+flag <code>∀ (v : τ) …, lhs = rhs</code> where <code>v</code> occurs in exactly one of
+<code>lhs</code>/<code>rhs</code>. Expect false positives (genuine "for all <code>ε</code>" statements),
+so this is an agent-confirmed candidate class like the others.</p>
+<p><strong>Nobody has run this scan.</strong> The two hits here were found by reading one
+file. There are 29 axiom-bearing library files (bean <code>qou-i6cn</code>) that
+have not been read.</p>
+<h2>2026-11-17 — <code>∀</code>-Bound Markov Parameter Collapse vs Fixed-Parameter Non-Collapse (<code>litlfred/qou#8234</code>)</h2>
+<ul>
+<li>Formalized <code>forall_bound_markov_param_collapses</code> and <code>canonicalFixedParamWitness_nondegenerate</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/SpechtH4MarkovCascadeFoundations.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>586d33b13c7ee8fa730d8f63e5c0a4eab181c898</code>, PR <a href="https://github.com/litlfred/qou/pull/8234">https://github.com/litlfred/qou/pull/8234</a>).</li>
+<li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

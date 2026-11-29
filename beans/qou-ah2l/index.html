@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trSummand from seminormalRepFin — the general-n rep is PROVED, so this is small (qou-ah2l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ah2l",
+  "dcterms:title": "trSummand from seminormalRepFin — the general-n rep is PROVED, so this is small",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T10:41:57Z",
+  "dcterms:modified": "2026-09-05T06:09:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ah2l--trsummand-from-seminormalrepfin-the-general-n-rep.md"
+  },
+  "dcterms:description": "Split out of `qou-t5ve` once the corpus-grep established that the general-`n`\nseminormal representation is **already proved** (see that bean's 2026-09-04\ncorrection). Scoped accordingly — this is smaller than the \"formalise the\nseminormal construction\" job I had described.\n\n## What exists\n\n* `QOU.SchurWeyl.hoefsmit_seminormal_rep` (`HoefsmitRepGeneral.lean`,\n  sorry-free): for every `λ ⊢ N` at real `q ≠ 0` not a root of unity,\n  `∃ ρ : Hecke ℝ q q⁻¹ (N-1) →ₐ[ℝ] Matrix (Fin dλ) (Fin dλ) ℝ`, non-scalar\n  when `dλ ≥ 2`.\n* `SeminormalRep.seminormalRepFin` — the underlying construction, a\n  *function*, not an existential.\n* `QOU.Archimedean.rhoMixedSigma2_conj_S1` (`qou-t5ve`) — the gauge relating\n  the library's square-root-free basis to the orthogonal basis\n  `pyhecke_native` returns. **Read this before wiring anything to the Rust\n  numbers**: only trace, determinant, spectrum and the relations transfer\n  entry-free.\n\n## What is missing\n\n`DescartesMarkovTrace.trSummand` is still free data constrained only by\n`tr_eq_sum_summands`. To tie it to the mathematics:\n\n1. Define `chiLambda λ (w : word) : ℝ := Matrix.trace (seminormalRepFin … w)`\n   — the character as a function. `hoefsmit_seminormal_rep`'s existential form\n   is not directly usable for this; `seminormalRepFin` is.\n2. Instantiate `trSummand n i x` from it, with the summand index `i` ranging\n   over the `≤ 2`-row partitions of `n` (the SU_q(2) constraint).\n3. Discharge `tr_eq_sum_summands` — the Wedderburn decomposition of the trace,\n   which is the real content and may already be reachable from\n   `HeckeWedderburnGeneral` / `MarkovAssembly` in the same directory.\n\nStep 3 is the one that could still be large. Steps 1–2 are plumbing.\n\n## Do not repeat\n\nFour times in this arc I asserted something was missing and the corpus-grep\nfound it present: the general-`n` characters (Rust, months old), `S0`\n(duplicated outright), the \"21 sorries\" (zero), and the general-`n` rep\n(proved). **Run the six paths against `QOU/SchurWeyl/` — 73 files — before\nwriting a line of Lean here.**\n\n\n## 2026-09-04, second pass — the scope above is wrong too. Step 3 is largely DONE.\n\nI opened this bean saying \"steps 1–2 are plumbing, step 3 (`tr_eq_sum_summands`)\nis the real content and could still be large.\" Ran the six paths against\n`QOU/SchurWeyl/` before writing any Lean, as the section below instructs.\n**Step 3 is essentially done for exactly the case that matters, and step 1 needs\nno new definition at all.**\n\n### Step 1 — the character as a function: it exists\n\n`(seminormalRep q hq0 hq2 m ν.2 y).trace` **is** `χ^ν(y)`, a function, used\nthroughout `MarkovAssembly.lean`. No `chiLambda` definition is needed; at most a\nconvenience abbreviation. `hoefsmit_seminormal_rep`'s existential form is the\nwrong handle, and `seminormalRepFin`/`seminormalRep` is the right one — that part\nof my note was correct.\n\n### Step 3 — the weighted λ-sum: proved at general `n`\n\n`MarkovAssembly.markov_of_corner_identity` proves\n\n    ∑_{|λ|=m+2} w_λ · tr(ρ_λ(ι y) · σ_{m+1}) = z · ∑_{|ν|=m+1} w_ν · tr(ρ_ν(y))\n\nfor **every** `y ∈ H_{m+1}(q)` and **any** weight `w`, conditional on a finite\ncorner identity — which is a hypothesis, not an axiom and not a `sorry`. Its\ndocstring is explicit that everything representation-theoretic (branching, the\nblock structure of `σ_{m+1}`, the Hoefsmit entry, the reindexing) is discharged.\n\nAnd the hypothesis is **discharged for the two-row case** in\n`OcneanuWeightMarkovCorner`: `markov_corner_row0`, `markov_corner_row1`,\n`markov_corner_row1_diag`, stated over `twoRow m k` at convention D with weight\nparameter `q ^ 3 / (q ^ 2 + 1)` — which is `z_D` exactly. Two-row partitions are\nprecisely the `SU_q(2)` summands the Descartes file is about.\n\n### So what is actually missing\n\nNot the mathematics. **`DescartesMarkovTrace` in\n`content/.../brings-surface/descartes-knot-eigenbasis.lean` is a hand-rolled,\nweaker duplicate of library machinery that is already proved.** Its `tr`,\n`trSummand` and `tr_eq_sum_summands` are free data plus a definitional\nconstraint; `QOU/SchurWeyl/` has the genuine `seminormalRep … .trace` and a\nproved λ-sum Markov property over it.\n\nThe remaining work is therefore **wiring, not derivation**: replace the free\nfields with the library objects, or state the bridge. That is a real change —\nit couples a content-block structure to a 73-file library and will move what\n`descartes_knot_eigenbasis` can claim — and it is NOT started here, because\nstarting it blind is what produced the five corrections below.\n\n### One observation, explicitly NOT a claim\n\n`rhoMixedSigma2 q 1 1 = q³/(1+q²)`, which is the same expression as convention\nD's `z_D` and as `OcneanuWeightMarkovCorner`'s weight parameter. Whether the\nseminormal corner entry *is* the Markov parameter in general, or this is a\nsmall-case coincidence at `λ = (2,1)`, is **not established here** and should\nnot be repeated as though it were.\n\n### The count is now five\n\nFive times in this arc I asserted something was missing and the corpus-grep\nfound it present: the general-`n` characters (Rust, months old); `S0`\n(duplicated outright); \"21 sorries\" (zero); the general-`n` representation\n(proved); and now the λ-sum (proved, two-row case discharged). The checklist\ncaught every one. The lesson is not that the checklist works — it is that\n**I keep running it after forming the claim instead of before.**"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ah2l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>trSummand from seminormalRepFin — the general-n rep is PROVED, so this is small</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ah2l--trsummand-from-seminormalrepfin-the-general-n-rep.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ah2l--trsummand-from-seminormalrepfin-the-general-n-rep.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ah2l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T10:41:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T06:09:16Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out of <code>qou-t5ve</code> once the corpus-grep established that the general-<code>n</code>
+seminormal representation is <strong>already proved</strong> (see that bean's 2026-09-04
+correction). Scoped accordingly — this is smaller than the "formalise the
+seminormal construction" job I had described.</p>
+<h2>What exists</h2>
+<ul>
+<li><code>QOU.SchurWeyl.hoefsmit_seminormal_rep</code> (<code>HoefsmitRepGeneral.lean</code>,
+sorry-free): for every <code>λ ⊢ N</code> at real <code>q ≠ 0</code> not a root of unity,
+<code>∃ ρ : Hecke ℝ q q⁻¹ (N-1) →ₐ[ℝ] Matrix (Fin dλ) (Fin dλ) ℝ</code>, non-scalar
+when <code>dλ ≥ 2</code>.</li>
+<li><code>SeminormalRep.seminormalRepFin</code> — the underlying construction, a
+<em>function</em>, not an existential.</li>
+<li><code>QOU.Archimedean.rhoMixedSigma2_conj_S1</code> (<code>qou-t5ve</code>) — the gauge relating
+the library's square-root-free basis to the orthogonal basis
+<code>pyhecke_native</code> returns. <strong>Read this before wiring anything to the Rust
+numbers</strong>: only trace, determinant, spectrum and the relations transfer
+entry-free.</li>
+</ul>
+<h2>What is missing</h2>
+<p><code>DescartesMarkovTrace.trSummand</code> is still free data constrained only by
+<code>tr_eq_sum_summands</code>. To tie it to the mathematics:</p>
+<ol>
+<li>Define <code>chiLambda λ (w : word) : ℝ := Matrix.trace (seminormalRepFin … w)</code>
+— the character as a function. <code>hoefsmit_seminormal_rep</code>'s existential form
+is not directly usable for this; <code>seminormalRepFin</code> is.</li>
+<li>Instantiate <code>trSummand n i x</code> from it, with the summand index <code>i</code> ranging
+over the <code>≤ 2</code>-row partitions of <code>n</code> (the SU_q(2) constraint).</li>
+<li>Discharge <code>tr_eq_sum_summands</code> — the Wedderburn decomposition of the trace,
+which is the real content and may already be reachable from
+<code>HeckeWedderburnGeneral</code> / <code>MarkovAssembly</code> in the same directory.</li>
+</ol>
+<p>Step 3 is the one that could still be large. Steps 1–2 are plumbing.</p>
+<h2>Do not repeat</h2>
+<p>Four times in this arc I asserted something was missing and the corpus-grep
+found it present: the general-<code>n</code> characters (Rust, months old), <code>S0</code>
+(duplicated outright), the "21 sorries" (zero), and the general-<code>n</code> rep
+(proved). <strong>Run the six paths against <code>QOU/SchurWeyl/</code> — 73 files — before
+writing a line of Lean here.</strong></p>
+<h2>2026-09-04, second pass — the scope above is wrong too. Step 3 is largely DONE.</h2>
+<p>I opened this bean saying "steps 1–2 are plumbing, step 3 (<code>tr_eq_sum_summands</code>)
+is the real content and could still be large." Ran the six paths against
+<code>QOU/SchurWeyl/</code> before writing any Lean, as the section below instructs.
+<strong>Step 3 is essentially done for exactly the case that matters, and step 1 needs
+no new definition at all.</strong></p>
+<h3>Step 1 — the character as a function: it exists</h3>
+<p><code>(seminormalRep q hq0 hq2 m ν.2 y).trace</code> <strong>is</strong> <code>χ^ν(y)</code>, a function, used
+throughout <code>MarkovAssembly.lean</code>. No <code>chiLambda</code> definition is needed; at most a
+convenience abbreviation. <code>hoefsmit_seminormal_rep</code>'s existential form is the
+wrong handle, and <code>seminormalRepFin</code>/<code>seminormalRep</code> is the right one — that part
+of my note was correct.</p>
+<h3>Step 3 — the weighted λ-sum: proved at general <code>n</code></h3>
+<p><code>MarkovAssembly.markov_of_corner_identity</code> proves</p>
+<pre><code>∑_{|λ|=m+2} w_λ · tr(ρ_λ(ι y) · σ_{m+1}) = z · ∑_{|ν|=m+1} w_ν · tr(ρ_ν(y))
+</code></pre>
+<p>for <strong>every</strong> <code>y ∈ H_{m+1}(q)</code> and <strong>any</strong> weight <code>w</code>, conditional on a finite
+corner identity — which is a hypothesis, not an axiom and not a <code>sorry</code>. Its
+docstring is explicit that everything representation-theoretic (branching, the
+block structure of <code>σ_{m+1}</code>, the Hoefsmit entry, the reindexing) is discharged.</p>
+<p>And the hypothesis is <strong>discharged for the two-row case</strong> in
+<code>OcneanuWeightMarkovCorner</code>: <code>markov_corner_row0</code>, <code>markov_corner_row1</code>,
+<code>markov_corner_row1_diag</code>, stated over <code>twoRow m k</code> at convention D with weight
+parameter <code>q ^ 3 / (q ^ 2 + 1)</code> — which is <code>z_D</code> exactly. Two-row partitions are
+precisely the <code>SU_q(2)</code> summands the Descartes file is about.</p>
+<h3>So what is actually missing</h3>
+<p>Not the mathematics. <strong><code>DescartesMarkovTrace</code> in
+<code>content/.../brings-surface/descartes-knot-eigenbasis.lean</code> is a hand-rolled,
+weaker duplicate of library machinery that is already proved.</strong> Its <code>tr</code>,
+<code>trSummand</code> and <code>tr_eq_sum_summands</code> are free data plus a definitional
+constraint; <code>QOU/SchurWeyl/</code> has the genuine <code>seminormalRep … .trace</code> and a
+proved λ-sum Markov property over it.</p>
+<p>The remaining work is therefore <strong>wiring, not derivation</strong>: replace the free
+fields with the library objects, or state the bridge. That is a real change —
+it couples a content-block structure to a 73-file library and will move what
+<code>descartes_knot_eigenbasis</code> can claim — and it is NOT started here, because
+starting it blind is what produced the five corrections below.</p>
+<h3>One observation, explicitly NOT a claim</h3>
+<p><code>rhoMixedSigma2 q 1 1 = q³/(1+q²)</code>, which is the same expression as convention
+D's <code>z_D</code> and as <code>OcneanuWeightMarkovCorner</code>'s weight parameter. Whether the
+seminormal corner entry <em>is</em> the Markov parameter in general, or this is a
+small-case coincidence at <code>λ = (2,1)</code>, is <strong>not established here</strong> and should
+not be repeated as though it were.</p>
+<h3>The count is now five</h3>
+<p>Five times in this arc I asserted something was missing and the corpus-grep
+found it present: the general-<code>n</code> characters (Rust, months old); <code>S0</code>
+(duplicated outright); "21 sorries" (zero); the general-<code>n</code> representation
+(proved); and now the λ-sum (proved, two-row case discharged). The checklist
+caught every one. The lesson is not that the checklist works — it is that
+<strong>I keep running it after forming the claim instead of before.</strong></p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack) (qcz10)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz10",
+  "dcterms:title": "HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-07-24T21:52:00Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz6/",
+    "dcterms:identifier": "qcz6",
+    "dcterms:title": "ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz10--heavy-route-laurent-valuation.md"
+  },
+  "dcterms:description": "The only real forward path on reaches_cycle (qcz7). Big investment, uncertain\npayoff — constructing a globally-descending mu IS equivalent to proving the\nconjecture (open). Split into an ACHIEVABLE grounding chip (qcz11), genuine\nINFRASTRUCTURE (qcz12), and the HARD attempt (qcz13) which likely walls.\nAnti-fabrication: do NOT fake mu; if qcz13 walls, document honestly.\n\nMathlib API: LaurentPolynomial Z = Z[T;T^-1] (Mathlib.Algebra.Polynomial.Laurent).\nGenerator T:Z -> R[T;T^-1], T 0 = 1 (T_zero), T(m+n)=T m * T n (T_add). So T 1 is\na UNIT with inverse T(-1): T 1 * T(-1) = T 0 = 1. Constants via C:Z ->+* R[T;T^-1].\n\nROUTE EXHAUSTED (honestly): qcz11 grounding DONE, qcz12 valuation infra DONE, qcz13 descent = documented WALL. Achievable parts landed sorry-free; the hard core (global mu / period>=2 exclusion) stays open = q-analogs of open classical Collatz. No fabrication."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qcz10/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz10--heavy-route-laurent-valuation.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qcz10--heavy-route-laurent-valuation.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qcz10</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qcz6/">ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion</a> <code>qcz6</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qcz11/">qcz11 (ACHIEVABLE): ground the abstract QCollatz theorems in LaurentPolynomial Z</a> <code>qcz11</code></li><li><a href="../qcz12/">qcz12 (INFRA): [2]_q-adic valuation on Z[q^pm1] + basic properties</a> <code>qcz12</code></li><li><a href="../qcz13/">qcz13 (HARD, likely WALL): attempt a well-founded descent mu for reaches_cycle</a> <code>qcz13</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-07-24T21:52:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T17:23:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The only real forward path on reaches_cycle (qcz7). Big investment, uncertain
+payoff — constructing a globally-descending mu IS equivalent to proving the
+conjecture (open). Split into an ACHIEVABLE grounding chip (qcz11), genuine
+INFRASTRUCTURE (qcz12), and the HARD attempt (qcz13) which likely walls.
+Anti-fabrication: do NOT fake mu; if qcz13 walls, document honestly.</p>
+<p>Mathlib API: LaurentPolynomial Z = Z[T;T^-1] (Mathlib.Algebra.Polynomial.Laurent).
+Generator T:Z -> R[T;T^-1], T 0 = 1 (T_zero), T(m+n)=T m * T n (T_add). So T 1 is
+a UNIT with inverse T(-1): T 1 * T(-1) = T 0 = 1. Constants via C:Z ->+* R[T;T^-1].</p>
+<p>ROUTE EXHAUSTED (honestly): qcz11 grounding DONE, qcz12 valuation infra DONE, qcz13 descent = documented WALL. Achievable parts landed sorry-free; the hard core (global mu / period>=2 exclusion) stays open = q-analogs of open classical Collatz. No fabrication.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6y1p",
+  "dcterms:title": "CONJ (S-channel reframe): retarget arg-identification / u(q0) at the RESOLVED swing S(μ)−S(p)=0.0491, not the ill-posed individual values",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:11:22Z",
+  "dcterms:modified": "2026-08-15T00:24:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fiag/",
+    "dcterms:identifier": "qou-fiag",
+    "dcterms:title": "Session: A_ω Route C M2 + O2 mechanism + conditional O1-remove"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6y1p--conj-s-channel-reframe-retarget-arg-identification.md"
+  },
+  "dcterms:description": "WORKED NOW (2026-08-14): the reframe target IS well-defined. O2 probe showed the\nswing S(μ)−S(p)=0.0491423421 = c₃(μ)−c₃(p) exactly (Vol(4₁), A_ω cancel), resolved\nto ±7.6e-7 — the ONLY resolved quantity in the S-channel. It is a STRUCTURAL\nidentity (from the c₃ definition), not a fit: the swing is the μ-p substrate\ntension amplified by 1/u³. So deriving the swing reduces to the c₃ anchor-dependence\n— an EXISTING active front (c₃^even ladder, Habiro element), hence progress is\nforeseeable. KEEP: the S=c₃+Vol(4₁) definition and the sorry-free conditional Lean\nstay in the paper; retarget the arg-identification/u(q0) conjectures at the swing\n(not the ill-posed individual values or the unestablished sign flip). Future work,\nnot this session.\n\n\n---\n**2026-08-14 — CORRECTED: NOT foreseeably tractable (my prior \"foreseeable\" was a\nguess made before corpus-grep).** The discipline caught it. Settled corpus:\n(a) c₃ has NO first-principles value — the fixed theory ladder through N=2 gives\nQ_theory/Q_base−1 = c₂·u² exactly, so [u³] ≡ 0; the ~−2 number is the circular\ncal-anchored extraction (2026-07-06 cross-anchor verdict; registry §3 tier\nempirical/circular). (b) The swing is the 1/u³ ladder artifact, dc₃/dq≈3.84e6\n(qbeta-c3-swing-selfdual-pole-vs-ladder witness). Probe\ncomputations/probes/aomega_6y1p_swing_reframe_not_tractable.py (EXIT 0) confirms\nthe link: swing = 0.04915 = (11.54 ppb μ-p tension) × dc₃/dq exactly. So the swing\nis the known μ-p substrate tension amplified by the circular extraction — deriving\nit needs BOTH a first-principles c₃ (coeff ≡ 0) AND the μ-p tension (open ~9.5σ).\nSame wall as the A_ω→S bridge. Scrapped. The S=c₃+Vol(4₁) DEFINITION still stands."
+}

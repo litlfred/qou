@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A library document can be fully sectioned with no ocr/ dir and still be unsearchable: O'Hara 1991 is OCR-destroyed, and 'greppable: yes' in PR #7315 was wrong (qou-hs0c)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hs0c",
+  "dcterms:title": "A library document can be fully sectioned with no ocr/ dir and still be unsearchable: O'Hara 1991 is OCR-destroyed, and 'greppable: yes' in PR #7315 was wrong",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T16:51:33Z",
+  "dcterms:modified": "2026-10-04T15:16:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hs0c--a-library-document-can-be-fully-sectioned-with-no.md"
+  },
+  "dcterms:description": "Found by doing exactly what `qou-o6ml` instructs — *\"re-run path 5 before the\nnext 'this is open' or 'no theorem exists' declaration on this arc\"* — after the\nknot-energy ingest landed.\n\n## The corrected claim, and it is mine\n\nPR #7315 (merged) reports `O'Hara's own paper greppable: yes`. **True only in\nthe sense that grep executes.** `library/1-s20-0040938391900102-main/` is\nO'Hara, *Energy of a Knot*, Topology **30**(2) 1991 — a SCANNED pre-digital\npaper — and a grep of its sections for the vocabulary the paper is built on\nreturns **zero on every term**:\n\n    intrinsic distance | regulariz* | renormaliz* | geodesic distance\n    | Mobius | arc length | shorter arc          ->  0 hits\n\nNot because the concepts are absent. The OCR destroyed the mathematics. Its\nproof section reads, where an integral belongs:\n\n    I;,,$_~), ~;,(,)~(~l~\"'~+~~~~'~z+'+~~~\"'i~+~:'lli\")r-'di\n    b'((S - I). b'(l) 2 2((r + a)-' -2(S+a)-'--2(~+u+2r)~')\n\nThis matters beyond bookkeeping: O'Hara 1991 is the PRIMARY for the whole\n`qou-pc85` / `qou-zfs6` / `qou-o6ml` route-2 arc, and path 5 cannot answer a\nquestion about it.\n\n## 🛑 A NEW blind-spot variant — the documented discriminator does not fire\n\nAGENTS.md documents a tier-4 trap: *text lives in `ocr/`, `sections/` holds a\nstub*, discriminator **does an `ocr/` directory exist**. This document has\n**no `ocr/` directory at all** — the degraded OCR *is* the `sections/` content.\nPage ranges cover the whole paper (1-4, 4-7), the byte count is unremarkable\n(13,443 B / 2 sections). Every documented check passes. A reader following the\ntier-4 advice finds no `ocr/`, concludes the sections are good, and greps rubble.\n\n## TWO DISCRIMINATORS THAT DO NOT WORK — do not re-spend them\n\n1. **Whole-document OCR-fidelity statistics.** Clean-token rate + maths-marker\n   density put O'Hara at **69.5 % / 3.52 per kchar**, inside the healthy\n   cluster's **69.4–77.7 % / 2.18–4.45**. `arxiv-1904.13129v1`, a healthy arXiv\n   paper, scores LOWER on clean-token rate. It fails because the PROSE is\n   largely intact — the front matter reads fine — and only the mathematics is\n   destroyed, which a word-level statistic cannot see.\n2. **Per-section token density.** Fires on **13 of 20** sections of a healthy\n   paper; `tok/kchar < 90` just means \"maths-dense\", true of most of a maths\n   paper.\n\nDo not fish for a third threshold. Trying variants until one separates a sample\nof one is selection against the target.\n\n## WHAT DOES WORK — `scripts/library-ingest-fidelity-probe.py`\n\n**Hypothesis, stated before it was run:** a healthy ingest reproduces most of\nits own abstract's content words somewhere in its body; a maths-destroyed one\ndoes not. `doc_brief` is extractive from the abstract, so the terms come from\nthe document itself rather than from a judgement about it.\n\nKnot-energy cluster (14 docs): O'Hara **60.0 %** (3 of 5 terms); every other\n**85–100 %**, twelve of thirteen at exactly **100 %**.\n\n## 🟩 THE VALIDATION IS NOT FISHED — it recovers the DOCUMENTED class blind\n\nRun corpus-wide over **704** scorable documents, the eight lowest scorers are\nall **0.0 %**, and every one carries the documented tier-4 signature: exactly\n**1 section**, `sections/` holding **1.5 %–6.4 %** of its text against a large\n`ocr/`.\n\n    1992evansberger    4.1%      bm-markov-j          2.2%\n    67-6-1860          6.4%      centsim              1.5%\n    mcmullen-braids-hodge-2013 2.5%   procrsoclondona92  4.8%\n    yanagihara-1980-...  3.7%    yuasa-rims-...       5.0%\n\n**`procrsoclondona92` and `1992evansberger` are the two AGENTS.md names by\nhand** as the worked cases for that trap. The probe **reads only `sections/`**\n— it never looks at `ocr/` — so recovering all eight is independent\ncorroboration, not circularity. Two distinct failure modes, one statistic, and\nthe second mode was previously undetectable.\n\n## The triage queue, split honestly\n\n    scored                      704\n    carry an ocr/ dir            26\n    flagged (< 75 %)             88\n      with ocr/                  11   the documented class\n      WITHOUT ocr/               77   invisible to the documented check\n\n**11 of 26 `ocr/` docs flagged is correct behaviour, not a miss** — median\nrecall among `ocr/`-carrying docs is 84.6 %, so most have healthy sections\n*and* an `ocr/`. Carrying `ocr/` is not itself a defect.\n\n🛑 **88 is a TRIAGE QUEUE, not 88 broken documents.** A short or venue-heavy\n`doc_brief` depresses recall benignly. The floor (75 %) describes known-bad\npoints; it is **not calibrated**, and the positive sample is small. A flag means\n*open it and look*, never a verdict.\n\n## NOT CLAIMED\n\nThat the O'Hara ingest can be repaired here (needs a better OCR pass over the\nsource scan); that any of the 77 no-`ocr/` flags beyond O'Hara is genuinely\ndegraded (none triaged); that the recall statistic survives a larger sample.\n\nCross-links: `qou-o6ml` (the arc whose path-5 instruction found this),\n`qou-pc85` / `qou-zfs6` (route 2, for which O'Hara 1991 is the primary), #7315\n(the merged PR carrying the corrected claim), #7322.\n\n## 🛑 TRIAGED THE SAME DAY — the mid band is NOISE, and the obvious fix BREAKS the detector\n\nThe entry above shipped this with an explicit caveat (*\"88 is a triage queue, not\n88 broken documents ... a flag means open it and look\"*). That caveat is now\n**measured**, and it deflates the detector more than I expected.\n\n**Six of the 77 no-`ocr/` flags opened and read**, sampled across the range\n(30.0 %, 41.2 %, 44.4 %, 46.2 %, 73.3 %, 73.3 %). **All six benign.** Every body\nreads cleanly; the \"missing\" terms are front-matter contamination `doc_brief`\npicks up alongside the abstract — authors (`geordie`, `williamson`,\n`katselis`, `ruiz-altaba`), affiliations (`csic-universitat`, `freiburg`,\n`mathematisches`, `grenoble`, `illinois`), Centre Mersenne boilerplate\n(`ouverte`, `membres`, `scientifique`, `pour`, `sont`), and heading words\n(`introduction`, `sections`). None of those recurs in a body, legitimately.\n\nSo the honest reading:\n\n    0.0 %      real every time -- all eight are the documented ocr/ class\n    ~60 %      ONE true positive (O'Hara), which is why this exists\n    66-75 %    NOISE: 6 of 6 inspected are benign\n\n**AND THE OBVIOUS DE-CONFOUND IS REFUTED — tested, not assumed.** Dropping brief\nwords that are always capitalised takes **three of four known-bad documents\nbelow `MIN_TERMS`, i.e. unscoreable** — including **O'Hara itself** and\n**`procrsoclondona92`**, the case AGENTS.md names by hand:\n\n    1-s20-0040938391900102-main   60.0%  ->  unscoreable\n    procrsoclondona92              0.0%  ->  unscoreable\n    bm-markov-j                    0.0%  ->  unscoreable\n    1992evansberger                0.0%  ->   0.0% (survives)\n\nand the benign six do not reliably clear either (two improve, two worsen, one\nbecomes unscoreable). Corpus-wide the scoreable population shrinks 704 -> 624.\n\n**The reason is worth keeping, because it inverts the intuition:** *in a\ndestroyed document the proper nouns ARE what survives.* A title block OCRs far\nbetter than mathematics, so a garbled brief is mostly names — strip them and\nnothing is left to score. Do not re-attempt this.\n\n**The threshold is deliberately NOT re-cut.** Fifteen inspected documents is not\na calibration, and moving the floor to fit them is the selection-against-the-\ntarget this bean already warns about. The floor stays; the **claim** is narrowed\ninstead — a mid-band flag reads as uninformative, not as a lead.\n\n**What survives unchanged, and it is the point of the bean:** O'Hara 1991, the\nprimary for the whole route-2 arc, is genuinely OCR-destroyed (established by\ndirect inspection of its garbled mathematics, not by this statistic); the\ndocumented tier-4 discriminator cannot see it; and PR #7315's\n`greppable: yes` was wrong."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-hs0c/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>A library document can be fully sectioned with no ocr/ dir and still be unsearchable: O'Hara 1991 is OCR-destroyed, and 'greppable: yes' in PR #7315 was wrong</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hs0c--a-library-document-can-be-fully-sectioned-with-no.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hs0c--a-library-document-can-be-fully-sectioned-with-no.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-hs0c</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T16:51:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:16:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found by doing exactly what <code>qou-o6ml</code> instructs — <em>"re-run path 5 before the
+next 'this is open' or 'no theorem exists' declaration on this arc"</em> — after the
+knot-energy ingest landed.</p>
+<h2>The corrected claim, and it is mine</h2>
+<p>PR #7315 (merged) reports <code>O'Hara's own paper greppable: yes</code>. <strong>True only in
+the sense that grep executes.</strong> <code>library/1-s20-0040938391900102-main/</code> is
+O'Hara, <em>Energy of a Knot</em>, Topology <strong>30</strong>(2) 1991 — a SCANNED pre-digital
+paper — and a grep of its sections for the vocabulary the paper is built on
+returns <strong>zero on every term</strong>:</p>
+<pre><code>intrinsic distance | regulariz* | renormaliz* | geodesic distance
+| Mobius | arc length | shorter arc          ->  0 hits
+</code></pre>
+<p>Not because the concepts are absent. The OCR destroyed the mathematics. Its
+proof section reads, where an integral belongs:</p>
+<pre><code>I;,,$_~), ~;,(,)~(~l~"'~+~~~~'~z+'+~~~"'i~+~:'lli")r-'di
+b'((S - I). b'(l) 2 2((r + a)-' -2(S+a)-'--2(~+u+2r)~')
+</code></pre>
+<p>This matters beyond bookkeeping: O'Hara 1991 is the PRIMARY for the whole
+<code>qou-pc85</code> / <code>qou-zfs6</code> / <code>qou-o6ml</code> route-2 arc, and path 5 cannot answer a
+question about it.</p>
+<h2>🛑 A NEW blind-spot variant — the documented discriminator does not fire</h2>
+<p>AGENTS.md documents a tier-4 trap: <em>text lives in <code>ocr/</code>, <code>sections/</code> holds a
+stub</em>, discriminator <strong>does an <code>ocr/</code> directory exist</strong>. This document has
+<strong>no <code>ocr/</code> directory at all</strong> — the degraded OCR <em>is</em> the <code>sections/</code> content.
+Page ranges cover the whole paper (1-4, 4-7), the byte count is unremarkable
+(13,443 B / 2 sections). Every documented check passes. A reader following the
+tier-4 advice finds no <code>ocr/</code>, concludes the sections are good, and greps rubble.</p>
+<h2>TWO DISCRIMINATORS THAT DO NOT WORK — do not re-spend them</h2>
+<ol>
+<li><strong>Whole-document OCR-fidelity statistics.</strong> Clean-token rate + maths-marker
+density put O'Hara at <strong>69.5 % / 3.52 per kchar</strong>, inside the healthy
+cluster's <strong>69.4–77.7 % / 2.18–4.45</strong>. <code>arxiv-1904.13129v1</code>, a healthy arXiv
+paper, scores LOWER on clean-token rate. It fails because the PROSE is
+largely intact — the front matter reads fine — and only the mathematics is
+destroyed, which a word-level statistic cannot see.</li>
+<li><strong>Per-section token density.</strong> Fires on <strong>13 of 20</strong> sections of a healthy
+paper; <code>tok/kchar &#x3C; 90</code> just means "maths-dense", true of most of a maths
+paper.</li>
+</ol>
+<p>Do not fish for a third threshold. Trying variants until one separates a sample
+of one is selection against the target.</p>
+<h2>WHAT DOES WORK — <code>scripts/library-ingest-fidelity-probe.py</code></h2>
+<p><strong>Hypothesis, stated before it was run:</strong> a healthy ingest reproduces most of
+its own abstract's content words somewhere in its body; a maths-destroyed one
+does not. <code>doc_brief</code> is extractive from the abstract, so the terms come from
+the document itself rather than from a judgement about it.</p>
+<p>Knot-energy cluster (14 docs): O'Hara <strong>60.0 %</strong> (3 of 5 terms); every other
+<strong>85–100 %</strong>, twelve of thirteen at exactly <strong>100 %</strong>.</p>
+<h2>🟩 THE VALIDATION IS NOT FISHED — it recovers the DOCUMENTED class blind</h2>
+<p>Run corpus-wide over <strong>704</strong> scorable documents, the eight lowest scorers are
+all <strong>0.0 %</strong>, and every one carries the documented tier-4 signature: exactly
+<strong>1 section</strong>, <code>sections/</code> holding <strong>1.5 %–6.4 %</strong> of its text against a large
+<code>ocr/</code>.</p>
+<pre><code>1992evansberger    4.1%      bm-markov-j          2.2%
+67-6-1860          6.4%      centsim              1.5%
+mcmullen-braids-hodge-2013 2.5%   procrsoclondona92  4.8%
+yanagihara-1980-...  3.7%    yuasa-rims-...       5.0%
+</code></pre>
+<p><strong><code>procrsoclondona92</code> and <code>1992evansberger</code> are the two AGENTS.md names by
+hand</strong> as the worked cases for that trap. The probe <strong>reads only <code>sections/</code></strong>
+— it never looks at <code>ocr/</code> — so recovering all eight is independent
+corroboration, not circularity. Two distinct failure modes, one statistic, and
+the second mode was previously undetectable.</p>
+<h2>The triage queue, split honestly</h2>
+<pre><code>scored                      704
+carry an ocr/ dir            26
+flagged (&#x3C; 75 %)             88
+  with ocr/                  11   the documented class
+  WITHOUT ocr/               77   invisible to the documented check
+</code></pre>
+<p><strong>11 of 26 <code>ocr/</code> docs flagged is correct behaviour, not a miss</strong> — median
+recall among <code>ocr/</code>-carrying docs is 84.6 %, so most have healthy sections
+<em>and</em> an <code>ocr/</code>. Carrying <code>ocr/</code> is not itself a defect.</p>
+<p>🛑 <strong>88 is a TRIAGE QUEUE, not 88 broken documents.</strong> A short or venue-heavy
+<code>doc_brief</code> depresses recall benignly. The floor (75 %) describes known-bad
+points; it is <strong>not calibrated</strong>, and the positive sample is small. A flag means
+<em>open it and look</em>, never a verdict.</p>
+<h2>NOT CLAIMED</h2>
+<p>That the O'Hara ingest can be repaired here (needs a better OCR pass over the
+source scan); that any of the 77 no-<code>ocr/</code> flags beyond O'Hara is genuinely
+degraded (none triaged); that the recall statistic survives a larger sample.</p>
+<p>Cross-links: <code>qou-o6ml</code> (the arc whose path-5 instruction found this),
+<code>qou-pc85</code> / <code>qou-zfs6</code> (route 2, for which O'Hara 1991 is the primary), #7315
+(the merged PR carrying the corrected claim), #7322.</p>
+<h2>🛑 TRIAGED THE SAME DAY — the mid band is NOISE, and the obvious fix BREAKS the detector</h2>
+<p>The entry above shipped this with an explicit caveat (<em>"88 is a triage queue, not
+88 broken documents ... a flag means open it and look"</em>). That caveat is now
+<strong>measured</strong>, and it deflates the detector more than I expected.</p>
+<p><strong>Six of the 77 no-<code>ocr/</code> flags opened and read</strong>, sampled across the range
+(30.0 %, 41.2 %, 44.4 %, 46.2 %, 73.3 %, 73.3 %). <strong>All six benign.</strong> Every body
+reads cleanly; the "missing" terms are front-matter contamination <code>doc_brief</code>
+picks up alongside the abstract — authors (<code>geordie</code>, <code>williamson</code>,
+<code>katselis</code>, <code>ruiz-altaba</code>), affiliations (<code>csic-universitat</code>, <code>freiburg</code>,
+<code>mathematisches</code>, <code>grenoble</code>, <code>illinois</code>), Centre Mersenne boilerplate
+(<code>ouverte</code>, <code>membres</code>, <code>scientifique</code>, <code>pour</code>, <code>sont</code>), and heading words
+(<code>introduction</code>, <code>sections</code>). None of those recurs in a body, legitimately.</p>
+<p>So the honest reading:</p>
+<pre><code>0.0 %      real every time -- all eight are the documented ocr/ class
+~60 %      ONE true positive (O'Hara), which is why this exists
+66-75 %    NOISE: 6 of 6 inspected are benign
+</code></pre>
+<p><strong>AND THE OBVIOUS DE-CONFOUND IS REFUTED — tested, not assumed.</strong> Dropping brief
+words that are always capitalised takes <strong>three of four known-bad documents
+below <code>MIN_TERMS</code>, i.e. unscoreable</strong> — including <strong>O'Hara itself</strong> and
+<strong><code>procrsoclondona92</code></strong>, the case AGENTS.md names by hand:</p>
+<pre><code>1-s20-0040938391900102-main   60.0%  ->  unscoreable
+procrsoclondona92              0.0%  ->  unscoreable
+bm-markov-j                    0.0%  ->  unscoreable
+1992evansberger                0.0%  ->   0.0% (survives)
+</code></pre>
+<p>and the benign six do not reliably clear either (two improve, two worsen, one
+becomes unscoreable). Corpus-wide the scoreable population shrinks 704 -> 624.</p>
+<p><strong>The reason is worth keeping, because it inverts the intuition:</strong> <em>in a
+destroyed document the proper nouns ARE what survives.</em> A title block OCRs far
+better than mathematics, so a garbled brief is mostly names — strip them and
+nothing is left to score. Do not re-attempt this.</p>
+<p><strong>The threshold is deliberately NOT re-cut.</strong> Fifteen inspected documents is not
+a calibration, and moving the floor to fit them is the selection-against-the-
+target this bean already warns about. The floor stays; the <strong>claim</strong> is narrowed
+instead — a mid-band flag reads as uninformative, not as a lead.</p>
+<p><strong>What survives unchanged, and it is the point of the bean:</strong> O'Hara 1991, the
+primary for the whole route-2 arc, is genuinely OCR-destroyed (established by
+direct inspection of its garbled mathematics, not by this statistic); the
+documented tier-4 discriminator cannot see it; and PR #7315's
+<code>greppable: yes</code> was wrong.</p>
+
+</section>
+</body>
+</html>

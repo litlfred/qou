@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacuous: CrystalRMatrixSubLemma.canonical picks poleIndicator to BE the function it is compared against (qou-09mr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-09mr",
+  "dcterms:title": "Vacuous: CrystalRMatrixSubLemma.canonical picks poleIndicator to BE the function it is compared against",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T19:37:08Z",
+  "dcterms:modified": "2026-08-24T21:04:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-09mr--vacuous-crystalrmatrixsublemmacanonical-picks-pole.md"
+  },
+  "dcterms:description": "`QOU/BraidKnot/CrystalRMatrixSubLemma.lean:188`, verified present 2026-08-24.\n\n```\ninstance canonical (R : Type u) [CommRing R] (q : R) :\n    let C := CrystalGraphRealization.canonical R q\n    @CrystalRMatrixSubLemma R _ q C := by\n  intro C\n  exact {\n    poleIndicator := fun rho => decide (rho <= -1)\n    pole_indicator_correct := fun _ => rfl\n  }\n```\n\nThe class's data field `poleIndicator` is set to the very function the\npropositional field compares it against, so `pole_indicator_correct` closes by\n`rfl`. Its own docstring says so out loud — *\"the indicator IS the witness\nfunction\"* — and offers that as reassurance (\"this instance introduces no\n`sorry`\"). No `sorry` is exactly the problem: there is no visible record of what\nwas not established, and `#print axioms` cannot contradict prose.\n\n## Why this is not the shape qou-fngs / qou-4els already drained\n\nThose were **constant-data** vacuity: `PUnit`, `0`, `True`. This is\n**definitional laundering** — the data is a real, non-degenerate function, and it\nis still chosen to make the claim reflexive. Same defect, different tell.\n\n`qou-4els` (completed) touched this file only as a *consumer*: it demoted\n`CrystalGraphRealization.canonical` and noted that `CrystalRMatrixSubLemma.canonical`\nnames the demoted term explicitly. It never adjudicated this instance itself.\n\n## Also worth knowing before you pick it up\n\n- It is still an `instance`, so `[CrystalRMatrixSubLemma R q C]` is resolved\n  everywhere and any conditional theorem taking it is unconditional.\n- The upstream `let C := CrystalGraphRealization.canonical R q` binds it to the\n  one-point crystal that `qou-4els` demoted to a `def` — so the instance is\n  pinned to the trivial realisation as well.\n- **The automated vacuity detector does not see this.**\n  `checkNoVacuousInstanceData` requires a degenerate *value* (`0|1|True|PUnit.unit|...`),\n  and `fun rho => decide (rho <= -1)` is none of those; the fields are also inside\n  a tactic-block `exact { ... }` rather than a `where`. Filed as folio-assistant\n  bean **folio-assistant-ilbh**. Do not expect the detector to regress-guard this fix.\n\n## Disposition\n\nSame as `ConfinementGradingCorrespondence.canonical`: demote `instance` -> `def`,\nkeep it as a named consistency witness, and say in the docstring that the\nindicator was *chosen* to satisfy the comparison, so `[CrystalRMatrixSubLemma]`\nbecomes a hypothesis a real R-matrix has to discharge.\n\n\n## Resolved 2026-08-24 — parameterised, not just demoted\n\n**Consumers before the change: 11 mentions of `CrystalRMatrixSubLemma` across\n`QOU/`, but only 3 real ones** — `poleIndicator_minus_one_eq_true` and\n`poleIndicator_plus_one_eq_false` (both in the same file) plus the vacuous\n`canonical` itself. `OperatorValuedCombiner.lean`'s two hits are an `import` and\na prose mention of the §3b-cond pattern; `CrystalGraphRealization.lean:115` was\nprose. **Nothing outside the file takes `[CrystalRMatrixSubLemma …]` as a\nhypothesis.** No `.ts`/`.md` content block resolves to the library decl either:\n`mass-theory/crystal-r-matrix-sub-lemma.ts` has\n`ref: \"qou:QOU.BraidKnot.CrystalRMatrixSubLemma\"`, and `export-json` resolves the\n**sibling first**, so it lands on `mass-theory/crystal-r-matrix-sub-lemma.lean`.\n\n**What was done** (`QOU/BraidKnot/CrystalRMatrixSubLemma.lean`) — the corpus\nremedy from `QOU/Archimedean/JetOrderIndependence.lean`, not the fallback demote:\n\n- New `structure PoleOrderData` carries `poleOrder : ℤ → Bool` as **data**.\n- `class CrystalRMatrixSubLemma R q (P : PoleOrderData) : Prop` now takes it as a\n  *parameter*, with the single field asserting `P.poleOrder ρ = decide (ρ ≤ -1)`.\n  An instance can no longer choose the function it is compared against.\n- The residual vacuity is a proved pair rather than a latent trap:\n  `combinatorialPoleOrder_subLemma` (satisfiable, at the indicator itself) and\n  `not_subLemma_of_poleOrder_ne` / `not_subLemma_alwaysPoleOrder` (fails at the\n  constant-`true` assignment, already at `ρ = 0`).\n- The two structural lemmas now bind `{P}` and conclude about `P.poleOrder`.\n\n**The sharper finding, recorded in the new docstring.** The consistency witness\nis free in `R`, `q` *and* the realisation `C`. A witness that holds for **every**\ncrystal-graph realisation says nothing about any of them — it is a fact about the\nindicator function alone. The old `instance canonical` disguised that by pinning\nitself to `CrystalGraphRealization.canonical R q`, which read as though a crystal\nhad been consulted.\n\n**On \"resolved everywhere\".** Slightly overstated in the bean above. The old\ninstance's type zeta-reduced to `@CrystalRMatrixSubLemma R _ q\n(CrystalGraphRealization.canonical R q)`, so resolution only fired when the\nambient realisation was syntactically the canonical model. Since that `def` is\nthe corpus's **only** realisation, every way of instantiating this class's\ntheorems at a concrete `R`, `q` still got the free witness — the conclusion\nstands, the mechanism is narrower.\n\n**Knock-on.** `CrystalGraphRealization.canonical`'s docstring claimed\n`CrystalRMatrixSubLemma.canonical` names it explicitly. That was its only named\nuse, so after this change **nothing in the corpus names the `PUnit` model at\nall**; the docstring is corrected to say so.\n\n**Still open, not fixed here (worth its own bean).** The *sibling*\n`content/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.lean`\ndeclares its own copy of the class with the same one-model shape\n(`poleIndicator` a field, pinned by `pole_indicator_correct`). It is materially\nless bad — its witness is `def trivialModel`, not an `instance`, and its\ndocstring says what it is — and it is the decl the content block actually\nresolves to, so the parameterisation should be mirrored there. Left untouched to\nkeep this change to the site the bean names.\n\n**Verification.** Fresh `lean` on `CrystalRMatrixSubLemma`,\n`CrystalGraphRealization`, `OperatorValuedCombiner` and the other six\n`CrystalGraphRealization` importers — all exit 0, no new warnings.\n`#print axioms` on all five new/retargeted decls: *no axioms at all*, no\n`sorryAx`. No `sorry` in committed work."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-09mr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Vacuous: CrystalRMatrixSubLemma.canonical picks poleIndicator to BE the function it is compared against</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-09mr--vacuous-crystalrmatrixsublemmacanonical-picks-pole.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-09mr--vacuous-crystalrmatrixsublemmacanonical-picks-pole.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-09mr</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T19:37:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T21:04:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>QOU/BraidKnot/CrystalRMatrixSubLemma.lean:188</code>, verified present 2026-08-24.</p>
+<pre><code>instance canonical (R : Type u) [CommRing R] (q : R) :
+    let C := CrystalGraphRealization.canonical R q
+    @CrystalRMatrixSubLemma R _ q C := by
+  intro C
+  exact {
+    poleIndicator := fun rho => decide (rho &#x3C;= -1)
+    pole_indicator_correct := fun _ => rfl
+  }
+</code></pre>
+<p>The class's data field <code>poleIndicator</code> is set to the very function the
+propositional field compares it against, so <code>pole_indicator_correct</code> closes by
+<code>rfl</code>. Its own docstring says so out loud — <em>"the indicator IS the witness
+function"</em> — and offers that as reassurance ("this instance introduces no
+<code>sorry</code>"). No <code>sorry</code> is exactly the problem: there is no visible record of what
+was not established, and <code>#print axioms</code> cannot contradict prose.</p>
+<h2>Why this is not the shape qou-fngs / qou-4els already drained</h2>
+<p>Those were <strong>constant-data</strong> vacuity: <code>PUnit</code>, <code>0</code>, <code>True</code>. This is
+<strong>definitional laundering</strong> — the data is a real, non-degenerate function, and it
+is still chosen to make the claim reflexive. Same defect, different tell.</p>
+<p><code>qou-4els</code> (completed) touched this file only as a <em>consumer</em>: it demoted
+<code>CrystalGraphRealization.canonical</code> and noted that <code>CrystalRMatrixSubLemma.canonical</code>
+names the demoted term explicitly. It never adjudicated this instance itself.</p>
+<h2>Also worth knowing before you pick it up</h2>
+<ul>
+<li>It is still an <code>instance</code>, so <code>[CrystalRMatrixSubLemma R q C]</code> is resolved
+everywhere and any conditional theorem taking it is unconditional.</li>
+<li>The upstream <code>let C := CrystalGraphRealization.canonical R q</code> binds it to the
+one-point crystal that <code>qou-4els</code> demoted to a <code>def</code> — so the instance is
+pinned to the trivial realisation as well.</li>
+<li><strong>The automated vacuity detector does not see this.</strong>
+<code>checkNoVacuousInstanceData</code> requires a degenerate <em>value</em> (<code>0|1|True|PUnit.unit|...</code>),
+and <code>fun rho => decide (rho &#x3C;= -1)</code> is none of those; the fields are also inside
+a tactic-block <code>exact { ... }</code> rather than a <code>where</code>. Filed as folio-assistant
+bean <strong>folio-assistant-ilbh</strong>. Do not expect the detector to regress-guard this fix.</li>
+</ul>
+<h2>Disposition</h2>
+<p>Same as <code>ConfinementGradingCorrespondence.canonical</code>: demote <code>instance</code> -> <code>def</code>,
+keep it as a named consistency witness, and say in the docstring that the
+indicator was <em>chosen</em> to satisfy the comparison, so <code>[CrystalRMatrixSubLemma]</code>
+becomes a hypothesis a real R-matrix has to discharge.</p>
+<h2>Resolved 2026-08-24 — parameterised, not just demoted</h2>
+<p><strong>Consumers before the change: 11 mentions of <code>CrystalRMatrixSubLemma</code> across
+<code>QOU/</code>, but only 3 real ones</strong> — <code>poleIndicator_minus_one_eq_true</code> and
+<code>poleIndicator_plus_one_eq_false</code> (both in the same file) plus the vacuous
+<code>canonical</code> itself. <code>OperatorValuedCombiner.lean</code>'s two hits are an <code>import</code> and
+a prose mention of the §3b-cond pattern; <code>CrystalGraphRealization.lean:115</code> was
+prose. <strong>Nothing outside the file takes <code>[CrystalRMatrixSubLemma …]</code> as a
+hypothesis.</strong> No <code>.ts</code>/<code>.md</code> content block resolves to the library decl either:
+<code>mass-theory/crystal-r-matrix-sub-lemma.ts</code> has
+<code>ref: "qou:QOU.BraidKnot.CrystalRMatrixSubLemma"</code>, and <code>export-json</code> resolves the
+<strong>sibling first</strong>, so it lands on <code>mass-theory/crystal-r-matrix-sub-lemma.lean</code>.</p>
+<p><strong>What was done</strong> (<code>QOU/BraidKnot/CrystalRMatrixSubLemma.lean</code>) — the corpus
+remedy from <code>QOU/Archimedean/JetOrderIndependence.lean</code>, not the fallback demote:</p>
+<ul>
+<li>New <code>structure PoleOrderData</code> carries <code>poleOrder : ℤ → Bool</code> as <strong>data</strong>.</li>
+<li><code>class CrystalRMatrixSubLemma R q (P : PoleOrderData) : Prop</code> now takes it as a
+<em>parameter</em>, with the single field asserting <code>P.poleOrder ρ = decide (ρ ≤ -1)</code>.
+An instance can no longer choose the function it is compared against.</li>
+<li>The residual vacuity is a proved pair rather than a latent trap:
+<code>combinatorialPoleOrder_subLemma</code> (satisfiable, at the indicator itself) and
+<code>not_subLemma_of_poleOrder_ne</code> / <code>not_subLemma_alwaysPoleOrder</code> (fails at the
+constant-<code>true</code> assignment, already at <code>ρ = 0</code>).</li>
+<li>The two structural lemmas now bind <code>{P}</code> and conclude about <code>P.poleOrder</code>.</li>
+</ul>
+<p><strong>The sharper finding, recorded in the new docstring.</strong> The consistency witness
+is free in <code>R</code>, <code>q</code> <em>and</em> the realisation <code>C</code>. A witness that holds for <strong>every</strong>
+crystal-graph realisation says nothing about any of them — it is a fact about the
+indicator function alone. The old <code>instance canonical</code> disguised that by pinning
+itself to <code>CrystalGraphRealization.canonical R q</code>, which read as though a crystal
+had been consulted.</p>
+<p><strong>On "resolved everywhere".</strong> Slightly overstated in the bean above. The old
+instance's type zeta-reduced to <code>@CrystalRMatrixSubLemma R _ q (CrystalGraphRealization.canonical R q)</code>, so resolution only fired when the
+ambient realisation was syntactically the canonical model. Since that <code>def</code> is
+the corpus's <strong>only</strong> realisation, every way of instantiating this class's
+theorems at a concrete <code>R</code>, <code>q</code> still got the free witness — the conclusion
+stands, the mechanism is narrower.</p>
+<p><strong>Knock-on.</strong> <code>CrystalGraphRealization.canonical</code>'s docstring claimed
+<code>CrystalRMatrixSubLemma.canonical</code> names it explicitly. That was its only named
+use, so after this change <strong>nothing in the corpus names the <code>PUnit</code> model at
+all</strong>; the docstring is corrected to say so.</p>
+<p><strong>Still open, not fixed here (worth its own bean).</strong> The <em>sibling</em>
+<code>content/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.lean</code>
+declares its own copy of the class with the same one-model shape
+(<code>poleIndicator</code> a field, pinned by <code>pole_indicator_correct</code>). It is materially
+less bad — its witness is <code>def trivialModel</code>, not an <code>instance</code>, and its
+docstring says what it is — and it is the decl the content block actually
+resolves to, so the parameterisation should be mirrored there. Left untouched to
+keep this change to the site the bean names.</p>
+<p><strong>Verification.</strong> Fresh <code>lean</code> on <code>CrystalRMatrixSubLemma</code>,
+<code>CrystalGraphRealization</code>, <code>OperatorValuedCombiner</code> and the other six
+<code>CrystalGraphRealization</code> importers — all exit 0, no new warnings.
+<code>#print axioms</code> on all five new/retargeted decls: <em>no axioms at all</em>, no
+<code>sorryAx</code>. No <code>sorry</code> in committed work.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 deuteron overshoot: is alpha*L_pn = 2.833 vs B_AME = 2.225 a parameter-free prediction failure? (qou-39bx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-39bx",
+  "dcterms:title": "F1 deuteron overshoot: is alpha*L_pn = 2.833 vs B_AME = 2.225 a parameter-free prediction failure?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T03:37:39Z",
+  "dcterms:modified": "2026-08-26T04:12:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-39bx--f1-deuteron-overshoot-is-alphal-pn-2833-vs-b-ame-2.md"
+  },
+  "dcterms:description": "## 2026-08-26 — FRONT 1 CLOSED (scope-(a)). Verdict: parameter-free prediction failure.\n\n**Nothing in B_sym(2H) is free.** Free-parameter inventory: m_e (CAL-1),\nq_0 (CAL-2 proxy pin), E_0's FORM (derived, observations/mass-formula-validation.md),\nz_D (owner ruling R1, discrete), a = 1 (FORCED by convexity: (1-t)sigma + t sigma^-1\n= sigma - h t so a = (1-t)+t = 1), t = 1/2 - delta/4 (derived, R3 +\nprop:flavor-split-substrate), writhe (Lean-proved unique up to sign), one p-n bond\n(A=2 has one pair). **Continuous free parameters: 0.** So the +27.34 % IS a\nprediction failure of the two-body kernel, not a tuning gap.\n\n**LEAN — QOU/MassTheory/DeuteronTwoBodyKernel.lean, 7 theorems, ALL SORRY-FREE.**\nlean-direct exit 0 against the real import cone; #print axioms on all seven gives\n[propext, Classical.choice, Quot.sound], no sorryAx.\n  interfaceFactor_half            z_D - h/2 = (q^4+1)/(2q(q^2+1)) exactly; writhe is\n                                  exactly 1 at t=1/2, so B = E_0 ln(2q(q^2+1)/(q^4+1))\n  bondL_strictMono                L(q,t) strictly increasing in t -> endpoint bounds sharp\n  deuteron_overbinds              for ANY t in [0.499, 1/2]: E_0 L > 1.25 * B_AME\n  required_weight_far_from_...    any t giving binding <= 2.4 MeV has t <= 0.4\n  no_flavour_split_rescue         the demanded departure from balance > 250x delta/4\nStated as an INEQUALITY on purpose -- \"no free parameter\" as a Lean congruence would\nbe a tautology (AGENTS.md No-trivial-trues).\n\n**WHERE THE 27 % LIVES** (each ingredient moved ALONE to hit B_AME, vs what it is\nallowed). L_pn is NOT a linking number: it is -ln f_pn, f_pn = the Markov-trace\nsuppression of the 2-nucleon sub-braid; span{1,sigma_2} is 2-dim (sigma^2 = h sigma\n+ 1) and tr_M(W sigma_2) = z tr_M(W) gives f = a z + b directly.\n  colour weight t   -0.23159 (to t* = 0.26807)  =  673x the derived flavour split\n  energy scale E_0  -21.47 %                    =  1.68e6 x the 128 ppb pin spread\n  Markov param z    +12.97 %  (convention C is FARTHER, not nearer)\n  writhe term       carries -5.6e-4 of the miss -- cannot hold it\n  q_0, pin broken   +2.28 %   vs 1.7e-11 allowed\nNO ingredient can carry it.\n\n**CAL-2 ANSWER: no alpha-respecting fix exists.** E_0 enters linearly, so a 21.5 %\nmiss needs a 21.5 % move; the entire proton-vs-muon pin spread is 128 ppb. Ratio\n1.68e6. Any fix must live in L_pn, and inside L_pn the only continuous freedom is t,\nruled out at 673x. What survives: an ADDITIVE term, or replacing the scalar Markov\npeel with something carrying the interface's non-abelian content ([sigma_2,sigma_3]\n!= 0, traceless -- measured by deuteron_interface_handle_curvature_probe 2026-08-25;\nworth 0.6 MeV? open, qou-jqof/qou-dp32).\n\n**SCOPE (a), NOT (b).** B_AME(2H) IS inside the convention-D band [1.5598, 4.2887]\n(reached at t = 0.26807), so no invariant excludes the target -- what is excluded is\nreaching it at the derived weight. Additive terms untouched. Under the EXCISED\nconvention C the band was [2.907, 5.178] and 2.2246 sat below all of it; that older\nimpossibility claim does NOT survive R1 and must not be carried forward.\n\n**TWO CORRECTIONS FOUND**\n(a) docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md section 6:\n    its band [2.051, 3.798] and \"t = 0.119453 required\" are PRE-WRITHE. Production\n    has applied the writhe normalisation to the p-n bond since 2026-08-09, and\n    varying t varies delta_e = 2t-1 with it. Writhe-consistent: [1.5598, 4.2887],\n    root t = 0.26807. GAP-1's VERDICT is unaffected; only the numbers were wrong.\n(b) **QOU.Hecke.ClosedFormInterfaceFactors is CONVENTION C** -- the only other Lean\n    formalisation of f_pp/f_nn/f_pn, i.e. the module that LOOKS like the formal\n    backing for the production deuteron number. `def markovZ (s : R) := s/(s^2+1)`\n    with q = s^2, i.e. z = sqrt(q)/(q+1); its own docstring says \"z = 1/(sqrt q +\n    1/sqrt q)\". A square-root-variable spelling NO C detector scans -- which is how\n    it survived the 2026-08-10 drain that AGENTS.md records as clearing .lean to\n    zero. Meanwhile QOU/MathlibExt/MarkovBondRule.lean:84 exports `markovZ` under\n    convention D and warns C \"must not be used as the base\": two Lean modules, one\n    name, opposite conventions. DeuteronTwoBodyKernel states zD afresh and does not\n    import it. Do NOT reconcile by substituting s^2 = q -- not convention-preserving;\n    the C module's algebraic theorems are correct FOR C and need RE-DERIVING.\n    FOLLOW-UP, not fixed here.\n\n**ARTIFACTS** (branch claude/isotope-mass-binding-dashboard-kdvhz6, PR #5812)\n  content/quantum-observable-universe/lean/QOU/MassTheory/DeuteronTwoBodyKernel.lean\n  computations/deuteron_two_body_kernel_overshoot_probe.py  (mpf 60 dps, no float64,\n    0 free params, B_AME never inverted, 15/15 Lean bounds cross-checked)\n  computations/deuteron-two-body-kernel-overshoot.witness.json\n  docs/audits/2026-08-26-deuteron-two-body-kernel-parameter-free-failure.md\n  scripts/precision-gates.sh --changed: all blocking gates GREEN.\n\n**STILL OPEN** the MAGNITUDE of the missing term (0.608 MeV, and it must be NEGATIVE\nat A=2 while positive at A>=3 -- so any candidate additive term must be SIGN-CHANGING\nin A, which is the generalisation of this morning's Faddeev-Niemi argument); whether\nthe interface curvature is its carrier; re-deriving ClosedFormInterfaceFactors under D."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-39bx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>F1 deuteron overshoot: is alpha*L_pn = 2.833 vs B_AME = 2.225 a parameter-free prediction failure?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-39bx--f1-deuteron-overshoot-is-alphal-pn-2833-vs-b-ame-2.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-39bx--f1-deuteron-overshoot-is-alphal-pn-2833-vs-b-ame-2.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-39bx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-26T03:37:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-26T04:12:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-08-26 — FRONT 1 CLOSED (scope-(a)). Verdict: parameter-free prediction failure.</h2>
+<p><strong>Nothing in B_sym(2H) is free.</strong> Free-parameter inventory: m_e (CAL-1),
+q_0 (CAL-2 proxy pin), E_0's FORM (derived, observations/mass-formula-validation.md),
+z_D (owner ruling R1, discrete), a = 1 (FORCED by convexity: (1-t)sigma + t sigma^-1
+= sigma - h t so a = (1-t)+t = 1), t = 1/2 - delta/4 (derived, R3 +
+prop:flavor-split-substrate), writhe (Lean-proved unique up to sign), one p-n bond
+(A=2 has one pair). <strong>Continuous free parameters: 0.</strong> So the +27.34 % IS a
+prediction failure of the two-body kernel, not a tuning gap.</p>
+<p><strong>LEAN — QOU/MassTheory/DeuteronTwoBodyKernel.lean, 7 theorems, ALL SORRY-FREE.</strong>
+lean-direct exit 0 against the real import cone; #print axioms on all seven gives
+[propext, Classical.choice, Quot.sound], no sorryAx.
+interfaceFactor_half            z_D - h/2 = (q^4+1)/(2q(q^2+1)) exactly; writhe is
+exactly 1 at t=1/2, so B = E_0 ln(2q(q^2+1)/(q^4+1))
+bondL_strictMono                L(q,t) strictly increasing in t -> endpoint bounds sharp
+deuteron_overbinds              for ANY t in [0.499, 1/2]: E_0 L > 1.25 * B_AME
+required_weight_far_from_...    any t giving binding &#x3C;= 2.4 MeV has t &#x3C;= 0.4
+no_flavour_split_rescue         the demanded departure from balance > 250x delta/4
+Stated as an INEQUALITY on purpose -- "no free parameter" as a Lean congruence would
+be a tautology (AGENTS.md No-trivial-trues).</p>
+<p><strong>WHERE THE 27 % LIVES</strong> (each ingredient moved ALONE to hit B_AME, vs what it is
+allowed). L_pn is NOT a linking number: it is -ln f_pn, f_pn = the Markov-trace
+suppression of the 2-nucleon sub-braid; span{1,sigma_2} is 2-dim (sigma^2 = h sigma</p>
+<ul>
+<li>
+<ol>
+<li>and tr_M(W sigma_2) = z tr_M(W) gives f = a z + b directly.
+colour weight t   -0.23159 (to t* = 0.26807)  =  673x the derived flavour split
+energy scale E_0  -21.47 %                    =  1.68e6 x the 128 ppb pin spread
+Markov param z    +12.97 %  (convention C is FARTHER, not nearer)
+writhe term       carries -5.6e-4 of the miss -- cannot hold it
+q_0, pin broken   +2.28 %   vs 1.7e-11 allowed
+NO ingredient can carry it.</li>
+</ol>
+</li>
+</ul>
+<p><strong>CAL-2 ANSWER: no alpha-respecting fix exists.</strong> E_0 enters linearly, so a 21.5 %
+miss needs a 21.5 % move; the entire proton-vs-muon pin spread is 128 ppb. Ratio
+1.68e6. Any fix must live in L_pn, and inside L_pn the only continuous freedom is t,
+ruled out at 673x. What survives: an ADDITIVE term, or replacing the scalar Markov
+peel with something carrying the interface's non-abelian content ([sigma_2,sigma_3]
+!= 0, traceless -- measured by deuteron_interface_handle_curvature_probe 2026-08-25;
+worth 0.6 MeV? open, qou-jqof/qou-dp32).</p>
+<p><strong>SCOPE (a), NOT (b).</strong> B_AME(2H) IS inside the convention-D band [1.5598, 4.2887]
+(reached at t = 0.26807), so no invariant excludes the target -- what is excluded is
+reaching it at the derived weight. Additive terms untouched. Under the EXCISED
+convention C the band was [2.907, 5.178] and 2.2246 sat below all of it; that older
+impossibility claim does NOT survive R1 and must not be carried forward.</p>
+<p><strong>TWO CORRECTIONS FOUND</strong>
+(a) docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md section 6:
+its band [2.051, 3.798] and "t = 0.119453 required" are PRE-WRITHE. Production
+has applied the writhe normalisation to the p-n bond since 2026-08-09, and
+varying t varies delta_e = 2t-1 with it. Writhe-consistent: [1.5598, 4.2887],
+root t = 0.26807. GAP-1's VERDICT is unaffected; only the numbers were wrong.
+(b) <strong>QOU.Hecke.ClosedFormInterfaceFactors is CONVENTION C</strong> -- the only other Lean
+formalisation of f_pp/f_nn/f_pn, i.e. the module that LOOKS like the formal
+backing for the production deuteron number. <code>def markovZ (s : R) := s/(s^2+1)</code>
+with q = s^2, i.e. z = sqrt(q)/(q+1); its own docstring says "z = 1/(sqrt q +
+1/sqrt q)". A square-root-variable spelling NO C detector scans -- which is how
+it survived the 2026-08-10 drain that AGENTS.md records as clearing .lean to
+zero. Meanwhile QOU/MathlibExt/MarkovBondRule.lean:84 exports <code>markovZ</code> under
+convention D and warns C "must not be used as the base": two Lean modules, one
+name, opposite conventions. DeuteronTwoBodyKernel states zD afresh and does not
+import it. Do NOT reconcile by substituting s^2 = q -- not convention-preserving;
+the C module's algebraic theorems are correct FOR C and need RE-DERIVING.
+FOLLOW-UP, not fixed here.</p>
+<p><strong>ARTIFACTS</strong> (branch claude/isotope-mass-binding-dashboard-kdvhz6, PR #5812)
+content/quantum-observable-universe/lean/QOU/MassTheory/DeuteronTwoBodyKernel.lean
+computations/deuteron_two_body_kernel_overshoot_probe.py  (mpf 60 dps, no float64,
+0 free params, B_AME never inverted, 15/15 Lean bounds cross-checked)
+computations/deuteron-two-body-kernel-overshoot.witness.json
+docs/audits/2026-08-26-deuteron-two-body-kernel-parameter-free-failure.md
+scripts/precision-gates.sh --changed: all blocking gates GREEN.</p>
+<p><strong>STILL OPEN</strong> the MAGNITUDE of the missing term (0.608 MeV, and it must be NEGATIVE
+at A=2 while positive at A>=3 -- so any candidate additive term must be SIGN-CHANGING
+in A, which is the generalisation of this morning's Faddeev-Niemi argument); whether
+the interface curvature is its carrier; re-deriving ClosedFormInterfaceFactors under D.</p>
+
+</section>
+</body>
+</html>

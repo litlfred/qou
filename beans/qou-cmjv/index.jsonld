@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cmjv",
+  "dcterms:title": "Cross-check [zhao2010-standard-relations] at folio/quantum-observable-universe/mass-theory/cl3-…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:37:34Z",
+  "dcterms:modified": "2026-11-24T13:58:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cmjv--cross-check-zhao2010-standard-relations-at-content.md"
+  },
+  "dcterms:description": "The corpus has a PSLQ independence probe for the same zeta_5 target; the paper's standard-relation count for weight 3, level 5 is an independent bound to check the probe's basis against. A bound to cross-check, not a value to adopt.\n\nSource: `library/zhao-standard-2010/Zhao_standard_2010.pdf` (`zhao2010-standard-relations`)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8489, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nClosed post-merge: landed on origin/main in PR #9346 (f40b4a133f1)."
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-Layer Iterated Confinement Tower (ConfinementLayer RG), Adiabatic Gap Stability, &amp; Layer-4 Chemical Toric/Diophantine Gröbner Stoichiometry (qou-5lct)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5lct",
+  "dcterms:title": "5-Layer Iterated Confinement Tower (ConfinementLayer RG), Adiabatic Gap Stability, & Layer-4 Chemical Toric/Diophantine Gröbner Stoichiometry",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-11-23T19:58:00Z",
+  "dcterms:modified": "2026-11-28T11:18:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-anx0/",
+      "dcterms:identifier": "qou-anx0",
+      "dcterms:title": "EPIC: Consolidate All 14 Monograph Appendices/Annexes & Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds & CODATA/PDG/AME2020 Errors)"
+    },
+    {
+      "@id": "../qou-mba8/",
+      "dcterms:identifier": "qou-mba8",
+      "dcterms:title": "Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5lct--iterated-confinement-tower-adiabatic-gap-and-chem.md"
+  },
+  "dcterms:description": "## Goal\n\nFormalize and Lean-prove (`0 sorry`, `0 axiom`) QOU's 5-Layer Iterated Confinement Tower (`L_0 -> L_1 -> L_2 -> L_3 -> L_4`) as a discrete, zero-counterterm algebraic Renormalization Group / Dantzig-Wolfe multilevel column-generation functor, together with the Adiabatic Confinement Gap Stability Theorem (`eta_k = ||V_{k+1}|| / Delta_k < 1`) and Layer-4 Chemical Stoichiometry via Toric / Diophantine Algebraic Geometry and Sturmfels-Thomas Gröbner bases.\n\n## Core Deliverables\n\n1. **Lean 4 Formalization (`QOU/MathlibInfra/ConfinementLayerTower.lean`, `0 sorry`, `0 axiom`):**\n   - `structure ConfinementLayer`: alphabet `Sigma_k`, trace/observability radical predicate, integer conservation matrix `A^{(k)} : Matrix (Fin d_k) (Fin m_k) Int`, primal cost `c^{(k)} : Fin m_k -> Real`, LP dual shadow price `y^{(k)}` & reduced cost `c_bar = c^{(k)} - (A^{(k)})^T y^{(k)}`, and `IsConfinedMotif` (strictly super-additive binding `c_w < c_u + c_v` on conserved decompositions `A^{(k)} w = A^{(k)} (u + v)`).\n   - **Functorial Promotion Step (`promoteLayer`):** confined motifs of `L_k` become the generator columns `Sigma_{k+1}` of `L_{k+1}`, while dual shadow-price jumps (`Delta mu`) supply residual couplings.\n   - **Adiabatic Confinement Gap Theorem (`hierarchical_confinement_of_gap_gt_perturbation` & `cross_layer_flip_of_perturbation_gt_gap`):** if every intra-layer break-up move in `L_k` has cost `>= Delta_k > 0` and `L_{k+1}` residual interactions perturb costs by `< Delta_k` (`eta_k = ||V_{k+1}|| / Delta_k < 1`), Layer-`k` normal forms remain strictly irreducible (no nuclear transmutation in chemistry at `eta_2 ~ 10^{-6}`); when perturbation exceeds `Delta_k` (`eta_k > 1`, e.g. neutron-star electron capture `E_{F,e} > m_n - m_p` or strangelet/QGP pressure), a cross-layer Gröbner flip occurs.\n   - **Layer-3 Mulliken Electronegativity & Parr-Pearson Chemical Hardness Theorem:** on piecewise-linear convex atomic electron-filling energy `E(N_e)` with Pauli shell capacities `2 n^2`, prove Mulliken finite-difference electronegativity `chi = (I + A_ea)/2` and Parr-Pearson hardness `eta_PP = I - A_ea >= 0` equal the midpoint LP dual shadow price and noble-gas kink jump `mu_+ - mu_-`.\n   - **Layer-4 Chemical Stoichiometry & Diophantine/Toric Gröbner Theorems:** formalize elemental conservation matrix `A_chem` over `Z`, prove balanced chemical reactions iff `A_chem (nu_plus - nu_minus) = 0` (homogeneous linear Diophantine kernel = pure binomial `x^{nu_plus} - x^{nu_minus} in I_{A_chem}`), prove primitive Graver reaction vectors for `2 H2 + O2 -> 2 H2O`, `CH4 + 2 O2 -> CO2 + 2 H2O`, `N2 + 3 H2 -> 2 NH3`, and `C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O`, and prove no-transmutation invariance (`Z_elem` conserved across all `I_{A_chem}` moves).\n\n2. **Monograph Content & Multi-Author Prior Art (`molecular-construction` + cross-link to `nuclear-interactions`):**\n   - Explicit 5-Layer Confinement Tower table (`L_0` Convention-D `TL_n(q)`, `L_1` `SU(3)_c` hadron singlets, `L_2` `ChamberGS` nuclei, `L_3` Pauli `2n^2` atoms & electronegativity/hardness shadow prices, `L_4` covalent/stoichiometric toric reaction networks).\n   - Detailed discussion of chemical equation balancing (`ker_Z(A_chem)` linear Diophantine lattices / Smith & Hermite normal forms), Sturmfels-Thomas Gröbner enthalpy/Gibbs reduction, and toric algebraic geometry of detailed-balance mass-action equilibria (`Spec C[N A_chem] = V(I_{A_chem})`, Birch's theorem).\n   - Full multi-author citations: George B. Dantzig & Philip Wolfe (1960); Jacques F. Benders (1962); Jesús A. De Loera, Raymond Hemmecke, Matthias Köppe & Robert Weismantel (2008-2013); Claude Bloch & Jules Horowitz (1958); J. Robert Schrieffer & Peter A. Wolff (1966); Kenneth G. Wilson (1971, 1975); Steven Weinberg (1979, 1990) & European Muon Collaboration / J. J. Aubert et al. (1983); Guifré Vidal (2007, 2008) & Glen Evenbly & Guifré Vidal (2015); Craig C. Squier (1987), Yves Lafont (1995, 2003), Yves Guiraud & Philippe Malbos (2009-2018); Robert S. Mulliken (1934), Robert G. Parr & Ralph G. Pearson (1983), Perdew-Parr-Levy-Balduz (1982); Fritz Horn & Roy Jackson (1972), Martin Feinberg (1972), Karin Gatermann & Birkett Huber (2002), Gheorghe Craciun, Alicia Dickenstein, Anne Shiu & Bernd Sturmfels (2009).\n\n\nClaimed by claude/iterated-confinement-tower-chem-gb-20261123 (2026-11-23)\n\nPR #9212 opened on claude/iterated-confinement-tower-chem-gb-20261123 (4d6fd5439e37)\n\nVerified 100% merged on origin/main in PR #9212 (86ea08a2ed7): ConfinementLayerTower.lean (856 lines, 0 sorry) + 80-dps probe/witness + 6 molecular-construction blocks.\n\nClosed post-merge: landed on `origin/main` in PR #9997 (`2ef4ef0744ad28ff38a558f3e4288c728e00e19d`); division-free `CommRing` Lean + 80-dps proton-pinned witness (`14/14` green)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5lct/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>5-Layer Iterated Confinement Tower (ConfinementLayer RG), Adiabatic Gap Stability, &amp; Layer-4 Chemical Toric/Diophantine Gröbner Stoichiometry</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5lct--iterated-confinement-tower-adiabatic-gap-and-chem.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5lct--iterated-confinement-tower-adiabatic-gap-and-chem.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5lct</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>critical</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-anx0/">EPIC: Consolidate All 14 Monograph Appendices/Annexes &amp; Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds &amp; CODATA/PDG/AME2020 Errors)</a> <code>qou-anx0</code></li><li><a href="../qou-mba8/">Post-Stabilization Algorithms Annex Overhaul &amp; Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)</a> <code>qou-mba8</code></li></ul></td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T19:58:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T11:18:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Goal</h2>
+<p>Formalize and Lean-prove (<code>0 sorry</code>, <code>0 axiom</code>) QOU's 5-Layer Iterated Confinement Tower (<code>L_0 -> L_1 -> L_2 -> L_3 -> L_4</code>) as a discrete, zero-counterterm algebraic Renormalization Group / Dantzig-Wolfe multilevel column-generation functor, together with the Adiabatic Confinement Gap Stability Theorem (<code>eta_k = ||V_{k+1}|| / Delta_k &#x3C; 1</code>) and Layer-4 Chemical Stoichiometry via Toric / Diophantine Algebraic Geometry and Sturmfels-Thomas Gröbner bases.</p>
+<h2>Core Deliverables</h2>
+<ol>
+<li>
+<p><strong>Lean 4 Formalization (<code>QOU/MathlibInfra/ConfinementLayerTower.lean</code>, <code>0 sorry</code>, <code>0 axiom</code>):</strong></p>
+<ul>
+<li><code>structure ConfinementLayer</code>: alphabet <code>Sigma_k</code>, trace/observability radical predicate, integer conservation matrix <code>A^{(k)} : Matrix (Fin d_k) (Fin m_k) Int</code>, primal cost <code>c^{(k)} : Fin m_k -> Real</code>, LP dual shadow price <code>y^{(k)}</code> &#x26; reduced cost <code>c_bar = c^{(k)} - (A^{(k)})^T y^{(k)}</code>, and <code>IsConfinedMotif</code> (strictly super-additive binding <code>c_w &#x3C; c_u + c_v</code> on conserved decompositions <code>A^{(k)} w = A^{(k)} (u + v)</code>).</li>
+<li><strong>Functorial Promotion Step (<code>promoteLayer</code>):</strong> confined motifs of <code>L_k</code> become the generator columns <code>Sigma_{k+1}</code> of <code>L_{k+1}</code>, while dual shadow-price jumps (<code>Delta mu</code>) supply residual couplings.</li>
+<li><strong>Adiabatic Confinement Gap Theorem (<code>hierarchical_confinement_of_gap_gt_perturbation</code> &#x26; <code>cross_layer_flip_of_perturbation_gt_gap</code>):</strong> if every intra-layer break-up move in <code>L_k</code> has cost <code>>= Delta_k > 0</code> and <code>L_{k+1}</code> residual interactions perturb costs by <code>&#x3C; Delta_k</code> (<code>eta_k = ||V_{k+1}|| / Delta_k &#x3C; 1</code>), Layer-<code>k</code> normal forms remain strictly irreducible (no nuclear transmutation in chemistry at <code>eta_2 ~ 10^{-6}</code>); when perturbation exceeds <code>Delta_k</code> (<code>eta_k > 1</code>, e.g. neutron-star electron capture <code>E_{F,e} > m_n - m_p</code> or strangelet/QGP pressure), a cross-layer Gröbner flip occurs.</li>
+<li><strong>Layer-3 Mulliken Electronegativity &#x26; Parr-Pearson Chemical Hardness Theorem:</strong> on piecewise-linear convex atomic electron-filling energy <code>E(N_e)</code> with Pauli shell capacities <code>2 n^2</code>, prove Mulliken finite-difference electronegativity <code>chi = (I + A_ea)/2</code> and Parr-Pearson hardness <code>eta_PP = I - A_ea >= 0</code> equal the midpoint LP dual shadow price and noble-gas kink jump <code>mu_+ - mu_-</code>.</li>
+<li><strong>Layer-4 Chemical Stoichiometry &#x26; Diophantine/Toric Gröbner Theorems:</strong> formalize elemental conservation matrix <code>A_chem</code> over <code>Z</code>, prove balanced chemical reactions iff <code>A_chem (nu_plus - nu_minus) = 0</code> (homogeneous linear Diophantine kernel = pure binomial <code>x^{nu_plus} - x^{nu_minus} in I_{A_chem}</code>), prove primitive Graver reaction vectors for <code>2 H2 + O2 -> 2 H2O</code>, <code>CH4 + 2 O2 -> CO2 + 2 H2O</code>, <code>N2 + 3 H2 -> 2 NH3</code>, and <code>C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O</code>, and prove no-transmutation invariance (<code>Z_elem</code> conserved across all <code>I_{A_chem}</code> moves).</li>
+</ul>
+</li>
+<li>
+<p><strong>Monograph Content &#x26; Multi-Author Prior Art (<code>molecular-construction</code> + cross-link to <code>nuclear-interactions</code>):</strong></p>
+<ul>
+<li>Explicit 5-Layer Confinement Tower table (<code>L_0</code> Convention-D <code>TL_n(q)</code>, <code>L_1</code> <code>SU(3)_c</code> hadron singlets, <code>L_2</code> <code>ChamberGS</code> nuclei, <code>L_3</code> Pauli <code>2n^2</code> atoms &#x26; electronegativity/hardness shadow prices, <code>L_4</code> covalent/stoichiometric toric reaction networks).</li>
+<li>Detailed discussion of chemical equation balancing (<code>ker_Z(A_chem)</code> linear Diophantine lattices / Smith &#x26; Hermite normal forms), Sturmfels-Thomas Gröbner enthalpy/Gibbs reduction, and toric algebraic geometry of detailed-balance mass-action equilibria (<code>Spec C[N A_chem] = V(I_{A_chem})</code>, Birch's theorem).</li>
+<li>Full multi-author citations: George B. Dantzig &#x26; Philip Wolfe (1960); Jacques F. Benders (1962); Jesús A. De Loera, Raymond Hemmecke, Matthias Köppe &#x26; Robert Weismantel (2008-2013); Claude Bloch &#x26; Jules Horowitz (1958); J. Robert Schrieffer &#x26; Peter A. Wolff (1966); Kenneth G. Wilson (1971, 1975); Steven Weinberg (1979, 1990) &#x26; European Muon Collaboration / J. J. Aubert et al. (1983); Guifré Vidal (2007, 2008) &#x26; Glen Evenbly &#x26; Guifré Vidal (2015); Craig C. Squier (1987), Yves Lafont (1995, 2003), Yves Guiraud &#x26; Philippe Malbos (2009-2018); Robert S. Mulliken (1934), Robert G. Parr &#x26; Ralph G. Pearson (1983), Perdew-Parr-Levy-Balduz (1982); Fritz Horn &#x26; Roy Jackson (1972), Martin Feinberg (1972), Karin Gatermann &#x26; Birkett Huber (2002), Gheorghe Craciun, Alicia Dickenstein, Anne Shiu &#x26; Bernd Sturmfels (2009).</li>
+</ul>
+</li>
+</ol>
+<p>Claimed by claude/iterated-confinement-tower-chem-gb-20261123 (2026-11-23)</p>
+<p>PR #9212 opened on claude/iterated-confinement-tower-chem-gb-20261123 (4d6fd5439e37)</p>
+<p>Verified 100% merged on origin/main in PR #9212 (86ea08a2ed7): ConfinementLayerTower.lean (856 lines, 0 sorry) + 80-dps probe/witness + 6 molecular-construction blocks.</p>
+<p>Closed post-merge: landed on <code>origin/main</code> in PR #9997 (<code>2ef4ef0744ad28ff38a558f3e4288c728e00e19d</code>); division-free <code>CommRing</code> Lean + 80-dps proton-pinned witness (<code>14/14</code> green).</p>
+
+</section>
+</body>
+</html>

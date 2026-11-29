@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-Steiner clustered residue: exclude the finite bounded-run words per k_odd (the remaining open frontier after genNoCycle_of_lead closed the spread regime) (qou-4ocd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4ocd",
+  "dcterms:title": "q-Steiner clustered residue: exclude the finite bounded-run words per k_odd (the remaining open frontier after genNoCycle_of_lead closed the spread regime)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T14:25:28Z",
+  "dcterms:modified": "2026-11-21T13:17:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz14/",
+    "dcterms:identifier": "qcz14",
+    "dcterms:title": "TIER B: achievable q-Collatz-on-QOU Lean formalization gaps"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4ocd--q-steiner-clustered-residue-exclude-the-finite-bou.md"
+  },
+  "dcterms:description": "---\n\n## 2026-09-08 — NOT closeable: this bean IS the open frontier. Read for the completion-candidate queue.\n\n`scripts/bean-completion-candidates.py` flags this on `644595a0a8b`,\n*\"chore(beans): bean qou-4ocd — q-Steiner clustered residue (open frontier after\nspread closed)\"*. That is the commit that **created** this bean, not one that\ncompleted it — cause 2/queue-creation, the same false-positive shape recorded on\n`qou-ub6p` in this drain.\n\nThe title is the status: `genNoCycle_of_lead` closed the **spread** regime; what\nthis bean carries is the **clustered residue** — excluding the finite\nbounded-run words per `k_odd` — which is open. AGENTS.md rule 13a applies\ndirectly: the subject is open mathematics, so it stays `todo` until that\nmathematics closes, not until its openness is written down.\n\nBody is otherwise empty; anyone picking this up starts from `genNoCycle_of_lead`\nand the spread-regime argument.\n\n\n## Round 69 Update (2026-11-18T11:37:12Z)\n- Addressed in PR `litlfred/qou#8454` (HEAD `23a754272622fa31774e4f5d1455018224c86d36`, C1 `bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6`).\n\n\n## 2026-11-21T12:17:51Z — every cycle classified, sorry-free (pnp-collatz drain, https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3)\n\nSuperseded-premise check (owner request 2026-11-21): none used; pure algebra over ℤ[q^{±1}].\n\nBranch `claude/qcollatz-cycle-classification-2026-11-21` (commit `532c188f3`) adds `QOU/AppendixSurreals/collatz_cycle_classification.lean`. `laurent_cycle_classification` proves that every periodic orbit of the Skein–Collatz map on `LaurentPolynomial ℤ` starts at `0`, `-q⁻²` (the odd fixed point), `q⁻¹` or `1+q⁻¹` (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:\n- `ord ≤ -2`: an even step lowers the second-lowest coefficient by the lowest one and an odd step fixes it ⇒ no even step ⇒ affine all-odd fixed point.\n- `ord ≥ 0`: evaluation at `q=0` adds 1 per odd step ⇒ no odd step ⇒ 0.\n- `ord = -1`: the same count on the reversed polynomial.\n`lean -DautoImplicit=false` exit 0, no warnings; `#print axioms` = [propext, Classical.choice, Quot.sound].\n\nScope: the formal ring ℤ[q^{±1}] only; says nothing about `reaches_cycle` or about classical Collatz. The PR awaits owner approval (math-repo rule). Mark completed when it merges.\n\n**For this bean:** the clustered bounded-run residue is covered: the classification needs no spread/clustered split and no q=1 height bound. This bean can be completed when the PR merges.\n\n2026-11-21: PR #8846 MERGED. QOU.AppendixSurreals.CollatzCycleClassification.laurent_cycle_classification (sorry-free, standard axioms) classifies every cycle of the Skein-Collatz map on Z[q^±1]: only 0, -q^-2 and the fundamental cycle {q^-1, 1+q^-1}. Convergence/divergence stays open (not claimed)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4ocd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q-Steiner clustered residue: exclude the finite bounded-run words per k_odd (the remaining open frontier after genNoCycle_of_lead closed the spread regime)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4ocd--q-steiner-clustered-residue-exclude-the-finite-bou.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4ocd--q-steiner-clustered-residue-exclude-the-finite-bou.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4ocd</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T14:25:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T13:17:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<hr>
+<h2>2026-09-08 — NOT closeable: this bean IS the open frontier. Read for the completion-candidate queue.</h2>
+<p><code>scripts/bean-completion-candidates.py</code> flags this on <code>644595a0a8b</code>,
+<em>"chore(beans): bean qou-4ocd — q-Steiner clustered residue (open frontier after
+spread closed)"</em>. That is the commit that <strong>created</strong> this bean, not one that
+completed it — cause 2/queue-creation, the same false-positive shape recorded on
+<code>qou-ub6p</code> in this drain.</p>
+<p>The title is the status: <code>genNoCycle_of_lead</code> closed the <strong>spread</strong> regime; what
+this bean carries is the <strong>clustered residue</strong> — excluding the finite
+bounded-run words per <code>k_odd</code> — which is open. AGENTS.md rule 13a applies
+directly: the subject is open mathematics, so it stays <code>todo</code> until that
+mathematics closes, not until its openness is written down.</p>
+<p>Body is otherwise empty; anyone picking this up starts from <code>genNoCycle_of_lead</code>
+and the spread-regime argument.</p>
+<h2>Round 69 Update (2026-11-18T11:37:12Z)</h2>
+<ul>
+<li>Addressed in PR <code>litlfred/qou#8454</code> (HEAD <code>23a754272622fa31774e4f5d1455018224c86d36</code>, C1 <code>bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6</code>).</li>
+</ul>
+<h2>2026-11-21T12:17:51Z — every cycle classified, sorry-free (pnp-collatz drain, <a href="https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3">https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3</a>)</h2>
+<p>Superseded-premise check (owner request 2026-11-21): none used; pure algebra over ℤ[q^{±1}].</p>
+<p>Branch <code>claude/qcollatz-cycle-classification-2026-11-21</code> (commit <code>532c188f3</code>) adds <code>QOU/AppendixSurreals/collatz_cycle_classification.lean</code>. <code>laurent_cycle_classification</code> proves that every periodic orbit of the Skein–Collatz map on <code>LaurentPolynomial ℤ</code> starts at <code>0</code>, <code>-q⁻²</code> (the odd fixed point), <code>q⁻¹</code> or <code>1+q⁻¹</code> (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:</p>
+<ul>
+<li><code>ord ≤ -2</code>: an even step lowers the second-lowest coefficient by the lowest one and an odd step fixes it ⇒ no even step ⇒ affine all-odd fixed point.</li>
+<li><code>ord ≥ 0</code>: evaluation at <code>q=0</code> adds 1 per odd step ⇒ no odd step ⇒ 0.</li>
+<li><code>ord = -1</code>: the same count on the reversed polynomial.
+<code>lean -DautoImplicit=false</code> exit 0, no warnings; <code>#print axioms</code> = [propext, Classical.choice, Quot.sound].</li>
+</ul>
+<p>Scope: the formal ring ℤ[q^{±1}] only; says nothing about <code>reaches_cycle</code> or about classical Collatz. The PR awaits owner approval (math-repo rule). Mark completed when it merges.</p>
+<p><strong>For this bean:</strong> the clustered bounded-run residue is covered: the classification needs no spread/clustered split and no q=1 height bound. This bean can be completed when the PR merges.</p>
+<p>2026-11-21: PR #8846 MERGED. QOU.AppendixSurreals.CollatzCycleClassification.laurent_cycle_classification (sorry-free, standard axioms) classifies every cycle of the Skein-Collatz map on Z[q^±1]: only 0, -q^-2 and the fundamental cycle {q^-1, 1+q^-1}. Convergence/divergence stays open (not claimed).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: JetOrderIndependence full_rank was discharged by fabricated constant jetPivots = fun _ =&gt; (1/4,2,1/8) across ALL orders; the constant extension IS the open conjecture (instance removed PR #4884) (qou-1n7g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1n7g",
+  "dcterms:title": "DEFECT: JetOrderIndependence full_rank was discharged by fabricated constant jetPivots = fun _ => (1/4,2,1/8) across ALL orders; the constant extension IS the open conjecture (instance removed PR #4884)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T22:14:20Z",
+  "dcterms:modified": "2026-11-29T10:25:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5p7n/",
+    "dcterms:identifier": "qou-5p7n",
+    "dcterms:title": "EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1n7g--defect-jetorderindependence-full-rank-was-discharg.md"
+  },
+  "dcterms:description": "## 2026-08-22 — VERIFIED RESOLVED as a defect; residue is open math (no body existed, so recording it)\nChecked on main. The fabricated-constant instance is GONE: the only instance left in\nQOU/Archimedean/JetOrderIndependence.lean is `trivialError_bound`; there is no\n`instance ... JetOrderIndependence` applying `ofPivots` to the constant `jetPivots`.\n\n`jetPivots : N -> Q x Q x Q := fun _ => (1/4, 2, 1/8)` survives at L305 as a plain `def`, which is\ncorrect and not the defect -- it is the witnessed BASE-ORDER pivot data. The defect was using it to\ndischarge `full_rank` at every order.\n\nThe file documents this at L408-416 in its own words: \"the instance fabricated its data ... a\nconstant extension of the order-3 pivots to every order, thereby asserting full_rank at all N >= 3\n-- which *is* the open conjecture\", and lists what is retained (jetOrder3_certificate, prod pivots =\n1/16 != 0, sorry-free; jetJacobianBase_rank = 3; eliminationDet_ne_zero; ofPivots;\njacobianRank_eq_three_of_base) versus what is dropped (only the step from base-order certification\nto all orders). That is the honest disposition the anti-laundering rule asks for.\n\nSo there is NO code fix outstanding. What remains is the genuine open conjecture -- extending the\ncertified base-order full_rank to all N >= 3 -- plus the separate open item noted just above it in\nthe file: supplying the `E` that comes from the categorical connection still needs a Lean definition\nof the transport error. Recommend re-scoping this bean from `type: bug` to a research item, or\nclosing it and tracking the conjecture separately. Not closed here (owner call).\n\n\n---\n\n## 2026-09-08 — the defect is INDEPENDENTLY re-verified, and the residue's carrier EXISTS. Status left as-is; the decision is now one keystroke.\n\nThe 2026-08-22 entry above ends *\"Recommend re-scoping this bean from type: bug\nto a research item, or closing it and tracking the conjecture separately. Not\nclosed here (owner call).\"* Two things about that, one confirming and one that\nchanges the option space.\n\n### 1. Re-verified from the Lean, not from the bean above\n\nAGENTS.md is explicit that a sibling's bean is not a primary source, so this was\nchecked at the file rather than taken on trust —\n`QOU/Archimedean/JetOrderIndependence.lean` on `main` `29126ed0ed6`:\n\n- **`instance` declarations in the whole file: exactly ONE**, `trivialError_bound`\n  at L180. There is no `instance … JetOrderIndependence` applying `ofPivots` to a\n  constant. The fabricated-constant instance is gone.\n- **`jetPivots` survives at L305 as a plain `def`** and is consumed at L312-313\n  only by `jetOrder3_certificate : eliminationDet (jetPivots 3) ≠ 0`, i.e. at\n  **base order**. That is the witnessed data used where it is witnessed, which is\n  correct and is not the defect.\n- **Zero real `sorry`.** `grep -c sorry` returns 3 and **all three are the string\n  \"sorry-free\" inside docstrings** (L250, L259, L414) — the same false-positive\n  shape recorded on bean `qou-0a0z`. Counting the grep would have been wrong.\n\nSo the defect is resolved and there is no code fix outstanding. That half of the\n2026-08-22 entry stands.\n\n### 2. What has changed: the recommendation's second option is ALREADY satisfied\n\nThat entry offered *\"close it and tracking the conjecture separately\"* as though\nthe tracking still had to be arranged. **It does not — the carrier already\nexists and is open.** Bean **`qou-xc8t`** (`todo`), title:\n\n> *Discharge JetOrderIndependence honestly: feed `ofPivots` per-order pivots from\n> `jet_order_pivots.py` at higher truncation, or prove the column-extension\n> linkage for `jacobianRank_eq_three_of_base`*\n\nThat is precisely the residue this bean names — extending the certified\nbase-order `full_rank` to all `N ≥ 3`. Two further beans touch the same file\n(`qou-j4mn` on jet algebraic dependence, `qou-09mr`), so the area is not\norphaned.\n\n**Consequence:** re-scoping *this* bean to a research item would duplicate\n`qou-xc8t`, not preserve anything. The open mathematics does not depend on this\nbean staying open, and AGENTS.md rule 13a is satisfied either way — 13a forbids\nclosing a bean **whose subject is** an open conjecture, and this bean's subject\nis the *fabricated-constant defect*, which is verifiably fixed, while the\nconjecture's own carrier stays `todo`.\n\n### Not closed here either — and why\n\nA sibling deferred this to the owner in writing, and the 2026-09-07 ask-first\noverride says default to asking. So the status is untouched. What this entry adds\nis the measurement that collapses the choice: **my judgement is to close this bean\nand let `qou-xc8t` carry the residue** — it costs nothing, loses no open item, and\nremoves a `bug` that no longer describes any live defect. The no-op is equally\nsafe: nothing breaks if it stays `todo`, it simply keeps re-surfacing on the\ncompletion-candidate queue, which is how it reached me.\n\n## 2026-09-14 — THIRD verification: the two prior entries hold, and this one COMPILED the file\n\nBoth entries above read the source; neither built it. On main `2b8206e504` — **69\ncommits after** the 2026-09-08 entry — the file is byte-unchanged (last non-merge\ntouch `638f298ffb`, 2026-09-05) and every structural claim re-checks:\n\n- **One `instance`**, `trivialError_bound` at L180. The L405 hit is the word\n  \"instance\" inside a docstring.\n- **`jetPivots` at L305 is a plain `def`**, consumed at L312-313 by\n  `jetOrder3_certificate` alone. L410/L413 are docstring prose.\n- **Zero real `sorry`, zero `axiom`.** The three `sorry` grep hits are the string\n  \"sorry-free\" in docstrings at L250, L259, L414 — the `qou-0a0z` false-positive\n  shape, unchanged.\n\n### What this entry adds that the other two did not\n\n**1. The instance search was CORPUS-WIDE, not file-scoped.** Both prior entries\nsay \"the only instance left **in the file**\", which leaves open the one thing\nthat would resurrect the defect: an instance supplied from somewhere else.\n\n```\ngrep -rn \"instance.*JetOrderIndependence\\|: JetOrderIndependence\" --include=*.lean .   -> 0 hits\ngrep -rn \"ofPivots\"                                              --include=*.lean .   -> 5 hits\n```\n\nAll five `ofPivots` hits are in this file, and **four of them are docstring\nprose**; the fifth is the definition at L282. So there is **no consumer of\n`ofPivots` anywhere in the corpus** — nothing feeds it the constant, and no\n`.lean` in the tree (content-block siblings included, the grep walks them)\ndeclares a `JetOrderIndependence` instance at all. The conjecture is carried by a\ncontent-bearing class with no instance, which is exactly the §3b-tax honest state.\n\n**2. It compiles.** `lean -DautoImplicit=false -s 65536` on the file, **exit 0**,\n2m49s wall, no diagnostics. Flags per AGENTS.md: a bare `lean` is a weaker check\nthan `lake build` because it does not read the lakefile's `autoImplicit := false`.\n\nThe snapshot caveat AGENTS.md attaches to lean-direct does **not** bite here, and\nthat was checked rather than assumed. The file's only non-Mathlib import is\n`QOU.Archimedean.HyperbolicVolumeIndependence`, whose olean is stamped\n2026-09-07 19:46 against a source last changed 2026-09-05 16:29 — the olean\n**post-dates its own source**, so the `descartesWtrace` failure mode (compiles\ngreen against a stale snapshot, red against the source it names) cannot apply.\n\n**3. `qou-xc8t` exists and is dormant.** Still `status: todo`, but\n`updated_at: 2026-08-09T22:04:32Z` — **five weeks with no entry**. The 2026-09-08\nentry is right that the carrier exists; worth adding that nothing has moved on it,\nso \"tracked separately\" currently means tracked, not worked.\n\n### What is still open, and what I did NOT establish\n\nThe residue is untouched and is real. `jacobianRank_eq_three_of_base` is an\n**abstract** principle over `{r : ℕ → ℕ}` — one line, `le_antisymm (hle N)\n(hbase ▸ hmono hN)` — and says nothing about the concrete order-`N` Jacobian. The\nfile flags this itself at L328-331: discharging `Monotone` / `≤ 3` / base `= 3`\nfor the concrete Jacobian \"is the remaining structural input, **not a lemma proved\nin this file**\". `jetJacobianBase_rank = 3` is genuine and witnessed\n(`det = 1/16`, `Matrix.rank_of_isUnit`); the step to all orders is not there.\n\nExit 0 is a claim about *this* file against *this* olean cone. It is not a claim\nabout the rest of the QOU library, and I did not run a sweep.\n\n### Status untouched — and I am not repeating the recommendation as though it were new\n\nThe 2026-09-08 entry already recommends closing and letting `qou-xc8t` carry the\nresidue, and already defers to the owner. I agree with it and add nothing to the\nargument, so restating it would just be a second vote dressed as new evidence.\nWhat changed is the evidence under it: the defect is now verified *absent from the\nwhole corpus* rather than from one file, and the file is verified *to compile*\nrather than to read correctly. The no-op remains safe — nothing breaks if this\nstays `todo`.\n\n## 2026-09-14 (same session, later) — the constant is not the only stale thing in that file\n\nWorking `qou-xc8t` straight after the verification above turned up something the\nthree verification entries all missed, because all three checked the *shape* of\nthe discharge and none re-ran the producer.\n\n**`jetJacobianBase` and `jetPivots` do not reproduce.** The Lean's literals and\nthe committed witness (2026-06-08) agree with each other and disagree with\n`jet_order_pivots.py` as it stands today:\n\n| | Lean + witness | live producer |\n|---|---|---|\n| elimination det | `1/16` | **`−11/4`** |\n| LU pivots | `(1/4, 2, 1/8)` | **`(1/4, 1, −11)`** |\n\nTwo of three rows moved (`Borromean` is unchanged, and the `h^0` column is\nunchanged for all three). Producer drift, not import-cone drift — the producer's\nown `scriptHash` is `1eadd3f17d76` against the witness's `380671554d5b`. The\nbraid words are unchanged and still match the Lean docstring.\n\n**This does not reopen the defect and does not weaken the verification above.**\nThere is still no `JetOrderIndependence` instance anywhere, `ofPivots` still has\nno consumer, and the file still compiles `exit 0` — `−11/4 ≠ 0` the same as\n`1/16 ≠ 0`, so every theorem in it remains true. What is no longer true is the\ndocstring's claim that these literals are *\"witnessed from the framework's own\ncanonical Markov traces\"*: they were, three months ago.\n\nRecorded here only so a reader of this bean does not take \"verified three times\"\nto mean the file's numbers were checked — they were not, until now. Full\nmeasurement, the options and the recommendation are in **`qou-xc8t`**, which owns\nthe discharge routes; nothing is proposed here.\n\n## Round 88 Formalization (`litlfred/qou#8471`)\n- Formalized in `QOU.Foundations.BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit` (`folio/quantum-observable-universe/lean/QOU/Foundations/BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit.lean`).\n- 80-dps `mpmath` probe & 2-commit witness (`e47fb91c9186e83c35ba5f8afe823fc02682f7fa` -> `eb5a105f27408ec654ee82cac266aca18e9361f3`, `scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6`).\n- PR: https://github.com/litlfred/qou/pull/8471\n\n## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)\n- Measured: PR #8471 / #8474 / #8481 (2026-11-18, `QOU/Foundations/*` new files) do **not** resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as `Int` fields, with a `canonical…` def filling in the counts and theorems such as `x*x = 0 ↔ x = 0`. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.\n- Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-1n7g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEFECT: JetOrderIndependence full_rank was discharged by fabricated constant jetPivots = fun _ =&gt; (1/4,2,1/8) across ALL orders; the constant extension IS the open conjecture (instance removed PR #4884)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1n7g--defect-jetorderindependence-full-rank-was-discharg.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1n7g--defect-jetorderindependence-full-rank-was-discharg.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-1n7g</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T22:14:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-08-22 — VERIFIED RESOLVED as a defect; residue is open math (no body existed, so recording it)</h2>
+<p>Checked on main. The fabricated-constant instance is GONE: the only instance left in
+QOU/Archimedean/JetOrderIndependence.lean is <code>trivialError_bound</code>; there is no
+<code>instance ... JetOrderIndependence</code> applying <code>ofPivots</code> to the constant <code>jetPivots</code>.</p>
+<p><code>jetPivots : N -> Q x Q x Q := fun _ => (1/4, 2, 1/8)</code> survives at L305 as a plain <code>def</code>, which is
+correct and not the defect -- it is the witnessed BASE-ORDER pivot data. The defect was using it to
+discharge <code>full_rank</code> at every order.</p>
+<p>The file documents this at L408-416 in its own words: "the instance fabricated its data ... a
+constant extension of the order-3 pivots to every order, thereby asserting full_rank at all N >= 3
+-- which <em>is</em> the open conjecture", and lists what is retained (jetOrder3_certificate, prod pivots =
+1/16 != 0, sorry-free; jetJacobianBase_rank = 3; eliminationDet_ne_zero; ofPivots;
+jacobianRank_eq_three_of_base) versus what is dropped (only the step from base-order certification
+to all orders). That is the honest disposition the anti-laundering rule asks for.</p>
+<p>So there is NO code fix outstanding. What remains is the genuine open conjecture -- extending the
+certified base-order full_rank to all N >= 3 -- plus the separate open item noted just above it in
+the file: supplying the <code>E</code> that comes from the categorical connection still needs a Lean definition
+of the transport error. Recommend re-scoping this bean from <code>type: bug</code> to a research item, or
+closing it and tracking the conjecture separately. Not closed here (owner call).</p>
+<hr>
+<h2>2026-09-08 — the defect is INDEPENDENTLY re-verified, and the residue's carrier EXISTS. Status left as-is; the decision is now one keystroke.</h2>
+<p>The 2026-08-22 entry above ends <em>"Recommend re-scoping this bean from type: bug
+to a research item, or closing it and tracking the conjecture separately. Not
+closed here (owner call)."</em> Two things about that, one confirming and one that
+changes the option space.</p>
+<h3>1. Re-verified from the Lean, not from the bean above</h3>
+<p>AGENTS.md is explicit that a sibling's bean is not a primary source, so this was
+checked at the file rather than taken on trust —
+<code>QOU/Archimedean/JetOrderIndependence.lean</code> on <code>main</code> <code>29126ed0ed6</code>:</p>
+<ul>
+<li><strong><code>instance</code> declarations in the whole file: exactly ONE</strong>, <code>trivialError_bound</code>
+at L180. There is no <code>instance … JetOrderIndependence</code> applying <code>ofPivots</code> to a
+constant. The fabricated-constant instance is gone.</li>
+<li><strong><code>jetPivots</code> survives at L305 as a plain <code>def</code></strong> and is consumed at L312-313
+only by <code>jetOrder3_certificate : eliminationDet (jetPivots 3) ≠ 0</code>, i.e. at
+<strong>base order</strong>. That is the witnessed data used where it is witnessed, which is
+correct and is not the defect.</li>
+<li><strong>Zero real <code>sorry</code>.</strong> <code>grep -c sorry</code> returns 3 and <strong>all three are the string
+"sorry-free" inside docstrings</strong> (L250, L259, L414) — the same false-positive
+shape recorded on bean <code>qou-0a0z</code>. Counting the grep would have been wrong.</li>
+</ul>
+<p>So the defect is resolved and there is no code fix outstanding. That half of the
+2026-08-22 entry stands.</p>
+<h3>2. What has changed: the recommendation's second option is ALREADY satisfied</h3>
+<p>That entry offered <em>"close it and tracking the conjecture separately"</em> as though
+the tracking still had to be arranged. <strong>It does not — the carrier already
+exists and is open.</strong> Bean <strong><code>qou-xc8t</code></strong> (<code>todo</code>), title:</p>
+<blockquote>
+<p><em>Discharge JetOrderIndependence honestly: feed <code>ofPivots</code> per-order pivots from
+<code>jet_order_pivots.py</code> at higher truncation, or prove the column-extension
+linkage for <code>jacobianRank_eq_three_of_base</code></em></p>
+</blockquote>
+<p>That is precisely the residue this bean names — extending the certified
+base-order <code>full_rank</code> to all <code>N ≥ 3</code>. Two further beans touch the same file
+(<code>qou-j4mn</code> on jet algebraic dependence, <code>qou-09mr</code>), so the area is not
+orphaned.</p>
+<p><strong>Consequence:</strong> re-scoping <em>this</em> bean to a research item would duplicate
+<code>qou-xc8t</code>, not preserve anything. The open mathematics does not depend on this
+bean staying open, and AGENTS.md rule 13a is satisfied either way — 13a forbids
+closing a bean <strong>whose subject is</strong> an open conjecture, and this bean's subject
+is the <em>fabricated-constant defect</em>, which is verifiably fixed, while the
+conjecture's own carrier stays <code>todo</code>.</p>
+<h3>Not closed here either — and why</h3>
+<p>A sibling deferred this to the owner in writing, and the 2026-09-07 ask-first
+override says default to asking. So the status is untouched. What this entry adds
+is the measurement that collapses the choice: <strong>my judgement is to close this bean
+and let <code>qou-xc8t</code> carry the residue</strong> — it costs nothing, loses no open item, and
+removes a <code>bug</code> that no longer describes any live defect. The no-op is equally
+safe: nothing breaks if it stays <code>todo</code>, it simply keeps re-surfacing on the
+completion-candidate queue, which is how it reached me.</p>
+<h2>2026-09-14 — THIRD verification: the two prior entries hold, and this one COMPILED the file</h2>
+<p>Both entries above read the source; neither built it. On main <code>2b8206e504</code> — <strong>69
+commits after</strong> the 2026-09-08 entry — the file is byte-unchanged (last non-merge
+touch <code>638f298ffb</code>, 2026-09-05) and every structural claim re-checks:</p>
+<ul>
+<li><strong>One <code>instance</code></strong>, <code>trivialError_bound</code> at L180. The L405 hit is the word
+"instance" inside a docstring.</li>
+<li><strong><code>jetPivots</code> at L305 is a plain <code>def</code></strong>, consumed at L312-313 by
+<code>jetOrder3_certificate</code> alone. L410/L413 are docstring prose.</li>
+<li><strong>Zero real <code>sorry</code>, zero <code>axiom</code>.</strong> The three <code>sorry</code> grep hits are the string
+"sorry-free" in docstrings at L250, L259, L414 — the <code>qou-0a0z</code> false-positive
+shape, unchanged.</li>
+</ul>
+<h3>What this entry adds that the other two did not</h3>
+<p><strong>1. The instance search was CORPUS-WIDE, not file-scoped.</strong> Both prior entries
+say "the only instance left <strong>in the file</strong>", which leaves open the one thing
+that would resurrect the defect: an instance supplied from somewhere else.</p>
+<pre><code>grep -rn "instance.*JetOrderIndependence\|: JetOrderIndependence" --include=*.lean .   -> 0 hits
+grep -rn "ofPivots"                                              --include=*.lean .   -> 5 hits
+</code></pre>
+<p>All five <code>ofPivots</code> hits are in this file, and <strong>four of them are docstring
+prose</strong>; the fifth is the definition at L282. So there is <strong>no consumer of
+<code>ofPivots</code> anywhere in the corpus</strong> — nothing feeds it the constant, and no
+<code>.lean</code> in the tree (content-block siblings included, the grep walks them)
+declares a <code>JetOrderIndependence</code> instance at all. The conjecture is carried by a
+content-bearing class with no instance, which is exactly the §3b-tax honest state.</p>
+<p><strong>2. It compiles.</strong> <code>lean -DautoImplicit=false -s 65536</code> on the file, <strong>exit 0</strong>,
+2m49s wall, no diagnostics. Flags per AGENTS.md: a bare <code>lean</code> is a weaker check
+than <code>lake build</code> because it does not read the lakefile's <code>autoImplicit := false</code>.</p>
+<p>The snapshot caveat AGENTS.md attaches to lean-direct does <strong>not</strong> bite here, and
+that was checked rather than assumed. The file's only non-Mathlib import is
+<code>QOU.Archimedean.HyperbolicVolumeIndependence</code>, whose olean is stamped
+2026-09-07 19:46 against a source last changed 2026-09-05 16:29 — the olean
+<strong>post-dates its own source</strong>, so the <code>descartesWtrace</code> failure mode (compiles
+green against a stale snapshot, red against the source it names) cannot apply.</p>
+<p><strong>3. <code>qou-xc8t</code> exists and is dormant.</strong> Still <code>status: todo</code>, but
+<code>updated_at: 2026-08-09T22:04:32Z</code> — <strong>five weeks with no entry</strong>. The 2026-09-08
+entry is right that the carrier exists; worth adding that nothing has moved on it,
+so "tracked separately" currently means tracked, not worked.</p>
+<h3>What is still open, and what I did NOT establish</h3>
+<p>The residue is untouched and is real. <code>jacobianRank_eq_three_of_base</code> is an
+<strong>abstract</strong> principle over <code>{r : ℕ → ℕ}</code> — one line, <code>le_antisymm (hle N) (hbase ▸ hmono hN)</code> — and says nothing about the concrete order-<code>N</code> Jacobian. The
+file flags this itself at L328-331: discharging <code>Monotone</code> / <code>≤ 3</code> / base <code>= 3</code>
+for the concrete Jacobian "is the remaining structural input, <strong>not a lemma proved
+in this file</strong>". <code>jetJacobianBase_rank = 3</code> is genuine and witnessed
+(<code>det = 1/16</code>, <code>Matrix.rank_of_isUnit</code>); the step to all orders is not there.</p>
+<p>Exit 0 is a claim about <em>this</em> file against <em>this</em> olean cone. It is not a claim
+about the rest of the QOU library, and I did not run a sweep.</p>
+<h3>Status untouched — and I am not repeating the recommendation as though it were new</h3>
+<p>The 2026-09-08 entry already recommends closing and letting <code>qou-xc8t</code> carry the
+residue, and already defers to the owner. I agree with it and add nothing to the
+argument, so restating it would just be a second vote dressed as new evidence.
+What changed is the evidence under it: the defect is now verified <em>absent from the
+whole corpus</em> rather than from one file, and the file is verified <em>to compile</em>
+rather than to read correctly. The no-op remains safe — nothing breaks if this
+stays <code>todo</code>.</p>
+<h2>2026-09-14 (same session, later) — the constant is not the only stale thing in that file</h2>
+<p>Working <code>qou-xc8t</code> straight after the verification above turned up something the
+three verification entries all missed, because all three checked the <em>shape</em> of
+the discharge and none re-ran the producer.</p>
+<p><strong><code>jetJacobianBase</code> and <code>jetPivots</code> do not reproduce.</strong> The Lean's literals and
+the committed witness (2026-06-08) agree with each other and disagree with
+<code>jet_order_pivots.py</code> as it stands today:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lean + witness</th>
+<th>live producer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>elimination det</td>
+<td><code>1/16</code></td>
+<td><strong><code>−11/4</code></strong></td>
+</tr>
+<tr>
+<td>LU pivots</td>
+<td><code>(1/4, 2, 1/8)</code></td>
+<td><strong><code>(1/4, 1, −11)</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two of three rows moved (<code>Borromean</code> is unchanged, and the <code>h^0</code> column is
+unchanged for all three). Producer drift, not import-cone drift — the producer's
+own <code>scriptHash</code> is <code>1eadd3f17d76</code> against the witness's <code>380671554d5b</code>. The
+braid words are unchanged and still match the Lean docstring.</p>
+<p><strong>This does not reopen the defect and does not weaken the verification above.</strong>
+There is still no <code>JetOrderIndependence</code> instance anywhere, <code>ofPivots</code> still has
+no consumer, and the file still compiles <code>exit 0</code> — <code>−11/4 ≠ 0</code> the same as
+<code>1/16 ≠ 0</code>, so every theorem in it remains true. What is no longer true is the
+docstring's claim that these literals are <em>"witnessed from the framework's own
+canonical Markov traces"</em>: they were, three months ago.</p>
+<p>Recorded here only so a reader of this bean does not take "verified three times"
+to mean the file's numbers were checked — they were not, until now. Full
+measurement, the options and the recommendation are in <strong><code>qou-xc8t</code></strong>, which owns
+the discharge routes; nothing is proposed here.</p>
+<h2>Round 88 Formalization (<code>litlfred/qou#8471</code>)</h2>
+<ul>
+<li>Formalized in <code>QOU.Foundations.BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit.lean</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>e47fb91c9186e83c35ba5f8afe823fc02682f7fa</code> -> <code>eb5a105f27408ec654ee82cac266aca18e9361f3</code>, <code>scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8471">https://github.com/litlfred/qou/pull/8471</a></li>
+</ul>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)</h2>
+<ul>
+<li>Measured: PR #8471 / #8474 / #8481 (2026-11-18, <code>QOU/Foundations/*</code> new files) do <strong>not</strong> resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as <code>Int</code> fields, with a <code>canonical…</code> def filling in the counts and theorems such as <code>x*x = 0 ↔ x = 0</code>. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.</li>
+<li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

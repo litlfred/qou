@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qbeta_ohtsuki_sixone_kappa_series.py: LOSSY module-const VOL_6_1 reds two precision gates on main (qou-nc5h)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nc5h",
+  "dcterms:title": "qbeta_ohtsuki_sixone_kappa_series.py: LOSSY module-const VOL_6_1 reds two precision gates on main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T09:43:54Z",
+  "dcterms:modified": "2026-10-04T15:23:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nc5h--qbeta-ohtsuki-sixone-kappa-seriespy-lossy-module-c.md"
+  },
+  "dcterms:description": "## What\n\n`computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166` builds\n\n    VOL_6_1 = mpf('3.163963228883143983991757529167384812325703962')\n\nat module scope with **`set_compute_dps()` never called at module scope**.\nThe 45-digit string is truncated to float64 at construction, so the\nconstant is already wrong when built — the audit classes it `LOSSY`, its\nmost severe class, and it is the only LOSSY finding in the corpus.\n\n## Impact — two gates, red on main\n\nReds `scripts/precision-gates.sh` on two independent rows:\n\n- `module-const precision` (`module_const_precision_audit.py --strict`) —\n  LOSSY 1, across 5 files (11 further PADDING_RISK).\n- `import-time dps ratchet` (`mpf_import_time_dps_audit.py --strict`) —\n  this file is the single `new_not_baselined` entry:\n  `files_with_findings 14 -> 15`, `literal_findings 0 -> 1`.\n\nBecause it is un-baselined and new, it fails the ratchet for **every**\nbranch that touches a `computations/` script, not just qbeta work.\n\n## Not mine — red-on-arrival\n\nSurfaced on `claude/a-operator-interface-convention-2026-08-21`\n(PR #5427, bean `qou-zck8`), which touches only\n`sublemma_2_1_A_operator_extract.py`. Skipped per the ratchet discipline\n(a gate red on arrival is not the touching branch's to clear), and\ndifferent domain (qbeta vs A-operator), so not absorbed.\n\nTwo consequences of leaving it:\n\n1. `computations/mpf-import-time-dps-audit.witness.json` is **stale on\n   main** — its committed counts predate this file. I regenerated it,\n   confirmed the delta was entirely this file, and reverted rather than\n   commit a sibling's regression into an A-operator PR.\n2. Same for `q0-value-drift-audit.witness.json`, whose committed counts\n   also no longer match the tree (`STALE 310 -> 306`,\n   `proton-pin 897 -> 1224`, `canonical 534 -> 213` — 327 witnesses moved\n   category). That shift is unrelated to this bean and is worth its own\n   look; noting it here only because the same regen surfaced it.\n\n## Fix\n\nPer the audit's own instruction: call the idempotent `set_compute_dps()`\nat module scope, above the constant. Safe alongside the existing call in\n`main()`. Then regenerate both audit witnesses and commit them with the\ncount change named. Do NOT baseline the file.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-xbh4` (work-plan reorganisation 2026-10-04). Evidence: identical: VOL_6_1 in qbeta_ohtsuki_sixone_kappa_series built at dps 15, reds two gates\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-nc5h/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qbeta_ohtsuki_sixone_kappa_series.py: LOSSY module-const VOL_6_1 reds two precision gates on main</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nc5h--qbeta-ohtsuki-sixone-kappa-seriespy-lossy-module-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nc5h--qbeta-ohtsuki-sixone-kappa-seriespy-lossy-module-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nc5h</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T09:43:54Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:23:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code> builds</p>
+<pre><code>VOL_6_1 = mpf('3.163963228883143983991757529167384812325703962')
+</code></pre>
+<p>at module scope with <strong><code>set_compute_dps()</code> never called at module scope</strong>.
+The 45-digit string is truncated to float64 at construction, so the
+constant is already wrong when built — the audit classes it <code>LOSSY</code>, its
+most severe class, and it is the only LOSSY finding in the corpus.</p>
+<h2>Impact — two gates, red on main</h2>
+<p>Reds <code>scripts/precision-gates.sh</code> on two independent rows:</p>
+<ul>
+<li><code>module-const precision</code> (<code>module_const_precision_audit.py --strict</code>) —
+LOSSY 1, across 5 files (11 further PADDING_RISK).</li>
+<li><code>import-time dps ratchet</code> (<code>mpf_import_time_dps_audit.py --strict</code>) —
+this file is the single <code>new_not_baselined</code> entry:
+<code>files_with_findings 14 -> 15</code>, <code>literal_findings 0 -> 1</code>.</li>
+</ul>
+<p>Because it is un-baselined and new, it fails the ratchet for <strong>every</strong>
+branch that touches a <code>computations/</code> script, not just qbeta work.</p>
+<h2>Not mine — red-on-arrival</h2>
+<p>Surfaced on <code>claude/a-operator-interface-convention-2026-08-21</code>
+(PR #5427, bean <code>qou-zck8</code>), which touches only
+<code>sublemma_2_1_A_operator_extract.py</code>. Skipped per the ratchet discipline
+(a gate red on arrival is not the touching branch's to clear), and
+different domain (qbeta vs A-operator), so not absorbed.</p>
+<p>Two consequences of leaving it:</p>
+<ol>
+<li><code>computations/mpf-import-time-dps-audit.witness.json</code> is <strong>stale on
+main</strong> — its committed counts predate this file. I regenerated it,
+confirmed the delta was entirely this file, and reverted rather than
+commit a sibling's regression into an A-operator PR.</li>
+<li>Same for <code>q0-value-drift-audit.witness.json</code>, whose committed counts
+also no longer match the tree (<code>STALE 310 -> 306</code>,
+<code>proton-pin 897 -> 1224</code>, <code>canonical 534 -> 213</code> — 327 witnesses moved
+category). That shift is unrelated to this bean and is worth its own
+look; noting it here only because the same regen surfaced it.</li>
+</ol>
+<h2>Fix</h2>
+<p>Per the audit's own instruction: call the idempotent <code>set_compute_dps()</code>
+at module scope, above the constant. Safe alongside the existing call in
+<code>main()</code>. Then regenerate both audit witnesses and commit them with the
+count change named. Do NOT baseline the file.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-xbh4</code> (work-plan reorganisation 2026-10-04). Evidence: identical: VOL_6_1 in qbeta_ohtsuki_sixone_kappa_series built at dps 15, reds two gates
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

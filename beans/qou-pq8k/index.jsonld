@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pq8k",
+  "dcterms:title": "Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T22:20:31Z",
+  "dcterms:modified": "2026-08-16T01:58:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pq8k--session-agent-discussions-queue-take-up-stalled-di.md"
+  },
+  "dcterms:description": "All three dispatched fronts landed and were re-verified by the parent (validate exit 0; cargo test 201/0; test_q0_anchor 8 passed; precision-gates NEW dirty 0 with both reds blob-verified inherited). Also fixed inline: closed_form_tau_M module header documenting the excised convention C (23% error trap), surfaced by the n3iv port. Remaining: qou-t7mt and qou-w1g8 are owner-blocked.\n\nCOMPLETED 2026-08-16 (PR #5164, 30 commits, rebased onto d7274ddc).\n\nDispatched 3 agents on the genuinely-unowned fronts; all landed and were\nre-verified by the parent rather than trusted from their self-reports:\nqou-1tls (134 derivation-claim candidates judged, 5 findings fixed),\nqou-rw91 (q0Anchor 'independent' vocabulary + 3 producers declared),\nqou-n3iv (Rust color-weighted port under owner override). Then qou-wcff\n(the Lean gap the audit surfaced) and 3 of 6 on qou-kx04.\n\nNOT taken over, deliberately: #5149, #5076, #5103 were described as\nstalled but had all committed within ~25 min; seminormal-quadratic had\nalready landed the next step its discussion ended before.\n\nLeft for the author: qou-t7mt and qou-w1g8 (both need an owner decision,\nnot agent work). Left claimable: qou-kx04, 2 of 6 remaining."
+}

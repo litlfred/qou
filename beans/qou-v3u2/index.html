@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-nucleon falsification: can any Wedderburn channel unbind pp/nn? (qou-v3u2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v3u2",
+  "dcterms:title": "Two-nucleon falsification: can any Wedderburn channel unbind pp/nn?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-01T07:56:28Z",
+  "dcterms:modified": "2026-09-01T08:01:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v3u2--two-nucleon-falsification-can-any-wedderburn-chann.md"
+  },
+  "dcterms:description": "RESOLVED 2026-09-01 -- computations/probes/two_nucleon_pattern_is_unreachable_probe.py,\n6/6. Answer: no channel can, and the reason is an impossibility rather than a\nmis-fit.\n\nVERIFIED FROM OWN MEASUREMENTS (the claim reached me via a survey agent quoting\nL_pp = +2.5416 / L_nn = +3.3069, which are NOT my numbers; re-measured here):\n\n  bond   d              mu = z+d      L = -log(mu)   model    nature\n  pp     0.0000000000   0.612688037   0.4898993843   BOUND    UNBOUND (diproton)\n  pn    -0.1044582478   0.508229789   0.6768215924   BOUND    bound, 2.2245 MeV\n  nn    -0.2090602988   0.403627738   0.9072622655   BOUND    UNBOUND (dineutron)\n\nNature binds 1 of 3; the model binds 3 of 3 and makes the DINEUTRON THE MOST\nBOUND. The substance of the survey's claim is confirmed even though its numbers\nwere not mine.\n\nSTRUCTURAL, NOT PARAMETRIC. d = -beta*h with beta in [0,1], so d <= 0 always,\nso mu = z + d <= z = 0.612688 < 1, so L > 0 for every single crossing. Unbinding\nneeds z > 1 i.e. q^3 > q^2 + 1 -- threshold at the supergolden ratio\nq* = 1.4655712318767680, with q0 24.3 % below. beta, colour convention, framing\nand writhe normalisation ALL only move d, so none of them can help.\n\nTHE IMPOSSIBILITY. mu(d) = z + d EXACTLY: slope 1 (spread 5.33e-15) and\n|mu(d)-(z+d)| <= 8.9e-16 with the exact Wenzl r=2 weights, flavour-independent.\n(Via load_cost it is 3.1e-9 -- that path's documented stored-f64 floor, not a\ndefect.) Affine because the bond crossing occurs exactly once:\ntr(W(M+dI)) = tr(WM) + d*tr(W).\n\nNature requires {d : mu(d) > 1} to contain BOTH endpoints of [-h, 0] and EXCLUDE\nan interior point. For an affine mu that set is a HALF-LINE. Therefore NO\nassignment of bond offsets -- in any Wedderburn block or any weighted\ncombination -- reproduces the physical pattern.\n\nAnd the affineness is not incidental: the constant is the MARKOV PARAMETER. The\nproperty that makes this trace a link invariant is the same one forbidding the\ntwo-nucleon pattern. That trade-off is the real content of the falsification.\n\nUNBINDING EXISTS BUT IS WRONGLY PATTERNED. Per-block on the four live H_6 blocks:\n\n  block    dim        y      mu_pp      mu_pn      mu_nn\n  (3,3)     5   0.015124   0.370566   0.431211   0.457700\n  (4,2)     9   0.046032   0.208466   0.398117   0.035035\n  (5,1)     5   0.078953  -0.276707  -0.944701  -1.500687   NEGATIVE\n  (6,)      1   0.115324   1.109979   1.005520   0.900918   > 1 twice\n\nThe trivial block gives mu = q + d exactly (q0, q0+D_PN, 1/q0), so it unbinds pp\nand pn but binds nn -- wrong pattern, and still affine, so same obstruction. The\n(5,1) block's ratio is NEGATIVE, so per-block \"binding\" is not even well defined\nthere; only the y-weighted total is a Markov trace.\n\nWHY: NATURE GRADES BY (T,S), NOT FLAVOUR.\n  a_pp(1S0) = -17.3     unbound\n  a_nn(1S0) = -18.9     unbound\n  a_np(1S0) = -23.740   unbound   <- np is ALSO unbound in 1S0\n  a_np(3S1) =  +5.419   BOUND     <- the only bound channel\nAll three T=1 states are unbound. The single bound two-nucleon state is the T=0\nspin-triplet, which only np can form because Pauli forbids it for pp and nn. A\nconstruction assigning one scalar per flavour pair is answering a question\nnature does not ask. This is the same gap qou-9el1 found from the A>=3 side\n(no isospin asymmetry term) and that the Tower survey recommends closing by\ngrading on T rather than T_3 -- three independent routes, one gap.\n\nESCAPE ROUTES:\n (a) MORE THAN ONE CROSSING PER BOND -- mu becomes polynomial in d of degree =\n     crossing count; degree >= 2 can be non-monotone. Minimal structural fix.\n (b) A GRADING THAT SELECTS AN OPERATOR PER CHANNEL, not an offset -- genuine\n     (T,S) labels. The n=2 Wedderburn split IS the sym/antisym decomposition, so\n     the labels already exist and nothing uses them.\n (c) q > q* -- CLOSED, q0 is fixed 24.3 % below.\n(a) and (b) are live and not exclusive. Neither attempted here.\n\nSCOPE: the impossibility is proved for a SINGLE-CROSSING bond with a real\noffset, which is what the construction uses -- so it applies to it as built and\nto every convention variant. It does NOT say the substrate cannot describe the\ntwo-nucleon sector; escape (a) removes the obstruction immediately."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-v3u2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Two-nucleon falsification: can any Wedderburn channel unbind pp/nn?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v3u2--two-nucleon-falsification-can-any-wedderburn-chann.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v3u2--two-nucleon-falsification-can-any-wedderburn-chann.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-v3u2</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-01T07:56:28Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-01T08:01:46Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED 2026-09-01 -- computations/probes/two_nucleon_pattern_is_unreachable_probe.py,
+6/6. Answer: no channel can, and the reason is an impossibility rather than a
+mis-fit.</p>
+<p>VERIFIED FROM OWN MEASUREMENTS (the claim reached me via a survey agent quoting
+L_pp = +2.5416 / L_nn = +3.3069, which are NOT my numbers; re-measured here):</p>
+<p>bond   d              mu = z+d      L = -log(mu)   model    nature
+pp     0.0000000000   0.612688037   0.4898993843   BOUND    UNBOUND (diproton)
+pn    -0.1044582478   0.508229789   0.6768215924   BOUND    bound, 2.2245 MeV
+nn    -0.2090602988   0.403627738   0.9072622655   BOUND    UNBOUND (dineutron)</p>
+<p>Nature binds 1 of 3; the model binds 3 of 3 and makes the DINEUTRON THE MOST
+BOUND. The substance of the survey's claim is confirmed even though its numbers
+were not mine.</p>
+<p>STRUCTURAL, NOT PARAMETRIC. d = -beta<em>h with beta in [0,1], so d &#x3C;= 0 always,
+so mu = z + d &#x3C;= z = 0.612688 &#x3C; 1, so L > 0 for every single crossing. Unbinding
+needs z > 1 i.e. q^3 > q^2 + 1 -- threshold at the supergolden ratio
+q</em> = 1.4655712318767680, with q0 24.3 % below. beta, colour convention, framing
+and writhe normalisation ALL only move d, so none of them can help.</p>
+<p>THE IMPOSSIBILITY. mu(d) = z + d EXACTLY: slope 1 (spread 5.33e-15) and
+|mu(d)-(z+d)| &#x3C;= 8.9e-16 with the exact Wenzl r=2 weights, flavour-independent.
+(Via load_cost it is 3.1e-9 -- that path's documented stored-f64 floor, not a
+defect.) Affine because the bond crossing occurs exactly once:
+tr(W(M+dI)) = tr(WM) + d*tr(W).</p>
+<p>Nature requires {d : mu(d) > 1} to contain BOTH endpoints of [-h, 0] and EXCLUDE
+an interior point. For an affine mu that set is a HALF-LINE. Therefore NO
+assignment of bond offsets -- in any Wedderburn block or any weighted
+combination -- reproduces the physical pattern.</p>
+<p>And the affineness is not incidental: the constant is the MARKOV PARAMETER. The
+property that makes this trace a link invariant is the same one forbidding the
+two-nucleon pattern. That trade-off is the real content of the falsification.</p>
+<p>UNBINDING EXISTS BUT IS WRONGLY PATTERNED. Per-block on the four live H_6 blocks:</p>
+<p>block    dim        y      mu_pp      mu_pn      mu_nn
+(3,3)     5   0.015124   0.370566   0.431211   0.457700
+(4,2)     9   0.046032   0.208466   0.398117   0.035035
+(5,1)     5   0.078953  -0.276707  -0.944701  -1.500687   NEGATIVE
+(6,)      1   0.115324   1.109979   1.005520   0.900918   > 1 twice</p>
+<p>The trivial block gives mu = q + d exactly (q0, q0+D_PN, 1/q0), so it unbinds pp
+and pn but binds nn -- wrong pattern, and still affine, so same obstruction. The
+(5,1) block's ratio is NEGATIVE, so per-block "binding" is not even well defined
+there; only the y-weighted total is a Markov trace.</p>
+<p>WHY: NATURE GRADES BY (T,S), NOT FLAVOUR.
+a_pp(1S0) = -17.3     unbound
+a_nn(1S0) = -18.9     unbound
+a_np(1S0) = -23.740   unbound   &#x3C;- np is ALSO unbound in 1S0
+a_np(3S1) =  +5.419   BOUND     &#x3C;- the only bound channel
+All three T=1 states are unbound. The single bound two-nucleon state is the T=0
+spin-triplet, which only np can form because Pauli forbids it for pp and nn. A
+construction assigning one scalar per flavour pair is answering a question
+nature does not ask. This is the same gap qou-9el1 found from the A>=3 side
+(no isospin asymmetry term) and that the Tower survey recommends closing by
+grading on T rather than T_3 -- three independent routes, one gap.</p>
+<p>ESCAPE ROUTES:
+(a) MORE THAN ONE CROSSING PER BOND -- mu becomes polynomial in d of degree =
+crossing count; degree >= 2 can be non-monotone. Minimal structural fix.
+(b) A GRADING THAT SELECTS AN OPERATOR PER CHANNEL, not an offset -- genuine
+(T,S) labels. The n=2 Wedderburn split IS the sym/antisym decomposition, so
+the labels already exist and nothing uses them.
+(c) q > q* -- CLOSED, q0 is fixed 24.3 % below.
+(a) and (b) are live and not exclusive. Neither attempted here.</p>
+<p>SCOPE: the impossibility is proved for a SINGLE-CROSSING bond with a real
+offset, which is what the construction uses -- so it applies to it as built and
+to every convention variant. It does NOT say the substrate cannot describe the
+two-nucleon sector; escape (a) removes the obstruction immediately.</p>
+
+</section>
+</body>
+</html>

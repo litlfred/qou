@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP (G3): Jimbo image = full U_q(gl_d) commutant on (K^d)^{⊗n} — not provable from the tree (qou-gld3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gld3",
+  "dcterms:title": "GAP (G3): Jimbo image = full U_q(gl_d) commutant on (K^d)^{⊗n} — not provable from the tree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T12:00:00Z",
+  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gld3--uq-gld-commutant-surjectivity.md"
+  },
+  "dcterms:description": "G3 of the qou-qs4c dispatch (2026-11-15), investigated and recorded as OPEN.\n\nStatement wanted: rho(H_n(q)) = End_{U_q(gl_d)}((K^d)^{⊗n}), equivalently\nV^{⊗n} = ⊕_{l(λ) ≤ d} L(λ) ⊗ S_λ with L(λ) the U_q(gl_d) irreducible.\n\nWhat exists:\n- `QOU.SchurWeyl.JimboGL` (this dispatch): kernel of the gl_d Jimbo action = blocks with\n  more than d rows; image dimension Σ_{l(λ)≤d} (f^λ)²; ordered field.\n- `QOU.Mass.QuantumSl2Fundamental`, `QOU.IwahoriHecke.TensorSchurWeyl`: for d = 2 ONLY, the\n  inclusion image(H) ⊆ commutant of the U_q(sl₂) coproduct. U_q(sl₂) as an algebra is not\n  constructed (representation data only).\n- Nothing for U_q(gl_d), d ≥ 3: no generators, no coproduct, no intertwining.\n\nMissing, in order:\n1. U_q(gl_d) representation data on K^d and its iterated coproduct on V^{⊗n}\n   (generalise `Rep` of QuantumSl2Fundamental); intertwining [Ř_i, Δ^(n)(X)] = 0.\n2. The reverse inclusion: a dimension count dim End_{U_q}(V^{⊗n}) ≤ Σ_{l(λ)≤d}(f^λ)², which\n   needs complete reducibility of V^{⊗n} and the U_q-multiplicities — highest-weight theory not\n   in Mathlib — or a double-centraliser argument, which needs the same input.\n\nIs it needed? NOT for the trace, weights, kernel or dimension:\n`JimboGL.qtr_jimbo_blockIdempotent` reads Wenzl's weights off H-semisimplicity alone.\nIt IS needed to identify the multiplicity spaces with U_q(gl_d) irreducibles\n(e.g. \"the (1^d) block is the q-determinant line Λ^d V\").\n\nAlso open, separate: the kernel identification over a non-ordered field (e.g. ℂ, generic q);\nthe transpose/positivity route does not reach it.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-qs0e`: old parent `qou-qs4c` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-gld3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP (G3): Jimbo image = full U_q(gl_d) commutant on (K^d)^{⊗n} — not provable from the tree</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gld3--uq-gld-commutant-surjectivity.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gld3--uq-gld-commutant-surjectivity.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gld3</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-15T12:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:59:12Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>G3 of the qou-qs4c dispatch (2026-11-15), investigated and recorded as OPEN.</p>
+<p>Statement wanted: rho(H_n(q)) = End_{U_q(gl_d)}((K^d)^{⊗n}), equivalently
+V^{⊗n} = ⊕_{l(λ) ≤ d} L(λ) ⊗ S_λ with L(λ) the U_q(gl_d) irreducible.</p>
+<p>What exists:</p>
+<ul>
+<li><code>QOU.SchurWeyl.JimboGL</code> (this dispatch): kernel of the gl_d Jimbo action = blocks with
+more than d rows; image dimension Σ_{l(λ)≤d} (f^λ)²; ordered field.</li>
+<li><code>QOU.Mass.QuantumSl2Fundamental</code>, <code>QOU.IwahoriHecke.TensorSchurWeyl</code>: for d = 2 ONLY, the
+inclusion image(H) ⊆ commutant of the U_q(sl₂) coproduct. U_q(sl₂) as an algebra is not
+constructed (representation data only).</li>
+<li>Nothing for U_q(gl_d), d ≥ 3: no generators, no coproduct, no intertwining.</li>
+</ul>
+<p>Missing, in order:</p>
+<ol>
+<li>U_q(gl_d) representation data on K^d and its iterated coproduct on V^{⊗n}
+(generalise <code>Rep</code> of QuantumSl2Fundamental); intertwining [Ř_i, Δ^(n)(X)] = 0.</li>
+<li>The reverse inclusion: a dimension count dim End_{U_q}(V^{⊗n}) ≤ Σ_{l(λ)≤d}(f^λ)², which
+needs complete reducibility of V^{⊗n} and the U_q-multiplicities — highest-weight theory not
+in Mathlib — or a double-centraliser argument, which needs the same input.</li>
+</ol>
+<p>Is it needed? NOT for the trace, weights, kernel or dimension:
+<code>JimboGL.qtr_jimbo_blockIdempotent</code> reads Wenzl's weights off H-semisimplicity alone.
+It IS needed to identify the multiplicity spaces with U_q(gl_d) irreducibles
+(e.g. "the (1^d) block is the q-determinant line Λ^d V").</p>
+<p>Also open, separate: the kernel identification over a non-ordered field (e.g. ℂ, generic q);
+the transpose/positivity route does not reach it.</p>
+<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
+<p>Parent set to <code>qou-qs0e</code>: old parent <code>qou-qs4c</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nhjo",
+  "dcterms:title": "R6: derive the k>=3 alpha-alpha activation — cluster-level Brunnian/Milnor mechanism (0 at 8Be, ~2.41 MeV/pair flat at k>=3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T21:10:52Z",
+  "dcterms:modified": "2026-07-14T01:21:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nhjo--r6-derive-the-k3-alpha-alpha-activation-cluster-le.md"
+  },
+  "dcterms:description": ""
+}

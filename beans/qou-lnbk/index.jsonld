@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lnbk",
+  "dcterms:title": "INFRA: build Lean + Mathlib in a sandbox where release.lean-lang.org and the olean cache are blocked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T18:40:00Z",
+  "dcterms:modified": "2026-08-07T18:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lnbk--lean-toolchain-and-mathlib-without-the-blocked-hosts.md"
+  },
+  "dcterms:description": "## Problem\n\nAgent sandboxes for this repo often have an egress policy that **denies**:\n\n* `release.lean-lang.org:443` — so `elan` cannot install a toolchain\n  (`error during download … CONNECT tunnel failed, response 403`)\n* `mathlib4.blob.core.windows.net` — so `lake exe cache get` downloads **0 of\n  7335** files and every attempt fails\n\n`github.com` **is** reachable (it is how the repo itself is cloned). That is the\nwhole opening. Earlier beans (`qou-clx8`) recorded \"Lean unavailable here\" and\nthat conclusion was **wrong** — it was a missing workaround, not a hard block.\n\n## Recipe (verified end-to-end 2026-08-07)\n\n**1. Toolchain from the GitHub mirror.** `lean-toolchain` pins\n`leanprover/lean4:v4.24.0`; the same build is a GitHub release asset.\n\n```sh\ncurl -sS -L -o lean.tar.zst \\\n  https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst\n```\n\n⚠ Only `.tar.zst` exists (`.tar.gz` 404s), and **there is no `zstd` binary and\nno `tar --zstd` support** on the image. Decompress in Python:\n\n```sh\npython3 -m pip install zstandard\npython3 - <<'PY'\nimport zstandard, tarfile\nwith open('lean.tar.zst','rb') as f:\n    with zstandard.ZstdDecompressor().stream_reader(f) as r:\n        tarfile.open(fileobj=r, mode='r|').extractall('toolchain')\nPY\nexport PATH=\"$PWD/toolchain/lean-4.24.0-linux/bin:$PATH\"\nlean --version     # 4.24.0\n```\n\n**2. Mathlib source from GitHub, then a TARGETED build.** `lake update` fetches\nsources fine (the cache step inside it fails noisily — ignore it, or kill the\n`cache get` child, it retries 7335 times).\n\n**Do not run `lake build` bare** — that builds the world. Build the module you\nneed:\n\n```sh\nlake build Mathlib.Tactic.LinearCombination     # 708 jobs, minutes\n```\n\n**3. Reuse the build across projects.** The scratch project and this repo pin the\n*same* Mathlib rev (`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`, checked in both\n`lakefile.toml` and `lake-manifest.json`), so the packages hardlink straight in:\n\n```sh\ncp -al /path/to/scratch/.lake/packages content/quantum-observable-universe/lean/.lake/packages\n```\n\n`content/*/lean/.lake/` is gitignored (`.gitignore:64`) — confirm with\n`git check-ignore -v <path>/.lake/` **and note it only reports correctly once the\ndirectory exists**, which is an easy way to scare yourself into thinking it is\nuntracked.\n\n## Result\n\n`lake build QOU.QBeta.FiveTwoCyclotomicBloch` — **707 jobs, success, in-tree**,\nwith `#print axioms` clean. So a sandbox agent *can* write and verify Lean here.\n\n## Known snag\n\nThe in-tree build stops to clone `doc-gen4` because the lakefile's `[[require]]`\nfor it is active despite its comment saying otherwise. Costly but not fatal.\n**Tracked separately as `qou-dg4x`, which also explains why the obvious fix\nbreaks the docs CI.**\n\n## What this does NOT solve\n\nOnly *targeted* builds are practical. A full `lake build` of `QOU` still means\ncompiling Mathlib from source with no cache — hours. If a session needs the whole\nlibrary, it needs the cache host unblocked, not this recipe.\n\n## Refs\n\n* corrects `qou-clx8`'s \"Lean is blocked here\" note\n* `qou-dg4x` (doc-gen4 lakefile/CI bug), PR #4658"
+}

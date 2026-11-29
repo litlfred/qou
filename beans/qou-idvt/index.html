@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g) (qou-idvt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-idvt",
+  "dcterms:title": "MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T08:00:00Z",
+  "dcterms:modified": "2026-10-04T15:11:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-idvt--mathlib-gap-ideal-tetrahedron-hyperbolic-volume.md"
+  },
+  "dcterms:description": "Split out so two beans stop each carrying the same \"large Mathlib gap\" note.\n**This one piece of infrastructure is the sole remaining blocker on both.**\n\n## Who is blocked\n\n  * `qou-krvm` hypothesis **(iv)** — the hyperbolic volume functional is CONCAVE\n    and symmetry-INVARIANT on the angle-structure polytope (Rivin). With (i)-(iii)\n    now Lean-proved for both anchors (PR #4513 m004, PR #4725 L6a4), (iv) is the\n    ONLY thing between qou-krvm and closure.\n  * `qou-7y3g` — `Vol(4_1) = 2*Cl_2(pi/3)` and `Vol(B_3) = 8*Catalan` are\n    numerical only.\n\nBoth also feed `qou-skum`: if the volumes are FORCED by the cell decomposition\nrather than measured, they reclassify from untraceable literals to `structural`\nin the no-free-parameter certificate. That reclassification currently rests on\nnumerics.\n\n## What Mathlib actually has (VERIFY before scoping — do not trust this list)\n\nMathlib has no ideal-simplex volume, no Mostow rigidity. What it may have, and\nwhat makes the gap narrower than \"build hyperbolic geometry\":\n\n  * `QOU.Archimedean.ClausenFunctionMathlibFiller` ALREADY EXISTS in this tree\n    and is in the `FigureEightComplexVolume` import cone. **Start here.**\n  * `Mathlib.Analysis.SpecialFunctions` — check for Clausen / Lobachevsky.\n  * `FigureEightComplexVolume.V₄₁_zero_re` already states `V_41(0) = 2*Cl_2(pi/3)`\n    EXACTLY at the Lean level (exact because `a_2` is purely imaginary).\n\nSo the corpus already has the closed FORM. What is missing is the bridge from\n\"this closed form\" to \"the hyperbolic volume of the manifold\" — a much smaller,\nmuch better-posed target than \"hyperbolic volume theory\".\n\n## Suggested decomposition (tiered, so partial credit is real)\n\n  T1  Lobachevsky function `Lambda(x) = -int_0^x log|2 sin t| dt` and its basic\n      identities, on top of the existing Clausen filler.\n  T2  Ideal-tetrahedron volume `Vol(alpha,beta,gamma) = Lambda(alpha)+Lambda(beta)+Lambda(gamma)`\n      for a positive angle triple summing to pi.\n  T3  **Concavity of T2 in the angles** — this alone discharges `qou-krvm` (iv)\n      for the tetrahedral case, since invariance is immediate once the volume is\n      a symmetric function of the angle triple. T3 IS THE PRIZE; T1-T2 are means.\n  T4  The regular triple maximises T2 (gives `Vol(4_1) = 2*Lambda(pi/3)*...`\n      forms and feeds `qou-7y3g`).\n\nT3 is worth attempting on its own: concavity of a sum of `Lambda` over the\nsimplex `alpha+beta+gamma = pi` is a real-analysis statement, not a geometry one,\nand does not need any manifold theory.\n\n## GUARD — this bean exists BECAUSE of the laundering rule\n\nDo NOT axiomatise \"the volume functional is concave\" as a Lean class and consume\nit downstream to close `qou-krvm`. AGENTS.md: \"Axiomatization is NOT a Proof.\"\nA `class RivinConcavity` with a `sorry`-ed instance would make (iv) look\ndischarged while proving nothing. Either prove T3 or leave (iv) open and\nlabelled. `qou-7y3g` carries the same guard for the volume identity.\n\n## Note on scale\n\nThis is infra-scale, not session-scale, as `qou-7y3g` says. But T3 alone may be\nsession-scale, and it is the piece that actually unblocks a downstream result.\nAttack T3 first; do not start by building hyperbolic geometry.\n\n---\n\n## 2026-08-08 — T3's MATHEMATICAL CORE IS PROVED (sorry-free). Λ not needed.\n\n`QOU/Archimedean/IdealTetrahedronConcavity.lean`. This bean assumed T3 needed\nT1-T2 first (build Lobachevsky, then ideal-simplex volume, then concavity). **It\ndoes not.** The concavity reduces to two trigonometric identities, and `Λ` does\nnot appear in the file at all.\n\nWriting `f(α,β) = Λ(α)+Λ(β)+Λ(π−α−β)` with `Λ'' = −cot`, the Hessian is\n\n    f_αα = −(cot α + cot γ)    f_αβ = −cot γ    f_ββ = −(cot β + cot γ)\n\nand everything follows from:\n\n  * `cot_cyclic_sum_eq_one` — `cot α cot β + cot β cot γ + cot γ cot α = 1`\n    whenever `α+β+γ = π`. Hence `det H = 1` **exactly** (`hessian_det_eq_one`),\n    not merely positive.\n  * `cot_add_cot_pos` — `cot α + cot γ = sin β/(sin α sin γ) > 0`, so `f_αα < 0`.\n  * `hessian_neg_definite` — negative definite at EVERY interior point.\n\nBoth identities are elementary (sine addition formula after clearing\ndenominators). No geometry, no manifold theory, no Rivin paper — the literature\nwas not needed.\n\n**The awkward point is handled.** At `(π/4, π/4, π/2)` — L6a4's unique symmetric\npoint (`L6a4AngleStructure.unique_symmetric_point`) — `cot γ = 0`, the\noff-diagonal vanishes, and the matrix looks degenerate. `det_eq_one_at_octahedron`\nshows the determinant is still exactly 1 there. Since that is precisely the point\n`qou-krvm` cares about, it is the case that had to work.\n\n**Non-vacuity proved**: `regularTetrahedron` (m004's optimum) and\n`regularOctahedron` (L6a4's) are exhibited, so `AngleTriple` is inhabited and the\nuniversally-quantified theorems are not empty.\n\n## WHAT THIS DOES NOT DO — read before citing\n\nIt does **not** close `qou-krvm` (iv), and the file says so. What is missing:\n\n  1. `Λ` itself (T1) and `Vol = Λ(α)+Λ(β)+Λ(γ)` (T2). The corpus has `Cl_2` in\n     `ClausenFunctionMathlibFiller` but no Lobachevsky function.\n  2. `Λ'' = −cot`, which needs T1.\n  3. The second-derivative test: \"Hessian negative definite ⇒ strictly concave\"\n     needs Mathlib's `ContDiff`/`C²` machinery. Standard, but not free.\n\nSo the honest status is: **the part everyone assumed was hard is done; the\nremaining part is plumbing.** T3 was mis-scoped in this bean as depending on\nT1-T2 — it is the other way round for the *core*, though the plumbing does need\nthem.\n\nRevised tiering: T1 (Lobachevsky on top of `Cl_2`) → T2 (`Vol` as the sum) →\n**T3-core DONE** → T3-plumbing (second-derivative test) ⇒ `qou-krvm` (iv).\n\n---\n\n## 2026-08-08 (later) — T1 IS DONE. Two claims in this bean were stale.\n\n`QOU/Archimedean/LobachevskyDerivative.lean` + `IdealTetrahedronShapeBridge.lean`,\nboth sorry-free (`#print axioms` clean, cone-built).\n\n**Correction 1 — \"the corpus has `Cl_2` but no `Λ`\" was already false when\nwritten.** `BlochWignerLobachevsky` has carried `Lob t = Cl_2 (2*t)/2` plus\n`Lob_neg` / `Lob_zero` / `Lob_pi_div_two` / `Lob_pi` all along, and\n`QOU/Knot/Clausen.lean` has carried `hasDerivAt_Cl_2_series`\n(`Cl₂'(θ) = −log(2 sin(θ/2))` on `(0,2π)`). The same stale sentence is repeated\nin `IdealTetrahedronConcavity.lean`'s docstring; both are now corrected.\n\n**What was genuinely missing** was `Λ`'s OWN derivative — one chain rule away,\nand the thing that makes `Lob` the primitive `Λ(x) = −∫₀ˣ log|2 sin t| dt`\nrather than a rescaled `Cl₂`:\n\n  * `hasDerivAt_Lob` — `Λ'(t) = −log(2 sin t)` on `(0,π)`\n  * `hasDerivAt_deriv_Lob` / `deriv_deriv_Lob` — **`Λ''(t) = −cot t`**, which\n    `IdealTetrahedronConcavity` had only in prose while writing its Hessian in\n    `cot`. It is now a theorem, so that Hessian is the Hessian OF the\n    Lobachevsky volume sum.\n\n**Correction 2 — `Λ` is NOT concave on `(0,π)`.** `Λ'' = −cot` is negative only\non `(0,π/2)` and is POSITIVE on `(π/2,π)` (`deriv_deriv_Lob_neg` / `_pos`, both\nproved). Concavity of the tetrahedron volume comes from the SUM via\n`cot_add_cot_pos`, not from `Λ` termwise. Recorded because \"Λ''=−cot, so Λ is\nconcave\" is the plausible false next step, and the octahedral point\n`(π/4,π/4,π/2)` sits exactly at the sign change.\n\n**Bonus — the shape bridge.** `AngleTriple` is *precisely* what\n`tetAngles_sum_eq_pi` produces, so `BlochWignerLobachevsky` and\n`IdealTetrahedronConcavity` were describing one object from opposite ends with\nno link. `AngleTriple.ofShape (z) (hz : 0 < z.im)` is the missing constructor;\nconcavity and the exact `det = 1` now transport to shape coordinates.\n\nIts hypothesis is settled too:\n`computations/qbeta/descartes_lambda_shape_upper_half_plane.py` shows the\nDescartes cubic has NEGATIVE discriminant (−18.948) at both anchors, so\n`z_q = λ(𝓔_q)` is necessarily non-real — a sign fact, no fit. (Two side\nfindings there, both scope-(a) and unwired: `D(z_q) = 0.91496` sits 0.11% off\nCatalan — a near-match, not an identity — and `ξ = D/ℏ_q² = 93.2`, which\ncontradicts `conj:crossing-graded-mass-expansion`'s own \"perturbative /\n`ξ → 0`\" framing.)\n\n**Revised tiering — 2 of 4 closed:**\nT1 **DONE** → T2 (`Vol` = the Λ-sum; GEOMETRIC, still open) → T3-core **DONE**\n→ T3-plumbing (`C²` second-derivative test, still open) ⇒ `qou-krvm` (iv).\n\nStill NOT closed, and not axiomatised anywhere per this bean's GUARD: T2 and\nT3-plumbing. Bean stays open.\n\n\n\n--------\n\n## 2026-08-15 (PR #5142) — T2 packaged as a §3b-cond conditional class; STILL OPEN\n\nNew file QOU/Archimedean/MostowIdealTetVolume.lean (lean-direct exit 0,\n#print axioms = [propext, Classical.choice, Quot.sound], NO sorryAx).\nDoes NOT close T2 and does NOT close qou-krvm (iv). It records the exact\nremaining gap and packages it honestly.\n\n**Sharpened gap statement.** The bean's older notes framed T2 as \"Vol =\nthe Λ-sum (GEOMETRIC, still open)\". Measured against the corpus, the\ngap is narrower than that: the ANALYTIC identity is ALREADY PROVED,\nsorry-free, against the genuine dx dy dz/z³ measure —\n`hypVolume_chimney_inscribedTriangle` (OrthoschemeTiling):\n  hypVolume (chimney (inscribedTriangle R t α β γ) R) = ofReal(Λα+Λβ+Λγ).\nSo \"the Λ-sum IS the real hyperbolic volume of a concrete region\" is\ndone (Milnor circumcentre subdivision, OrthoschemeLambdaSum + Tiling).\nThe ONE remaining piece is Milnor's geometric identification: that the\nchimney over the inscribed triangle IS the ideal tetrahedron of dihedral\nangles (α,β,γ). Mathlib has no ideal simplices — that cannot yet be\nstated, let alone proved (qou-5gai H-tier).\n\n**What the class does (§3b-cond, non-laundering).**\n- class MostowIdealTetVolume — PRIMARY conjecture; content field\n  `region_eq_chimney` axiomatises the geometric INPUT (region = chimney),\n  NOT the volume conclusion.\n- idealTetVolume_eq_lambda_sum [MostowIdealTetVolume] — DERIVES\n  Vol = Λα+Λβ+Λγ by rw-ing the region identity and applying the PROVED\n  analytic theorem. Genuine derivation, not a self-assuming projection.\n- Non-vacuity is an `example : Nonempty ...` (region = a chimney,\n  shape-witness) — deliberately NOT a global instance, so the theorem\n  stays conditional and cannot fire on any real ideal tetrahedron.\n- NO instance for the framework's genuine ideal tetrahedron — the honest\n  open state. region_eq_chimney_is_restrictive gives §3b-tax non-degen.\n\n**qou-krvm (iv) is now conditional-on-class, not proved.** Its analytic\nhalf (concavity+invariance of the Λ-sum) was already done\n(tetVol_strictConcaveOn); T2 was the geometric half, now conditional.\n\nBean STAYS OPEN. The GUARD holds: no instance discharges the geometric\ninput; the class is the labelled open conjecture, not a close.\n\n--------\n\n## 2026-08-15 (PR #5157) — T2 attempt: region_eq_chimney NOT dischargeable; verdict OPEN. Unconditional volume bridge added.\n\nATTEMPT to discharge `MostowIdealTetVolume.region_eq_chimney` and provide the\nreal instance (which would close T2 + qou-krvm (iv)).\n\n**VERDICT: region_eq_chimney is NOT provable on main; NO genuine instance is\npossible.** Sharpened reason: *the subject does not exist as a defined object.*\n`tetRegion` is an ABSTRACT class field, so not even a single `⊆` containment is\nstatable, let alone `tetRegion = chimney`. There is no independent definition of\n\"the ideal tetrahedron of dihedral angles (α,β,γ) as a REGION of H³\" anywhere:\n\n- `IdealTetrahedronRegion.lean`: `chimney` is over an ARBITRARY base; the\n  region↔tetrahedron identification is explicitly \"not provable without\n  hyperbolic geometry Mathlib does not have\".\n- `MathlibExt/IdealTriangulation.lean`: `IdealTetrahedron` is only a shape\n  parameter z:ℂ; `IdealTetrahedron.volume := BlochWigner_lob z` is a NUMBER, not\n  a region (\"the identification with a hyperbolic volume in the metric sense is\n  not available\").\n- 0 hyperbolic-geometry modules: no ideal vertices of ∂H³, no geodesic\n  planes/half-spaces, no dihedral angle of an ideal simplex.\n\nThe §3b-cond conditional-class packaging in MostowIdealTetVolume is the correct\nhonest open state; the GUARD holds — no instance was fabricated.\n\n**EXACT remaining step:** DEFINE the region `T_{αβγ} ⊆ upperHalfSpace` as the\nintersection of four hyperbolic geodesic half-spaces (one hemisphere face + three\nvertical faces from the inscribed triangle's chords), whose bounding planes meet\nat IDEAL vertices on ∂H³ with dihedral angles (α,β,γ); then prove\n`T_{αβγ} = chimney(inscribedTriangle 1 t α β γ) 1`. The geodesic-plane primitive\nand the ideal-vertex/dihedral-angle notions are the missing Mathlib\ninfrastructure. NOTE: decomposing the chimney into its four bounding half-spaces\nis trivial unfolding and is NOT progress — calling those pieces \"geodesic\" is\nunbacked naming (that IS the missing metric content).\n\n**qou-krvm (iv): unchanged — conditional-on-class, NOT proved.** Analytic half\n(concavity+invariance of the Λ-sum) already done (`tetVol_strictConcaveOn`);\ngeometric half is T2, conditional via `idealTetVolume_eq_lambda_sum`.\n\n**GENUINE PARTIAL added** (PR #5157, `IdealTetVolumeChimneyBridge.lean`;\nlean-direct exit 0; `#print axioms` = [propext, Classical.choice, Quot.sound],\nNO sorryAx / NO added axiom): `blochWigner_lob_eq_hypVolume_chimney` — for acute\nshapes, `hypVolume(chimney(inscribedTriangle 1 t (α z)(β z)(γ z)) 1) =\nENNReal.ofReal (BlochWigner_lob z)`. The Bloch–Wigner ideal-tet volume D(z) (=\n`IdealTetrahedron.volume`) IS the genuine dx dy dz/z³ measure of the concrete\nnormalized chimney. Composes the proved `hypVolume_chimney_inscribedTriangle`\nwith the def of `BlochWigner_lob`; joins the Archimedean-measure and\nKnot/Bloch–Wigner subsystems and upgrades `IdealTetrahedron.volume`'s \"not a\nmetric volume\" apology for acute shapes.\n\n**GUARD on the partial: it is a VOLUME equality, NOT a REGION equality.** Equal\nvolume ≠ equal set — it does NOT prove the ideal tetrahedron IS the chimney;\nregion_eq_chimney (T2) stays OPEN; (iv) not discharged; no instance/axiom.\n\nBean STAYS OPEN.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-5gai` (work-plan reorganisation 2026-10-04). Evidence: [B 5gai] \"the single blocker behind qou-idvt T2\" — same gap | STALLED: in-progress, last update 2026-08-16\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-idvt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-idvt--mathlib-gap-ideal-tetrahedron-hyperbolic-volume.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-idvt--mathlib-gap-ideal-tetrahedron-hyperbolic-volume.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-idvt</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T08:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:11:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Split out so two beans stop each carrying the same "large Mathlib gap" note.
+<strong>This one piece of infrastructure is the sole remaining blocker on both.</strong></p>
+<h2>Who is blocked</h2>
+<ul>
+<li><code>qou-krvm</code> hypothesis <strong>(iv)</strong> — the hyperbolic volume functional is CONCAVE
+and symmetry-INVARIANT on the angle-structure polytope (Rivin). With (i)-(iii)
+now Lean-proved for both anchors (PR #4513 m004, PR #4725 L6a4), (iv) is the
+ONLY thing between qou-krvm and closure.</li>
+<li><code>qou-7y3g</code> — <code>Vol(4_1) = 2*Cl_2(pi/3)</code> and <code>Vol(B_3) = 8*Catalan</code> are
+numerical only.</li>
+</ul>
+<p>Both also feed <code>qou-skum</code>: if the volumes are FORCED by the cell decomposition
+rather than measured, they reclassify from untraceable literals to <code>structural</code>
+in the no-free-parameter certificate. That reclassification currently rests on
+numerics.</p>
+<h2>What Mathlib actually has (VERIFY before scoping — do not trust this list)</h2>
+<p>Mathlib has no ideal-simplex volume, no Mostow rigidity. What it may have, and
+what makes the gap narrower than "build hyperbolic geometry":</p>
+<ul>
+<li><code>QOU.Archimedean.ClausenFunctionMathlibFiller</code> ALREADY EXISTS in this tree
+and is in the <code>FigureEightComplexVolume</code> import cone. <strong>Start here.</strong></li>
+<li><code>Mathlib.Analysis.SpecialFunctions</code> — check for Clausen / Lobachevsky.</li>
+<li><code>FigureEightComplexVolume.V₄₁_zero_re</code> already states <code>V_41(0) = 2*Cl_2(pi/3)</code>
+EXACTLY at the Lean level (exact because <code>a_2</code> is purely imaginary).</li>
+</ul>
+<p>So the corpus already has the closed FORM. What is missing is the bridge from
+"this closed form" to "the hyperbolic volume of the manifold" — a much smaller,
+much better-posed target than "hyperbolic volume theory".</p>
+<h2>Suggested decomposition (tiered, so partial credit is real)</h2>
+<p>T1  Lobachevsky function <code>Lambda(x) = -int_0^x log|2 sin t| dt</code> and its basic
+identities, on top of the existing Clausen filler.
+T2  Ideal-tetrahedron volume <code>Vol(alpha,beta,gamma) = Lambda(alpha)+Lambda(beta)+Lambda(gamma)</code>
+for a positive angle triple summing to pi.
+T3  <strong>Concavity of T2 in the angles</strong> — this alone discharges <code>qou-krvm</code> (iv)
+for the tetrahedral case, since invariance is immediate once the volume is
+a symmetric function of the angle triple. T3 IS THE PRIZE; T1-T2 are means.
+T4  The regular triple maximises T2 (gives <code>Vol(4_1) = 2*Lambda(pi/3)*...</code>
+forms and feeds <code>qou-7y3g</code>).</p>
+<p>T3 is worth attempting on its own: concavity of a sum of <code>Lambda</code> over the
+simplex <code>alpha+beta+gamma = pi</code> is a real-analysis statement, not a geometry one,
+and does not need any manifold theory.</p>
+<h2>GUARD — this bean exists BECAUSE of the laundering rule</h2>
+<p>Do NOT axiomatise "the volume functional is concave" as a Lean class and consume
+it downstream to close <code>qou-krvm</code>. AGENTS.md: "Axiomatization is NOT a Proof."
+A <code>class RivinConcavity</code> with a <code>sorry</code>-ed instance would make (iv) look
+discharged while proving nothing. Either prove T3 or leave (iv) open and
+labelled. <code>qou-7y3g</code> carries the same guard for the volume identity.</p>
+<h2>Note on scale</h2>
+<p>This is infra-scale, not session-scale, as <code>qou-7y3g</code> says. But T3 alone may be
+session-scale, and it is the piece that actually unblocks a downstream result.
+Attack T3 first; do not start by building hyperbolic geometry.</p>
+<hr>
+<h2>2026-08-08 — T3's MATHEMATICAL CORE IS PROVED (sorry-free). Λ not needed.</h2>
+<p><code>QOU/Archimedean/IdealTetrahedronConcavity.lean</code>. This bean assumed T3 needed
+T1-T2 first (build Lobachevsky, then ideal-simplex volume, then concavity). <strong>It
+does not.</strong> The concavity reduces to two trigonometric identities, and <code>Λ</code> does
+not appear in the file at all.</p>
+<p>Writing <code>f(α,β) = Λ(α)+Λ(β)+Λ(π−α−β)</code> with <code>Λ'' = −cot</code>, the Hessian is</p>
+<pre><code>f_αα = −(cot α + cot γ)    f_αβ = −cot γ    f_ββ = −(cot β + cot γ)
+</code></pre>
+<p>and everything follows from:</p>
+<ul>
+<li><code>cot_cyclic_sum_eq_one</code> — <code>cot α cot β + cot β cot γ + cot γ cot α = 1</code>
+whenever <code>α+β+γ = π</code>. Hence <code>det H = 1</code> <strong>exactly</strong> (<code>hessian_det_eq_one</code>),
+not merely positive.</li>
+<li><code>cot_add_cot_pos</code> — <code>cot α + cot γ = sin β/(sin α sin γ) > 0</code>, so <code>f_αα &#x3C; 0</code>.</li>
+<li><code>hessian_neg_definite</code> — negative definite at EVERY interior point.</li>
+</ul>
+<p>Both identities are elementary (sine addition formula after clearing
+denominators). No geometry, no manifold theory, no Rivin paper — the literature
+was not needed.</p>
+<p><strong>The awkward point is handled.</strong> At <code>(π/4, π/4, π/2)</code> — L6a4's unique symmetric
+point (<code>L6a4AngleStructure.unique_symmetric_point</code>) — <code>cot γ = 0</code>, the
+off-diagonal vanishes, and the matrix looks degenerate. <code>det_eq_one_at_octahedron</code>
+shows the determinant is still exactly 1 there. Since that is precisely the point
+<code>qou-krvm</code> cares about, it is the case that had to work.</p>
+<p><strong>Non-vacuity proved</strong>: <code>regularTetrahedron</code> (m004's optimum) and
+<code>regularOctahedron</code> (L6a4's) are exhibited, so <code>AngleTriple</code> is inhabited and the
+universally-quantified theorems are not empty.</p>
+<h2>WHAT THIS DOES NOT DO — read before citing</h2>
+<p>It does <strong>not</strong> close <code>qou-krvm</code> (iv), and the file says so. What is missing:</p>
+<ol>
+<li><code>Λ</code> itself (T1) and <code>Vol = Λ(α)+Λ(β)+Λ(γ)</code> (T2). The corpus has <code>Cl_2</code> in
+<code>ClausenFunctionMathlibFiller</code> but no Lobachevsky function.</li>
+<li><code>Λ'' = −cot</code>, which needs T1.</li>
+<li>The second-derivative test: "Hessian negative definite ⇒ strictly concave"
+needs Mathlib's <code>ContDiff</code>/<code>C²</code> machinery. Standard, but not free.</li>
+</ol>
+<p>So the honest status is: <strong>the part everyone assumed was hard is done; the
+remaining part is plumbing.</strong> T3 was mis-scoped in this bean as depending on
+T1-T2 — it is the other way round for the <em>core</em>, though the plumbing does need
+them.</p>
+<p>Revised tiering: T1 (Lobachevsky on top of <code>Cl_2</code>) → T2 (<code>Vol</code> as the sum) →
+<strong>T3-core DONE</strong> → T3-plumbing (second-derivative test) ⇒ <code>qou-krvm</code> (iv).</p>
+<hr>
+<h2>2026-08-08 (later) — T1 IS DONE. Two claims in this bean were stale.</h2>
+<p><code>QOU/Archimedean/LobachevskyDerivative.lean</code> + <code>IdealTetrahedronShapeBridge.lean</code>,
+both sorry-free (<code>#print axioms</code> clean, cone-built).</p>
+<p><strong>Correction 1 — "the corpus has <code>Cl_2</code> but no <code>Λ</code>" was already false when
+written.</strong> <code>BlochWignerLobachevsky</code> has carried <code>Lob t = Cl_2 (2*t)/2</code> plus
+<code>Lob_neg</code> / <code>Lob_zero</code> / <code>Lob_pi_div_two</code> / <code>Lob_pi</code> all along, and
+<code>QOU/Knot/Clausen.lean</code> has carried <code>hasDerivAt_Cl_2_series</code>
+(<code>Cl₂'(θ) = −log(2 sin(θ/2))</code> on <code>(0,2π)</code>). The same stale sentence is repeated
+in <code>IdealTetrahedronConcavity.lean</code>'s docstring; both are now corrected.</p>
+<p><strong>What was genuinely missing</strong> was <code>Λ</code>'s OWN derivative — one chain rule away,
+and the thing that makes <code>Lob</code> the primitive <code>Λ(x) = −∫₀ˣ log|2 sin t| dt</code>
+rather than a rescaled <code>Cl₂</code>:</p>
+<ul>
+<li><code>hasDerivAt_Lob</code> — <code>Λ'(t) = −log(2 sin t)</code> on <code>(0,π)</code></li>
+<li><code>hasDerivAt_deriv_Lob</code> / <code>deriv_deriv_Lob</code> — <strong><code>Λ''(t) = −cot t</code></strong>, which
+<code>IdealTetrahedronConcavity</code> had only in prose while writing its Hessian in
+<code>cot</code>. It is now a theorem, so that Hessian is the Hessian OF the
+Lobachevsky volume sum.</li>
+</ul>
+<p><strong>Correction 2 — <code>Λ</code> is NOT concave on <code>(0,π)</code>.</strong> <code>Λ'' = −cot</code> is negative only
+on <code>(0,π/2)</code> and is POSITIVE on <code>(π/2,π)</code> (<code>deriv_deriv_Lob_neg</code> / <code>_pos</code>, both
+proved). Concavity of the tetrahedron volume comes from the SUM via
+<code>cot_add_cot_pos</code>, not from <code>Λ</code> termwise. Recorded because "Λ''=−cot, so Λ is
+concave" is the plausible false next step, and the octahedral point
+<code>(π/4,π/4,π/2)</code> sits exactly at the sign change.</p>
+<p><strong>Bonus — the shape bridge.</strong> <code>AngleTriple</code> is <em>precisely</em> what
+<code>tetAngles_sum_eq_pi</code> produces, so <code>BlochWignerLobachevsky</code> and
+<code>IdealTetrahedronConcavity</code> were describing one object from opposite ends with
+no link. <code>AngleTriple.ofShape (z) (hz : 0 &#x3C; z.im)</code> is the missing constructor;
+concavity and the exact <code>det = 1</code> now transport to shape coordinates.</p>
+<p>Its hypothesis is settled too:
+<code>computations/qbeta/descartes_lambda_shape_upper_half_plane.py</code> shows the
+Descartes cubic has NEGATIVE discriminant (−18.948) at both anchors, so
+<code>z_q = λ(𝓔_q)</code> is necessarily non-real — a sign fact, no fit. (Two side
+findings there, both scope-(a) and unwired: <code>D(z_q) = 0.91496</code> sits 0.11% off
+Catalan — a near-match, not an identity — and <code>ξ = D/ℏ_q² = 93.2</code>, which
+contradicts <code>conj:crossing-graded-mass-expansion</code>'s own "perturbative /
+<code>ξ → 0</code>" framing.)</p>
+<p><strong>Revised tiering — 2 of 4 closed:</strong>
+T1 <strong>DONE</strong> → T2 (<code>Vol</code> = the Λ-sum; GEOMETRIC, still open) → T3-core <strong>DONE</strong>
+→ T3-plumbing (<code>C²</code> second-derivative test, still open) ⇒ <code>qou-krvm</code> (iv).</p>
+<p>Still NOT closed, and not axiomatised anywhere per this bean's GUARD: T2 and
+T3-plumbing. Bean stays open.</p>
+<hr>
+<h2>2026-08-15 (PR #5142) — T2 packaged as a §3b-cond conditional class; STILL OPEN</h2>
+<p>New file QOU/Archimedean/MostowIdealTetVolume.lean (lean-direct exit 0,
+#print axioms = [propext, Classical.choice, Quot.sound], NO sorryAx).
+Does NOT close T2 and does NOT close qou-krvm (iv). It records the exact
+remaining gap and packages it honestly.</p>
+<p><strong>Sharpened gap statement.</strong> The bean's older notes framed T2 as "Vol =
+the Λ-sum (GEOMETRIC, still open)". Measured against the corpus, the
+gap is narrower than that: the ANALYTIC identity is ALREADY PROVED,
+sorry-free, against the genuine dx dy dz/z³ measure —
+<code>hypVolume_chimney_inscribedTriangle</code> (OrthoschemeTiling):
+hypVolume (chimney (inscribedTriangle R t α β γ) R) = ofReal(Λα+Λβ+Λγ).
+So "the Λ-sum IS the real hyperbolic volume of a concrete region" is
+done (Milnor circumcentre subdivision, OrthoschemeLambdaSum + Tiling).
+The ONE remaining piece is Milnor's geometric identification: that the
+chimney over the inscribed triangle IS the ideal tetrahedron of dihedral
+angles (α,β,γ). Mathlib has no ideal simplices — that cannot yet be
+stated, let alone proved (qou-5gai H-tier).</p>
+<p><strong>What the class does (§3b-cond, non-laundering).</strong></p>
+<ul>
+<li>class MostowIdealTetVolume — PRIMARY conjecture; content field
+<code>region_eq_chimney</code> axiomatises the geometric INPUT (region = chimney),
+NOT the volume conclusion.</li>
+<li>idealTetVolume_eq_lambda_sum [MostowIdealTetVolume] — DERIVES
+Vol = Λα+Λβ+Λγ by rw-ing the region identity and applying the PROVED
+analytic theorem. Genuine derivation, not a self-assuming projection.</li>
+<li>Non-vacuity is an <code>example : Nonempty ...</code> (region = a chimney,
+shape-witness) — deliberately NOT a global instance, so the theorem
+stays conditional and cannot fire on any real ideal tetrahedron.</li>
+<li>NO instance for the framework's genuine ideal tetrahedron — the honest
+open state. region_eq_chimney_is_restrictive gives §3b-tax non-degen.</li>
+</ul>
+<p><strong>qou-krvm (iv) is now conditional-on-class, not proved.</strong> Its analytic
+half (concavity+invariance of the Λ-sum) was already done
+(tetVol_strictConcaveOn); T2 was the geometric half, now conditional.</p>
+<p>Bean STAYS OPEN. The GUARD holds: no instance discharges the geometric
+input; the class is the labelled open conjecture, not a close.</p>
+<hr>
+<h2>2026-08-15 (PR #5157) — T2 attempt: region_eq_chimney NOT dischargeable; verdict OPEN. Unconditional volume bridge added.</h2>
+<p>ATTEMPT to discharge <code>MostowIdealTetVolume.region_eq_chimney</code> and provide the
+real instance (which would close T2 + qou-krvm (iv)).</p>
+<p><strong>VERDICT: region_eq_chimney is NOT provable on main; NO genuine instance is
+possible.</strong> Sharpened reason: <em>the subject does not exist as a defined object.</em>
+<code>tetRegion</code> is an ABSTRACT class field, so not even a single <code>⊆</code> containment is
+statable, let alone <code>tetRegion = chimney</code>. There is no independent definition of
+"the ideal tetrahedron of dihedral angles (α,β,γ) as a REGION of H³" anywhere:</p>
+<ul>
+<li><code>IdealTetrahedronRegion.lean</code>: <code>chimney</code> is over an ARBITRARY base; the
+region↔tetrahedron identification is explicitly "not provable without
+hyperbolic geometry Mathlib does not have".</li>
+<li><code>MathlibExt/IdealTriangulation.lean</code>: <code>IdealTetrahedron</code> is only a shape
+parameter z:ℂ; <code>IdealTetrahedron.volume := BlochWigner_lob z</code> is a NUMBER, not
+a region ("the identification with a hyperbolic volume in the metric sense is
+not available").</li>
+<li>0 hyperbolic-geometry modules: no ideal vertices of ∂H³, no geodesic
+planes/half-spaces, no dihedral angle of an ideal simplex.</li>
+</ul>
+<p>The §3b-cond conditional-class packaging in MostowIdealTetVolume is the correct
+honest open state; the GUARD holds — no instance was fabricated.</p>
+<p><strong>EXACT remaining step:</strong> DEFINE the region <code>T_{αβγ} ⊆ upperHalfSpace</code> as the
+intersection of four hyperbolic geodesic half-spaces (one hemisphere face + three
+vertical faces from the inscribed triangle's chords), whose bounding planes meet
+at IDEAL vertices on ∂H³ with dihedral angles (α,β,γ); then prove
+<code>T_{αβγ} = chimney(inscribedTriangle 1 t α β γ) 1</code>. The geodesic-plane primitive
+and the ideal-vertex/dihedral-angle notions are the missing Mathlib
+infrastructure. NOTE: decomposing the chimney into its four bounding half-spaces
+is trivial unfolding and is NOT progress — calling those pieces "geodesic" is
+unbacked naming (that IS the missing metric content).</p>
+<p><strong>qou-krvm (iv): unchanged — conditional-on-class, NOT proved.</strong> Analytic half
+(concavity+invariance of the Λ-sum) already done (<code>tetVol_strictConcaveOn</code>);
+geometric half is T2, conditional via <code>idealTetVolume_eq_lambda_sum</code>.</p>
+<p><strong>GENUINE PARTIAL added</strong> (PR #5157, <code>IdealTetVolumeChimneyBridge.lean</code>;
+lean-direct exit 0; <code>#print axioms</code> = [propext, Classical.choice, Quot.sound],
+NO sorryAx / NO added axiom): <code>blochWigner_lob_eq_hypVolume_chimney</code> — for acute
+shapes, <code>hypVolume(chimney(inscribedTriangle 1 t (α z)(β z)(γ z)) 1) = ENNReal.ofReal (BlochWigner_lob z)</code>. The Bloch–Wigner ideal-tet volume D(z) (=
+<code>IdealTetrahedron.volume</code>) IS the genuine dx dy dz/z³ measure of the concrete
+normalized chimney. Composes the proved <code>hypVolume_chimney_inscribedTriangle</code>
+with the def of <code>BlochWigner_lob</code>; joins the Archimedean-measure and
+Knot/Bloch–Wigner subsystems and upgrades <code>IdealTetrahedron.volume</code>'s "not a
+metric volume" apology for acute shapes.</p>
+<p><strong>GUARD on the partial: it is a VOLUME equality, NOT a REGION equality.</strong> Equal
+volume ≠ equal set — it does NOT prove the ideal tetrahedron IS the chimney;
+region_eq_chimney (T2) stays OPEN; (iv) not discharged; no instance/axiom.</p>
+<p>Bean STAYS OPEN.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-5gai</code> (work-plan reorganisation 2026-10-04). Evidence: [B 5gai] "the single blocker behind qou-idvt T2" — same gap | STALLED: in-progress, last update 2026-08-16
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

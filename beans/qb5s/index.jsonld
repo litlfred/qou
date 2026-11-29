@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qb5s",
+  "dcterms:title": "Record the Bring-quintic / EW-twist interpretation of the Δ_λ exponent (5 per chain-site) in the audit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-15T01:27:00Z",
+  "dcterms:modified": "2026-06-15T01:27:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../v3po/",
+    "dcterms:identifier": "v3po",
+    "dcterms:title": "Hunt longer Δ_λ tower (mass-table / per-partition witnesses) — make recurrence test decisive (indep of #2078)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qb5s--record-bring-quintic-ew-twist-delta-lambda-interp.md"
+  },
+  "dcterms:description": "Follow-up to the Δ_λ second-kind / crossing derivation merged in PR #2311\n(`85d7e738`, audit `docs/audits/2026-06-14-qlommel-delta-lambda-second-kind-derived-b.md`).\n\n**Finding to record** (interpretive — observation, not yet a proof):\n\n- The Δ_λ q₀-exponent factors as `5·(2A−1) = 5 × (A nucleons + (A−1) bonds)`,\n  i.e. **5 per chain-SITE** (nucleon or inter-nucleon bond), with NO −3 offset\n  (the −3 was an artifact of using the crossing count `10A−2` as the unit).\n- The per-site q-power **5 = the degree of the Bring quintic** (`𝒳₅`; genus 4,\n  χ=−6, Aut = S₅, `g²=5`).\n- The same odd integers recur: the Δ_λ sites give `2A−1 ∈ {3,5,7}`, and the\n  categorical Weinberg angle is `cosh(5η₀)/cosh(7η₀)` — the same `5,7` as the\n  EW torus-LINK twist counts `2m+1` for the W=T(2,4)/Z=T(2,6) triplet\n  (`electroweak-higgs-torus-link-triplet.md`; cheat-sheet:266,271 — T(2,2m) are\n  2-component links, gcd=2, and 2m+1 is the q-power of the trace polynomial\n  P_m, not the second torus parameter). Cross-observable thread:\n  Δ_λ chain-sites and electroweak twists draw on one odd-integer/quintic\n  structure.\n\n**Action**: add a short interpretation paragraph to the audit (or a `remark`\nblock) recording the quintic/EW-twist reading, clearly marked as an\n*observation* pending the `q₀^5`-per-site mechanism (bean: jet-order derivation,\nsee sibling). New branch + PR (do NOT reopen #2311)."
+}

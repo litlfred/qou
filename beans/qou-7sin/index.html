@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13a sweep: 103 completed beans assert their own subject is still open (candidates, NOT a violation count) (qou-7sin)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7sin",
+  "dcterms:title": "13a sweep: 103 completed beans assert their own subject is still open (candidates, NOT a violation count)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T18:13:32Z",
+  "dcterms:modified": "2026-11-29T10:23:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7sin--13a-sweep-103-completed-beans-assert-their-own-sub.md"
+  },
+  "dcterms:description": "## Measured 2026-09-07 on `main` `1a97d5017` — and the headline number is a CANDIDATE SET, not a finding\n\nAGENTS.md **§13a** landed 2026-09-06 (`c1b63ac76d`, owner, verbatim *\"Don't\nclose beans with open conjectures!!!\"*). It is retroactive in force but nobody\nhas swept the existing tracker against it. This bean is that measurement, and\nits main job is to stop the number being quoted as a violation count.\n\n### Two scans, and the gap between them is the point\n\n| scan | matches | what it means |\n|---|---|---|\n| any of `conjectur` / `not established` / `not proved` / `remains open` … | **372** of 2627 completed | **high recall, near-useless** |\n| only phrases asserting the subject is open (`remains open`, `stays open`, `is still open`, `remains unproved`, `remains conjectural`, `the CHOICE is open`) | **103** of 2627 completed | the workable candidate set |\n\n**Do not quote the 372.** `conjectur` matches any bean that *mentions* a\nconjecture, and **\"Not established\"** is a standard section heading in these\nbodies — it appears in beans whose closure is entirely legitimate, because\nwriting down what you did *not* establish is exactly what this corpus asks for.\nA detector keyed on it flags good practice.\n\nTracker composition for reference: completed 2627, todo 1774, in-progress 489,\nscrapped 150, done 43, open 3, draft 1.\n\n### The 103 are candidates. Hand-read n = 8, and roughly half survived\n\n| bean | verdict | why |\n|---|---|---|\n| `qou-yvly` | **likely violation** | titled *\"GAP: per-element JM eigenvalue … (Ram Thm 4.1)\"*; body says *\"Ram Thm 4.1 remains open\"*. The named subject is open. |\n| `qou-dr8m` | **likely violation** | titled *\"MFW lower bound for braid index …\"*; body says *\"MFW itself remains UNPROVED here\"*. |\n| `qou-g8i1` | **likely violation** | titled *\"Prove the (z+d) bond rule\"*; body says the entire mathematical content now sits in one equation *\"which is what remains open\"*. |\n| `qou-3kos` | **likely** | *\"A_ω = 3 remains open pending hibinv + hratio\"* — and §13a's own text names the `A_ω → S` identification (`qou-q3np`) as its example. |\n| `qou-b3nk` | ambiguous | subject was registry registration (mechanical); the open residue is the decay channel's fibre, adjacent. |\n| `qou-8p1a` | ambiguous | its own task was the enumeration; the open thing (Bring → Klein degeneration) is adjacent. |\n| `qou-y2o7` | **not a violation** | *\"stays open\"* refers to a **different** bean's A/B/C cost decision. |\n| `qou-cp1w` | **not a violation** | subject was a `wb.write()` API defect — mechanical, which §13a explicitly permits closing. |\n\nSo ~4 of 8 look genuine. **n = 8 is far too small to state a rate**, and the\nhonest reading is \"the true count is plausibly several tens, not 103 and not 0\".\nAnyone continuing this should hand-read a larger sample before quoting any\npercentage — this corpus has repeatedly had an over-flagging estimate quoted as\na measurement, in both directions.\n\n### The discriminator, for whoever drains it\n\nThe signal is **not** whether the body says something is open. It is whether the\n**thing named in the title** is what is open. Three of the four negatives above\nfail on exactly that: the open item is a sibling bean's scope, an adjacent\nquestion, or a residue of a subject that was itself mechanical. A scan cannot\nmake that call — §13a is an agent judgement by construction.\n\n### What is deliberately NOT done here\n\n**No bean was reopened.** Reopening 103 beans is a large sweep that changes the\ntracker's shape and starves nothing but also decides nothing; and reopening on a\nkeyword match would re-run the exact error §13a exists to prevent, one level up.\nThe direction is at least conservative — §13a's default is *stay open* — but it\nis still a sweep, and it wants scoping.\n\n### Open question for the author\n\nWhether to drain this at all, and how. Options, with what each costs:\n\n* **(a) Do nothing.** The 103 keep their `completed` status. Cost: §13a is\n  retroactively unenforced, and a future corpus-grep on any of the ~4-in-8\n  genuine ones reads \"answered\" when the mathematics is open — which is the\n  precise failure §13a names. **This is the default if nothing is said.**\n* **(b) Hand-adjudicate the 103.** Cost: a real tranche, ~103 bean bodies read\n  by an agent applying the title-vs-body discriminator. Reversible per bean.\n  Buys an accurate tracker.\n* **(c) Reopen all 103 mechanically.** Cheap and **not recommended** — it would\n  reopen the ~50 % that are legitimately closed, and the noise lands in the\n  §4 idle-backlog policy that reads open beans for signal.\n\n**My judgement, not a finding: (b), and scoped to the `likely` tier first** —\na bean whose *title* is \"Prove X\" or \"GAP: X\" while its body says X is open is\nmechanically identifiable and is where the whole risk sits. (a) is a defensible\nplace to stop; (c) is not.\n## 2026-09-08 — ADJUDICATED. The drainable core is **18**, and it needs no judgement at all\n\nThe n=8 hand-read above proposed a title-vs-body discriminator. Reading the\ncandidates turned up a **better** one, and the number it gives is smaller and\nfar harder to argue with.\n\n**The discriminator: does the bean's own body say THIS BEAN is open?** Not\n\"something is open\" — *this bean*. That is a self-contradiction against its own\n`status: completed` field, decidable by reading one sentence, and it requires\njudging no mathematics whatsoever.\n\n| bucket | count |\n|---|---|\n| candidates (strong open-language, `completed`) | 103 |\n| sentences asserting **this bean** is open | 20 |\n| — genuine self-contradictions | **18** |\n| — false positives on reading | 2 |\n| rejected by the negation / delegation guard | 4 |\n\n**The two false positives, and why a machine cannot drop them.** `qou-2yrn`'s\n*\"it does not close the conjecture, which remains open\"* is a correct scope\nnote — that bean's subject was a status question (\"is `res≠0 ⇒ P≠NP` a theorem\nor an assumption in the corpus?\"), which it answered. `qou-b5yi` quotes **its\nown closing line** about a *different* bean (`qou-0hdx`, since scrapped).\n\n**Four more were caught by guards that the first pass did not have**, and one\nwas my own error of exactly the kind this bean is about: `qou-1ucq` matched on\n*\"remains open on this bean\"* when the sentence reads **\"Nothing remains open\non this bean.\"** — the negation ran in an `elif` and was shadowed by the match\nit was meant to veto. `j7j2` and `qou-looi` say *\"stays open (bean qou-b2ie)\"*,\ni.e. the open item is **delegated to another bean**, which is correct practice.\n`qou-qb8f` says *\"stays open (NOT this bean's to close)\"* — it anticipated the\nmisreading in its own text.\n\n### The sharpest case\n\n`qou-8dlq` was updated **2026-09-07**, the day *after* §13a landed, and its body\ncites the rule verbatim — *\"Bean stays OPEN per owner rule (AGENTS.md 13a): its\nsubject is the bridge's tier, which is an open conjecture.\"* — above a\n`status: completed`. **The rule was applied in the prose and not in the field.**\n\nTwo others name the status they should carry and do not have it: `qou-j6gb`\n(*\"Bean stays open with status in-progress until the `literal` count reaches\n0\"*) and `qou-qexu` (*\"the reason this bean is in-progress, not completed\"*).\n\n### What was done\n\nAll 18 set `completed` → `in-progress`, each with a note recording that only the\nstatus field moved. **No finding was revisited and no mathematics was judged** —\nthe body already said what the status should be.\n\n### What was NOT done, and remains the author's call\n\nThe other **79** candidates are the genuine judgement tier: a bean whose body\nsays something *adjacent* is open (a sibling's scope, a downstream question, a\nresidue of a mechanical subject). §13a is an agent judgement there by\nconstruction, and n=8 gave roughly half genuine — too thin to act on. Draining\nthat tier is a real tranche and is still unclaimed.\n\n## 2026-10-10: one confirmed false positive, `qou-8p1g`\n\n`qou-8p1g` was reopened on 2026-09-08 because its body says \"NOT closing … the open\nquestion is unchanged\". The very next section of the same body is headed \"the open\nquestion is CLOSED\" and answers it with a scope-(b) exclusion, backed by a 23/23\nwitness. Re-closed, with the evidence appended there. The discriminator should read the\n**last** word a bean has on its own openness, not any paragraph that asserts it, because\nthese beans are append-only ledgers and supersession is always by a later section.\n\n- **Round 96 (`litlfred/qou#8428`)**: Advanced in `feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1` (Commit 1 `22d991a251c6bf1bcf86f7ea08f935c2c280b7b3`, Commit 2 `391eb320415cc99c2e005cd0ffab67710cb6bc1d`, probe sha256 `94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7sin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>13a sweep: 103 completed beans assert their own subject is still open (candidates, NOT a violation count)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7sin--13a-sweep-103-completed-beans-assert-their-own-sub.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7sin--13a-sweep-103-completed-beans-assert-their-own-sub.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7sin</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T18:13:32Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:21Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-09-07 on <code>main</code> <code>1a97d5017</code> — and the headline number is a CANDIDATE SET, not a finding</h2>
+<p>AGENTS.md <strong>§13a</strong> landed 2026-09-06 (<code>c1b63ac76d</code>, owner, verbatim <em>"Don't
+close beans with open conjectures!!!"</em>). It is retroactive in force but nobody
+has swept the existing tracker against it. This bean is that measurement, and
+its main job is to stop the number being quoted as a violation count.</p>
+<h3>Two scans, and the gap between them is the point</h3>
+<table>
+<thead>
+<tr>
+<th>scan</th>
+<th>matches</th>
+<th>what it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>any of <code>conjectur</code> / <code>not established</code> / <code>not proved</code> / <code>remains open</code> …</td>
+<td><strong>372</strong> of 2627 completed</td>
+<td><strong>high recall, near-useless</strong></td>
+</tr>
+<tr>
+<td>only phrases asserting the subject is open (<code>remains open</code>, <code>stays open</code>, <code>is still open</code>, <code>remains unproved</code>, <code>remains conjectural</code>, <code>the CHOICE is open</code>)</td>
+<td><strong>103</strong> of 2627 completed</td>
+<td>the workable candidate set</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not quote the 372.</strong> <code>conjectur</code> matches any bean that <em>mentions</em> a
+conjecture, and <strong>"Not established"</strong> is a standard section heading in these
+bodies — it appears in beans whose closure is entirely legitimate, because
+writing down what you did <em>not</em> establish is exactly what this corpus asks for.
+A detector keyed on it flags good practice.</p>
+<p>Tracker composition for reference: completed 2627, todo 1774, in-progress 489,
+scrapped 150, done 43, open 3, draft 1.</p>
+<h3>The 103 are candidates. Hand-read n = 8, and roughly half survived</h3>
+<table>
+<thead>
+<tr>
+<th>bean</th>
+<th>verdict</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qou-yvly</code></td>
+<td><strong>likely violation</strong></td>
+<td>titled <em>"GAP: per-element JM eigenvalue … (Ram Thm 4.1)"</em>; body says <em>"Ram Thm 4.1 remains open"</em>. The named subject is open.</td>
+</tr>
+<tr>
+<td><code>qou-dr8m</code></td>
+<td><strong>likely violation</strong></td>
+<td>titled <em>"MFW lower bound for braid index …"</em>; body says <em>"MFW itself remains UNPROVED here"</em>.</td>
+</tr>
+<tr>
+<td><code>qou-g8i1</code></td>
+<td><strong>likely violation</strong></td>
+<td>titled <em>"Prove the (z+d) bond rule"</em>; body says the entire mathematical content now sits in one equation <em>"which is what remains open"</em>.</td>
+</tr>
+<tr>
+<td><code>qou-3kos</code></td>
+<td><strong>likely</strong></td>
+<td><em>"A_ω = 3 remains open pending hibinv + hratio"</em> — and §13a's own text names the <code>A_ω → S</code> identification (<code>qou-q3np</code>) as its example.</td>
+</tr>
+<tr>
+<td><code>qou-b3nk</code></td>
+<td>ambiguous</td>
+<td>subject was registry registration (mechanical); the open residue is the decay channel's fibre, adjacent.</td>
+</tr>
+<tr>
+<td><code>qou-8p1a</code></td>
+<td>ambiguous</td>
+<td>its own task was the enumeration; the open thing (Bring → Klein degeneration) is adjacent.</td>
+</tr>
+<tr>
+<td><code>qou-y2o7</code></td>
+<td><strong>not a violation</strong></td>
+<td><em>"stays open"</em> refers to a <strong>different</strong> bean's A/B/C cost decision.</td>
+</tr>
+<tr>
+<td><code>qou-cp1w</code></td>
+<td><strong>not a violation</strong></td>
+<td>subject was a <code>wb.write()</code> API defect — mechanical, which §13a explicitly permits closing.</td>
+</tr>
+</tbody>
+</table>
+<p>So ~4 of 8 look genuine. <strong>n = 8 is far too small to state a rate</strong>, and the
+honest reading is "the true count is plausibly several tens, not 103 and not 0".
+Anyone continuing this should hand-read a larger sample before quoting any
+percentage — this corpus has repeatedly had an over-flagging estimate quoted as
+a measurement, in both directions.</p>
+<h3>The discriminator, for whoever drains it</h3>
+<p>The signal is <strong>not</strong> whether the body says something is open. It is whether the
+<strong>thing named in the title</strong> is what is open. Three of the four negatives above
+fail on exactly that: the open item is a sibling bean's scope, an adjacent
+question, or a residue of a subject that was itself mechanical. A scan cannot
+make that call — §13a is an agent judgement by construction.</p>
+<h3>What is deliberately NOT done here</h3>
+<p><strong>No bean was reopened.</strong> Reopening 103 beans is a large sweep that changes the
+tracker's shape and starves nothing but also decides nothing; and reopening on a
+keyword match would re-run the exact error §13a exists to prevent, one level up.
+The direction is at least conservative — §13a's default is <em>stay open</em> — but it
+is still a sweep, and it wants scoping.</p>
+<h3>Open question for the author</h3>
+<p>Whether to drain this at all, and how. Options, with what each costs:</p>
+<ul>
+<li><strong>(a) Do nothing.</strong> The 103 keep their <code>completed</code> status. Cost: §13a is
+retroactively unenforced, and a future corpus-grep on any of the ~4-in-8
+genuine ones reads "answered" when the mathematics is open — which is the
+precise failure §13a names. <strong>This is the default if nothing is said.</strong></li>
+<li><strong>(b) Hand-adjudicate the 103.</strong> Cost: a real tranche, ~103 bean bodies read
+by an agent applying the title-vs-body discriminator. Reversible per bean.
+Buys an accurate tracker.</li>
+<li><strong>(c) Reopen all 103 mechanically.</strong> Cheap and <strong>not recommended</strong> — it would
+reopen the ~50 % that are legitimately closed, and the noise lands in the
+§4 idle-backlog policy that reads open beans for signal.</li>
+</ul>
+<p><strong>My judgement, not a finding: (b), and scoped to the <code>likely</code> tier first</strong> —
+a bean whose <em>title</em> is "Prove X" or "GAP: X" while its body says X is open is
+mechanically identifiable and is where the whole risk sits. (a) is a defensible
+place to stop; (c) is not.</p>
+<h2>2026-09-08 — ADJUDICATED. The drainable core is <strong>18</strong>, and it needs no judgement at all</h2>
+<p>The n=8 hand-read above proposed a title-vs-body discriminator. Reading the
+candidates turned up a <strong>better</strong> one, and the number it gives is smaller and
+far harder to argue with.</p>
+<p><strong>The discriminator: does the bean's own body say THIS BEAN is open?</strong> Not
+"something is open" — <em>this bean</em>. That is a self-contradiction against its own
+<code>status: completed</code> field, decidable by reading one sentence, and it requires
+judging no mathematics whatsoever.</p>
+<table>
+<thead>
+<tr>
+<th>bucket</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>candidates (strong open-language, <code>completed</code>)</td>
+<td>103</td>
+</tr>
+<tr>
+<td>sentences asserting <strong>this bean</strong> is open</td>
+<td>20</td>
+</tr>
+<tr>
+<td>— genuine self-contradictions</td>
+<td><strong>18</strong></td>
+</tr>
+<tr>
+<td>— false positives on reading</td>
+<td>2</td>
+</tr>
+<tr>
+<td>rejected by the negation / delegation guard</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The two false positives, and why a machine cannot drop them.</strong> <code>qou-2yrn</code>'s
+<em>"it does not close the conjecture, which remains open"</em> is a correct scope
+note — that bean's subject was a status question ("is <code>res≠0 ⇒ P≠NP</code> a theorem
+or an assumption in the corpus?"), which it answered. <code>qou-b5yi</code> quotes <strong>its
+own closing line</strong> about a <em>different</em> bean (<code>qou-0hdx</code>, since scrapped).</p>
+<p><strong>Four more were caught by guards that the first pass did not have</strong>, and one
+was my own error of exactly the kind this bean is about: <code>qou-1ucq</code> matched on
+<em>"remains open on this bean"</em> when the sentence reads <strong>"Nothing remains open
+on this bean."</strong> — the negation ran in an <code>elif</code> and was shadowed by the match
+it was meant to veto. <code>j7j2</code> and <code>qou-looi</code> say <em>"stays open (bean qou-b2ie)"</em>,
+i.e. the open item is <strong>delegated to another bean</strong>, which is correct practice.
+<code>qou-qb8f</code> says <em>"stays open (NOT this bean's to close)"</em> — it anticipated the
+misreading in its own text.</p>
+<h3>The sharpest case</h3>
+<p><code>qou-8dlq</code> was updated <strong>2026-09-07</strong>, the day <em>after</em> §13a landed, and its body
+cites the rule verbatim — <em>"Bean stays OPEN per owner rule (AGENTS.md 13a): its
+subject is the bridge's tier, which is an open conjecture."</em> — above a
+<code>status: completed</code>. <strong>The rule was applied in the prose and not in the field.</strong></p>
+<p>Two others name the status they should carry and do not have it: <code>qou-j6gb</code>
+(<em>"Bean stays open with status in-progress until the <code>literal</code> count reaches
+0"</em>) and <code>qou-qexu</code> (<em>"the reason this bean is in-progress, not completed"</em>).</p>
+<h3>What was done</h3>
+<p>All 18 set <code>completed</code> → <code>in-progress</code>, each with a note recording that only the
+status field moved. <strong>No finding was revisited and no mathematics was judged</strong> —
+the body already said what the status should be.</p>
+<h3>What was NOT done, and remains the author's call</h3>
+<p>The other <strong>79</strong> candidates are the genuine judgement tier: a bean whose body
+says something <em>adjacent</em> is open (a sibling's scope, a downstream question, a
+residue of a mechanical subject). §13a is an agent judgement there by
+construction, and n=8 gave roughly half genuine — too thin to act on. Draining
+that tier is a real tranche and is still unclaimed.</p>
+<h2>2026-10-10: one confirmed false positive, <code>qou-8p1g</code></h2>
+<p><code>qou-8p1g</code> was reopened on 2026-09-08 because its body says "NOT closing … the open
+question is unchanged". The very next section of the same body is headed "the open
+question is CLOSED" and answers it with a scope-(b) exclusion, backed by a 23/23
+witness. Re-closed, with the evidence appended there. The discriminator should read the
+<strong>last</strong> word a bean has on its own openness, not any paragraph that asserts it, because
+these beans are append-only ledgers and supersession is always by a later section.</p>
+<ul>
+<li><strong>Round 96 (<code>litlfred/qou#8428</code>)</strong>: Advanced in <code>feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1</code> (Commit 1 <code>22d991a251c6bf1bcf86f7ea08f935c2c280b7b3</code>, Commit 2 <code>391eb320415cc99c2e005cd0ffab67710cb6bc1d</code>, probe sha256 <code>94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

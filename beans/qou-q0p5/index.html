@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire? (qou-q0p5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q0p5",
+  "dcterms:title": "q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-21T07:30:00Z",
+  "dcterms:modified": "2026-11-21T07:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c20n/",
+    "dcterms:identifier": "qou-c20n",
+    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md"
+  },
+  "dcterms:description": "Found while draining the q0-anchor refill ratchet (PR #8751, owner request\n2026-11-21). These five witnesses have no top-level `q0Anchor`, so they stay\non the ratchet. Each producer runs, but its re-run records assertion FAILURES\nbecause what the probe measured has since changed upstream. Re-running was\ntherefore NOT committed; the decision is the owner's.\n\n| witness | what fails on re-run | why |\n|---|---|---|\n| `probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe` | 2 of 5 checks (was 1 of 5) | the block's table no longer matches the C-frame gap it was written to expose |\n| `probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe` | check 4 | the producer the table names now emits a witness: the finding was fixed |\n| `qbeta/qbeta-zd-rescore-price` | \"dashboard Q_beta row is the priced z_D figure\" (5.84e8 vs 4.3157e8 ppb) | the dashboard moved to the tower-summed E0 and the nuc11 element after the probe |\n| `probe-k3-selfnormalized-recheck` | crashes: `fr_pullback_k3_test.dim_q` no longer exists | the k3 module was rewritten (`dim_q_mp`, self-normalised denominators); the probe's monkeypatch premise is gone |\n| `qbeta/d1b-published-41-quiver-confirms-node-count` | path fixed by hand -> runs, then C5/C6 fail | library refresh #8515 re-sectioned physrevd108106023; the C61/C81 matrices are now OCR'd as bracket glyphs, so the width scan finds no rows |\n\n## Options (same for each)\n1. **Re-run and commit the failing witness** as the current record, with the\n   producer stamped. Cost: minutes. Risk: five witnesses with `allPassed:\n   false` that record \"this defect has since been fixed\"; the\n   failed-assertion audits will report them.\n2. **Update the probe to the current state** (new assertions, or read the\n   old OCR from git history for d1b-41). Cost: ~30-60 min each. Commits to\n   maintaining probes whose question is answered.\n3. **Retire the probe** (move it under `fsh-guts/deprecated/`, keep the\n   witness as a dated record). Needs an explicit retirement rule for the\n   ratchet, since a baseline must not be widened.\n\nDefault if nothing is decided: nothing changes; the ratchet keeps reporting\nthese five."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-q0p5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-q0p5</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-21T07:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-21T07:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while draining the q0-anchor refill ratchet (PR #8751, owner request
+2026-11-21). These five witnesses have no top-level <code>q0Anchor</code>, so they stay
+on the ratchet. Each producer runs, but its re-run records assertion FAILURES
+because what the probe measured has since changed upstream. Re-running was
+therefore NOT committed; the decision is the owner's.</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>what fails on re-run</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe</code></td>
+<td>2 of 5 checks (was 1 of 5)</td>
+<td>the block's table no longer matches the C-frame gap it was written to expose</td>
+</tr>
+<tr>
+<td><code>probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe</code></td>
+<td>check 4</td>
+<td>the producer the table names now emits a witness: the finding was fixed</td>
+</tr>
+<tr>
+<td><code>qbeta/qbeta-zd-rescore-price</code></td>
+<td>"dashboard Q_beta row is the priced z_D figure" (5.84e8 vs 4.3157e8 ppb)</td>
+<td>the dashboard moved to the tower-summed E0 and the nuc11 element after the probe</td>
+</tr>
+<tr>
+<td><code>probe-k3-selfnormalized-recheck</code></td>
+<td>crashes: <code>fr_pullback_k3_test.dim_q</code> no longer exists</td>
+<td>the k3 module was rewritten (<code>dim_q_mp</code>, self-normalised denominators); the probe's monkeypatch premise is gone</td>
+</tr>
+<tr>
+<td><code>qbeta/d1b-published-41-quiver-confirms-node-count</code></td>
+<td>path fixed by hand -> runs, then C5/C6 fail</td>
+<td>library refresh #8515 re-sectioned physrevd108106023; the C61/C81 matrices are now OCR'd as bracket glyphs, so the width scan finds no rows</td>
+</tr>
+</tbody>
+</table>
+<h2>Options (same for each)</h2>
+<ol>
+<li><strong>Re-run and commit the failing witness</strong> as the current record, with the
+producer stamped. Cost: minutes. Risk: five witnesses with <code>allPassed: false</code> that record "this defect has since been fixed"; the
+failed-assertion audits will report them.</li>
+<li><strong>Update the probe to the current state</strong> (new assertions, or read the
+old OCR from git history for d1b-41). Cost: ~30-60 min each. Commits to
+maintaining probes whose question is answered.</li>
+<li><strong>Retire the probe</strong> (move it under <code>fsh-guts/deprecated/</code>, keep the
+witness as a dated record). Needs an explicit retirement rule for the
+ratchet, since a baseline must not be widened.</li>
+</ol>
+<p>Default if nothing is decided: nothing changes; the ratchet keeps reporting
+these five.</p>
+
+</section>
+</body>
+</html>

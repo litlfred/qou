@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2e7j",
+  "dcterms:title": "flavor-split-substrate: I2 fate-of-predecessor + wire thin canonical probe",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:11:12Z",
+  "dcterms:modified": "2026-07-06T04:16:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2e7j--flavor-split-substrate-i2-fate-of-predecessor-wire.md"
+  },
+  "dcterms:description": "Canonical=closed_form_tau_M(bring_color_weighted)/flavor_split_subleading(q). Write thin probe, assert delta=(m_n-m_p)/M_N~1.376e-3. Agent B unfinished (session limit)."
+}

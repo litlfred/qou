@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fallback: retire L as a binding energy and say what it is instead (qou-qnqf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qnqf",
+  "dcterms:title": "Fallback: retire L as a binding energy and say what it is instead",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T06:48:04Z",
+  "dcterms:modified": "2026-10-10T07:02:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qnqf--fallback-retire-l-as-a-binding-energy-and-say-what.md"
+  },
+  "dcterms:description": "**FALLBACK / cleanup.** Opened 2026-09-04. Not a repair — a retraction, held in\nreserve for when the repairs are exhausted.\n\n`L = log(tr_free / tr_bonded)` reads naturally as a free-energy difference if the\nMarkov trace is a partition function, so `B = alpha L` is an interpretive\nidentification, not a derivation. `qou-mu1h` showed it produces the wrong\ntwo-body ordering; the convexity result showed no monotone reinterpretation\nrescues it, since `B` remains a sum of per-type constants and therefore convex in\n`Z` with its maximum at an endpoint. Flipping the sign only moves the maximum\nfrom `Z = 0` to `Z = A`.\n\nSo the live question is not what `L` should be rescaled to, but whether `L` is a\nbinding channel at all.\n\n**The corpus's own numbers already point this way.** `magic-A-binding-formula`\ngives `4He` at `29.956` against `28.296`, a miss of `+5.9%`. The bond chain gives\n`8.68`, a miss of `-69%`. The exposition's binding predictions do not use `L`;\noutside the two blocks written during the `qou-m3sh` arc, nothing in `content/`\nreferences the bond constants at all.\n\n- [x] **Answered: a free-energy difference.** Free energy of bond formation? A\n      topological cost? It is a real, exactly-computable, convention-D-canonical\n      quantity and it should be named correctly rather than quietly dropped.\n- [x] **Inventoried:** 80 Python files, 61 probes, 31 witnesses, 6 exposition blocks.\n- [ ] Decide the fate of `B_sym` and the `t7qv` / `qou-brng` arc's numbers.\n\n\n## Worked 2026-09-04 — audit `docs/audits/2026-09-04-what-L-is-and-what-retiring-it-would-cost.md`\n\n**What `L` is.** The Markov trace under convention D is a state sum: the Wenzl\nweights `w+ = 0.752702113`, `w- = 0.247297887` sum to exactly 1 and are both\npositive, so they are a genuine probability on the two `H_2` Wedderburn blocks,\nand `tr_2(sigma + d) = E_w[lambda + d] = z + d` with `lambda` the block\neigenvalue of `sigma` (`q` on `(2)`, `-1/q` on `(1,1)`). Reproduces all three\nbond constants exactly. Since `qou-m3sh` proved the chain trace is exactly the\nproduct of these factors, `L = log(Z_free / Z_bonded)` is **a free-energy\ndifference in the standard sense**, dimensionless, per-interface additive, and\npositive because every `z + d` lies in `(0,1)`.\n\nCaveat recorded: the observable is SIGNED (the `(1,1)` eigenvalue is negative),\nso it is a free energy over a quasi-probability. The sign is the\n`sigma`/`sigma^-1` split, i.e. the p/n distinction itself — which is why the\nJensen intuitions in `qou-mu1h` needed checking rather than assuming.\n\n**What retiring it would cost.** 80 Python files, 61 of them probes, 31 witness\nJSONs, 6 exposition blocks. Not a small cleanup — this bean was proposed as the\nhonest option and the inventory says it is also the expensive one.\n\n**But the expense is avoidable.** Retiring the INTERPRETATION is not retiring\nthe QUANTITY. `L` stays a correct free energy in all 80 files; only \"and this is\nthe binding energy\" is in question. Minimal honest action is a re-labelling:\nkeep every computation, mark the `B = alpha L` identification as an open\ninterpretation in the six exposition blocks and wherever a probe compares\n`alpha L` to AME, and leave the numbers standing.\n\n- [x] **Done (owner decision Q2, 2026-09-05).** One canonical block,\n      `rem:bond-log-ratio-is-a-free-energy`, wired into\n      `sec:canonical-closure-as-link`: states that `L` is a free-energy\n      difference over the Markov state sum (with the signed-observable caveat\n      and the three closed forms), and marks `B = alpha L` as an open\n      interpretation with the evidence against it — the A=2 ordering, the\n      no-valley result, and the 31 % of helium-4. The two blocks that present\n      the bond constants (`rem:canonical-trace-factorises-over-chain`,\n      `rem:pn-bond-cannot-be-extremal`) now point at it rather than each\n      restating the caveat. Validation clean.\n\n      Nothing retracted, no number moved: every `L` in the corpus stands as a\n      correct free energy. The block also records that the corpus's working\n      binding route is a different one — the Layer-1 canonical `|tr_M(q_0)|`\n      table, reaching -0.16 % to +5.87 % on D, T, 3He and 4He.\n\n## ANSWERED (2026-09-05): the free-energy reading cannot supply the identification, and the reason is prior to every miss\n\nProbe: `the_free_energy_reading_has_no_energy_spectrum_probe.py`, 6/6.\nLean: `QOU.Mass.FreeEnergyReadingIsSigned`, 11 theorems, sorry-free.\n\nThis bean asked \"whether `L` is a binding channel at all\", and the evidence so\nfar was three **misses** — the `A=2` ordering, no valley of stability, `31 %` at\n`4He`. Misses are evidence about a formula. There is a prior fact about the\n*reading*, and it is an identity in `q`, not a measurement at `q₀`.\n\n### The state sum has a negative summand, always\n\nA free energy is `-kT log Z` with `Z` a sum of **positive** Boltzmann factors.\nThat positivity is what makes `F` a Legendre transform, hence what gives it a `U`\nand an `S` at all. Here the two `H₂` blocks carry eigenvalues `q` and `-q⁻¹`:\n\n    bond    lambda_+ + d         lambda_- + d          z + d\n    pp    1.10997858275138   **-0.90091828395574**   0.61268803714647\n    pn    1.00552033498165   **-1.00537653172547**   0.50822978937674\n    nn    0.90091828395574   **-1.10997858275138**   0.40362773835083\n\n**Every `lambda_- + d` is negative.** Positivity would need `d > 1/q > 0`, and\nthe algebra's letters are `d ∈ {0, -h/2, d_pn, -h}`, all `≤ 0` — so the required\noffset is not merely outside the range, it is **on the other side of zero from\nall of it**, for every `q > 0`. Same shape as \"no interface offset can close the\ngap\", and general in `q` rather than pinned at `q₀`.\n\nHence no real `E_-` has `exp(-E_-) = -q⁻¹ + d`: `exp` is positive and the factor\nis not. **The `(1,1)` block has no energy.** So there is no `U` and no `S` for\n`alpha L` to be or to differ from, and the step \"this free energy is the binding\nenergy\" has nothing to stand on. The three misses are downstream of this, not\nindependent of it.\n\n### This bean's expensive option is not needed, exactly as it predicted\n\nThe bean already recorded \"retiring the INTERPRETATION is not retiring the\nQUANTITY\", and the algebra makes that precise: the total `z + d` stays positive\nbecause the `(2)` block outweighs the `(1,1)` block, so `L` is real, exact and\nconvention-D canonical in all 80 files. **No number moves.** The free-energy\n*description* is also correct — the block already says \"a signed observable over\na quasi-probability\", which is a legitimate object. What goes is the sentence\nafter it.\n\n### Scope, stated tightly\n\nThis does NOT show `alpha L` is not the binding energy by some other route. It\nshows the reading that motivated the identification cannot supply it. The claim\nstays open as a claim; what is settled is that this is not the reason for it.\n\n### A conditional corollary I am NOT asserting\n\nIf one grants `kT = alpha` (the only temperature candidate, since `L` is\ndimensionless \"in units of `kT`\" and `B = alpha L`) and applies Gibbs-Helmholtz\nalong the `q`-curve, the internal energy comes out ~0: `4He` gives `U = -0.0395`\nagainst `F = 8.6817`, i.e. the whole thing is `-TS`. **My own objection: varying\n`q` changes the block eigenvalues as well as the scale, so `q` is not a pure\ntemperature and this is not the textbook identity.** Recorded as indicative, kept\nout of the probe's checks and the block. The finding needs no temperature.\n\n### A detail the algebra hands over\n\nFor `pn` the two block factors nearly cancel:\n`(λ₊+d) + (λ₋+d) = h + 2d_pn = h·δ/2 = 1.4380325618674e-4` exactly. The interface\nthe binding arc turns on is the near-null vector of the **unweighted** block sum\nand survives in `z+d` only because `w₊ ≠ w₋`. The same letter is the near-null\nvector of the `w̃` family the nuclear-jet level uses (`qou-gpb5`) — same algebra,\ntwo different weight families, one distinguished letter.\n\n- [x] Whether `L` is a binding channel at all — **the free-energy reading is not\n      the channel, and cannot be.** `L` and every number from it stand.\n- [ ] Decide the fate of `B_sym` and the `t7qv` / `qou-brng` arc's numbers.\n      Unchanged by this: those numbers are `L`-derived and `L` is untouched; what\n      needs revisiting is any prose calling them binding energies *because* `L`\n      is a free energy.\n\n## The prose sweep: DONE, and it found a defect en route (2026-09-05)\n\nThe remaining item was \"decide the fate of `B_sym` and the `t7qv`/`qou-brng`\nnumbers\". Scoped by finding every block that co-occurs \"free energy\" and\n\"binding\", then reading each rather than bulk-editing.\n\n### The sweep's actual finding: less to fix than expected\n\n- **`QOU.BraidKnot.BsymLinearChain` needs nothing but a naming note.** `L : Bond\n  → R` is an abstract parameter over a generic ring; every theorem is a statement\n  about sums of whatever `L` is. Its line 8 already said `B_sym = α·ln(tr_free/\n  tr_atom)` is \"a definition + empirical claim\". That hedge is now backed by a\n  result. **No number recomputes** — the `t7qv`/`qou-brng` figures are `L`-derived\n  and `L` stands.\n- **`rem:markov-trace-gibbs-free-energy` is the one block that makes the\n  inference**, and it makes it explicitly: the Markov trace \"occupies the\n  partition function slot\", \"energy and information appear Legendre-dual\". It was\n  already careful about ONE prerequisite — reading `E_0` as a finite temperature\n  \"requires naming the dynamics ... which the framework does not supply\" — and\n  silent about the second. Positivity is the second, and it fails. Caveat added.\n- **`brunnian-binding-channel` deliberately left alone.** Its \"free energy\" is\n  `log` of a multiplicative amplitude via the archimedean functor `τ = log`,\n  separately proved (`QOU.Mass.ArchimedeanTraceBridge`, sorry-free). Different\n  usage; my result does not bite there and asserting it would be the overreach\n  this session has been correcting.\n- `mba-step03-markov-trace` mentions only a witness filename. Nothing to do.\n\n### A separate defect found while reading: a PUBLISHED WRONG READOUT\n\n`thm:markov-trace-factorization` published\n\n    Vhat_i(q) = z * (M_i)_11 + (M_i)_21\n\nwhich is the readout of the **deprecated**\n`computations/_deprecated/transfer_matrix_symbolic.py`, not the live one.\nMeasured against the Lean-proved `twoStrandTrace_eq` on a one-crossing matrix:\n\n    bond      z + d        published        corrected (z*(M)_21 + (M)_22)\n    pp    0.612688037146  1.128088744114   0.612688037146\n    nn    0.403627738351  1.000000000000   0.403627738351\n    pn    0.508229789377  1.064088425325   0.508229789377\n\nThe corrected readout reproduces `z + d` exactly; the published one misses every\nbond and is not even monotone in `d`. The factorisation statement itself is\nunaffected — what was wrong is the recipe for reading `(a_i, b_i)` off `M_i`.\n\n**This is the same readout that produced `1.128089` in a retracted test earlier\nin this arc**, already documented as a trap in\n`no_within_generator_noncommutativity_probe.py`. The trap was recorded in a probe\nand left standing in a theorem block. Fixed, and the block's correction table is\nnow witnessed by that probe (new §1b, 7/7) rather than resting on an ad-hoc run —\na published figure needs a check behind it.\n\n- [x] Decide the fate of `B_sym` and the `t7qv`/`qou-brng` numbers. **Nothing\n      recomputes; only the word \"binding\" was on loan, and it is now annotated.**\n\n## 🛑 CORRECTION to my own note above: the pn near-cancellation is ONE fact, not two\n\nThe entry above says the `pn` letter is \"the near-null vector of the `w̃` family\nthe nuclear-jet level uses (`qou-gpb5`) — same algebra, **two different weight\nfamilies, one distinguished letter**\". The last clause is wrong, and measured\n(probe §5, 8/8):\n\n- **`w̃` is uniform on `H_2`** — both blocks there are the one-dimensional reps,\n  `d_q = 1`, so `w̃ = 1/[2]_q!` on each. Hence \"null vector of `w̃`\" and \"null\n  vector of the *unweighted* block sum\" are the **same statement** on two\n  strands, not two families agreeing. `w̃` is not uniform at `H_3`\n  (`0.1634, 0.6607, 0.1634`) or `H_4`, so nothing generalises.\n- **`d_pn` is the average by construction**: `d_pn = -h/2 + h·δ/4`, verified\n  `d_pn + h/2 = h·δ/4` exactly. So `h + 2·d_pn = h·δ/2` is *forced*, and would be\n  exactly `0` at the colour-blind `-h/2`.\n\nSo the near-cancellation is **definitional** — the pn offset is defined as the\naverage of the other two, read through a measure that happens to be uniform only\nat `H_2`. Not structure, not a coincidence between families, and not worth\nchasing. I flagged it as \"more interesting but more speculative\"; it was neither.\n\nThe statement in `rem:bond-log-ratio-is-a-free-energy` is unaffected — it says\n\"near-null vector of the unweighted block sum ... survives in `z+d` only because\n`w₊ ≠ w₋`\", which is correct as written.\n\n\n## 2026-10-10 — completed (survey for epic `qou-d8c7`, issue litlfred/qou#7547)\n\nThe question this bean held in reserve was answered on 2026-09-05 (section \"ANSWERED\": the free-energy reading cannot supply the binding identification), and the follow-on prose sweep is recorded as done the same day. Nothing in the body is still pending. The negative is listed under \"Tried, failed (structural)\" in the epic's catalogue; the kT question it touches stays open in `qou-892m`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-qnqf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Fallback: retire L as a binding energy and say what it is instead</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qnqf--fallback-retire-l-as-a-binding-energy-and-say-what.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qnqf--fallback-retire-l-as-a-binding-energy-and-say-what.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-qnqf</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T06:48:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-10T07:02:44Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>FALLBACK / cleanup.</strong> Opened 2026-09-04. Not a repair — a retraction, held in
+reserve for when the repairs are exhausted.</p>
+<p><code>L = log(tr_free / tr_bonded)</code> reads naturally as a free-energy difference if the
+Markov trace is a partition function, so <code>B = alpha L</code> is an interpretive
+identification, not a derivation. <code>qou-mu1h</code> showed it produces the wrong
+two-body ordering; the convexity result showed no monotone reinterpretation
+rescues it, since <code>B</code> remains a sum of per-type constants and therefore convex in
+<code>Z</code> with its maximum at an endpoint. Flipping the sign only moves the maximum
+from <code>Z = 0</code> to <code>Z = A</code>.</p>
+<p>So the live question is not what <code>L</code> should be rescaled to, but whether <code>L</code> is a
+binding channel at all.</p>
+<p><strong>The corpus's own numbers already point this way.</strong> <code>magic-A-binding-formula</code>
+gives <code>4He</code> at <code>29.956</code> against <code>28.296</code>, a miss of <code>+5.9%</code>. The bond chain gives
+<code>8.68</code>, a miss of <code>-69%</code>. The exposition's binding predictions do not use <code>L</code>;
+outside the two blocks written during the <code>qou-m3sh</code> arc, nothing in <code>content/</code>
+references the bond constants at all.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>Answered: a free-energy difference.</strong> Free energy of bond formation? A
+topological cost? It is a real, exactly-computable, convention-D-canonical
+quantity and it should be named correctly rather than quietly dropped.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>Inventoried:</strong> 80 Python files, 61 probes, 31 witnesses, 6 exposition blocks.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide the fate of <code>B_sym</code> and the <code>t7qv</code> / <code>qou-brng</code> arc's numbers.</li>
+</ul>
+<h2>Worked 2026-09-04 — audit <code>docs/audits/2026-09-04-what-L-is-and-what-retiring-it-would-cost.md</code></h2>
+<p><strong>What <code>L</code> is.</strong> The Markov trace under convention D is a state sum: the Wenzl
+weights <code>w+ = 0.752702113</code>, <code>w- = 0.247297887</code> sum to exactly 1 and are both
+positive, so they are a genuine probability on the two <code>H_2</code> Wedderburn blocks,
+and <code>tr_2(sigma + d) = E_w[lambda + d] = z + d</code> with <code>lambda</code> the block
+eigenvalue of <code>sigma</code> (<code>q</code> on <code>(2)</code>, <code>-1/q</code> on <code>(1,1)</code>). Reproduces all three
+bond constants exactly. Since <code>qou-m3sh</code> proved the chain trace is exactly the
+product of these factors, <code>L = log(Z_free / Z_bonded)</code> is <strong>a free-energy
+difference in the standard sense</strong>, dimensionless, per-interface additive, and
+positive because every <code>z + d</code> lies in <code>(0,1)</code>.</p>
+<p>Caveat recorded: the observable is SIGNED (the <code>(1,1)</code> eigenvalue is negative),
+so it is a free energy over a quasi-probability. The sign is the
+<code>sigma</code>/<code>sigma^-1</code> split, i.e. the p/n distinction itself — which is why the
+Jensen intuitions in <code>qou-mu1h</code> needed checking rather than assuming.</p>
+<p><strong>What retiring it would cost.</strong> 80 Python files, 61 of them probes, 31 witness
+JSONs, 6 exposition blocks. Not a small cleanup — this bean was proposed as the
+honest option and the inventory says it is also the expensive one.</p>
+<p><strong>But the expense is avoidable.</strong> Retiring the INTERPRETATION is not retiring
+the QUANTITY. <code>L</code> stays a correct free energy in all 80 files; only "and this is
+the binding energy" is in question. Minimal honest action is a re-labelling:
+keep every computation, mark the <code>B = alpha L</code> identification as an open
+interpretation in the six exposition blocks and wherever a probe compares
+<code>alpha L</code> to AME, and leave the numbers standing.</p>
+<ul class="contains-task-list">
+<li class="task-list-item">
+<p><input type="checkbox" checked disabled> <strong>Done (owner decision Q2, 2026-09-05).</strong> One canonical block,
+<code>rem:bond-log-ratio-is-a-free-energy</code>, wired into
+<code>sec:canonical-closure-as-link</code>: states that <code>L</code> is a free-energy
+difference over the Markov state sum (with the signed-observable caveat
+and the three closed forms), and marks <code>B = alpha L</code> as an open
+interpretation with the evidence against it — the A=2 ordering, the
+no-valley result, and the 31 % of helium-4. The two blocks that present
+the bond constants (<code>rem:canonical-trace-factorises-over-chain</code>,
+<code>rem:pn-bond-cannot-be-extremal</code>) now point at it rather than each
+restating the caveat. Validation clean.</p>
+<pre><code>Nothing retracted, no number moved: every `L` in the corpus stands as a
+correct free energy. The block also records that the corpus's working
+binding route is a different one — the Layer-1 canonical `|tr_M(q_0)|`
+table, reaching -0.16 % to +5.87 % on D, T, 3He and 4He.
+</code></pre>
+</li>
+</ul>
+<h2>ANSWERED (2026-09-05): the free-energy reading cannot supply the identification, and the reason is prior to every miss</h2>
+<p>Probe: <code>the_free_energy_reading_has_no_energy_spectrum_probe.py</code>, 6/6.
+Lean: <code>QOU.Mass.FreeEnergyReadingIsSigned</code>, 11 theorems, sorry-free.</p>
+<p>This bean asked "whether <code>L</code> is a binding channel at all", and the evidence so
+far was three <strong>misses</strong> — the <code>A=2</code> ordering, no valley of stability, <code>31 %</code> at
+<code>4He</code>. Misses are evidence about a formula. There is a prior fact about the
+<em>reading</em>, and it is an identity in <code>q</code>, not a measurement at <code>q₀</code>.</p>
+<h3>The state sum has a negative summand, always</h3>
+<p>A free energy is <code>-kT log Z</code> with <code>Z</code> a sum of <strong>positive</strong> Boltzmann factors.
+That positivity is what makes <code>F</code> a Legendre transform, hence what gives it a <code>U</code>
+and an <code>S</code> at all. Here the two <code>H₂</code> blocks carry eigenvalues <code>q</code> and <code>-q⁻¹</code>:</p>
+<pre><code>bond    lambda_+ + d         lambda_- + d          z + d
+pp    1.10997858275138   **-0.90091828395574**   0.61268803714647
+pn    1.00552033498165   **-1.00537653172547**   0.50822978937674
+nn    0.90091828395574   **-1.10997858275138**   0.40362773835083
+</code></pre>
+<p><strong>Every <code>lambda_- + d</code> is negative.</strong> Positivity would need <code>d > 1/q > 0</code>, and
+the algebra's letters are <code>d ∈ {0, -h/2, d_pn, -h}</code>, all <code>≤ 0</code> — so the required
+offset is not merely outside the range, it is <strong>on the other side of zero from
+all of it</strong>, for every <code>q > 0</code>. Same shape as "no interface offset can close the
+gap", and general in <code>q</code> rather than pinned at <code>q₀</code>.</p>
+<p>Hence no real <code>E_-</code> has <code>exp(-E_-) = -q⁻¹ + d</code>: <code>exp</code> is positive and the factor
+is not. <strong>The <code>(1,1)</code> block has no energy.</strong> So there is no <code>U</code> and no <code>S</code> for
+<code>alpha L</code> to be or to differ from, and the step "this free energy is the binding
+energy" has nothing to stand on. The three misses are downstream of this, not
+independent of it.</p>
+<h3>This bean's expensive option is not needed, exactly as it predicted</h3>
+<p>The bean already recorded "retiring the INTERPRETATION is not retiring the
+QUANTITY", and the algebra makes that precise: the total <code>z + d</code> stays positive
+because the <code>(2)</code> block outweighs the <code>(1,1)</code> block, so <code>L</code> is real, exact and
+convention-D canonical in all 80 files. <strong>No number moves.</strong> The free-energy
+<em>description</em> is also correct — the block already says "a signed observable over
+a quasi-probability", which is a legitimate object. What goes is the sentence
+after it.</p>
+<h3>Scope, stated tightly</h3>
+<p>This does NOT show <code>alpha L</code> is not the binding energy by some other route. It
+shows the reading that motivated the identification cannot supply it. The claim
+stays open as a claim; what is settled is that this is not the reason for it.</p>
+<h3>A conditional corollary I am NOT asserting</h3>
+<p>If one grants <code>kT = alpha</code> (the only temperature candidate, since <code>L</code> is
+dimensionless "in units of <code>kT</code>" and <code>B = alpha L</code>) and applies Gibbs-Helmholtz
+along the <code>q</code>-curve, the internal energy comes out ~0: <code>4He</code> gives <code>U = -0.0395</code>
+against <code>F = 8.6817</code>, i.e. the whole thing is <code>-TS</code>. <strong>My own objection: varying
+<code>q</code> changes the block eigenvalues as well as the scale, so <code>q</code> is not a pure
+temperature and this is not the textbook identity.</strong> Recorded as indicative, kept
+out of the probe's checks and the block. The finding needs no temperature.</p>
+<h3>A detail the algebra hands over</h3>
+<p>For <code>pn</code> the two block factors nearly cancel:
+<code>(λ₊+d) + (λ₋+d) = h + 2d_pn = h·δ/2 = 1.4380325618674e-4</code> exactly. The interface
+the binding arc turns on is the near-null vector of the <strong>unweighted</strong> block sum
+and survives in <code>z+d</code> only because <code>w₊ ≠ w₋</code>. The same letter is the near-null
+vector of the <code>w̃</code> family the nuclear-jet level uses (<code>qou-gpb5</code>) — same algebra,
+two different weight families, one distinguished letter.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Whether <code>L</code> is a binding channel at all — <strong>the free-energy reading is not
+the channel, and cannot be.</strong> <code>L</code> and every number from it stand.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide the fate of <code>B_sym</code> and the <code>t7qv</code> / <code>qou-brng</code> arc's numbers.
+Unchanged by this: those numbers are <code>L</code>-derived and <code>L</code> is untouched; what
+needs revisiting is any prose calling them binding energies <em>because</em> <code>L</code>
+is a free energy.</li>
+</ul>
+<h2>The prose sweep: DONE, and it found a defect en route (2026-09-05)</h2>
+<p>The remaining item was "decide the fate of <code>B_sym</code> and the <code>t7qv</code>/<code>qou-brng</code>
+numbers". Scoped by finding every block that co-occurs "free energy" and
+"binding", then reading each rather than bulk-editing.</p>
+<h3>The sweep's actual finding: less to fix than expected</h3>
+<ul>
+<li><strong><code>QOU.BraidKnot.BsymLinearChain</code> needs nothing but a naming note.</strong> <code>L : Bond → R</code> is an abstract parameter over a generic ring; every theorem is a statement
+about sums of whatever <code>L</code> is. Its line 8 already said <code>B_sym = α·ln(tr_free/ tr_atom)</code> is "a definition + empirical claim". That hedge is now backed by a
+result. <strong>No number recomputes</strong> — the <code>t7qv</code>/<code>qou-brng</code> figures are <code>L</code>-derived
+and <code>L</code> stands.</li>
+<li><strong><code>rem:markov-trace-gibbs-free-energy</code> is the one block that makes the
+inference</strong>, and it makes it explicitly: the Markov trace "occupies the
+partition function slot", "energy and information appear Legendre-dual". It was
+already careful about ONE prerequisite — reading <code>E_0</code> as a finite temperature
+"requires naming the dynamics ... which the framework does not supply" — and
+silent about the second. Positivity is the second, and it fails. Caveat added.</li>
+<li><strong><code>brunnian-binding-channel</code> deliberately left alone.</strong> Its "free energy" is
+<code>log</code> of a multiplicative amplitude via the archimedean functor <code>τ = log</code>,
+separately proved (<code>QOU.Mass.ArchimedeanTraceBridge</code>, sorry-free). Different
+usage; my result does not bite there and asserting it would be the overreach
+this session has been correcting.</li>
+<li><code>mba-step03-markov-trace</code> mentions only a witness filename. Nothing to do.</li>
+</ul>
+<h3>A separate defect found while reading: a PUBLISHED WRONG READOUT</h3>
+<p><code>thm:markov-trace-factorization</code> published</p>
+<pre><code>Vhat_i(q) = z * (M_i)_11 + (M_i)_21
+</code></pre>
+<p>which is the readout of the <strong>deprecated</strong>
+<code>computations/_deprecated/transfer_matrix_symbolic.py</code>, not the live one.
+Measured against the Lean-proved <code>twoStrandTrace_eq</code> on a one-crossing matrix:</p>
+<pre><code>bond      z + d        published        corrected (z*(M)_21 + (M)_22)
+pp    0.612688037146  1.128088744114   0.612688037146
+nn    0.403627738351  1.000000000000   0.403627738351
+pn    0.508229789377  1.064088425325   0.508229789377
+</code></pre>
+<p>The corrected readout reproduces <code>z + d</code> exactly; the published one misses every
+bond and is not even monotone in <code>d</code>. The factorisation statement itself is
+unaffected — what was wrong is the recipe for reading <code>(a_i, b_i)</code> off <code>M_i</code>.</p>
+<p><strong>This is the same readout that produced <code>1.128089</code> in a retracted test earlier
+in this arc</strong>, already documented as a trap in
+<code>no_within_generator_noncommutativity_probe.py</code>. The trap was recorded in a probe
+and left standing in a theorem block. Fixed, and the block's correction table is
+now witnessed by that probe (new §1b, 7/7) rather than resting on an ad-hoc run —
+a published figure needs a check behind it.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Decide the fate of <code>B_sym</code> and the <code>t7qv</code>/<code>qou-brng</code> numbers. <strong>Nothing
+recomputes; only the word "binding" was on loan, and it is now annotated.</strong></li>
+</ul>
+<h2>🛑 CORRECTION to my own note above: the pn near-cancellation is ONE fact, not two</h2>
+<p>The entry above says the <code>pn</code> letter is "the near-null vector of the <code>w̃</code> family
+the nuclear-jet level uses (<code>qou-gpb5</code>) — same algebra, <strong>two different weight
+families, one distinguished letter</strong>". The last clause is wrong, and measured
+(probe §5, 8/8):</p>
+<ul>
+<li><strong><code>w̃</code> is uniform on <code>H_2</code></strong> — both blocks there are the one-dimensional reps,
+<code>d_q = 1</code>, so <code>w̃ = 1/[2]_q!</code> on each. Hence "null vector of <code>w̃</code>" and "null
+vector of the <em>unweighted</em> block sum" are the <strong>same statement</strong> on two
+strands, not two families agreeing. <code>w̃</code> is not uniform at <code>H_3</code>
+(<code>0.1634, 0.6607, 0.1634</code>) or <code>H_4</code>, so nothing generalises.</li>
+<li><strong><code>d_pn</code> is the average by construction</strong>: <code>d_pn = -h/2 + h·δ/4</code>, verified
+<code>d_pn + h/2 = h·δ/4</code> exactly. So <code>h + 2·d_pn = h·δ/2</code> is <em>forced</em>, and would be
+exactly <code>0</code> at the colour-blind <code>-h/2</code>.</li>
+</ul>
+<p>So the near-cancellation is <strong>definitional</strong> — the pn offset is defined as the
+average of the other two, read through a measure that happens to be uniform only
+at <code>H_2</code>. Not structure, not a coincidence between families, and not worth
+chasing. I flagged it as "more interesting but more speculative"; it was neither.</p>
+<p>The statement in <code>rem:bond-log-ratio-is-a-free-energy</code> is unaffected — it says
+"near-null vector of the unweighted block sum ... survives in <code>z+d</code> only because
+<code>w₊ ≠ w₋</code>", which is correct as written.</p>
+<h2>2026-10-10 — completed (survey for epic <code>qou-d8c7</code>, issue litlfred/qou#7547)</h2>
+<p>The question this bean held in reserve was answered on 2026-09-05 (section "ANSWERED": the free-energy reading cannot supply the binding identification), and the follow-on prose sweep is recorded as done the same day. Nothing in the body is still pending. The negative is listed under "Tried, failed (structural)" in the epic's catalogue; the kT question it touches stays open in <code>qou-892m</code>.</p>
+
+</section>
+</body>
+</html>

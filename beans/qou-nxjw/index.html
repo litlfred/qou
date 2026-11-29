@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6: redo toroidal-harmonics-delta-lambda in convention D (qou-nxjw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nxjw",
+  "dcterms:title": "M6: redo toroidal-harmonics-delta-lambda in convention D",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:58:08Z",
+  "dcterms:modified": "2026-11-20T09:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d8c7/",
+    "dcterms:identifier": "qou-d8c7",
+    "dcterms:title": "Mass endomorphism"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxjw--m6-redo-toroidal-harmonics-delta-lambda-in-convent.md"
+  },
+  "dcterms:description": "mass-theory/toroidal-harmonics-delta-lambda.md:12 sets z = sqrt(q)/(1+q), w = z^2 (1 user). Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.\n\n\n2026-10-10: redone in D on PR #7562 (subagent, reviewed). The C identity w=z^2=1/(2(cosh eta+1)) fails under D (sympy). z_D^2 gives x=0.332<1, no toroidal reading. Bar-invariant w = z_D z_- = 1/[2]_q^2 = 1/(2(cosh 2eta+1)) gives x = cosh 2eta. Golden-ratio 0.12% near-match does not survive (x=3/2 lands 14.7% below c_lambda^exp, which is itself circular). OPEN: whether z_D z_- is the right variable; link to the z-recursion never established. Also: ToroidalHarmonicsBasis.lean x_of_w docstring and computations/qbeta/toroidal_harmonics.py (C comments, scipy float64 lpmv) not edited. Stays open.\n\n2026-10-10 (branch claude/toroidal-harmonics-d-cleanup-2026-10-10): leftovers done. (1) ToroidalHarmonicsBasis.lean: only the x_of_w / ToroidalMarkovWOperator DOCSTRINGS encoded C; every Lean statement is the convention-neutral change of variables x=1/(2w)-1, so no math changed. lean-direct -DautoImplicit=false exit 0. (2) toroidal_harmonics.py: scipy lpmv -> mpmath.legenp at dps 50, C comments -> D, adds a symbolic D check (w=z z_- gives x=cosh 2eta exactly; w=z^2 residual nonzero). No witness exists. mpmath reproduces the old scipy numbers (golden-C ratio 0.944649, x*=1.120643), and the D anchors match the .md (golden x=3/2 ratio 0.804485, -14.73%; substrate x=1.021853 ratio 0.989206, +4.84%; D inversion q*=1.27532 / 0.78411). FINDING on the open question (sympy-checked, not Lean): z_D z_- = z_C(q^2)^2 and z_D = q^2 z_C(q^2), i.e. sqrt(w)=1/[2]_q is the C Markov parameter at q^2. Hence sqrt(w) = sum_n a_n (q^2-1)^n with a_n = markovParamCoeff (the proved 3-term recursion is just the Taylor series of sqrt(t)/(1+t) at t=1, so this is a substitution identity, not a D derivation). But the corpus already classes that recursion as a C-frame fact (docs/audits/2026-09-06-convention-c-excision-and-c-conditional-gates.md L164/L179: z_D leaves a nonzero residual in its ODE); z_D's own ODE in t=q-1 is (1+t)(t^2+2t+2) z' = (t^2+2t+4) z, a different recursion, not in the corpus. Also sqrt(2w)=(1+x)^{-1/2} is NOT a solution of the n=0 toroidal Legendre equation (residual 1/(2(x+1)^{3/2})), so the w-ODE does not make the loop value a toroidal harmonic. Whether z z_- is THE right variable is a selection question that no corpus artifact decides; left open. Not closeable.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)\n\nClaim released. The D redo and cleanup landed (#7562, #7617 merged). Open: whether w = z_D·z_− is the right variable. That is a selection question no corpus artifact decides, so it is left for the owner."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-nxjw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>M6: redo toroidal-harmonics-delta-lambda in convention D</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxjw--m6-redo-toroidal-harmonics-delta-lambda-in-convent.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nxjw--m6-redo-toroidal-harmonics-delta-lambda-in-convent.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-nxjw</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T08:58:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T09:30:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>mass-theory/toroidal-harmonics-delta-lambda.md:12 sets z = sqrt(q)/(1+q), w = z^2 (1 user). Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.</p>
+<p>2026-10-10: redone in D on PR #7562 (subagent, reviewed). The C identity w=z^2=1/(2(cosh eta+1)) fails under D (sympy). z_D^2 gives x=0.332&#x3C;1, no toroidal reading. Bar-invariant w = z_D z_- = 1/[2]<em>q^2 = 1/(2(cosh 2eta+1)) gives x = cosh 2eta. Golden-ratio 0.12% near-match does not survive (x=3/2 lands 14.7% below c_lambda^exp, which is itself circular). OPEN: whether z_D z</em>- is the right variable; link to the z-recursion never established. Also: ToroidalHarmonicsBasis.lean x_of_w docstring and computations/qbeta/toroidal_harmonics.py (C comments, scipy float64 lpmv) not edited. Stays open.</p>
+<p>2026-10-10 (branch claude/toroidal-harmonics-d-cleanup-2026-10-10): leftovers done. (1) ToroidalHarmonicsBasis.lean: only the x_of_w / ToroidalMarkovWOperator DOCSTRINGS encoded C; every Lean statement is the convention-neutral change of variables x=1/(2w)-1, so no math changed. lean-direct -DautoImplicit=false exit 0. (2) toroidal_harmonics.py: scipy lpmv -> mpmath.legenp at dps 50, C comments -> D, adds a symbolic D check (w=z z_- gives x=cosh 2eta exactly; w=z^2 residual nonzero). No witness exists. mpmath reproduces the old scipy numbers (golden-C ratio 0.944649, x*=1.120643), and the D anchors match the .md (golden x=3/2 ratio 0.804485, -14.73%; substrate x=1.021853 ratio 0.989206, +4.84%; D inversion q*=1.27532 / 0.78411). FINDING on the open question (sympy-checked, not Lean): z_D z_- = z_C(q^2)^2 and z_D = q^2 z_C(q^2), i.e. sqrt(w)=1/[2]<em>q is the C Markov parameter at q^2. Hence sqrt(w) = sum_n a_n (q^2-1)^n with a_n = markovParamCoeff (the proved 3-term recursion is just the Taylor series of sqrt(t)/(1+t) at t=1, so this is a substitution identity, not a D derivation). But the corpus already classes that recursion as a C-frame fact (docs/audits/2026-09-06-convention-c-excision-and-c-conditional-gates.md L164/L179: z_D leaves a nonzero residual in its ODE); z_D's own ODE in t=q-1 is (1+t)(t^2+2t+2) z' = (t^2+2t+4) z, a different recursion, not in the corpus. Also sqrt(2w)=(1+x)^{-1/2} is NOT a solution of the n=0 toroidal Legendre equation (residual 1/(2(x+1)^{3/2})), so the w-ODE does not make the loop value a toroidal harmonic. Whether z z</em>- is THE right variable is a selection question that no corpus artifact decides; left open. Not closeable.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)</h2>
+<p>Claim released. The D redo and cleanup landed (#7562, #7617 merged). Open: whether w = z_D·z_− is the right variable. That is a selection question no corpus artifact decides, so it is left for the owner.</p>
+
+</section>
+</body>
+</html>

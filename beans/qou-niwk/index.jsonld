@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-niwk",
+  "dcterms:title": "Door-budget: derive sign(y_lambda) from Wenzl hook-content + Lean bound on negative-weight mass",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T00:53:30Z",
+  "dcterms:modified": "2026-08-07T01:10:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-niwk--door-budget-derive-signy-lambda-from-wenzl-hook-co.md"
+  },
+  "dcterms:description": ""
+}

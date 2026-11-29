@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xz04",
+  "dcterms:title": "Z2: Lean — Gevrey grade-0 theorem: a_k ≤ C·r^k with q²r ≤ 1/2 ⇒ Ω_tot finite (geometric-sum closed form, sorry-free)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:13:02Z",
+  "dcterms:modified": "2026-07-25T03:17:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19w0/",
+    "dcterms:identifier": "qou-19w0",
+    "dcterms:title": "Session: Gevrey grade-0 theorem (promote probe model B) + campaign audit doc"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xz04--z2-lean-gevrey-grade-0-theorem-a-k-crk-with-qr-12.md"
+  },
+  "dcterms:description": ""
+}

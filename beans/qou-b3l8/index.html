@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sublemma-2-1-alpha-shift-extract is a muon-era witness whose only regeneration path drops its provenance block (qou-b3l8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b3l8",
+  "dcterms:title": "sublemma-2-1-alpha-shift-extract is a muon-era witness whose only regeneration path drops its provenance block",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:22:16Z",
+  "dcterms:modified": "2026-09-05T09:43:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b3l8--sublemma-2-1-alpha-shift-extract-is-a-muon-era-wit.md"
+  },
+  "dcterms:description": "Two independent defects on one witness, neither caused by #5517 — measured with\nthat PR's branch point and head both giving the same answer.\n\n**1. The committed witness is muon-pinned; the producer is proton-pinned.**\n\n    committed  parameters.q_0 = 1.1099785955541805   (muon)\n    fresh      parameters.q_0 = 1.1099785827513808   (proton, q_parameter.Q)\n                                        rel = 1.153e-8  (11.53 ppb)\n\n`sublemma_2_1_alpha_shift_extract.py` reads `from q_parameter import Q as Q0`,\nso any regeneration silently re-pins it. The observable moves with it:\n`alpha_shift.value_re` committed -> fresh is **1.745e-7**, and it is the same\n1.745e-7 whether the producer runs at #5517's branch point or at its head. So\nthe move is the 2026-05-28 re-pin, not the symbolic rep.\n\n**2. Regenerating it drops four provenance fields.** The committed witness\ncarries `scriptFile`, `commitSha`, `engine`, `auditOnly`; a fresh run emits\nnone of them. This is the bare-producer class AGENTS.md warns about — re-running\nDELETES the fields an audit keys on. Fix the producer to emit provenance BEFORE\nanyone regenerates this witness.\n\n**Do not fold either into #5517.** #5517's own effect on this witness is\n7.34e-14 on `value_re` — and this producer is float64 throughout\n(`chi_lambda_fast`, not the `_mp` variant), so at its own resolution that is\nround-off, not an accuracy claim in either direction.\n\n\n---\n\n## 2026-08-28 — §2's cause is retired; a SECOND, larger drift is now live (PR #5923)\n\nFound while sweeping hand-rolled producers for `1j39`. Both defects this bean\nrecords for `sublemma-2-1-alpha-shift-extract` have moved on:\n\n**1. The muon -> proton re-pin (§2's 1.745e-7) HAS HAPPENED.** The committed\nwitness's `parameters.q_0` now reads the proton pin\n`1.10997858275138080759…`, so that particular regeneration hazard is spent.\n\n**2. A different, ~400x larger drift replaced it: 7.19e-5.** A fresh run moves\n92 lines — `value_re` in the 4th significant digit (1.00544843… ->\n1.00552033…), `max_relative_residual` 25.3556 -> 25.5245. The cause is the\n**float64 -> mpmath port**, and the committed values are the OLD ones:\n\n    witness computedAt   2026-08-24T08:06:59\n    253e2ffaf5 landed    2026-08-24T08:10:43     <- 3 min 44 s later\n\n`253e2ffaf5` swapped `chi_lambda_fast` -> `chi_lambda_fast_mp` and `Q` (float)\n-> `Q_MP` (mpf). So this is the same *\"stamped minutes before the commit that\nsuperseded it\"* signature as §0 of the PR-5517 audit, and the drift is a\n**correction** — the fresh values are the better ones.\n\n**Note for anyone re-reading §2:** it is correct as written and about the right\nfile, but quoting its 1.745e-7 / muon-re-pin explanation for what a re-run does\n*today* would be a confident wrong attribution. Two different causes, five days\napart, in one witness.\n\n**3. Provenance-stripping: FIXED.** §2's second defect (*\"a fresh run drops\n`scriptFile`, `commitSha`, `engine`, `auditOnly`\"*) is closed for the three\nfields a producer can own — it now emits `scriptFile` / `engine` /\n`auditOnly` itself, so a re-run no longer deletes them. Its `auditOnly` was\nalso **dangling**: the target had moved to `docs/audits/_deprecated/` and the\nwitness still named the pre-move path. `commitSha` is deliberately still not\nemitted, per `qou-4un2`'s reasoning.\n\n**What is left for this bean:** the regeneration itself. It is now justified as\na correction rather than deferred as a risk — but it must be its own deliberate\ncommit, not folded into a provenance change. #5923 leaves the witness\nbyte-identical for exactly that reason.\n\n\n---\n\n## CLOSED 2026-09-05 — the regeneration ran, and it reproduces this bean's predicted numbers exactly\n\nThe one remaining item (\"the regeneration itself … it must be its own deliberate\ncommit, not folded into a provenance change\") is done, as its own commit.\n\nProducer re-run unmodified on `main` `262ee53eeea`, exit 0. Diffed against the\ncommitted witness with ephemeral provenance masked:\n\n| quantity | committed | fresh | this bean predicted |\n|---|---|---|---|\n| `alpha_shift [3]\\|[3]`, λ=(6,) | 1.005448433353… | **1.005520334981654518…** | `1.00552033…` ✓ |\n| `max_relative_residual`, λ=(5,1) | 25.35559859… | **25.52447626…** | `25.3556 -> 25.5245` ✓ |\n\n49 substantive fields moved, all in the same direction and all at the same\n~7.19e-5 absolute scale on the α_shift values. **The drift is the\nfloat64 → mpmath port** (`253e2ffaf5`: `chi_lambda_fast` → `chi_lambda_fast_mp`,\n`Q` float → `Q_MP` mpf), which landed **3 min 44 s after** this witness was\nstamped — so the committed values were the pre-port ones and the fresh values\nare the better ones. A correction, exactly as the bean argued.\n\n### Two provenance gains alongside, neither of them a re-pin\n\n- **`q0Value` added** — absent before, now `1.1099785827513808075916690956…`,\n  the **proton** pin, with `q0Anchor: proton`. Correct rather than assumed: the\n  producer appears on **no** list in `computations/q0_anchor_manifest.json`, so\n  it is not `ideal_muon` and the 2026-08-07 standing directive (proton is the\n  default for all compute) applies. Nothing was re-pinned; a field that recorded\n  nothing now records what the run actually used.\n- **`auditOnly` repointed** from `docs/audits/2026-05-04-…` to\n  `docs/audits/_deprecated/2026-05-04-…`, which §3 of this bean recorded as\n  dangling after the target moved.\n\n### Precision gate\n\n`witness_raw_float64_audit`: **NEW dirty 0, REGRESSED 0**. No baseline touched.\n\n### The warning in §2 still stands and is why this closure names its cause\n\nDo **not** re-attribute this drift to the muon re-pin. §2's `1.745e-7` /\nre-pin explanation is correct about a **different cause five days earlier in the\nsame witness**; quoting it for what a re-run does today would be a confident\nwrong attribution. Two causes, one file — which is the reusable part of this\nbean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-b3l8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>sublemma-2-1-alpha-shift-extract is a muon-era witness whose only regeneration path drops its provenance block</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b3l8--sublemma-2-1-alpha-shift-extract-is-a-muon-era-wit.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b3l8--sublemma-2-1-alpha-shift-extract-is-a-muon-era-wit.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b3l8</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T13:22:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-05T09:43:42Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Two independent defects on one witness, neither caused by #5517 — measured with
+that PR's branch point and head both giving the same answer.</p>
+<p><strong>1. The committed witness is muon-pinned; the producer is proton-pinned.</strong></p>
+<pre><code>committed  parameters.q_0 = 1.1099785955541805   (muon)
+fresh      parameters.q_0 = 1.1099785827513808   (proton, q_parameter.Q)
+                                    rel = 1.153e-8  (11.53 ppb)
+</code></pre>
+<p><code>sublemma_2_1_alpha_shift_extract.py</code> reads <code>from q_parameter import Q as Q0</code>,
+so any regeneration silently re-pins it. The observable moves with it:
+<code>alpha_shift.value_re</code> committed -> fresh is <strong>1.745e-7</strong>, and it is the same
+1.745e-7 whether the producer runs at #5517's branch point or at its head. So
+the move is the 2026-05-28 re-pin, not the symbolic rep.</p>
+<p><strong>2. Regenerating it drops four provenance fields.</strong> The committed witness
+carries <code>scriptFile</code>, <code>commitSha</code>, <code>engine</code>, <code>auditOnly</code>; a fresh run emits
+none of them. This is the bare-producer class AGENTS.md warns about — re-running
+DELETES the fields an audit keys on. Fix the producer to emit provenance BEFORE
+anyone regenerates this witness.</p>
+<p><strong>Do not fold either into #5517.</strong> #5517's own effect on this witness is
+7.34e-14 on <code>value_re</code> — and this producer is float64 throughout
+(<code>chi_lambda_fast</code>, not the <code>_mp</code> variant), so at its own resolution that is
+round-off, not an accuracy claim in either direction.</p>
+<hr>
+<h2>2026-08-28 — §2's cause is retired; a SECOND, larger drift is now live (PR #5923)</h2>
+<p>Found while sweeping hand-rolled producers for <code>1j39</code>. Both defects this bean
+records for <code>sublemma-2-1-alpha-shift-extract</code> have moved on:</p>
+<p><strong>1. The muon -> proton re-pin (§2's 1.745e-7) HAS HAPPENED.</strong> The committed
+witness's <code>parameters.q_0</code> now reads the proton pin
+<code>1.10997858275138080759…</code>, so that particular regeneration hazard is spent.</p>
+<p><strong>2. A different, ~400x larger drift replaced it: 7.19e-5.</strong> A fresh run moves
+92 lines — <code>value_re</code> in the 4th significant digit (1.00544843… ->
+1.00552033…), <code>max_relative_residual</code> 25.3556 -> 25.5245. The cause is the
+<strong>float64 -> mpmath port</strong>, and the committed values are the OLD ones:</p>
+<pre><code>witness computedAt   2026-08-24T08:06:59
+253e2ffaf5 landed    2026-08-24T08:10:43     &#x3C;- 3 min 44 s later
+</code></pre>
+<p><code>253e2ffaf5</code> swapped <code>chi_lambda_fast</code> -> <code>chi_lambda_fast_mp</code> and <code>Q</code> (float)
+-> <code>Q_MP</code> (mpf). So this is the same <em>"stamped minutes before the commit that
+superseded it"</em> signature as §0 of the PR-5517 audit, and the drift is a
+<strong>correction</strong> — the fresh values are the better ones.</p>
+<p><strong>Note for anyone re-reading §2:</strong> it is correct as written and about the right
+file, but quoting its 1.745e-7 / muon-re-pin explanation for what a re-run does
+<em>today</em> would be a confident wrong attribution. Two different causes, five days
+apart, in one witness.</p>
+<p><strong>3. Provenance-stripping: FIXED.</strong> §2's second defect (<em>"a fresh run drops
+<code>scriptFile</code>, <code>commitSha</code>, <code>engine</code>, <code>auditOnly</code>"</em>) is closed for the three
+fields a producer can own — it now emits <code>scriptFile</code> / <code>engine</code> /
+<code>auditOnly</code> itself, so a re-run no longer deletes them. Its <code>auditOnly</code> was
+also <strong>dangling</strong>: the target had moved to <code>docs/audits/_deprecated/</code> and the
+witness still named the pre-move path. <code>commitSha</code> is deliberately still not
+emitted, per <code>qou-4un2</code>'s reasoning.</p>
+<p><strong>What is left for this bean:</strong> the regeneration itself. It is now justified as
+a correction rather than deferred as a risk — but it must be its own deliberate
+commit, not folded into a provenance change. #5923 leaves the witness
+byte-identical for exactly that reason.</p>
+<hr>
+<h2>CLOSED 2026-09-05 — the regeneration ran, and it reproduces this bean's predicted numbers exactly</h2>
+<p>The one remaining item ("the regeneration itself … it must be its own deliberate
+commit, not folded into a provenance change") is done, as its own commit.</p>
+<p>Producer re-run unmodified on <code>main</code> <code>262ee53eeea</code>, exit 0. Diffed against the
+committed witness with ephemeral provenance masked:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>committed</th>
+<th>fresh</th>
+<th>this bean predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alpha_shift [3]|[3]</code>, λ=(6,)</td>
+<td>1.005448433353…</td>
+<td><strong>1.005520334981654518…</strong></td>
+<td><code>1.00552033…</code> ✓</td>
+</tr>
+<tr>
+<td><code>max_relative_residual</code>, λ=(5,1)</td>
+<td>25.35559859…</td>
+<td><strong>25.52447626…</strong></td>
+<td><code>25.3556 -> 25.5245</code> ✓</td>
+</tr>
+</tbody>
+</table>
+<p>49 substantive fields moved, all in the same direction and all at the same
+~7.19e-5 absolute scale on the α_shift values. <strong>The drift is the
+float64 → mpmath port</strong> (<code>253e2ffaf5</code>: <code>chi_lambda_fast</code> → <code>chi_lambda_fast_mp</code>,
+<code>Q</code> float → <code>Q_MP</code> mpf), which landed <strong>3 min 44 s after</strong> this witness was
+stamped — so the committed values were the pre-port ones and the fresh values
+are the better ones. A correction, exactly as the bean argued.</p>
+<h3>Two provenance gains alongside, neither of them a re-pin</h3>
+<ul>
+<li><strong><code>q0Value</code> added</strong> — absent before, now <code>1.1099785827513808075916690956…</code>,
+the <strong>proton</strong> pin, with <code>q0Anchor: proton</code>. Correct rather than assumed: the
+producer appears on <strong>no</strong> list in <code>computations/q0_anchor_manifest.json</code>, so
+it is not <code>ideal_muon</code> and the 2026-08-07 standing directive (proton is the
+default for all compute) applies. Nothing was re-pinned; a field that recorded
+nothing now records what the run actually used.</li>
+<li><strong><code>auditOnly</code> repointed</strong> from <code>docs/audits/2026-05-04-…</code> to
+<code>docs/audits/_deprecated/2026-05-04-…</code>, which §3 of this bean recorded as
+dangling after the target moved.</li>
+</ul>
+<h3>Precision gate</h3>
+<p><code>witness_raw_float64_audit</code>: <strong>NEW dirty 0, REGRESSED 0</strong>. No baseline touched.</p>
+<h3>The warning in §2 still stands and is why this closure names its cause</h3>
+<p>Do <strong>not</strong> re-attribute this drift to the muon re-pin. §2's <code>1.745e-7</code> /
+re-pin explanation is correct about a <strong>different cause five days earlier in the
+same witness</strong>; quoting it for what a re-run does today would be a confident
+wrong attribution. Two causes, one file — which is the reusable part of this
+bean.</p>
+
+</section>
+</body>
+</html>

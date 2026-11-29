@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 live probes import probe_staircase_ew_k3_categorical from _deprecated/ (qou-n7mj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n7mj",
+  "dcterms:title": "3 live probes import probe_staircase_ew_k3_categorical from _deprecated/",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T14:15:16Z",
+  "dcterms:modified": "2026-11-28T19:07:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n7mj--3-live-probes-import-probe-staircase-ew-k3-categor.md"
+  },
+  "dcterms:description": "## What was found\n\nSurfaced as an `exit1` in the `qou-eea0` pass-2 regeneration run (PR #4928):\n\n```\nFile \"computations/probes/q_hecke_seminormal_character_closure_probe.py\"\n    from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr\nModuleNotFoundError: No module named 'probe_staircase_ew_k3_categorical'\n```\n\nThe module exists — at **`_deprecated/probes/probe_staircase_ew_k3_categorical.py`**,\ntop-level, not under `computations/`. Three *live* probes import\n`build_hoefsmit_mpfr` from it, at module scope, so each fails at import:\n\n| live probe | line |\n|---|---|\n| `computations/probes/q_hecke_seminormal_character_closure_probe.py` | 40 |\n| `computations/probes/knot_factor_borromean_composite_probe.py` | 50 |\n| `computations/probes/knot_factor_amphicheiral_BD_probe.py` | 56 |\n\n## Why this is the same defect class as qou-rohl\n\n`qou-rohl` is a witness whose producer was retired; this is a producer whose\n*dependency* was retired. Both are a deprecation carried out without following\nthe consumers, and both are invisible until something actually executes the\ndownstream file — which, for probes nothing runs routinely, is close to never.\n\n`build_hoefsmit_mpfr` is not incidental: it builds the Hoefsmit\nrepresentation at MPFR precision, which is the numerical core of all three\nprobes. So this is not a stale import that can simply be deleted.\n\n## Do not \"fix\" by widening sys.path\n\nAdding `_deprecated/probes` to the harness `SYS_PATHS`, or to the probes' own\n`sys.path.insert` preamble, would make the error disappear while leaving live\ncompute running on deliberately-retired code. That is laundering, and the\nregeneration harness explicitly refuses `_deprecated/` as a producer\nresolution for the same reason.\n\n## Options\n\n1. **Un-deprecate the module** into `computations/probes/` (or a shared\n   `computations/hecke/` home) if `build_hoefsmit_mpfr` is still canonical.\n   Cheapest, but only correct if the deprecation was of the *probe*, not of\n   the construction.\n2. **Repoint the three probes** at whatever superseded it —\n   `pyhecke`/`pyhecke_native` expose Hoefsmit builders, and if one of those is\n   the replacement then the import is simply stale.\n3. **Deprecate the three probes too**, if the retirement was intentional and\n   they were meant to follow.\n\nAnswering *why* the module was deprecated decides between these; the git\nhistory of the move is the place to start.\n\n## Close condition\n\nThe three probes either import from a live module or are themselves retired.\nNot closed by making the import resolve to `_deprecated/`.\n\n\n## Re-measured 2026-08-19 — it is 11 producers, not 3, and a second module\n\nMeasured with `computations/audits/producer_importability_audit.py` (imports\nevery witness-emitting producer in a subprocess) after draining the\nsys.path class of failures around it. The count in the title understates it:\n\n| missing module | live producers |\n|---|---|\n| `probe_staircase_ew_k3_categorical` | **10** |\n| `lambda_scale_alt_g_skein_polynomial_direct` | **1** |\n\nThe ten:\n\n```\ncomputations/probes/hecke_1d_irrep_closed_form_character_probe.py\ncomputations/probes/hecke_branching_trace_decomposition_probe.py\ncomputations/probes/hecke_markov_transition_probe.py\ncomputations/probes/hoefsmit_seminormal_form_probe.py\ncomputations/probes/knot_factor_amphicheiral_BD_probe.py\ncomputations/probes/knot_factor_borromean_composite_probe.py\ncomputations/probes/pauli_factor_wedderburn_probe.py\ncomputations/probes/q_hecke_seminormal_character_closure_probe.py\ncomputations/probes/symbolic_character_table_probe.py\ncomputations/probes/three_parameters_wedderburn_probe.py\n```\n\nThe eleventh is `computations/probes/lambda_scale_homflypt_skein_recursion_probe.py`,\nimporting `lambda_scale_alt_g_skein_polynomial_direct` — same shape, same\ncause: `_deprecated/strategy-spikes/lambda_scale_alt_g_skein_polynomial_direct.py`,\nuntracked by the same commit `0763606e4`.\n\nBoth modules are confirmed gone from the working tree, and\n`git log --diff-filter=D` names `0763606e4 chore: untrack the five root-level\nagent-scratch dirs (2,344 files)` as the deletion for each.\n\n**These 11 are now the entire residual `in-repo-wiring` backlog.** The rest of\nthat class — 72 producers when first measured — was sys.path wiring and is\ndrained on `claude/convention-d-tranche-2026-08-18` (`a6e5c4496`, `b048328fe`,\n`e9324f29f`): 72 -> 40 by wiring `tools/pyhecke` into `_path_bridge`, 40 -> 15\nby bootstrapping 25 producers, 15 -> 11 by four targeted fixes. Nothing left in\nthe class is reachable by a path entry, so this bean is the whole remainder and\nneeds the real decision: restore the two modules to a live location, or retire\nthe 11 producers and their witnesses.\n\nNote the audit itself excludes `_deprecated/`, so it can see the broken\nimporters but never the modules they want — the dependency crosses a boundary\nthe tooling deliberately does not.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')\nClaimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.\n\n\n## 2026-11-28 — already fixed via qou-ti1n (session_01Qmmkt91SEt3Ws59KCeuxmR)\nAll 10 probes import build_hoefsmit_mpfr from the live computations/hecke/hoefsmit_mpfr.py and import cleanly (an 11th, lambda_scale_homflypt, too). The 3 named probes run exit 0 in ~2 s each; re-run witnesses differ only in metadata and a ~1e-71 identity residual, not committed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-n7mj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>3 live probes import probe_staircase_ew_k3_categorical from _deprecated/</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n7mj--3-live-probes-import-probe-staircase-ew-k3-categor.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-n7mj--3-live-probes-import-probe-staircase-ew-k3-categor.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-n7mj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T14:15:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T19:07:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was found</h2>
+<p>Surfaced as an <code>exit1</code> in the <code>qou-eea0</code> pass-2 regeneration run (PR #4928):</p>
+<pre><code>File "computations/probes/q_hecke_seminormal_character_closure_probe.py"
+    from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr
+ModuleNotFoundError: No module named 'probe_staircase_ew_k3_categorical'
+</code></pre>
+<p>The module exists — at <strong><code>_deprecated/probes/probe_staircase_ew_k3_categorical.py</code></strong>,
+top-level, not under <code>computations/</code>. Three <em>live</em> probes import
+<code>build_hoefsmit_mpfr</code> from it, at module scope, so each fails at import:</p>
+<table>
+<thead>
+<tr>
+<th>live probe</th>
+<th>line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computations/probes/q_hecke_seminormal_character_closure_probe.py</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td><code>computations/probes/knot_factor_borromean_composite_probe.py</code></td>
+<td>50</td>
+</tr>
+<tr>
+<td><code>computations/probes/knot_factor_amphicheiral_BD_probe.py</code></td>
+<td>56</td>
+</tr>
+</tbody>
+</table>
+<h2>Why this is the same defect class as qou-rohl</h2>
+<p><code>qou-rohl</code> is a witness whose producer was retired; this is a producer whose
+<em>dependency</em> was retired. Both are a deprecation carried out without following
+the consumers, and both are invisible until something actually executes the
+downstream file — which, for probes nothing runs routinely, is close to never.</p>
+<p><code>build_hoefsmit_mpfr</code> is not incidental: it builds the Hoefsmit
+representation at MPFR precision, which is the numerical core of all three
+probes. So this is not a stale import that can simply be deleted.</p>
+<h2>Do not "fix" by widening sys.path</h2>
+<p>Adding <code>_deprecated/probes</code> to the harness <code>SYS_PATHS</code>, or to the probes' own
+<code>sys.path.insert</code> preamble, would make the error disappear while leaving live
+compute running on deliberately-retired code. That is laundering, and the
+regeneration harness explicitly refuses <code>_deprecated/</code> as a producer
+resolution for the same reason.</p>
+<h2>Options</h2>
+<ol>
+<li><strong>Un-deprecate the module</strong> into <code>computations/probes/</code> (or a shared
+<code>computations/hecke/</code> home) if <code>build_hoefsmit_mpfr</code> is still canonical.
+Cheapest, but only correct if the deprecation was of the <em>probe</em>, not of
+the construction.</li>
+<li><strong>Repoint the three probes</strong> at whatever superseded it —
+<code>pyhecke</code>/<code>pyhecke_native</code> expose Hoefsmit builders, and if one of those is
+the replacement then the import is simply stale.</li>
+<li><strong>Deprecate the three probes too</strong>, if the retirement was intentional and
+they were meant to follow.</li>
+</ol>
+<p>Answering <em>why</em> the module was deprecated decides between these; the git
+history of the move is the place to start.</p>
+<h2>Close condition</h2>
+<p>The three probes either import from a live module or are themselves retired.
+Not closed by making the import resolve to <code>_deprecated/</code>.</p>
+<h2>Re-measured 2026-08-19 — it is 11 producers, not 3, and a second module</h2>
+<p>Measured with <code>computations/audits/producer_importability_audit.py</code> (imports
+every witness-emitting producer in a subprocess) after draining the
+sys.path class of failures around it. The count in the title understates it:</p>
+<table>
+<thead>
+<tr>
+<th>missing module</th>
+<th>live producers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probe_staircase_ew_k3_categorical</code></td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><code>lambda_scale_alt_g_skein_polynomial_direct</code></td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The ten:</p>
+<pre><code>computations/probes/hecke_1d_irrep_closed_form_character_probe.py
+computations/probes/hecke_branching_trace_decomposition_probe.py
+computations/probes/hecke_markov_transition_probe.py
+computations/probes/hoefsmit_seminormal_form_probe.py
+computations/probes/knot_factor_amphicheiral_BD_probe.py
+computations/probes/knot_factor_borromean_composite_probe.py
+computations/probes/pauli_factor_wedderburn_probe.py
+computations/probes/q_hecke_seminormal_character_closure_probe.py
+computations/probes/symbolic_character_table_probe.py
+computations/probes/three_parameters_wedderburn_probe.py
+</code></pre>
+<p>The eleventh is <code>computations/probes/lambda_scale_homflypt_skein_recursion_probe.py</code>,
+importing <code>lambda_scale_alt_g_skein_polynomial_direct</code> — same shape, same
+cause: <code>_deprecated/strategy-spikes/lambda_scale_alt_g_skein_polynomial_direct.py</code>,
+untracked by the same commit <code>0763606e4</code>.</p>
+<p>Both modules are confirmed gone from the working tree, and
+<code>git log --diff-filter=D</code> names <code>0763606e4 chore: untrack the five root-level agent-scratch dirs (2,344 files)</code> as the deletion for each.</p>
+<p><strong>These 11 are now the entire residual <code>in-repo-wiring</code> backlog.</strong> The rest of
+that class — 72 producers when first measured — was sys.path wiring and is
+drained on <code>claude/convention-d-tranche-2026-08-18</code> (<code>a6e5c4496</code>, <code>b048328fe</code>,
+<code>e9324f29f</code>): 72 -> 40 by wiring <code>tools/pyhecke</code> into <code>_path_bridge</code>, 40 -> 15
+by bootstrapping 25 producers, 15 -> 11 by four targeted fixes. Nothing left in
+the class is reachable by a path entry, so this bean is the whole remainder and
+needs the real decision: restore the two modules to a live location, or retire
+the 11 producers and their witnesses.</p>
+<p>Note the audit itself excludes <code>_deprecated/</code>, so it can see the broken
+importers but never the modules they want — the dependency crosses a boundary
+the tooling deliberately does not.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
+<p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
+<h2>2026-11-28 — already fixed via qou-ti1n (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<p>All 10 probes import build_hoefsmit_mpfr from the live computations/hecke/hoefsmit_mpfr.py and import cleanly (an 11th, lambda_scale_homflypt, too). The 3 named probes run exit 0 in ~2 s each; re-run witnesses differ only in metadata and a ~1e-71 identity residual, not committed.</p>
+
+</section>
+</body>
+</html>

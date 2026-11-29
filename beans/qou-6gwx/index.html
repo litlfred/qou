@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close the 4 remaining Specht sorries (brick-2 duplicates + classification cores) (qou-6gwx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6gwx",
+  "dcterms:title": "Close the 4 remaining Specht sorries (brick-2 duplicates + classification cores)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T11:16:42Z",
+  "dcterms:modified": "2026-10-04T15:12:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6gwx--close-the-4-remaining-specht-sorries-brick-2-dupli.md"
+  },
+  "dcterms:description": "Four `sorry` tactics remained in `QOU/BraidKnot/Specht*.lean` after\n`specht_form_nondegenerate` was closed (see qou-0xyc). Verified by\n`grep -E '^\\s+sorry\\s*$'`, not by reading docstrings — several of those are\nstale (qou-oacr).\n\n## Todo\n\n- [x] `Specht.specht_finrank_eq_numSYT` — brick-2 duplicate of a proved theorem\n- [x] `Specht.specht_isSimple` — brick-2 duplicate of a proved theorem\n- [x] Prerequisite for the third: `M^μ = S^μ ⊕ (S^μ)ᗮ` and stability of `ᗮ`\n- [x] Combinatorial core of the third: Sagan Lemma 2.2.6\n- [x] `SpechtClassification.spechtIso_imp_dom_both` — module-theoretic half\n- [ ] `SpechtClassification.specht_exhausts_irreducibles` — completeness\n\n## Summary of Changes\n\n### The two brick-2 stubs — DELETED, not documented in place\n\nBoth statements are proved one layer up\n(`SpechtStandardBasis.specht_finrank_eq_numSYT`,\n`SpechtIrreducible.specht_isSimple`), and neither stub had a consumer — every\ncall site already used the wired/downstream version.\n\nDeleting rather than annotating matters: a `sorry`-backed duplicate of a proved\ntheorem **typechecks and is usable**. Anything writing\n`exact Specht.specht_isSimple …` would have obtained a `sorryAx`-tainted proof\nof a statement available cleanly one module up, with no error anywhere. §6 of\n`Specht.lean` now records where each proof lives and why it cannot be written\nthere (both run through modules that import `Specht`).\n\nOne real generalization is noted rather than re-stubbed: the deleted finrank\nstatement had **no** `CharZero` hypothesis; the proved one does. Probably\nremovable, but it needs `standardBasis`'s `CharZero` uses traced.\n\nAlso dropped the unused `μ.card ≠ 0` from `specht_form_nondegenerate` and\n`specht_isSimple`. It was retained last commit only to match the brick-2\ncontract, which no longer exists — and keeping it actively blocked\n`isCompl_specht_perp`, which cannot be stated for every `μ` if its input\ndemands a nonemptiness proof `μ = ∅` cannot supply.\n\n### Toward `spechtIso_imp_dom_both` — two of four pieces proved\n\nSagan's Thm 2.4.4 is `Hom(S^μ, M^ν) ≠ 0 ⇒ μ ⊵ ν`; an isomorphism supplies\nnonzero homs both ways, and `partitionDom_antisymm` (already proved) finishes.\nThe proof has four pieces:\n\n| Piece | Status |\n|---|---|\n| `M^μ = S^μ ⊕ (S^μ)ᗮ`, `ᗮ` `S_n`-stable | **DONE** — `SpechtIrreducible.isCompl_specht_perp`, `spechtPerp_stable` |\n| Sagan Lemma 2.2.6 (no-clash ⇒ dominance) | **DONE** — `SpechtCrossDominance.dominance_of_noclash` / `_of_tableau_noclash` |\n| cross-shape `κ_t` acting on `M^ν`, and clash ⇒ `κ_t {s} = 0` | open |\n| extension `θ̃ : M^μ → M^ν` and the assembly | open |\n\nBoth new results are `sorry`-free and axiom-clean.\n\nThe decomposition became available only because `specht_form_nondegenerate`\nsupplies Mathlib's missing hypothesis in\n`isCompl_orthogonal_of_restrict_nondegenerate`.\n\nLemma 2.2.6 turned out cheap: `SpechtIrreducible` §4.x already contained the\n**same-shape** case of exactly this count, inside `row_lt_colLen`, where it\nfeeds the Gale–Ryser matching. Its two cell-counting ingredients\n(`filterCard_reindex`, `colCells_card`) were `private`; they are now public and\nimported rather than re-derived. What was new is only `card_cells_row_lt`\n(cells in the first `r` rows number `Σ_{j<r} μ_j`) and the cross-shape\nstatement, which is phrased on a bare label type with the fiber counts as\nhypotheses so it applies across two shapes without transporting a tableau.\n\n### What remains, precisely\n\n**`spechtIso_imp_dom_both`.** The open half is module-theoretic, and its cost is\nmostly the `nOf μ = nOf ν` transport: `colStab t ≤ Perm (Fin (nOf μ))` has to\nact on `Mtab ν`, whose representation takes `Perm (Fin (nOf ν))`. Concretely:\n\n1. `kapCross t : Mtab ν →ₗ Mtab ν`, `Σ_{π ∈ colStab t} sgn π • rep_ν (cast π)` —\n   mirrors `SpechtIrreducible.kapL`.\n2. clash ⇒ `kapCross t {s} = 0` — mirrors `kap_of_mem_line_clash`, the\n   sign-reversing involution.  Its contrapositive is the no-clash hypothesis of\n   `dominance_of_noclash`.\n3. `θ̃ := θ ∘ (projection onto S^μ)`, a `k[S_n]`-map by `isCompl_specht_perp`\n   plus `spechtPerp_stable`.\n4. `θ̃(e_t) = kapCross t (θ̃ {t})`; expand `θ̃ {t}` in the ν-tabloid basis; some\n   coefficient survives, so `kapCross t d ≠ 0` for some ν-tabloid `d`; feed\n   `tabloidRowPattern d` (`SpechtDominanceCore`) into `dominance_of_noclash`.\n\nEstimate: 250–400 lines, one focused session. Nothing further is missing from\nMathlib.\n\n**`specht_exhausts_irreducibles`.** Genuinely larger and *not* reducible to the\nabove. The standard route is a count — #simple `k[S_n]`-modules = #conjugacy\nclasses = #partitions — which over an arbitrary characteristic-zero field needs\n`S_n` to be split (all irreps realizable over `ℚ`). `WedderburnSn` supplies\nWedderburn–Artin for `k[S_n]` but its block count `N` is abstract, not\nidentified with the partition count; closing that identification is the work.\nNot attempted. Its own bean is sp06.\n\n## Update — `spechtIso_imp_dom_both` is PROVED (3 of 4 done)\n\n`SpechtClassification.spechtIso_imp_dom_both` and `specht_pairwise_noniso` both\nreport `[propext, Classical.choice, Quot.sound]`. Sagan Thm 2.4.4 in full.\n\nNew module `QOU/BraidKnot/SpechtCrossKappa.lean`, sorry-free:\n\n- `transportPerm` — permutations along `nOf μ = nOf ν`; definitionally the same\n  term as `SpechtClassification.transportPermHom`, which is downstream and so\n  cannot be imported.\n- `kapCross` — `κ_t = Σ_{π ∈ C_t} sgn(π)·π` for a **μ**-tableau `t` acting on\n  **M^ν**. With `ν = μ`, `h = rfl` it is `SpechtIrreducible.kapL`.\n- `kapCross_of_eq_zero_of_clash` — the sign-reversing involution, cross-shape.\n- `dominance_of_kapCross_ne_zero` — its contrapositive composed with Lemma 2.2.6.\n- `kapL_kapL`, `kapL_polytabloid`, `polytabloid_ne_zero`.\n\nAssembly is `SpechtClassification.dom_of_intertwiner`.\n\n### The plan in this bean was wrong about the hard part\n\nIt said the remaining work was \"extend `θ : S^μ → M^ν` to `M^μ` along\n`isCompl_specht_perp`\" — the textbook step, and the reason the orthogonal\ndecomposition was proved first. **That step is not needed.**\n\nThe textbook writes `θ(e_t) = θ(κ_t {t}) = κ_t θ({t})`, which requires `θ` at\nthe tabloid `{t} ∉ S^μ`, hence requires `M^μ = S^μ ⊕ (S^μ)ᗮ`. But\n\n    κ_t e_t = |C_t| · e_t          (`kapL_polytabloid`)\n\nstays **inside** `S^μ`. So equivariance of `θ` on `S^μ` alone already gives\n\n    κ_t (θ e_t) = |C_t| · θ(e_t) ≠ 0\n\nwhich is everything the dominance argument consumes. No extension, no\nprojection, no equivariance-of-the-projection lemma.\n\n`isCompl_specht_perp` and `spechtPerp_stable` are therefore **not** on the\ncritical path. They stay as the honest orthogonal decomposition — worth having,\nand they cost little — but the bean's sizing (250–400 lines, dominated by the\nextension) mis-attributed the difficulty. Actual cost was ~200 lines, dominated\nby the `nOf μ = nOf ν` transport.\n\n### Friction worth recording\n\n- `map_smul` does not fire on a `ℤ`-scalar against a `k`-linear map; `map_zsmul`\n  does. Cost two compiles.\n- `Quotient.exists_rep` returns `⟦s⟧`, which `rw` will not match against\n  `Tabloid.mk s` even though they are definitionally equal. `show` bridges it.\n- `Nat.cast_smul_eq_nsmul` is stated `(n : R) • b = n • b`, so converting an\n  `ℕ`-smul goal into a `k`-smul one needs `←`.\n- `Subtype.ext h` with `h : ↑x = 0` elaborates to a metavariable equation unless\n  the expected type is given; bind it with `have h0 : e y = 0 := Subtype.ext hzero`.\n\n### Remaining\n\nOnly `specht_exhausts_irreducibles` (bean sp06). Genuinely separate: it needs\n#simple `k[S_n]`-modules = #partitions, i.e. `WedderburnSn`'s abstract block\ncount identified with the partition count. Not reachable from this chain.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] Specht*.lean: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, which is inhabite"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-6gwx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Close the 4 remaining Specht sorries (brick-2 duplicates + classification cores)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6gwx--close-the-4-remaining-specht-sorries-brick-2-dupli.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6gwx--close-the-4-remaining-specht-sorries-brick-2-dupli.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6gwx</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T11:16:42Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:12:08Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Four <code>sorry</code> tactics remained in <code>QOU/BraidKnot/Specht*.lean</code> after
+<code>specht_form_nondegenerate</code> was closed (see qou-0xyc). Verified by
+<code>grep -E '^\s+sorry\s*$'</code>, not by reading docstrings — several of those are
+stale (qou-oacr).</p>
+<h2>Todo</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>Specht.specht_finrank_eq_numSYT</code> — brick-2 duplicate of a proved theorem</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>Specht.specht_isSimple</code> — brick-2 duplicate of a proved theorem</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Prerequisite for the third: <code>M^μ = S^μ ⊕ (S^μ)ᗮ</code> and stability of <code>ᗮ</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Combinatorial core of the third: Sagan Lemma 2.2.6</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>SpechtClassification.spechtIso_imp_dom_both</code> — module-theoretic half</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>SpechtClassification.specht_exhausts_irreducibles</code> — completeness</li>
+</ul>
+<h2>Summary of Changes</h2>
+<h3>The two brick-2 stubs — DELETED, not documented in place</h3>
+<p>Both statements are proved one layer up
+(<code>SpechtStandardBasis.specht_finrank_eq_numSYT</code>,
+<code>SpechtIrreducible.specht_isSimple</code>), and neither stub had a consumer — every
+call site already used the wired/downstream version.</p>
+<p>Deleting rather than annotating matters: a <code>sorry</code>-backed duplicate of a proved
+theorem <strong>typechecks and is usable</strong>. Anything writing
+<code>exact Specht.specht_isSimple …</code> would have obtained a <code>sorryAx</code>-tainted proof
+of a statement available cleanly one module up, with no error anywhere. §6 of
+<code>Specht.lean</code> now records where each proof lives and why it cannot be written
+there (both run through modules that import <code>Specht</code>).</p>
+<p>One real generalization is noted rather than re-stubbed: the deleted finrank
+statement had <strong>no</strong> <code>CharZero</code> hypothesis; the proved one does. Probably
+removable, but it needs <code>standardBasis</code>'s <code>CharZero</code> uses traced.</p>
+<p>Also dropped the unused <code>μ.card ≠ 0</code> from <code>specht_form_nondegenerate</code> and
+<code>specht_isSimple</code>. It was retained last commit only to match the brick-2
+contract, which no longer exists — and keeping it actively blocked
+<code>isCompl_specht_perp</code>, which cannot be stated for every <code>μ</code> if its input
+demands a nonemptiness proof <code>μ = ∅</code> cannot supply.</p>
+<h3>Toward <code>spechtIso_imp_dom_both</code> — two of four pieces proved</h3>
+<p>Sagan's Thm 2.4.4 is <code>Hom(S^μ, M^ν) ≠ 0 ⇒ μ ⊵ ν</code>; an isomorphism supplies
+nonzero homs both ways, and <code>partitionDom_antisymm</code> (already proved) finishes.
+The proof has four pieces:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M^μ = S^μ ⊕ (S^μ)ᗮ</code>, <code>ᗮ</code> <code>S_n</code>-stable</td>
+<td><strong>DONE</strong> — <code>SpechtIrreducible.isCompl_specht_perp</code>, <code>spechtPerp_stable</code></td>
+</tr>
+<tr>
+<td>Sagan Lemma 2.2.6 (no-clash ⇒ dominance)</td>
+<td><strong>DONE</strong> — <code>SpechtCrossDominance.dominance_of_noclash</code> / <code>_of_tableau_noclash</code></td>
+</tr>
+<tr>
+<td>cross-shape <code>κ_t</code> acting on <code>M^ν</code>, and clash ⇒ <code>κ_t {s} = 0</code></td>
+<td>open</td>
+</tr>
+<tr>
+<td>extension <code>θ̃ : M^μ → M^ν</code> and the assembly</td>
+<td>open</td>
+</tr>
+</tbody>
+</table>
+<p>Both new results are <code>sorry</code>-free and axiom-clean.</p>
+<p>The decomposition became available only because <code>specht_form_nondegenerate</code>
+supplies Mathlib's missing hypothesis in
+<code>isCompl_orthogonal_of_restrict_nondegenerate</code>.</p>
+<p>Lemma 2.2.6 turned out cheap: <code>SpechtIrreducible</code> §4.x already contained the
+<strong>same-shape</strong> case of exactly this count, inside <code>row_lt_colLen</code>, where it
+feeds the Gale–Ryser matching. Its two cell-counting ingredients
+(<code>filterCard_reindex</code>, <code>colCells_card</code>) were <code>private</code>; they are now public and
+imported rather than re-derived. What was new is only <code>card_cells_row_lt</code>
+(cells in the first <code>r</code> rows number <code>Σ_{j&#x3C;r} μ_j</code>) and the cross-shape
+statement, which is phrased on a bare label type with the fiber counts as
+hypotheses so it applies across two shapes without transporting a tableau.</p>
+<h3>What remains, precisely</h3>
+<p><strong><code>spechtIso_imp_dom_both</code>.</strong> The open half is module-theoretic, and its cost is
+mostly the <code>nOf μ = nOf ν</code> transport: <code>colStab t ≤ Perm (Fin (nOf μ))</code> has to
+act on <code>Mtab ν</code>, whose representation takes <code>Perm (Fin (nOf ν))</code>. Concretely:</p>
+<ol>
+<li><code>kapCross t : Mtab ν →ₗ Mtab ν</code>, <code>Σ_{π ∈ colStab t} sgn π • rep_ν (cast π)</code> —
+mirrors <code>SpechtIrreducible.kapL</code>.</li>
+<li>clash ⇒ <code>kapCross t {s} = 0</code> — mirrors <code>kap_of_mem_line_clash</code>, the
+sign-reversing involution.  Its contrapositive is the no-clash hypothesis of
+<code>dominance_of_noclash</code>.</li>
+<li><code>θ̃ := θ ∘ (projection onto S^μ)</code>, a <code>k[S_n]</code>-map by <code>isCompl_specht_perp</code>
+plus <code>spechtPerp_stable</code>.</li>
+<li><code>θ̃(e_t) = kapCross t (θ̃ {t})</code>; expand <code>θ̃ {t}</code> in the ν-tabloid basis; some
+coefficient survives, so <code>kapCross t d ≠ 0</code> for some ν-tabloid <code>d</code>; feed
+<code>tabloidRowPattern d</code> (<code>SpechtDominanceCore</code>) into <code>dominance_of_noclash</code>.</li>
+</ol>
+<p>Estimate: 250–400 lines, one focused session. Nothing further is missing from
+Mathlib.</p>
+<p><strong><code>specht_exhausts_irreducibles</code>.</strong> Genuinely larger and <em>not</em> reducible to the
+above. The standard route is a count — #simple <code>k[S_n]</code>-modules = #conjugacy
+classes = #partitions — which over an arbitrary characteristic-zero field needs
+<code>S_n</code> to be split (all irreps realizable over <code>ℚ</code>). <code>WedderburnSn</code> supplies
+Wedderburn–Artin for <code>k[S_n]</code> but its block count <code>N</code> is abstract, not
+identified with the partition count; closing that identification is the work.
+Not attempted. Its own bean is sp06.</p>
+<h2>Update — <code>spechtIso_imp_dom_both</code> is PROVED (3 of 4 done)</h2>
+<p><code>SpechtClassification.spechtIso_imp_dom_both</code> and <code>specht_pairwise_noniso</code> both
+report <code>[propext, Classical.choice, Quot.sound]</code>. Sagan Thm 2.4.4 in full.</p>
+<p>New module <code>QOU/BraidKnot/SpechtCrossKappa.lean</code>, sorry-free:</p>
+<ul>
+<li><code>transportPerm</code> — permutations along <code>nOf μ = nOf ν</code>; definitionally the same
+term as <code>SpechtClassification.transportPermHom</code>, which is downstream and so
+cannot be imported.</li>
+<li><code>kapCross</code> — <code>κ_t = Σ_{π ∈ C_t} sgn(π)·π</code> for a <strong>μ</strong>-tableau <code>t</code> acting on
+<strong>M^ν</strong>. With <code>ν = μ</code>, <code>h = rfl</code> it is <code>SpechtIrreducible.kapL</code>.</li>
+<li><code>kapCross_of_eq_zero_of_clash</code> — the sign-reversing involution, cross-shape.</li>
+<li><code>dominance_of_kapCross_ne_zero</code> — its contrapositive composed with Lemma 2.2.6.</li>
+<li><code>kapL_kapL</code>, <code>kapL_polytabloid</code>, <code>polytabloid_ne_zero</code>.</li>
+</ul>
+<p>Assembly is <code>SpechtClassification.dom_of_intertwiner</code>.</p>
+<h3>The plan in this bean was wrong about the hard part</h3>
+<p>It said the remaining work was "extend <code>θ : S^μ → M^ν</code> to <code>M^μ</code> along
+<code>isCompl_specht_perp</code>" — the textbook step, and the reason the orthogonal
+decomposition was proved first. <strong>That step is not needed.</strong></p>
+<p>The textbook writes <code>θ(e_t) = θ(κ_t {t}) = κ_t θ({t})</code>, which requires <code>θ</code> at
+the tabloid <code>{t} ∉ S^μ</code>, hence requires <code>M^μ = S^μ ⊕ (S^μ)ᗮ</code>. But</p>
+<pre><code>κ_t e_t = |C_t| · e_t          (`kapL_polytabloid`)
+</code></pre>
+<p>stays <strong>inside</strong> <code>S^μ</code>. So equivariance of <code>θ</code> on <code>S^μ</code> alone already gives</p>
+<pre><code>κ_t (θ e_t) = |C_t| · θ(e_t) ≠ 0
+</code></pre>
+<p>which is everything the dominance argument consumes. No extension, no
+projection, no equivariance-of-the-projection lemma.</p>
+<p><code>isCompl_specht_perp</code> and <code>spechtPerp_stable</code> are therefore <strong>not</strong> on the
+critical path. They stay as the honest orthogonal decomposition — worth having,
+and they cost little — but the bean's sizing (250–400 lines, dominated by the
+extension) mis-attributed the difficulty. Actual cost was ~200 lines, dominated
+by the <code>nOf μ = nOf ν</code> transport.</p>
+<h3>Friction worth recording</h3>
+<ul>
+<li><code>map_smul</code> does not fire on a <code>ℤ</code>-scalar against a <code>k</code>-linear map; <code>map_zsmul</code>
+does. Cost two compiles.</li>
+<li><code>Quotient.exists_rep</code> returns <code>⟦s⟧</code>, which <code>rw</code> will not match against
+<code>Tabloid.mk s</code> even though they are definitionally equal. <code>show</code> bridges it.</li>
+<li><code>Nat.cast_smul_eq_nsmul</code> is stated <code>(n : R) • b = n • b</code>, so converting an
+<code>ℕ</code>-smul goal into a <code>k</code>-smul one needs <code>←</code>.</li>
+<li><code>Subtype.ext h</code> with <code>h : ↑x = 0</code> elaborates to a metavariable equation unless
+the expected type is given; bind it with <code>have h0 : e y = 0 := Subtype.ext hzero</code>.</li>
+</ul>
+<h3>Remaining</h3>
+<p>Only <code>specht_exhausts_irreducibles</code> (bean sp06). Genuinely separate: it needs
+#simple <code>k[S_n]</code>-modules = #partitions, i.e. <code>WedderburnSn</code>'s abstract block
+count identified with the partition count. Not reachable from this chain.</p>
+<h2>Summary of Changes</h2>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] Specht*.lean: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSplit, which is inhabite</p>
+
+</section>
+</body>
+</html>

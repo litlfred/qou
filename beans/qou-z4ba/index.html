@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The c1 mirror asymmetry has the WRONG SIGN, 0/230 against AME -- and it is scale-free (qou-z4ba)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z4ba",
+  "dcterms:title": "The c1 mirror asymmetry has the WRONG SIGN, 0/230 against AME -- and it is scale-free",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T02:08:08Z",
+  "dcterms:modified": "2026-11-24T09:50:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z4ba--the-c1-mirror-asymmetry-has-the-wrong-sign-0230-ag.md"
+  },
+  "dcterms:description": "Successor to qou-pdg9 (c1 derived, PR #6492) and qou-i719 (PR #6541). The derived closed form c1(Z,N) = (21Z+16N)(2^-(A+1) - 4^-A) - 4(I_pp - I_nn) 4^-A gives an EXACT mirror difference c1(Z,N) - c1(N,Z) = (Z-N)(5*2^-(A+1) - 13*4^-A), positive for Z>N whenever A>=3 (the bracket is 4^-A(5*2^(A-1) - 13), negative only at A=2). So the trace channel says the PROTON-RICH mirror binds MORE. AME says the opposite in all 230 mirror pairs with A>=3: 0/230 sign agreement. Parameter-free (no fit anywhere) and SCALE-FREE (any positive energy scale preserves a sign), so this survives the unpinned-E_0 problem qou-59j5 documents -- unlike every magnitude claim in this lane. Localises what is missing as a charge-dependent REPULSIVE term, i.e. the Coulomb term the corpus records as nowhere derived (CoulombFromCrossingCounts scope: 'a_C is nowhere').\n\n\n---\n\n## Round 48 Execution Update (2026-11-16, PR #8181)\n\n- **PR:** https://github.com/litlfred/qou/pull/8181 (`e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d`)\n- **Lean 4 Formalisation (`0` `sorry`, `0` `axiom`, wired into `QOU.lean`):**\n  - Wired `QOU.MassTheory.MirrorAsymmetrySign` into `folio/quantum-observable-universe/lean/QOU.lean` (fixing its orphan status).\n  - Added `folio/quantum-observable-universe/lean/QOU/MassTheory/MirrorAsymmetryGapInvariance.lean` (wired into `QOU.lean`), proving:\n    - `c1Scaled_mirror_diff_general`: `c1Scaled P Q Z N A - c1Scaled P Q N Z A = (Z - N) * ((P - Q) * (2^A - 2) - 16)` for arbitrary `(P, Q : Int)`.\n    - `c1Scaled_mirror_diff_of_gap_five` & `c1Scaled_mirror_diff_grouped_eq_borromean`: exact equality of the mirror difference `(Z - N) * (5 * 2^A - 26)` across both the historical `(21, 16)` `grouped` word and the canonical `(3, -2)` `borromean` word (`P - Q = 5`).\n    - `mirrorFactorFive_neg_at_two` & `mirrorFactorFive_pos_of_ge_three`: sign flip at `A = 2` (`-6 < 0`) and strict positivity (`≥ 14 > 0`) for all `A ≥ 3`.\n    - `repulsive_coulomb_flips_scaled_mirror_sign`: necessary and sufficient repulsive Coulomb threshold `ΔC_ZN - ΔC_NZ > E₀ · (Z - N) · (5 · 2^A - 26)` to flip the mirror sign.\n- **Probe & 50-dps Witness:**\n  - `computations/probes/spin_orbit_magic_rstar_mirror_probe.py`\n  - `computations/probes/spin-orbit-magic-rstar-mirror-probe.witness.json`\n- **Status:** Kept at `in-progress` pending owner review and PR merge.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-04: \"science(qou-z4ba): the derived c1 mirror asymmetry is WRONG IN SIGN — 0/230 against AME, and it is scale-free\"). The work may be partly or fully done. Read the bean before you close it.\n\nVerified 100% landed on origin/main via PR #6555 (f0dab71510b, MirrorAsymmetrySign.lean EXIT=0 + c1_mirror_asymmetry_sign_probe.py 4/4) and hadron-line Coulomb formalization (#9123, #9211).\n\nClosed post-merge: verified 100% landed on origin/main in PR #6555 (f0dab71510b) & Batch 5 PR #9261 (1a1c18ecb56)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-z4ba/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The c1 mirror asymmetry has the WRONG SIGN, 0/230 against AME -- and it is scale-free</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z4ba--the-c1-mirror-asymmetry-has-the-wrong-sign-0230-ag.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-z4ba--the-c1-mirror-asymmetry-has-the-wrong-sign-0230-ag.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-z4ba</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T02:08:08Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:50:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Successor to qou-pdg9 (c1 derived, PR #6492) and qou-i719 (PR #6541). The derived closed form c1(Z,N) = (21Z+16N)(2^-(A+1) - 4^-A) - 4(I_pp - I_nn) 4^-A gives an EXACT mirror difference c1(Z,N) - c1(N,Z) = (Z-N)(5<em>2^-(A+1) - 13</em>4^-A), positive for Z>N whenever A>=3 (the bracket is 4^-A(5*2^(A-1) - 13), negative only at A=2). So the trace channel says the PROTON-RICH mirror binds MORE. AME says the opposite in all 230 mirror pairs with A>=3: 0/230 sign agreement. Parameter-free (no fit anywhere) and SCALE-FREE (any positive energy scale preserves a sign), so this survives the unpinned-E_0 problem qou-59j5 documents -- unlike every magnitude claim in this lane. Localises what is missing as a charge-dependent REPULSIVE term, i.e. the Coulomb term the corpus records as nowhere derived (CoulombFromCrossingCounts scope: 'a_C is nowhere').</p>
+<hr>
+<h2>Round 48 Execution Update (2026-11-16, PR #8181)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code>)</li>
+<li><strong>Lean 4 Formalisation (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, wired into <code>QOU.lean</code>):</strong>
+<ul>
+<li>Wired <code>QOU.MassTheory.MirrorAsymmetrySign</code> into <code>folio/quantum-observable-universe/lean/QOU.lean</code> (fixing its orphan status).</li>
+<li>Added <code>folio/quantum-observable-universe/lean/QOU/MassTheory/MirrorAsymmetryGapInvariance.lean</code> (wired into <code>QOU.lean</code>), proving:
+<ul>
+<li><code>c1Scaled_mirror_diff_general</code>: <code>c1Scaled P Q Z N A - c1Scaled P Q N Z A = (Z - N) * ((P - Q) * (2^A - 2) - 16)</code> for arbitrary <code>(P, Q : Int)</code>.</li>
+<li><code>c1Scaled_mirror_diff_of_gap_five</code> &#x26; <code>c1Scaled_mirror_diff_grouped_eq_borromean</code>: exact equality of the mirror difference <code>(Z - N) * (5 * 2^A - 26)</code> across both the historical <code>(21, 16)</code> <code>grouped</code> word and the canonical <code>(3, -2)</code> <code>borromean</code> word (<code>P - Q = 5</code>).</li>
+<li><code>mirrorFactorFive_neg_at_two</code> &#x26; <code>mirrorFactorFive_pos_of_ge_three</code>: sign flip at <code>A = 2</code> (<code>-6 &#x3C; 0</code>) and strict positivity (<code>≥ 14 > 0</code>) for all <code>A ≥ 3</code>.</li>
+<li><code>repulsive_coulomb_flips_scaled_mirror_sign</code>: necessary and sufficient repulsive Coulomb threshold <code>ΔC_ZN - ΔC_NZ > E₀ · (Z - N) · (5 · 2^A - 26)</code> to flip the mirror sign.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Probe &#x26; 50-dps Witness:</strong>
+<ul>
+<li><code>computations/probes/spin_orbit_magic_rstar_mirror_probe.py</code></li>
+<li><code>computations/probes/spin-orbit-magic-rstar-mirror-probe.witness.json</code></li>
+</ul>
+</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending owner review and PR merge.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "science(qou-z4ba): the derived c1 mirror asymmetry is WRONG IN SIGN — 0/230 against AME, and it is scale-free"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Verified 100% landed on origin/main via PR #6555 (f0dab71510b, MirrorAsymmetrySign.lean EXIT=0 + c1_mirror_asymmetry_sign_probe.py 4/4) and hadron-line Coulomb formalization (#9123, #9211).</p>
+<p>Closed post-merge: verified 100% landed on origin/main in PR #6555 (f0dab71510b) &#x26; Batch 5 PR #9261 (1a1c18ecb56).</p>
+
+</section>
+</body>
+</html>

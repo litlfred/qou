@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: regenerate y-lambda-wenzl-bridge-symbolic-witness under D; 3 consumers still sympify its C strings past the gate (qou-toi3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-toi3",
+  "dcterms:title": "GAP: regenerate y-lambda-wenzl-bridge-symbolic-witness under D; 3 consumers still sympify its C strings past the gate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T13:42:48Z",
+  "dcterms:modified": "2026-11-29T10:07:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-toi3--gap-regenerate-y-lambda-wenzl-bridge-symbolic-witn.md"
+  },
+  "dcterms:description": "Surfaced closing qou-eea0 pass 2 (PR #4929).\n\n`y-lambda-wenzl-bridge-symbolic-witness.json` is convention C — its entries\ncarry `sqrt(q)`, `q**(3/2)`, `q**(5/2)`, the half-argument variable of\n`z = 1/(q^{1/2}+q^{-1/2})`. D cannot produce those; D stays inside ℚ(q).\n\n`y_lambda_wenzl_bridge._cached_symbolic_agrees` (qou-wgta item 3) already\nguards it — re-checks the cached string against the live numeric y_λ and\nrecomputes on disagreement. Its docstring calls that *\"the right trade until\nthe witness is regenerated under D\"*. That regeneration is this bean.\n\n**The gate only covers callers that use the module API.** Four consumers open\nthe JSON and `sp.sympify` the strings themselves, so the gate never runs:\n\n| consumer | line | status |\n|---|---|---|\n| `y_lambda_at_q0_cache.py` | 117 | **FIXED** in #4929 — now takes the number from `y_lambda_wenzl_bridge_numeric` |\n| `delta_lambda_empirical_tabulation.py` | 316 | open — needs *symbolic*, so the numeric route does not substitute |\n| `phase5/phase1c_proton_h3_symbolic_decomposition.py` | 155 | open — same |\n| `regenerate_y_lambda_mpfr.py` | 105 | open — numeric at q₀, so the cache's fix applies directly |\n\n**Why this is not \"retire it as history\".** qou-eea0 filed this witness under\n*producer in `_deprecated/` → retire rather than regenerate; history is\nallowed to be convention C provided it says so*. It is not history: it is a\nlive input to the four above. Retiring it would have left the nuclear layer\non C with every downstream producer reporting a clean migration — which is\nexactly what pass 2's first sweep did (2 of 54 cleared, 90 producers \"ok\").\n\nGeneralises: **an orphaned witness is only safe to retire once you know\nnothing live still READS it.** The orphan triage sorted by whether a producer\nstill exists, which answers who can *write* it.\n\n**To close:** regenerate the symbolic table for n = 2..12 under D. The live\n`y_lambda_wenzl_bridge.main()` writes a *different* file\n(`y-lambda-wenzl-witness.json`) and only does symbolic for `n <= 4` because\nsympy is slow at n >= 5; the only writer of this file is\n`_deprecated/y_lambda_wenzl_bridge_extended.py:176`. So this needs either\nun-deprecating that script or extending `main()`. Budget it: the module\ndocstring records ~6 s at n=3 and >60 s at n=6 for symbolic recompute, and\nthis goes to n=12 — long-compute logging discipline applies.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): computations/y-lambda-wenzl-bridge-symbolic-witness.json now has markov_convention 'D', scriptFile computations/regenerate_y_lambda_symbolic_convention_d.py, tables n=2..12 with no sqrt(q)/q**(k/2) strings (grep count 0).\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-toi3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: regenerate y-lambda-wenzl-bridge-symbolic-witness under D; 3 consumers still sympify its C strings past the gate</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-toi3--gap-regenerate-y-lambda-wenzl-bridge-symbolic-witn.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-toi3--gap-regenerate-y-lambda-wenzl-bridge-symbolic-witn.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-toi3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T13:42:48Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:07:53Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced closing qou-eea0 pass 2 (PR #4929).</p>
+<p><code>y-lambda-wenzl-bridge-symbolic-witness.json</code> is convention C — its entries
+carry <code>sqrt(q)</code>, <code>q**(3/2)</code>, <code>q**(5/2)</code>, the half-argument variable of
+<code>z = 1/(q^{1/2}+q^{-1/2})</code>. D cannot produce those; D stays inside ℚ(q).</p>
+<p><code>y_lambda_wenzl_bridge._cached_symbolic_agrees</code> (qou-wgta item 3) already
+guards it — re-checks the cached string against the live numeric y_λ and
+recomputes on disagreement. Its docstring calls that <em>"the right trade until
+the witness is regenerated under D"</em>. That regeneration is this bean.</p>
+<p><strong>The gate only covers callers that use the module API.</strong> Four consumers open
+the JSON and <code>sp.sympify</code> the strings themselves, so the gate never runs:</p>
+<table>
+<thead>
+<tr>
+<th>consumer</th>
+<th>line</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y_lambda_at_q0_cache.py</code></td>
+<td>117</td>
+<td><strong>FIXED</strong> in #4929 — now takes the number from <code>y_lambda_wenzl_bridge_numeric</code></td>
+</tr>
+<tr>
+<td><code>delta_lambda_empirical_tabulation.py</code></td>
+<td>316</td>
+<td>open — needs <em>symbolic</em>, so the numeric route does not substitute</td>
+</tr>
+<tr>
+<td><code>phase5/phase1c_proton_h3_symbolic_decomposition.py</code></td>
+<td>155</td>
+<td>open — same</td>
+</tr>
+<tr>
+<td><code>regenerate_y_lambda_mpfr.py</code></td>
+<td>105</td>
+<td>open — numeric at q₀, so the cache's fix applies directly</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why this is not "retire it as history".</strong> qou-eea0 filed this witness under
+<em>producer in <code>_deprecated/</code> → retire rather than regenerate; history is
+allowed to be convention C provided it says so</em>. It is not history: it is a
+live input to the four above. Retiring it would have left the nuclear layer
+on C with every downstream producer reporting a clean migration — which is
+exactly what pass 2's first sweep did (2 of 54 cleared, 90 producers "ok").</p>
+<p>Generalises: <strong>an orphaned witness is only safe to retire once you know
+nothing live still READS it.</strong> The orphan triage sorted by whether a producer
+still exists, which answers who can <em>write</em> it.</p>
+<p><strong>To close:</strong> regenerate the symbolic table for n = 2..12 under D. The live
+<code>y_lambda_wenzl_bridge.main()</code> writes a <em>different</em> file
+(<code>y-lambda-wenzl-witness.json</code>) and only does symbolic for <code>n &#x3C;= 4</code> because
+sympy is slow at n >= 5; the only writer of this file is
+<code>_deprecated/y_lambda_wenzl_bridge_extended.py:176</code>. So this needs either
+un-deprecating that script or extending <code>main()</code>. Budget it: the module
+docstring records ~6 s at n=3 and >60 s at n=6 for symbolic recompute, and
+this goes to n=12 — long-compute logging discipline applies.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): computations/y-lambda-wenzl-bridge-symbolic-witness.json now has markov_convention 'D', scriptFile computations/regenerate_y_lambda_symbolic_convention_d.py, tables n=2..12 with no sqrt(q)/q**(k/2) strings (grep count 0).
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

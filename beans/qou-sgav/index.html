@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: derive a β-vertex energy for the n–p cell (0.420 MeV under placement B) (qou-sgav)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sgav",
+  "dcterms:title": "GAP: derive a β-vertex energy for the n–p cell (0.420 MeV under placement B)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-22T09:18:20Z",
+  "dcterms:modified": "2026-11-22T10:47:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgav--gap-derive-a-%CE%B2-vertex-energy-for-the-np-cell-0420.md"
+  },
+  "dcterms:description": "Open: no derived β-decay vertex energy exists for the n–p cell. Recorded 2026-11-22 from PR #8955\n(branch `claude/crossing-weights-from-trace-2026-11-21`), audit\n`docs/audits/2026-11-21-qbeta-energy-map-spectator.md` §27–§29.\n\n**What is derived (Lean, sorry-free).** Under premise G (nucleon Gibbs weight = trace of\nK^{⊗3}β_Bor on its weight space), n − p = 2E₀ ln q with E₀ = m_e/(q(q−1)); at the proton q₀ that\nis 0.873537 MeV. Vertex budget (`BetaVertexBudget.lean`):\n- placement C (active lepton): the lepton cancels the cell, so the vertex must supply all of\n  Q_β = 0.78233 MeV;\n- placement B (E(e⁻) = m_e by CAL-1, E(ν̄) ≥ 0): Q_β < m_e(2/q − 1) < m_e without a vertex term, so\n  the vertex must add 0.41979 MeV at q₀.\n\n**What was tried (both scope-(a) negatives, i.e. \"alone, as-is\").**\n- §28 `YoungChannelVertex.lean`: Hecke-channel split of the quark–lepton strand pair,\n  ΔE = E₀ ln((q²+q⁻²)/2) = 0.0905 MeV.\n- §29 `H4VertexEnergy.lean` + `h4_young_channel_vertex.py`: Young-channel split of all four\n  strands in H₄, ΔE₄ = 0.1987 MeV.\nBoth are O(h²) against an O(h) cell, and in both the sign flips with tensor order, so the sign is\na convention. Closing the gap inside these families needs a free factor (≈2.1 for B), which would\nbe a fit.\n\n**Not excluded / next honest step.** A vertex weight that is not a function of the Young channel\nalone, for example one built from β_Bor on the quark strands (premise G) together with the lepton\nstrand, or an O(h) vertex term. Any candidate must be preregistered\n(`computations/probes/qbeta_energy_map/PREREGISTRATION.md`) and must fix its sign by derivation,\nnot by tensor-order choice.\n\n\n2026-11-22: consistent with the owner working assumption m_p = m_n at q = 1 (bean qou-az9l) in E₀ units: the cell 2 ln q and both vertex splits vanish at q = 1. Any candidate vertex term must also vanish at q = 1 unless it is an α_EM term (audit §30).\n\n\n\n2026-11-22: the 0.41979 (placement B) / 0.78233 (placement C) MeV budgets hold under the pure-number reading of def:mass-energy (the current default). Under the conversion reading they become 0.00508 / 0.00946 MeV. Owner call tracked in qou-91w7. Complex-view issues from the same session: qou-t1n8, qou-gg4e, qou-bf19, qou-zslg."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-sgav/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: derive a β-vertex energy for the n–p cell (0.420 MeV under placement B)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgav--gap-derive-a-%CE%B2-vertex-energy-for-the-np-cell-0420.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sgav--gap-derive-a-%CE%B2-vertex-energy-for-the-np-cell-0420.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-sgav</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-22T09:18:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T10:47:51Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Open: no derived β-decay vertex energy exists for the n–p cell. Recorded 2026-11-22 from PR #8955
+(branch <code>claude/crossing-weights-from-trace-2026-11-21</code>), audit
+<code>docs/audits/2026-11-21-qbeta-energy-map-spectator.md</code> §27–§29.</p>
+<p><strong>What is derived (Lean, sorry-free).</strong> Under premise G (nucleon Gibbs weight = trace of
+K^{⊗3}β_Bor on its weight space), n − p = 2E₀ ln q with E₀ = m_e/(q(q−1)); at the proton q₀ that
+is 0.873537 MeV. Vertex budget (<code>BetaVertexBudget.lean</code>):</p>
+<ul>
+<li>placement C (active lepton): the lepton cancels the cell, so the vertex must supply all of
+Q_β = 0.78233 MeV;</li>
+<li>placement B (E(e⁻) = m_e by CAL-1, E(ν̄) ≥ 0): Q_β &#x3C; m_e(2/q − 1) &#x3C; m_e without a vertex term, so
+the vertex must add 0.41979 MeV at q₀.</li>
+</ul>
+<p><strong>What was tried (both scope-(a) negatives, i.e. "alone, as-is").</strong></p>
+<ul>
+<li>§28 <code>YoungChannelVertex.lean</code>: Hecke-channel split of the quark–lepton strand pair,
+ΔE = E₀ ln((q²+q⁻²)/2) = 0.0905 MeV.</li>
+<li>§29 <code>H4VertexEnergy.lean</code> + <code>h4_young_channel_vertex.py</code>: Young-channel split of all four
+strands in H₄, ΔE₄ = 0.1987 MeV.
+Both are O(h²) against an O(h) cell, and in both the sign flips with tensor order, so the sign is
+a convention. Closing the gap inside these families needs a free factor (≈2.1 for B), which would
+be a fit.</li>
+</ul>
+<p><strong>Not excluded / next honest step.</strong> A vertex weight that is not a function of the Young channel
+alone, for example one built from β_Bor on the quark strands (premise G) together with the lepton
+strand, or an O(h) vertex term. Any candidate must be preregistered
+(<code>computations/probes/qbeta_energy_map/PREREGISTRATION.md</code>) and must fix its sign by derivation,
+not by tensor-order choice.</p>
+<p>2026-11-22: consistent with the owner working assumption m_p = m_n at q = 1 (bean qou-az9l) in E₀ units: the cell 2 ln q and both vertex splits vanish at q = 1. Any candidate vertex term must also vanish at q = 1 unless it is an α_EM term (audit §30).</p>
+<p>2026-11-22: the 0.41979 (placement B) / 0.78233 (placement C) MeV budgets hold under the pure-number reading of def:mass-energy (the current default). Under the conversion reading they become 0.00508 / 0.00946 MeV. Owner call tracked in qou-91w7. Complex-view issues from the same session: qou-t1n8, qou-gg4e, qou-bf19, qou-zslg.</p>
+
+</section>
+</body>
+</html>

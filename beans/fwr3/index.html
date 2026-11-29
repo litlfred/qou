@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40 forward-ref defects are adjacent-block transpositions (fwr3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr3",
+  "dcterms:title": "40 forward-ref defects are adjacent-block transpositions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T21:35:00Z",
+  "dcterms:modified": "2026-08-09T23:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../fwr1/",
+    "dcterms:identifier": "fwr1",
+    "dcterms:title": "adjudicate the 274 surviving same-chapter forward uses[] edges"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr3--40-forward-ref-defects-are-adjacent-transpositions.md"
+  },
+  "dcterms:description": "Forty of the 236 surviving forward references point at a block within two\nmanifest positions. These are inversions, not structural problems — a lemma\nbefore the definition it uses, an interpretation before the result it\ninterprets. Each is a swap.\n\nClearest of them: `lem:staircase-corner-hook` (757) needs `def:staircase-partition`\n(759); `def:quantum-temperature` (110) needs `def:quantum-entropy` (111);\n`rem:operational-entropy-properties` (24) needs the self-consistency remark at 25.\n\nSwapping changes chapter order, so re-run the `detangler` axis afterwards rather\nthan assuming each swap is independent — several of these are neighbours of each\nother.\n\nFull list (chapter: source (pos) ↔ target (pos)):\n\n- appendix-surreals-archimedean: rem:st-is-median-resummation (7) ↔ def:standard-part-functor (8)\n- braids-and-knots: prf:hecke-satisfies-blitvic-hypothesis (14) ↔ prop:trace-locality-meets-gs-non-locality (16)\n- information-theory: rem:operational-entropy-properties (24) ↔ rem:operational-entropy-self-consistency (25)\n- information-theory: rem:reeb-turing-completeness (80) ↔ def:computational-horizon (82)\n- information-theory: def:quantum-temperature (110) ↔ def:quantum-entropy (111)\n- knots-particles-confinement: rem:quark-antiquark-production-reduction (6) ↔ prop:four-term-pair-nucleon (7)\n- knots-particles-confinement: conj:electroweak-higgs-torus-link-triplet (88) ↔ thm:ew-triplet-charge-spin-from-involution (89)\n- lifting-and-descent: rem:prolongation-categorical (6) ↔ def:recursive-brane-tower (7)\n- lifting-and-descent: rem:hochschild-kummer-connection (49) ↔ def:motivic-substrate (50)\n- mass-endomorphism: rem:atomic-mass-gb-nf-interpretation (56) ↔ prop:rho-k-graded-expansion (57)\n- mass-endomorphism: rem:categorical-neutrality-saturated-shells-interpretation (83) ↔ rem:phi-n-global-section (84)\n- mass-theory: rem:two-tier-scaling-pq (23) ↔ prop:three-calibration-inputs (24)\n- mass-theory: rem:three-calibration-inputs-context (26) ↔ prop:three-parameters-wedderburn (27)\n- mass-theory: prf:skein-generation (74) ↔ lem:skein-mass-from-linking (75)\n- mass-theory: prop:lusztig-vs-hermitian-bar (110) ↔ prop:q-zero-complex-extension (112)\n- mass-theory: rem:markov-chain-fluctuations (283) ↔ prop:q-gaussian-obstruction-at-q0 (284)\n- mass-theory: rem:feynman-qou-dictionary (295) ↔ prop:feynman-classical-limit (297)\n- mass-theory: rem:qz-bicompletion-properties (308) ↔ prop:quantum-dilogarithm-stratified (309)\n- mass-theory: conj:pachner-pentagon-borromean (315) ↔ prop:q-rogers-pentagon-archimedean (316)\n- mass-theory: conj:mass-volume-factorization (354) ↔ rem:frobenius-packing-density (355)\n- mass-theory: conj:phi-q-wkb-greens-function (386) ↔ conj:algebraic-geometric-dilog-equivalence (387)\n- mass-theory: prop:explicit-alpha-k-h4 (645) ↔ prop:wedderburn-bratteli-recursion (647)\n- mass-theory: lem:staircase-corner-hook (757) ↔ def:staircase-partition (759)\n- models-of-qous: rem:witt-lift-qou (47) ↔ ex:finite-field-realisation (49)\n- nuclear-interactions: prop:confinement-lp (18) ↔ prop:confinement-operator-selection (20)\n- nuclear-interactions: rem:hyperelliptic-z5-classification-interpretation (136) ↔ rem:bring-z5-descent (137)\n- nuclear-interactions: rem:weight-identification-consequences (139) ↔ rem:u1-phase-tube (140)\n- predicted-spectra: rem:alpha-em-derivation-open-problems (69) ↔ prop:em-coupling-bring-zero-mode (70)\n- predicted-spectra: prop:em-coupling-fixed-point (71) ↔ prop:photon-ir-zero-mode-bring (73)\n- predicted-spectra: rem:em-coupling-fixed-point-derivation-status (72) ↔ prop:photon-ir-zero-mode-bring (73)\n- predicted-spectra: rem:nf-computation-strategy (181) ↔ rem:kummer-shell-closure (182)\n- predicted-spectra: def:inter-shell-operator (209) ↔ def:chebyshev-torus-coefficients (210)\n- predicted-spectra: rem:rj-inner-product-interpretation (227) ↔ cor:spectral-decomposition-qvalue (228)\n- quantum-observable-universes: rem:braiding-eigenvalue-extraction-novelty (80) ↔ prop:tannaka-krein-reconstruction (82)\n- quantum-observable-universes: rem:reeb-flow-bridge (108) ↔ def:brings-coordinate-ring (110)\n- quantum-observable-universes: rem:laplace-fourier-wick-rotation (239) ↔ def:q-exponential (241)\n- quantum-universes: ex:frobenius-pairing-su2 (18) ↔ ex:quantum-universe-su2 (20)\n- stochastic-mechanics: rem:markov-closure-map-axiomatic (19) ↔ rem:F3-eps6-leading-eq-neg-2b-cubed (20)\n- stochastic-mechanics: rem:classical-limit-topology-free (27) ↔ def:classical-limit-obstruction (29)\n- stochastic-mechanics: rem:qou-obstruction-millennium-specializations (34) ↔ tbl:qou-obstruction-reduction-table4-data (35)\n\n---\n\n**Outcome: 24 within-section moves applied; forward references 236 → 211.**\n\nDone as a constrained search over within-section orderings, scored by the exact\n`detangler-no-forward-ref` rule, with three rounds of narrative review as the\ngate. The raw metric wanted far more: an unconstrained search claimed −66, and\nreview found **18 of its 53 moves made the paper worse**. That pass was reverted\nwhole. The sequence of honest numbers is −66 → −52 (guards derived from the\ndata) → −36 (round-one vetoes) → **−25, three-times reviewed, zero bad.**\n\nGuards the search now respects, each traceable to a specific failure:\n\n| guard | what it prevents |\n|---|---|\n| section opener + `meta.position: \"opening\"` pinned | a block landing above the framing prose it presupposes |\n| a block may not precede one it `interprets` (1027 declare it) | splitting a narrative pair whose slugs share no prefix |\n| forward refs over inline `(#label)` **and** backticked `kind:slug` prose may not rise | stranding a block from a dependency `uses[]` never declared |\n| a unit headed by a descendant of a block in the section is pinned | an already-detached `-proof` wandering further from its proposition |\n| comments never move; the entry beneath one is pinned | a note re-attaching to a block it was not written about |\n| families atomic (`X`, `X-proof`, `X-interpretation`, `X-tableN-data`) | a proposition separated from its proof |\n\nWhat no guard sees, and why this needed readers: section intros that narrate\norder (\"**First** … **Second** …\", hand-numbered arcs, \"**Finally**, …\"), bare\nanaphora (\"**These axioms** carry…\"), definite articles pointing above (\"**the**\nterminal Skein resolution\"), and a block closing by announcing the next. Those\n28 verdicts are recorded per block with their reason in\n`.beans/fwr3-immovable-blocks.txt`, so a rerun does not rediscover them.\n\nVerified: the in-memory model and the real checker agree exactly; slug multisets\nper manifest unchanged; comments byte-identical; graph acyclic; `run-validate`\n✓ Valid on the same 5 pre-existing issues."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/fwr3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>40 forward-ref defects are adjacent-block transpositions</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr3--40-forward-ref-defects-are-adjacent-transpositions.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr3--40-forward-ref-defects-are-adjacent-transpositions.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../fwr1/">adjudicate the 274 surviving same-chapter forward uses[] edges</a> <code>fwr1</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T21:35:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-09T23:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Forty of the 236 surviving forward references point at a block within two
+manifest positions. These are inversions, not structural problems — a lemma
+before the definition it uses, an interpretation before the result it
+interprets. Each is a swap.</p>
+<p>Clearest of them: <code>lem:staircase-corner-hook</code> (757) needs <code>def:staircase-partition</code>
+(759); <code>def:quantum-temperature</code> (110) needs <code>def:quantum-entropy</code> (111);
+<code>rem:operational-entropy-properties</code> (24) needs the self-consistency remark at 25.</p>
+<p>Swapping changes chapter order, so re-run the <code>detangler</code> axis afterwards rather
+than assuming each swap is independent — several of these are neighbours of each
+other.</p>
+<p>Full list (chapter: source (pos) ↔ target (pos)):</p>
+<ul>
+<li>appendix-surreals-archimedean: rem:st-is-median-resummation (7) ↔ def:standard-part-functor (8)</li>
+<li>braids-and-knots: prf:hecke-satisfies-blitvic-hypothesis (14) ↔ prop:trace-locality-meets-gs-non-locality (16)</li>
+<li>information-theory: rem:operational-entropy-properties (24) ↔ rem:operational-entropy-self-consistency (25)</li>
+<li>information-theory: rem:reeb-turing-completeness (80) ↔ def:computational-horizon (82)</li>
+<li>information-theory: def:quantum-temperature (110) ↔ def:quantum-entropy (111)</li>
+<li>knots-particles-confinement: rem:quark-antiquark-production-reduction (6) ↔ prop:four-term-pair-nucleon (7)</li>
+<li>knots-particles-confinement: conj:electroweak-higgs-torus-link-triplet (88) ↔ thm:ew-triplet-charge-spin-from-involution (89)</li>
+<li>lifting-and-descent: rem:prolongation-categorical (6) ↔ def:recursive-brane-tower (7)</li>
+<li>lifting-and-descent: rem:hochschild-kummer-connection (49) ↔ def:motivic-substrate (50)</li>
+<li>mass-endomorphism: rem:atomic-mass-gb-nf-interpretation (56) ↔ prop:rho-k-graded-expansion (57)</li>
+<li>mass-endomorphism: rem:categorical-neutrality-saturated-shells-interpretation (83) ↔ rem:phi-n-global-section (84)</li>
+<li>mass-theory: rem:two-tier-scaling-pq (23) ↔ prop:three-calibration-inputs (24)</li>
+<li>mass-theory: rem:three-calibration-inputs-context (26) ↔ prop:three-parameters-wedderburn (27)</li>
+<li>mass-theory: prf:skein-generation (74) ↔ lem:skein-mass-from-linking (75)</li>
+<li>mass-theory: prop:lusztig-vs-hermitian-bar (110) ↔ prop:q-zero-complex-extension (112)</li>
+<li>mass-theory: rem:markov-chain-fluctuations (283) ↔ prop:q-gaussian-obstruction-at-q0 (284)</li>
+<li>mass-theory: rem:feynman-qou-dictionary (295) ↔ prop:feynman-classical-limit (297)</li>
+<li>mass-theory: rem:qz-bicompletion-properties (308) ↔ prop:quantum-dilogarithm-stratified (309)</li>
+<li>mass-theory: conj:pachner-pentagon-borromean (315) ↔ prop:q-rogers-pentagon-archimedean (316)</li>
+<li>mass-theory: conj:mass-volume-factorization (354) ↔ rem:frobenius-packing-density (355)</li>
+<li>mass-theory: conj:phi-q-wkb-greens-function (386) ↔ conj:algebraic-geometric-dilog-equivalence (387)</li>
+<li>mass-theory: prop:explicit-alpha-k-h4 (645) ↔ prop:wedderburn-bratteli-recursion (647)</li>
+<li>mass-theory: lem:staircase-corner-hook (757) ↔ def:staircase-partition (759)</li>
+<li>models-of-qous: rem:witt-lift-qou (47) ↔ ex:finite-field-realisation (49)</li>
+<li>nuclear-interactions: prop:confinement-lp (18) ↔ prop:confinement-operator-selection (20)</li>
+<li>nuclear-interactions: rem:hyperelliptic-z5-classification-interpretation (136) ↔ rem:bring-z5-descent (137)</li>
+<li>nuclear-interactions: rem:weight-identification-consequences (139) ↔ rem:u1-phase-tube (140)</li>
+<li>predicted-spectra: rem:alpha-em-derivation-open-problems (69) ↔ prop:em-coupling-bring-zero-mode (70)</li>
+<li>predicted-spectra: prop:em-coupling-fixed-point (71) ↔ prop:photon-ir-zero-mode-bring (73)</li>
+<li>predicted-spectra: rem:em-coupling-fixed-point-derivation-status (72) ↔ prop:photon-ir-zero-mode-bring (73)</li>
+<li>predicted-spectra: rem:nf-computation-strategy (181) ↔ rem:kummer-shell-closure (182)</li>
+<li>predicted-spectra: def:inter-shell-operator (209) ↔ def:chebyshev-torus-coefficients (210)</li>
+<li>predicted-spectra: rem:rj-inner-product-interpretation (227) ↔ cor:spectral-decomposition-qvalue (228)</li>
+<li>quantum-observable-universes: rem:braiding-eigenvalue-extraction-novelty (80) ↔ prop:tannaka-krein-reconstruction (82)</li>
+<li>quantum-observable-universes: rem:reeb-flow-bridge (108) ↔ def:brings-coordinate-ring (110)</li>
+<li>quantum-observable-universes: rem:laplace-fourier-wick-rotation (239) ↔ def:q-exponential (241)</li>
+<li>quantum-universes: ex:frobenius-pairing-su2 (18) ↔ ex:quantum-universe-su2 (20)</li>
+<li>stochastic-mechanics: rem:markov-closure-map-axiomatic (19) ↔ rem:F3-eps6-leading-eq-neg-2b-cubed (20)</li>
+<li>stochastic-mechanics: rem:classical-limit-topology-free (27) ↔ def:classical-limit-obstruction (29)</li>
+<li>stochastic-mechanics: rem:qou-obstruction-millennium-specializations (34) ↔ tbl:qou-obstruction-reduction-table4-data (35)</li>
+</ul>
+<hr>
+<p><strong>Outcome: 24 within-section moves applied; forward references 236 → 211.</strong></p>
+<p>Done as a constrained search over within-section orderings, scored by the exact
+<code>detangler-no-forward-ref</code> rule, with three rounds of narrative review as the
+gate. The raw metric wanted far more: an unconstrained search claimed −66, and
+review found <strong>18 of its 53 moves made the paper worse</strong>. That pass was reverted
+whole. The sequence of honest numbers is −66 → −52 (guards derived from the
+data) → −36 (round-one vetoes) → <strong>−25, three-times reviewed, zero bad.</strong></p>
+<p>Guards the search now respects, each traceable to a specific failure:</p>
+<table>
+<thead>
+<tr>
+<th>guard</th>
+<th>what it prevents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>section opener + <code>meta.position: "opening"</code> pinned</td>
+<td>a block landing above the framing prose it presupposes</td>
+</tr>
+<tr>
+<td>a block may not precede one it <code>interprets</code> (1027 declare it)</td>
+<td>splitting a narrative pair whose slugs share no prefix</td>
+</tr>
+<tr>
+<td>forward refs over inline <code>(#label)</code> <strong>and</strong> backticked <code>kind:slug</code> prose may not rise</td>
+<td>stranding a block from a dependency <code>uses[]</code> never declared</td>
+</tr>
+<tr>
+<td>a unit headed by a descendant of a block in the section is pinned</td>
+<td>an already-detached <code>-proof</code> wandering further from its proposition</td>
+</tr>
+<tr>
+<td>comments never move; the entry beneath one is pinned</td>
+<td>a note re-attaching to a block it was not written about</td>
+</tr>
+<tr>
+<td>families atomic (<code>X</code>, <code>X-proof</code>, <code>X-interpretation</code>, <code>X-tableN-data</code>)</td>
+<td>a proposition separated from its proof</td>
+</tr>
+</tbody>
+</table>
+<p>What no guard sees, and why this needed readers: section intros that narrate
+order ("<strong>First</strong> … <strong>Second</strong> …", hand-numbered arcs, "<strong>Finally</strong>, …"), bare
+anaphora ("<strong>These axioms</strong> carry…"), definite articles pointing above ("<strong>the</strong>
+terminal Skein resolution"), and a block closing by announcing the next. Those
+28 verdicts are recorded per block with their reason in
+<code>.beans/fwr3-immovable-blocks.txt</code>, so a rerun does not rediscover them.</p>
+<p>Verified: the in-memory model and the real checker agree exactly; slug multisets
+per manifest unchanged; comments byte-identical; graph acyclic; <code>run-validate</code>
+✓ Valid on the same 5 pre-existing issues.</p>
+
+</section>
+</body>
+</html>

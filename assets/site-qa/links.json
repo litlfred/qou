@@ -1,19 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 85454,
+ "pages": 81195,
  "unresolved": [
-  {
-   "page": "ar/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md"
@@ -896,10 +884,6 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -1339,194 +1323,2110 @@
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
   },
   {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
+   "page": "beans/1j39/index.html",
+   "href": "../computations/_witness_q0_stamp.py"
   },
   {
-   "page": "ar/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
+   "page": "beans/1j39/index.html",
+   "href": "../docs/audits/2026-08-23-pr5517-downstream-witness-attribution.md"
   },
   {
-   "page": "ar/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+   "page": "beans/2x2i/index.html",
+   "href": "../docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../attestations/cat-harness-tools/"
+   "page": "beans/cbnf/index.html",
+   "href": "../docs/audits/2026-05-18-delta-lambda-gating-context.md"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../lsi/"
+   "page": "beans/cbnf/index.html",
+   "href": "../docs/audits/2026-06-16-categorical-binding-wiring-state-and-no-fit-direction.md"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../translation-status/cat-harness-tools/"
+   "page": "beans/cbnf/index.html",
+   "href": "../docs/coordination/option-e.md"
   },
   {
-   "page": "en/cat-harness/qa/cat-harness/index.html",
-   "href": "../../lsi/"
+   "page": "beans/ce18/index.html",
+   "href": "../computations/binding_alpha_shift_witness.py"
   },
   {
-   "page": "en/cat-harness/qa/folio-assistant-core/index.html",
-   "href": "../../lsi/"
+   "page": "beans/cscb/index.html",
+   "href": "../docs/audits/2026-09-13-content-sibling-compile-sweep.tsv"
   },
   {
-   "page": "en/cat-harness/qa/folio-assistant-sci/index.html",
-   "href": "../../health/folio-assistant-sci/"
+   "page": "beans/cscb/index.html",
+   "href": "../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"
   },
   {
-   "page": "en/cat-harness/qa/folio-assistant-sci/index.html",
-   "href": "../../lsi/"
+   "page": "beans/g3pl/index.html",
+   "href": "../docs/audits/2026-06-16-mtau-and-binding-converge-on-s5so3-keystone.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.Archimedean.V_B'/index.html",
-   "href": "../../data/d/QOU.Archimedean.V_B&#39;.jsonld"
+   "page": "beans/k9td/index.html",
+   "href": "../docs/audits/2026-06-16-koide-tau-forcing-assessment.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.Archimedean.hbarQ'/index.html",
-   "href": "../../data/d/QOU.Archimedean.hbarQ&#39;.jsonld"
+   "page": "beans/msc1/index.html",
+   "href": "../docs/audits/scripts/yang_mills_squeeze_threshold.py"
   },
   {
-   "page": "en/lean/qou/d/QOU.Archimedean.t2_11_not_embeddable'/index.html",
-   "href": "../../data/d/QOU.Archimedean.t2_11_not_embeddable&#39;.jsonld"
+   "page": "beans/msc1/index.html",
+   "href": "../folio/quantum-observable-universe/appendix-surreals/surreal-squeeze.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.BraidKnot.spin_isometric_pairing'/index.html",
-   "href": "../../data/d/QOU.BraidKnot.spin_isometric_pairing&#39;.jsonld"
+   "page": "beans/msc1/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/BraidKnot/TwoFiltrationBridge.lean"
   },
   {
-   "page": "en/lean/qou/d/QOU.FluidDynamics.TownsendBiotSavart.V1'/index.html",
-   "href": "../../data/d/QOU.FluidDynamics.TownsendBiotSavart.V1&#39;.jsonld"
+   "page": "beans/mtxi/index.html",
+   "href": "../docs/audits/2026-06-16-mtau-and-binding-converge-on-s5so3-keystone.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.FluidDynamics.TownsendBiotSavart.V2'/index.html",
-   "href": "../../data/d/QOU.FluidDynamics.TownsendBiotSavart.V2&#39;.jsonld"
+   "page": "beans/pyhk/index.html",
+   "href": "../docs/audits/2026-06-20-pyhecke-native-build-unblocked.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.InterpolatedDifferential.mk'/index.html",
-   "href": "../../data/d/QOU.InterpolatedDifferential.mk&#39;.jsonld"
+   "page": "beans/qbk2/index.html",
+   "href": "../docs/audits/2026-06-20-qbessel-offshell-resolvent-quadratic-correction.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.ParticleInteractions.protonChannelSum'/index.html",
-   "href": "../../data/d/QOU.ParticleInteractions.protonChannelSum&#39;.jsonld"
+   "page": "beans/qbk2/index.html",
+   "href": "../docs/audits/2026-06-20-qbessel-quadratic-binding-wiring-gate.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.mk/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.mk.jsonld"
+   "page": "beans/qbk2/index.html",
+   "href": "../docs/audits/2026-06-20-qbessel-reeb-flow-radial-argument.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.q_laplacian/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.q_laplacian.jsonld"
+   "page": "beans/qbk2/index.html",
+   "href": "../docs/audits/2026-06-20-qbessel-second-kind-quadratic-action-gate.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.q_laplacian_vanishes/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.q_laplacian_vanishes.jsonld"
+   "page": "beans/qbk2/index.html",
+   "href": "../docs/audits/2026-06-20-qbessel-unblocker-forced-order-refutation.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'.toReebDecomposition/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.toReebDecomposition.jsonld"
+   "page": "beans/qcz12/index.html",
+   "href": "P"
   },
   {
-   "page": "en/lean/qou/d/QOU.QHarmonicForm'/index.html",
-   "href": "../../data/d/QOU.QHarmonicForm&#39;.jsonld"
+   "page": "beans/qcz12/index.html",
+   "href": "P"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRel.k'k/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRel.k&#39;k.jsonld"
+   "page": "beans/qcz7/index.html",
+   "href": "P"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRel.kk'/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRel.kk&#39;.jsonld"
+   "page": "beans/qkhc/index.html",
+   "href": "../docs/coordination/1ppq-qbeta.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.casimir_comm_K'/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.casimir_comm_K&#39;.jsonld"
+   "page": "beans/qkhc/index.html",
+   "href": "../docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.k'e/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.k&#39;e.jsonld"
+   "page": "beans/qkhc/index.html",
+   "href": "../docs/scope/2026-06-16-qbeta-kernel-hunt-stage-c-scope.md"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.k'f/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.k&#39;f.jsonld"
+   "page": "beans/qou-06h7/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/Machinery/CoxeterReflectionCocycle.lean"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.k'k/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.k&#39;k.jsonld"
+   "page": "beans/qou-0avp/index.html",
+   "href": "../docs/audits/2026-08-26-borrowed-name-audit.witness.json"
   },
   {
-   "page": "en/lean/qou/d/QOU.UqSl2.UqRels.kk'/index.html",
-   "href": "../../data/d/QOU.UqSl2.UqRels.kk&#39;.jsonld"
+   "page": "beans/qou-0avp/index.html",
+   "href": "../scripts/lean-borrowed-name-audit.py"
   },
   {
-   "page": "en/leitner2005-formal-groups/assets/index.html",
-   "href": "../export/leitner2005-formal-groups-public-comment-latest.pdf"
+   "page": "beans/qou-0avp/index.html",
+   "href": "../scripts/lean-definition-collapsed-audit.py"
   },
   {
-   "page": "en/leitner2005-formal-groups/index.html",
-   "href": "export/leitner2005-formal-groups-public-comment-latest.pdf"
+   "page": "beans/qou-0avp/index.html",
+   "href": "../scripts/lean/BorrowedNameKernel.lean"
   },
   {
-   "page": "en/pl-knot-topology/assets/index.html",
-   "href": "../export/pl-knot-topology-public-comment-latest.pdf"
+   "page": "beans/qou-0avp/index.html",
+   "href": "../scripts/lean/audit-driver.sh"
   },
   {
-   "page": "en/pl-knot-topology/index.html",
-   "href": "export/pl-knot-topology-public-comment-latest.pdf"
+   "page": "beans/qou-0hdx/index.html",
+   "href": "docs/audits/2026-08-01-em-linking-reads-round1.md"
   },
   {
-   "page": "en/quantum-observable-universe/assets/index.html",
-   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
+   "page": "beans/qou-0hnz/index.html",
+   "href": "../computations/audits/q0_hardcoded_pin_audit.py"
   },
   {
-   "page": "en/quantum-observable-universe/index.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
+   "page": "beans/qou-0qmr/index.html",
+   "href": "../docs/audits/2026-08-02-a4-interface-magnitude-one-scalar-gate.md"
+  },
+  {
+   "page": "beans/qou-0yqu/index.html",
+   "href": "../computations/probes/qbeta_5two_enhanced_dilog_probe.py"
+  },
+  {
+   "page": "beans/qou-0yqu/index.html",
+   "href": "../computations/probes/qbeta_5two_route5_branch_data_probe.py"
+  },
+  {
+   "page": "beans/qou-18s7/index.html",
+   "href": "../computations/qserre_gs_basis_check.py"
+  },
+  {
+   "page": "beans/qou-1c4y/index.html",
+   "href": "computations/audits/no_q0_recorded_producer_split.py"
+  },
+  {
+   "page": "beans/qou-1jw9/index.html",
+   "href": "../computations/probes/phi1_closed_form_and_no_z_reproduces_it_probe.py"
+  },
+  {
+   "page": "beans/qou-1jw9/index.html",
+   "href": "../computations/probes/phi1_recorded_column_matches_no_reading_probe.py"
+  },
+  {
+   "page": "beans/qou-1jw9/index.html",
+   "href": "../docs/audits/2026-09-12-phi1-closed-form-and-no-z-reproduces-it.md"
+  },
+  {
+   "page": "beans/qou-1ucq/index.html",
+   "href": "../computations/audits/derivation_convention_frame_audit.py"
+  },
+  {
+   "page": "beans/qou-1ucq/index.html",
+   "href": "../content/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+  },
+  {
+   "page": "beans/qou-22vu/index.html",
+   "href": "../docs/audits/2026-08-30-he4-magic-shell-enhancement-not-derived.md"
+  },
+  {
+   "page": "beans/qou-2cof/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-2cz1/index.html",
+   "href": "computations/audits/local_import_resolution_audit.py"
+  },
+  {
+   "page": "beans/qou-2ss0/index.html",
+   "href": "docs/audits/2026-09-12-b3-sign-one-root-and-the-insufficient-escape.md"
+  },
+  {
+   "page": "beans/qou-2zjp/index.html",
+   "href": "../docs/audits/2026-08-24-alpha-star-lean-backing-search.md"
+  },
+  {
+   "page": "beans/qou-324i/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-34oo/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-34oo/index.html",
+   "href": "2026-08-29-he4-magnitude-shortfall-location.md"
+  },
+  {
+   "page": "beans/qou-37xc/index.html",
+   "href": "../computations/_li_2_q_util.py"
+  },
+  {
+   "page": "beans/qou-37y0/index.html",
+   "href": "../docs/audits/2026-07-11-np-splitting-L2-em-sign-prune.md"
+  },
+  {
+   "page": "beans/qou-37y0/index.html",
+   "href": "../docs/audits/2026-07-11-trio-shared-root-qbeta-bottleneck.md"
+  },
+  {
+   "page": "beans/qou-37y0/index.html",
+   "href": "../folio/quantum-observable-universe/appendix-standard-model/sm-params-quark-masses.md"
+  },
+  {
+   "page": "beans/qou-37y0/index.html",
+   "href": "../folio/quantum-observable-universe/mass-theory/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "beans/qou-37y0/index.html",
+   "href": "../folio/quantum-observable-universe/observations/flavor-split-substrate.md"
+  },
+  {
+   "page": "beans/qou-37y0/index.html",
+   "href": "../folio/quantum-observable-universe/observations/terminal-resolution-proof.md"
+  },
+  {
+   "page": "beans/qou-381n/index.html",
+   "href": "computations/audits/lean_literal_producer_drift_screen.py"
+  },
+  {
+   "page": "beans/qou-381n/index.html",
+   "href": "docs/audits/2026-08-15-detector-blindness-taxonomy.md"
+  },
+  {
+   "page": "beans/qou-3f7a/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-3f7a/index.html",
+   "href": "computations/delta_lambda_empirical_tabulation.py"
+  },
+  {
+   "page": "beans/qou-3f7a/index.html",
+   "href": "computations/delta_lambda_empirical_tabulation.py"
+  },
+  {
+   "page": "beans/qou-3kni/index.html",
+   "href": "../../computations/audits/docstring_label_carrier_audit.py"
+  },
+  {
+   "page": "beans/qou-3kni/index.html",
+   "href": "../../docs/audits/2026-10-11-retired-label-records.md"
+  },
+  {
+   "page": "beans/qou-3kni/index.html",
+   "href": "computations/audits/local_import_resolution_audit.py"
+  },
+  {
+   "page": "beans/qou-3lsb/index.html",
+   "href": "../docs/workplans/2026-07-11-mnk-derivation-gaps.md"
+  },
+  {
+   "page": "beans/qou-3nva/index.html",
+   "href": "../computations/witness_assertion_slack_audit.py"
+  },
+  {
+   "page": "beans/qou-3nva/index.html",
+   "href": "../content/pipeline/braid-alexander.ts"
+  },
+  {
+   "page": "beans/qou-3nva/index.html",
+   "href": "../content/pipeline/braid-word-closure-check.ts"
+  },
+  {
+   "page": "beans/qou-3nva/index.html",
+   "href": "../content/pipeline/fence-close-check.ts"
+  },
+  {
+   "page": "beans/qou-3nva/index.html",
+   "href": "../docs/audits/2026-08-21-three-reconciliations.md"
+  },
+  {
+   "page": "beans/qou-3nva/index.html",
+   "href": "../folio/quantum-observable-universe/knots-particles-confinement/knot-particle-generation.lean"
+  },
+  {
+   "page": "beans/qou-3qla/index.html",
+   "href": "../computations/probes/colour_cubic_discriminant_structure_probe.py"
+  },
+  {
+   "page": "beans/qou-3qla/index.html",
+   "href": "../docs/audits/2026-09-06-resurgence-arc-convention-d-reanalysis.md"
+  },
+  {
+   "page": "beans/qou-3qrv/index.html",
+   "href": "../docs/audits/2026-05-28-mu-p-tension-substrate-floor.md"
+  },
+  {
+   "page": "beans/qou-3qrv/index.html",
+   "href": "../docs/audits/2026-06-09-binding-trace-convention-split.md"
+  },
+  {
+   "page": "beans/qou-3qrv/index.html",
+   "href": "../docs/audits/2026-08-08-borromean-trace-convention-forcing.md"
+  },
+  {
+   "page": "beans/qou-3qrv/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean"
+  },
+  {
+   "page": "beans/qou-3qrv/index.html",
+   "href": "../folio/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md"
+  },
+  {
+   "page": "beans/qou-46ab/index.html",
+   "href": "../../computations/canonical_trm_reference.py"
+  },
+  {
+   "page": "beans/qou-46ab/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-46ys/index.html",
+   "href": "../computations/gap_a3_overshoot_robustness_check.py"
+  },
+  {
+   "page": "beans/qou-46ys/index.html",
+   "href": "../computations/probes/a3_vol_is_pseudovolume_not_convention_probe.py"
+  },
+  {
+   "page": "beans/qou-46ys/index.html",
+   "href": "../docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md"
+  },
+  {
+   "page": "beans/qou-47sx/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-48is/index.html",
+   "href": "../docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md"
+  },
+  {
+   "page": "beans/qou-49vn/index.html",
+   "href": "computations/mass_at_3A_proper.py"
+  },
+  {
+   "page": "beans/qou-4bmc/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-4bq3/index.html",
+   "href": "../../docs/audits/2026-08-15-detector-blindness-taxonomy.md"
+  },
+  {
+   "page": "beans/qou-4bq3/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-4bq3/index.html",
+   "href": "../../scripts/lib/convention_c_names.py"
+  },
+  {
+   "page": "beans/qou-4cu3/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-4paj/index.html",
+   "href": "../docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md"
+  },
+  {
+   "page": "beans/qou-52ch/index.html",
+   "href": "../computations/knots/five_two_volume_chord_reduction_probe.py"
+  },
+  {
+   "page": "beans/qou-56qy/index.html",
+   "href": "../scripts/lean-shadow-verify.sh"
+  },
+  {
+   "page": "beans/qou-580o/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-5c64/index.html",
+   "href": "../computations/qbeta/qbeta_bond_bar_parity_probe.py"
+  },
+  {
+   "page": "beans/qou-5h5x/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-5jqv/index.html",
+   "href": "../computations/audits/bond_order_jbullet_citation_probe.py"
+  },
+  {
+   "page": "beans/qou-5li4/index.html",
+   "href": "computations/audits/_source_normalise.py"
+  },
+  {
+   "page": "beans/qou-5pgl/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-5sg8/index.html",
+   "href": "../computations/categorical_bypass_volmatch_demo.py"
+  },
+  {
+   "page": "beans/qou-6ome/index.html",
+   "href": "qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md"
+  },
+  {
+   "page": "beans/qou-6ome/index.html",
+   "href": "qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md"
+  },
+  {
+   "page": "beans/qou-6ome/index.html",
+   "href": "qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"
+  },
+  {
+   "page": "beans/qou-6ome/index.html",
+   "href": "qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"
+  },
+  {
+   "page": "beans/qou-6p3b/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-6poy/index.html",
+   "href": "../docs/workplans/2026-07-11-mnk-derivation-gaps.md"
+  },
+  {
+   "page": "beans/qou-7igi/index.html",
+   "href": "e-Q"
+  },
+  {
+   "page": "beans/qou-7loj/index.html",
+   "href": "../docs/audits/2026-05-28-spectral-phase-correction-derived.md"
+  },
+  {
+   "page": "beans/qou-7loj/index.html",
+   "href": "../docs/canonical-mass-formula-guardrail.md"
+  },
+  {
+   "page": "beans/qou-7loj/index.html",
+   "href": "../docs/canonical-mass-formula-guardrail.md"
+  },
+  {
+   "page": "beans/qou-7nwg/index.html",
+   "href": "../docs/audits/2026-08-16-interface-graded-by-t3-but-the-physics-is-graded-by-t.md"
+  },
+  {
+   "page": "beans/qou-7ot6/index.html",
+   "href": "../computations/codata_corpus_literal_scan.py"
+  },
+  {
+   "page": "beans/qou-7ot6/index.html",
+   "href": "../docs/audits/2026-08-19-codata-edition-straddle-corpus-sweep.md"
+  },
+  {
+   "page": "beans/qou-7q5m/index.html",
+   "href": "../docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md"
+  },
+  {
+   "page": "beans/qou-7y3g/index.html",
+   "href": "../computations/qbeta/xi_classical_limit_probe.py"
+  },
+  {
+   "page": "beans/qou-840k/index.html",
+   "href": "docs/audits/2026-08-15-detector-blindness-taxonomy.md"
+  },
+  {
+   "page": "beans/qou-879g/index.html",
+   "href": "content/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md"
+  },
+  {
+   "page": "beans/qou-8aed/index.html",
+   "href": "docs/audits/2026-08-01-em-linking-reads-round1.md"
+  },
+  {
+   "page": "beans/qou-8b0q/index.html",
+   "href": "..."
+  },
+  {
+   "page": "beans/qou-8iru/index.html",
+   "href": "docs/coordination/2026-09-05-owner-gated-bean-triage.md"
+  },
+  {
+   "page": "beans/qou-8jfh/index.html",
+   "href": "docs/audits/2026-08-26-carrier-saturation-five-failures-diagnosis.md"
+  },
+  {
+   "page": "beans/qou-8jjo/index.html",
+   "href": "../docs/audits/2026-09-14-library-delta-sweep-62-modules.md"
+  },
+  {
+   "page": "beans/qou-8plu/index.html",
+   "href": "../scripts/check-sidecars.sh"
+  },
+  {
+   "page": "beans/qou-93ap/index.html",
+   "href": "../folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.md"
+  },
+  {
+   "page": "beans/qou-94yt/index.html",
+   "href": "../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "../../docs/audits/2026-10-11-atom-word-provenance.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "../../docs/audits/2026-10-11-atom-word-provenance.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "../docs/audits/2026-08-29-delta-fork-at-admissible-parameters.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "../docs/audits/2026-08-29-delta-fork-at-admissible-parameters.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "../docs/audits/2026-09-05-qbeta-functional-decision-options.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "../docs/audits/2026-09-05-qbeta-functional-decision-options.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "computations/per_observable_100x_status.py"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "computations/per_observable_100x_status.py"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "computations/qbeta/qbeta_zd_rescore_price_probe.py"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "computations/qbeta/qbeta_zd_rescore_price_probe.py"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "folio/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "folio/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "scripts/bean-append-merge.py"
+  },
+  {
+   "page": "beans/qou-99qc/index.html",
+   "href": "scripts/bean-append-merge.py"
+  },
+  {
+   "page": "beans/qou-9br4/index.html",
+   "href": "../docs/audits/2026-08-15-rho-k-co-casimir-stale-convention-c-needs-d-refresh.md"
+  },
+  {
+   "page": "beans/qou-9f4h/index.html",
+   "href": "../../docs/audits/2026-10-11-atom-word-provenance.md"
+  },
+  {
+   "page": "beans/qou-9iwt/index.html",
+   "href": "../folio/quantum-observable-universe/notation/notation-collisions.md"
+  },
+  {
+   "page": "beans/qou-a5p6/index.html",
+   "href": "docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md"
+  },
+  {
+   "page": "beans/qou-a6yh/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-aemx/index.html",
+   "href": "../computations/alpha_em_lean_vs_compute_divergence_probe.py"
+  },
+  {
+   "page": "beans/qou-am5t/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-arvu/index.html",
+   "href": "../docs/audits/2026-08-14-non-holonomic-implies-resurgent-corpus-sweep.md"
+  },
+  {
+   "page": "beans/qou-as81/index.html",
+   "href": "computations/deltalambda/rev_e_infinity_hessian_budget_probe.py"
+  },
+  {
+   "page": "beans/qou-as81/index.html",
+   "href": "computations/deltalambda/rev_e_infinity_lnatural_concavity_probe.py"
+  },
+  {
+   "page": "beans/qou-as81/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/BraidKnot/LNaturalConcaveForm.lean"
+  },
+  {
+   "page": "beans/qou-as81/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/BraidKnot/LNaturalConcaveForm.lean"
+  },
+  {
+   "page": "beans/qou-as81/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/BraidKnot/PenaltyFamilyCeiling.lean"
+  },
+  {
+   "page": "beans/qou-auq3/index.html",
+   "href": "../computations/hecke_agtb_corner_shape.py"
+  },
+  {
+   "page": "beans/qou-auq3/index.html",
+   "href": "../computations/hecke_deep_selfoverlap_probe.py"
+  },
+  {
+   "page": "beans/qou-auq3/index.html",
+   "href": "../computations/hecke_overlap_length_probe.py"
+  },
+  {
+   "page": "beans/qou-auq3/index.html",
+   "href": "../content/unital-groebner-bases/lean/UGB/GrobnerShirshov/Elem.lean"
+  },
+  {
+   "page": "beans/qou-aymm/index.html",
+   "href": "1+d+8qd%5E2"
+  },
+  {
+   "page": "beans/qou-b00b/index.html",
+   "href": "../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"
+  },
+  {
+   "page": "beans/qou-b2ie/index.html",
+   "href": "../computations/audits/gp_witness_risk_triage.py"
+  },
+  {
+   "page": "beans/qou-b2ie/index.html",
+   "href": "../docs/audits/2026-08-15-detector-blindness-taxonomy.md"
+  },
+  {
+   "page": "beans/qou-b7cf/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-b8vx/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-bm4i/index.html",
+   "href": "scripts/check-computation-status.py"
+  },
+  {
+   "page": "beans/qou-bn8e/index.html",
+   "href": "../docs/audits/2026-07-11-np-splitting-residual-not-q0-knob.md"
+  },
+  {
+   "page": "beans/qou-bn8e/index.html",
+   "href": "folio/quantum-observable-universe/mass-theory/isospin-mass-split-em-localisation.md"
+  },
+  {
+   "page": "beans/qou-brkp/index.html",
+   "href": "computations/probes/trm_provenance_chain_probe.py"
+  },
+  {
+   "page": "beans/qou-brng/index.html",
+   "href": "../../docs/audits/2026-10-11-atom-word-provenance.md"
+  },
+  {
+   "page": "beans/qou-brng/index.html",
+   "href": "../../folio/quantum-observable-universe/lean/QOU/Mass/LinkingWeightWedderburn.lean"
+  },
+  {
+   "page": "beans/qou-bsfg/index.html",
+   "href": "computations/_li_2_q_util.py"
+  },
+  {
+   "page": "beans/qou-bvk7/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-c64q/index.html",
+   "href": "../docs/audits/2026-09-14-antipode-is-free-data-s-squared-is-independent.md"
+  },
+  {
+   "page": "beans/qou-c66b/index.html",
+   "href": "../docs/audits/2026-07-11-planck-tick-disqualifier.md"
+  },
+  {
+   "page": "beans/qou-c8p8/index.html",
+   "href": "../docs/audits/2026-09-03-axiom-tier-triage.md"
+  },
+  {
+   "page": "beans/qou-cdh1/index.html",
+   "href": "../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md"
+  },
+  {
+   "page": "beans/qou-cdqu/index.html",
+   "href": "../content/quantum-observable-universe/braids-and-knots/chi-sym-alt-closed-form.lean"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../../computations/qbeta/qbeta_c4_gate_out_is_the_convention_switch_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../computations/markov_z_full_bar_condition_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../computations/qbeta/qbeta_blind_sector_is_the_tl_kernel_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../computations/qbeta/qbeta_bond_decay_rates_from_transfer_spectrum_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../computations/qbeta/qbeta_discriminant_curve_in_q_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../computations/qbeta/qbeta_level_k_binding_operator_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../computations/qbeta/qbeta_tanh_em_match_is_formal_probe.py"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../docs/audits/2026-08-31-qbeta-discriminant-curve-in-q.md"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../docs/audits/2026-09-01-qbeta-bond-decay-rates-from-transfer-spectrum.md"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../docs/audits/2026-09-01-qbeta-level-k-binding-operator.md"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../docs/audits/2026-09-13-d2-ck-tail-is-already-convention-d.md"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QBeta/BondDecayRates.lean"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QBeta/DiscriminantCurveInQ.lean"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QBeta/TraceBlindSector.lean"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "../folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md"
+  },
+  {
+   "page": "beans/qou-cds1/index.html",
+   "href": "computations/qbeta/qbeta_ladder_form_cannot_reach_ruled_base_probe.py"
+  },
+  {
+   "page": "beans/qou-cds2/index.html",
+   "href": "../computations/probes/gram_radical_cellular_revalidation.py"
+  },
+  {
+   "page": "beans/qou-cds5/index.html",
+   "href": "../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md"
+  },
+  {
+   "page": "beans/qou-cdx1/index.html",
+   "href": "../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md"
+  },
+  {
+   "page": "beans/qou-cnbm/index.html",
+   "href": "../computations/probes/axial_observable_is_the_gram_radical_probe.py"
+  },
+  {
+   "page": "beans/qou-cqk6/index.html",
+   "href": "computations/mass_binding_dashboard.py"
+  },
+  {
+   "page": "beans/qou-cxon/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-dkm2/index.html",
+   "href": "../computations/_li_2_q_util.py"
+  },
+  {
+   "page": "beans/qou-dri7/index.html",
+   "href": "../docs/audits/2026-07-12-dladder-divergence-correction.md"
+  },
+  {
+   "page": "beans/qou-dri7/index.html",
+   "href": "../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"
+  },
+  {
+   "page": "beans/qou-dt01/index.html",
+   "href": "../computations/color_tube_derived_W_explicit.py"
+  },
+  {
+   "page": "beans/qou-dt01/index.html",
+   "href": "../docs/audits/2026-08-02-rho-f-cap-no-derived-origin.md"
+  },
+  {
+   "page": "beans/qou-dvlt/index.html",
+   "href": "../docs/audits/2026-08-15-c3-front-measurement-ask.md"
+  },
+  {
+   "page": "beans/qou-e7xv/index.html",
+   "href": "../docs/audits/2026-09-13-content-sibling-compile-sweep.tsv"
+  },
+  {
+   "page": "beans/qou-e7xv/index.html",
+   "href": "../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"
+  },
+  {
+   "page": "beans/qou-ed8a/index.html",
+   "href": "scripts/lean-restore-gap-oleans.sh"
+  },
+  {
+   "page": "beans/qou-edt7/index.html",
+   "href": "../docs/audits/2026-08-29-w3-closeability.md"
+  },
+  {
+   "page": "beans/qou-eea0/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-efcv/index.html",
+   "href": "../computations/canonical_mass_status_guard.py"
+  },
+  {
+   "page": "beans/qou-efzm/index.html",
+   "href": "docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md"
+  },
+  {
+   "page": "beans/qou-eg4l/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-egqr/index.html",
+   "href": "../../docs/audits/2026-08-15-detector-blindness-taxonomy.md"
+  },
+  {
+   "page": "beans/qou-egqr/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-egqr/index.html",
+   "href": "../../folio/quantum-observable-universe/lean/QOU/QBeta/RadicalPairingIsSignRep.lean"
+  },
+  {
+   "page": "beans/qou-enn6/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-etfq/index.html",
+   "href": "../computations/confinement-operator-selection.witness.json"
+  },
+  {
+   "page": "beans/qou-etfq/index.html",
+   "href": "../folio/quantum-observable-universe/nuclear-interactions/lp-dual-stability-table-data.md"
+  },
+  {
+   "page": "beans/qou-ev2b/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-f1wk/index.html",
+   "href": "../../folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.md"
+  },
+  {
+   "page": "beans/qou-fav8/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/WitnessObstruction.lean"
+  },
+  {
+   "page": "beans/qou-fav8/index.html",
+   "href": "../lean/QOU/MathlibExt/WenzlSchurElement.lean"
+  },
+  {
+   "page": "beans/qou-ffwk/index.html",
+   "href": "folio/quantum-observable-universe/appendix-surreals/vacuum-epsilon.md"
+  },
+  {
+   "page": "beans/qou-fjcd/index.html",
+   "href": ".claude/skills/local/lean-environment-setup.md"
+  },
+  {
+   "page": "beans/qou-floy/index.html",
+   "href": "docs/coordination/2026-06-13-qbeta-habiro-element-ledger.md"
+  },
+  {
+   "page": "beans/qou-fs4r/index.html",
+   "href": "../docs/coordination/2026-09-05-owner-gated-bean-triage.md"
+  },
+  {
+   "page": "beans/qou-g5sp/index.html",
+   "href": "scripts/lean-root-coverage-audit.py"
+  },
+  {
+   "page": "beans/qou-gaoa/index.html",
+   "href": ".claude/skills/local/coordinate.md"
+  },
+  {
+   "page": "beans/qou-gaoa/index.html",
+   "href": ".claude/skills/local/coordinate.md"
+  },
+  {
+   "page": "beans/qou-gba1/index.html",
+   "href": "../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"
+  },
+  {
+   "page": "beans/qou-gl58/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-goc9/index.html",
+   "href": "../docs/audits/2026-08-26-qbeta-epsilon-is-inadmissible-under-convention-d.md"
+  },
+  {
+   "page": "beans/qou-hey2/index.html",
+   "href": "../docs/audits/2026-09-05-two-skein-normalisations-are-live.md"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "computations/deltalambda/rev_e_infinity_block_sup_relaxation_probe.py"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "computations/deltalambda/rev_e_infinity_search_reduction_probe.py"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "computations/deltalambda/rev_l_cap_is_padding_invariance_probe.py"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "computations/deltalambda/rev_staircase_closed_form_and_constant_term_probe.py"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/BraidKnot/HookSumBetaCoordinates.lean"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/BraidKnot/SearchCoercivity.lean"
+  },
+  {
+   "page": "beans/qou-hok7/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/BraidKnot/StaircaseHookMultiset.lean"
+  },
+  {
+   "page": "beans/qou-hprp/index.html",
+   "href": "../scripts/lean-overclaim-audit.py"
+  },
+  {
+   "page": "beans/qou-htsi/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-hu1f/index.html",
+   "href": "../docs/audits/2026-05-19-trm5-markov-bug.md"
+  },
+  {
+   "page": "beans/qou-hu1f/index.html",
+   "href": "../docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md"
+  },
+  {
+   "page": "beans/qou-hu1f/index.html",
+   "href": "atom"
+  },
+  {
+   "page": "beans/qou-hu1f/index.html",
+   "href": "free"
+  },
+  {
+   "page": "beans/qou-i229/index.html",
+   "href": "../docs/audits/2026-09-05-anchor-choice-for-the-four-retired-q0-blocks.md"
+  },
+  {
+   "page": "beans/qou-i229/index.html",
+   "href": "../docs/audits/2026-09-05-which-z-does-the-qbeta-spectral-bridge-intend.md"
+  },
+  {
+   "page": "beans/qou-i2q5/index.html",
+   "href": "docs/coordination/2026-05-24-library-reuse-production-readiness.md"
+  },
+  {
+   "page": "beans/qou-i6cn/index.html",
+   "href": "scripts/lean-constant-def-under-axiom-audit.py"
+  },
+  {
+   "page": "beans/qou-i6cn/index.html",
+   "href": "scripts/lean-one-sided-binder-audit.py"
+  },
+  {
+   "page": "beans/qou-i9gk/index.html",
+   "href": "../computations/qbeta/qbeta_blind_sector_is_the_tl_kernel_probe.py"
+  },
+  {
+   "page": "beans/qou-i9gk/index.html",
+   "href": "../computations/qbeta/qbeta_tanh_em_match_is_formal_probe.py"
+  },
+  {
+   "page": "beans/qou-ia4w/index.html",
+   "href": "../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"
+  },
+  {
+   "page": "beans/qou-imkb/index.html",
+   "href": "../docs/audits/2026-08-29-deuteron-knot-owner-decision.md"
+  },
+  {
+   "page": "beans/qou-ircb/index.html",
+   "href": "computations/audits/inherited_q0_pin_audit.py"
+  },
+  {
+   "page": "beans/qou-ix0x/index.html",
+   "href": "../computations/deltalambda/b3_brunnian_count_channel_probe.py"
+  },
+  {
+   "page": "beans/qou-ix0x/index.html",
+   "href": "../computations/deltalambda/b3_brunnian_count_channel_probe.py"
+  },
+  {
+   "page": "beans/qou-ix0x/index.html",
+   "href": "../docs/audits/2026-09-13-b3-sign-options-1-and-2-at-the-gamma-gamma-junction.md"
+  },
+  {
+   "page": "beans/qou-ix0x/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/Mass/MilnorSignRepObstructionTripleChannel.lean"
+  },
+  {
+   "page": "beans/qou-iyf6/index.html",
+   "href": "../content/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md"
+  },
+  {
+   "page": "beans/qou-iyf6/index.html",
+   "href": "../content/quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.md"
+  },
+  {
+   "page": "beans/qou-jbbk/index.html",
+   "href": "../folio/quantum-observable-universe/observations/building-block-knots-table1-data.md"
+  },
+  {
+   "page": "beans/qou-jbbk/index.html",
+   "href": "../folio/quantum-observable-universe/observations/building-block-knots-table3-data.md"
+  },
+  {
+   "page": "beans/qou-jbbk/index.html",
+   "href": "../folio/quantum-observable-universe/observations/building-block-knots-table5-data.md"
+  },
+  {
+   "page": "beans/qou-jgg0/index.html",
+   "href": "../computations/probes/recovered_witness_ordering_confirms_a_plus_z_probe.py"
+  },
+  {
+   "page": "beans/qou-jgg0/index.html",
+   "href": "../docs/audits/2026-09-06-contiguity-does-not-drive-f1-the-split-link-factorisation-does.md"
+  },
+  {
+   "page": "beans/qou-jyqd/index.html",
+   "href": "../../docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md"
+  },
+  {
+   "page": "beans/qou-jyqd/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-k9yt/index.html",
+   "href": "../scripts/lean-definition-collapsed-audit.py"
+  },
+  {
+   "page": "beans/qou-kcii/index.html",
+   "href": "computations/audits/duplicate_witness_stem_audit.py"
+  },
+  {
+   "page": "beans/qou-keu7/index.html",
+   "href": "../scripts/prebranch-bean-loss-warn.sh"
+  },
+  {
+   "page": "beans/qou-keu7/index.html",
+   "href": "../scripts/precommit-bean-id-warn.sh"
+  },
+  {
+   "page": "beans/qou-kfcl/index.html",
+   "href": "docs/audits/2026-08-30-duplicate-fqn-drain-triage.md"
+  },
+  {
+   "page": "beans/qou-kfcl/index.html",
+   "href": "docs/audits/lean-duplicate-fqn-baseline.json"
+  },
+  {
+   "page": "beans/qou-kfcl/index.html",
+   "href": "qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"
+  },
+  {
+   "page": "beans/qou-kfcl/index.html",
+   "href": "qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"
+  },
+  {
+   "page": "beans/qou-kfcl/index.html",
+   "href": "scripts/lean-duplicate-fqn-audit.py"
+  },
+  {
+   "page": "beans/qou-kj4v/index.html",
+   "href": "../../docs/audits/2026-10-11-atom-word-provenance.md"
+  },
+  {
+   "page": "beans/qou-kwoa/index.html",
+   "href": "computations/hecke/tau_weights_vs_wenzl_schur_probe.py"
+  },
+  {
+   "page": "beans/qou-lncp/index.html",
+   "href": "../content/unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerreCriticalPairs.lean"
+  },
+  {
+   "page": "beans/qou-lrnd/index.html",
+   "href": "computations/probes/habiro_collapse_constant_probe.py"
+  },
+  {
+   "page": "beans/qou-lsib/index.html",
+   "href": "../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md"
+  },
+  {
+   "page": "beans/qou-lsib/index.html",
+   "href": "../docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv"
+  },
+  {
+   "page": "beans/qou-lt8x/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-lt8x/index.html",
+   "href": "../docs/audits/2026-08-10-convention-d-ylambda-root-and-derivation.md"
+  },
+  {
+   "page": "beans/qou-lz8f/index.html",
+   "href": "computations/audits/mpf_json_encoder_audit.py"
+  },
+  {
+   "page": "beans/qou-lzoh/index.html",
+   "href": "../docs/workplans/2026-07-11-mnk-derivation-gaps.md"
+  },
+  {
+   "page": "beans/qou-m0bv/index.html",
+   "href": "docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md"
+  },
+  {
+   "page": "beans/qou-m7py/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-m9xp/index.html",
+   "href": "../computations/substrate/q_parameter.py"
+  },
+  {
+   "page": "beans/qou-matm/index.html",
+   "href": "../computations/probes/he4_canonical_braid_word_disagreement_probe.py"
+  },
+  {
+   "page": "beans/qou-mc6a/index.html",
+   "href": "../docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md"
+  },
+  {
+   "page": "beans/qou-mesont3/index.html",
+   "href": "../docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md"
+  },
+  {
+   "page": "beans/qou-mgq3/index.html",
+   "href": "../computations/probes/delta2phi_semf_pairing_probe.py"
+  },
+  {
+   "page": "beans/qou-mgq3/index.html",
+   "href": "../computations/probes/shell_shadow_price_magic_contrast_probe.py"
+  },
+  {
+   "page": "beans/qou-mtc9/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/WedderburnMass/confinement_categorical.lean"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../computations/ocneanu_param_from_fibre_dimension.py"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreCategoricalTraceForcesJones.lean"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreDimensionForcesTL.lean"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/BraidsAndKnots/VolumeConstraintForcesFibreTwo.lean"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/mass-theory/feynman-eigenbasis-decomposition.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/mass-theory/feynman-markov-identification.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/mass-theory/h3-markov-wenzl-weights-context.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../content/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../docs/audits/2026-08-08-borromean-trace-convention-forcing.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../docs/audits/2026-08-08-n1dj-conditional-tl-forces-jones.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../docs/audits/2026-08-08-trace-convention-registry-and-doc-fix.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "../docs/coordination/trace-convention-registry.md"
+  },
+  {
+   "page": "beans/qou-n1dj/index.html",
+   "href": "qou-3qrv--class-i-is-the-borromean-trace-convention-forced-o.md"
+  },
+  {
+   "page": "beans/qou-n7ue/index.html",
+   "href": "computations/hecke_core_legacy.py"
+  },
+  {
+   "page": "beans/qou-n7ue/index.html",
+   "href": "computations/hecke_core_legacy.py"
+  },
+  {
+   "page": "beans/qou-ng7j/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-nmqd/index.html",
+   "href": "../blob/main/content/quantum-observable-universe/information-theory/toffoli-lp-stability.md"
+  },
+  {
+   "page": "beans/qou-nmqd/index.html",
+   "href": "../computations/probes/qgol_stability_region_convention_d.py"
+  },
+  {
+   "page": "beans/qou-nmza/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-notr/index.html",
+   "href": "../folio/quantum-observable-universe/braids-and-knots/markov-axioms-primitive.md"
+  },
+  {
+   "page": "beans/qou-nrex/index.html",
+   "href": "docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md"
+  },
+  {
+   "page": "beans/qou-o16k/index.html",
+   "href": "../computations/coulomb_energy.py"
+  },
+  {
+   "page": "beans/qou-o16k/index.html",
+   "href": "../computations/probe_kappa_mirror_split_shell_test.py"
+  },
+  {
+   "page": "beans/qou-o16k/index.html",
+   "href": "../computations/probe_kappa_normaliser_index_rule.py"
+  },
+  {
+   "page": "beans/qou-o16k/index.html",
+   "href": "../computations/probe_kappa_provenance.py"
+  },
+  {
+   "page": "beans/qou-o16k/index.html",
+   "href": "../computations/probe_kappa_shell8_excess_convention.py"
+  },
+  {
+   "page": "beans/qou-o1dh/index.html",
+   "href": "../docs/audits/2026-08-31-alpha-residual-gb-jet-bodyorder.md"
+  },
+  {
+   "page": "beans/qou-o3ta/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-o6ml/index.html",
+   "href": "../computations/mobius_borromean_topology_guard.py"
+  },
+  {
+   "page": "beans/qou-o6ml/index.html",
+   "href": "../computations/mobius_cross_energy_borromean.py"
+  },
+  {
+   "page": "beans/qou-o6ml/index.html",
+   "href": "../computations/mobius_cross_energy_hopf_calibration.py"
+  },
+  {
+   "page": "beans/qou-o6ml/index.html",
+   "href": "../computations/probes/solleveld_form_degree_vs_body_order_probe.py"
+  },
+  {
+   "page": "beans/qou-o6ml/index.html",
+   "href": "../folio/quantum-observable-universe/braids-and-knots/markov-disambiguation.md"
+  },
+  {
+   "page": "beans/qou-o6ml/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MilnorTripleLinkingMagnus.lean"
+  },
+  {
+   "page": "beans/qou-odh5/index.html",
+   "href": "../docs/audits/2026-08-08-c1-infinity-has-no-stokes-multiplier.md"
+  },
+  {
+   "page": "beans/qou-odh5/index.html",
+   "href": "../docs/audits/2026-08-08-rsz-c1-infinity-route-closed.md"
+  },
+  {
+   "page": "beans/qou-oiz3/index.html",
+   "href": "../../computations/audits/witness_environment_regression_check.py"
+  },
+  {
+   "page": "beans/qou-oiz3/index.html",
+   "href": "../../computations/qbeta/qbeta_c4_gate_out_is_the_convention_switch_probe.py"
+  },
+  {
+   "page": "beans/qou-oiz3/index.html",
+   "href": "../computations/audits/exposed_witness_identification.py"
+  },
+  {
+   "page": "beans/qou-okkz/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-ooqh/index.html",
+   "href": "../docs/workplans/2026-07-11-mnk-derivation-gaps.md"
+  },
+  {
+   "page": "beans/qou-oots/index.html",
+   "href": "../../computations/audits/mk_mpi_alpha_em_weight_family_reach_probe.py"
+  },
+  {
+   "page": "beans/qou-oots/index.html",
+   "href": "../../computations/probes/alpha_em_b2_weight_family_triage_probe.py"
+  },
+  {
+   "page": "beans/qou-oots/index.html",
+   "href": "../computations/probes/alpha_em_b2_weight_family_triage_probe.py"
+  },
+  {
+   "page": "beans/qou-oppb/index.html",
+   "href": "../computations/probes/he4_canonical_braid_word_disagreement_probe.py"
+  },
+  {
+   "page": "beans/qou-oppb/index.html",
+   "href": "../computations/probes/he4_canonical_braid_word_disagreement_probe.py"
+  },
+  {
+   "page": "beans/qou-orpc/index.html",
+   "href": "../content/quantum-observable-universe/mass-theory/q-beta-c3-continuum-geometry.md"
+  },
+  {
+   "page": "beans/qou-pb1w/index.html",
+   "href": "../computations/meson/operator_selection_lattice_symbolic.py"
+  },
+  {
+   "page": "beans/qou-pc7l/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-pdg9/index.html",
+   "href": "atom"
+  },
+  {
+   "page": "beans/qou-pdg9/index.html",
+   "href": "free"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../computations/qbeta/qbeta_c3_uq0_radius_branchpoint_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../computations/qbeta/qbeta_delta_tr_vs_ruled_base_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../computations/qbeta/qbeta_eigenphase_carrier_classical_limit_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../computations/qbeta/qbeta_kd_monodromy_reading_closed_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../computations/qbeta/qbeta_phib_dual_validity_window_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../docs/audits/2026-07-12-borel-alien-calculus-utilization-audit.md"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QBeta/EigenphaseCarrierClassicalLimit.lean"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QBeta/MonodromyTraceInvariance.lean"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "computations/qbeta/qbeta_eigenphase_carrier_det_forces_even_length_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "computations/qbeta/qbeta_ladder_form_cannot_reach_ruled_base_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "computations/qbeta/qbeta_retired_z1_base_consumer_audit.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "computations/qbeta/qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py"
+  },
+  {
+   "page": "beans/qou-pdix/index.html",
+   "href": "computations/qbeta/qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py"
+  },
+  {
+   "page": "beans/qou-pgr1/index.html",
+   "href": "../computations/witness_provenance_attribution_audit.py"
+  },
+  {
+   "page": "beans/qou-phir/index.html",
+   "href": "../computations/hecke/murphy_lead_injectivity_probe.py"
+  },
+  {
+   "page": "beans/qou-phlk/index.html",
+   "href": "content/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md"
+  },
+  {
+   "page": "beans/qou-phlk/index.html",
+   "href": "content/quantum-observable-universe/observations/algebraic-gns-embedding.md"
+  },
+  {
+   "page": "beans/qou-pjx4/index.html",
+   "href": "../docs/audits/2026-08-09-two-nucleon-channels-isospin-not-crossing-count.md"
+  },
+  {
+   "page": "beans/qou-pqmw/index.html",
+   "href": "../scripts/pqmw-queue-recheck.py"
+  },
+  {
+   "page": "beans/qou-ptnp/index.html",
+   "href": "../docs/audits/2026-08-07-lean-vacuous-existential-audit.md"
+  },
+  {
+   "page": "beans/qou-ptnp/index.html",
+   "href": "../folio/quantum-observable-universe/information-theory/p-vs-np-boundary.lean"
+  },
+  {
+   "page": "beans/qou-ptnp/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/Information/PhysicalIntractability.lean"
+  },
+  {
+   "page": "beans/qou-pwp9/index.html",
+   "href": "scripts/folio-pin-coupling-check.sh"
+  },
+  {
+   "page": "beans/qou-pwut/index.html",
+   "href": "../content/pipeline/qa-agent-drain-queue.ts"
+  },
+  {
+   "page": "beans/qou-pzsi/index.html",
+   "href": "computations/mobius_cross_energy_hopf_calibration.py"
+  },
+  {
+   "page": "beans/qou-q0lp/index.html",
+   "href": "../content/pipeline/witness-substitution-audit.ts"
+  },
+  {
+   "page": "beans/qou-q0lp/index.html",
+   "href": "../docs/audits/2026-08-21-three-reconciliations.md"
+  },
+  {
+   "page": "beans/qou-q0rf/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-q2q7/index.html",
+   "href": "../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"
+  },
+  {
+   "page": "beans/qou-q3dc/index.html",
+   "href": "%CE%B2%CE%B4"
+  },
+  {
+   "page": "beans/qou-q86o/index.html",
+   "href": "../computations/probes/saddle_offset_zero_location_probe.py"
+  },
+  {
+   "page": "beans/qou-q86o/index.html",
+   "href": "../docs/audits/2026-08-02-saddle-offset-zero-location-qou-q86o.md"
+  },
+  {
+   "page": "beans/qou-q86o/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/QBeta/SaddleOffsetBarGrade.lean"
+  },
+  {
+   "page": "beans/qou-q9ih/index.html",
+   "href": "content/pipeline/lean-orphan-audit.ts"
+  },
+  {
+   "page": "beans/qou-qb8g/index.html",
+   "href": "../docs/audits/2026-08-14-c3-registry-glyph-collision-and-anchor-selective-scale.md"
+  },
+  {
+   "page": "beans/qou-qe41/index.html",
+   "href": "../docs/audits/2026-06-14-lean-vacuous-proof-audit.md"
+  },
+  {
+   "page": "beans/qou-qf8t/index.html",
+   "href": "scripts/lean-self-assuming-audit.py"
+  },
+  {
+   "page": "beans/qou-qint/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-qnnq/index.html",
+   "href": "../folio/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md"
+  },
+  {
+   "page": "beans/qou-qnnq/index.html",
+   "href": "../folio/quantum-observable-universe/braids-and-knots/meridian-holonomy-boost.md"
+  },
+  {
+   "page": "beans/qou-qqm4/index.html",
+   "href": "../computations/qbeta/qbeta_bond_bar_parity_probe.py"
+  },
+  {
+   "page": "beans/qou-qqm4/index.html",
+   "href": "Dtr"
+  },
+  {
+   "page": "beans/qou-qqm4/index.html",
+   "href": "atom"
+  },
+  {
+   "page": "beans/qou-qqm4/index.html",
+   "href": "free"
+  },
+  {
+   "page": "beans/qou-qspc/index.html",
+   "href": "../docs/audits/2026-08-29-q-riemann-hypothesis-arc-gap-review.md"
+  },
+  {
+   "page": "beans/qou-qvg6/index.html",
+   "href": "../scripts/precommit-precision-warn.sh"
+  },
+  {
+   "page": "beans/qou-r13s/index.html",
+   "href": "../scripts/lake-restore-trace-check.sh"
+  },
+  {
+   "page": "beans/qou-r47m/index.html",
+   "href": "computations/audits/raw_float64_backlog_structure.py"
+  },
+  {
+   "page": "beans/qou-r4ya/index.html",
+   "href": "../docs/audits/2026-08-01-awzero-asymptotics.md"
+  },
+  {
+   "page": "beans/qou-r4ya/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/Archimedean/AwZeroLocalization.lean"
+  },
+  {
+   "page": "beans/qou-rhax/index.html",
+   "href": "../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md"
+  },
+  {
+   "page": "beans/qou-rm57/index.html",
+   "href": "../computations/audits/derivation_convention_frame_audit.py"
+  },
+  {
+   "page": "beans/qou-rutm/index.html",
+   "href": "docs/audits/2026-09-03-colour-cubic-is-a-rank-three-spectral-curve.md"
+  },
+  {
+   "page": "beans/qou-rutm/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/QBeta/BarParityZeta4Swap.lean"
+  },
+  {
+   "page": "beans/qou-rutm/index.html",
+   "href": "folio/quantum-observable-universe/lean/QOU/QBeta/CuspShapeBarParity.lean"
+  },
+  {
+   "page": "beans/qou-s39m/index.html",
+   "href": "../computations/qbeta/descartes_lambda_shape_upper_half_plane.py"
+  },
+  {
+   "page": "beans/qou-s39m/index.html",
+   "href": "../computations/qbeta/xi_classical_limit_probe.py"
+  },
+  {
+   "page": "beans/qou-s39m/index.html",
+   "href": "../folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.md"
+  },
+  {
+   "page": "beans/qou-s5ik/index.html",
+   "href": "../computations/chi_at_q0_via_matrix_m_mpfr.py"
+  },
+  {
+   "page": "beans/qou-s5ik/index.html",
+   "href": "../computations/chi_via_rust_lossless.py"
+  },
+  {
+   "page": "beans/qou-sgv5/index.html",
+   "href": "../computations/derived_chi_catalogue_matrix_m.py"
+  },
+  {
+   "page": "beans/qou-sgv5/index.html",
+   "href": "../computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py"
+  },
+  {
+   "page": "beans/qou-smtg/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/QBeta/WenzlWeightVanishing.lean"
+  },
+  {
+   "page": "beans/qou-smvw/index.html",
+   "href": "../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"
+  },
+  {
+   "page": "beans/qou-supr/index.html",
+   "href": "../.claude/skills/local/language-trap-agent-audit.md"
+  },
+  {
+   "page": "beans/qou-supr/index.html",
+   "href": "../scripts/qa-duplicate-verdict-check.py"
+  },
+  {
+   "page": "beans/qou-t0wm/index.html",
+   "href": "../computations/audits/tolerance_from_residual_audit.py"
+  },
+  {
+   "page": "beans/qou-t0wm/index.html",
+   "href": "../docs/audits/2026-09-05-tolerance-that-bounds-its-own-residual.md"
+  },
+  {
+   "page": "beans/qou-tdp0/index.html",
+   "href": "../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"
+  },
+  {
+   "page": "beans/qou-tho9/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/MathlibExt/TLContentStratification.lean"
+  },
+  {
+   "page": "beans/qou-tol0/index.html",
+   "href": "../computations/atom_mass_derived.py"
+  },
+  {
+   "page": "beans/qou-tol0/index.html",
+   "href": "../computations/atom_mass_derived.py"
+  },
+  {
+   "page": "beans/qou-tol0/index.html",
+   "href": "../computations/probes/binding_energy_scale_probe.py"
+  },
+  {
+   "page": "beans/qou-tol0/index.html",
+   "href": "../computations/witness_assertion_slack_audit.py"
+  },
+  {
+   "page": "beans/qou-tower/index.html",
+   "href": "../computations/probes/gamma_chain_tower_magic_probe.py"
+  },
+  {
+   "page": "beans/qou-tower/index.html",
+   "href": "../computations/probes/symbolic_nf_q_degree_magic_probe.py"
+  },
+  {
+   "page": "beans/qou-tower/index.html",
+   "href": "../computations/probes/tower_walk_h3a_magic_probe.py"
+  },
+  {
+   "page": "beans/qou-tower/index.html",
+   "href": "../computations/probes/tower_walk_magic_replication_probe.py"
+  },
+  {
+   "page": "beans/qou-tpdg/index.html",
+   "href": "docs/audits/2026-09-07-mathlib-cache-gap-closed.md"
+  },
+  {
+   "page": "beans/qou-tpdg/index.html",
+   "href": "scripts/lean-build-mathlib-gap-cone.py"
+  },
+  {
+   "page": "beans/qou-tqr9/index.html",
+   "href": "../.claude/skills/local/integration-audit.md"
+  },
+  {
+   "page": "beans/qou-tqr9/index.html",
+   "href": "../.claude/skills/local/prepare-merge-auto.md"
+  },
+  {
+   "page": "beans/qou-tqr9/index.html",
+   "href": "../scripts/qa-sidecar-agent-union.py"
+  },
+  {
+   "page": "beans/qou-tqr9/index.html",
+   "href": "../scripts/qa-sidecar-agent-union.py"
+  },
+  {
+   "page": "beans/qou-tsnp/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicity.lean"
+  },
+  {
+   "page": "beans/qou-tsnp/index.html",
+   "href": "../docs/audits/2026-06-07-klr-gs-order-formalization-plan.md"
+  },
+  {
+   "page": "beans/qou-tsnp/index.html",
+   "href": "../docs/audits/2026-06-24-devils-advocate-wave10.md"
+  },
+  {
+   "page": "beans/qou-tsnp/index.html",
+   "href": "../docs/audits/2026-09-03-prop-field-implication-inversion.md"
+  },
+  {
+   "page": "beans/qou-tsnp/index.html",
+   "href": "../docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md"
+  },
+  {
+   "page": "beans/qou-tsnp/index.html",
+   "href": "../folio-assistant/content/pipeline/qa-checkers-voice.ts"
+  },
+  {
+   "page": "beans/qou-u5z0/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-u5z0/index.html",
+   "href": "../computations/qbeta/toroidal_harmonics.py"
+  },
+  {
+   "page": "beans/qou-u87j/index.html",
+   "href": "qou-kfcl--38-defabbrev-fqns-are-declared-in-two-library-modu.md"
+  },
+  {
+   "page": "beans/qou-uilp/index.html",
+   "href": "../content/quantum-observable-universe/nuclear-interactions/universal-ilp-algorithm.ts"
+  },
+  {
+   "page": "beans/qou-uz7q/index.html",
+   "href": "computations/convention-frame-staleness-audit.witness.json"
+  },
+  {
+   "page": "beans/qou-uz7q/index.html",
+   "href": "computations/probes/qbeta_ck_qholonomic_recurrence_test.py"
+  },
+  {
+   "page": "beans/qou-v7qj/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-v7ro/index.html",
+   "href": "1+h%C2%B2"
+  },
+  {
+   "page": "beans/qou-v7ro/index.html",
+   "href": "1+h%C2%B2"
+  },
+  {
+   "page": "beans/qou-v8t7/index.html",
+   "href": "e-Q"
+  },
+  {
+   "page": "beans/qou-vfy1/index.html",
+   "href": "../tools/qou-substrate/python/qou_substrate/witness.py"
+  },
+  {
+   "page": "beans/qou-vfy1/index.html",
+   "href": "../tools/qou-substrate/tests/test_wrap_legacy_assertions.py"
+  },
+  {
+   "page": "beans/qou-vgat/index.html",
+   "href": "../scripts/lean-overclaim-audit.py"
+  },
+  {
+   "page": "beans/qou-vkg5/index.html",
+   "href": "../docs/audits/2026-07-20-qlift-doorI-analytic-summation.md"
+  },
+  {
+   "page": "beans/qou-vkg5/index.html",
+   "href": "../docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md"
+  },
+  {
+   "page": "beans/qou-vkg5/index.html",
+   "href": "../docs/audits/2026-08-08-c1-infinity-has-no-stokes-multiplier.md"
+  },
+  {
+   "page": "beans/qou-vkg5/index.html",
+   "href": "../docs/audits/2026-08-08-rsz-c1-infinity-route-closed.md"
+  },
+  {
+   "page": "beans/qou-vls6/index.html",
+   "href": "../../docs/audits/2026-10-11-atom-word-provenance.md"
+  },
+  {
+   "page": "beans/qou-vstf/index.html",
+   "href": "../scripts/qa-stale-agent-verdicts.py"
+  },
+  {
+   "page": "beans/qou-vuaj/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-w2vy/index.html",
+   "href": "../docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "../computations/milnor_subdivision_obtuse_scope_probe.py"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/Archimedean/OrthoschemeRotation.lean"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/Archimedean/OrthoschemeTiling.lean"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/Archimedean/OrthoschemeWedgePair.lean"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "computations/milnor_obtuse_wedge_decomposition_probe.py"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "computations/milnor_obtuse_wedge_decomposition_probe.py"
+  },
+  {
+   "page": "beans/qou-w3eg/index.html",
+   "href": "computations/milnor_polar_signed_equivalence_probe.py"
+  },
+  {
+   "page": "beans/qou-wcff/index.html",
+   "href": "../content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean"
+  },
+  {
+   "page": "beans/qou-wcff/index.html",
+   "href": "../docs/audits/lean-vacuity-review-ledger.json"
+  },
+  {
+   "page": "beans/qou-wee5/index.html",
+   "href": "computations/audits/anchor_flip_straddle_audit.py"
+  },
+  {
+   "page": "beans/qou-wgta/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-wgta/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-wjbd/index.html",
+   "href": "../docs/audits/2026-08-26-no-shift-rescues-the-word-partition-bridge.md"
+  },
+  {
+   "page": "beans/qou-wlaf/index.html",
+   "href": "../computations/witness_assertion_replay_audit.py"
+  },
+  {
+   "page": "beans/qou-wqto/index.html",
+   "href": "../folio/quantum-observable-universe/brings-surface/archimedean-chirality.md"
+  },
+  {
+   "page": "beans/qou-wqto/index.html",
+   "href": "../folio/quantum-observable-universe/brings-surface/archimedean-chirality.md"
+  },
+  {
+   "page": "beans/qou-wsha/index.html",
+   "href": "../computations/witness_dependency_drift.py"
+  },
+  {
+   "page": "beans/qou-wsha/index.html",
+   "href": "../tools/qou-substrate/python/qou_substrate/witness.py"
+  },
+  {
+   "page": "beans/qou-x4qm/index.html",
+   "href": "../../docs/audits/2026-10-10-generation-count-two-independent-countings.md"
+  },
+  {
+   "page": "beans/qou-x631/index.html",
+   "href": "e-Q"
+  },
+  {
+   "page": "beans/qou-x64l/index.html",
+   "href": "../computations/h4_cyclicity_generator_route_check.py"
+  },
+  {
+   "page": "beans/qou-x64l/index.html",
+   "href": "../computations/h4_markov_weights_closed_form.py"
+  },
+  {
+   "page": "beans/qou-xdwp/index.html",
+   "href": "../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"
+  },
+  {
+   "page": "beans/qou-xpgq/index.html",
+   "href": "../docs/audits/2026-08-19-stokes-constant-set-shared-across-fourone-fivetwo.md"
+  },
+  {
+   "page": "beans/qou-xqno/index.html",
+   "href": "../scripts/check-beans.sh"
+  },
+  {
+   "page": "beans/qou-xtcl/index.html",
+   "href": "../../docs/audits/2026-10-10-generation-count-two-independent-countings.md"
+  },
+  {
+   "page": "beans/qou-xuc4/index.html",
+   "href": "../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"
+  },
+  {
+   "page": "beans/qou-xufp/index.html",
+   "href": "../docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md"
+  },
+  {
+   "page": "beans/qou-y3bm/index.html",
+   "href": "../computations/qbeta/qbeta_e0.py"
+  },
+  {
+   "page": "beans/qou-y3bm/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/QBeta/TowerGeometricSum.lean"
+  },
+  {
+   "page": "beans/qou-yifx/index.html",
+   "href": "../STATUS.md"
+  },
+  {
+   "page": "beans/qou-yifx/index.html",
+   "href": "../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaTopDegreeConcentration.lean"
+  },
+  {
+   "page": "beans/qou-z11r/index.html",
+   "href": "../docs/audits/2026-08-23-convention-c-witness-triage.md"
+  },
+  {
+   "page": "beans/qou-za3q/index.html",
+   "href": "../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"
+  },
+  {
+   "page": "beans/qou-zf9n/index.html",
+   "href": "../../computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py"
+  },
+  {
+   "page": "beans/qou-zf9n/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-zjfs/index.html",
+   "href": "docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md"
+  },
+  {
+   "page": "beans/qou-zk51/index.html",
+   "href": "computations/audits/muon_anchor_reader_invisible_staleness_audit.py"
+  },
+  {
+   "page": "beans/qou-zk51/index.html",
+   "href": "docs/audits/2026-08-29-q0-muon-anchor-repin-drain.md"
+  },
+  {
+   "page": "beans/qou-zkia/index.html",
+   "href": "../scripts/qa-evidence-provenance-gate.py"
+  },
+  {
+   "page": "beans/qou-zkia/index.html",
+   "href": "../scripts/reaudit-da-compile-claims.py"
+  },
+  {
+   "page": "beans/qou-zmw4/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/qou-zmw4/index.html",
+   "href": "../../folio/quantum-observable-universe/lean/QOU/MathlibExt/MolienFakeDegree.lean"
+  },
+  {
+   "page": "beans/qou-zzwm/index.html",
+   "href": "../../docs/coordination/convention-d-migration-status.md"
+  },
+  {
+   "page": "beans/s5bb/index.html",
+   "href": "../computations/probes/s5so3_branching_backbone_verify.py"
+  },
+  {
+   "page": "beans/s5bb/index.html",
+   "href": "../docs/audits/2026-06-16-s5so3-keystone-backbone-verified.md"
+  },
+  {
+   "page": "beans/s5bb/index.html",
+   "href": "../docs/audits/2026-06-22-keystone-geometric-level-route-reduction.md"
+  },
+  {
+   "page": "beans/sv8b/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/BraidKnot/JucysMurphy.lean"
+  },
+  {
+   "page": "beans/sv8b/index.html",
+   "href": "../content/quantum-observable-universe/lean/QOU/BraidKnot/OVBaseSeminormalVector.lean"
+  },
+  {
+   "page": "beans/sv8b/index.html",
+   "href": "../docs/audits/2026-07-19-ov-base-vector-column-superstandard-verification.md"
+  },
+  {
+   "page": "beans/t7qv/index.html",
+   "href": "../docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md"
+  },
+  {
+   "page": "beans/trm1/index.html",
+   "href": "../folio/quantum-observable-universe/mass-theory/terminal-resolution.md"
+  },
+  {
+   "page": "beans/trm1/index.html",
+   "href": "../folio/quantum-observable-universe/observations/terminal-resolution-proof.md"
+  },
+  {
+   "page": "beans/vbase/index.html",
+   "href": "../scripts/setup-folio-assistant.sh"
+  },
+  {
+   "page": "beans/vtf0/index.html",
+   "href": "docs/audits/lean-vacuity-review-ledger.json"
+  },
+  {
+   "page": "beans/wlk9/index.html",
+   "href": "../docs/audits/2026-06-16-keystone-habiro-coupling-lead-and-ck-exposition.md"
+  },
+  {
+   "page": "beans/wlk9/index.html",
+   "href": "../docs/coordination/s5-so3-keystone.md"
+  },
+  {
+   "page": "beans/wlk9/index.html",
+   "href": "../docs/coordination/s5-so3-keystone.md"
+  },
+  {
+   "page": "beans/wpdb/index.html",
+   "href": "../docs/audits/2026-08-16-word-depth-vs-partition-depth-bridge-is-unstated.md"
+  },
+  {
+   "page": "beans/wpdb/index.html",
+   "href": "../docs/audits/2026-08-26-no-shift-rescues-the-word-partition-bridge.md"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../lean/QOU/MassTheory/BlochWignerMathlibFiller.lean"
   },
   {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/assets/index.html",
-   "href": "../export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/assets/index.html",
-   "href": "../export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/index.html",
-   "href": "export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/assets/index.html",
-   "href": "../export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/index.html",
-   "href": "export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md"
   },
@@ -2408,10 +4308,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -2849,30 +4745,6 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -3756,10 +5628,6 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -4197,54 +6065,6 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -5128,10 +6948,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -5569,30 +7385,6 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/pl-knot-topology/index.html",
-   "href": "../../en/pl-knot-topology/export/pl-knot-topology-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -6476,10 +8268,6 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -6917,22 +8705,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [],
  "content": [],
- "diagrams": 108,
+ "diagrams": 14,
  "inDiagrams": []
 }

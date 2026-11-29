@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions (qou-akdup)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-akdup",
+  "dcterms:title": "alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T20:30:00Z",
+  "dcterms:modified": "2026-11-29T10:25:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-akdup--alpha-k-witness-duplicated-across-conventions.md"
+  },
+  "dcterms:description": "`alpha-k-jones-markov-h3.witness.json` and `-h4` exist at **two paths**, and the\ncopies are not stale duplicates of one computation — they are in **different\ntrace conventions**:\n\n| | `computations/` (root) | `computations/alpha/` |\n|---|---|---|\n| `z` | **0.4993203341836944** | **0.6126880371464652** |\n| convention | `√q/(q+1)` = **C** (excised 2026-08-15) | `q³/(q²+1)` = **D** (canonical) |\n| q₀ | muon (h4 `substrate.q_0` = 1.10997859…) | proton, declared (`q0Anchor`, `q0Value`) |\n| timestamp | 2026-05-30 | 2026-08-14 |\n\nVerified against the definitions at q₀ = 1.1099785827513808:\n`z_C = 0.4993203341836945`, `z_D = 0.6126880371464653`. The match is exact.\n\nThe root copies are the pre-refactor artifacts the Phase-5 subdirectory move\nleft behind; `alpha/` holds the current regeneration.\n\n## Live consumers read the ROOT (convention-C) copy\n\n`base = Path(__file__).parent` in both cases, so the bare filename resolves to\nthe root copy:\n\n- `computations/codata_reconciliation.py:177`\n- `computations/h4_markov_weights_closed_form.py:300` (`Path(__file__).with_name(...)`)\n\n**Not over-claimed:** `codata_reconciliation`'s actual check is\n`α_2 − z²` — the Markov axiom (M2), which holds for **any** `z`. It is\nconvention-*invariant*, so no corrupted number reaches its output. What is\nwrong is the provenance label and the fact that a `z` read from that file would\nbe the excised convention.\n\n## Why this is NOT fixed here\n\nPointing the consumers at `alpha/` is directionally right under the D ruling,\nbut two things block a drive-by fix:\n\n1. **The h4 copies are different payloads, not the same payload at two\n   conventions.** The root h4 carries `substrate`, `wedderburn_h4` and\n   `wedderburn_h3_crosscheck`; the `alpha/` h4 carries none of them — and\n   `h4_markov_weights_closed_form.py:380` reads exactly\n   `{XCHECK_SOURCE}:substrate.q_0`. Repointing breaks the read; deprecating the\n   root copy destroys data the replacement does not have.\n2. **This is a C→D migration step**, and AGENTS.md scopes that as a tracked\n   sweep needing sign-off, not something to start inside a drain PR.\n\n## Related, and probably the same tranche\n\n`alpha-k-h3-{0,1,2,3}.derivation.json` — four **fully-trusted** chains — carry\nconvention-C numeric leaves: `alpha-k-h3-2` has `target_value 0.24932079597942414`\nand `0.4993203341836944² = 0.2493207…`. Under the D ruling these need the same\nscope label the c_k ladder got (bean `qou-cds1`), or re-derivation. They are not\nwrong *as recorded* — they are C-frame and unlabelled.\n\n## Suggested disposition\n\n1. Decide which h4 payload is canonical (or merge them).\n2. Repoint the two consumers; deprecate the superseded root copies.\n3. Label the four `alpha-k-h3-*` chains C-frame, per the c_k precedent.\n\nFound while draining tier C (bean `dgpc`), PR #5289.\n\n\n---\n\n## Do NOT close this with a derivation chain — measured 2026-08-23 (PR #5584)\n\nDraining tier C of the derivation-chain gap (`dgpc`) took C-family from 14\nwitnesses to **4**, and the 4 that remain are exactly this bean's two pairs.\nThe obvious next move — author one chain per producer and drain them — is\n**wrong here, and would actively make things worse.**\n\n`derivation_chain_validator.py` matches a chain to witnesses by **producer\nbasename**. Both copies of each pair declare (or resolve to) the same producer\nname, so a single chain for `alpha_k_jones_markov_h3.py` backs the root copy\nand the `alpha/` copy alike. Since the two are in **different trace\nconventions** — root is C (`z = 0.4993203341836944`, excised 2026-08-15),\n`alpha/` is D (`z = 0.6126880371464652`, canonical) — such a chain would\ncertify a **convention-C witness under a convention-D derivation**. The count\nwould go down and the corpus would be worse.\n\nThat generalises past this bean, and is worth stating on its own: **the\nderivation-chain mechanism has a convention blind spot.** One chain per\nproducer basename means any producer whose output exists in two conventions\ngets both certified by whichever convention the chain happens to describe.\nNothing in the validator can see the difference.\n\n### The asymmetry, re-measured on today's main\n\nThe two copies are not peers, and this settles the direction of the fix:\n\n| | root `computations/` | `computations/alpha/` |\n|---|---|---|\n| h3 | 16 keys, `q0Anchor` **absent** | **18 keys**, `q0Anchor: proton` |\n| h4 | **10 keys**, `q0Anchor` absent, **`scriptFile` absent** | **19 keys**, `q0Anchor: proton` |\n\nThe `alpha/` copies are supersets on both counts. The root h4 copy carries no\nproducer field at all, so the categoriser reaches it only by slug — it is a\nstale artifact, not a second computation.\n\n### So the disposition is retirement, not backing\n\nRetire the two root copies in favour of the `alpha/` ones, repoint any\nconsumer, and then the `alpha/` pair can be chained safely — at which point\none chain per producer is correct again, because only one convention remains\nunder each name. Doing it in the other order bakes the C copies in.\n\nLeft undone deliberately on #5584: retiring a witness that something might\nread is not a drive-by, and the four are the last of tier C precisely because\nthey need this decision rather than more authoring.\n\nIn-progress in Round 100 PR litlfred/qou#8447.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-akdup/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-akdup--alpha-k-witness-duplicated-across-conventions.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-akdup--alpha-k-witness-duplicated-across-conventions.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-akdup</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T20:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>alpha-k-jones-markov-h3.witness.json</code> and <code>-h4</code> exist at <strong>two paths</strong>, and the
+copies are not stale duplicates of one computation — they are in <strong>different
+trace conventions</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>computations/</code> (root)</th>
+<th><code>computations/alpha/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z</code></td>
+<td><strong>0.4993203341836944</strong></td>
+<td><strong>0.6126880371464652</strong></td>
+</tr>
+<tr>
+<td>convention</td>
+<td><code>√q/(q+1)</code> = <strong>C</strong> (excised 2026-08-15)</td>
+<td><code>q³/(q²+1)</code> = <strong>D</strong> (canonical)</td>
+</tr>
+<tr>
+<td>q₀</td>
+<td>muon (h4 <code>substrate.q_0</code> = 1.10997859…)</td>
+<td>proton, declared (<code>q0Anchor</code>, <code>q0Value</code>)</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>2026-05-30</td>
+<td>2026-08-14</td>
+</tr>
+</tbody>
+</table>
+<p>Verified against the definitions at q₀ = 1.1099785827513808:
+<code>z_C = 0.4993203341836945</code>, <code>z_D = 0.6126880371464653</code>. The match is exact.</p>
+<p>The root copies are the pre-refactor artifacts the Phase-5 subdirectory move
+left behind; <code>alpha/</code> holds the current regeneration.</p>
+<h2>Live consumers read the ROOT (convention-C) copy</h2>
+<p><code>base = Path(__file__).parent</code> in both cases, so the bare filename resolves to
+the root copy:</p>
+<ul>
+<li><code>computations/codata_reconciliation.py:177</code></li>
+<li><code>computations/h4_markov_weights_closed_form.py:300</code> (<code>Path(__file__).with_name(...)</code>)</li>
+</ul>
+<p><strong>Not over-claimed:</strong> <code>codata_reconciliation</code>'s actual check is
+<code>α_2 − z²</code> — the Markov axiom (M2), which holds for <strong>any</strong> <code>z</code>. It is
+convention-<em>invariant</em>, so no corrupted number reaches its output. What is
+wrong is the provenance label and the fact that a <code>z</code> read from that file would
+be the excised convention.</p>
+<h2>Why this is NOT fixed here</h2>
+<p>Pointing the consumers at <code>alpha/</code> is directionally right under the D ruling,
+but two things block a drive-by fix:</p>
+<ol>
+<li><strong>The h4 copies are different payloads, not the same payload at two
+conventions.</strong> The root h4 carries <code>substrate</code>, <code>wedderburn_h4</code> and
+<code>wedderburn_h3_crosscheck</code>; the <code>alpha/</code> h4 carries none of them — and
+<code>h4_markov_weights_closed_form.py:380</code> reads exactly
+<code>{XCHECK_SOURCE}:substrate.q_0</code>. Repointing breaks the read; deprecating the
+root copy destroys data the replacement does not have.</li>
+<li><strong>This is a C→D migration step</strong>, and AGENTS.md scopes that as a tracked
+sweep needing sign-off, not something to start inside a drain PR.</li>
+</ol>
+<h2>Related, and probably the same tranche</h2>
+<p><code>alpha-k-h3-{0,1,2,3}.derivation.json</code> — four <strong>fully-trusted</strong> chains — carry
+convention-C numeric leaves: <code>alpha-k-h3-2</code> has <code>target_value 0.24932079597942414</code>
+and <code>0.4993203341836944² = 0.2493207…</code>. Under the D ruling these need the same
+scope label the c_k ladder got (bean <code>qou-cds1</code>), or re-derivation. They are not
+wrong <em>as recorded</em> — they are C-frame and unlabelled.</p>
+<h2>Suggested disposition</h2>
+<ol>
+<li>Decide which h4 payload is canonical (or merge them).</li>
+<li>Repoint the two consumers; deprecate the superseded root copies.</li>
+<li>Label the four <code>alpha-k-h3-*</code> chains C-frame, per the c_k precedent.</li>
+</ol>
+<p>Found while draining tier C (bean <code>dgpc</code>), PR #5289.</p>
+<hr>
+<h2>Do NOT close this with a derivation chain — measured 2026-08-23 (PR #5584)</h2>
+<p>Draining tier C of the derivation-chain gap (<code>dgpc</code>) took C-family from 14
+witnesses to <strong>4</strong>, and the 4 that remain are exactly this bean's two pairs.
+The obvious next move — author one chain per producer and drain them — is
+<strong>wrong here, and would actively make things worse.</strong></p>
+<p><code>derivation_chain_validator.py</code> matches a chain to witnesses by <strong>producer
+basename</strong>. Both copies of each pair declare (or resolve to) the same producer
+name, so a single chain for <code>alpha_k_jones_markov_h3.py</code> backs the root copy
+and the <code>alpha/</code> copy alike. Since the two are in <strong>different trace
+conventions</strong> — root is C (<code>z = 0.4993203341836944</code>, excised 2026-08-15),
+<code>alpha/</code> is D (<code>z = 0.6126880371464652</code>, canonical) — such a chain would
+certify a <strong>convention-C witness under a convention-D derivation</strong>. The count
+would go down and the corpus would be worse.</p>
+<p>That generalises past this bean, and is worth stating on its own: <strong>the
+derivation-chain mechanism has a convention blind spot.</strong> One chain per
+producer basename means any producer whose output exists in two conventions
+gets both certified by whichever convention the chain happens to describe.
+Nothing in the validator can see the difference.</p>
+<h3>The asymmetry, re-measured on today's main</h3>
+<p>The two copies are not peers, and this settles the direction of the fix:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>root <code>computations/</code></th>
+<th><code>computations/alpha/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h3</td>
+<td>16 keys, <code>q0Anchor</code> <strong>absent</strong></td>
+<td><strong>18 keys</strong>, <code>q0Anchor: proton</code></td>
+</tr>
+<tr>
+<td>h4</td>
+<td><strong>10 keys</strong>, <code>q0Anchor</code> absent, <strong><code>scriptFile</code> absent</strong></td>
+<td><strong>19 keys</strong>, <code>q0Anchor: proton</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>alpha/</code> copies are supersets on both counts. The root h4 copy carries no
+producer field at all, so the categoriser reaches it only by slug — it is a
+stale artifact, not a second computation.</p>
+<h3>So the disposition is retirement, not backing</h3>
+<p>Retire the two root copies in favour of the <code>alpha/</code> ones, repoint any
+consumer, and then the <code>alpha/</code> pair can be chained safely — at which point
+one chain per producer is correct again, because only one convention remains
+under each name. Doing it in the other order bakes the C copies in.</p>
+<p>Left undone deliberately on #5584: retiring a witness that something might
+read is not a drive-by, and the four are the last of tier C precisely because
+they need this decision rather than more authoring.</p>
+<p>In-progress in Round 100 PR litlfred/qou#8447.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deuteron matrix-M chi cross-checks 0/11 against chi_q_via_gp; helium-3 is 30/30 (qou-7bv5)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7bv5",
+  "dcterms:title": "Deuteron matrix-M chi cross-checks 0/11 against chi_q_via_gp; helium-3 is 30/30",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T00:16:17Z",
+  "dcterms:modified": "2026-09-08T05:03:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7bv5--deuteron-matrix-m-chi-cross-checks-011-against-chi.md"
+  },
+  "dcterms:description": "## Measured 2026-08-16\n\n`chi_at_q0_via_matrix_m_mpfr.py` prints a per-atom cross-check of the matrix-M\nχ against the Rust `chi_q_via_gp` path at tol 1e-45:\n\n```\ndeuteron    n=6   11 parts    cross-check: 0/11 match     <-- every partition\nhelium-3    n=9   30 parts    cross-check: 30/30 match\n```\n\n**Pre-existing, not caused by the convention-D work.** A re-run here reproduced\n`main`'s deuteron `tr_M_at_q0` bit-identically:\n`1.331782555055782735209145221967158590016601407687`.\n\n**Why the obvious explanation does not fit.** The producer's docstring says the\ntwo paths \"represent different braid encodings\", which would predict a mismatch\nat *every* atom. It is 30/30 at helium-3. So either the deuteron braid word\ndiffers between the two paths specifically, or one path is wrong at n=6.\n\nWorth resolving because both paths feed χ caches that downstream binding and\nΔ_λ compute consume, and a silent 0/11 is exactly the shape of a defect that a\ngreen exit code hides — the producer exits 0 with this printed.\n\nNext step: dump both paths' per-λ χ at n=6 and compare against the seminormal\n`global_wedderburn_sum_q_hecke_seminormal` as an independent third path.\n\n## Diagnosis sharpened 2026-08-16 — it is NOT a convention or a braid word\n\nBoth obvious explanations are ruled out by measurement.\n\n**Not \"different braid encodings\"** (the producer's own docstring guess). Both\nsides of the cross-check use the *same* word: the check calls\n`_word_for_braid_word_3a(Z, N)` and feeds that identical `word` to\n`chi_rust_at_q_mpf`. There is no second encoding in the comparison.\n\n**Not staleness.** Both caches were rewritten in the same run (mtime 00:13),\nboth record `dps=50`, both carry 48-digit `chi_lambda` strings, both at the same\nq₀. The deuteron numbers are fresh.\n\n**What it actually looks like — numerical noise at the 7th digit:**\n\n```\nλ            matrixM/rust\n(6,)         1.000000265\n(5,1)        1.000000289\n(4,2)        1.000000305\n(4,1,1)      1.000000077\n(3,3)        0.999997454      <- below 1\n(2,2,2)      0.9999998158     <- below 1\n```\n\nThe ratio is **non-constant and straddles 1**. A convention difference or a\nwrong braid word produces a *structured* factor; this is scatter. Magnitude\n~3e-7 is single-precision territory — far worse than f64, and nowhere near the\n`dps=50` both files claim.\n\n**Deuteron-specific.** helium-3 (n=9, 30 partitions) matches at 1e-45 on every\npartition, same code path, same run.\n\n**Hoefsmit cannot adjudicate.** `chi-deuteron-h6-at-q0-50dps.witness.json` gives\nratios swinging 0.1415 → 48.07 per partition against both — it is the\ncolour-weighted convention, a genuinely different object from sign-only, exactly\nas the producer's header warns.\n\n### Next step for whoever picks this up\n\nA third *sign-only* path is needed; Hoefsmit is not one. Options: evaluate the\nmatrix-M product at `mp.mp.dps = 100` and see whether it converges toward the\nRust value (⇒ matrix-M loses precision at n=6) or stays put (⇒ Rust is the\nimprecise side); or compute χ^λ(σ-word) symbolically in ℚ(q) at n=6 and\nevaluate, which settles it outright. The n=6-only character of the defect is the\nstrongest clue and should be explained, not worked around.\n\n**Severity:** the producer prints this and **exits 0**, so a 0/11 mismatch is\ninvisible to the harness — the same silent-failure shape as `qou-9d6h`.\n\n## RESOLVED 2026-08-16 — neither path is wrong; the producer under-precises n=6\n\nRan the matrix-M build in-process with guard digits (`mp.mp.dps = dps + 10`)\nand compared to the Rust `chi_q_via_gp` value:\n\n| dps | worst \\|matrixM/rust − 1\\| | worst λ |\n|---|---|---|\n| 70 | **9.37e-79** | (3,3) |\n| 90 | **3.50e-98** | (3,3) |\n\nIt converges cleanly, ~10^-(dps+9). **Both paths compute the same object\ncorrectly.** The earlier 0/11 was never a disagreement between the paths.\n\n**Where the digits go.** The committed `dps=50` cache retains only ~7 good\ndigits (ratios 1.0000003, scattered, straddling 1) while the identical\ncomputation with guard digits gives 79. So the loss is inside the producer's\ncompute-and-serialize step, not in either χ path.\n\n**Why n=6 and not n=9.** The matrix-M route takes a *parabolic split* at the\nσ₃ bridge (`_split_atom_braid`) and requires exactly one bridge crossing. The\ndeuteron's split is ill-conditioned enough to eat ~43 digits at working\nprecision 50; helium-3's is not, which is why it matched 30/30 in the same run.\nThe worst partition is λ=(3,3) at every precision tested — a rank-5 block —\nwhich is the place to look.\n\n**Fix direction:** raise the working precision above the requested output `dps`\ninside `build_chi_cache_at_q0_matrix_m` (guard digits), rather than computing at\nexactly `dps`. Then re-emit the deuteron cache and the cross-check should go\n11/11. Worth confirming the guard-digit margin needed scales with n before\npicking a constant.\n\n**Still true and still worth fixing separately:** the producer prints the 0/11\nand exits 0, so the harness cannot see it (same shape as `qou-9d6h`).\n\n## CORRECTION 2026-08-16 — my \"under-precises n=6\" conclusion was WRONG\n\nI recorded above that the producer loses ~43 digits at n=6. That is not what\nhappens, and the correction matters because the real defect is worse.\n\n**Measured digit loss at working precision P exactly** (build called directly,\n`mp.mp.dps = P`):\n\n| atom | P=51 | P=60 | P=70 |\n|---|---|---|---|\n| deuteron (n=6) | lost 2.26 | lost 2.29 | lost 2.49 |\n| helium-3 (n=9) | lost 4.25 | lost 3.99 | lost 3.71 |\n\nRoughly **constant, ~2–4 digits** — not 43, and not scaling with n. At P=50 a\nfresh deuteron build has ~48 good digits, comfortably inside the 1e-45\ntolerance. `main()` sets `mp.mp.dps = args.dps` and builds `q_mpf` after it, so\nneither the build nor the cross-check is under-precised. **No guard-digit fix\nis needed; do not add one.**\n\n## The actual defect: a resume cache that serves stale entries\n\n`build_chi_cache_at_q0_matrix_m` lines 186–206: if the output file exists it\nloads existing entries into `already` and **skips recomputing them**, filling\nonly gaps. So a stale cache is handed straight back, and the producer's own\ncross-check then compares those stale entries against a fresh Rust value.\n\nDeleting the deuteron cache and re-running:\n\n```\nbefore   cross-check 0/11 match      tr_M = 1.33178255505578273520...\nafter    cross-check 11/11 match     tr_M = 2.17544681693623666235...\n```\n\n**0 of 11 per-λ χ values were identical**, and `tr_M` moved **63 %**. The cache\nwas not slightly stale — it was a different object entirely, and every consumer\nof that χ cache has been reading it.\n\n**Blast radius is bounded**: tritium 30/30 and helium-4 77/77 on their existing\ncaches, so the deuteron was the only stale member.\n\n**The severity is the silence.** The producer prints `0/11` and exits 0, so the\nharness records `ok`. Two independent detectors — this cross-check and\n`qou-9d6h`'s probe — both reported real defects into a channel nothing reads.\nThat is the pattern worth fixing generally, not the deuteron number.\n\n\n---\n\n## CLOSED 2026-09-08 — artifact repaired and root cause guarded. The residual this bean calls \"the pattern worth fixing generally\" is SPLIT OUT to `qou-li9a`, still live.\n\nVerified on `main` `a61496dbc82`, both halves.\n\n### 1. The artifact carries the fresh value\n\nBoth deuteron caches — 50 dps and 90 dps — read\n`tr_M_at_q0 = 2.17544681693623666235393297…` with 11 partitions. That is this\nbean's **post**-repair number, not the stale `1.33178255505578273520…` it opened\non. The 63 % move is landed.\n\n### 2. The root cause is guarded, and guarded the right way\n\n`chi_at_q0_via_matrix_m_mpfr.py:186-206` no longer resumes unconditionally. The\nresume is now **q₀-conditional** — it discards the cache when `prev_q` differs\nfrom the requested `q_str` — with an explicit `--fresh` repair path for a cache\nthat was *already* relabelled. The comment records the incident with this bean's\nown measurements (0 of 11, 63 %) and, better, records that the guard was\n**ported** from `chi_at_q0_via_hoefsmit_mpfr` rather than invented, *\"so the two\nproducers of the same χ family behave the same way\"*. Its quoted line is the\ndurable part:\n\n> *a stale cache wearing a fresh label is indistinguishable by inspection; only\n> recomputation can reveal it*\n\nWhich is also why the guard-digit theory this bean investigated and rejected\nstays rejected — the table showing a roughly constant 2-4 digit loss (not 43,\nnot scaling with n) still stands, and nobody should add a guard-digit fix here.\n\n### 3. The silence is NOT fixed — and it is the half this bean says matters\n\nRead at the source rather than inferred. `chi_at_q0_via_matrix_m_mpfr.py:503-523`\ncomputes `n_match` against a 1e-(dps-5) tolerance and **only prints it**; the\nfunction ends\n\n```python\n    return 0 if last_record is not None else 1\n```\n\nso the exit code turns on whether a record was *produced*, never on whether it\n*matched*. `0/11` and `11/11` both exit 0 today.\n\nThat is exactly what this bean warned about, and it is why the deuteron staleness\nsurvived: the detector was firing on every run into a channel nothing reads.\n\n**Split out as `qou-li9a`** rather than held here, because it is a different\nscope — a contract change on every caller of this producer, not a repair to the\ndeuteron. `qou-9d6h` (`completed`) is the same defect in\n`deuteron_tower_fusion_frame_probe` and is the precedent to follow; the new bean\nsays to measure the caller set before changing the exit code, and not to widen\nthe tolerance to keep callers green.\n\n**Blast radius as recorded stands**: tritium 30/30 and helium-4 77/77 on their\nexisting caches, so the deuteron was the only stale member."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7bv5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Deuteron matrix-M chi cross-checks 0/11 against chi_q_via_gp; helium-3 is 30/30</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7bv5--deuteron-matrix-m-chi-cross-checks-011-against-chi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7bv5--deuteron-matrix-m-chi-cross-checks-011-against-chi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7bv5</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T00:16:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-08T05:03:36Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Measured 2026-08-16</h2>
+<p><code>chi_at_q0_via_matrix_m_mpfr.py</code> prints a per-atom cross-check of the matrix-M
+χ against the Rust <code>chi_q_via_gp</code> path at tol 1e-45:</p>
+<pre><code>deuteron    n=6   11 parts    cross-check: 0/11 match     &#x3C;-- every partition
+helium-3    n=9   30 parts    cross-check: 30/30 match
+</code></pre>
+<p><strong>Pre-existing, not caused by the convention-D work.</strong> A re-run here reproduced
+<code>main</code>'s deuteron <code>tr_M_at_q0</code> bit-identically:
+<code>1.331782555055782735209145221967158590016601407687</code>.</p>
+<p><strong>Why the obvious explanation does not fit.</strong> The producer's docstring says the
+two paths "represent different braid encodings", which would predict a mismatch
+at <em>every</em> atom. It is 30/30 at helium-3. So either the deuteron braid word
+differs between the two paths specifically, or one path is wrong at n=6.</p>
+<p>Worth resolving because both paths feed χ caches that downstream binding and
+Δ_λ compute consume, and a silent 0/11 is exactly the shape of a defect that a
+green exit code hides — the producer exits 0 with this printed.</p>
+<p>Next step: dump both paths' per-λ χ at n=6 and compare against the seminormal
+<code>global_wedderburn_sum_q_hecke_seminormal</code> as an independent third path.</p>
+<h2>Diagnosis sharpened 2026-08-16 — it is NOT a convention or a braid word</h2>
+<p>Both obvious explanations are ruled out by measurement.</p>
+<p><strong>Not "different braid encodings"</strong> (the producer's own docstring guess). Both
+sides of the cross-check use the <em>same</em> word: the check calls
+<code>_word_for_braid_word_3a(Z, N)</code> and feeds that identical <code>word</code> to
+<code>chi_rust_at_q_mpf</code>. There is no second encoding in the comparison.</p>
+<p><strong>Not staleness.</strong> Both caches were rewritten in the same run (mtime 00:13),
+both record <code>dps=50</code>, both carry 48-digit <code>chi_lambda</code> strings, both at the same
+q₀. The deuteron numbers are fresh.</p>
+<p><strong>What it actually looks like — numerical noise at the 7th digit:</strong></p>
+<pre><code>λ            matrixM/rust
+(6,)         1.000000265
+(5,1)        1.000000289
+(4,2)        1.000000305
+(4,1,1)      1.000000077
+(3,3)        0.999997454      &#x3C;- below 1
+(2,2,2)      0.9999998158     &#x3C;- below 1
+</code></pre>
+<p>The ratio is <strong>non-constant and straddles 1</strong>. A convention difference or a
+wrong braid word produces a <em>structured</em> factor; this is scatter. Magnitude
+~3e-7 is single-precision territory — far worse than f64, and nowhere near the
+<code>dps=50</code> both files claim.</p>
+<p><strong>Deuteron-specific.</strong> helium-3 (n=9, 30 partitions) matches at 1e-45 on every
+partition, same code path, same run.</p>
+<p><strong>Hoefsmit cannot adjudicate.</strong> <code>chi-deuteron-h6-at-q0-50dps.witness.json</code> gives
+ratios swinging 0.1415 → 48.07 per partition against both — it is the
+colour-weighted convention, a genuinely different object from sign-only, exactly
+as the producer's header warns.</p>
+<h3>Next step for whoever picks this up</h3>
+<p>A third <em>sign-only</em> path is needed; Hoefsmit is not one. Options: evaluate the
+matrix-M product at <code>mp.mp.dps = 100</code> and see whether it converges toward the
+Rust value (⇒ matrix-M loses precision at n=6) or stays put (⇒ Rust is the
+imprecise side); or compute χ^λ(σ-word) symbolically in ℚ(q) at n=6 and
+evaluate, which settles it outright. The n=6-only character of the defect is the
+strongest clue and should be explained, not worked around.</p>
+<p><strong>Severity:</strong> the producer prints this and <strong>exits 0</strong>, so a 0/11 mismatch is
+invisible to the harness — the same silent-failure shape as <code>qou-9d6h</code>.</p>
+<h2>RESOLVED 2026-08-16 — neither path is wrong; the producer under-precises n=6</h2>
+<p>Ran the matrix-M build in-process with guard digits (<code>mp.mp.dps = dps + 10</code>)
+and compared to the Rust <code>chi_q_via_gp</code> value:</p>
+<table>
+<thead>
+<tr>
+<th>dps</th>
+<th>worst |matrixM/rust − 1|</th>
+<th>worst λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70</td>
+<td><strong>9.37e-79</strong></td>
+<td>(3,3)</td>
+</tr>
+<tr>
+<td>90</td>
+<td><strong>3.50e-98</strong></td>
+<td>(3,3)</td>
+</tr>
+</tbody>
+</table>
+<p>It converges cleanly, ~10^-(dps+9). <strong>Both paths compute the same object
+correctly.</strong> The earlier 0/11 was never a disagreement between the paths.</p>
+<p><strong>Where the digits go.</strong> The committed <code>dps=50</code> cache retains only ~7 good
+digits (ratios 1.0000003, scattered, straddling 1) while the identical
+computation with guard digits gives 79. So the loss is inside the producer's
+compute-and-serialize step, not in either χ path.</p>
+<p><strong>Why n=6 and not n=9.</strong> The matrix-M route takes a <em>parabolic split</em> at the
+σ₃ bridge (<code>_split_atom_braid</code>) and requires exactly one bridge crossing. The
+deuteron's split is ill-conditioned enough to eat ~43 digits at working
+precision 50; helium-3's is not, which is why it matched 30/30 in the same run.
+The worst partition is λ=(3,3) at every precision tested — a rank-5 block —
+which is the place to look.</p>
+<p><strong>Fix direction:</strong> raise the working precision above the requested output <code>dps</code>
+inside <code>build_chi_cache_at_q0_matrix_m</code> (guard digits), rather than computing at
+exactly <code>dps</code>. Then re-emit the deuteron cache and the cross-check should go
+11/11. Worth confirming the guard-digit margin needed scales with n before
+picking a constant.</p>
+<p><strong>Still true and still worth fixing separately:</strong> the producer prints the 0/11
+and exits 0, so the harness cannot see it (same shape as <code>qou-9d6h</code>).</p>
+<h2>CORRECTION 2026-08-16 — my "under-precises n=6" conclusion was WRONG</h2>
+<p>I recorded above that the producer loses ~43 digits at n=6. That is not what
+happens, and the correction matters because the real defect is worse.</p>
+<p><strong>Measured digit loss at working precision P exactly</strong> (build called directly,
+<code>mp.mp.dps = P</code>):</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>P=51</th>
+<th>P=60</th>
+<th>P=70</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deuteron (n=6)</td>
+<td>lost 2.26</td>
+<td>lost 2.29</td>
+<td>lost 2.49</td>
+</tr>
+<tr>
+<td>helium-3 (n=9)</td>
+<td>lost 4.25</td>
+<td>lost 3.99</td>
+<td>lost 3.71</td>
+</tr>
+</tbody>
+</table>
+<p>Roughly <strong>constant, ~2–4 digits</strong> — not 43, and not scaling with n. At P=50 a
+fresh deuteron build has ~48 good digits, comfortably inside the 1e-45
+tolerance. <code>main()</code> sets <code>mp.mp.dps = args.dps</code> and builds <code>q_mpf</code> after it, so
+neither the build nor the cross-check is under-precised. <strong>No guard-digit fix
+is needed; do not add one.</strong></p>
+<h2>The actual defect: a resume cache that serves stale entries</h2>
+<p><code>build_chi_cache_at_q0_matrix_m</code> lines 186–206: if the output file exists it
+loads existing entries into <code>already</code> and <strong>skips recomputing them</strong>, filling
+only gaps. So a stale cache is handed straight back, and the producer's own
+cross-check then compares those stale entries against a fresh Rust value.</p>
+<p>Deleting the deuteron cache and re-running:</p>
+<pre><code>before   cross-check 0/11 match      tr_M = 1.33178255505578273520...
+after    cross-check 11/11 match     tr_M = 2.17544681693623666235...
+</code></pre>
+<p><strong>0 of 11 per-λ χ values were identical</strong>, and <code>tr_M</code> moved <strong>63 %</strong>. The cache
+was not slightly stale — it was a different object entirely, and every consumer
+of that χ cache has been reading it.</p>
+<p><strong>Blast radius is bounded</strong>: tritium 30/30 and helium-4 77/77 on their existing
+caches, so the deuteron was the only stale member.</p>
+<p><strong>The severity is the silence.</strong> The producer prints <code>0/11</code> and exits 0, so the
+harness records <code>ok</code>. Two independent detectors — this cross-check and
+<code>qou-9d6h</code>'s probe — both reported real defects into a channel nothing reads.
+That is the pattern worth fixing generally, not the deuteron number.</p>
+<hr>
+<h2>CLOSED 2026-09-08 — artifact repaired and root cause guarded. The residual this bean calls "the pattern worth fixing generally" is SPLIT OUT to <code>qou-li9a</code>, still live.</h2>
+<p>Verified on <code>main</code> <code>a61496dbc82</code>, both halves.</p>
+<h3>1. The artifact carries the fresh value</h3>
+<p>Both deuteron caches — 50 dps and 90 dps — read
+<code>tr_M_at_q0 = 2.17544681693623666235393297…</code> with 11 partitions. That is this
+bean's <strong>post</strong>-repair number, not the stale <code>1.33178255505578273520…</code> it opened
+on. The 63 % move is landed.</p>
+<h3>2. The root cause is guarded, and guarded the right way</h3>
+<p><code>chi_at_q0_via_matrix_m_mpfr.py:186-206</code> no longer resumes unconditionally. The
+resume is now <strong>q₀-conditional</strong> — it discards the cache when <code>prev_q</code> differs
+from the requested <code>q_str</code> — with an explicit <code>--fresh</code> repair path for a cache
+that was <em>already</em> relabelled. The comment records the incident with this bean's
+own measurements (0 of 11, 63 %) and, better, records that the guard was
+<strong>ported</strong> from <code>chi_at_q0_via_hoefsmit_mpfr</code> rather than invented, <em>"so the two
+producers of the same χ family behave the same way"</em>. Its quoted line is the
+durable part:</p>
+<blockquote>
+<p><em>a stale cache wearing a fresh label is indistinguishable by inspection; only
+recomputation can reveal it</em></p>
+</blockquote>
+<p>Which is also why the guard-digit theory this bean investigated and rejected
+stays rejected — the table showing a roughly constant 2-4 digit loss (not 43,
+not scaling with n) still stands, and nobody should add a guard-digit fix here.</p>
+<h3>3. The silence is NOT fixed — and it is the half this bean says matters</h3>
+<p>Read at the source rather than inferred. <code>chi_at_q0_via_matrix_m_mpfr.py:503-523</code>
+computes <code>n_match</code> against a 1e-(dps-5) tolerance and <strong>only prints it</strong>; the
+function ends</p>
+<pre><code class="language-python">    return 0 if last_record is not None else 1
+</code></pre>
+<p>so the exit code turns on whether a record was <em>produced</em>, never on whether it
+<em>matched</em>. <code>0/11</code> and <code>11/11</code> both exit 0 today.</p>
+<p>That is exactly what this bean warned about, and it is why the deuteron staleness
+survived: the detector was firing on every run into a channel nothing reads.</p>
+<p><strong>Split out as <code>qou-li9a</code></strong> rather than held here, because it is a different
+scope — a contract change on every caller of this producer, not a repair to the
+deuteron. <code>qou-9d6h</code> (<code>completed</code>) is the same defect in
+<code>deuteron_tower_fusion_frame_probe</code> and is the precedent to follow; the new bean
+says to measure the caller set before changing the exit code, and not to widen
+the tolerance to keep callers green.</p>
+<p><strong>Blast radius as recorded stands</strong>: tritium 30/30 and helium-4 77/77 on their
+existing caches, so the deuteron was the only stale member.</p>
+
+</section>
+</body>
+</html>

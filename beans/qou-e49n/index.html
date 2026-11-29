@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REGRESSION (main): the q0-anchor FLIP DETECTOR is blind — _q0_value_for_anchor('muon') returns the PROTON value, because the tnjb proton sweep (9a9c6b31c7) regenerated computations/q-pinning-50-digit.witness.json AT THE PROTON PIN and that file is the muon branch's source. 262 honest muon witnesses now misclassify as Q0_FLIP, and a REAL muon-&gt;proton flip would read Q0_OK. Gate is BLOCKING as of 2c5776834a. (qou-e49n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e49n",
+  "dcterms:title": "REGRESSION (main): the q0-anchor FLIP DETECTOR is blind — _q0_value_for_anchor('muon') returns the PROTON value, because the tnjb proton sweep (9a9c6b31c7) regenerated computations/q-pinning-50-digit.witness.json AT THE PROTON PIN and that file is the muon branch's source. 262 honest muon witnesses now misclassify as Q0_FLIP, and a REAL muon->proton flip would read Q0_OK. Gate is BLOCKING as of 2c5776834a.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T20:10:58Z",
+  "dcterms:modified": "2026-08-19T20:15:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e49n--regression-main-the-q0-anchor-flip-detector-is-bli.md"
+  },
+  "dcterms:description": "## Evidence (all read-only, reproducible in one line)\n\n```\n$ python3 -c \"import qou_substrate.witness as qw; print(qw._q0_value_for_anchor('muon'))\"\n1.109978582751380807591669095610768879874499121873578736072814240181799   # <- the PROTON value\n```\n\n`_q0_value_for_anchor` (tools/qou-substrate/python/qou_substrate/witness.py):\n\n```python\nif anchor == \"muon\":\n    p = _repo_root() / \"computations\" / \"q-pinning-50-digit.witness.json\"\n    val = json.loads(p.read_text())[\"derived_50_digit\"][\"q\"]\nelif anchor == \"proton\":\n    from qou_substrate.constants import Q_50_DIGIT_STR\n    val = str(Q_50_DIGIT_STR)\n```\n\nThe muon branch's source file now reads:\n\n```\nderived_50_digit.q = 1.10997858275138080759...   (proton)\nq0Anchor           = proton\n```\n\nchanged by `9a9c6b31c7` (2026-08-15) *\"sweep(tnjb): first 25 witnesses\nregenerated at the proton pin\"*. AGENTS.md still documents this file as holding\nthe muon value `1.10997859555733471…`.\n\nSo `_q0_value_for_anchor(\"muon\") == _q0_value_for_anchor(\"proton\")`.\n\n## Why it matters\n\n`q0_anchor_consistency_audit.py` classifies by comparing a witness's `q0Value`\nagainst `_canonical(anchor)`. With both anchors resolving to the proton pin:\n\n- **262 witnesses that honestly declare `muon` + the muon value are reported\n  `Q0_FLIP`** — false positives, and the gate is **BLOCKING** as of\n  `2c5776834a` (\"flip the gate to BLOCKING\").\n- **A genuine muon→proton flip would now report `Q0_OK`** — a false negative in\n  exactly the direction the detector exists to watch (bean `tnjb`).\n\nCommitted audit witness on main says `Q0_FLIP: 0`, `Q0_OK: 653`; a live re-run\non main's tree gives `Q0_FLIP: 262`, `Q0_OK: 392`. The committed copy is 278\ncommits stale, which is what has been masking this.\n\n## Verified NOT caused by the branch that found it\n\n- the audit producer is byte-identical to main's (`git diff origin/main` = 0 lines)\n- 261 of the 262 flagged files are untouched by the branch's diff\n- the 1 file the branch does touch (`mass-table-ppb.witness.json`) has\n  **byte-identical** `q0Anchor`/`q0Value` to main's copy\n- no q₀ constant source is in the branch's diff\n\n## Do NOT \"fix\" it by deriving the muon pin\n\nThe docstring records that exact attempt and its **revert**, same day\n(2026-08-15): deriving the muon branch from `q_muon_at()` made the stamp\ndisagree with what muon producers actually compute with (1.1099785955573347\ncomputed vs 1.1099785955541805 stamped). The field records the value the\nproducer used; do not re-derive it.\n\n## The real question (owner/corpus call, not a mechanical fix)\n\nThe muon pin needs a *source* again. That is a decision about what the canonical\nmuon reference is now that the canonical q₀ witness has been migrated to proton\n— it sits inside the tracked `qou-1c4y` migration and should not be guessed.\nCandidates: restore a dedicated muon-pinned reference witness; pin the muon\nstring as a package constant beside `Q_50_DIGIT_STR`; or scope the detector to\nproton-only and record that muon-anchored witnesses are unchecked until migrated.\n\n\n## RE-SCOPED 2026-08-19 — found first by PR #5324; this bean is a confirmation, not a discovery\n\nIndependently reproduced, but **not novel**. Sibling PR **#5324** (\"Q0_FLIP 262\nwas ONE corrupted reference, not a tranche — restored, guarded, and deliberately\nnot drained\") had already located the same corrupted reference and is landing the\nfix. Related: **#5317** (revert of the half-landed q-pinning change, \"main is\nbroken for 257 producers\"), **#5334** (drift-audit refresh after the muon-anchor\nrestore), **#5332**, **#5333**.\n\nPer AGENTS.md §\"Parallel exploration\": converge on landing. **#5324 owns the\nfix; this bean re-scopes to verification.** Do not attempt a competing fix here.\n\nWhat this bean still contributes, beyond the duplicate root-cause chain:\n\n1. **The gate is BLOCKING** as of `2c5776834a`, so every sibling running\n   `scripts/precision-gates.sh --changed` on a witness-touching tree takes a red\n   that is not theirs.\n2. **Main's committed `q0-anchor-consistency-audit.witness.json` is 278 commits\n   stale** (`Q0_FLIP: 0`, `Q0_OK: 653` vs a live `262 / 392`) — that staleness is\n   what kept the failure invisible.\n3. **The false-negative direction**: with both anchors resolving to one string a\n   *real* muon→proton flip reads `Q0_OK`. That is the failure mode `tnjb` built\n   the detector for.\n\nPosted as a comment on #5324. Verdict recorded so a later reader does not count\nthis as a second, independent defect."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-e49n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>REGRESSION (main): the q0-anchor FLIP DETECTOR is blind — _q0_value_for_anchor('muon') returns the PROTON value, because the tnjb proton sweep (9a9c6b31c7) regenerated computations/q-pinning-50-digit.witness.json AT THE PROTON PIN and that file is the muon branch's source. 262 honest muon witnesses now misclassify as Q0_FLIP, and a REAL muon-&gt;proton flip would read Q0_OK. Gate is BLOCKING as of 2c5776834a.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e49n--regression-main-the-q0-anchor-flip-detector-is-bli.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-e49n--regression-main-the-q0-anchor-flip-detector-is-bli.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-e49n</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-19T20:10:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-19T20:15:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Evidence (all read-only, reproducible in one line)</h2>
+<pre><code>$ python3 -c "import qou_substrate.witness as qw; print(qw._q0_value_for_anchor('muon'))"
+1.109978582751380807591669095610768879874499121873578736072814240181799   # &#x3C;- the PROTON value
+</code></pre>
+<p><code>_q0_value_for_anchor</code> (tools/qou-substrate/python/qou_substrate/witness.py):</p>
+<pre><code class="language-python">if anchor == "muon":
+    p = _repo_root() / "computations" / "q-pinning-50-digit.witness.json"
+    val = json.loads(p.read_text())["derived_50_digit"]["q"]
+elif anchor == "proton":
+    from qou_substrate.constants import Q_50_DIGIT_STR
+    val = str(Q_50_DIGIT_STR)
+</code></pre>
+<p>The muon branch's source file now reads:</p>
+<pre><code>derived_50_digit.q = 1.10997858275138080759...   (proton)
+q0Anchor           = proton
+</code></pre>
+<p>changed by <code>9a9c6b31c7</code> (2026-08-15) <em>"sweep(tnjb): first 25 witnesses
+regenerated at the proton pin"</em>. AGENTS.md still documents this file as holding
+the muon value <code>1.10997859555733471…</code>.</p>
+<p>So <code>_q0_value_for_anchor("muon") == _q0_value_for_anchor("proton")</code>.</p>
+<h2>Why it matters</h2>
+<p><code>q0_anchor_consistency_audit.py</code> classifies by comparing a witness's <code>q0Value</code>
+against <code>_canonical(anchor)</code>. With both anchors resolving to the proton pin:</p>
+<ul>
+<li><strong>262 witnesses that honestly declare <code>muon</code> + the muon value are reported
+<code>Q0_FLIP</code></strong> — false positives, and the gate is <strong>BLOCKING</strong> as of
+<code>2c5776834a</code> ("flip the gate to BLOCKING").</li>
+<li><strong>A genuine muon→proton flip would now report <code>Q0_OK</code></strong> — a false negative in
+exactly the direction the detector exists to watch (bean <code>tnjb</code>).</li>
+</ul>
+<p>Committed audit witness on main says <code>Q0_FLIP: 0</code>, <code>Q0_OK: 653</code>; a live re-run
+on main's tree gives <code>Q0_FLIP: 262</code>, <code>Q0_OK: 392</code>. The committed copy is 278
+commits stale, which is what has been masking this.</p>
+<h2>Verified NOT caused by the branch that found it</h2>
+<ul>
+<li>the audit producer is byte-identical to main's (<code>git diff origin/main</code> = 0 lines)</li>
+<li>261 of the 262 flagged files are untouched by the branch's diff</li>
+<li>the 1 file the branch does touch (<code>mass-table-ppb.witness.json</code>) has
+<strong>byte-identical</strong> <code>q0Anchor</code>/<code>q0Value</code> to main's copy</li>
+<li>no q₀ constant source is in the branch's diff</li>
+</ul>
+<h2>Do NOT "fix" it by deriving the muon pin</h2>
+<p>The docstring records that exact attempt and its <strong>revert</strong>, same day
+(2026-08-15): deriving the muon branch from <code>q_muon_at()</code> made the stamp
+disagree with what muon producers actually compute with (1.1099785955573347
+computed vs 1.1099785955541805 stamped). The field records the value the
+producer used; do not re-derive it.</p>
+<h2>The real question (owner/corpus call, not a mechanical fix)</h2>
+<p>The muon pin needs a <em>source</em> again. That is a decision about what the canonical
+muon reference is now that the canonical q₀ witness has been migrated to proton
+— it sits inside the tracked <code>qou-1c4y</code> migration and should not be guessed.
+Candidates: restore a dedicated muon-pinned reference witness; pin the muon
+string as a package constant beside <code>Q_50_DIGIT_STR</code>; or scope the detector to
+proton-only and record that muon-anchored witnesses are unchecked until migrated.</p>
+<h2>RE-SCOPED 2026-08-19 — found first by PR #5324; this bean is a confirmation, not a discovery</h2>
+<p>Independently reproduced, but <strong>not novel</strong>. Sibling PR <strong>#5324</strong> ("Q0_FLIP 262
+was ONE corrupted reference, not a tranche — restored, guarded, and deliberately
+not drained") had already located the same corrupted reference and is landing the
+fix. Related: <strong>#5317</strong> (revert of the half-landed q-pinning change, "main is
+broken for 257 producers"), <strong>#5334</strong> (drift-audit refresh after the muon-anchor
+restore), <strong>#5332</strong>, <strong>#5333</strong>.</p>
+<p>Per AGENTS.md §"Parallel exploration": converge on landing. <strong>#5324 owns the
+fix; this bean re-scopes to verification.</strong> Do not attempt a competing fix here.</p>
+<p>What this bean still contributes, beyond the duplicate root-cause chain:</p>
+<ol>
+<li><strong>The gate is BLOCKING</strong> as of <code>2c5776834a</code>, so every sibling running
+<code>scripts/precision-gates.sh --changed</code> on a witness-touching tree takes a red
+that is not theirs.</li>
+<li><strong>Main's committed <code>q0-anchor-consistency-audit.witness.json</code> is 278 commits
+stale</strong> (<code>Q0_FLIP: 0</code>, <code>Q0_OK: 653</code> vs a live <code>262 / 392</code>) — that staleness is
+what kept the failure invisible.</li>
+<li><strong>The false-negative direction</strong>: with both anchors resolving to one string a
+<em>real</em> muon→proton flip reads <code>Q0_OK</code>. That is the failure mode <code>tnjb</code> built
+the detector for.</li>
+</ol>
+<p>Posted as a comment on #5324. Verdict recorded so a later reader does not count
+this as a second, independent defect.</p>
+
+</section>
+</body>
+</html>

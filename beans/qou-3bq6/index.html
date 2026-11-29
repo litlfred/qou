@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: d_from_scratch emits 3 raw float64 fields — latent, newly visible now the producer can run (qou-3bq6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3bq6",
+  "dcterms:title": "GAP: d_from_scratch emits 3 raw float64 fields — latent, newly visible now the producer can run",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:43:39Z",
+  "dcterms:modified": "2026-11-15T09:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3bq6--gap-d-from-scratch-emits-3-raw-float64-fields-late.md"
+  },
+  "dcterms:description": "`computations/d_from_scratch.py` **could not run at all** on a clean tree — it\nlooked for `habiro-coefficients-atomic.witness.json` beside itself in\n`computations/`, and the file lives in `computations/habiro/` (written there by\n`habiro/habiro_coefficients_atomic.py`). Fixed: try the real location first,\nkeep the old as fallback, and raise a message naming the producer instead of a\nbare `FileNotFoundError`.\n\n**Making it runnable exposed a latent defect.** With the path fixed it reaches\nexit 0 and the precision guard reports:\n\n    raw-float64: d-from-scratch.witness.json: 3 raw float64 field(s) would enter\n      .parameters.E_0_MeV_per_cat, .data.terms_50dps.err_pct, .data.terms_50dps.err_ppb\n\n**The regenerated witness was NOT committed.** Committing it would grow the\nraw-float64 population, which AGENTS.md forbids (\"baselines drain, never grow;\nfix at the producer\"). It would also downgrade the environment record —\nthis container is python 3.11.15 against the witness's 3.12.3.\n\n**Fix at the producer:** carry those three as `mpmath.mpf` and serialize with\n`_precision.fmt`. Then re-run and diff — noting the committed witness predates\nthe path breakage, so its numbers come from a run nobody in this clone could\nreproduce until now.\n\nFound while cost-checking the 11 `qou-tekx` \"reads a declared pin, merely\nstale\" producers.\n\n## 2026-11-15 — closed\n\nThe three named fields were moved to `_precision.fmt` in #7826 (merged `99781d7aa8`). The remaining\nfloat64 inputs, `tr_M_f64` (free traces from `light_isotope_sweep.tr_M_at_q0`), are removed\nentirely by the one-functional fix (tracker #7735, owner \"1 2 fix\"): every trace in Term 1 is now\nread at 50 dps from `atomic-tr-m-mpfr-50dps-proton` / `binding-canonical`. The producer no longer\nemits any float64-derived value."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-3bq6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: d_from_scratch emits 3 raw float64 fields — latent, newly visible now the producer can run</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3bq6--gap-d-from-scratch-emits-3-raw-float64-fields-late.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3bq6--gap-d-from-scratch-emits-3-raw-float64-fields-late.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3bq6</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:43:39Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T09:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>computations/d_from_scratch.py</code> <strong>could not run at all</strong> on a clean tree — it
+looked for <code>habiro-coefficients-atomic.witness.json</code> beside itself in
+<code>computations/</code>, and the file lives in <code>computations/habiro/</code> (written there by
+<code>habiro/habiro_coefficients_atomic.py</code>). Fixed: try the real location first,
+keep the old as fallback, and raise a message naming the producer instead of a
+bare <code>FileNotFoundError</code>.</p>
+<p><strong>Making it runnable exposed a latent defect.</strong> With the path fixed it reaches
+exit 0 and the precision guard reports:</p>
+<pre><code>raw-float64: d-from-scratch.witness.json: 3 raw float64 field(s) would enter
+  .parameters.E_0_MeV_per_cat, .data.terms_50dps.err_pct, .data.terms_50dps.err_ppb
+</code></pre>
+<p><strong>The regenerated witness was NOT committed.</strong> Committing it would grow the
+raw-float64 population, which AGENTS.md forbids ("baselines drain, never grow;
+fix at the producer"). It would also downgrade the environment record —
+this container is python 3.11.15 against the witness's 3.12.3.</p>
+<p><strong>Fix at the producer:</strong> carry those three as <code>mpmath.mpf</code> and serialize with
+<code>_precision.fmt</code>. Then re-run and diff — noting the committed witness predates
+the path breakage, so its numbers come from a run nobody in this clone could
+reproduce until now.</p>
+<p>Found while cost-checking the 11 <code>qou-tekx</code> "reads a declared pin, merely
+stale" producers.</p>
+<h2>2026-11-15 — closed</h2>
+<p>The three named fields were moved to <code>_precision.fmt</code> in #7826 (merged <code>99781d7aa8</code>). The remaining
+float64 inputs, <code>tr_M_f64</code> (free traces from <code>light_isotope_sweep.tr_M_at_q0</code>), are removed
+entirely by the one-functional fix (tracker #7735, owner "1 2 fix"): every trace in Term 1 is now
+read at 50 dps from <code>atomic-tr-m-mpfr-50dps-proton</code> / <code>binding-canonical</code>. The producer no longer
+emits any float64-derived value.</p>
+
+</section>
+</body>
+</html>

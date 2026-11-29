@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-agth",
+  "dcterms:title": "Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-22T11:00:00Z",
+  "dcterms:modified": "2026-11-28T22:07:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-2hc7/",
+      "dcterms:identifier": "qou-2hc7",
+      "dcterms:title": "CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-agth--antigravity-download-thurston-gt3m-and-ingest.md"
+  },
+  "dcterms:description": "Owner request 2026-11-22 (thread \"cite-intake\"): put the Thurston download as a\nbean for Antigravity. Owner ruling 2026-11-21 (docs/coordination/owner-rulings.md\nrow 33): work that fails here on resource limits goes to Antigravity.\n\nWhy it fails here: the cloud proxy returns 403 for library.msri.org / slmath, so\nthe PDFs cannot be fetched from a Claude Code remote session.\n\n## Sources (SLMath, formerly MSRI; free)\n- Index: http://library.msri.org/books/gt3m/\n- Ch. 4 (hyperbolic Dehn surgery, §4.5 gluing equations): http://library.msri.org/books/gt3m/PDF/4.pdf\n- Ch. 7 (Milnor, volumes / Lobachevsky function): http://library.msri.org/books/gt3m/PDF/7.pdf\n- Chapter URLs are from memory and unverified; if one fails, take the links\n  from the index page. Prefer the whole set of chapter PDFs.\n\n## Current state\n`library/thurston/Thurston.pdf` holds only Ch. 1-2 (33 pages). About 156 files\ncite `thurston1978`, mostly Lean `-- Ref:` locators to Ch. 7 and Ch. 4, which\ncannot be checked against the held excerpt. The `thurston1978` entry in\n`folio/references/` has a garbled `note` and some citing sites carry DOI\n10.1007/978-1-4612-9903-6, which is unverified for these notes.\n\n## To do\n1. Download the chapter PDFs (at least 4 and 7, ideally all 13).\n2. Ingest into `library/thurston/` (or a new doc-id) with the folio-assistant\n   `pdf-structure.py` + `extract-candidates.py` pipeline, then\n   `python3 scripts/summarize-library.py --apply`.\n3. Hand back to bean `qou-2hc7`: verify each Ch. 4 / Ch. 7 locator, fix the\n   `note` field, and confirm or drop the DOI.\n\n## Also ingest (owner OK 2026-11-22)\n- McPhail-Snyder 2025, *A quantization of the SL2(C) Chern-Simons invariant of\n  tangle exteriors*, arXiv:2509.02365 (v3): https://arxiv.org/abs/2509.02365 ,\n  PDF https://arxiv.org/pdf/2509.02365v3 . Registered as `mcphail-snyder-2025`\n  (PR #8861); cited by `QOU/QBeta/McPhailSnyderBridgeExclusion.lean`. After\n  ingesting, add a `library` block to `folio/references/mcphail-snyder-2025.json`.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 10 (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10180 (full 379-page Thurston GT3M + McPhail-Snyder + Boyer-Galicki + Sparks) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`)."
+}

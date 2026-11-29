@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The convex class survives but the volume-minus-surface member does not: two zero-fit family filters (qou-zy94)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zy94",
+  "dcterms:title": "The convex class survives but the volume-minus-surface member does not: two zero-fit family filters",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T09:42:06Z",
+  "dcterms:modified": "2026-08-30T09:42:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zy94--the-convex-class-survives-but-the-volume-minus-sur.md"
+  },
+  "dcterms:description": "## Where this sits\n\n`qou-82mc` narrowed the many-body binding magnitude to **convex-through-the-origin**\naggregators `Φ` in `B(A) = Φ(m_A·g)`: the measured `b₃ = +1.4262225` excludes\nevery concave one, for every bond weight and every bond set, and AME's own `Φ` is\nconvex and strictly superadditive on the light-nucleus grid.\n\nThat left a **class**. This bean removes its most obvious member and supplies two\nreusable filters so the next candidate is checked before it is believed.\n\n## The Lean\n\n`QOU/MassTheory/AggregatorFamilyExclusions.lean` — 6 declarations, sorry-free,\n`lean`-direct exit 0, `#print axioms` = `[propext, Classical.choice, Quot.sound]`\non all six.\n\nThree data points overdetermine any family with fewer than three parameters, so\neach such family leaves a residual identity that the data either satisfies or\ndoes not. Two filters:\n\n**Test 1 — two-parameter linear families.** `Φ(x) = c·x + a·ψ(x)` for a fixed\nshape `ψ` and free `(c, a)`. Realizability forces the `3 × 3` determinant of the\ncolumns `(x, ψ, Φ)` to vanish (`det3_eq_zero_of_realizable`; the proof is one\n`ring` after substitution — the third column is a combination of the first two).\nSo `det3 ≠ 0` excludes the family **for every `(c, a)` simultaneously**, with\nnothing fitted and no optimisation run (`not_realizable_of_det3_ne_zero`).\n`det3_eq_zero_of_construction` and `det3_ne_zero_example` pin both directions so\nthe filter is neither vacuous nor always-firing.\n\n**Test 2 — pure power laws.** `Φ(x) = c·x^p` has `log Φ(k·x) − log Φ(x) = p·log k`,\n*independent of the base point* (`powerLaw_log_ratio`). Two grid intervals give\ntwo extractions of `p`; disagreement excludes the family\n(`not_powerLaw_of_log_ratios_differ`).\n\n## The measurement\n\n`computations/probes/aggregator_family_exclusion_probe.py` — 5/5, mpmath end to\nend, zero free parameters, consumes no framework quantity (so neither the\nconvention-C/D question nor the `q₀` pin can move it).\n\nDeterminants normalised by the product of the three column norms (raw\ndeterminants carry the data cubed and are not comparable across shapes):\n\n| ψ | bond-count grid | mass-number grid |\n|---|---|---|\n| `x^{2/3}` (surface) | 0.01228 | 0.01406 |\n| `x^{1/2}` | 0.02194 | 0.02238 |\n| `x^{1/3}` | 0.03425 | 0.03153 |\n| `log(1+x)` | 0.01447 | 0.01810 |\n| `x²` | 0.00631 | 0.02239 |\n| `x` (**control**, column-degenerate) | **0.0** | **0.0** |\n\nAll five non-degenerate shapes excluded on both readings of the argument. The\ncontrol returns exactly zero, so the filter detects genuine degeneracy rather\nthan firing on everything.\n\n**So the volume-minus-surface form `c·x − a·x^{2/3}` is excluded** — every\n`(c, a)`, both grids. That is the canonical member of the class `qou-82mc` points\nat: a linear term minus a concave deficit is convex, through the origin, and has\n`Φ(x)/x → c` bounded, hence compatible with `CoordinationSaturation`.\n\nLocal exponents (Test 2):\n\n| grid | interval 1 | interval 2 | spread |\n|---|---|---|---|\n| bond count | 1.176295241 | 1.804601798 | 0.628 |\n| mass number | 3.187185236 | 4.348045180 | 1.161 |\n\nNo pure power law, and — the sharper fact — **the exponent increases**. The\nconvexity *accelerates* through `A = 4` rather than settling toward 1.\n\n## Why this is unsurprising as physics, and why it is still worth having\n\nThe semi-empirical formula is calibrated for `A ≳ 20` and is known to fail on the\nlight nuclei independently of anything in this framework; ⁴He is doubly magic.\nThe value here is not the surprise. It is that the exclusion is now **exact and\nzero-fit** rather than a remembered fact, that it is stated as a *filter* future\ncandidates run through, and that it removes the obvious next candidate before a\ntranche is spent on it.\n\n## What this does NOT establish\n\n* **Test 1 excludes a TWO-parameter family, not \"the SEMF\".** The full formula\n  carries Coulomb, asymmetry and pairing terms too. On `Z = N` light nuclei the\n  asymmetry term vanishes, but three points cannot test a three-or-more-parameter\n  form at all — it is **underdetermined, hence untestable here, not excluded\n  here**. Asserted in the probe's caveats so it cannot be quoted the wrong way.\n* **Five shapes is five shapes.** \"Every candidate tried is excluded\" is not\n  \"the two-parameter route is empty\". See the follow-up below for what would\n  make it general.\n* **A vanishing `det3` would mean *consistent with*, never derived.** Two\n  parameters on three points leaves one residual; passing one residual is weak\n  evidence.\n\n## Follow-up worth formalizing (the general version of Test 1)\n\nThe determinant tests specific shapes. The *reason* they all fail looks\nstructural and is a formalizable claim:\n\nFor `Φ(x) = c·x − a·x^s` with `0 < s < 1`, `a > 0`, the secant ratio is\n`r(x) = Φ(x)/x = c − a·x^{s−1}`, so\n\n    d(log r)/d(log x) = (1−s)·a·x^{s−1} / (c − a·x^{s−1})\n\nwhose numerator decreases and denominator increases in `x` — so the local\nexponent `p = 1 + d(log r)/d(log x)` is **strictly decreasing**. The measured\nexponent **increases** (1.176 → 1.805). If that holds for the whole\nlinear-minus-concave-deficit class rather than just `x^s`, it excludes the class\ngenerally and subsumes every row of the table above.\n\n**Not proved. Not asserted anywhere durable beyond this bean.** It needs\ncalculus in Lean and the concave-`ψ` generalisation is not obviously true as\nstated — `r → c` forces `p → 1` asymptotically, but monotone decrease on a finite\ngrid does not follow from concavity alone. Establish the hypothesis before\nclaiming the class.\n\n## Related\n\n`qou-82mc` (the convexity dichotomy), `qou-brng` (linking-vs-self-energy\namplitude assignment), `qou-e5jf`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-zy94/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The convex class survives but the volume-minus-surface member does not: two zero-fit family filters</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zy94--the-convex-class-survives-but-the-volume-minus-sur.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zy94--the-convex-class-survives-but-the-volume-minus-sur.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-zy94</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T09:42:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T09:42:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Where this sits</h2>
+<p><code>qou-82mc</code> narrowed the many-body binding magnitude to <strong>convex-through-the-origin</strong>
+aggregators <code>Φ</code> in <code>B(A) = Φ(m_A·g)</code>: the measured <code>b₃ = +1.4262225</code> excludes
+every concave one, for every bond weight and every bond set, and AME's own <code>Φ</code> is
+convex and strictly superadditive on the light-nucleus grid.</p>
+<p>That left a <strong>class</strong>. This bean removes its most obvious member and supplies two
+reusable filters so the next candidate is checked before it is believed.</p>
+<h2>The Lean</h2>
+<p><code>QOU/MassTheory/AggregatorFamilyExclusions.lean</code> — 6 declarations, sorry-free,
+<code>lean</code>-direct exit 0, <code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code>
+on all six.</p>
+<p>Three data points overdetermine any family with fewer than three parameters, so
+each such family leaves a residual identity that the data either satisfies or
+does not. Two filters:</p>
+<p><strong>Test 1 — two-parameter linear families.</strong> <code>Φ(x) = c·x + a·ψ(x)</code> for a fixed
+shape <code>ψ</code> and free <code>(c, a)</code>. Realizability forces the <code>3 × 3</code> determinant of the
+columns <code>(x, ψ, Φ)</code> to vanish (<code>det3_eq_zero_of_realizable</code>; the proof is one
+<code>ring</code> after substitution — the third column is a combination of the first two).
+So <code>det3 ≠ 0</code> excludes the family <strong>for every <code>(c, a)</code> simultaneously</strong>, with
+nothing fitted and no optimisation run (<code>not_realizable_of_det3_ne_zero</code>).
+<code>det3_eq_zero_of_construction</code> and <code>det3_ne_zero_example</code> pin both directions so
+the filter is neither vacuous nor always-firing.</p>
+<p><strong>Test 2 — pure power laws.</strong> <code>Φ(x) = c·x^p</code> has <code>log Φ(k·x) − log Φ(x) = p·log k</code>,
+<em>independent of the base point</em> (<code>powerLaw_log_ratio</code>). Two grid intervals give
+two extractions of <code>p</code>; disagreement excludes the family
+(<code>not_powerLaw_of_log_ratios_differ</code>).</p>
+<h2>The measurement</h2>
+<p><code>computations/probes/aggregator_family_exclusion_probe.py</code> — 5/5, mpmath end to
+end, zero free parameters, consumes no framework quantity (so neither the
+convention-C/D question nor the <code>q₀</code> pin can move it).</p>
+<p>Determinants normalised by the product of the three column norms (raw
+determinants carry the data cubed and are not comparable across shapes):</p>
+<table>
+<thead>
+<tr>
+<th>ψ</th>
+<th>bond-count grid</th>
+<th>mass-number grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x^{2/3}</code> (surface)</td>
+<td>0.01228</td>
+<td>0.01406</td>
+</tr>
+<tr>
+<td><code>x^{1/2}</code></td>
+<td>0.02194</td>
+<td>0.02238</td>
+</tr>
+<tr>
+<td><code>x^{1/3}</code></td>
+<td>0.03425</td>
+<td>0.03153</td>
+</tr>
+<tr>
+<td><code>log(1+x)</code></td>
+<td>0.01447</td>
+<td>0.01810</td>
+</tr>
+<tr>
+<td><code>x²</code></td>
+<td>0.00631</td>
+<td>0.02239</td>
+</tr>
+<tr>
+<td><code>x</code> (<strong>control</strong>, column-degenerate)</td>
+<td><strong>0.0</strong></td>
+<td><strong>0.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>All five non-degenerate shapes excluded on both readings of the argument. The
+control returns exactly zero, so the filter detects genuine degeneracy rather
+than firing on everything.</p>
+<p><strong>So the volume-minus-surface form <code>c·x − a·x^{2/3}</code> is excluded</strong> — every
+<code>(c, a)</code>, both grids. That is the canonical member of the class <code>qou-82mc</code> points
+at: a linear term minus a concave deficit is convex, through the origin, and has
+<code>Φ(x)/x → c</code> bounded, hence compatible with <code>CoordinationSaturation</code>.</p>
+<p>Local exponents (Test 2):</p>
+<table>
+<thead>
+<tr>
+<th>grid</th>
+<th>interval 1</th>
+<th>interval 2</th>
+<th>spread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bond count</td>
+<td>1.176295241</td>
+<td>1.804601798</td>
+<td>0.628</td>
+</tr>
+<tr>
+<td>mass number</td>
+<td>3.187185236</td>
+<td>4.348045180</td>
+<td>1.161</td>
+</tr>
+</tbody>
+</table>
+<p>No pure power law, and — the sharper fact — <strong>the exponent increases</strong>. The
+convexity <em>accelerates</em> through <code>A = 4</code> rather than settling toward 1.</p>
+<h2>Why this is unsurprising as physics, and why it is still worth having</h2>
+<p>The semi-empirical formula is calibrated for <code>A ≳ 20</code> and is known to fail on the
+light nuclei independently of anything in this framework; ⁴He is doubly magic.
+The value here is not the surprise. It is that the exclusion is now <strong>exact and
+zero-fit</strong> rather than a remembered fact, that it is stated as a <em>filter</em> future
+candidates run through, and that it removes the obvious next candidate before a
+tranche is spent on it.</p>
+<h2>What this does NOT establish</h2>
+<ul>
+<li><strong>Test 1 excludes a TWO-parameter family, not "the SEMF".</strong> The full formula
+carries Coulomb, asymmetry and pairing terms too. On <code>Z = N</code> light nuclei the
+asymmetry term vanishes, but three points cannot test a three-or-more-parameter
+form at all — it is <strong>underdetermined, hence untestable here, not excluded
+here</strong>. Asserted in the probe's caveats so it cannot be quoted the wrong way.</li>
+<li><strong>Five shapes is five shapes.</strong> "Every candidate tried is excluded" is not
+"the two-parameter route is empty". See the follow-up below for what would
+make it general.</li>
+<li><strong>A vanishing <code>det3</code> would mean <em>consistent with</em>, never derived.</strong> Two
+parameters on three points leaves one residual; passing one residual is weak
+evidence.</li>
+</ul>
+<h2>Follow-up worth formalizing (the general version of Test 1)</h2>
+<p>The determinant tests specific shapes. The <em>reason</em> they all fail looks
+structural and is a formalizable claim:</p>
+<p>For <code>Φ(x) = c·x − a·x^s</code> with <code>0 &#x3C; s &#x3C; 1</code>, <code>a > 0</code>, the secant ratio is
+<code>r(x) = Φ(x)/x = c − a·x^{s−1}</code>, so</p>
+<pre><code>d(log r)/d(log x) = (1−s)·a·x^{s−1} / (c − a·x^{s−1})
+</code></pre>
+<p>whose numerator decreases and denominator increases in <code>x</code> — so the local
+exponent <code>p = 1 + d(log r)/d(log x)</code> is <strong>strictly decreasing</strong>. The measured
+exponent <strong>increases</strong> (1.176 → 1.805). If that holds for the whole
+linear-minus-concave-deficit class rather than just <code>x^s</code>, it excludes the class
+generally and subsumes every row of the table above.</p>
+<p><strong>Not proved. Not asserted anywhere durable beyond this bean.</strong> It needs
+calculus in Lean and the concave-<code>ψ</code> generalisation is not obviously true as
+stated — <code>r → c</code> forces <code>p → 1</code> asymptotically, but monotone decrease on a finite
+grid does not follow from concavity alone. Establish the hypothesis before
+claiming the class.</p>
+<h2>Related</h2>
+<p><code>qou-82mc</code> (the convexity dichotomy), <code>qou-brng</code> (linking-vs-self-energy
+amplitude assignment), <code>qou-e5jf</code>.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAUNDERED refilled 0 -&gt; 34 files on main -- drain the mpf(str(f64)) sites (qou-b7cf)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b7cf",
+  "dcterms:title": "LAUNDERED refilled 0 -> 34 files on main -- drain the mpf(str(f64)) sites",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T12:46:17Z",
+  "dcterms:modified": "2026-11-27T14:18:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b7cf--laundered-refilled-0-34-files-on-main-drain-the-mp.md"
+  },
+  "dcterms:description": "## State (2026-09-03, PR #6489, branch claude/laundered-sweep-2026-09-03)\n\n`f64_into_mpmath_audit.py --tier LAUNDERED` went 0 -> 34 files on `main`.\nConfirmed against `origin/main` blobs: 34 files carry\n`mpf(str(Q|Q0))`; on this branch, 0. Corpus-wide the audit now reports\n**LAUNDERED - none**, and none of the 34 appears in F64_CAST (the 195\nsites there are pre-existing on `main`).\n\n### The 68 expressions split three ways, and only two are defects\n\n| class | sites | source | verdict |\n|---|---|---|---|\n| (a) | 38 / 34 files | `q_parameter.Q` = `_solve_q_proton_f64` | **defect**, 6.8395e-18 read at 25-65 dps. Fixed: `q_at(mp.mp.dps)` |\n| (b) | 21 / 9 files | `codata_constants` | **NOT a defect** - already `mpf` at prec=169 from exact decimal literals; `mpf(str(v)) - v` measures exactly `0.0`. Left alone |\n| (c) | 11 / 7 files | `D_PN`, `build_nucleon_nf`, `build_atom_nf` | **defect** for the first two; the third has no correct exact route |\n\nClass (b) is the one worth remembering: the planned producer-side `_STR`\ncompanions would have been pure churn. The owner's question - \"isn't\n`str()` bad?\" - is what forced the measurement.\n\n### Three sites the `mpf(str(` regex cannot see\n\n`sp.Float(str(Q0), 30)`, `sp.Float(float(Q0))` x5, `build(str(Q0))`. The\nfirst renders `1.10997858275138080000000000000` - thirteen trailing zeros\nwhere the true digits `759166909561` belong. Another entry for the\ndetector-blindness taxonomy.\n\n### Producer bug found and fixed on the way (see PR)\n\n`pyhecke.atom.build_nucleon_nf_mp`, the \"float64-free twin\", was stale by\nthe 2026-08-30 gluon term (`qou-1qsw`, crossing budget 9 -> 11) while its\ndocstring advertised agreement to `1.4e-16`. Measured, every component\ndisagreed, worst **2288 %**. Fixed; restores 5.032e-16 / 1.143e-15. Zero\nconsumers, which is how it went stale. `hecke_core` now re-exports it.\n\n### Method note - two traps hit, both named in AGENTS.md\n\n1. **Probes write SIBLING witnesses.** My first before/after run mutated\n   the tree it was measuring - 32 `*.witness.json` dirtied. The harness\n   now restores `computations/` after every run.\n2. **`origin/main`'s own probe produced different numbers 80 minutes\n   apart on an unchanged tree** (C14->N14 disc 12.94889 vs 12.80479,\n   1.1 %). Refuted by measurement: q0 conditioning (a 1e-16 perturbation\n   moves nothing), `pyhecke_native` dispatch (`QOU_DISABLE_NATIVE=1`\n   identical), a witness input (the import cone reads no JSON), my own\n   edits (main's file on the current tree gives the NEW value). The\n   container was then replaced, which is the likeliest cause and is now\n   unconfirmable. First comparison discarded; both sides re-run in one\n   environment from a clean tree.\n\n### Not a gate - a claim I made and retracted\n\nI twice asked the owner whether to register the 34 in\n`q0_anchor_manifest.json`, saying the branch would otherwise land\nknowingly red. Wrong: `q_parameter` selects muon only for stems listed\nin `ideal_muon` and falls through to proton otherwise, and\n`Q0_ANCHOR_MISSING` is \"a tolerated, visible state\" per `witness.py`. The\nmanifest covers 764 of 3798 scripts. Not registering.\n\n### Out of scope, filed not fixed\n\n`pyhecke.gram.q0` is a **float64** module constant; `pyhecke.atom` binds\n`D_PN` from it, and that file's own comment says 1027 of the 1929\nwitness-writing producers reach it. Far beyond this branch.\n\n\n## Sweep complete (PR #6489)\n\n**35 sites, not 34.** `precision-gates.sh --changed` found\n`mirror_penalty_decomposition_probe.py:95` after I had recorded the count\nas zero. It is on main and was outside my sweep list because that list was\n\"files I changed\", not \"files the detector flags\". **A sweep keyed on the\nfiles you touched cannot close a defect class; only re-running the detector\ncan.**\n\n### Before/after, both sides in one environment from a clean tree\n\n|  | before (origin/main) | after (branch) |\n|---|---|---|\n| exit 0 | 32 | 32 |\n| exit 1 | 1 | 1 |\n| exit 124 | 1 | 1 |\n\n* exit codes identical; both failures pre-existing and unrelated\n  (`qbeta_habiro...` raises its own `AmDifferenceInvalid` guard,\n  `the_alpha_spike...` exceeds 300 s)\n* **verdict changes: 0 / 34** — no PASS/FAIL/allPassed/ELLIPTIC/REFUTED/\n  CONFIRMED moves anywhere\n* stdout: 19 identical, 8 digits-only, 7 other — all 7 read individually,\n  every one a near-zero residual whose printed value is round-off, or an\n  added digit\n\nTwo worth recording as improvements rather than churn:\n`qbeta_bring_tau0`'s `w_sym - w_alt` went `4.6e-41/1.8e-40/7.3e-40` ->\n`0.0/0.0/3.7e-40` (two became exactly zero), and the protium probe's\n`|E_0*(-eps) - Q_A| = 0.0` became `2.67e-51` — the `0.0` was the laundered\nq_0 faking exact agreement with a Lean theorem.\n\n### The one non-numeric change was a pre-existing degeneracy\n\n`the_hull_exit`'s `e_max` row: `u = -log c = LQ` EXACTLY by the definition\nof `e_max`, so `ratio_at_u`'s `u < LQ` is a strict comparison on an exact\ntie and `LQ - u` in its denominator IS the round-off. Laundered q_0 printed\n`False / T=1 BINDS`; `q_at` printed `True` and a ratio of 4.8e40. Neither\nmeant anything. Window is half-open, so the row now reads\n`boundary / excluded`. Assertion never read it; still PASS.\n\n### Precision gates: red, and it is main's red\n\n11 gates red, exit 1. **Proved not attributable to this branch**: the\nratchets read `*.witness.json`, and between the merge base and HEAD exactly\n4 witnesses differ, all 4 byte-identical to origin/main's (untracked files\nswept in by the bad `63a8f129d9`; they vanish on rebase). Nothing else in\nthe diff but `.py` and `.beans/`.\n\nTwo of my own measurement errors, corrected: I first read the ratchet as\n1748/153 (branch) vs 1630/39 (main) and nearly called the 114 difference\nmine — but `git checkout origin/main -- computations` compares my BASE to\nCURRENT main (base `098983e5a2`, main `b8d883189d`) and does not remove\nfiles absent from it, so that tree was a mixture; and my \"only on branch\"\nlist was measuring output VERBOSITY, not content (two sampled entries exist\nidentically on both refs). The audit also **self-perturbs** — two\nconsecutive runs on an unchanged tree gave `NEW: 153` then `154`, because\nthe run writes its own witness into its own scope.\n\n### Method traps hit, all three named in AGENTS.md\n\n1. Probes write SIBLING witnesses; my first run mutated the tree it\n   measured (32 dirtied). Harness now restores `computations/` per run.\n2. `origin/main`'s own probe gave different numbers 80 min apart on an\n   unchanged tree; four hypotheses refuted by measurement before the\n   container was replaced, which is the likeliest cause and is now\n   unconfirmable. First comparison discarded.\n3. **`git checkout <ref> -- <path>` STAGES.** A later `git add .beans &&\n   git commit` swept 56 `.py` reversions into a commit labelled\n   `beans(...)` — the whole of class (a) and (c). Caught only because the\n   re-run reported 16 of 17 probes IDENTICAL, impossible for this change.\n   Reverted in `5119c3dcea`.\n\n\n## RETRACTION (2026-09-03): \"the q0 ratchet self-perturbs\" was my error\n\nRe-measured on a genuinely clean tree: three consecutive\n`q0_anchor_ratchet.py` runs give **NEW=39 every time** and dirty **zero**\nfiles. The script writes nothing on its read path, and it ALREADY excludes\naudit-emitted witnesses (`AUDIT_SUFFIXES`, imported from\n`q0_anchor_consistency_audit`, filtered at `_is_in_scope`).\n\nThe `153 -> 154` came from the same contaminated sequence as the retracted\n`1748 vs 1630`: a tree dirty with witnesses my own probe runs had written,\nwith `git checkout origin/main -- computations` in between. **I retracted\nthe pair and kept the mechanism without re-checking it** — that is the\nactual error, and it is worse than the original mistake because the\nretraction was the moment to catch it.\n\nI had also conflated two scripts: `q0_anchor_consistency_audit.py` DOES\nwrite a witness via `WitnessBuilder`, but it ends in `-audit.witness.json`\nand is excluded by the very convention above.\n\nCost: I published this on #6453, #6489 and in the ledger, and #6453 spent\nthree verification runs answering the false version.\n\n**The general rule survives — never measure a gate on a tree your own runs\nhave written to.** It is simply not what this gate does.\n\n\n## 2026-09-06 — re-measured: the drain HELD, but the tier is refilling. 3 → 0.\n\nFound by `scripts/bean-staleness-triage.py` (10th of 291 artifact beans). This\nis a **stale-claim assist, not a takeover**: `claude/laundered-sweep-2026-09-03`\nstill exists on origin (`273e146819`) with no commit since 2026-09-03, and I\nhave not touched it.\n\n### The drain landed and holds\n\n| | bean (2026-09-03) | merged `main` (2026-09-06) |\n|---|---|---|\n| LAUNDERED | 34 files | **3 files / 3 sites** |\n| F64_CAST | 195 sites | **none** |\n\n### 🛑 But one of the three landed TODAY\n\n`planck_symbolic_in_q_probe.py` first appears on `main` at `c46a91f599`,\n**2026-09-06**; the other two are 2026-09-02/03, contemporaneous with the\nsweep. So this is not residue — it is the pattern this bean's own title records\nonce (*\"refilled 0 → 34\"*) happening again, hours old. **A `--strict` gate is\nwhat would stop it**, and nothing runs one today.\n\n### Fixed, 3 → 0, plus a fourth site the gate cannot see\n\nAll three were the bean's class (a), `mpf(str(q_parameter.Q))`, fixed to the\npattern the sweep itself established — `_Q = q_at(mp.mp.dps)`, matching\n`the_hull_exit_is_a_fractional_twist_probe.py`, which is a *line-for-line\nsibling* of two of them (same `_Q` / `_H` / `HF, DPN` block). `LAUNDERED — none.`\n\nThe fourth is `planck_symbolic_in_q_probe.py:105`, `sp.Float(str(Q), 40)` —\none of the **\"three sites the `mpf(str(` regex cannot see\"** this bean names.\n`str(Q)` is 17 digits and `sp.Float(…, 40)` pads with twenty-three zeros.\nPrecedent for the correct form: `trm5_zcubed_live_producer_audit.py:152`.\n\n### Verified before/after, because the swept sibling says this substitution moved a verdict\n\n`hull_exit:217` carries *\"printed `False / T=1 BINDS`; with `q_at` it printed\n`True`\"*. So:\n\n| probe | before → after |\n|---|---|\n| `c5_sign` | **identical** |\n| `planck_symbolic_in_q` | **identical** |\n| `cumulant_hierarchy` | Möbius cross-check `2.66e-15 → 1.78e-15` |\n\nSeeded (`random.Random(11)`), so the diff is meaningful. **That line is not\nevidence the fix improved anything** — both sit at the float64 floor of an\ninternal consistency check, where agreement is the arithmetic's resolution and\nnot a measurement.\n\nThe defect is visible in the witness instead:\n\n    - \"ell_share_at_q0\": \"0.0990817160442585016773703941639\"\n    + \"ell_share_at_q0\": \"0.0990817160442585078391771175189\"\n\ndiverging at the **17th significant digit** — thirty digits published of a\nseventeen-digit value. Measured directly, `q_at(40) − mpf(str(Q))` =\n**7.59e-18**, the same order as this bean's own `6.8395e-18`.\n\n### Two things checked rather than assumed\n\n* `c5_sign`'s after-run exited **124** (timeout at 170 s) with byte-identical\n  output. I never captured the before-run's exit code, so I timed the\n  substitution instead: `q_at(40)` is **4.11 ms** against `mpf(str(Q))`'s\n  **0.019 ms**, called once at module level. A 4 ms delta cannot flip a 170 s\n  budget, so the timeout is pre-existing.\n* The raw-float64 ratchet's NEW list is unchanged at the one `main` landed\n  (`qbeta-covariance-kernel-scale`), so this adds nothing to it.\n\n### Scope deliberately not widened\n\nThis corrects the **entry point** only. `c5_sign` and `cumulant` still do\n`HF, DPN = float(_H), float(D_PN)` and compute downstream in float64 — and so\ndoes the already-swept `hull_exit`, with **37** `float(` calls to their 5 and 6.\nThat was the sweep's chosen scope. De-floating the probe bodies is a separate,\nlarger job and is left open.\n\nCommit `d1413d5a1f`, PR #6930.\n\n\n## 🛑 CORRECTION 2026-09-06 (same day) — my \"F64_CAST 195 → none\" was an artifact of my own flag\n\n**The LAUNDERED result stands. The F64_CAST claim beside it does not.**\n\nI ran `f64_into_mpmath_audit.py --tier LAUNDERED` and read the `F64_CAST —\nnone.` line in its output as a corpus fact. `--tier` is passed to\n`_iter_rows(a.tier)` and **filters the rows before the report is built**\n(`main()`:844-846), so with `--tier LAUNDERED` the `casts` list is empty *by\nconstruction* and the tier prints `none` regardless of the tree.\n\nMeasured side by side, same tree, same minute:\n\n    f64_into_mpmath_audit.py                    ->  F64_CAST: 105 file(s), 188 site(s)\n    f64_into_mpmath_audit.py --tier LAUNDERED   ->  F64_CAST — none.\n\nSo the true movement is **195 → 188 sites**, not 195 → 0. F64_CAST is the\nlargest live tier in the whole audit and it is barely drained.\n\n**What is NOT affected.** `--tier LAUNDERED` *includes* LAUNDERED rows, so\nevery LAUNDERED figure in this bean is correct: 34 files on main, 3 survivors,\n0 after the fix. The four sites I fixed are fixed, and the `sp.Float(str(Q), 40)`\nsite the gate cannot see is still a real find. Only the neighbouring tier's\ncount was wrong.\n\n**Where the wrong figure reached, so it can be chased:**\n\n* commit `d1413d5a1f`, message line 4 — *\"34 files -> 3, F64_CAST 195 -> none\"*\n* this bean, two places above — the `(the 195 sites there are pre-existing on\n  main)` parenthesis in the 2026-09-03 entry, and the `| F64_CAST | 195 sites |\n  **none** |` row in the 2026-09-06 entry\n* the chat report of that turn\n\nThe commit message is immutable; this correction is the record. **Do not read\nthe table row above as current** — it is superseded by this block.\n\n**The lesson, which this corpus already documents in a dozen other forms:** a\nfiltered view printed in the same shape as the full one is indistinguishable\nfrom it. The audit is not at fault — `--tier` does exactly what it says. I\nquoted a number from a report I had narrowed myself.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\nNot a convention question. `mpf(str(f64))` laundering is the float64 axis\n(`qou-840k` family); its subject is precision loss, not the Markov parameter.\nKeep open, re-home off `qou-cdx1`.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-04: \"beans(qou-b7cf): sweep complete -- 0/34 verdict changes, and the three method traps\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-b7cf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>LAUNDERED refilled 0 -&gt; 34 files on main -- drain the mpf(str(f64)) sites</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b7cf--laundered-refilled-0-34-files-on-main-drain-the-mp.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b7cf--laundered-refilled-0-34-files-on-main-drain-the-mp.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-b7cf</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T12:46:17Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>State (2026-09-03, PR #6489, branch claude/laundered-sweep-2026-09-03)</h2>
+<p><code>f64_into_mpmath_audit.py --tier LAUNDERED</code> went 0 -> 34 files on <code>main</code>.
+Confirmed against <code>origin/main</code> blobs: 34 files carry
+<code>mpf(str(Q|Q0))</code>; on this branch, 0. Corpus-wide the audit now reports
+<strong>LAUNDERED - none</strong>, and none of the 34 appears in F64_CAST (the 195
+sites there are pre-existing on <code>main</code>).</p>
+<h3>The 68 expressions split three ways, and only two are defects</h3>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>sites</th>
+<th>source</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>38 / 34 files</td>
+<td><code>q_parameter.Q</code> = <code>_solve_q_proton_f64</code></td>
+<td><strong>defect</strong>, 6.8395e-18 read at 25-65 dps. Fixed: <code>q_at(mp.mp.dps)</code></td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>21 / 9 files</td>
+<td><code>codata_constants</code></td>
+<td><strong>NOT a defect</strong> - already <code>mpf</code> at prec=169 from exact decimal literals; <code>mpf(str(v)) - v</code> measures exactly <code>0.0</code>. Left alone</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>11 / 7 files</td>
+<td><code>D_PN</code>, <code>build_nucleon_nf</code>, <code>build_atom_nf</code></td>
+<td><strong>defect</strong> for the first two; the third has no correct exact route</td>
+</tr>
+</tbody>
+</table>
+<p>Class (b) is the one worth remembering: the planned producer-side <code>_STR</code>
+companions would have been pure churn. The owner's question - "isn't
+<code>str()</code> bad?" - is what forced the measurement.</p>
+<h3>Three sites the <code>mpf(str(</code> regex cannot see</h3>
+<p><code>sp.Float(str(Q0), 30)</code>, <code>sp.Float(float(Q0))</code> x5, <code>build(str(Q0))</code>. The
+first renders <code>1.10997858275138080000000000000</code> - thirteen trailing zeros
+where the true digits <code>759166909561</code> belong. Another entry for the
+detector-blindness taxonomy.</p>
+<h3>Producer bug found and fixed on the way (see PR)</h3>
+<p><code>pyhecke.atom.build_nucleon_nf_mp</code>, the "float64-free twin", was stale by
+the 2026-08-30 gluon term (<code>qou-1qsw</code>, crossing budget 9 -> 11) while its
+docstring advertised agreement to <code>1.4e-16</code>. Measured, every component
+disagreed, worst <strong>2288 %</strong>. Fixed; restores 5.032e-16 / 1.143e-15. Zero
+consumers, which is how it went stale. <code>hecke_core</code> now re-exports it.</p>
+<h3>Method note - two traps hit, both named in AGENTS.md</h3>
+<ol>
+<li><strong>Probes write SIBLING witnesses.</strong> My first before/after run mutated
+the tree it was measuring - 32 <code>*.witness.json</code> dirtied. The harness
+now restores <code>computations/</code> after every run.</li>
+<li><strong><code>origin/main</code>'s own probe produced different numbers 80 minutes
+apart on an unchanged tree</strong> (C14->N14 disc 12.94889 vs 12.80479,
+1.1 %). Refuted by measurement: q0 conditioning (a 1e-16 perturbation
+moves nothing), <code>pyhecke_native</code> dispatch (<code>QOU_DISABLE_NATIVE=1</code>
+identical), a witness input (the import cone reads no JSON), my own
+edits (main's file on the current tree gives the NEW value). The
+container was then replaced, which is the likeliest cause and is now
+unconfirmable. First comparison discarded; both sides re-run in one
+environment from a clean tree.</li>
+</ol>
+<h3>Not a gate - a claim I made and retracted</h3>
+<p>I twice asked the owner whether to register the 34 in
+<code>q0_anchor_manifest.json</code>, saying the branch would otherwise land
+knowingly red. Wrong: <code>q_parameter</code> selects muon only for stems listed
+in <code>ideal_muon</code> and falls through to proton otherwise, and
+<code>Q0_ANCHOR_MISSING</code> is "a tolerated, visible state" per <code>witness.py</code>. The
+manifest covers 764 of 3798 scripts. Not registering.</p>
+<h3>Out of scope, filed not fixed</h3>
+<p><code>pyhecke.gram.q0</code> is a <strong>float64</strong> module constant; <code>pyhecke.atom</code> binds
+<code>D_PN</code> from it, and that file's own comment says 1027 of the 1929
+witness-writing producers reach it. Far beyond this branch.</p>
+<h2>Sweep complete (PR #6489)</h2>
+<p><strong>35 sites, not 34.</strong> <code>precision-gates.sh --changed</code> found
+<code>mirror_penalty_decomposition_probe.py:95</code> after I had recorded the count
+as zero. It is on main and was outside my sweep list because that list was
+"files I changed", not "files the detector flags". <strong>A sweep keyed on the
+files you touched cannot close a defect class; only re-running the detector
+can.</strong></p>
+<h3>Before/after, both sides in one environment from a clean tree</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>before (origin/main)</th>
+<th>after (branch)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exit 0</td>
+<td>32</td>
+<td>32</td>
+</tr>
+<tr>
+<td>exit 1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>exit 124</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>exit codes identical; both failures pre-existing and unrelated
+(<code>qbeta_habiro...</code> raises its own <code>AmDifferenceInvalid</code> guard,
+<code>the_alpha_spike...</code> exceeds 300 s)</li>
+<li><strong>verdict changes: 0 / 34</strong> — no PASS/FAIL/allPassed/ELLIPTIC/REFUTED/
+CONFIRMED moves anywhere</li>
+<li>stdout: 19 identical, 8 digits-only, 7 other — all 7 read individually,
+every one a near-zero residual whose printed value is round-off, or an
+added digit</li>
+</ul>
+<p>Two worth recording as improvements rather than churn:
+<code>qbeta_bring_tau0</code>'s <code>w_sym - w_alt</code> went <code>4.6e-41/1.8e-40/7.3e-40</code> ->
+<code>0.0/0.0/3.7e-40</code> (two became exactly zero), and the protium probe's
+<code>|E_0*(-eps) - Q_A| = 0.0</code> became <code>2.67e-51</code> — the <code>0.0</code> was the laundered
+q_0 faking exact agreement with a Lean theorem.</p>
+<h3>The one non-numeric change was a pre-existing degeneracy</h3>
+<p><code>the_hull_exit</code>'s <code>e_max</code> row: <code>u = -log c = LQ</code> EXACTLY by the definition
+of <code>e_max</code>, so <code>ratio_at_u</code>'s <code>u &#x3C; LQ</code> is a strict comparison on an exact
+tie and <code>LQ - u</code> in its denominator IS the round-off. Laundered q_0 printed
+<code>False / T=1 BINDS</code>; <code>q_at</code> printed <code>True</code> and a ratio of 4.8e40. Neither
+meant anything. Window is half-open, so the row now reads
+<code>boundary / excluded</code>. Assertion never read it; still PASS.</p>
+<h3>Precision gates: red, and it is main's red</h3>
+<p>11 gates red, exit 1. <strong>Proved not attributable to this branch</strong>: the
+ratchets read <code>*.witness.json</code>, and between the merge base and HEAD exactly
+4 witnesses differ, all 4 byte-identical to origin/main's (untracked files
+swept in by the bad <code>63a8f129d9</code>; they vanish on rebase). Nothing else in
+the diff but <code>.py</code> and <code>.beans/</code>.</p>
+<p>Two of my own measurement errors, corrected: I first read the ratchet as
+1748/153 (branch) vs 1630/39 (main) and nearly called the 114 difference
+mine — but <code>git checkout origin/main -- computations</code> compares my BASE to
+CURRENT main (base <code>098983e5a2</code>, main <code>b8d883189d</code>) and does not remove
+files absent from it, so that tree was a mixture; and my "only on branch"
+list was measuring output VERBOSITY, not content (two sampled entries exist
+identically on both refs). The audit also <strong>self-perturbs</strong> — two
+consecutive runs on an unchanged tree gave <code>NEW: 153</code> then <code>154</code>, because
+the run writes its own witness into its own scope.</p>
+<h3>Method traps hit, all three named in AGENTS.md</h3>
+<ol>
+<li>Probes write SIBLING witnesses; my first run mutated the tree it
+measured (32 dirtied). Harness now restores <code>computations/</code> per run.</li>
+<li><code>origin/main</code>'s own probe gave different numbers 80 min apart on an
+unchanged tree; four hypotheses refuted by measurement before the
+container was replaced, which is the likeliest cause and is now
+unconfirmable. First comparison discarded.</li>
+<li><strong><code>git checkout &#x3C;ref> -- &#x3C;path></code> STAGES.</strong> A later <code>git add .beans &#x26;&#x26; git commit</code> swept 56 <code>.py</code> reversions into a commit labelled
+<code>beans(...)</code> — the whole of class (a) and (c). Caught only because the
+re-run reported 16 of 17 probes IDENTICAL, impossible for this change.
+Reverted in <code>5119c3dcea</code>.</li>
+</ol>
+<h2>RETRACTION (2026-09-03): "the q0 ratchet self-perturbs" was my error</h2>
+<p>Re-measured on a genuinely clean tree: three consecutive
+<code>q0_anchor_ratchet.py</code> runs give <strong>NEW=39 every time</strong> and dirty <strong>zero</strong>
+files. The script writes nothing on its read path, and it ALREADY excludes
+audit-emitted witnesses (<code>AUDIT_SUFFIXES</code>, imported from
+<code>q0_anchor_consistency_audit</code>, filtered at <code>_is_in_scope</code>).</p>
+<p>The <code>153 -> 154</code> came from the same contaminated sequence as the retracted
+<code>1748 vs 1630</code>: a tree dirty with witnesses my own probe runs had written,
+with <code>git checkout origin/main -- computations</code> in between. <strong>I retracted
+the pair and kept the mechanism without re-checking it</strong> — that is the
+actual error, and it is worse than the original mistake because the
+retraction was the moment to catch it.</p>
+<p>I had also conflated two scripts: <code>q0_anchor_consistency_audit.py</code> DOES
+write a witness via <code>WitnessBuilder</code>, but it ends in <code>-audit.witness.json</code>
+and is excluded by the very convention above.</p>
+<p>Cost: I published this on #6453, #6489 and in the ledger, and #6453 spent
+three verification runs answering the false version.</p>
+<p><strong>The general rule survives — never measure a gate on a tree your own runs
+have written to.</strong> It is simply not what this gate does.</p>
+<h2>2026-09-06 — re-measured: the drain HELD, but the tier is refilling. 3 → 0.</h2>
+<p>Found by <code>scripts/bean-staleness-triage.py</code> (10th of 291 artifact beans). This
+is a <strong>stale-claim assist, not a takeover</strong>: <code>claude/laundered-sweep-2026-09-03</code>
+still exists on origin (<code>273e146819</code>) with no commit since 2026-09-03, and I
+have not touched it.</p>
+<h3>The drain landed and holds</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>bean (2026-09-03)</th>
+<th>merged <code>main</code> (2026-09-06)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAUNDERED</td>
+<td>34 files</td>
+<td><strong>3 files / 3 sites</strong></td>
+</tr>
+<tr>
+<td>F64_CAST</td>
+<td>195 sites</td>
+<td><strong>none</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>🛑 But one of the three landed TODAY</h3>
+<p><code>planck_symbolic_in_q_probe.py</code> first appears on <code>main</code> at <code>c46a91f599</code>,
+<strong>2026-09-06</strong>; the other two are 2026-09-02/03, contemporaneous with the
+sweep. So this is not residue — it is the pattern this bean's own title records
+once (<em>"refilled 0 → 34"</em>) happening again, hours old. <strong>A <code>--strict</code> gate is
+what would stop it</strong>, and nothing runs one today.</p>
+<h3>Fixed, 3 → 0, plus a fourth site the gate cannot see</h3>
+<p>All three were the bean's class (a), <code>mpf(str(q_parameter.Q))</code>, fixed to the
+pattern the sweep itself established — <code>_Q = q_at(mp.mp.dps)</code>, matching
+<code>the_hull_exit_is_a_fractional_twist_probe.py</code>, which is a <em>line-for-line
+sibling</em> of two of them (same <code>_Q</code> / <code>_H</code> / <code>HF, DPN</code> block). <code>LAUNDERED — none.</code></p>
+<p>The fourth is <code>planck_symbolic_in_q_probe.py:105</code>, <code>sp.Float(str(Q), 40)</code> —
+one of the <strong>"three sites the <code>mpf(str(</code> regex cannot see"</strong> this bean names.
+<code>str(Q)</code> is 17 digits and <code>sp.Float(…, 40)</code> pads with twenty-three zeros.
+Precedent for the correct form: <code>trm5_zcubed_live_producer_audit.py:152</code>.</p>
+<h3>Verified before/after, because the swept sibling says this substitution moved a verdict</h3>
+<p><code>hull_exit:217</code> carries <em>"printed <code>False / T=1 BINDS</code>; with <code>q_at</code> it printed
+<code>True</code>"</em>. So:</p>
+<table>
+<thead>
+<tr>
+<th>probe</th>
+<th>before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c5_sign</code></td>
+<td><strong>identical</strong></td>
+</tr>
+<tr>
+<td><code>planck_symbolic_in_q</code></td>
+<td><strong>identical</strong></td>
+</tr>
+<tr>
+<td><code>cumulant_hierarchy</code></td>
+<td>Möbius cross-check <code>2.66e-15 → 1.78e-15</code></td>
+</tr>
+</tbody>
+</table>
+<p>Seeded (<code>random.Random(11)</code>), so the diff is meaningful. <strong>That line is not
+evidence the fix improved anything</strong> — both sit at the float64 floor of an
+internal consistency check, where agreement is the arithmetic's resolution and
+not a measurement.</p>
+<p>The defect is visible in the witness instead:</p>
+<pre><code>- "ell_share_at_q0": "0.0990817160442585016773703941639"
++ "ell_share_at_q0": "0.0990817160442585078391771175189"
+</code></pre>
+<p>diverging at the <strong>17th significant digit</strong> — thirty digits published of a
+seventeen-digit value. Measured directly, <code>q_at(40) − mpf(str(Q))</code> =
+<strong>7.59e-18</strong>, the same order as this bean's own <code>6.8395e-18</code>.</p>
+<h3>Two things checked rather than assumed</h3>
+<ul>
+<li><code>c5_sign</code>'s after-run exited <strong>124</strong> (timeout at 170 s) with byte-identical
+output. I never captured the before-run's exit code, so I timed the
+substitution instead: <code>q_at(40)</code> is <strong>4.11 ms</strong> against <code>mpf(str(Q))</code>'s
+<strong>0.019 ms</strong>, called once at module level. A 4 ms delta cannot flip a 170 s
+budget, so the timeout is pre-existing.</li>
+<li>The raw-float64 ratchet's NEW list is unchanged at the one <code>main</code> landed
+(<code>qbeta-covariance-kernel-scale</code>), so this adds nothing to it.</li>
+</ul>
+<h3>Scope deliberately not widened</h3>
+<p>This corrects the <strong>entry point</strong> only. <code>c5_sign</code> and <code>cumulant</code> still do
+<code>HF, DPN = float(_H), float(D_PN)</code> and compute downstream in float64 — and so
+does the already-swept <code>hull_exit</code>, with <strong>37</strong> <code>float(</code> calls to their 5 and 6.
+That was the sweep's chosen scope. De-floating the probe bodies is a separate,
+larger job and is left open.</p>
+<p>Commit <code>d1413d5a1f</code>, PR #6930.</p>
+<h2>🛑 CORRECTION 2026-09-06 (same day) — my "F64_CAST 195 → none" was an artifact of my own flag</h2>
+<p><strong>The LAUNDERED result stands. The F64_CAST claim beside it does not.</strong></p>
+<p>I ran <code>f64_into_mpmath_audit.py --tier LAUNDERED</code> and read the <code>F64_CAST — none.</code> line in its output as a corpus fact. <code>--tier</code> is passed to
+<code>_iter_rows(a.tier)</code> and <strong>filters the rows before the report is built</strong>
+(<code>main()</code>:844-846), so with <code>--tier LAUNDERED</code> the <code>casts</code> list is empty <em>by
+construction</em> and the tier prints <code>none</code> regardless of the tree.</p>
+<p>Measured side by side, same tree, same minute:</p>
+<pre><code>f64_into_mpmath_audit.py                    ->  F64_CAST: 105 file(s), 188 site(s)
+f64_into_mpmath_audit.py --tier LAUNDERED   ->  F64_CAST — none.
+</code></pre>
+<p>So the true movement is <strong>195 → 188 sites</strong>, not 195 → 0. F64_CAST is the
+largest live tier in the whole audit and it is barely drained.</p>
+<p><strong>What is NOT affected.</strong> <code>--tier LAUNDERED</code> <em>includes</em> LAUNDERED rows, so
+every LAUNDERED figure in this bean is correct: 34 files on main, 3 survivors,
+0 after the fix. The four sites I fixed are fixed, and the <code>sp.Float(str(Q), 40)</code>
+site the gate cannot see is still a real find. Only the neighbouring tier's
+count was wrong.</p>
+<p><strong>Where the wrong figure reached, so it can be chased:</strong></p>
+<ul>
+<li>commit <code>d1413d5a1f</code>, message line 4 — <em>"34 files -> 3, F64_CAST 195 -> none"</em></li>
+<li>this bean, two places above — the <code>(the 195 sites there are pre-existing on main)</code> parenthesis in the 2026-09-03 entry, and the <code>| F64_CAST | 195 sites | **none** |</code> row in the 2026-09-06 entry</li>
+<li>the chat report of that turn</li>
+</ul>
+<p>The commit message is immutable; this correction is the record. <strong>Do not read
+the table row above as current</strong> — it is superseded by this block.</p>
+<p><strong>The lesson, which this corpus already documents in a dozen other forms:</strong> a
+filtered view printed in the same shape as the full one is indistinguishable
+from it. The audit is not at fault — <code>--tier</code> does exactly what it says. I
+quoted a number from a report I had narrowed myself.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Not a convention question. <code>mpf(str(f64))</code> laundering is the float64 axis
+(<code>qou-840k</code> family); its subject is precision loss, not the Markov parameter.
+Keep open, re-home off <code>qou-cdx1</code>.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "beans(qou-b7cf): sweep complete -- 0/34 verdict changes, and the three method traps"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+</section>
+</body>
+</html>

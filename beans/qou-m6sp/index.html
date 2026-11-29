@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session: ingest eight owner-uploaded PDFs (4afe434526) into library/ (qou-m6sp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m6sp",
+  "dcterms:title": "Session: ingest eight owner-uploaded PDFs (4afe434526) into library/",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T10:29:29Z",
+  "dcterms:modified": "2026-10-04T15:11:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m6sp--session-ingest-eight-owner-uploaded-pdfs-4afe43452.md"
+  },
+  "dcterms:description": "## Status 2026-09-06 — branch claude/ingest-uploads-2026-09-06, PR #6964\n\nAll eight PDFs from owner upload `4afe434526` are in `library/<doc-id>/` with\n`structure.json`, `sections/*.md`, `candidates.json`, `summary.json`, a `ref()`\nrow with a `library:` join, and a source-ledger row with a relevance triage:\n\n| doc-id | ref id | sections | verdict |\n|---|---|---|---|\n| arxiv-1210.5756v1 | bezdek-reid-2012 | 13 | core |\n| arxiv-1610.02592v3 | martelli2016 | 68 | supporting |\n| arxiv-0902.0350v1 | hales-etal-2009 | 12 | supporting |\n| arxiv-2605.20846v1 | li2026-two-sphere-tft | 17 | supporting |\n| qt2pf5d0mn | cui2016-thesis | 18 | supporting |\n| arxiv-2601.07906v2 | belin-etal-2026 | 31 | supporting |\n| arxiv-2501.00914v2 | baldwin-sivek-2025 | 21 | tangential |\n| arxiv-2305.07425v1 | abbott-nguyen-rasmussen-2023 | 12 | tangential |\n\nSide result: Neumann-Zagier 1985 re-sectioned in full (`qou-dcd0`).\n\n**Proposed actions from the ledger, NOT yet beaned** (the triage skill says\none bean per core finding; opening them is the next step for whoever cites):\n- cite [bezdek-reid-2012] at `QOU.Mass.MaxContactHasBulk` (its Scope note\n  says the source is not held) and at `QOU.Mass.MaxContactSimplex:184`\n  (kissing number 12, via Bezdek-Reid sec-006:11-13 citing Schuette-van der\n  Waerden);\n- compute-check `computations/gap1_max_contact_a5plus.py` (affine 3A-6 vs\n  the sub-affine 6n - Theta(n^{2/3}) maximum);\n- cite [martelli2016] Thm 13.1.3 / Cor 13.1.4 at `alg:mba-step09a-mass-identity`\n  (Vol(4_1) via the Lobachevsky function, currently uncited);\n- cite [hales-etal-2009] at `QOU.Mass.CoordinationSaturation` for \"fcc is the\n  densest packing\", keeping it separate from the kissing-number 12.\n\n**Not done.** JSON-LD graph nodes (`manifest.jsonld`, `sections/*.jsonld`,\n`blocks/`) for the eight new documents: the generator is not in the pinned\nplatform 428ca5c and its `main` version does not run against the pin. The\nINDEX arithmetic gap (dirs - rows != duplicates) is pre-existing: directories\nmigrated on 2026-09-05 (d6091d15d4) with no `structure.json`.\n\n## Reduced twice on the coordinator's rebase (2026-09-07)\n\nSibling #6955 landed the sectioning of all eight documents on main; sibling #6962 then landed bibliography rows for the four supporting ones under its own ids (`hales-etal2010`, `bezdek-reid2013`, `martelli2016`, `li2026-two-sphere`) and deliberately created no reference for the four tangential ones. The eight `ref()` rows and eight ledger rows this session wrote are therefore DROPPED from PR #6964 (four would duplicate a document under a second id, one — `martelli2016` — would collide on the id itself; four contradict a landed triage judgement). What #6964 still carries: the eight `candidates.json` extractions (main has none), the regenerated summaries, and the NZ 1985 re-section (`qou-dcd0`). The file:line locators measured here survive in the PR body and in the 2026-09-06 dialog-assessment audit.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-m6sp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Session: ingest eight owner-uploaded PDFs (4afe434526) into library/</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m6sp--session-ingest-eight-owner-uploaded-pdfs-4afe43452.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m6sp--session-ingest-eight-owner-uploaded-pdfs-4afe43452.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-m6sp</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-06T10:29:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:11:27Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Status 2026-09-06 — branch claude/ingest-uploads-2026-09-06, PR #6964</h2>
+<p>All eight PDFs from owner upload <code>4afe434526</code> are in <code>library/&#x3C;doc-id>/</code> with
+<code>structure.json</code>, <code>sections/*.md</code>, <code>candidates.json</code>, <code>summary.json</code>, a <code>ref()</code>
+row with a <code>library:</code> join, and a source-ledger row with a relevance triage:</p>
+<table>
+<thead>
+<tr>
+<th>doc-id</th>
+<th>ref id</th>
+<th>sections</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arxiv-1210.5756v1</td>
+<td>bezdek-reid-2012</td>
+<td>13</td>
+<td>core</td>
+</tr>
+<tr>
+<td>arxiv-1610.02592v3</td>
+<td>martelli2016</td>
+<td>68</td>
+<td>supporting</td>
+</tr>
+<tr>
+<td>arxiv-0902.0350v1</td>
+<td>hales-etal-2009</td>
+<td>12</td>
+<td>supporting</td>
+</tr>
+<tr>
+<td>arxiv-2605.20846v1</td>
+<td>li2026-two-sphere-tft</td>
+<td>17</td>
+<td>supporting</td>
+</tr>
+<tr>
+<td>qt2pf5d0mn</td>
+<td>cui2016-thesis</td>
+<td>18</td>
+<td>supporting</td>
+</tr>
+<tr>
+<td>arxiv-2601.07906v2</td>
+<td>belin-etal-2026</td>
+<td>31</td>
+<td>supporting</td>
+</tr>
+<tr>
+<td>arxiv-2501.00914v2</td>
+<td>baldwin-sivek-2025</td>
+<td>21</td>
+<td>tangential</td>
+</tr>
+<tr>
+<td>arxiv-2305.07425v1</td>
+<td>abbott-nguyen-rasmussen-2023</td>
+<td>12</td>
+<td>tangential</td>
+</tr>
+</tbody>
+</table>
+<p>Side result: Neumann-Zagier 1985 re-sectioned in full (<code>qou-dcd0</code>).</p>
+<p><strong>Proposed actions from the ledger, NOT yet beaned</strong> (the triage skill says
+one bean per core finding; opening them is the next step for whoever cites):</p>
+<ul>
+<li>cite [bezdek-reid-2012] at <code>QOU.Mass.MaxContactHasBulk</code> (its Scope note
+says the source is not held) and at <code>QOU.Mass.MaxContactSimplex:184</code>
+(kissing number 12, via Bezdek-Reid sec-006:11-13 citing Schuette-van der
+Waerden);</li>
+<li>compute-check <code>computations/gap1_max_contact_a5plus.py</code> (affine 3A-6 vs
+the sub-affine 6n - Theta(n^{2/3}) maximum);</li>
+<li>cite [martelli2016] Thm 13.1.3 / Cor 13.1.4 at <code>alg:mba-step09a-mass-identity</code>
+(Vol(4_1) via the Lobachevsky function, currently uncited);</li>
+<li>cite [hales-etal-2009] at <code>QOU.Mass.CoordinationSaturation</code> for "fcc is the
+densest packing", keeping it separate from the kissing-number 12.</li>
+</ul>
+<p><strong>Not done.</strong> JSON-LD graph nodes (<code>manifest.jsonld</code>, <code>sections/*.jsonld</code>,
+<code>blocks/</code>) for the eight new documents: the generator is not in the pinned
+platform 428ca5c and its <code>main</code> version does not run against the pin. The
+INDEX arithmetic gap (dirs - rows != duplicates) is pre-existing: directories
+migrated on 2026-09-05 (d6091d15d4) with no <code>structure.json</code>.</p>
+<h2>Reduced twice on the coordinator's rebase (2026-09-07)</h2>
+<p>Sibling #6955 landed the sectioning of all eight documents on main; sibling #6962 then landed bibliography rows for the four supporting ones under its own ids (<code>hales-etal2010</code>, <code>bezdek-reid2013</code>, <code>martelli2016</code>, <code>li2026-two-sphere</code>) and deliberately created no reference for the four tangential ones. The eight <code>ref()</code> rows and eight ledger rows this session wrote are therefore DROPPED from PR #6964 (four would duplicate a document under a second id, one — <code>martelli2016</code> — would collide on the id itself; four contradict a landed triage judgement). What #6964 still carries: the eight <code>candidates.json</code> extractions (main has none), the regenerated summaries, and the NZ 1985 re-section (<code>qou-dcd0</code>). The file:line locators measured here survive in the PR body and in the 2026-09-06 dialog-assessment audit.</p>
+<h2>Summary of Changes</h2>
+<p>Session log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.</p>
+
+</section>
+</body>
+</html>

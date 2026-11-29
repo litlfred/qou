@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "n0u3",
+  "dcterms:title": "Convention registry entry: Jones/TL vs Wenzl z-trace tau closed form (PROBE 4 flag)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T06:26:05Z",
+  "dcterms:modified": "2026-07-03T06:57:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/n0u3--convention-registry-entry-jonestl-vs-wenzl-z-trace.md"
+  },
+  "dcterms:description": ""
+}

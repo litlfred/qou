@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ir1l",
+  "dcterms:title": "FLAG: QOU.Machinery.blochWignerD is a vacuous stub — def := 0 with a rfl 'theorem' and an unused hypothesis",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T08:45:09Z",
+  "dcterms:modified": "2026-08-07T09:56:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ir1l--flag-qoumachineryblochwignerd-is-a-vacuous-stub-de.md"
+  },
+  "dcterms:description": "content/quantum-observable-universe/lean/QOU/Machinery/QDilogarithm.lean:78\n\n    noncomputable def blochWignerD (_q : ℝ) (_n : ℕ) : ℝ := 0\n    theorem blochWignerD_real_pos (q : ℝ) (n : ℕ) (_hq : 0 < q) :\n        blochWignerD q n = 0 := rfl\n\nThis is the banned pattern under AGENTS.md Strict Lean Discipline §5:\nthe conclusion is a tautology (rfl on a definitional 0) and the\nhypothesis 0 < q is never used. It asserts nothing falsifiable.\n\nIt is also now actively MISLEADING. The docstring reads it as 'Bloch-Wigner\ndoes not transfer to the substrate (Chain 1 beta NEGATIVE, PR #1768)'. But\nthis session measured a genuine, sharp, 51-digit Bloch-Wigner value in the\nQOU corpus: D(y_+) = Vol(5_2)/3 at the 5_2 saddle shape (bean qou-ma3u).\nThe negative verdict was about D(q^n) for REAL positive q — where D\nvanishes for the trivial reason that D vanishes on the reals. Naming the\nsymbol blochWignerD and defining it as the constant 0 encodes a\nspecial-case vanishing as if it were the function.\n\nHonest dispositions (§1a): delete it, or rename to make the restriction\nexplicit (blochWignerD_at_real_powers) and state the real reason\n(D vanishes on ℝ), or demote to a documented conjecture carrier.\nDo NOT leave a global-looking name bound to 0."
+}

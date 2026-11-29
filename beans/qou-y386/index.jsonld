@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y386",
+  "dcterms:title": "W2: level-1/2 Borel–Padé singularity probe on a_D^(n) vs color-cubic branch geometry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T15:28:21Z",
+  "dcterms:modified": "2026-07-12T15:51:48Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y386--w2-level-12-borelpad%C3%A9-singularity-probe-on-a-dn-v.md"
+  },
+  "dcterms:description": ""
+}

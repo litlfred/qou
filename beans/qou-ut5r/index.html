@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean ID collision RECURRED: qou-rrgk names two different beans; `beans show` silently serves the wrong one (qou-ut5r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ut5r",
+  "dcterms:title": "Bean ID collision RECURRED: qou-rrgk names two different beans; `beans show` silently serves the wrong one",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T18:58:12Z",
+  "dcterms:modified": "2026-08-30T07:51:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ut5r--bean-id-collision-recurred-qou-rrgk-names-two-diff.md"
+  },
+  "dcterms:description": "**Measured on `origin/main` 2026-08-29.** Exactly one bean ID is carried by two\ndifferent files:\n\n```\n.beans/qou-rrgk--germ-viability-probe-is-the-em-word-holonomy-germ.md   (completed)\n.beans/qou-rrgk--drain-329-stale-q-0-anchors-across-witnesses-ratch.md  (todo)\n```\n\nThey are unrelated beans: one is the α_EM germ-viability decision closed\n2026-08-29T17:36Z, the other a q₀-anchor drain.\n\n**Why it matters — the failure is silent.** `beans show qou-rrgk` resolves to\nthe **drain** bean and prints nothing about the other, so the germ bean is\nunreachable from the CLI by its own ID. An agent handed the ID \"qou-rrgk\" reads\na q₀ drain task and has no signal that it is looking at the wrong bean. That\nhappened in this session: commit `13cb825068` says \"Decides bean qou-rrgk\" and\n`beans show qou-rrgk` shows a `todo` drain bean, which reads as a commit\nclaiming to close something it never touched.\n\n**Why this is a REGRESSION, not a leftover.** `qou-xqno` (completed) measured\nthe duplicate-ID population at 2 (`qou-x4qm`, `sp06`) and drained it. This\ncollision was **created 2026-08-29T16:24Z**, i.e. after that cleanup. So the\ncreate-guard added under `qou-2ryn` does not close this class: per AGENTS.md the\nguard is an **exact-title existence check**, and these two beans have completely\ndifferent titles. Nothing checks the *ID*.\n\n**Suggested fix (not done here — this bean is the report).**\n1. Rename one file's ID. The germ bean is `completed` and its ID is cited in a\n   landed commit message and an audit doc, so renaming the **drain** bean (still\n   `todo`, no landed citations found) is the lower-blast-radius choice.\n2. Add an ID-uniqueness check next to the title guard, so `beans create` cannot\n   mint an ID that an existing file already carries. A title guard cannot catch\n   this; the collision is in the random ID, not the slug.\n\n**Blast radius if left.** Low but sharp: any agent citing `qou-rrgk` gets the\nwrong bean with no error. Two audit docs\n(`2026-08-29-alpha-em-germ-viability-live.md`,\n`2026-08-29-alpha-em-measure-arc-workplan-update.md`) and at least one commit\ncite the ambiguous ID.\n\nFound while picking up the germ work on branch\n`claude/standard-panel-qou-derivation-ixuolx`; recorded in the header of\n`QOU/MassTheory/EmGermMomentVanishing.lean` so a reader of that file is warned.\n\n\n---\n\n**RESOLVED 2026-08-30 — PR #6090** (`claude/bean-id-collision-guard-2026-08-30`).\n\nCollision fixed: the **drain** bean renamed `qou-rrgk` → `qou-q0dr`, chosen by\nmeasurement — the germ bean's ID is cited in four tracked files, the drain\nbean's nowhere outside `.beans/`, with no intra-beans refs and no parent/child\nlinks. `beans show qou-rrgk` now serves the germ bean, which is what all four\ncitations mean. Corpus-wide collisions **1 → 0**.\n\n**The finding worth keeping is not the collision.** `scripts/check-beans.sh`\n**already detected this** — failure shape 4 in its own header, exits 1 on a\nduplicate, verified by reconstructing the collision in a temp tree. Nothing ever\nran it. Same finding `precommit-precision-warn.sh` records for\n`precision-gates.sh`: a gate nobody invokes is documentation.\n\nWired as `scripts/precommit-bean-id-warn.sh`, warn-only `PreToolUse` beside the\nprecision hook. Duplicate-ID pass only: measured on 4332 bean files,\n`check-beans.sh` is **40.4 s** against **0.024 s** for the narrow pass (1670×),\nand bean commits are the most frequent kind here — the full validator in a\npre-tool hook would buy avoidance, not safety.\n\nDeliberately **warn-only and never blocking**, matching the owner's 2026-08-25\nchoice for the precision hook (a push-side block was offered and declined). Do\nnot upgrade without asking."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ut5r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bean ID collision RECURRED: qou-rrgk names two different beans; `beans show` silently serves the wrong one</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ut5r--bean-id-collision-recurred-qou-rrgk-names-two-diff.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ut5r--bean-id-collision-recurred-qou-rrgk-names-two-diff.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ut5r</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T18:58:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T07:51:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Measured on <code>origin/main</code> 2026-08-29.</strong> Exactly one bean ID is carried by two
+different files:</p>
+<pre><code>.beans/qou-rrgk--germ-viability-probe-is-the-em-word-holonomy-germ.md   (completed)
+.beans/qou-rrgk--drain-329-stale-q-0-anchors-across-witnesses-ratch.md  (todo)
+</code></pre>
+<p>They are unrelated beans: one is the α_EM germ-viability decision closed
+2026-08-29T17:36Z, the other a q₀-anchor drain.</p>
+<p><strong>Why it matters — the failure is silent.</strong> <code>beans show qou-rrgk</code> resolves to
+the <strong>drain</strong> bean and prints nothing about the other, so the germ bean is
+unreachable from the CLI by its own ID. An agent handed the ID "qou-rrgk" reads
+a q₀ drain task and has no signal that it is looking at the wrong bean. That
+happened in this session: commit <code>13cb825068</code> says "Decides bean qou-rrgk" and
+<code>beans show qou-rrgk</code> shows a <code>todo</code> drain bean, which reads as a commit
+claiming to close something it never touched.</p>
+<p><strong>Why this is a REGRESSION, not a leftover.</strong> <code>qou-xqno</code> (completed) measured
+the duplicate-ID population at 2 (<code>qou-x4qm</code>, <code>sp06</code>) and drained it. This
+collision was <strong>created 2026-08-29T16:24Z</strong>, i.e. after that cleanup. So the
+create-guard added under <code>qou-2ryn</code> does not close this class: per AGENTS.md the
+guard is an <strong>exact-title existence check</strong>, and these two beans have completely
+different titles. Nothing checks the <em>ID</em>.</p>
+<p><strong>Suggested fix (not done here — this bean is the report).</strong></p>
+<ol>
+<li>Rename one file's ID. The germ bean is <code>completed</code> and its ID is cited in a
+landed commit message and an audit doc, so renaming the <strong>drain</strong> bean (still
+<code>todo</code>, no landed citations found) is the lower-blast-radius choice.</li>
+<li>Add an ID-uniqueness check next to the title guard, so <code>beans create</code> cannot
+mint an ID that an existing file already carries. A title guard cannot catch
+this; the collision is in the random ID, not the slug.</li>
+</ol>
+<p><strong>Blast radius if left.</strong> Low but sharp: any agent citing <code>qou-rrgk</code> gets the
+wrong bean with no error. Two audit docs
+(<code>2026-08-29-alpha-em-germ-viability-live.md</code>,
+<code>2026-08-29-alpha-em-measure-arc-workplan-update.md</code>) and at least one commit
+cite the ambiguous ID.</p>
+<p>Found while picking up the germ work on branch
+<code>claude/standard-panel-qou-derivation-ixuolx</code>; recorded in the header of
+<code>QOU/MassTheory/EmGermMomentVanishing.lean</code> so a reader of that file is warned.</p>
+<hr>
+<p><strong>RESOLVED 2026-08-30 — PR #6090</strong> (<code>claude/bean-id-collision-guard-2026-08-30</code>).</p>
+<p>Collision fixed: the <strong>drain</strong> bean renamed <code>qou-rrgk</code> → <code>qou-q0dr</code>, chosen by
+measurement — the germ bean's ID is cited in four tracked files, the drain
+bean's nowhere outside <code>.beans/</code>, with no intra-beans refs and no parent/child
+links. <code>beans show qou-rrgk</code> now serves the germ bean, which is what all four
+citations mean. Corpus-wide collisions <strong>1 → 0</strong>.</p>
+<p><strong>The finding worth keeping is not the collision.</strong> <code>scripts/check-beans.sh</code>
+<strong>already detected this</strong> — failure shape 4 in its own header, exits 1 on a
+duplicate, verified by reconstructing the collision in a temp tree. Nothing ever
+ran it. Same finding <code>precommit-precision-warn.sh</code> records for
+<code>precision-gates.sh</code>: a gate nobody invokes is documentation.</p>
+<p>Wired as <code>scripts/precommit-bean-id-warn.sh</code>, warn-only <code>PreToolUse</code> beside the
+precision hook. Duplicate-ID pass only: measured on 4332 bean files,
+<code>check-beans.sh</code> is <strong>40.4 s</strong> against <strong>0.024 s</strong> for the narrow pass (1670×),
+and bean commits are the most frequent kind here — the full validator in a
+pre-tool hook would buy avoidance, not safety.</p>
+<p>Deliberately <strong>warn-only and never blocking</strong>, matching the owner's 2026-08-25
+choice for the precision hook (a push-side block was offered and declined). Do
+not upgrade without asking.</p>
+
+</section>
+</body>
+</html>

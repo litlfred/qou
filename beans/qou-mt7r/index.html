@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: q_real in MarkovTraceContext descendants is untethered from the inherited q (qou-mt7r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mt7r",
+  "dcterms:title": "GAP: q_real in MarkovTraceContext descendants is untethered from the inherited q",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T18:30:00Z",
+  "dcterms:modified": "2026-08-24T06:56:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md"
+  },
+  "dcterms:description": "Surfaced while working `qou-mtcx` (PR #4756). Not fixed there — fixing it needs\nnew structure, not a re-typing, so it is filed rather than guessed at.\n\n## The gap\n\nThree descendants of `QOU.Shared.MarkovTraceContext` correctly live on the\narchimedean side of the §7c wall and correctly declare a `q_real : ℝ`:\n\n| file | why it is genuinely `ℝ` |\n|---|---|\n| `QOU/Information/reeb_operations_per_planck.lean` | `1 < q_real`, `div_pos`, `linarith` |\n| `QOU/Information/toffoli_transfer_matrix.lean` | `Real.sqrt q_real` in the `P_{7,7}` closed form |\n| `QOU/Observations/strangelet_crossing_energy.lean` | `0 < q_real` hypotheses, `inv_pos`, `linarith` |\n\n**But nothing in any of them relates `q_real` to the inherited `q : R`.** The\ndocstrings call `q_real` \"the specialisation of the generic shared `q : R`\",\nand the *type* says no such thing: `q_real` is an independent field. A context\ninstance may set `q_real := 37` while the Hecke algebra it carries is built\nover an entirely unrelated `q`, and every one of these propositions still holds\nvacuously-consistently.\n\nSo the claims are archimedean statements about *a* real number, not about\n*this* universe's substrate parameter. This is the same defect class as the\ndead shadows removed in `mobius_energy` / `wedderburn_bratteli_recursion` under\n`qou-mtcx` — except that in those two the field was unused, so deleting it was\nthe whole fix. Here the field is load-bearing and cannot simply be dropped.\n\n## Why it was not fixed under qou-mtcx\n\nThe honest tie is an **archimedean evaluation** `R → ℝ` — the `τ` fibre functor\n/ Archimedean functor of the canonical derivation chain — carried as a context\nfield with `eval q = q_real` as its coherence law. `MarkovTraceContext` does\nnot carry one, and inventing a `RingHom R ℝ` field on the shared parent is a\nreal design decision affecting all 15 descendants, not a mechanical edit. Per\nthe anti-laundering rule, adding a field that merely *posits* `eval q = q_real`\nwithout the functor being the real archimedean evaluation would be assumption\ndressed as structure.\n\n## Candidate routes (none validated)\n\n1. **Extend the parent** with an optional archimedean-evaluation mixin\n   (`class ArchimedeanEval extends MarkovTraceContext where eval : R →+* ℝ`),\n   and have the three archimedean descendants extend *that* instead, replacing\n   `q_real` with `eval q`. Cleanest; touches the shared parent, so it needs the\n   blast-radius check `qou-mtcx` taught (read the parent before costing it).\n2. **Per-file coherence field** — keep `q_real` but add\n   `q_real_eq : eval q = q_real` with a per-file `eval`. Cheaper, duplicates\n   the functor three times.\n3. **Leave as is, documented.** Currently in force: each of the three files\n   carries a §7c note naming this bean. Acceptable only as an interim state.\n\n## Verification note for whoever takes this\n\n`-DautoImplicit=false` is mandatory (it is hardcoded in\n`scripts/lean_cone_build.py`, and `LEAN_CONE_EXTRA_ARGS` is appended to it, not\na substitute). Without it a field mentioning `R` auto-binds a fresh implicit\nand a no-op change compiles green. Never `lake build`.\n\n## Summary of Changes — 2026-08-24\n\nRoute 1, varied: a **sibling mixin** `QOU/Shared/ArchimedeanEval.lean` rather\nthan extending `MarkovTraceContext`. It carries `eval : R →+* ℝ` and *derives*\n`q_real := eval q`; the independent field is deleted from all three\ndescendants. Commit `de221f5f64`.\n\n`ctx.q_real` reads identically at every call site — dot notation resolves\nthrough the parent exactly as it resolved to the field, the same trick\n`qou-6ome` used for `field_pos`.\n\n### What the tie buys, machine-checked\n\n`ArchimedeanEval.q_real_one_of_q_one : q = 1 → q_real = 1`. One line from\n`eval` being a ring hom, and **not provable at all** before. It bites hardest in\n`toffoli_transfer_matrix`, whose sub-claim (v) *is* a classical limit\n(`q_real = 1 → P_flip k = 0`) — previously satisfiable at `q_real = 1` with the\nsubstrate parameter anywhere at all.\n\n### Why not route 1 as written\n\n`MarkovTraceContext` has **15** descendants; only 3 are archimedean. Putting a\nmap to `ℝ` on the parent gives the other 12 an archimedean field they have no\nbusiness carrying — the §7c wall in reverse. The mixin costs the three one word\nin `extends` and leaves the twelve untouched. Blast radius: 4 files.\n\n### The anti-laundering rule, respected explicitly\n\nThis bean's own warning was that positing `eval q = q_real` without the functor\n\"would be assumption dressed as structure\". So the module says outright that it\nis **not** the τ-functor, and `ArchimedeanEval.ofRingHom` machine-checks the\npoint: an instance is buildable from *any* ring hom — no functoriality, no\nnaturality, no braided category. Modelled on\n`TauFunctorTargetSpec.interface_alone_is_trivially_inhabitable`, which does the\nsame for its interface.\n\nThe distinction that makes this honest rather than laundering: the mixin does\nnot claim `eval` *is* the archimedean evaluation. It claims `q_real` is *some*\nring-homomorphic image of `q`, which is strictly more than \"an unrelated real\"\nand strictly less than the functor.\n\n### Not a second parallel mechanism\n\nThe bean warns the τ should be shared with `qou-6ome`, not duplicated. It is:\nthe mechanism is `RingHom _ ℝ`, already in Mathlib, and `ArchimedeanEval` is\n`MarkovTraceContext` plus one. Recorded in the docstring for whoever does the\n`qou-6ome` side, together with the asymmetry that matters there — `R_q` is\n`LaurentPolynomial ℤ`, so evaluation at a nonzero real is **constructible**, not\nassumed. Here `R` is an opaque `CommRing` and `eval` must be a hypothesis.\n\n### Residue\n\n- **`eval` is still assumed.** The τ-functor that would supply it with\n  provenance is open, and remains THE wall (`QOU/Archimedean/TauFunctorTargetSpec.lean`).\n- **`qou-6ome`'s side is untouched.** `SubstrateParameter` /\n  `ArchimedeanSubstrateField` are still untied. That is the follow-up, and it is\n  the easier half because `eval` is constructible there.\n\n### Verification\n\n```\nlean-direct-cone     exit 0 on all four modules\nrun-validate         30 issues, unchanged\nmirror drift  @35    exit 0\nduplicate decls @57  exit 0\n```"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mt7r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: q_real in MarkovTraceContext descendants is untethered from the inherited q</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mt7r</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T18:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T06:56:29Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced while working <code>qou-mtcx</code> (PR #4756). Not fixed there — fixing it needs
+new structure, not a re-typing, so it is filed rather than guessed at.</p>
+<h2>The gap</h2>
+<p>Three descendants of <code>QOU.Shared.MarkovTraceContext</code> correctly live on the
+archimedean side of the §7c wall and correctly declare a <code>q_real : ℝ</code>:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>why it is genuinely <code>ℝ</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU/Information/reeb_operations_per_planck.lean</code></td>
+<td><code>1 &#x3C; q_real</code>, <code>div_pos</code>, <code>linarith</code></td>
+</tr>
+<tr>
+<td><code>QOU/Information/toffoli_transfer_matrix.lean</code></td>
+<td><code>Real.sqrt q_real</code> in the <code>P_{7,7}</code> closed form</td>
+</tr>
+<tr>
+<td><code>QOU/Observations/strangelet_crossing_energy.lean</code></td>
+<td><code>0 &#x3C; q_real</code> hypotheses, <code>inv_pos</code>, <code>linarith</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>But nothing in any of them relates <code>q_real</code> to the inherited <code>q : R</code>.</strong> The
+docstrings call <code>q_real</code> "the specialisation of the generic shared <code>q : R</code>",
+and the <em>type</em> says no such thing: <code>q_real</code> is an independent field. A context
+instance may set <code>q_real := 37</code> while the Hecke algebra it carries is built
+over an entirely unrelated <code>q</code>, and every one of these propositions still holds
+vacuously-consistently.</p>
+<p>So the claims are archimedean statements about <em>a</em> real number, not about
+<em>this</em> universe's substrate parameter. This is the same defect class as the
+dead shadows removed in <code>mobius_energy</code> / <code>wedderburn_bratteli_recursion</code> under
+<code>qou-mtcx</code> — except that in those two the field was unused, so deleting it was
+the whole fix. Here the field is load-bearing and cannot simply be dropped.</p>
+<h2>Why it was not fixed under qou-mtcx</h2>
+<p>The honest tie is an <strong>archimedean evaluation</strong> <code>R → ℝ</code> — the <code>τ</code> fibre functor
+/ Archimedean functor of the canonical derivation chain — carried as a context
+field with <code>eval q = q_real</code> as its coherence law. <code>MarkovTraceContext</code> does
+not carry one, and inventing a <code>RingHom R ℝ</code> field on the shared parent is a
+real design decision affecting all 15 descendants, not a mechanical edit. Per
+the anti-laundering rule, adding a field that merely <em>posits</em> <code>eval q = q_real</code>
+without the functor being the real archimedean evaluation would be assumption
+dressed as structure.</p>
+<h2>Candidate routes (none validated)</h2>
+<ol>
+<li><strong>Extend the parent</strong> with an optional archimedean-evaluation mixin
+(<code>class ArchimedeanEval extends MarkovTraceContext where eval : R →+* ℝ</code>),
+and have the three archimedean descendants extend <em>that</em> instead, replacing
+<code>q_real</code> with <code>eval q</code>. Cleanest; touches the shared parent, so it needs the
+blast-radius check <code>qou-mtcx</code> taught (read the parent before costing it).</li>
+<li><strong>Per-file coherence field</strong> — keep <code>q_real</code> but add
+<code>q_real_eq : eval q = q_real</code> with a per-file <code>eval</code>. Cheaper, duplicates
+the functor three times.</li>
+<li><strong>Leave as is, documented.</strong> Currently in force: each of the three files
+carries a §7c note naming this bean. Acceptable only as an interim state.</li>
+</ol>
+<h2>Verification note for whoever takes this</h2>
+<p><code>-DautoImplicit=false</code> is mandatory (it is hardcoded in
+<code>scripts/lean_cone_build.py</code>, and <code>LEAN_CONE_EXTRA_ARGS</code> is appended to it, not
+a substitute). Without it a field mentioning <code>R</code> auto-binds a fresh implicit
+and a no-op change compiles green. Never <code>lake build</code>.</p>
+<h2>Summary of Changes — 2026-08-24</h2>
+<p>Route 1, varied: a <strong>sibling mixin</strong> <code>QOU/Shared/ArchimedeanEval.lean</code> rather
+than extending <code>MarkovTraceContext</code>. It carries <code>eval : R →+* ℝ</code> and <em>derives</em>
+<code>q_real := eval q</code>; the independent field is deleted from all three
+descendants. Commit <code>de221f5f64</code>.</p>
+<p><code>ctx.q_real</code> reads identically at every call site — dot notation resolves
+through the parent exactly as it resolved to the field, the same trick
+<code>qou-6ome</code> used for <code>field_pos</code>.</p>
+<h3>What the tie buys, machine-checked</h3>
+<p><code>ArchimedeanEval.q_real_one_of_q_one : q = 1 → q_real = 1</code>. One line from
+<code>eval</code> being a ring hom, and <strong>not provable at all</strong> before. It bites hardest in
+<code>toffoli_transfer_matrix</code>, whose sub-claim (v) <em>is</em> a classical limit
+(<code>q_real = 1 → P_flip k = 0</code>) — previously satisfiable at <code>q_real = 1</code> with the
+substrate parameter anywhere at all.</p>
+<h3>Why not route 1 as written</h3>
+<p><code>MarkovTraceContext</code> has <strong>15</strong> descendants; only 3 are archimedean. Putting a
+map to <code>ℝ</code> on the parent gives the other 12 an archimedean field they have no
+business carrying — the §7c wall in reverse. The mixin costs the three one word
+in <code>extends</code> and leaves the twelve untouched. Blast radius: 4 files.</p>
+<h3>The anti-laundering rule, respected explicitly</h3>
+<p>This bean's own warning was that positing <code>eval q = q_real</code> without the functor
+"would be assumption dressed as structure". So the module says outright that it
+is <strong>not</strong> the τ-functor, and <code>ArchimedeanEval.ofRingHom</code> machine-checks the
+point: an instance is buildable from <em>any</em> ring hom — no functoriality, no
+naturality, no braided category. Modelled on
+<code>TauFunctorTargetSpec.interface_alone_is_trivially_inhabitable</code>, which does the
+same for its interface.</p>
+<p>The distinction that makes this honest rather than laundering: the mixin does
+not claim <code>eval</code> <em>is</em> the archimedean evaluation. It claims <code>q_real</code> is <em>some</em>
+ring-homomorphic image of <code>q</code>, which is strictly more than "an unrelated real"
+and strictly less than the functor.</p>
+<h3>Not a second parallel mechanism</h3>
+<p>The bean warns the τ should be shared with <code>qou-6ome</code>, not duplicated. It is:
+the mechanism is <code>RingHom _ ℝ</code>, already in Mathlib, and <code>ArchimedeanEval</code> is
+<code>MarkovTraceContext</code> plus one. Recorded in the docstring for whoever does the
+<code>qou-6ome</code> side, together with the asymmetry that matters there — <code>R_q</code> is
+<code>LaurentPolynomial ℤ</code>, so evaluation at a nonzero real is <strong>constructible</strong>, not
+assumed. Here <code>R</code> is an opaque <code>CommRing</code> and <code>eval</code> must be a hypothesis.</p>
+<h3>Residue</h3>
+<ul>
+<li><strong><code>eval</code> is still assumed.</strong> The τ-functor that would supply it with
+provenance is open, and remains THE wall (<code>QOU/Archimedean/TauFunctorTargetSpec.lean</code>).</li>
+<li><strong><code>qou-6ome</code>'s side is untouched.</strong> <code>SubstrateParameter</code> /
+<code>ArchimedeanSubstrateField</code> are still untied. That is the follow-up, and it is
+the easier half because <code>eval</code> is constructible there.</li>
+</ul>
+<h3>Verification</h3>
+<pre><code>lean-direct-cone     exit 0 on all four modules
+run-validate         30 issues, unchanged
+mirror drift  @35    exit 0
+duplicate decls @57  exit 0
+</code></pre>
+
+</section>
+</body>
+</html>

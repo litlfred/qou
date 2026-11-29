@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure closeability of the 4 analysis axioms (Lobachevsky-Catalan, Weierstrass, 2x parallelogram contour) (qou-dw5q)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dw5q",
+  "dcterms:title": "Measure closeability of the 4 analysis axioms (Lobachevsky-Catalan, Weierstrass, 2x parallelogram contour)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T21:26:14Z",
+  "dcterms:modified": "2026-08-25T22:19:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dw5q--measure-closeability-of-the-4-analysis-axioms-loba.md"
+  },
+  "dcterms:description": "## RESULT 2026-08-25 — one theorem PROVED; the axiom itself stays External\n\n**Closeability measured, not guessed.** The Lobachevsky-Catalan axiom\n`lobachevsky (π/4) = catalan_G / 2` is NOT closeable here, and the 2026-06-03\ntractability triage that classifies it **External** is correct. I did not\ncontradict it.\n\n**But its recorded reason is half stale.** The docstring says a proof \"would\nrequire ... Clausen function `Cl_2`, dilogarithm `Li_2` — none of which is\ncurrently upstream\". `Cl_2` is no longer missing: `ClausenFunctionMathlibFiller`\ndefines it in-repo. The real residual obstruction is exactly ONE thing — the\nClausen **integral representation** `Cl_2' θ = -log|2 sin(θ/2)|`, converting the\nlog-sine integral into the series. That is genuine analysis over an improper\nintegrand. Narrower and better-named than \"the machinery is absent\".\n\n## What was actually proved (sorry-free, by proof term)\n\n`QOU.Archimedean.CatalanClausenBridge.catalan_G_eq_Cl_2_pi_div_two`:\n\n    catalan_G = Cl_2 (π/2)\n\nThe repo defined Catalan's constant **twice**, in files that do not import each\nother, with **no** cross-reference anywhere in the tree (corpus-grepped). The\nfiller's `catalan_constant_eq_cl_2_pi_over_2` is `rfl` over a DEFINITION and\ncarries no content. Two unbridged definitions of one constant is a live hazard.\n\nProof is elementary: at `θ = π/2` the Clausen series IS the alternating series\nwith its zero terms dropped — `sin((2k+2)π/2) = 0`, `sin((2k+1)π/2) = (-1)^k` —\nthen `tsum_even_add_odd`. `Real.cos_nat_mul_pi` is absent at this toolchain, so\n`cos_nat_mul_pi'` proves it by induction.\n\nAll three declarations: `[propext, Classical.choice, Quot.sound]`, zero sorryAx.\nPinned in the axiom guard; full gate rc=0 on 37 entries.\n\n**Axiom count unchanged at 24** — this proves a theorem that was missing, it does\nnot discharge an axiom. Saying otherwise would be the over-claim this repo warns\nabout.\n\n\n## FOLLOW-UP — gap isolated; still External, now for three NAMED reasons\n\nPushed further toward the axiom. It is still **not closeable**, and the External\nclassification stands — but the gap is now one identity with three named missing\nprerequisites, all measured against the pinned olean tree (401,418 constants\nvisible, positive controls pass).\n\n**New theorem** `QOU.Archimedean.lobachevsky_catalan_iff_clausen`:\n\n    Λ(π/4) = catalan_G / 2   <->   Λ(π/4) = Cl_2 (π/2) / 2\n\nOne rewrite off the bridge. Catalan is now **eliminated** from the statement of\nthe gap: what remains is exactly the θ = π/4 instance of the Clausen integral\nrepresentation `Λ(θ) = Cl_2 (2θ)/2`.\n\n**The three missing Mathlib pieces (measured, not assumed):**\n1. `∫₀^{π/2} log(sin x) dx = -(π/2) log 2` — no `integral`+`log` lemma of this\n   kind exists at this toolchain at all.\n2. Abel's limit theorem / boundary log series. Mathlib has\n   `Real.hasSum_pow_div_log_of_abs_lt_one` (strictly inside the disc) and nothing\n   carrying it to |z| = 1, z ≠ 1 — exactly where\n   `∑ cos(kθ)/k = -log|2 sin(θ/2)|` lives.\n3. Term-by-term integration of a conditionally-convergent Fourier series against\n   an integrand improper at t = 0.\n\n**Both classical routes hit the same wall.** The Fourier route needs (2)+(3). The\n`∫₀^{π/4} log(cot t) dt = G` route (u = tan t, geometric expansion — which\nsidesteps the boundary) still needs (1) to convert ∫log sin / ∫log cos into Λ.\n\nVerified `[propext, Classical.choice, Quot.sound]`. Pinned. Full gate rc=0 on 38.\n**Axiom count unchanged at 24** — this reduces what must be shown; it does not\nshow it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dw5q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Measure closeability of the 4 analysis axioms (Lobachevsky-Catalan, Weierstrass, 2x parallelogram contour)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dw5q--measure-closeability-of-the-4-analysis-axioms-loba.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dw5q--measure-closeability-of-the-4-analysis-axioms-loba.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dw5q</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T21:26:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T22:19:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESULT 2026-08-25 — one theorem PROVED; the axiom itself stays External</h2>
+<p><strong>Closeability measured, not guessed.</strong> The Lobachevsky-Catalan axiom
+<code>lobachevsky (π/4) = catalan_G / 2</code> is NOT closeable here, and the 2026-06-03
+tractability triage that classifies it <strong>External</strong> is correct. I did not
+contradict it.</p>
+<p><strong>But its recorded reason is half stale.</strong> The docstring says a proof "would
+require ... Clausen function <code>Cl_2</code>, dilogarithm <code>Li_2</code> — none of which is
+currently upstream". <code>Cl_2</code> is no longer missing: <code>ClausenFunctionMathlibFiller</code>
+defines it in-repo. The real residual obstruction is exactly ONE thing — the
+Clausen <strong>integral representation</strong> <code>Cl_2' θ = -log|2 sin(θ/2)|</code>, converting the
+log-sine integral into the series. That is genuine analysis over an improper
+integrand. Narrower and better-named than "the machinery is absent".</p>
+<h2>What was actually proved (sorry-free, by proof term)</h2>
+<p><code>QOU.Archimedean.CatalanClausenBridge.catalan_G_eq_Cl_2_pi_div_two</code>:</p>
+<pre><code>catalan_G = Cl_2 (π/2)
+</code></pre>
+<p>The repo defined Catalan's constant <strong>twice</strong>, in files that do not import each
+other, with <strong>no</strong> cross-reference anywhere in the tree (corpus-grepped). The
+filler's <code>catalan_constant_eq_cl_2_pi_over_2</code> is <code>rfl</code> over a DEFINITION and
+carries no content. Two unbridged definitions of one constant is a live hazard.</p>
+<p>Proof is elementary: at <code>θ = π/2</code> the Clausen series IS the alternating series
+with its zero terms dropped — <code>sin((2k+2)π/2) = 0</code>, <code>sin((2k+1)π/2) = (-1)^k</code> —
+then <code>tsum_even_add_odd</code>. <code>Real.cos_nat_mul_pi</code> is absent at this toolchain, so
+<code>cos_nat_mul_pi'</code> proves it by induction.</p>
+<p>All three declarations: <code>[propext, Classical.choice, Quot.sound]</code>, zero sorryAx.
+Pinned in the axiom guard; full gate rc=0 on 37 entries.</p>
+<p><strong>Axiom count unchanged at 24</strong> — this proves a theorem that was missing, it does
+not discharge an axiom. Saying otherwise would be the over-claim this repo warns
+about.</p>
+<h2>FOLLOW-UP — gap isolated; still External, now for three NAMED reasons</h2>
+<p>Pushed further toward the axiom. It is still <strong>not closeable</strong>, and the External
+classification stands — but the gap is now one identity with three named missing
+prerequisites, all measured against the pinned olean tree (401,418 constants
+visible, positive controls pass).</p>
+<p><strong>New theorem</strong> <code>QOU.Archimedean.lobachevsky_catalan_iff_clausen</code>:</p>
+<pre><code>Λ(π/4) = catalan_G / 2   &#x3C;->   Λ(π/4) = Cl_2 (π/2) / 2
+</code></pre>
+<p>One rewrite off the bridge. Catalan is now <strong>eliminated</strong> from the statement of
+the gap: what remains is exactly the θ = π/4 instance of the Clausen integral
+representation <code>Λ(θ) = Cl_2 (2θ)/2</code>.</p>
+<p><strong>The three missing Mathlib pieces (measured, not assumed):</strong></p>
+<ol>
+<li><code>∫₀^{π/2} log(sin x) dx = -(π/2) log 2</code> — no <code>integral</code>+<code>log</code> lemma of this
+kind exists at this toolchain at all.</li>
+<li>Abel's limit theorem / boundary log series. Mathlib has
+<code>Real.hasSum_pow_div_log_of_abs_lt_one</code> (strictly inside the disc) and nothing
+carrying it to |z| = 1, z ≠ 1 — exactly where
+<code>∑ cos(kθ)/k = -log|2 sin(θ/2)|</code> lives.</li>
+<li>Term-by-term integration of a conditionally-convergent Fourier series against
+an integrand improper at t = 0.</li>
+</ol>
+<p><strong>Both classical routes hit the same wall.</strong> The Fourier route needs (2)+(3). The
+<code>∫₀^{π/4} log(cot t) dt = G</code> route (u = tan t, geometric expansion — which
+sidesteps the boundary) still needs (1) to convert ∫log sin / ∫log cos into Λ.</p>
+<p>Verified <code>[propext, Classical.choice, Quot.sound]</code>. Pinned. Full gate rc=0 on 38.
+<strong>Axiom count unchanged at 24</strong> — this reduces what must be shown; it does not
+show it.</p>
+
+</section>
+</body>
+</html>

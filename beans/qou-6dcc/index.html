@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alpha_EM table cells in fine-structure-observation-table1-data have drifted from live values and are internally inconsistent (123.257 vs its own 123.280) (qou-6dcc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6dcc",
+  "dcterms:title": "alpha_EM table cells in fine-structure-observation-table1-data have drifted from live values and are internally inconsistent (123.257 vs its own 123.280)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T06:26:47Z",
+  "dcterms:modified": "2026-08-29T08:28:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6dcc--alpha-em-table-cells-in-fine-structure-observation.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-29 — refreshed to the proton pin and CODATA 2022\n\nOwner authorised the CODATA-vintage call (\"refresh on CODATA 2022 as needed\";\n\"2018 vintage/comparison, 2022 is current\"), which was the only thing gating\nthis.\n\nEvery cell recomputed from the canonical `alpha_em_inv_derived` at the proton\npin (the standing default) against CODATA 2022 = 137.035999177(21):\n\n  q^-1                   0.900918284\n  [9]_q                  10.3635176\n  [10]_q                 11.8942752\n  [9]_q [10]_q           123.266530     <- now multiplies out\n  bare alpha^-1          136.8232089\n  delta_CS               0.00155060213\n  CS-corrected alpha^-1  137.035935094\n  discrepancy (bare)     -0.15528 %\n  discrepancy (corr.)    -468 ppb\n\nThe internal inconsistency this bean was opened for is gone: the old table\nshowed [9][10] = 123.257 against its own product of 123.280. The old\ncorrection row read -2.1 ppm, which is the CS tower resummed with the Gram\nfactor kappa set to 1 -- no Gram correction at all -- at the MUON pin\n(-2.128 ppm).\n\n## Scope: three live sites refreshed, four historical records left alone\n\nThe distinction the owner drew is exactly the one applied. 2022 is now the\ncurrent value everywhere it is quoted as current; 2018 survives only where it\nis the VINTAGE of a superseded figure, inside notes that already say so:\n\n  refreshed   observations/fine-structure-observation-table1-data.md  (this bean)\n  refreshed   observations/fine-structure-data.md          (2022 added as current)\n  refreshed   observations/substrate-consistency-window-table1-data.md (label)\n  refreshed   observations/substrate-consistency-window-table2-data.md (alpha row)\n\n  kept        em-coupling-chern-simons.md x2   \"Superseded figures, recorded...\"\n  kept        em-coupling-projection-table1-data.md  \"Superseded values, recorded...\"\n  kept        alpha-em-derivation-open-problems.md   \"Superseded figures, recorded...\"\n\n## Measured, so the label change is not mistaken for a number change\n\nThe inverted q is vintage-independent. Solving the bare form for each central\nvalue gives 1.11023043771 (2018) and 1.11023043782 (2022) -- a shift of\n1.1e-10, six orders of magnitude below the +/-0.00002 quoted in the block. The\nsubstrate-consistency window therefore changed its SOURCE LABEL and nothing\nelse, and the note in the block says so.\n\n## Epistemic status unchanged\n\nOnly the bare row is derived. The Chern-Simons correction stays conjectural\nwith kappa an unproved Lean `sorry`; exact closure at this pin needs\nkappa = 1.9153 against Witten's 1.7216 (11.2%). The refreshed table states\nthis rather than presenting 137.036 as a result."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-6dcc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>alpha_EM table cells in fine-structure-observation-table1-data have drifted from live values and are internally inconsistent (123.257 vs its own 123.280)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6dcc--alpha-em-table-cells-in-fine-structure-observation.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6dcc--alpha-em-table-cells-in-fine-structure-observation.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6dcc</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T06:26:47Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T08:28:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>RESOLVED 2026-08-29 — refreshed to the proton pin and CODATA 2022</h2>
+<p>Owner authorised the CODATA-vintage call ("refresh on CODATA 2022 as needed";
+"2018 vintage/comparison, 2022 is current"), which was the only thing gating
+this.</p>
+<p>Every cell recomputed from the canonical <code>alpha_em_inv_derived</code> at the proton
+pin (the standing default) against CODATA 2022 = 137.035999177(21):</p>
+<p>q^-1                   0.900918284
+[9]_q                  10.3635176
+[10]_q                 11.8942752
+[9]_q [10]_q           123.266530     &#x3C;- now multiplies out
+bare alpha^-1          136.8232089
+delta_CS               0.00155060213
+CS-corrected alpha^-1  137.035935094
+discrepancy (bare)     -0.15528 %
+discrepancy (corr.)    -468 ppb</p>
+<p>The internal inconsistency this bean was opened for is gone: the old table
+showed [9][10] = 123.257 against its own product of 123.280. The old
+correction row read -2.1 ppm, which is the CS tower resummed with the Gram
+factor kappa set to 1 -- no Gram correction at all -- at the MUON pin
+(-2.128 ppm).</p>
+<h2>Scope: three live sites refreshed, four historical records left alone</h2>
+<p>The distinction the owner drew is exactly the one applied. 2022 is now the
+current value everywhere it is quoted as current; 2018 survives only where it
+is the VINTAGE of a superseded figure, inside notes that already say so:</p>
+<p>refreshed   observations/fine-structure-observation-table1-data.md  (this bean)
+refreshed   observations/fine-structure-data.md          (2022 added as current)
+refreshed   observations/substrate-consistency-window-table1-data.md (label)
+refreshed   observations/substrate-consistency-window-table2-data.md (alpha row)</p>
+<p>kept        em-coupling-chern-simons.md x2   "Superseded figures, recorded..."
+kept        em-coupling-projection-table1-data.md  "Superseded values, recorded..."
+kept        alpha-em-derivation-open-problems.md   "Superseded figures, recorded..."</p>
+<h2>Measured, so the label change is not mistaken for a number change</h2>
+<p>The inverted q is vintage-independent. Solving the bare form for each central
+value gives 1.11023043771 (2018) and 1.11023043782 (2022) -- a shift of
+1.1e-10, six orders of magnitude below the +/-0.00002 quoted in the block. The
+substrate-consistency window therefore changed its SOURCE LABEL and nothing
+else, and the note in the block says so.</p>
+<h2>Epistemic status unchanged</h2>
+<p>Only the bare row is derived. The Chern-Simons correction stays conjectural
+with kappa an unproved Lean <code>sorry</code>; exact closure at this pin needs
+kappa = 1.9153 against Witten's 1.7216 (11.2%). The refreshed table states
+this rather than presenting 137.036 as a result.</p>
+
+</section>
+</body>
+</html>

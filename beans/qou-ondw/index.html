@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-pose the LP/SDP and trace compute on TL_n = H_n/rad instead of H_n (qou-ondw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ondw",
+  "dcterms:title": "Re-pose the LP/SDP and trace compute on TL_n = H_n/rad instead of H_n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-16T12:54:01Z",
+  "dcterms:modified": "2026-10-04T15:15:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ondw--re-pose-the-lpsdp-and-trace-compute-on-tl-n-h-nrad.md"
+  },
+  "dcterms:description": "## Why now\n\n`QOU.QBeta.WenzlWeight.schurPrincipal_eq_zero_iff` (PR #5217, sorry-free, all\n`n` and all `r`) proves that at convention D the Markov trace annihilates\nexactly the `ℓ(λ) ≥ 3` blocks. `MarkovGramDegenerate` proves `det G = 0`. So\nthe surviving quotient is `TL_n`, of dimension `Catalan(n)`, and the discarded\ndimensions are **provably** null — not small, not negligible, null.\n\nAny compute posed on all of `H_n` is therefore doing arithmetic in the kernel.\nRe-posing on the quotient is simultaneously **faster and more correct**.\n\n## The size of the prize\n\n| n | `dim H_n = n!` | `dim TL_n = C_n` | ratio |\n|---|---|---|---|\n| 4 | 24 | 14 | 1.7x |\n| 5 | 120 | 42 | 2.9x |\n| 6 | 720 | 132 | 5.5x |\n| 7 | 5040 | 429 | 11.7x |\n| 8 | 40320 | 1430 | 28.2x |\n\nThe binding chain runs at `n = 3A`, so A = 2 is n = 6 and A ≈ 2.7 is n = 8 —\nexactly the range where the mass/binding compute is currently painful. The\nratio above is on the *dimension*; wherever cost is superlinear in dimension\n(Gram assembly, SDP, dense linear algebra) the saving is larger than the table.\n\n## Scope — this bean is the producer-side move\n\nDeliberately NOT owned by `qou-y6h7`. That bean investigated a suspected LP\ndegeneracy, concluded its own premise was wrong (a `_yc_floor` sentinel, not a\nsymptom), and explicitly disowned this work:\n\n> *prf:operator-selection-lp is posed at d = n! (2, 6, 24, 120) while the rank\n> under D is C_n (2, 5, 14, 42). That claim is corrected in the content and\n> proved in MarkovGramDegenerate, but no producer has yet been re-posed on the\n> quotient. **That is real work; it just is not what this witness shows.***\n\nThis bean is that real work. `qou-y6h7` keeps its two sentinel/guard items.\n\n## Tasks\n\n- [ ] Enumerate the consumers: every producer that builds a basis, Gram matrix,\n      or LP/SDP indexed by partitions of `n` or by `n!` braid words. Record\n      which run at `n >= 6`, where the cost actually is, and which already\n      restrict to two-row `λ` by accident.\n- [ ] Decide the representation of the quotient: restrict the partition index\n      set to `ℓ(λ) <= 2` (cheap, mechanical, keeps the Wedderburn shape) vs a\n      genuine TL diagram basis (larger change, better constants). Prefer the\n      former first — provably equivalent, and a small diff.\n- [ ] Re-pose `prf:operator-selection-lp` on the quotient. Emit primal AND dual\n      per AGENTS.md §LP/SDP duals. Compare `primal_obj` against the `H_n`\n      posing: they must agree, since the dropped channels carry weight zero.\n      A disagreement is a bug in the re-posing, not a discovery.\n- [ ] Remove the `_yc_floor`-style guards that only ever fire on the now-null\n      channels; those channels should be *excluded*, not priced at 1e15\n      (coordinate with `qou-y6h7`, which owns the sentinel-in-witness item).\n- [ ] Benchmark before/after at n = 6 and n = 8 and record the **measured**\n      speedup, not the table above.\n\n## Guard — do not over-apply the quotient\n\nThe weight vanishing is a statement about `tr_M`. It licenses dropping a block\nfrom a **trace-weighted** sum; it does NOT license dropping it from a dimension\ncount, from a normalisation sum such as `Σ_λ f^λ y_λ = 1`, or from any\nintermediate that is not trace-weighted. Check each call site for what it is\nactually summing before deleting an index.\n\nSecond guard: the vanishing is proved **at convention D**. Convention C is a\ndifferent Markov parameter and the survivor set there is not the same (see the\nlevel-family work, PR #5229). Do not apply this quotient to a C-frame producer.\n\n## Related\n\n- `qou-y6h7` — the disowning bean; owns the sentinel + guard-audit items.\n- `qou-8iru` (in-progress) — the D-is-TL identification itself.\n- PR #5217 / `docs/audits/2026-08-16-tl-all-n-weight-vanishing.md` — the proof.\n- PR #5230 — axiomatises the Wenzl input the proof rests on.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-y6h7` (work-plan reorganisation 2026-10-04). Evidence: both: re-pose LP/SDP/trace on TL_n = H_n/rad because Gram singular under D\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-ondw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Re-pose the LP/SDP and trace compute on TL_n = H_n/rad instead of H_n</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ondw--re-pose-the-lpsdp-and-trace-compute-on-tl-n-h-nrad.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ondw--re-pose-the-lpsdp-and-trace-compute-on-tl-n-h-nrad.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-ondw</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-16T12:54:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:15:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why now</h2>
+<p><code>QOU.QBeta.WenzlWeight.schurPrincipal_eq_zero_iff</code> (PR #5217, sorry-free, all
+<code>n</code> and all <code>r</code>) proves that at convention D the Markov trace annihilates
+exactly the <code>ℓ(λ) ≥ 3</code> blocks. <code>MarkovGramDegenerate</code> proves <code>det G = 0</code>. So
+the surviving quotient is <code>TL_n</code>, of dimension <code>Catalan(n)</code>, and the discarded
+dimensions are <strong>provably</strong> null — not small, not negligible, null.</p>
+<p>Any compute posed on all of <code>H_n</code> is therefore doing arithmetic in the kernel.
+Re-posing on the quotient is simultaneously <strong>faster and more correct</strong>.</p>
+<h2>The size of the prize</h2>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th><code>dim H_n = n!</code></th>
+<th><code>dim TL_n = C_n</code></th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>24</td>
+<td>14</td>
+<td>1.7x</td>
+</tr>
+<tr>
+<td>5</td>
+<td>120</td>
+<td>42</td>
+<td>2.9x</td>
+</tr>
+<tr>
+<td>6</td>
+<td>720</td>
+<td>132</td>
+<td>5.5x</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5040</td>
+<td>429</td>
+<td>11.7x</td>
+</tr>
+<tr>
+<td>8</td>
+<td>40320</td>
+<td>1430</td>
+<td>28.2x</td>
+</tr>
+</tbody>
+</table>
+<p>The binding chain runs at <code>n = 3A</code>, so A = 2 is n = 6 and A ≈ 2.7 is n = 8 —
+exactly the range where the mass/binding compute is currently painful. The
+ratio above is on the <em>dimension</em>; wherever cost is superlinear in dimension
+(Gram assembly, SDP, dense linear algebra) the saving is larger than the table.</p>
+<h2>Scope — this bean is the producer-side move</h2>
+<p>Deliberately NOT owned by <code>qou-y6h7</code>. That bean investigated a suspected LP
+degeneracy, concluded its own premise was wrong (a <code>_yc_floor</code> sentinel, not a
+symptom), and explicitly disowned this work:</p>
+<blockquote>
+<p><em>prf:operator-selection-lp is posed at d = n! (2, 6, 24, 120) while the rank
+under D is C_n (2, 5, 14, 42). That claim is corrected in the content and
+proved in MarkovGramDegenerate, but no producer has yet been re-posed on the
+quotient. <strong>That is real work; it just is not what this witness shows.</strong></em></p>
+</blockquote>
+<p>This bean is that real work. <code>qou-y6h7</code> keeps its two sentinel/guard items.</p>
+<h2>Tasks</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Enumerate the consumers: every producer that builds a basis, Gram matrix,
+or LP/SDP indexed by partitions of <code>n</code> or by <code>n!</code> braid words. Record
+which run at <code>n >= 6</code>, where the cost actually is, and which already
+restrict to two-row <code>λ</code> by accident.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide the representation of the quotient: restrict the partition index
+set to <code>ℓ(λ) &#x3C;= 2</code> (cheap, mechanical, keeps the Wedderburn shape) vs a
+genuine TL diagram basis (larger change, better constants). Prefer the
+former first — provably equivalent, and a small diff.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Re-pose <code>prf:operator-selection-lp</code> on the quotient. Emit primal AND dual
+per AGENTS.md §LP/SDP duals. Compare <code>primal_obj</code> against the <code>H_n</code>
+posing: they must agree, since the dropped channels carry weight zero.
+A disagreement is a bug in the re-posing, not a discovery.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Remove the <code>_yc_floor</code>-style guards that only ever fire on the now-null
+channels; those channels should be <em>excluded</em>, not priced at 1e15
+(coordinate with <code>qou-y6h7</code>, which owns the sentinel-in-witness item).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Benchmark before/after at n = 6 and n = 8 and record the <strong>measured</strong>
+speedup, not the table above.</li>
+</ul>
+<h2>Guard — do not over-apply the quotient</h2>
+<p>The weight vanishing is a statement about <code>tr_M</code>. It licenses dropping a block
+from a <strong>trace-weighted</strong> sum; it does NOT license dropping it from a dimension
+count, from a normalisation sum such as <code>Σ_λ f^λ y_λ = 1</code>, or from any
+intermediate that is not trace-weighted. Check each call site for what it is
+actually summing before deleting an index.</p>
+<p>Second guard: the vanishing is proved <strong>at convention D</strong>. Convention C is a
+different Markov parameter and the survivor set there is not the same (see the
+level-family work, PR #5229). Do not apply this quotient to a C-frame producer.</p>
+<h2>Related</h2>
+<ul>
+<li><code>qou-y6h7</code> — the disowning bean; owns the sentinel + guard-audit items.</li>
+<li><code>qou-8iru</code> (in-progress) — the D-is-TL identification itself.</li>
+<li>PR #5217 / <code>docs/audits/2026-08-16-tl-all-n-weight-vanishing.md</code> — the proof.</li>
+<li>PR #5230 — axiomatises the Wenzl input the proof rests on.</li>
+</ul>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <code>qou-y6h7</code> (work-plan reorganisation 2026-10-04). Evidence: both: re-pose LP/SDP/trace on TL_n = H_n/rad because Gram singular under D
+Content is untouched; only this work item is closed.</p>
+
+</section>
+</body>
+</html>

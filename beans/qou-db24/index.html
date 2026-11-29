@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>import-time dps ratchet is RED on main: y_lambda_two_row_cap_gate.py builds mpf('1e-30') before dps is raised (qou-db24)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-db24",
+  "dcterms:title": "import-time dps ratchet is RED on main: y_lambda_two_row_cap_gate.py builds mpf('1e-30') before dps is raised",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T15:18:36Z",
+  "dcterms:modified": "2026-11-24T11:20:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-db24--import-time-dps-ratchet-is-red-on-main-y-lambda-tw.md"
+  },
+  "dcterms:description": "## Found 2026-08-28, incidentally, on a clean main tree\n\nRunning `scripts/precision-gates.sh` on `origin/main` (cdbdc84af1) with no local\nchanges to any producer, the **import-time dps ratchet** reports:\n\n    proven lossy (literal arg): 1\n       L47: mpf('1e-30')  [literal]\n    baseline literal / expr : 185 / 103\n    now      literal / expr :   1 /  20\n    NEW files (not baselined) : 1\n       literal=1  expr=0   computations/audits/y_lambda_two_row_cap_gate.py\n\n`new_not_baselined: 1` is a ratchet RED. The committed\n`mpf-import-time-dps-audit.witness.json` still records `literal_findings: 0`\nand `new_not_baselined: 0`, so the committed audit disagrees with a fresh run.\n\n## Whose\n\n`computations/audits/y_lambda_two_row_cap_gate.py` landed recently in\n`25e8f8c1d9 gate(y_lambda): assert the convention-D two-row cap at the TABLE,\nnot per consumer`. Not the discoverer's file; recorded rather than fixed to\navoid widening an unrelated PR.\n\n## The defect\n\nLine 47 builds `mpf('1e-30')` at module scope, i.e. while `mp.dps` is still\nmpmath's default 15. The ratchet's whole subject: string-sourcing is necessary\nbut not sufficient, the TIMING matters too. A tolerance constant built at dps 15\ncarries 15 digits no matter what the caller later sets.\n\nFor a bare tolerance like `1e-30` the practical impact is likely nil — the value\nis exactly representable and used as a comparison threshold. **That is a reason\nto check it, not a reason to leave it red**: a ratchet with one unexplained\nentry is a ratchet people learn to ignore, which is the failure mode this gate\nfamily's own comments keep returning to.\n\n## Two honest options\n\n1. **Fix at the literal** — move the constant inside the function, or build it\n   after `set_compute_dps()`. Cheapest if the value is genuinely used at\n   precision.\n2. **Baseline it with a stated reason** — only if the value provably cannot\n   lose anything. NOTE the standing rule: baselines DRAIN, never grow. Adding\n   an entry needs an argument in the commit, not a `--rebaseline`.\n\nDo not simply regenerate `mpf-import-time-dps-audit.witness.json` to make the\ncommitted count match: that records the regression as the new normal, which is\nthe widening this repo forbids.\n\n\n--------\n\n## SECOND, independent red in the same run — `audits-tree raw-float64`\n\nThe same clean-tree run of `scripts/precision-gates.sh` reports a second\nBLOCKING red, unrelated to the first:\n\n    RED: import-time dps ratchet   audits-tree raw-float64\n\n    audits-tree raw-float64  (scan root: docs/audits)\n      NEW dirty witnesses : 1\n      REGRESSED           : 0\n             2  docs/audits/2026-08-26-kernel-defeq-sample.witness.json\n\nTwo raw float64 fields in a witness under `docs/audits`, dated 2026-08-26 and\nlanded on main. Also not the discoverer's file.\n\nSo the gate suite is red on `main` for TWO independent reasons, neither of them\nbelonging to any in-flight branch. Worth stating because a branch that runs the\nsuite and sees red will reasonably wonder whether it caused it — that costs a\ncycle each time until one of these is drained.\n\nFix per the standing rule, for both: **at the producer**, carrying `mpmath.mpf`\nend to end and serializing with `_precision.fmt`. Do not add either file to a\nbaseline and do not `--rebaseline`.\n\n## Caveat on the numbers above\n\nThe gate suite was first run here against a tree that was being modified\nconcurrently (two audit witnesses regenerated then reverted mid-run), so that\nrun's per-gate counts were unreliable. Both reds were then re-established by\nrunning the two audits individually against a tree whose only change was one\nunrelated file, and each named its offending file explicitly — which is the\nevidence quoted above, not the racing run.\n\nVerified on origin/main (8ec51e68547): computations/audits/y_lambda_two_row_cap_gate.py calls set_compute_dps() before CAP_RATIO_MAX (mpf_import_time_dps_audit.py exit 0, proven lossy = 0) and witness_raw_float64_audit.py --scan-root docs/audits --no-write exits 0 (NEW = 0, REGRESSED = 0)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-db24/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>import-time dps ratchet is RED on main: y_lambda_two_row_cap_gate.py builds mpf('1e-30') before dps is raised</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-db24--import-time-dps-ratchet-is-red-on-main-y-lambda-tw.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-db24--import-time-dps-ratchet-is-red-on-main-y-lambda-tw.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-db24</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-28T15:18:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:34Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Found 2026-08-28, incidentally, on a clean main tree</h2>
+<p>Running <code>scripts/precision-gates.sh</code> on <code>origin/main</code> (cdbdc84af1) with no local
+changes to any producer, the <strong>import-time dps ratchet</strong> reports:</p>
+<pre><code>proven lossy (literal arg): 1
+   L47: mpf('1e-30')  [literal]
+baseline literal / expr : 185 / 103
+now      literal / expr :   1 /  20
+NEW files (not baselined) : 1
+   literal=1  expr=0   computations/audits/y_lambda_two_row_cap_gate.py
+</code></pre>
+<p><code>new_not_baselined: 1</code> is a ratchet RED. The committed
+<code>mpf-import-time-dps-audit.witness.json</code> still records <code>literal_findings: 0</code>
+and <code>new_not_baselined: 0</code>, so the committed audit disagrees with a fresh run.</p>
+<h2>Whose</h2>
+<p><code>computations/audits/y_lambda_two_row_cap_gate.py</code> landed recently in
+<code>25e8f8c1d9 gate(y_lambda): assert the convention-D two-row cap at the TABLE, not per consumer</code>. Not the discoverer's file; recorded rather than fixed to
+avoid widening an unrelated PR.</p>
+<h2>The defect</h2>
+<p>Line 47 builds <code>mpf('1e-30')</code> at module scope, i.e. while <code>mp.dps</code> is still
+mpmath's default 15. The ratchet's whole subject: string-sourcing is necessary
+but not sufficient, the TIMING matters too. A tolerance constant built at dps 15
+carries 15 digits no matter what the caller later sets.</p>
+<p>For a bare tolerance like <code>1e-30</code> the practical impact is likely nil — the value
+is exactly representable and used as a comparison threshold. <strong>That is a reason
+to check it, not a reason to leave it red</strong>: a ratchet with one unexplained
+entry is a ratchet people learn to ignore, which is the failure mode this gate
+family's own comments keep returning to.</p>
+<h2>Two honest options</h2>
+<ol>
+<li><strong>Fix at the literal</strong> — move the constant inside the function, or build it
+after <code>set_compute_dps()</code>. Cheapest if the value is genuinely used at
+precision.</li>
+<li><strong>Baseline it with a stated reason</strong> — only if the value provably cannot
+lose anything. NOTE the standing rule: baselines DRAIN, never grow. Adding
+an entry needs an argument in the commit, not a <code>--rebaseline</code>.</li>
+</ol>
+<p>Do not simply regenerate <code>mpf-import-time-dps-audit.witness.json</code> to make the
+committed count match: that records the regression as the new normal, which is
+the widening this repo forbids.</p>
+<hr>
+<h2>SECOND, independent red in the same run — <code>audits-tree raw-float64</code></h2>
+<p>The same clean-tree run of <code>scripts/precision-gates.sh</code> reports a second
+BLOCKING red, unrelated to the first:</p>
+<pre><code>RED: import-time dps ratchet   audits-tree raw-float64
+
+audits-tree raw-float64  (scan root: docs/audits)
+  NEW dirty witnesses : 1
+  REGRESSED           : 0
+         2  docs/audits/2026-08-26-kernel-defeq-sample.witness.json
+</code></pre>
+<p>Two raw float64 fields in a witness under <code>docs/audits</code>, dated 2026-08-26 and
+landed on main. Also not the discoverer's file.</p>
+<p>So the gate suite is red on <code>main</code> for TWO independent reasons, neither of them
+belonging to any in-flight branch. Worth stating because a branch that runs the
+suite and sees red will reasonably wonder whether it caused it — that costs a
+cycle each time until one of these is drained.</p>
+<p>Fix per the standing rule, for both: <strong>at the producer</strong>, carrying <code>mpmath.mpf</code>
+end to end and serializing with <code>_precision.fmt</code>. Do not add either file to a
+baseline and do not <code>--rebaseline</code>.</p>
+<h2>Caveat on the numbers above</h2>
+<p>The gate suite was first run here against a tree that was being modified
+concurrently (two audit witnesses regenerated then reverted mid-run), so that
+run's per-gate counts were unreliable. Both reds were then re-established by
+running the two audits individually against a tree whose only change was one
+unrelated file, and each named its offending file explicitly — which is the
+evidence quoted above, not the racing run.</p>
+<p>Verified on origin/main (8ec51e68547): computations/audits/y_lambda_two_row_cap_gate.py calls set_compute_dps() before CAP_RATIO_MAX (mpf_import_time_dps_audit.py exit 0, proven lossy = 0) and witness_raw_float64_audit.py --scan-root docs/audits --no-write exits 0 (NEW = 0, REGRESSED = 0).</p>
+
+</section>
+</body>
+</html>

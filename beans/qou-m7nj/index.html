@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block factorisation joined: parabolic length + gf_pi -&gt; gf_blocks (qou-m7nj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m7nj",
+  "dcterms:title": "Block factorisation joined: parabolic length + gf_pi -> gf_blocks",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T08:28:27Z",
+  "dcterms:modified": "2026-08-29T08:28:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m7nj--block-factorisation-joined-parabolic-length-gf-pi.md"
+  },
+  "dcterms:description": "## What landed (PR #5976, branch `claude/lean-gap-drain-2026-08-29`)\n\n`BodyOrderExpansion.lean`'s section header said the parabolic length formula\nwas **\"not proved here\"** and called the section \"the bookkeeping half of the\nblock factorisation, not the content\". That was true when written. It stopped\nbeing true one file over, **in the same PR chain**, and nothing updated it.\n\nRather than only correct the note, closed what the note was about.\n\n### Part 1 — length additivity across A blocks\n`length_one`, `lowerOnly_mul`, `lowerOnly_mono`, `blockProd`,\n`lowerOnly_blockProd`, **`length_blockProd`**: `ℓ(blockProd w A) = Σ_{i<A} ℓ(w i)`.\n\nI had declined this in #5961 as \"index plumbing that adds no insight\". The\ninsight claim was right; the declining was not — **two is not A**, and\n`gf_pow`'s A-fold factorisation had nothing to stand on without it.\n\n### Part 2 — a condition that satisfies BOTH hypotheses\n`length_blockProd` takes `LowerOnly` and `UpperOnly` separately, leaving open\nwhether anything satisfies both. `SupportedIn a b w` does, and it is what a\nnucleon block IS: block `i` moves strands `3i, 3i+1, 3i+2` and nothing else.\n`length_blockProd_of_supportedIn` needs one hypothesis per block;\n`supportedIn_one` records the family is inhabited.\n\n### Part 3 — the join\n`gf_congr`, **`gf_pi`** (multiplicativity over a **dependent** product index\nset — `gf_pow` takes one index set for every factor, which is what A\n*identical* blocks would need, and nucleon blocks are not identical), then\n`QOU.Knot.BlockGeneratingFunction`: `ofFin`, `length_ofFin`,\n**`gf_blocks`**, `gf_blocks_pow`.\n\n`gf_pi` is stated at `CommSemiring` in `GradedGeneratingFunction` rather than\n`CommRing` in `BodyOrderExpansion`, per the weakest-typeclass rule — nothing\nin it subtracts.\n\n**The content is the two degree functions.** The LHS grades by\n`ℓ(blockProd f A)` — one permutation, one algebra, which is what the\nGröbner–Shirshov normal form of `H_{3A}` is filtered by. The RHS is a product\nover A independent objects. Only the parabolic length formula makes them the\nsame number.\n\n## What this does NOT close\n\nThat `H_{3A}`'s normal forms are **exhausted** by block products. A general\n`w` is a block product times a minimal coset representative, and **the coset\nfactor is exactly where the inter-nucleon bonds live** — the\n`∏_bonds (X + C d)` factor of the measured law\n`G_A(x) = [∏_bonds (x + d)] · G_1(x)^A`. This proves the `G_1(x)^A` factor is\nwhat it is claimed to be; it does not prove the decomposition into two\nfactors. Stated in the file, not only here.\n\nThat residue is the live successor: **the minimal-coset-representative\nfactorisation** (`w = u · v` with `u` a block product and `v` a minimal\nrepresentative, `ℓ(w) = ℓ(u) + ℓ(v)`). That is where the missing binding term\nwould have to enter the Lean side.\n\n## Verification\nlean-direct exit 0 on all four files; `#print axioms` on every new declaration\nat most `[propext, Classical.choice, Quot.sound]`; `ofFin`, `ofFin_lt`,\n`ofFin_ge` depend on none. No `sorry`, no `axiom`, no `native_decide`. No CI\nrun exists (Actions auto-triggers disabled repo-wide)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-m7nj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Block factorisation joined: parabolic length + gf_pi -&gt; gf_blocks</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m7nj--block-factorisation-joined-parabolic-length-gf-pi.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m7nj--block-factorisation-joined-parabolic-length-gf-pi.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-m7nj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T08:28:27Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T08:28:59Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What landed (PR #5976, branch <code>claude/lean-gap-drain-2026-08-29</code>)</h2>
+<p><code>BodyOrderExpansion.lean</code>'s section header said the parabolic length formula
+was <strong>"not proved here"</strong> and called the section "the bookkeeping half of the
+block factorisation, not the content". That was true when written. It stopped
+being true one file over, <strong>in the same PR chain</strong>, and nothing updated it.</p>
+<p>Rather than only correct the note, closed what the note was about.</p>
+<h3>Part 1 — length additivity across A blocks</h3>
+<p><code>length_one</code>, <code>lowerOnly_mul</code>, <code>lowerOnly_mono</code>, <code>blockProd</code>,
+<code>lowerOnly_blockProd</code>, <strong><code>length_blockProd</code></strong>: <code>ℓ(blockProd w A) = Σ_{i&#x3C;A} ℓ(w i)</code>.</p>
+<p>I had declined this in #5961 as "index plumbing that adds no insight". The
+insight claim was right; the declining was not — <strong>two is not A</strong>, and
+<code>gf_pow</code>'s A-fold factorisation had nothing to stand on without it.</p>
+<h3>Part 2 — a condition that satisfies BOTH hypotheses</h3>
+<p><code>length_blockProd</code> takes <code>LowerOnly</code> and <code>UpperOnly</code> separately, leaving open
+whether anything satisfies both. <code>SupportedIn a b w</code> does, and it is what a
+nucleon block IS: block <code>i</code> moves strands <code>3i, 3i+1, 3i+2</code> and nothing else.
+<code>length_blockProd_of_supportedIn</code> needs one hypothesis per block;
+<code>supportedIn_one</code> records the family is inhabited.</p>
+<h3>Part 3 — the join</h3>
+<p><code>gf_congr</code>, <strong><code>gf_pi</code></strong> (multiplicativity over a <strong>dependent</strong> product index
+set — <code>gf_pow</code> takes one index set for every factor, which is what A
+<em>identical</em> blocks would need, and nucleon blocks are not identical), then
+<code>QOU.Knot.BlockGeneratingFunction</code>: <code>ofFin</code>, <code>length_ofFin</code>,
+<strong><code>gf_blocks</code></strong>, <code>gf_blocks_pow</code>.</p>
+<p><code>gf_pi</code> is stated at <code>CommSemiring</code> in <code>GradedGeneratingFunction</code> rather than
+<code>CommRing</code> in <code>BodyOrderExpansion</code>, per the weakest-typeclass rule — nothing
+in it subtracts.</p>
+<p><strong>The content is the two degree functions.</strong> The LHS grades by
+<code>ℓ(blockProd f A)</code> — one permutation, one algebra, which is what the
+Gröbner–Shirshov normal form of <code>H_{3A}</code> is filtered by. The RHS is a product
+over A independent objects. Only the parabolic length formula makes them the
+same number.</p>
+<h2>What this does NOT close</h2>
+<p>That <code>H_{3A}</code>'s normal forms are <strong>exhausted</strong> by block products. A general
+<code>w</code> is a block product times a minimal coset representative, and <strong>the coset
+factor is exactly where the inter-nucleon bonds live</strong> — the
+<code>∏_bonds (X + C d)</code> factor of the measured law
+<code>G_A(x) = [∏_bonds (x + d)] · G_1(x)^A</code>. This proves the <code>G_1(x)^A</code> factor is
+what it is claimed to be; it does not prove the decomposition into two
+factors. Stated in the file, not only here.</p>
+<p>That residue is the live successor: <strong>the minimal-coset-representative
+factorisation</strong> (<code>w = u · v</code> with <code>u</code> a block product and <code>v</code> a minimal
+representative, <code>ℓ(w) = ℓ(u) + ℓ(v)</code>). That is where the missing binding term
+would have to enter the Lean side.</p>
+<h2>Verification</h2>
+<p>lean-direct exit 0 on all four files; <code>#print axioms</code> on every new declaration
+at most <code>[propext, Classical.choice, Quot.sound]</code>; <code>ofFin</code>, <code>ofFin_lt</code>,
+<code>ofFin_ge</code> depend on none. No <code>sorry</code>, no <code>axiom</code>, no <code>native_decide</code>. No CI
+run exists (Actions auto-triggers disabled repo-wide).</p>
+
+</section>
+</body>
+</html>

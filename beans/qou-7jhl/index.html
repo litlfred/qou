@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundStateOrderingRefutation is convention-independent; qa-sweep sidecar left stale (qou-7jhl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7jhl",
+  "dcterms:title": "GroundStateOrderingRefutation is convention-independent; qa-sweep sidecar left stale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T21:35:46Z",
+  "dcterms:modified": "2026-11-29T10:08:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7jhl--groundstateorderingrefutation-is-convention-indepe.md"
+  },
+  "dcterms:description": "PR #5724, branch claude/gso-refutation-convention-d-2026-08-24.\n\nOUTCOME: convention-independent. `QOU.MassTheory.GroundStateOrderingRefutation`\nwas written in convention C (z = sqrt(q)/(q+1)); it never reads z's formula.\nz enters the readout only through c_+ = (z + 1/q)/(q + 1/q) and\nc_- = (q - z)/(q + 1/q), whose sum is 1 identically in z, and the A=5\ncomparison collapses to\n\n    gap = 2 c_+ c_- cMix^4 (q^6 - 1)/q^3 ,\n    4 c_+ c_- = 4q(q-z)(qz+1)/(q^2+1)^2 ,\n\nso for q > 1 the refutation holds exactly when -1/q < z < q. Both conventions\nare in that window for every q > 1. Lean generalised over (q,z); D and C\nspecialisations added; 30 declarations, #print axioms clean, lean-direct\nexit 0, umbrella QOU.lean checks clean.\n\nMEASURED WINDOWS (probe, exact):\n  hU holds        C: 1 < q < 1.13700   D: 1 < q < 1.21061\n  conclusion holds C: 1 < q < 1.22092   D: 1 < q < 1.57015\nhU is sufficient, not necessary. The audit's \"1 < q <~ 1.22\" is the CONCLUSION\nwindow and is correct -- I nearly \"corrected\" it to the hU window. Do not.\n\nOPEN (why this bean stays open):\n1. `ground-state-ordering.qa.json` is now STALE -- the .md source hash moved\n   and qa-sweep could not be run here (folio-assistant clone absent, disk 97%).\n   Needs: bun run folio-assistant/content/pipeline/qa-sweep.ts\n          folio/quantum-observable-universe/mass-theory/ground-state-ordering\n2. The .md edit is NOT machine-render-validated. Grep battery + expository pass\n   only, per the documented fallback.\n3. check-sidecars flags the Lean file as \"MIXED generic + archimedean\" (§7c).\n   PRE-EXISTING: the file already carried a generic `Field R` Vieta section\n   beside the R-valued readout before this branch. The archimedean half is\n   genuinely archimedean (abs, ordering, Real.sqrt), so a split would move two\n   lemmas into a new module and break nothing but the module identity the\n   content block cites. Left as is, deliberately.\n\n\n--- follow-up, coordinator review of PR #5724 ---\n\nNEAR-MISS, recorded because it is the most reusable thing here. hU is a\nSUFFICIENT condition mistaken for a NECESSARY one. hU only converts the gap\nidentity into an inequality between ABSOLUTE values; the conclusion outlives\nit. I was about to \"correct\" the audit's \"1 < q <~ 1.22\" to the hU window\n1.13700 -- which would have replaced a correct number with a wrong one, in an\naudit doc, on the strength of a real measurement of the wrong quantity.\n\n  hU holds          C: 1 < q < 1.13700    D: 1 < q < 1.21061\n  conclusion holds  C: 1 < q < 1.22092    D: 1 < q < 1.57015\n\nBoth pairs are now in the audit table, the PR body and the probe output, so\nnobody has to re-derive which quantity is which.\n\nSELFTEST DEFECT (fixed on this branch). scripts/lean-overlay-env.sh selftest\nasserted shadowing behaviour only, never coverage, and stayed green while the\nfarm held 0 of 2161 QOU oleans. Check (2) cannot catch it structurally: it runs\nlean with LEAN_PATH=\"$OVL:$BASE_LEAN_PATH\", so a module missing from the farm\nresolves from the real root behind it. Measured on the buggy variant with no\nLEAN_EXTRA_ROOTS: (2) prints \"ok\". Added (3) root completeness and (4) per-root\nreachability, both over an independently computed root list -- a check that\niterated roots() is blind to a dropped root, since it never appears there. Also\nper-root link counts in init. Verified: fixed 12 ok / 0 FAIL / rc=0; buggy\nvariant rc=1 naming the QOU root.\n\nLEAN_EXTRA_ROOTS WORDING CORRECTED. I called /tmp/ocn-overlay \"actively\nharmful\" -- true in my worktree, wrong as general guidance. The dropped root is\nalways the LAST existing one, so which package it costs depends on the tree: in\nthe main clone all three paper build dirs exist and the casualty was\nunital-groebner-bases, leaving both QOU roots intact. In my worktree only the\nQOU package .lake was symlinked in, making QOU last. Honest guidance: unset it\nunless you know what it contains; after the fix it is only ever additive.\n\n- **Round 96 (`litlfred/qou#8428`)**: Advanced in `feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1` (Commit 1 `22d991a251c6bf1bcf86f7ea08f935c2c280b7b3`, Commit 2 `391eb320415cc99c2e005cd0ffab67710cb6bc1d`, probe sha256 `94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851`).\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): Lean work merged (#5724, 2026-08-24). The only open item, the stale in-tree ground-state-ordering.qa.json, can no longer be refreshed by qa-sweep, which writes to test/results/block-qa (qou-6ccl evidence). Items 2 and 3 were left deliberately.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7jhl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GroundStateOrderingRefutation is convention-independent; qa-sweep sidecar left stale</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7jhl--groundstateorderingrefutation-is-convention-indepe.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7jhl--groundstateorderingrefutation-is-convention-indepe.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7jhl</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T21:35:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:08:24Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>PR #5724, branch claude/gso-refutation-convention-d-2026-08-24.</p>
+<p>OUTCOME: convention-independent. <code>QOU.MassTheory.GroundStateOrderingRefutation</code>
+was written in convention C (z = sqrt(q)/(q+1)); it never reads z's formula.
+z enters the readout only through c_+ = (z + 1/q)/(q + 1/q) and
+c_- = (q - z)/(q + 1/q), whose sum is 1 identically in z, and the A=5
+comparison collapses to</p>
+<pre><code>gap = 2 c_+ c_- cMix^4 (q^6 - 1)/q^3 ,
+4 c_+ c_- = 4q(q-z)(qz+1)/(q^2+1)^2 ,
+</code></pre>
+<p>so for q > 1 the refutation holds exactly when -1/q &#x3C; z &#x3C; q. Both conventions
+are in that window for every q > 1. Lean generalised over (q,z); D and C
+specialisations added; 30 declarations, #print axioms clean, lean-direct
+exit 0, umbrella QOU.lean checks clean.</p>
+<p>MEASURED WINDOWS (probe, exact):
+hU holds        C: 1 &#x3C; q &#x3C; 1.13700   D: 1 &#x3C; q &#x3C; 1.21061
+conclusion holds C: 1 &#x3C; q &#x3C; 1.22092   D: 1 &#x3C; q &#x3C; 1.57015
+hU is sufficient, not necessary. The audit's "1 &#x3C; q &#x3C;~ 1.22" is the CONCLUSION
+window and is correct -- I nearly "corrected" it to the hU window. Do not.</p>
+<p>OPEN (why this bean stays open):</p>
+<ol>
+<li><code>ground-state-ordering.qa.json</code> is now STALE -- the .md source hash moved
+and qa-sweep could not be run here (folio-assistant clone absent, disk 97%).
+Needs: bun run folio-assistant/content/pipeline/qa-sweep.ts
+folio/quantum-observable-universe/mass-theory/ground-state-ordering</li>
+<li>The .md edit is NOT machine-render-validated. Grep battery + expository pass
+only, per the documented fallback.</li>
+<li>check-sidecars flags the Lean file as "MIXED generic + archimedean" (§7c).
+PRE-EXISTING: the file already carried a generic <code>Field R</code> Vieta section
+beside the R-valued readout before this branch. The archimedean half is
+genuinely archimedean (abs, ordering, Real.sqrt), so a split would move two
+lemmas into a new module and break nothing but the module identity the
+content block cites. Left as is, deliberately.</li>
+</ol>
+<p>--- follow-up, coordinator review of PR #5724 ---</p>
+<p>NEAR-MISS, recorded because it is the most reusable thing here. hU is a
+SUFFICIENT condition mistaken for a NECESSARY one. hU only converts the gap
+identity into an inequality between ABSOLUTE values; the conclusion outlives
+it. I was about to "correct" the audit's "1 &#x3C; q &#x3C;~ 1.22" to the hU window
+1.13700 -- which would have replaced a correct number with a wrong one, in an
+audit doc, on the strength of a real measurement of the wrong quantity.</p>
+<p>hU holds          C: 1 &#x3C; q &#x3C; 1.13700    D: 1 &#x3C; q &#x3C; 1.21061
+conclusion holds  C: 1 &#x3C; q &#x3C; 1.22092    D: 1 &#x3C; q &#x3C; 1.57015</p>
+<p>Both pairs are now in the audit table, the PR body and the probe output, so
+nobody has to re-derive which quantity is which.</p>
+<p>SELFTEST DEFECT (fixed on this branch). scripts/lean-overlay-env.sh selftest
+asserted shadowing behaviour only, never coverage, and stayed green while the
+farm held 0 of 2161 QOU oleans. Check (2) cannot catch it structurally: it runs
+lean with LEAN_PATH="$OVL:$BASE_LEAN_PATH", so a module missing from the farm
+resolves from the real root behind it. Measured on the buggy variant with no
+LEAN_EXTRA_ROOTS: (2) prints "ok". Added (3) root completeness and (4) per-root
+reachability, both over an independently computed root list -- a check that
+iterated roots() is blind to a dropped root, since it never appears there. Also
+per-root link counts in init. Verified: fixed 12 ok / 0 FAIL / rc=0; buggy
+variant rc=1 naming the QOU root.</p>
+<p>LEAN_EXTRA_ROOTS WORDING CORRECTED. I called /tmp/ocn-overlay "actively
+harmful" -- true in my worktree, wrong as general guidance. The dropped root is
+always the LAST existing one, so which package it costs depends on the tree: in
+the main clone all three paper build dirs exist and the casualty was
+unital-groebner-bases, leaving both QOU roots intact. In my worktree only the
+QOU package .lake was symlinked in, making QOU last. Honest guidance: unset it
+unless you know what it contains; after the fix it is only ever additive.</p>
+<ul>
+<li><strong>Round 96 (<code>litlfred/qou#8428</code>)</strong>: Advanced in <code>feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1</code> (Commit 1 <code>22d991a251c6bf1bcf86f7ea08f935c2c280b7b3</code>, Commit 2 <code>391eb320415cc99c2e005cd0ffab67710cb6bc1d</code>, probe sha256 <code>94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851</code>).</li>
+</ul>
+<h2>2026-11-29 — closed by the Stability drain (obsolete)</h2>
+<p>Evidence (checked on main 84c93f9fc): Lean work merged (#5724, 2026-08-24). The only open item, the stale in-tree ground-state-ordering.qa.json, can no longer be refreshed by qa-sweep, which writes to test/results/block-qa (qou-6ccl evidence). Items 2 and 3 were left deliberately.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

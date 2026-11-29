@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: rho_f_categorical_probe -- anchor straddle fix BLOCKED behind a float64 drain (17 -&gt; 44 raw floats on any re-run) (qou-9idb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9idb",
+  "dcterms:title": "GAP: rho_f_categorical_probe -- anchor straddle fix BLOCKED behind a float64 drain (17 -> 44 raw floats on any re-run)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T00:39:16Z",
+  "dcterms:modified": "2026-11-29T10:25:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9idb--gap-rho-f-categorical-probe-anchor-straddle-fix-bl.md"
+  },
+  "dcterms:description": "## The straddle (real, and the fix is one line)\n\n`computations/probes/rho_f_categorical_probe.py` is manifest-declared\n**`ideal_muon`** -- a POSITIVE declaration, not a runtime default -- and reads\n`markov-peel-atomic-tr-m.witness.json`, which is **proton**. The anchor-matched\ntwin `markov-peel-atomic-tr-m-muon.witness.json` exists, carries the same six\natoms, and is not read. This is the MIRROR of the tr_m_q_hecke defect\n(PR #5723): muon consumer, proton reference, rather than the other way round.\n\nOne-line fix, verified to work: line 75, point `_peel` at the `-muon` twin.\nMeasured effect on the values: ~7.9e-8, e.g. `tr_M_proton`\n1.06530614425 -> 1.06530622861. Exactly the mu-p gap, as expected.\n\n## Why it cannot land yet\n\nRe-running the producer -- with OR WITHOUT the anchor fix -- takes its witness\nfrom **17 raw float64 fields to 44**, which trips the raw-float64 ratchet as a\nREGRESSION. Measured both ways to be sure the anchor change was not the cause:\n\n    baseline (committed)        17\n    re-run, reference UNCHANGED 44     <-- pre-existing staleness\n    re-run, anchor-FIXED        44     <-- identical; not my edit\n\nThe committed witness is simply old: the current producer emits `true_rho`,\n`delta` and `err_pct` fields that the committed one does not contain at all.\n\nSo the anchor fix is correct and cannot be committed, because committing the\nregenerated witness needs the ratchet green and the ratchet's own rule is \"Fix AT\nTHE PRODUCER. Do not add a file to a baseline, do not --rebaseline, and do not\nhand-edit a number, to make this green.\"\n\n## What the drain actually requires\n\nNot a serialization tidy -- the probe computes in `float` end to end:\n\n    L95   _peel_data[(int(z), int(n))] = float(trm)\n    L134  return float(n)\n    L180  def score(rho_pred: float, true_rho: float | None) -> dict\n    L183  delta = rho_pred - true_rho\n    L184  err_pct = delta / true_rho * 100.0\n\nPer AGENTS.md, \"PROBES ARE NOT EXEMPT\" and a float64 input poisons the result.\nThe fix is to carry `mpmath.mpf` from `float(trm)` onward and serialize via\n`_precision.fmt` -- the same rewrite applied to `rho_k_h3a_gg_trajectory`,\n`native_5_strand_baryon` and `tr_m_q_hecke_seminormal` in PR #5723. Small, but it\nchanges what the probe publishes and deserves its own diff.\n\n## Do BOTH in one change\n\nDraining without the anchor fix leaves the straddle; fixing the anchor without\nthe drain cannot pass the gate. They land together or not at all.\n\n## Progress Update (2026-11-16, PR #8184)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean` (wired into `QOU.lean`, `0` `sorry`, `0` vacuity advisories across all 7 static audits).\n- [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py` and stamped witness `computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c`).\n- [ ] Awaiting merge of PR [`litlfred/qou#8184`](https://github.com/litlfred/qou/pull/8184) (`0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9idb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: rho_f_categorical_probe -- anchor straddle fix BLOCKED behind a float64 drain (17 -&gt; 44 raw floats on any re-run)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9idb--gap-rho-f-categorical-probe-anchor-straddle-fix-bl.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9idb--gap-rho-f-categorical-probe-anchor-straddle-fix-bl.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9idb</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T00:39:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:25:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>The straddle (real, and the fix is one line)</h2>
+<p><code>computations/probes/rho_f_categorical_probe.py</code> is manifest-declared
+<strong><code>ideal_muon</code></strong> -- a POSITIVE declaration, not a runtime default -- and reads
+<code>markov-peel-atomic-tr-m.witness.json</code>, which is <strong>proton</strong>. The anchor-matched
+twin <code>markov-peel-atomic-tr-m-muon.witness.json</code> exists, carries the same six
+atoms, and is not read. This is the MIRROR of the tr_m_q_hecke defect
+(PR #5723): muon consumer, proton reference, rather than the other way round.</p>
+<p>One-line fix, verified to work: line 75, point <code>_peel</code> at the <code>-muon</code> twin.
+Measured effect on the values: ~7.9e-8, e.g. <code>tr_M_proton</code>
+1.06530614425 -> 1.06530622861. Exactly the mu-p gap, as expected.</p>
+<h2>Why it cannot land yet</h2>
+<p>Re-running the producer -- with OR WITHOUT the anchor fix -- takes its witness
+from <strong>17 raw float64 fields to 44</strong>, which trips the raw-float64 ratchet as a
+REGRESSION. Measured both ways to be sure the anchor change was not the cause:</p>
+<pre><code>baseline (committed)        17
+re-run, reference UNCHANGED 44     &#x3C;-- pre-existing staleness
+re-run, anchor-FIXED        44     &#x3C;-- identical; not my edit
+</code></pre>
+<p>The committed witness is simply old: the current producer emits <code>true_rho</code>,
+<code>delta</code> and <code>err_pct</code> fields that the committed one does not contain at all.</p>
+<p>So the anchor fix is correct and cannot be committed, because committing the
+regenerated witness needs the ratchet green and the ratchet's own rule is "Fix AT
+THE PRODUCER. Do not add a file to a baseline, do not --rebaseline, and do not
+hand-edit a number, to make this green."</p>
+<h2>What the drain actually requires</h2>
+<p>Not a serialization tidy -- the probe computes in <code>float</code> end to end:</p>
+<pre><code>L95   _peel_data[(int(z), int(n))] = float(trm)
+L134  return float(n)
+L180  def score(rho_pred: float, true_rho: float | None) -> dict
+L183  delta = rho_pred - true_rho
+L184  err_pct = delta / true_rho * 100.0
+</code></pre>
+<p>Per AGENTS.md, "PROBES ARE NOT EXEMPT" and a float64 input poisons the result.
+The fix is to carry <code>mpmath.mpf</code> from <code>float(trm)</code> onward and serialize via
+<code>_precision.fmt</code> -- the same rewrite applied to <code>rho_k_h3a_gg_trajectory</code>,
+<code>native_5_strand_baryon</code> and <code>tr_m_q_hecke_seminormal</code> in PR #5723. Small, but it
+changes what the probe publishes and deserves its own diff.</p>
+<h2>Do BOTH in one change</h2>
+<p>Draining without the anchor fix leaves the straddle; fixing the anchor without
+the drain cannot pass the gate. They land together or not at all.</p>
+<h2>Progress Update (2026-11-16, PR #8184)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py</code> and stamped witness <code>computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

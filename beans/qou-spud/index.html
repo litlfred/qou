@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three more dated banners in prose, surfaced by the 360-block hygiene re-sweep (qou-spud)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-spud",
+  "dcterms:title": "Three more dated banners in prose, surfaced by the 360-block hygiene re-sweep",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T21:07:21Z",
+  "dcterms:modified": "2026-08-24T21:18:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spud--three-more-dated-banners-in-prose-surfaced-by-the.md"
+  },
+  "dcterms:description": "Surfaced 2026-08-24 by re-sweeping the 360 blocks whose\n`uses-editorial-hygiene: warn` the folio-assistant fix\n(`folio-assistant-ckpe`) made obsolete. Re-running every script criterion at\nits current version cleared 360 warns and 57 other stale verdicts, and left\n**three** blocks newly failing `voice-author-notes-pollution` — dated banners\nsitting in published prose (§4d says `authorNotes`). All three predate this\nwork; nothing had re-run the checker that says so.\n\nSame class as the two fixed under `qou-h1p7`, and the same trap: **none is a\nmechanical banner strip.** Each carries substance a reader needs, and only the\ndated/versioning wrapper belongs in `authorNotes`.\n\n## 1. `rem:bar-involution-c5-algebraic-identities`\n\n`...md:3` — `**Corrected 2026-08-09.** The second factor is **not** $1/z$.`\n\nThe substance is a live warning against a specific conflation: under production\nconvention D, `1/z = (q^2+1)/q^3 = 1.632151991505175166202` at `q_0`, whereas\n`q^{1/2} + q^{-1/2} = 2.0027...` is the reciprocal of the **excised** convention\nC — a Temperley-Lieb loop parameter at half-argument, not a Markov parameter of\nthe Hecke generator. Keep all of that. What is `authorNotes` material is the\nclause about how the error hid (\"written as `1/z = ...` this identity escaped\nevery search for the convention-C formula\") and the date.\n\n## 2. `prop:qbeta-canonical-markov-weights-explicit-instance`\n\n`...md:11` — the date is a parenthetical inside a scope statement that is\nentirely reader-facing: this instance is built on `z(q) = 1/(q^{1/2}+q^{-1/2})`,\nthe excised convention C, it exists to show the class is non-empty, and nothing\ndownstream reads its `z` as the paper's. Only \"(owner ruling 2026-08-09)\" trips\nP4. Cheapest of the three: name the convention without the date.\n\n## 3. `rem:qou-motivic-galois-instance-verification`\n\n`...md:12` — `- **Lean status (2026-08-23): there is no instance.**`\n\nLoad-bearing: the block previously asserted a Lean instance discharging\n`def:motivic-galois-character` for the QOU substrate, and all three parts of\nthat claim have been false since 2026-08-12 — the `.lean` file was deleted (it\nlaundered the perpetual obstruction through a bare `axiom`) and\n`almost_everywhere_nontrivial` was removed from `MotivicGaloisCharacter` the\nsame day. A reader must not be left thinking the instance exists. Keep the\nfact; move \"This bullet used to read ...\" to `authorNotes`.\n\n## Why a bean and not a drive-by\n\nEach edit has to preserve a correction whose wording matters, and item 3\ntouches what the block claims about Lean. That is authoring, not lint. The\nsweep is committed with the three failures **recorded rather than hidden** —\nwhich is the point of `qou-h1p7`: a stale `pass` is worse than a visible fail.\n\n---\n\n## RESOLVED 2026-08-24 — all three, substance kept, versioning moved\n\n* **`rem:bar-involution-c5-algebraic-identities`** — the \"Corrected 2026-08-09\"\n  wrapper and the \"escaped every search\" clause are now an `authorNotes`\n  entry. The prose keeps everything a reader needs: that the second factor is\n  **not** `1/z`, both numbers that separate them (`1/z = 1.632151991505175166202`\n  under D against `q^{1/2}+q^{-1/2} = 2.0027...`), that the latter is the\n  reciprocal of the excised convention C and a Temperley-Lieb loop parameter at\n  half-argument rather than a Markov parameter of the Hecke generator, and that\n  identifying the two is what the notation register forbids.\n* **`prop:qbeta-canonical-markov-weights-explicit-instance`** — only the\n  parenthetical date tripped P4. Removed; an `authorNotes` entry records the\n  ruling and, more usefully, why the instance is **deliberately** left on\n  convention C: it exists to witness that `CanonicalMarkovWeightsH3` is\n  inhabitable, so rebuilding it on the production `z` would be a different\n  construction rather than a correction.\n* **`rem:qou-motivic-galois-instance-verification`** — the bullet is now\n  present-tense fact: `MotivicGaloisCharacter` carries one field,\n  `frobenius_at`, nothing in the Lake tree supplies it for the QOU substrate,\n  and `def:motivic-galois-character` is therefore not discharged. The design\n  reason survives too — `almost_everywhere_nontrivial` was removed because\n  encoding it as a class field forced every instance either to prove it or to\n  launder the perpetual obstruction through a bare `axiom`. No new\n  `authorNotes` needed: the block's 2026-08-23 entry already records the\n  correction verbatim.\n\n`voice-author-notes-pollution` passes on all three.\n\n## What is left on them is not mine and not live\n\nTwo stale AGENT verdicts quoting prose these edits deleted —\n`trap-meta-commentary` (2026-08-15) on the first and `trap-superlative`\n(2026-08-22) on the third. Verified by grepping each verdict's own quoted\nstring against the current `.md`: 0 matches. A script sweep cannot clear an\nagent verdict, so both will keep presenting as current until an agent\nre-adjudicates. Opened as `qou-4sdp` — it is now three instances, which is a\nclass rather than an oddity."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-spud/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Three more dated banners in prose, surfaced by the 360-block hygiene re-sweep</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spud--three-more-dated-banners-in-prose-surfaced-by-the.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-spud--three-more-dated-banners-in-prose-surfaced-by-the.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-spud</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-24T21:07:21Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-24T21:18:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Surfaced 2026-08-24 by re-sweeping the 360 blocks whose
+<code>uses-editorial-hygiene: warn</code> the folio-assistant fix
+(<code>folio-assistant-ckpe</code>) made obsolete. Re-running every script criterion at
+its current version cleared 360 warns and 57 other stale verdicts, and left
+<strong>three</strong> blocks newly failing <code>voice-author-notes-pollution</code> — dated banners
+sitting in published prose (§4d says <code>authorNotes</code>). All three predate this
+work; nothing had re-run the checker that says so.</p>
+<p>Same class as the two fixed under <code>qou-h1p7</code>, and the same trap: <strong>none is a
+mechanical banner strip.</strong> Each carries substance a reader needs, and only the
+dated/versioning wrapper belongs in <code>authorNotes</code>.</p>
+<h2>1. <code>rem:bar-involution-c5-algebraic-identities</code></h2>
+<p><code>...md:3</code> — <code>**Corrected 2026-08-09.** The second factor is **not** $1/z$.</code></p>
+<p>The substance is a live warning against a specific conflation: under production
+convention D, <code>1/z = (q^2+1)/q^3 = 1.632151991505175166202</code> at <code>q_0</code>, whereas
+<code>q^{1/2} + q^{-1/2} = 2.0027...</code> is the reciprocal of the <strong>excised</strong> convention
+C — a Temperley-Lieb loop parameter at half-argument, not a Markov parameter of
+the Hecke generator. Keep all of that. What is <code>authorNotes</code> material is the
+clause about how the error hid ("written as <code>1/z = ...</code> this identity escaped
+every search for the convention-C formula") and the date.</p>
+<h2>2. <code>prop:qbeta-canonical-markov-weights-explicit-instance</code></h2>
+<p><code>...md:11</code> — the date is a parenthetical inside a scope statement that is
+entirely reader-facing: this instance is built on <code>z(q) = 1/(q^{1/2}+q^{-1/2})</code>,
+the excised convention C, it exists to show the class is non-empty, and nothing
+downstream reads its <code>z</code> as the paper's. Only "(owner ruling 2026-08-09)" trips
+P4. Cheapest of the three: name the convention without the date.</p>
+<h2>3. <code>rem:qou-motivic-galois-instance-verification</code></h2>
+<p><code>...md:12</code> — <code>- **Lean status (2026-08-23): there is no instance.**</code></p>
+<p>Load-bearing: the block previously asserted a Lean instance discharging
+<code>def:motivic-galois-character</code> for the QOU substrate, and all three parts of
+that claim have been false since 2026-08-12 — the <code>.lean</code> file was deleted (it
+laundered the perpetual obstruction through a bare <code>axiom</code>) and
+<code>almost_everywhere_nontrivial</code> was removed from <code>MotivicGaloisCharacter</code> the
+same day. A reader must not be left thinking the instance exists. Keep the
+fact; move "This bullet used to read ..." to <code>authorNotes</code>.</p>
+<h2>Why a bean and not a drive-by</h2>
+<p>Each edit has to preserve a correction whose wording matters, and item 3
+touches what the block claims about Lean. That is authoring, not lint. The
+sweep is committed with the three failures <strong>recorded rather than hidden</strong> —
+which is the point of <code>qou-h1p7</code>: a stale <code>pass</code> is worse than a visible fail.</p>
+<hr>
+<h2>RESOLVED 2026-08-24 — all three, substance kept, versioning moved</h2>
+<ul>
+<li><strong><code>rem:bar-involution-c5-algebraic-identities</code></strong> — the "Corrected 2026-08-09"
+wrapper and the "escaped every search" clause are now an <code>authorNotes</code>
+entry. The prose keeps everything a reader needs: that the second factor is
+<strong>not</strong> <code>1/z</code>, both numbers that separate them (<code>1/z = 1.632151991505175166202</code>
+under D against <code>q^{1/2}+q^{-1/2} = 2.0027...</code>), that the latter is the
+reciprocal of the excised convention C and a Temperley-Lieb loop parameter at
+half-argument rather than a Markov parameter of the Hecke generator, and that
+identifying the two is what the notation register forbids.</li>
+<li><strong><code>prop:qbeta-canonical-markov-weights-explicit-instance</code></strong> — only the
+parenthetical date tripped P4. Removed; an <code>authorNotes</code> entry records the
+ruling and, more usefully, why the instance is <strong>deliberately</strong> left on
+convention C: it exists to witness that <code>CanonicalMarkovWeightsH3</code> is
+inhabitable, so rebuilding it on the production <code>z</code> would be a different
+construction rather than a correction.</li>
+<li><strong><code>rem:qou-motivic-galois-instance-verification</code></strong> — the bullet is now
+present-tense fact: <code>MotivicGaloisCharacter</code> carries one field,
+<code>frobenius_at</code>, nothing in the Lake tree supplies it for the QOU substrate,
+and <code>def:motivic-galois-character</code> is therefore not discharged. The design
+reason survives too — <code>almost_everywhere_nontrivial</code> was removed because
+encoding it as a class field forced every instance either to prove it or to
+launder the perpetual obstruction through a bare <code>axiom</code>. No new
+<code>authorNotes</code> needed: the block's 2026-08-23 entry already records the
+correction verbatim.</li>
+</ul>
+<p><code>voice-author-notes-pollution</code> passes on all three.</p>
+<h2>What is left on them is not mine and not live</h2>
+<p>Two stale AGENT verdicts quoting prose these edits deleted —
+<code>trap-meta-commentary</code> (2026-08-15) on the first and <code>trap-superlative</code>
+(2026-08-22) on the third. Verified by grepping each verdict's own quoted
+string against the current <code>.md</code>: 0 matches. A script sweep cannot clear an
+agent verdict, so both will keep presenting as current until an agent
+re-adjudicates. Opened as <code>qou-4sdp</code> — it is now three instances, which is a
+class rather than an oddity.</p>
+
+</section>
+</body>
+</html>

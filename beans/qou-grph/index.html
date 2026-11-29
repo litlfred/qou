@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction (qou-grph)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-grph",
+  "dcterms:title": "qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-29T16:10:00Z",
+  "dcterms:modified": "2026-11-29T10:23:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-grph--qa-staleness-never-computes-the-graph-hash.md"
+  },
+  "dcterms:description": "Found while draining `qou-g7z6`. Running `qa-sweep` over the\n`mass-endomorphism` chapter moved the detangler family the WRONG way —\n279 stale occurrences before, **1,134** after — while everything else\nimproved by 1,742. The regression is not a regression; it is a detector\nthat cannot report these criteria fresh under any circumstances.\n\n## The mechanism, confirmed end to end\n\n1. Nine criteria declare `also_invalidated_by: [\"graph\"]` —\n   `detangler-no-forward-ref`, `-section-band`, `-no-xchapter-fwd`,\n   `-archimedean-wall`, `-block-tanglement`, `-graph-energy`,\n   `-topic-coherence`, `-no-dependency-cycle`, and\n   `foreshadows-point-forward`.\n2. `freshnessKeys(def)` returns `depends_on ∪ also_invalidated_by`, so\n   for these it includes `\"graph\"`.\n3. **`qa-sweep.ts` computes it**: imports `usesGraphHash` (line 129),\n   calls it once for the walk root (line 286), and for\n   `freshnessKeys(def).includes(\"graph\")` writes the extra key into the\n   entry's `field_hash` (lines 388–393). Verified on disk — a swept\n   detangler entry carries\n   `field_hash: {md, ts, lean, lean_statement, graph: \"8dc1e98508e1\"}`.\n4. **`qa-staleness.ts` does not.** The string `graph` appears in that\n   file **zero times**. It builds `const current = hashBlockFiles({md,\n   ts, lean})`, with no `graph` key, and calls\n   `summariseFreshness(report, current)`.\n5. `entryIsFresh` then iterates `k = \"graph\"` and hits\n\n       if (expected && !actual) return false; // file removed since audit\n\n   `expected` is the hash the sweep just wrote; `actual` is `undefined`.\n   Every such entry is read as *\"the file was removed since the audit\"*.\n\n**9 criteria × 126 blocks = 1,134**, which is exactly the post-sweep count\nmeasured. The arithmetic closes.\n\n## Consequences\n\n- **The detangler bucket cannot be drained by any number of sweeps.** A\n  freshly-written, correct verdict is reported stale immediately.\n- **Its count is not a backlog signal.** Any \"N stale\" figure for this\n  chapter is inflated by 1,134 and always will be; a corpus-wide figure is\n  inflated by 9 × (number of blocks).\n- A reader comparing before/after a sweep sees the detangler family\n  quadruple and reasonably concludes the sweep broke something. It did\n  not: spot-checked at the entry, `detangler-no-forward-ref` moved\n  `fail -> pass` on a genuine re-evaluation and `foreshadows-point-forward`\n  went from ABSENT to a real `n/a`.\n\n## The fix, and where it has to land\n\n`qa-staleness.ts` should mirror what `qa-sweep.ts` already does: import\n`usesGraphHash` from `./uses-graph-hash`, compute it once for the walk\nroot, and include `graph` in the `current` field-hash it passes to\n`summariseFreshness`. A few lines, and the two tools then agree.\n\n**It cannot be done from this repo.** `folio-assistant/` here is a symlink\nto a sibling checkout and is gitignored (`.gitignore:10`); the file lives\nin `litlfred/folio-assistant`, which is outside this session's repo scope.\nWhoever picks this up needs that repo attached.\n\n**Do not \"fix\" it on the qou side** by hand-editing sidecars, dropping the\n`graph` key from entries, or removing `also_invalidated_by: [\"graph\"]` from\nthe registry. The graph dependency is correct — a detangler verdict really\nis invalidated when the `uses[]` graph changes, which is why the sweep\nrecords it. The defect is only that the *other* tool never learned to\ncompute it.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-grph/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-grph--qa-staleness-never-computes-the-graph-hash.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-grph--qa-staleness-never-computes-the-graph-hash.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-grph</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T16:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:20Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while draining <code>qou-g7z6</code>. Running <code>qa-sweep</code> over the
+<code>mass-endomorphism</code> chapter moved the detangler family the WRONG way —
+279 stale occurrences before, <strong>1,134</strong> after — while everything else
+improved by 1,742. The regression is not a regression; it is a detector
+that cannot report these criteria fresh under any circumstances.</p>
+<h2>The mechanism, confirmed end to end</h2>
+<ol>
+<li>
+<p>Nine criteria declare <code>also_invalidated_by: ["graph"]</code> —
+<code>detangler-no-forward-ref</code>, <code>-section-band</code>, <code>-no-xchapter-fwd</code>,
+<code>-archimedean-wall</code>, <code>-block-tanglement</code>, <code>-graph-energy</code>,
+<code>-topic-coherence</code>, <code>-no-dependency-cycle</code>, and
+<code>foreshadows-point-forward</code>.</p>
+</li>
+<li>
+<p><code>freshnessKeys(def)</code> returns <code>depends_on ∪ also_invalidated_by</code>, so
+for these it includes <code>"graph"</code>.</p>
+</li>
+<li>
+<p><strong><code>qa-sweep.ts</code> computes it</strong>: imports <code>usesGraphHash</code> (line 129),
+calls it once for the walk root (line 286), and for
+<code>freshnessKeys(def).includes("graph")</code> writes the extra key into the
+entry's <code>field_hash</code> (lines 388–393). Verified on disk — a swept
+detangler entry carries
+<code>field_hash: {md, ts, lean, lean_statement, graph: "8dc1e98508e1"}</code>.</p>
+</li>
+<li>
+<p><strong><code>qa-staleness.ts</code> does not.</strong> The string <code>graph</code> appears in that
+file <strong>zero times</strong>. It builds <code>const current = hashBlockFiles({md, ts, lean})</code>, with no <code>graph</code> key, and calls
+<code>summariseFreshness(report, current)</code>.</p>
+</li>
+<li>
+<p><code>entryIsFresh</code> then iterates <code>k = "graph"</code> and hits</p>
+<pre><code>if (expected &#x26;&#x26; !actual) return false; // file removed since audit
+</code></pre>
+<p><code>expected</code> is the hash the sweep just wrote; <code>actual</code> is <code>undefined</code>.
+Every such entry is read as <em>"the file was removed since the audit"</em>.</p>
+</li>
+</ol>
+<p><strong>9 criteria × 126 blocks = 1,134</strong>, which is exactly the post-sweep count
+measured. The arithmetic closes.</p>
+<h2>Consequences</h2>
+<ul>
+<li><strong>The detangler bucket cannot be drained by any number of sweeps.</strong> A
+freshly-written, correct verdict is reported stale immediately.</li>
+<li><strong>Its count is not a backlog signal.</strong> Any "N stale" figure for this
+chapter is inflated by 1,134 and always will be; a corpus-wide figure is
+inflated by 9 × (number of blocks).</li>
+<li>A reader comparing before/after a sweep sees the detangler family
+quadruple and reasonably concludes the sweep broke something. It did
+not: spot-checked at the entry, <code>detangler-no-forward-ref</code> moved
+<code>fail -> pass</code> on a genuine re-evaluation and <code>foreshadows-point-forward</code>
+went from ABSENT to a real <code>n/a</code>.</li>
+</ul>
+<h2>The fix, and where it has to land</h2>
+<p><code>qa-staleness.ts</code> should mirror what <code>qa-sweep.ts</code> already does: import
+<code>usesGraphHash</code> from <code>./uses-graph-hash</code>, compute it once for the walk
+root, and include <code>graph</code> in the <code>current</code> field-hash it passes to
+<code>summariseFreshness</code>. A few lines, and the two tools then agree.</p>
+<p><strong>It cannot be done from this repo.</strong> <code>folio-assistant/</code> here is a symlink
+to a sibling checkout and is gitignored (<code>.gitignore:10</code>); the file lives
+in <code>litlfred/folio-assistant</code>, which is outside this session's repo scope.
+Whoever picks this up needs that repo attached.</p>
+<p><strong>Do not "fix" it on the qou side</strong> by hand-editing sidecars, dropping the
+<code>graph</code> key from entries, or removing <code>also_invalidated_by: ["graph"]</code> from
+the registry. The graph dependency is correct — a detangler verdict really
+is invalidated when the <code>uses[]</code> graph changes, which is why the sweep
+records it. The defect is only that the <em>other</em> tool never learned to
+compute it.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

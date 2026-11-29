@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2 binding: prove the no-saturation-peak invariant for the additive per-bond chain (upgrade probe_collective_binding_residual's near-proof to Lean) (qou-x66y)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x66y",
+  "dcterms:title": "L2 binding: prove the no-saturation-peak invariant for the additive per-bond chain (upgrade probe_collective_binding_residual's near-proof to Lean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T10:10:00Z",
+  "dcterms:modified": "2026-08-11T10:10:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x66y--l2-binding-prove-the-no-saturation-peak-invariant.md"
+  },
+  "dcterms:description": "## DONE (2026-08-11) — proved, and the exclusion bites\n\n`computations/probe_collective_binding_residual.py` argued at \"near-proof level\"\nthat the additive per-bond chain has \"no mechanism to produce a saturation PEAK\".\nThat argument narrows the whole collective-binding search, but AGENTS.md\n§\"Before declaring refuted\" allows a scope-(b) exclusion only on a **proved**\ninvariant. It was not proved. Now it is.\n\n`QOU/MassTheory/ChainBindingNoSaturationPeak.lean` (sorry-free, 3 theorems):\n\n* `chainPerNucleon_eq_hyperbola` — along any isobaric chain (`d = N − Z` fixed),\n  `B_sym(A)/A = c₁ + c₂/A` **exactly**, with\n  `c₁ = α(L_pp+L_nn)/2` **independent of `d`** and all the `d`-dependence in `c₂`.\n  An identity, discharged by `ring`.\n* `hyperbola_no_interior_max` — `c₁ + c₂/A` is monotone on `A > 0`, so never\n  exceeds both neighbours.\n* `chain_no_saturation_peak` — hence no saturation peak, for **any** `α`,\n  per-bond constants, or isospin excess.\n\nThe `d`-independence of `c₁` is what makes it a real exclusion rather than an\nartifact of looking along `N = Z`: every isobaric chain is a hyperbola with the\n*same* asymptote.\n\n### Measured, not asserted (`chain_binding_hyperbola_no_peak_probe.py`, exit 0)\n\n* Production `B_sym` **is** the hyperbola: worst |diff| **4.44e-16** over\n  2H/4He/6Li/12C/16O/24Mg/40Ca. So the theorem is about the right object, not an\n  idealization of it.\n* Measured `B_AME/A` peaks at **⁵⁶Fe, 8.7904 MeV** — interior, as required.\n* Chain asymptote **c₁ = 2.9242 MeV/nucleon**: the chain is **3.01× low even at\n  its own A→∞ limit**.\n\nThat last number sharpens the standing framing. The missing collective term is\nnot only responsible for the *shape* (the peak) but for ~2/3 of the *magnitude* —\nthe chain cannot reach the plateau even asymptotically.\n\n### Scope\n\nScope-(b), narrow. Excludes additive per-bond-type sums with constants fixed\nalong an isobaric chain **as the source of the peak**. Does NOT exclude the chain\nas an additive contribution (AGENTS.md permanence principle 1 — an inaccurate\ntotal does not invalidate a proved per-bond factor), nor `A`-dependent per-bond\nconstants, nor say anything about the magnitude of the missing term. Nothing\nfitted; the Δ_λ \"no seventh ansatz\" gate untouched.\n\n## Step (D) scoped (2026-08-11) — and materially weakened\n\nMeasured both Plancherel expectations directly, k=3..12:\n\n| k | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n|---|---|---|---|---|---|---|---|----|----|----|\n| a/b | 4.00 | 2.20 | 2.17 | 2.21 | 2.11 | 2.07 | 2.06 | 2.07 | 2.06 | 2.04 |\n\nwith `a = w_std = 𝔼[f^{λ/(2,1)}]`, `b = 𝔼[f^{λ/(3)}]`. The ratio converges to\n**2 = f^{(2,1)}/f^{(3)}**, consistent with `f^{λ/μ} ≈ f^λ·f^μ/|S₃|` for\nPlancherel-typical λ.\n\n**(D) is NOT the cheap sub-goal the script implies.** It is *false pointwise*: at\na single-row `λ = (k)`, `f^{λ/(3)} = 1` while `f^{λ/(2,1)} = 0`. So no\ntableau-by-tableau argument can give it — it is genuinely measure-theoretic, and\nthat is exactly the Mathlib gap `LevelSelectionLogarithmic.lean` names.\n\n**But sharp (D) is not needed.** `cube_moment_le_of_ratio_bound` (sorry-free):\nfor **any** `ε > 0`, `ε·b ≤ a` gives `a ≥ (ε/(2(1+ε)))·T`. Since `T` is\nsuper-exponential by `sum_sq_pow_three_le`, so is `a` — the constant is\nirrelevant to the growth conclusion. Sharp (D) is `ε = 1` giving `T/4`; `ε = 1/100`\nwould do just as well.\n\nSo the target for the literature is **\"a ≥ εb for some explicit ε > 0\"**, not\n`a ≥ b`, with a measured margin of >2×.\n\n### Literature (answering \"need lit?\": yes, for (D))\n\nThe regime is *fixed μ, |λ| → ∞*, which is the studied one:\n- Morales–Pak–Panova, *Asymptotics of the number of standard Young tableaux of\n  skew shape*, arXiv:1610.07561 — \"no multiplicative formula for `f^{λ/μ}`;\n  asymptotics known for few special families and **for fixed μ**\".\n- Morales–Pak–Panova, *Asymptotics for skew standard Young tableaux via bounds\n  for characters*, arXiv:1710.05652 — character-bound route, the one that would\n  give explicit constants.\n- Biane / Śniady (asymptotic factorization, normalized characters) — the\n  machinery behind both.\n\n**Caveat for the Lean.** An asymptotic theorem plus a finite check (k≤12) leaves\na gap in the middle. What closes it is an *explicit-constant* bound valid for all\nk ≥ some k₀ small enough to meet the finite check — which is why the\n`ε`-weakening above matters: it is far easier to get a crude explicit constant\nthan a sharp asymptotic.\n\n## CORRECTION (2026-08-11) — the lit recommendation was wrong; the corpus already reduced (D)\n\nI recommended pulling Morales–Pak–Panova for step (D). **Not needed.**\n`docs/audits/2026-07-18-deltalambda-D-reduction-content-covariance.md` already\nreduces (D) rigorously, and more cleanly than the skew-asymptotics route:\n\n    f^{λ/(2,1)} = (f^λ − χ₃)/3 ,   f^{λ/(3)} = (f^λ + 3χ₂ + 2χ₃)/6\n    T₂ = 0 exactly (conjugation)\n    (D) ⟺ 4·T₃ ≤ T₁ ⟸ T₃ ≤ 0 ⟺ Cov_Planch(f^λ, Σ_□c(□)²) ≤ 0\n\nvia `S_k` characters + the Jucys–Murphy content formula. Every step an identity.\n\n**Independent cross-validation.** Recomputing `ε = 2(1−c)/(1+2c)` from the\n*character* route reproduces the ratios I had measured by *direct skew-tableau*\nenumeration, digit for digit: 4.0000, 2.2000, 2.1702, 2.2070, 2.1115, 2.0697,\n2.0649, 2.0703, 2.0578, 2.0435 (k=3..12). Two independent routes agreeing\nconfirms the audit's identities.\n\n**And the covariance inequality is more than is needed.** Combining the audit's\nreduction with `cube_moment_le_of_ratio_bound`: any `c < 1` with `T₃ ≤ c·T₁`\ngives `ε = 2(1−c)/(1+2c) > 0`, which is all the growth conclusion consumes.\nBridge proved sorry-free as `ratio_bound_of_T3_le`.\n\nSlack: measured `T₃/T₁` runs **−0.200 → −0.007** (k=3..12) against a requirement\nof merely `< 1`. Two orders of magnitude at k=12.\n\n**What is actually left.** The trivial character bound `|χ^λ(3-cycle)| ≤ f^λ`\nalready gives `T₃ ≤ T₁`; only a *quantitative* gap below 1 is missing. The\nextremal shapes cannot obstruct it: `λ=(k)` and `λ=(1ᵏ)` are the only ones\nattaining ratio 1 (checked: the JM formula gives exactly 1 at `λ=(k)`), and they\nhave `f^λ = 1`, contributing `±1` against a super-exponential `T₁`. So the\nremaining step is a finite/extremal estimate, not a covariance theorem and not a\nliterature import.\n\n## The explicit c < 1 (2026-08-11) — one combinatorial claim from closing (D)\n\n`ratio_bound_of_T3_le` needs `T₃ ≤ c·T₁` with `c < 1`. The **extremal split**\nsupplies it, and the key realisation is that `c` may depend on `k`: `T₁` is\nsuper-exponential, so a polynomially-decaying margin is absorbed without loss.\n\nOnly two shapes reach `r(λ) = χ^λ(3-cycle)/f^λ = 1` — the single row `(k)` and\nsingle column `(1ᵏ)` — and **both have `f^λ = 1`**, so they contribute mass `M = 2`\nagainst a super-exponential `T₁`. Off them, `r` is maximised at `(k−1,1)` with\n\n    ρ = 1 − 3/(k−1)     exactly\n\n(the `Σ_□c(□)²` gap against the single row is exactly `(k−1)² − 1`). Verified\nk=4..13 in `computations/probes/wstd_extremal_split_probe.py` (exit 0), which also\ncross-checks the character route against direct skew-tableau enumeration.\n\nLean (sorry-free): `T3_lt_of_extremal_split`, `T3_le_explicit_c` — any `ρ < 1` and\n`M < T₁` give `T₃ < T₁` with explicit `c`. Chains into `ratio_bound_of_T3_le`\n(`ε = 2(1−c)/(1+2c) ≍ 4/(3(k−1))`) then `cube_moment_le_of_ratio_bound`.\n\n### The one remaining input\n\nThat `Σ_□ c(□)²` is **maximised over non-extremal shapes at `(k−1,1)`**. Verified\nto k=13; **not proved**. This is a statement about content sums of partitions —\nfar weaker and more tractable than the covariance inequality the audit reduced\n(D) to, and it needs no Plancherel measure at all.\n\n### Chain status\n\n| step | status |\n|---|---|\n| (A) branching identity | corpus, exact |\n| (B) Plancherel identity, `T₂ = 0` | corpus, exact |\n| (C) cube-moment bound | **Lean, sorry-free** (`sum_sq_pow_three_le`) |\n| (D) transfer | reduced to `C₂`-maximality; algebra **Lean, sorry-free** |\n| RSK/Burnside `Σ(f^λ)² = k!` | open (`RSKBurnsideTarget.lean`) |\n| `TowerGeometricLowerBound` instance | still none |\n\nThe \"multi-session Mathlib build\" estimate now looks like two concrete\ncombinatorial lemmas, not an infrastructure programme."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-x66y/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>L2 binding: prove the no-saturation-peak invariant for the additive per-bond chain (upgrade probe_collective_binding_residual's near-proof to Lean)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x66y--l2-binding-prove-the-no-saturation-peak-invariant.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x66y--l2-binding-prove-the-no-saturation-peak-invariant.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-x66y</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-11T10:10:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-11T10:10:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>DONE (2026-08-11) — proved, and the exclusion bites</h2>
+<p><code>computations/probe_collective_binding_residual.py</code> argued at "near-proof level"
+that the additive per-bond chain has "no mechanism to produce a saturation PEAK".
+That argument narrows the whole collective-binding search, but AGENTS.md
+§"Before declaring refuted" allows a scope-(b) exclusion only on a <strong>proved</strong>
+invariant. It was not proved. Now it is.</p>
+<p><code>QOU/MassTheory/ChainBindingNoSaturationPeak.lean</code> (sorry-free, 3 theorems):</p>
+<ul>
+<li><code>chainPerNucleon_eq_hyperbola</code> — along any isobaric chain (<code>d = N − Z</code> fixed),
+<code>B_sym(A)/A = c₁ + c₂/A</code> <strong>exactly</strong>, with
+<code>c₁ = α(L_pp+L_nn)/2</code> <strong>independent of <code>d</code></strong> and all the <code>d</code>-dependence in <code>c₂</code>.
+An identity, discharged by <code>ring</code>.</li>
+<li><code>hyperbola_no_interior_max</code> — <code>c₁ + c₂/A</code> is monotone on <code>A > 0</code>, so never
+exceeds both neighbours.</li>
+<li><code>chain_no_saturation_peak</code> — hence no saturation peak, for <strong>any</strong> <code>α</code>,
+per-bond constants, or isospin excess.</li>
+</ul>
+<p>The <code>d</code>-independence of <code>c₁</code> is what makes it a real exclusion rather than an
+artifact of looking along <code>N = Z</code>: every isobaric chain is a hyperbola with the
+<em>same</em> asymptote.</p>
+<h3>Measured, not asserted (<code>chain_binding_hyperbola_no_peak_probe.py</code>, exit 0)</h3>
+<ul>
+<li>Production <code>B_sym</code> <strong>is</strong> the hyperbola: worst |diff| <strong>4.44e-16</strong> over
+2H/4He/6Li/12C/16O/24Mg/40Ca. So the theorem is about the right object, not an
+idealization of it.</li>
+<li>Measured <code>B_AME/A</code> peaks at <strong>⁵⁶Fe, 8.7904 MeV</strong> — interior, as required.</li>
+<li>Chain asymptote <strong>c₁ = 2.9242 MeV/nucleon</strong>: the chain is <strong>3.01× low even at
+its own A→∞ limit</strong>.</li>
+</ul>
+<p>That last number sharpens the standing framing. The missing collective term is
+not only responsible for the <em>shape</em> (the peak) but for ~2/3 of the <em>magnitude</em> —
+the chain cannot reach the plateau even asymptotically.</p>
+<h3>Scope</h3>
+<p>Scope-(b), narrow. Excludes additive per-bond-type sums with constants fixed
+along an isobaric chain <strong>as the source of the peak</strong>. Does NOT exclude the chain
+as an additive contribution (AGENTS.md permanence principle 1 — an inaccurate
+total does not invalidate a proved per-bond factor), nor <code>A</code>-dependent per-bond
+constants, nor say anything about the magnitude of the missing term. Nothing
+fitted; the Δ_λ "no seventh ansatz" gate untouched.</p>
+<h2>Step (D) scoped (2026-08-11) — and materially weakened</h2>
+<p>Measured both Plancherel expectations directly, k=3..12:</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a/b</td>
+<td>4.00</td>
+<td>2.20</td>
+<td>2.17</td>
+<td>2.21</td>
+<td>2.11</td>
+<td>2.07</td>
+<td>2.06</td>
+<td>2.07</td>
+<td>2.06</td>
+<td>2.04</td>
+</tr>
+</tbody>
+</table>
+<p>with <code>a = w_std = 𝔼[f^{λ/(2,1)}]</code>, <code>b = 𝔼[f^{λ/(3)}]</code>. The ratio converges to
+<strong>2 = f^{(2,1)}/f^{(3)}</strong>, consistent with <code>f^{λ/μ} ≈ f^λ·f^μ/|S₃|</code> for
+Plancherel-typical λ.</p>
+<p><strong>(D) is NOT the cheap sub-goal the script implies.</strong> It is <em>false pointwise</em>: at
+a single-row <code>λ = (k)</code>, <code>f^{λ/(3)} = 1</code> while <code>f^{λ/(2,1)} = 0</code>. So no
+tableau-by-tableau argument can give it — it is genuinely measure-theoretic, and
+that is exactly the Mathlib gap <code>LevelSelectionLogarithmic.lean</code> names.</p>
+<p><strong>But sharp (D) is not needed.</strong> <code>cube_moment_le_of_ratio_bound</code> (sorry-free):
+for <strong>any</strong> <code>ε > 0</code>, <code>ε·b ≤ a</code> gives <code>a ≥ (ε/(2(1+ε)))·T</code>. Since <code>T</code> is
+super-exponential by <code>sum_sq_pow_three_le</code>, so is <code>a</code> — the constant is
+irrelevant to the growth conclusion. Sharp (D) is <code>ε = 1</code> giving <code>T/4</code>; <code>ε = 1/100</code>
+would do just as well.</p>
+<p>So the target for the literature is <strong>"a ≥ εb for some explicit ε > 0"</strong>, not
+<code>a ≥ b</code>, with a measured margin of >2×.</p>
+<h3>Literature (answering "need lit?": yes, for (D))</h3>
+<p>The regime is <em>fixed μ, |λ| → ∞</em>, which is the studied one:</p>
+<ul>
+<li>Morales–Pak–Panova, <em>Asymptotics of the number of standard Young tableaux of
+skew shape</em>, arXiv:1610.07561 — "no multiplicative formula for <code>f^{λ/μ}</code>;
+asymptotics known for few special families and <strong>for fixed μ</strong>".</li>
+<li>Morales–Pak–Panova, <em>Asymptotics for skew standard Young tableaux via bounds
+for characters</em>, arXiv:1710.05652 — character-bound route, the one that would
+give explicit constants.</li>
+<li>Biane / Śniady (asymptotic factorization, normalized characters) — the
+machinery behind both.</li>
+</ul>
+<p><strong>Caveat for the Lean.</strong> An asymptotic theorem plus a finite check (k≤12) leaves
+a gap in the middle. What closes it is an <em>explicit-constant</em> bound valid for all
+k ≥ some k₀ small enough to meet the finite check — which is why the
+<code>ε</code>-weakening above matters: it is far easier to get a crude explicit constant
+than a sharp asymptotic.</p>
+<h2>CORRECTION (2026-08-11) — the lit recommendation was wrong; the corpus already reduced (D)</h2>
+<p>I recommended pulling Morales–Pak–Panova for step (D). <strong>Not needed.</strong>
+<code>docs/audits/2026-07-18-deltalambda-D-reduction-content-covariance.md</code> already
+reduces (D) rigorously, and more cleanly than the skew-asymptotics route:</p>
+<pre><code>f^{λ/(2,1)} = (f^λ − χ₃)/3 ,   f^{λ/(3)} = (f^λ + 3χ₂ + 2χ₃)/6
+T₂ = 0 exactly (conjugation)
+(D) ⟺ 4·T₃ ≤ T₁ ⟸ T₃ ≤ 0 ⟺ Cov_Planch(f^λ, Σ_□c(□)²) ≤ 0
+</code></pre>
+<p>via <code>S_k</code> characters + the Jucys–Murphy content formula. Every step an identity.</p>
+<p><strong>Independent cross-validation.</strong> Recomputing <code>ε = 2(1−c)/(1+2c)</code> from the
+<em>character</em> route reproduces the ratios I had measured by <em>direct skew-tableau</em>
+enumeration, digit for digit: 4.0000, 2.2000, 2.1702, 2.2070, 2.1115, 2.0697,
+2.0649, 2.0703, 2.0578, 2.0435 (k=3..12). Two independent routes agreeing
+confirms the audit's identities.</p>
+<p><strong>And the covariance inequality is more than is needed.</strong> Combining the audit's
+reduction with <code>cube_moment_le_of_ratio_bound</code>: any <code>c &#x3C; 1</code> with <code>T₃ ≤ c·T₁</code>
+gives <code>ε = 2(1−c)/(1+2c) > 0</code>, which is all the growth conclusion consumes.
+Bridge proved sorry-free as <code>ratio_bound_of_T3_le</code>.</p>
+<p>Slack: measured <code>T₃/T₁</code> runs <strong>−0.200 → −0.007</strong> (k=3..12) against a requirement
+of merely <code>&#x3C; 1</code>. Two orders of magnitude at k=12.</p>
+<p><strong>What is actually left.</strong> The trivial character bound <code>|χ^λ(3-cycle)| ≤ f^λ</code>
+already gives <code>T₃ ≤ T₁</code>; only a <em>quantitative</em> gap below 1 is missing. The
+extremal shapes cannot obstruct it: <code>λ=(k)</code> and <code>λ=(1ᵏ)</code> are the only ones
+attaining ratio 1 (checked: the JM formula gives exactly 1 at <code>λ=(k)</code>), and they
+have <code>f^λ = 1</code>, contributing <code>±1</code> against a super-exponential <code>T₁</code>. So the
+remaining step is a finite/extremal estimate, not a covariance theorem and not a
+literature import.</p>
+<h2>The explicit c &#x3C; 1 (2026-08-11) — one combinatorial claim from closing (D)</h2>
+<p><code>ratio_bound_of_T3_le</code> needs <code>T₃ ≤ c·T₁</code> with <code>c &#x3C; 1</code>. The <strong>extremal split</strong>
+supplies it, and the key realisation is that <code>c</code> may depend on <code>k</code>: <code>T₁</code> is
+super-exponential, so a polynomially-decaying margin is absorbed without loss.</p>
+<p>Only two shapes reach <code>r(λ) = χ^λ(3-cycle)/f^λ = 1</code> — the single row <code>(k)</code> and
+single column <code>(1ᵏ)</code> — and <strong>both have <code>f^λ = 1</code></strong>, so they contribute mass <code>M = 2</code>
+against a super-exponential <code>T₁</code>. Off them, <code>r</code> is maximised at <code>(k−1,1)</code> with</p>
+<pre><code>ρ = 1 − 3/(k−1)     exactly
+</code></pre>
+<p>(the <code>Σ_□c(□)²</code> gap against the single row is exactly <code>(k−1)² − 1</code>). Verified
+k=4..13 in <code>computations/probes/wstd_extremal_split_probe.py</code> (exit 0), which also
+cross-checks the character route against direct skew-tableau enumeration.</p>
+<p>Lean (sorry-free): <code>T3_lt_of_extremal_split</code>, <code>T3_le_explicit_c</code> — any <code>ρ &#x3C; 1</code> and
+<code>M &#x3C; T₁</code> give <code>T₃ &#x3C; T₁</code> with explicit <code>c</code>. Chains into <code>ratio_bound_of_T3_le</code>
+(<code>ε = 2(1−c)/(1+2c) ≍ 4/(3(k−1))</code>) then <code>cube_moment_le_of_ratio_bound</code>.</p>
+<h3>The one remaining input</h3>
+<p>That <code>Σ_□ c(□)²</code> is <strong>maximised over non-extremal shapes at <code>(k−1,1)</code></strong>. Verified
+to k=13; <strong>not proved</strong>. This is a statement about content sums of partitions —
+far weaker and more tractable than the covariance inequality the audit reduced
+(D) to, and it needs no Plancherel measure at all.</p>
+<h3>Chain status</h3>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A) branching identity</td>
+<td>corpus, exact</td>
+</tr>
+<tr>
+<td>(B) Plancherel identity, <code>T₂ = 0</code></td>
+<td>corpus, exact</td>
+</tr>
+<tr>
+<td>(C) cube-moment bound</td>
+<td><strong>Lean, sorry-free</strong> (<code>sum_sq_pow_three_le</code>)</td>
+</tr>
+<tr>
+<td>(D) transfer</td>
+<td>reduced to <code>C₂</code>-maximality; algebra <strong>Lean, sorry-free</strong></td>
+</tr>
+<tr>
+<td>RSK/Burnside <code>Σ(f^λ)² = k!</code></td>
+<td>open (<code>RSKBurnsideTarget.lean</code>)</td>
+</tr>
+<tr>
+<td><code>TowerGeometricLowerBound</code> instance</td>
+<td>still none</td>
+</tr>
+</tbody>
+</table>
+<p>The "multi-session Mathlib build" estimate now looks like two concrete
+combinatorial lemmas, not an infrastructure programme.</p>
+
+</section>
+</body>
+</html>

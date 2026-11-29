@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three QOU modules do not compile on main, one broken today (qou-i68l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i68l",
+  "dcterms:title": "three QOU modules do not compile on main, one broken today",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T16:04:02Z",
+  "dcterms:modified": "2026-08-31T03:03:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i68l--three-qou-modules-do-not-compile-on-main-one-broke.md"
+  },
+  "dcterms:description": "Found while rebuilding the whole qou package to reseed the lake cache (2026-08-30). `lake build`\nexits 1 with 11 errors across three modules. **NONE of them is touched by the Roth branch** -- this\nis main's state.\n\n    QOU/AppendixSurreals/collatz_block_descent.lean:131:43  unknown universe level `u`\n    QOU/AppendixSurreals/collatz_block_descent.lean:149:66  unknown universe level `u`\n    QOU/AppendixSurreals/collatz_block_descent.lean:159:10  Invalid <...> notation: expected type\n                                                            could not be determined\n    QOU/SchurWeyl/BranchingGenericity.lean:115:22          Application type mismatch\n    QOU/SchurWeyl/BranchingGenericity.lean:115:43          rcases failed: `x : ?m.54` is not an\n                                                            inductive datatype\n    QOU/SchurWeyl/BranchingGenericity.lean:251:21          Application type mismatch\n    QOU/SchurWeyl/TwoRowCorners.lean:179:21                Application type mismatch\n\nProvenance -- last commit touching each:\n\n    collatz_block_descent.lean    e31b8e376a  2026-08-30  lean(q-Collatz): prove the two remaining\n    BranchingGenericity.lean      a4c0922674  2026-08-24  SchurWeyl: rule out beta_b = beta_i + 1\n    TwoRowCorners.lean            eb8264e461  2026-08-23  lean(qou-uer7): the corners of a <=2-row\n\nONE OF THESE WAS BROKEN TODAY and merged. That is the point, not the individual errors.\n\nWHY NOBODY SAW IT. Every workflow in this repo is `workflow_dispatch`-only by owner directive over\nActions billing, so nothing runs on push or PR. A module can stop compiling and nothing says so.\n`.claude/skills/local/prepare-merge.md` already records the precedent: Lean CI last ran 2026-04-25,\nfailed, and 37 modules silently stopped compiling over the following four months. This is that same\nmechanism producing three more, one of them the same day it was introduced.\n\nWHAT MAKES IT INVISIBLE LOCALLY TOO: `lake build` at the REPO ROOT builds NOTHING -- the root\npackage declares no lean_lib, so it exits 0 with \"Build completed successfully (0 jobs)\" having\nexamined not one file. The root lakefile says so in a comment; the real command is\n`lake build QOU UGB Fred2005`. Anyone gating on a bare root `lake build` gets a green that means\nnothing.\n\nNOT FIXED HERE. Three separate authors' work, none of it Roth. The cache seeded from this tree\nsimply carries no oleans for these three, which is honest -- the next build retries them and fails\nthe same way.\n\nSUGGESTED: whoever owns each module fixes it; separately, a cheap local gate that actually compiles\nthe package (not the root no-op) would have caught all three at authoring time.\n\n## Summary of Changes\n\nFIXED. All three green with their `.olean`s deleted. TWO causes, and neither error message names\nthe real one -- seven reported errors were two mistakes.\n\n1. `mem_addCell` is `(mu) (c) (x) (hc)` -- diagram first, four explicit args. Three call sites still\n   passed the old `(c, hc, x)` order:\n       TwoRowCorners:179        mem_addCell (2, 0) hs (2, 0)\n       BranchingGenericity:115  mem_addCell s hs _\n       BranchingGenericity:251  mem_addCell _ hs _\n   Lean says \"argument (2, 0) has type ?m x ?m but is expected to have type YoungDiagram\", which\n   reads as a problem with the CELL rather than with argument ORDER. At :251 the same slip surfaces\n   one position over, as `hs : IsAddableCell ...` \"of sort Prop but expected ... N x N\". The rcases\n   failure at :115:43 is downstream of the same line.\n\n2. `collatz_block_descent` declared no `universe u` while two theorems take `{Skein : Type u}`. The\n   workspace sets `autoImplicit = false` in the root lakefile, so `u` is not auto-bound and both\n   signatures fail. That strips the expected type from an anonymous constructor 10 lines later, and\n   the third error -- \"Invalid <...> notation: expected type could not be determined\" -- is PURE\n   CASCADE. Declaring the universe removes all three.\n\nThe framing in this bean stands: one of the three was broken and merged the same day, and nothing\nsaid so, because workflows are dispatch-only AND a bare root `lake build` compiles nothing."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-i68l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>three QOU modules do not compile on main, one broken today</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i68l--three-qou-modules-do-not-compile-on-main-one-broke.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-i68l--three-qou-modules-do-not-compile-on-main-one-broke.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-i68l</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T16:04:02Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-31T03:03:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while rebuilding the whole qou package to reseed the lake cache (2026-08-30). <code>lake build</code>
+exits 1 with 11 errors across three modules. <strong>NONE of them is touched by the Roth branch</strong> -- this
+is main's state.</p>
+<pre><code>QOU/AppendixSurreals/collatz_block_descent.lean:131:43  unknown universe level `u`
+QOU/AppendixSurreals/collatz_block_descent.lean:149:66  unknown universe level `u`
+QOU/AppendixSurreals/collatz_block_descent.lean:159:10  Invalid &#x3C;...> notation: expected type
+                                                        could not be determined
+QOU/SchurWeyl/BranchingGenericity.lean:115:22          Application type mismatch
+QOU/SchurWeyl/BranchingGenericity.lean:115:43          rcases failed: `x : ?m.54` is not an
+                                                        inductive datatype
+QOU/SchurWeyl/BranchingGenericity.lean:251:21          Application type mismatch
+QOU/SchurWeyl/TwoRowCorners.lean:179:21                Application type mismatch
+</code></pre>
+<p>Provenance -- last commit touching each:</p>
+<pre><code>collatz_block_descent.lean    e31b8e376a  2026-08-30  lean(q-Collatz): prove the two remaining
+BranchingGenericity.lean      a4c0922674  2026-08-24  SchurWeyl: rule out beta_b = beta_i + 1
+TwoRowCorners.lean            eb8264e461  2026-08-23  lean(qou-uer7): the corners of a &#x3C;=2-row
+</code></pre>
+<p>ONE OF THESE WAS BROKEN TODAY and merged. That is the point, not the individual errors.</p>
+<p>WHY NOBODY SAW IT. Every workflow in this repo is <code>workflow_dispatch</code>-only by owner directive over
+Actions billing, so nothing runs on push or PR. A module can stop compiling and nothing says so.
+<code>.claude/skills/local/prepare-merge.md</code> already records the precedent: Lean CI last ran 2026-04-25,
+failed, and 37 modules silently stopped compiling over the following four months. This is that same
+mechanism producing three more, one of them the same day it was introduced.</p>
+<p>WHAT MAKES IT INVISIBLE LOCALLY TOO: <code>lake build</code> at the REPO ROOT builds NOTHING -- the root
+package declares no lean_lib, so it exits 0 with "Build completed successfully (0 jobs)" having
+examined not one file. The root lakefile says so in a comment; the real command is
+<code>lake build QOU UGB Fred2005</code>. Anyone gating on a bare root <code>lake build</code> gets a green that means
+nothing.</p>
+<p>NOT FIXED HERE. Three separate authors' work, none of it Roth. The cache seeded from this tree
+simply carries no oleans for these three, which is honest -- the next build retries them and fails
+the same way.</p>
+<p>SUGGESTED: whoever owns each module fixes it; separately, a cheap local gate that actually compiles
+the package (not the root no-op) would have caught all three at authoring time.</p>
+<h2>Summary of Changes</h2>
+<p>FIXED. All three green with their <code>.olean</code>s deleted. TWO causes, and neither error message names
+the real one -- seven reported errors were two mistakes.</p>
+<ol>
+<li>
+<p><code>mem_addCell</code> is <code>(mu) (c) (x) (hc)</code> -- diagram first, four explicit args. Three call sites still
+passed the old <code>(c, hc, x)</code> order:
+TwoRowCorners:179        mem_addCell (2, 0) hs (2, 0)
+BranchingGenericity:115  mem_addCell s hs _
+BranchingGenericity:251  mem_addCell _ hs _
+Lean says "argument (2, 0) has type ?m x ?m but is expected to have type YoungDiagram", which
+reads as a problem with the CELL rather than with argument ORDER. At :251 the same slip surfaces
+one position over, as <code>hs : IsAddableCell ...</code> "of sort Prop but expected ... N x N". The rcases
+failure at :115:43 is downstream of the same line.</p>
+</li>
+<li>
+<p><code>collatz_block_descent</code> declared no <code>universe u</code> while two theorems take <code>{Skein : Type u}</code>. The
+workspace sets <code>autoImplicit = false</code> in the root lakefile, so <code>u</code> is not auto-bound and both
+signatures fail. That strips the expected type from an anonymous constructor 10 lines later, and
+the third error -- "Invalid &#x3C;...> notation: expected type could not be determined" -- is PURE
+CASCADE. Declaring the universe removes all three.</p>
+</li>
+</ol>
+<p>The framing in this bean stands: one of the three was broken and merged the same day, and nothing
+said so, because workflows are dispatch-only AND a bare root <code>lake build</code> compiles nothing.</p>
+
+</section>
+</body>
+</html>

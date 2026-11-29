@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims (qou-rug0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rug0",
+  "dcterms:title": "Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T10:32:58Z",
+  "dcterms:modified": "2026-11-28T19:08:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rug0--fixed-parent-count-path-resolution-is-wrong-in-the.md"
+  },
+  "dcterms:description": "`_precision.py`, `q_parameter.py` and `witness_base.py` all carried the same\nbroken snippet for locating the substrate checkout — a fixed `.parent` count that\nwas wrong in **both** layouts the file lives in. Those four copies are fixed\n(upward search). But the wider corpus has the same *shape* at many different\ndepths, and those have not been audited.\n\n## The bug class\n\nA module computes a repo-relative path by counting `.parent` levels from\n`__file__`. That count is layout-specific, and these files live in two layouts:\n\n    computations/substrate/x.py                  -> repo root is 3 up\n    qou-mass/src/qou_mass/_internal/x.py         -> repo root is 5 up\n\nThe vendor sync flattens the tree, so any fixed count is wrong somewhere. It\nstays invisible because `import _path_bridge` normally resolves the import first\n— and the sync STRIPS that import, which is exactly when the fallback is needed.\n\n## Already fixed (upward search)\n\n    computations/substrate/_precision.py     (+ vendored copy)\n    computations/substrate/q_parameter.py    (+ vendored copy)\n    computations/substrate/witness_base.py   (+ vendored copy)\n\nAlso `_li_2_q_util.py::_Q_WITNESS_DEFAULT`, which assumed\n`Path(__file__).parent / \"q-pinning-50-digit.witness.json\"` — right for\ncomputations/, wrong for the vendored layout where the witness sits one level up.\n\n## Not audited\n\nA scan for `Path(__file__).resolve()` followed by chained `.parent` finds the\nsame shape at 1, 2 and 3 levels across `computations/`, `computations/deltalambda/`,\n`computations/qbeta/` and others. Each needs its own read — a bare count is not\nautomatically wrong, only wrong if that file is (or becomes) vendored, or is\nmoved between directory depths. Both have happened here: the Phase-6 refactor\nmoved substrate modules into `substrate/` and the comment in the broken snippet\nshows someone incrementing the count by hand to compensate, and getting it wrong.\n\n## Suggested fix\n\nPrefer searching upward for a landmark (`tools/qou-substrate/python`, or a\n`.git` / `pyproject.toml` marker) over counting levels. A small shared helper in\nthe substrate package would let the shims stop duplicating the snippet — the\nthree fixed here were byte-identical copies, which is why one bug appeared three\ntimes.\n\n## How this surfaced\n\nThe vendored `mass_at_3A_proper.tower_term_li2q` raised\n`ModuleNotFoundError: No module named 'qou_substrate'` from `q_parameter.py:56`.\nAfter the fixes it gets through to `pyhecke`, a genuine optional native\ndependency, which is a different and legitimate failure.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8411, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')\nClaimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.\n\n\n## 2026-11-28 — PR #10123 (session_01Qmmkt91SEt3Ws59KCeuxmR)\nAudited every __file__-relative path to tools/qou-substrate/python in computations/ and qou-mass/src: 280 right, 31 wrong (30 producers one .parent too many; codata_2022_source.py wrong in its vendored copy). All 31 now use the upward-search form; a path-setup check goes 0/28 -> 28/28 resolving. No number moved. Left open for the owner: q_parameter.py:105 reads q0_anchor_manifest.json, which the vendored layout does not have at any depth; making it resolve could change the anchor. Also noticed: tools/pyhecke/python/pyhecke/_legacy.py searches for folio-assistant/computations/hecke_core.py (nonexistent); replacement ambiguous between two files, left. Complete on merge.\n\n\n## 2026-11-28 — merged in PR #10123."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-rug0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rug0--fixed-parent-count-path-resolution-is-wrong-in-the.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rug0--fixed-parent-count-path-resolution-is-wrong-in-the.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-rug0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T10:32:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T19:08:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><code>_precision.py</code>, <code>q_parameter.py</code> and <code>witness_base.py</code> all carried the same
+broken snippet for locating the substrate checkout — a fixed <code>.parent</code> count that
+was wrong in <strong>both</strong> layouts the file lives in. Those four copies are fixed
+(upward search). But the wider corpus has the same <em>shape</em> at many different
+depths, and those have not been audited.</p>
+<h2>The bug class</h2>
+<p>A module computes a repo-relative path by counting <code>.parent</code> levels from
+<code>__file__</code>. That count is layout-specific, and these files live in two layouts:</p>
+<pre><code>computations/substrate/x.py                  -> repo root is 3 up
+qou-mass/src/qou_mass/_internal/x.py         -> repo root is 5 up
+</code></pre>
+<p>The vendor sync flattens the tree, so any fixed count is wrong somewhere. It
+stays invisible because <code>import _path_bridge</code> normally resolves the import first
+— and the sync STRIPS that import, which is exactly when the fallback is needed.</p>
+<h2>Already fixed (upward search)</h2>
+<pre><code>computations/substrate/_precision.py     (+ vendored copy)
+computations/substrate/q_parameter.py    (+ vendored copy)
+computations/substrate/witness_base.py   (+ vendored copy)
+</code></pre>
+<p>Also <code>_li_2_q_util.py::_Q_WITNESS_DEFAULT</code>, which assumed
+<code>Path(__file__).parent / "q-pinning-50-digit.witness.json"</code> — right for
+computations/, wrong for the vendored layout where the witness sits one level up.</p>
+<h2>Not audited</h2>
+<p>A scan for <code>Path(__file__).resolve()</code> followed by chained <code>.parent</code> finds the
+same shape at 1, 2 and 3 levels across <code>computations/</code>, <code>computations/deltalambda/</code>,
+<code>computations/qbeta/</code> and others. Each needs its own read — a bare count is not
+automatically wrong, only wrong if that file is (or becomes) vendored, or is
+moved between directory depths. Both have happened here: the Phase-6 refactor
+moved substrate modules into <code>substrate/</code> and the comment in the broken snippet
+shows someone incrementing the count by hand to compensate, and getting it wrong.</p>
+<h2>Suggested fix</h2>
+<p>Prefer searching upward for a landmark (<code>tools/qou-substrate/python</code>, or a
+<code>.git</code> / <code>pyproject.toml</code> marker) over counting levels. A small shared helper in
+the substrate package would let the shims stop duplicating the snippet — the
+three fixed here were byte-identical copies, which is why one bug appeared three
+times.</p>
+<h2>How this surfaced</h2>
+<p>The vendored <code>mass_at_3A_proper.tower_term_li2q</code> raised
+<code>ModuleNotFoundError: No module named 'qou_substrate'</code> from <code>q_parameter.py:56</code>.
+After the fixes it gets through to <code>pyhecke</code>, a genuine optional native
+dependency, which is a different and legitimate failure.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8411, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
+<p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
+<h2>2026-11-28 — PR #10123 (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<p>Audited every <strong>file</strong>-relative path to tools/qou-substrate/python in computations/ and qou-mass/src: 280 right, 31 wrong (30 producers one .parent too many; codata_2022_source.py wrong in its vendored copy). All 31 now use the upward-search form; a path-setup check goes 0/28 -> 28/28 resolving. No number moved. Left open for the owner: q_parameter.py:105 reads q0_anchor_manifest.json, which the vendored layout does not have at any depth; making it resolve could change the anchor. Also noticed: tools/pyhecke/python/pyhecke/_legacy.py searches for folio-assistant/computations/hecke_core.py (nonexistent); replacement ambiguous between two files, left. Complete on merge.</p>
+<h2>2026-11-28 — merged in PR #10123.</h2>
+
+</section>
+</body>
+</html>

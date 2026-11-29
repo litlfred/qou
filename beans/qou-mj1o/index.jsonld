@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mj1o",
+  "dcterms:title": "dashboard-fix: onepb-status-dashboard.witness allPassed:false is a DEAD-INVENTORY artifact (2 producerless structural witnesses: brundan-kleshchev-audit, alpha-k-macdonald-closed-form) — L1 actually MET; fix the producer to not count dead inventory as failure (touches existing producer, not a new-file task)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T05:35:55Z",
+  "dcterms:modified": "2026-08-29T06:52:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mj1o--dashboard-fix-onepb-status-dashboardwitness-allpas.md"
+  },
+  "dcterms:description": "---\n\n## The \"L1 actually MET\" conclusion is FALSIFIED (2026-08-29, PR #5962)\n\nRecorded here because this bean is `completed` and its title asserts *\"L1\nactually MET\"*, so an agent grepping the corpus for L1 status lands on it and\nstops. That conclusion no longer holds — and the reason is a defect this bean's\nown fix could not have seen.\n\n**This bean's fix was right and is untouched.** Excluding the dead structural\ninventory (`brundan-kleshchev-audit`, `alpha-k-macdonald-closed-form`) from\n`allPassed` was correct; the `structural_inventory` non-gating carve-out stays\nexactly as this bean left it. `allPassed` is False again for a completely\ndifferent reason.\n\n**What this bean's fix left in place** is stated in its own comment in the\nproducer:\n\n> *\"allPassed reflects the L1 compute assertions only (lp_max_duality_gap,\n> markov_trace_max_rel_delta).\"*\n\n**One of those two assertions could not fail.** `markov_trace_max_rel_delta` is\nfed by `summary.markov_trace_consistency.max_rel_delta`, computed as\n\n    max((float(d.get(\"rel_delta\", 0)) for d in trm[\"deltas\"]), default=0.0)\n\nand **no delta entry has ever carried a `rel_delta` key** (they carry\n`rel_delta_max`, `peel_rel_delta`, `exact_method_rel_delta`,\n`pairwise_rel_deltas`). So the generator yielded `0` six times, `max_rel_delta`\nwas `0.0` **by key-miss**, and the assertion compared 0.0 against 0.0 at\ntolerance 1e-9 — passing unconditionally, forever.\n\nMeasured from the key that exists: **2.90663e-7**, 290x that tolerance, on 6 of\n6 atoms.\n\nSo when this bean concluded \"L1 actually MET\", one of the two gates it was\nrelying on was reading a missing key. That is not a criticism of the fix — the\ndead-inventory diagnosis was correct and independent — it is that the remaining\ngreen was not evidence.\n\n**Current state after the fix in #5962:** `allPassed` False, driven by\n`markov_trace_max_rel_delta` alone. `lp_max_duality_gap` still passes\n(7.31e-50). The 1e-9 tolerance was NOT widened.\n\n**Cross-links.** `qou-wgaw` (the disagreement that surfaced this, now settled);\n`qou-3zby`, which reached *\"while it is red, 'L1 compute met' is not\nsupportable by this cross-check\"* from the cross-check side on 2026-08-16 —\nthis is the same conclusion arrived at from the dashboard side, and the two now\nagree."
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoungLatticeDifferential DUPLICATES YoungDiagramAddable (my error, root cause: head -20 on a corpus-grep) + a pre-existing IsAddableCell collision on main (qou-dup1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dup1",
+  "dcterms:title": "YoungLatticeDifferential DUPLICATES YoungDiagramAddable (my error, root cause: head -20 on a corpus-grep) + a pre-existing IsAddableCell collision on main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T04:57:36Z",
+  "dcterms:modified": "2026-08-30T09:03:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dup1--youngLatticeDifferential-duplicates-youngdiagramad.md"
+  },
+  "dcterms:description": "## What happened\n\nOn 2026-08-29 I built QOU/Mathlib/YoungLatticeDifferential.lean (PR #6052, commit\n33ec18ec, 19:04 UTC) as \"the missing Mathlib infra\" for the Young-lattice differential\nproperty. It was not missing. QOU/Mathlib/YoungDiagramAddable.lean landed on main at\n07:47 UTC the SAME DAY (commit 2fb2194f), eleven hours earlier, and was present in my\nworking tree when I ran the corpus-grep.\n\n## Root cause, measured\n\nThe grep I ran was scoped correctly and DID match the file. I piped it through\n`head -20`. The first YoungDiagramAddable hit is at position **36** of the result list.\nThe truncation hid it, and I concluded \"no addable/corner machinery exists\" from a\ntruncated view.\n\n  LESSON: never `head` a corpus-grep whose purpose is to establish ABSENCE. Truncation\n  turns \"I did not see it\" into \"it is not there\", which is exactly the false negative\n  the checklist exists to prevent. Count first (`| wc -l`), then page.\n\n## The duplication, itemised\n\nYoungDiagramAddable (main) already had, sorry-free:\n\n  rowLen_pos_iff, cornerRows, addableRows, addableRows_eq, card_addableRows,\n  cornerCells, addableCells, mem_cornerCells, mem_addableCells (both @[simp], both\n  directions), card_cornerCells, card_addableCells,\n  card_addableCells_eq_card_cornerCells_succ\n\nEvery one of those is duplicated in my YoungLatticeDifferential under a near-identical\nname (e.g. my card_addableCells_eq_card_cornerCells_add_one vs their\n..._succ; my addableRows_eq_insert_image vs their addableRows_eq). Their docstring\neven uses the same hook-(2,1) worked example I reached for.\n\nGENUINELY NOT DUPLICATED, and worth keeping:\n  - card_cornerCells_eq_card_subtype / card_subtype_corners_add_one\n    (bridge to numStandardYoungTableaux_branching's index SUBTYPE)\n  - addableRows/Cells_nonempty, cornerRows/Cells_nonempty (structural non-vacuity)\n  - ALL of YoungLatticeCornerCount: rankExchange, sum_cornerCells_succ*,\n    sum_numSYT_succ*, sum_numSYT_mul_corners_of_upOperator, sum_numSYT_recurrence,\n    UpOperatorIdentity. Grepped: nothing else in the corpus proves these.\n\n## A SEPARATE, PRE-EXISTING DEFECT ON MAIN (not mine)\n\nQOU.Mathlib.IsAddableCell and QOU.Mathlib.addCell are each defined TWICE in the SAME\nnamespace:\n  QOU/Mathlib/YoungDiagramAddCell.lean:41,45\n  QOU/Mathlib/YoungDiagramAddable.lean:108,116\nThe two IsAddableCell bodies are character-identical apart from the binder name\n(s vs c), so this is duplication rather than a semantic hazard -- but importing both\nmakes the bare name ambiguous. QOU.lean currently imports only YoungDiagramAddable\n(line 1028); YoungDiagramAddCell reaches the cone transitively through my module.\n\n## Disposition -- NEEDS A DECISION, do not act blind\n\nThe consolidation is architectural, not mechanical, because the two colliding modules\nare BOTH load-bearing and my new work straddles them:\n  - YoungLatticeCornerCount depends on cornerAddEquiv, which lives in\n    YoungDiagramAddCell (the module QOU.lean does NOT import directly);\n  - docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md\n    designates the YoungDiagram substrate (option B) as \"the answer for the partition\n    layer\" and cites YoungDiagramAddable by name.\n\nRECOMMENDED (my judgement): retarget YoungLatticeCornerCount onto YoungDiagramAddable's\nAPI, delete YoungLatticeDifferential except the bridge + non-vacuity lemmas (move those\ninto the CornerCount module), and open a separate item for the AddCell/Addable\nnamespace collision -- that one is main's, predates this branch, and should not be\nfolded into a PR about the SW period.\n\nDEFAULT IF NOTHING HAPPENS: PR #6052 carries a ~310-line duplicate module. It is\ncorrect and sorry-free, so nothing breaks, but it is dead weight and a second copy of\na definition the corpus already standardises elsewhere.\n\n\n## RESOLVED 2026-08-30 — consolidated onto YoungDiagramAddable\n\nYoungLatticeDifferential.lean is DELETED. Replacement:\nQOU/Mathlib/YoungLatticeExchange.lean, built on YoungDiagramAddable, carrying only what\nAddable does NOT already have:\n\n  isCornerCell_addCell' / eraseCorner_addCell' /\n  isAddableCell_eraseCorner' / addCell_eraseCorner'   the four round-trips\n  SizedCornerPair / SizedAddPair / sizedCornerAddEquiv the exchange\n  card_cornerCells_eq_card_subtype                    bridge to branching's index type\n  card_subtype_corners_add_one\n  addableCells_nonempty / cornerCells_nonempty        structural non-vacuity\n\nEverything Addable already proved (cornerRows, addableRows, cornerCells, addableCells,\nmem_*, card_*, card_addableCells_eq_card_cornerCells_succ) is now CONSUMED, not\nre-proved. YoungLatticeCornerCount retargeted onto the new module.\n\nNames deliberately differ from YoungDiagramAddCell's (SizedCornerPair vs CornerPair) so\nthis module does not re-create the collision it works around.\n\nVerified: all three modules lean-direct exit 0; QOU.lean's two imports restored and the\nfour-way co-import (Exchange + CornerCount + Addable + SWPeriodSuperExponential) checks\nclean; #print axioms clean on every capstone.\n\nSTILL OPEN, and NOT this branch's to fix: YoungDiagramAddCell and YoungDiagramAddable\nremain mutually exclusive on main (both declare QOU.Mathlib.IsAddableCell / addCell).\nMain is unaffected today because QOU.lean's cone contains only Addable -- verified: none\nof the AddCell consumers (YoungDiagramCornerReindex, HookLengthAddCell, and their\nimporters) is in that cone. It is a latent trap for the next module that needs both."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-dup1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>YoungLatticeDifferential DUPLICATES YoungDiagramAddable (my error, root cause: head -20 on a corpus-grep) + a pre-existing IsAddableCell collision on main</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dup1--youngLatticeDifferential-duplicates-youngdiagramad.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-dup1--youngLatticeDifferential-duplicates-youngdiagramad.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-dup1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T04:57:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T09:03:02Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What happened</h2>
+<p>On 2026-08-29 I built QOU/Mathlib/YoungLatticeDifferential.lean (PR #6052, commit
+33ec18ec, 19:04 UTC) as "the missing Mathlib infra" for the Young-lattice differential
+property. It was not missing. QOU/Mathlib/YoungDiagramAddable.lean landed on main at
+07:47 UTC the SAME DAY (commit 2fb2194f), eleven hours earlier, and was present in my
+working tree when I ran the corpus-grep.</p>
+<h2>Root cause, measured</h2>
+<p>The grep I ran was scoped correctly and DID match the file. I piped it through
+<code>head -20</code>. The first YoungDiagramAddable hit is at position <strong>36</strong> of the result list.
+The truncation hid it, and I concluded "no addable/corner machinery exists" from a
+truncated view.</p>
+<p>LESSON: never <code>head</code> a corpus-grep whose purpose is to establish ABSENCE. Truncation
+turns "I did not see it" into "it is not there", which is exactly the false negative
+the checklist exists to prevent. Count first (<code>| wc -l</code>), then page.</p>
+<h2>The duplication, itemised</h2>
+<p>YoungDiagramAddable (main) already had, sorry-free:</p>
+<p>rowLen_pos_iff, cornerRows, addableRows, addableRows_eq, card_addableRows,
+cornerCells, addableCells, mem_cornerCells, mem_addableCells (both @[simp], both
+directions), card_cornerCells, card_addableCells,
+card_addableCells_eq_card_cornerCells_succ</p>
+<p>Every one of those is duplicated in my YoungLatticeDifferential under a near-identical
+name (e.g. my card_addableCells_eq_card_cornerCells_add_one vs their
+..._succ; my addableRows_eq_insert_image vs their addableRows_eq). Their docstring
+even uses the same hook-(2,1) worked example I reached for.</p>
+<p>GENUINELY NOT DUPLICATED, and worth keeping:</p>
+<ul>
+<li>card_cornerCells_eq_card_subtype / card_subtype_corners_add_one
+(bridge to numStandardYoungTableaux_branching's index SUBTYPE)</li>
+<li>addableRows/Cells_nonempty, cornerRows/Cells_nonempty (structural non-vacuity)</li>
+<li>ALL of YoungLatticeCornerCount: rankExchange, sum_cornerCells_succ*,
+sum_numSYT_succ*, sum_numSYT_mul_corners_of_upOperator, sum_numSYT_recurrence,
+UpOperatorIdentity. Grepped: nothing else in the corpus proves these.</li>
+</ul>
+<h2>A SEPARATE, PRE-EXISTING DEFECT ON MAIN (not mine)</h2>
+<p>QOU.Mathlib.IsAddableCell and QOU.Mathlib.addCell are each defined TWICE in the SAME
+namespace:
+QOU/Mathlib/YoungDiagramAddCell.lean:41,45
+QOU/Mathlib/YoungDiagramAddable.lean:108,116
+The two IsAddableCell bodies are character-identical apart from the binder name
+(s vs c), so this is duplication rather than a semantic hazard -- but importing both
+makes the bare name ambiguous. QOU.lean currently imports only YoungDiagramAddable
+(line 1028); YoungDiagramAddCell reaches the cone transitively through my module.</p>
+<h2>Disposition -- NEEDS A DECISION, do not act blind</h2>
+<p>The consolidation is architectural, not mechanical, because the two colliding modules
+are BOTH load-bearing and my new work straddles them:</p>
+<ul>
+<li>YoungLatticeCornerCount depends on cornerAddEquiv, which lives in
+YoungDiagramAddCell (the module QOU.lean does NOT import directly);</li>
+<li>docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md
+designates the YoungDiagram substrate (option B) as "the answer for the partition
+layer" and cites YoungDiagramAddable by name.</li>
+</ul>
+<p>RECOMMENDED (my judgement): retarget YoungLatticeCornerCount onto YoungDiagramAddable's
+API, delete YoungLatticeDifferential except the bridge + non-vacuity lemmas (move those
+into the CornerCount module), and open a separate item for the AddCell/Addable
+namespace collision -- that one is main's, predates this branch, and should not be
+folded into a PR about the SW period.</p>
+<p>DEFAULT IF NOTHING HAPPENS: PR #6052 carries a ~310-line duplicate module. It is
+correct and sorry-free, so nothing breaks, but it is dead weight and a second copy of
+a definition the corpus already standardises elsewhere.</p>
+<h2>RESOLVED 2026-08-30 — consolidated onto YoungDiagramAddable</h2>
+<p>YoungLatticeDifferential.lean is DELETED. Replacement:
+QOU/Mathlib/YoungLatticeExchange.lean, built on YoungDiagramAddable, carrying only what
+Addable does NOT already have:</p>
+<p>isCornerCell_addCell' / eraseCorner_addCell' /
+isAddableCell_eraseCorner' / addCell_eraseCorner'   the four round-trips
+SizedCornerPair / SizedAddPair / sizedCornerAddEquiv the exchange
+card_cornerCells_eq_card_subtype                    bridge to branching's index type
+card_subtype_corners_add_one
+addableCells_nonempty / cornerCells_nonempty        structural non-vacuity</p>
+<p>Everything Addable already proved (cornerRows, addableRows, cornerCells, addableCells,
+mem_<em>, card_</em>, card_addableCells_eq_card_cornerCells_succ) is now CONSUMED, not
+re-proved. YoungLatticeCornerCount retargeted onto the new module.</p>
+<p>Names deliberately differ from YoungDiagramAddCell's (SizedCornerPair vs CornerPair) so
+this module does not re-create the collision it works around.</p>
+<p>Verified: all three modules lean-direct exit 0; QOU.lean's two imports restored and the
+four-way co-import (Exchange + CornerCount + Addable + SWPeriodSuperExponential) checks
+clean; #print axioms clean on every capstone.</p>
+<p>STILL OPEN, and NOT this branch's to fix: YoungDiagramAddCell and YoungDiagramAddable
+remain mutually exclusive on main (both declare QOU.Mathlib.IsAddableCell / addCell).
+Main is unaffected today because QOU.lean's cone contains only Addable -- verified: none
+of the AddCell consumers (YoungDiagramCornerReindex, HookLengthAddCell, and their
+importers) is in that cone. It is a latent trap for the next module that needs both.</p>
+
+</section>
+</body>
+</html>

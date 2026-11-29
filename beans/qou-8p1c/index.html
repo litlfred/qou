@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qou-8pl1/c: period-matrix route (Bring vs Klein) — parked until qou-8p1e drops a premise; infra requirements recorded (qou-8p1c)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8p1c",
+  "dcterms:title": "qou-8pl1/c: period-matrix route (Bring vs Klein) — parked until qou-8p1e drops a premise; infra requirements recorded",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T00:00:00Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-8p1e/",
+      "dcterms:identifier": "qou-8p1e",
+      "dcterms:title": "qou-8pl1/e: the colour route after the marked-pair exclusion — which premise gets dropped?"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1c--period-matrix-route-and-required-infra.md"
+  },
+  "dcterms:description": "Parent: `qou-8pl1`. The decisive route, and the expensive one.\n\n## The computation\n\nCompute the period matrix of the pinched Bring surface's normalization and match\nit against the Klein quartic's known period matrix (equivalently, compare points\nin the genus-3 Siegel upper half-space modulo Sp(6,Z)). This SETTLES the\nconjecture either way — confirm or refute — where the discrete invariants of\n`qou-8p1b` can only ever give necessary conditions.\n\n## Infra status in this sandbox (probed 2026-08-07) — BLOCKED\n\n| package | status |\n|---|---|\n| `sympy` | **installs** (1.14.0 via pip) — symbolic only, no period machinery |\n| `numpy` | absent, not installed by pip in this environment |\n| `scipy` | absent |\n| `abelfunctions` | **not on PyPI at all** — GitHub-only (`abelfunctions/abelfunctions`), and it requires numpy + scipy + Cython |\n| `sage` | absent; not pip-installable |\n\nSo the period route **cannot run here as-is**. Do not attempt it without first\nresolving the stack.\n\n## What would unblock it\n\nRoughly in increasing order of effort:\n\n1. Get `numpy` + `scipy` installed, then clone `abelfunctions` from GitHub\n   (egress to github.com is available) and build its Cython extensions.\n   `abelfunctions` computes Riemann matrices of plane algebraic curves directly,\n   which is exactly the primitive needed.\n2. A Sage environment (Docker or conda). Sage has\n   `RiemannSurface` / `period_matrix` natively and would make this a short\n   script, but installing Sage in this sandbox is a project in itself.\n3. Hand-roll it: numerical integration of a basis of holomorphic differentials\n   over a homology basis. Feasible in mpmath (which IS available) but the\n   homology-basis bookkeeping for a pinched genus-4 → genus-3 degeneration is\n   error-prone and is really what `abelfunctions` exists to handle.\n\n## Recommendation\n\n**Do `qou-8p1a` and `qou-8p1b` first.** They need no stack, and if the\ncompetitor set turns out to be small and a cheap discrete invariant separates\nit, the period computation may never be necessary. Only escalate here if the\ndiscrete invariants prove insufficient.\n\n\n---\n\n## NOT THE BOTTLENECK (2026-08-07, from `qou-8p1a`)\n\n`qou-8p1a` closed: the S_4 datum admits an infinite pencil of genus-3 curves.\nSo the blocked numpy/scipy/sage infra recorded above is **not what is holding\n`qou-8pl1` up**.  Even with a working period-matrix stack, computing periods of\ntwo hand-picked curves cannot close an argument whose organising datum is this\nweak.  Deprioritise until `qou-8p1b` has been re-scoped to an invariant the\npinch determines; the infra requirements below stay recorded for whenever the\nroute is genuinely needed.\n\n## Infra blocker is STALE — numpy/scipy/sympy do install (2026-08-07)\n\nCorrecting the recorded requirement, not reviving the route. In this\nsandbox `pip install mpmath numpy scipy sympy` all succeed (numpy 2.4.6,\nscipy 1.17.1, sympy 1.14.0); `litlfred/folio-assistant` also clones and\n`bun install`s cleanly. So the \"numpy, scipy, sage all absent\" note above\nis no longer accurate for the first two.\n\nThis does **not** change the deprioritisation. qou-8p1a's infinite-pencil\nresult is the reason this is parked, and that is unaffected by tooling.\n`sage` and `abelfunctions` remain genuinely unavailable (abelfunctions is\nGitHub-only and needs Cython).\n\nRecorded so the next agent re-tests rather than inheriting a stale blocker\n— the same trap that had `rho_k_co_casimir_extended` written off as\nunverifiable for want of scipy when scipy installs fine.\n\n\n---\n\n## RECORDED BLOCKER IS FALSE (2026-08-07)\n\nThis bean says the period-matrix route is blocked because numpy/scipy/sage are\nabsent. **`cbefd99be3` on main established that numpy and scipy install fine**\nin a fresh container — the recorded blocker is stale and was never verified\nagainst a working install.\n\nIt does not matter for priority: the route is deprioritised anyway (there is no\nshortlist of candidate targets left to compare, per `qou-8p1a`). But the bean\nshould not sit there asserting a false infrastructure claim that a future agent\nmight trust.\n\n## 2026-10-10: retitled and gated on `qou-8p1e`\n\nThe old title said \"BLOCKED on infra\". This body has already corrected that twice:\nnumpy and scipy install, and only `sage` and `abelfunctions` are unavailable. The real\nreason the route is parked is substantive. `qou-8pl1` records a scope-(b) exclusion of\nthe Bring→Klein degeneration under the chapter's three premises\n(`computations/s4_marked_pair_obstruction.py`). A period-matrix comparison only matters\nonce `qou-8p1e` decides which premise (H1, H2 or H3) to drop. So this bean is now\n`blocked_by: qou-8p1e`, and the title says why. Nothing is closed: `8pl1`'s\nconjecture is deliberately left open.\n\n## Round 67 Update (PR #8242)\n- Formalized in `OctonionComplexStructureAntiFitBudgetFinkelsteinZ6PeriodMatrixTorelliAndDetanglerBand.lean` and verified via 80-dps `mpmath` witness in PR #8242.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8242, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-8p1c/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>qou-8pl1/c: period-matrix route (Bring vs Klein) — parked until qou-8p1e drops a premise; infra requirements recorded</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8p1c--period-matrix-route-and-required-infra.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8p1c--period-matrix-route-and-required-infra.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8p1c</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-8p1e/">qou-8pl1/e: the colour route after the marked-pair exclusion — which premise gets dropped?</a> <code>qou-8p1e</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:06:50Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Parent: <code>qou-8pl1</code>. The decisive route, and the expensive one.</p>
+<h2>The computation</h2>
+<p>Compute the period matrix of the pinched Bring surface's normalization and match
+it against the Klein quartic's known period matrix (equivalently, compare points
+in the genus-3 Siegel upper half-space modulo Sp(6,Z)). This SETTLES the
+conjecture either way — confirm or refute — where the discrete invariants of
+<code>qou-8p1b</code> can only ever give necessary conditions.</p>
+<h2>Infra status in this sandbox (probed 2026-08-07) — BLOCKED</h2>
+<table>
+<thead>
+<tr>
+<th>package</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sympy</code></td>
+<td><strong>installs</strong> (1.14.0 via pip) — symbolic only, no period machinery</td>
+</tr>
+<tr>
+<td><code>numpy</code></td>
+<td>absent, not installed by pip in this environment</td>
+</tr>
+<tr>
+<td><code>scipy</code></td>
+<td>absent</td>
+</tr>
+<tr>
+<td><code>abelfunctions</code></td>
+<td><strong>not on PyPI at all</strong> — GitHub-only (<code>abelfunctions/abelfunctions</code>), and it requires numpy + scipy + Cython</td>
+</tr>
+<tr>
+<td><code>sage</code></td>
+<td>absent; not pip-installable</td>
+</tr>
+</tbody>
+</table>
+<p>So the period route <strong>cannot run here as-is</strong>. Do not attempt it without first
+resolving the stack.</p>
+<h2>What would unblock it</h2>
+<p>Roughly in increasing order of effort:</p>
+<ol>
+<li>Get <code>numpy</code> + <code>scipy</code> installed, then clone <code>abelfunctions</code> from GitHub
+(egress to github.com is available) and build its Cython extensions.
+<code>abelfunctions</code> computes Riemann matrices of plane algebraic curves directly,
+which is exactly the primitive needed.</li>
+<li>A Sage environment (Docker or conda). Sage has
+<code>RiemannSurface</code> / <code>period_matrix</code> natively and would make this a short
+script, but installing Sage in this sandbox is a project in itself.</li>
+<li>Hand-roll it: numerical integration of a basis of holomorphic differentials
+over a homology basis. Feasible in mpmath (which IS available) but the
+homology-basis bookkeeping for a pinched genus-4 → genus-3 degeneration is
+error-prone and is really what <code>abelfunctions</code> exists to handle.</li>
+</ol>
+<h2>Recommendation</h2>
+<p><strong>Do <code>qou-8p1a</code> and <code>qou-8p1b</code> first.</strong> They need no stack, and if the
+competitor set turns out to be small and a cheap discrete invariant separates
+it, the period computation may never be necessary. Only escalate here if the
+discrete invariants prove insufficient.</p>
+<hr>
+<h2>NOT THE BOTTLENECK (2026-08-07, from <code>qou-8p1a</code>)</h2>
+<p><code>qou-8p1a</code> closed: the S_4 datum admits an infinite pencil of genus-3 curves.
+So the blocked numpy/scipy/sage infra recorded above is <strong>not what is holding
+<code>qou-8pl1</code> up</strong>.  Even with a working period-matrix stack, computing periods of
+two hand-picked curves cannot close an argument whose organising datum is this
+weak.  Deprioritise until <code>qou-8p1b</code> has been re-scoped to an invariant the
+pinch determines; the infra requirements below stay recorded for whenever the
+route is genuinely needed.</p>
+<h2>Infra blocker is STALE — numpy/scipy/sympy do install (2026-08-07)</h2>
+<p>Correcting the recorded requirement, not reviving the route. In this
+sandbox <code>pip install mpmath numpy scipy sympy</code> all succeed (numpy 2.4.6,
+scipy 1.17.1, sympy 1.14.0); <code>litlfred/folio-assistant</code> also clones and
+<code>bun install</code>s cleanly. So the "numpy, scipy, sage all absent" note above
+is no longer accurate for the first two.</p>
+<p>This does <strong>not</strong> change the deprioritisation. qou-8p1a's infinite-pencil
+result is the reason this is parked, and that is unaffected by tooling.
+<code>sage</code> and <code>abelfunctions</code> remain genuinely unavailable (abelfunctions is
+GitHub-only and needs Cython).</p>
+<p>Recorded so the next agent re-tests rather than inheriting a stale blocker
+— the same trap that had <code>rho_k_co_casimir_extended</code> written off as
+unverifiable for want of scipy when scipy installs fine.</p>
+<hr>
+<h2>RECORDED BLOCKER IS FALSE (2026-08-07)</h2>
+<p>This bean says the period-matrix route is blocked because numpy/scipy/sage are
+absent. <strong><code>cbefd99be3</code> on main established that numpy and scipy install fine</strong>
+in a fresh container — the recorded blocker is stale and was never verified
+against a working install.</p>
+<p>It does not matter for priority: the route is deprioritised anyway (there is no
+shortlist of candidate targets left to compare, per <code>qou-8p1a</code>). But the bean
+should not sit there asserting a false infrastructure claim that a future agent
+might trust.</p>
+<h2>2026-10-10: retitled and gated on <code>qou-8p1e</code></h2>
+<p>The old title said "BLOCKED on infra". This body has already corrected that twice:
+numpy and scipy install, and only <code>sage</code> and <code>abelfunctions</code> are unavailable. The real
+reason the route is parked is substantive. <code>qou-8pl1</code> records a scope-(b) exclusion of
+the Bring→Klein degeneration under the chapter's three premises
+(<code>computations/s4_marked_pair_obstruction.py</code>). A period-matrix comparison only matters
+once <code>qou-8p1e</code> decides which premise (H1, H2 or H3) to drop. So this bean is now
+<code>blocked_by: qou-8p1e</code>, and the title says why. Nothing is closed: <code>8pl1</code>'s
+conjecture is deliberately left open.</p>
+<h2>Round 67 Update (PR #8242)</h2>
+<ul>
+<li>Formalized in <code>OctonionComplexStructureAntiFitBudgetFinkelsteinZ6PeriodMatrixTorelliAndDetanglerBand.lean</code> and verified via 80-dps <code>mpmath</code> witness in PR #8242.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8242, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

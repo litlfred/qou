@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: QOU.Archimedean.BlochWigner_unit_circle is declared TWICE in one namespace — opaque vs defined, masked by a commented-out import, and it decides qou-006b's epistemic status (qou-fv70)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fv70",
+  "dcterms:title": "GAP: QOU.Archimedean.BlochWigner_unit_circle is declared TWICE in one namespace — opaque vs defined, masked by a commented-out import, and it decides qou-006b's epistemic status",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T02:22:50Z",
+  "dcterms:modified": "2026-11-22T22:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fv70--gap-qouarchimedeanblochwigner-unit-circle-is-decla.md"
+  },
+  "dcterms:description": "MEASURED 2026-09-04 during the qou-08zf Lean gap assessment. Verified\nindependently before filing.\n\nTwo declarations, one fully-qualified name, both under `namespace\nQOU.Archimedean` (line 53 of each file):\n\n  lean/QOU/Archimedean/BlochWignerUnitCircle.lean\n    noncomputable opaque BlochWigner_unit_circle (_theta : R) : R    -- SEALED\n  lean/QOU/Archimedean/BlochWignerMathlibFiller.lean\n    noncomputable def    BlochWigner_unit_circle (theta : R) : R := Cl_2 theta\n\nImporting both fails:\n\n  error: import QOU.Archimedean.BlochWignerMathlibFiller failed, environment\n  already contains 'QOU.Archimedean.BlochWigner_unit_circle' from\n  QOU.Archimedean.BlochWignerUnitCircle\n\nWHY NOBODY HAS HIT IT: `QOU/Archimedean.lean:36` has the filler import\nCOMMENTED OUT, inside a block labelled \"COMPILE-PENDING -- these files have\nnever been in the build\". So nothing that builds the library root can see the\ncollision, and it will surface the moment anyone uncomments that line.\n\n## Why this is not just hygiene: it DECIDES qou-006b\n\n`qou-006b` says `BringZeroModeBlochClass` quantifies over an \"opaque\"\n`BlochWigner_unit_circle` and calls its field unfalsifiable. The accurate word\nis UNDECIDABLE, and the reason is this collision rather than a weak field:\n\n  under the OPAQUE import  -- the field cannot be discharged; `<<0, rfl>>` fails\n  under the FILLER import  -- the field is PROVABLE BY IVT (Cl_2 is a real\n                              function with the needed continuity)\n\nSame syntax, opposite epistemic status, selected by which file is imported. A\nconjecture whose openness is an import choice is not an open conjecture; it is\nan unresolved editorial decision wearing one.\n\n## The decision this needs (owner-level, not agent-level)\n\nWhich is the intended object? Sealing it (opaque) keeps the Bloch class genuinely\nopen and is the current de-facto state. Defining it as `Cl_2` makes qou-006b\ncloseable by IVT but commits the framework to that identification, which is the\nsubstantive claim. Deleting the loser is then mechanical.\n\n## Also found, same files\n\nFOUR docstrings across those two files cite\n`predicted-spectra/bloch-wigner-mathlib-filler.lean`, which DOES NOT EXIST --\nthat block has `.md` and `.ts` siblings and no `.lean`. Dead citations, same\nclass as the `substrate-anchor-alternatives.md` pointer AGENTS.md records.\n\n\n\n## 2026-11-15, PR #7946\n\n`BlochWignerUnitCircle.lean` now defines `BlochWigner_unit_circle := Cl_2` (was `opaque`), so qou-006b's field is decidable and true by IVT. **The duplicate name is NOT fixed**: `BlochWignerMathlibFiller.lean` still defines the same constant, and importing both still collides. Both bodies are now `Cl_2`, so the fix is to delete one; left for a separate change.\n\n## Progress Update (PR #8240)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8240` at `cb076a625e5995208490115a8926f02d958314a7`).\n- **Lean Formalization**: `QOU.QBeta.AnglePolytopeFeasibilityAndClausenUnitCircleBrick.bloch_wigner_unit_circle_clausen_odd_reflection_and_triplication` (Unit-circle Clausen / Bloch-Wigner oddness at 0 and pi plus Kubert duplication at pi/3 locking D(2*pi/3) = (2/3)*D(pi/3) and D(pi/3) + D(2*pi/3) = (5/3)*D(pi/3).)\n- **80-dps Witness**: `computations/probes/angle-polytope-feasibility-and-clausen-unit-circle-brick.witness.json` (`scriptHash: 2cbc25827af3`, `scriptCommitSha: ec2c1b177f9eff729f315a26ddbb5ea7edbf540d`).\n\n## 2026-11-22 — completed (wave-2, thread \"Work dilogarithm and Bloch beans\")\n\nThe duplicate declaration is gone on main (`cecac49f8e`, see `qou-tc8y`): one `def` in `BlochWignerUnitCircle.lean`, a theorem in the filler, and both imports live. The dead citations of `predicted-spectra/bloch-wigner-mathlib-filler.lean` (two docstrings, `BlochWignerUnitCircle.lean:36` and `EmCouplingBringZeroMode.lean:250`) are fixed in commit `b4f95d67bf` on branch `claude/bloch-group-complex-2026-11-22`; the PR waits on the owner's go. The PR #8240 note above does not bear on this bean: its theorem takes `D(0) = −D(0)` etc. as hypotheses over `ℝ`.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**ALREADY-DONE.** duplicate removed in cecac49f8e; dead-citation fix b4f95d67bf on local branch (PR waits on owner)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-fv70/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: QOU.Archimedean.BlochWigner_unit_circle is declared TWICE in one namespace — opaque vs defined, masked by a commented-out import, and it decides qou-006b's epistemic status</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fv70--gap-qouarchimedeanblochwigner-unit-circle-is-decla.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fv70--gap-qouarchimedeanblochwigner-unit-circle-is-decla.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-fv70</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T02:22:50Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T22:50:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>MEASURED 2026-09-04 during the qou-08zf Lean gap assessment. Verified
+independently before filing.</p>
+<p>Two declarations, one fully-qualified name, both under <code>namespace QOU.Archimedean</code> (line 53 of each file):</p>
+<p>lean/QOU/Archimedean/BlochWignerUnitCircle.lean
+noncomputable opaque BlochWigner_unit_circle (_theta : R) : R    -- SEALED
+lean/QOU/Archimedean/BlochWignerMathlibFiller.lean
+noncomputable def    BlochWigner_unit_circle (theta : R) : R := Cl_2 theta</p>
+<p>Importing both fails:</p>
+<p>error: import QOU.Archimedean.BlochWignerMathlibFiller failed, environment
+already contains 'QOU.Archimedean.BlochWigner_unit_circle' from
+QOU.Archimedean.BlochWignerUnitCircle</p>
+<p>WHY NOBODY HAS HIT IT: <code>QOU/Archimedean.lean:36</code> has the filler import
+COMMENTED OUT, inside a block labelled "COMPILE-PENDING -- these files have
+never been in the build". So nothing that builds the library root can see the
+collision, and it will surface the moment anyone uncomments that line.</p>
+<h2>Why this is not just hygiene: it DECIDES qou-006b</h2>
+<p><code>qou-006b</code> says <code>BringZeroModeBlochClass</code> quantifies over an "opaque"
+<code>BlochWigner_unit_circle</code> and calls its field unfalsifiable. The accurate word
+is UNDECIDABLE, and the reason is this collision rather than a weak field:</p>
+<p>under the OPAQUE import  -- the field cannot be discharged; <code>&#x3C;&#x3C;0, rfl>></code> fails
+under the FILLER import  -- the field is PROVABLE BY IVT (Cl_2 is a real
+function with the needed continuity)</p>
+<p>Same syntax, opposite epistemic status, selected by which file is imported. A
+conjecture whose openness is an import choice is not an open conjecture; it is
+an unresolved editorial decision wearing one.</p>
+<h2>The decision this needs (owner-level, not agent-level)</h2>
+<p>Which is the intended object? Sealing it (opaque) keeps the Bloch class genuinely
+open and is the current de-facto state. Defining it as <code>Cl_2</code> makes qou-006b
+closeable by IVT but commits the framework to that identification, which is the
+substantive claim. Deleting the loser is then mechanical.</p>
+<h2>Also found, same files</h2>
+<p>FOUR docstrings across those two files cite
+<code>predicted-spectra/bloch-wigner-mathlib-filler.lean</code>, which DOES NOT EXIST --
+that block has <code>.md</code> and <code>.ts</code> siblings and no <code>.lean</code>. Dead citations, same
+class as the <code>substrate-anchor-alternatives.md</code> pointer AGENTS.md records.</p>
+<h2>2026-11-15, PR #7946</h2>
+<p><code>BlochWignerUnitCircle.lean</code> now defines <code>BlochWigner_unit_circle := Cl_2</code> (was <code>opaque</code>), so qou-006b's field is decidable and true by IVT. <strong>The duplicate name is NOT fixed</strong>: <code>BlochWignerMathlibFiller.lean</code> still defines the same constant, and importing both still collides. Both bodies are now <code>Cl_2</code>, so the fix is to delete one; left for a separate change.</p>
+<h2>Progress Update (PR #8240)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8240</code> at <code>cb076a625e5995208490115a8926f02d958314a7</code>).</li>
+<li><strong>Lean Formalization</strong>: <code>QOU.QBeta.AnglePolytopeFeasibilityAndClausenUnitCircleBrick.bloch_wigner_unit_circle_clausen_odd_reflection_and_triplication</code> (Unit-circle Clausen / Bloch-Wigner oddness at 0 and pi plus Kubert duplication at pi/3 locking D(2*pi/3) = (2/3)<em>D(pi/3) and D(pi/3) + D(2</em>pi/3) = (5/3)*D(pi/3).)</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/angle-polytope-feasibility-and-clausen-unit-circle-brick.witness.json</code> (<code>scriptHash: 2cbc25827af3</code>, <code>scriptCommitSha: ec2c1b177f9eff729f315a26ddbb5ea7edbf540d</code>).</li>
+</ul>
+<h2>2026-11-22 — completed (wave-2, thread "Work dilogarithm and Bloch beans")</h2>
+<p>The duplicate declaration is gone on main (<code>cecac49f8e</code>, see <code>qou-tc8y</code>): one <code>def</code> in <code>BlochWignerUnitCircle.lean</code>, a theorem in the filler, and both imports live. The dead citations of <code>predicted-spectra/bloch-wigner-mathlib-filler.lean</code> (two docstrings, <code>BlochWignerUnitCircle.lean:36</code> and <code>EmCouplingBringZeroMode.lean:250</code>) are fixed in commit <code>b4f95d67bf</code> on branch <code>claude/bloch-group-complex-2026-11-22</code>; the PR waits on the owner's go. The PR #8240 note above does not bear on this bean: its theorem takes <code>D(0) = −D(0)</code> etc. as hypotheses over <code>ℝ</code>.</p>
+<h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
+<p><strong>ALREADY-DONE.</strong> duplicate removed in cecac49f8e; dead-citation fix b4f95d67bf on local branch (PR waits on owner).</p>
+
+</section>
+</body>
+</html>

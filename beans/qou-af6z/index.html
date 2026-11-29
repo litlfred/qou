@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleanup: confirm residue↔cyclotomic-tail identity carries OPEN banner (not 'proved') in all siblings; add missing where absent (qou-af6z)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-af6z",
+  "dcterms:title": "Cleanup: confirm residue↔cyclotomic-tail identity carries OPEN banner (not 'proved') in all siblings; add missing where absent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T17:09:31Z",
+  "dcterms:modified": "2026-11-24T09:20:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-j5ch/",
+    "dcterms:identifier": "qou-j5ch",
+    "dcterms:title": "Conjectures: Habiro / jet / GS filtration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-af6z--cleanup-confirm-residuecyclotomic-tail-identity-ca.md"
+  },
+  "dcterms:description": "habiro-residue-sum-equivalence.md correctly says 'analytic identification of the residue contributions with the cyclotomic tail remains open' and machine-ε agreement is 'empirical witness' only. Verify siblings that cite/depend on it (full-pole-structure-mass-trace, gb-residue-spectral-sum, mass-endomorphism tower, tau-M blocks) do NOT upgrade the empirical machine-ε agreement to a proved analytic identity ('sorry-free ≠ derived' discipline). Grep + read; flag any that state it as proved. Verification pass.\n\n## 2026-11-21: verification pass done, two flags (hecke-gs-conj sibling, session_01Qmmkt5sJX34MCerjRMERJN)\nRead-only pass on main 2ae54ab40. Searched every `folio/**/*.md` that links `habiro-residue-sum-equivalence` or names the residue / cyclotomic-tail identity. The source block keeps its OPEN banner (`habiro-residue-sum-equivalence.md:30-31`, \"The analytic identification of the residue contributions with the cyclotomic tail remains open\"; machine-precision agreement labelled \"Empirical witness\").\nSiblings that keep the scope: `gs-spectral-decomposition-existence.md:12` (conjectural, names the missing bridge), `gs-residue-at-root-existence.md:12`, `full-pole-structure-mass-trace-proof.md:31-38` (calls the residue sum a symbolic feeding lemma, not a global identity), `borromean-h4-categorical-derivation-context.md:10` (shares a framework only).\nFlagged, upgrade the empirical agreement to an established result:\n1. `mass-theory/phi-q-markov-residue-habiro-intro.md:1`: \"This section … **establishes the equivalence** between the algebraic topological mass formula and the Habiro residue sum.\" Should say the equivalence is stated, with the analytic identification open and machine-precision agreement as the evidence.\n2. `mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md:23`: \"this reproduces the N=1 coupling b **through the residue-sum equivalence**\", which uses the open identity as an input without a conditional.\nAlso worth an owner look: the block's label kind is `prop:` while its own body says the identification is open; a `conj:` label or an explicit conditional statement would match.\nNot edited: both are `.md` content edits (sidecar refresh + render-QA, and the label change is a rename). The fix is corpus-derived (the source block itself says open), so it qualifies for the ask-first exemption 2, but I left it for whoever owns the mass-theory prose. Left `todo` with the flags above.\n\nPremise check vs `docs/coordination/owner-rulings.md` (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise in the flagged text. The Borromean context block it touches already uses χ^{(2,1)} = 2 − 3h⁴ − h⁶ (current).\n\n## 2026-11-22 — both flagged sites fixed on a branch (wave-2 analytic-conjectures sibling, https://claude.ai/code/session_01Qmmkt5rPwPCUZEWjjQzvyw)\n\nCommit `33a0545dd` on `claude/analytic-conjectures-drain-2026-11-22` (pushed; PR waits for the owner's card, math-repo rule):\n1. `mass-theory/phi-q-markov-residue-habiro-intro.md`: \"establishes the equivalence\" → \"states the equivalence …; the analytic identification of the residue contributions with the cyclotomic tail remains open, and machine-precision agreement on the available atomic Markov traces is the evidence for it.\"\n2. `mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md`: the N=1 coupling b is reproduced \"through the residue-sum equivalence, conditional on that equivalence, whose analytic identification … remains open.\"\nCorpus-derived (source block `habiro-residue-sum-equivalence.md:30-31` decides the wording). Not done: the `prop:` → `conj:` label question flagged above (a rename, owner-gated). Mark completed when the PR merges.\n\n\n## 2026-11-22T21:42:00Z: PR opened\n\nDraft PR litlfred/qou#9135 (issue #9134) carries this work. Not merged; the owner merges.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Worked this pass: wording fixed in two blocks (PR #9135); the identity itself stays open.\n\n\n## 2026-11-22T22:05:00Z: PR #9135 merged\n\nMerged by rebase on the owner instruction \"Merge those that are ready\" (main 5167911a6).\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9135 (5167911a6db)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-af6z/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Cleanup: confirm residue↔cyclotomic-tail identity carries OPEN banner (not 'proved') in all siblings; add missing where absent</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-af6z--cleanup-confirm-residuecyclotomic-tail-identity-ca.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-af6z--cleanup-confirm-residuecyclotomic-tail-identity-ca.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-af6z</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-j5ch/">Conjectures: Habiro / jet / GS filtration</a> <code>qou-j5ch</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-18T17:09:31Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T09:20:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>habiro-residue-sum-equivalence.md correctly says 'analytic identification of the residue contributions with the cyclotomic tail remains open' and machine-ε agreement is 'empirical witness' only. Verify siblings that cite/depend on it (full-pole-structure-mass-trace, gb-residue-spectral-sum, mass-endomorphism tower, tau-M blocks) do NOT upgrade the empirical machine-ε agreement to a proved analytic identity ('sorry-free ≠ derived' discipline). Grep + read; flag any that state it as proved. Verification pass.</p>
+<h2>2026-11-21: verification pass done, two flags (hecke-gs-conj sibling, session_01Qmmkt5sJX34MCerjRMERJN)</h2>
+<p>Read-only pass on main 2ae54ab40. Searched every <code>folio/**/*.md</code> that links <code>habiro-residue-sum-equivalence</code> or names the residue / cyclotomic-tail identity. The source block keeps its OPEN banner (<code>habiro-residue-sum-equivalence.md:30-31</code>, "The analytic identification of the residue contributions with the cyclotomic tail remains open"; machine-precision agreement labelled "Empirical witness").
+Siblings that keep the scope: <code>gs-spectral-decomposition-existence.md:12</code> (conjectural, names the missing bridge), <code>gs-residue-at-root-existence.md:12</code>, <code>full-pole-structure-mass-trace-proof.md:31-38</code> (calls the residue sum a symbolic feeding lemma, not a global identity), <code>borromean-h4-categorical-derivation-context.md:10</code> (shares a framework only).
+Flagged, upgrade the empirical agreement to an established result:</p>
+<ol>
+<li><code>mass-theory/phi-q-markov-residue-habiro-intro.md:1</code>: "This section … <strong>establishes the equivalence</strong> between the algebraic topological mass formula and the Habiro residue sum." Should say the equivalence is stated, with the analytic identification open and machine-precision agreement as the evidence.</li>
+<li><code>mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md:23</code>: "this reproduces the N=1 coupling b <strong>through the residue-sum equivalence</strong>", which uses the open identity as an input without a conditional.
+Also worth an owner look: the block's label kind is <code>prop:</code> while its own body says the identification is open; a <code>conj:</code> label or an explicit conditional statement would match.
+Not edited: both are <code>.md</code> content edits (sidecar refresh + render-QA, and the label change is a rename). The fix is corpus-derived (the source block itself says open), so it qualifies for the ask-first exemption 2, but I left it for whoever owns the mass-theory prose. Left <code>todo</code> with the flags above.</li>
+</ol>
+<p>Premise check vs <code>docs/coordination/owner-rulings.md</code> (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise in the flagged text. The Borromean context block it touches already uses χ^{(2,1)} = 2 − 3h⁴ − h⁶ (current).</p>
+<h2>2026-11-22 — both flagged sites fixed on a branch (wave-2 analytic-conjectures sibling, <a href="https://claude.ai/code/session_01Qmmkt5rPwPCUZEWjjQzvyw">https://claude.ai/code/session_01Qmmkt5rPwPCUZEWjjQzvyw</a>)</h2>
+<p>Commit <code>33a0545dd</code> on <code>claude/analytic-conjectures-drain-2026-11-22</code> (pushed; PR waits for the owner's card, math-repo rule):</p>
+<ol>
+<li><code>mass-theory/phi-q-markov-residue-habiro-intro.md</code>: "establishes the equivalence" → "states the equivalence …; the analytic identification of the residue contributions with the cyclotomic tail remains open, and machine-precision agreement on the available atomic Markov traces is the evidence for it."</li>
+<li><code>mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md</code>: the N=1 coupling b is reproduced "through the residue-sum equivalence, conditional on that equivalence, whose analytic identification … remains open."
+Corpus-derived (source block <code>habiro-residue-sum-equivalence.md:30-31</code> decides the wording). Not done: the <code>prop:</code> → <code>conj:</code> label question flagged above (a rename, owner-gated). Mark completed when the PR merges.</li>
+</ol>
+<h2>2026-11-22T21:42:00Z: PR opened</h2>
+<p>Draft PR litlfred/qou#9135 (issue #9134) carries this work. Not merged; the owner merges.</p>
+<h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Worked this pass: wording fixed in two blocks (PR #9135); the identity itself stays open.</p>
+<h2>2026-11-22T22:05:00Z: PR #9135 merged</h2>
+<p>Merged by rebase on the owner instruction "Merge those that are ready" (main 5167911a6).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in PR #9135 (5167911a6db).</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERIFY: A2 residual at the refreshed sample point (qou-vbw1 leftover) (qou-p2ka)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p2ka",
+  "dcterms:title": "VERIFY: A2 residual at the refreshed sample point (qou-vbw1 leftover)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T04:00:00Z",
+  "dcterms:modified": "2026-08-08T04:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p2ka--verify-a2-at-the-refreshed-sample-point-qou-vbw1-le.md"
+  },
+  "dcterms:description": "The one claim from PR #4513 that is **stated but not verified**. Filed so it is\nnot lost, per the \"bean the gap\" rule rather than quietly leaving it.\n\n## What is unverified\n\nCommit `dbbe12fd` (qou-vbw1, last consumer) changed one line in\n`computations/probes/qbeta_3bp8_annihilator_continuation_probe.py`:\n\n    0.8 * e^{2i * 0.20323503}          (stale typed theta)\n -> 0.8 * e^{2i * theta_t4(\"proton\")}  (derived, 0.20313250701827611...)\n\nPhase A1 re-ran GREEN (max rel residual 6.55e-15; A1s scaling 1.15e-15 @1600 ->\n1.35e-28 @2400). **A1 does not touch the changed line.** Phase A2 does, and A2\nhas never completed since the change.\n\n## Why it did not complete\n\nThree attempts. Two full-probe runs were killed by container restarts (~40 min\ninto A2, at 99.6% CPU — progressing, just slow). The cost is the `I(m,e)` cache\nover `m in [-2,3] x |e| <= 60` at `ORD_SEQ = 1600`: 726 values, and large `|e|`\nis far more expensive than A1's `|e| <= 3` grid (0 of 726 completed in ~3 min).\nIt needs longer than this environment's restart interval.\n\n## What was tried and REJECTED as uninformative\n\nA reduced-settings proxy (ORD=400, e-window +/-12) ran to completion and gave\n`ratio new/old = 0.9989`. **Do not cite this as verification.** Both residuals\ncame out at O(0.8) — window-truncation dominated, exactly as the probe's own\ncomment warns (\"the first run's O(10) A2 residual was WINDOW TRUNCATION at\nnear-boundary points\"). A 0.1% delta between two truncation-dominated numbers\nsays nothing about the converged 1e-15-scale residual.\n\n## The structural argument (an ARGUMENT, not a verification)\n\nRecorded because it is the reason the change is expected inert — and labelled\nso nobody promotes it to a check:\n\n  * `I(m,e)` is cached and independent of `w`, so both points reuse identical\n    sequence values; only `w` differs.\n  * The two moduli are **exactly** equal: `| |w_old| - |w_new| | = 0.0` at 60\n    dps (both 0.8). Every convergence/window condition in the probe is stated in\n    terms of `|w|`, so the convergence regime is bit-identical.\n  * Only the phase moves, by 2.05e-4 rad.\n  * The identity `g_L = 0` is exact, so the converged residual is set by\n    truncation, which is `|w|`-controlled and therefore unchanged.\n\nThis makes a regression unlikely. It does not make it checked.\n\n## HOW TO FINISH IT (resumable harness committed)\n\n`computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py` runs A2 at the\nprobe's REAL settings (ORD_SEQ=1600, E_GF=60) for both the old and the new\nsample point from one shared cache, and **persists the `I(m,e)` cache to\n`.a2_icache.json`** (gitignored) so a restart resumes instead of restarting.\nJust re-run it until it prints the verdict:\n\n    nohup python3 -u computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py \\\n        > .a2_run.log 2>&1 &\n\nIt reports `A2 verdict unchanged by the substitution: True/False`. If False,\n`dbbe12fd` needs a follow-up commit (not a quiet amend — the commit message\nalready promised that).\n\nAlternatively run the original probe end-to-end anywhere with >2h of\nuninterrupted wall time; that is the authoritative check.\n\n## Honesty note\n\n`dbbe12fd`'s message already states this verification status plainly, and PR\n#4513's test plan does not claim A2 as passed. Nothing in the corpus asserts a\ngreen A2 for the new point.\n\n---\n\n## CLOSED 2026-08-08 — A2 RE-RUN COMPLETED, VERDICT UNCHANGED\n\nThe resumable harness finished (4696s wall, 726 I(m,e) values at ORD_SEQ=1600,\nE_GF=±60, dps=70), resuming across two container restarts as designed.\n\n    old (typed, stale theta 0.20323503)   max rel residual = 1.6703807e-10\n    new (derived theta 0.20313250701828)  max rel residual = 1.6719466e-10\n    A2_TOL = 1e-8  ->  both PASS\n    A2 verdict unchanged by the substitution: TRUE   (ratio 1.0009375)\n\nSo commit `dbbe12fd` (qou-vbw1, last consumer) is verified: refreshing the A2\nsample point from the stale typed theta to the derived one moved the residual by\n0.09% and changed no verdict. `qou-vbw1` is now fully verified, all 4 remaining\nconsumers included.\n\n## The structural argument was right, and is now confirmed rather than assumed\n\nThis bean recorded an ARGUMENT for why a regression was unlikely — identical\nmodulus (`| |w_old| - |w_new| | = 0.0` at 60 dps), `I(m,e)` independent of `w`,\nevery convergence condition stated in terms of `|w|`, so only the phase moved by\n2.05e-4 rad. That predicted a tiny, non-verdict-changing shift. Measured: 0.09%.\n\nWorth keeping the distinction the bean drew: the argument was **not** treated as\na check, and the PR's test plan did not claim A2 as passed. It is passed now\nbecause it was run, not because it was reasoned about.\n\n## Also confirmed: the reduced-settings proxy was RIGHT to be rejected\n\nThis bean recorded a proxy run (ORD=400, window ±12) giving ratio 0.9989, and\nrejected it as uninformative because both residuals came out truncation-dominated\nat O(0.8). The converged run gives residuals of 1.67e-10 — **nine orders of\nmagnitude smaller**. The proxy's numbers were meaningless as absolute values,\nexactly as recorded. Its ratio happened to be in the right ballpark (0.9989 vs\n1.0009), but that was luck, not signal.\n\nThe harness stays in the tree (`qbeta_3bp8_a2_sample_point_delta_check.py`) —\nit is a working example of a resumable long-compute that survives container\nrestarts, which the long-compute discipline in AGENTS.md has no other instance of."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-p2ka/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>VERIFY: A2 residual at the refreshed sample point (qou-vbw1 leftover)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p2ka--verify-a2-at-the-refreshed-sample-point-qou-vbw1-le.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-p2ka--verify-a2-at-the-refreshed-sample-point-qou-vbw1-le.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-p2ka</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T04:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T04:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The one claim from PR #4513 that is <strong>stated but not verified</strong>. Filed so it is
+not lost, per the "bean the gap" rule rather than quietly leaving it.</p>
+<h2>What is unverified</h2>
+<p>Commit <code>dbbe12fd</code> (qou-vbw1, last consumer) changed one line in
+<code>computations/probes/qbeta_3bp8_annihilator_continuation_probe.py</code>:</p>
+<pre><code>0.8 * e^{2i * 0.20323503}          (stale typed theta)
+</code></pre>
+<p>-> 0.8 * e^{2i * theta_t4("proton")}  (derived, 0.20313250701827611...)</p>
+<p>Phase A1 re-ran GREEN (max rel residual 6.55e-15; A1s scaling 1.15e-15 @1600 ->
+1.35e-28 @2400). <strong>A1 does not touch the changed line.</strong> Phase A2 does, and A2
+has never completed since the change.</p>
+<h2>Why it did not complete</h2>
+<p>Three attempts. Two full-probe runs were killed by container restarts (~40 min
+into A2, at 99.6% CPU — progressing, just slow). The cost is the <code>I(m,e)</code> cache
+over <code>m in [-2,3] x |e| &#x3C;= 60</code> at <code>ORD_SEQ = 1600</code>: 726 values, and large <code>|e|</code>
+is far more expensive than A1's <code>|e| &#x3C;= 3</code> grid (0 of 726 completed in ~3 min).
+It needs longer than this environment's restart interval.</p>
+<h2>What was tried and REJECTED as uninformative</h2>
+<p>A reduced-settings proxy (ORD=400, e-window +/-12) ran to completion and gave
+<code>ratio new/old = 0.9989</code>. <strong>Do not cite this as verification.</strong> Both residuals
+came out at O(0.8) — window-truncation dominated, exactly as the probe's own
+comment warns ("the first run's O(10) A2 residual was WINDOW TRUNCATION at
+near-boundary points"). A 0.1% delta between two truncation-dominated numbers
+says nothing about the converged 1e-15-scale residual.</p>
+<h2>The structural argument (an ARGUMENT, not a verification)</h2>
+<p>Recorded because it is the reason the change is expected inert — and labelled
+so nobody promotes it to a check:</p>
+<ul>
+<li><code>I(m,e)</code> is cached and independent of <code>w</code>, so both points reuse identical
+sequence values; only <code>w</code> differs.</li>
+<li>The two moduli are <strong>exactly</strong> equal: <code>| |w_old| - |w_new| | = 0.0</code> at 60
+dps (both 0.8). Every convergence/window condition in the probe is stated in
+terms of <code>|w|</code>, so the convergence regime is bit-identical.</li>
+<li>Only the phase moves, by 2.05e-4 rad.</li>
+<li>The identity <code>g_L = 0</code> is exact, so the converged residual is set by
+truncation, which is <code>|w|</code>-controlled and therefore unchanged.</li>
+</ul>
+<p>This makes a regression unlikely. It does not make it checked.</p>
+<h2>HOW TO FINISH IT (resumable harness committed)</h2>
+<p><code>computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py</code> runs A2 at the
+probe's REAL settings (ORD_SEQ=1600, E_GF=60) for both the old and the new
+sample point from one shared cache, and <strong>persists the <code>I(m,e)</code> cache to
+<code>.a2_icache.json</code></strong> (gitignored) so a restart resumes instead of restarting.
+Just re-run it until it prints the verdict:</p>
+<pre><code>nohup python3 -u computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py \
+    > .a2_run.log 2>&#x26;1 &#x26;
+</code></pre>
+<p>It reports <code>A2 verdict unchanged by the substitution: True/False</code>. If False,
+<code>dbbe12fd</code> needs a follow-up commit (not a quiet amend — the commit message
+already promised that).</p>
+<p>Alternatively run the original probe end-to-end anywhere with >2h of
+uninterrupted wall time; that is the authoritative check.</p>
+<h2>Honesty note</h2>
+<p><code>dbbe12fd</code>'s message already states this verification status plainly, and PR
+#4513's test plan does not claim A2 as passed. Nothing in the corpus asserts a
+green A2 for the new point.</p>
+<hr>
+<h2>CLOSED 2026-08-08 — A2 RE-RUN COMPLETED, VERDICT UNCHANGED</h2>
+<p>The resumable harness finished (4696s wall, 726 I(m,e) values at ORD_SEQ=1600,
+E_GF=±60, dps=70), resuming across two container restarts as designed.</p>
+<pre><code>old (typed, stale theta 0.20323503)   max rel residual = 1.6703807e-10
+new (derived theta 0.20313250701828)  max rel residual = 1.6719466e-10
+A2_TOL = 1e-8  ->  both PASS
+A2 verdict unchanged by the substitution: TRUE   (ratio 1.0009375)
+</code></pre>
+<p>So commit <code>dbbe12fd</code> (qou-vbw1, last consumer) is verified: refreshing the A2
+sample point from the stale typed theta to the derived one moved the residual by
+0.09% and changed no verdict. <code>qou-vbw1</code> is now fully verified, all 4 remaining
+consumers included.</p>
+<h2>The structural argument was right, and is now confirmed rather than assumed</h2>
+<p>This bean recorded an ARGUMENT for why a regression was unlikely — identical
+modulus (<code>| |w_old| - |w_new| | = 0.0</code> at 60 dps), <code>I(m,e)</code> independent of <code>w</code>,
+every convergence condition stated in terms of <code>|w|</code>, so only the phase moved by
+2.05e-4 rad. That predicted a tiny, non-verdict-changing shift. Measured: 0.09%.</p>
+<p>Worth keeping the distinction the bean drew: the argument was <strong>not</strong> treated as
+a check, and the PR's test plan did not claim A2 as passed. It is passed now
+because it was run, not because it was reasoned about.</p>
+<h2>Also confirmed: the reduced-settings proxy was RIGHT to be rejected</h2>
+<p>This bean recorded a proxy run (ORD=400, window ±12) giving ratio 0.9989, and
+rejected it as uninformative because both residuals came out truncation-dominated
+at O(0.8). The converged run gives residuals of 1.67e-10 — <strong>nine orders of
+magnitude smaller</strong>. The proxy's numbers were meaningless as absolute values,
+exactly as recorded. Its ratio happened to be in the right ballpark (0.9989 vs
+1.0009), but that was luck, not signal.</p>
+<p>The harness stays in the tree (<code>qbeta_3bp8_a2_sample_point_delta_check.py</code>) —
+it is a working example of a resumable long-compute that survives container
+restarts, which the long-compute discipline in AGENTS.md has no other instance of.</p>
+
+</section>
+</body>
+</html>

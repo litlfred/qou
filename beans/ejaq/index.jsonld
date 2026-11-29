@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ejaq",
+  "dcterms:title": "Corpus review: γγ production + D binding + 2026-07-02 probes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:21:17Z",
+  "dcterms:modified": "2026-07-03T22:42:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ejaq--corpus-review-%CE%B3%CE%B3-production-d-binding-2026-07-02.md"
+  },
+  "dcterms:description": ""
+}

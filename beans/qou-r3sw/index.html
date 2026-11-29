@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUT SU(5) is near-absent from content/ — decide whether to author it from baez-huerta2010 (qou-r3sw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r3sw",
+  "dcterms:title": "GUT SU(5) is near-absent from content/ — decide whether to author it from baez-huerta2010",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T18:48:29Z",
+  "dcterms:modified": "2026-08-25T19:15:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r3sw--gut-su5-is-near-absent-from-content-decide-whether.md"
+  },
+  "dcterms:description": "Owner flagged 2026-08-25: 'we are maybe missing SU(5) in qou'. Measured: grand-unification SU(5) has ~3 hits in content/, all bibliographic (references.ts, bib-qa-verifications.json). The instinct is correct.\n\nDO NOT use arxiv-1205.4617v1 for this. Triaged 2026-08-25 (docs/audits/2026-08-25-octonion-division-algebra-upload-triage.md): it is a relabelling of textbook Georgi-Glashow, physics.gen-ph, whose own culminating gauge field contains no octonions, and whose central map sends 8 su(3) generators onto 7 octonion imaginaries by reusing e_3.\n\nUSE baez-huerta2010 (arXiv:0904.1556), which is ALREADY ingested at library/arxiv-0904.1556v2/, registered in references.ts, claim-verified in the source ledger, analysed in docs/audits/2026-07-31-sm-lit-analysis-bean-workplan.md §3, and cited by 3 content blocks. It does SU(5) in Lambda C^5 with hypercharge from the grading.\n\nWHY THIS MIGHT MATTER BEYOND COMPLETENESS: the eightfold chapter's §8 item 2 (hypercharge Y) is OPEN -- the writhe map is falsified since p and n share Y=+1 with different writhes, and the chapter needs a second crossing invariant. SU(5)'s Lambda C^5 grading is exactly a source of Y. Whether QOU can reach that grading is the open question; noting the adjacency, NOT claiming it works.\n\nHAZARD: docs/audits/2026-08-16-su-r-level-tower-gap-map.md:46 has an SU(5) row that is the WENZL LEVEL r=5 (z_5 = q^5/[5]_q), unrelated to grand unification. Same glyph, different object.\n\n## DONE 2026-08-25 (PR #5764) — and the first answer was WRONG\n\nOwner asked the sharper question mid-session: 'where does SU(5) come from\ncategorically?' My first draft answered by importing Lambda C^5 from\nGeorgi-Glashow. That is not a categorical answer, it is a citation, and it is\nthe move the framework should not make.\n\nTHE ACTUAL ANSWER: SU(5) is already in the corpus, as level r=5 of the Wenzl\ntower z_r = q^r/[r]_q. Its r=2 member IS the framework's canonical trace\nparameter (z_D = q^3/(q^2+1)); its r=5 member is z_5 ~ 0.32275 at the anchor.\nRow cap at level r is l(lambda) <= r, so the tower is a ladder: framework on\nrung 2, flavour fundamental on rung 3, SU(5) on rung 5.\n\nThe rung fixes the parameter with NO FIT -- ocneanu_param_eq_of_fibre_qdim is\nproved general in N: dim_q V = [N]_q forces z[N]_q = q^N. So a level-5 fibre\nwould carry z_5 as a consequence.\n\nCONSEQUENCE: what is missing is not the object but a mechanism to CLIMB, which\nis the flavour gap one rung further. Climbing cannot happen inside the fibre\n(Sym2GateMultiplicity: any single-fibre object passing the gate has even\ndimension). SU(5) is strictly DOWNSTREAM of an open gate and is no route around\nit.\n\nAuthored rem:su5-hypercharge-n3-gate in the SM appendix. Kept the Lambda C^5\nmaterial as a secondary section for one surviving observation: hypercharge there\nis FORCED (alpha^2 beta^3 = 1 cuts U(1)xU(1) to one U(1); the grading fixes every\nY), so the corpus's 'missing hypercharge' and 'missing 3-dim fundamental' are ONE\ngap rather than two.\n\nCAVEAT CARRIED IN THE BLOCK: the two fives are not known to be the same five.\nThe tower fixes a row cap and a trace parameter, NOT a flavour-colour\ndecomposition. 'Both are 5' is flagged as the open question, not asserted.\n\nNOT DONE, deliberately: no SU(5) derivation, because the framework cannot reach\nit. arxiv-1205.4617v1 stays triaged not-relevant."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-r3sw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GUT SU(5) is near-absent from content/ — decide whether to author it from baez-huerta2010</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r3sw--gut-su5-is-near-absent-from-content-decide-whether.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r3sw--gut-su5-is-near-absent-from-content-decide-whether.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r3sw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T18:48:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-25T19:15:48Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner flagged 2026-08-25: 'we are maybe missing SU(5) in qou'. Measured: grand-unification SU(5) has ~3 hits in content/, all bibliographic (references.ts, bib-qa-verifications.json). The instinct is correct.</p>
+<p>DO NOT use arxiv-1205.4617v1 for this. Triaged 2026-08-25 (docs/audits/2026-08-25-octonion-division-algebra-upload-triage.md): it is a relabelling of textbook Georgi-Glashow, physics.gen-ph, whose own culminating gauge field contains no octonions, and whose central map sends 8 su(3) generators onto 7 octonion imaginaries by reusing e_3.</p>
+<p>USE baez-huerta2010 (arXiv:0904.1556), which is ALREADY ingested at library/arxiv-0904.1556v2/, registered in references.ts, claim-verified in the source ledger, analysed in docs/audits/2026-07-31-sm-lit-analysis-bean-workplan.md §3, and cited by 3 content blocks. It does SU(5) in Lambda C^5 with hypercharge from the grading.</p>
+<p>WHY THIS MIGHT MATTER BEYOND COMPLETENESS: the eightfold chapter's §8 item 2 (hypercharge Y) is OPEN -- the writhe map is falsified since p and n share Y=+1 with different writhes, and the chapter needs a second crossing invariant. SU(5)'s Lambda C^5 grading is exactly a source of Y. Whether QOU can reach that grading is the open question; noting the adjacency, NOT claiming it works.</p>
+<p>HAZARD: docs/audits/2026-08-16-su-r-level-tower-gap-map.md:46 has an SU(5) row that is the WENZL LEVEL r=5 (z_5 = q^5/[5]_q), unrelated to grand unification. Same glyph, different object.</p>
+<h2>DONE 2026-08-25 (PR #5764) — and the first answer was WRONG</h2>
+<p>Owner asked the sharper question mid-session: 'where does SU(5) come from
+categorically?' My first draft answered by importing Lambda C^5 from
+Georgi-Glashow. That is not a categorical answer, it is a citation, and it is
+the move the framework should not make.</p>
+<p>THE ACTUAL ANSWER: SU(5) is already in the corpus, as level r=5 of the Wenzl
+tower z_r = q^r/[r]_q. Its r=2 member IS the framework's canonical trace
+parameter (z_D = q^3/(q^2+1)); its r=5 member is z_5 ~ 0.32275 at the anchor.
+Row cap at level r is l(lambda) &#x3C;= r, so the tower is a ladder: framework on
+rung 2, flavour fundamental on rung 3, SU(5) on rung 5.</p>
+<p>The rung fixes the parameter with NO FIT -- ocneanu_param_eq_of_fibre_qdim is
+proved general in N: dim_q V = [N]_q forces z[N]_q = q^N. So a level-5 fibre
+would carry z_5 as a consequence.</p>
+<p>CONSEQUENCE: what is missing is not the object but a mechanism to CLIMB, which
+is the flavour gap one rung further. Climbing cannot happen inside the fibre
+(Sym2GateMultiplicity: any single-fibre object passing the gate has even
+dimension). SU(5) is strictly DOWNSTREAM of an open gate and is no route around
+it.</p>
+<p>Authored rem:su5-hypercharge-n3-gate in the SM appendix. Kept the Lambda C^5
+material as a secondary section for one surviving observation: hypercharge there
+is FORCED (alpha^2 beta^3 = 1 cuts U(1)xU(1) to one U(1); the grading fixes every
+Y), so the corpus's 'missing hypercharge' and 'missing 3-dim fundamental' are ONE
+gap rather than two.</p>
+<p>CAVEAT CARRIED IN THE BLOCK: the two fives are not known to be the same five.
+The tower fixes a row cap and a trace parameter, NOT a flavour-colour
+decomposition. 'Both are 5' is flagged as the open question, not asserted.</p>
+<p>NOT DONE, deliberately: no SU(5) derivation, because the framework cannot reach
+it. arxiv-1205.4617v1 stays triaged not-relevant.</p>
+
+</section>
+</body>
+</html>

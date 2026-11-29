@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The QA sidecar has no supersession mechanism: 28 criterion-slots carry two contradictory verdicts on identical source (qou-supr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-supr",
+  "dcterms:title": "The QA sidecar has no supersession mechanism: 28 criterion-slots carry two contradictory verdicts on identical source",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T07:30:00Z",
+  "dcterms:modified": "2026-11-29T10:31:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-supr--the-qa-sidecar-has-no-supersession-mechanism.md"
+  },
+  "dcterms:description": "Found while validating a batch whose sidecars carried exactly two `agent:pq_12`\nentries per criterion. That case turned out to be **correct behaviour** — the\nskill says record after fixes, the agent recorded before *and* after, and the\ntwo entries differ in `field_hash.md` (`25ff9ee9e6af` → `e1887582eda4`), so the\nlater one certifies the fixed `.md`. Measuring the class corpus-wide is what\nturned up the real defect.\n\n## Measurement\n\nAcross every `trap-*` criterion in every block sidecar, counting slots where one\nagent batch left more than one entry:\n\n| shape | slots | reading |\n|---|---:|---|\n| same `md` hash, same verdict | **157** | pure redundancy — noise, not a defect |\n| same `md` hash, **differing verdict** | **28** | **the problem** |\n| differing `md` hash, same verdict | 28 | the prescribed fix-then-re-record |\n| differing `md` hash, differing verdict | 2 | fix changed the verdict — correct |\n\nWorst batches by duplicated slots: `e00` (88), `g01` (29), `pq_12` (22),\n`f00` (21), `d01` (13), `i00` (11). 96 batches total; 24 have at least one.\n\n## The 28 that matter\n\nSame agent, same criterion, **the same unchanged `.md`**, two different\nverdicts. Nothing in the schema says which is authoritative. A consumer reading\nthe array gets `fail` from the first element and `pass` from the last.\n\nWorked example — `quantum-peter-weyl-proof.qa.json`, `trap-meta-commentary`,\n`agent:r01`, both entries at `field_hash.md = 7ca3799ef5c7`:\n\n```\nentry 1  result=fail  severity=major   21:39:14Z\nentry 2  result=pass  severity=none    21:52:06Z\n         evidence: \"Superseding the earlier agent:r01 fail on this block: …\"\n```\n\n**The agent did the right thing and said so.** The supersession is stated\nplainly — in `evidence`, a free-text field no consumer parses. That is the whole\ndefect: the record is correct and machine-unreadable.\n\nNote the hashes are *equal* here even though a fix was applied between the two\nentries, unlike the `pq_12` case where they differ. So `field_hash` cannot be\nused to order these, and the union script's staleness filter\n(`qa-sidecar-agent-union.py`, which keys on `field_hash.md`) keeps **both** —\ncorrectly, since neither is stale, and unhelpfully, since one is superseded.\n\n## Why nothing catches it\n\nThe sidecar is append-only by design, which is right: entries append, script\ncandidates stay as provenance (`local/language-trap-agent-audit` §per-block\nprocedure). Append-only plus no supersession field means \"the later entry wins\"\nis a convention nobody wrote down and nothing enforces. There is no schema\nvalidation for it, `qa-staleness.ts` keys on hashes rather than on\ncontradictions, and the coverage scans this campaign has run all ask *\"is there\nan agent entry?\"* — which is satisfied by either.\n\n## Candidate fixes, cheapest first\n\n1. **A checker.** Flag any criterion slot with two entries from the same\n   `reviewer.id` at the same `field_hash.md` and differing `result`. 28 hits\n   corpus-wide, so it is drainable in one pass. This is the honest minimum:\n   make the ambiguity visible rather than resolving it silently.\n2. **A `supersedes` field** in `block-qa/v1` carrying the superseded entry's\n   timestamp or index, so the intent an agent currently writes in prose becomes\n   structured. Schema change, lives in `litlfred/folio-assistant`\n   (`schemas/block-qa.ts`) — coordinate before proposing.\n3. **Say it in the skill.** `local/language-trap-agent-audit` should tell agents\n   to record **once, after fixes** rather than before and after, which removes\n   the 157 redundant slots at source and most of the 28.\n\nItem 1 first. Item 3 is nearly free and prevents recurrence; item 2 is the only\none that makes the existing 28 resolvable by machine rather than by reading.\n\n**Not attempted here.** Picking a winner for each of the 28 means deciding which\nverdict is right, which is a re-adjudication of the block — an agent's judgement\ncall on someone else's judgement call, and not one to make in bulk.\n\n## 2026-08-22 — item 3 is done\n\n[`local/language-trap-agent-audit`](../.claude/skills/local/language-trap-agent-audit.md)\n§per-block procedure now says **record once per criterion, after all fixes to\nthat block**, with the reason (the array is append-only, so a second entry does\nnot supersede the first) and the measured cost. That stops the 157 redundant\nslots and most of the 28 contradictory ones at source.\n\n**Items 1 and 2 remain open**, and item 1 is still the one worth doing: the 28\nexisting contradictions are not fixed by a skill change, and nothing today makes\nthem visible. The checker is ~20 lines — flag any criterion slot with two\nentries from the same `reviewer.id` at the same `field_hash.md` and differing\n`result` — and drains in one pass.\n\n## 2026-08-22 — item 1 landed, and it found a second defect on the way\n\n[`scripts/qa-duplicate-verdict-check.py`](../scripts/qa-duplicate-verdict-check.py).\nCorpus-wide over 3,615 sidecars:\n\n```\ncontradictory (one agent batch, same hash, differing verdict):    28\nre-audits     (skill re-run across sessions — legitimate history)  1\nundetermined  (no field_hash.md — cannot tell)                 11397\nredundant     (identical verdict recorded twice)                  185\n```\n\nThe 28 reproduce the hand measurement exactly, and all of them are on the\n`trap-*` axis. Two classifier decisions are worth keeping if this is rewritten:\n\n- **A hash-less pair is `undetermined`, not a contradiction.** Two entries with\n  no `field_hash.md` are not demonstrably on the same source, so calling them\n  contradictory overstates what is known. My first draft lumped them in and\n  reported **109**; that number is wrong and should not be quoted.\n- **`agent:<batch>` and `local/<skill>` are different.** A repeat from one batch\n  means it recorded twice. A repeat from a skill id is a re-run across sessions —\n  legitimate history, and a later differing verdict there is a re-audit, not an\n  ambiguity. Only the first counts toward the exit code.\n\n**The `undetermined` count is the second defect**, and it is larger than the one\nthis bean is about: 55.7 % of agent entries corpus-wide carry no\n`field_hash.md`, so nothing can check whether they still certify their source.\nThat made the `qou-tqr9` union filter drop them — corrected there.\n\n## 2026-08-22 — the 28 are three incidents, and they resolve from their own structure\n\nI had written that picking a winner for each of the 28 *\"means deciding which\nverdict is right … not one to make in bulk\"*. Measured, that is **wrong** — the\nrecord settles it without any re-adjudication.\n\n**They are not 28 independent calls.** By batch: `agent:e00` **23**,\n`agent:r01` 3, `agent:g01` 2. Three incidents.\n\n**They were not written as two considered judgements.** Timestamp gaps within\neach pair:\n\n```\nmedian gap  0.210 s      min 0.037 s      25 of 28 under 5 s\n```\n\nSub-second means one helper invocation sequence, not a second reading. (The 3\noutliers, minutes apart, are the `r01` ones that say *\"superseding\"* outright.)\n\n**And the entries are not symmetric.** In every pair, exactly one side carries\nsubstance:\n\n```\npass entries with NO notes (boilerplate default)  23 / 28\nfail entries WITH notes  (specific finding)       28 / 28\n```\n\nThe `pass` evidence is identical boilerplate across criteria — *\"Full read of\nproposition .md … Checked all ten categories over the whole text\"* — with no\nnotes. The `fail` beside it quotes the offending sentence and proposes a fix.\nWorked pair, 276 ms apart:\n\n```\n[1] pass  evidence: \"Full read of proposition .md … all ten categories\"   notes: none\n[2] fail  evidence: \"Surviving final sentence '…' restates the boxed …\"   notes: \"proposed: delete …\"\n```\n\nSo the shape is **default-then-finding**: the batch wrote a blanket `pass` per\ncriterion and then recorded the specific finding, and because the array is\nappend-only the default survived beside it. It was never meant to stand.\n\n**Stated rule, applicable without judgement:** *where a contradictory pair is\nwritten under 5 seconds apart and only one entry carries `notes`, the noted\nentry is the considered verdict.* It selects the `fail` in all 28.\n\n**Still not bulk-edited here**, and that is now a scope choice rather than a\ncapability limit: 28 edits to other agents' verdicts should be applied\ndeliberately — by extending the checker with a `--resolve` mode that drops the\nun-noted default, or by whoever owns the axis — not as a side effect of an\naudit that happened to notice them.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n\n\n## 2026-11-29 — re-measured (Stability drain)\nscripts/qa-duplicate-verdict-check.py now reports 41 slots, not 28. For the original population (e00 23, r01 1, g01 2), the schema rule (most recent reviewed_at at the present field_hash) already picks the noted fail or a later entry, never the un-noted default, so no --resolve is needed for those. The 15 newer slots (sidecar-review-2026-11-15, qa-refresh-2026-11-21, pq_08) don't fit the under-5 s rule. Proposal, not applied: have the checker compute the schema-current verdict and flag only (1) a tie on the max reviewed_at at the present hash, (2) a current un-noted entry within 5 s of a contradicting noted one, and (3, advisory) array order that disagrees with reviewed_at order (seen in frobenius-relation.qa.json)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-supr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>The QA sidecar has no supersession mechanism: 28 criterion-slots carry two contradictory verdicts on identical source</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-supr--the-qa-sidecar-has-no-supersession-mechanism.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-supr--the-qa-sidecar-has-no-supersession-mechanism.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-supr</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T07:30:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:31:03Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while validating a batch whose sidecars carried exactly two <code>agent:pq_12</code>
+entries per criterion. That case turned out to be <strong>correct behaviour</strong> — the
+skill says record after fixes, the agent recorded before <em>and</em> after, and the
+two entries differ in <code>field_hash.md</code> (<code>25ff9ee9e6af</code> → <code>e1887582eda4</code>), so the
+later one certifies the fixed <code>.md</code>. Measuring the class corpus-wide is what
+turned up the real defect.</p>
+<h2>Measurement</h2>
+<p>Across every <code>trap-*</code> criterion in every block sidecar, counting slots where one
+agent batch left more than one entry:</p>
+<table>
+<thead>
+<tr>
+<th>shape</th>
+<th align="right">slots</th>
+<th>reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same <code>md</code> hash, same verdict</td>
+<td align="right"><strong>157</strong></td>
+<td>pure redundancy — noise, not a defect</td>
+</tr>
+<tr>
+<td>same <code>md</code> hash, <strong>differing verdict</strong></td>
+<td align="right"><strong>28</strong></td>
+<td><strong>the problem</strong></td>
+</tr>
+<tr>
+<td>differing <code>md</code> hash, same verdict</td>
+<td align="right">28</td>
+<td>the prescribed fix-then-re-record</td>
+</tr>
+<tr>
+<td>differing <code>md</code> hash, differing verdict</td>
+<td align="right">2</td>
+<td>fix changed the verdict — correct</td>
+</tr>
+</tbody>
+</table>
+<p>Worst batches by duplicated slots: <code>e00</code> (88), <code>g01</code> (29), <code>pq_12</code> (22),
+<code>f00</code> (21), <code>d01</code> (13), <code>i00</code> (11). 96 batches total; 24 have at least one.</p>
+<h2>The 28 that matter</h2>
+<p>Same agent, same criterion, <strong>the same unchanged <code>.md</code></strong>, two different
+verdicts. Nothing in the schema says which is authoritative. A consumer reading
+the array gets <code>fail</code> from the first element and <code>pass</code> from the last.</p>
+<p>Worked example — <code>quantum-peter-weyl-proof.qa.json</code>, <code>trap-meta-commentary</code>,
+<code>agent:r01</code>, both entries at <code>field_hash.md = 7ca3799ef5c7</code>:</p>
+<pre><code>entry 1  result=fail  severity=major   21:39:14Z
+entry 2  result=pass  severity=none    21:52:06Z
+         evidence: "Superseding the earlier agent:r01 fail on this block: …"
+</code></pre>
+<p><strong>The agent did the right thing and said so.</strong> The supersession is stated
+plainly — in <code>evidence</code>, a free-text field no consumer parses. That is the whole
+defect: the record is correct and machine-unreadable.</p>
+<p>Note the hashes are <em>equal</em> here even though a fix was applied between the two
+entries, unlike the <code>pq_12</code> case where they differ. So <code>field_hash</code> cannot be
+used to order these, and the union script's staleness filter
+(<code>qa-sidecar-agent-union.py</code>, which keys on <code>field_hash.md</code>) keeps <strong>both</strong> —
+correctly, since neither is stale, and unhelpfully, since one is superseded.</p>
+<h2>Why nothing catches it</h2>
+<p>The sidecar is append-only by design, which is right: entries append, script
+candidates stay as provenance (<code>local/language-trap-agent-audit</code> §per-block
+procedure). Append-only plus no supersession field means "the later entry wins"
+is a convention nobody wrote down and nothing enforces. There is no schema
+validation for it, <code>qa-staleness.ts</code> keys on hashes rather than on
+contradictions, and the coverage scans this campaign has run all ask <em>"is there
+an agent entry?"</em> — which is satisfied by either.</p>
+<h2>Candidate fixes, cheapest first</h2>
+<ol>
+<li><strong>A checker.</strong> Flag any criterion slot with two entries from the same
+<code>reviewer.id</code> at the same <code>field_hash.md</code> and differing <code>result</code>. 28 hits
+corpus-wide, so it is drainable in one pass. This is the honest minimum:
+make the ambiguity visible rather than resolving it silently.</li>
+<li><strong>A <code>supersedes</code> field</strong> in <code>block-qa/v1</code> carrying the superseded entry's
+timestamp or index, so the intent an agent currently writes in prose becomes
+structured. Schema change, lives in <code>litlfred/folio-assistant</code>
+(<code>schemas/block-qa.ts</code>) — coordinate before proposing.</li>
+<li><strong>Say it in the skill.</strong> <code>local/language-trap-agent-audit</code> should tell agents
+to record <strong>once, after fixes</strong> rather than before and after, which removes
+the 157 redundant slots at source and most of the 28.</li>
+</ol>
+<p>Item 1 first. Item 3 is nearly free and prevents recurrence; item 2 is the only
+one that makes the existing 28 resolvable by machine rather than by reading.</p>
+<p><strong>Not attempted here.</strong> Picking a winner for each of the 28 means deciding which
+verdict is right, which is a re-adjudication of the block — an agent's judgement
+call on someone else's judgement call, and not one to make in bulk.</p>
+<h2>2026-08-22 — item 3 is done</h2>
+<p><a href="../.claude/skills/local/language-trap-agent-audit.md"><code>local/language-trap-agent-audit</code></a>
+§per-block procedure now says <strong>record once per criterion, after all fixes to
+that block</strong>, with the reason (the array is append-only, so a second entry does
+not supersede the first) and the measured cost. That stops the 157 redundant
+slots and most of the 28 contradictory ones at source.</p>
+<p><strong>Items 1 and 2 remain open</strong>, and item 1 is still the one worth doing: the 28
+existing contradictions are not fixed by a skill change, and nothing today makes
+them visible. The checker is ~20 lines — flag any criterion slot with two
+entries from the same <code>reviewer.id</code> at the same <code>field_hash.md</code> and differing
+<code>result</code> — and drains in one pass.</p>
+<h2>2026-08-22 — item 1 landed, and it found a second defect on the way</h2>
+<p><a href="../scripts/qa-duplicate-verdict-check.py"><code>scripts/qa-duplicate-verdict-check.py</code></a>.
+Corpus-wide over 3,615 sidecars:</p>
+<pre><code>contradictory (one agent batch, same hash, differing verdict):    28
+re-audits     (skill re-run across sessions — legitimate history)  1
+undetermined  (no field_hash.md — cannot tell)                 11397
+redundant     (identical verdict recorded twice)                  185
+</code></pre>
+<p>The 28 reproduce the hand measurement exactly, and all of them are on the
+<code>trap-*</code> axis. Two classifier decisions are worth keeping if this is rewritten:</p>
+<ul>
+<li><strong>A hash-less pair is <code>undetermined</code>, not a contradiction.</strong> Two entries with
+no <code>field_hash.md</code> are not demonstrably on the same source, so calling them
+contradictory overstates what is known. My first draft lumped them in and
+reported <strong>109</strong>; that number is wrong and should not be quoted.</li>
+<li><strong><code>agent:&#x3C;batch></code> and <code>local/&#x3C;skill></code> are different.</strong> A repeat from one batch
+means it recorded twice. A repeat from a skill id is a re-run across sessions —
+legitimate history, and a later differing verdict there is a re-audit, not an
+ambiguity. Only the first counts toward the exit code.</li>
+</ul>
+<p><strong>The <code>undetermined</code> count is the second defect</strong>, and it is larger than the one
+this bean is about: 55.7 % of agent entries corpus-wide carry no
+<code>field_hash.md</code>, so nothing can check whether they still certify their source.
+That made the <code>qou-tqr9</code> union filter drop them — corrected there.</p>
+<h2>2026-08-22 — the 28 are three incidents, and they resolve from their own structure</h2>
+<p>I had written that picking a winner for each of the 28 <em>"means deciding which
+verdict is right … not one to make in bulk"</em>. Measured, that is <strong>wrong</strong> — the
+record settles it without any re-adjudication.</p>
+<p><strong>They are not 28 independent calls.</strong> By batch: <code>agent:e00</code> <strong>23</strong>,
+<code>agent:r01</code> 3, <code>agent:g01</code> 2. Three incidents.</p>
+<p><strong>They were not written as two considered judgements.</strong> Timestamp gaps within
+each pair:</p>
+<pre><code>median gap  0.210 s      min 0.037 s      25 of 28 under 5 s
+</code></pre>
+<p>Sub-second means one helper invocation sequence, not a second reading. (The 3
+outliers, minutes apart, are the <code>r01</code> ones that say <em>"superseding"</em> outright.)</p>
+<p><strong>And the entries are not symmetric.</strong> In every pair, exactly one side carries
+substance:</p>
+<pre><code>pass entries with NO notes (boilerplate default)  23 / 28
+fail entries WITH notes  (specific finding)       28 / 28
+</code></pre>
+<p>The <code>pass</code> evidence is identical boilerplate across criteria — <em>"Full read of
+proposition .md … Checked all ten categories over the whole text"</em> — with no
+notes. The <code>fail</code> beside it quotes the offending sentence and proposes a fix.
+Worked pair, 276 ms apart:</p>
+<pre><code>[1] pass  evidence: "Full read of proposition .md … all ten categories"   notes: none
+[2] fail  evidence: "Surviving final sentence '…' restates the boxed …"   notes: "proposed: delete …"
+</code></pre>
+<p>So the shape is <strong>default-then-finding</strong>: the batch wrote a blanket <code>pass</code> per
+criterion and then recorded the specific finding, and because the array is
+append-only the default survived beside it. It was never meant to stand.</p>
+<p><strong>Stated rule, applicable without judgement:</strong> <em>where a contradictory pair is
+written under 5 seconds apart and only one entry carries <code>notes</code>, the noted
+entry is the considered verdict.</em> It selects the <code>fail</code> in all 28.</p>
+<p><strong>Still not bulk-edited here</strong>, and that is now a scope choice rather than a
+capability limit: 28 edits to other agents' verdicts should be applied
+deliberately — by extending the checker with a <code>--resolve</code> mode that drops the
+un-noted default, or by whoever owns the axis — not as a side effect of an
+audit that happened to notice them.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-11-29 — re-measured (Stability drain)</h2>
+<p>scripts/qa-duplicate-verdict-check.py now reports 41 slots, not 28. For the original population (e00 23, r01 1, g01 2), the schema rule (most recent reviewed_at at the present field_hash) already picks the noted fail or a later entry, never the un-noted default, so no --resolve is needed for those. The 15 newer slots (sidecar-review-2026-11-15, qa-refresh-2026-11-21, pq_08) don't fit the under-5 s rule. Proposal, not applied: have the checker compute the schema-current verdict and flag only (1) a tie on the max reviewed_at at the present hash, (2) a current un-noted entry within 5 s of a contradicting noted one, and (3, advisory) array order that disagrees with reviewed_at order (seen in frobenius-relation.qa.json).</p>
+
+</section>
+</body>
+</html>

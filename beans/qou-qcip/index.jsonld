@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qcip",
+  "dcterms:title": "Constructive 4: hyperbolic volume via Bloch-group class instead of real integrals",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-27T14:50:13Z",
+  "dcterms:modified": "2026-11-27T14:50:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qcip--constructive-4-hyperbolic-volume-via-bloch-group-c.md"
+  },
+  "dcterms:description": "Doc item 4. 101 files (Hyperbolic*, Orthoscheme*, Lobachevsky, Mostow). Options 4.1 Bloch-group class with algebraic shapes, regulator at comparison (recommended; joins dilog-Bloch thread); 4.2 exact gluing/Ptolemy variety; 4.3 label post-wall. Coordinate with knot-volume thread."
+}

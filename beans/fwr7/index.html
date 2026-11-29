@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retarget the seven edges that want an edit, not a move (fwr7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fwr7",
+  "dcterms:title": "retarget the seven edges that want an edit, not a move",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T01:25:00Z",
+  "dcterms:modified": "2026-08-10T02:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../fwr6/",
+    "dcterms:identifier": "fwr6",
+    "dcterms:title": "forward-ref arc: what is left, and why an agent should not decide it"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr7--retarget-the-seven-edges-that-want-an-edit.md"
+  },
+  "dcterms:description": "Branch: `claude/fwr7-edge-retargeting-2026-08-10`.\n\n`fwr6` item 2 and item 5. The forward-ref arc took the paper 274 -> 192 by\nadjudicating edges and moving blocks. Seven edges were deliberately left alone\nbecause **reordering is the wrong instrument for them** — the edge itself is\nwrong, and moving blocks to satisfy it optimises toward a wrong fact.\n\nTwo were verified directly against the text during the arc:\n\n- `prop:gram-determinant-plancherel-ratio` -> `rem:gram-matrix-spectral-connection`\n  (497 positions) runs backwards. The target opens *\"Remark (where the Gram\n  matrix fits in the spectral-sequence / Frobenius framework)\"* and itself cites\n  `prop:frobenius-gram-matrix`; the source never names it.\n- `prop:markov-pair-z2` -> `rem:mass-endomorphism-jet-tower` is a parenthetical\n  \"(cf. ...)\". A \"cf.\" is not a prerequisite.\n\nFive were reported by a reader but never verified: `rem:motivic-mass-rationale`\n(512) should point at the cross-chapter statement rather than the in-chapter\nrestatement; `prop:frobenius-s-classification` (447) at\n`thm:wedderburn-mass-formula`; the two-row definitions (149/150) want\n`foreshadows:` for the notational `y_lambda`; and\n`conj:gs-spectral-decomposition-existence` -> `thm:knot-mass-formula-unified`.\n\n**Standard of evidence.** `fwr1`'s adversarial pass overturned 3 of 35 deletions\nand 17 of 23 foreshadow declarations, so one reading is not the standard here\neither — every deletion and every retarget gets a second reader briefed to\nrefute it. A *retarget* is two claims at once (this edge is wrong AND that one\nis right), so it carries the burden of both a deletion and an addition.\n\nAlso in scope, from `fwr6` item 5 — three prose defects the review traced but\ndid not fix:\n\n- `em-coupling-projection-discussion.md:57` points at \"repair routes\" that live\n  only in an `authorNotes` field the `AuthorNote` contract renders as SKIP.\n- `rem:motivic-mass-rationale` defers to a functor \"of the next subsection\"\n  that is 21 sections away, and no ordering fixes it — the functor cannot\n  precede `def:adelic-substrate`, its own domain.\n- `rem:beta-decay-energy-scale` and `rem:energy-scale-planck` both derive\n  E0 ~ 4.186 MeV from CAL-1/CAL-2, now visibly adjacent.\n\n---\n\n**Outcome: no edits. All eight edges keep, on independent unanimous readings.**\n\nTwo readers took all eight edges in parallel without seeing each other's\nverdicts. Both returned **8 keep, 0 delete, 0 retarget, 0 foreshadow**, agreeing\nrow for row, and — this is the part that matters — each refuted the proposals\nwith **positive evidence of a lean**, not by falling back on the \"when in doubt,\nkeep\" tie-break.\n\n**The premise of this bean was wrong.** Seven edges were held back from the arc\non the grounds that \"the edge is wrong, not the ordering\". Reading says the edges\nare right.\n\n**Including the two I claimed to have verified myself.** Both of my\nverifications were `.md`-only keyword searches, which is precisely the failure\nmode this repo's own skill warns about, and which overturned a deletion earlier\nin the same arc:\n\n- `prop:gram-determinant-plancherel-ratio` -> `rem:gram-matrix-spectral-connection`.\n  I reported \"the source never names it\". The source's **extracted proof child**\n  cites the target by label for the exact identity the boxed formula is built\n  from, and that proof block declares no `uses[]` of its own — so this entry is\n  the sole declaration of the dependency. Deleting it would have removed the only\n  record of a real lean.\n- `prop:markov-pair-z2` -> `rem:mass-endomorphism-jet-tower`. I reported \"a cf.\n  is not a prerequisite\". True as a rule, false here: the cf. carries the\n  sentence's only non-trivial claim, and the target's extracted table child *is*\n  the empirically-verified all-pairs set on atoms A >= 6 that the cf. points at.\n\nThe other six:\n\n| edge | proposed | why it failed |\n|---|---|---|\n| `rem:motivic-mass-rationale` -> `prop:mass-endomorphism-tower` | retarget to \"the cross-chapter statement\" | **No such block exists.** Exactly one manifest in the corpus carries that label, and the source's first sentence links it inline under its own title. |\n| `prop:frobenius-s-classification` -> `prop:confined-knot-binding` | retarget to `thm:wedderburn-mass-formula` | The retarget's *second* half is true and its first half is false: the theorem is genuinely leaned on and genuinely missing, but the current target supplies the notation the source runs on (W_sym/std/alt, chi^sym/alt, the transfer form) and the theorem supplies none of it. That is a **completeness** finding, not a swap. |\n| `def:two-row-stratum` -> `prop:wedderburn-weight-canonical` | foreshadow | No deferral aimed at the target; the source never names it. Its one hand-off points at a different block. |\n| `def:two-row-projection` -> `prop:wedderburn-weight-canonical` | foreshadow | \"where y_lambda is the Wenzl weight from [target]\" is a bare attribution — the skill's canonical non-deferral. |\n| `conj:gs-spectral-decomposition-existence` -> `thm:knot-mass-formula-unified` | unspecified | It wants an **ordering** fix, not an edge edit: the conjecture re-decomposes the target's own quantity, reusing its m, its T_w and its term \"descended\". |\n| `prop:rigid-monoidal-structural-gap-invariance` -> `prop:spin-involution-lp-dual-invariance` | never adjudicated | The source states the target's conclusion verbatim and reasons onward from it. Consuming a result is the opposite of deferring to it. Clean keep on a first reading. |\n\n**Two real findings survive, both for other axes:**\n\n1. `prop:frobenius-s-classification` is missing `thm:wedderburn-mass-formula`\n   from `uses[]` — it names it in sentence one. That is\n   `uses-editorial-completeness`, the axis `fwr5` opened.\n2. `def:two-row-projection` carries a transitive-redundancy hygiene warn via\n   `def:two-row-stratum`. Tidiness; the graph is correct, just not minimal.\n\n**Process note, mine to own:** I branched for `fwr6` while both readers were\nmid-run, switching the shared worktree under them. Both noticed, diffed every\nfile they had read across the two branches, and confirmed the drift was harmless\nbefore reporting. It was luck that it was harmless — a shared worktree is not a\nsafe place to change branches while agents are reading it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/fwr7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>retarget the seven edges that want an edit, not a move</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fwr7--retarget-the-seven-edges-that-want-an-edit.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/fwr7--retarget-the-seven-edges-that-want-an-edit.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>fwr7</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../fwr6/">forward-ref arc: what is left, and why an agent should not decide it</a> <code>fwr6</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-10T01:25:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-10T02:55:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch: <code>claude/fwr7-edge-retargeting-2026-08-10</code>.</p>
+<p><code>fwr6</code> item 2 and item 5. The forward-ref arc took the paper 274 -> 192 by
+adjudicating edges and moving blocks. Seven edges were deliberately left alone
+because <strong>reordering is the wrong instrument for them</strong> — the edge itself is
+wrong, and moving blocks to satisfy it optimises toward a wrong fact.</p>
+<p>Two were verified directly against the text during the arc:</p>
+<ul>
+<li><code>prop:gram-determinant-plancherel-ratio</code> -> <code>rem:gram-matrix-spectral-connection</code>
+(497 positions) runs backwards. The target opens <em>"Remark (where the Gram
+matrix fits in the spectral-sequence / Frobenius framework)"</em> and itself cites
+<code>prop:frobenius-gram-matrix</code>; the source never names it.</li>
+<li><code>prop:markov-pair-z2</code> -> <code>rem:mass-endomorphism-jet-tower</code> is a parenthetical
+"(cf. ...)". A "cf." is not a prerequisite.</li>
+</ul>
+<p>Five were reported by a reader but never verified: <code>rem:motivic-mass-rationale</code>
+(512) should point at the cross-chapter statement rather than the in-chapter
+restatement; <code>prop:frobenius-s-classification</code> (447) at
+<code>thm:wedderburn-mass-formula</code>; the two-row definitions (149/150) want
+<code>foreshadows:</code> for the notational <code>y_lambda</code>; and
+<code>conj:gs-spectral-decomposition-existence</code> -> <code>thm:knot-mass-formula-unified</code>.</p>
+<p><strong>Standard of evidence.</strong> <code>fwr1</code>'s adversarial pass overturned 3 of 35 deletions
+and 17 of 23 foreshadow declarations, so one reading is not the standard here
+either — every deletion and every retarget gets a second reader briefed to
+refute it. A <em>retarget</em> is two claims at once (this edge is wrong AND that one
+is right), so it carries the burden of both a deletion and an addition.</p>
+<p>Also in scope, from <code>fwr6</code> item 5 — three prose defects the review traced but
+did not fix:</p>
+<ul>
+<li><code>em-coupling-projection-discussion.md:57</code> points at "repair routes" that live
+only in an <code>authorNotes</code> field the <code>AuthorNote</code> contract renders as SKIP.</li>
+<li><code>rem:motivic-mass-rationale</code> defers to a functor "of the next subsection"
+that is 21 sections away, and no ordering fixes it — the functor cannot
+precede <code>def:adelic-substrate</code>, its own domain.</li>
+<li><code>rem:beta-decay-energy-scale</code> and <code>rem:energy-scale-planck</code> both derive
+E0 ~ 4.186 MeV from CAL-1/CAL-2, now visibly adjacent.</li>
+</ul>
+<hr>
+<p><strong>Outcome: no edits. All eight edges keep, on independent unanimous readings.</strong></p>
+<p>Two readers took all eight edges in parallel without seeing each other's
+verdicts. Both returned <strong>8 keep, 0 delete, 0 retarget, 0 foreshadow</strong>, agreeing
+row for row, and — this is the part that matters — each refuted the proposals
+with <strong>positive evidence of a lean</strong>, not by falling back on the "when in doubt,
+keep" tie-break.</p>
+<p><strong>The premise of this bean was wrong.</strong> Seven edges were held back from the arc
+on the grounds that "the edge is wrong, not the ordering". Reading says the edges
+are right.</p>
+<p><strong>Including the two I claimed to have verified myself.</strong> Both of my
+verifications were <code>.md</code>-only keyword searches, which is precisely the failure
+mode this repo's own skill warns about, and which overturned a deletion earlier
+in the same arc:</p>
+<ul>
+<li><code>prop:gram-determinant-plancherel-ratio</code> -> <code>rem:gram-matrix-spectral-connection</code>.
+I reported "the source never names it". The source's <strong>extracted proof child</strong>
+cites the target by label for the exact identity the boxed formula is built
+from, and that proof block declares no <code>uses[]</code> of its own — so this entry is
+the sole declaration of the dependency. Deleting it would have removed the only
+record of a real lean.</li>
+<li><code>prop:markov-pair-z2</code> -> <code>rem:mass-endomorphism-jet-tower</code>. I reported "a cf.
+is not a prerequisite". True as a rule, false here: the cf. carries the
+sentence's only non-trivial claim, and the target's extracted table child <em>is</em>
+the empirically-verified all-pairs set on atoms A >= 6 that the cf. points at.</li>
+</ul>
+<p>The other six:</p>
+<table>
+<thead>
+<tr>
+<th>edge</th>
+<th>proposed</th>
+<th>why it failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rem:motivic-mass-rationale</code> -> <code>prop:mass-endomorphism-tower</code></td>
+<td>retarget to "the cross-chapter statement"</td>
+<td><strong>No such block exists.</strong> Exactly one manifest in the corpus carries that label, and the source's first sentence links it inline under its own title.</td>
+</tr>
+<tr>
+<td><code>prop:frobenius-s-classification</code> -> <code>prop:confined-knot-binding</code></td>
+<td>retarget to <code>thm:wedderburn-mass-formula</code></td>
+<td>The retarget's <em>second</em> half is true and its first half is false: the theorem is genuinely leaned on and genuinely missing, but the current target supplies the notation the source runs on (W_sym/std/alt, chi^sym/alt, the transfer form) and the theorem supplies none of it. That is a <strong>completeness</strong> finding, not a swap.</td>
+</tr>
+<tr>
+<td><code>def:two-row-stratum</code> -> <code>prop:wedderburn-weight-canonical</code></td>
+<td>foreshadow</td>
+<td>No deferral aimed at the target; the source never names it. Its one hand-off points at a different block.</td>
+</tr>
+<tr>
+<td><code>def:two-row-projection</code> -> <code>prop:wedderburn-weight-canonical</code></td>
+<td>foreshadow</td>
+<td>"where y_lambda is the Wenzl weight from [target]" is a bare attribution — the skill's canonical non-deferral.</td>
+</tr>
+<tr>
+<td><code>conj:gs-spectral-decomposition-existence</code> -> <code>thm:knot-mass-formula-unified</code></td>
+<td>unspecified</td>
+<td>It wants an <strong>ordering</strong> fix, not an edge edit: the conjecture re-decomposes the target's own quantity, reusing its m, its T_w and its term "descended".</td>
+</tr>
+<tr>
+<td><code>prop:rigid-monoidal-structural-gap-invariance</code> -> <code>prop:spin-involution-lp-dual-invariance</code></td>
+<td>never adjudicated</td>
+<td>The source states the target's conclusion verbatim and reasons onward from it. Consuming a result is the opposite of deferring to it. Clean keep on a first reading.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two real findings survive, both for other axes:</strong></p>
+<ol>
+<li><code>prop:frobenius-s-classification</code> is missing <code>thm:wedderburn-mass-formula</code>
+from <code>uses[]</code> — it names it in sentence one. That is
+<code>uses-editorial-completeness</code>, the axis <code>fwr5</code> opened.</li>
+<li><code>def:two-row-projection</code> carries a transitive-redundancy hygiene warn via
+<code>def:two-row-stratum</code>. Tidiness; the graph is correct, just not minimal.</li>
+</ol>
+<p><strong>Process note, mine to own:</strong> I branched for <code>fwr6</code> while both readers were
+mid-run, switching the shared worktree under them. Both noticed, diffed every
+file they had read across the two branches, and confirmed the drift was harmless
+before reporting. It was luck that it was harmless — a shared worktree is not a
+safe place to change branches while agents are reading it.</p>
+
+</section>
+</body>
+</html>

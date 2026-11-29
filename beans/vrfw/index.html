@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP (fixed): ⟨…, rfl⟩ witnesses were invisible to proof-no-unused-hypothesis-rfl — the gate could not see what the standalone audit flags (vrfw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vrfw",
+  "dcterms:title": "GAP (fixed): ⟨…, rfl⟩ witnesses were invisible to proof-no-unused-hypothesis-rfl — the gate could not see what the standalone audit flags",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T16:20:00Z",
+  "dcterms:modified": "2026-09-26T11:03:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vrfw--anonymous-constructor-rfl-witnesses-are-invisible-to-the-vacuity-gate.md"
+  },
+  "dcterms:description": "Claimed and finished on `claude/vacuity-anon-rfl-witness-2026-08-08`.\n\n## The gap\n\n`scripts/lean-vacuous-existential-audit.py` flags ten `rfl-witness`\ndeclarations, and `docs/audits/2026-08-07-lean-vacuous-existential-audit.json`\nrecords them. The **live detector** — `content/pipeline/lean-vacuity-axiom-audit.ts`,\nthe one CI runs and the QA sidecars derive from — flagged **none of the ten**.\n\nVerified by running it, not by grepping the audit docs (the method note in\n`qou-z3k1` is right, and it is why that check was done this way).\n\nThe mechanism is one regex. `detectUnusedHypothesisRfl` opens with\n\n    if (!RFL_BODY.test(body)) return undefined;\n\nand `RFL_BODY` matches only a body that *is* `rfl` — `rfl`, `by rfl`,\n`by unfold …; rfl`. These proofs are anonymous constructors:\n\n    theorem nuclear_knot_classification (Z N : ℕ) (hA : Z + N ≥ 4) :\n        ∃ K : NuclearKnotType, K = .borromean := by exact ⟨.borromean, rfl⟩\n\n`⟨.borromean, rfl⟩` consults `hA` exactly as little as a bare `rfl` does — the\nwitness is handed over and `rfl` closes the equation — but the body is an\nanonymous constructor, so the detector returned before looking at a single\nbinder. A statement could bind any number of decorative hypotheses and stay\ninvisible.\n\n## The fix\n\n`ANON_RFL_BODY` alongside `RFL_BODY`, matched against a whitespace-collapsed\nbody so the `by`-block form is covered by the same pattern.\n\nOne tightening was **required**, not cosmetic: a bare `rfl` mentions nothing,\nbut an anonymous constructor supplies a witness that can be built from a\nhypothesis (`⟨h.choose, rfl⟩`), and then the binder is load-bearing. The\ndetector now also skips a binder whose name occurs in the **body**. That check\nis a no-op for the `rfl` shapes and necessary for this one.\n\nNew witness patterns `rfl-witness-with-unused-hypothesis` /\n`rfl-witness-with-underscored-hypothesis`, so the two shapes stay\ndistinguishable in the ledger.\n\n## Measured — exactly four, nothing lost\n\nThe committed audit JSON is badly stale (see `vaud`), so the delta was measured\nagainst a **freshly regenerated baseline** rather than the committed file:\n\n| | hits | defects |\n|---|---|---|\n| fresh baseline, unmodified detector | 203 | 122 |\n| with this change | 207 | 126 |\n\nSet-diff on `(file, line, category, decl)`: **4 added, 0 removed.**\n\n| declaration | binds | proof |\n|---|---|---|\n| `nuclear_knot_classification` | `hA : Z + N ≥ 4` | `by exact ⟨.borromean, rfl⟩` |\n| `spectral_decomposition_qvalue` | `hq`, `hp`, `hd`, `hm…` | `⟨bareQValue …, rfl⟩` |\n| `wenzl_annihilator` | `_h : 4 ≤ firstCol` | `⟨0, rfl⟩` |\n| `universal_habiro_closure` | `hq : 0 < q` | `by exact ⟨rfl, rfl⟩` |\n\nAll four read and confirmed genuine. `universal_habiro_closure` is **not** in\nthe ten the Python audit found — its conclusion is a conjunction of definitional\nequalities, not `∃ x, x = e`, so the widened rule reaches a shape that audit\ndoes not.\n\n`wenzl_annihilator` is worth singling out: its docstring is candid — *\"Stated as\na structural target; a full proof needs the Wenzl projector machinery not yet in\nMathlib\"* — while the statement `∃ chi, chi = 0` proved `⟨0, rfl⟩` says only\nthat `0` exists. Honest prose, vacuous declaration, and nothing that gates could\nsee it.\n\n## Not closed by this, and deliberately\n\n`knot_factor_amphicheiral` stays invisible, for two pre-existing reasons this\nchange does not touch:\n\n- its binder type `Amphicheiral β β_mirror altPartition` carries no relational\n  token, so `PROP_SHAPED` reads it as data — the documented precision trade-off;\n- `_off_block_norm`'s type nests parentheses two deep, and the binder regex\n  handles one level.\n\nBoth are real limits of the existing rule. Widening either changes the\nfalse-positive profile and wants its own measurement.\n\n## CI impact — none for this PR, correct for future ones\n\nThe two gates in `.github/workflows/lean-content-siblings.yml` are diff-scoped:\n`--fail-on proof-no-trivial-type-mismatch,lean-import-after-content` (this\ncategory is not in it) and `--check-ledger`, which fails only when a `.lean`\nfile **the PR changes** carries a candidate lacking a fresh verdict. This PR\nchanges no `.lean` files. Future PRs touching those four will now need ledger\nverdicts — which is the point.\n\nDraining the four is separate work: `wenzl_annihilator` needs Wenzl projector\nmachinery, and the others are content claims, not detector bugs."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/vrfw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP (fixed): ⟨…, rfl⟩ witnesses were invisible to proof-no-unused-hypothesis-rfl — the gate could not see what the standalone audit flags</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vrfw--anonymous-constructor-rfl-witnesses-are-invisible-to-the-vacuity-gate.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/vrfw--anonymous-constructor-rfl-witnesses-are-invisible-to-the-vacuity-gate.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>vrfw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T16:20:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-26T11:03:15Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Claimed and finished on <code>claude/vacuity-anon-rfl-witness-2026-08-08</code>.</p>
+<h2>The gap</h2>
+<p><code>scripts/lean-vacuous-existential-audit.py</code> flags ten <code>rfl-witness</code>
+declarations, and <code>docs/audits/2026-08-07-lean-vacuous-existential-audit.json</code>
+records them. The <strong>live detector</strong> — <code>content/pipeline/lean-vacuity-axiom-audit.ts</code>,
+the one CI runs and the QA sidecars derive from — flagged <strong>none of the ten</strong>.</p>
+<p>Verified by running it, not by grepping the audit docs (the method note in
+<code>qou-z3k1</code> is right, and it is why that check was done this way).</p>
+<p>The mechanism is one regex. <code>detectUnusedHypothesisRfl</code> opens with</p>
+<pre><code>if (!RFL_BODY.test(body)) return undefined;
+</code></pre>
+<p>and <code>RFL_BODY</code> matches only a body that <em>is</em> <code>rfl</code> — <code>rfl</code>, <code>by rfl</code>,
+<code>by unfold …; rfl</code>. These proofs are anonymous constructors:</p>
+<pre><code>theorem nuclear_knot_classification (Z N : ℕ) (hA : Z + N ≥ 4) :
+    ∃ K : NuclearKnotType, K = .borromean := by exact ⟨.borromean, rfl⟩
+</code></pre>
+<p><code>⟨.borromean, rfl⟩</code> consults <code>hA</code> exactly as little as a bare <code>rfl</code> does — the
+witness is handed over and <code>rfl</code> closes the equation — but the body is an
+anonymous constructor, so the detector returned before looking at a single
+binder. A statement could bind any number of decorative hypotheses and stay
+invisible.</p>
+<h2>The fix</h2>
+<p><code>ANON_RFL_BODY</code> alongside <code>RFL_BODY</code>, matched against a whitespace-collapsed
+body so the <code>by</code>-block form is covered by the same pattern.</p>
+<p>One tightening was <strong>required</strong>, not cosmetic: a bare <code>rfl</code> mentions nothing,
+but an anonymous constructor supplies a witness that can be built from a
+hypothesis (<code>⟨h.choose, rfl⟩</code>), and then the binder is load-bearing. The
+detector now also skips a binder whose name occurs in the <strong>body</strong>. That check
+is a no-op for the <code>rfl</code> shapes and necessary for this one.</p>
+<p>New witness patterns <code>rfl-witness-with-unused-hypothesis</code> /
+<code>rfl-witness-with-underscored-hypothesis</code>, so the two shapes stay
+distinguishable in the ledger.</p>
+<h2>Measured — exactly four, nothing lost</h2>
+<p>The committed audit JSON is badly stale (see <code>vaud</code>), so the delta was measured
+against a <strong>freshly regenerated baseline</strong> rather than the committed file:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>hits</th>
+<th>defects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fresh baseline, unmodified detector</td>
+<td>203</td>
+<td>122</td>
+</tr>
+<tr>
+<td>with this change</td>
+<td>207</td>
+<td>126</td>
+</tr>
+</tbody>
+</table>
+<p>Set-diff on <code>(file, line, category, decl)</code>: <strong>4 added, 0 removed.</strong></p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>binds</th>
+<th>proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nuclear_knot_classification</code></td>
+<td><code>hA : Z + N ≥ 4</code></td>
+<td><code>by exact ⟨.borromean, rfl⟩</code></td>
+</tr>
+<tr>
+<td><code>spectral_decomposition_qvalue</code></td>
+<td><code>hq</code>, <code>hp</code>, <code>hd</code>, <code>hm…</code></td>
+<td><code>⟨bareQValue …, rfl⟩</code></td>
+</tr>
+<tr>
+<td><code>wenzl_annihilator</code></td>
+<td><code>_h : 4 ≤ firstCol</code></td>
+<td><code>⟨0, rfl⟩</code></td>
+</tr>
+<tr>
+<td><code>universal_habiro_closure</code></td>
+<td><code>hq : 0 &#x3C; q</code></td>
+<td><code>by exact ⟨rfl, rfl⟩</code></td>
+</tr>
+</tbody>
+</table>
+<p>All four read and confirmed genuine. <code>universal_habiro_closure</code> is <strong>not</strong> in
+the ten the Python audit found — its conclusion is a conjunction of definitional
+equalities, not <code>∃ x, x = e</code>, so the widened rule reaches a shape that audit
+does not.</p>
+<p><code>wenzl_annihilator</code> is worth singling out: its docstring is candid — <em>"Stated as
+a structural target; a full proof needs the Wenzl projector machinery not yet in
+Mathlib"</em> — while the statement <code>∃ chi, chi = 0</code> proved <code>⟨0, rfl⟩</code> says only
+that <code>0</code> exists. Honest prose, vacuous declaration, and nothing that gates could
+see it.</p>
+<h2>Not closed by this, and deliberately</h2>
+<p><code>knot_factor_amphicheiral</code> stays invisible, for two pre-existing reasons this
+change does not touch:</p>
+<ul>
+<li>its binder type <code>Amphicheiral β β_mirror altPartition</code> carries no relational
+token, so <code>PROP_SHAPED</code> reads it as data — the documented precision trade-off;</li>
+<li><code>_off_block_norm</code>'s type nests parentheses two deep, and the binder regex
+handles one level.</li>
+</ul>
+<p>Both are real limits of the existing rule. Widening either changes the
+false-positive profile and wants its own measurement.</p>
+<h2>CI impact — none for this PR, correct for future ones</h2>
+<p>The two gates in <code>.github/workflows/lean-content-siblings.yml</code> are diff-scoped:
+<code>--fail-on proof-no-trivial-type-mismatch,lean-import-after-content</code> (this
+category is not in it) and <code>--check-ledger</code>, which fails only when a <code>.lean</code>
+file <strong>the PR changes</strong> carries a candidate lacking a fresh verdict. This PR
+changes no <code>.lean</code> files. Future PRs touching those four will now need ledger
+verdicts — which is the point.</p>
+<p>Draining the four is separate work: <code>wenzl_annihilator</code> needs Wenzl projector
+machinery, and the others are content claims, not detector bugs.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zm9b",
+  "dcterms:title": "Prove or refute: clean integer-u ladder iff kernel is bar-even (Q_beta)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:48Z",
+  "dcterms:modified": "2026-11-29T16:33:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zm9b--prove-or-refute-clean-integer-u-ladder-iff-kernel.md"
+  },
+  "dcterms:description": "prop:q-beta-bar-even-kernel-invariant was restated to proved facts only (alpha_EM kernel bar-even; N=2 factor 1-u^2 is neither q->q^-1 invariant nor even in t=q-1). The former criterion -- the ladder prod(1+c_k u^k), u = b hbar_q^2, admits a clean integer-u Taylor representation iff R is bar-even -- is unproved and had conflated two notions of bar-evenness. Formulate it precisely (which bar-evenness, what 'clean' means) and prove or refute it; the gates in appendix-formalisation-notes and q-beta-*-gate blocks that cite this prop should be rechecked against the restated content.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

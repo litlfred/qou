@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intermediate_knot_detection: float64 but NOT a defect — 1.2e-14 worst error at A=40, both verdicts robust, and draining needs hecke_core (qou-jtgk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jtgk",
+  "dcterms:title": "intermediate_knot_detection: float64 but NOT a defect — 1.2e-14 worst error at A=40, both verdicts robust, and draining needs hecke_core",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-09-13T13:13:40Z",
+  "dcterms:modified": "2026-11-27T14:18:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jtgk--intermediate-knot-detection-float64-but-not-a-defe.md"
+  },
+  "dcterms:description": "Screened 2026-09-13 as raw-float64 drain target 9 (350 baseline fields, the\nlargest remaining solo entry not blocked behind a regeneration decision).\n**Cleared: it is float64 throughout and it is not a defect.** Recorded so the\nsize ranking stops offering it.\n\n## Why it looked like one\n\nEvery recorded family is float64 and two of them are VERDICTS read off a cast:\n\n    tight_idx = int(np.argmin(Gx))                  which constraint is tight\n    stable    = all(float(g) >= -1e-10 for g in Gx) the stability certificate\n\nand by ⁴⁰Ca the magnitudes are enormous — `frob = 1.79e30`,\n`min_Gx = -601475912910099.125`. That `.125` ending is the float64 ulp at 6e14,\nand I read it as \"the recorded value is at the representation floor\". **That\nreading was wrong** and is the third alarm I raised from an uncalibrated look\ntoday; it is recorded rather than deleted for the same reason as the others.\n\n## What is actually true, measured\n\n**Both verdicts are robust, by 12-14 orders.** Walked all 83 steps across the\nseven atoms:\n\n  * `argmin`: the two smallest `Gx` never come closer than **1.5e-2 relative**\n    (worst at ⁴⁰Ca A=17: 79.1937 against 80.3799). Against ~1e-16 noise, the\n    recorded `tight` constraint is never decided by rounding.\n  * `stable`: no `Gx` ever comes closer than **0.53** to the -1e-10 threshold.\n\n**The arithmetic is numerically STABLE in the relative sense.** Re-ran the whole\nNF walk in mpmath at 70 dps — `hm()` is generic over the numeric type, and\n`h = q - 1/q` / `z = q³/(q²+1)` reconstruct `hecke_core`'s float64 values to\n5.5e-17 — and compared component by component:\n\n| atom | A | max \\|nf\\| | worst rel err, f64 vs exact |\n|---|---:|---:|---:|\n| ²H | 2 | 1.08 | 8.36e-16 |\n| ⁴He | 4 | 1.13 | 2.16e-15 |\n| ⁶Li | 6 | 1.40 | 1.54e-15 |\n| ¹²C | 12 | 3.79 | 2.62e-15 |\n| ¹⁶O | 16 | 19.6 | 8.10e-15 |\n| ⁴⁰Ca | 40 | **8.85e+14** | **1.23e-14** |\n\nThe NF magnitude grows **fifteen orders**; the relative error grows **one**. At\nA=40 the values still carry ~11 significant digits — and the witness records\nthem through `round(x, 4)` / `round(x, 6)`, i.e. **4-6 decimals**. So the\npublished numbers are five orders more precise than what is published.\n\n## Why it is not worth draining, and what it would cost\n\nThe whole chain is float64 at the source: `hecke_core` exports `z`, `h`, `q0`,\n`qi` as Python floats and `G` as a float64 (6,6) ndarray. This producer cannot\ncarry `mpf` without `hecke_core` serving exact values, and that module has many\nconsumers — a blast radius far beyond one drain, and outside the file a drain\npass was sent to under the 2026-09-07 ASK-THE-OWNER directive.\n\n**So the trade is: change a widely-consumed shared module, to move values from\n~11 correct significant digits to 60, on fields published at 4-6 decimals, whose\ntwo verdicts are already robust by 12+ orders.** Not worth it, and the 350\nfields should be treated as a low-priority tail rather than as the 350-field\ntarget the size ranking makes them look like.\n\n**What WOULD change this**: if `hecke_core` is made exact for another reason,\nthis producer comes along nearly free — `hm()` is already type-generic, which is\nthe hard part. Worth doing then, not before.\n\n**Not claimed**: that the `frob` / `cos_sim` / `min_Gx` values inherit the same\n1.2e-14. Those go through `G @ x` and a norm ratio, which can cancel; I measured\nthe **NF vector**, which is what they all derive from, and did not measure them\nseparately because `hecke_core.G` has no exact counterpart to compare against.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-jtgk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>intermediate_knot_detection: float64 but NOT a defect — 1.2e-14 worst error at A=40, both verdicts robust, and draining needs hecke_core</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jtgk--intermediate-knot-detection-float64-but-not-a-defe.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jtgk--intermediate-knot-detection-float64-but-not-a-defe.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-jtgk</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-13T13:13:40Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:35Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Screened 2026-09-13 as raw-float64 drain target 9 (350 baseline fields, the
+largest remaining solo entry not blocked behind a regeneration decision).
+<strong>Cleared: it is float64 throughout and it is not a defect.</strong> Recorded so the
+size ranking stops offering it.</p>
+<h2>Why it looked like one</h2>
+<p>Every recorded family is float64 and two of them are VERDICTS read off a cast:</p>
+<pre><code>tight_idx = int(np.argmin(Gx))                  which constraint is tight
+stable    = all(float(g) >= -1e-10 for g in Gx) the stability certificate
+</code></pre>
+<p>and by ⁴⁰Ca the magnitudes are enormous — <code>frob = 1.79e30</code>,
+<code>min_Gx = -601475912910099.125</code>. That <code>.125</code> ending is the float64 ulp at 6e14,
+and I read it as "the recorded value is at the representation floor". <strong>That
+reading was wrong</strong> and is the third alarm I raised from an uncalibrated look
+today; it is recorded rather than deleted for the same reason as the others.</p>
+<h2>What is actually true, measured</h2>
+<p><strong>Both verdicts are robust, by 12-14 orders.</strong> Walked all 83 steps across the
+seven atoms:</p>
+<ul>
+<li><code>argmin</code>: the two smallest <code>Gx</code> never come closer than <strong>1.5e-2 relative</strong>
+(worst at ⁴⁰Ca A=17: 79.1937 against 80.3799). Against ~1e-16 noise, the
+recorded <code>tight</code> constraint is never decided by rounding.</li>
+<li><code>stable</code>: no <code>Gx</code> ever comes closer than <strong>0.53</strong> to the -1e-10 threshold.</li>
+</ul>
+<p><strong>The arithmetic is numerically STABLE in the relative sense.</strong> Re-ran the whole
+NF walk in mpmath at 70 dps — <code>hm()</code> is generic over the numeric type, and
+<code>h = q - 1/q</code> / <code>z = q³/(q²+1)</code> reconstruct <code>hecke_core</code>'s float64 values to
+5.5e-17 — and compared component by component:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th align="right">A</th>
+<th align="right">max |nf|</th>
+<th align="right">worst rel err, f64 vs exact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>²H</td>
+<td align="right">2</td>
+<td align="right">1.08</td>
+<td align="right">8.36e-16</td>
+</tr>
+<tr>
+<td>⁴He</td>
+<td align="right">4</td>
+<td align="right">1.13</td>
+<td align="right">2.16e-15</td>
+</tr>
+<tr>
+<td>⁶Li</td>
+<td align="right">6</td>
+<td align="right">1.40</td>
+<td align="right">1.54e-15</td>
+</tr>
+<tr>
+<td>¹²C</td>
+<td align="right">12</td>
+<td align="right">3.79</td>
+<td align="right">2.62e-15</td>
+</tr>
+<tr>
+<td>¹⁶O</td>
+<td align="right">16</td>
+<td align="right">19.6</td>
+<td align="right">8.10e-15</td>
+</tr>
+<tr>
+<td>⁴⁰Ca</td>
+<td align="right">40</td>
+<td align="right"><strong>8.85e+14</strong></td>
+<td align="right"><strong>1.23e-14</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The NF magnitude grows <strong>fifteen orders</strong>; the relative error grows <strong>one</strong>. At
+A=40 the values still carry ~11 significant digits — and the witness records
+them through <code>round(x, 4)</code> / <code>round(x, 6)</code>, i.e. <strong>4-6 decimals</strong>. So the
+published numbers are five orders more precise than what is published.</p>
+<h2>Why it is not worth draining, and what it would cost</h2>
+<p>The whole chain is float64 at the source: <code>hecke_core</code> exports <code>z</code>, <code>h</code>, <code>q0</code>,
+<code>qi</code> as Python floats and <code>G</code> as a float64 (6,6) ndarray. This producer cannot
+carry <code>mpf</code> without <code>hecke_core</code> serving exact values, and that module has many
+consumers — a blast radius far beyond one drain, and outside the file a drain
+pass was sent to under the 2026-09-07 ASK-THE-OWNER directive.</p>
+<p><strong>So the trade is: change a widely-consumed shared module, to move values from
+~11 correct significant digits to 60, on fields published at 4-6 decimals, whose
+two verdicts are already robust by 12+ orders.</strong> Not worth it, and the 350
+fields should be treated as a low-priority tail rather than as the 350-field
+target the size ranking makes them look like.</p>
+<p><strong>What WOULD change this</strong>: if <code>hecke_core</code> is made exact for another reason,
+this producer comes along nearly free — <code>hm()</code> is already type-generic, which is
+the hard part. Worth doing then, not before.</p>
+<p><strong>Not claimed</strong>: that the <code>frob</code> / <code>cos_sim</code> / <code>min_Gx</code> values inherit the same
+1.2e-14. Those go through <code>G @ x</code> and a norm ratio, which can cancel; I measured
+the <strong>NF vector</strong>, which is what they all derive from, and did not measure them
+separately because <code>hecke_core.G</code> has no exact counterpart to compare against.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

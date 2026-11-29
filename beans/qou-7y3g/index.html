@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only (qou-7y3g)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7y3g",
+  "dcterms:title": "NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-07T17:10:12Z",
+  "dcterms:modified": "2026-11-29T10:26:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7y3g--not-lean-proved-mathlib-gap-vol4-12xv-tet-volb-32x.md"
+  },
+  "dcterms:description": "NOT LEAN-PROVED, and NOT REALISTICALLY CLOSABLE SOON — a large Mathlib gap.\nRecorded so the numerical status is not mistaken for a proof.\n\nCLAIM (PR #4513, qbeta_sdp_angle_offset_theta_probe.py, R1 section):\n  Vol(4_1)  = 2 x volume of the regular ideal TETRAHEDRON\n  Vol(B_3)  = 2 x volume of the regular ideal OCTAHEDRON\nverified numerically to 9.5e-12 and 3.1e-13 relative (SnapPy vs closed forms\nIm Li_2(e^{i*pi/3}) and 4*Catalan).\n\nCONSEQUENCE BEING CLAIMED ON THIS BASIS: neither volume is a measured input —\nboth are FORCED by the cell decomposition. That reclassifies them from\nuntraceable literals to `structural` for the no-free-parameter certificate\n(bean qou-skum). That reclassification currently rests on NUMERICS.\n\nWHY IT IS HARD: Mathlib has no hyperbolic-volume theory for ideal tetrahedra —\nno Lobachevsky function, no ideal-simplex volume, no Mostow rigidity. Proving\nthis in Lean means building that infrastructure first. This is infra-scale, not\na session-scale task.\n\nHONEST DISPOSITION: leave numerical, labelled numerical. Do NOT axiomatise the\nvolume identity as a Lean `class` and consume it downstream — that would be\nexactly the laundering AGENTS.md forbids (\"Axiomatization is NOT a Proof\"). If\nqou-skum wants `structural` classification, the justification is the cited\nliterature fact plus this numeric check, stated as such.\n\n---\n\n# ATTACK VECTORS (2026-08-08)\n\n## Where it sits in the chain\n\nAt the **Archimedean end**: `Vol(K)` enters the mass formula\n`m(K) = m_e * Vol(K) * rho(K) / hbar_q^2` and the binding channel's\n`V_41(0) = Vol(4_1)`. It intervenes between **the knot's hyperbolic geometry and\nthe MeV observable**. So it is not decorative — it is load-bearing for absolute\nmass, which is why \"numerical only\" is worth tracking rather than shrugging at.\n\n## AV1 — this bean is now BLOCKED ON, and unblocked by, one shared piece of infra\n\nThe same missing Mathlib theory blocks `qou-krvm` hypothesis (iv) (Rivin volume\nconcavity). Both need ideal-simplex volume in Lean. Split out as its own\ninfra bean so the two consumers stop each carrying the same \"large Mathlib gap\"\nnote: see the ideal-tetrahedron-volume bean.\n\n## AV2 — the two claims have DIFFERENT difficulty; do not treat them as one\n\n  * `Vol(B_3) = 2 * V_oct = 8*Catalan`  — the octahedral one reduces to Catalan's\n    constant, and `Mathlib` has more Catalan/Clausen material than it has ideal\n    simplices. Check `Mathlib.Analysis.SpecialFunctions` for Clausen/Lobachevsky\n    before assuming both are equally far.\n  * `Vol(4_1) = 2 * V_tet = 2*Cl_2(pi/3)`  — needs the Lobachevsky function.\n\n`QOU.Archimedean.ClausenFunctionMathlibFiller` already exists in the tree (it is\nin the `FigureEightComplexVolume` import cone). START THERE — the gap may be\nnarrower than this bean assumed when it was filed.\n\n## AV3 — the honest interim already exists and should be used, not re-litigated\n\n`V_41(0) = 2*Cl_2(pi/3)` is stated EXACTLY in `FigureEightComplexVolume`\n(`V₄₁_zero_re`), because `a_2` is purely imaginary. So the corpus already has\nthe closed form as a Lean-level statement; what is missing is the bridge from\n\"the closed form\" to \"the hyperbolic volume of the manifold\". Name that bridge\nprecisely — it is a smaller target than \"hyperbolic volume theory\".\n\n## AV4 — an EXACT appearance of the octahedral shape (added 2026-08-08, PR #4769)\n\nRelevant to the `Vol(B_3) = 2 x V_oct` half, and NOT numerical. The Descartes\ncubic at the classical point `q = 1` factors over Q:\n\n    27x^3 + 18x + 20 = (3x + 2)(9x^2 - 6x + 10)   -> roots -2/3, 1/3 +- i\n\nso the Legendre invariant is `z_1 = (1+i)/(1-i) = i` EXACTLY — the shape of the\nideal tetrahedron whose angle triple is `(pi/2, pi/4, pi/4)` and whose volume is\n`D(i) = Catalan G`, one quarter of the regular ideal octahedron (`4G`), i.e.\n`Vol(B_3)/8`. Machine-checked over `fractions.Fraction` in\n[`computations/qbeta/xi_classical_limit_probe.py`](../computations/qbeta/xi_classical_limit_probe.py)\n(`q1_exact()`).\n\n**WHAT THIS DOES AND DOES NOT GIVE YOU.** It does NOT close this bean and does\nNOT prove `Vol(B_3) = 8G`. The gap this bean names is the GEOMETRIC bridge —\n\"this closed form\" -> \"the hyperbolic volume of that manifold\" — and an exact\nshape parameter supplies no part of it. What it does give: the octahedral shape\nnow appears in the corpus by **exact algebra** rather than only by SnapPy\nnumerics, so a future closure has an anchor-free starting point on the shape\nside. Treat as a lead, not as progress on the volume identification.\n\n## GUARD (unchanged, and it is the point of this bean)\n\nDo NOT axiomatise the volume identity as a Lean class and consume it downstream.\nThat is the laundering AGENTS.md forbids. Leave numerical, labelled numerical.\nAV4 above is an exact fact about a SHAPE PARAMETER; it is not the volume\nidentity and must not be cited as if it were.\n\n### Progress Update (2026-11-17, Round 59 — lane-e667)\n- **PR:** `litlfred/qou#8291` (`https://github.com/litlfred/qou/pull/8291`), head `97f9ffaed50b1b3971470d9bc651293cd4f935e3` (`COMMIT1 = 9f95671d31537da41246588ea9801b300607f995`), labeled `ready-to-merge` + `release`, `ready: 97f9ffaed50b1b3971470d9bc651293cd4f935e3` (`https://github.com/litlfred/qou/pull/8291#issuecomment-6944908884`).\n- **Lean 4.24.0 Module:** `folio/quantum-observable-universe/lean/QOU/Foundations/HyperbolicScalingDescartesCubicFarkasDuality.lean` (wired into `QOU.lean`; `0` `sorry`, `0` `axiom`, `0` warnings, `0` CRITICAL/major/advisory across all 6 static vacuity & borrowed-name audits):\n  - `qou-322e`: `chordal_step_symmetry_diagonal_and_concatenation` over `CommRingCarrier R`.\n  - `qou-4tsl`: `alternating_two_wedge_antisym_and_three_wedge_vanishing` and `alternating_two_wedge_ring_antisym_and_diag` over `Int` and `CommRingCarrier R`.\n  - `qou-5gai`: `dilation_cube_jacobian_density_cancellation` over `CommRingCarrier R`.\n  - `qou-7y3g`: `classical_av4_cubic_factorization_and_complex_roots` over `Int`.\n  - `qou-9h4t`: `primal_dual_slack_gap_and_complementary_slackness` over `Int`.\n- **80-dps Probe & 2-Commit Witness:** `computations/probes/hyperbolic_scaling_descartes_cubic_farkas_duality_probe.py` + `computations/probes/hyperbolic-scaling-descartes-cubic-farkas-duality.witness.json` (`scriptHash = 9b07010b5e8c`, `scriptCommitSha = 9f95671d31537da41246588ea9801b300607f995`, `allPassed = True`).\n- **Adversarial Cross-Review (Round 59):** Verified `litlfred/qou#8276` (`1909a7bd3bec6ebbdc594cc42f836c8a59fb6451`, `0` advisories) and remediated `3 major, 2 advisory` borrowed-name findings on sibling PR `litlfred/qou#8261`, pushing `77aeb5c622eb2876245d1628c2f107b5f85999f8` and posting `ready: 77aeb5c622eb2876245d1628c2f107b5f85999f8` (`https://github.com/litlfred/qou/pull/8261#issuecomment-6942739479`).\n- **Status:** Kept at `in-progress` pending Merge Manager verification and merge.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-7y3g/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7y3g--not-lean-proved-mathlib-gap-vol4-12xv-tet-volb-32x.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-7y3g--not-lean-proved-mathlib-gap-vol4-12xv-tet-volb-32x.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-7y3g</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-07T17:10:12Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:26:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>NOT LEAN-PROVED, and NOT REALISTICALLY CLOSABLE SOON — a large Mathlib gap.
+Recorded so the numerical status is not mistaken for a proof.</p>
+<p>CLAIM (PR #4513, qbeta_sdp_angle_offset_theta_probe.py, R1 section):
+Vol(4_1)  = 2 x volume of the regular ideal TETRAHEDRON
+Vol(B_3)  = 2 x volume of the regular ideal OCTAHEDRON
+verified numerically to 9.5e-12 and 3.1e-13 relative (SnapPy vs closed forms
+Im Li_2(e^{i<em>pi/3}) and 4</em>Catalan).</p>
+<p>CONSEQUENCE BEING CLAIMED ON THIS BASIS: neither volume is a measured input —
+both are FORCED by the cell decomposition. That reclassifies them from
+untraceable literals to <code>structural</code> for the no-free-parameter certificate
+(bean qou-skum). That reclassification currently rests on NUMERICS.</p>
+<p>WHY IT IS HARD: Mathlib has no hyperbolic-volume theory for ideal tetrahedra —
+no Lobachevsky function, no ideal-simplex volume, no Mostow rigidity. Proving
+this in Lean means building that infrastructure first. This is infra-scale, not
+a session-scale task.</p>
+<p>HONEST DISPOSITION: leave numerical, labelled numerical. Do NOT axiomatise the
+volume identity as a Lean <code>class</code> and consume it downstream — that would be
+exactly the laundering AGENTS.md forbids ("Axiomatization is NOT a Proof"). If
+qou-skum wants <code>structural</code> classification, the justification is the cited
+literature fact plus this numeric check, stated as such.</p>
+<hr>
+<h1>ATTACK VECTORS (2026-08-08)</h1>
+<h2>Where it sits in the chain</h2>
+<p>At the <strong>Archimedean end</strong>: <code>Vol(K)</code> enters the mass formula
+<code>m(K) = m_e * Vol(K) * rho(K) / hbar_q^2</code> and the binding channel's
+<code>V_41(0) = Vol(4_1)</code>. It intervenes between <strong>the knot's hyperbolic geometry and
+the MeV observable</strong>. So it is not decorative — it is load-bearing for absolute
+mass, which is why "numerical only" is worth tracking rather than shrugging at.</p>
+<h2>AV1 — this bean is now BLOCKED ON, and unblocked by, one shared piece of infra</h2>
+<p>The same missing Mathlib theory blocks <code>qou-krvm</code> hypothesis (iv) (Rivin volume
+concavity). Both need ideal-simplex volume in Lean. Split out as its own
+infra bean so the two consumers stop each carrying the same "large Mathlib gap"
+note: see the ideal-tetrahedron-volume bean.</p>
+<h2>AV2 — the two claims have DIFFERENT difficulty; do not treat them as one</h2>
+<ul>
+<li><code>Vol(B_3) = 2 * V_oct = 8*Catalan</code>  — the octahedral one reduces to Catalan's
+constant, and <code>Mathlib</code> has more Catalan/Clausen material than it has ideal
+simplices. Check <code>Mathlib.Analysis.SpecialFunctions</code> for Clausen/Lobachevsky
+before assuming both are equally far.</li>
+<li><code>Vol(4_1) = 2 * V_tet = 2*Cl_2(pi/3)</code>  — needs the Lobachevsky function.</li>
+</ul>
+<p><code>QOU.Archimedean.ClausenFunctionMathlibFiller</code> already exists in the tree (it is
+in the <code>FigureEightComplexVolume</code> import cone). START THERE — the gap may be
+narrower than this bean assumed when it was filed.</p>
+<h2>AV3 — the honest interim already exists and should be used, not re-litigated</h2>
+<p><code>V_41(0) = 2*Cl_2(pi/3)</code> is stated EXACTLY in <code>FigureEightComplexVolume</code>
+(<code>V₄₁_zero_re</code>), because <code>a_2</code> is purely imaginary. So the corpus already has
+the closed form as a Lean-level statement; what is missing is the bridge from
+"the closed form" to "the hyperbolic volume of the manifold". Name that bridge
+precisely — it is a smaller target than "hyperbolic volume theory".</p>
+<h2>AV4 — an EXACT appearance of the octahedral shape (added 2026-08-08, PR #4769)</h2>
+<p>Relevant to the <code>Vol(B_3) = 2 x V_oct</code> half, and NOT numerical. The Descartes
+cubic at the classical point <code>q = 1</code> factors over Q:</p>
+<pre><code>27x^3 + 18x + 20 = (3x + 2)(9x^2 - 6x + 10)   -> roots -2/3, 1/3 +- i
+</code></pre>
+<p>so the Legendre invariant is <code>z_1 = (1+i)/(1-i) = i</code> EXACTLY — the shape of the
+ideal tetrahedron whose angle triple is <code>(pi/2, pi/4, pi/4)</code> and whose volume is
+<code>D(i) = Catalan G</code>, one quarter of the regular ideal octahedron (<code>4G</code>), i.e.
+<code>Vol(B_3)/8</code>. Machine-checked over <code>fractions.Fraction</code> in
+<a href="../computations/qbeta/xi_classical_limit_probe.py"><code>computations/qbeta/xi_classical_limit_probe.py</code></a>
+(<code>q1_exact()</code>).</p>
+<p><strong>WHAT THIS DOES AND DOES NOT GIVE YOU.</strong> It does NOT close this bean and does
+NOT prove <code>Vol(B_3) = 8G</code>. The gap this bean names is the GEOMETRIC bridge —
+"this closed form" -> "the hyperbolic volume of that manifold" — and an exact
+shape parameter supplies no part of it. What it does give: the octahedral shape
+now appears in the corpus by <strong>exact algebra</strong> rather than only by SnapPy
+numerics, so a future closure has an anchor-free starting point on the shape
+side. Treat as a lead, not as progress on the volume identification.</p>
+<h2>GUARD (unchanged, and it is the point of this bean)</h2>
+<p>Do NOT axiomatise the volume identity as a Lean class and consume it downstream.
+That is the laundering AGENTS.md forbids. Leave numerical, labelled numerical.
+AV4 above is an exact fact about a SHAPE PARAMETER; it is not the volume
+identity and must not be cited as if it were.</p>
+<h3>Progress Update (2026-11-17, Round 59 — lane-e667)</h3>
+<ul>
+<li><strong>PR:</strong> <code>litlfred/qou#8291</code> (<code>https://github.com/litlfred/qou/pull/8291</code>), head <code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code> (<code>COMMIT1 = 9f95671d31537da41246588ea9801b300607f995</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 97f9ffaed50b1b3971470d9bc651293cd4f935e3</code> (<code>https://github.com/litlfred/qou/pull/8291#issuecomment-6944908884</code>).</li>
+<li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/HyperbolicScalingDescartesCubicFarkasDuality.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
+<ul>
+<li><code>qou-322e</code>: <code>chordal_step_symmetry_diagonal_and_concatenation</code> over <code>CommRingCarrier R</code>.</li>
+<li><code>qou-4tsl</code>: <code>alternating_two_wedge_antisym_and_three_wedge_vanishing</code> and <code>alternating_two_wedge_ring_antisym_and_diag</code> over <code>Int</code> and <code>CommRingCarrier R</code>.</li>
+<li><code>qou-5gai</code>: <code>dilation_cube_jacobian_density_cancellation</code> over <code>CommRingCarrier R</code>.</li>
+<li><code>qou-7y3g</code>: <code>classical_av4_cubic_factorization_and_complex_roots</code> over <code>Int</code>.</li>
+<li><code>qou-9h4t</code>: <code>primal_dual_slack_gap_and_complementary_slackness</code> over <code>Int</code>.</li>
+</ul>
+</li>
+<li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/hyperbolic_scaling_descartes_cubic_farkas_duality_probe.py</code> + <code>computations/probes/hyperbolic-scaling-descartes-cubic-farkas-duality.witness.json</code> (<code>scriptHash = 9b07010b5e8c</code>, <code>scriptCommitSha = 9f95671d31537da41246588ea9801b300607f995</code>, <code>allPassed = True</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 59):</strong> Verified <code>litlfred/qou#8276</code> (<code>1909a7bd3bec6ebbdc594cc42f836c8a59fb6451</code>, <code>0</code> advisories) and remediated <code>3 major, 2 advisory</code> borrowed-name findings on sibling PR <code>litlfred/qou#8261</code>, pushing <code>77aeb5c622eb2876245d1628c2f107b5f85999f8</code> and posting <code>ready: 77aeb5c622eb2876245d1628c2f107b5f85999f8</code> (<code>https://github.com/litlfred/qou/pull/8261#issuecomment-6942739479</code>).</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

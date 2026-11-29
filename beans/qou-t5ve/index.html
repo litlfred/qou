@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge: the corpus has TWO seminormal bases for shape (2,1) and nothing said so (qou-t5ve)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t5ve",
+  "dcterms:title": "Bridge: the corpus has TWO seminormal bases for shape (2,1) and nothing said so",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T06:26:14Z",
+  "dcterms:modified": "2026-09-04T10:41:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t5ve--bridge-the-corpus-has-two-seminormal-bases-for-sha.md"
+  },
+  "dcterms:description": "## What was found, and how\n\nChasing \"formalise `trSummand` for general `n`\" (the item left open by #6570),\nthe corpus-grep checklist path 6 (`.beans/`) turned up **`qou-u86i`,\ncompleted**: `QOU/SchurWeyl/HoefsmitRep.lean`, landed 2026-08, already\ncarrying `S0`, `S1`, `S0_quadratic`, `S1_quadratic` and `S0_S1_braid`.\n\n**So `rhoMixedSigma1` in `descartes-knot-eigenbasis.lean` is a duplicate of\n`S0`** — the same matrix `diag(q, −q⁻¹)`, re-derived in #6570 a few hours\nearlier. Recorded in `rhoMixedSigma1_eq_S0` so the duplication is visible in\nthe code, not only in a bean.\n\nThat is the second time in this arc the checklist caught the same class of\nerror (the first was reporting the general-`n` characters as \"upstream and\nopen\" when the Rust has computed them for months), and both times it was run\none step later than it should have been.\n\n## The part that is NOT a duplicate, and matters more\n\n`rhoMixedSigma2` is **not** `S1`. The two are different bases of the same\nshape-`(2,1)` representation:\n\n| | form | off-diagonals |\n|---|---|---|\n| `QOU.SchurWeyl.S1` (library) | **square-root-free**, not symmetric | `1` and `(q⁴+q²+1)/(q²+1)²` |\n| `rhoMixedSigma2` (matches the compute) | **orthogonal**, symmetric | both `√(1+q²+q⁴)/(1+q²)` |\n\n`pyhecke_native.seminormal_matrices_mpfr` — the path this corpus actually\nruns, and the one `qou-4m9u` established is the *correct* family (the Python\n`_build_ysn_matrices` fails the braid relation at 0.7315, the Rust satisfies\nit at 2e-50) — returns the **orthogonal** form. The library Lean carries the\n**square-root-free** one. Nothing in the corpus said they differ.\n\n## The bridge\n\n`rhoMixedSigma2_conj_S1`: conjugation by the diagonal gauge `diag(b, 1)`,\n\n    ρ(σ₂) · diag(b,1) = diag(b,1) · S1\n\nstated without inverses; `hoefsmitOffDiag_pos` gives `b > 0`, so the gauge is\ninvertible and this is a genuine similarity. Verified numerically at five `q`\nto 1e-41 before the Lean was written.\n\n## Why this is worth having\n\n**A Lean statement proved about `S1` transfers to the numbers the Rust path\nproduces only through this conjugation.** Reading a `pyhecke_native` matrix as\nthough it were `S1` entry-by-entry is wrong; only basis-independent quantities\n— trace, determinant, spectrum, the Hecke and braid relations — match\ndirectly. That is a live hazard for anyone wiring the two together, which is\nexactly what the general-`n` `trSummand` work would do.\n\n## Still open\n\n`trSummand` for general `n`. `HoefsmitRep.lean` has `cellContent`,\n`axialDistance` and the `(2,1)`/`(2,2)` cases; it carries 21 sorries and does\nnot yet give the general-`n` seminormal construction. Not started here.\n\n\n## 2026-09-04 — CORRECTION to this bean's own closing section\n\nThe \"Still open\" section above said: *\"`HoefsmitRep.lean` … carries 21 sorries\nand does not yet give the general-`n` seminormal construction.\"* **Both halves\nare wrong**, and the same two claims went into PR #6589's body and my report.\n\n**\"21 sorries\" was a raw `grep -c \"sorry\"`** — a count of the *word*, which\nappears ~15 times as \"sorry-free\" plus a few times describing a `sorry` that\nwas removed. Real `sorry` terms, comments and docstrings stripped: **0**. The\ncompiler agrees: `lean`-direct reports 0 `declaration uses 'sorry'`.\n\nThat is precisely the word-count-vs-semantics error this same session had\nalready flagged once, in the q₀-anchor note — *\"a count of FILES CONTAINING\nTHE STRING, not of stale pins\"*. I wrote the warning and then made the error.\n\n**\"does not yet give the general-`n` construction\" is also wrong.**\n`hoefsmit_seminormal_rep` is **proved**, sorry-free, in\n`QOU/SchurWeyl/HoefsmitRepGeneral.lean`: for every `λ ⊢ N` at any real `q ≠ 0`\nthat is not a root of unity, built from `SeminormalRep.seminormalRepFin` — the\nactual SYT-indexed axial-distance construction. `QOU/SchurWeyl/` holds **73\nfiles**; the general machinery (`SeminormalRep`, `SeminormalParam`,\n`TableauCells`, `SytSwapTransport`, `Orbit6Braid`, …) is extensively built.\n\n## The defect this uncovered, and it is a real one\n\n`HoefsmitRep.lean` stated **both**, about the same theorem:\n\n* line 46, in the \"What is delivered here (honest status)\" block:\n  *\"General `λ` seminormal representation — GAP (honestly stated `sorry`)\"*;\n* line 382, its closing section: *\"PROVED, and it moved.\"*\n\nA reader who reads the status block — which is what a status block is for — is\ntold the file's central result is an open gap when it is a theorem. Fixed here,\nwith the correction recorded in place rather than quietly overwritten.\n\nA second file carried the same stale line: `SeminormalParam.lean` §Scope,\n*\"(`hoefsmit_seminormal_rep`, still a `-- Ref:`-cited `sorry`)\"*. Also fixed.\nChecked the other seven files naming the theorem — none of them repeats it.\n\n## What is actually left for `trSummand`\n\nMuch smaller than I said. `hoefsmit_seminormal_rep` gives the representation as\nan **existential**; wiring `DescartesMarkovTrace.trSummand` needs the character\nas a *function* — `Matrix.trace (seminormalRepFin … )` — plus\n`tr_eq_sum_summands`. Tracked in the new sibling bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-t5ve/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Bridge: the corpus has TWO seminormal bases for shape (2,1) and nothing said so</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t5ve--bridge-the-corpus-has-two-seminormal-bases-for-sha.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-t5ve--bridge-the-corpus-has-two-seminormal-bases-for-sha.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-t5ve</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T06:26:14Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-04T10:41:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was found, and how</h2>
+<p>Chasing "formalise <code>trSummand</code> for general <code>n</code>" (the item left open by #6570),
+the corpus-grep checklist path 6 (<code>.beans/</code>) turned up <strong><code>qou-u86i</code>,
+completed</strong>: <code>QOU/SchurWeyl/HoefsmitRep.lean</code>, landed 2026-08, already
+carrying <code>S0</code>, <code>S1</code>, <code>S0_quadratic</code>, <code>S1_quadratic</code> and <code>S0_S1_braid</code>.</p>
+<p><strong>So <code>rhoMixedSigma1</code> in <code>descartes-knot-eigenbasis.lean</code> is a duplicate of
+<code>S0</code></strong> — the same matrix <code>diag(q, −q⁻¹)</code>, re-derived in #6570 a few hours
+earlier. Recorded in <code>rhoMixedSigma1_eq_S0</code> so the duplication is visible in
+the code, not only in a bean.</p>
+<p>That is the second time in this arc the checklist caught the same class of
+error (the first was reporting the general-<code>n</code> characters as "upstream and
+open" when the Rust has computed them for months), and both times it was run
+one step later than it should have been.</p>
+<h2>The part that is NOT a duplicate, and matters more</h2>
+<p><code>rhoMixedSigma2</code> is <strong>not</strong> <code>S1</code>. The two are different bases of the same
+shape-<code>(2,1)</code> representation:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>form</th>
+<th>off-diagonals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.SchurWeyl.S1</code> (library)</td>
+<td><strong>square-root-free</strong>, not symmetric</td>
+<td><code>1</code> and <code>(q⁴+q²+1)/(q²+1)²</code></td>
+</tr>
+<tr>
+<td><code>rhoMixedSigma2</code> (matches the compute)</td>
+<td><strong>orthogonal</strong>, symmetric</td>
+<td>both <code>√(1+q²+q⁴)/(1+q²)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>pyhecke_native.seminormal_matrices_mpfr</code> — the path this corpus actually
+runs, and the one <code>qou-4m9u</code> established is the <em>correct</em> family (the Python
+<code>_build_ysn_matrices</code> fails the braid relation at 0.7315, the Rust satisfies
+it at 2e-50) — returns the <strong>orthogonal</strong> form. The library Lean carries the
+<strong>square-root-free</strong> one. Nothing in the corpus said they differ.</p>
+<h2>The bridge</h2>
+<p><code>rhoMixedSigma2_conj_S1</code>: conjugation by the diagonal gauge <code>diag(b, 1)</code>,</p>
+<pre><code>ρ(σ₂) · diag(b,1) = diag(b,1) · S1
+</code></pre>
+<p>stated without inverses; <code>hoefsmitOffDiag_pos</code> gives <code>b > 0</code>, so the gauge is
+invertible and this is a genuine similarity. Verified numerically at five <code>q</code>
+to 1e-41 before the Lean was written.</p>
+<h2>Why this is worth having</h2>
+<p><strong>A Lean statement proved about <code>S1</code> transfers to the numbers the Rust path
+produces only through this conjugation.</strong> Reading a <code>pyhecke_native</code> matrix as
+though it were <code>S1</code> entry-by-entry is wrong; only basis-independent quantities
+— trace, determinant, spectrum, the Hecke and braid relations — match
+directly. That is a live hazard for anyone wiring the two together, which is
+exactly what the general-<code>n</code> <code>trSummand</code> work would do.</p>
+<h2>Still open</h2>
+<p><code>trSummand</code> for general <code>n</code>. <code>HoefsmitRep.lean</code> has <code>cellContent</code>,
+<code>axialDistance</code> and the <code>(2,1)</code>/<code>(2,2)</code> cases; it carries 21 sorries and does
+not yet give the general-<code>n</code> seminormal construction. Not started here.</p>
+<h2>2026-09-04 — CORRECTION to this bean's own closing section</h2>
+<p>The "Still open" section above said: <em>"<code>HoefsmitRep.lean</code> … carries 21 sorries
+and does not yet give the general-<code>n</code> seminormal construction."</em> <strong>Both halves
+are wrong</strong>, and the same two claims went into PR #6589's body and my report.</p>
+<p><strong>"21 sorries" was a raw <code>grep -c "sorry"</code></strong> — a count of the <em>word</em>, which
+appears ~15 times as "sorry-free" plus a few times describing a <code>sorry</code> that
+was removed. Real <code>sorry</code> terms, comments and docstrings stripped: <strong>0</strong>. The
+compiler agrees: <code>lean</code>-direct reports 0 <code>declaration uses 'sorry'</code>.</p>
+<p>That is precisely the word-count-vs-semantics error this same session had
+already flagged once, in the q₀-anchor note — <em>"a count of FILES CONTAINING
+THE STRING, not of stale pins"</em>. I wrote the warning and then made the error.</p>
+<p><strong>"does not yet give the general-<code>n</code> construction" is also wrong.</strong>
+<code>hoefsmit_seminormal_rep</code> is <strong>proved</strong>, sorry-free, in
+<code>QOU/SchurWeyl/HoefsmitRepGeneral.lean</code>: for every <code>λ ⊢ N</code> at any real <code>q ≠ 0</code>
+that is not a root of unity, built from <code>SeminormalRep.seminormalRepFin</code> — the
+actual SYT-indexed axial-distance construction. <code>QOU/SchurWeyl/</code> holds <strong>73
+files</strong>; the general machinery (<code>SeminormalRep</code>, <code>SeminormalParam</code>,
+<code>TableauCells</code>, <code>SytSwapTransport</code>, <code>Orbit6Braid</code>, …) is extensively built.</p>
+<h2>The defect this uncovered, and it is a real one</h2>
+<p><code>HoefsmitRep.lean</code> stated <strong>both</strong>, about the same theorem:</p>
+<ul>
+<li>line 46, in the "What is delivered here (honest status)" block:
+<em>"General <code>λ</code> seminormal representation — GAP (honestly stated <code>sorry</code>)"</em>;</li>
+<li>line 382, its closing section: <em>"PROVED, and it moved."</em></li>
+</ul>
+<p>A reader who reads the status block — which is what a status block is for — is
+told the file's central result is an open gap when it is a theorem. Fixed here,
+with the correction recorded in place rather than quietly overwritten.</p>
+<p>A second file carried the same stale line: <code>SeminormalParam.lean</code> §Scope,
+<em>"(<code>hoefsmit_seminormal_rep</code>, still a <code>-- Ref:</code>-cited <code>sorry</code>)"</em>. Also fixed.
+Checked the other seven files naming the theorem — none of them repeats it.</p>
+<h2>What is actually left for <code>trSummand</code></h2>
+<p>Much smaller than I said. <code>hoefsmit_seminormal_rep</code> gives the representation as
+an <strong>existential</strong>; wiring <code>DescartesMarkovTrace.trSummand</code> needs the character
+as a <em>function</em> — <code>Matrix.trace (seminormalRepFin … )</code> — plus
+<code>tr_eq_sum_summands</code>. Tracked in the new sibling bean.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it (qou-2u6r)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2u6r",
+  "dcterms:title": "CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:06:06Z",
+  "dcterms:modified": "2026-11-28T22:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-oahk/",
+      "dcterms:identifier": "qou-oahk",
+      "dcterms:title": "Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2u6r--cite-bryant-1987-hitchin-2000-g2-as-the-generic-3.md"
+  },
+  "dcterms:description": "**Class U — the fact is named in three places and the one citation attached to it\ndoes not contain it.**\n\n`folio/quantum-observable-universe/lean/QOU/Eightfold/G2FrameDimensions.lean`\ndefers three times to the same classical input:\n\n- `:46-47` — *\"(The identity is arithmetic. That the stabiliser there **is** `G₂`\n  is classical input, not proved here.)\"*\n- `:75` — *\"the classical **Hitchin/Bryant** fact, cited, not formalised.\"*\n- `:180` — *\"The classical fact that the stabiliser there is `G₂` is input, not\n  proved here.\"*\n\nThe statement is: **`G₂` is the stabiliser in `GL(7,ℝ)` of a generic 3-form on\n`ℝ⁷`, and the orbit is open (codimension 0).** The same fact is asserted at\n`computations/form_stabilizer_genericity_su3_routes.py:21` (bean `qou-8p1f`), where\nit is the reason the exceptional chain `Spin(7) → G₂ → SU(3)` runs *\"through\n3-forms in dimension 7\"*.\n\n**The file's only real `-- Ref:` is `[baez2002]`** (`:82`) — Baez, *The Octonions*,\nBull. AMS 39 (2002) 145–205. That paper's §4.1 gives `Der(𝕆) ≅ 𝔤₂`, dim 14 — which\nis a *different* characterisation of `G₂` and is what `references.ts:8117` records\nit as supplying (*\"Cited by QOU/MathlibExt/OctonionDerivationsBound.lean for the\nupper bound dim Der(𝕆) ≤ 14\"*). **It does not contain the generic-3-form stabiliser\nstatement.** The file's other Ref is `[manuscript]`.\n\n**Neither candidate source is registered or held.** `references.ts` (828 entries):\nno `bryant`, no Hitchin-three-forms entry (`Hitchin` at `:1731` is a co-author of an\nunrelated paper; `monodromyhitchiny` is *On the monodromy of the Hitchin\nconnection*). `library/`: `exceptional holonomy` 1 section file, `G_2 holonomy` 0,\nand `INDEX.md` has no row for either work.\n\n**Named works:**\n\n1. **Bryant, R. L., *Metrics with exceptional holonomy*, Annals of Mathematics\n   **126** (1987) 525–576** — the standard reference for `G₂` as the stabiliser of a\n   generic 3-form and for the open orbit.\n2. **Hitchin, N. J., *The geometry of three-forms in six and seven dimensions*,\n   J. Differential Geom. **55** (2000) 547–576**, arXiv `math/0010054` — the\n   variational/open-orbit treatment; this is the one to reach for if the \"generic\"\n   and \"open orbit\" language is what is wanted.\n\nEither would do; registering both is cheap and Hitchin is on arXiv, so it can be\ningested rather than merely registered.\n\n**Priority is `normal`, not high, deliberately.** `G2FrameDimensions` proves\n*dimension arithmetic* (sorry-free); the `G₂` identification is an input to the\nnarrative rather than to any theorem's statement. What is asserted-and-unsourced is\nthe reading, not a proved conclusion.\n\nFound by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8475, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## Literature Handoff (2026-11-28)\n- **OA Literature Handoff (`qou-oahk`, 2026-11-28, PR #10169 `161bf9431664`):** Ingested `arxiv-math-0010054v1` (`hitchin2000`) and linked `wenzl1988` on `origin/main` — inspect `library/arxiv-math-0010054v1/sections/sec-020..023`.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:55:00Z)\n- **Holder:** Sibling 11 (`e98f8bcc`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`\n- **Branch:** `claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10177 (`bryant1987` & `[hitchin2000]` G2 3-form stabiliser) (`a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-2u6r/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2u6r--cite-bryant-1987-hitchin-2000-g2-as-the-generic-3.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2u6r--cite-bryant-1987-hitchin-2000-g2-as-the-generic-3.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-2u6r</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-oahk/">Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)</a> <code>qou-oahk</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T09:06:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-28T22:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>Class U — the fact is named in three places and the one citation attached to it
+does not contain it.</strong></p>
+<p><code>folio/quantum-observable-universe/lean/QOU/Eightfold/G2FrameDimensions.lean</code>
+defers three times to the same classical input:</p>
+<ul>
+<li><code>:46-47</code> — <em>"(The identity is arithmetic. That the stabiliser there <strong>is</strong> <code>G₂</code>
+is classical input, not proved here.)"</em></li>
+<li><code>:75</code> — <em>"the classical <strong>Hitchin/Bryant</strong> fact, cited, not formalised."</em></li>
+<li><code>:180</code> — <em>"The classical fact that the stabiliser there is <code>G₂</code> is input, not
+proved here."</em></li>
+</ul>
+<p>The statement is: <strong><code>G₂</code> is the stabiliser in <code>GL(7,ℝ)</code> of a generic 3-form on
+<code>ℝ⁷</code>, and the orbit is open (codimension 0).</strong> The same fact is asserted at
+<code>computations/form_stabilizer_genericity_su3_routes.py:21</code> (bean <code>qou-8p1f</code>), where
+it is the reason the exceptional chain <code>Spin(7) → G₂ → SU(3)</code> runs <em>"through
+3-forms in dimension 7"</em>.</p>
+<p><strong>The file's only real <code>-- Ref:</code> is <code>[baez2002]</code></strong> (<code>:82</code>) — Baez, <em>The Octonions</em>,
+Bull. AMS 39 (2002) 145–205. That paper's §4.1 gives <code>Der(𝕆) ≅ 𝔤₂</code>, dim 14 — which
+is a <em>different</em> characterisation of <code>G₂</code> and is what <code>references.ts:8117</code> records
+it as supplying (<em>"Cited by QOU/MathlibExt/OctonionDerivationsBound.lean for the
+upper bound dim Der(𝕆) ≤ 14"</em>). <strong>It does not contain the generic-3-form stabiliser
+statement.</strong> The file's other Ref is <code>[manuscript]</code>.</p>
+<p><strong>Neither candidate source is registered or held.</strong> <code>references.ts</code> (828 entries):
+no <code>bryant</code>, no Hitchin-three-forms entry (<code>Hitchin</code> at <code>:1731</code> is a co-author of an
+unrelated paper; <code>monodromyhitchiny</code> is <em>On the monodromy of the Hitchin
+connection</em>). <code>library/</code>: <code>exceptional holonomy</code> 1 section file, <code>G_2 holonomy</code> 0,
+and <code>INDEX.md</code> has no row for either work.</p>
+<p><strong>Named works:</strong></p>
+<ol>
+<li><strong>Bryant, R. L., <em>Metrics with exceptional holonomy</em>, Annals of Mathematics
+<strong>126</strong> (1987) 525–576</strong> — the standard reference for <code>G₂</code> as the stabiliser of a
+generic 3-form and for the open orbit.</li>
+<li><strong>Hitchin, N. J., <em>The geometry of three-forms in six and seven dimensions</em>,
+J. Differential Geom. <strong>55</strong> (2000) 547–576</strong>, arXiv <code>math/0010054</code> — the
+variational/open-orbit treatment; this is the one to reach for if the "generic"
+and "open orbit" language is what is wanted.</li>
+</ol>
+<p>Either would do; registering both is cheap and Hitchin is on arXiv, so it can be
+ingested rather than merely registered.</p>
+<p><strong>Priority is <code>normal</code>, not high, deliberately.</strong> <code>G2FrameDimensions</code> proves
+<em>dimension arithmetic</em> (sorry-free); the <code>G₂</code> identification is an input to the
+narrative rather than to any theorem's statement. What is asserted-and-unsourced is
+the reading, not a proved conclusion.</p>
+<p>Found by the citation-gap sweep, <code>docs/audits/2026-09-04-citation-gap-inventory.md</code>.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8475, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Literature Handoff (2026-11-28)</h2>
+<ul>
+<li><strong>OA Literature Handoff (<code>qou-oahk</code>, 2026-11-28, PR #10169 <code>161bf9431664</code>):</strong> Ingested <code>arxiv-math-0010054v1</code> (<code>hitchin2000</code>) and linked <code>wenzl1988</code> on <code>origin/main</code> — inspect <code>library/arxiv-math-0010054v1/sections/sec-020..023</code>.</li>
+</ul>
+<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:55:00Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 11 (<code>e98f8bcc</code>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via PR #10177 (<code>bryant1987</code> &#x26; <code>[hitchin2000]</code> G2 3-form stabiliser) (<code>a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94</code>).</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnus Omega2 option B: keep the Plancherel measure, rename and justify it (qou-94yt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-94yt",
+  "dcterms:title": "Magnus Omega2 option B: keep the Plancherel measure, rename and justify it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T11:44:23Z",
+  "dcterms:modified": "2026-09-13T16:17:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-94yt--magnus-omega2-option-b-keep-the-plancherel-measure.md"
+  },
+  "dcterms:description": "# NOT RECOMMENDED on its own\n\nKeep `d_q²/[n]_q!`, finish naming it, and write the justification the corpus\ncurrently lacks.\n\n## For\n\nUses the whole algebra — discards nothing, including the sector carrying 62 % of\nthe A=2 contribution. Plancherel is the canonical measure induced by the regular\nrepresentation, i.e. the natural \"average over the algebra\". Cheapest option: the\nnaming half already landed under `qou-za3q`.\n\n## Against\n\n- Not `tr_M`. The docstring derivation must be **rewritten**, not just renamed —\n  the cyclicity argument survives (any non-negative combination of block traces\n  is a trace) but the Markov attribution does not.\n- **Leaves the cross-A defect in place** while implying it is fixed. This is the\n  reason it is not recommended alone.\n- Not Markov-invariant, so the result is a function of the braid presentation\n  rather than of the nucleus.\n\n## Work\n\n- [ ] Rewrite the three docstrings' derivation so no Markov property is claimed.\n- [ ] State positively why a Plancherel average is the right contraction for Ω₂,\n      or record that it is a convenience.\n- [ ] Either adopt option D's normalisation or document that magnitudes are not\n      comparable across A.\n\nOption from the decision analysis in [`docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md`](../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md).\nParent question: `qou-za3q`. Sibling options: `qou-q2q7` (A), `qou-94yt` (B),\n`qou-smvw` (C), `qou-ia4w` (D), `qou-gba1` (E).\n\n**Shared measured context** (none of this is fitted):\n\n- `tr(1) = Σ_λ w(λ)·d_λ` — Wenzl gives exactly **1.0** at n = 6, 9, 12;\n  Plancherel gives **11.139 / 184.233 / 6751.541**. Plancherel is not a\n  normalised trace and its scale grows ~600× from A=2 to A=4.\n- Plancherel puts **81.8 %** of its H₆ mass on ≥3-row shapes; the Wenzl row cap\n  (level r = 2, `qou-fq0f`) puts **0 %** there. **62.4 %** of the Plancherel\n  |contribution| at A=2 comes from shapes Wenzl annihilates.\n- 🛑 **CORRECTED 2026-09-13. This block said \"the **sign is robust**: P_total\n  < 0 under both, on all three atoms\". THAT IS FALSE**, and it is the premise\n  every option below was weighed against. It was measured on 2026-09-07 from a\n  robustness run whose triton and ⁴He sources predated the 2026-09-05 ordering\n  ruling (`qou-hu1f`). Regenerated on the canonical borromean word:\n\n      atom      Plancherel      Wenzl (headline)     agree?\n      deuteron   -15.095          -6.921              yes\n      triton      +2.470         -13.931              NO\n      ⁴He        +34.126         -20.466              NO\n\n      Plancherel  -, +, +   one sign change, deuteron -> triton\n      Wenzl       -, -, -   no sign change anywhere in A = 2,3,4\n\n  So the two families do not merely disagree on a number: **they disagree on\n  whether the programme's target A-dependent sign change is present at all.**\n  Per-λ traces are mixed-sign at every A (+4/−5, +14/−14, +33/−42), so the sum\n  is a genuine cancellation and the sign was free to move.\n- **Magnitude is not robust** either, and not monotone. The figures that stood\n  here (triton −108.1 → −60.0, ⁴He −57.8 → −100.8) were the same pre-ruling\n  run; the canonical values are in the table above.\n- The probes' stated control (`ρ=I ⇒ tr(Ω₂)=0`) holds **blockwise** — every\n  per-λ control trace is exactly 0 — so it is weight-blind and provides no\n  evidence either way.\n\n🛑 **CORRECTED 2026-09-13.** This read *\"No published conclusion depends on the\nchoice, so this is a correctness-of-object question, not an emergency.\"* Both\nhalves are now false. The choice of weight family decides whether the\nA-dependent sign change — the programme's target — is exhibited, so a published\nsign statement DOES depend on it. Choosing the family because it yields the\nwanted sign would be selection against the target (AGENTS.md), which is why the\nhonest reading is that under the production Markov weight the sign change is\n**not** exhibited in A = 2, 3, 4.\n\n---\n\n# REFUSED — OWNER RULING 2026-09-13: Wenzl adopted\n\nKeeping the Plancherel measure is refused. It satisfies neither tr(1)=1 nor the Markov stabilisation axiom — it has no z at all, the ratio it would need moving from −10.867 to +0.179 between two stabilisations of one word (bean qou-gba1). Its only advantage was that it yields the wanted A-dependent sign change, and choosing on that basis is selection against the target.\n\nFull ruling, its basis and its consequence: parent bean `qou-za3q`.\n\n**The consequence travels with the ruling.** Under the adopted Wenzl weight the\nprogramme's target A-dependent sign change is **not** exhibited in A = 2, 3, 4\n(−, −, −); it appeared only under the rejected measure (−, +, +). Anyone citing\nthe Magnus sign result must state that."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-94yt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Magnus Omega2 option B: keep the Plancherel measure, rename and justify it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-94yt--magnus-omega2-option-b-keep-the-plancherel-measure.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-94yt--magnus-omega2-option-b-keep-the-plancherel-measure.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-94yt</code></td></tr>
+<tr><th scope="row">Status</th><td>scrapped</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T11:44:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T16:17:01Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h1>NOT RECOMMENDED on its own</h1>
+<p>Keep <code>d_q²/[n]_q!</code>, finish naming it, and write the justification the corpus
+currently lacks.</p>
+<h2>For</h2>
+<p>Uses the whole algebra — discards nothing, including the sector carrying 62 % of
+the A=2 contribution. Plancherel is the canonical measure induced by the regular
+representation, i.e. the natural "average over the algebra". Cheapest option: the
+naming half already landed under <code>qou-za3q</code>.</p>
+<h2>Against</h2>
+<ul>
+<li>Not <code>tr_M</code>. The docstring derivation must be <strong>rewritten</strong>, not just renamed —
+the cyclicity argument survives (any non-negative combination of block traces
+is a trace) but the Markov attribution does not.</li>
+<li><strong>Leaves the cross-A defect in place</strong> while implying it is fixed. This is the
+reason it is not recommended alone.</li>
+<li>Not Markov-invariant, so the result is a function of the braid presentation
+rather than of the nucleus.</li>
+</ul>
+<h2>Work</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Rewrite the three docstrings' derivation so no Markov property is claimed.</li>
+<li class="task-list-item"><input type="checkbox" disabled> State positively why a Plancherel average is the right contraction for Ω₂,
+or record that it is a convenience.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Either adopt option D's normalisation or document that magnitudes are not
+comparable across A.</li>
+</ul>
+<p>Option from the decision analysis in <a href="../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"><code>docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md</code></a>.
+Parent question: <code>qou-za3q</code>. Sibling options: <code>qou-q2q7</code> (A), <code>qou-94yt</code> (B),
+<code>qou-smvw</code> (C), <code>qou-ia4w</code> (D), <code>qou-gba1</code> (E).</p>
+<p><strong>Shared measured context</strong> (none of this is fitted):</p>
+<ul>
+<li>
+<p><code>tr(1) = Σ_λ w(λ)·d_λ</code> — Wenzl gives exactly <strong>1.0</strong> at n = 6, 9, 12;
+Plancherel gives <strong>11.139 / 184.233 / 6751.541</strong>. Plancherel is not a
+normalised trace and its scale grows ~600× from A=2 to A=4.</p>
+</li>
+<li>
+<p>Plancherel puts <strong>81.8 %</strong> of its H₆ mass on ≥3-row shapes; the Wenzl row cap
+(level r = 2, <code>qou-fq0f</code>) puts <strong>0 %</strong> there. <strong>62.4 %</strong> of the Plancherel
+|contribution| at A=2 comes from shapes Wenzl annihilates.</p>
+</li>
+<li>
+<p>🛑 <strong>CORRECTED 2026-09-13. This block said "the <strong>sign is robust</strong>: P_total
+&#x3C; 0 under both, on all three atoms". THAT IS FALSE</strong>, and it is the premise
+every option below was weighed against. It was measured on 2026-09-07 from a
+robustness run whose triton and ⁴He sources predated the 2026-09-05 ordering
+ruling (<code>qou-hu1f</code>). Regenerated on the canonical borromean word:</p>
+<pre><code>atom      Plancherel      Wenzl (headline)     agree?
+deuteron   -15.095          -6.921              yes
+triton      +2.470         -13.931              NO
+⁴He        +34.126         -20.466              NO
+
+Plancherel  -, +, +   one sign change, deuteron -> triton
+Wenzl       -, -, -   no sign change anywhere in A = 2,3,4
+</code></pre>
+<p>So the two families do not merely disagree on a number: <strong>they disagree on
+whether the programme's target A-dependent sign change is present at all.</strong>
+Per-λ traces are mixed-sign at every A (+4/−5, +14/−14, +33/−42), so the sum
+is a genuine cancellation and the sign was free to move.</p>
+</li>
+<li>
+<p><strong>Magnitude is not robust</strong> either, and not monotone. The figures that stood
+here (triton −108.1 → −60.0, ⁴He −57.8 → −100.8) were the same pre-ruling
+run; the canonical values are in the table above.</p>
+</li>
+<li>
+<p>The probes' stated control (<code>ρ=I ⇒ tr(Ω₂)=0</code>) holds <strong>blockwise</strong> — every
+per-λ control trace is exactly 0 — so it is weight-blind and provides no
+evidence either way.</p>
+</li>
+</ul>
+<p>🛑 <strong>CORRECTED 2026-09-13.</strong> This read <em>"No published conclusion depends on the
+choice, so this is a correctness-of-object question, not an emergency."</em> Both
+halves are now false. The choice of weight family decides whether the
+A-dependent sign change — the programme's target — is exhibited, so a published
+sign statement DOES depend on it. Choosing the family because it yields the
+wanted sign would be selection against the target (AGENTS.md), which is why the
+honest reading is that under the production Markov weight the sign change is
+<strong>not</strong> exhibited in A = 2, 3, 4.</p>
+<hr>
+<h1>REFUSED — OWNER RULING 2026-09-13: Wenzl adopted</h1>
+<p>Keeping the Plancherel measure is refused. It satisfies neither tr(1)=1 nor the Markov stabilisation axiom — it has no z at all, the ratio it would need moving from −10.867 to +0.179 between two stabilisations of one word (bean qou-gba1). Its only advantage was that it yields the wanted A-dependent sign change, and choosing on that basis is selection against the target.</p>
+<p>Full ruling, its basis and its consequence: parent bean <code>qou-za3q</code>.</p>
+<p><strong>The consequence travels with the ruling.</strong> Under the adopted Wenzl weight the
+programme's target A-dependent sign change is <strong>not</strong> exhibited in A = 2, 3, 4
+(−, −, −); it appeared only under the rejected measure (−, +, +). Anyone citing
+the Magnus sign result must state that.</p>
+
+</section>
+</body>
+</html>

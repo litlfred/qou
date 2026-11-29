@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: a-operator-recursive-a3-h9 cross-check sits at the float64 floor in the committed witness but at 50 dps on a fresh run (qou-p8yw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p8yw",
+  "dcterms:title": "GAP: a-operator-recursive-a3-h9 cross-check sits at the float64 floor in the committed witness but at 50 dps on a fresh run",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:43:04Z",
+  "dcterms:modified": "2026-08-30T15:12:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p8yw--gap-a-operator-recursive-a3-h9-cross-check-sits-at.md"
+  },
+  "dcterms:description": "Found 2026-08-30 while draining the `qou-cds2` producer-importability backlog.\n**Not attributed, deliberately not committed** — the fresh values were restored,\nnot swept into an unrelated commit.\n\n## What moved\n\n`computations/a_operator/a-operator-recursive-a3-h9.witness.json` is a SIBLING\nwitness: it was rewritten as a side effect of running\n`computations/probes/eigenbasis_structural_lemmas_probe.py` /\n`chi_content_eigenbasis_probe.py` after fixing their bootstrap order. Its own\n`scriptFile` is `a_operator_recursive_a3_crosscheck.py`.\n\nTwo assertion `source` strings moved, both on the ³H (triton) row:\n\n| | committed | fresh run |\n|---|---|---|\n| `max\\|χ_comb − χ_young\\|` | `5.9119161e-48` | `2.619456e-48` |\n| `tr_M combiner vs transfer rel` | `1.9515091e-16` | `1.0198718e-50` |\n| `max\\|χ_comb − χ_transfer\\|` | `1.5407722e-15` | `6.6599317e-49` |\n\nThe second row is the one that matters: **~34 orders of magnitude**, and the\ncommitted value sits exactly at the float64 floor (`1e-16`) while the fresh one\nsits at the 50-dps serialization floor. The assertion's own text names the\nthreshold it was tested against — *\"< 1e-12 float64 word-constant floor\"* — so\nthe committed run was float64-limited by something in its path and the fresh\none was not.\n\n## Why this is NOT claimed as a fix\n\nI cannot attribute the change, and AGENTS.md requires attribution before\nclaiming a movement. Three candidate causes, none measured:\n\n1. **The bootstrap fix changed module resolution.** The two probes now put\n   `computations/` on `sys.path` before their imports; a different\n   `_precision` / `hoefsmit_symbolic` may now resolve than did under the\n   documented `PYTHONPATH=computations:computations/hecke:...` invocation, and\n   an exact-arithmetic path may have replaced a float64 one.\n2. **Environment.** The committed run may predate an `mpmath`/`pyhecke_native`\n   change.\n3. **A genuinely different code path** in the cross-check, unrelated to either.\n\nCause 1 is the interesting one and would be a finding in its own right: it\nwould mean the documented `PYTHONPATH` invocation was silently selecting a\nfloat64 module, i.e. the masking bug degrading a NUMBER rather than merely\nhiding a crash. That is a stronger claim than anything `qou-0e1t` or `qou-cds2`\nhas established and it needs measuring, not asserting.\n\n## Next step\n\nRun `a_operator_recursive_a3_crosscheck.py` directly, both ways — under the\ndocumented `PYTHONPATH=...` and under `env -u PYTHONPATH` with the bootstrap —\nand diff the two witnesses. If they differ, cause 1 is confirmed and the whole\n`PYTHONPATH`-documented population needs re-examining for float64 selection,\nnot just for runnability. If they agree, check the environment block against\nthe committed witness.\n\n**Do not \"refresh\" this witness to the better numbers before that measurement.**\nA value improving is not evidence about why, and committing it would launder an\nunexplained change as a precision win.\n\n\n## 2026-08-30 — MEASURED. Cause 1 is REFUTED; the interesting hypothesis is dead\n\nRan `a_operator_recursive_a3_crosscheck.py` both ways, as this bean prescribed.\n\n    run (a)  PYTHONPATH=computations:computations/a_operator:...   exit 0\n    run (b)  env -u PYTHONPATH, from repo root                     exit 0\n\n**Every non-ephemeral field is byte-identical between the two.** The witness\nwriter itself said so on the second run — *\"[unchanged — kept on-disk commitSha\nfor staleness]\"*.\n\nSo the documented `PYTHONPATH` invocation does **not** select a float64 module.\nThe speculation that the masking bug was degrading a *number* rather than\nmerely hiding a crash is **wrong**, and the corollary I floated — that the whole\n`PYTHONPATH`-documented population needs re-examining for silently degraded\nnumbers — does not follow from anything. Withdrawn.\n\n## What the movement actually is: an ordinary two-month-stale witness\n\n    committed   2026-06-28T17:11:53Z   mpmath 1.3.0   scriptHash 8db718c4294d\n    fresh       2026-08-30             mpmath 1.4.1   scriptHash 8db718c4294d\n\n**The producer's own source is unchanged** — identical `scriptHash`. Both fresh\nruns agree with each other and differ from a witness nobody has regenerated in\ntwo months.\n\n## Remaining candidates, and why I cannot close it here\n\n- **Import-cone drift** — the likelier one. The stale value `rel = 1.9515091e-16`\n  sits exactly at the float64 floor, and no `mpmath` version bump turns a double\n  into 50 correct digits; something in the cone stopped laundering an f64. The\n  transfer reference (`reduced_block_kernel.chi_all_lambda_reduced_block`,\n  `dps=50`) carries no `float(` today.\n- **Environment** — `mpmath 1.3.0 -> 1.4.1`. Cannot explain a 1e-16 -> 1e-50\n  move on its own, for the reason above.\n\n**Dating it is not possible in this clone, and that is a finding in itself.**\nThe repo is shallow (`git rev-parse --is-shallow-repository` -> true). The\nwitness's `commitSha 406489450c9b…` does not resolve, and `git log -- <file>`\nattributes everything predating the graft to `cdb64587b8`, which has **no\nparents** (`git rev-list --count` -> 1) and reports \"41473 files changed,\n14448426 insertions\" — the graft artifact, not a diff.\n\n## Next step (unchanged in aim, narrowed in method)\n\nRun `computations/audits/witness_import_cone_staleness_audit.py` against this\nproducer to identify which cone member moved. Do NOT date anything with\n`git log` in a shallow clone.\n\n**Still do not refresh this witness to the better numbers** until the cone\nmember is named. Two reproducible runs agreeing is evidence the value is\n*right*; it is not evidence about *why it changed*, and committing it without\nthat is the laundering this bean was opened to avoid.\n\n\n## 2026-08-30 — CLOSED. The cone member is `canonical_trm_reference.py`\n\n**Import-cone drift, as narrowed.** The audit's own transitive walk on this\nproducer: **63 cone modules, 21 datable, and all 21 post-date the witness**\n(newest 2026-08-30 vs `computedAt` 2026-06-28). `canonical_trm_reference.py` is\namong them; so is `markov_weights_symbolic.py`, which imports it.\n\n**The mechanism is arithmetic, not a coincidence.** `06788fd463` (today) created\n`canonical_trm_reference.py`, replacing the tr_M reference that *fifteen files*\nhad hardcoded as `mp.mpf(\"1.0653062286131670…\")` with a value read from\n`atomic-tr-m-mpfr-50dps*.witness.json`, selected by anchor stamp. `654c1a2a46`\nadded a `mp.dps < 60` guard because *\"parsing it at mpmath's default dps=15\nwould silently round it\"*.\n\nThat literal is **17 significant figures**. A comparison against it cannot show\nagreement better than ~1e-16 however exact both sides are. So the committed\n`rel = 1.9515091e-16` was never a disagreement between the combiner and the\ntransfer — **it was the truncation of the constant they were compared against.**\nAgainst the 50-dps reference the real agreement shows: `1.0198718e-50`.\n\n**Refreshed** in `e4d5fb5b7b`, which is now safe where it was not: producer\nsource unchanged (`scriptHash 8db718c4294d` both), both fresh runs byte-identical,\ncause named. 4/4 assertions; the verdict is unchanged and now rests on an exact\nreference rather than a truncated one.\n\n**Not traced:** the exact cone edge carrying the reference into the\n`chi_all_lambda_reduced_block` transfer comparison. Attribution is by three\nconverging measurements (in-cone, moved after, magnitude matches its documented\neffect), not by a dataflow trace. Stated so the next reader knows which part is\nproved.\n\n## Two corrections to my own reasoning, both worth keeping\n\n1. **\"PYTHONPATH selects a float64 module\"** — refuted by measurement; the two\n   invocations are byte-identical. The corollary I drew from it (re-examine\n   every PYTHONPATH-documented producer for degraded numbers) died with it.\n2. **\"The import-cone audit will report a vacuous clean in a shallow clone\"** —\n   also wrong. It reports **1,799 of 3,267** cone-stale, prints an explicit\n   `⚠ SHALLOW CLONE` banner, and calls its own count a LOWER BOUND covering\n   only post-graft commits. It returns `None` for pre-graft modules *by design*\n   — a correct refusal to date what it cannot see, and better handling of the\n   shallow hazard than the two audits I had to annotate.\n\nTop movers corpus-wide, for whoever drains this: `pyhecke/constants.py` (1470\nwitnesses), `canonical_trm_reference.py` (137), `substrate/hecke_core_symbolic.py`\n(121), `qbeta/qbeta_utils.py` (49)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-p8yw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: a-operator-recursive-a3-h9 cross-check sits at the float64 floor in the committed witness but at 50 dps on a fresh run</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p8yw--gap-a-operator-recursive-a3-h9-cross-check-sits-at.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-p8yw--gap-a-operator-recursive-a3-h9-cross-check-sits-at.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-p8yw</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:43:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T15:12:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found 2026-08-30 while draining the <code>qou-cds2</code> producer-importability backlog.
+<strong>Not attributed, deliberately not committed</strong> — the fresh values were restored,
+not swept into an unrelated commit.</p>
+<h2>What moved</h2>
+<p><code>computations/a_operator/a-operator-recursive-a3-h9.witness.json</code> is a SIBLING
+witness: it was rewritten as a side effect of running
+<code>computations/probes/eigenbasis_structural_lemmas_probe.py</code> /
+<code>chi_content_eigenbasis_probe.py</code> after fixing their bootstrap order. Its own
+<code>scriptFile</code> is <code>a_operator_recursive_a3_crosscheck.py</code>.</p>
+<p>Two assertion <code>source</code> strings moved, both on the ³H (triton) row:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>committed</th>
+<th>fresh run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max|χ_comb − χ_young|</code></td>
+<td><code>5.9119161e-48</code></td>
+<td><code>2.619456e-48</code></td>
+</tr>
+<tr>
+<td><code>tr_M combiner vs transfer rel</code></td>
+<td><code>1.9515091e-16</code></td>
+<td><code>1.0198718e-50</code></td>
+</tr>
+<tr>
+<td><code>max|χ_comb − χ_transfer|</code></td>
+<td><code>1.5407722e-15</code></td>
+<td><code>6.6599317e-49</code></td>
+</tr>
+</tbody>
+</table>
+<p>The second row is the one that matters: <strong>~34 orders of magnitude</strong>, and the
+committed value sits exactly at the float64 floor (<code>1e-16</code>) while the fresh one
+sits at the 50-dps serialization floor. The assertion's own text names the
+threshold it was tested against — <em>"&#x3C; 1e-12 float64 word-constant floor"</em> — so
+the committed run was float64-limited by something in its path and the fresh
+one was not.</p>
+<h2>Why this is NOT claimed as a fix</h2>
+<p>I cannot attribute the change, and AGENTS.md requires attribution before
+claiming a movement. Three candidate causes, none measured:</p>
+<ol>
+<li><strong>The bootstrap fix changed module resolution.</strong> The two probes now put
+<code>computations/</code> on <code>sys.path</code> before their imports; a different
+<code>_precision</code> / <code>hoefsmit_symbolic</code> may now resolve than did under the
+documented <code>PYTHONPATH=computations:computations/hecke:...</code> invocation, and
+an exact-arithmetic path may have replaced a float64 one.</li>
+<li><strong>Environment.</strong> The committed run may predate an <code>mpmath</code>/<code>pyhecke_native</code>
+change.</li>
+<li><strong>A genuinely different code path</strong> in the cross-check, unrelated to either.</li>
+</ol>
+<p>Cause 1 is the interesting one and would be a finding in its own right: it
+would mean the documented <code>PYTHONPATH</code> invocation was silently selecting a
+float64 module, i.e. the masking bug degrading a NUMBER rather than merely
+hiding a crash. That is a stronger claim than anything <code>qou-0e1t</code> or <code>qou-cds2</code>
+has established and it needs measuring, not asserting.</p>
+<h2>Next step</h2>
+<p>Run <code>a_operator_recursive_a3_crosscheck.py</code> directly, both ways — under the
+documented <code>PYTHONPATH=...</code> and under <code>env -u PYTHONPATH</code> with the bootstrap —
+and diff the two witnesses. If they differ, cause 1 is confirmed and the whole
+<code>PYTHONPATH</code>-documented population needs re-examining for float64 selection,
+not just for runnability. If they agree, check the environment block against
+the committed witness.</p>
+<p><strong>Do not "refresh" this witness to the better numbers before that measurement.</strong>
+A value improving is not evidence about why, and committing it would launder an
+unexplained change as a precision win.</p>
+<h2>2026-08-30 — MEASURED. Cause 1 is REFUTED; the interesting hypothesis is dead</h2>
+<p>Ran <code>a_operator_recursive_a3_crosscheck.py</code> both ways, as this bean prescribed.</p>
+<pre><code>run (a)  PYTHONPATH=computations:computations/a_operator:...   exit 0
+run (b)  env -u PYTHONPATH, from repo root                     exit 0
+</code></pre>
+<p><strong>Every non-ephemeral field is byte-identical between the two.</strong> The witness
+writer itself said so on the second run — <em>"[unchanged — kept on-disk commitSha
+for staleness]"</em>.</p>
+<p>So the documented <code>PYTHONPATH</code> invocation does <strong>not</strong> select a float64 module.
+The speculation that the masking bug was degrading a <em>number</em> rather than
+merely hiding a crash is <strong>wrong</strong>, and the corollary I floated — that the whole
+<code>PYTHONPATH</code>-documented population needs re-examining for silently degraded
+numbers — does not follow from anything. Withdrawn.</p>
+<h2>What the movement actually is: an ordinary two-month-stale witness</h2>
+<pre><code>committed   2026-06-28T17:11:53Z   mpmath 1.3.0   scriptHash 8db718c4294d
+fresh       2026-08-30             mpmath 1.4.1   scriptHash 8db718c4294d
+</code></pre>
+<p><strong>The producer's own source is unchanged</strong> — identical <code>scriptHash</code>. Both fresh
+runs agree with each other and differ from a witness nobody has regenerated in
+two months.</p>
+<h2>Remaining candidates, and why I cannot close it here</h2>
+<ul>
+<li><strong>Import-cone drift</strong> — the likelier one. The stale value <code>rel = 1.9515091e-16</code>
+sits exactly at the float64 floor, and no <code>mpmath</code> version bump turns a double
+into 50 correct digits; something in the cone stopped laundering an f64. The
+transfer reference (<code>reduced_block_kernel.chi_all_lambda_reduced_block</code>,
+<code>dps=50</code>) carries no <code>float(</code> today.</li>
+<li><strong>Environment</strong> — <code>mpmath 1.3.0 -> 1.4.1</code>. Cannot explain a 1e-16 -> 1e-50
+move on its own, for the reason above.</li>
+</ul>
+<p><strong>Dating it is not possible in this clone, and that is a finding in itself.</strong>
+The repo is shallow (<code>git rev-parse --is-shallow-repository</code> -> true). The
+witness's <code>commitSha 406489450c9b…</code> does not resolve, and <code>git log -- &#x3C;file></code>
+attributes everything predating the graft to <code>cdb64587b8</code>, which has <strong>no
+parents</strong> (<code>git rev-list --count</code> -> 1) and reports "41473 files changed,
+14448426 insertions" — the graft artifact, not a diff.</p>
+<h2>Next step (unchanged in aim, narrowed in method)</h2>
+<p>Run <code>computations/audits/witness_import_cone_staleness_audit.py</code> against this
+producer to identify which cone member moved. Do NOT date anything with
+<code>git log</code> in a shallow clone.</p>
+<p><strong>Still do not refresh this witness to the better numbers</strong> until the cone
+member is named. Two reproducible runs agreeing is evidence the value is
+<em>right</em>; it is not evidence about <em>why it changed</em>, and committing it without
+that is the laundering this bean was opened to avoid.</p>
+<h2>2026-08-30 — CLOSED. The cone member is <code>canonical_trm_reference.py</code></h2>
+<p><strong>Import-cone drift, as narrowed.</strong> The audit's own transitive walk on this
+producer: <strong>63 cone modules, 21 datable, and all 21 post-date the witness</strong>
+(newest 2026-08-30 vs <code>computedAt</code> 2026-06-28). <code>canonical_trm_reference.py</code> is
+among them; so is <code>markov_weights_symbolic.py</code>, which imports it.</p>
+<p><strong>The mechanism is arithmetic, not a coincidence.</strong> <code>06788fd463</code> (today) created
+<code>canonical_trm_reference.py</code>, replacing the tr_M reference that <em>fifteen files</em>
+had hardcoded as <code>mp.mpf("1.0653062286131670…")</code> with a value read from
+<code>atomic-tr-m-mpfr-50dps*.witness.json</code>, selected by anchor stamp. <code>654c1a2a46</code>
+added a <code>mp.dps &#x3C; 60</code> guard because <em>"parsing it at mpmath's default dps=15
+would silently round it"</em>.</p>
+<p>That literal is <strong>17 significant figures</strong>. A comparison against it cannot show
+agreement better than ~1e-16 however exact both sides are. So the committed
+<code>rel = 1.9515091e-16</code> was never a disagreement between the combiner and the
+transfer — <strong>it was the truncation of the constant they were compared against.</strong>
+Against the 50-dps reference the real agreement shows: <code>1.0198718e-50</code>.</p>
+<p><strong>Refreshed</strong> in <code>e4d5fb5b7b</code>, which is now safe where it was not: producer
+source unchanged (<code>scriptHash 8db718c4294d</code> both), both fresh runs byte-identical,
+cause named. 4/4 assertions; the verdict is unchanged and now rests on an exact
+reference rather than a truncated one.</p>
+<p><strong>Not traced:</strong> the exact cone edge carrying the reference into the
+<code>chi_all_lambda_reduced_block</code> transfer comparison. Attribution is by three
+converging measurements (in-cone, moved after, magnitude matches its documented
+effect), not by a dataflow trace. Stated so the next reader knows which part is
+proved.</p>
+<h2>Two corrections to my own reasoning, both worth keeping</h2>
+<ol>
+<li><strong>"PYTHONPATH selects a float64 module"</strong> — refuted by measurement; the two
+invocations are byte-identical. The corollary I drew from it (re-examine
+every PYTHONPATH-documented producer for degraded numbers) died with it.</li>
+<li><strong>"The import-cone audit will report a vacuous clean in a shallow clone"</strong> —
+also wrong. It reports <strong>1,799 of 3,267</strong> cone-stale, prints an explicit
+<code>⚠ SHALLOW CLONE</code> banner, and calls its own count a LOWER BOUND covering
+only post-graft commits. It returns <code>None</code> for pre-graft modules <em>by design</em>
+— a correct refusal to date what it cannot see, and better handling of the
+shallow hazard than the two audits I had to annotate.</li>
+</ol>
+<p>Top movers corpus-wide, for whoever drains this: <code>pyhecke/constants.py</code> (1470
+witnesses), <code>canonical_trm_reference.py</code> (137), <code>substrate/hecke_core_symbolic.py</code>
+(121), <code>qbeta/qbeta_utils.py</code> (49).</p>
+
+</section>
+</body>
+</html>

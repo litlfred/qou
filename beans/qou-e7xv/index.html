@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38 content-block sibling .lean files do not compile — nothing in the corpus checks them (qou-e7xv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e7xv",
+  "dcterms:title": "38 content-block sibling .lean files do not compile — nothing in the corpus checks them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T22:46:23Z",
+  "dcterms:modified": "2026-09-13T18:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e7xv--38-content-block-sibling-lean-files-do-not-compile.md"
+  },
+  "dcterms:description": "Audit: `docs/audits/2026-09-03-sibling-lean-compile-sweep.md`\nData:  `docs/audits/2026-09-03-sibling-lean-compile-sweep.tsv`\n\n## Measured 2026-09-03\n\n`lean`-direct on all 908 `.lean` under `content/quantum-observable-universe/`\noutside `lean/`, then EVERY failure re-verified under a widened LEAN_PATH:\n\n    raw failures                                        41\n      harness: QOU-only LEAN_PATH, file imports UGB     -1\n      harness: `import Mathlib` (aggregator olean absent) -2\n    REAL                                                38   (4.2 %)\n\nBoth harness classes confirmed by re-running, not by inspection.\n`vertex-algebra-relations.lean`: `unknown module prefix 'UGB'` under a\nQOU-only path, exit 0 with all three paper packages. `Mathlib.olean` is\ngenuinely absent from the restore, so two files that `import Mathlib`\nwholesale fail for a reason a real `lake build` would not have.\n\n## Why nothing caught them\n\nSiblings sit outside the Lake globs (`globs = [\"QOU\", \"QOU.+\"]`,\n`srcDir = \".\"` = the `lean/` dir), so `lake build QOU` never sees them; CI is\n`workflow_dispatch`-only; `lean-content-siblings.yml` gates content-block\nsiblings, not these.\n\n## Largest shared causes\n\n- `Inv GroundRing.R_q` fails to synthesise in **5 files** — ONE missing\n  instance on the corpus's own ground ring, not five independent defects.\n  Highest-leverage single fix in the list.\n- 4 files fail at the PARSER.\n- Mathlib drift: `Real.tendsto_log_mul_rpow_nhdsGT_zero`,\n  `MonoidalCategory.whiskerRight_comp` -> `comp_whiskerRight`.\n- `delta-max-uniform-bound.lean` imports `QOU.MassEndomorphism.JetTower`,\n  which does not exist in source, and `QOU.BraidsAndKnots.MarkovTrace` where\n  the tree spells the namespace `BraidKnot`. Absent olean AND absent source\n  is what distinguishes this from a harness gap.\n- Worst single file: `spin-involution-lp-dual-invariance.lean`, 24 errors.\n\n## Scope\n\nA sibling failing to compile is NOT automatically a false claim — most are\nstale references and missing instances, not wrong mathematics. It means the\nblock's `lean.ref` points into a file that does not typecheck, so the\nformalisation cannot be relied on as stated. Triage per file; do not read 38\nas 38 refuted propositions.\n\n## Already partly done on this branch\n\n- `n-v-bring-action.lean` — was 8 parse errors (`Σ` used as a binder name);\n  now exit 0, zero warnings, and its axiom + self-discharging instance removed.\n- `braid-action-tensor.lean` — 5 errors -> 2 (bean `qou-8qby`).\n\n\n## 🛑 CORRECTION (same day): the `Inv GroundRing.R_q` diagnosis above is WRONG\n\nThis bean and the audit first called the 5-file `Inv GroundRing.R_q` failure\n\"ONE missing instance on the corpus's own ground ring, not five independent\ndefects\" and named it the highest-leverage single fix. **Retracted. Adding an\n`Inv` instance is exactly what must not happen.**\n\n`lean/QOU/GroundRingCore.lean` says so in its own docstring, on\n`q_inv_param`:\n\n  \"Carried as its own declaration rather than written `q_param⁻¹`: `R_q` is a\n   ring, not a field, so it has no `Inv` instance and `q⁻¹` cannot be written.\"\n\nThe absence is deliberate. An `Inv` instance on a non-field makes `x⁻¹`\nelaborate to a junk value for every non-unit, so it would convert five\ncompile errors into five silently wrong formulas. Strictly worse than the\ncurrent state.\n\nThe real defect is at the five call sites, which write `(sp.field p)⁻¹` — the\ninverse of an ARBITRARY ring element. In ℤ[q,q⁻¹] the indeterminate has an\ninverse (`q_inv_param = T (-1)`); a general element does not. Each site needs\neither `q_inv_param`, or an explicit inverse field carrying `q * q_inv = 1`\n(the pattern used by `alternating_projection_weak_vertex`). That is a\nper-site mathematical decision, not one-line infra.\n\nSites: information-theory/quantum-volume.lean,\nquantum-observable-universes/{q-connection,q-ext-deriv,quantum-planck-constant,q-lie-bracket}.lean\n\nWorth noting WHY the wrong fix was attractive: the \"five files, one root\ncause\" framing. A shared error message is not a shared defect.\n\n\n## UPDATE 2026-09-04: 38 -> 27, and the dominant cause is now clear\n\nIt is NOT Mathlib drift and NOT bad mathematics. **Migrations stop at the\nsibling boundary.** A library object changes shape; every consumer inside the\nLake globs is updated because `lake build` forces it; the content-block\nsiblings are left behind because nothing builds them.\n\n    SubstrateParameter split (categorical R_q / ArchimedeanSubstrateField ℝ)   6 files\n    theorem specialised generic `Field R` -> ℝ, ascription left as `(q : R)`   1\n    HeckeExpansion gained `(R : Type*) [Field R]` before `n`                   1\n    HasPentagonRelation / HasBlochGroup given real fields instead of True-ish  1\n\nThat is 9 of the 11 repaired so far. The other two were a Lean-notation token\nused as a binder name (`Σ`, `λ`) and orphaned docstrings.\n\nCONSEQUENCE: a mechanically-enforced migration is NOT enforced here. Anyone\nchanging a library signature must grep `content/<paper>/**/*.lean` outside\n`lean/` as a separate step — the compiler will not ask.\n\nThe Bloch-group case is the sharpest: the stranded sibling was WRONG, not\nmerely stale. It carried an instance with every field `:= trivial`, and the\nlibrary's strengthening (real `AddSubgroup` / `→+ ℝ` / torsion fields, its\ndocstrings saying \"not a `True` placeholder\") is exactly what stopped it\ntypechecking. The compile error was the guard working, and the fix was\ndeletion — supplying `⊥` and the zero hom would typecheck and assert nothing.\n\nFixed to ZERO errors and ZERO warnings so far (11):\n  n-v-bring-action, quantum-volume, q-connection, q-ext-deriv,\n  quantum-planck-constant, q-lie-bracket, substrate-parameter-exists,\n  confinement-phase-stratification, gram-determinant-plancherel-ratio,\n  flavor-mass-splitting-bound, bloch-group-quotient-construction,\n  knot-factor-shell-closed\n\nImproved but still failing (2): braid-action-tensor 5->2 (`qou-8qby`),\ntownsend-biot-savart-strain 9->7 (real-analysis proof drift, not names).\n\nRe-verified against main after merging its 39 commits: those were library-side\nand fixed none of the siblings.\n\n\n## 2026-09-04 — 38 → 12\n\n26 of the 38 now at **0 errors and 0 warnings**, re-measured lean-direct.\n\nFixed this pass (PR #6540): `delta-max-uniform-bound` (deleted — `: sorry\n:= sorry` shadowing a proved library theorem), `localized-knot` (added\n`BraidWord.writhe`, which the KnotTheory module header already promised),\n`explicit-central-idempotent`, `bn-mtc-action`, `n-v-tower-depth-ninety`,\n`pentagon-uv-commutation` (deleted — verbatim stale duplicate),\n`typed-b3-sub-braid-extraction`, `borromean-h4-categorical-derivation`,\n`h3-markov-wenzl-weights`, `he4-channel-active-set`,\n`he4-two-row-dominance`, `hyperelliptic-z5-classification`,\n`u-coordinate-discharges`.\n\nTwo new cause classes beyond the migration boundary, both cheap:\n\n- **missing tactic import** — `unknown tactic` at `ring` / `linarith` /\n  `interval_cases`, followed by an `unsolved goals` dump that reads as a\n  broken proof. One import line each, no proof step changed.\n- **`import Mathlib`** — the two authored files doing it (the other 21\n  hits are vendored `MathlibTest/`). Unverifiable here and a §8 hygiene\n  defect; narrowed to the real cones.\n\nTriage rule learned: **verify the library declaration the `.ts` ref names\nFIRST.** Three repairs were `git rm` — the sibling was a stale duplicate\nof a complete library theorem and added nothing.\n\nRemaining 12, by error count: `spin-involution-lp-dual-invariance` 22\n(`qou-0xrn`), `townsend-biot-savart-strain` 7,\n`vertex-algebra-jet-relations` 4, then `categorical-transfer-matrix` /\n`gb-depth-period-correspondence` / `categorical-q-ext-deriv-unique` at 3,\n`descent-cocycle-deviation` / `braid-action-tensor` (`qou-8qby`) /\n`lagrange-resolvent-transform` at 2, `vertex-operator` (`qou-xdwp`) and\n`chi-v21-hoefsmit-matrix-derivation` at 1.\n\n\n**Correction:** the count is **38 → 11 (27 fixed)**, not 38 → 12. Off-by-one in\na hand-counted intermediate list (15 entries read as 16), which propagated\nthrough the later subtractions. Re-measured after merging origin/main (151\ncommits) and re-running all 40 originally-failing paths lean-direct. The\nper-file list is unaffected — it always had 11 rows.\n\n\n## 2026-09-04, later — 38 → 8\n\n30 of the 38 at 0 errors. Four more this pass: `descent-cocycle-deviation` (a\ndropped structure parameter — `TwistedTwoCocycle R M`, not `… M`),\n`lagrange-resolvent-transform` (**a completed proof**, not a repaired reference:\nthe `k = 4` case never held, because the enumerated ζ-power table was sized\nagainst the products `k·j ≤ 16` while `ring_nf` produces exponents to 32;\nreplaced by a general conditional reduction lemma), and\n`chi-v21-hoefsmit-matrix-derivation` (a forward reference, then a tactic script\nwhose failure was masked by a heartbeat timeout — now `sorry` + `-- Ref:`,\nbean `qou-18b6`).\n\nTwo more traps for the list:\n- **Raise `maxHeartbeats` before believing a timeout.** At 4 000 000 the\n  chi-v21 declaration elaborates in 28 s and reports a real `rw` failure. A\n  timeout makes a broken proof indistinguishable from a slow machine.\n- **A forward reference reports `Unknown identifier`**, same as a missing\n  declaration. Check the same file before concluding the name is gone.\n\nRemaining 8: spin-involution-lp-dual-invariance 22 (`qou-0xrn`),\ntownsend-biot-savart-strain 7, vertex-algebra-jet-relations 4,\ncategorical-transfer-matrix (`qou-xdwp`) / gb-depth-period-correspondence /\ncategorical-q-ext-deriv-unique 3, braid-action-tensor (`qou-8qby`) 2,\nvertex-operator (`qou-xdwp`) 1.\n\n\n## 2026-09-04, third pass — 38 → 6\n\n`vertex-operator` (a §7c straddle: `ReebBundle` is ℝ-indexed, this file is over\n`R_q`; bundle now a type parameter — plus `axiom ope_is_skein` converted to a\ntheorem whose proof is record construction, so assuming it bought nothing) and\n`braid-action-tensor` (both failures were `≫` right-association; `slice_lhs`\nre-brackets — `qou-8qby` closed).\n\nRemaining 6: spin-involution-lp-dual-invariance 22 (`qou-0xrn`),\ntownsend-biot-savart-strain 7, vertex-algebra-jet-relations 4,\ncategorical-transfer-matrix (`qou-xdwp`) / gb-depth-period-correspondence /\ncategorical-q-ext-deriv-unique 3.\n\n\n## 2026-09-04, fourth pass — 38 → 4, plus a correction and a cost\n\n`categorical-q-ext-deriv-unique` (the `qinv` field is DETERMINED by\n`q * qinv = 1`, so the theorem needed a derivation, not the extra hypothesis\nthat would have weakened it) and `gb-depth-period-correspondence` (three\n`opaque` constants were asserting `Nonempty (GroupLikeDepth q n)` — the\n`sharpness` field of the file's own conjecture class — unconditionally; now\nparameters, with the content derived as `depth_period_nonempty`, no axioms).\n\n**CORRECTION to my own claim.** The audit doc said a stranded sibling is\n\"often a pure duplicate\". That is a rate over a population I never measured;\nI generalised from three repairs. A sibling session measured the adjacent\npopulation (`02483c5457` on main): `sorry`-typed declarations = **exactly 1**\ncorpus-wide, siblings degenerate on a library name = **exactly 1**, both the\nsame file. Real shape, wrong rate.\n\n**Corpus-grep miss.** `scripts/lean-sibling-library-divergence-audit.py`\nexisted from 2026-09-03 13:11, before this sweep, detecting the same\nphenomenon from the other side. Its motivating incident is worse than any\nfound here (a `False` derivable from a stale sibling on 2026-09-03).\n\n**Cost of the sweep, measured not assumed.** `lean.ref` resolves sibling-first\nBY FILE, so making a sibling compile turns a visibly-broken shadow into a\nsilently-divergent one. Of the 38 files touched, 6 are in that script's 195\ndivergences and **4 verify as real**: `QOU.planck_classical_limit`,\n`QOU.qExtDeriv_classical`, `QOU.qLieBracket_classical`,\n`QOU.FlavorDressing.flavor_mass_splitting_bound`. All pre-existing; deciding\nwhich declaration is canonical is a per-block judgement about what the `.md`\nmeans, not a compile fix, so not done here.\n\nThe other **2 are false positives** from that script's documented\nnamespace-concatenation defect — it paired `descent_cocycle_deviation` with a\nlibrary file declaring no such name. Verify a reported pair against both files;\nanother agent's audit script is not a primary source.\n\nRemaining 4: spin-involution-lp-dual-invariance 22 (`qou-0xrn`),\ntownsend-biot-savart-strain 7, vertex-algebra-jet-relations 4,\ncategorical-transfer-matrix 3 (`qou-xdwp`).\n\n\n## 2026-09-04, final — 38 → 1\n\nOnly `spin-involution-lp-dual-invariance` (22, `qou-0xrn`) left; that is the\nauthor's judgement call and stays untouched.\n\n`categorical-transfer-matrix`, `vertex-algebra-jet-relations` and\n`townsend-biot-savart-strain` all repaired, and each carried something larger\nthan its compile error.\n\n**FOUR bare axioms across the sweep, wrong four different ways:**\n`ope_is_skein` EMPTY (record construction); `transfer_matrix_level_independence`\nFALSE (refutation now proved — a free `vertex_volume` field means two matrices\ncan share a base and carry any two values); `markov_level_compatible` provable\nby `rfl` AND describing a different claim than its statement; and\n`kappa_squared_tends_to_zero_axiom` **not an axiom at all** — a `theorem` with a\nreal filter proof, under a docstring announcing it as pending Mathlib\ninfrastructure.\n\n`#print axioms` sees none of these. It reports what a proof term depends on, not\nwhether the statement is empty, false, docstring-mismatched, or already proved\nunder a misleading name.\n\n**Two `lean.ref`s pointed at the wrong declaration.**\n`categorical-transfer-matrix` named `QOU.Torsion.CategoricalTransferMatrix` —\nlive library code (a spectral mass-gap object with consumers in\n`MassGapKeystone`/`MassGapFrontier`), not the braiding object its `.md`\ndescribes. `vertex-algebra-jet-relations` named `euler_level_stable`, which was\na `norm_num` arithmetic identity; that WAS the block's formalisation.\n\n`townsend`'s 7 errors were all Mathlib API drift (`Tendsto.pow` → `𝓝 (0^2)`,\nrpow-vs-natural-power, `Pi.div`, an implicit `τ` passed explicitly) — the\nopposite of what its docstring claimed.\n\n\n## Fourth main merge, 2026-09-04\n\n`7297f2f6d5 → d0d473550a` (21 commits), merged as `bf4f787890`. All **37**\nrepaired siblings re-verified `lean`-direct: **exit 0, zero errors, every one**.\nNo regressions. `pentagon-uv-commutation.lean` reports DELETED, which is this\nsweep's own `git rm` of a verbatim stale duplicate, not a miss.\n\nThe single merge conflict was provenance-only (`commitSha` / `computedAt` in\n`computations/witness-raw-float64-audit.witness.json`); both payloads hash\nidentically with the volatile keys masked, so the later run was taken and\nnothing computed differently.\n\n`QOU/Mathlib/LPDuality.lean` is the one library file main touched that is in\nthis branch's cone (+61 lines from a sibling, no deletions). Compiled anyway —\nexit 0 — because \"pure addition\" is an argument, not a check.\n\nSweep stands at **38 → 1**; the remaining one is `qou-0xrn`.\n\n\n\n## 2026-09-04 14:5xZ — independent confirmation from qou-n9j7, and four files outside this list\nA second, independent pass (all 907 content-block siblings against a rebuilt library, PR #6649) confirms this sweep: every file in the 38 is green on main ceb526bc31 except qou-0xrn. FOUR reds are NOT in the 38 and remain red on main: knots-particles-confinement/confinement-level-exists (Unknown constant QOU.BraidKnot.ConfinementLevel.exists), lifting-and-descent/euler-char-stability (Failed to infer type of binder n), lifting-and-descent/localized-knot (no BraidWord.writhe in the environment), mass-theory/qz-bicompletion (Unknown identifier zPochhammer). Tracked on qou-isps; not touched by me. Note: my first sibling-fix commits collided with yours on rebase and were dropped for main's versions — same repairs, yours went further.\n\n\n## 🟩 38 → 0 — the whole population is green (measured 2026-09-13, bean qou-g5sp)\n\nThis bean's last entry reads *\"38 → 1. Only `spin-involution-lp-dual-invariance`\n(22, `qou-0xrn`) left; that is the author's judgement call and stays untouched.\"*\n\n**That one is green too.** `scripts/lean-content-sweep.sh` on `main`\n`16ccc3f7e2`:\n\n```\n=== swept 938, RED 0 ===\n```\n\n`spin-involution-lp-dual-invariance.lean`: `exit 0`, 0 errors. So are all four\nof the reds this bean's own 2026-09-04 addendum flagged as **outside** its list\nand tracked on `qou-isps` — `confinement-level-exists`,\n`euler-char-stability`, `localized-knot`, `qz-bicompletion` — and both files of\n`qou-29pv` (whose prescribed one-line `import Mathlib.Data.Real.Basic` is in\nplace at line 1 of `knot-factor-borromean-composite.lean`; that bean said\n*\"verify, don't assume\"*, so: verified).\n\n**I cannot say WHEN or BY WHOM the survivor was fixed.** Agent clones here are\nshallow, and `git log` on that file reaches exactly one commit in the fetched\nwindow. The measurement is the evidence; the history is not available to me, and\nguessing at it would be the error this bean's own corrections are about.\n\n**Wider than this bean's population.** It counts 908 QOU siblings; the sweep\ncovers **938 across all three papers plus the visualizer** (QOU 902, UGB 22,\nfred2005 12, visualizer 2). The UGB and fred2005 siblings are reachable by\nneither this bean's method nor `lean-library-sweep.py`.\n\nPer-file data:\n[`docs/audits/2026-09-13-content-sibling-compile-sweep.tsv`](../docs/audits/2026-09-13-content-sibling-compile-sweep.tsv);\nwrite-up + method + positive control:\n[`2026-09-13-every-content-sibling-compiles-zero-red.md`](../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md).\n\n## The two durable findings in this bean outlive the count\n\n**1. \"Migrations stop at the sibling boundary.\"** The 2026-09-04 update's\ndiagnosis — a library object changes shape, every consumer inside the Lake globs\nis updated because `lake build` forces it, and the siblings are left behind\nbecause nothing builds them — is the reusable content here, and the count going\nto zero does not retire it. It is a *recurring* condition, not a one-off\nbacklog: nothing forces a sibling to be rebuilt when a library signature moves,\nso the population can go red again the next time one does, silently.\n\n**What has changed is that the check now exists and is wired in.**\n`scripts/lean-content-sweep.sh` is exactly this bean's own \"Next\" item from\n`qou-29pv` — *\"Consider a gate: compile every file named by a `lean.ref`\"* — and\nit runs in `/prepare-merge` §4 and `prepare-merge-auto` Phases 1 and 4. So the\nconsequence line *\"anyone changing a library signature must grep\n`content/<paper>/**/*.lean` outside `lean/` as a separate step\"* is now served by\na script rather than by discipline.\n\n**2. The cost note stands and is not closed by this.** *\"`lean.ref` resolves\nsibling-first BY FILE, so making a sibling compile turns a visibly-broken shadow\ninto a silently-divergent one.\"* Four of the divergences this bean measured\nverify as real (`QOU.planck_classical_limit`, `QOU.qExtDeriv_classical`,\n`QOU.qLieBracket_classical`, `QOU.FlavorDressing.flavor_mass_splitting_bound`),\nand deciding which declaration is canonical is a per-block judgement about what\nthe `.md` means — **not** a compile question, and **not** settled by 938/0.\n`scripts/lean-sibling-library-divergence-audit.py` is the detector; that work is\nopen and belongs elsewhere.\n\nStatus → completed **on the compile question only**. The divergence item above\nis a different subject and should carry its own bean if it does not already."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-e7xv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>38 content-block sibling .lean files do not compile — nothing in the corpus checks them</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e7xv--38-content-block-sibling-lean-files-do-not-compile.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-e7xv--38-content-block-sibling-lean-files-do-not-compile.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-e7xv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T22:46:23Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-13T18:05:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Audit: <code>docs/audits/2026-09-03-sibling-lean-compile-sweep.md</code>
+Data:  <code>docs/audits/2026-09-03-sibling-lean-compile-sweep.tsv</code></p>
+<h2>Measured 2026-09-03</h2>
+<p><code>lean</code>-direct on all 908 <code>.lean</code> under <code>content/quantum-observable-universe/</code>
+outside <code>lean/</code>, then EVERY failure re-verified under a widened LEAN_PATH:</p>
+<pre><code>raw failures                                        41
+  harness: QOU-only LEAN_PATH, file imports UGB     -1
+  harness: `import Mathlib` (aggregator olean absent) -2
+REAL                                                38   (4.2 %)
+</code></pre>
+<p>Both harness classes confirmed by re-running, not by inspection.
+<code>vertex-algebra-relations.lean</code>: <code>unknown module prefix 'UGB'</code> under a
+QOU-only path, exit 0 with all three paper packages. <code>Mathlib.olean</code> is
+genuinely absent from the restore, so two files that <code>import Mathlib</code>
+wholesale fail for a reason a real <code>lake build</code> would not have.</p>
+<h2>Why nothing caught them</h2>
+<p>Siblings sit outside the Lake globs (<code>globs = ["QOU", "QOU.+"]</code>,
+<code>srcDir = "."</code> = the <code>lean/</code> dir), so <code>lake build QOU</code> never sees them; CI is
+<code>workflow_dispatch</code>-only; <code>lean-content-siblings.yml</code> gates content-block
+siblings, not these.</p>
+<h2>Largest shared causes</h2>
+<ul>
+<li><code>Inv GroundRing.R_q</code> fails to synthesise in <strong>5 files</strong> — ONE missing
+instance on the corpus's own ground ring, not five independent defects.
+Highest-leverage single fix in the list.</li>
+<li>4 files fail at the PARSER.</li>
+<li>Mathlib drift: <code>Real.tendsto_log_mul_rpow_nhdsGT_zero</code>,
+<code>MonoidalCategory.whiskerRight_comp</code> -> <code>comp_whiskerRight</code>.</li>
+<li><code>delta-max-uniform-bound.lean</code> imports <code>QOU.MassEndomorphism.JetTower</code>,
+which does not exist in source, and <code>QOU.BraidsAndKnots.MarkovTrace</code> where
+the tree spells the namespace <code>BraidKnot</code>. Absent olean AND absent source
+is what distinguishes this from a harness gap.</li>
+<li>Worst single file: <code>spin-involution-lp-dual-invariance.lean</code>, 24 errors.</li>
+</ul>
+<h2>Scope</h2>
+<p>A sibling failing to compile is NOT automatically a false claim — most are
+stale references and missing instances, not wrong mathematics. It means the
+block's <code>lean.ref</code> points into a file that does not typecheck, so the
+formalisation cannot be relied on as stated. Triage per file; do not read 38
+as 38 refuted propositions.</p>
+<h2>Already partly done on this branch</h2>
+<ul>
+<li><code>n-v-bring-action.lean</code> — was 8 parse errors (<code>Σ</code> used as a binder name);
+now exit 0, zero warnings, and its axiom + self-discharging instance removed.</li>
+<li><code>braid-action-tensor.lean</code> — 5 errors -> 2 (bean <code>qou-8qby</code>).</li>
+</ul>
+<h2>🛑 CORRECTION (same day): the <code>Inv GroundRing.R_q</code> diagnosis above is WRONG</h2>
+<p>This bean and the audit first called the 5-file <code>Inv GroundRing.R_q</code> failure
+"ONE missing instance on the corpus's own ground ring, not five independent
+defects" and named it the highest-leverage single fix. <strong>Retracted. Adding an
+<code>Inv</code> instance is exactly what must not happen.</strong></p>
+<p><code>lean/QOU/GroundRingCore.lean</code> says so in its own docstring, on
+<code>q_inv_param</code>:</p>
+<p>"Carried as its own declaration rather than written <code>q_param⁻¹</code>: <code>R_q</code> is a
+ring, not a field, so it has no <code>Inv</code> instance and <code>q⁻¹</code> cannot be written."</p>
+<p>The absence is deliberate. An <code>Inv</code> instance on a non-field makes <code>x⁻¹</code>
+elaborate to a junk value for every non-unit, so it would convert five
+compile errors into five silently wrong formulas. Strictly worse than the
+current state.</p>
+<p>The real defect is at the five call sites, which write <code>(sp.field p)⁻¹</code> — the
+inverse of an ARBITRARY ring element. In ℤ[q,q⁻¹] the indeterminate has an
+inverse (<code>q_inv_param = T (-1)</code>); a general element does not. Each site needs
+either <code>q_inv_param</code>, or an explicit inverse field carrying <code>q * q_inv = 1</code>
+(the pattern used by <code>alternating_projection_weak_vertex</code>). That is a
+per-site mathematical decision, not one-line infra.</p>
+<p>Sites: information-theory/quantum-volume.lean,
+quantum-observable-universes/{q-connection,q-ext-deriv,quantum-planck-constant,q-lie-bracket}.lean</p>
+<p>Worth noting WHY the wrong fix was attractive: the "five files, one root
+cause" framing. A shared error message is not a shared defect.</p>
+<h2>UPDATE 2026-09-04: 38 -> 27, and the dominant cause is now clear</h2>
+<p>It is NOT Mathlib drift and NOT bad mathematics. <strong>Migrations stop at the
+sibling boundary.</strong> A library object changes shape; every consumer inside the
+Lake globs is updated because <code>lake build</code> forces it; the content-block
+siblings are left behind because nothing builds them.</p>
+<pre><code>SubstrateParameter split (categorical R_q / ArchimedeanSubstrateField ℝ)   6 files
+theorem specialised generic `Field R` -> ℝ, ascription left as `(q : R)`   1
+HeckeExpansion gained `(R : Type*) [Field R]` before `n`                   1
+HasPentagonRelation / HasBlochGroup given real fields instead of True-ish  1
+</code></pre>
+<p>That is 9 of the 11 repaired so far. The other two were a Lean-notation token
+used as a binder name (<code>Σ</code>, <code>λ</code>) and orphaned docstrings.</p>
+<p>CONSEQUENCE: a mechanically-enforced migration is NOT enforced here. Anyone
+changing a library signature must grep <code>content/&#x3C;paper>/**/*.lean</code> outside
+<code>lean/</code> as a separate step — the compiler will not ask.</p>
+<p>The Bloch-group case is the sharpest: the stranded sibling was WRONG, not
+merely stale. It carried an instance with every field <code>:= trivial</code>, and the
+library's strengthening (real <code>AddSubgroup</code> / <code>→+ ℝ</code> / torsion fields, its
+docstrings saying "not a <code>True</code> placeholder") is exactly what stopped it
+typechecking. The compile error was the guard working, and the fix was
+deletion — supplying <code>⊥</code> and the zero hom would typecheck and assert nothing.</p>
+<p>Fixed to ZERO errors and ZERO warnings so far (11):
+n-v-bring-action, quantum-volume, q-connection, q-ext-deriv,
+quantum-planck-constant, q-lie-bracket, substrate-parameter-exists,
+confinement-phase-stratification, gram-determinant-plancherel-ratio,
+flavor-mass-splitting-bound, bloch-group-quotient-construction,
+knot-factor-shell-closed</p>
+<p>Improved but still failing (2): braid-action-tensor 5->2 (<code>qou-8qby</code>),
+townsend-biot-savart-strain 9->7 (real-analysis proof drift, not names).</p>
+<p>Re-verified against main after merging its 39 commits: those were library-side
+and fixed none of the siblings.</p>
+<h2>2026-09-04 — 38 → 12</h2>
+<p>26 of the 38 now at <strong>0 errors and 0 warnings</strong>, re-measured lean-direct.</p>
+<p>Fixed this pass (PR #6540): <code>delta-max-uniform-bound</code> (deleted — <code>: sorry := sorry</code> shadowing a proved library theorem), <code>localized-knot</code> (added
+<code>BraidWord.writhe</code>, which the KnotTheory module header already promised),
+<code>explicit-central-idempotent</code>, <code>bn-mtc-action</code>, <code>n-v-tower-depth-ninety</code>,
+<code>pentagon-uv-commutation</code> (deleted — verbatim stale duplicate),
+<code>typed-b3-sub-braid-extraction</code>, <code>borromean-h4-categorical-derivation</code>,
+<code>h3-markov-wenzl-weights</code>, <code>he4-channel-active-set</code>,
+<code>he4-two-row-dominance</code>, <code>hyperelliptic-z5-classification</code>,
+<code>u-coordinate-discharges</code>.</p>
+<p>Two new cause classes beyond the migration boundary, both cheap:</p>
+<ul>
+<li><strong>missing tactic import</strong> — <code>unknown tactic</code> at <code>ring</code> / <code>linarith</code> /
+<code>interval_cases</code>, followed by an <code>unsolved goals</code> dump that reads as a
+broken proof. One import line each, no proof step changed.</li>
+<li><strong><code>import Mathlib</code></strong> — the two authored files doing it (the other 21
+hits are vendored <code>MathlibTest/</code>). Unverifiable here and a §8 hygiene
+defect; narrowed to the real cones.</li>
+</ul>
+<p>Triage rule learned: <strong>verify the library declaration the <code>.ts</code> ref names
+FIRST.</strong> Three repairs were <code>git rm</code> — the sibling was a stale duplicate
+of a complete library theorem and added nothing.</p>
+<p>Remaining 12, by error count: <code>spin-involution-lp-dual-invariance</code> 22
+(<code>qou-0xrn</code>), <code>townsend-biot-savart-strain</code> 7,
+<code>vertex-algebra-jet-relations</code> 4, then <code>categorical-transfer-matrix</code> /
+<code>gb-depth-period-correspondence</code> / <code>categorical-q-ext-deriv-unique</code> at 3,
+<code>descent-cocycle-deviation</code> / <code>braid-action-tensor</code> (<code>qou-8qby</code>) /
+<code>lagrange-resolvent-transform</code> at 2, <code>vertex-operator</code> (<code>qou-xdwp</code>) and
+<code>chi-v21-hoefsmit-matrix-derivation</code> at 1.</p>
+<p><strong>Correction:</strong> the count is <strong>38 → 11 (27 fixed)</strong>, not 38 → 12. Off-by-one in
+a hand-counted intermediate list (15 entries read as 16), which propagated
+through the later subtractions. Re-measured after merging origin/main (151
+commits) and re-running all 40 originally-failing paths lean-direct. The
+per-file list is unaffected — it always had 11 rows.</p>
+<h2>2026-09-04, later — 38 → 8</h2>
+<p>30 of the 38 at 0 errors. Four more this pass: <code>descent-cocycle-deviation</code> (a
+dropped structure parameter — <code>TwistedTwoCocycle R M</code>, not <code>… M</code>),
+<code>lagrange-resolvent-transform</code> (<strong>a completed proof</strong>, not a repaired reference:
+the <code>k = 4</code> case never held, because the enumerated ζ-power table was sized
+against the products <code>k·j ≤ 16</code> while <code>ring_nf</code> produces exponents to 32;
+replaced by a general conditional reduction lemma), and
+<code>chi-v21-hoefsmit-matrix-derivation</code> (a forward reference, then a tactic script
+whose failure was masked by a heartbeat timeout — now <code>sorry</code> + <code>-- Ref:</code>,
+bean <code>qou-18b6</code>).</p>
+<p>Two more traps for the list:</p>
+<ul>
+<li><strong>Raise <code>maxHeartbeats</code> before believing a timeout.</strong> At 4 000 000 the
+chi-v21 declaration elaborates in 28 s and reports a real <code>rw</code> failure. A
+timeout makes a broken proof indistinguishable from a slow machine.</li>
+<li><strong>A forward reference reports <code>Unknown identifier</code></strong>, same as a missing
+declaration. Check the same file before concluding the name is gone.</li>
+</ul>
+<p>Remaining 8: spin-involution-lp-dual-invariance 22 (<code>qou-0xrn</code>),
+townsend-biot-savart-strain 7, vertex-algebra-jet-relations 4,
+categorical-transfer-matrix (<code>qou-xdwp</code>) / gb-depth-period-correspondence /
+categorical-q-ext-deriv-unique 3, braid-action-tensor (<code>qou-8qby</code>) 2,
+vertex-operator (<code>qou-xdwp</code>) 1.</p>
+<h2>2026-09-04, third pass — 38 → 6</h2>
+<p><code>vertex-operator</code> (a §7c straddle: <code>ReebBundle</code> is ℝ-indexed, this file is over
+<code>R_q</code>; bundle now a type parameter — plus <code>axiom ope_is_skein</code> converted to a
+theorem whose proof is record construction, so assuming it bought nothing) and
+<code>braid-action-tensor</code> (both failures were <code>≫</code> right-association; <code>slice_lhs</code>
+re-brackets — <code>qou-8qby</code> closed).</p>
+<p>Remaining 6: spin-involution-lp-dual-invariance 22 (<code>qou-0xrn</code>),
+townsend-biot-savart-strain 7, vertex-algebra-jet-relations 4,
+categorical-transfer-matrix (<code>qou-xdwp</code>) / gb-depth-period-correspondence /
+categorical-q-ext-deriv-unique 3.</p>
+<h2>2026-09-04, fourth pass — 38 → 4, plus a correction and a cost</h2>
+<p><code>categorical-q-ext-deriv-unique</code> (the <code>qinv</code> field is DETERMINED by
+<code>q * qinv = 1</code>, so the theorem needed a derivation, not the extra hypothesis
+that would have weakened it) and <code>gb-depth-period-correspondence</code> (three
+<code>opaque</code> constants were asserting <code>Nonempty (GroupLikeDepth q n)</code> — the
+<code>sharpness</code> field of the file's own conjecture class — unconditionally; now
+parameters, with the content derived as <code>depth_period_nonempty</code>, no axioms).</p>
+<p><strong>CORRECTION to my own claim.</strong> The audit doc said a stranded sibling is
+"often a pure duplicate". That is a rate over a population I never measured;
+I generalised from three repairs. A sibling session measured the adjacent
+population (<code>02483c5457</code> on main): <code>sorry</code>-typed declarations = <strong>exactly 1</strong>
+corpus-wide, siblings degenerate on a library name = <strong>exactly 1</strong>, both the
+same file. Real shape, wrong rate.</p>
+<p><strong>Corpus-grep miss.</strong> <code>scripts/lean-sibling-library-divergence-audit.py</code>
+existed from 2026-09-03 13:11, before this sweep, detecting the same
+phenomenon from the other side. Its motivating incident is worse than any
+found here (a <code>False</code> derivable from a stale sibling on 2026-09-03).</p>
+<p><strong>Cost of the sweep, measured not assumed.</strong> <code>lean.ref</code> resolves sibling-first
+BY FILE, so making a sibling compile turns a visibly-broken shadow into a
+silently-divergent one. Of the 38 files touched, 6 are in that script's 195
+divergences and <strong>4 verify as real</strong>: <code>QOU.planck_classical_limit</code>,
+<code>QOU.qExtDeriv_classical</code>, <code>QOU.qLieBracket_classical</code>,
+<code>QOU.FlavorDressing.flavor_mass_splitting_bound</code>. All pre-existing; deciding
+which declaration is canonical is a per-block judgement about what the <code>.md</code>
+means, not a compile fix, so not done here.</p>
+<p>The other <strong>2 are false positives</strong> from that script's documented
+namespace-concatenation defect — it paired <code>descent_cocycle_deviation</code> with a
+library file declaring no such name. Verify a reported pair against both files;
+another agent's audit script is not a primary source.</p>
+<p>Remaining 4: spin-involution-lp-dual-invariance 22 (<code>qou-0xrn</code>),
+townsend-biot-savart-strain 7, vertex-algebra-jet-relations 4,
+categorical-transfer-matrix 3 (<code>qou-xdwp</code>).</p>
+<h2>2026-09-04, final — 38 → 1</h2>
+<p>Only <code>spin-involution-lp-dual-invariance</code> (22, <code>qou-0xrn</code>) left; that is the
+author's judgement call and stays untouched.</p>
+<p><code>categorical-transfer-matrix</code>, <code>vertex-algebra-jet-relations</code> and
+<code>townsend-biot-savart-strain</code> all repaired, and each carried something larger
+than its compile error.</p>
+<p><strong>FOUR bare axioms across the sweep, wrong four different ways:</strong>
+<code>ope_is_skein</code> EMPTY (record construction); <code>transfer_matrix_level_independence</code>
+FALSE (refutation now proved — a free <code>vertex_volume</code> field means two matrices
+can share a base and carry any two values); <code>markov_level_compatible</code> provable
+by <code>rfl</code> AND describing a different claim than its statement; and
+<code>kappa_squared_tends_to_zero_axiom</code> <strong>not an axiom at all</strong> — a <code>theorem</code> with a
+real filter proof, under a docstring announcing it as pending Mathlib
+infrastructure.</p>
+<p><code>#print axioms</code> sees none of these. It reports what a proof term depends on, not
+whether the statement is empty, false, docstring-mismatched, or already proved
+under a misleading name.</p>
+<p><strong>Two <code>lean.ref</code>s pointed at the wrong declaration.</strong>
+<code>categorical-transfer-matrix</code> named <code>QOU.Torsion.CategoricalTransferMatrix</code> —
+live library code (a spectral mass-gap object with consumers in
+<code>MassGapKeystone</code>/<code>MassGapFrontier</code>), not the braiding object its <code>.md</code>
+describes. <code>vertex-algebra-jet-relations</code> named <code>euler_level_stable</code>, which was
+a <code>norm_num</code> arithmetic identity; that WAS the block's formalisation.</p>
+<p><code>townsend</code>'s 7 errors were all Mathlib API drift (<code>Tendsto.pow</code> → <code>𝓝 (0^2)</code>,
+rpow-vs-natural-power, <code>Pi.div</code>, an implicit <code>τ</code> passed explicitly) — the
+opposite of what its docstring claimed.</p>
+<h2>Fourth main merge, 2026-09-04</h2>
+<p><code>7297f2f6d5 → d0d473550a</code> (21 commits), merged as <code>bf4f787890</code>. All <strong>37</strong>
+repaired siblings re-verified <code>lean</code>-direct: <strong>exit 0, zero errors, every one</strong>.
+No regressions. <code>pentagon-uv-commutation.lean</code> reports DELETED, which is this
+sweep's own <code>git rm</code> of a verbatim stale duplicate, not a miss.</p>
+<p>The single merge conflict was provenance-only (<code>commitSha</code> / <code>computedAt</code> in
+<code>computations/witness-raw-float64-audit.witness.json</code>); both payloads hash
+identically with the volatile keys masked, so the later run was taken and
+nothing computed differently.</p>
+<p><code>QOU/Mathlib/LPDuality.lean</code> is the one library file main touched that is in
+this branch's cone (+61 lines from a sibling, no deletions). Compiled anyway —
+exit 0 — because "pure addition" is an argument, not a check.</p>
+<p>Sweep stands at <strong>38 → 1</strong>; the remaining one is <code>qou-0xrn</code>.</p>
+<h2>2026-09-04 14:5xZ — independent confirmation from qou-n9j7, and four files outside this list</h2>
+<p>A second, independent pass (all 907 content-block siblings against a rebuilt library, PR #6649) confirms this sweep: every file in the 38 is green on main ceb526bc31 except qou-0xrn. FOUR reds are NOT in the 38 and remain red on main: knots-particles-confinement/confinement-level-exists (Unknown constant QOU.BraidKnot.ConfinementLevel.exists), lifting-and-descent/euler-char-stability (Failed to infer type of binder n), lifting-and-descent/localized-knot (no BraidWord.writhe in the environment), mass-theory/qz-bicompletion (Unknown identifier zPochhammer). Tracked on qou-isps; not touched by me. Note: my first sibling-fix commits collided with yours on rebase and were dropped for main's versions — same repairs, yours went further.</p>
+<h2>🟩 38 → 0 — the whole population is green (measured 2026-09-13, bean qou-g5sp)</h2>
+<p>This bean's last entry reads <em>"38 → 1. Only <code>spin-involution-lp-dual-invariance</code>
+(22, <code>qou-0xrn</code>) left; that is the author's judgement call and stays untouched."</em></p>
+<p><strong>That one is green too.</strong> <code>scripts/lean-content-sweep.sh</code> on <code>main</code>
+<code>16ccc3f7e2</code>:</p>
+<pre><code>=== swept 938, RED 0 ===
+</code></pre>
+<p><code>spin-involution-lp-dual-invariance.lean</code>: <code>exit 0</code>, 0 errors. So are all four
+of the reds this bean's own 2026-09-04 addendum flagged as <strong>outside</strong> its list
+and tracked on <code>qou-isps</code> — <code>confinement-level-exists</code>,
+<code>euler-char-stability</code>, <code>localized-knot</code>, <code>qz-bicompletion</code> — and both files of
+<code>qou-29pv</code> (whose prescribed one-line <code>import Mathlib.Data.Real.Basic</code> is in
+place at line 1 of <code>knot-factor-borromean-composite.lean</code>; that bean said
+<em>"verify, don't assume"</em>, so: verified).</p>
+<p><strong>I cannot say WHEN or BY WHOM the survivor was fixed.</strong> Agent clones here are
+shallow, and <code>git log</code> on that file reaches exactly one commit in the fetched
+window. The measurement is the evidence; the history is not available to me, and
+guessing at it would be the error this bean's own corrections are about.</p>
+<p><strong>Wider than this bean's population.</strong> It counts 908 QOU siblings; the sweep
+covers <strong>938 across all three papers plus the visualizer</strong> (QOU 902, UGB 22,
+fred2005 12, visualizer 2). The UGB and fred2005 siblings are reachable by
+neither this bean's method nor <code>lean-library-sweep.py</code>.</p>
+<p>Per-file data:
+<a href="../docs/audits/2026-09-13-content-sibling-compile-sweep.tsv"><code>docs/audits/2026-09-13-content-sibling-compile-sweep.tsv</code></a>;
+write-up + method + positive control:
+<a href="../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"><code>2026-09-13-every-content-sibling-compiles-zero-red.md</code></a>.</p>
+<h2>The two durable findings in this bean outlive the count</h2>
+<p><strong>1. "Migrations stop at the sibling boundary."</strong> The 2026-09-04 update's
+diagnosis — a library object changes shape, every consumer inside the Lake globs
+is updated because <code>lake build</code> forces it, and the siblings are left behind
+because nothing builds them — is the reusable content here, and the count going
+to zero does not retire it. It is a <em>recurring</em> condition, not a one-off
+backlog: nothing forces a sibling to be rebuilt when a library signature moves,
+so the population can go red again the next time one does, silently.</p>
+<p><strong>What has changed is that the check now exists and is wired in.</strong>
+<code>scripts/lean-content-sweep.sh</code> is exactly this bean's own "Next" item from
+<code>qou-29pv</code> — <em>"Consider a gate: compile every file named by a <code>lean.ref</code>"</em> — and
+it runs in <code>/prepare-merge</code> §4 and <code>prepare-merge-auto</code> Phases 1 and 4. So the
+consequence line <em>"anyone changing a library signature must grep
+<code>content/&#x3C;paper>/**/*.lean</code> outside <code>lean/</code> as a separate step"</em> is now served by
+a script rather than by discipline.</p>
+<p><strong>2. The cost note stands and is not closed by this.</strong> <em>"<code>lean.ref</code> resolves
+sibling-first BY FILE, so making a sibling compile turns a visibly-broken shadow
+into a silently-divergent one."</em> Four of the divergences this bean measured
+verify as real (<code>QOU.planck_classical_limit</code>, <code>QOU.qExtDeriv_classical</code>,
+<code>QOU.qLieBracket_classical</code>, <code>QOU.FlavorDressing.flavor_mass_splitting_bound</code>),
+and deciding which declaration is canonical is a per-block judgement about what
+the <code>.md</code> means — <strong>not</strong> a compile question, and <strong>not</strong> settled by 938/0.
+<code>scripts/lean-sibling-library-divergence-audit.py</code> is the detector; that work is
+open and belongs elsewhere.</p>
+<p>Status → completed <strong>on the compile question only</strong>. The divergence item above
+is a different subject and should carry its own bean if it does not already.</p>
+
+</section>
+</body>
+</html>

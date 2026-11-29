@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158) (qou-xip2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xip2",
+  "dcterms:title": "EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, & Open Issues #2472..#9158)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:54:33Z",
+  "dcterms:modified": "2026-11-24T00:50:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-143e/",
+      "dcterms:identifier": "qou-143e",
+      "dcterms:title": "EPIC [Q-Drain-4]: Nuclear Binding, H_4(q) GPMT Cumulants & 3D alpha-Simplex Compute/Lean"
+    },
+    {
+      "@id": "../qou-1scg/",
+      "dcterms:identifier": "qou-1scg",
+      "dcterms:title": "EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization & Witness Provenance Hygiene"
+    },
+    {
+      "@id": "../qou-7igi/",
+      "dcterms:identifier": "qou-7igi",
+      "dcterms:title": "EPIC [Q-Drain-9]: Delta_lambda Plancherel Covariance, REV_n = O(sqrt n) & Jack/Kerov Asymptotics"
+    },
+    {
+      "@id": "../qou-c8sz/",
+      "dcterms:identifier": "qou-c8sz",
+      "dcterms:title": "EPIC [Q-Drain-3]: §7c Generic-Ring Push, Hecke/Specht Foundations & Nakayama/Frobenius Algebra"
+    },
+    {
+      "@id": "../qou-i9q6/",
+      "dcterms:identifier": "qou-i9q6",
+      "dcterms:title": "EPIC [Q-Drain-7]: Eightfold Way, Ribbon Hypercharge T2 & Math-Only QFT / Standard Model Cores"
+    },
+    {
+      "@id": "../qou-j79y/",
+      "dcterms:identifier": "qou-j79y",
+      "dcterms:title": "EPIC [Q-Drain-2]: Proof Vacuity, Triviality Oracle & Blind Round-Trip Audit Remediations"
+    },
+    {
+      "@id": "../qou-k8oj/",
+      "dcterms:identifier": "qou-k8oj",
+      "dcterms:title": "EPIC [Q-Drain-5]: Q_beta c_k Ladder, n-p Splitting & Two-Loop 1-ppQ Radiative Dressings"
+    },
+    {
+      "@id": "../qou-mr7s/",
+      "dcterms:identifier": "qou-mr7s",
+      "dcterms:title": "EPIC [Q-Drain-10]: Exposition, Milnor Voice Ratchet, Liquid :val Wiring & Citation/Library Sweeps"
+    },
+    {
+      "@id": "../qou-rp3g/",
+      "dcterms:identifier": "qou-rp3g",
+      "dcterms:title": "EPIC [Q-Drain-6]: Archimedean / C1 Stokes Multipliers, theta_K Channel & Hyperbolic Volume Bridges"
+    },
+    {
+      "@id": "../qou-tw5j/",
+      "dcterms:identifier": "qou-tw5j",
+      "dcterms:title": "EPIC [Q-Drain-8]: Bring's Surface chi=-6 Chain, Yekutieli Gerbes & Surreal/MTC Infrastructure"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xip2--epic-continuous-repo-backlog-drain-beans-legacy-pr.md"
+  },
+  "dcterms:description": "Umbrella epic exposing the complete 2026-11-23 evidence-backed repository backlog triage in `beans` CLI so any internal or external agent can claim and drain batches without collisions.\n\n### Structure\n1. **Bean Drain Epics (`Q-Drain-1` .. `Q-Drain-10`):** 10 themed child epics covering `126` prioritized critical/high/normal beans (strictly respecting Rule 13a on `815` zero-instance Lean classes).\n2. **Legacy PR Salvage/Close Tasks (`PR-Drain-1` .. `PR-Drain-5` + `A2` Gated PRs):** Exact PR numbers, branch names, file counts, queue overlaps, and rebase/salvage/close workflows for all `170` `HAS_UNMERGED_POTENTIAL_DELTA` PRs (`#5402..#9159`) plus the `12` `(A2)` PRs gated on `#9189/#9191/#9200`. **NEVER pass `--delete-branch` or `-d` when closing any PR!**\n3. **GitHub Issue Resolution Tasks (`Issues-Cluster-1` .. `Issues-Cluster-8`):** All `90` `STILL_OPEN_ACTIONABLE` GitHub issues grouped into 8 domain clusters (`#9154` guarded until both BHK `references.ts` and Chester–Arsiwalla–Kauffman 2025 library sections land).\n\n\n## 2026-11-23 — Batch 1 (`qou-1scg`, `qou-l7cy`, `qou-9f1c`) Progress (Worker 31)\n- **`qou-1scg` (`Q-Drain-1`):** Audited all 13 child beans against `origin/main` (`e330ab6aa04`); completed **1** (`qou-j540`, PR `#8048` `47627a8a27b`) and narrowed **12** with exact `origin/main` measurements & `owner-rulings.md` rescopes (Rule 13a preserved).\n- **`qou-l7cy` (`PR-Drain-1`):** Opened consolidated salvage PR **#9237** (`claude/backlog-drain-batch1-20261123`, `3328685b1ae`) porting clean deliverables from **7 of 9** PRs (`#9159, #9157, #9045, #8741, #8896, #9105, #8751` + `#8560` Parts B & D), turning **5 of 6** blocking precision-gate reds **GREEN** and draining `q0-anchor refill` `NEW: 63 -> 21`; documented blockers on `#9095` (owner-approval hold) and `#8560` Part C (47 unfinished witness re-runs + 14 conflicts). Zero legacy PRs prematurely closed; zero branches deleted.\n- **`qou-9f1c` (`Issues-Cluster-1`):** Audited `#9104, #8895, #8010, #7589` (+ guarded `#9154`) against `origin/main`; posted tracking-bean & PR #9237 linkage comments on all 4 issues (`#8895` and `#9158` set to auto-close when PR #9237 merges)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-xip2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xip2--epic-continuous-repo-backlog-drain-beans-legacy-pr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-xip2--epic-continuous-repo-backlog-drain-beans-legacy-pr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-xip2</code></td></tr>
+<tr><th scope="row">Status</th><td>in-progress</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-143e/">EPIC [Q-Drain-4]: Nuclear Binding, H_4(q) GPMT Cumulants &amp; 3D alpha-Simplex Compute/Lean</a> <code>qou-143e</code></li><li><a href="../qou-1scg/">EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization &amp; Witness Provenance Hygiene</a> <code>qou-1scg</code></li><li><a href="../qou-7igi/">EPIC [Q-Drain-9]: Delta_lambda Plancherel Covariance, REV_n = O(sqrt n) &amp; Jack/Kerov Asymptotics</a> <code>qou-7igi</code></li><li><a href="../qou-c8sz/">EPIC [Q-Drain-3]: §7c Generic-Ring Push, Hecke/Specht Foundations &amp; Nakayama/Frobenius Algebra</a> <code>qou-c8sz</code></li><li><a href="../qou-i9q6/">EPIC [Q-Drain-7]: Eightfold Way, Ribbon Hypercharge T2 &amp; Math-Only QFT / Standard Model Cores</a> <code>qou-i9q6</code></li><li><a href="../qou-j79y/">EPIC [Q-Drain-2]: Proof Vacuity, Triviality Oracle &amp; Blind Round-Trip Audit Remediations</a> <code>qou-j79y</code></li><li><a href="../qou-k8oj/">EPIC [Q-Drain-5]: Q_beta c_k Ladder, n-p Splitting &amp; Two-Loop 1-ppQ Radiative Dressings</a> <code>qou-k8oj</code></li><li><a href="../qou-mr7s/">EPIC [Q-Drain-10]: Exposition, Milnor Voice Ratchet, Liquid :val Wiring &amp; Citation/Library Sweeps</a> <code>qou-mr7s</code></li><li><a href="../qou-rp3g/">EPIC [Q-Drain-6]: Archimedean / C1 Stokes Multipliers, theta_K Channel &amp; Hyperbolic Volume Bridges</a> <code>qou-rp3g</code></li><li><a href="../qou-tw5j/">EPIC [Q-Drain-8]: Bring's Surface chi=-6 Chain, Yekutieli Gerbes &amp; Surreal/MTC Infrastructure</a> <code>qou-tw5j</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-1c2a/">Issues-Cluster-3: Vacuity/Triviality Audits, Sidecar Re-Triage &amp; Platform/Tooling Hygiene (16 Open GitHub Issues)</a> <code>qou-1c2a</code></li><li><a href="../qou-9f1c/">Issues-Cluster-1: Precision Gates, CODATA-2022 Pin Refresh &amp; Retired Muon c3 (4 Open GitHub Issues)</a> <code>qou-9f1c</code></li><li><a href="../qou-chgy/">PR-Drain-2: Salvage/Port Round 48-60 Precision/Vacuity/QA Infrastructure Fix PRs (4 PRs, #8290..#8350)</a> <code>qou-chgy</code></li><li><a href="../qou-g9u8/">PR-Drain-A2: Close 12 Consolidated Legacy PRs After Parent Queue PRs (#9189, #9191, #9200) Merge (Preserve Branches)</a> <code>qou-g9u8</code></li><li><a href="../qou-i7r4/">PR-Drain-5: Triage &amp; Salvage Pre-Nov-15 Legacy Migration, Molecular, TL/Hecke &amp; Precision PRs (15 PRs, #5402..#7773)</a> <code>qou-i7r4</code></li><li><a href="../qou-l7cy/">PR-Drain-1: Salvage/Rebase Late-Nov Targeted Hygiene, Precision Gates, Library &amp; Policy PRs (9 PRs, #8560..#9159)</a> <code>qou-l7cy</code></li><li><a href="../qou-nr6r/">Issues-Cluster-2: Library Ingestion, Bibliography/Attestations &amp; Exposition/Citation Drains (16 Open GitHub Issues)</a> <code>qou-nr6r</code></li><li><a href="../qou-q4te/">Issues-Cluster-8: Bring's Surface chi=-6 Chain, Kummer/Yekutieli Gerbes &amp; Axiom-1..4 Volume Form (13 Open GitHub Issues)</a> <code>qou-q4te</code></li><li><a href="../qou-qj21/">PR-Drain-3: Salvage/Port Round 53-114 Existing-Carrier De-Vacuify &amp; BraidKnot/Mass/QBeta Upgrades (51 PRs: 33 in 3A + 18 in 3B, #8142..#8490)</a> <code>qou-qj21</code></li><li><a href="../qou-qmh2/">PR-Drain-4: Salvage/Port Round 46-88 Net-New Lean+Probe Batches — QBeta, Dilog/Stokes, MassTheory &amp; Foundations (91 PRs: 29 in 4A + 62 in 4B, #8139..#8512)</a> <code>qou-qmh2</code></li><li><a href="../qou-ra4e/">Issues-Cluster-6: Mass Endomorphism, KZ/Drinfeld-Kohno Holonomy, Proton -12 &amp; alpha_em Linchpin (12 Open GitHub Issues)</a> <code>qou-ra4e</code></li><li><a href="../qou-rilj/">Issues-Cluster-4: Q_beta Ladder, n-p Splitting, Lepton Normalisation &amp; Octet/Weak Braids (15 Open GitHub Issues)</a> <code>qou-rilj</code></li><li><a href="../qou-rtjc/">Issues-Cluster-7: Skew-Howe Mirror, Jet/Antipode Algebra, PL Knot Topology &amp; Hecke/REV_n (7 Open GitHub Issues)</a> <code>qou-rtjc</code></li><li><a href="../qou-v2ef/">Issues-Cluster-5: Light Nuclei (A=2..4), Coulomb Unit, Markov Cross-Term &amp; Many-Body Binding (7 Open GitHub Issues)</a> <code>qou-v2ef</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-23T20:54:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T00:50:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Umbrella epic exposing the complete 2026-11-23 evidence-backed repository backlog triage in <code>beans</code> CLI so any internal or external agent can claim and drain batches without collisions.</p>
+<h3>Structure</h3>
+<ol>
+<li><strong>Bean Drain Epics (<code>Q-Drain-1</code> .. <code>Q-Drain-10</code>):</strong> 10 themed child epics covering <code>126</code> prioritized critical/high/normal beans (strictly respecting Rule 13a on <code>815</code> zero-instance Lean classes).</li>
+<li><strong>Legacy PR Salvage/Close Tasks (<code>PR-Drain-1</code> .. <code>PR-Drain-5</code> + <code>A2</code> Gated PRs):</strong> Exact PR numbers, branch names, file counts, queue overlaps, and rebase/salvage/close workflows for all <code>170</code> <code>HAS_UNMERGED_POTENTIAL_DELTA</code> PRs (<code>#5402..#9159</code>) plus the <code>12</code> <code>(A2)</code> PRs gated on <code>#9189/#9191/#9200</code>. <strong>NEVER pass <code>--delete-branch</code> or <code>-d</code> when closing any PR!</strong></li>
+<li><strong>GitHub Issue Resolution Tasks (<code>Issues-Cluster-1</code> .. <code>Issues-Cluster-8</code>):</strong> All <code>90</code> <code>STILL_OPEN_ACTIONABLE</code> GitHub issues grouped into 8 domain clusters (<code>#9154</code> guarded until both BHK <code>references.ts</code> and Chester–Arsiwalla–Kauffman 2025 library sections land).</li>
+</ol>
+<h2>2026-11-23 — Batch 1 (<code>qou-1scg</code>, <code>qou-l7cy</code>, <code>qou-9f1c</code>) Progress (Worker 31)</h2>
+<ul>
+<li><strong><code>qou-1scg</code> (<code>Q-Drain-1</code>):</strong> Audited all 13 child beans against <code>origin/main</code> (<code>e330ab6aa04</code>); completed <strong>1</strong> (<code>qou-j540</code>, PR <code>#8048</code> <code>47627a8a27b</code>) and narrowed <strong>12</strong> with exact <code>origin/main</code> measurements &#x26; <code>owner-rulings.md</code> rescopes (Rule 13a preserved).</li>
+<li><strong><code>qou-l7cy</code> (<code>PR-Drain-1</code>):</strong> Opened consolidated salvage PR <strong>#9237</strong> (<code>claude/backlog-drain-batch1-20261123</code>, <code>3328685b1ae</code>) porting clean deliverables from <strong>7 of 9</strong> PRs (<code>#9159, #9157, #9045, #8741, #8896, #9105, #8751</code> + <code>#8560</code> Parts B &#x26; D), turning <strong>5 of 6</strong> blocking precision-gate reds <strong>GREEN</strong> and draining <code>q0-anchor refill</code> <code>NEW: 63 -> 21</code>; documented blockers on <code>#9095</code> (owner-approval hold) and <code>#8560</code> Part C (47 unfinished witness re-runs + 14 conflicts). Zero legacy PRs prematurely closed; zero branches deleted.</li>
+<li><strong><code>qou-9f1c</code> (<code>Issues-Cluster-1</code>):</strong> Audited <code>#9104, #8895, #8010, #7589</code> (+ guarded <code>#9154</code>) against <code>origin/main</code>; posted tracking-bean &#x26; PR #9237 linkage comments on all 4 issues (<code>#8895</code> and <code>#9158</code> set to auto-close when PR #9237 merges).</li>
+</ul>
+
+</section>
+</body>
+</html>

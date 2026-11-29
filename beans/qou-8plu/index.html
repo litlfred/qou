@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canonical-mass guard: reach --strict green and wire into CI (2 .md hits + no workflow) (qou-8plu)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8plu",
+  "dcterms:title": "canonical-mass guard: reach --strict green and wire into CI (2 .md hits + no workflow)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T22:41:51Z",
+  "dcterms:modified": "2026-08-09T02:14:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8plu--canonical-mass-guard-reach-strict-green-and-wire-i.md"
+  },
+  "dcterms:description": "Leftover from `qou-efcv` (PR #4826), which triaged the docstring pass and\nturned it on by default. Two steps remain, both blocked on a decision rather\nthan on effort:\n\n## 1. `--strict` is 2 hits short\n\nBoth in `docs/precision-goals.md`:\n\n- `:51` — `| **σ_theory(O, N)** … | m_p: 242 ppb (μ-p floor); m_avg: 2.89 % bare → 819 ppm spectral |`\n- `:225` — `> … the *bare* categorical value (Family-A Borromean tower, m_p = 965.38 MeV, +2.89% open gap) …`\n\nNeither is stale. Both are the careful bare-vs-anchored distinction the\nguardrail asks authors to make, and `:225` explicitly contrasts them with the\nlive `+1.35 ppb`. So clearing them means **loosening the .md pass**, and that\npass is the guard's primary surface — the 2026-08-01 recurrence was prose.\n\nThe obvious loosening does not work: the `.py` pass clears such lines with\n`NAMES_THE_GAP`, but the recurrence itself read \"m_p misses ~437× / 2.89 %\nVol·ρ gap\", which *also* names a gap. Applying that rule to .md would have\nmissed the exact defect the guard exists for.\n\nOptions, none free: (a) allowlist the two lines by exact content, so any edit\nre-flags them; (b) an inline `<!-- guard-ok: … -->` marker convention; (c) leave\n`--strict` red and use the guard warn-only. Needs a call.\n\n## 2. Nothing runs the guard\n\nNo workflow invokes `canonical_mass_status_guard.py`, and repo CI auto-triggers\nare disabled (AGENTS.md: `build.yml` is `workflow_dispatch`-only, billing).\nThere is no `witness-pipeline.yml` in the tree despite AGENTS.md referencing\none. So \"wire into CI\" has no host today — it wants either a\n`workflow_dispatch` job or a pre-commit hook, and per AGENTS.md §\"QA is\nagent-owned; CI is a backup\" the agent-run path is the real gate anyway.\n\n## 2026-08-08 — item 1 done: `--strict` is green (PR #4833)\n\nResolved by option (a′): a per-LINE, **content-hashed** exemption\n(`LINE_EXEMPTIONS`, sha256/12 of the stripped line) rather than any loosening\nof the .md pass. Matches how `.qa.json` sidecars and `*.witness.json` pin their\nsources — edit the sentence and the exemption lapses, which a path- or\nline-number exemption cannot promise, and unlike an `ALLOWLIST_SUBSTR` entry it\ndoes not blind the guard to the rest of the file.\n\nDocumented bar for adding one: the line must state the deprecated figure *and*\nits correct scope. Both entries qualify (\"2.89 % bare\", \"+2.89% open gap\", each\nbeside the live +1.35 ppb). Two test cases enforce it — the exemptions must\nstill match live lines, and a mutated line must re-flag.\n\n**Item 2 (CI wiring) remains open** and is unchanged: nothing runs this guard,\n`build.yml` is `workflow_dispatch`-only, and there is no `witness-pipeline.yml`\nin the tree. Needs either a dispatch job or a pre-commit hook.\n\n## 2026-08-09 — item 2 resolved: hosted in the preflight, not in CI\n\nThere is nowhere in CI to wire this. **Every** workflow in `.github/workflows`\nis `workflow_dispatch`-only — `build.yml`, `doc-gen4.yml`,\n`lean-content-siblings.yml`, `pyhecke-native-wheel.yml`, `witness-staleness.yml`,\n`build-lean-mcp.yml`, `lake-cache-refresh.yml` — auto-triggers having been\ndisabled repo-wide on 2026-06-30 for Actions billing. A new workflow would\nnever fire on a push and would only *look* like coverage.\n\nSo the guard now runs from [`scripts/check-sidecars.sh`](../scripts/check-sidecars.sh),\nthe documented pre-commit preflight, which is the path agents actually walk\n(AGENTS.md §\"QA is agent-owned; CI is a backup\"). It fires only when the change\ntouches a covered surface (`computations/**.py`, `content|docs/**.md`), and the\nguard is stdlib-only (ast/re/hashlib) so the preflight gains no dependency. The\ntwo regression suites need mpmath and are deliberately left out of the\npreflight; they are named in the comment for anyone touching the guard itself.\n\nVerified both directions: a planted stale docstring trips it (⚠ + the hit list,\n`action=1`), and the clean tree is silent.\n\nIf auto-triggers are ever re-enabled, add a `workflow_dispatch` +\n`pull_request` job that runs `python3 computations/canonical_mass_status_guard.py --strict`\nplus the two suites — it is a three-line job with no dependencies beyond mpmath."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-8plu/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>canonical-mass guard: reach --strict green and wire into CI (2 .md hits + no workflow)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8plu--canonical-mass-guard-reach-strict-green-and-wire-i.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8plu--canonical-mass-guard-reach-strict-green-and-wire-i.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-8plu</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T22:41:51Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-09T02:14:09Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Leftover from <code>qou-efcv</code> (PR #4826), which triaged the docstring pass and
+turned it on by default. Two steps remain, both blocked on a decision rather
+than on effort:</p>
+<h2>1. <code>--strict</code> is 2 hits short</h2>
+<p>Both in <code>docs/precision-goals.md</code>:</p>
+<ul>
+<li><code>:51</code> — <code>| **σ_theory(O, N)** … | m_p: 242 ppb (μ-p floor); m_avg: 2.89 % bare → 819 ppm spectral |</code></li>
+<li><code>:225</code> — <code>> … the *bare* categorical value (Family-A Borromean tower, m_p = 965.38 MeV, +2.89% open gap) …</code></li>
+</ul>
+<p>Neither is stale. Both are the careful bare-vs-anchored distinction the
+guardrail asks authors to make, and <code>:225</code> explicitly contrasts them with the
+live <code>+1.35 ppb</code>. So clearing them means <strong>loosening the .md pass</strong>, and that
+pass is the guard's primary surface — the 2026-08-01 recurrence was prose.</p>
+<p>The obvious loosening does not work: the <code>.py</code> pass clears such lines with
+<code>NAMES_THE_GAP</code>, but the recurrence itself read "m_p misses ~437× / 2.89 %
+Vol·ρ gap", which <em>also</em> names a gap. Applying that rule to .md would have
+missed the exact defect the guard exists for.</p>
+<p>Options, none free: (a) allowlist the two lines by exact content, so any edit
+re-flags them; (b) an inline <code>&#x3C;!-- guard-ok: … --></code> marker convention; (c) leave
+<code>--strict</code> red and use the guard warn-only. Needs a call.</p>
+<h2>2. Nothing runs the guard</h2>
+<p>No workflow invokes <code>canonical_mass_status_guard.py</code>, and repo CI auto-triggers
+are disabled (AGENTS.md: <code>build.yml</code> is <code>workflow_dispatch</code>-only, billing).
+There is no <code>witness-pipeline.yml</code> in the tree despite AGENTS.md referencing
+one. So "wire into CI" has no host today — it wants either a
+<code>workflow_dispatch</code> job or a pre-commit hook, and per AGENTS.md §"QA is
+agent-owned; CI is a backup" the agent-run path is the real gate anyway.</p>
+<h2>2026-08-08 — item 1 done: <code>--strict</code> is green (PR #4833)</h2>
+<p>Resolved by option (a′): a per-LINE, <strong>content-hashed</strong> exemption
+(<code>LINE_EXEMPTIONS</code>, sha256/12 of the stripped line) rather than any loosening
+of the .md pass. Matches how <code>.qa.json</code> sidecars and <code>*.witness.json</code> pin their
+sources — edit the sentence and the exemption lapses, which a path- or
+line-number exemption cannot promise, and unlike an <code>ALLOWLIST_SUBSTR</code> entry it
+does not blind the guard to the rest of the file.</p>
+<p>Documented bar for adding one: the line must state the deprecated figure <em>and</em>
+its correct scope. Both entries qualify ("2.89 % bare", "+2.89% open gap", each
+beside the live +1.35 ppb). Two test cases enforce it — the exemptions must
+still match live lines, and a mutated line must re-flag.</p>
+<p><strong>Item 2 (CI wiring) remains open</strong> and is unchanged: nothing runs this guard,
+<code>build.yml</code> is <code>workflow_dispatch</code>-only, and there is no <code>witness-pipeline.yml</code>
+in the tree. Needs either a dispatch job or a pre-commit hook.</p>
+<h2>2026-08-09 — item 2 resolved: hosted in the preflight, not in CI</h2>
+<p>There is nowhere in CI to wire this. <strong>Every</strong> workflow in <code>.github/workflows</code>
+is <code>workflow_dispatch</code>-only — <code>build.yml</code>, <code>doc-gen4.yml</code>,
+<code>lean-content-siblings.yml</code>, <code>pyhecke-native-wheel.yml</code>, <code>witness-staleness.yml</code>,
+<code>build-lean-mcp.yml</code>, <code>lake-cache-refresh.yml</code> — auto-triggers having been
+disabled repo-wide on 2026-06-30 for Actions billing. A new workflow would
+never fire on a push and would only <em>look</em> like coverage.</p>
+<p>So the guard now runs from <a href="../scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>,
+the documented pre-commit preflight, which is the path agents actually walk
+(AGENTS.md §"QA is agent-owned; CI is a backup"). It fires only when the change
+touches a covered surface (<code>computations/**.py</code>, <code>content|docs/**.md</code>), and the
+guard is stdlib-only (ast/re/hashlib) so the preflight gains no dependency. The
+two regression suites need mpmath and are deliberately left out of the
+preflight; they are named in the comment for anyone touching the guard itself.</p>
+<p>Verified both directions: a planted stale docstring trips it (⚠ + the hit list,
+<code>action=1</code>), and the clean tree is silent.</p>
+<p>If auto-triggers are ever re-enabled, add a <code>workflow_dispatch</code> +
+<code>pull_request</code> job that runs <code>python3 computations/canonical_mass_status_guard.py --strict</code>
+plus the two suites — it is a three-line job with no dependencies beyond mpmath.</p>
+
+</section>
+</body>
+</html>

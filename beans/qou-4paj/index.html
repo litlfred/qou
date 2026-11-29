@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FALSE AXIOMS: the two nucleon-mass axioms assert propositions whose negations are provable (qou-4paj)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4paj",
+  "dcterms:title": "FALSE AXIOMS: the two nucleon-mass axioms assert propositions whose negations are provable",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T02:40:09Z",
+  "dcterms:modified": "2026-11-27T22:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4paj--false-axioms-the-two-nucleon-mass-axioms-assert-pr.md"
+  },
+  "dcterms:description": "Kernel-verified 2026-09-04 on `origin/main`. Not a gap and not an over-claim:\ntwo `axiom` declarations assert propositions whose **negations are provable**\nfrom definitions in the same file, so each file is inconsistent.\n\n```lean\n-- folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean\nnoncomputable def q₀ : ℝ := 1.10998\nnoncomputable def proton_mass (q : ℝ) : ℝ :=\n  let vol_borromean := 7.32772475341775\n  let hbar_q := 1 - q⁻¹\n  vol_borromean / hbar_q ^ 2\n\naxiom proton_mass_from_substrate_axiom : |proton_mass q₀ - 938.272| < 1\n```\n\n`proton_mass q₀ = 746.400676451`, so `|746.40 − 938.272| = 191.87`, not `< 1`.\n`norm_num [abs_lt]` proves the negation after unfolding; `lean`-direct exit 0.\nNeutron identical: `746.505` against an asserted `939.565`, negation likewise\nkernel-proved.\n\n**Not a wrong constant.** ~192 MeV, ~20 %. Correcting `vol_borromean` is not the\nfix: `Vol(𝓑₃)/ℏ_q²` as an *absolute* nucleon mass is the shape AGENTS.md marks\n🛑 (owner ruling 2026-06-24 — \"NOT the canonical ABSOLUTE nucleon mass\"), and\nthe 2026-08-11 ruling excised absolute mass as a prediction altogether. Neither\nfile contains `m_e`, so it is not even dimensionally the\n`m_e·Vol(K)·ρ(K)/ℏ_q²` shape it resembles. Both files predate both rulings.\n\n**Blast radius: none beyond the two files.** Neither theorem has a consumer\nanywhere in `content/`. Both are content-block siblings — what a `lean.ref`\nresolves to *first* under §0a — outside the Lake globs, and CI is\n`workflow_dispatch`-only, so nothing has ever compiled them. That is why two\nfalse axioms could sit here.\n\n**DELIBERATELY NOT FIXED — this needs the author.** Deleting the axioms breaks\nthe theorems; \"correcting\" the constants would enshrine a construction two owner\nrulings retired; and deciding what `def:categorical-proton`'s formalisation\nshould say *now that absolute mass is excised* is an authoring judgement about\nthe paper's physics, not a repair.\n\nThree dispositions, for whoever picks this up:\n\n1. **Retire the Lean.** Drop `proton_mass` / `neutron_mass` and their axioms\n   entirely; the blocks keep their prose. Consistent with the 2026-08-11\n   excision, loses nothing that is currently used, and is the smallest change.\n2. **Restate as a ratio.** The excision keeps *ratios* in scope. `m_n/m_p` or\n   `Δ_pn` from the same skein asymmetry would be a real claim the framework is\n   allowed to make. Note `neutron_proton_splitting` in the neutron file already\n   states `Δ = ½(q − q⁻¹)`, which at `q₀` is `0.0955`, against the physical\n   1.293 MeV — so that leg needs its own check before being leaned on.\n3. **Keep as an explicitly-labelled historical artefact**, with the axioms\n   removed so the files are consistent and the prose marked superseded.\n\nMy judgement, offered as judgement: **(1)**. The construction is retired by\nruling, nothing consumes it, and (2) is new work that should be its own bean\nrather than a rescue of this one.\n\nFull write-up with the reproduction snippet:\n[`docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md`](../docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md).\n\nFound by fixing an unrelated scope bug: the audit walked only the Lake library\ntree, so 944 content-block siblings and 148 of the corpus's 182 axioms were\ninvisible. Nothing was looking for false axioms.\n\n## Progress Update (2026-11-16 — Round 47, PR #8147)\n\n- Removed both inconsistent `axiom` declarations (`proton_mass_from_substrate_axiom` and `neutron_mass_from_substrate_axiom`) in PR `litlfred/qou#8147` (commit `94984f6696056c5cbe6d700149fbb37894d29ad5`):\n  1. `folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean`: replaced `proton_mass_from_substrate_axiom` with sorry-free theorems `proton_mass_from_substrate : proton_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2` (`rfl`) and `bare_borromean_carrier_not_938 : ¬ (|proton_mass q₀ - 938.272| < 1)` (`by unfold proton_mass q₀; norm_num [abs_lt]`), documenting the 2026-06-24 and 2026-08-11 owner rulings.\n  2. `folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean`: replaced `neutron_mass_from_substrate_axiom` with sorry-free theorems `neutron_mass_from_substrate : neutron_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2 + (1 / 2) * (q₀ - q₀⁻¹)` (`rfl`) and `bare_neutron_carrier_not_939 : ¬ (|neutron_mass q₀ - 939.565| < 1)` (`by unfold neutron_mass q₀; norm_num [abs_lt]`).\n  3. Updated `docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md` with the resolution record.\n- Kept at `status: in-progress` pending PR #8147 merge and owner verification.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8147, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-27 — status check and neutron half (PR #9630)\n\nMeasured on main 2026-11-27: the proton axiom is gone (deleted 2026-11-23 on owner card \"Delete all eight\"; `proton_mass_q₀_bounds` replaces it). The **neutron axiom was still present** in `knots-particles-confinement/categorical-neutron.lean`. It is not in that ruling's list. PR #9630 replaces it with the proved `neutron_mass_q₀_bounds` (746 < · < 747) and `not_neutron_mass_near_939`. No consumer. Complete this bean when #9630 merges.\n\n## 2026-11-27 — completed (PR #9630 merged)\n\nPR #9630 merged: the neutron axiom is removed and replaced by the proved `neutron_mass_q₀_bounds` and `not_neutron_mass_near_939`. The proton half was already done on 2026-11-23. Neither file now holds a false axiom, so the inconsistency this bean recorded is gone. Disposition (1), retiring absolute nucleon mass, holds. The ratio restatement (2) is not part of this bean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4paj/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>FALSE AXIOMS: the two nucleon-mass axioms assert propositions whose negations are provable</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4paj--false-axioms-the-two-nucleon-mass-axioms-assert-pr.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4paj--false-axioms-the-two-nucleon-mass-axioms-assert-pr.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4paj</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-04T02:40:09Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T22:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Kernel-verified 2026-09-04 on <code>origin/main</code>. Not a gap and not an over-claim:
+two <code>axiom</code> declarations assert propositions whose <strong>negations are provable</strong>
+from definitions in the same file, so each file is inconsistent.</p>
+<pre><code class="language-lean">-- folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean
+noncomputable def q₀ : ℝ := 1.10998
+noncomputable def proton_mass (q : ℝ) : ℝ :=
+  let vol_borromean := 7.32772475341775
+  let hbar_q := 1 - q⁻¹
+  vol_borromean / hbar_q ^ 2
+
+axiom proton_mass_from_substrate_axiom : |proton_mass q₀ - 938.272| &#x3C; 1
+</code></pre>
+<p><code>proton_mass q₀ = 746.400676451</code>, so <code>|746.40 − 938.272| = 191.87</code>, not <code>&#x3C; 1</code>.
+<code>norm_num [abs_lt]</code> proves the negation after unfolding; <code>lean</code>-direct exit 0.
+Neutron identical: <code>746.505</code> against an asserted <code>939.565</code>, negation likewise
+kernel-proved.</p>
+<p><strong>Not a wrong constant.</strong> ~192 MeV, ~20 %. Correcting <code>vol_borromean</code> is not the
+fix: <code>Vol(𝓑₃)/ℏ_q²</code> as an <em>absolute</em> nucleon mass is the shape AGENTS.md marks
+🛑 (owner ruling 2026-06-24 — "NOT the canonical ABSOLUTE nucleon mass"), and
+the 2026-08-11 ruling excised absolute mass as a prediction altogether. Neither
+file contains <code>m_e</code>, so it is not even dimensionally the
+<code>m_e·Vol(K)·ρ(K)/ℏ_q²</code> shape it resembles. Both files predate both rulings.</p>
+<p><strong>Blast radius: none beyond the two files.</strong> Neither theorem has a consumer
+anywhere in <code>content/</code>. Both are content-block siblings — what a <code>lean.ref</code>
+resolves to <em>first</em> under §0a — outside the Lake globs, and CI is
+<code>workflow_dispatch</code>-only, so nothing has ever compiled them. That is why two
+false axioms could sit here.</p>
+<p><strong>DELIBERATELY NOT FIXED — this needs the author.</strong> Deleting the axioms breaks
+the theorems; "correcting" the constants would enshrine a construction two owner
+rulings retired; and deciding what <code>def:categorical-proton</code>'s formalisation
+should say <em>now that absolute mass is excised</em> is an authoring judgement about
+the paper's physics, not a repair.</p>
+<p>Three dispositions, for whoever picks this up:</p>
+<ol>
+<li><strong>Retire the Lean.</strong> Drop <code>proton_mass</code> / <code>neutron_mass</code> and their axioms
+entirely; the blocks keep their prose. Consistent with the 2026-08-11
+excision, loses nothing that is currently used, and is the smallest change.</li>
+<li><strong>Restate as a ratio.</strong> The excision keeps <em>ratios</em> in scope. <code>m_n/m_p</code> or
+<code>Δ_pn</code> from the same skein asymmetry would be a real claim the framework is
+allowed to make. Note <code>neutron_proton_splitting</code> in the neutron file already
+states <code>Δ = ½(q − q⁻¹)</code>, which at <code>q₀</code> is <code>0.0955</code>, against the physical
+1.293 MeV — so that leg needs its own check before being leaned on.</li>
+<li><strong>Keep as an explicitly-labelled historical artefact</strong>, with the axioms
+removed so the files are consistent and the prose marked superseded.</li>
+</ol>
+<p>My judgement, offered as judgement: <strong>(1)</strong>. The construction is retired by
+ruling, nothing consumes it, and (2) is new work that should be its own bean
+rather than a rescue of this one.</p>
+<p>Full write-up with the reproduction snippet:
+<a href="../docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md"><code>docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md</code></a>.</p>
+<p>Found by fixing an unrelated scope bug: the audit walked only the Lake library
+tree, so 944 content-block siblings and 148 of the corpus's 182 axioms were
+invisible. Nothing was looking for false axioms.</p>
+<h2>Progress Update (2026-11-16 — Round 47, PR #8147)</h2>
+<ul>
+<li>Removed both inconsistent <code>axiom</code> declarations (<code>proton_mass_from_substrate_axiom</code> and <code>neutron_mass_from_substrate_axiom</code>) in PR <code>litlfred/qou#8147</code> (commit <code>94984f6696056c5cbe6d700149fbb37894d29ad5</code>):
+<ol>
+<li><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean</code>: replaced <code>proton_mass_from_substrate_axiom</code> with sorry-free theorems <code>proton_mass_from_substrate : proton_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2</code> (<code>rfl</code>) and <code>bare_borromean_carrier_not_938 : ¬ (|proton_mass q₀ - 938.272| &#x3C; 1)</code> (<code>by unfold proton_mass q₀; norm_num [abs_lt]</code>), documenting the 2026-06-24 and 2026-08-11 owner rulings.</li>
+<li><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean</code>: replaced <code>neutron_mass_from_substrate_axiom</code> with sorry-free theorems <code>neutron_mass_from_substrate : neutron_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2 + (1 / 2) * (q₀ - q₀⁻¹)</code> (<code>rfl</code>) and <code>bare_neutron_carrier_not_939 : ¬ (|neutron_mass q₀ - 939.565| &#x3C; 1)</code> (<code>by unfold neutron_mass q₀; norm_num [abs_lt]</code>).</li>
+<li>Updated <code>docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md</code> with the resolution record.</li>
+</ol>
+</li>
+<li>Kept at <code>status: in-progress</code> pending PR #8147 merge and owner verification.</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8147, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-27 — status check and neutron half (PR #9630)</h2>
+<p>Measured on main 2026-11-27: the proton axiom is gone (deleted 2026-11-23 on owner card "Delete all eight"; <code>proton_mass_q₀_bounds</code> replaces it). The <strong>neutron axiom was still present</strong> in <code>knots-particles-confinement/categorical-neutron.lean</code>. It is not in that ruling's list. PR #9630 replaces it with the proved <code>neutron_mass_q₀_bounds</code> (746 &#x3C; · &#x3C; 747) and <code>not_neutron_mass_near_939</code>. No consumer. Complete this bean when #9630 merges.</p>
+<h2>2026-11-27 — completed (PR #9630 merged)</h2>
+<p>PR #9630 merged: the neutron axiom is removed and replaced by the proved <code>neutron_mass_q₀_bounds</code> and <code>not_neutron_mass_near_939</code>. The proton half was already done on 2026-11-23. Neither file now holds a false axiom, so the inconsistency this bean recorded is gone. Disposition (1), retiring absolute nucleon mass, holds. The ratio restatement (2) is not part of this bean.</p>
+
+</section>
+</body>
+</html>

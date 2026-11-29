@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SphericalCategory: the braiding-free spherical class, and sphericalOfRibbon (qou-3thc)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3thc",
+  "dcterms:title": "SphericalCategory: the braiding-free spherical class, and sphericalOfRibbon",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T07:03:25Z",
+  "dcterms:modified": "2026-08-30T07:24:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3thc--sphericalcategory-the-braiding-free-spherical-clas.md"
+  },
+  "dcterms:description": "## Why now\n\n`PivotalCategory.lean` §\"What is still not proved\" says, verbatim: *\"Sphericality — that the left\nand right quantum dimensions agree — is a separate condition and is not touched here. A pivotal\nstructure does not imply it.\"* That is the last named open item of the `qou-djk4` arc; `qou-djk4`\nitself is closed (its three follow-on items were each measured to need no work) and `qou-l64i`\n(multiplicativity) merged on 2026-08-30 as `fba34039f2`.\n\n## Corpus-grep (before declaring open)\n\n- `content/**/*.lean` — **no** `SphericalCategory` class, **no** `sphericalOf*` instance,\n  **no** `qDimLeft`/`qDimRight` defined from a pivotor. The single hit for `class Spherical` is\n  `KeystonePivotalSpherical.lean:166`, which is `SphericalStructure` — a *different* object: it is\n  stated over the **twistless braided** closure and its `leftQDim_eq` is an **asserted\n  hypothesis**, not a derived condition (that is the finding `qou-djk4` recorded).\n- `docs/`, `.beans/` — no hit for `SphericalCategory`.\n- So this is open in the corpus. It is **not** open in the literature: sphericality of a ribbon\n  category is classical (Barrett–Westbury). What is missing is the Lean.\n\n## The target\n\nTwo definitions and one instance, all **braiding-free at the level of the statement** — which is\nwhat makes this better than `SphericalStructure` and liftable to Mathlib:\n\n```lean\nnoncomputable def qDimRight [PivotalCategory C] (X : C) : 𝟙_ C ⟶ 𝟙_ C :=\n  η_ X (Xᘁ) ≫ ((pivotorApp X).hom ▷ Xᘁ) ≫ ε_ (Xᘁ) (Xᘁᘁ)\n\nnoncomputable def qDimLeft [PivotalCategory C] (X : C) : 𝟙_ C ⟶ 𝟙_ C :=\n  η_ (Xᘁ) (Xᘁᘁ) ≫ (Xᘁ ◁ (pivotorApp X).inv) ≫ ε_ X (Xᘁ)\n\nclass SphericalCategory (C : Type*) [Category C] [MonoidalCategory C] [RightRigidCategory C]\n    extends PivotalCategory C where\n  qDimLeft_eq_qDimRight : ∀ X : C, qDimLeft X = qDimRight X\n```\n\nplus `sphericalOfRibbon [BalancedCategory C] [RibbonCategory C] : SphericalCategory C`.\n\n## Planned route (a plan, not a finding — see the caveat)\n\n`pivotalOfRibbon`'s pivotor is `θ_X ≫ (drinfeldIso X).hom` (`BraidedTensorDual.lean:357`), and\n`drinfeldIso` is the `rightDualIso` comparing `X` and `Xᘁᘁ` as duals of `Xᘁ`, the first via\n`BraidedCategory.exactPairing_swap`. So the expectation is\n\n  `qDimRight X = qDimTwistedWith X (Xᘁ)` and `qDimLeft X = qDimTwistedLeftWith X (Xᘁ)`,\n\nafter which `qDimTwistedLeftWith_eq` (landed in #5866) closes the instance in one line. The\n`rightDualIso`-against-`ε` step should be `rightDualIso_hom_unique`.\n\n**This is a prediction and must be measured, not assumed.** In `qou-l64i` my predictions about\nwhich rewrite would fire were wrong essentially every time while the measurements all held; and in\n`qou-djk4` two rows of a summary table I wrote were wrong about facts the corpus already had. If\nthe bridge does not go through, the honest outcome is the two definitions plus a stated gap — not\na weakened class.\n\n## Watch for\n\n- **Do not restate the conclusion as a class field.** A `SphericalCategory` whose field is the\n  thing to be proved is fine as a *class* (that is what a condition is), but `sphericalOfRibbon`\n  must **derive** it. An instance that assumes it is the §3b-cond non-degeneracy failure.\n- `qDimLeft`/`qDimRight` must not be definitionally equal, or the class is vacuous. Check with\n  `rfl` being **rejected**, as `qou-djk4` did for `qDimTwistedLeftWith`.\n\n\n## CLOSED 2026-08-30 — all of it proved, sorry-free\n\nCommit `eb94a71fce` on `claude/spherical-category-ribbon-2026-08-30`, PR #6117.\nNew module `QOU/MathlibExt/SphericalCategory.lean`, registered in `QOU.lean`.\n\n`qDimPivotalRight`, `qDimPivotalLeft`, `SphericalCategory`, both bridges, and\n`sphericalOfRibbon` — every ribbon right-rigid category is spherical. The instance\n**derives** the field (`qDimTwistedLeftWith_eq` discharges it); it does not carry its own\nconclusion.\n\n### The planned route held — with one piece that was not in the plan\n\nThe bean predicted `qDimPivotalRight = qDimTwistedWith X Xᘁ` via `rightDualIso_hom_evaluation`,\nand that half went through in **three lines**. The *left* half did not: the evaluation form is\nstructurally unable to reach it, because there the pivotor appears **whiskered on the left against\na coevaluation**, not whiskered right against an evaluation. The missing lemma is\n\n    coev_comp_rightDualIso : η_{p₁} ≫ A ◁ (rightDualIso p₁ p₂).hom = η_{p₂}\n\nthe coevaluation counterpart of `rightDualIso_hom_evaluation`, which the corpus did not have and\nMathlib does not have either (Mathlib carries `rightDualIso` and `rightDualIso_id` and nothing\nelse). So the tranche's real content is one new general rigid-category lemma plus the assembly.\n\n**The p₁-vs-p₂ choice inside it is not cosmetic**, and this is the part worth carrying forward.\nTransporting the goal through `tensorLeftHomEquiv` for **p₂** leaves a mixed `η_{p₂}` against\n`ε_{p₁}` which is no snake identity and does not close. The **p₁** equivalence reduces *both*\nsides to `(ρ_ B₁).hom ≫ (rightDualIso p₁ p₂).hom` after a single use of the evaluation form. Both\nwere tried; only the second works.\n\n### Measured, not assumed\n\n- **Non-vacuity.** `qDimPivotalLeft X = qDimPivotalRight X := rfl` is **rejected** by the\n  elaborator, so the class field relates two genuinely distinct morphisms. Same check `qou-djk4`\n  applied to `qDimTwistedLeftWith`.\n- **The `qou-l64i` lesson transferred.** Two rewrites failed against goals they visibly matched;\n  both were fixed by restating the helper in **reassoc form with a trailing `k`** (`hnat`), the\n  same shape that unlocked the monodromy proof. A third failure was an over-eager `congr 2` that\n  produced an object-equality goal `Xᘁ ⊗ X = X ⊗ Xᘁ`; replacing it with a named rewrite fixed it.\n- **Instance coherence.** `sphericalOfRibbon` had to move out of the `[BalancedCategory C]`\n  section: with both that variable and `[RibbonCategory C]` in scope, `RibbonCategory.toBalancedCategory`\n  and the section variable are *different* instances and the final `exact` fails on it.\n\n### Verification (CI is `workflow_dispatch`-only; agent verification is the gate)\n\n- `lean`-direct exit 0, no warnings, on the new module and on the edited `PivotalCategory.lean`.\n- `#print axioms` on `coev_comp_rightDualIso`, both bridges and `sphericalOfRibbon`:\n  `[propext, Classical.choice, Quot.sound]` — **no `sorryAx`**.\n- `scripts/check-sidecars.sh` clean; no §7c flags (generic over `C`, no `ℝ`).\n\n### Left deliberately undone\n\n- `coev_comp_rightDualIso` belongs in `RightDualIsoUnique.lean` beside the evaluation form. It is\n  in the new file instead, because that module is imported transitively by everything this file\n  uses, so adding it there invalidates each of their oleans and a `lake build` on a restored tree\n  is the documented way to destroy the cache. Docstring records the intended home.\n- `BraidKnot.SphericalStructure` is untouched, and should stay: it is the right object where no\n  twist is available, and `qou-djk4` established it is not derivable from ribbon at any twist."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-3thc/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>SphericalCategory: the braiding-free spherical class, and sphericalOfRibbon</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3thc--sphericalcategory-the-braiding-free-spherical-clas.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3thc--sphericalcategory-the-braiding-free-spherical-clas.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-3thc</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T07:03:25Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T07:24:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Why now</h2>
+<p><code>PivotalCategory.lean</code> §"What is still not proved" says, verbatim: <em>"Sphericality — that the left
+and right quantum dimensions agree — is a separate condition and is not touched here. A pivotal
+structure does not imply it."</em> That is the last named open item of the <code>qou-djk4</code> arc; <code>qou-djk4</code>
+itself is closed (its three follow-on items were each measured to need no work) and <code>qou-l64i</code>
+(multiplicativity) merged on 2026-08-30 as <code>fba34039f2</code>.</p>
+<h2>Corpus-grep (before declaring open)</h2>
+<ul>
+<li><code>content/**/*.lean</code> — <strong>no</strong> <code>SphericalCategory</code> class, <strong>no</strong> <code>sphericalOf*</code> instance,
+<strong>no</strong> <code>qDimLeft</code>/<code>qDimRight</code> defined from a pivotor. The single hit for <code>class Spherical</code> is
+<code>KeystonePivotalSpherical.lean:166</code>, which is <code>SphericalStructure</code> — a <em>different</em> object: it is
+stated over the <strong>twistless braided</strong> closure and its <code>leftQDim_eq</code> is an <strong>asserted
+hypothesis</strong>, not a derived condition (that is the finding <code>qou-djk4</code> recorded).</li>
+<li><code>docs/</code>, <code>.beans/</code> — no hit for <code>SphericalCategory</code>.</li>
+<li>So this is open in the corpus. It is <strong>not</strong> open in the literature: sphericality of a ribbon
+category is classical (Barrett–Westbury). What is missing is the Lean.</li>
+</ul>
+<h2>The target</h2>
+<p>Two definitions and one instance, all <strong>braiding-free at the level of the statement</strong> — which is
+what makes this better than <code>SphericalStructure</code> and liftable to Mathlib:</p>
+<pre><code class="language-lean">noncomputable def qDimRight [PivotalCategory C] (X : C) : 𝟙_ C ⟶ 𝟙_ C :=
+  η_ X (Xᘁ) ≫ ((pivotorApp X).hom ▷ Xᘁ) ≫ ε_ (Xᘁ) (Xᘁᘁ)
+
+noncomputable def qDimLeft [PivotalCategory C] (X : C) : 𝟙_ C ⟶ 𝟙_ C :=
+  η_ (Xᘁ) (Xᘁᘁ) ≫ (Xᘁ ◁ (pivotorApp X).inv) ≫ ε_ X (Xᘁ)
+
+class SphericalCategory (C : Type*) [Category C] [MonoidalCategory C] [RightRigidCategory C]
+    extends PivotalCategory C where
+  qDimLeft_eq_qDimRight : ∀ X : C, qDimLeft X = qDimRight X
+</code></pre>
+<p>plus <code>sphericalOfRibbon [BalancedCategory C] [RibbonCategory C] : SphericalCategory C</code>.</p>
+<h2>Planned route (a plan, not a finding — see the caveat)</h2>
+<p><code>pivotalOfRibbon</code>'s pivotor is <code>θ_X ≫ (drinfeldIso X).hom</code> (<code>BraidedTensorDual.lean:357</code>), and
+<code>drinfeldIso</code> is the <code>rightDualIso</code> comparing <code>X</code> and <code>Xᘁᘁ</code> as duals of <code>Xᘁ</code>, the first via
+<code>BraidedCategory.exactPairing_swap</code>. So the expectation is</p>
+<p><code>qDimRight X = qDimTwistedWith X (Xᘁ)</code> and <code>qDimLeft X = qDimTwistedLeftWith X (Xᘁ)</code>,</p>
+<p>after which <code>qDimTwistedLeftWith_eq</code> (landed in #5866) closes the instance in one line. The
+<code>rightDualIso</code>-against-<code>ε</code> step should be <code>rightDualIso_hom_unique</code>.</p>
+<p><strong>This is a prediction and must be measured, not assumed.</strong> In <code>qou-l64i</code> my predictions about
+which rewrite would fire were wrong essentially every time while the measurements all held; and in
+<code>qou-djk4</code> two rows of a summary table I wrote were wrong about facts the corpus already had. If
+the bridge does not go through, the honest outcome is the two definitions plus a stated gap — not
+a weakened class.</p>
+<h2>Watch for</h2>
+<ul>
+<li><strong>Do not restate the conclusion as a class field.</strong> A <code>SphericalCategory</code> whose field is the
+thing to be proved is fine as a <em>class</em> (that is what a condition is), but <code>sphericalOfRibbon</code>
+must <strong>derive</strong> it. An instance that assumes it is the §3b-cond non-degeneracy failure.</li>
+<li><code>qDimLeft</code>/<code>qDimRight</code> must not be definitionally equal, or the class is vacuous. Check with
+<code>rfl</code> being <strong>rejected</strong>, as <code>qou-djk4</code> did for <code>qDimTwistedLeftWith</code>.</li>
+</ul>
+<h2>CLOSED 2026-08-30 — all of it proved, sorry-free</h2>
+<p>Commit <code>eb94a71fce</code> on <code>claude/spherical-category-ribbon-2026-08-30</code>, PR #6117.
+New module <code>QOU/MathlibExt/SphericalCategory.lean</code>, registered in <code>QOU.lean</code>.</p>
+<p><code>qDimPivotalRight</code>, <code>qDimPivotalLeft</code>, <code>SphericalCategory</code>, both bridges, and
+<code>sphericalOfRibbon</code> — every ribbon right-rigid category is spherical. The instance
+<strong>derives</strong> the field (<code>qDimTwistedLeftWith_eq</code> discharges it); it does not carry its own
+conclusion.</p>
+<h3>The planned route held — with one piece that was not in the plan</h3>
+<p>The bean predicted <code>qDimPivotalRight = qDimTwistedWith X Xᘁ</code> via <code>rightDualIso_hom_evaluation</code>,
+and that half went through in <strong>three lines</strong>. The <em>left</em> half did not: the evaluation form is
+structurally unable to reach it, because there the pivotor appears <strong>whiskered on the left against
+a coevaluation</strong>, not whiskered right against an evaluation. The missing lemma is</p>
+<pre><code>coev_comp_rightDualIso : η_{p₁} ≫ A ◁ (rightDualIso p₁ p₂).hom = η_{p₂}
+</code></pre>
+<p>the coevaluation counterpart of <code>rightDualIso_hom_evaluation</code>, which the corpus did not have and
+Mathlib does not have either (Mathlib carries <code>rightDualIso</code> and <code>rightDualIso_id</code> and nothing
+else). So the tranche's real content is one new general rigid-category lemma plus the assembly.</p>
+<p><strong>The p₁-vs-p₂ choice inside it is not cosmetic</strong>, and this is the part worth carrying forward.
+Transporting the goal through <code>tensorLeftHomEquiv</code> for <strong>p₂</strong> leaves a mixed <code>η_{p₂}</code> against
+<code>ε_{p₁}</code> which is no snake identity and does not close. The <strong>p₁</strong> equivalence reduces <em>both</em>
+sides to <code>(ρ_ B₁).hom ≫ (rightDualIso p₁ p₂).hom</code> after a single use of the evaluation form. Both
+were tried; only the second works.</p>
+<h3>Measured, not assumed</h3>
+<ul>
+<li><strong>Non-vacuity.</strong> <code>qDimPivotalLeft X = qDimPivotalRight X := rfl</code> is <strong>rejected</strong> by the
+elaborator, so the class field relates two genuinely distinct morphisms. Same check <code>qou-djk4</code>
+applied to <code>qDimTwistedLeftWith</code>.</li>
+<li><strong>The <code>qou-l64i</code> lesson transferred.</strong> Two rewrites failed against goals they visibly matched;
+both were fixed by restating the helper in <strong>reassoc form with a trailing <code>k</code></strong> (<code>hnat</code>), the
+same shape that unlocked the monodromy proof. A third failure was an over-eager <code>congr 2</code> that
+produced an object-equality goal <code>Xᘁ ⊗ X = X ⊗ Xᘁ</code>; replacing it with a named rewrite fixed it.</li>
+<li><strong>Instance coherence.</strong> <code>sphericalOfRibbon</code> had to move out of the <code>[BalancedCategory C]</code>
+section: with both that variable and <code>[RibbonCategory C]</code> in scope, <code>RibbonCategory.toBalancedCategory</code>
+and the section variable are <em>different</em> instances and the final <code>exact</code> fails on it.</li>
+</ul>
+<h3>Verification (CI is <code>workflow_dispatch</code>-only; agent verification is the gate)</h3>
+<ul>
+<li><code>lean</code>-direct exit 0, no warnings, on the new module and on the edited <code>PivotalCategory.lean</code>.</li>
+<li><code>#print axioms</code> on <code>coev_comp_rightDualIso</code>, both bridges and <code>sphericalOfRibbon</code>:
+<code>[propext, Classical.choice, Quot.sound]</code> — <strong>no <code>sorryAx</code></strong>.</li>
+<li><code>scripts/check-sidecars.sh</code> clean; no §7c flags (generic over <code>C</code>, no <code>ℝ</code>).</li>
+</ul>
+<h3>Left deliberately undone</h3>
+<ul>
+<li><code>coev_comp_rightDualIso</code> belongs in <code>RightDualIsoUnique.lean</code> beside the evaluation form. It is
+in the new file instead, because that module is imported transitively by everything this file
+uses, so adding it there invalidates each of their oleans and a <code>lake build</code> on a restored tree
+is the documented way to destroy the cache. Docstring records the intended home.</li>
+<li><code>BraidKnot.SphericalStructure</code> is untouched, and should stay: it is the right object where no
+twist is available, and <code>qou-djk4</code> established it is not derivable from ribbon at any twist.</li>
+</ul>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-janm",
+  "dcterms:title": "Session: convention-C full excision (owner directive 2026-08-29)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T07:36:26Z",
+  "dcterms:modified": "2026-10-04T15:11:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-janm--session-convention-c-full-excision-owner-directive.md"
+  },
+  "dcterms:description": "PR #5972, branch claude/convention-c-full-excision-2026-08-29. NOT merged; readiness reported.\n\nDONE\n- scripts/convention-c-value-audit.py — value-based detector (evaluates, does not\n  shape-match). 90 confirmed C bindings in computations/, 21 of them reported in\n  NO bucket by the shape audit. Taxonomy row 16.\n- 5 sites migrated with per-field deltas (crossing signature 0.227044 confirmed\n  on 3 of them).\n- 5 sites registered blocked_on_rederivation with measurements; validator PASS.\n- 3 content/ sites: 1 migrated, 2 annotated.\n- AGENTS.md: all six convention-C figures re-measured and corrected.\n- Beans qou-t9r1 / qou-pmkh / qou-961o / qou-uc1n carry what remains.\n\nNOT DONE, deliberately\n- 8 unannounced C sites in computations/ (qou-t9r1) — each needs its own\n  baseline-from-git, re-run and field report; two of them (markov_trace_weights_wenzl,\n  lw2_c2) may be C-PREMISED rather than merely C-spelled and must be checked\n  before swapping.\n- The markovZ rename (qou-961o) — 3 file-local renames, each needing lean-direct\n  verification at ~1m43s per file.\n- qa-sweep / pipeline render on the 3 content blocks — folio-assistant/ not cloned,\n  disk at 5.3G. Stated in the commit rather than skipped silently.\n\n## 2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

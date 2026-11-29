@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uvgo",
+  "dcterms:title": "R7-a: Lean-formalize I3 — the Milnor-indeterminacy gate (mu-bar defined mod gcd of pairwise linkings; Hopf spectator kills triple content)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-14T01:25:23Z",
+  "dcterms:modified": "2026-07-14T01:37:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uvgo--r7-a-lean-formalize-i3-the-milnor-indeterminacy-ga.md"
+  },
+  "dcterms:description": ""
+}

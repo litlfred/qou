@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-msof",
+  "dcterms:title": "Infra: braided morphism action on H_n(q) reps in Lean — τ-functor F2",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:52:24Z",
+  "dcterms:modified": "2026-07-19T03:37:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-msof--infra-braided-morphism-action-on-h-nq-reps-in-lean.md"
+  },
+  "dcterms:description": "The braided morphism action (R-matrix → braiding on the Hecke reps) is unbuilt in Lean. Needed for τ F2. Sub-piece of the Hecke braided-monoidal-category infra; can proceed once hom-spaces + R-matrix are stated."
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: are the six antipode axioms independent, and is the braiding instance over-applied? (qou-k4zx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k4zx",
+  "dcterms:title": "GAP: are the six antipode axioms independent, and is the braiding instance over-applied?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T08:45:13Z",
+  "dcterms:modified": "2026-11-29T10:24:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k4zx--gap-are-the-six-antipode-axioms-independent-and-is.md"
+  },
+  "dcterms:description": "## Two loose ends from the 2026-09-15 antipode change (`qou-c64q`), both found by red-teaming it\n\n### 1. Independence of the six antipode axioms -- UNMEASURED\n\n`def:frobenius-hopf-substrate` axiom 2 now asserts six laws on `S`:\nanti-algebra, anti-coalgebra, `S(1) = 1`, `eps . S = eps`, `S^2 = id`,\n`lambda . S = lambda`.\n\nClassically the first two are THEOREMS derived from the convolution antipode\naxiom, not axioms. Here they are asserted, because the convolution axiom is\ngone (it has no models -- `qou-aawz`). Nobody has checked whether any of the\nsix follows from the others plus the Frobenius relation, the unit/counit laws\nand the snake identities.\n\nAsserting a redundant axiom is not a defect, but AGENTS.md's derive-then-check\ndiscipline says measure it rather than assume it, and that was not done.\n\n**How to settle it:** for each of the six, try to derive it in Lean from the\nother five plus the structure axioms; where that fails, exhibit a model\nsatisfying five and violating the sixth. The `k[G]` probe harness\n(`computations/probes/frobenius_hopf_intermediate_axioms_probe.py`) already has\nevery check as a separate predicate, so the counterexample search is cheap --\nvary `S` over all `|G|^|G|` basis-permutation candidates for small `G` and look\nfor one satisfying five of six.\n\n### 2. `[BraidedCategory C]` may be over-applied -- 55 added occurrences\n\nThe change gave `FrobeniusHopfData` a `[BraidedCategory C]` parameter, which had\nto be threaded through its consumers. Six files were patched with a BLANKET\nregex that added the instance to EVERY `MonoidalCategory` binder in the file,\nincluding declarations that never touch `FrobeniusHopfData`.\n\nThose declarations are now over-constrained: usable only in a braided category\nwhere any monoidal one would previously do. Practical harm is low -- QOU's\nambient is braided throughout, and `QuantumUniverse` carries the instance -- but\nit is a silent narrowing of the library's generality that nobody asked for, and\nit is exactly the kind of thing a mechanical diff hides.\n\n**How to settle it:** for each added instance, remove it and recompile the\nmodule; keep the removal where the module is still clean. ~55 compiles, each a\nfew seconds against the restored olean shadow. Files to check first are the six\nblanket-patched ones: `Instanton`, `ChannelSeparation`, `LightningPath`,\n`QDifferentialGeometry`, `Torsion/Descent`, `CategoricalDqSquared`.\n\nBoth items are recorded in the red-team section of\n`docs/audits/2026-09-15-antipode-anti-automorphism-package.md`.\n\n\n## MEASURED 2026-09-15 — 1 of 6 independent\n\n`computations/probes/frobenius_hopf_axiom_independence_probe.py`. Semantic\ncounter-models on `k[G]`: the structure maps involve no `S`, so the six\nconditions are the only thing varying. Monomial candidates, exhaustive\n`|G|^|G|` up to `S_3` (46656); `D_4`'s 40320 bijections only.\n\n**Only `involutive` is proved INDEPENDENT.** Witness on `V_4`: the 3-cycle on\nthe three non-identity elements fixing the identity — an automorphism, hence an\nanti-automorphism since `V_4` is abelian, satisfying the other five, but of\norder 3 so `S^2 != id`.\n\nThe other five have no counter-model in the searched space. That is a statement\nabout the space, so the probe also measures WHY — minimal forcing subsets, on\ntwo exhaustively-searched groups on opposite sides of commutativity:\n\n    1 anti_mul    <= {2}                    on V_4 and S_3 alike\n    3 unit        <= {1} or {2} or {4} or {6}\n    4 counit      <= {2} or {6}\n    6 form        <= {2} or {4}\n    2 anti_comul  <= {1,4} or {1,5} or {1,6}\n\nThree readings:\n\n1. **`anti_mul` follows from `anti_comul` alone, on both groups.** If that\n   survives categorically the package carries a redundant axiom in its most\n   load-bearing position — `anti_mul` is what excludes `S = id`.\n2. **`unit` is forced by any ONE of four others** — but it is provably NOT\n   redundant in general. Chasing `antipode_anti_mul` through the unit laws gives\n   only `s = (s (x) s) >> beta >> mu` for `s = eta >> S`, an idempotent-like\n   condition. A monomial `S` on a group algebra lands on a group ELEMENT, where\n   idempotent forces the identity; a general algebra has non-invertible\n   idempotents. So on this axiom the family answers the OPPOSITE of the\n   categorical truth, which is the reason not to shrink the structure on this\n   evidence.\n3. **`counit` and `form` force each other both ways, on every group.** The\n   predicted blind spot, checked rather than assumed: on `k[G]` the counit and\n   the Frobenius form are the same map. In the Lean structure they are separate\n   fields tied by NOTHING (`frobeniusForm` appears only in the two snake\n   identities), so deciding them needs a Frobenius object with `lambda != eps`.\n\nSelf-validation: `V_4` and `S_3` agree on every row except axiom 2, where `V_4`\ncarries three extra forcings (`{3,5}`, `{4,5}`, `{5,6}`) — exactly the abelian\nartifact the two-column design anticipated. A forcing in both columns is the one\nworth citing. `D_4` excluded from the table: bijections-only search would\nmanufacture forcings involving `involutive`.\n\n## Still open (do NOT close)\n\n- Does `anti_comul => anti_mul` hold CATEGORICALLY, or is it an artifact of\n  monomial maps on group algebras? This is the live question and it is a\n  formalize-first target, not another search.\n- Are `counit` and `form` independent? Needs a Frobenius object with\n  `lambda != eps`; no such model is in the corpus.\n- The braiding-instance over-application (six blanket-patched consumer files)\n  is untouched by this measurement.\n\n## Progress Update (Round 59 — PR #8316)\n- **Status:** `in-progress` (opened `litlfred/qou#8316`, branch `claude/round59-devacuify-6qbv-b9cj`, HEAD `53b4a670e74a8018b8da97a71f572d818338e732`, C1 `76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03`).\n- **Target:** `folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/AntipodeIndependence.lean` + 80-dps witness `computations/probes/round59-devacuify-6qbv-b9cj.witness.json` (`scriptHash = 80c9bce8d43a`, `allPassed = true`, `0` `float64`).\n- **Updated at:** `2026-11-17T10:55:34Z`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-k4zx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: are the six antipode axioms independent, and is the braiding instance over-applied?</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k4zx--gap-are-the-six-antipode-axioms-independent-and-is.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k4zx--gap-are-the-six-antipode-axioms-independent-and-is.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-k4zx</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-15T08:45:13Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:24:49Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Two loose ends from the 2026-09-15 antipode change (<code>qou-c64q</code>), both found by red-teaming it</h2>
+<h3>1. Independence of the six antipode axioms -- UNMEASURED</h3>
+<p><code>def:frobenius-hopf-substrate</code> axiom 2 now asserts six laws on <code>S</code>:
+anti-algebra, anti-coalgebra, <code>S(1) = 1</code>, <code>eps . S = eps</code>, <code>S^2 = id</code>,
+<code>lambda . S = lambda</code>.</p>
+<p>Classically the first two are THEOREMS derived from the convolution antipode
+axiom, not axioms. Here they are asserted, because the convolution axiom is
+gone (it has no models -- <code>qou-aawz</code>). Nobody has checked whether any of the
+six follows from the others plus the Frobenius relation, the unit/counit laws
+and the snake identities.</p>
+<p>Asserting a redundant axiom is not a defect, but AGENTS.md's derive-then-check
+discipline says measure it rather than assume it, and that was not done.</p>
+<p><strong>How to settle it:</strong> for each of the six, try to derive it in Lean from the
+other five plus the structure axioms; where that fails, exhibit a model
+satisfying five and violating the sixth. The <code>k[G]</code> probe harness
+(<code>computations/probes/frobenius_hopf_intermediate_axioms_probe.py</code>) already has
+every check as a separate predicate, so the counterexample search is cheap --
+vary <code>S</code> over all <code>|G|^|G|</code> basis-permutation candidates for small <code>G</code> and look
+for one satisfying five of six.</p>
+<h3>2. <code>[BraidedCategory C]</code> may be over-applied -- 55 added occurrences</h3>
+<p>The change gave <code>FrobeniusHopfData</code> a <code>[BraidedCategory C]</code> parameter, which had
+to be threaded through its consumers. Six files were patched with a BLANKET
+regex that added the instance to EVERY <code>MonoidalCategory</code> binder in the file,
+including declarations that never touch <code>FrobeniusHopfData</code>.</p>
+<p>Those declarations are now over-constrained: usable only in a braided category
+where any monoidal one would previously do. Practical harm is low -- QOU's
+ambient is braided throughout, and <code>QuantumUniverse</code> carries the instance -- but
+it is a silent narrowing of the library's generality that nobody asked for, and
+it is exactly the kind of thing a mechanical diff hides.</p>
+<p><strong>How to settle it:</strong> for each added instance, remove it and recompile the
+module; keep the removal where the module is still clean. ~55 compiles, each a
+few seconds against the restored olean shadow. Files to check first are the six
+blanket-patched ones: <code>Instanton</code>, <code>ChannelSeparation</code>, <code>LightningPath</code>,
+<code>QDifferentialGeometry</code>, <code>Torsion/Descent</code>, <code>CategoricalDqSquared</code>.</p>
+<p>Both items are recorded in the red-team section of
+<code>docs/audits/2026-09-15-antipode-anti-automorphism-package.md</code>.</p>
+<h2>MEASURED 2026-09-15 — 1 of 6 independent</h2>
+<p><code>computations/probes/frobenius_hopf_axiom_independence_probe.py</code>. Semantic
+counter-models on <code>k[G]</code>: the structure maps involve no <code>S</code>, so the six
+conditions are the only thing varying. Monomial candidates, exhaustive
+<code>|G|^|G|</code> up to <code>S_3</code> (46656); <code>D_4</code>'s 40320 bijections only.</p>
+<p><strong>Only <code>involutive</code> is proved INDEPENDENT.</strong> Witness on <code>V_4</code>: the 3-cycle on
+the three non-identity elements fixing the identity — an automorphism, hence an
+anti-automorphism since <code>V_4</code> is abelian, satisfying the other five, but of
+order 3 so <code>S^2 != id</code>.</p>
+<p>The other five have no counter-model in the searched space. That is a statement
+about the space, so the probe also measures WHY — minimal forcing subsets, on
+two exhaustively-searched groups on opposite sides of commutativity:</p>
+<pre><code>1 anti_mul    &#x3C;= {2}                    on V_4 and S_3 alike
+3 unit        &#x3C;= {1} or {2} or {4} or {6}
+4 counit      &#x3C;= {2} or {6}
+6 form        &#x3C;= {2} or {4}
+2 anti_comul  &#x3C;= {1,4} or {1,5} or {1,6}
+</code></pre>
+<p>Three readings:</p>
+<ol>
+<li><strong><code>anti_mul</code> follows from <code>anti_comul</code> alone, on both groups.</strong> If that
+survives categorically the package carries a redundant axiom in its most
+load-bearing position — <code>anti_mul</code> is what excludes <code>S = id</code>.</li>
+<li><strong><code>unit</code> is forced by any ONE of four others</strong> — but it is provably NOT
+redundant in general. Chasing <code>antipode_anti_mul</code> through the unit laws gives
+only <code>s = (s (x) s) >> beta >> mu</code> for <code>s = eta >> S</code>, an idempotent-like
+condition. A monomial <code>S</code> on a group algebra lands on a group ELEMENT, where
+idempotent forces the identity; a general algebra has non-invertible
+idempotents. So on this axiom the family answers the OPPOSITE of the
+categorical truth, which is the reason not to shrink the structure on this
+evidence.</li>
+<li><strong><code>counit</code> and <code>form</code> force each other both ways, on every group.</strong> The
+predicted blind spot, checked rather than assumed: on <code>k[G]</code> the counit and
+the Frobenius form are the same map. In the Lean structure they are separate
+fields tied by NOTHING (<code>frobeniusForm</code> appears only in the two snake
+identities), so deciding them needs a Frobenius object with <code>lambda != eps</code>.</li>
+</ol>
+<p>Self-validation: <code>V_4</code> and <code>S_3</code> agree on every row except axiom 2, where <code>V_4</code>
+carries three extra forcings (<code>{3,5}</code>, <code>{4,5}</code>, <code>{5,6}</code>) — exactly the abelian
+artifact the two-column design anticipated. A forcing in both columns is the one
+worth citing. <code>D_4</code> excluded from the table: bijections-only search would
+manufacture forcings involving <code>involutive</code>.</p>
+<h2>Still open (do NOT close)</h2>
+<ul>
+<li>Does <code>anti_comul => anti_mul</code> hold CATEGORICALLY, or is it an artifact of
+monomial maps on group algebras? This is the live question and it is a
+formalize-first target, not another search.</li>
+<li>Are <code>counit</code> and <code>form</code> independent? Needs a Frobenius object with
+<code>lambda != eps</code>; no such model is in the corpus.</li>
+<li>The braiding-instance over-application (six blanket-patched consumer files)
+is untouched by this measurement.</li>
+</ul>
+<h2>Progress Update (Round 59 — PR #8316)</h2>
+<ul>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8316</code>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <code>53b4a670e74a8018b8da97a71f572d818338e732</code>, C1 <code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code>).</li>
+<li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/AntipodeIndependence.lean</code> + 80-dps witness <code>computations/probes/round59-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = 80c9bce8d43a</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
+<li><strong>Updated at:</strong> <code>2026-11-17T10:55:34Z</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>library: INDEX.md misses 4 fully-sectioned documents and 23 directories were never sectioned (qou-4n9o)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4n9o",
+  "dcterms:title": "library: INDEX.md misses 4 fully-sectioned documents and 23 directories were never sectioned",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T07:17:06Z",
+  "dcterms:modified": "2026-09-07T17:20:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4n9o--library-indexmd-misses-4-fully-sectioned-documents.md"
+  },
+  "dcterms:description": "Measured 2026-09-07 while ingesting the owner's 8 q-difference uploads (a23d06ce2c).\n\nAGENTS.md prescribes the invariant `directories − index rows = duplicate count` and says a failure means INDEX.md is behind. It is behind, and in TWO different ways that need different fixes.\n\n    dirs = 661   INDEX.md rows = 615   gap = 46\n      19  marked `duplicate_of`      — correct, these get no row by design\n      23  ZERO sections              — PDF present, NEVER sectioned; not an index\n                                       bug at all, an ingestion backlog\n       4  fully sectioned, NO row    — the real index defect\n\n**The 4 that are sectioned and invisible to tier 1** — this is the tier every agent is told to read FIRST, so these are documents corpus-grep path 5 cannot find by its documented route:\n\n    ant-v14-n7-s                            170 sections\n    s40687-023-00400-3                       13 sections\n    gt-v10-n3-p07-p                          12 sections\n    neumann-zagier-1985-...(two dirs)         2 sections each\n\n`ant-v14-n7-s` at 170 sections is a whole document. The two `neumann-zagier` dirs are probably the known NZ triplicate AGENTS.md mentions and may be legitimately duplicate-adjacent — check before adding rows.\n\n**The 23 with zero sections** are a separate problem: they hold a PDF and no `sections/`, so they are invisible to a text grep entirely. Several have opaque names (`1.9781611972443.fm`, `fulltext`, `amc_2730`, `m4-24`) which is presumably why they were skipped. Fix is to run folio-assistant `scripts/pdf-structure.py` over them, and route any with no text layer to the OCR tier (AGENTS.md records 25 directories already in that state).\n\n**Note for whoever does this — the platform version matters.** Regenerating sections with the PINNED platform (`428ca5c`) is a REGRESSION on documents whose sections were produced later: it drops `doc_brief` from section front-matter (the field path 5 relies on to make a hit interpretable) and appends the author line to `doc_title`. Measured on `arxiv-0903.0853v3` + `arxiv-1404.2541v1`: 237 files, −786 lines. Reverted rather than committed. Run `scripts/summarize-library.py --apply` afterwards, which restores `doc_brief`, or bump the pin deliberately.\n\nNot fixed here — out of scope for the branch that found it.\n\n\n---\n**RESOLVED 2026-09-07 — and TWO of my three claims in this bean were wrong. Re-measured on current main before acting.**\n\n    when I opened it (~09:00)   dirs 661, rows 615, gap 46 = 19 dup + 23 zero-section + 4 real\n    now                          dirs 661, rows 640, gap 21 = 20 dup + 1 container + 0 real\n\n**Claim 1, \"23 directories were never sectioned\" — GONE, and not by me.** Zero remain. Someone sectioned them between my measurement and this one. Half this bean closed itself.\n\n**Claim 2, \"`ant-v14-n7-s` carries 170 sections and is invisible to the tier every agent is told to read first\" — WRONG, and it was the flagship complaint.** It is *Algebra & Number Theory* Volume 14 No. 7 — a **journal issue**, carrying `container: true` in its `structure.json`. `build()` excludes containers deliberately: *\"A container holds other documents; a duplicate is another copy of one already in the index. Neither should occupy its own index line — the point of the scan tier is one line per **work**.\"* And its ten constituent papers **do** have directories and index rows (`ant-v14-n7-s-p01` … `-p10`, all 10 present). Nothing is invisible. I measured the symptom (no row) and asserted a cause (indexer defect) without reading the design.\n\n**Claim 3 — the only real one: 3 documents genuinely had no row.** `neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds`, its `-co` sibling, and `the-period-matrix-of-bring-s-curve-1hik02mwva` (on this corpus's own subject). All three passed `build()` and *would* emit a row — so INDEX.md was simply **stale**, not broken. `python3 scripts/summarize-library.py --apply` added them. Real gap now **0**.\n\n**The durable fix, which is worth more than the three rows.** AGENTS.md stated the invariant as `directories − index rows == duplicate count`. That is **short by the containers**, so it fails (24 ≠ 20 as I measured it) on a healthy tree and invites exactly the wrong conclusion — the one I drew. Corrected in AGENTS.md to\n\n    directories − index rows  ==  duplicates + containers\n\nwith the measurement (661 − 640 = 21 = 20 + 1, exact) and the reason the distinction is easy to miss: **`build()` returns `None` for a container and for a duplicate with no diagnostic either way**, so a genuinely un-indexed document is indistinguishable from a designed exclusion without opening its `structure.json`. The classification recipe and the `--apply` fix are recorded there.\n\nCompleting: the real gap is closed, the stale index is regenerated, and the misleading invariant that caused my own misdiagnosis is fixed at the source. No open conjecture here, so §13a does not apply."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4n9o/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>library: INDEX.md misses 4 fully-sectioned documents and 23 directories were never sectioned</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4n9o--library-indexmd-misses-4-fully-sectioned-documents.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4n9o--library-indexmd-misses-4-fully-sectioned-documents.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4n9o</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-07T07:17:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-07T17:20:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Measured 2026-09-07 while ingesting the owner's 8 q-difference uploads (a23d06ce2c).</p>
+<p>AGENTS.md prescribes the invariant <code>directories − index rows = duplicate count</code> and says a failure means INDEX.md is behind. It is behind, and in TWO different ways that need different fixes.</p>
+<pre><code>dirs = 661   INDEX.md rows = 615   gap = 46
+  19  marked `duplicate_of`      — correct, these get no row by design
+  23  ZERO sections              — PDF present, NEVER sectioned; not an index
+                                   bug at all, an ingestion backlog
+   4  fully sectioned, NO row    — the real index defect
+</code></pre>
+<p><strong>The 4 that are sectioned and invisible to tier 1</strong> — this is the tier every agent is told to read FIRST, so these are documents corpus-grep path 5 cannot find by its documented route:</p>
+<pre><code>ant-v14-n7-s                            170 sections
+s40687-023-00400-3                       13 sections
+gt-v10-n3-p07-p                          12 sections
+neumann-zagier-1985-...(two dirs)         2 sections each
+</code></pre>
+<p><code>ant-v14-n7-s</code> at 170 sections is a whole document. The two <code>neumann-zagier</code> dirs are probably the known NZ triplicate AGENTS.md mentions and may be legitimately duplicate-adjacent — check before adding rows.</p>
+<p><strong>The 23 with zero sections</strong> are a separate problem: they hold a PDF and no <code>sections/</code>, so they are invisible to a text grep entirely. Several have opaque names (<code>1.9781611972443.fm</code>, <code>fulltext</code>, <code>amc_2730</code>, <code>m4-24</code>) which is presumably why they were skipped. Fix is to run folio-assistant <code>scripts/pdf-structure.py</code> over them, and route any with no text layer to the OCR tier (AGENTS.md records 25 directories already in that state).</p>
+<p><strong>Note for whoever does this — the platform version matters.</strong> Regenerating sections with the PINNED platform (<code>428ca5c</code>) is a REGRESSION on documents whose sections were produced later: it drops <code>doc_brief</code> from section front-matter (the field path 5 relies on to make a hit interpretable) and appends the author line to <code>doc_title</code>. Measured on <code>arxiv-0903.0853v3</code> + <code>arxiv-1404.2541v1</code>: 237 files, −786 lines. Reverted rather than committed. Run <code>scripts/summarize-library.py --apply</code> afterwards, which restores <code>doc_brief</code>, or bump the pin deliberately.</p>
+<p>Not fixed here — out of scope for the branch that found it.</p>
+<hr>
+<p><strong>RESOLVED 2026-09-07 — and TWO of my three claims in this bean were wrong. Re-measured on current main before acting.</strong></p>
+<pre><code>when I opened it (~09:00)   dirs 661, rows 615, gap 46 = 19 dup + 23 zero-section + 4 real
+now                          dirs 661, rows 640, gap 21 = 20 dup + 1 container + 0 real
+</code></pre>
+<p><strong>Claim 1, "23 directories were never sectioned" — GONE, and not by me.</strong> Zero remain. Someone sectioned them between my measurement and this one. Half this bean closed itself.</p>
+<p><strong>Claim 2, "<code>ant-v14-n7-s</code> carries 170 sections and is invisible to the tier every agent is told to read first" — WRONG, and it was the flagship complaint.</strong> It is <em>Algebra &#x26; Number Theory</em> Volume 14 No. 7 — a <strong>journal issue</strong>, carrying <code>container: true</code> in its <code>structure.json</code>. <code>build()</code> excludes containers deliberately: <em>"A container holds other documents; a duplicate is another copy of one already in the index. Neither should occupy its own index line — the point of the scan tier is one line per <strong>work</strong>."</em> And its ten constituent papers <strong>do</strong> have directories and index rows (<code>ant-v14-n7-s-p01</code> … <code>-p10</code>, all 10 present). Nothing is invisible. I measured the symptom (no row) and asserted a cause (indexer defect) without reading the design.</p>
+<p><strong>Claim 3 — the only real one: 3 documents genuinely had no row.</strong> <code>neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds</code>, its <code>-co</code> sibling, and <code>the-period-matrix-of-bring-s-curve-1hik02mwva</code> (on this corpus's own subject). All three passed <code>build()</code> and <em>would</em> emit a row — so INDEX.md was simply <strong>stale</strong>, not broken. <code>python3 scripts/summarize-library.py --apply</code> added them. Real gap now <strong>0</strong>.</p>
+<p><strong>The durable fix, which is worth more than the three rows.</strong> AGENTS.md stated the invariant as <code>directories − index rows == duplicate count</code>. That is <strong>short by the containers</strong>, so it fails (24 ≠ 20 as I measured it) on a healthy tree and invites exactly the wrong conclusion — the one I drew. Corrected in AGENTS.md to</p>
+<pre><code>directories − index rows  ==  duplicates + containers
+</code></pre>
+<p>with the measurement (661 − 640 = 21 = 20 + 1, exact) and the reason the distinction is easy to miss: <strong><code>build()</code> returns <code>None</code> for a container and for a duplicate with no diagnostic either way</strong>, so a genuinely un-indexed document is indistinguishable from a designed exclusion without opening its <code>structure.json</code>. The classification recipe and the <code>--apply</code> fix are recorded there.</p>
+<p>Completing: the real gap is closed, the stale index is regenerated, and the misleading invariant that caused my own misdiagnosis is fixed at the source. No open conjecture here, so §13a does not apply.</p>
+
+</section>
+</body>
+</html>

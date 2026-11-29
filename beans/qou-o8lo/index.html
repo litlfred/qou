@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 A-scaling: T(T+1) coefficient is writhe/(N(N-1)) (PR #9747) (qou-o8lo)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o8lo",
+  "dcterms:title": "G2 A-scaling: T(T+1) coefficient is writhe/(N(N-1)) (PR #9747)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-27T21:52:11Z",
+  "dcterms:modified": "2026-11-29T10:23:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o8lo--g2-a-scaling-tt1-coefficient-is-writhenn-1-pr-9747.md"
+  },
+  "dcterms:description": "Follow-up to qou-tcl2 (G2). PR #9747, branch claude/isospin-writhe-scaling-2026-11-27.\n\nLean QOU/Nuclear/IsospinTwistWrithe.lean (sorry-free, lean-direct exit 0): any multiplicative block invariant sees a braid word only through its writhe; the Murphy product is a word of N(N-1) letters; on a block det rho(w)^{N(N-1)} = (q^{2c})^{d e}. So the T(T+1) coefficient is writhe/(N(N-1)). Full twist (#9706) has none; chain word e = A-1 gives Theta(1/A), in [1/(9A), 2/(9A)].\n\nProbe isospin_twist_writhe_scaling_probe (comparison only): Table 3.4b median Q_beta error 315.8% (full twist) -> 92.36% (chain), 92.19% (T3); no term 92.69%. The term is then ~0.2 MeV at 208Pb, ~1000x below the classical symmetry energy: scope-(a) negative for this channel with alpha.\n\nSecond 1/A: block dimension, ln d_T - ln d_0 = ln(2T+1) - 2T^2/N; not wired (no corpus energy map for multiplicity).\n\nOpen: bond-letter signs (G5); quark-level T3 writhe (#4618) would add an odd-in-T_z piece; block functional; scale alpha (scale-unification thread). Wiring choice put to Carl on a card.\n\n2026-11-27 (13b375fb0, PR #9747): sign-independent bound. |writhe| <= letters (abs_writhe_wordOf_le); core (σaσb⁻¹)³ writhe 0 (writhe_core); with one bridge letter per nucleon boundary (StrandLayoutForcesChain) |coeff| <= 2κ/(9A) for any bond signs (abs_ttCoeff_le_of_chain). Still assumed: sign of the term, block log-det energy map, one bridge per boundary, scale α. Nothing wired (Carl hold).\n\n2026-11-27 (c1f3f7c5a): on γγ-selected words (cores (σ0σ1⁻¹)³, bond (σ2σ3⁻¹)³) the writhe is 0 (GammaGammaWordSelection.writhe_eq_zero), so det^{N(N-1)} = 1 on every block: the braid-channel T(T+1) term is exactly 0 at any A (seminormal_det_gammaGamma_pow). Symmetry energy must come from block multiplicity, another functional, or non-γγ words. Not covered: nuc11_interleaved quark block.\n\n2026-11-27 (335b6c7e2, PR #9747): multiplicity term. Lean IsospinWeightMultiplicity: d(N,k)=C(N,k)-C(N,k-1), Σ_{j≤k} d = C(N,k) (weight count = sum of blocks T≥|Tz|), log-free Gaussian bound C(2M,M-s)(M+s+s²) ≤ C(2M,M)(M+s). Weight count has no ln(2T+1); shape (N-Z)²/A from counting. Open: the energy map (count→energy); probe with ASSUMED B += α ln(count): share tracks -α·2Tz²/N to 1%, ~37x below classical; Table 3.4b median 92.7→84.3% (comparison only). Nothing wired; #9706 closed by Carl.\n\n2026-11-27 (21058a2b1): Carl 'use qCLT'. q-CLT m2=1 at every q (qGaussMoment_two) so -2Tz^2/N coefficient unchanged; q enters at m4=2+q. Markov (conv D quantum trace) sector weight C(N,k)q^{N-k}qi^k: sum=(q+qi)^N (markov_sector_sum), mirror product = C(N,k)^2 no q (markov_sector_mirror). q-weighting adds only odd q^{2Tz}; even part classical. 37x stays in scale/energy map.\n\n2026-11-28 (merge-steward): PR #9747 landed on `origin/main` (`e04d18bbd9dfd54f3104d451997ce6d86b992d9a`, 9/9 commits replayed); bean stays open on the count->energy map and scale items above.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-o8lo/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>G2 A-scaling: T(T+1) coefficient is writhe/(N(N-1)) (PR #9747)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o8lo--g2-a-scaling-tt1-coefficient-is-writhenn-1-pr-9747.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-o8lo--g2-a-scaling-tt1-coefficient-is-writhenn-1-pr-9747.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-o8lo</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-27T21:52:11Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follow-up to qou-tcl2 (G2). PR #9747, branch claude/isospin-writhe-scaling-2026-11-27.</p>
+<p>Lean QOU/Nuclear/IsospinTwistWrithe.lean (sorry-free, lean-direct exit 0): any multiplicative block invariant sees a braid word only through its writhe; the Murphy product is a word of N(N-1) letters; on a block det rho(w)^{N(N-1)} = (q^{2c})^{d e}. So the T(T+1) coefficient is writhe/(N(N-1)). Full twist (#9706) has none; chain word e = A-1 gives Theta(1/A), in [1/(9A), 2/(9A)].</p>
+<p>Probe isospin_twist_writhe_scaling_probe (comparison only): Table 3.4b median Q_beta error 315.8% (full twist) -> 92.36% (chain), 92.19% (T3); no term 92.69%. The term is then ~0.2 MeV at 208Pb, ~1000x below the classical symmetry energy: scope-(a) negative for this channel with alpha.</p>
+<p>Second 1/A: block dimension, ln d_T - ln d_0 = ln(2T+1) - 2T^2/N; not wired (no corpus energy map for multiplicity).</p>
+<p>Open: bond-letter signs (G5); quark-level T3 writhe (#4618) would add an odd-in-T_z piece; block functional; scale alpha (scale-unification thread). Wiring choice put to Carl on a card.</p>
+<p>2026-11-27 (13b375fb0, PR #9747): sign-independent bound. |writhe| &#x3C;= letters (abs_writhe_wordOf_le); core (σaσb⁻¹)³ writhe 0 (writhe_core); with one bridge letter per nucleon boundary (StrandLayoutForcesChain) |coeff| &#x3C;= 2κ/(9A) for any bond signs (abs_ttCoeff_le_of_chain). Still assumed: sign of the term, block log-det energy map, one bridge per boundary, scale α. Nothing wired (Carl hold).</p>
+<p>2026-11-27 (c1f3f7c5a): on γγ-selected words (cores (σ0σ1⁻¹)³, bond (σ2σ3⁻¹)³) the writhe is 0 (GammaGammaWordSelection.writhe_eq_zero), so det^{N(N-1)} = 1 on every block: the braid-channel T(T+1) term is exactly 0 at any A (seminormal_det_gammaGamma_pow). Symmetry energy must come from block multiplicity, another functional, or non-γγ words. Not covered: nuc11_interleaved quark block.</p>
+<p>2026-11-27 (335b6c7e2, PR #9747): multiplicity term. Lean IsospinWeightMultiplicity: d(N,k)=C(N,k)-C(N,k-1), Σ_{j≤k} d = C(N,k) (weight count = sum of blocks T≥|Tz|), log-free Gaussian bound C(2M,M-s)(M+s+s²) ≤ C(2M,M)(M+s). Weight count has no ln(2T+1); shape (N-Z)²/A from counting. Open: the energy map (count→energy); probe with ASSUMED B += α ln(count): share tracks -α·2Tz²/N to 1%, ~37x below classical; Table 3.4b median 92.7→84.3% (comparison only). Nothing wired; #9706 closed by Carl.</p>
+<p>2026-11-27 (21058a2b1): Carl 'use qCLT'. q-CLT m2=1 at every q (qGaussMoment_two) so -2Tz^2/N coefficient unchanged; q enters at m4=2+q. Markov (conv D quantum trace) sector weight C(N,k)q^{N-k}qi^k: sum=(q+qi)^N (markov_sector_sum), mirror product = C(N,k)^2 no q (markov_sector_mirror). q-weighting adds only odd q^{2Tz}; even part classical. 37x stays in scale/energy map.</p>
+<p>2026-11-28 (merge-steward): PR #9747 landed on <code>origin/main</code> (<code>e04d18bbd9dfd54f3104d451997ce6d86b992d9a</code>, 9/9 commits replayed); bean stays open on the count->energy map and scale items above.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

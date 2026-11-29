@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: SkeinObservationBridge is red on main — blocks lean-direct on the Skein cone (qou-gdc1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gdc1",
+  "dcterms:title": "GAP: SkeinObservationBridge is red on main — blocks lean-direct on the Skein cone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T01:30:01Z",
+  "dcterms:modified": "2026-08-08T07:22:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gdc1--gap-skeinobservationbridge-is-red-on-main-blocks-l.md"
+  },
+  "dcterms:description": "## Finding\n\n`content/quantum-observable-universe/lean/QOU/Information/SkeinObservationBridge.lean`\ndoes not compile against current `main` + the v4-24-0 olean cache. Found while\nrunning the lean-direct verification gate for PR #4687 (the file is untouched by\nthat PR — this is pre-existing red on `main`).\n\nErrors (lean-direct, exit 1):\n\n- `:120:2` unknown identifier `reaches_of_descent_of_forward`\n- `:281:54`, `:291:68`, `:301:5` — `QCollatz` applied to `Skein`, but `QCollatz`\n  has type `Type` (arity drift: it lost a parameter, or the call sites gained one)\n- `:312:65` `ComputationalHorizon.c` does not exist\n- `:318:4`, `:318:50` — `ComputationalHorizon.numLeaves`, `.numLeaves_eq` do not exist\n\nSo both `QCollatz` and `ComputationalHorizon` changed shape upstream and this\nconsumer was never updated.\n\n## Impact\n\nBlocks lean-direct verification of anything importing it — notably\n`SkeinNPEncoding.lean`. PR #4687 made a doc-comment-only edit there and had to\nship it un-machine-checked for exactly this reason.\n\n## Next honest step\n\nFind the commits that changed `QCollatz`'s arity and `ComputationalHorizon`'s\nfields, then update this consumer to match. Not attempted in #4687: it is a\nmulti-error breakage in an unrelated module, out of that PR's scope.\n\n## CORRECTION (2026-08-08) — the original diagnosis above was wrong\n\nTwo of the three claims in the Finding section do not survive contact with a\nfrom-source rebuild. Recording the correction rather than editing it away:\n\n- **\"`ComputationalHorizon` field renames\" — WRONG.** `ComputationalHorizon`\n  has `c`, `numLeaves`, and `numLeaves_eq` in source and builds clean from\n  source, `sorry=0`. The `Invalid field` errors were **stale-olean artifacts**:\n  the restored `lake-cache/qou-v4-24-0` payload (seeded 2026-07-02) carries an\n  older `ComputationalHorizon.olean` predating those fields.\n- **\"`QCollatz` arity drift\" — WRONG, and a knock-on of the same staleness.**\n  `QCollatz` is still `class QCollatz (Skein : Type u) [CommRing Skein]`. It\n  read as `Type` only because `QCollatz.lean` itself failed to build, so the\n  consumer loaded the stale cached olean.\n- **`reaches_of_descent_of_forward` \"unknown\" — also a knock-on.** It is\n  declared at `QCollatz.lean:439` and resolves fine via the `open`.\n\n**Actual root cause: namespace drift, twice — the same bug class as\n`SuperPolynomial.of_le` (PR #4687).** Declarations sat in an ambient namespace\nwhile every caller used the qualified name:\n\n1. `QCollatz.lean` — `inDomain`, `domainStable`, `domainStable_forward` were in\n   ambient `QOU.AppendixSurreals`, but referenced as `QCollatz.inDomain` /\n   `QCollatz.domainStable` (and so named in a sibling's docstring). Wrapped in\n   `namespace QCollatz`.\n2. `collatz_substrate_link.lean` — `def toSkeinCollatzArith` was ambient while\n   used as `sp.toSkeinCollatzArith`; the very next declaration already called\n   itself `SubstrateParameter.toSkeinCollatzArith_q`. Qualified the def.\n\n## Method note — do not trust the olean cache for a red-file diagnosis\n\nA \"red on main\" call made against the restored cache is unsound: the cache is\na month-old snapshot, so a stale dep produces `Invalid field` / `Function\nexpected` errors that look exactly like real upstream drift. **Rebuild the\nwhole cone from source before declaring any file red.** Three of the four\nsymptoms here were cache artifacts.\n\n## Resolution\n\nFixed; all 15 modules in the consumer union cone build lean-direct, `sorry=0`.\n`SkeinNPEncoding` — un-machine-checkable during PR #4687 — now verifies."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-gdc1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: SkeinObservationBridge is red on main — blocks lean-direct on the Skein cone</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gdc1--gap-skeinobservationbridge-is-red-on-main-blocks-l.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-gdc1--gap-skeinobservationbridge-is-red-on-main-blocks-l.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-gdc1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T01:30:01Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T07:22:26Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Finding</h2>
+<p><code>content/quantum-observable-universe/lean/QOU/Information/SkeinObservationBridge.lean</code>
+does not compile against current <code>main</code> + the v4-24-0 olean cache. Found while
+running the lean-direct verification gate for PR #4687 (the file is untouched by
+that PR — this is pre-existing red on <code>main</code>).</p>
+<p>Errors (lean-direct, exit 1):</p>
+<ul>
+<li><code>:120:2</code> unknown identifier <code>reaches_of_descent_of_forward</code></li>
+<li><code>:281:54</code>, <code>:291:68</code>, <code>:301:5</code> — <code>QCollatz</code> applied to <code>Skein</code>, but <code>QCollatz</code>
+has type <code>Type</code> (arity drift: it lost a parameter, or the call sites gained one)</li>
+<li><code>:312:65</code> <code>ComputationalHorizon.c</code> does not exist</li>
+<li><code>:318:4</code>, <code>:318:50</code> — <code>ComputationalHorizon.numLeaves</code>, <code>.numLeaves_eq</code> do not exist</li>
+</ul>
+<p>So both <code>QCollatz</code> and <code>ComputationalHorizon</code> changed shape upstream and this
+consumer was never updated.</p>
+<h2>Impact</h2>
+<p>Blocks lean-direct verification of anything importing it — notably
+<code>SkeinNPEncoding.lean</code>. PR #4687 made a doc-comment-only edit there and had to
+ship it un-machine-checked for exactly this reason.</p>
+<h2>Next honest step</h2>
+<p>Find the commits that changed <code>QCollatz</code>'s arity and <code>ComputationalHorizon</code>'s
+fields, then update this consumer to match. Not attempted in #4687: it is a
+multi-error breakage in an unrelated module, out of that PR's scope.</p>
+<h2>CORRECTION (2026-08-08) — the original diagnosis above was wrong</h2>
+<p>Two of the three claims in the Finding section do not survive contact with a
+from-source rebuild. Recording the correction rather than editing it away:</p>
+<ul>
+<li><strong>"<code>ComputationalHorizon</code> field renames" — WRONG.</strong> <code>ComputationalHorizon</code>
+has <code>c</code>, <code>numLeaves</code>, and <code>numLeaves_eq</code> in source and builds clean from
+source, <code>sorry=0</code>. The <code>Invalid field</code> errors were <strong>stale-olean artifacts</strong>:
+the restored <code>lake-cache/qou-v4-24-0</code> payload (seeded 2026-07-02) carries an
+older <code>ComputationalHorizon.olean</code> predating those fields.</li>
+<li><strong>"<code>QCollatz</code> arity drift" — WRONG, and a knock-on of the same staleness.</strong>
+<code>QCollatz</code> is still <code>class QCollatz (Skein : Type u) [CommRing Skein]</code>. It
+read as <code>Type</code> only because <code>QCollatz.lean</code> itself failed to build, so the
+consumer loaded the stale cached olean.</li>
+<li><strong><code>reaches_of_descent_of_forward</code> "unknown" — also a knock-on.</strong> It is
+declared at <code>QCollatz.lean:439</code> and resolves fine via the <code>open</code>.</li>
+</ul>
+<p><strong>Actual root cause: namespace drift, twice — the same bug class as
+<code>SuperPolynomial.of_le</code> (PR #4687).</strong> Declarations sat in an ambient namespace
+while every caller used the qualified name:</p>
+<ol>
+<li><code>QCollatz.lean</code> — <code>inDomain</code>, <code>domainStable</code>, <code>domainStable_forward</code> were in
+ambient <code>QOU.AppendixSurreals</code>, but referenced as <code>QCollatz.inDomain</code> /
+<code>QCollatz.domainStable</code> (and so named in a sibling's docstring). Wrapped in
+<code>namespace QCollatz</code>.</li>
+<li><code>collatz_substrate_link.lean</code> — <code>def toSkeinCollatzArith</code> was ambient while
+used as <code>sp.toSkeinCollatzArith</code>; the very next declaration already called
+itself <code>SubstrateParameter.toSkeinCollatzArith_q</code>. Qualified the def.</li>
+</ol>
+<h2>Method note — do not trust the olean cache for a red-file diagnosis</h2>
+<p>A "red on main" call made against the restored cache is unsound: the cache is
+a month-old snapshot, so a stale dep produces <code>Invalid field</code> / <code>Function expected</code> errors that look exactly like real upstream drift. <strong>Rebuild the
+whole cone from source before declaring any file red.</strong> Three of the four
+symptoms here were cache artifacts.</p>
+<h2>Resolution</h2>
+<p>Fixed; all 15 modules in the consumer union cone build lean-direct, <code>sorry=0</code>.
+<code>SkeinNPEncoding</code> — un-machine-checkable during PR #4687 — now verifies.</p>
+
+</section>
+</body>
+</html>

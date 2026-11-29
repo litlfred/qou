@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph (qou-d4kh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d4kh",
+  "dcterms:title": "EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice & Part I Reading-Order Anachronisms Across Monograph",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T08:34:29Z",
+  "dcterms:modified": "2026-11-20T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d4kh--epic-drain-fourth-wall-lean-leaks-firstsecond-pers.md"
+  },
+  "dcterms:description": "## Overview & Motivation\n\nOwner audit of Chapter 1 (`folio/quantum-observable-universe/quantum-universes/`) and Chapter 2 (`quantum-observable-universes/`) exposed four classes of fourth-wall, voice, and reading-order leaks that slipped past `folio/pipeline/paper-commentary-audit.ts` and `cat-harness-tools/pipeline/qa-checkers-voice.ts`:\n\n- **Reproducible Scanner:** `computations/audits/monograph_lean_and_voice_leak_audit.py`\n- **Machine-Counted Witness:** `computations/audits/monograph-lean-and-voice-leak-audit.witness.json` (`q0Anchor: \"independent\"`, `0` float64)\n- **Parent Milestone:** `qou-lpep` (*Exposition and paper*)\n- **Cross-Linked Sibling Epics / Beans:** `qou-mub3` (*Exposition drain and chapter work*), `qou-9iqh` (*Paper voice: remove audit/agent commentary from Ch1-2 + detector*)\n\n---\n\n## Four Leak Classes & Root Causes of Checker Gaps\n\n1. **Class L1 (`lean-prose-mention` — `678` corpus hits; `4` in Ch 1, `3` in Ch 2):**\n   - Explicit prose mentions of `Lean`, `Lean carrier`, `Lean sibling`, `Lean structure`, `Mathlib`, `proved formally`, `formalised in`, `discharges the axiom`.\n   - **Why missed:** `folio/pipeline/paper-commentary-audit.ts` (lines 11–12 & 74) explicitly exempted naming Lean declarations/carriers unless followed within 80 chars by `does not | doesn't | cannot`.\n2. **Class L2 (`lean-ident-in-prose` — `2,540` corpus hits; `10` in Ch 1, `17` in Ch 2):**\n   - Backticked Lean FQNs (`` `QOU.AlgebraicSubstrate.IsQGeneric` ``), `.lean` filenames (`` `SU2EmergenceRankForced.lean` ``), Lean typeclasses/types (`` `CommRing` ``, `` `HochschildZero R A` ``, `` `[Add H]` ``), raw block-ID backticks (`` `def:quantum-universe` ``), and Lean snake/camel declaration names (`` `dimQK0_eq_evDimQ_chernCharacter` ``, `` `su2Character_one` ``, `` `exteriorSquareDim_ne_zero_iff` ``) in narrative `.md` prose where the $\\forall$ badge and `.ts` `lean:` metadata are the sole formalization link.\n   - **Why missed:** `qa-checkers-voice.ts` (`scanProse` line 180, `stripInlineCode` line 572) strips all backticked spans `` `...` `` before scanning.\n3. **Class L3 (`first-second-person` — `1,224` corpus hits; `22` in Ch 1, `67` in Ch 2):**\n   - First-person (`we`, `our`, `us`, `let's`) and second-person (`you`, `your`, `the reader will`) in narrative `.md` prose (e.g. `quantum-universe-axiom-motivation.md:5`, `axiom-independence.md:3`).\n   - **Why missed:** `checkFirstPersonWork` (line 286) only matches work-tracker futures/pasts (`we'll add/fix`, `we should fix`), and `checkScholarlyDefault` (lines 744, 754) only matches `So what we...`, `Now we want...`, or `we proved/showed... above/earlier`.\n4. **Class L4 (`chapter-order-anachronism` in Part I — `86` hits: `64` in Ch 1, `22` in Ch 2):**\n   - **(L4a)** Premature Chapter 1 references to the substrate parameter $q$, quantum integers $[n]_q$, cyclotomic polynomials $\\Phi_d(q)$, Hecke bases/algebras, $\\mathrm{SU}_q(2)$, and `\"past the archimedean wall\"` (e.g. `quantum-universes/quantum-universe.md:28-38`) before $q$ is introduced in Chapter 2 Section 7 (`sec:substrate-parameter`).\n   - **(L4b)** Forward cross-reference links `](#label)` in Chapters 1 and 2 pointing to blocks defined later in monograph reading order (e.g. `[Frobenius–Hopf algebra](#def:frobenius-hopf-substrate)` at `quantum-universe.md:4` pointing to Ch 2 §9).\n\n---\n\n## Corpus-Wide Summary Across All 36 Chapters & Appendices (`3,668` Active `.md` Files)\n\n| # | Chapter / Appendix Directory | MDs | L1 (Lean) | L2 (`` `id` ``) | L3 (we/you) | L4 (Order) | Total |\n|---:|---|---:|---:|---:|---:|---:|---:|\n| 1 | `introduction` | 7 | 5 | 0 | 25 | 0 | **30** |\n| 2 | `quantum-universes` | 62 | 4 | 10 | 22 | 64 | **100** |\n| 3 | `quantum-observable-universes` | 313 | 3 | 17 | 67 | 22 | **109** |\n| 4 | `models-of-qous` | 54 | 0 | 0 | 34 | 0 | **34** |\n| 5 | `lifting-and-descent` | 128 | 3 | 10 | 93 | 0 | **106** |\n| 6 | `braids-and-knots` | 133 | 44 | 53 | 18 | 0 | **115** |\n| 7 | `brings-surface` | 181 | 9 | 68 | 36 | 0 | **113** |\n| 8 | `knots-particles-confinement` | 169 | 8 | 37 | 50 | 0 | **95** |\n| 9 | `eightfold-way` | 19 | 18 | 83 | 2 | 0 | **103** |\n| 10 | `mass-endomorphism` | 133 | 54 | 316 | 87 | 0 | **457** |\n| 11 | `climax-volume-mass` | 61 | 5 | 24 | 22 | 0 | **51** |\n| 12 | `mass-theory` | 825 | 197 | 948 | 78 | 0 | **1223** |\n| 13 | `nuclear-interactions` | 167 | 8 | 27 | 59 | 0 | **94** |\n| 14 | `gravity-spacetime` | 6 | 0 | 0 | 7 | 0 | **7** |\n| 15 | `predicted-spectra` | 305 | 89 | 210 | 123 | 0 | **422** |\n| 16 | `observations` | 261 | 13 | 81 | 91 | 0 | **185** |\n| 17 | `molecular-construction` | 79 | 9 | 24 | 36 | 0 | **69** |\n| 18 | `organic-chemistry` | 27 | 0 | 0 | 8 | 0 | **8** |\n| 19 | `fluid-dynamics` | 110 | 5 | 51 | 42 | 0 | **98** |\n| 20 | `stochastic-mechanics` | 78 | 83 | 135 | 11 | 0 | **229** |\n| 21 | `information-theory` | 178 | 16 | 62 | 101 | 0 | **179** |\n| 22 | `measurement-observation` | 14 | 0 | 0 | 4 | 0 | **4** |\n| 23 | `q-geometric-langlands` | 51 | 1 | 19 | 29 | 0 | **49** |\n| 24 | `glossary` | 31 | 18 | 39 | 12 | 0 | **69** |\n| 25 | `appendix-knot-periodic-table` | 15 | 4 | 15 | 8 | 0 | **27** |\n| 26 | `appendix-knot-operations` | 12 | 0 | 0 | 0 | 0 | **0** |\n| 27 | `appendix-knot-operations-archimedean` | 3 | 0 | 0 | 1 | 0 | **1** |\n| 28 | `appendix-transfer-matrices` | 45 | 0 | 0 | 2 | 0 | **2** |\n| 29 | `appendix-mass-binding-algorithms` | 21 | 7 | 81 | 4 | 0 | **92** |\n| 30 | `appendix-standard-model` | 22 | 11 | 13 | 4 | 0 | **28** |\n| 31 | `appendix-nf-witnesses` | 4 | 0 | 0 | 0 | 0 | **0** |\n| 32 | `appendix-qvalues` | 19 | 4 | 24 | 4 | 0 | **32** |\n| 33 | `appendix-surreals` | 100 | 28 | 102 | 72 | 0 | **202** |\n| 34 | `appendix-surreals-archimedean` | 21 | 3 | 11 | 15 | 0 | **29** |\n| 35 | `index-of-definitions` | 1 | 14 | 3 | 0 | 0 | **17** |\n| 36 | `notation` | 13 | 15 | 77 | 57 | 0 | **149** |\n| — | **TOTAL** | **3,668** | **678** | **2,540** | **1,224** | **86** | **4,528** |\n\n## 2026-11-20 — W14b duplicate (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws)\nA scheduled sibling (W14b) redid options 2/1/5/3 as PRs #8577/#8584/#8585/#8588 without first seeing W14's #8563/#8566/#8567/#8569. All four W14b PRs are withdrawn to draft. Distinct W14b output: Part I L4 fixes and rem:q-generic-ground-ring (#8577); mass-theory '## Lean' restatements (12 sections #8569 leaves) and mass-theory L3 (#8588). Owner comparison and choice: #8526 comment 7042945374, which also flags that the two records of the ruling disagree on option 4. Child beans for the remaining waves: qou-t5iz, qou-a1k9, qou-rfp0, qou-e7ku, qou-qdf6, qou-tztx (counts from the W14b stack; re-measure on W14's). Content inconsistency found: qou-w14g.\n\n## 2026-11-20 16:40 — option 4 approved; W14b drained L3 (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws)\nOwner in the W14b session ~16:00 UTC: \"4 y approved\". PR #8607 (stacked on #8569): L3 1107 -> 7 outside Ch 1-2 (7 = verbatim Einstein/Heisenberg/Wigner quotations, kept); Ch 1-2 L3 already 0 on main via #8577. Merged earlier today from W14b: #8577, #8584, #8585. #8588 closed as superseded. L3 counts in child beans qou-a1k9/rfp0/e7ku/qdf6 are now covered by #8607; their L1/L2 remain (W14 #8569 owns option 3)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-d4kh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d4kh--epic-drain-fourth-wall-lean-leaks-firstsecond-pers.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-d4kh--epic-drain-fourth-wall-lean-leaks-firstsecond-pers.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-d4kh</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>epic</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-lpep/">Exposition &amp; paper</a> <code>qou-lpep</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td><ul><li><a href="../qou-9aar/">V1 [QA Checkers &amp; Claude QA Gate]: Tighten paper-commentary-audit.ts, qa-checkers-voice.ts &amp; claude-redteam-and-qa.ts for L1-L4 Leaks</a> <code>qou-9aar</code></li><li><a href="../qou-a1k9/">W14 wave 2: mass chapters (predicted-spectra, mass-endomorphism, stochastic-mechanics, climax-volume-mass, appendix-mass-binding-algorithms)</a> <code>qou-a1k9</code></li><li><a href="../qou-e7ku/">W14 wave 4: appendices and back matter (appendix-surreals, appendix-surreals-archimedean, appendix-knot-periodic-table, appendix-standard-model, appendix-qvalues, appendix-knot-operations, appendix-transfer-matrices, appendix-knot-operations-archimedean, notation, glossary, index-of-definitions)</a> <code>qou-e7ku</code></li><li><a href="../qou-fa1x/">folio-assistant: generate-index.ts — drop the Lean column from the definition index (patch from qou #8717)</a> <code>qou-fa1x</code></li><li><a href="../qou-ig2d/">V0 [Owner Ruling 2026-11-19]: Defer Wedderburn Semisimplicity Past QOU to Ch 5 (SemisimpleBlockData) &amp; Move def:frobenius-hopf-substrate to Ch 1</a> <code>qou-ig2d</code></li><li><a href="../qou-qdf6/">W14 wave 5: small chapters (molecular-construction, q-geometric-langlands, models-of-qous, introduction, organic-chemistry, gravity-spacetime, measurement-observation)</a> <code>qou-qdf6</code></li><li><a href="../qou-rfp0/">W14 wave 3: physics chapters (information-theory, observations, lifting-and-descent, knots-particles-confinement, nuclear-interactions, fluid-dynamics, brings-surface, braids-and-knots, eightfold-way)</a> <code>qou-rfp0</code></li><li><a href="../qou-t5iz/">W14 wave 1b: mass-theory remainder (L1 162, L2 677)</a> <code>qou-t5iz</code></li><li><a href="../qou-tztx/">W14 step-1 residue: 79 raw-label link texts the script skipped</a> <code>qou-tztx</code></li><li><a href="../qou-w14g/">GAP: prf:quantum-universe-exists says Rep(SU(2)) establishes existence; ex:quantum-universe-su2 says it satisfies only axioms 2-4</a> <code>qou-w14g</code></li><li><a href="../qou-x4nh/">V2 [Part I Foundations Drain]: Fix All L1-L4 Lean, Voice &amp; Anachronism Leaks in Ch 1 (quantum-universes) &amp; Ch 2 (quantum-observable-universes)</a> <code>qou-x4nh</code></li><li><a href="../qou-ycjd/">V3 [Part II-IV &amp; Appendices Drain]: Drain Corpus-Wide L1 (671), L2 (2,513) &amp; L3 (1,135) Fourth-Wall &amp; Voice Leaks Outside Ch 1-2</a> <code>qou-ycjd</code></li></ul></td></tr>
+<tr><th scope="row">Created</th><td>2026-11-19T08:34:29Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-20T16:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Overview &#x26; Motivation</h2>
+<p>Owner audit of Chapter 1 (<code>folio/quantum-observable-universe/quantum-universes/</code>) and Chapter 2 (<code>quantum-observable-universes/</code>) exposed four classes of fourth-wall, voice, and reading-order leaks that slipped past <code>folio/pipeline/paper-commentary-audit.ts</code> and <code>cat-harness-tools/pipeline/qa-checkers-voice.ts</code>:</p>
+<ul>
+<li><strong>Reproducible Scanner:</strong> <code>computations/audits/monograph_lean_and_voice_leak_audit.py</code></li>
+<li><strong>Machine-Counted Witness:</strong> <code>computations/audits/monograph-lean-and-voice-leak-audit.witness.json</code> (<code>q0Anchor: "independent"</code>, <code>0</code> float64)</li>
+<li><strong>Parent Milestone:</strong> <code>qou-lpep</code> (<em>Exposition and paper</em>)</li>
+<li><strong>Cross-Linked Sibling Epics / Beans:</strong> <code>qou-mub3</code> (<em>Exposition drain and chapter work</em>), <code>qou-9iqh</code> (<em>Paper voice: remove audit/agent commentary from Ch1-2 + detector</em>)</li>
+</ul>
+<hr>
+<h2>Four Leak Classes &#x26; Root Causes of Checker Gaps</h2>
+<ol>
+<li><strong>Class L1 (<code>lean-prose-mention</code> — <code>678</code> corpus hits; <code>4</code> in Ch 1, <code>3</code> in Ch 2):</strong>
+<ul>
+<li>Explicit prose mentions of <code>Lean</code>, <code>Lean carrier</code>, <code>Lean sibling</code>, <code>Lean structure</code>, <code>Mathlib</code>, <code>proved formally</code>, <code>formalised in</code>, <code>discharges the axiom</code>.</li>
+<li><strong>Why missed:</strong> <code>folio/pipeline/paper-commentary-audit.ts</code> (lines 11–12 &#x26; 74) explicitly exempted naming Lean declarations/carriers unless followed within 80 chars by <code>does not | doesn't | cannot</code>.</li>
+</ul>
+</li>
+<li><strong>Class L2 (<code>lean-ident-in-prose</code> — <code>2,540</code> corpus hits; <code>10</code> in Ch 1, <code>17</code> in Ch 2):</strong>
+<ul>
+<li>Backticked Lean FQNs (<code>`QOU.AlgebraicSubstrate.IsQGeneric`</code>), <code>.lean</code> filenames (<code>`SU2EmergenceRankForced.lean`</code>), Lean typeclasses/types (<code>`CommRing`</code>, <code>`HochschildZero R A`</code>, <code>`[Add H]`</code>), raw block-ID backticks (<code>`def:quantum-universe`</code>), and Lean snake/camel declaration names (<code>`dimQK0_eq_evDimQ_chernCharacter`</code>, <code>`su2Character_one`</code>, <code>`exteriorSquareDim_ne_zero_iff`</code>) in narrative <code>.md</code> prose where the $\forall$ badge and <code>.ts</code> <code>lean:</code> metadata are the sole formalization link.</li>
+<li><strong>Why missed:</strong> <code>qa-checkers-voice.ts</code> (<code>scanProse</code> line 180, <code>stripInlineCode</code> line 572) strips all backticked spans <code>`...`</code> before scanning.</li>
+</ul>
+</li>
+<li><strong>Class L3 (<code>first-second-person</code> — <code>1,224</code> corpus hits; <code>22</code> in Ch 1, <code>67</code> in Ch 2):</strong>
+<ul>
+<li>First-person (<code>we</code>, <code>our</code>, <code>us</code>, <code>let's</code>) and second-person (<code>you</code>, <code>your</code>, <code>the reader will</code>) in narrative <code>.md</code> prose (e.g. <code>quantum-universe-axiom-motivation.md:5</code>, <code>axiom-independence.md:3</code>).</li>
+<li><strong>Why missed:</strong> <code>checkFirstPersonWork</code> (line 286) only matches work-tracker futures/pasts (<code>we'll add/fix</code>, <code>we should fix</code>), and <code>checkScholarlyDefault</code> (lines 744, 754) only matches <code>So what we...</code>, <code>Now we want...</code>, or <code>we proved/showed... above/earlier</code>.</li>
+</ul>
+</li>
+<li><strong>Class L4 (<code>chapter-order-anachronism</code> in Part I — <code>86</code> hits: <code>64</code> in Ch 1, <code>22</code> in Ch 2):</strong>
+<ul>
+<li><strong>(L4a)</strong> Premature Chapter 1 references to the substrate parameter $q$, quantum integers $[n]_q$, cyclotomic polynomials $\Phi_d(q)$, Hecke bases/algebras, $\mathrm{SU}_q(2)$, and <code>"past the archimedean wall"</code> (e.g. <code>quantum-universes/quantum-universe.md:28-38</code>) before $q$ is introduced in Chapter 2 Section 7 (<code>sec:substrate-parameter</code>).</li>
+<li><strong>(L4b)</strong> Forward cross-reference links <code>](#label)</code> in Chapters 1 and 2 pointing to blocks defined later in monograph reading order (e.g. <code>[Frobenius–Hopf algebra](#def:frobenius-hopf-substrate)</code> at <code>quantum-universe.md:4</code> pointing to Ch 2 §9).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>Corpus-Wide Summary Across All 36 Chapters &#x26; Appendices (<code>3,668</code> Active <code>.md</code> Files)</h2>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th>Chapter / Appendix Directory</th>
+<th align="right">MDs</th>
+<th align="right">L1 (Lean)</th>
+<th align="right">L2 (<code>`id`</code>)</th>
+<th align="right">L3 (we/you)</th>
+<th align="right">L4 (Order)</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td><code>introduction</code></td>
+<td align="right">7</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="right">25</td>
+<td align="right">0</td>
+<td align="right"><strong>30</strong></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><code>quantum-universes</code></td>
+<td align="right">62</td>
+<td align="right">4</td>
+<td align="right">10</td>
+<td align="right">22</td>
+<td align="right">64</td>
+<td align="right"><strong>100</strong></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><code>quantum-observable-universes</code></td>
+<td align="right">313</td>
+<td align="right">3</td>
+<td align="right">17</td>
+<td align="right">67</td>
+<td align="right">22</td>
+<td align="right"><strong>109</strong></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><code>models-of-qous</code></td>
+<td align="right">54</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">34</td>
+<td align="right">0</td>
+<td align="right"><strong>34</strong></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><code>lifting-and-descent</code></td>
+<td align="right">128</td>
+<td align="right">3</td>
+<td align="right">10</td>
+<td align="right">93</td>
+<td align="right">0</td>
+<td align="right"><strong>106</strong></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><code>braids-and-knots</code></td>
+<td align="right">133</td>
+<td align="right">44</td>
+<td align="right">53</td>
+<td align="right">18</td>
+<td align="right">0</td>
+<td align="right"><strong>115</strong></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><code>brings-surface</code></td>
+<td align="right">181</td>
+<td align="right">9</td>
+<td align="right">68</td>
+<td align="right">36</td>
+<td align="right">0</td>
+<td align="right"><strong>113</strong></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><code>knots-particles-confinement</code></td>
+<td align="right">169</td>
+<td align="right">8</td>
+<td align="right">37</td>
+<td align="right">50</td>
+<td align="right">0</td>
+<td align="right"><strong>95</strong></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><code>eightfold-way</code></td>
+<td align="right">19</td>
+<td align="right">18</td>
+<td align="right">83</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right"><strong>103</strong></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><code>mass-endomorphism</code></td>
+<td align="right">133</td>
+<td align="right">54</td>
+<td align="right">316</td>
+<td align="right">87</td>
+<td align="right">0</td>
+<td align="right"><strong>457</strong></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><code>climax-volume-mass</code></td>
+<td align="right">61</td>
+<td align="right">5</td>
+<td align="right">24</td>
+<td align="right">22</td>
+<td align="right">0</td>
+<td align="right"><strong>51</strong></td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><code>mass-theory</code></td>
+<td align="right">825</td>
+<td align="right">197</td>
+<td align="right">948</td>
+<td align="right">78</td>
+<td align="right">0</td>
+<td align="right"><strong>1223</strong></td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><code>nuclear-interactions</code></td>
+<td align="right">167</td>
+<td align="right">8</td>
+<td align="right">27</td>
+<td align="right">59</td>
+<td align="right">0</td>
+<td align="right"><strong>94</strong></td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><code>gravity-spacetime</code></td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right"><strong>7</strong></td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><code>predicted-spectra</code></td>
+<td align="right">305</td>
+<td align="right">89</td>
+<td align="right">210</td>
+<td align="right">123</td>
+<td align="right">0</td>
+<td align="right"><strong>422</strong></td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><code>observations</code></td>
+<td align="right">261</td>
+<td align="right">13</td>
+<td align="right">81</td>
+<td align="right">91</td>
+<td align="right">0</td>
+<td align="right"><strong>185</strong></td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><code>molecular-construction</code></td>
+<td align="right">79</td>
+<td align="right">9</td>
+<td align="right">24</td>
+<td align="right">36</td>
+<td align="right">0</td>
+<td align="right"><strong>69</strong></td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><code>organic-chemistry</code></td>
+<td align="right">27</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8</td>
+<td align="right">0</td>
+<td align="right"><strong>8</strong></td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><code>fluid-dynamics</code></td>
+<td align="right">110</td>
+<td align="right">5</td>
+<td align="right">51</td>
+<td align="right">42</td>
+<td align="right">0</td>
+<td align="right"><strong>98</strong></td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><code>stochastic-mechanics</code></td>
+<td align="right">78</td>
+<td align="right">83</td>
+<td align="right">135</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="right"><strong>229</strong></td>
+</tr>
+<tr>
+<td align="right">21</td>
+<td><code>information-theory</code></td>
+<td align="right">178</td>
+<td align="right">16</td>
+<td align="right">62</td>
+<td align="right">101</td>
+<td align="right">0</td>
+<td align="right"><strong>179</strong></td>
+</tr>
+<tr>
+<td align="right">22</td>
+<td><code>measurement-observation</code></td>
+<td align="right">14</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right"><strong>4</strong></td>
+</tr>
+<tr>
+<td align="right">23</td>
+<td><code>q-geometric-langlands</code></td>
+<td align="right">51</td>
+<td align="right">1</td>
+<td align="right">19</td>
+<td align="right">29</td>
+<td align="right">0</td>
+<td align="right"><strong>49</strong></td>
+</tr>
+<tr>
+<td align="right">24</td>
+<td><code>glossary</code></td>
+<td align="right">31</td>
+<td align="right">18</td>
+<td align="right">39</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right"><strong>69</strong></td>
+</tr>
+<tr>
+<td align="right">25</td>
+<td><code>appendix-knot-periodic-table</code></td>
+<td align="right">15</td>
+<td align="right">4</td>
+<td align="right">15</td>
+<td align="right">8</td>
+<td align="right">0</td>
+<td align="right"><strong>27</strong></td>
+</tr>
+<tr>
+<td align="right">26</td>
+<td><code>appendix-knot-operations</code></td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td align="right">27</td>
+<td><code>appendix-knot-operations-archimedean</code></td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right"><strong>1</strong></td>
+</tr>
+<tr>
+<td align="right">28</td>
+<td><code>appendix-transfer-matrices</code></td>
+<td align="right">45</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right"><strong>2</strong></td>
+</tr>
+<tr>
+<td align="right">29</td>
+<td><code>appendix-mass-binding-algorithms</code></td>
+<td align="right">21</td>
+<td align="right">7</td>
+<td align="right">81</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right"><strong>92</strong></td>
+</tr>
+<tr>
+<td align="right">30</td>
+<td><code>appendix-standard-model</code></td>
+<td align="right">22</td>
+<td align="right">11</td>
+<td align="right">13</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right"><strong>28</strong></td>
+</tr>
+<tr>
+<td align="right">31</td>
+<td><code>appendix-nf-witnesses</code></td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td align="right">32</td>
+<td><code>appendix-qvalues</code></td>
+<td align="right">19</td>
+<td align="right">4</td>
+<td align="right">24</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right"><strong>32</strong></td>
+</tr>
+<tr>
+<td align="right">33</td>
+<td><code>appendix-surreals</code></td>
+<td align="right">100</td>
+<td align="right">28</td>
+<td align="right">102</td>
+<td align="right">72</td>
+<td align="right">0</td>
+<td align="right"><strong>202</strong></td>
+</tr>
+<tr>
+<td align="right">34</td>
+<td><code>appendix-surreals-archimedean</code></td>
+<td align="right">21</td>
+<td align="right">3</td>
+<td align="right">11</td>
+<td align="right">15</td>
+<td align="right">0</td>
+<td align="right"><strong>29</strong></td>
+</tr>
+<tr>
+<td align="right">35</td>
+<td><code>index-of-definitions</code></td>
+<td align="right">1</td>
+<td align="right">14</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right"><strong>17</strong></td>
+</tr>
+<tr>
+<td align="right">36</td>
+<td><code>notation</code></td>
+<td align="right">13</td>
+<td align="right">15</td>
+<td align="right">77</td>
+<td align="right">57</td>
+<td align="right">0</td>
+<td align="right"><strong>149</strong></td>
+</tr>
+<tr>
+<td align="right">—</td>
+<td><strong>TOTAL</strong></td>
+<td align="right"><strong>3,668</strong></td>
+<td align="right"><strong>678</strong></td>
+<td align="right"><strong>2,540</strong></td>
+<td align="right"><strong>1,224</strong></td>
+<td align="right"><strong>86</strong></td>
+<td align="right"><strong>4,528</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>2026-11-20 — W14b duplicate (<a href="https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws">https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws</a>)</h2>
+<p>A scheduled sibling (W14b) redid options 2/1/5/3 as PRs #8577/#8584/#8585/#8588 without first seeing W14's #8563/#8566/#8567/#8569. All four W14b PRs are withdrawn to draft. Distinct W14b output: Part I L4 fixes and rem:q-generic-ground-ring (#8577); mass-theory '## Lean' restatements (12 sections #8569 leaves) and mass-theory L3 (#8588). Owner comparison and choice: #8526 comment 7042945374, which also flags that the two records of the ruling disagree on option 4. Child beans for the remaining waves: qou-t5iz, qou-a1k9, qou-rfp0, qou-e7ku, qou-qdf6, qou-tztx (counts from the W14b stack; re-measure on W14's). Content inconsistency found: qou-w14g.</p>
+<h2>2026-11-20 16:40 — option 4 approved; W14b drained L3 (<a href="https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws">https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws</a>)</h2>
+<p>Owner in the W14b session ~16:00 UTC: "4 y approved". PR #8607 (stacked on #8569): L3 1107 -> 7 outside Ch 1-2 (7 = verbatim Einstein/Heisenberg/Wigner quotations, kept); Ch 1-2 L3 already 0 on main via #8577. Merged earlier today from W14b: #8577, #8584, #8585. #8588 closed as superseded. L3 counts in child beans qou-a1k9/rfp0/e7ku/qdf6 are now covered by #8607; their L1/L2 remain (W14 #8569 owns option 3).</p>
+
+</section>
+</body>
+</html>

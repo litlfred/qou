@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP (arc successor to qou-bbsy): derive A_omega = 3 structurally. W3 certified A_omega is the Stokes SYMMETRY CONSTANT (S12+S21 = 3*S11, exact q-series identity, Lean StokesSymmetryConstant). Deriving the integer 3 from the categorical drivers is open. TWO competing structural candidates, both fitting 4_1, SHARPLY SPLIT on 5_2 -- a clean discriminating test: (A) |disc(trace field)|: 4_1 -&gt; |-3| = 3 (Lean-proved in CuspShapeBarParity: (barOdd omega)^2 = -3); 5_2 -&gt; |-23| = 23 (Lean-proved in FiveTwoSaddleCurve: cubic y^3-2y^2+3y-1, disc -23). (B) |middle coefficient of the Alexander polynomial|: Delta_41 = -t + 3 - 1/t -&gt; 3; Delta_52 = 2t - 3 + 2/t -&gt; 3. So A predicts 23 for 5_2 and B predicts 3. TEST: compute the 5_2 Stokes symmetry constant c in S12 + S21 = c*S11 from GGM 2012.00062 section 6 (corpus already has 5_2 Stokes work: qbeta-5two-stokes-barodd-index, qbeta-5two-stokes-population-bridge, fivetwo_saddle_values). c = 23 confirms A; c = 3 confirms B; anything else kills both. NOTE the guard discipline: 5_2 entry series are pre-asymptotic below ~q-order 1200 at the substrate -- use a multi-cut ladder, diff &gt;= 1 means ZERO digits. Anti-fit: this is a structural identification test with a falsifiable prediction, NOT a fit; if neither matches, report the negative. (qou-l15q)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l15q",
+  "dcterms:title": "GAP (arc successor to qou-bbsy): derive A_omega = 3 structurally. W3 certified A_omega is the Stokes SYMMETRY CONSTANT (S12+S21 = 3*S11, exact q-series identity, Lean StokesSymmetryConstant). Deriving the integer 3 from the categorical drivers is open. TWO competing structural candidates, both fitting 4_1, SHARPLY SPLIT on 5_2 -- a clean discriminating test: (A) |disc(trace field)|: 4_1 -> |-3| = 3 (Lean-proved in CuspShapeBarParity: (barOdd omega)^2 = -3); 5_2 -> |-23| = 23 (Lean-proved in FiveTwoSaddleCurve: cubic y^3-2y^2+3y-1, disc -23). (B) |middle coefficient of the Alexander polynomial|: Delta_41 = -t + 3 - 1/t -> 3; Delta_52 = 2t - 3 + 2/t -> 3. So A predicts 23 for 5_2 and B predicts 3. TEST: compute the 5_2 Stokes symmetry constant c in S12 + S21 = c*S11 from GGM 2012.00062 section 6 (corpus already has 5_2 Stokes work: qbeta-5two-stokes-barodd-index, qbeta-5two-stokes-population-bridge, fivetwo_saddle_values). c = 23 confirms A; c = 3 confirms B; anything else kills both. NOTE the guard discipline: 5_2 entry series are pre-asymptotic below ~q-order 1200 at the substrate -- use a multi-cut ladder, diff >= 1 means ZERO digits. Anti-fit: this is a structural identification test with a falsifiable prediction, NOT a fit; if neither matches, report the negative.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T20:20:55Z",
+  "dcterms:modified": "2026-11-29T10:23:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l15q--gap-arc-successor-to-qou-bbsy-derive-a-omega-3-str.md"
+  },
+  "dcterms:description": "## 2026-08-01 TEST RE-SCOPED before running (corpus read first)\n\nThe 4_1 -> 5_2 test as designed is ILL-POSED. The corpus already carries\nthe 5_2 Stokes machinery (qbeta_5two_stokes_barodd_index_probe.py, GGM\nsection 6): the 5_2 Stokes matrix is **3x3**, q->0 limit\n[[1,4,0],[0,1,0],[-3,-9,1]] (eq 100a), with THREE off-diagonal integers\n(4, -3, -9) -- versus 4_1s 2x2 [[1,3],[0,1]] with ONE (3). Rank tracks the\ntrace-field degree (4_1 quadratic, 5_2 cubic). So:\n\n  * there is no single 5_2 Stokes constant to compare against 23 or 3;\n  * the symmetry eq (65) that gave the 4_1 identity is a rank-2 statement\n    with no 3x3 analogue -- GGMs 5_2 structural relation is the inversion\n    S+^T S- = 1, which constrains a matrix PAIR, not an integer.\n\n23 does not appear among {4,-3,-9}, but that is NOT a refutation of\ncandidate A (the predicted quantity is undefined here). 3 does appear as\n|-3|, but that is NOT support for candidate B -- picking one of three\nintegers post hoc is numerology. Both candidates remain UNTESTED.\n\nNEXT (recommended, route 3 of the scope note): re-run the same falsifiable\ntest on a different RANK-2 knot -- quadratic trace field, so the Stokes\nconstant is well-defined exactly as for 4_1 -- chosen so that\n|disc| != |Alexander middle coeff| and the candidates still separate.\nCheapest well-posed route; does not require closing the rank>2 channel gap.\n\nScope note: docs/scope/2026-08-01-aomega-three-test-illposed.md\n\n## 2026-08-01 ADDENDUM: route 3 (another rank-2 knot) is ALSO blocked\n\nRank 2 = quadratic imaginary invariant trace field. For knots in S^3 that is\nessentially 4_1 alone: Reid (1991), 4_1 is the unique arithmetic hyperbolic\nknot -- already cited in-corpus (hyperbolic-volume-transcendence.md,\nthree-knot-jet-order-independence.md). Strictly Reid gives arithmetic => 4_1,\nand quadratic-imaginary => arithmetic needs integral traces, so it is NOT a\ntheorem that no second rank-2 knot exists -- but NO KNOWN CANDIDATE exists in\nthe corpus or the standard census. Route 3 has nothing to run on. Recorded as\nno-known-candidate, not as a proved exclusion.\n\nAvailable at rank 2 are LINKS, not knots: Whitehead and Borromean, both with\ninvariant trace field Q(i), |disc| = 4, both already in corpus compute\n(2026-07-26-whitehead-vc-verification-and-p-exponent.md / #4400;\nborromean_3d_index.py). Candidate A predicts 4 for each.\n\nBUT that test degrades to ONE-SIDED and must not be sold as more:\n  1. Candidate B is INAPPLICABLE -- links have multivariable Alexander\n     polynomials, so \"the middle coefficient\" needs an extra choice. The test\n     therefore cannot adjudicate A vs B, which was the entire point.\n  2. Rank-2-ness of their Stokes matrices is PLAUSIBLE BUT UNVERIFIED (rank is\n     the number of boundary-parabolic reps, not directly the field degree).\n  3. A \"4\" is CONFOUNDED: 5_2's q->0 integers already contain a 4, and small\n     integers recur; support for A would need the coincidence controlled.\n\nRECOMMENDATION: do NOT run the link test as an adjudicator. The arc needs the\nprincipled route first -- derive WHICH matrix element the T5 A_omega is (the\nsame channel gap #4447 recorded on the 4_1 side, where A_omega is sigma1sigma2\nbut the proven x-refinement is sigma1sigma1). That would define the rank-3\ngeneralization and re-open 5_2, which is the better test anyway.\n\nSTATUS: \"why 3\" has NO cheap well-posed test. The arc is blocked on a\nDERIVATION, not on compute. Scope note:\ndocs/scope/2026-08-01-aomega-three-test-illposed.md (Addendum).\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** disc\n\nEvidence: The rank-2 identity is a tautology (finding 2). The bean body omits commit `9f527376a9` (2026-08-01). That commit found the rank-3 transcription is not constant (1.56–4.08) and that both candidates (\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## 2026-11-17 — Round 52 formalization & probe witness (PR #8236, status: in-progress)\n\n- [x] PR #8236 (`62b8fce5d1e824cf9dd59a1d9845d15631382086`): formalized `candidate_a_vs_b_degeneracy_and_fivetwo_split` and `stokes_rank_two_vs_rank_three_entry_count` in `QOU/QBeta/StokesDiagonalVsOffDiagonalAndCrossKnotSplit.lean` (`0 sorry`, `0 axiom`, `0 vacuity`), proving Candidate A (`|disc|`) and Candidate B (`|Delta middle coeff|`) coincide at `4_1` (`3 = 3`) and split by `20` at `5_2` (`23 != 3`), with `23` absent from `5_2` off-diagonal Stokes entries.\n- [ ] Awaiting Merge Manager integration and owner review (kept `in-progress` per no-unilateral-closure policy).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-l15q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP (arc successor to qou-bbsy): derive A_omega = 3 structurally. W3 certified A_omega is the Stokes SYMMETRY CONSTANT (S12+S21 = 3*S11, exact q-series identity, Lean StokesSymmetryConstant). Deriving the integer 3 from the categorical drivers is open. TWO competing structural candidates, both fitting 4_1, SHARPLY SPLIT on 5_2 -- a clean discriminating test: (A) |disc(trace field)|: 4_1 -&gt; |-3| = 3 (Lean-proved in CuspShapeBarParity: (barOdd omega)^2 = -3); 5_2 -&gt; |-23| = 23 (Lean-proved in FiveTwoSaddleCurve: cubic y^3-2y^2+3y-1, disc -23). (B) |middle coefficient of the Alexander polynomial|: Delta_41 = -t + 3 - 1/t -&gt; 3; Delta_52 = 2t - 3 + 2/t -&gt; 3. So A predicts 23 for 5_2 and B predicts 3. TEST: compute the 5_2 Stokes symmetry constant c in S12 + S21 = c*S11 from GGM 2012.00062 section 6 (corpus already has 5_2 Stokes work: qbeta-5two-stokes-barodd-index, qbeta-5two-stokes-population-bridge, fivetwo_saddle_values). c = 23 confirms A; c = 3 confirms B; anything else kills both. NOTE the guard discipline: 5_2 entry series are pre-asymptotic below ~q-order 1200 at the substrate -- use a multi-cut ladder, diff &gt;= 1 means ZERO digits. Anti-fit: this is a structural identification test with a falsifiable prediction, NOT a fit; if neither matches, report the negative.</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l15q--gap-arc-successor-to-qou-bbsy-derive-a-omega-3-str.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-l15q--gap-arc-successor-to-qou-bbsy-derive-a-omega-3-str.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-l15q</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-01T20:20:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:23:41Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>2026-08-01 TEST RE-SCOPED before running (corpus read first)</h2>
+<p>The 4_1 -> 5_2 test as designed is ILL-POSED. The corpus already carries
+the 5_2 Stokes machinery (qbeta_5two_stokes_barodd_index_probe.py, GGM
+section 6): the 5_2 Stokes matrix is <strong>3x3</strong>, q->0 limit
+[[1,4,0],[0,1,0],[-3,-9,1]] (eq 100a), with THREE off-diagonal integers
+(4, -3, -9) -- versus 4_1s 2x2 [[1,3],[0,1]] with ONE (3). Rank tracks the
+trace-field degree (4_1 quadratic, 5_2 cubic). So:</p>
+<ul>
+<li>there is no single 5_2 Stokes constant to compare against 23 or 3;</li>
+<li>the symmetry eq (65) that gave the 4_1 identity is a rank-2 statement
+with no 3x3 analogue -- GGMs 5_2 structural relation is the inversion
+S+^T S- = 1, which constrains a matrix PAIR, not an integer.</li>
+</ul>
+<p>23 does not appear among {4,-3,-9}, but that is NOT a refutation of
+candidate A (the predicted quantity is undefined here). 3 does appear as
+|-3|, but that is NOT support for candidate B -- picking one of three
+integers post hoc is numerology. Both candidates remain UNTESTED.</p>
+<p>NEXT (recommended, route 3 of the scope note): re-run the same falsifiable
+test on a different RANK-2 knot -- quadratic trace field, so the Stokes
+constant is well-defined exactly as for 4_1 -- chosen so that
+|disc| != |Alexander middle coeff| and the candidates still separate.
+Cheapest well-posed route; does not require closing the rank>2 channel gap.</p>
+<p>Scope note: docs/scope/2026-08-01-aomega-three-test-illposed.md</p>
+<h2>2026-08-01 ADDENDUM: route 3 (another rank-2 knot) is ALSO blocked</h2>
+<p>Rank 2 = quadratic imaginary invariant trace field. For knots in S^3 that is
+essentially 4_1 alone: Reid (1991), 4_1 is the unique arithmetic hyperbolic
+knot -- already cited in-corpus (hyperbolic-volume-transcendence.md,
+three-knot-jet-order-independence.md). Strictly Reid gives arithmetic => 4_1,
+and quadratic-imaginary => arithmetic needs integral traces, so it is NOT a
+theorem that no second rank-2 knot exists -- but NO KNOWN CANDIDATE exists in
+the corpus or the standard census. Route 3 has nothing to run on. Recorded as
+no-known-candidate, not as a proved exclusion.</p>
+<p>Available at rank 2 are LINKS, not knots: Whitehead and Borromean, both with
+invariant trace field Q(i), |disc| = 4, both already in corpus compute
+(2026-07-26-whitehead-vc-verification-and-p-exponent.md / #4400;
+borromean_3d_index.py). Candidate A predicts 4 for each.</p>
+<p>BUT that test degrades to ONE-SIDED and must not be sold as more:</p>
+<ol>
+<li>Candidate B is INAPPLICABLE -- links have multivariable Alexander
+polynomials, so "the middle coefficient" needs an extra choice. The test
+therefore cannot adjudicate A vs B, which was the entire point.</li>
+<li>Rank-2-ness of their Stokes matrices is PLAUSIBLE BUT UNVERIFIED (rank is
+the number of boundary-parabolic reps, not directly the field degree).</li>
+<li>A "4" is CONFOUNDED: 5_2's q->0 integers already contain a 4, and small
+integers recur; support for A would need the coincidence controlled.</li>
+</ol>
+<p>RECOMMENDATION: do NOT run the link test as an adjudicator. The arc needs the
+principled route first -- derive WHICH matrix element the T5 A_omega is (the
+same channel gap #4447 recorded on the 4_1 side, where A_omega is sigma1sigma2
+but the proven x-refinement is sigma1sigma1). That would define the rank-3
+generalization and re-open 5_2, which is the better test anyway.</p>
+<p>STATUS: "why 3" has NO cheap well-posed test. The arc is blocked on a
+DERIVATION, not on compute. Scope note:
+docs/scope/2026-08-01-aomega-three-test-illposed.md (Addendum).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p><strong>Verdict: OPEN.</strong> disc</p>
+<p>Evidence: The rank-2 identity is a tautology (finding 2). The bean body omits commit <code>9f527376a9</code> (2026-08-01). That commit found the rank-3 transcription is not constant (1.56–4.08) and that both candidates (</p>
+<p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
+Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-17 — Round 52 formalization &#x26; probe witness (PR #8236, status: in-progress)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> PR #8236 (<code>62b8fce5d1e824cf9dd59a1d9845d15631382086</code>): formalized <code>candidate_a_vs_b_degeneracy_and_fivetwo_split</code> and <code>stokes_rank_two_vs_rank_three_entry_count</code> in <code>QOU/QBeta/StokesDiagonalVsOffDiagonalAndCrossKnotSplit.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), proving Candidate A (<code>|disc|</code>) and Candidate B (<code>|Delta middle coeff|</code>) coincide at <code>4_1</code> (<code>3 = 3</code>) and split by <code>20</code> at <code>5_2</code> (<code>23 != 3</code>), with <code>23</code> absent from <code>5_2</code> off-diagonal Stokes entries.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager integration and owner review (kept <code>in-progress</code> per no-unilateral-closure policy).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+</section>
+</body>
+</html>

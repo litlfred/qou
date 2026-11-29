@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUG(q0 triage harness): nonzero exit conflated with CRASH — a failing-assertion producer still writes its artifact (qou-tkp0)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tkp0",
+  "dcterms:title": "BUG(q0 triage harness): nonzero exit conflated with CRASH — a failing-assertion producer still writes its artifact",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T08:33:36Z",
+  "dcterms:modified": "2026-08-23T08:52:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tkp0--bugq0-triage-harness-nonzero-exit-conflated-with-c.md"
+  },
+  "dcterms:description": "RESOLVED. Two fixes to computations/audits/q0_muon_witness_staleness_triage.py.\n\n1. CRASH no longer means \"exited nonzero\". Many producers emit their witness and\n   THEN exit 1 because an assertion inside it failed. Measured:\n   cyclic_intertwiner_verify.py exits 1, writes its artifact, reports\n   PASS=False with max_abs=0.001150426. Calling that CRASH discarded a real\n   staleness answer AND put a false claim in the #5519 PR body — that it\n   \"cannot be regenerated in either PR\". It can. New verdicts: CRASH is now\n   reserved for producing nothing at all; a nonzero exit that still wrote an\n   artifact gets the real staleness verdict with an /ASSERT-FAIL suffix.\n   Reclassified: cyclic_intertwiner_verify -> SUBSTANTIVE/ASSERT-FAIL.\n\n2. `invocation` is now masked, matching scripts/precision-gates.sh (see bean\n   qou-znxr — that divergence is deliberate and correct, not a defect). Needed\n   here for a different reason than the gate's: a witness committed from a bare\n   `python3 <script>` differs from this harness's run on argv ALONE, so without\n   the mask such producers read SUBSTANTIVE for a non-staleness reason.\n   Deliberately NOT masked: scriptHash and engineVersion — real signal.\n\n\nVALIDATION with a concrete case, from the corrected sweep:\ncomputations/audits/muon_pin_three_values_probe.py was SUBSTANTIVE in the\npre-fix sweep and is UNCHANGED in the corrected one. Nothing about the producer\nchanged — it was reading as pre-existing staleness on ARGV ALONE, because its\ncommitted witness was written from a bare `python3 <script>` and the harness runs\nit the same way but the `invocation` field still differed. Without the mask, that\none would have been added to the drain queue and \"fixed\" by regenerating a\nwitness that was never stale.\n\nSo the invocation mask is not cosmetic: it is the difference between a real drain\nlist and one padded with false positives."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-tkp0/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>BUG(q0 triage harness): nonzero exit conflated with CRASH — a failing-assertion producer still writes its artifact</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tkp0--bugq0-triage-harness-nonzero-exit-conflated-with-c.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tkp0--bugq0-triage-harness-nonzero-exit-conflated-with-c.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-tkp0</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-23T08:33:36Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T08:52:37Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>RESOLVED. Two fixes to computations/audits/q0_muon_witness_staleness_triage.py.</p>
+<ol>
+<li>
+<p>CRASH no longer means "exited nonzero". Many producers emit their witness and
+THEN exit 1 because an assertion inside it failed. Measured:
+cyclic_intertwiner_verify.py exits 1, writes its artifact, reports
+PASS=False with max_abs=0.001150426. Calling that CRASH discarded a real
+staleness answer AND put a false claim in the #5519 PR body — that it
+"cannot be regenerated in either PR". It can. New verdicts: CRASH is now
+reserved for producing nothing at all; a nonzero exit that still wrote an
+artifact gets the real staleness verdict with an /ASSERT-FAIL suffix.
+Reclassified: cyclic_intertwiner_verify -> SUBSTANTIVE/ASSERT-FAIL.</p>
+</li>
+<li>
+<p><code>invocation</code> is now masked, matching scripts/precision-gates.sh (see bean
+qou-znxr — that divergence is deliberate and correct, not a defect). Needed
+here for a different reason than the gate's: a witness committed from a bare
+<code>python3 &#x3C;script></code> differs from this harness's run on argv ALONE, so without
+the mask such producers read SUBSTANTIVE for a non-staleness reason.
+Deliberately NOT masked: scriptHash and engineVersion — real signal.</p>
+</li>
+</ol>
+<p>VALIDATION with a concrete case, from the corrected sweep:
+computations/audits/muon_pin_three_values_probe.py was SUBSTANTIVE in the
+pre-fix sweep and is UNCHANGED in the corrected one. Nothing about the producer
+changed — it was reading as pre-existing staleness on ARGV ALONE, because its
+committed witness was written from a bare <code>python3 &#x3C;script></code> and the harness runs
+it the same way but the <code>invocation</code> field still differed. Without the mask, that
+one would have been added to the drain queue and "fixed" by regenerating a
+witness that was never stale.</p>
+<p>So the invocation mask is not cosmetic: it is the difference between a real drain
+list and one padded with false positives.</p>
+
+</section>
+</body>
+</html>

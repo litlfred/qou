@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[TOOLS T7] compute-QA process (precision-gates, staleness-gates, lp-dual, float64, word-provenance, witness-staleness… (qou-4dj1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4dj1",
+  "dcterms:title": "[TOOLS T7] compute-QA process (precision-gates, staleness-gates, lp-dual, float64, word-provenance, witness-staleness…",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:43Z",
+  "dcterms:modified": "2026-10-05T13:38:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k3er/",
+    "dcterms:identifier": "qou-k3er",
+    "dcterms:title": "Migration: computations, witnesses and Tool nodes"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-4rhu/",
+      "dcterms:identifier": "qou-4rhu",
+      "dcterms:title": "S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4dj1--tools-t7.md"
+  },
+  "dcterms:description": "From the TOOLS migration analysis (2026-10-04), story T7. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.\n\n| T7 | `compute-QA` process (precision-gates, staleness-gates, lp-dual, float64, word-provenance, witness-staleness audits as Tools) | each workflow YAML reduced to a dispatch of the process with a `# bpmn-node:` back-reference; gate verdicts identical on `main` before and after; verdict files written to `qa-reports`, not committed | M | T5 |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n2026-10-05 — implemented on claude/tools-t7-compute-qa-2026-10-05. Done-when, item by item:\n1. EACH WORKFLOW REDUCED TO A DISPATCH OF THE PROCESS — done. All 21 gate steps in witness-staleness, lp-dual-gate, probe-float64-gate and word-provenance-gate now run `python3 scripts/compute-qa.py --gate <id>`, each with a `# bpmn-node:` comment naming its activity in processes/tools/compute-qa.bpmn (strict; 5 parallel gate groups, then publish, then verdict). Setup steps (pip, MPFR build, bun, setup-folio-assistant) are unchanged. The LP backend heredoc moved verbatim to scripts/lp-dual-backend-check.py.\n2. GATE VERDICTS IDENTICAL ON MAIN, BEFORE vs AFTER — done. Before: the raw commands in a worktree at origin/main. After: the runner in a worktree at the branch. All 17 no-setup gates have identical exit codes. Output is byte-identical except that 4 gates print the scratch worktree's path in one warning line. The 2 diff gates match on the same file list. lp-dual gates were measured with the job's PYTHONPATH on both sides. Red on main both before and after: q0-anchor-flip, import-time-dps, never-raises-dps, float64-padding, q0-value-drift. Pre-existing, unchanged, and NOT this story's to fix.\n   Not measured locally: lp-dual-backend (needs the MPFR LP binary built) and authors-note-coverage (needs the platform checkout). Their commands are unchanged.\n3. VERDICTS TO qa-reports, NOT COMMITTED — HALF done. Each gate writes test/results/compute-qa/<gate>.json (now gitignored), which is the layout `bun run qa:publish` reads. But qou has NO qa-reports branch, and creating one is story S3 (qou-4rhu), so no workflow publishes yet. Blocked on qou-4rhu.\nTools: 21 compute-qa-<gate> Tools, generated from the runner's table via tool-defs/compute-qa-gates.json (--check-tool-defs). discoverTools(qou) = 227, 0 failures.\nContent parity: no change under computations/, folio/, *.lean or any witness.\nTrap worth knowing: several of these audits WRITE their audit witness files as a side effect. Run them in a worktree (as here) or restore afterwards; never commit what they rewrite.\n\n\n2026-10-05 — publish half: qou now declares qa storage and has the cat/cat-harness/qa-reports branch (#7518, bean qou-4rhu). compute-qa.yml is the one publisher. Verified end to end under pr/7518/<sha>. Done once #7518 merges.\n\n\n2026-10-05 — DONE. #7517 (runner, process, Tools, workflows) and #7518 (qa storage declared, compute-qa.yml as the single publisher, cat/cat-harness/qa-reports branch created and an end-to-end publish verified) are both merged. All three done-when items are met."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-4dj1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>[TOOLS T7] compute-QA process (precision-gates, staleness-gates, lp-dual, float64, word-provenance, witness-staleness…</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4dj1--tools-t7.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4dj1--tools-t7.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-4dj1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>feature</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+<tr><th scope="row">Blocked by</th><td><ul><li><a href="../qou-4rhu/">S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch</a> <code>qou-4rhu</code></li></ul></td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-04T16:35:43Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-05T13:38:18Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>From the TOOLS migration analysis (2026-10-04), story T7. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.</p>
+<p>| T7 | <code>compute-QA</code> process (precision-gates, staleness-gates, lp-dual, float64, word-provenance, witness-staleness audits as Tools) | each workflow YAML reduced to a dispatch of the process with a <code># bpmn-node:</code> back-reference; gate verdicts identical on <code>main</code> before and after; verdict files written to <code>qa-reports</code>, not committed | M | T5 |</p>
+<p>Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.</p>
+<p>2026-10-05 — implemented on claude/tools-t7-compute-qa-2026-10-05. Done-when, item by item:</p>
+<ol>
+<li>EACH WORKFLOW REDUCED TO A DISPATCH OF THE PROCESS — done. All 21 gate steps in witness-staleness, lp-dual-gate, probe-float64-gate and word-provenance-gate now run <code>python3 scripts/compute-qa.py --gate &#x3C;id></code>, each with a <code># bpmn-node:</code> comment naming its activity in processes/tools/compute-qa.bpmn (strict; 5 parallel gate groups, then publish, then verdict). Setup steps (pip, MPFR build, bun, setup-folio-assistant) are unchanged. The LP backend heredoc moved verbatim to scripts/lp-dual-backend-check.py.</li>
+<li>GATE VERDICTS IDENTICAL ON MAIN, BEFORE vs AFTER — done. Before: the raw commands in a worktree at origin/main. After: the runner in a worktree at the branch. All 17 no-setup gates have identical exit codes. Output is byte-identical except that 4 gates print the scratch worktree's path in one warning line. The 2 diff gates match on the same file list. lp-dual gates were measured with the job's PYTHONPATH on both sides. Red on main both before and after: q0-anchor-flip, import-time-dps, never-raises-dps, float64-padding, q0-value-drift. Pre-existing, unchanged, and NOT this story's to fix.
+Not measured locally: lp-dual-backend (needs the MPFR LP binary built) and authors-note-coverage (needs the platform checkout). Their commands are unchanged.</li>
+<li>VERDICTS TO qa-reports, NOT COMMITTED — HALF done. Each gate writes test/results/compute-qa/.json (now gitignored), which is the layout <code>bun run qa:publish</code> reads. But qou has NO qa-reports branch, and creating one is story S3 (qou-4rhu), so no workflow publishes yet. Blocked on qou-4rhu.
+Tools: 21 compute-qa- Tools, generated from the runner's table via tool-defs/compute-qa-gates.json (--check-tool-defs). discoverTools(qou) = 227, 0 failures.
+Content parity: no change under computations/, folio/, *.lean or any witness.
+Trap worth knowing: several of these audits WRITE their audit witness files as a side effect. Run them in a worktree (as here) or restore afterwards; never commit what they rewrite.</li>
+</ol>
+<p>2026-10-05 — publish half: qou now declares qa storage and has the cat/cat-harness/qa-reports branch (#7518, bean qou-4rhu). compute-qa.yml is the one publisher. Verified end to end under pr/7518/. Done once #7518 merges.</p>
+<p>2026-10-05 — DONE. #7517 (runner, process, Tools, workflows) and #7518 (qa storage declared, compute-qa.yml as the single publisher, cat/cat-harness/qa-reports branch created and an end-to-end publish verified) are both merged. All three done-when items are met.</p>
+
+</section>
+</body>
+</html>

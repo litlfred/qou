@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chain-vs-exact-trace check compared writhe-normalised chain to un-normalised trace (FIXED); the 0.4909 MeV/unit-d residual was mislabelled float64 noise (qou-shts)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-shts",
+  "dcterms:title": "chain-vs-exact-trace check compared writhe-normalised chain to un-normalised trace (FIXED); the 0.4909 MeV/unit-d residual was mislabelled float64 noise",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T22:53:20Z",
+  "dcterms:modified": "2026-08-15T22:54:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-shts--chain-vs-exact-trace-check-compared-writhe-normali.md"
+  },
+  "dcterms:description": "## What was wrong, and what it cost\n\n`mass_binding_dashboard` validated its production binding chain against the\nexact p(3A) transfer trace via `chain_resid = |B_sym − B_sym_exact|`. But\n`_bond_type_L` applies the Lean-proved writhe normalisation\n`L_XY → L_XY − (δe/2)·ln(1−h)` (owner directive 2026-08-09,\n`QOU/QBeta/WritheNormalisation.lean`) and `tr_m_atom_zn` does not. So the\ndifference measured that factor rather than the factorisation.\n\nMeasured at 50 dps, `chain − exact`:\n\n| iso | d = N−Z | residual |\n|---|---|---|\n| ²H  | 0  | −0.000338 |\n| ⁴He | 0  | −0.000338 |\n| ³H  | +1 | −0.491214 |\n| ³He | −1 | +0.490539 |\n\n`α·|ln(1−h)|/2 = 0.49087652466781`; the per-bond L discrepancy is\n`|ln(1−h)|/2 = 0.11726677260729`, equal-and-opposite on pp/nn, zero on pn.\nMatches every digit measured. It cancels iff `#pp = #nn` — the N = Z line —\nso the check looked healthy on ²H/⁴He and could never pass on ³H/³He.\n\nThe footnote called it *\"float64 dashboard noise\"* — wrong by ~12 orders of\nmagnitude. Net effect: the ONLY non-circular check on the production binding\nchain was structurally unable to pass off N = Z, and said so in a way that\ninvited ignoring it.\n\n## Fix\n\n`_chain_writhe_shift(Z, N, alpha)` sums the chain's own normalisation over its\nbonds; applied to the trace side. Residual after: `2H 4.4e-16`, `3H 0.0`,\n`3He 8.9e-16`, `4He 0.0`. So the chain closed form **is** the exact trace — what\n`docs/audits/2026-06-16-b-sym-linear-chain-closed-form.md` §1 claimed, and what\nhad silently stopped being true when the writhe normalisation and convention D\nlanded. That audit's ✓ table at ³H/³He is stale; it is not wrong about the\nmathematics, only about the current numbers.\n\n## Two corrections to my own work, recorded\n\n1. **My hyperbola probe's CHECK 1 was circular.** It tried `mbd.b_sym_mev`\n   (does not exist) and silently fell back to rebuilding the same closed form,\n   then reported `4.44e-16` as evidence that \"production B_sym IS the\n   hyperbola\". It compared the expression against itself. Replaced by CHECK 1b\n   against the exact trace (worst `1.78e-15` over ²H/³H/³He/⁴He), which is what\n   licenses reading the no-peak exclusion as a claim about the *exact* object.\n2. **I applied the writhe shift with the wrong sign first**, which doubled the\n   residual (0.49 → 0.98) instead of clearing it. The docstring now records that\n   diagnostic, since the sign is easy to get backwards and the failure mode is\n   distinctive.\n\n## Status\n\nDone, on PR #4973. Not a witness change — this branch modifies zero\n`*.witness.json`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-shts/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>chain-vs-exact-trace check compared writhe-normalised chain to un-normalised trace (FIXED); the 0.4909 MeV/unit-d residual was mislabelled float64 noise</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-shts--chain-vs-exact-trace-check-compared-writhe-normali.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-shts--chain-vs-exact-trace-check-compared-writhe-normali.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-shts</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T22:53:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-15T22:54:04Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What was wrong, and what it cost</h2>
+<p><code>mass_binding_dashboard</code> validated its production binding chain against the
+exact p(3A) transfer trace via <code>chain_resid = |B_sym − B_sym_exact|</code>. But
+<code>_bond_type_L</code> applies the Lean-proved writhe normalisation
+<code>L_XY → L_XY − (δe/2)·ln(1−h)</code> (owner directive 2026-08-09,
+<code>QOU/QBeta/WritheNormalisation.lean</code>) and <code>tr_m_atom_zn</code> does not. So the
+difference measured that factor rather than the factorisation.</p>
+<p>Measured at 50 dps, <code>chain − exact</code>:</p>
+<table>
+<thead>
+<tr>
+<th>iso</th>
+<th>d = N−Z</th>
+<th>residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>²H</td>
+<td>0</td>
+<td>−0.000338</td>
+</tr>
+<tr>
+<td>⁴He</td>
+<td>0</td>
+<td>−0.000338</td>
+</tr>
+<tr>
+<td>³H</td>
+<td>+1</td>
+<td>−0.491214</td>
+</tr>
+<tr>
+<td>³He</td>
+<td>−1</td>
+<td>+0.490539</td>
+</tr>
+</tbody>
+</table>
+<p><code>α·|ln(1−h)|/2 = 0.49087652466781</code>; the per-bond L discrepancy is
+<code>|ln(1−h)|/2 = 0.11726677260729</code>, equal-and-opposite on pp/nn, zero on pn.
+Matches every digit measured. It cancels iff <code>#pp = #nn</code> — the N = Z line —
+so the check looked healthy on ²H/⁴He and could never pass on ³H/³He.</p>
+<p>The footnote called it <em>"float64 dashboard noise"</em> — wrong by ~12 orders of
+magnitude. Net effect: the ONLY non-circular check on the production binding
+chain was structurally unable to pass off N = Z, and said so in a way that
+invited ignoring it.</p>
+<h2>Fix</h2>
+<p><code>_chain_writhe_shift(Z, N, alpha)</code> sums the chain's own normalisation over its
+bonds; applied to the trace side. Residual after: <code>2H 4.4e-16</code>, <code>3H 0.0</code>,
+<code>3He 8.9e-16</code>, <code>4He 0.0</code>. So the chain closed form <strong>is</strong> the exact trace — what
+<code>docs/audits/2026-06-16-b-sym-linear-chain-closed-form.md</code> §1 claimed, and what
+had silently stopped being true when the writhe normalisation and convention D
+landed. That audit's ✓ table at ³H/³He is stale; it is not wrong about the
+mathematics, only about the current numbers.</p>
+<h2>Two corrections to my own work, recorded</h2>
+<ol>
+<li><strong>My hyperbola probe's CHECK 1 was circular.</strong> It tried <code>mbd.b_sym_mev</code>
+(does not exist) and silently fell back to rebuilding the same closed form,
+then reported <code>4.44e-16</code> as evidence that "production B_sym IS the
+hyperbola". It compared the expression against itself. Replaced by CHECK 1b
+against the exact trace (worst <code>1.78e-15</code> over ²H/³H/³He/⁴He), which is what
+licenses reading the no-peak exclusion as a claim about the <em>exact</em> object.</li>
+<li><strong>I applied the writhe shift with the wrong sign first</strong>, which doubled the
+residual (0.49 → 0.98) instead of clearing it. The docstring now records that
+diagnostic, since the sign is easy to get backwards and the failure mode is
+distinctive.</li>
+</ol>
+<h2>Status</h2>
+<p>Done, on PR #4973. Not a witness change — this branch modifies zero
+<code>*.witness.json</code>.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP (detector): the sqrt(q)/(q+1) spelling is unseen, and a fully-C file hides its own C closed forms (qou-l7j1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l7j1",
+  "dcterms:title": "GAP (detector): the sqrt(q)/(q+1) spelling is unseen, and a fully-C file hides its own C closed forms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T01:38:04Z",
+  "dcterms:modified": "2026-11-29T10:09:40Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l7j1--gap-detector-the-sqrtqq1-spelling-is-unseen-and-a.md"
+  },
+  "dcterms:description": "Found during the probe/derived-tower C→D drain (PR #5739), while acting on the\nwarning in `qou-4bq3` that the detector's list is a floor rather than a census.\nCompanion to `qou-4bq3` (the `re.I` `C_`→`c_` classifier collision) — that one\nis about *false skips*, this one is about *sites never listed at all*.\n\n## Two distinct blind spots, both confirmed by hand\n\n**1. The direct spelling `sqrt(q)/(q+1)` is not matched.**\n`scan()` finds `1/(sqrt q + 1/sqrt q)`. The algebraically identical\n`sqrt(q)/(q+1)` — the SAME NUMBER, 0.4993203342 — goes unreported when bound to\nan ordinary name like `z`. This is the `_li_2_q_util.py:302` tuple-return\nproblem generalised: it is not only the *position* that hides a site, it is the\n*spelling*.\n\n**2. Worse, and the reason 1 matters: a file that is WHOLLY on C hides its own\nC-specialised closed forms.** `scan_closed_forms()` documents that it reports\n\"only for files that ALSO define `z` the convention-D way\", on the reasoning\nthat \"in a file still wholly on C a square root is expected and is `scan()`'s\nbusiness\". That reasoning has a hole: it assumes `scan()` SEES the file. When\nthe file's `z` uses spelling 1, `scan()` misses it, `scan_closed_forms()` skips\nit by design, and the file is invisible to **both** halves of the audit.\n\n## Three instances, read and confirmed (none in PR #5739's assigned set)\n\n`computations/deltalambda/mirror_split_milnor_one_third_probe.py:127-131` —\nthe clearest case, and it demonstrates both blind spots at once:\n\n    z = mp.sqrt(q0) / (q0 + 1)                                    # unlabelled z_C\n    f_nn = (q0 ** mp.mpf(\"1.5\") - q0**3 - q0**2 + q0 + 1) / (q0 * (q0 + 1))\n    f_pn = (q0 ** mp.mpf(\"1.5\") - (q0 + 1) * (q0**2 - 1) / 2) / (q0 * (q0 + 1))\n\nThose `q0 ** 1.5` terms are **exactly** the half-integer fingerprint\n`scan_closed_forms` exists to catch, in `f_pp`/`f_pn`/`f_nn` bond weights. Both\nhalves of the audit miss them. No comment names a convention anywhere.\n\n`computations/probes/pauli_young_spin_isospin_delta_lambda_probe.py:301` —\n`z = mp.sqrt(q0) / (q0 + 1)`, unlabelled, feeding `f_pn = z - h*(0.5 -\ndelta_cf/4)` in a deuteron pn-weight cross-check.\n\n`computations/deltalambda/nuclear_quotient_jones_torus_link_probe.py:16,133` —\na documentation defect rather than a computation one, but it propagates: the\ndocstring and the emitted witness field both call C **\"the canonical Markov\nparameter\"**. That assertion has been false since 2026-08-15 and it ships in a\nwitness.\n\n## Scope, honestly\n\nA shape-census over `computations/**/*.py` matching the C algebra in any\nposition (assignment, return, tuple, dict value, argument) returns **92 hits**\nagainst the detector's 27 actionable + 15 deliberate. **The 92 is not a defect\ncount** — most are legitimate: labelled comparison arms, \"EXCISED\" records,\ndocstrings, and a large family of `(sqrt(q) + 1/sqrt(q))**4` \"spin_carrier\"\nterms in the gap_a3/gap_a4 probes which are `[2]_{sqrt q}` **quantum\ndimensions, a different object from the Markov parameter**. Do not bulk-migrate\noff that number. The three above are the ones read individually and confirmed.\n\n## Next honest step\n\nAdd the `sqrt(q)/(q+1)` shape to `scan()`, and drop the \"D-defining files only\"\nrestriction from `scan_closed_forms()` (or gate it on `scan()` having actually\nproved the file D, rather than assuming). Then re-triage — expect the actionable\ncount to RISE, which is the mechanism working, not a regression.\n\nNot fixed here deliberately: `qou-4bq3` owns the tooling and two drains were\nrunning against it live.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): scripts/convention-c-producer-audit.py:1454 adds 'Blind spelling #15 z = sqrt(q)/(q+1) (bean qou-l7j1)' and :587-600 adds the c_files second-tier bucket; the nuclear_quotient probe docstring (:16) now says convention D is canonical.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-l7j1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP (detector): the sqrt(q)/(q+1) spelling is unseen, and a fully-C file hides its own C closed forms</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l7j1--gap-detector-the-sqrtqq1-spelling-is-unseen-and-a.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-l7j1--gap-detector-the-sqrtqq1-spelling-is-unseen-and-a.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-l7j1</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-25T01:38:04Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-29T10:09:40Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found during the probe/derived-tower C→D drain (PR #5739), while acting on the
+warning in <code>qou-4bq3</code> that the detector's list is a floor rather than a census.
+Companion to <code>qou-4bq3</code> (the <code>re.I</code> <code>C_</code>→<code>c_</code> classifier collision) — that one
+is about <em>false skips</em>, this one is about <em>sites never listed at all</em>.</p>
+<h2>Two distinct blind spots, both confirmed by hand</h2>
+<p><strong>1. The direct spelling <code>sqrt(q)/(q+1)</code> is not matched.</strong>
+<code>scan()</code> finds <code>1/(sqrt q + 1/sqrt q)</code>. The algebraically identical
+<code>sqrt(q)/(q+1)</code> — the SAME NUMBER, 0.4993203342 — goes unreported when bound to
+an ordinary name like <code>z</code>. This is the <code>_li_2_q_util.py:302</code> tuple-return
+problem generalised: it is not only the <em>position</em> that hides a site, it is the
+<em>spelling</em>.</p>
+<p><strong>2. Worse, and the reason 1 matters: a file that is WHOLLY on C hides its own
+C-specialised closed forms.</strong> <code>scan_closed_forms()</code> documents that it reports
+"only for files that ALSO define <code>z</code> the convention-D way", on the reasoning
+that "in a file still wholly on C a square root is expected and is <code>scan()</code>'s
+business". That reasoning has a hole: it assumes <code>scan()</code> SEES the file. When
+the file's <code>z</code> uses spelling 1, <code>scan()</code> misses it, <code>scan_closed_forms()</code> skips
+it by design, and the file is invisible to <strong>both</strong> halves of the audit.</p>
+<h2>Three instances, read and confirmed (none in PR #5739's assigned set)</h2>
+<p><code>computations/deltalambda/mirror_split_milnor_one_third_probe.py:127-131</code> —
+the clearest case, and it demonstrates both blind spots at once:</p>
+<pre><code>z = mp.sqrt(q0) / (q0 + 1)                                    # unlabelled z_C
+f_nn = (q0 ** mp.mpf("1.5") - q0**3 - q0**2 + q0 + 1) / (q0 * (q0 + 1))
+f_pn = (q0 ** mp.mpf("1.5") - (q0 + 1) * (q0**2 - 1) / 2) / (q0 * (q0 + 1))
+</code></pre>
+<p>Those <code>q0 ** 1.5</code> terms are <strong>exactly</strong> the half-integer fingerprint
+<code>scan_closed_forms</code> exists to catch, in <code>f_pp</code>/<code>f_pn</code>/<code>f_nn</code> bond weights. Both
+halves of the audit miss them. No comment names a convention anywhere.</p>
+<p><code>computations/probes/pauli_young_spin_isospin_delta_lambda_probe.py:301</code> —
+<code>z = mp.sqrt(q0) / (q0 + 1)</code>, unlabelled, feeding <code>f_pn = z - h*(0.5 - delta_cf/4)</code> in a deuteron pn-weight cross-check.</p>
+<p><code>computations/deltalambda/nuclear_quotient_jones_torus_link_probe.py:16,133</code> —
+a documentation defect rather than a computation one, but it propagates: the
+docstring and the emitted witness field both call C <strong>"the canonical Markov
+parameter"</strong>. That assertion has been false since 2026-08-15 and it ships in a
+witness.</p>
+<h2>Scope, honestly</h2>
+<p>A shape-census over <code>computations/**/*.py</code> matching the C algebra in any
+position (assignment, return, tuple, dict value, argument) returns <strong>92 hits</strong>
+against the detector's 27 actionable + 15 deliberate. <strong>The 92 is not a defect
+count</strong> — most are legitimate: labelled comparison arms, "EXCISED" records,
+docstrings, and a large family of <code>(sqrt(q) + 1/sqrt(q))**4</code> "spin_carrier"
+terms in the gap_a3/gap_a4 probes which are <code>[2]_{sqrt q}</code> <strong>quantum
+dimensions, a different object from the Markov parameter</strong>. Do not bulk-migrate
+off that number. The three above are the ones read individually and confirmed.</p>
+<h2>Next honest step</h2>
+<p>Add the <code>sqrt(q)/(q+1)</code> shape to <code>scan()</code>, and drop the "D-defining files only"
+restriction from <code>scan_closed_forms()</code> (or gate it on <code>scan()</code> having actually
+proved the file D, rather than assuming). Then re-triage — expect the actionable
+count to RISE, which is the mechanism working, not a regression.</p>
+<p>Not fixed here deliberately: <code>qou-4bq3</code> owns the tooling and two drains were
+running against it live.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): scripts/convention-c-producer-audit.py:1454 adds 'Blind spelling #15 z = sqrt(q)/(q+1) (bean qou-l7j1)' and :587-600 adds the c_files second-tier bucket; the nuclear_quotient probe docstring (:16) now says convention D is canonical.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+</section>
+</body>
+</html>

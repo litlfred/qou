@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bun test rewrites the committed vacuity audit json, and its content depends on Lean build state (qou-9zh3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9zh3",
+  "dcterms:title": "bun test rewrites the committed vacuity audit json, and its content depends on Lean build state",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:26:33Z",
+  "dcterms:modified": "2026-08-30T14:56:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9zh3--bun-test-rewrites-the-committed-vacuity-audit-json.md"
+  },
+  "dcterms:description": "Found while roasting the Roth arc (PR #6096, `qou-br3w`).\n\nRunning `bun test` from the folio rewrote `docs/audits/2026-06-17-lean-vacuity-axiom-audit.json`:\n204 lines changed, `total_defects` 133 -> 67, `total_promoted_from_exempt` 66 -> 0. Reverted by hand.\n\nTWO PROBLEMS, and the second is the one that bites.\n\n1. A test run mutates a COMMITTED artifact as a side effect. Anyone who runs `bun test` and then\n   stages broadly ships the rewrite without noticing.\n\n2. The rewritten content DEPENDS ON HOW MUCH OF THE LEAN BUILD IS PRESENT. The run above happened\n   with 2259 of 2420 oleans built and produced a materially different report than a run against a\n   complete build would. So the committed artifact is not a function of the source tree alone --\n   which means a diff against it cannot be read as a change in the corpus, and the numbers in it\n   cannot be quoted without saying which build state produced them.\n\nRELATED, AND WORTH A LOOK: `qou-c7jp` is the same file being overwritten from the `--diff` path, and\nit is marked COMPLETED. Either that fix did not cover the whole-corpus path, or it regressed. I did\nnot investigate which, and I did not touch that bean -- it is not mine to reopen.\n\nNot fixed here: it is not the Roth branch's defect and the Roth branch is not where it belongs.\n\n## Summary of Changes\n\nFIXED. And MY OWN DIAGNOSIS IN THE ROAST WAS WRONG -- corrected below and in the roast doc.\n\nTHE CAUSE. `content/pipeline/lean-vacuity-ledger-foreign-entries.test.ts` ran\n\n    bun run content/pipeline/lean-vacuity-axiom-audit.ts --quiet --review-ledger <2-entry fixture>\n\nThat is a WHOLE-CORPUS scan, so qou-c7jp's guard -- which refuses to write the committed record from\na PARTIAL scan -- does not fire; and with no `--json` the audit writes its default path, which IS the\ncommitted record. Promotions are computed against the ledger it was given, so the fixture's two\nentries produced `total_promoted_from_exempt: 0`.\n\nFix: pass `--json` to a temp path. c7jp's guard already documents this as the escape hatch (\"To\nwrite a partial report anyway, name an output\"), and it is the right one here -- the test does not\ncare about the report at all, only about what happens to the ledger.\n\nWHAT I GOT WRONG. The roast (R5) said the rewritten content \"depends on how much of the Lean build\nis present\". IT DOES NOT. Nothing in this audit reads .lake. Measured three ways on the same tree:\n\n    committed record   defects 133  exempt  59  promoted 66   (STALE -- main's qou-z9ws drain\n                                                               commits moved the ledger past it)\n    fresh corpus run   defects 114  exempt  57  promoted 53   (correct for the current tree)\n    under `bun test`   defects  67  exempt 125  promoted  0   (FABRICATED from the test fixture)\n\nSo the file was not a stale snapshot, which is what I claimed. It was a fabricated one, written from\na test fixture, every time anyone ran `bun test`. That is worse than what I reported, and I reported\nit wrongly because I diffed the numbers and reasoned about the build without checking what actually\ninvoked the script.\n\nqou-c7jp DID NOT REGRESS -- the roast left that open and it is now closed. Its guard covers partial\nscans only, and this was a full scan. Nothing to reopen there.\n\nSEPARATELY VISIBLE, NOT FIXED HERE: the committed record is stale against the current ledger (133/59\n/66 recorded, 114/57/53 measured). That is a content question for whoever owns the vacuity gate, not\na defect in this test.\n\nThe fix carries a byte-comparison assertion on the committed record, and I checked it is\nload-bearing: reverting the `--json` flag makes the new assertion fail.\n\n## Follow-up (2026-08-31): the stale record itself is now refreshed\n\nThe earlier fix stopped the test from FABRICATING the record; it left the record STALE. Both are now\nclosed. Regenerated from a full corpus scan on main:\n\n                       committed    fresh\n    scanned_files           3377     3449\n    files_flagged            153      134\n    total_defects            133      111\n    total_exempt              59       57\n    promoted_from_exempt      66       52\n    self-assuming-projection 112       90\n\nVerified before trusting it, because this file has a history of partial-scan clobbers (qou-c7jp):\nscanned_files went UP (3377 -> 3449), which is the OPPOSITE of the clobber signature; and of the 19\nfiles that lost entries, re-scanning Archimedean/BranchingConvergence.lean in isolation reports 0\ndefects, so the entry went away because the defect was fixed on main, not because it went unscanned.\n\nThe 295-line deletion looks exactly like the clobber and is not. That is why both checks are\nrecorded rather than assumed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9zh3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>bun test rewrites the committed vacuity audit json, and its content depends on Lean build state</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9zh3--bun-test-rewrites-the-committed-vacuity-audit-json.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9zh3--bun-test-rewrites-the-committed-vacuity-audit-json.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9zh3</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-30T14:26:33Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-30T14:56:45Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Found while roasting the Roth arc (PR #6096, <code>qou-br3w</code>).</p>
+<p>Running <code>bun test</code> from the folio rewrote <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code>:
+204 lines changed, <code>total_defects</code> 133 -> 67, <code>total_promoted_from_exempt</code> 66 -> 0. Reverted by hand.</p>
+<p>TWO PROBLEMS, and the second is the one that bites.</p>
+<ol>
+<li>
+<p>A test run mutates a COMMITTED artifact as a side effect. Anyone who runs <code>bun test</code> and then
+stages broadly ships the rewrite without noticing.</p>
+</li>
+<li>
+<p>The rewritten content DEPENDS ON HOW MUCH OF THE LEAN BUILD IS PRESENT. The run above happened
+with 2259 of 2420 oleans built and produced a materially different report than a run against a
+complete build would. So the committed artifact is not a function of the source tree alone --
+which means a diff against it cannot be read as a change in the corpus, and the numbers in it
+cannot be quoted without saying which build state produced them.</p>
+</li>
+</ol>
+<p>RELATED, AND WORTH A LOOK: <code>qou-c7jp</code> is the same file being overwritten from the <code>--diff</code> path, and
+it is marked COMPLETED. Either that fix did not cover the whole-corpus path, or it regressed. I did
+not investigate which, and I did not touch that bean -- it is not mine to reopen.</p>
+<p>Not fixed here: it is not the Roth branch's defect and the Roth branch is not where it belongs.</p>
+<h2>Summary of Changes</h2>
+<p>FIXED. And MY OWN DIAGNOSIS IN THE ROAST WAS WRONG -- corrected below and in the roast doc.</p>
+<p>THE CAUSE. <code>content/pipeline/lean-vacuity-ledger-foreign-entries.test.ts</code> ran</p>
+<pre><code>bun run content/pipeline/lean-vacuity-axiom-audit.ts --quiet --review-ledger &#x3C;2-entry fixture>
+</code></pre>
+<p>That is a WHOLE-CORPUS scan, so qou-c7jp's guard -- which refuses to write the committed record from
+a PARTIAL scan -- does not fire; and with no <code>--json</code> the audit writes its default path, which IS the
+committed record. Promotions are computed against the ledger it was given, so the fixture's two
+entries produced <code>total_promoted_from_exempt: 0</code>.</p>
+<p>Fix: pass <code>--json</code> to a temp path. c7jp's guard already documents this as the escape hatch ("To
+write a partial report anyway, name an output"), and it is the right one here -- the test does not
+care about the report at all, only about what happens to the ledger.</p>
+<p>WHAT I GOT WRONG. The roast (R5) said the rewritten content "depends on how much of the Lean build
+is present". IT DOES NOT. Nothing in this audit reads .lake. Measured three ways on the same tree:</p>
+<pre><code>committed record   defects 133  exempt  59  promoted 66   (STALE -- main's qou-z9ws drain
+                                                           commits moved the ledger past it)
+fresh corpus run   defects 114  exempt  57  promoted 53   (correct for the current tree)
+under `bun test`   defects  67  exempt 125  promoted  0   (FABRICATED from the test fixture)
+</code></pre>
+<p>So the file was not a stale snapshot, which is what I claimed. It was a fabricated one, written from
+a test fixture, every time anyone ran <code>bun test</code>. That is worse than what I reported, and I reported
+it wrongly because I diffed the numbers and reasoned about the build without checking what actually
+invoked the script.</p>
+<p>qou-c7jp DID NOT REGRESS -- the roast left that open and it is now closed. Its guard covers partial
+scans only, and this was a full scan. Nothing to reopen there.</p>
+<p>SEPARATELY VISIBLE, NOT FIXED HERE: the committed record is stale against the current ledger (133/59
+/66 recorded, 114/57/53 measured). That is a content question for whoever owns the vacuity gate, not
+a defect in this test.</p>
+<p>The fix carries a byte-comparison assertion on the committed record, and I checked it is
+load-bearing: reverting the <code>--json</code> flag makes the new assertion fail.</p>
+<h2>Follow-up (2026-08-31): the stale record itself is now refreshed</h2>
+<p>The earlier fix stopped the test from FABRICATING the record; it left the record STALE. Both are now
+closed. Regenerated from a full corpus scan on main:</p>
+<pre><code>                   committed    fresh
+scanned_files           3377     3449
+files_flagged            153      134
+total_defects            133      111
+total_exempt              59       57
+promoted_from_exempt      66       52
+self-assuming-projection 112       90
+</code></pre>
+<p>Verified before trusting it, because this file has a history of partial-scan clobbers (qou-c7jp):
+scanned_files went UP (3377 -> 3449), which is the OPPOSITE of the clobber signature; and of the 19
+files that lost entries, re-scanning Archimedean/BranchingConvergence.lean in isolation reports 0
+defects, so the entry went away because the defect was fixed on main, not because it went unscanned.</p>
+<p>The 295-line deletion looks exactly like the clobber and is not. That is why both checks are
+recorded rather than assumed.</p>
+
+</section>
+</body>
+</html>

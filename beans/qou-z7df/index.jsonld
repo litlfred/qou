@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z7df",
+  "dcterms:title": "Session: SM appendix — 26-parameter sections + conjecture lemmas (PR #4419)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T19:56:30Z",
+  "dcterms:modified": "2026-07-31T22:00:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z7df--session-sm-appendix-26-parameter-sections-conjectu.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecture: WhiteheadVolumeConjecture (qou-r75d)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r75d",
+  "dcterms:title": "Conjecture: WhiteheadVolumeConjecture",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:49:55Z",
+  "dcterms:modified": "2026-11-23T17:32:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r75d--conjecture-whiteheadvolumeconjecture.md"
+  },
+  "dcterms:description": "QOU/Knot/WhiteheadVolumeConjecture.lean: 1 sorry. Genuine volume conjecture — open.\n\n## Round 79 Formalization Update (2026-11-17)\n\n- **PR**: https://github.com/litlfred/qou/pull/8275 (`15c878c094e65c441587ef0bfb03d3ca8e8ed816`)\n- **Lean Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/QuantumThreeStokesAndWhiteheadWindingBrick.lean` (wired into `folio/quantum-observable-universe/lean/QOU.lean`, verified with `lean -DautoImplicit=false -s 65536` exit 0, 0 `sorry`/`axiom`/`native_decide`, 0 findings across all 7 static Lean audits).\n- **80-dps Probe & Witness**: `computations/probes/quantum_three_stokes_and_whitehead_winding_brick_probe.py` (`scriptCommitSha: b7b0957534826afd08d6dc085fb417146f29739e`) and `computations/probes/quantum-three-stokes-and-whitehead-winding-brick.witness.json` (`allPassed: true`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8275, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — premise check against docs/coordination/owner-rulings.md (main) + Stage 4 progress\n\nChecked against today's owner-rulings ledger: **no superseded premise.** This bean and the\nvan der Veen Lemma 1 derivation (issue #7912) are pure U_q(sl₂) representation theory on\nV_N⊗V_N; they use none of the photon form, virtual photons, γγ letters, T(2,n_s), Markov\nconvention C/D, the one- vs two-term Lagrangian trace, the electron word, c_2, χ₍₂,₁₎, or any\nfitted/CODATA value. The quantum trace used is tr(Δ(K)·X), not the mass-sector Markov trace.\n\nStage 4 on branch claude/whitehead-jones-assembly-2026-11-21 (sorry-free, lean-direct exit 0):\n- QuantumSl2ClaspDeltaF.lean: clasp commutes with Δ(F), scalar on each V_{2n+1}.\n- QuantumSl2Decomposition.lean: F-strings are a basis (V⊗V = ⊕ V_{2n+1}); tr(Δ(K)X) = Σ c_j [2(m−j)+1].\n- QuantumSl2TwistClaspTrace.lean: tr(Δ(K)·T^a X^c) = Σ_j [2n+1] t^{a n(n+1)} C(n)^c (b = d = 0).\nStill open: belt on V⊗V (b ≥ 1 is needed for every Whitehead chain), mirror clasp, framing, 1/[N].\nThe volume conjecture itself stays OPEN; do not close this bean.\n\n## 2026-11-21 — RT invariant: 1/[N] gap closed (draft #8943, stacked on #8941)\n\n`QOU/Knot/WhiteheadBraidVolumeConjecture.lean` (sorry-free, lean-direct exit 0, standard axioms):\nfor every braid Markov-equivalent to σ₁⁻²σ₂σ₁⁻¹σ₂, [N]⁻¹·J_N(p)(σ) → whiteheadLinkKashaev N as\nσ → e^{πi/(2N)} (punctured), and (2π/N) log‖·‖ of that limit → Vol(W). Remaining: Markov's\ntheorem (#8902), so the statement covers the Markov class, not yet every braid presentation of\nthe link. Polynomiality of the normalised invariant not proved (value at the root = the limit).\nBean stays open.\n\n## 2026-11-21: polynomiality (PR #8944)\n\n`QOU/Knot/WhiteheadJonesLaurent.lean`, sorry-free:\n- `[N]⁻¹ J_N` for the Whitehead braid's Markov class is `P_N(σ²)` with `P_N ∈ ℤ[q,q⁻¹]` (`braidJonesRT_eq_laurent`).\n- `P_N(e^{πi/N})` equals the Kashaev value (`laurent_at_kashaev_point`).\n- The volume limit is restated as a limit of evaluations of `P_N`.\n\nNext: the combinatorial Markov theorem (Vogel + Traczyk), coordinated with the PL thread. The conjecture stays open in general, so the bean is not closed.\n\n## 2026-11-21: route 2 (diagram invariant), status\n\nDraft PR #8962. `normValue_eq` is sorry-free: for any model satisfying `Model.Invariant` (R1 up to θ, R2 parallel and antiparallel, R3), the writhe-normalised value is a Reidemeister invariant of diagram codes.\n\nFinding (measured with sympy): the sl₂ R-matrix is not such a model while codes carry no rotation data. A free circle evaluates to |ι| = 2, not [2], and the kink partial trace is diag(q, 2q − q⁻¹). With K = diag(q, q⁻¹) turn weights the four kinks give q^{±2}, and the antiparallel bigon holds with a K^{±1} turn on its over edge plus the compensating boundary turn. Fix proposed: integer turn markers. Owner decision pending (options: turn markers / Markov's theorem / stop). Conjecture remains open.\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo status change; the conjecture for `J_N(W)` itself is open. On `main`: inner-sum limit unconditional (`whitehead_vc_innerSum_half`), polynomiality (#8944), diagram-invariant route (#8962, owner decision on turn markers pending). Remaining: `VdVWhiteheadLemma4` (outer-sum non-cancellation).\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.\n\n\n\n## 2026-11-23 — WS4 Consolidation Update (PR #9200)\n- Consolidated PL knot topology Part A (`#9072`) + Stage-2 general-position corner perturbation / `Δ`-equivalence (`QOU/MathlibExt/PLDeltaEquiv.lean`, `#9114` / `#8902`, 139 theorems, 0 `sorryAx`) in Ready PR https://github.com/litlfred/qou/pull/9200 (`fed262388bc`). Conjecture remains open."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-r75d/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Conjecture: WhiteheadVolumeConjecture</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r75d--conjecture-whiteheadvolumeconjecture.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r75d--conjecture-whiteheadvolumeconjecture.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-r75d</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-04T01:49:55Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-23T17:32:57Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>QOU/Knot/WhiteheadVolumeConjecture.lean: 1 sorry. Genuine volume conjecture — open.</p>
+<h2>Round 79 Formalization Update (2026-11-17)</h2>
+<ul>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8275">https://github.com/litlfred/qou/pull/8275</a> (<code>15c878c094e65c441587ef0bfb03d3ca8e8ed816</code>)</li>
+<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/QuantumThreeStokesAndWhiteheadWindingBrick.lean</code> (wired into <code>folio/quantum-observable-universe/lean/QOU.lean</code>, verified with <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 <code>sorry</code>/<code>axiom</code>/<code>native_decide</code>, 0 findings across all 7 static Lean audits).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/quantum_three_stokes_and_whitehead_winding_brick_probe.py</code> (<code>scriptCommitSha: b7b0957534826afd08d6dc085fb417146f29739e</code>) and <code>computations/probes/quantum-three-stokes-and-whitehead-winding-brick.witness.json</code> (<code>allPassed: true</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8275, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — premise check against docs/coordination/owner-rulings.md (main) + Stage 4 progress</h2>
+<p>Checked against today's owner-rulings ledger: <strong>no superseded premise.</strong> This bean and the
+van der Veen Lemma 1 derivation (issue #7912) are pure U_q(sl₂) representation theory on
+V_N⊗V_N; they use none of the photon form, virtual photons, γγ letters, T(2,n_s), Markov
+convention C/D, the one- vs two-term Lagrangian trace, the electron word, c_2, χ₍₂,₁₎, or any
+fitted/CODATA value. The quantum trace used is tr(Δ(K)·X), not the mass-sector Markov trace.</p>
+<p>Stage 4 on branch claude/whitehead-jones-assembly-2026-11-21 (sorry-free, lean-direct exit 0):</p>
+<ul>
+<li>QuantumSl2ClaspDeltaF.lean: clasp commutes with Δ(F), scalar on each V_{2n+1}.</li>
+<li>QuantumSl2Decomposition.lean: F-strings are a basis (V⊗V = ⊕ V_{2n+1}); tr(Δ(K)X) = Σ c_j [2(m−j)+1].</li>
+<li>QuantumSl2TwistClaspTrace.lean: tr(Δ(K)·T^a X^c) = Σ_j [2n+1] t^{a n(n+1)} C(n)^c (b = d = 0).
+Still open: belt on V⊗V (b ≥ 1 is needed for every Whitehead chain), mirror clasp, framing, 1/[N].
+The volume conjecture itself stays OPEN; do not close this bean.</li>
+</ul>
+<h2>2026-11-21 — RT invariant: 1/[N] gap closed (draft #8943, stacked on #8941)</h2>
+<p><code>QOU/Knot/WhiteheadBraidVolumeConjecture.lean</code> (sorry-free, lean-direct exit 0, standard axioms):
+for every braid Markov-equivalent to σ₁⁻²σ₂σ₁⁻¹σ₂, [N]⁻¹·J_N(p)(σ) → whiteheadLinkKashaev N as
+σ → e^{πi/(2N)} (punctured), and (2π/N) log‖·‖ of that limit → Vol(W). Remaining: Markov's
+theorem (#8902), so the statement covers the Markov class, not yet every braid presentation of
+the link. Polynomiality of the normalised invariant not proved (value at the root = the limit).
+Bean stays open.</p>
+<h2>2026-11-21: polynomiality (PR #8944)</h2>
+<p><code>QOU/Knot/WhiteheadJonesLaurent.lean</code>, sorry-free:</p>
+<ul>
+<li><code>[N]⁻¹ J_N</code> for the Whitehead braid's Markov class is <code>P_N(σ²)</code> with <code>P_N ∈ ℤ[q,q⁻¹]</code> (<code>braidJonesRT_eq_laurent</code>).</li>
+<li><code>P_N(e^{πi/N})</code> equals the Kashaev value (<code>laurent_at_kashaev_point</code>).</li>
+<li>The volume limit is restated as a limit of evaluations of <code>P_N</code>.</li>
+</ul>
+<p>Next: the combinatorial Markov theorem (Vogel + Traczyk), coordinated with the PL thread. The conjecture stays open in general, so the bean is not closed.</p>
+<h2>2026-11-21: route 2 (diagram invariant), status</h2>
+<p>Draft PR #8962. <code>normValue_eq</code> is sorry-free: for any model satisfying <code>Model.Invariant</code> (R1 up to θ, R2 parallel and antiparallel, R3), the writhe-normalised value is a Reidemeister invariant of diagram codes.</p>
+<p>Finding (measured with sympy): the sl₂ R-matrix is not such a model while codes carry no rotation data. A free circle evaluates to |ι| = 2, not [2], and the kink partial trace is diag(q, 2q − q⁻¹). With K = diag(q, q⁻¹) turn weights the four kinks give q^{±2}, and the antiparallel bigon holds with a K^{±1} turn on its over edge plus the compensating boundary turn. Fix proposed: integer turn markers. Owner decision pending (options: turn markers / Markov's theorem / stop). Conjecture remains open.</p>
+<h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
+<p>No status change; the conjecture for <code>J_N(W)</code> itself is open. On <code>main</code>: inner-sum limit unconditional (<code>whitehead_vc_innerSum_half</code>), polynomiality (#8944), diagram-invariant route (#8962, owner decision on turn markers pending). Remaining: <code>VdVWhiteheadLemma4</code> (outer-sum non-cancellation).</p>
+<h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
+<p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
+<h2>2026-11-23 — WS4 Consolidation Update (PR #9200)</h2>
+<ul>
+<li>Consolidated PL knot topology Part A (<code>#9072</code>) + Stage-2 general-position corner perturbation / <code>Δ</code>-equivalence (<code>QOU/MathlibExt/PLDeltaEquiv.lean</code>, <code>#9114</code> / <code>#8902</code>, 139 theorems, 0 <code>sorryAx</code>) in Ready PR <a href="https://github.com/litlfred/qou/pull/9200">https://github.com/litlfred/qou/pull/9200</a> (<code>fed262388bc</code>). Conjecture remains open.</li>
+</ul>
+
+</section>
+</body>
+</html>

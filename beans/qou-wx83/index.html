@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRECISION: the t7qv binding-gap arc ran entirely in float64 — exact 200-bit re-run (qou-wx83)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wx83",
+  "dcterms:title": "PRECISION: the t7qv binding-gap arc ran entirely in float64 — exact 200-bit re-run",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:21:57Z",
+  "dcterms:modified": "2026-09-03T18:02:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wx83--precision-the-t7qv-binding-gap-arc-ran-entirely-in.md"
+  },
+  "dcterms:description": "Owner flag: \"why using float?? ?forbidden!\"  Correct — `docs/precision-goals.md`\nforbids float64 in the hot path of anything feeding a witnessed quantity, and\n`compute-precision-auditor` rule 4 forbids calling a float64 agreement \"exact\".\nThe whole arc broke both.\n\nTwo losses, not one:\n- matrices: `build_seminormal_matrices` -> numpy/scipy `dtype=float`, while the\n  exact twin `build_seminormal_matrices_mp` sits in the same file, unused;\n- q itself, the worse one: every probe opened `q = mp.mpf(str(Q0))` off\n  `qou_substrate.constants.Q`, a Python float. 17 digits. `Q_50_DIGIT_STR` was\n  there the whole time.\n\n## Done\n- `the_binding_arc_was_measured_in_float64_probe` — 200-bit MPFR engine (mpmath\n  fallback), faithful to `build_seminormal_matrices_mp` to 9.3e-61. Every\n  identity the arc asserted re-measured at A=2,3,4. **All hold**, residuals\n  1e-15 -> 1e-60. Bond constants exact; the arc's float64 values were good to\n  ~1e-13 (set by the truncated q), not the ~1e-15 it implied.\n- Bonus, and it pays for itself: `L_S` is n-independent — `L_nn` identical at\n  n=6, 9, 12. Markov split-link factorisation. So `L_k` is computable in its own\n  minimal system n=3k, and A=6 needs 2 traces at n=18 instead of 5.\n- Killed both float64 A=6 jobs; replaced with exact runs.\n\n## Running\n- A=5 exact, `pnpnn` and `nnnnn`, 200-bit, 26 subset traces each.\n- A=6 homonuclear exact, 128-bit, minimal-n route (L_2..L_5 at n=6..15, then two\n  n=18 traces for L_6). Long.\n\n## Open\n- Until A=5/A=6 land, every A>=5 number in the arc — the c_5 sign, the A=5\n  hierarchy, the 12-ordering sweep — stays a float64 measurement. Sign and\n  magnitude claims with margins ~1e13 above the float64 floor, so not in doubt\n  the way a 1e-15 residual was, but NOT exact and not to be quoted as exact.\n- [x] Forward-pointer blocks on the four probes that quoted a residual as\n  evidence (`0d5c3f9972a`).\n- [x] Lean: `QOU/Mass/SubsetCumulantRecursion.lean` (`dce9420f3b8`) — reconstruction,\n  the size-only `c_k` recursion, mixed cumulants vanish across an additive\n  split, the seminormal radicand `a·a' = −1/[ρ]²`, and the Hecke root product.\n  Sorry-free, axioms `propext/Classical.choice/Quot.sound` only, recompiled\n  after the 2026-09-03 container reset. What is NOT in Lean: exchangeability\n  of `L_S` and its n-independence — properties of the specific trace,\n  established at 200 bits, not derivable from the corpus's `MarkovTrace.lean`\n  (cyclicity + single-generator conjugation only; no split-link tensor rule).\n- [x] A=5 exact, both orders (200-bit, all 26 subset traces each, ~29 min per\n  ordering, 2026-09-03): every float64 figure reproduced to all 9 printed\n  digits. `pnpnn`: c₂ +7.272615735, c₃ −3.786046394, c₄ −1.230795704,\n  c₅ +1.604498983, |c₅/c₄| = 1.303627, signs + − − +. `nnnnn`: c₂ +9.072622655,\n  c₃ −5.081967559, c₄ −1.148549425, c₅ +1.955406398, ratio 1.702501.\n  Reconstruction residual 0 at 200 bits, both. Exchangeability spreads\n  1.74e-59 / 2.49e-59 / 1.74e-59 (were 3.33e-15 / 5.77e-15 / 6.22e-15 in\n  float64); size-only vs full Möbius 3.73e-59 (was 7.55e-15). Raw 60-digit\n  traces committed as `*.a5_exact.{pnpnn,nnnnn}.json`; the precision probe\n  re-derives the table from them. (First runs were killed by a container\n  reset; re-run on the rebuilt engine.)\n- [x] A=6 homonuclear exact (128-bit, minimal-n route, two n=18 traces,\n  2026-09-03): L_6 = 5.13375559430685; size-only recursion gives c_6 = -6.59803338726, signs\n  k=2..6 `+--+-`, |C(6,6)c_6 / C(6,5)c_5| = 0.562375. Sidecar committed;\n  `the_size_only_recursion_reaches_order_six_probe` re-derives everything and\n  cross-checks L_2..L_5 / c_2..c_5 against the 200-bit A=5 ambient run\n  (agreement ~1e-37, below the 128-bit floor). Every item of this bean is\n  now closed. (Two earlier runs were lost to a container reset and a tool\n  timeout; the engine is now committed under computations/.)\n- Nothing here shows the float64 route harmless elsewhere. It was harmless HERE\n  because every identity tested is exact and every magnitude is O(1). The arc\n  had no way to tell the difference, which is the point.\n\n## Summary of Changes\n\nOwner's flag \"why using float?? ?forbidden!\" was correct on both counts the\narc had wrong: the seminormal matrices were float64 and, worse, `q` itself was\n`mp.mpf(str(Q))` off a Python float (17 digits). Remediation, all pushed:\n\n- `the_binding_arc_was_measured_in_float64_probe` — 200-bit MPFR engine, q from\n  `Q_50_DIGIT_STR`, faithful to `build_seminormal_matrices_mp` (9e-61); every\n  identity the arc read off the float64 floor re-measured at A ≤ 4 and found\n  to hold at ~1e-60; bond constants exact, the arc's values good to ~1e-13\n  (set by the truncated q); L_S n-independent (Markov split-link\n  factorisation), which is what made A=6 reachable.\n- Forward-pointer blocks on the four probes that had quoted a floor as\n  evidence; A=5 (both orders, 26 traces each, 200-bit) and A=6 homonuclear\n  (128-bit, minimal-n) landed with committed sidecars; probes re-derive their\n  tables from the sidecars rather than quoting logs.\n- Lean `QOU.Mass.SubsetCumulantRecursion` (reconstruction, the c_k-only\n  recursion, mixed cumulants vanish across an additive split, seminormal\n  radicand, Hecke roots), wired into the exposition as\n  `prop:subset-cumulant-recursion`.\n- Engine + runners committed under `computations/_exact_trace_engine.py` and\n  `computations/_exact_trace_runs/` (two runs had been lost to resets).\n- Order six: `the_size_only_recursion_reaches_order_six_probe` — c_6 =\n  −6.598, signs + − − + −, magnitudes not decaying in the exchangeable case.\n\nNot done, by design: the mixed-nucleus A=6 (57 exact traces at n=18) and the\nA=5 twelve-ordering sweep remain float64 measurements and are labelled so."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-wx83/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>PRECISION: the t7qv binding-gap arc ran entirely in float64 — exact 200-bit re-run</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wx83--precision-the-t7qv-binding-gap-arc-ran-entirely-in.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wx83--precision-the-t7qv-binding-gap-arc-ran-entirely-in.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wx83</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-03T04:21:57Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-03T18:02:16Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Owner flag: "why using float?? ?forbidden!"  Correct — <code>docs/precision-goals.md</code>
+forbids float64 in the hot path of anything feeding a witnessed quantity, and
+<code>compute-precision-auditor</code> rule 4 forbids calling a float64 agreement "exact".
+The whole arc broke both.</p>
+<p>Two losses, not one:</p>
+<ul>
+<li>matrices: <code>build_seminormal_matrices</code> -> numpy/scipy <code>dtype=float</code>, while the
+exact twin <code>build_seminormal_matrices_mp</code> sits in the same file, unused;</li>
+<li>q itself, the worse one: every probe opened <code>q = mp.mpf(str(Q0))</code> off
+<code>qou_substrate.constants.Q</code>, a Python float. 17 digits. <code>Q_50_DIGIT_STR</code> was
+there the whole time.</li>
+</ul>
+<h2>Done</h2>
+<ul>
+<li><code>the_binding_arc_was_measured_in_float64_probe</code> — 200-bit MPFR engine (mpmath
+fallback), faithful to <code>build_seminormal_matrices_mp</code> to 9.3e-61. Every
+identity the arc asserted re-measured at A=2,3,4. <strong>All hold</strong>, residuals
+1e-15 -> 1e-60. Bond constants exact; the arc's float64 values were good to
+~1e-13 (set by the truncated q), not the ~1e-15 it implied.</li>
+<li>Bonus, and it pays for itself: <code>L_S</code> is n-independent — <code>L_nn</code> identical at
+n=6, 9, 12. Markov split-link factorisation. So <code>L_k</code> is computable in its own
+minimal system n=3k, and A=6 needs 2 traces at n=18 instead of 5.</li>
+<li>Killed both float64 A=6 jobs; replaced with exact runs.</li>
+</ul>
+<h2>Running</h2>
+<ul>
+<li>A=5 exact, <code>pnpnn</code> and <code>nnnnn</code>, 200-bit, 26 subset traces each.</li>
+<li>A=6 homonuclear exact, 128-bit, minimal-n route (L_2..L_5 at n=6..15, then two
+n=18 traces for L_6). Long.</li>
+</ul>
+<h2>Open</h2>
+<ul class="contains-task-list">
+<li>Until A=5/A=6 land, every A>=5 number in the arc — the c_5 sign, the A=5
+hierarchy, the 12-ordering sweep — stays a float64 measurement. Sign and
+magnitude claims with margins ~1e13 above the float64 floor, so not in doubt
+the way a 1e-15 residual was, but NOT exact and not to be quoted as exact.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Forward-pointer blocks on the four probes that quoted a residual as
+evidence (<code>0d5c3f9972a</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Lean: <code>QOU/Mass/SubsetCumulantRecursion.lean</code> (<code>dce9420f3b8</code>) — reconstruction,
+the size-only <code>c_k</code> recursion, mixed cumulants vanish across an additive
+split, the seminormal radicand <code>a·a' = −1/[ρ]²</code>, and the Hecke root product.
+Sorry-free, axioms <code>propext/Classical.choice/Quot.sound</code> only, recompiled
+after the 2026-09-03 container reset. What is NOT in Lean: exchangeability
+of <code>L_S</code> and its n-independence — properties of the specific trace,
+established at 200 bits, not derivable from the corpus's <code>MarkovTrace.lean</code>
+(cyclicity + single-generator conjugation only; no split-link tensor rule).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> A=5 exact, both orders (200-bit, all 26 subset traces each, ~29 min per
+ordering, 2026-09-03): every float64 figure reproduced to all 9 printed
+digits. <code>pnpnn</code>: c₂ +7.272615735, c₃ −3.786046394, c₄ −1.230795704,
+c₅ +1.604498983, |c₅/c₄| = 1.303627, signs + − − +. <code>nnnnn</code>: c₂ +9.072622655,
+c₃ −5.081967559, c₄ −1.148549425, c₅ +1.955406398, ratio 1.702501.
+Reconstruction residual 0 at 200 bits, both. Exchangeability spreads
+1.74e-59 / 2.49e-59 / 1.74e-59 (were 3.33e-15 / 5.77e-15 / 6.22e-15 in
+float64); size-only vs full Möbius 3.73e-59 (was 7.55e-15). Raw 60-digit
+traces committed as <code>*.a5_exact.{pnpnn,nnnnn}.json</code>; the precision probe
+re-derives the table from them. (First runs were killed by a container
+reset; re-run on the rebuilt engine.)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> A=6 homonuclear exact (128-bit, minimal-n route, two n=18 traces,
+2026-09-03): L_6 = 5.13375559430685; size-only recursion gives c_6 = -6.59803338726, signs
+k=2..6 <code>+--+-</code>, |C(6,6)c_6 / C(6,5)c_5| = 0.562375. Sidecar committed;
+<code>the_size_only_recursion_reaches_order_six_probe</code> re-derives everything and
+cross-checks L_2..L_5 / c_2..c_5 against the 200-bit A=5 ambient run
+(agreement ~1e-37, below the 128-bit floor). Every item of this bean is
+now closed. (Two earlier runs were lost to a container reset and a tool
+timeout; the engine is now committed under computations/.)</li>
+<li>Nothing here shows the float64 route harmless elsewhere. It was harmless HERE
+because every identity tested is exact and every magnitude is O(1). The arc
+had no way to tell the difference, which is the point.</li>
+</ul>
+<h2>Summary of Changes</h2>
+<p>Owner's flag "why using float?? ?forbidden!" was correct on both counts the
+arc had wrong: the seminormal matrices were float64 and, worse, <code>q</code> itself was
+<code>mp.mpf(str(Q))</code> off a Python float (17 digits). Remediation, all pushed:</p>
+<ul>
+<li><code>the_binding_arc_was_measured_in_float64_probe</code> — 200-bit MPFR engine, q from
+<code>Q_50_DIGIT_STR</code>, faithful to <code>build_seminormal_matrices_mp</code> (9e-61); every
+identity the arc read off the float64 floor re-measured at A ≤ 4 and found
+to hold at ~1e-60; bond constants exact, the arc's values good to ~1e-13
+(set by the truncated q); L_S n-independent (Markov split-link
+factorisation), which is what made A=6 reachable.</li>
+<li>Forward-pointer blocks on the four probes that had quoted a floor as
+evidence; A=5 (both orders, 26 traces each, 200-bit) and A=6 homonuclear
+(128-bit, minimal-n) landed with committed sidecars; probes re-derive their
+tables from the sidecars rather than quoting logs.</li>
+<li>Lean <code>QOU.Mass.SubsetCumulantRecursion</code> (reconstruction, the c_k-only
+recursion, mixed cumulants vanish across an additive split, seminormal
+radicand, Hecke roots), wired into the exposition as
+<code>prop:subset-cumulant-recursion</code>.</li>
+<li>Engine + runners committed under <code>computations/_exact_trace_engine.py</code> and
+<code>computations/_exact_trace_runs/</code> (two runs had been lost to resets).</li>
+<li>Order six: <code>the_size_only_recursion_reaches_order_six_probe</code> — c_6 =
+−6.598, signs + − − + −, magnitudes not decaying in the exchangeable case.</li>
+</ul>
+<p>Not done, by design: the mixed-nucleus A=6 (57 exact traces at n=18) and the
+A=5 twelve-ordering sweep remain float64 measurements and are labelled so.</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "9sjj",
+  "dcterms:title": "SDP leg: operator-selection LP/SDP at A=2 with full duals",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:21:17Z",
+  "dcterms:modified": "2026-07-03T22:42:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9sjj--sdp-leg-operator-selection-lpsdp-at-a2-with-full-d.md"
+  },
+  "dcterms:description": ""
+}

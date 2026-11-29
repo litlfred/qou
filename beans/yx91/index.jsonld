@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "yx91",
+  "dcterms:title": "Explain in chat: why vol-density deprecated for absolute mass, valid for binding ratios (R question)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T11:55:59Z",
+  "dcterms:modified": "2026-07-02T12:09:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yx91--explain-in-chat-why-vol-density-deprecated-for-abs.md"
+  },
+  "dcterms:description": ""
+}

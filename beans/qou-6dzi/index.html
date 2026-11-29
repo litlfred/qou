@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>triv_hecke and triv_wedderburn are globally registered PUnit instances that discharge real hypotheses by typeclass search (qou-6dzi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6dzi",
+  "dcterms:title": "triv_hecke and triv_wedderburn are globally registered PUnit instances that discharge real hypotheses by typeclass search",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T16:32:45Z",
+  "dcterms:modified": "2026-11-22T21:31:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6dzi--triv-hecke-and-triv-wedderburn-are-globally-regist.md"
+  },
+  "dcterms:description": "Branch `claude/wedderburn-instance-artin-2026-08-21`, PR #5387.\n\nOpened because the finding was cited to me as bean `qou-h56b`, and **that bean\ndoes not exist** -- `beans show qou-h56b` returns \"bean not found\", and grep over\n`.beans/` for `triv_wedderburn` returns zero files. The CODE is real and is\nverified below; only the bean reference was phantom. Recording it so the next\nagent has an ID that resolves.\n\n## THE CODE\n\n`folio/quantum-observable-universe/lean/QOU/Mathlib/HeckeAlgebra.lean`:\n\n- `:118` `class WedderburnDecomposition (R) [CommRing R] (n) (q : R)\n  [H : IwahoriHeckeAlgebra R n q]` -- fields `blocks_sum_to_one : Prop` +\n  `blocks_sum_holds : blocks_sum_to_one`, `blocks_orthogonal : Prop` +\n  `blocks_orthogonal_holds`. These are Prop-VARIABLE fields: the class does not\n  say WHAT is asserted, only that something is.\n- `:166` `instance triv_wedderburn (R) [CommRing R] (n) (q : R) :\n  WedderburnDecomposition R n q` -- fills them with `True` / `True.intro`,\n  `block_proj _ := PUnit.unit`. GLOBALLY REGISTERED.\n- `:151` `instance triv_hecke ... : IwahoriHeckeAlgebra R n q` with\n  `carrier := PUnit`, every relation `True`. Also globally registered.\n\n## WHY THIS IS WORSE THAN A LOCAL VACUITY\n\n`triv_hecke` being a global instance means that even a GENUINE\n`WedderburnDecomposition` instance would be shadowed: typeclass search finds the\nPUnit Hecke algebra first and discharges the `[IwahoriHeckeAlgebra R n q]`\nhypothesis with it. So the whole `QOU/Mathlib/HeckeAlgebra.lean` class family\ncurrently discharges by search, with no content, at every hypothesis site.\n\nThe file's own docstring is honest about intent (\"Discharges the 3b-cond\nhypothesis at the audit level; genuine instances at R = Q(q) arrive when\nMathlib's Iwahori-Hecke library lands\"), and it deliberately declines to give a\ntrivial `MarkovTrace` because `tr(1) = 1` forbids the constant-zero map. The\nproblem is the global registration, not the existence of a placeholder.\n\n## DISTINGUISH FROM THE OTHER TWO OBJECTS OF THE SAME NAME\n\nThree distinct things share the `WedderburnDecomp*` name; do not conflate them.\n\n1. `QOU.Hecke.WedderburnDecomp` -- `QOU/Hecke/Wedderburn.lean:72`. A class with\n   NINE fields, all GENUINE Props (real equations, not Prop-variable). No\n   instance in the tree. This is the one `qou-luq7` and `qou-hah4` are about.\n2. `QOU.Mathlib.HeckeAlgebra.WedderburnDecomposition` -- the subject of THIS\n   bean. Prop-variable fields, trivial global instance.\n3. `QOU.HeckeAlgebra.Wedderburn.WedderburnDecomposition` --\n   `QOU/HeckeAlgebra/Wedderburn.lean:68`. Not a class at all:\n   `abbrev ... : Type := forall (lam : Nat.Partition n), Matrix ...`, a function\n   type. Carries `axiom wedderburnEmbed` at `:110`.\n\n## FIX OPTIONS (not done here -- needs coordination, it is not this branch's file)\n\n[ ] 1. De-register: make `triv_hecke` / `triv_wedderburn` plain `def`s, or\n       `scoped instance`s in a namespace callers must opt into. The precedent\n       is in this branch: `QOU/Hecke/WedderburnRankDegeneracy.lean` keeps its\n       degenerate witnesses `scoped` for exactly this reason.\n[ ] 2. Replace the Prop-variable fields with the real equations, as\n       `QOU.Hecke.WedderburnDecomp` already does.\n[ ] 3. Decide whether this class family is still wanted at all now that\n       `QOU/Hecke/*` carries a genuine `HeckeAlgebra` class with real\n       instances at n = 2, 3, 4 (PR #4857).\n\n## Progress Update (Round 58 — PR #8304)\n- **Status:** `in-progress` (opened `litlfred/qou#8304`, branch `claude/round58-devacuify-6qbv-b9cj`, HEAD `e72e4e04168ffebca669be8e58b6df711ee7f5ed`, C1 `e3528dd09222e2ddccf5556168d0aa31aca7f5d7`).\n- **Target:** `folio/quantum-observable-universe/lean/QOU/Hecke/Wedderburn.lean` + 80-dps witness `computations/probes/round58-devacuify-6qbv-b9cj.witness.json` (`scriptHash = a44d91e59ddc`, `allPassed = true`, `0` `float64`).\n- **Updated at:** `2026-11-17T10:34:25Z`.\n\n## 2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence\nSession https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF, main 3c4c98fcc.\nDone on main: `triv_hecke` is a `def` (`lean/QOU/Mathlib/HeckeAlgebra.lean` ~line 246, docstring \"A `def`, not an `instance`, since 2026-08-23\"), and `triv_wedderburn` was fixed with it; `CrystalGraphRealization.lean:117` and `QIntegerMassFormula.lean:256` cite the same disposition. Nothing left to do.\n\n## 2026-11-22 — applicability review (owner instruction 2026-11-22, retroactive)\nSession https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF. Checked against docs/coordination/owner-rulings.md on origin/main.\n\nVerdict: ALREADY-DONE (evidence in the closing note above). Premises checked: the bean and the fixed Lean name no retired object (no σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photon or SM-adopted quark charge). The fix is structural Lean hygiene, so it is independent of the physics rulings."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-6dzi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>triv_hecke and triv_wedderburn are globally registered PUnit instances that discharge real hypotheses by typeclass search</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6dzi--triv-hecke-and-triv-wedderburn-are-globally-regist.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6dzi--triv-hecke-and-triv-wedderburn-are-globally-regist.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-6dzi</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-21T16:32:45Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T21:31:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Branch <code>claude/wedderburn-instance-artin-2026-08-21</code>, PR #5387.</p>
+<p>Opened because the finding was cited to me as bean <code>qou-h56b</code>, and <strong>that bean
+does not exist</strong> -- <code>beans show qou-h56b</code> returns "bean not found", and grep over
+<code>.beans/</code> for <code>triv_wedderburn</code> returns zero files. The CODE is real and is
+verified below; only the bean reference was phantom. Recording it so the next
+agent has an ID that resolves.</p>
+<h2>THE CODE</h2>
+<p><code>folio/quantum-observable-universe/lean/QOU/Mathlib/HeckeAlgebra.lean</code>:</p>
+<ul>
+<li><code>:118</code> <code>class WedderburnDecomposition (R) [CommRing R] (n) (q : R) [H : IwahoriHeckeAlgebra R n q]</code> -- fields <code>blocks_sum_to_one : Prop</code> +
+<code>blocks_sum_holds : blocks_sum_to_one</code>, <code>blocks_orthogonal : Prop</code> +
+<code>blocks_orthogonal_holds</code>. These are Prop-VARIABLE fields: the class does not
+say WHAT is asserted, only that something is.</li>
+<li><code>:166</code> <code>instance triv_wedderburn (R) [CommRing R] (n) (q : R) : WedderburnDecomposition R n q</code> -- fills them with <code>True</code> / <code>True.intro</code>,
+<code>block_proj _ := PUnit.unit</code>. GLOBALLY REGISTERED.</li>
+<li><code>:151</code> <code>instance triv_hecke ... : IwahoriHeckeAlgebra R n q</code> with
+<code>carrier := PUnit</code>, every relation <code>True</code>. Also globally registered.</li>
+</ul>
+<h2>WHY THIS IS WORSE THAN A LOCAL VACUITY</h2>
+<p><code>triv_hecke</code> being a global instance means that even a GENUINE
+<code>WedderburnDecomposition</code> instance would be shadowed: typeclass search finds the
+PUnit Hecke algebra first and discharges the <code>[IwahoriHeckeAlgebra R n q]</code>
+hypothesis with it. So the whole <code>QOU/Mathlib/HeckeAlgebra.lean</code> class family
+currently discharges by search, with no content, at every hypothesis site.</p>
+<p>The file's own docstring is honest about intent ("Discharges the 3b-cond
+hypothesis at the audit level; genuine instances at R = Q(q) arrive when
+Mathlib's Iwahori-Hecke library lands"), and it deliberately declines to give a
+trivial <code>MarkovTrace</code> because <code>tr(1) = 1</code> forbids the constant-zero map. The
+problem is the global registration, not the existence of a placeholder.</p>
+<h2>DISTINGUISH FROM THE OTHER TWO OBJECTS OF THE SAME NAME</h2>
+<p>Three distinct things share the <code>WedderburnDecomp*</code> name; do not conflate them.</p>
+<ol>
+<li><code>QOU.Hecke.WedderburnDecomp</code> -- <code>QOU/Hecke/Wedderburn.lean:72</code>. A class with
+NINE fields, all GENUINE Props (real equations, not Prop-variable). No
+instance in the tree. This is the one <code>qou-luq7</code> and <code>qou-hah4</code> are about.</li>
+<li><code>QOU.Mathlib.HeckeAlgebra.WedderburnDecomposition</code> -- the subject of THIS
+bean. Prop-variable fields, trivial global instance.</li>
+<li><code>QOU.HeckeAlgebra.Wedderburn.WedderburnDecomposition</code> --
+<code>QOU/HeckeAlgebra/Wedderburn.lean:68</code>. Not a class at all:
+<code>abbrev ... : Type := forall (lam : Nat.Partition n), Matrix ...</code>, a function
+type. Carries <code>axiom wedderburnEmbed</code> at <code>:110</code>.</li>
+</ol>
+<h2>FIX OPTIONS (not done here -- needs coordination, it is not this branch's file)</h2>
+<p>[ ] 1. De-register: make <code>triv_hecke</code> / <code>triv_wedderburn</code> plain <code>def</code>s, or
+<code>scoped instance</code>s in a namespace callers must opt into. The precedent
+is in this branch: <code>QOU/Hecke/WedderburnRankDegeneracy.lean</code> keeps its
+degenerate witnesses <code>scoped</code> for exactly this reason.
+[ ] 2. Replace the Prop-variable fields with the real equations, as
+<code>QOU.Hecke.WedderburnDecomp</code> already does.
+[ ] 3. Decide whether this class family is still wanted at all now that
+<code>QOU/Hecke/*</code> carries a genuine <code>HeckeAlgebra</code> class with real
+instances at n = 2, 3, 4 (PR #4857).</p>
+<h2>Progress Update (Round 58 — PR #8304)</h2>
+<ul>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8304</code>, branch <code>claude/round58-devacuify-6qbv-b9cj</code>, HEAD <code>e72e4e04168ffebca669be8e58b6df711ee7f5ed</code>, C1 <code>e3528dd09222e2ddccf5556168d0aa31aca7f5d7</code>).</li>
+<li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/Hecke/Wedderburn.lean</code> + 80-dps witness <code>computations/probes/round58-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = a44d91e59ddc</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
+<li><strong>Updated at:</strong> <code>2026-11-17T10:34:25Z</code>.</li>
+</ul>
+<h2>2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>, main 3c4c98fcc.
+Done on main: <code>triv_hecke</code> is a <code>def</code> (<code>lean/QOU/Mathlib/HeckeAlgebra.lean</code> ~line 246, docstring "A <code>def</code>, not an <code>instance</code>, since 2026-08-23"), and <code>triv_wedderburn</code> was fixed with it; <code>CrystalGraphRealization.lean:117</code> and <code>QIntegerMassFormula.lean:256</code> cite the same disposition. Nothing left to do.</p>
+<h2>2026-11-22 — applicability review (owner instruction 2026-11-22, retroactive)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>. Checked against docs/coordination/owner-rulings.md on origin/main.</p>
+<p>Verdict: ALREADY-DONE (evidence in the closing note above). Premises checked: the bean and the fixed Lean name no retired object (no σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photon or SM-adopted quark charge). The fix is structural Lean hygiene, so it is independent of the physics rulings.</p>
+
+</section>
+</body>
+</html>

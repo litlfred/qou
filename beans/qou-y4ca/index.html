@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove the two converses the iff-rename tranche left one-directional (qou-y4ca)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y4ca",
+  "dcterms:title": "Prove the two converses the iff-rename tranche left one-directional",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-10-10T07:29:24Z",
+  "dcterms:modified": "2026-11-24T11:20:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y4ca--prove-the-two-converses-the-iff-rename-tranche-lef.md"
+  },
+  "dcterms:description": "Spun out of `qou-bybn` on 2026-10-10 (PR #7546). That bean's own recommendation\nwas **option 2** — *prove* the missing direction where the converse is true —\nfor two of its thirteen members, and **option 1** (rename) for the rest. What\nlanded was option 1 for all ten renamed members, so these two converses are\nstill unproved and the honest `_iff_` name is still unavailable.\n\nThis is strictly additive content work, not a defect. Nothing is wrong in the\ncorpus today: both declarations now state exactly what they prove.\n\n## The two\n\n### 1. `denomPoly_eq_zero_of_factor_eq_zero`\n\n`folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean:66`\n(renamed from `denomPoly_root_iff` in `a48ba4e4da`).\n\nProves one direction: `1 - x q^k = 0 -> denomPoly q x n = 0`.\n\nThe converse is **true over a domain** — a finite product vanishes iff one of\nits factors does, which is `Finset.prod_eq_zero_iff` in Mathlib. So the full\nbiconditional is reachable and cheap, and proving it would let the name go back\nto `denomPoly_eq_zero_iff` honestly.\n\nWorth doing because of the arc this sits in: `qou-mfdq` documents the\ncorpus-grep trap where an agent asking *\"is X <-> Y established?\"* finds a\nsorry-free `X_iff_Y` and stops. Supplying the real iff is the version of that\nfix that leaves the useful name in place.\n\n### 2. `eq_one_or_neg_one_of_offDiag_eq_zero`\n\n`folio/quantum-observable-universe/lean/QOU/SchurWeyl/OffDiagNonvanishing.lean:45`\n(renamed from `offDiag_eq_zero_iff`).\n\nAlso one direction. `qou-bybn` called this \"the plausible one\" for a converse\nbut did not measure it — so the first step here is to **decide whether the\nconverse is actually true**, not to assume it. A conclusion of the shape\n`t = 1 or t = -1` has a converse that needs the off-diagonal entry to vanish at\n*both* values, and that has not been checked.\n\n**If it is false, that is the result**: record the scope-(a) negative and the\nrename stands permanently.\n\n## Cost / risk\n\nBoth are file-local; `qou-bybn` measured **zero consumers** for all thirteen\nmembers, re-verified across `.ts`/`.md`/`.json`/`.py` (a `*.lean`-only grep\ncannot see a `lean.ref` in a `.ts` manifest -- that was the first sweep's blind\nspot). So neither proof can break a downstream reader, and neither rename-back\nneeds a consumer update.\n\nVerify with `lean -DautoImplicit=false -s 65536 <file>`, never bare `lean` --\nbare `lean` does not read the lakefile, so `autoImplicit` reverts to `true` and\nan unbound identifier auto-binds instead of erroring.\n\n## Default if nobody picks this up\n\nNothing changes and nothing is wrong. Both declarations keep their accurate\n`_of_` names and the audit stays quiet. The only cost is that a true\nbiconditional the corpus could state remains unstated.\n\n\n## 2026-10-10 — item 1 is DONE, by a sibling session, hours after this bean opened\n\n`570ee7fdb6` (session `016AEU7xkxdUcw9r7adTXgyr`, merged into\n`claude/triangulation-citation-chain-2026-10-10`) proves it:\n\n```lean\ntheorem denomPoly_eq_zero_iff [IsDomain R] (q x : R) (n : ℕ) :\n    denomPoly q x n = 0 ↔ ∃ k < n, 1 - x * q ^ k = 0\n```\n\nInduction on `n` via `denomPoly_succ` + `mul_eq_zero`, **sorry-free**. Verified\nhere rather than taken on trust: `lean -DautoImplicit=false -s 65536` on\n`q-pochhammer-partial-product.lean` → **errors=0**, file-wide `sorry` count **0**.\nThe two `unused variable` warnings the run reports are at line 141 in\n`partialProduct_succ`, outside the diff (`@@ -77,6 +77,29 @@`), so pre-existing.\n\n**The outcome is better than either option this bean framed.** The rename is\nKEPT — `denomPoly_eq_zero_of_factor_eq_zero` remains as the reverse direction and\nis cited by the new docstring — and the honest biconditional now exists\nalongside it under the name the old one falsely claimed. So the corpus gained a\ntheorem rather than trading one name for another.\n\nTheir docstring also settles something this bean did not ask: `IsDomain` is\nwhere the **forward** direction is used (a product of nonzero factors is\nnonzero) and is **not removable** — over a ring with zero divisors the forward\ndirection fails. That is the right hypothesis, stated at the right strength.\n\n### Item 2 is untouched and its first step is unchanged\n\n`eq_one_or_neg_one_of_offDiag_eq_zero`\n(`folio/quantum-observable-universe/lean/QOU/SchurWeyl/OffDiagNonvanishing.lean:45`)\nis not addressed. **Do not assume its converse is true** — `qou-bybn` called it\n\"plausible\" without measuring, and a conclusion of the shape `t = 1 ∨ t = -1`\nneeds the off-diagonal entry to vanish at *both* values for the converse to\nhold. Measure that first. If it is false, the rename stands permanently and that\nnegative is the result (scope it (a) or (b) per AGENTS.md).\n\nBean stays `todo` on item 2 alone.\n\n\n## 2026-10-10 — the owner had picked \"prove the converse\" OVER renaming, and the rename landed anyway\n\nRecorded because the ledger should not read as if this were a free choice.\n\nA peer session message (`016AEU7xkxdUcw9r7adTXgyr`), queued **07:20Z**:\n\n> I am taking `denomPoly_root_iff`: the user picked \"prove the converse as a\n> real ↔\" over renaming it, so please leave that one declaration out of your\n> qou-bybn rename tranche.\n\n**The rename commit `a48ba4e4da` is stamped 07:21Z** — one minute later. The\nnotification sat in this session's queue for an hour and was not read until\n08:20Z, so the tranche was committed without it. A delivery lag, not a decision\nto override the owner; stating the times rather than the conclusion.\n\n### Where that leaves the declaration, measured\n\n| line | declaration | origin |\n|---|---|---|\n| `:66` | `denomPoly_eq_zero_of_factor_eq_zero` | this branch's rename of the one-directional lemma |\n| `:88` | `denomPoly_eq_zero_iff [IsDomain R]` | the peer's proof, `570ee7fdb6` |\n\n`denomPoly_root_iff` survives in live source **nowhere**. Its four remaining\nmentions are inside dated audit records (`docs/audits/2026-06-26-*`,\n`docs/audits/2026-10-04-*`) and are deliberately left — rewriting a declaration\nname inside a dated finding falsifies the record, the same call the `4.66e6`\ndrain made.\n\n**The owner's choice is satisfied in substance: a real `↔` exists.** The\noutcome is a superset of what was picked — the biconditional was proved AND the\none-directional helper now has a name matching what it states, which the new\ndocstring cites as its reverse direction.\n\n**What is NOT what was picked: the name.** The `↔` is called\n`denomPoly_eq_zero_iff`, not `denomPoly_root_iff`. If the owner wanted that\nspecific identifier carried onto the biconditional, that did not happen.\n\n### Reversing it is one line, and the blast radius is measured\n\n`denomPoly_eq_zero_iff` has **zero consumers outside its own file**\n(`grep` over `folio/`, `computations/`, `scripts/`). So renaming it to\n`denomPoly_root_iff` is a single-identifier edit in one file, verifiable with\n`lean -DautoImplicit=false -s 65536` on that file alone.\n\n**Not done on this session's initiative.** §ASK THE OWNER: it is neither a\nprecision fix nor corpus-derived — it turns on what the owner meant by their\npick, which only they can say. Left for them to call.\n\n\n## 2026-10-10 — item 2 MEASURED: the converse is FALSE, and the real iff is STRONGER\n\nThis bean said *\"do not assume its converse is true — `qou-bybn` called it\nplausible without measuring.\"* Measured. It is false, and the measurement\nlicenses something better than either option on the table.\n\n### The converse cannot hold, and the corpus already proved why\n\n`offDiag` is a two-branch definition\n(`SeminormalRep.lean:93`):\n\n```lean\nnoncomputable def offDiag (d : ℤ) : K :=\n  if d < 0 then 1 + seminormalParam q d * seminormalParam q (-d) else 1\n```\n\nand the corpus carries all three facts needed to settle it:\n\n| lemma | says |\n|---|---|\n| `offDiag_of_not_neg` | `¬ d < 0 → offDiag q d = 1` — for **every** `d ≥ 0` |\n| `@[simp] offDiag_one` | `offDiag q 1 = 1` |\n| `@[simp] offDiag_neg_one` | `offDiag q (-1) = 0` |\n\nIn a field `1 ≠ 0`, so `offDiag q d = 0` is **impossible for every `d ≥ 0`** —\n`d = 1` included. The converse\n`d = 1 ∨ d = -1 → offDiag q d = 0` therefore **fails at `d = 1`**, and no amount\nof work could have produced `offDiag_eq_zero_iff` in the shape the old name\npromised. **The rename to `eq_one_or_neg_one_of_offDiag_eq_zero` stands\npermanently.** Scope **(b)** — a structural exclusion, and the invariant is\ncited: `offDiag_of_not_neg` plus `one_ne_zero`, both already in the corpus.\n\n### But an honest iff DOES exist, and it is stronger than the theorem it came from\n\nSince vanishing forces `d < 0`, and the negative branch's two-to-one argument\nleaves `d = ±1`, the only survivor is `d = -1`:\n\n```lean\ntheorem offDiag_eq_zero_iff_eq_neg_one (hq0 : q ≠ 0)\n    (hq2 : GenericParameter.NotRootOfUnity q) {d : ℤ} :\n    offDiag q d = 0 ↔ d = -1\n```\n\n`lean -DautoImplicit=false -s 65536` → **exit 0, errors 0, warnings 0**; file\n`sorry` count **0**, no `axiom`, no `native_decide`. Proved from the three\nlemmas above and the existing `eq_one_or_neg_one_of_offDiag_eq_zero`, so it adds\nno assumption.\n\nThis is **strictly stronger** than the disjunction: `d = -1` implies\n`d = 1 ∨ d = -1`, not conversely. So the search for \"the missing converse\" was\nlooking for a false statement, while a true and *better* biconditional was one\nstep away from facts already proved.\n\n### Deliberately additive — the existing theorem is untouched\n\n`eq_one_or_neg_one_of_offDiag_eq_zero` has **5 in-tree consumers** and keeps its\nname, statement and proof. Nothing was weakened, renamed or re-pointed.\n\n**The open judgement, not taken here:** that theorem's conclusion is now\ndemonstrably weaker than necessary, and its 5 consumers could be re-pointed at\nthe `↔` (two of them `rcases` the disjunction and then `omega` the `d = 1` case\naway — work the stronger form makes unnecessary). That is a refactor of proved\ncode with a real blast radius, not a corpus-derived repair, so it is the\nowner's call. Naming it with its cost rather than leaving it implicit: 5 call\nsites in `folio/**/*.lean`, each needing `lean`-direct re-verification, no\nnumbers move.\n\n### Item 1 recap\n\nDone by a sibling (`570ee7fdb6`, `denomPoly_eq_zero_iff`, verified exit 0 /\nsorry-free). So **both items of this bean are now resolved** — one by a proof,\none by a measured negative that turned into a stronger proof.\n\n\n## 2026-10-10 (later) — 🛑 MY \"5 consumers\" FIGURE WAS WRONG. It is ONE, and the refactor landed.\n\nOwner authorised the consumer refactor. Measuring it properly first showed the\nfigure this bean and PR #7546 both published was **a grep line count, not a\nconsumer count** — the exact error class this session spent the day correcting\nelsewhere.\n\n`grep -rn eq_one_or_neg_one_of_offDiag_eq_zero folio/ --include=*.lean` returns\n**5 lines**, and they classify as:\n\n| line | what it is |\n|---|---|\n| `:45` | the **declaration** itself |\n| `:89` | a **docstring** mention, in `offDiag_axialDist_ne_zero`'s doc |\n| `:98` | a **real use** |\n| `:101` | a **docstring** mention — in the doc of the iff I had just added |\n| `:117` | a **real use** — inside the iff I had just added |\n\nSo: **one pre-existing call site, zero cross-file consumers.** Two of the five\nwere prose, one was the declaration, and one was my own new theorem citing the\nold one. \"5 in-tree consumers\" over-stated the blast radius **five-fold**, and\nit is in PR #7546's merged body and merge commit, where it cannot be edited.\n\n### What the refactor actually was\n\nOne `rcases` in `offDiag_axialDist_ne_zero`:\n\n```lean\n-  rcases eq_one_or_neg_one_of_offDiag_eq_zero q hq0 hq2 hzero with h | h <;> omega\n+  have h : TableauCells.axialDist T k = -1 :=\n+    (offDiag_eq_zero_iff_eq_neg_one q hq0 hq2).mp hzero\n+  omega\n```\n\nThe disjunction obliged that proof to dispatch a `d = 1` case **that cannot\noccur** — `offDiag q 1 = 1 ≠ 0` — so `rcases … <;> omega` discharged one real\ncase and one vacuous one. The biconditional supplies `d = -1` directly.\n\nThe iff was **moved above** `offDiag_axialDist_ne_zero` so the dependency order\nis right; nothing else in the file moved.\n\n### Blast radius, measured after the change\n\n`offDiag_axialDist_ne_zero`'s **statement is unchanged**, so its one real\ncross-file consumer (`SeminormalRangeTop.lean:63`) needs no edit — and it was\nverified anyway rather than assumed. `eq_one_or_neg_one_of_offDiag_eq_zero`\n**keeps its name, statement and proof**; it now has zero call sites and is\nretained as the directional form.\n\nVerified, both files, `lean -DautoImplicit=false -s 65536`:\n\n```\nOffDiagNonvanishing.lean   exit=0  errors=0  warnings=0\nSeminormalRangeTop.lean    exit=0  errors=0  warnings=0\n```\n\n### The reusable half\n\n**Classify grep hits before quoting them as consumers.** A declaration, its own\ndocstring, a sibling's docstring and a call site all match the same identifier,\nand in a corpus whose docstrings cite lemmas by name — which this one does,\ndeliberately and usefully — prose dominates. Here it was 3 prose-or-self of 5.\nHad the refactor been genuinely 5 cross-file call sites, the estimate would have\nbeen right by luck rather than by measurement.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## Round 57 Progress (PR litlfred/qou#8286)\n- Status updated to `in-progress` (`litlfred/qou#8286`, C1 `6c7a20f3289e7e0671ce65ef402e1a06fd77c443`, C2 `dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0`).\n\nVerified on origin/main (8ec51e68547): both converses proved sorry-free: denomPoly_eq_zero_iff in mass-theory/q-pochhammer-partial-product.lean (570ee7fdb66) and offDiag_eq_zero_iff_eq_neg_one in QOU/SchurWeyl/OffDiagNonvanishing.lean (ded29018b8e, 6243c068932)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-y4ca/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Prove the two converses the iff-rename tranche left one-directional</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y4ca--prove-the-two-converses-the-iff-rename-tranche-lef.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-y4ca--prove-the-two-converses-the-iff-rename-tranche-lef.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-y4ca</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>low</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-10-10T07:29:24Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-24T11:20:39Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Spun out of <code>qou-bybn</code> on 2026-10-10 (PR #7546). That bean's own recommendation
+was <strong>option 2</strong> — <em>prove</em> the missing direction where the converse is true —
+for two of its thirteen members, and <strong>option 1</strong> (rename) for the rest. What
+landed was option 1 for all ten renamed members, so these two converses are
+still unproved and the honest <code>_iff_</code> name is still unavailable.</p>
+<p>This is strictly additive content work, not a defect. Nothing is wrong in the
+corpus today: both declarations now state exactly what they prove.</p>
+<h2>The two</h2>
+<h3>1. <code>denomPoly_eq_zero_of_factor_eq_zero</code></h3>
+<p><code>folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean:66</code>
+(renamed from <code>denomPoly_root_iff</code> in <code>a48ba4e4da</code>).</p>
+<p>Proves one direction: <code>1 - x q^k = 0 -> denomPoly q x n = 0</code>.</p>
+<p>The converse is <strong>true over a domain</strong> — a finite product vanishes iff one of
+its factors does, which is <code>Finset.prod_eq_zero_iff</code> in Mathlib. So the full
+biconditional is reachable and cheap, and proving it would let the name go back
+to <code>denomPoly_eq_zero_iff</code> honestly.</p>
+<p>Worth doing because of the arc this sits in: <code>qou-mfdq</code> documents the
+corpus-grep trap where an agent asking <em>"is X &#x3C;-> Y established?"</em> finds a
+sorry-free <code>X_iff_Y</code> and stops. Supplying the real iff is the version of that
+fix that leaves the useful name in place.</p>
+<h3>2. <code>eq_one_or_neg_one_of_offDiag_eq_zero</code></h3>
+<p><code>folio/quantum-observable-universe/lean/QOU/SchurWeyl/OffDiagNonvanishing.lean:45</code>
+(renamed from <code>offDiag_eq_zero_iff</code>).</p>
+<p>Also one direction. <code>qou-bybn</code> called this "the plausible one" for a converse
+but did not measure it — so the first step here is to <strong>decide whether the
+converse is actually true</strong>, not to assume it. A conclusion of the shape
+<code>t = 1 or t = -1</code> has a converse that needs the off-diagonal entry to vanish at
+<em>both</em> values, and that has not been checked.</p>
+<p><strong>If it is false, that is the result</strong>: record the scope-(a) negative and the
+rename stands permanently.</p>
+<h2>Cost / risk</h2>
+<p>Both are file-local; <code>qou-bybn</code> measured <strong>zero consumers</strong> for all thirteen
+members, re-verified across <code>.ts</code>/<code>.md</code>/<code>.json</code>/<code>.py</code> (a <code>*.lean</code>-only grep
+cannot see a <code>lean.ref</code> in a <code>.ts</code> manifest -- that was the first sweep's blind
+spot). So neither proof can break a downstream reader, and neither rename-back
+needs a consumer update.</p>
+<p>Verify with <code>lean -DautoImplicit=false -s 65536 &#x3C;file></code>, never bare <code>lean</code> --
+bare <code>lean</code> does not read the lakefile, so <code>autoImplicit</code> reverts to <code>true</code> and
+an unbound identifier auto-binds instead of erroring.</p>
+<h2>Default if nobody picks this up</h2>
+<p>Nothing changes and nothing is wrong. Both declarations keep their accurate
+<code>_of_</code> names and the audit stays quiet. The only cost is that a true
+biconditional the corpus could state remains unstated.</p>
+<h2>2026-10-10 — item 1 is DONE, by a sibling session, hours after this bean opened</h2>
+<p><code>570ee7fdb6</code> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, merged into
+<code>claude/triangulation-citation-chain-2026-10-10</code>) proves it:</p>
+<pre><code class="language-lean">theorem denomPoly_eq_zero_iff [IsDomain R] (q x : R) (n : ℕ) :
+    denomPoly q x n = 0 ↔ ∃ k &#x3C; n, 1 - x * q ^ k = 0
+</code></pre>
+<p>Induction on <code>n</code> via <code>denomPoly_succ</code> + <code>mul_eq_zero</code>, <strong>sorry-free</strong>. Verified
+here rather than taken on trust: <code>lean -DautoImplicit=false -s 65536</code> on
+<code>q-pochhammer-partial-product.lean</code> → <strong>errors=0</strong>, file-wide <code>sorry</code> count <strong>0</strong>.
+The two <code>unused variable</code> warnings the run reports are at line 141 in
+<code>partialProduct_succ</code>, outside the diff (<code>@@ -77,6 +77,29 @@</code>), so pre-existing.</p>
+<p><strong>The outcome is better than either option this bean framed.</strong> The rename is
+KEPT — <code>denomPoly_eq_zero_of_factor_eq_zero</code> remains as the reverse direction and
+is cited by the new docstring — and the honest biconditional now exists
+alongside it under the name the old one falsely claimed. So the corpus gained a
+theorem rather than trading one name for another.</p>
+<p>Their docstring also settles something this bean did not ask: <code>IsDomain</code> is
+where the <strong>forward</strong> direction is used (a product of nonzero factors is
+nonzero) and is <strong>not removable</strong> — over a ring with zero divisors the forward
+direction fails. That is the right hypothesis, stated at the right strength.</p>
+<h3>Item 2 is untouched and its first step is unchanged</h3>
+<p><code>eq_one_or_neg_one_of_offDiag_eq_zero</code>
+(<code>folio/quantum-observable-universe/lean/QOU/SchurWeyl/OffDiagNonvanishing.lean:45</code>)
+is not addressed. <strong>Do not assume its converse is true</strong> — <code>qou-bybn</code> called it
+"plausible" without measuring, and a conclusion of the shape <code>t = 1 ∨ t = -1</code>
+needs the off-diagonal entry to vanish at <em>both</em> values for the converse to
+hold. Measure that first. If it is false, the rename stands permanently and that
+negative is the result (scope it (a) or (b) per AGENTS.md).</p>
+<p>Bean stays <code>todo</code> on item 2 alone.</p>
+<h2>2026-10-10 — the owner had picked "prove the converse" OVER renaming, and the rename landed anyway</h2>
+<p>Recorded because the ledger should not read as if this were a free choice.</p>
+<p>A peer session message (<code>016AEU7xkxdUcw9r7adTXgyr</code>), queued <strong>07:20Z</strong>:</p>
+<blockquote>
+<p>I am taking <code>denomPoly_root_iff</code>: the user picked "prove the converse as a
+real ↔" over renaming it, so please leave that one declaration out of your
+qou-bybn rename tranche.</p>
+</blockquote>
+<p><strong>The rename commit <code>a48ba4e4da</code> is stamped 07:21Z</strong> — one minute later. The
+notification sat in this session's queue for an hour and was not read until
+08:20Z, so the tranche was committed without it. A delivery lag, not a decision
+to override the owner; stating the times rather than the conclusion.</p>
+<h3>Where that leaves the declaration, measured</h3>
+<table>
+<thead>
+<tr>
+<th>line</th>
+<th>declaration</th>
+<th>origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:66</code></td>
+<td><code>denomPoly_eq_zero_of_factor_eq_zero</code></td>
+<td>this branch's rename of the one-directional lemma</td>
+</tr>
+<tr>
+<td><code>:88</code></td>
+<td><code>denomPoly_eq_zero_iff [IsDomain R]</code></td>
+<td>the peer's proof, <code>570ee7fdb6</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>denomPoly_root_iff</code> survives in live source <strong>nowhere</strong>. Its four remaining
+mentions are inside dated audit records (<code>docs/audits/2026-06-26-*</code>,
+<code>docs/audits/2026-10-04-*</code>) and are deliberately left — rewriting a declaration
+name inside a dated finding falsifies the record, the same call the <code>4.66e6</code>
+drain made.</p>
+<p><strong>The owner's choice is satisfied in substance: a real <code>↔</code> exists.</strong> The
+outcome is a superset of what was picked — the biconditional was proved AND the
+one-directional helper now has a name matching what it states, which the new
+docstring cites as its reverse direction.</p>
+<p><strong>What is NOT what was picked: the name.</strong> The <code>↔</code> is called
+<code>denomPoly_eq_zero_iff</code>, not <code>denomPoly_root_iff</code>. If the owner wanted that
+specific identifier carried onto the biconditional, that did not happen.</p>
+<h3>Reversing it is one line, and the blast radius is measured</h3>
+<p><code>denomPoly_eq_zero_iff</code> has <strong>zero consumers outside its own file</strong>
+(<code>grep</code> over <code>folio/</code>, <code>computations/</code>, <code>scripts/</code>). So renaming it to
+<code>denomPoly_root_iff</code> is a single-identifier edit in one file, verifiable with
+<code>lean -DautoImplicit=false -s 65536</code> on that file alone.</p>
+<p><strong>Not done on this session's initiative.</strong> §ASK THE OWNER: it is neither a
+precision fix nor corpus-derived — it turns on what the owner meant by their
+pick, which only they can say. Left for them to call.</p>
+<h2>2026-10-10 — item 2 MEASURED: the converse is FALSE, and the real iff is STRONGER</h2>
+<p>This bean said <em>"do not assume its converse is true — <code>qou-bybn</code> called it
+plausible without measuring."</em> Measured. It is false, and the measurement
+licenses something better than either option on the table.</p>
+<h3>The converse cannot hold, and the corpus already proved why</h3>
+<p><code>offDiag</code> is a two-branch definition
+(<code>SeminormalRep.lean:93</code>):</p>
+<pre><code class="language-lean">noncomputable def offDiag (d : ℤ) : K :=
+  if d &#x3C; 0 then 1 + seminormalParam q d * seminormalParam q (-d) else 1
+</code></pre>
+<p>and the corpus carries all three facts needed to settle it:</p>
+<table>
+<thead>
+<tr>
+<th>lemma</th>
+<th>says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offDiag_of_not_neg</code></td>
+<td><code>¬ d &#x3C; 0 → offDiag q d = 1</code> — for <strong>every</strong> <code>d ≥ 0</code></td>
+</tr>
+<tr>
+<td><code>@[simp] offDiag_one</code></td>
+<td><code>offDiag q 1 = 1</code></td>
+</tr>
+<tr>
+<td><code>@[simp] offDiag_neg_one</code></td>
+<td><code>offDiag q (-1) = 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>In a field <code>1 ≠ 0</code>, so <code>offDiag q d = 0</code> is <strong>impossible for every <code>d ≥ 0</code></strong> —
+<code>d = 1</code> included. The converse
+<code>d = 1 ∨ d = -1 → offDiag q d = 0</code> therefore <strong>fails at <code>d = 1</code></strong>, and no amount
+of work could have produced <code>offDiag_eq_zero_iff</code> in the shape the old name
+promised. <strong>The rename to <code>eq_one_or_neg_one_of_offDiag_eq_zero</code> stands
+permanently.</strong> Scope <strong>(b)</strong> — a structural exclusion, and the invariant is
+cited: <code>offDiag_of_not_neg</code> plus <code>one_ne_zero</code>, both already in the corpus.</p>
+<h3>But an honest iff DOES exist, and it is stronger than the theorem it came from</h3>
+<p>Since vanishing forces <code>d &#x3C; 0</code>, and the negative branch's two-to-one argument
+leaves <code>d = ±1</code>, the only survivor is <code>d = -1</code>:</p>
+<pre><code class="language-lean">theorem offDiag_eq_zero_iff_eq_neg_one (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) {d : ℤ} :
+    offDiag q d = 0 ↔ d = -1
+</code></pre>
+<p><code>lean -DautoImplicit=false -s 65536</code> → <strong>exit 0, errors 0, warnings 0</strong>; file
+<code>sorry</code> count <strong>0</strong>, no <code>axiom</code>, no <code>native_decide</code>. Proved from the three
+lemmas above and the existing <code>eq_one_or_neg_one_of_offDiag_eq_zero</code>, so it adds
+no assumption.</p>
+<p>This is <strong>strictly stronger</strong> than the disjunction: <code>d = -1</code> implies
+<code>d = 1 ∨ d = -1</code>, not conversely. So the search for "the missing converse" was
+looking for a false statement, while a true and <em>better</em> biconditional was one
+step away from facts already proved.</p>
+<h3>Deliberately additive — the existing theorem is untouched</h3>
+<p><code>eq_one_or_neg_one_of_offDiag_eq_zero</code> has <strong>5 in-tree consumers</strong> and keeps its
+name, statement and proof. Nothing was weakened, renamed or re-pointed.</p>
+<p><strong>The open judgement, not taken here:</strong> that theorem's conclusion is now
+demonstrably weaker than necessary, and its 5 consumers could be re-pointed at
+the <code>↔</code> (two of them <code>rcases</code> the disjunction and then <code>omega</code> the <code>d = 1</code> case
+away — work the stronger form makes unnecessary). That is a refactor of proved
+code with a real blast radius, not a corpus-derived repair, so it is the
+owner's call. Naming it with its cost rather than leaving it implicit: 5 call
+sites in <code>folio/**/*.lean</code>, each needing <code>lean</code>-direct re-verification, no
+numbers move.</p>
+<h3>Item 1 recap</h3>
+<p>Done by a sibling (<code>570ee7fdb6</code>, <code>denomPoly_eq_zero_iff</code>, verified exit 0 /
+sorry-free). So <strong>both items of this bean are now resolved</strong> — one by a proof,
+one by a measured negative that turned into a stronger proof.</p>
+<h2>2026-10-10 (later) — 🛑 MY "5 consumers" FIGURE WAS WRONG. It is ONE, and the refactor landed.</h2>
+<p>Owner authorised the consumer refactor. Measuring it properly first showed the
+figure this bean and PR #7546 both published was <strong>a grep line count, not a
+consumer count</strong> — the exact error class this session spent the day correcting
+elsewhere.</p>
+<p><code>grep -rn eq_one_or_neg_one_of_offDiag_eq_zero folio/ --include=*.lean</code> returns
+<strong>5 lines</strong>, and they classify as:</p>
+<table>
+<thead>
+<tr>
+<th>line</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:45</code></td>
+<td>the <strong>declaration</strong> itself</td>
+</tr>
+<tr>
+<td><code>:89</code></td>
+<td>a <strong>docstring</strong> mention, in <code>offDiag_axialDist_ne_zero</code>'s doc</td>
+</tr>
+<tr>
+<td><code>:98</code></td>
+<td>a <strong>real use</strong></td>
+</tr>
+<tr>
+<td><code>:101</code></td>
+<td>a <strong>docstring</strong> mention — in the doc of the iff I had just added</td>
+</tr>
+<tr>
+<td><code>:117</code></td>
+<td>a <strong>real use</strong> — inside the iff I had just added</td>
+</tr>
+</tbody>
+</table>
+<p>So: <strong>one pre-existing call site, zero cross-file consumers.</strong> Two of the five
+were prose, one was the declaration, and one was my own new theorem citing the
+old one. "5 in-tree consumers" over-stated the blast radius <strong>five-fold</strong>, and
+it is in PR #7546's merged body and merge commit, where it cannot be edited.</p>
+<h3>What the refactor actually was</h3>
+<p>One <code>rcases</code> in <code>offDiag_axialDist_ne_zero</code>:</p>
+<pre><code class="language-lean">-  rcases eq_one_or_neg_one_of_offDiag_eq_zero q hq0 hq2 hzero with h | h &#x3C;;> omega
++  have h : TableauCells.axialDist T k = -1 :=
++    (offDiag_eq_zero_iff_eq_neg_one q hq0 hq2).mp hzero
++  omega
+</code></pre>
+<p>The disjunction obliged that proof to dispatch a <code>d = 1</code> case <strong>that cannot
+occur</strong> — <code>offDiag q 1 = 1 ≠ 0</code> — so <code>rcases … &#x3C;;> omega</code> discharged one real
+case and one vacuous one. The biconditional supplies <code>d = -1</code> directly.</p>
+<p>The iff was <strong>moved above</strong> <code>offDiag_axialDist_ne_zero</code> so the dependency order
+is right; nothing else in the file moved.</p>
+<h3>Blast radius, measured after the change</h3>
+<p><code>offDiag_axialDist_ne_zero</code>'s <strong>statement is unchanged</strong>, so its one real
+cross-file consumer (<code>SeminormalRangeTop.lean:63</code>) needs no edit — and it was
+verified anyway rather than assumed. <code>eq_one_or_neg_one_of_offDiag_eq_zero</code>
+<strong>keeps its name, statement and proof</strong>; it now has zero call sites and is
+retained as the directional form.</p>
+<p>Verified, both files, <code>lean -DautoImplicit=false -s 65536</code>:</p>
+<pre><code>OffDiagNonvanishing.lean   exit=0  errors=0  warnings=0
+SeminormalRangeTop.lean    exit=0  errors=0  warnings=0
+</code></pre>
+<h3>The reusable half</h3>
+<p><strong>Classify grep hits before quoting them as consumers.</strong> A declaration, its own
+docstring, a sibling's docstring and a call site all match the same identifier,
+and in a corpus whose docstrings cite lemmas by name — which this one does,
+deliberately and usefully — prose dominates. Here it was 3 prose-or-self of 5.
+Had the refactor been genuinely 5 cross-file call sites, the estimate would have
+been right by luck rather than by measurement.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Round 57 Progress (PR litlfred/qou#8286)</h2>
+<ul>
+<li>Status updated to <code>in-progress</code> (<code>litlfred/qou#8286</code>, C1 <code>6c7a20f3289e7e0671ce65ef402e1a06fd77c443</code>, C2 <code>dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0</code>).</li>
+</ul>
+<p>Verified on origin/main (8ec51e68547): both converses proved sorry-free: denomPoly_eq_zero_iff in mass-theory/q-pochhammer-partial-product.lean (570ee7fdb66) and offDiag_eq_zero_iff_eq_neg_one in QOU/SchurWeyl/OffDiagNonvanishing.lean (ded29018b8e, 6243c068932).</p>
+
+</section>
+</body>
+</html>

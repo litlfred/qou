@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7f8n",
+  "dcterms:title": "T4: demote over-claims in universal-binding-architecture per #3723 resolve/preserve",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T12:42:52Z",
+  "dcterms:modified": "2026-07-13T12:45:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7f8n--t4-demote-over-claims-in-universal-binding-archite.md"
+  },
+  "dcterms:description": ""
+}

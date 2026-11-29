@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raw-float64: 1712 payload floats across 18 producers — scope, classification, and why it is not a serialization sweep (qou-5lw7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5lw7",
+  "dcterms:title": "raw-float64: 1712 payload floats across 18 producers — scope, classification, and why it is not a serialization sweep",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T20:23:58Z",
+  "dcterms:modified": "2026-11-27T14:18:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5lw7--raw-float64-1712-payload-floats-across-18-producer.md"
+  },
+  "dcterms:description": "Investigated while running `/prepare-merge` on branch `claude/hecke-open-beans-x64l`\n(PR #4879). That branch touches **zero** files under `computations/` — verified\nwith `git diff --name-only origin/main...HEAD` — so all of this is inherited.\nRecorded here rather than fixed in that PR, with the scoping done so the owning\narc does not have to redo it.\n\n## What the ratchet reports\n\n`scripts/precision-gates.sh` → `raw-float64 ratchet` is the only real blocking\nred (the other four reds in that run were `mpmath` being absent from the\nsandbox — see the preflight added in the same PR):\n\n    witnesses carrying raw float64 : 1600\n    total raw float64 fields       : 541,950\n    NEW dirty witnesses            : 20\n    REGRESSED (count increased)    : 2\n    drained since baseline         : 6 file(s), -1,616 field(s)\n\nSo the corpus is being drained — six files went to zero or lower — while 22 new\nones arrived. This is a queue, not a wall.\n\n## The 22, classified by how their numbers are produced\n\n| fields | producer kind | files |\n|---|---|---|\n| ~1150 | `mpmath` already, serialized with `float(...)` | 13 |\n| ~350 | `numpy` + `mpmath` mixed | 4 |\n| ~90 | `numpy` only, or plain float | 4 |\n| 59 | already imports `fmt`, partial adoption | 2 |\n\nThe first group is the tractable one and it is a **real** fix: e.g.\n`deltalambda/threerow_qcross_trend_probe.py` computes at 50 dps in `mp.mpf`\nthroughout and then writes `\"S_at_lo\": float(f(Q_LO))`, discarding 35 digits on\nthe way into JSON. Its own `add_parameter` calls already do the right thing\n(`mp.nstr(Q0, 30)`), so the file disagrees with itself.\n\nThe last two groups are **not** serialization defects. Those producers compute in\nfloat64 by construction — `np.linalg.norm`, `np.eye`, `np.trace` — so \"fix at the\nproducer\" there means re-deriving the numerics in mpmath, which is a change to\nwhat the probe computes, not to how it is written down. That is a decision for\nwhoever owns those probes.\n\n## The target form, confirmed against an already-drained witness\n\n`computations/inverse-markov-qvalues.witness.json` (38 → 0) writes numeric\n**strings**: `\"Q_exp\": \"0.782333409310022\"`. So the mechanical fix is\n`float(x)` → `fmt(x)` at the point of emission, keeping the arithmetic in mpmath\nup to that point.\n\n## Framework fields are NOT the bulk — measured, because the small files mislead\n\nThe four smallest offenders are entirely framework-emitted and suggest a single\ncentral fix in `WitnessBuilder`:\n\n* `ground-state-ordering-argmin-sweep` — one float, `wall_seconds = 130.5`\n* `volume-binding-four-point`, `markov-z-fibre-rank-bar-covariance` — every float\n  is in an `assertions[].computed / expected / tolerance` triple\n\nThat generalisation is **wrong at scale**. Counting `wall_seconds`, `durationMs`\nand the assertion triples across all 22: **36 framework fields, 1712 scientific\npayload**. Changing `WitnessBuilder` would move 36 of 1748 while reshaping every\nwitness in the corpus — high blast radius, negligible yield. Do the producers.\n\n## Why this is not a one-pass sweep\n\nEach file needs: the emission points changed without changing any intermediate\narithmetic; the producer **re-run**; and the resulting witness reviewed, because\nthe committed values gain ~35 significant digits — a substantive change to\nrecorded results, not a reformat. Several producers are long-running probes\n(`threerow-qcross-trend` prints per-leg wall times in the hundreds of seconds;\n`GRID_4HE` runs 30 iterations per crossing). Budget per producer, not per corpus.\n\n## Also seen in the same run\n\n* **REGRESSED**: `chi-helium-4-h12-at-q0-50dps` 1 → 78 and\n  `probes/keystone-colored-sigma235-wrt` 36 → 52. A file named `…-50dps` writing\n  78 raw float64 fields is worth looking at first — that is a precision claim in\n  the filename contradicted by the payload.\n* Two committed audit witnesses were stale on real counts and were regenerated\n  in PR #4879: `q0-value-drift-audit` (proton-pin 688 → 690, canonical 609 → 612)\n  and `witness-raw-float64-audit` (dirty 1598 → 1600, new_not_baselined 18 → 20).\n  Both moved from upstream content, not from that branch.\n\n---\n\n## 2026-08-09 (later) — two corrections, one of which changes the whole shape\n\n### 1. It is NOT a serialization sweep. The flagship case cannot be re-run at all.\n\n`deltalambda/threerow_qcross_trend_probe.py` — the file cited above as the clean\nmechanical example — was run end to end. After **586 seconds** it died:\n\n    TypeError: atom_braid_word_3A: q is an mpf holding only float64 information\n    (the `mpf(str(q_parameter.Q))` idiom) — ~17 real digits in a 50-dps path.\n    Pass q_parameter.Q_50_DIGIT_STR. allow_float64=True to declare a\n    deliberately f64 sweep.\n\n`pyhecke.atom.reject_float64_q` refuses it. So the 126 raw float64 fields in that\nwitness are not a formatting mistake at the output — **the input `q` was\nfloat64-degraded and the entire computation ran at ~17 real digits inside a\n50-dps path.** The committed witness predates the guard.\n\nThis inverts the earlier plan. Rewriting `float(x)` → `fmt(x)` there would emit\n50-digit strings carrying 17 digits of information — strictly worse than today,\nbecause the result would *look* precise and would pass the ratchet. The ratchet\nwould go green on a witness that got less trustworthy.\n\n**The guard is the producer-side fix, already in the tree, already working.**\n\n### 2. The 13/4/4 classification was measured the wrong way\n\nIt came from grepping top-level `import numpy` / `import mpmath`. That is not the\nsame question as where the emitted numbers come from, and it is demonstrably\nunreliable: `threerow_qcross_trend_probe.py` contains no `import numpy` yet fails\nwithout numpy, because the dependency arrives transitively through\n`threerow_chi_sparse`. Treat the split as indicative. The threerow finding itself\nstands only because its emission sites were read directly.\n\n### The right first step, which is cheap\n\nDo **not** start editing. Run all 22 producers and collect the failures —\n`reject_float64_q` performs the classification for you, for free:\n\n* **fails the guard** → the q-anchor is degraded. Fixing it changes computed\n  results, needs the owning arc, and is not estimable from outside.\n* **runs clean** → serialization is genuinely the only problem, and it is cheap.\n\nMeasured runtimes so far: `volume_binding_four_point` 0.9 s,\n`markov_z_fibre_rank_bar_covariance_probe` 1.8 s, `c3_w2_c1_pole_divisor` 6.5 s,\n`threerow_qcross_trend_probe` 586 s to reach its failure. So the audit is maybe an\nhour of wall time, mostly waiting on the two or three big probes.\n\n### Retracted estimate\n\n\"30–60 min per mechanical file, 2–3 focused days\" was based on the assumption\nthat these are output-formatting defects. At least one is not, and the guard\nexists precisely because that class of defect is known here. No total can be\ngiven until the anchor audit above is run.\n\n### Environment note, and it is not incidental\n\nThis sandbox had **no scientific Python stack at all** — `mpmath`, `sympy`,\n`numpy` and `scipy` were all absent. Nothing under `computations/` could run.\nThat is the same failure the precision-gates preflight now catches for the gate\nscripts (four of five reds were phantom), one layer deeper: the gates could not\nevaluate, and the producers could not execute. Provision the stack before\nconcluding anything about this queue.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5lw7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>raw-float64: 1712 payload floats across 18 producers — scope, classification, and why it is not a serialization sweep</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5lw7--raw-float64-1712-payload-floats-across-18-producer.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5lw7--raw-float64-1712-payload-floats-across-18-producer.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5lw7</code></td></tr>
+<tr><th scope="row">Status</th><td>todo</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-09T20:23:58Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-27T14:18:19Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Investigated while running <code>/prepare-merge</code> on branch <code>claude/hecke-open-beans-x64l</code>
+(PR #4879). That branch touches <strong>zero</strong> files under <code>computations/</code> — verified
+with <code>git diff --name-only origin/main...HEAD</code> — so all of this is inherited.
+Recorded here rather than fixed in that PR, with the scoping done so the owning
+arc does not have to redo it.</p>
+<h2>What the ratchet reports</h2>
+<p><code>scripts/precision-gates.sh</code> → <code>raw-float64 ratchet</code> is the only real blocking
+red (the other four reds in that run were <code>mpmath</code> being absent from the
+sandbox — see the preflight added in the same PR):</p>
+<pre><code>witnesses carrying raw float64 : 1600
+total raw float64 fields       : 541,950
+NEW dirty witnesses            : 20
+REGRESSED (count increased)    : 2
+drained since baseline         : 6 file(s), -1,616 field(s)
+</code></pre>
+<p>So the corpus is being drained — six files went to zero or lower — while 22 new
+ones arrived. This is a queue, not a wall.</p>
+<h2>The 22, classified by how their numbers are produced</h2>
+<table>
+<thead>
+<tr>
+<th>fields</th>
+<th>producer kind</th>
+<th>files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~1150</td>
+<td><code>mpmath</code> already, serialized with <code>float(...)</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td>~350</td>
+<td><code>numpy</code> + <code>mpmath</code> mixed</td>
+<td>4</td>
+</tr>
+<tr>
+<td>~90</td>
+<td><code>numpy</code> only, or plain float</td>
+<td>4</td>
+</tr>
+<tr>
+<td>59</td>
+<td>already imports <code>fmt</code>, partial adoption</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The first group is the tractable one and it is a <strong>real</strong> fix: e.g.
+<code>deltalambda/threerow_qcross_trend_probe.py</code> computes at 50 dps in <code>mp.mpf</code>
+throughout and then writes <code>"S_at_lo": float(f(Q_LO))</code>, discarding 35 digits on
+the way into JSON. Its own <code>add_parameter</code> calls already do the right thing
+(<code>mp.nstr(Q0, 30)</code>), so the file disagrees with itself.</p>
+<p>The last two groups are <strong>not</strong> serialization defects. Those producers compute in
+float64 by construction — <code>np.linalg.norm</code>, <code>np.eye</code>, <code>np.trace</code> — so "fix at the
+producer" there means re-deriving the numerics in mpmath, which is a change to
+what the probe computes, not to how it is written down. That is a decision for
+whoever owns those probes.</p>
+<h2>The target form, confirmed against an already-drained witness</h2>
+<p><code>computations/inverse-markov-qvalues.witness.json</code> (38 → 0) writes numeric
+<strong>strings</strong>: <code>"Q_exp": "0.782333409310022"</code>. So the mechanical fix is
+<code>float(x)</code> → <code>fmt(x)</code> at the point of emission, keeping the arithmetic in mpmath
+up to that point.</p>
+<h2>Framework fields are NOT the bulk — measured, because the small files mislead</h2>
+<p>The four smallest offenders are entirely framework-emitted and suggest a single
+central fix in <code>WitnessBuilder</code>:</p>
+<ul>
+<li><code>ground-state-ordering-argmin-sweep</code> — one float, <code>wall_seconds = 130.5</code></li>
+<li><code>volume-binding-four-point</code>, <code>markov-z-fibre-rank-bar-covariance</code> — every float
+is in an <code>assertions[].computed / expected / tolerance</code> triple</li>
+</ul>
+<p>That generalisation is <strong>wrong at scale</strong>. Counting <code>wall_seconds</code>, <code>durationMs</code>
+and the assertion triples across all 22: <strong>36 framework fields, 1712 scientific
+payload</strong>. Changing <code>WitnessBuilder</code> would move 36 of 1748 while reshaping every
+witness in the corpus — high blast radius, negligible yield. Do the producers.</p>
+<h2>Why this is not a one-pass sweep</h2>
+<p>Each file needs: the emission points changed without changing any intermediate
+arithmetic; the producer <strong>re-run</strong>; and the resulting witness reviewed, because
+the committed values gain ~35 significant digits — a substantive change to
+recorded results, not a reformat. Several producers are long-running probes
+(<code>threerow-qcross-trend</code> prints per-leg wall times in the hundreds of seconds;
+<code>GRID_4HE</code> runs 30 iterations per crossing). Budget per producer, not per corpus.</p>
+<h2>Also seen in the same run</h2>
+<ul>
+<li><strong>REGRESSED</strong>: <code>chi-helium-4-h12-at-q0-50dps</code> 1 → 78 and
+<code>probes/keystone-colored-sigma235-wrt</code> 36 → 52. A file named <code>…-50dps</code> writing
+78 raw float64 fields is worth looking at first — that is a precision claim in
+the filename contradicted by the payload.</li>
+<li>Two committed audit witnesses were stale on real counts and were regenerated
+in PR #4879: <code>q0-value-drift-audit</code> (proton-pin 688 → 690, canonical 609 → 612)
+and <code>witness-raw-float64-audit</code> (dirty 1598 → 1600, new_not_baselined 18 → 20).
+Both moved from upstream content, not from that branch.</li>
+</ul>
+<hr>
+<h2>2026-08-09 (later) — two corrections, one of which changes the whole shape</h2>
+<h3>1. It is NOT a serialization sweep. The flagship case cannot be re-run at all.</h3>
+<p><code>deltalambda/threerow_qcross_trend_probe.py</code> — the file cited above as the clean
+mechanical example — was run end to end. After <strong>586 seconds</strong> it died:</p>
+<pre><code>TypeError: atom_braid_word_3A: q is an mpf holding only float64 information
+(the `mpf(str(q_parameter.Q))` idiom) — ~17 real digits in a 50-dps path.
+Pass q_parameter.Q_50_DIGIT_STR. allow_float64=True to declare a
+deliberately f64 sweep.
+</code></pre>
+<p><code>pyhecke.atom.reject_float64_q</code> refuses it. So the 126 raw float64 fields in that
+witness are not a formatting mistake at the output — <strong>the input <code>q</code> was
+float64-degraded and the entire computation ran at ~17 real digits inside a
+50-dps path.</strong> The committed witness predates the guard.</p>
+<p>This inverts the earlier plan. Rewriting <code>float(x)</code> → <code>fmt(x)</code> there would emit
+50-digit strings carrying 17 digits of information — strictly worse than today,
+because the result would <em>look</em> precise and would pass the ratchet. The ratchet
+would go green on a witness that got less trustworthy.</p>
+<p><strong>The guard is the producer-side fix, already in the tree, already working.</strong></p>
+<h3>2. The 13/4/4 classification was measured the wrong way</h3>
+<p>It came from grepping top-level <code>import numpy</code> / <code>import mpmath</code>. That is not the
+same question as where the emitted numbers come from, and it is demonstrably
+unreliable: <code>threerow_qcross_trend_probe.py</code> contains no <code>import numpy</code> yet fails
+without numpy, because the dependency arrives transitively through
+<code>threerow_chi_sparse</code>. Treat the split as indicative. The threerow finding itself
+stands only because its emission sites were read directly.</p>
+<h3>The right first step, which is cheap</h3>
+<p>Do <strong>not</strong> start editing. Run all 22 producers and collect the failures —
+<code>reject_float64_q</code> performs the classification for you, for free:</p>
+<ul>
+<li><strong>fails the guard</strong> → the q-anchor is degraded. Fixing it changes computed
+results, needs the owning arc, and is not estimable from outside.</li>
+<li><strong>runs clean</strong> → serialization is genuinely the only problem, and it is cheap.</li>
+</ul>
+<p>Measured runtimes so far: <code>volume_binding_four_point</code> 0.9 s,
+<code>markov_z_fibre_rank_bar_covariance_probe</code> 1.8 s, <code>c3_w2_c1_pole_divisor</code> 6.5 s,
+<code>threerow_qcross_trend_probe</code> 586 s to reach its failure. So the audit is maybe an
+hour of wall time, mostly waiting on the two or three big probes.</p>
+<h3>Retracted estimate</h3>
+<p>"30–60 min per mechanical file, 2–3 focused days" was based on the assumption
+that these are output-formatting defects. At least one is not, and the guard
+exists precisely because that class of defect is known here. No total can be
+given until the anchor audit above is run.</p>
+<h3>Environment note, and it is not incidental</h3>
+<p>This sandbox had <strong>no scientific Python stack at all</strong> — <code>mpmath</code>, <code>sympy</code>,
+<code>numpy</code> and <code>scipy</code> were all absent. Nothing under <code>computations/</code> could run.
+That is the same failure the precision-gates preflight now catches for the gate
+scripts (four of five reds were phantom), one layer deeper: the gates could not
+evaluate, and the producers could not execute. Provision the stack before
+concluding anything about this queue.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+</section>
+</body>
+</html>

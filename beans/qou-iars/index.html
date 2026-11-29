@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 \operatorname sites in content/ violate the render-QA gate (qou-iars)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iars",
+  "dcterms:title": "10 \\operatorname sites in content/ violate the render-QA gate",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T06:01:00Z",
+  "dcterms:modified": "2026-11-15T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iars--10-operatorname-sites-in-content-violate-the-rende.md"
+  },
+  "dcterms:description": "AGENTS.md's render-QA gate lists, among the mandatory preflight greps, *\"no\n`\\operatorname{}` (KaTeX rejects → use `\\mathrm{}`)\"*. Measured on `main`\n2026-08-31: **10 sites** — 9 in `.ts` block titles, 1 in `.md`.\n\nFound incidentally: regenerating `definition-index.md` produced a one-line diff\nwhere a title's `\\mathrm{Re}`/`\\mathrm{Im}` read `\\operatorname{Re}`/`\\operatorname{Im}`.\nThe index was faithfully carrying its source; the source is what violates the\nrule.\n\n**My first read was that main had just regressed. It had not** — the population\nis pre-existing and spread across five files, and only one of the ten happens to\nsit in a block *title*, which is the only place the index can see. A generated\nfile surfaces exactly the subset of a defect that it happens to carry, and that\nsubset is not the defect's size.\n\nKnown sites:\n\n- `observations/observations.ts:183`\n- `mass-theory/mass-theory.ts:196` (×2 on the line), `:1190` (×2)\n- `mass-endomorphism/mass-endomorphism.ts:99` (×2)\n- `mass-theory/c1-theta-zero-locus-and-pole-divisor.ts:153` — note this one is\n  `\\operatorname{re}`, **lowercase**, and probably means Lean's `Complex.re`\n  rather than the operator. Do not sweep it with the others without reading it.\n\n**Not fixed here, deliberately.** Ten sites across five files of content this PR\ndoes not otherwise touch is widening, and the fix is a judgement about each\ntitle's intent rather than a substitution.\n\n**One thing NOT established, and it matters for priority:** whether these\nactually break rendering today. The AGENTS.md rule asserts KaTeX rejects\n`\\operatorname`, but current KaTeX does support it, so the rule may predate that\nor may be about the LaTeX path rather than KaTeX. I did not run the renderer.\nSo this is *\"violates a stated repo rule, ten times\"* — not *\"the paper renders\nwrong\"*. Someone should settle which before spending effort on it.\n\nSUPERSEDED 2026-11-15. AGENTS.md (corrected 2026-09-03, citing this bean) rules that \\operatorname is NOT a violation: the viewer loads KaTeX 0.16.11, which supports it, and pdflatex/amsmath always did. Nothing to fix."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-iars/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>10 \operatorname sites in content/ violate the render-QA gate</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iars--10-operatorname-sites-in-content-violate-the-rende.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-iars--10-operatorname-sites-in-content-violate-the-rende.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-iars</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-31T06:01:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-15T14:40:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>AGENTS.md's render-QA gate lists, among the mandatory preflight greps, <em>"no
+<code>\operatorname{}</code> (KaTeX rejects → use <code>\mathrm{}</code>)"</em>. Measured on <code>main</code>
+2026-08-31: <strong>10 sites</strong> — 9 in <code>.ts</code> block titles, 1 in <code>.md</code>.</p>
+<p>Found incidentally: regenerating <code>definition-index.md</code> produced a one-line diff
+where a title's <code>\mathrm{Re}</code>/<code>\mathrm{Im}</code> read <code>\operatorname{Re}</code>/<code>\operatorname{Im}</code>.
+The index was faithfully carrying its source; the source is what violates the
+rule.</p>
+<p><strong>My first read was that main had just regressed. It had not</strong> — the population
+is pre-existing and spread across five files, and only one of the ten happens to
+sit in a block <em>title</em>, which is the only place the index can see. A generated
+file surfaces exactly the subset of a defect that it happens to carry, and that
+subset is not the defect's size.</p>
+<p>Known sites:</p>
+<ul>
+<li><code>observations/observations.ts:183</code></li>
+<li><code>mass-theory/mass-theory.ts:196</code> (×2 on the line), <code>:1190</code> (×2)</li>
+<li><code>mass-endomorphism/mass-endomorphism.ts:99</code> (×2)</li>
+<li><code>mass-theory/c1-theta-zero-locus-and-pole-divisor.ts:153</code> — note this one is
+<code>\operatorname{re}</code>, <strong>lowercase</strong>, and probably means Lean's <code>Complex.re</code>
+rather than the operator. Do not sweep it with the others without reading it.</li>
+</ul>
+<p><strong>Not fixed here, deliberately.</strong> Ten sites across five files of content this PR
+does not otherwise touch is widening, and the fix is a judgement about each
+title's intent rather than a substitution.</p>
+<p><strong>One thing NOT established, and it matters for priority:</strong> whether these
+actually break rendering today. The AGENTS.md rule asserts KaTeX rejects
+<code>\operatorname</code>, but current KaTeX does support it, so the rule may predate that
+or may be about the LaTeX path rather than KaTeX. I did not run the renderer.
+So this is <em>"violates a stated repo rule, ten times"</em> — not <em>"the paper renders
+wrong"</em>. Someone should settle which before spending effort on it.</p>
+<p>SUPERSEDED 2026-11-15. AGENTS.md (corrected 2026-09-03, citing this bean) rules that \operatorname is NOT a violation: the viewer loads KaTeX 0.16.11, which supports it, and pdflatex/amsmath always did. Nothing to fix.</p>
+
+</section>
+</body>
+</html>

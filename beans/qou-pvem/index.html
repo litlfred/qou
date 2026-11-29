@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEAD_TOL is a global constant, but noise depends on the witness's own precision (qou-pvem)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pvem",
+  "dcterms:title": "DEAD_TOL is a global constant, but noise depends on the witness's own precision",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:00:00Z",
+  "dcterms:modified": "2026-08-23T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pvem--the-25-convention-c-witnesses-are-a-mixed-populati.md"
+  },
+  "dcterms:description": "<!-- FILENAME HAZARD: this file is named for a DIFFERENT bean. The\n     \"25 convention-C witnesses are a mixed population\" body was written first on\n     branch claude/conv-c-shared-root-2026-08-16 (PR #5168) under this id and\n     filename; commit 0ab493a49a then overwrote it with the DEAD_TOL bean below,\n     reusing both. Only the DEAD_TOL bean reached main. The mixed-population bean\n     is recovered at `qou-a6yh`; nothing here relates to it. -->\n\n<!-- front-matter added 2026-08-23. This file had none, so it carried no id, no\n     status and no title, and was invisible to the tracker despite being an open,\n     measured, actionable item. Body preserved verbatim below. Re-verified today:\n     DEAD_TOL = 1e-30 is still live in BOTH scripts/convention-c-witness-audit.py:85\n     and computations/live_channels.py:91, and the named witness\n     computations/alpha/alpha-k-jones-markov-h12.witness.json still exists. -->\n\n## Sub-class: float64 noise below DEAD_TOL — real, but it moves one file\n\n`DEAD_TOL = 1e-30` sits far below float64 epsilon. A witness computed in\nfloat64 under convention **D** cannot produce an exact zero for the 3+-row\nweights; it produces ~1e-17 residue, which the structural test then reports as\na live weight. `alpha-k-jones-markov-h12.witness.json` shows\n`[10,1,1] y_lambda = 1.9384536406840746e-18` — that is machine noise, not a\nconvention-C weight.\n\nMeasured across every witness in the tree:\n\n| | |\n|---|---|\n| structural hits **below** 1e-12 (float64 noise) | **22,863** in 6 files |\n| structural hits **above** 1e-12 (real weights) | **11,235** in 51 files |\n| files that would **clear** at a float64-aware tolerance | **1** |\n\nSo the effect is real and dominates the raw hit count, but it changes the\nverdict for exactly one witness: `alpha-k-jones-markov-h12`. The other five\nnoisy files also carry genuine weights (0.0227449… on `[1,1,1]`, 0.0101334…\non `[4,1,1]`) and stay convention C on their own merits.\n\n**Worth fixing anyway, for the reason the count shows.** 22,863 spurious hits\ninflate every summary the detector prints, and a reader who learns that most\nhits are noise stops reading the hits. But it must be sold as a\n*precision* fix, not as work-list reduction: it removes one file.\n\nThe right form is not a blanket tolerance raise — that would hide a genuinely\nsmall weight. It is to compare against the witness's own recorded precision:\na value below the float64 epsilon of a float64-computed witness is noise; the\nsame value in a 50-dps witness is a real number. `DEAD_TOL` cannot express\nthat, because it is a single global constant.\n\n### Pattern note\n\nThird time in this arc that a plausible mechanism turned out to have small\nscope: the shared `z` (2 of 25), the load-bearing retraction, and now this\n(1 file). The difference is that this one was measured before it was claimed.\n\n---\n\n## RESOLVED 2026-08-23 — fixed at the producer, and the causal model here was wrong\n\nRe-measured against `main` today. Every number in this bean has moved, and the\nproposed fix should **not** be implemented.\n\n### The concrete instance is gone\n\nThe falsifiable atom this bean rests on — `alpha-k-jones-markov-h12.witness.json`\nshowing `[10,1,1] y_lambda = 1.9384536406840746e-18` — now reads `'0.0'`, an\nexact zero. Fixed by [`424e9343c9`](https://github.com/litlfred/qou/commit/424e9343c9)\n*\"snap proved-zero blocks to exact 0 — front 12 -> 11\"*, at the **producer**.\n\nThat is the resolution AGENTS.md prescribes: *\"Never make a red run green by\nwidening a baseline. Fix at the producer.\"* This bean proposed the opposite side\n— a detector-side, precision-aware tolerance. Anyone reading it cold could\nimplement that and be working against the discipline, so it is worth saying\nplainly: **the detector was never at fault.**\n\n### The sub-class is empty corpus-wide\n\n| | bean-era claim | measured 2026-08-23 |\n|---|---|---|\n| structural hits **below** 1e-12 | 22,863 in 6 files | **0 in 0 files** |\n| structural hits above 1e-12 | 11,235 in 51 files | 293 raw / **122 in 4 files** as the audit reports them |\n| files that would clear at a float64-aware tolerance | 1 | **0** |\n\nThe four survivors are `chi-helium-3-h9`, `chi-helium-4-h12`, `chi-tritium-h9`\nand `derived-chi-catalogue`. Smallest weight among them is **3.08e-11**, in a\nwitness declaring `dps: 50` — roughly 39 orders above its own arithmetic floor.\nReal weights, convention C on their own merits, exactly as this bean predicted\nfor the other five files.\n\n### The causal model was wrong, and that is why the fix would not have worked\n\nThis bean attributes the residue to the **storage format**: *\"a witness computed\nin float64 under convention D cannot produce an exact zero … it produces ~1e-17\nresidue\"*, and prescribes comparing a value *\"against the witness's own recorded\nprecision\"*.\n\nThe producer commit records what it actually was: **solver residue from a 77×77\nlinear system**, and the producer *was already convention D* — its Markov\nparameter is `z = q₀³/(q₀²+1)`. So the flag was a false positive with a third\ncause, and the residue came from the **algorithm**, not the arithmetic format.\n\nThat distinction breaks the proposed fix. Recorded precision tells you the\narithmetic floor; it tells you nothing about **conditioning**. A 50-dps solve of\nan ill-conditioned system also returns residue far above its nominal epsilon, so\na precision-aware `DEAD_TOL` would have passed this witness through unchanged\nwhile giving a false sense that the class was handled. The commit makes the same\ncalibration point from the other end: `DEAD_TOL = 1e-30` was set for *underflow*\n(`1e-300`), and a linear solve delivers `1e-18` — \"same detector, different\nnumerical route.\"\n\n### Standing observation, not a work item\n\nThe general worry — that one global constant cannot express \"is this small\nnumber noise?\" — is sound, and `DEAD_TOL = 1e-30` is still live in both\n`scripts/convention-c-witness-audit.py:85` and `computations/live_channels.py:91`.\nBut there is currently **no instance** of it misjudging anything, and the right\ncorrection when one appears is at the producer that emitted the residue, not at\nthe threshold that reported it. Reopen only with a live case in hand."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-pvem/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>DEAD_TOL is a global constant, but noise depends on the witness's own precision</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pvem--the-25-convention-c-witnesses-are-a-mixed-populati.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-pvem--the-25-convention-c-witnesses-are-a-mixed-populati.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-pvem</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T00:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-23T00:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Sub-class: float64 noise below DEAD_TOL — real, but it moves one file</h2>
+<p><code>DEAD_TOL = 1e-30</code> sits far below float64 epsilon. A witness computed in
+float64 under convention <strong>D</strong> cannot produce an exact zero for the 3+-row
+weights; it produces ~1e-17 residue, which the structural test then reports as
+a live weight. <code>alpha-k-jones-markov-h12.witness.json</code> shows
+<code>[10,1,1] y_lambda = 1.9384536406840746e-18</code> — that is machine noise, not a
+convention-C weight.</p>
+<p>Measured across every witness in the tree:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>structural hits <strong>below</strong> 1e-12 (float64 noise)</td>
+<td><strong>22,863</strong> in 6 files</td>
+</tr>
+<tr>
+<td>structural hits <strong>above</strong> 1e-12 (real weights)</td>
+<td><strong>11,235</strong> in 51 files</td>
+</tr>
+<tr>
+<td>files that would <strong>clear</strong> at a float64-aware tolerance</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the effect is real and dominates the raw hit count, but it changes the
+verdict for exactly one witness: <code>alpha-k-jones-markov-h12</code>. The other five
+noisy files also carry genuine weights (0.0227449… on <code>[1,1,1]</code>, 0.0101334…
+on <code>[4,1,1]</code>) and stay convention C on their own merits.</p>
+<p><strong>Worth fixing anyway, for the reason the count shows.</strong> 22,863 spurious hits
+inflate every summary the detector prints, and a reader who learns that most
+hits are noise stops reading the hits. But it must be sold as a
+<em>precision</em> fix, not as work-list reduction: it removes one file.</p>
+<p>The right form is not a blanket tolerance raise — that would hide a genuinely
+small weight. It is to compare against the witness's own recorded precision:
+a value below the float64 epsilon of a float64-computed witness is noise; the
+same value in a 50-dps witness is a real number. <code>DEAD_TOL</code> cannot express
+that, because it is a single global constant.</p>
+<h3>Pattern note</h3>
+<p>Third time in this arc that a plausible mechanism turned out to have small
+scope: the shared <code>z</code> (2 of 25), the load-bearing retraction, and now this
+(1 file). The difference is that this one was measured before it was claimed.</p>
+<hr>
+<h2>RESOLVED 2026-08-23 — fixed at the producer, and the causal model here was wrong</h2>
+<p>Re-measured against <code>main</code> today. Every number in this bean has moved, and the
+proposed fix should <strong>not</strong> be implemented.</p>
+<h3>The concrete instance is gone</h3>
+<p>The falsifiable atom this bean rests on — <code>alpha-k-jones-markov-h12.witness.json</code>
+showing <code>[10,1,1] y_lambda = 1.9384536406840746e-18</code> — now reads <code>'0.0'</code>, an
+exact zero. Fixed by <a href="https://github.com/litlfred/qou/commit/424e9343c9"><code>424e9343c9</code></a>
+<em>"snap proved-zero blocks to exact 0 — front 12 -> 11"</em>, at the <strong>producer</strong>.</p>
+<p>That is the resolution AGENTS.md prescribes: <em>"Never make a red run green by
+widening a baseline. Fix at the producer."</em> This bean proposed the opposite side
+— a detector-side, precision-aware tolerance. Anyone reading it cold could
+implement that and be working against the discipline, so it is worth saying
+plainly: <strong>the detector was never at fault.</strong></p>
+<h3>The sub-class is empty corpus-wide</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>bean-era claim</th>
+<th>measured 2026-08-23</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>structural hits <strong>below</strong> 1e-12</td>
+<td>22,863 in 6 files</td>
+<td><strong>0 in 0 files</strong></td>
+</tr>
+<tr>
+<td>structural hits above 1e-12</td>
+<td>11,235 in 51 files</td>
+<td>293 raw / <strong>122 in 4 files</strong> as the audit reports them</td>
+</tr>
+<tr>
+<td>files that would clear at a float64-aware tolerance</td>
+<td>1</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The four survivors are <code>chi-helium-3-h9</code>, <code>chi-helium-4-h12</code>, <code>chi-tritium-h9</code>
+and <code>derived-chi-catalogue</code>. Smallest weight among them is <strong>3.08e-11</strong>, in a
+witness declaring <code>dps: 50</code> — roughly 39 orders above its own arithmetic floor.
+Real weights, convention C on their own merits, exactly as this bean predicted
+for the other five files.</p>
+<h3>The causal model was wrong, and that is why the fix would not have worked</h3>
+<p>This bean attributes the residue to the <strong>storage format</strong>: <em>"a witness computed
+in float64 under convention D cannot produce an exact zero … it produces ~1e-17
+residue"</em>, and prescribes comparing a value <em>"against the witness's own recorded
+precision"</em>.</p>
+<p>The producer commit records what it actually was: <strong>solver residue from a 77×77
+linear system</strong>, and the producer <em>was already convention D</em> — its Markov
+parameter is <code>z = q₀³/(q₀²+1)</code>. So the flag was a false positive with a third
+cause, and the residue came from the <strong>algorithm</strong>, not the arithmetic format.</p>
+<p>That distinction breaks the proposed fix. Recorded precision tells you the
+arithmetic floor; it tells you nothing about <strong>conditioning</strong>. A 50-dps solve of
+an ill-conditioned system also returns residue far above its nominal epsilon, so
+a precision-aware <code>DEAD_TOL</code> would have passed this witness through unchanged
+while giving a false sense that the class was handled. The commit makes the same
+calibration point from the other end: <code>DEAD_TOL = 1e-30</code> was set for <em>underflow</em>
+(<code>1e-300</code>), and a linear solve delivers <code>1e-18</code> — "same detector, different
+numerical route."</p>
+<h3>Standing observation, not a work item</h3>
+<p>The general worry — that one global constant cannot express "is this small
+number noise?" — is sound, and <code>DEAD_TOL = 1e-30</code> is still live in both
+<code>scripts/convention-c-witness-audit.py:85</code> and <code>computations/live_channels.py:91</code>.
+But there is currently <strong>no instance</strong> of it misjudging anything, and the right
+correction when one appears is at the producer that emitted the residue, not at
+the threshold that reported it. Reopen only with a live case in hand.</p>
+
+</section>
+</body>
+</html>

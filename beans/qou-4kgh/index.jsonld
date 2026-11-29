@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4kgh",
+  "dcterms:title": "T3a: off-lattice vs on-lattice — why T4-inverted ϑ values are non-integer in cusp lattice units",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-30T16:59:40Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4kgh--t3a-off-lattice-vs-on-lattice-why-t4-inverted-%CF%91-v.md"
+  },
+  "dcterms:description": "The T4 crux probe inverts ϑ(muon) ≈ 0.65 and ϑ(proton) ≈ 2.24 in units of (√3/2)·ln q₀. Neither is an integer. If the mechanism were 'braid closure = integer geodesic (m,ℓ)', these would be integers. Three hypotheses: (1) off-lattice continuous deformation, (2) A_ω varies by winding class, (3) multi-cusp (Borromean) effects. Pursue via Lean formalization of the NZ potential at non-integer slopes + numerical probe scanning the A-polynomial for continuous ϑ solutions.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: EVIDENCE-UNRELIABLE.** \"Non-integer ϑ\" cannot be posed until ϑ is determined: the inverted values come from convention-C S_leak central values whose uncertainty (±1.262) exceeds the values. Redo only after a D-frame c3 (qou-cds1), or a c3 determination that does not divide by u³.\n\nEvidence: The ϑ values 0.65/2.24 in lattice units come from T4 inversion of the convention-C S_leak central values. Witness: `sign_flip_resolved=False`, `S_uncertainty=1.262`, which gives sigma(ϑ²) ≈ 0.97 against L ≈ 0.011.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## Progress (PR #8448)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Eightfold/CuspLatticeUncertaintyTruncationDigitSlopeJetHorizonProjectionSubstrateModelScalarTrace.lean` (wired in `QOU.lean`).\n- 80-dps numerical witness stamped in `computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json` (`Commit 1` = `03aab630aaf498438c097ced372d1b9624239334`, `HEAD` = `9712a8a7c54237632ba55faa0a1e31fdd3332e05`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8448, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rho-k-co-casimir-extended is the last raw-float64 REGRESSED red; only a full re-run clears it (qou-5qwb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5qwb",
+  "dcterms:title": "rho-k-co-casimir-extended is the last raw-float64 REGRESSED red; only a full re-run clears it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T05:25:46Z",
+  "dcterms:modified": "2026-08-19T21:03:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5qwb--rho-k-co-casimir-extended-is-the-last-raw-float64.md"
+  },
+  "dcterms:description": "## State (2026-08-15)\n\nOn `main` the raw-float64 ratchet reports **NEW dirty 0, REGRESSED 1**, and the\none regression is `computations/rho-k-co-casimir-extended.witness.json`\n(baseline 3 -> 4).\n\n**The producer is already correct.** `rho_k_co_casimir_extended.py:354` emits\n`\"compute_wall_sec\": f\"{t1 - t0:.2f}\"` — a string. Commit `29b209ce93` fixed it.\nThe committed witness simply predates that fix, so four `compute_wall_sec`\nvalues are still raw float64 (`0.34`, `9.28`, `9.45`, `2533.2`). There is no\ncode change to make; only a full re-run rewrites those fields.\n\n## Cost, measured rather than estimated\n\nA re-run in this sandbox ran **100+ minutes without completing**, against a\ncommitted worst-atom time of `2533.2 s` (42 min). Sequence observed:\ndeuteron/He-3 fast, tritium (n=9, 30 partitions) ~25 min, then helium-4 (n=12,\n77 partitions) still running at 66 min. This machine is materially slower than\nwhatever produced the committed witness — budget well over an hour, and launch\nwith `2>&1 | tee` per the long-compute logging discipline.\n\n## The trap — do not measure this witness mid-run\n\nThe producer **writes the witness after each atom**, so mid-run the file is\ngutted. Twice it scored **0 raw floats** and made the ratchet report\n`REGRESSED: 0`. Committing that would have been a false green *and* would have\ndestroyed the witness (`durationMs` 2552837 -> 519, 2272 deletions).\n\nCheck `durationMs` and the `per_atom` count (should be 6) before trusting any\nmeasurement of this file. Root cause is bean `qou-0vn0`: the ratchet counts raw\nfloats, so an **empty** witness scores identically to a **clean** one.\n\n## The re-run is NOT feasible in this sandbox — measured, then abandoned\n\nA second attempt was killed after **6 hours**. It is not a matter of waiting\nlonger. Comparing the partial output against the committed witness, atom by atom:\n\n| atom | committed `compute_wall_sec` | this sandbox | ratio |\n|---|---|---|---|\n| #3 | `0.34` | `0.35` | 1x |\n| #4 (tritium, n=9) | `9.28` | `1373.82` | **148x** |\n| #5 (He-3, n=9) | `9.45` | `698.07` | **74x** |\n| #6 (helium-4, n=12, 77 partitions) | `2533.2` | killed at **21,600+** | > 8x and climbing |\n\nAt a 74-148x penalty on the mid-size atoms, the He-4 atom's committed 2533 s\nprojects to **two to four days**. The run was killed at 6 h with He-4 still in\nits first write.\n\nTwo things this settles:\n\n1. **The fix itself is confirmed correct.** The partial run wrote\n   `'0.35'`, `'1373.82'`, `'698.07'` — strings, as the producer intends. Nothing\n   is wrong with the code; the only blocker is wall time.\n2. **Do not retry here.** Land this from an environment that reproduces the\n   committed timings, or leave the red standing and say so. Re-running it in a\n   sandbox burns hours and produces a gutted witness that scores a false green\n   (see `qou-0vn0`).\n\nWorking tree was restored to HEAD after the kill; the committed witness is\nintact (6 `per_atom` entries, original values).\n\n## CORRECTION — it was NOT the environment. It was a one-character bug.\n\nEverything in the section above is **wrong about the cause**, and the\nconclusion it reached (\"do not retry here; land it from a faster environment\")\nwas wrong too. The per-atom ratios were real, but I attributed them to sandbox\nhardware without checking, and that misdiagnosis nearly buried a live\nperformance defect as an environment limit.\n\n**Actual root cause.** `hoefsmit_numpy.chi_numpy` is the declared float64/BLAS\npath. `canonical_braid_crossings.d_for_ctype` returns a plain `float` for\n`sigma`, `sigma_inv` and `averaged` — but an mpmath **`mpf`** for\n`averaged_weighted`. In\n\n    cross = sigma + d_val * eye\n    M = M @ cross\n\none `mpf` promotes `cross` to `dtype=object`; `M` is reassigned from that\nproduct, so **`M` stays `dtype=object` for every remaining crossing**. The loop\nsilently leaves BLAS and finishes in pure-Python matmul — permanently, not just\nfor the offending crossing.\n\nMeasured on tritium (n=9, dim=120, 35 crossings): the first `averaged_weighted`\ncrossing sits at index 11, where matmul cost jumps **0.0005 s -> 2.7 s** and\nnever recovers. One partition: **66 s -> 0.16 s** after the fix.\n\n**What disproved the environment theory.** numpy here is healthy — a 600x600\nmatmul takes 5 ms. A 120x120 matmul cannot take 2.7 s on that machine unless it\nis not really running in numpy. That single comparison was enough, and it was\navailable before I wrote \"projects to two to four days.\"\n\n**Fix.** `float()` the value at the `chi_numpy` boundary. Correct by\nconstruction — that function *is* the float64 path (full precision is\n`chi_numeric`), and the result is unchanged against the mpmath reference:\nrel_diff 5.3e-15, 4.0e-15, 5.2e-16 on (5,2,2), (3,3,3), (4,3,2), all inside the\nmodule's documented 1e-14 tolerance.\n\n**Consequence.** The re-run is feasible here after all: the first five atoms\ncomplete in ~45 s. The witness is no longer blocked on hardware.\n\n**Lesson worth keeping.** \"The environment is slow\" is an unfalsifiable\nexplanation, and I reached for it after one 6-hour observation. A 148x gap on\narithmetic is a *bug-shaped* number, not a *hardware-shaped* one — hardware\ndoes not vary by two orders of magnitude on the same instruction mix. The\ndisproving measurement (benchmark the primitive in isolation) costs seconds.\n\n## The workaround was folklore: 4 of 5 consumers already cast\n\nAudited every numpy-based `d_for_ctype` consumer after fixing `chi_numpy`:\n\n| consumer | casts? |\n|---|---|\n| `atom_level_wedderburn_tower.py:88` | yes |\n| `hoefsmit_symbolic.py:269` | yes |\n| `spectral_coordinates_all_atoms.py:57` | yes |\n| `canonical_tr_m_via_branching.py:151` | yes |\n| `hoefsmit_numpy.py` (`chi_numpy`) | **no — the straggler** |\n\nFour separate authors independently hit this and each patched their own call\nsite. Nothing enforced the convention and nothing communicated it, so the\nfifth author had no way to know. The one place that missed it was, with some\nirony, the module whose whole purpose is to be the fast BLAS path.\n\nThat makes it a **class**, not an instance, and the fix landed here only closes\nthe instance. Raised with the ctype owners on PR #5073 with two options: make\n`d_for_ctype`'s return type uniform at source, or keep `mpf` and add a test\nasserting all ctypes agree in type, so the next consumer fails loudly instead\nof silently running 4000x slower with a correct answer.\n\nNot decided here: `averaged_weighted` may need the extra precision at the\nsymbolic call sites, and that is the piece of context that picks between the\ntwo — it belongs to the arc that owns the vocabulary.\n\n## Third finding: He-4 does not fail on TIME, it fails on MEMORY\n\nWith the dtype leak fixed, the re-run reached helium-4 in ~45 s and the five\nsmaller atoms came out **faster than the committed witness**:\n\n| atom | committed | after the fix |\n|---|---|---|\n| #3 | 0.34 s | **0.13 s** |\n| #4 (tritium) | 9.28 s | **5.86 s** |\n| #5 (He-3) | 9.45 s | **5.68 s** |\n\nSo the machine is not slow — it is ~1.6x *faster* than whatever produced the\ncommitted values. The environment theory is dead twice over.\n\n**He-4 then hung.** Not \"ran long\" — hung:\n\n- **Zero CPU delta** across a 6-second sample on both workers\n  (`00:08:20` and `00:10:07`, unchanged).\n- Both blocked in `futex_do_wait`.\n- RSS **4.8 GB and 5.1 GB** for two workers — ~10 GB of a 16 GB box,\n  with 3.2 GB free.\n- `khugepaged` pinned at 80 % (kernel hugepage compaction — the signature\n  of memory pressure, not of arithmetic).\n\nKilling the run returned the box from 11.2 GB used to 6.1 GB.\n\nSo the He-4 atom (n=12, 77 partitions) exceeds available memory at the\ndefault **4 workers**. The wall-clock reading was a symptom; the constraint\nis RAM per worker times worker count.\n\n### What to try next, in order\n\n1. **Fewer workers.** `--atoms` exists but worker count is currently\n   hardcoded at 4. One or two workers may fit in 16 GB and finish. This is\n   the cheapest experiment and needs no code change beyond the pool size.\n2. **Measure per-partition peak RSS at n=12.** 5 GB *per worker* is much\n   larger than a float64 Hoefsmit matrix set should need, so there may be a\n   second, memory-shaped defect in the n=12 path — worth measuring before\n   assuming the size is inherent.\n3. Only then conclude anything about hardware.\n\n### Discipline note\n\nThis is the **third** cause proposed for the same symptom: environment (wrong),\ndtype leak (real, and worth 4000x, but not the whole story), and now memory\n(the actual blocker for this atom). Each earlier diagnosis was stated with\nmore confidence than the evidence supported. The lesson is the same one the\n600x600-matmul check taught: measure the specific resource before naming it.\n\n## CLOSED — verified on main 2026-08-19\n\nThe witness is clean and the ratchet is green:\n\n    atoms: 6      raw float64: 0\n    NEW dirty: 0  REGRESSED: 0   (48 files / +4,264 fields drained since baseline)\n\nThe run that finished it was `qou-9br4`'s (their item, now completed). What\nmade it finishable is recorded here for the causal chain, because the timings\nare the evidence that the two fixes in this bean mattered:\n\n| atom | committed (pre-fix) | after the fixes | ratio |\n|---|---|---|---|\n| #3 | 0.34 s | 0.08 s | 4x |\n| tritium | 9.28 s | 0.43 s | **21x** |\n| He-3 | 9.45 s | 0.19 s | **50x** |\n| **He-4** | 2533 s | **734 s** | **3.5x** |\n\nHe-4 went from ~42 min to ~12 min, and its per-worker footprint from 5.22 GB\nof dense generators to ~1 GB. Two prior attempts had been killed at that atom.\n\nContributing fixes, all merged: the `mpf` -> `dtype=object` leak in\n`chi_numpy` (#5089), the `--workers` cap (#5104), and the P22 structured\nauto-switch above dim 1200 (#5152).\n\nThree wrong diagnoses preceded the right one — \"the sandbox is slow\" (it was\na dtype leak), \"~14 minutes left\" (it was hung), \"flop count implies speedup\"\n(it was bandwidth-bound, and then the crossover reversed even that). All are\nkept above rather than deleted; the shared failure was naming a mechanism\nwithout measuring the resource it implicates."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-5qwb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>rho-k-co-casimir-extended is the last raw-float64 REGRESSED red; only a full re-run clears it</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5qwb--rho-k-co-casimir-extended-is-the-last-raw-float64.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5qwb--rho-k-co-casimir-extended-is-the-last-raw-float64.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-5qwb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-15T05:25:46Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-19T21:03:33Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>State (2026-08-15)</h2>
+<p>On <code>main</code> the raw-float64 ratchet reports <strong>NEW dirty 0, REGRESSED 1</strong>, and the
+one regression is <code>computations/rho-k-co-casimir-extended.witness.json</code>
+(baseline 3 -> 4).</p>
+<p><strong>The producer is already correct.</strong> <code>rho_k_co_casimir_extended.py:354</code> emits
+<code>"compute_wall_sec": f"{t1 - t0:.2f}"</code> — a string. Commit <code>29b209ce93</code> fixed it.
+The committed witness simply predates that fix, so four <code>compute_wall_sec</code>
+values are still raw float64 (<code>0.34</code>, <code>9.28</code>, <code>9.45</code>, <code>2533.2</code>). There is no
+code change to make; only a full re-run rewrites those fields.</p>
+<h2>Cost, measured rather than estimated</h2>
+<p>A re-run in this sandbox ran <strong>100+ minutes without completing</strong>, against a
+committed worst-atom time of <code>2533.2 s</code> (42 min). Sequence observed:
+deuteron/He-3 fast, tritium (n=9, 30 partitions) ~25 min, then helium-4 (n=12,
+77 partitions) still running at 66 min. This machine is materially slower than
+whatever produced the committed witness — budget well over an hour, and launch
+with <code>2>&#x26;1 | tee</code> per the long-compute logging discipline.</p>
+<h2>The trap — do not measure this witness mid-run</h2>
+<p>The producer <strong>writes the witness after each atom</strong>, so mid-run the file is
+gutted. Twice it scored <strong>0 raw floats</strong> and made the ratchet report
+<code>REGRESSED: 0</code>. Committing that would have been a false green <em>and</em> would have
+destroyed the witness (<code>durationMs</code> 2552837 -> 519, 2272 deletions).</p>
+<p>Check <code>durationMs</code> and the <code>per_atom</code> count (should be 6) before trusting any
+measurement of this file. Root cause is bean <code>qou-0vn0</code>: the ratchet counts raw
+floats, so an <strong>empty</strong> witness scores identically to a <strong>clean</strong> one.</p>
+<h2>The re-run is NOT feasible in this sandbox — measured, then abandoned</h2>
+<p>A second attempt was killed after <strong>6 hours</strong>. It is not a matter of waiting
+longer. Comparing the partial output against the committed witness, atom by atom:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>committed <code>compute_wall_sec</code></th>
+<th>this sandbox</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#3</td>
+<td><code>0.34</code></td>
+<td><code>0.35</code></td>
+<td>1x</td>
+</tr>
+<tr>
+<td>#4 (tritium, n=9)</td>
+<td><code>9.28</code></td>
+<td><code>1373.82</code></td>
+<td><strong>148x</strong></td>
+</tr>
+<tr>
+<td>#5 (He-3, n=9)</td>
+<td><code>9.45</code></td>
+<td><code>698.07</code></td>
+<td><strong>74x</strong></td>
+</tr>
+<tr>
+<td>#6 (helium-4, n=12, 77 partitions)</td>
+<td><code>2533.2</code></td>
+<td>killed at <strong>21,600+</strong></td>
+<td>> 8x and climbing</td>
+</tr>
+</tbody>
+</table>
+<p>At a 74-148x penalty on the mid-size atoms, the He-4 atom's committed 2533 s
+projects to <strong>two to four days</strong>. The run was killed at 6 h with He-4 still in
+its first write.</p>
+<p>Two things this settles:</p>
+<ol>
+<li><strong>The fix itself is confirmed correct.</strong> The partial run wrote
+<code>'0.35'</code>, <code>'1373.82'</code>, <code>'698.07'</code> — strings, as the producer intends. Nothing
+is wrong with the code; the only blocker is wall time.</li>
+<li><strong>Do not retry here.</strong> Land this from an environment that reproduces the
+committed timings, or leave the red standing and say so. Re-running it in a
+sandbox burns hours and produces a gutted witness that scores a false green
+(see <code>qou-0vn0</code>).</li>
+</ol>
+<p>Working tree was restored to HEAD after the kill; the committed witness is
+intact (6 <code>per_atom</code> entries, original values).</p>
+<h2>CORRECTION — it was NOT the environment. It was a one-character bug.</h2>
+<p>Everything in the section above is <strong>wrong about the cause</strong>, and the
+conclusion it reached ("do not retry here; land it from a faster environment")
+was wrong too. The per-atom ratios were real, but I attributed them to sandbox
+hardware without checking, and that misdiagnosis nearly buried a live
+performance defect as an environment limit.</p>
+<p><strong>Actual root cause.</strong> <code>hoefsmit_numpy.chi_numpy</code> is the declared float64/BLAS
+path. <code>canonical_braid_crossings.d_for_ctype</code> returns a plain <code>float</code> for
+<code>sigma</code>, <code>sigma_inv</code> and <code>averaged</code> — but an mpmath <strong><code>mpf</code></strong> for
+<code>averaged_weighted</code>. In</p>
+<pre><code>cross = sigma + d_val * eye
+M = M @ cross
+</code></pre>
+<p>one <code>mpf</code> promotes <code>cross</code> to <code>dtype=object</code>; <code>M</code> is reassigned from that
+product, so <strong><code>M</code> stays <code>dtype=object</code> for every remaining crossing</strong>. The loop
+silently leaves BLAS and finishes in pure-Python matmul — permanently, not just
+for the offending crossing.</p>
+<p>Measured on tritium (n=9, dim=120, 35 crossings): the first <code>averaged_weighted</code>
+crossing sits at index 11, where matmul cost jumps <strong>0.0005 s -> 2.7 s</strong> and
+never recovers. One partition: <strong>66 s -> 0.16 s</strong> after the fix.</p>
+<p><strong>What disproved the environment theory.</strong> numpy here is healthy — a 600x600
+matmul takes 5 ms. A 120x120 matmul cannot take 2.7 s on that machine unless it
+is not really running in numpy. That single comparison was enough, and it was
+available before I wrote "projects to two to four days."</p>
+<p><strong>Fix.</strong> <code>float()</code> the value at the <code>chi_numpy</code> boundary. Correct by
+construction — that function <em>is</em> the float64 path (full precision is
+<code>chi_numeric</code>), and the result is unchanged against the mpmath reference:
+rel_diff 5.3e-15, 4.0e-15, 5.2e-16 on (5,2,2), (3,3,3), (4,3,2), all inside the
+module's documented 1e-14 tolerance.</p>
+<p><strong>Consequence.</strong> The re-run is feasible here after all: the first five atoms
+complete in ~45 s. The witness is no longer blocked on hardware.</p>
+<p><strong>Lesson worth keeping.</strong> "The environment is slow" is an unfalsifiable
+explanation, and I reached for it after one 6-hour observation. A 148x gap on
+arithmetic is a <em>bug-shaped</em> number, not a <em>hardware-shaped</em> one — hardware
+does not vary by two orders of magnitude on the same instruction mix. The
+disproving measurement (benchmark the primitive in isolation) costs seconds.</p>
+<h2>The workaround was folklore: 4 of 5 consumers already cast</h2>
+<p>Audited every numpy-based <code>d_for_ctype</code> consumer after fixing <code>chi_numpy</code>:</p>
+<table>
+<thead>
+<tr>
+<th>consumer</th>
+<th>casts?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atom_level_wedderburn_tower.py:88</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>hoefsmit_symbolic.py:269</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>spectral_coordinates_all_atoms.py:57</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>canonical_tr_m_via_branching.py:151</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>hoefsmit_numpy.py</code> (<code>chi_numpy</code>)</td>
+<td><strong>no — the straggler</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Four separate authors independently hit this and each patched their own call
+site. Nothing enforced the convention and nothing communicated it, so the
+fifth author had no way to know. The one place that missed it was, with some
+irony, the module whose whole purpose is to be the fast BLAS path.</p>
+<p>That makes it a <strong>class</strong>, not an instance, and the fix landed here only closes
+the instance. Raised with the ctype owners on PR #5073 with two options: make
+<code>d_for_ctype</code>'s return type uniform at source, or keep <code>mpf</code> and add a test
+asserting all ctypes agree in type, so the next consumer fails loudly instead
+of silently running 4000x slower with a correct answer.</p>
+<p>Not decided here: <code>averaged_weighted</code> may need the extra precision at the
+symbolic call sites, and that is the piece of context that picks between the
+two — it belongs to the arc that owns the vocabulary.</p>
+<h2>Third finding: He-4 does not fail on TIME, it fails on MEMORY</h2>
+<p>With the dtype leak fixed, the re-run reached helium-4 in ~45 s and the five
+smaller atoms came out <strong>faster than the committed witness</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>committed</th>
+<th>after the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#3</td>
+<td>0.34 s</td>
+<td><strong>0.13 s</strong></td>
+</tr>
+<tr>
+<td>#4 (tritium)</td>
+<td>9.28 s</td>
+<td><strong>5.86 s</strong></td>
+</tr>
+<tr>
+<td>#5 (He-3)</td>
+<td>9.45 s</td>
+<td><strong>5.68 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the machine is not slow — it is ~1.6x <em>faster</em> than whatever produced the
+committed values. The environment theory is dead twice over.</p>
+<p><strong>He-4 then hung.</strong> Not "ran long" — hung:</p>
+<ul>
+<li><strong>Zero CPU delta</strong> across a 6-second sample on both workers
+(<code>00:08:20</code> and <code>00:10:07</code>, unchanged).</li>
+<li>Both blocked in <code>futex_do_wait</code>.</li>
+<li>RSS <strong>4.8 GB and 5.1 GB</strong> for two workers — ~10 GB of a 16 GB box,
+with 3.2 GB free.</li>
+<li><code>khugepaged</code> pinned at 80 % (kernel hugepage compaction — the signature
+of memory pressure, not of arithmetic).</li>
+</ul>
+<p>Killing the run returned the box from 11.2 GB used to 6.1 GB.</p>
+<p>So the He-4 atom (n=12, 77 partitions) exceeds available memory at the
+default <strong>4 workers</strong>. The wall-clock reading was a symptom; the constraint
+is RAM per worker times worker count.</p>
+<h3>What to try next, in order</h3>
+<ol>
+<li><strong>Fewer workers.</strong> <code>--atoms</code> exists but worker count is currently
+hardcoded at 4. One or two workers may fit in 16 GB and finish. This is
+the cheapest experiment and needs no code change beyond the pool size.</li>
+<li><strong>Measure per-partition peak RSS at n=12.</strong> 5 GB <em>per worker</em> is much
+larger than a float64 Hoefsmit matrix set should need, so there may be a
+second, memory-shaped defect in the n=12 path — worth measuring before
+assuming the size is inherent.</li>
+<li>Only then conclude anything about hardware.</li>
+</ol>
+<h3>Discipline note</h3>
+<p>This is the <strong>third</strong> cause proposed for the same symptom: environment (wrong),
+dtype leak (real, and worth 4000x, but not the whole story), and now memory
+(the actual blocker for this atom). Each earlier diagnosis was stated with
+more confidence than the evidence supported. The lesson is the same one the
+600x600-matmul check taught: measure the specific resource before naming it.</p>
+<h2>CLOSED — verified on main 2026-08-19</h2>
+<p>The witness is clean and the ratchet is green:</p>
+<pre><code>atoms: 6      raw float64: 0
+NEW dirty: 0  REGRESSED: 0   (48 files / +4,264 fields drained since baseline)
+</code></pre>
+<p>The run that finished it was <code>qou-9br4</code>'s (their item, now completed). What
+made it finishable is recorded here for the causal chain, because the timings
+are the evidence that the two fixes in this bean mattered:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>committed (pre-fix)</th>
+<th>after the fixes</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#3</td>
+<td>0.34 s</td>
+<td>0.08 s</td>
+<td>4x</td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>9.28 s</td>
+<td>0.43 s</td>
+<td><strong>21x</strong></td>
+</tr>
+<tr>
+<td>He-3</td>
+<td>9.45 s</td>
+<td>0.19 s</td>
+<td><strong>50x</strong></td>
+</tr>
+<tr>
+<td><strong>He-4</strong></td>
+<td>2533 s</td>
+<td><strong>734 s</strong></td>
+<td><strong>3.5x</strong></td>
+</tr>
+</tbody>
+</table>
+<p>He-4 went from ~42 min to ~12 min, and its per-worker footprint from 5.22 GB
+of dense generators to ~1 GB. Two prior attempts had been killed at that atom.</p>
+<p>Contributing fixes, all merged: the <code>mpf</code> -> <code>dtype=object</code> leak in
+<code>chi_numpy</code> (#5089), the <code>--workers</code> cap (#5104), and the P22 structured
+auto-switch above dim 1200 (#5152).</p>
+<p>Three wrong diagnoses preceded the right one — "the sandbox is slow" (it was
+a dtype leak), "~14 minutes left" (it was hung), "flop count implies speedup"
+(it was bandwidth-bound, and then the crossover reversed even that). All are
+kept above rather than deleted; the shared failure was naming a mechanism
+without measuring the resource it implicates.</p>
+
+</section>
+</body>
+</html>

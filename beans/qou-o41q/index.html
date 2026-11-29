@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: complex Bloch-Suslin hypotheses (BlochWignerFiveTerm, BlochSuslinRigidity) have no instance (qou-o41q)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o41q",
+  "dcterms:title": "GAP: complex Bloch-Suslin hypotheses (BlochWignerFiveTerm, BlochSuslinRigidity) have no instance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T18:12:20Z",
+  "dcterms:modified": "2026-11-22T22:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o41q--gap-complex-bloch-suslin-hypotheses-blochwignerfiv.md"
+  },
+  "dcterms:description": "Issue #7942, PR #7946. The real BlochSuslinUniqueness is equivalent to D = 0 (proved: the file's PentagonCoherent has its last two arguments inverted vs Suslin, and with antisymmetry y=1/x gives f(x^2)=2f(x)-2f(-x)). The corrected statement is QOU/Archimedean/BlochSuslinComplex.lean over C with Suslin's orientation. Open: (1) an instance BlochWignerFiveTerm for the Bloch-Wigner function (Mathlib lacks the complex dilogarithm five-term relation); (2) BlochSuslinRigidity (uniqueness of continuous five-term solutions up to scale; Bloch/Suslin K3 rigidity, not in Mathlib). With both, figure8_from_rigidity gives the figure-8 calibration. These are open conjecture classes; do not close this bean until an instance is proved.\n\n\n\n## 2026-11-15 — BlochWignerFiveTerm PROVED (commit 1473bdd237, PR #7946)\n\nSorry-free instance `QOU.Archimedean.blochWignerFiveTerm_blochD : BlochWignerFiveTerm FiveTermProof.blochD`\nin `QOU/Archimedean/BlochWignerFiveTermInstance.lean`. Axioms: propext, Classical.choice, Quot.sound.\n`blochD` = Neumann–Zagier formula off (1,∞), −D(1/z) on it; equals BlochWigner_lob on Im z > 0 only\n(BlochWigner_lob is 0 below the axis, so no instance for it).\nProof: both partials of the five-term sum vanish; ℂ minus a finite set is path connected; D = 0 on ℝ.\n\nSTILL OPEN: BlochSuslinRigidity has no instance (Bloch 1978 / Suslin 1991 rigidity). Bean stays open.\n\n\n2026-11-15 (session 01Qmmkt8): BlochSuslinRigidity FiveTermProof.blochD PROVED, instance blochSuslinRigidity_blochD (QOU/Archimedean/BlochRigidity/Instance.lean), axioms propext/Choice/Quot.sound, commit 6cbad1078a on PR #7946. Not merged yet. Remaining on this bean: owner-requested Dolbeault-layer refactor of D1/D2. Keep open until PR merges.\n\n2026-11-15: Abstract.lean (DolbeaultStructure, eq_mul_of_fiveTermS) and Smooth.lean (smoothDolbeault; J from reebM_i, conj from realStr; blochSuslinRigidity_of_smooth) pushed, 3ca286b9e1 + 7defa5e327, PR #7946. Sorry-free.\n\n## Progress Update (PR #8235)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8235` at `83fd5b4cb41e61d75f72ddd82bda505e34bd92f4`).\n- **Lean Formalization**: `QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.bloch_suslin_antisymmetric_duplication_and_inversion_annihilation` (Dichotomy for the Bloch-Suslin duplication relation D(x^2) = 2*D(x) - 2*D(-x) between odd parity D(x^2) = 4*D(x) and even real-orientation degeneracy D(x^2) = 0.)\n- **80-dps Witness**: `computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json` (`scriptHash: e55db77fb2bb`, `scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2`).\n\n## 2026-11-22 — completed (wave-2, thread \"Work dilogarithm and Bloch beans\")\n\nBoth open items are proved on main: `QOU.Archimedean.blochWignerFiveTerm_blochD` (`BlochWignerFiveTermInstance.lean:557`) and `QOU.Archimedean.blochSuslinRigidity_blochD` (`BlochRigidity/Instance.lean:98`), plus the Dolbeault layer (`BlochRigidity/Abstract.lean`, `Smooth.lean`, `blochSuslinRigidity_blochD_via_dolbeault`). PR #7946 merged 2026-11-15. Re-checked today: `lean-verify` exit 0, `#print axioms` on both instances gives `[propext, Classical.choice, Quot.sound]`. The later PR #8235 note above is not needed for this: its theorem is scalar algebra over `ℝ` and proves nothing about `D`.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**ALREADY-DONE.** blochWignerFiveTerm_blochD + blochSuslinRigidity_blochD on main (#7946), axioms clean."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-o41q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>GAP: complex Bloch-Suslin hypotheses (BlochWignerFiveTerm, BlochSuslinRigidity) have no instance</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o41q--gap-complex-bloch-suslin-hypotheses-blochwignerfiv.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-o41q--gap-complex-bloch-suslin-hypotheses-blochwignerfiv.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-o41q</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-11-15T18:12:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-11-22T22:50:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Issue #7942, PR #7946. The real BlochSuslinUniqueness is equivalent to D = 0 (proved: the file's PentagonCoherent has its last two arguments inverted vs Suslin, and with antisymmetry y=1/x gives f(x^2)=2f(x)-2f(-x)). The corrected statement is QOU/Archimedean/BlochSuslinComplex.lean over C with Suslin's orientation. Open: (1) an instance BlochWignerFiveTerm for the Bloch-Wigner function (Mathlib lacks the complex dilogarithm five-term relation); (2) BlochSuslinRigidity (uniqueness of continuous five-term solutions up to scale; Bloch/Suslin K3 rigidity, not in Mathlib). With both, figure8_from_rigidity gives the figure-8 calibration. These are open conjecture classes; do not close this bean until an instance is proved.</p>
+<h2>2026-11-15 — BlochWignerFiveTerm PROVED (commit 1473bdd237, PR #7946)</h2>
+<p>Sorry-free instance <code>QOU.Archimedean.blochWignerFiveTerm_blochD : BlochWignerFiveTerm FiveTermProof.blochD</code>
+in <code>QOU/Archimedean/BlochWignerFiveTermInstance.lean</code>. Axioms: propext, Classical.choice, Quot.sound.
+<code>blochD</code> = Neumann–Zagier formula off (1,∞), −D(1/z) on it; equals BlochWigner_lob on Im z > 0 only
+(BlochWigner_lob is 0 below the axis, so no instance for it).
+Proof: both partials of the five-term sum vanish; ℂ minus a finite set is path connected; D = 0 on ℝ.</p>
+<p>STILL OPEN: BlochSuslinRigidity has no instance (Bloch 1978 / Suslin 1991 rigidity). Bean stays open.</p>
+<p>2026-11-15 (session 01Qmmkt8): BlochSuslinRigidity FiveTermProof.blochD PROVED, instance blochSuslinRigidity_blochD (QOU/Archimedean/BlochRigidity/Instance.lean), axioms propext/Choice/Quot.sound, commit 6cbad1078a on PR #7946. Not merged yet. Remaining on this bean: owner-requested Dolbeault-layer refactor of D1/D2. Keep open until PR merges.</p>
+<p>2026-11-15: Abstract.lean (DolbeaultStructure, eq_mul_of_fiveTermS) and Smooth.lean (smoothDolbeault; J from reebM_i, conj from realStr; blochSuslinRigidity_of_smooth) pushed, 3ca286b9e1 + 7defa5e327, PR #7946. Sorry-free.</p>
+<h2>Progress Update (PR #8235)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8235</code> at <code>83fd5b4cb41e61d75f72ddd82bda505e34bd92f4</code>).</li>
+<li><strong>Lean Formalization</strong>: <code>QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.bloch_suslin_antisymmetric_duplication_and_inversion_annihilation</code> (Dichotomy for the Bloch-Suslin duplication relation D(x^2) = 2<em>D(x) - 2</em>D(-x) between odd parity D(x^2) = 4*D(x) and even real-orientation degeneracy D(x^2) = 0.)</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json</code> (<code>scriptHash: e55db77fb2bb</code>, <code>scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2</code>).</li>
+</ul>
+<h2>2026-11-22 — completed (wave-2, thread "Work dilogarithm and Bloch beans")</h2>
+<p>Both open items are proved on main: <code>QOU.Archimedean.blochWignerFiveTerm_blochD</code> (<code>BlochWignerFiveTermInstance.lean:557</code>) and <code>QOU.Archimedean.blochSuslinRigidity_blochD</code> (<code>BlochRigidity/Instance.lean:98</code>), plus the Dolbeault layer (<code>BlochRigidity/Abstract.lean</code>, <code>Smooth.lean</code>, <code>blochSuslinRigidity_blochD_via_dolbeault</code>). PR #7946 merged 2026-11-15. Re-checked today: <code>lean-verify</code> exit 0, <code>#print axioms</code> on both instances gives <code>[propext, Classical.choice, Quot.sound]</code>. The later PR #8235 note above is not needed for this: its theorem is scalar algebra over <code>ℝ</code> and proves nothing about <code>D</code>.</p>
+<h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
+<p><strong>ALREADY-DONE.</strong> blochWignerFiveTerm_blochD + blochSuslinRigidity_blochD on main (#7946), axioms clean.</p>
+
+</section>
+</body>
+</html>

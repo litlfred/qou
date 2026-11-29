@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chi_monotone_transfer._self_test fails on main: 4 strict_averaged oracle witnesses are pre-convention artifacts (qou-9ag4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9ag4",
+  "dcterms:title": "chi_monotone_transfer._self_test fails on main: 4 strict_averaged oracle witnesses are pre-convention artifacts",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T20:44:16Z",
+  "dcterms:modified": "2026-08-22T21:14:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9ag4--chi-monotone-transfer-self-test-fails-on-main-4-st.md"
+  },
+  "dcterms:description": "## What\n\n`computations/chi_monotone_transfer.py::_self_test()` **exits 1 on `main`**,\nand has nothing to do with any branch — verified by running it on a clean\n`origin/main` checkout and getting byte-identical numbers.\n\n    transfer = char_fast (color-weighted, n=6): max_rel=3.561e-15   OK\n    transfer = oracle (strict_averaged) D    n=6   max_rel=0.0002625  MISMATCH\n    transfer = oracle (strict_averaged) T    n=9   max_rel=0.0005482  MISMATCH\n    transfer = oracle (strict_averaged) 3He  n=9   max_rel=0.0005281  MISMATCH\n    transfer = oracle (strict_averaged) 4He  n=12  max_rel=0.001883   MISMATCH\n\n## Reading it\n\nCheck (1) — the transfer matrix against `char_fast` on the CANONICAL\ncolour-weighted word — **passes at 3.6e-15**. So the transfer implementation\nis fine and the canonical path agrees with itself.\n\nCheck (2) compares against four cached oracle witnesses\n(`chi-deuteron-h6-at-q0-50dps`, `chi-tritium-h9-...`, `chi-helium-3-h9-...`,\nand the ⁴He one). The script's own comment says those witnesses \"used the\n**strict_averaged** pn convention\", and it deliberately compares on the\nmatching word for that reason.\n\nThe residuals are 2.6e-4 .. 1.9e-3 and grow with A — that is the\n**colour-weighting** scale (the p-n interface differs by 7.19e-05 in `d`,\ncompounding per interface), not a precision scale. So the most likely reading\nis that the oracle witnesses are pre-colour-weighted / pre-convention-D\nartifacts and the comparison word no longer reproduces them.\n\n**Stated as the likely reading, not established.** I have not confirmed which\nconvention each oracle was actually built under, nor whether the intended fix\nis to regenerate the oracles, re-point the comparison, or drop check (2). That\ntriage is the work.\n\n## Why it matters\n\nA self-test that fails on `main` is worse than no self-test: it trains readers\nto ignore it, and it cannot signal a real regression because it is already\nred. It is also NOT wired into `precision-gates.sh`, so nothing surfaces it —\nI only hit it by running the consumer set as a regression check for an\nunrelated `char_fast` change.\n\n## Next honest step\n\nDetermine what convention each of the four oracle witnesses was built under\n(their `computedAt` / `commitSha` against the convention-D and\ncolour-weighting landings), then either regenerate them, re-point check (2)\nat the canonical word, or delete the check with a note. Do not \"fix\" it by\nwidening the 1e-12 tolerance — the gap is 8 orders above it and is structural,\nnot numerical.\n\n\n---\n\n## RESOLVED (2026-08-22, PR #5493) — and the reading above is INVERTED\n\nThe hypothesis recorded above — \"the oracle witnesses are pre-colour-weighted\nartifacts\" — is **wrong**. It was flagged as *likely, not established*, and\ntesting it reversed the conclusion.\n\nRecomputed each oracle under BOTH conventions:\n\n| atom | `strict_averaged` | `bring_color_weighted` |\n|---|---|---|\n| D (n=6) | 2.625e-04 | **5.743e-50** |\n| T (n=9) | 5.482e-04 | **8.257e-50** |\n| 3He (n=9) | 5.281e-04 | **7.487e-50** |\n| 4He (n=12) | 1.883e-03 | **4.079e-49** |\n\nThe oracles reproduce **exactly**, to the full 50-dps working precision, under\nthe canonical colour-weighted convention. **The cached witnesses were always\ncanonical.** The stale thing was the SELF-TEST: it hardcoded\n`pn_convention=\"strict_averaged\"` for the comparison word, and its comment\nasserted the witnesses used that convention.\n\nFix: the comparison word moves to `bring_color_weighted`, and the printed\nlabel is corrected (it announced `(strict_averaged)` on every line, which is\nwhat made the stale convention read as deliberate). All five checks now pass,\nexit 0.\n\n## Why the wrong reading was attractive\n\nWorth recording, because the same shape will recur:\n\n1. **The witnesses record no convention field and no `scriptFile`.** There was\n   nothing to check the comment against — the claim could only be tested by\n   recomputation, not by reading.\n2. **Their `computedAt` is 2026-08-10**, five days before the 2026-08-15\n   convention-D / colour-weighting ruling. \"Predates the ruling\" is suggestive\n   and is NOT evidence of which convention the producer used; the code can\n   lead the ruling. I nearly let that date do the work of a measurement.\n3. **The residuals grow with A** (2.6e-4 at A=2 → 1.9e-3 at A=4) because the\n   p-n interface `d` differs by 7.19e-05 and compounds per interface. That\n   identifies the mismatch as *structural at the colour-weighting scale* — but\n   it says nothing about WHICH SIDE is on the wrong convention, which is\n   precisely the step I guessed instead of measuring.\n\nThe general lesson: when a consumer and a cached artifact disagree, the\nartifact is not automatically the stale one. Test both sides against the\ncurrent canonical form before assigning blame — it is two runs."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-9ag4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>chi_monotone_transfer._self_test fails on main: 4 strict_averaged oracle witnesses are pre-convention artifacts</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9ag4--chi-monotone-transfer-self-test-fails-on-main-4-st.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-9ag4--chi-monotone-transfer-self-test-fails-on-main-4-st.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-9ag4</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>bug</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-22T20:44:16Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-22T21:14:07Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>What</h2>
+<p><code>computations/chi_monotone_transfer.py::_self_test()</code> <strong>exits 1 on <code>main</code></strong>,
+and has nothing to do with any branch — verified by running it on a clean
+<code>origin/main</code> checkout and getting byte-identical numbers.</p>
+<pre><code>transfer = char_fast (color-weighted, n=6): max_rel=3.561e-15   OK
+transfer = oracle (strict_averaged) D    n=6   max_rel=0.0002625  MISMATCH
+transfer = oracle (strict_averaged) T    n=9   max_rel=0.0005482  MISMATCH
+transfer = oracle (strict_averaged) 3He  n=9   max_rel=0.0005281  MISMATCH
+transfer = oracle (strict_averaged) 4He  n=12  max_rel=0.001883   MISMATCH
+</code></pre>
+<h2>Reading it</h2>
+<p>Check (1) — the transfer matrix against <code>char_fast</code> on the CANONICAL
+colour-weighted word — <strong>passes at 3.6e-15</strong>. So the transfer implementation
+is fine and the canonical path agrees with itself.</p>
+<p>Check (2) compares against four cached oracle witnesses
+(<code>chi-deuteron-h6-at-q0-50dps</code>, <code>chi-tritium-h9-...</code>, <code>chi-helium-3-h9-...</code>,
+and the ⁴He one). The script's own comment says those witnesses "used the
+<strong>strict_averaged</strong> pn convention", and it deliberately compares on the
+matching word for that reason.</p>
+<p>The residuals are 2.6e-4 .. 1.9e-3 and grow with A — that is the
+<strong>colour-weighting</strong> scale (the p-n interface differs by 7.19e-05 in <code>d</code>,
+compounding per interface), not a precision scale. So the most likely reading
+is that the oracle witnesses are pre-colour-weighted / pre-convention-D
+artifacts and the comparison word no longer reproduces them.</p>
+<p><strong>Stated as the likely reading, not established.</strong> I have not confirmed which
+convention each oracle was actually built under, nor whether the intended fix
+is to regenerate the oracles, re-point the comparison, or drop check (2). That
+triage is the work.</p>
+<h2>Why it matters</h2>
+<p>A self-test that fails on <code>main</code> is worse than no self-test: it trains readers
+to ignore it, and it cannot signal a real regression because it is already
+red. It is also NOT wired into <code>precision-gates.sh</code>, so nothing surfaces it —
+I only hit it by running the consumer set as a regression check for an
+unrelated <code>char_fast</code> change.</p>
+<h2>Next honest step</h2>
+<p>Determine what convention each of the four oracle witnesses was built under
+(their <code>computedAt</code> / <code>commitSha</code> against the convention-D and
+colour-weighting landings), then either regenerate them, re-point check (2)
+at the canonical word, or delete the check with a note. Do not "fix" it by
+widening the 1e-12 tolerance — the gap is 8 orders above it and is structural,
+not numerical.</p>
+<hr>
+<h2>RESOLVED (2026-08-22, PR #5493) — and the reading above is INVERTED</h2>
+<p>The hypothesis recorded above — "the oracle witnesses are pre-colour-weighted
+artifacts" — is <strong>wrong</strong>. It was flagged as <em>likely, not established</em>, and
+testing it reversed the conclusion.</p>
+<p>Recomputed each oracle under BOTH conventions:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th><code>strict_averaged</code></th>
+<th><code>bring_color_weighted</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D (n=6)</td>
+<td>2.625e-04</td>
+<td><strong>5.743e-50</strong></td>
+</tr>
+<tr>
+<td>T (n=9)</td>
+<td>5.482e-04</td>
+<td><strong>8.257e-50</strong></td>
+</tr>
+<tr>
+<td>3He (n=9)</td>
+<td>5.281e-04</td>
+<td><strong>7.487e-50</strong></td>
+</tr>
+<tr>
+<td>4He (n=12)</td>
+<td>1.883e-03</td>
+<td><strong>4.079e-49</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The oracles reproduce <strong>exactly</strong>, to the full 50-dps working precision, under
+the canonical colour-weighted convention. <strong>The cached witnesses were always
+canonical.</strong> The stale thing was the SELF-TEST: it hardcoded
+<code>pn_convention="strict_averaged"</code> for the comparison word, and its comment
+asserted the witnesses used that convention.</p>
+<p>Fix: the comparison word moves to <code>bring_color_weighted</code>, and the printed
+label is corrected (it announced <code>(strict_averaged)</code> on every line, which is
+what made the stale convention read as deliberate). All five checks now pass,
+exit 0.</p>
+<h2>Why the wrong reading was attractive</h2>
+<p>Worth recording, because the same shape will recur:</p>
+<ol>
+<li><strong>The witnesses record no convention field and no <code>scriptFile</code>.</strong> There was
+nothing to check the comment against — the claim could only be tested by
+recomputation, not by reading.</li>
+<li><strong>Their <code>computedAt</code> is 2026-08-10</strong>, five days before the 2026-08-15
+convention-D / colour-weighting ruling. "Predates the ruling" is suggestive
+and is NOT evidence of which convention the producer used; the code can
+lead the ruling. I nearly let that date do the work of a measurement.</li>
+<li><strong>The residuals grow with A</strong> (2.6e-4 at A=2 → 1.9e-3 at A=4) because the
+p-n interface <code>d</code> differs by 7.19e-05 and compounds per interface. That
+identifies the mismatch as <em>structural at the colour-weighting scale</em> — but
+it says nothing about WHICH SIDE is on the wrong convention, which is
+precisely the step I guessed instead of measuring.</li>
+</ol>
+<p>The general lesson: when a consumer and a cached artifact disagree, the
+artifact is not automatically the stale one. Test both sides against the
+current canonical form before assigning blame — it is two runs.</p>
+
+</section>
+</body>
+</html>

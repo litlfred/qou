@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIGRATION NOT DONE: the Q_beta element is census-derived while the owner's gamma-gamma ruling forbids census selection (qou-wfvl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wfvl",
+  "dcterms:title": "MIGRATION NOT DONE: the Q_beta element is census-derived while the owner's gamma-gamma ruling forbids census selection",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-12T19:04:20Z",
+  "dcterms:modified": "2026-09-12T19:40:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wfvl--migration-not-done-the-q-beta-element-is-census-de.md"
+  },
+  "dcterms:description": "**What is wrong.** The Q_β prediction's *functional* was migrated to the ruled\n`z_D`, but the *element* it acts on was not. The dashboard scores `Δ_S`, the\n**short-NF element**, whose provenance is the census / normal-form construction.\n\n**Why that violates a ruling made the same day.** On 2026-09-08, alongside the\n`ε := tr at z_D` ruling, the owner also ruled (`qou-ales`): *\"All selection of\ngreat words should be done through gamma gamma production and the semi-definite\nproduct solutions at q₀. Shouldn't use census.\"* `Δ_S` is census-derived, so it\nis not an admissible element under that ruling.\n\n**The candidates, all at level 2 = `z_D`** (from `qbeta-option-e-required-level`):\n\n| candidate Δ | residual | provenance |\n|---|---|---|\n| `delta_S` short NF | −43.157 % | NF/census — **what the dashboard scores** |\n| nuc9 `build_nucleon_nf` | −30.936 % | census |\n| **nuc11 interleaved** | **−17.496 %** | **γγ-selected** (PR #7212 Part 4) |\n| nuc11 gen-grouped | −15.451 % | census; γγ-**excluded** (positive 2nd letter) |\n\nSo the γγ-selected element is **2.5× closer** to CODATA than what is published —\nand, more importantly, *derived rather than selected*. Both properties point the\nsame way, which is unusual here and worth noting.\n\n**Blocked on:** PR #7212, which establishes the γγ ordering result. Open at the\ntime of writing, so it is a claim, not corpus.\n\n**This is an OWNER DECISION, not agent work.** Changing the scored element is\nneither a precision increase nor corpus-derived (exemptions 1 and 2 of the\n2026-09-07 ask-before-change directive), so it waits. The row already records\n`element_scored`, `element_is_ruled: false` and all four candidates, so nobody\nreading the witness mistakes `Δ_S` for the canonical element.\n\n**Do NOT pick the element by residual.** `qbeta_zd_gap_anatomy_probe` shows\n`z*`, the parameter reproducing CODATA with `Δ_S`, is 0.99850 — 0.15 % from the\ninadmissible `z = 1` — and neither admissible root is within 11 %. Ranking by\nresidual is the selection-against-the-target the anti-fit directive forbails;\nthe element must be chosen by the γγ + confinement-SDP construction and its\nresidual reported afterwards, whatever it is.\n\n**Highest-value item in this arc: it subsumes the Q_β accuracy question.**\nFull analysis: `docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md` §5(a).\n\n\n## 2026-09-12 — MIGRATED, on owner instruction (\"work qou-wfvl\", \"work γγ\").\n\nThe dashboard now scores **`nuc11_interleaved`**, the γγ-selected nucleon word.\n\n**The chain, every link on main or committed — NOT depending on the open #7212:**\n\n1. `QOU.Mass.GammaGammaWordSelection.vertex i = [(i, +), (i+1, −)]` **on main**,\n   so every γγ word has a **negative second letter**. The gen-grouped core begins\n   `σ₀σ₀` (positive second letter) and is therefore **excluded**; the interleaved\n   core `(σ₀σ₁⁻¹)³` is three vertices and is **admitted**.\n2. `qbeta-option-e-required-level.witness.json` (**on main**, `q0_anchor: proton`,\n   *both* admissible parameters evaluated) carries `tr_conv_D` for all four\n   candidates.\n\nPR #7212 proves (1) as an explicit Lean lemma. It is **open**, so it is cited as\n**corroboration, not authority** — the authority is the owner's γγ ruling plus\n`vertex`'s definition on main.\n\n**Calibrated, two ways.** `err_pct_at_order_zero_E0 = −17.4959286063` against the\ncensus witness's own `pct_D = −17.495929`; and independently that witness's\n`delta_S` `tr_conv_D = −0.106235639848` reproduces my own `−0.1062356398` exactly.\n\n| row | `Δ_S` (was) | γγ-selected (now) |\n|---|---|---|\n| `Q_β` | 4.259e+8 ppb | **1.668e+8 ppb** — 2.55× better |\n| `m_n` | 3.547e+5 ppb | **1.389e+5 ppb** |\n| `Δ_pn` | 2.576e+8 ppb | **1.009e+8 ppb** |\n\n**🛑 NOT CHOSEN BY RESIDUAL, and the producer records that.** The γγ element is\n2.5× closer to CODATA, but it is selected because it is **derived**. Were it\n*further* away it would still be the right element. A later agent revisiting this\nmust not reverse it on accuracy grounds. The superseded `Δ_S` value stays on the\nrow (`Q_beta_MeV_on_superseded_delta_S`) so the delta remains measurable.\n\n**A defect in my own earlier work, fixed here.** `_qbeta_ruled_base()` computes\nthe element, the `E₀` form, the calibration verdict, the four candidates and the\nsuperseded cell — and **none of it reached the witness**. The dict was consumed\nfor `pred` and for the row's `note` string, then dropped. PR #7221 claimed *\"the\nrow now carries `element_scored` / `element_is_ruled: false`\"* **as structured\nfields**; it did not — they were prose only. Now emitted as\n`data.qbeta_ruled_base`. **A field a consumer cannot read is not a record.**\n\n**Still scoped:** zero `c_k` rungs on the ruled base (`qou-cds1`, blocked on\n`qou-pdix`; second re-score `qou-iagg`). The element question is closed; the\nladder is not.\n\nPR #7235, commit `a13b938f451`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-wfvl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>MIGRATION NOT DONE: the Q_beta element is census-derived while the owner's gamma-gamma ruling forbids census selection</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wfvl--migration-not-done-the-q-beta-element-is-census-de.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wfvl--migration-not-done-the-q-beta-element-is-census-de.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-wfvl</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-09-12T19:04:20Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-09-12T19:40:13Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p><strong>What is wrong.</strong> The Q_β prediction's <em>functional</em> was migrated to the ruled
+<code>z_D</code>, but the <em>element</em> it acts on was not. The dashboard scores <code>Δ_S</code>, the
+<strong>short-NF element</strong>, whose provenance is the census / normal-form construction.</p>
+<p><strong>Why that violates a ruling made the same day.</strong> On 2026-09-08, alongside the
+<code>ε := tr at z_D</code> ruling, the owner also ruled (<code>qou-ales</code>): <em>"All selection of
+great words should be done through gamma gamma production and the semi-definite
+product solutions at q₀. Shouldn't use census."</em> <code>Δ_S</code> is census-derived, so it
+is not an admissible element under that ruling.</p>
+<p><strong>The candidates, all at level 2 = <code>z_D</code></strong> (from <code>qbeta-option-e-required-level</code>):</p>
+<table>
+<thead>
+<tr>
+<th>candidate Δ</th>
+<th>residual</th>
+<th>provenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta_S</code> short NF</td>
+<td>−43.157 %</td>
+<td>NF/census — <strong>what the dashboard scores</strong></td>
+</tr>
+<tr>
+<td>nuc9 <code>build_nucleon_nf</code></td>
+<td>−30.936 %</td>
+<td>census</td>
+</tr>
+<tr>
+<td><strong>nuc11 interleaved</strong></td>
+<td><strong>−17.496 %</strong></td>
+<td><strong>γγ-selected</strong> (PR #7212 Part 4)</td>
+</tr>
+<tr>
+<td>nuc11 gen-grouped</td>
+<td>−15.451 %</td>
+<td>census; γγ-<strong>excluded</strong> (positive 2nd letter)</td>
+</tr>
+</tbody>
+</table>
+<p>So the γγ-selected element is <strong>2.5× closer</strong> to CODATA than what is published —
+and, more importantly, <em>derived rather than selected</em>. Both properties point the
+same way, which is unusual here and worth noting.</p>
+<p><strong>Blocked on:</strong> PR #7212, which establishes the γγ ordering result. Open at the
+time of writing, so it is a claim, not corpus.</p>
+<p><strong>This is an OWNER DECISION, not agent work.</strong> Changing the scored element is
+neither a precision increase nor corpus-derived (exemptions 1 and 2 of the
+2026-09-07 ask-before-change directive), so it waits. The row already records
+<code>element_scored</code>, <code>element_is_ruled: false</code> and all four candidates, so nobody
+reading the witness mistakes <code>Δ_S</code> for the canonical element.</p>
+<p><strong>Do NOT pick the element by residual.</strong> <code>qbeta_zd_gap_anatomy_probe</code> shows
+<code>z*</code>, the parameter reproducing CODATA with <code>Δ_S</code>, is 0.99850 — 0.15 % from the
+inadmissible <code>z = 1</code> — and neither admissible root is within 11 %. Ranking by
+residual is the selection-against-the-target the anti-fit directive forbails;
+the element must be chosen by the γγ + confinement-SDP construction and its
+residual reported afterwards, whatever it is.</p>
+<p><strong>Highest-value item in this arc: it subsumes the Q_β accuracy question.</strong>
+Full analysis: <code>docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md</code> §5(a).</p>
+<h2>2026-09-12 — MIGRATED, on owner instruction ("work qou-wfvl", "work γγ").</h2>
+<p>The dashboard now scores <strong><code>nuc11_interleaved</code></strong>, the γγ-selected nucleon word.</p>
+<p><strong>The chain, every link on main or committed — NOT depending on the open #7212:</strong></p>
+<ol>
+<li><code>QOU.Mass.GammaGammaWordSelection.vertex i = [(i, +), (i+1, −)]</code> <strong>on main</strong>,
+so every γγ word has a <strong>negative second letter</strong>. The gen-grouped core begins
+<code>σ₀σ₀</code> (positive second letter) and is therefore <strong>excluded</strong>; the interleaved
+core <code>(σ₀σ₁⁻¹)³</code> is three vertices and is <strong>admitted</strong>.</li>
+<li><code>qbeta-option-e-required-level.witness.json</code> (<strong>on main</strong>, <code>q0_anchor: proton</code>,
+<em>both</em> admissible parameters evaluated) carries <code>tr_conv_D</code> for all four
+candidates.</li>
+</ol>
+<p>PR #7212 proves (1) as an explicit Lean lemma. It is <strong>open</strong>, so it is cited as
+<strong>corroboration, not authority</strong> — the authority is the owner's γγ ruling plus
+<code>vertex</code>'s definition on main.</p>
+<p><strong>Calibrated, two ways.</strong> <code>err_pct_at_order_zero_E0 = −17.4959286063</code> against the
+census witness's own <code>pct_D = −17.495929</code>; and independently that witness's
+<code>delta_S</code> <code>tr_conv_D = −0.106235639848</code> reproduces my own <code>−0.1062356398</code> exactly.</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th><code>Δ_S</code> (was)</th>
+<th>γγ-selected (now)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Q_β</code></td>
+<td>4.259e+8 ppb</td>
+<td><strong>1.668e+8 ppb</strong> — 2.55× better</td>
+</tr>
+<tr>
+<td><code>m_n</code></td>
+<td>3.547e+5 ppb</td>
+<td><strong>1.389e+5 ppb</strong></td>
+</tr>
+<tr>
+<td><code>Δ_pn</code></td>
+<td>2.576e+8 ppb</td>
+<td><strong>1.009e+8 ppb</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>🛑 NOT CHOSEN BY RESIDUAL, and the producer records that.</strong> The γγ element is
+2.5× closer to CODATA, but it is selected because it is <strong>derived</strong>. Were it
+<em>further</em> away it would still be the right element. A later agent revisiting this
+must not reverse it on accuracy grounds. The superseded <code>Δ_S</code> value stays on the
+row (<code>Q_beta_MeV_on_superseded_delta_S</code>) so the delta remains measurable.</p>
+<p><strong>A defect in my own earlier work, fixed here.</strong> <code>_qbeta_ruled_base()</code> computes
+the element, the <code>E₀</code> form, the calibration verdict, the four candidates and the
+superseded cell — and <strong>none of it reached the witness</strong>. The dict was consumed
+for <code>pred</code> and for the row's <code>note</code> string, then dropped. PR #7221 claimed <em>"the
+row now carries <code>element_scored</code> / <code>element_is_ruled: false</code>"</em> <strong>as structured
+fields</strong>; it did not — they were prose only. Now emitted as
+<code>data.qbeta_ruled_base</code>. <strong>A field a consumer cannot read is not a record.</strong></p>
+<p><strong>Still scoped:</strong> zero <code>c_k</code> rungs on the ruled base (<code>qou-cds1</code>, blocked on
+<code>qou-pdix</code>; second re-score <code>qou-iagg</code>). The element question is closed; the
+ladder is not.</p>
+<p>PR #7235, commit <code>a13b938f451</code>.</p>
+
+</section>
+</body>
+</html>

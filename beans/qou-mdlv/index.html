@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>`.md` vs `.lean` formula divergence is a CLASS, not a singleton — two confirmed, and the grep that finds them is a lower bound (qou-mdlv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mdlv",
+  "dcterms:title": "`.md` vs `.lean` formula divergence is a CLASS, not a singleton — two confirmed, and the grep that finds them is a lower bound",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-29T00:45:00Z",
+  "dcterms:modified": "2026-08-29T07:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mdlv--md-lean-formula-divergence-is-a-class-not-a-single.md"
+  },
+  "dcterms:description": "Follow-on to `qou-aemx`. PR #5931 found that `em-coupling-chern-simons`'s\n`.lean` states a formula its own `.md` names as superseded. The obvious next\nquestion — singleton or class? — is answered: **class**, and this is how to\nfind more.\n\n## The detector\n\nBlocks whose `.md` *announces* its own supersession are greppable:\n\n```sh\ngrep -rlniE \"previously displayed|previously stated|superseded (form|version)|\\\nearlier form of this|this (proposition|theorem|lemma|definition) previously\" \\\n  content/ --include=*.md\n```\n\nSix hits on `main` at 2026-08-29. Triaged:\n\n| block | Lean | verdict |\n|---|---|---|\n| `em-coupling-chern-simons` | sibling | **divergent** — PR #5931 |\n| `centered-hecke-variance-positive` | library decl | **divergent** — PR #5936 |\n| `y-lambda-recipe-from-partition` | sibling | migrated to D, migration documented in the file — the good exemplar |\n| `birthday-axioms-do-not-pin-the-birthday` | library decl | different class (an assertion became a check, no formula moved) |\n| `mba-step09a-mass-identity` | none | no Lean to diverge from |\n| `st-is-median-resummation` | none | no Lean to diverge from |\n\n**2 of 4 blocks that have Lean are divergent.**\n\n## This is a LOWER BOUND, and that is the important part\n\nThe grep only finds blocks whose prose *says* it was superseded. A block\nsilently corrected — no \"previously read\" sentence — will not match, and\nnothing in the pipeline compares an `.md`'s mathematical content against its\n`.lean`'s. So the true count is unknown and is at least 2.\n\nNote also that \"no sibling `.lean`\" does **not** mean \"no Lean\": per AGENTS.md\n§0a the `lean.ref` resolves to a library file when no sibling exists. Both\n`centered-hecke-variance-positive` and `birthday-axioms…` are that shape. A\nsweep keyed on sibling files alone would have missed the second confirmed case.\n\n## Why it survives\n\n`centered-hecke-variance-positive` shows the mechanism cleanly:\n\n1. The module is an **orphan** (`qou-orph`) — `lake build QOU` never compiled\n   it, so nobody had reason to open it.\n2. But a compile would **not** have caught it either. The stale file type-checked\n   fine; it was *internally* consistent and only *externally* wrong.\n3. There is no automated `.md` ↔ `.lean` content comparison. The\n   `proof-statement-integrity` criterion is the right home for one and does not\n   currently do this.\n\nSo the drift is invisible to every existing gate. It ran 19 days here and\nacross at least two merges in the `em-coupling` case.\n\n## What would actually close it\n\nNot another grep. A criterion that extracts the displayed formula from an\n`.md` and the stated proposition from its resolved `.lean` and compares them —\nor, much cheaper and probably sufficient: flag any block whose `.md` was\nmodified more recently than its resolved `.lean` **and** whose `.md` diff\ntouched a `$$…$$` display block. That is mechanical and needs no semantics.\n\nNot attempted here. Recorded as the honest next step rather than done badly.\n\n## The cheap heuristic above is REFUTED — measured, 0 of 2 (2026-08-29)\n\nI proposed it in this bean two hours before testing it. It does not work, and\nthe reason is worth more than the proposal was.\n\nMeasured over all 931 content blocks that have a sibling `.lean`: 100 have an\n`.md` committed after their `.lean`. **Neither known positive is among them.**\n\n| known positive | why the heuristic misses it |\n|---|---|\n| `em-coupling-chern-simons` | `.lean` last commit **2026-08-28**, `.md` **2026-08-22** — the `.lean` is NEWER. It was touched in an earlier tranche of this very arc (an annotation commit) without its staleness being fixed, which reset its timestamp. |\n| `centered-hecke-variance-positive` | **no sibling `.lean`** — the decl is a library file reached via `lean.ref`, so the block is not in the 931 population at all. |\n\n**The generalisable failure: commit order measures who was edited last, not\nwhether the two agree.** Any unrelated touch to a stale `.lean` — a lint pass,\nan import fix, a rename, an added docstring — resets its timestamp and makes it\ninvisible. So the heuristic is *anti*-correlated with what it should find: the\nmore a stale file is churned, the less likely it flags. Case 1 is exactly that,\nand the churn was mine.\n\nScope of this refutation, per AGENTS.md: **scope-(a)**, this construction alone\ndoes not detect the class. It does not structurally exclude timestamp-based\napproaches — only *last-commit ordering* as the signal.\n\n(A harness bug also inflated the first run: `git show --format= -- <path>\n<commit>` puts the commit after `--`, so git reads it as a path and emits\nnothing, reporting 0 of 100 diffs as math-touching. Caught because 0 of 100 is\nnot a plausible number. Fixed before the conclusion above was drawn — the\n0-of-2 result does not depend on it.)\n\n## Open\n\n- [ ] A detector for this class has to compare **content**, not metadata. The\n      minimum viable version: extract the displayed formula(s) from the `.md`\n      and the stated proposition from its **resolved** `.lean` (sibling OR\n      library, per §0a — half the known positives are the library shape) and\n      compare. That is real work, not a one-liner.\n- [ ] A far cheaper partial: flag any `.md` containing a supersession sentence\n      (the grep at the top of this bean) whose block has Lean at all, and\n      require an agent verdict. Catches 2/2 known positives by construction,\n      6 candidates corpus-wide today, and is honest about being a lower bound.\n      This is what I would build first.\n- [ ] Decide whether `proof-statement-integrity` should carry either as a\n      mechanical criterion. Author call — it would flag existing blocks.\n\n\n---\n\n## CLOSED 2026-08-29 — detector built, and the class is smaller than feared\n\nOwner approved building it. `content/pipeline/superseded-block-lean-audit.ts`\nimplements the cheap half recommended above: find blocks whose `.md` *announces*\na supersession, resolve their Lean, and hand the verdict to an agent. It does not\ncompare content and does not pretend to.\n\nBoth design points come from defects this arc actually hit. It **resolves library\n`lean.ref`s**, not only siblings — half the known positives are that shape, so a\nsibling-only scan misses them outright. And it prints **\"this is a LOWER BOUND\"**\nin its own output, because a silently-corrected block carries no such sentence.\n\nThe refuted timestamp heuristic is recorded in the script's docstring so it is\nnot re-attempted from scratch.\n\n### Result on `main`\n\n**8 candidates → 4 with Lean:**\n\n| block | verdict |\n|---|---|\n| `em-coupling-chern-simons` | **divergent** — fixed (#5931, #5946) |\n| `centered-hecke-variance-positive` | **divergent** — fixed (#5936); library-resolved |\n| `y-lambda-recipe-from-partition` | clean — migrated to D, migration documented in-file |\n| `qdifference-kernel-prolongation-symbol` | **clean** — new candidate, checked |\n\nThe wider regex (`previously read`, `conjecture previously`) finds **8** where the\nhand-grep in this bean found 6. The new one is the sharpest possible version of\nthis defect — its `.md` removes a clause it calls **\"false as an identification of\nq-difference modules\"** — and its `.lean` never carried it. A negative, and worth\nhaving as one.\n\nSo the class is **2 confirmed, both now fixed**, with a standing detector for\nrecurrence. What remains unmeasured is the silent-correction population, which by\nconstruction this cannot reach; the real content comparison stays the open item\nand is not attempted here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-mdlv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>`.md` vs `.lean` formula divergence is a CLASS, not a singleton — two confirmed, and the grep that finds them is a lower bound</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mdlv--md-lean-formula-divergence-is-a-class-not-a-single.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mdlv--md-lean-formula-divergence-is-a-class-not-a-single.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-mdlv</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>high</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-29T00:45:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-29T07:10:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>Follow-on to <code>qou-aemx</code>. PR #5931 found that <code>em-coupling-chern-simons</code>'s
+<code>.lean</code> states a formula its own <code>.md</code> names as superseded. The obvious next
+question — singleton or class? — is answered: <strong>class</strong>, and this is how to
+find more.</p>
+<h2>The detector</h2>
+<p>Blocks whose <code>.md</code> <em>announces</em> its own supersession are greppable:</p>
+<pre><code class="language-sh">grep -rlniE "previously displayed|previously stated|superseded (form|version)|\
+earlier form of this|this (proposition|theorem|lemma|definition) previously" \
+  content/ --include=*.md
+</code></pre>
+<p>Six hits on <code>main</code> at 2026-08-29. Triaged:</p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>Lean</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>em-coupling-chern-simons</code></td>
+<td>sibling</td>
+<td><strong>divergent</strong> — PR #5931</td>
+</tr>
+<tr>
+<td><code>centered-hecke-variance-positive</code></td>
+<td>library decl</td>
+<td><strong>divergent</strong> — PR #5936</td>
+</tr>
+<tr>
+<td><code>y-lambda-recipe-from-partition</code></td>
+<td>sibling</td>
+<td>migrated to D, migration documented in the file — the good exemplar</td>
+</tr>
+<tr>
+<td><code>birthday-axioms-do-not-pin-the-birthday</code></td>
+<td>library decl</td>
+<td>different class (an assertion became a check, no formula moved)</td>
+</tr>
+<tr>
+<td><code>mba-step09a-mass-identity</code></td>
+<td>none</td>
+<td>no Lean to diverge from</td>
+</tr>
+<tr>
+<td><code>st-is-median-resummation</code></td>
+<td>none</td>
+<td>no Lean to diverge from</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2 of 4 blocks that have Lean are divergent.</strong></p>
+<h2>This is a LOWER BOUND, and that is the important part</h2>
+<p>The grep only finds blocks whose prose <em>says</em> it was superseded. A block
+silently corrected — no "previously read" sentence — will not match, and
+nothing in the pipeline compares an <code>.md</code>'s mathematical content against its
+<code>.lean</code>'s. So the true count is unknown and is at least 2.</p>
+<p>Note also that "no sibling <code>.lean</code>" does <strong>not</strong> mean "no Lean": per AGENTS.md
+§0a the <code>lean.ref</code> resolves to a library file when no sibling exists. Both
+<code>centered-hecke-variance-positive</code> and <code>birthday-axioms…</code> are that shape. A
+sweep keyed on sibling files alone would have missed the second confirmed case.</p>
+<h2>Why it survives</h2>
+<p><code>centered-hecke-variance-positive</code> shows the mechanism cleanly:</p>
+<ol>
+<li>The module is an <strong>orphan</strong> (<code>qou-orph</code>) — <code>lake build QOU</code> never compiled
+it, so nobody had reason to open it.</li>
+<li>But a compile would <strong>not</strong> have caught it either. The stale file type-checked
+fine; it was <em>internally</em> consistent and only <em>externally</em> wrong.</li>
+<li>There is no automated <code>.md</code> ↔ <code>.lean</code> content comparison. The
+<code>proof-statement-integrity</code> criterion is the right home for one and does not
+currently do this.</li>
+</ol>
+<p>So the drift is invisible to every existing gate. It ran 19 days here and
+across at least two merges in the <code>em-coupling</code> case.</p>
+<h2>What would actually close it</h2>
+<p>Not another grep. A criterion that extracts the displayed formula from an
+<code>.md</code> and the stated proposition from its resolved <code>.lean</code> and compares them —
+or, much cheaper and probably sufficient: flag any block whose <code>.md</code> was
+modified more recently than its resolved <code>.lean</code> <strong>and</strong> whose <code>.md</code> diff
+touched a <code>$$…$$</code> display block. That is mechanical and needs no semantics.</p>
+<p>Not attempted here. Recorded as the honest next step rather than done badly.</p>
+<h2>The cheap heuristic above is REFUTED — measured, 0 of 2 (2026-08-29)</h2>
+<p>I proposed it in this bean two hours before testing it. It does not work, and
+the reason is worth more than the proposal was.</p>
+<p>Measured over all 931 content blocks that have a sibling <code>.lean</code>: 100 have an
+<code>.md</code> committed after their <code>.lean</code>. <strong>Neither known positive is among them.</strong></p>
+<table>
+<thead>
+<tr>
+<th>known positive</th>
+<th>why the heuristic misses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>em-coupling-chern-simons</code></td>
+<td><code>.lean</code> last commit <strong>2026-08-28</strong>, <code>.md</code> <strong>2026-08-22</strong> — the <code>.lean</code> is NEWER. It was touched in an earlier tranche of this very arc (an annotation commit) without its staleness being fixed, which reset its timestamp.</td>
+</tr>
+<tr>
+<td><code>centered-hecke-variance-positive</code></td>
+<td><strong>no sibling <code>.lean</code></strong> — the decl is a library file reached via <code>lean.ref</code>, so the block is not in the 931 population at all.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The generalisable failure: commit order measures who was edited last, not
+whether the two agree.</strong> Any unrelated touch to a stale <code>.lean</code> — a lint pass,
+an import fix, a rename, an added docstring — resets its timestamp and makes it
+invisible. So the heuristic is <em>anti</em>-correlated with what it should find: the
+more a stale file is churned, the less likely it flags. Case 1 is exactly that,
+and the churn was mine.</p>
+<p>Scope of this refutation, per AGENTS.md: <strong>scope-(a)</strong>, this construction alone
+does not detect the class. It does not structurally exclude timestamp-based
+approaches — only <em>last-commit ordering</em> as the signal.</p>
+<p>(A harness bug also inflated the first run: <code>git show --format= -- &#x3C;path> &#x3C;commit></code> puts the commit after <code>--</code>, so git reads it as a path and emits
+nothing, reporting 0 of 100 diffs as math-touching. Caught because 0 of 100 is
+not a plausible number. Fixed before the conclusion above was drawn — the
+0-of-2 result does not depend on it.)</p>
+<h2>Open</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> A detector for this class has to compare <strong>content</strong>, not metadata. The
+minimum viable version: extract the displayed formula(s) from the <code>.md</code>
+and the stated proposition from its <strong>resolved</strong> <code>.lean</code> (sibling OR
+library, per §0a — half the known positives are the library shape) and
+compare. That is real work, not a one-liner.</li>
+<li class="task-list-item"><input type="checkbox" disabled> A far cheaper partial: flag any <code>.md</code> containing a supersession sentence
+(the grep at the top of this bean) whose block has Lean at all, and
+require an agent verdict. Catches 2/2 known positives by construction,
+6 candidates corpus-wide today, and is honest about being a lower bound.
+This is what I would build first.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide whether <code>proof-statement-integrity</code> should carry either as a
+mechanical criterion. Author call — it would flag existing blocks.</li>
+</ul>
+<hr>
+<h2>CLOSED 2026-08-29 — detector built, and the class is smaller than feared</h2>
+<p>Owner approved building it. <code>content/pipeline/superseded-block-lean-audit.ts</code>
+implements the cheap half recommended above: find blocks whose <code>.md</code> <em>announces</em>
+a supersession, resolve their Lean, and hand the verdict to an agent. It does not
+compare content and does not pretend to.</p>
+<p>Both design points come from defects this arc actually hit. It <strong>resolves library
+<code>lean.ref</code>s</strong>, not only siblings — half the known positives are that shape, so a
+sibling-only scan misses them outright. And it prints <strong>"this is a LOWER BOUND"</strong>
+in its own output, because a silently-corrected block carries no such sentence.</p>
+<p>The refuted timestamp heuristic is recorded in the script's docstring so it is
+not re-attempted from scratch.</p>
+<h3>Result on <code>main</code></h3>
+<p><strong>8 candidates → 4 with Lean:</strong></p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>em-coupling-chern-simons</code></td>
+<td><strong>divergent</strong> — fixed (#5931, #5946)</td>
+</tr>
+<tr>
+<td><code>centered-hecke-variance-positive</code></td>
+<td><strong>divergent</strong> — fixed (#5936); library-resolved</td>
+</tr>
+<tr>
+<td><code>y-lambda-recipe-from-partition</code></td>
+<td>clean — migrated to D, migration documented in-file</td>
+</tr>
+<tr>
+<td><code>qdifference-kernel-prolongation-symbol</code></td>
+<td><strong>clean</strong> — new candidate, checked</td>
+</tr>
+</tbody>
+</table>
+<p>The wider regex (<code>previously read</code>, <code>conjecture previously</code>) finds <strong>8</strong> where the
+hand-grep in this bean found 6. The new one is the sharpest possible version of
+this defect — its <code>.md</code> removes a clause it calls <strong>"false as an identification of
+q-difference modules"</strong> — and its <code>.lean</code> never carried it. A negative, and worth
+having as one.</p>
+<p>So the class is <strong>2 confirmed, both now fixed</strong>, with a standing detector for
+recurrence. What remains unmeasured is the silent-correction population, which by
+construction this cannot reach; the real content comparison stays the open item
+and is not attempted here.</p>
+
+</section>
+</body>
+</html>

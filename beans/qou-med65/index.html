@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASK: wall-side §7c drain — COMPLETE (and the count and the framing were both wrong) (qou-med65)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-med65",
+  "dcterms:title": "TASK: wall-side §7c drain — COMPLETE (and the count and the framing were both wrong)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T13:00:00Z",
+  "dcterms:modified": "2026-08-08T13:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-med65--task-the-65-med-wall-side-blocks-linearorderedfield-vs-r.md"
+  },
+  "dcterms:description": "The largest remaining `wall-side-correct` class. MED = the Lean carries\n**ordering / `abs` / `linarith` only** — no `Real.*`, no `Complex`, no integral.\nFor many of these a `[LinearOrderedField R]` restatement is possible; for others\nthe ordering is on a genuinely measured quantity. It is a per-file call.\n\nNow **67**: `demazure-fiber-markov-trace` and `mass-endomorphism-tower` move in\nfrom WEAK — both carry `q > 1` in code, which #4709's ordering regex missed\nbecause it matched `0 <`, `≤`, `abs`, `linarith`, `positivity` and **not bare\n`>` / `<`**.\n\n## ⚠ TITLE AND COUNT BOTH CORRECTED (2026-08-08)\n\n**The framing in this bean's title cannot work.** The checker's type test is\n\n```ts\n// folio-assistant/content/pipeline/qa-checkers-voice.ts:469\nconst ARCHIMEDEAN_TYPE_RE = /ℝ|\\bReal\\b|LinearOrderedField/;\n```\n\nso porting a block to `[LinearOrderedField R]` **still FAILs `wall-side-correct`** —\n`LinearOrderedField` is itself on the archimedean list. Verified directly in the\nchecker source, and independently found by both MED agents (#4754, #4758).\n\nA block therefore leaves this queue only by landing on a **non-ordered** class\n(`Zero` / `Ring` / `CommRing` / `Field`), or by carrying a **§7c acknowledgement**\non its referring block. \"`[LinearOrderedField R]` vs `ℝ`\" is a false dichotomy;\nread the title as \"generic-vs-`ℝ`, per block\".\n\n**Count corrected: 59, not 65 or 67.** A fresh sweep at `origin/main` @ `3f1a4e3f23`\ngives **1114/1190 pass, 76 FAIL** — of which **59 MED**, 8 HARD, 9 neither. The\n65/67 figure came from #4709's older triage and was carried forward without\nre-measuring. Re-measure before quoting; `main` moves.\n\n`collatz_contact_boundary` is **not MED** anyway — its only `<`/`>` are `⟨…⟩`\nanonymous-constructor brackets. (It is still off-limits: sibling PR #4722 owns it.)\n\n## Two classifier traps, both found the hard way\n\n- **`abs` bracket class.** A pattern like `\\|[a-zA-Z0-9_ .]{1,15}\\|` excludes `-`\n  and superscripts, so it misses `E_H = |q - q⁻¹| * …`. That one omission moved\n  the MED count by one block (`photon_threading_mass`).\n- **Shell `grep -E '[<>≤≥]'` is worthless here.** In the C locale a bracket\n  expression is **byte-wise**, and `≤ ≥ ℝ →` all begin with byte `0xE2` — so the\n  class matches *every line containing `ℝ`*. It reports ordering everywhere.\n  Classify with a Unicode-aware runtime, or set the locale.\n\n## Read protocol — learned the hard way, follow it\n\n1. **Strip comments first.** Regexes over raw text match inside docstrings and\n   identifiers (`deriv` inside `derivedLightIsotopeFormula`, `Real` inside\n   `Mathlib.Data.Real.Basic`).\n2. **Read the IMPORTS.** They are more decisive than the signature. A statement\n   that looks generic (matrix idempotence; an additive decomposition) still\n   needs `ℝ` if the proof runs the spectral theorem or the file imports\n   `Analysis.*`/`Topology.*`.\n3. **Read the file's own docstring.** Twice this session it named the exact\n   missing condition (`\"base ring of characteristic ≠ 2\"` → the target was\n   `[Field R] [CharZero R]`, not plain `Field`).\n4. **Ask what the quantity MEANS.** A measured value, a hyperbolic volume, a\n   norm, or a time parameter is `ℝ` by meaning — that is a §7c *note* on the\n   referring block, not a Lean change.\n5. **The verdict is a compile result, never a read.** Attempt the port; let the\n   compiler adjudicate.\n\n## Where the §7c note goes\n\nOn the **referring block's** `.md` / `.ts` `authorNotes` — never the `.lean`\ndocstring, which the checker does not read (#4703). Pattern: see the 21 notes\nadded in #4745.\n\n## Baseline\n\n`bun run scripts/check-wall-side.ts --sweep content/quantum-observable-universe`\nwas **1091/1188** after #4739. Re-measure before and after; do not quote a\nstale number.\n\n## Sizing\n\n65+ per-file judgements. Batch into PRs of ≤ 49 files (the review limit) and\nland incrementally. Do NOT bulk-generate acknowledgements to clear the count —\nthat clears the number while deciding nothing, which is the §1a audit-dodge the\nwhole queue exists to prevent.\n\n---\n\n## RESOLVED 2026-08-08 — sweep is 1190/1190\n\nTwo things in this bean's own title were wrong and are corrected by measurement:\n\n1. **\"65 MED\"** — the real count was **59**, independently derived twice from a\n   clean worktree (#4758, #4759).\n2. **\"`[LinearOrderedField R]` vs `ℝ`\"** — a port to `[LinearOrderedField R]`\n   **still FAILs**: `ARCHIMEDEAN_TYPE_RE = /ℝ|\\bReal\\b|LinearOrderedField/`\n   matches it. The bean's central framing could not have drained anything.\n\nThe residual 13 were read per block: **4 ported** (collatz, nucleon-ordering,\nlr-tensor-character, habiro-ring), **9 acknowledged** with per-file evidence.\n\n## The finding that outlasts this bean\n\n`WALL_ACK_RE` is a **keyword** match — any note containing `§7c` or `base ring`\npasses the block. So **1190/1190 means \"every block carries a note\", not \"every\nbase ring is correct\"**. `qou-infra-discharges-goncharov-zeta5` now passes while\nits acknowledgement says outright that its `ℝ` is *not* load-bearing.\n\nDo not quote the number without that caveat. Full write-up:\n`docs/audits/2026-08-08-wall-side-final-13-and-what-1190-means.md`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/qou-med65/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>TASK: wall-side §7c drain — COMPLETE (and the count and the framing were both wrong)</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-med65--task-the-65-med-wall-side-blocks-linearorderedfield-vs-r.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-med65--task-the-65-med-wall-side-blocks-linearorderedfield-vs-r.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>qou-med65</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>medium</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-08-08T13:00:00Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-08-08T13:00:00Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<p>The largest remaining <code>wall-side-correct</code> class. MED = the Lean carries
+<strong>ordering / <code>abs</code> / <code>linarith</code> only</strong> — no <code>Real.*</code>, no <code>Complex</code>, no integral.
+For many of these a <code>[LinearOrderedField R]</code> restatement is possible; for others
+the ordering is on a genuinely measured quantity. It is a per-file call.</p>
+<p>Now <strong>67</strong>: <code>demazure-fiber-markov-trace</code> and <code>mass-endomorphism-tower</code> move in
+from WEAK — both carry <code>q > 1</code> in code, which #4709's ordering regex missed
+because it matched <code>0 &#x3C;</code>, <code>≤</code>, <code>abs</code>, <code>linarith</code>, <code>positivity</code> and <strong>not bare
+<code>></code> / <code>&#x3C;</code></strong>.</p>
+<h2>⚠ TITLE AND COUNT BOTH CORRECTED (2026-08-08)</h2>
+<p><strong>The framing in this bean's title cannot work.</strong> The checker's type test is</p>
+<pre><code class="language-ts">// folio-assistant/content/pipeline/qa-checkers-voice.ts:469
+const ARCHIMEDEAN_TYPE_RE = /ℝ|\bReal\b|LinearOrderedField/;
+</code></pre>
+<p>so porting a block to <code>[LinearOrderedField R]</code> <strong>still FAILs <code>wall-side-correct</code></strong> —
+<code>LinearOrderedField</code> is itself on the archimedean list. Verified directly in the
+checker source, and independently found by both MED agents (#4754, #4758).</p>
+<p>A block therefore leaves this queue only by landing on a <strong>non-ordered</strong> class
+(<code>Zero</code> / <code>Ring</code> / <code>CommRing</code> / <code>Field</code>), or by carrying a <strong>§7c acknowledgement</strong>
+on its referring block. "<code>[LinearOrderedField R]</code> vs <code>ℝ</code>" is a false dichotomy;
+read the title as "generic-vs-<code>ℝ</code>, per block".</p>
+<p><strong>Count corrected: 59, not 65 or 67.</strong> A fresh sweep at <code>origin/main</code> @ <code>3f1a4e3f23</code>
+gives <strong>1114/1190 pass, 76 FAIL</strong> — of which <strong>59 MED</strong>, 8 HARD, 9 neither. The
+65/67 figure came from #4709's older triage and was carried forward without
+re-measuring. Re-measure before quoting; <code>main</code> moves.</p>
+<p><code>collatz_contact_boundary</code> is <strong>not MED</strong> anyway — its only <code>&#x3C;</code>/<code>></code> are <code>⟨…⟩</code>
+anonymous-constructor brackets. (It is still off-limits: sibling PR #4722 owns it.)</p>
+<h2>Two classifier traps, both found the hard way</h2>
+<ul>
+<li><strong><code>abs</code> bracket class.</strong> A pattern like <code>\|[a-zA-Z0-9_ .]{1,15}\|</code> excludes <code>-</code>
+and superscripts, so it misses <code>E_H = |q - q⁻¹| * …</code>. That one omission moved
+the MED count by one block (<code>photon_threading_mass</code>).</li>
+<li><strong>Shell <code>grep -E '[&#x3C;>≤≥]'</code> is worthless here.</strong> In the C locale a bracket
+expression is <strong>byte-wise</strong>, and <code>≤ ≥ ℝ →</code> all begin with byte <code>0xE2</code> — so the
+class matches <em>every line containing <code>ℝ</code></em>. It reports ordering everywhere.
+Classify with a Unicode-aware runtime, or set the locale.</li>
+</ul>
+<h2>Read protocol — learned the hard way, follow it</h2>
+<ol>
+<li><strong>Strip comments first.</strong> Regexes over raw text match inside docstrings and
+identifiers (<code>deriv</code> inside <code>derivedLightIsotopeFormula</code>, <code>Real</code> inside
+<code>Mathlib.Data.Real.Basic</code>).</li>
+<li><strong>Read the IMPORTS.</strong> They are more decisive than the signature. A statement
+that looks generic (matrix idempotence; an additive decomposition) still
+needs <code>ℝ</code> if the proof runs the spectral theorem or the file imports
+<code>Analysis.*</code>/<code>Topology.*</code>.</li>
+<li><strong>Read the file's own docstring.</strong> Twice this session it named the exact
+missing condition (<code>"base ring of characteristic ≠ 2"</code> → the target was
+<code>[Field R] [CharZero R]</code>, not plain <code>Field</code>).</li>
+<li><strong>Ask what the quantity MEANS.</strong> A measured value, a hyperbolic volume, a
+norm, or a time parameter is <code>ℝ</code> by meaning — that is a §7c <em>note</em> on the
+referring block, not a Lean change.</li>
+<li><strong>The verdict is a compile result, never a read.</strong> Attempt the port; let the
+compiler adjudicate.</li>
+</ol>
+<h2>Where the §7c note goes</h2>
+<p>On the <strong>referring block's</strong> <code>.md</code> / <code>.ts</code> <code>authorNotes</code> — never the <code>.lean</code>
+docstring, which the checker does not read (#4703). Pattern: see the 21 notes
+added in #4745.</p>
+<h2>Baseline</h2>
+<p><code>bun run scripts/check-wall-side.ts --sweep content/quantum-observable-universe</code>
+was <strong>1091/1188</strong> after #4739. Re-measure before and after; do not quote a
+stale number.</p>
+<h2>Sizing</h2>
+<p>65+ per-file judgements. Batch into PRs of ≤ 49 files (the review limit) and
+land incrementally. Do NOT bulk-generate acknowledgements to clear the count —
+that clears the number while deciding nothing, which is the §1a audit-dodge the
+whole queue exists to prevent.</p>
+<hr>
+<h2>RESOLVED 2026-08-08 — sweep is 1190/1190</h2>
+<p>Two things in this bean's own title were wrong and are corrected by measurement:</p>
+<ol>
+<li><strong>"65 MED"</strong> — the real count was <strong>59</strong>, independently derived twice from a
+clean worktree (#4758, #4759).</li>
+<li><strong>"<code>[LinearOrderedField R]</code> vs <code>ℝ</code>"</strong> — a port to <code>[LinearOrderedField R]</code>
+<strong>still FAILs</strong>: <code>ARCHIMEDEAN_TYPE_RE = /ℝ|\bReal\b|LinearOrderedField/</code>
+matches it. The bean's central framing could not have drained anything.</li>
+</ol>
+<p>The residual 13 were read per block: <strong>4 ported</strong> (collatz, nucleon-ordering,
+lr-tensor-character, habiro-ring), <strong>9 acknowledged</strong> with per-file evidence.</p>
+<h2>The finding that outlasts this bean</h2>
+<p><code>WALL_ACK_RE</code> is a <strong>keyword</strong> match — any note containing <code>§7c</code> or <code>base ring</code>
+passes the block. So <strong>1190/1190 means "every block carries a note", not "every
+base ring is correct"</strong>. <code>qou-infra-discharges-goncharov-zeta5</code> now passes while
+its acknowledgement says outright that its <code>ℝ</code> is <em>not</em> load-bearing.</p>
+<p>Do not quote the number without that caveat. Full write-up:
+<code>docs/audits/2026-08-08-wall-side-final-13-and-what-1190-means.md</code>.</p>
+
+</section>
+</body>
+</html>

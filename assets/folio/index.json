@@ -39365,6 +39365,11 @@
           "size": "4.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/PhotonSixJ.lean",
+          "bytes": 2462,
+          "size": "2.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean",
           "bytes": 3377,
           "size": "3.3 KB"
@@ -39506,8 +39511,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QTetrahedronChirality.lean",
-          "bytes": 9099,
-          "size": "8.9 KB"
+          "bytes": 9411,
+          "size": "9.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QuantumIntBarSymmetric.lean",
@@ -39863,6 +39868,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/StateIntegralResidueHolomorphicBlocks.lean",
           "bytes": 20552,
           "size": "20.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/StellarTetrahedron.lean",
+          "bytes": 2685,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/StrangeStrandOctet.lean",

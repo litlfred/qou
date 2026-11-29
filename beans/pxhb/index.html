@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up session: work the open-conjecture frontier surfaced by the 2026-07-02 closure sweep — 5nx8 (\U0001D519 fibre-descent: binding kernel characterized-not-closed, single-\U0001D519 assembly open) + 1jrh (AW 3-term recurrence, gated on c3^even) + the s013 q-Bessel self-conjugate target; per docs/audits/2026-07-02-internal-conjecture-closure-sweep.md these are advance-paths, not mechanical closures (pxhb)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "pxhb",
+  "dcterms:title": "Follow-up session: work the open-conjecture frontier surfaced by the 2026-07-02 closure sweep — 5nx8 (\\U0001D519 fibre-descent: binding kernel characterized-not-closed, single-\\U0001D519 assembly open) + 1jrh (AW 3-term recurrence, gated on c3^even) + the s013 q-Bessel self-conjugate target; per docs/audits/2026-07-02-internal-conjecture-closure-sweep.md these are advance-paths, not mechanical closures",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T17:04:06Z",
+  "dcterms:modified": "2026-10-04T15:12:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/pxhb--follow-up-session-work-the-open-conjecture-frontie.md"
+  },
+  "dcterms:description": "## Triage 2026-08-07 — all three named children are CLOSED; residual is 2 items\n\n| child | bean status | outcome |\n|---|---|---|\n| `5nx8` 𝔙 fibre-descent | **completed** | ζ₄-partner relation proved sorry-free (`QOU/Mass/ComplexVolumeZeta4Partner`); descent *advanced, not closed* |\n| `1jrh` AW 3-term recurrence | **completed** | formalize-first prune — test GATED on c₃^even, no scan run |\n| `s013` q-Bessel / LR S-matrix keystone | **completed** | merged PR #3190 |\n\nSo this parent's queue is drained as *stated*. What survives is not a\nmechanical closure but two research items, per\n`docs/audits/2026-06-28-frakV-descent-zeta4-partner.md`:33-34:\n\n1. **`Im 𝔙` Q_β fibre kernel — GATED.** Needs the `c_k` Habiro element /\n   SW-residue jet-prolongation symbol `R(q,ξ)`\n   (`conj:qdifference-kernel-prolongation-symbol`). Fitting `Φ₂` is the\n   forbidden \"seventh ansatz\" (2026-06-09 scope). The gate is the *anti-fit*\n   discipline, not a scope gate — a derived kernel is in scope, a fitted one\n   never was.\n2. **single fibre `𝔙` (the descent) — OPEN.** Proved so far: ζ₄ generator\n   coupling, ζ₄-partner relation, bar-parity class. Missing: **both** fibre\n   kernels *and* their assembly into one `tr_M` trace object.\n\nCalibration for whoever picks this up: the 2026-07-02 closure sweep's headline\nis *\"the closeable set remains ≈ empty\"* and it classes these as **advance-paths,\nnot mechanical closures**. Neither item is a session-tail task, and neither\nshould be \"closed\" by supplying a fitted kernel. Left `in-progress`; the honest\nre-scope is to either retitle this parent to the two residual items or close it\nand open a bean per item.\n\n## CORRECTION 2026-08-08 — the triage above was STALE; corpus-grep caught it\n\nThe 2026-08-07 triage called the single-`𝔙` descent assembly **OPEN**, citing\n`2026-06-28-frakV-descent-zeta4-partner.md`. Two audits postdate that and change\nthe verdict. This is a worked instance of the AGENTS.md corpus-grep checklist\ndoing its job: the cited source file's status note lagged the corpus by a month.\n\n| item | 2026-06-28 (what the triage read) | actual current state |\n|---|---|---|\n| fibre descent itself | \"characterized-not-closed\" | **CONFIRMED exactly** — `2026-07-04-eta-square-fibre-descent-confirmed.md`: `η := arcsinh(O)` is bar-odd at **all orders ≤ 17**, and `η² ∈ ℚ(√3)[[ũ]]` with **margin 9** (8 rungs solved, 9 held-out orders vanish identically). Exact ℚ(√3), ORD-17. Not a numerical-coincidence class. |\n| single-`𝔙` assembly | \"OPEN\" | **REFUTED exactly, scope-(a)** — `2026-07-17-eta-square-functional-g-refutation.md`: `E = G(η²)` dies at rung `ũ¹` (η² starts at `ũ³` while `E₁ = 3√3/4 ≠ 0`); even granting an arbitrary 2-rung carrier it dies at rung 4, with rungs 4,5,7,8 carrying nonzero exact obstructions. `g₁,g₂` are *forced* by rungs 3 and 6, so these are **parameter-free obstructions, not a fit rejection** (margin 4). |\n| §3b formalization of the descent | queued | **moot in the strong form** — there is no functional descent to formalize. `ComplexVolumeZeta4Partner` + the 07-04 membership witness are the honest record. |\n\n**Scope discipline.** The 07-17 result is correctly labelled scope-(a): what is\nrefuted is *that construction as-is* — `E` as a power series in `η²` alone\n(which kills both named candidate profiles, q-Bessel-type and ζ₄-rotation\ncosh-type, since both are functions of `η²` alone). What is **not** refuted is\nthe η²-descent, which stands exactly. The structural reading: the fibre needs\n**at least two independent bar-even generators** (`ũ` itself *and* `η²`), and\ntheir relation is not a finite-window power-series identity.\n\n**Why the failure was structurally expected** — worth recording so nobody\nre-runs it. Per KC21/KC22 in the ck-dk registry, the odd channel factors\n`S = h·D(ũ)` with `D` outside every tested (q-)holonomic class\n(transcendental/resurgent). A finite algebraic `E = G(η²)` would have tied the\neven channel to the odd generator by a finite relation — in *tension* with that\ntranscendence. Its failure is consonant, not surprising.\n\n**Where the live frontier actually is** (per `2026-07-17-1ppq-path-reassessment.md`):\nthe **q-Borel / Écalle acceleration of the D-ladder** is the one live odd-channel\nroute. There is **no fibre-level shortcut through η²**. Any future agent\nproposing an `η²`-profile identification should read the 07-17 refutation first\n— that class is closed.\n\n**Net effect on this bean:** of the two residual items recorded 2026-08-07, the\nsingle-`𝔙` assembly is *answered* (refuted scope-(a)), not open. The `Im 𝔙` Q_β\nkernel item stands as recorded, still gated on *deriving* the Habiro/SW-residue\nprolongation symbol (fitting Φ₂ remains the forbidden seventh ansatz).\n\n## Triage 2026-08-19 (fibre workplan) -- the residual is now four named options\n\nRe-triaged this axis against what the qou-cds1 arc established (observable level DEGENERATE: Im(q0)=0 => real weights => real trace => Im frakV == 0, so any live frakV is fibre-level). Options written up in docs/audits/2026-08-19-frakv-fibre-workplan-options.md and beaned:\n\n qou-jqjc  F  witness machine-surface repair (assertions:[] + allPassed)   -- cheapest, independent\n qou-e58e  D  q-parameterise the atom word builder => tr_M(q0^-1)          -- unblocks the rest\n qou-ztod  A  bridge CyclicFaddeevPhi(N=4) to the zeta4 analytic model     -- both halves already sorry-free\n qou-sglq  E  re-scope the four \"Q_beta is bar-odd\" corpus sites\n\nNot beaned, deliberately: NZ/A-polynomial (option C) is real but does not become concrete until qou-e58e lands; Habiro/cyclotomic (option B) routes through the GATED c_k Habiro element and is NOT recommended now. Pre-existing todos 5lcg (zeta4-residue Lean certificate + surviving cubic) and pusy (zeta4 character-parity prune, generic R) remain the Lean-side complements to qou-ztod and are NOT duplicated by it.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
+.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
+.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
+.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
+.bb-meta td { padding: 0.2rem 0; }
+.bb-meta ul { margin: 0; padding-left: 1.1rem; }
+.bb-body { margin-top: 1.5rem; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/beans/pxhb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<header class="bb-head">
+<p><a href="../">Work plan</a></p>
+<h1>Follow-up session: work the open-conjecture frontier surfaced by the 2026-07-02 closure sweep — 5nx8 (\U0001D519 fibre-descent: binding kernel characterized-not-closed, single-\U0001D519 assembly open) + 1jrh (AW 3-term recurrence, gated on c3^even) + the s013 q-Bessel self-conjugate target; per docs/audits/2026-07-02-internal-conjecture-closure-sweep.md these are advance-paths, not mechanical closures</h1>
+<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/pxhb--follow-up-session-work-the-open-conjecture-frontie.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/pxhb--follow-up-session-work-the-open-conjecture-frontie.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+</header>
+<table class="bb-meta"><tbody>
+<tr><th scope="row">Id</th><td><code>pxhb</code></td></tr>
+<tr><th scope="row">Status</th><td>completed</td></tr>
+<tr><th scope="row">Type</th><td>task</td></tr>
+<tr><th scope="row">Priority</th><td>normal</td></tr>
+<tr><th scope="row">Part of</th><td>—</td></tr>
+<tr><th scope="row">Blocked by</th><td>none</td></tr>
+<tr><th scope="row">Blocks</th><td>none</td></tr>
+<tr><th scope="row">Contains</th><td>none</td></tr>
+<tr><th scope="row">Created</th><td>2026-07-02T17:04:06Z</td></tr>
+<tr><th scope="row">Updated</th><td>2026-10-04T15:12:38Z</td></tr>
+</tbody></table>
+<section class="bb-body">
+<h2>Triage 2026-08-07 — all three named children are CLOSED; residual is 2 items</h2>
+<table>
+<thead>
+<tr>
+<th>child</th>
+<th>bean status</th>
+<th>outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5nx8</code> 𝔙 fibre-descent</td>
+<td><strong>completed</strong></td>
+<td>ζ₄-partner relation proved sorry-free (<code>QOU/Mass/ComplexVolumeZeta4Partner</code>); descent <em>advanced, not closed</em></td>
+</tr>
+<tr>
+<td><code>1jrh</code> AW 3-term recurrence</td>
+<td><strong>completed</strong></td>
+<td>formalize-first prune — test GATED on c₃^even, no scan run</td>
+</tr>
+<tr>
+<td><code>s013</code> q-Bessel / LR S-matrix keystone</td>
+<td><strong>completed</strong></td>
+<td>merged PR #3190</td>
+</tr>
+</tbody>
+</table>
+<p>So this parent's queue is drained as <em>stated</em>. What survives is not a
+mechanical closure but two research items, per
+<code>docs/audits/2026-06-28-frakV-descent-zeta4-partner.md</code>:33-34:</p>
+<ol>
+<li><strong><code>Im 𝔙</code> Q_β fibre kernel — GATED.</strong> Needs the <code>c_k</code> Habiro element /
+SW-residue jet-prolongation symbol <code>R(q,ξ)</code>
+(<code>conj:qdifference-kernel-prolongation-symbol</code>). Fitting <code>Φ₂</code> is the
+forbidden "seventh ansatz" (2026-06-09 scope). The gate is the <em>anti-fit</em>
+discipline, not a scope gate — a derived kernel is in scope, a fitted one
+never was.</li>
+<li><strong>single fibre <code>𝔙</code> (the descent) — OPEN.</strong> Proved so far: ζ₄ generator
+coupling, ζ₄-partner relation, bar-parity class. Missing: <strong>both</strong> fibre
+kernels <em>and</em> their assembly into one <code>tr_M</code> trace object.</li>
+</ol>
+<p>Calibration for whoever picks this up: the 2026-07-02 closure sweep's headline
+is <em>"the closeable set remains ≈ empty"</em> and it classes these as <strong>advance-paths,
+not mechanical closures</strong>. Neither item is a session-tail task, and neither
+should be "closed" by supplying a fitted kernel. Left <code>in-progress</code>; the honest
+re-scope is to either retitle this parent to the two residual items or close it
+and open a bean per item.</p>
+<h2>CORRECTION 2026-08-08 — the triage above was STALE; corpus-grep caught it</h2>
+<p>The 2026-08-07 triage called the single-<code>𝔙</code> descent assembly <strong>OPEN</strong>, citing
+<code>2026-06-28-frakV-descent-zeta4-partner.md</code>. Two audits postdate that and change
+the verdict. This is a worked instance of the AGENTS.md corpus-grep checklist
+doing its job: the cited source file's status note lagged the corpus by a month.</p>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>2026-06-28 (what the triage read)</th>
+<th>actual current state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fibre descent itself</td>
+<td>"characterized-not-closed"</td>
+<td><strong>CONFIRMED exactly</strong> — <code>2026-07-04-eta-square-fibre-descent-confirmed.md</code>: <code>η := arcsinh(O)</code> is bar-odd at <strong>all orders ≤ 17</strong>, and <code>η² ∈ ℚ(√3)[[ũ]]</code> with <strong>margin 9</strong> (8 rungs solved, 9 held-out orders vanish identically). Exact ℚ(√3), ORD-17. Not a numerical-coincidence class.</td>
+</tr>
+<tr>
+<td>single-<code>𝔙</code> assembly</td>
+<td>"OPEN"</td>
+<td><strong>REFUTED exactly, scope-(a)</strong> — <code>2026-07-17-eta-square-functional-g-refutation.md</code>: <code>E = G(η²)</code> dies at rung <code>ũ¹</code> (η² starts at <code>ũ³</code> while <code>E₁ = 3√3/4 ≠ 0</code>); even granting an arbitrary 2-rung carrier it dies at rung 4, with rungs 4,5,7,8 carrying nonzero exact obstructions. <code>g₁,g₂</code> are <em>forced</em> by rungs 3 and 6, so these are <strong>parameter-free obstructions, not a fit rejection</strong> (margin 4).</td>
+</tr>
+<tr>
+<td>§3b formalization of the descent</td>
+<td>queued</td>
+<td><strong>moot in the strong form</strong> — there is no functional descent to formalize. <code>ComplexVolumeZeta4Partner</code> + the 07-04 membership witness are the honest record.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scope discipline.</strong> The 07-17 result is correctly labelled scope-(a): what is
+refuted is <em>that construction as-is</em> — <code>E</code> as a power series in <code>η²</code> alone
+(which kills both named candidate profiles, q-Bessel-type and ζ₄-rotation
+cosh-type, since both are functions of <code>η²</code> alone). What is <strong>not</strong> refuted is
+the η²-descent, which stands exactly. The structural reading: the fibre needs
+<strong>at least two independent bar-even generators</strong> (<code>ũ</code> itself <em>and</em> <code>η²</code>), and
+their relation is not a finite-window power-series identity.</p>
+<p><strong>Why the failure was structurally expected</strong> — worth recording so nobody
+re-runs it. Per KC21/KC22 in the ck-dk registry, the odd channel factors
+<code>S = h·D(ũ)</code> with <code>D</code> outside every tested (q-)holonomic class
+(transcendental/resurgent). A finite algebraic <code>E = G(η²)</code> would have tied the
+even channel to the odd generator by a finite relation — in <em>tension</em> with that
+transcendence. Its failure is consonant, not surprising.</p>
+<p><strong>Where the live frontier actually is</strong> (per <code>2026-07-17-1ppq-path-reassessment.md</code>):
+the <strong>q-Borel / Écalle acceleration of the D-ladder</strong> is the one live odd-channel
+route. There is <strong>no fibre-level shortcut through η²</strong>. Any future agent
+proposing an <code>η²</code>-profile identification should read the 07-17 refutation first
+— that class is closed.</p>
+<p><strong>Net effect on this bean:</strong> of the two residual items recorded 2026-08-07, the
+single-<code>𝔙</code> assembly is <em>answered</em> (refuted scope-(a)), not open. The <code>Im 𝔙</code> Q_β
+kernel item stands as recorded, still gated on <em>deriving</em> the Habiro/SW-residue
+prolongation symbol (fitting Φ₂ remains the forbidden seventh ansatz).</p>
+<h2>Triage 2026-08-19 (fibre workplan) -- the residual is now four named options</h2>
+<p>Re-triaged this axis against what the qou-cds1 arc established (observable level DEGENERATE: Im(q0)=0 => real weights => real trace => Im frakV == 0, so any live frakV is fibre-level). Options written up in docs/audits/2026-08-19-frakv-fibre-workplan-options.md and beaned:</p>
+<p>qou-jqjc  F  witness machine-surface repair (assertions:[] + allPassed)   -- cheapest, independent
+qou-e58e  D  q-parameterise the atom word builder => tr_M(q0^-1)          -- unblocks the rest
+qou-ztod  A  bridge CyclicFaddeevPhi(N=4) to the zeta4 analytic model     -- both halves already sorry-free
+qou-sglq  E  re-scope the four "Q_beta is bar-odd" corpus sites</p>
+<p>Not beaned, deliberately: NZ/A-polynomial (option C) is real but does not become concrete until qou-e58e lands; Habiro/cyclotomic (option B) routes through the GATED c_k Habiro element and is NOT recommended now. Pre-existing todos 5lcg (zeta4-residue Lean certificate + surviving cubic) and pusy (zeta4 character-parity prune, generic R) remain the Lean-side complements to qou-ztod and are NOT duplicated by it.</p>
+<h2>Summary of Changes</h2>
+<p>Session log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.</p>
+
+</section>
+</body>
+</html>
