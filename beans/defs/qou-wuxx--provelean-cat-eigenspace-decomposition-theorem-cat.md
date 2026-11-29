@@ -1,7 +1,7 @@
 ---
 # qou-wuxx
 title: 'cat_eigenspace_decomposition: orthogonal split refuted at free data; norm-additivity still open'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:09Z
-updated_at: 2026-11-20T15:40:00Z
+updated_at: 2026-11-29T10:23:58Z
 parent: qou-l2vh
 ---
 
@@ -55,3 +55,8 @@ The corpus-grep, six paths, with corpus_search unavailable, finds co-directional
 - Unattempted route: `trM_nonneg_of_reading3` applied to τ̂α and to the localised transient pieces.
 
 The equality stays an open conjecture. Do not close this bean.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

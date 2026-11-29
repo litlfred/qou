@@ -1,13 +1,13 @@
 ---
 # qou-2row
 title: 'HARD THREAD: derive ρ_F(⁴He)≈1.889 from the two-row Frobenius stratum (item 2 surviving route)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:25:00Z
-updated_at: 2026-10-04T15:13:05Z
+updated_at: 2026-11-29T10:25:56Z
 parent: qou-v2om
 ---
 
@@ -46,3 +46,8 @@ Was in-progress with no bean update since 2026-08-21 and no main commit naming i
 - **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/TwoRowFrobeniusStratumAndConnectedSumTraceBrick.lean` (`two_row_frobenius_stratum_drift_and_non_constant_obstruction`)
 - **Summary**: Proved non-constant obstruction across `4He` (`rho_4`) and `16O` (`rho_16`) when `rho_4 != rho_16`, non-vanishing drift `rho_16 - rho_4 != 0`, and `twoRowPartitionCount 12 = 7`.
 - **80-dps Probe & Witness**: `computations/probes/two_row_frobenius_stratum_and_connected_sum_trace_brick_probe.py` -> `computations/probes/two-row-frobenius-stratum-and-connected-sum-trace-brick.witness.json` (`scriptCommitSha: 2463220ce5c89b017aafd3bf4d0ccffbad829f4f`, PR head `9ae0c19dfa3265ac670ac5d85777be275271ab28`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

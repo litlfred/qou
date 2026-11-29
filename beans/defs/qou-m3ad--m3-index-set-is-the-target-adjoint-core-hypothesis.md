@@ -1,7 +1,7 @@
 ---
 # qou-m3ad
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-10-04T15:11:01Z
+updated_at: 2026-11-29T10:23:34Z
 parent: b9cj
 ---
 
@@ -239,3 +239,8 @@ From qou-x3iv Part 18 (six certified blocks of the (-2,3,7) pretzel). Meridian e
 - Same ring verdict as the operator route (qou-lzzi), now from explicit blocks. Two independent derivations agree.
 - H_floor: every block carries an explicit meridian character, which supports a meridian grading. It does not exclude H_floor (never a statement about blocks), and it does not confirm H_Ad as stated: the pretzel's natural grading is chi_V, with the adjoint only as chi_V^2 - 1.
 - The explicit q->0 integer matrix is still not claimed. Missing input: the four region matrices M_R(x;q) for the six certified blocks.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

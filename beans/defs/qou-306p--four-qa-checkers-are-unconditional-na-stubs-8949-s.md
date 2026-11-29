@@ -1,13 +1,13 @@
 ---
 # qou-306p
 title: Four QA checkers are unconditional n/a stubs — 8949 sidecar entries with zero information, two of them named proof-build-green / proof-no-axiom-growth; and they dilute the published M5 by 30-47 pp
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T10:33:43Z
-updated_at: 2026-10-04T15:19:21Z
+updated_at: 2026-11-29T10:23:39Z
 parent: qou-5vkl
 ---
 
@@ -311,3 +311,8 @@ the four checkers are still stubs and that fix is upstream
 and leaves the TS surface explicitly unmeasured rather than implicitly clean.
 
 - **Round 93 (`litlfred/qou#8421`)**: Advanced in `feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1` (Commit 1 `53341df5af4d7e77e4fbee34d9b0bead3b0b6187`, Commit 2 `2f40c0d2d071ec6bb42d20002fb53171245df01c`, probe sha256 `3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

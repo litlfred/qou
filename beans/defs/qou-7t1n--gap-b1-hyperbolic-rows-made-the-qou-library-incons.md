@@ -1,13 +1,13 @@
 ---
 # qou-7t1n
 title: 'GAP: b1_hyperbolic_rows made the QOU library inconsistent (FIXED); audit the same shape elsewhere'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T17:15:19Z
-updated_at: 2026-11-22T10:40:19Z
+updated_at: 2026-11-29T10:24:28Z
 parent: qou-rtxm
 ---
 
@@ -186,3 +186,8 @@ this session's cases fall to a two-line witness.
 
 
 2026-11-22 (Lean backlog thread, session_01Qmmkt8ZNqpSFQQHuWejKfe, commit bcd6849df on claude/project-thread-tcbklh): the Schrijver modelling follow-up for OperatorSelectionLP is done. QOU.BraidKnot.LpDualityOperatorSelection proves exists_primal_min (compact feasible set), exists_optimal_pair (zero-gap dual certificate via farkas_alternative_real on the standard form) and HasFiniteLPDuality.ofFeasible, all sorry-free. HasFiniteLPDuality is now a theorem for every feasible LP. Not touched: the block-sibling copy of HasFiniteLPDuality in mass-theory/confinement-nf-partial-proof.lean (a different structure).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

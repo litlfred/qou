@@ -1,14 +1,13 @@
 ---
 # qou-09lg
 title: 'GAP: fr_pullback_* and binding_depth_stratified_* bind q as a Python float — the f64_into_mpmath half-fix trap is LIVE'
-status: in-progress
-pr: 8190
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T16:17:15Z
-updated_at: 2026-11-16T20:28:40Z
+updated_at: 2026-11-29T10:24:15Z
 parent: qou-9nnz
 ---
 
@@ -75,3 +74,7 @@ consumption would move this file out of the actionable set.
 - [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/float64_engine_reachability_and_gram_inverse_probe.py` and stamped witness `computations/probes/float64-engine-reachability-and-gram-inverse.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a`).
 - [ ] Awaiting merge of PR [`litlfred/qou#8190`](https://github.com/litlfred/qou/pull/8190) (`345a3f9ff4ba913bb465b8884e861bfccde997ca`).
 
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

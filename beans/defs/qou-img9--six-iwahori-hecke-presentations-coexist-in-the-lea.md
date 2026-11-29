@@ -1,13 +1,13 @@
 ---
 # qou-img9
 title: Six Iwahori-Hecke presentations coexist in the Lean tree
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-11-22T22:14:59Z
+updated_at: 2026-11-29T10:23:40Z
 parent: qou-k4oq
 ---
 
@@ -281,3 +281,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 
 2026-11-22 (W8 thread, branch claude/hecke-axioms-positivity-2026-11-22): QOU/Hecke/HeckeModelsBridge.lean, sorry-free, proves IwahoriHecke K q n ≃ₐ SchurWeyl.Hecke K q 1 n; rescaling σ ↦ c·σ is an iso (q,qi) ≅ (cq,cqi); IwahoriHecke K (s²) n ≃ₐ SchurWeyl.Hecke K s s⁻¹ n (T = s·σ); SchurWeyl.Hecke K q qi n ≃ₐ MassTheory.HeckeSectorRep.Hn (n+1) q qi; and a map into HeckeSectorRep.Hecke (all strands). The legacy HeckeElement layer is not a presentation and is not bridged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

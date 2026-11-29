@@ -1,13 +1,13 @@
 ---
 # qou-vbz4
 title: 'B (PRIMARY): Schur-uniqueness reduction — invariant symmetric forms on irreducible std unique up to scalar ⇒ Markov Gram ∝ Hodge Gram (Lean core + reduce to scale c + S₅-equivariance premise)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:54:55Z
-updated_at: 2026-11-16T17:58:00Z
+updated_at: 2026-11-29T10:26:24Z
 parent: qou-3l2l
 ---
 
@@ -19,3 +19,7 @@ parent: qou-3l2l
 - **50-dps `mpmath` + exact rational/symbolic probe & witness:** `computations/alpha_em/std_block_hoefsmit_markov_schur_probe.py` and `computations/alpha_em/std-block-hoefsmit-markov-schur.witness.json` (9/9 assertions PASS), certifying 1-dimensionality (`nullity == 1`) of the symmetric contravariant-form space on $V_{(4,1)}$ and the exact rational intertwiner transport $W^T M_S W = 10 \cdot \mathrm{diag}(1, 3/4, 2/3, 5/8)$ ($\det W = 5$, $c_{q=1} = 1/10$) between the Braden–Northover Hodge Gram $M_S = 5 I_4 - J_4$ and the Hoefsmit diagonal Gram.
 - Kept at `status: in-progress` pending PR merge and owner review.
 
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

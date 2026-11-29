@@ -1,13 +1,13 @@
 ---
 # qou-h5aw
 title: Project Yekutieli B3 Action onto the Local (2,1) Bond
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T01:57:24Z
-updated_at: 2026-11-16T19:19:00Z
+updated_at: 2026-11-29T10:24:30Z
 parent: qou-wp3h
 ---
 
@@ -19,3 +19,8 @@ parent: qou-wp3h
     - `chebyshevCubicTrace t := t^3 - 3 * t`, `yekutieli_b3_local_21_bond_projection : chebyshevCubicTrace (yekutieliBond21Trace h) = chi21_borromean h`, `yekutieli_b3_local_21_bond_qform_unit`, and `chebyshevCubicTrace_stationary_at_neg_one` (explaining why the $O(h^2)$ term cancels identically at $t_0 = -1$ since $T_3'(-1) = 0$).
   - Verified to 50+ dps (`< 1e-70` residual) in `computations/probes/na_stokes_bar_parity_local_bond_probe.py` (`na-stokes-bar-parity-local-bond.witness.json`, `scriptCommitSha: "0460230ed949f9048ab3fee481d3038ba5d0ec59"`).
   - Status kept at `in-progress` pending PR #8164 merge and owner verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

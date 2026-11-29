@@ -1,13 +1,13 @@
 ---
 # qou-sib1
 title: 'FRONT-1: bridge RT/WRT value-map (roots of unity) to the state-integral q0 continuation'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T01:00:00Z
-updated_at: 2026-11-22T21:33:02Z
+updated_at: 2026-11-29T10:23:59Z
 parent: qou-n4nr
 ---
 
@@ -34,3 +34,8 @@ No change. The latest note above points at batch PR #8222, which is still open a
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES. Continuation of the W_λ value map to the real point q₀ is not the gated q₀ derivation (q₀ is an input here). Note for whoever works it: say which weight family W_λ is (Plancherel d_q²/[n]_q! is not self-normalised at q ≠ 1; Molien is canonical for Φ_k, owner 2026-09-05/09-08).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,16 +1,16 @@
 ---
 # qou-hlx7
 title: 'GAP: source of the left-only weak coupling (V-A) — not a single Hecke letter'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
     - chirality
     - weak
-parent: qou-qs0e
 created_at: 2026-11-15T09:00:00Z
-updated_at: 2026-11-15T18:35:00Z
+updated_at: 2026-11-29T10:25:35Z
+parent: qou-qs0e
 ---
 
 Follow-up from qou-hlx6 (PR #7836). Corpus-grepped 2026-11-15 (beans, docs/audits,
@@ -160,3 +160,8 @@ docs/audits/2026-11-15-weak-vertex-left-projector.md.
 exactly on the multiples of 1. The n–p splitting thread's two shapes (−18.5 %, +20.8 %) are the two
 definite parities. The weak vertex is on the odd line. Which parity the nucleon crossing must have is not
 derived.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

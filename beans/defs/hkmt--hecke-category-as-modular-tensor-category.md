@@ -1,14 +1,13 @@
 ---
 # hkmt
 title: 'BWH-1: the root-of-unity Hecke/TL quotient is a modular tensor category (S,T from Markov trace)'
-status: in-progress
-pr: 9941
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-11-28T12:23:24Z
+updated_at: 2026-11-29T10:24:20Z
 parent: qou-rtxm
 ---
 
@@ -142,3 +141,8 @@ thread, #9923), modularity.
 - **Still open on `hkmt`:** lift `TLQuotientBraiding` + `TLGluedTwist` (#9995) onto `TLMonObj T hε` for `BraidedCategory` / `BalancedCategory` / `RibbonCategory` instances.
 
 - **2026-11-28 (merge-steward)**: Landed PR `#9941` (`claude/hkmt-glued-monoidal-2026-11-28` @ `6118b03bd24a`) onto `origin/main` at `e21d9686cec98143ba7ec2a00b3f9543b9242c92` (`17/17` commits replayed, `MISSING: 0`). Kept `status: in-progress` for the braided/ribbon lift tranche.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

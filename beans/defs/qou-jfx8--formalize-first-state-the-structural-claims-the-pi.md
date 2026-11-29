@@ -1,13 +1,13 @@
 ---
 # qou-jfx8
 title: 'Formalize-first: state the structural claims the picture needs (shadow prices as directions of entanglement history; phase-space measure from the dual; relative Reeb angle as a jet-level datum) as Lean scaffolds or conjecture classes before any probe'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-16T00:47:53Z
-updated_at: 2026-10-12T23:42:31Z
+updated_at: 2026-11-29T10:23:47Z
 parent: qou-v2om
 ---
 
@@ -118,3 +118,8 @@ BringResidueEnergy (exit 0): μ'(0) = ln q·(w_S − w_A) (hasDerivAt_mu_zero); 
 
 ## Round 78 progress (PR #8351)
 - Advanced in PR #8351 (`5905e086a748f98972bca5ebd225e0c19c3a6223`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

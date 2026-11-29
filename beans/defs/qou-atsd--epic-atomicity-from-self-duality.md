@@ -1,13 +1,13 @@
 ---
 # qou-atsd
 title: Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T20:32:48Z
-updated_at: 2026-11-17T07:06:58Z
+updated_at: 2026-11-29T10:24:19Z
 parent: qou-rtxm
 ---
 
@@ -29,3 +29,8 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 - **Module:** `QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity` (`folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean`), wired into `QOU.lean`.
 - **Theorems:** `symplecticForm2_bilinear`, `symplecticForm2_eq_det2_mul`, `sp2_iff_sl2`, `sp2_preserves_symplecticForm2` — proving non-vacuously over any `CommRing R` that `M^T J_2 M = det(M) J_2` and `Sp(2, R) = SL(2, R)` via genuine 2x2 matrix multiplication.
 - **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

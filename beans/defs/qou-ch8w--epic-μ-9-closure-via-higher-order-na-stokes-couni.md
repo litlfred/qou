@@ -1,13 +1,13 @@
 ---
 # qou-ch8w
 title: Μ₀ −9% closure via higher-order NA-Stokes (co)unit expansion (A/B/C/D)
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T17:54:14Z
-updated_at: 2026-11-16T19:19:00Z
+updated_at: 2026-11-29T10:26:15Z
 parent: qou-wp3h
 ---
 
@@ -25,3 +25,8 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 - **Resolution:**
   - Formalized the 4th-order NA-Stokes counit expansion `naStokesMuEff` and its bar-even ($\cosh$) / bar-odd ($\sinh$) channel decomposition (`naStokesMuEff_bar_parity_split`) in `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BorromeanChiPerRep.lean` (`0` `sorry`) and verified at 50+ dps in `computations/probes/na_stokes_bar_parity_local_bond_probe.py` (`na-stokes-bar-parity-local-bond.witness.json`).
   - Status kept at `in-progress` pending PR #8164 merge and owner verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

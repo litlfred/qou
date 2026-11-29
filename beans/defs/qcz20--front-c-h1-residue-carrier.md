@@ -1,13 +1,13 @@
 ---
 # qcz20
 title: 'Front C (P!=NP gate): H1(Sigma_4) non-algebraic residue carrier'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-31T20:00:00Z
-updated_at: 2026-11-18T12:11:25Z
+updated_at: 2026-11-29T10:26:48Z
 parent: b9cj
 ---
 
@@ -25,3 +25,8 @@ land there. Anti-laundering: no instance = honest open; proves nothing about P!=
 
 ## Round 70 Update (2026-11-18T12:11:25Z)
 - Addressed in PR `litlfred/qou#8466` (HEAD `57eaba11f749480e8b98e9c5a6020b79b2d5a529`, C1 `ac0018f69fff5e2dec418784b19d5c431d4ed5f3`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

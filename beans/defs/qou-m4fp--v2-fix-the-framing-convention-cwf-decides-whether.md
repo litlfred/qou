@@ -1,13 +1,13 @@
 ---
 # qou-m4fp
 title: 'V2: fix the framing convention — CWF decides whether T(t) is the writhe in disguise'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T18:23:24Z
-updated_at: 2026-10-04T15:25:22Z
+updated_at: 2026-11-29T10:25:36Z
 parent: qou-v2om
 ---
 
@@ -26,3 +26,8 @@ writhe is NOT an ambient-isotopy invariant (Reidemeister I shifts it +-1), so
 
 ## Round 75 Progress (2026-11-17T11:49:05Z)
 - Advanced in PR `litlfred/qou#8329` (branch `feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1`, head `d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

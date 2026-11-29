@@ -1,11 +1,11 @@
 ---
 # qou-a1hh
 title: Explore the computational tower of sub-collisions (multi-strand convolution, C+O to CO)
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:48:36Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-29T10:23:56Z
 parent: qou-0uga
 ---
 
@@ -156,3 +156,8 @@ L± added: pass ⟺ pure (5460 words). H₂ with chiral electrons σ₁², V⁻�
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-0uga`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

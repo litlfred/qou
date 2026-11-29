@@ -1,13 +1,13 @@
 ---
 # qou-5po6
 title: 'T1B: Close 17 provable-from-Mathlib axioms (ring, Tendsto, nlinarith)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-03T15:06:27Z
-updated_at: 2026-11-22T21:23:48Z
+updated_at: 2026-11-29T10:24:35Z
 parent: qou-6qbv
 ---
 
@@ -25,3 +25,8 @@ Was in-progress with no bean update since 2026-08-03 and no main commit naming i
 Session https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF.
 
 `mode_is_so3_irrep` (brings-surface/orbital-space-normal-bundle.lean:121) is now a theorem but a vacuous existential: it proves only that some finite-dimensional space of dimension 2ℓ+1 exists, not that the normal-bundle mode is that SO(3) irrep.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

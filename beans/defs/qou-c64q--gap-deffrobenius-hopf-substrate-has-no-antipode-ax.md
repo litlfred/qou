@@ -1,13 +1,13 @@
 ---
 # qou-c64q
 title: 'GAP: def:frobenius-hopf-substrate has NO antipode axiom -- S is free data, so S^2 = id is independent (owner decision)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T18:01:40Z
-updated_at: 2026-10-04T15:12:50Z
+updated_at: 2026-11-29T10:26:33Z
 parent: qou-6qbv
 ---
 
@@ -294,3 +294,8 @@ Was in-progress with no bean update since 2026-09-15 and no main commit naming i
 - **Status:** `in-progress` (opened `litlfred/qou#8316`, branch `claude/round59-devacuify-6qbv-b9cj`, HEAD `53b4a670e74a8018b8da97a71f572d818338e732`, C1 `76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03`).
 - **Target:** `folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/FrobeniusBialgebraCollapse.lean` + 80-dps witness `computations/probes/round59-devacuify-6qbv-b9cj.witness.json` (`scriptHash = 80c9bce8d43a`, `allPassed = true`, `0` `float64`).
 - **Updated at:** `2026-11-17T10:55:34Z`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

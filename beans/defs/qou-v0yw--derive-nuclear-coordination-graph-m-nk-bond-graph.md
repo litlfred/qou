@@ -1,7 +1,7 @@
 ---
 # qou-v0yw
 title: Derive nuclear coordination graph M_n(K) (bond graph) — the open geometric keystone for jet-filtration binding
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-11T17:06:19Z
-updated_at: 2026-11-27T14:18:48Z
+updated_at: 2026-11-29T10:25:28Z
 parent: qou-v2om
 ---
 
@@ -174,3 +174,8 @@ should read this section first.
 ## Round 68 Formalization Progress (PR #8285)
 - Formalized `QOU.Mass.CoordinationSurfaceDeficit.bondCount_deficit_and_uniform_eq` (sorry-free, 0 advisories across all 6 static vacuity audits).
 - Verified at 80-dps `mpmath` (`computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py`, `scriptHash: 39a564805d3e`, Commit 1 `70bec575bb493c7f91cf1b39cb54e58ef8343777`, Commit 2 / Witness `250465c60a6cea44d9f569e88cc79ee2c8d8051b`, PR `litlfred/qou#8285`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

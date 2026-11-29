@@ -1,14 +1,14 @@
 ---
 # qou-cds1
 title: 'S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-11-27T15:10:00Z
+updated_at: 2026-11-29T10:26:20Z
 parent: qou-wxhi
 ---
 
@@ -8939,3 +8939,8 @@ On six strands, V-words of length ≤ 6 (V_i = σ_iσ_{i+1}⁻¹, i=0..3): 5460 
 ## 2026-11-27 — route C step 2: H₆→H₃ residue (litlfred/qou#9556)
 
 For the 58 six-strand survivors, χ_μ(E_{6→m}(W)) ≥ 0 at every level m=3..6 at q₀, but every survivor has some level character changing sign on (1,2) (first root q ≈ 1.372). The H₃ residue is the V³ core up to scalars 1 + O(h²): V₀³ exact, V₂³ = V₃³ residue, disjoint products factor as c(q)·V₀³ with c(q₀)=0.99856; V₁³ not proportional but within 0.6 %. So the six-strand level supplies no order-2 factor; the Q_β magnitude gap (F ≈ 2.4 on V³) stays open. Scope (a). Audit: docs/audits/2026-11-27-cds1-six-strand-h3-residue.md.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

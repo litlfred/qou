@@ -1,13 +1,13 @@
 ---
 # qou-qs5m
 title: 'Corpus map: existing connections to the Standard Model and the eightfold way'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-11-15T09:30:00Z
+updated_at: 2026-11-29T10:24:25Z
 parent: qou-qs0e
 ---
 
@@ -18,3 +18,8 @@ Survey every corpus connection to the SM gauge group, hypercharge, weak isospin,
 
 ## 2026-11-15 — owner ruling D2 = option 2 ("fix g_A and schur-weyl ... as recommended")
 Applied in PR #7823: `hadron-half-life-verification.md` item 3 re-scoped from RESOLVED to "not derived; selected among three colour averages"; `schur-weyl-eightfold.md` + cheat sheet :546 now cite JimboActionKernel for the N=2 half. Sidecars NOT refreshed: qa-sweep fails to load at the pinned platform (`Cannot find module ../../cat-harness/schemas/kg/cat-harness`). Hand render-check only.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

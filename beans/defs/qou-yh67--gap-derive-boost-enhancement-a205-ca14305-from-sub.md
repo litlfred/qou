@@ -1,14 +1,14 @@
 ---
 # qou-yh67
 title: 'GAP: derive boost-enhancement A≈2.05 (c=√A≈1.4305) from substrate — distinct angle: NZ ½ potential normalization κ_shape/κ_pot=2 + precision-ceiling prune'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:51:10Z
-updated_at: 2026-11-27T14:18:52Z
+updated_at: 2026-11-29T10:24:09Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -100,3 +100,8 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES, with a guard. Deriving the boost A (the {𝔙, Φ = 2𝔙} object choice, ObservableComplexVolumeVsFullPotential.lean) is formal mathematics and is not the gated q₀ derivation. Guard: the comparison value A ≈ 2.054 is measured and must stay a comparison point; it may not be used to pick the object, and no route here may go through deriving q₀ (forever-gated 2026-08-02).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

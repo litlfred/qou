@@ -1,14 +1,13 @@
 ---
 # qou-mt4n
 title: 'S2 follow-up: make the hecke-gram schema contract actually execute'
-status: in-progress
-pr: 8248
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:39:42Z
-updated_at: 2026-11-17T07:18:00Z
+updated_at: 2026-11-29T10:25:14Z
 parent: qou-5vkl
 ---
 
@@ -85,3 +84,8 @@ agent to fix a schema that is already right.
 
 - [x] Scope the `hecke-gram` binary skip mark to subprocess-invoking tests in `tools/pyhecke/tests/test_rust_gram.py` and add 3 unconditional contract tests (`test_gram_schema_is_valid_and_requires_convention_d_keys`, `test_rust_gram_struct_fields_match_schema_contract`, `test_python_gram_certificate_validates_against_schema`) (PR #8248, Commit 1 `d3dcd4c4757a988299ad0246ed502bd2358a90e4`).
 - [ ] Merge PR #8248 (`claude/round53-trd0-9nnz-fixes`, HEAD `b4185f1dac70a76b08299e291f3137fb9b60fe3c`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

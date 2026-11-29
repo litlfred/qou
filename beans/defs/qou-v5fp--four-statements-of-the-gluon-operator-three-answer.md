@@ -1,14 +1,14 @@
 ---
 # qou-v5fp
 title: Four statements of the gluon operator, three answers - min-cr vs min-|tr_M| disagree
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - 8f-colour
     - reorg-2026-10-04
 created_at: 2026-08-24T20:59:37Z
-updated_at: 2026-11-16T17:50:00Z
+updated_at: 2026-11-29T10:26:09Z
 parent: qou-8lxd
 ---
 
@@ -132,3 +132,8 @@ the same expression on both sides. Census script kept at
 ## 2026-11-15 — γγ-built nucleon (PR #7741, `h2_gg_atom/`, `h2_gg_electron/`; owner decision C)
 
 On three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (#7896). Scope (a). Bearing on this bean: under the γγ rule the gluon merges into the power of V; only the total m matters.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

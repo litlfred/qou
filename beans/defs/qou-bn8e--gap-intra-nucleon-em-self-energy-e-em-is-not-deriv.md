@@ -1,13 +1,13 @@
 ---
 # qou-bn8e
 title: 'GAP: intra-nucleon EM self-energy E_EM is not derived — the pion sets the length scale but not the magnitude'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T10:36:54Z
-updated_at: 2026-11-20T19:30:00Z
+updated_at: 2026-11-29T10:26:37Z
 parent: qou-v2om
 ---
 
@@ -1044,3 +1044,8 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 ---
 
 **2026-11-20 (PR #8565). DERIVED within the central-U(1) colouring class with blackboard framing, so k1 = k2 = 0.** The U(1)-coloured V³ trace is charge-independent (u1Trace_borromean). Self-writhe is 0 per component (selfW_borromean), which kills the ribbon twist θ^{Q²w}, and the q-dimension of a 1-dim U(1) irrep is 1. A nonzero k1 needs a framing choice (a choice, not a derivation) or a self-energy from outside this class (non-central coupling). Status kept todo.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

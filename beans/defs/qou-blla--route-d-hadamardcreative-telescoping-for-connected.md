@@ -1,13 +1,13 @@
 ---
 # qou-blla
 title: 'ROUTE D: Hadamard/creative-telescoping for connected sum - order <= n1*n2, does NOT cross depth'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T20:42:09Z
-updated_at: 2026-11-22T21:33:02Z
+updated_at: 2026-11-29T10:23:55Z
 parent: qou-n4nr
 ---
 
@@ -30,3 +30,8 @@ No change; template only, naive form excluded (`ConnectedSumAnnihilator.lean`). 
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES as recorded (route D is a template; order ≤ n1·n2 does not cross depth). No premise retired.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

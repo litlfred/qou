@@ -1,14 +1,14 @@
 ---
 # qou-qrsp
 title: 'PRODUCER FIX: drain remaining option_e_* / qbeta_* float64 re-padding producers on fresh re-run (qou-gqt5 follow-up)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-07T09:01:16Z
-updated_at: 2026-11-27T14:18:42Z
+updated_at: 2026-11-29T10:23:32Z
 parent: qou-9nnz
 ---
 
@@ -855,3 +855,8 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 ## 2026-11-23 — Q-Drain-1 Audit & Narrowing against origin/main (`e330ab6aa04`)
 - **Landed on `origin/main`:** Mechanizable anchor slice (12 sites fixed, 6 adjudicated deliberate in `5aba37ae9c3`, `96b9f3548fd`, `5061528adc1`), `casimir-hoefsmit-additivity` (`0a34b360add`, `740b75df68c`), downstream convention-C drain (`b9ab5cece01`, `57b271dbc66`, `a9ff9ca0bf0`), and Lean ports (`7fe6c19d613`). Both `witness_float64_padding_audit.py --strict` and `mpf_mixed_arithmetic_audit.py --strict` pass GREEN on `origin/main` (`e330ab6aa04`).
 - **Surviving open sub-problem:** Per-producer remediation of the remaining un-drained `option_e_*` / `qbeta_*` producers from the 37/45 empirical sweep (`computations/producer_repad_sweep.py`) that still promote local `float` intermediates into `mpf` on fresh re-run.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

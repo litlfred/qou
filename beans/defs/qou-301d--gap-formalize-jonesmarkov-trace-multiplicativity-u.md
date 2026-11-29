@@ -1,13 +1,13 @@
 ---
 # qou-301d
 title: 'GAP: formalize Jones/Markov-trace multiplicativity under connected sum (discharge the ArchimedeanTraceBridge multiplicativity hypothesis)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:29:38Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:23:30Z
 parent: qou-v2om
 ---
 
@@ -524,3 +524,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 - **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/TwoRowFrobeniusStratumAndConnectedSumTraceBrick.lean` (`connected_sum_amplitude_multiplicativity_free_energy_split`)
 - **Summary**: Proved connected-sum free-energy subtraction `(L1 + L2) - L_total = -L_I` when `L_total = L1 + L2 + L_I`, and strict positivity `0 < T1 * T2 * I_conn` when `0 < T1`, `0 < T2`, `0 < I_conn`.
 - **80-dps Probe & Witness**: `computations/probes/two_row_frobenius_stratum_and_connected_sum_trace_brick_probe.py` -> `computations/probes/two-row-frobenius-stratum-and-connected-sum-trace-brick.witness.json` (`scriptCommitSha: 2463220ce5c89b017aafd3bf4d0ccffbad829f4f`, PR head `9ae0c19dfa3265ac670ac5d85777be275271ab28`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

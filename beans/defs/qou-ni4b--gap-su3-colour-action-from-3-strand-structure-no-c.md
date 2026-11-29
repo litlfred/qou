@@ -1,14 +1,14 @@
 ---
 # qou-ni4b
 title: 'GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-11-23T23:38:35Z
+updated_at: 2026-11-29T10:26:31Z
 parent: qou-8lxd
 ---
 
@@ -120,3 +120,8 @@ EOS (2026-11-23, Worker 17, branch claude/w7-chen-mult-integral-masstrace-202611
 - Pre-registered 80-dps probe & witness computations/probes/w7_chen_multiplicative_integral/ (PREREGISTRATION.md cbd41d51fb5, probe 15db38d0253, witness 5978c1eb262, workDps=80, outputDps=50, q0Anchor=proton, 59/59 assertions passed, 0 float64): path-concatenation < 2.5e-80, Chen shuffle/deconcatenation < 6e-82, Gronwall O(1/N) bound + Richardson O(1/N) scaling verified, continuous KZ Yang-Baxter & far-commutativity < 4.5e-80, Klein-four V_4 symmetry P_KZ^{[2,2]}(sigma_0)=P_KZ^{[2,2]}(sigma_2) to 2.11e-81 vs [3,1] diff 3.0332, Drinfeld associator Phi_KZ conjugacy < 2.4e-80 with leading zeta(2) commutator norm (1/2)eta_0^2 = 0.0054284 verified to 3.44e-5, and |Tr(P_KZ(w)) - Tr(rho_Hecke(w))| < 1.6e-80 across all 21 knot/link sector-word pairs (3_1, 4_1, T(3,5), Borromean, T(4,3) + Markov stabilizations).
 
 Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Refs #9214).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

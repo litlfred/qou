@@ -1,14 +1,13 @@
 ---
 # qou-ekga
 title: 'GAP: 8 vacuous existentials, hidden by an ASCII-only detector — one claims to discharge an axiomatic class'
-status: in-progress
-pr: 8307
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T08:33:27Z
-updated_at: 2026-11-17T10:37:00Z
+updated_at: 2026-11-29T10:26:03Z
 parent: qou-5vkl
 ---
 
@@ -280,3 +279,8 @@ already listed several a year earlier.
 ## Round 55 Update (2026-11-17, PR #8307)
 
 Defined recursive `k`-fold stabilisation `iteratedStab` in `folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovAxiomsPrimitive.lean` and replaced the 7 vacuous existential declarations with genuine equality proofs (PR #8307, commit `cf8ca11962518083f27bc0a2ce60447359b28381`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

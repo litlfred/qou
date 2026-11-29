@@ -1,11 +1,11 @@
 ---
 # qou-80x0
 title: 'S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T15:36:29Z
-updated_at: 2026-11-25T16:22:54Z
+updated_at: 2026-11-29T10:23:38Z
 parent: qou-y2o9
 ---
 
@@ -17,3 +17,8 @@ DONE: L(3)=2 proved in the concrete model (PhotonStoppingDepthThree, HeckeH3Mode
 NEXT: generic L(5)=6 — rank of F_1^5 vs F_1^6 over Q(q) symbolically (or at enough q to bound the degree of the rank-drop locus), then the leading-term upper-bound argument (audit §12.2) in Lean for general n. Needs a Lean model of H_n(q) for n>=4; none exists (only H_3 in HeckeH3Model).
 BLOCKERS: none; compute is modest (n=5 dim 120).
 ROUTE: research child; final heads to merge manager session_01EucfRm2khmNLbMgiuTA6UZ.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

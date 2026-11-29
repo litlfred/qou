@@ -1,14 +1,14 @@
 ---
 # qou-e9pp
 title: 'Witness-refresh advice is unsafe: ZERO of ~700 self-stale witnesses are safe to re-run'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-19T13:15:18Z
-updated_at: 2026-11-27T14:18:29Z
+updated_at: 2026-11-29T10:25:49Z
 parent: qou-5vkl
 ---
 
@@ -167,3 +167,8 @@ rather than this static gate. **Bean stays open.**
 ## Claim reset 2026-11-15
 
 Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

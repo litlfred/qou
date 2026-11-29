@@ -1,13 +1,13 @@
 ---
 # qou-mgq3
 title: 'Magic-number derivation: measured attack surface, and the two walls'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T10:23:21Z
 parent: qou-v2om
 ---
 
@@ -328,3 +328,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8181, closed o
 - **Holder:** ws7-braid-readout (`e98f8bcc`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
 - **Branch:** `claude/drain-frso-mgq3-ribbon-spin-orbit-window-20261128`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

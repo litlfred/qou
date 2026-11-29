@@ -1,14 +1,13 @@
 ---
 # qou-j3u0
 title: 'GAP: keystone-qdeform-projector-shift witness contradicts its own producer at the SAME pin'
-status: in-progress
-pr: 8226
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:44:54Z
-updated_at: 2026-10-04T15:20:07Z
+updated_at: 2026-11-29T10:26:45Z
 parent: qou-9nnz
 ---
 
@@ -250,3 +249,8 @@ named ratio; provenance unknown, not chased.
 
 ## Round 52 Progress
 - [x] PR https://github.com/litlfred/qou/pull/8226 (`523155d5604cc384f307eb1cb22785f1fded85da`): wired `WitnessBuilder.wrap_legacy` with 3 checkable assertions into `docs/audits/scripts/keystone_qdeform_projector_shift_probe.py` and regenerated `computations/keystone-qdeform-projector-shift.witness.json` (`allPassed: true`, 0 raw float64).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

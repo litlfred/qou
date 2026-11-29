@@ -1,13 +1,13 @@
 ---
 # qou-0gbx
 title: The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T07:50:02Z
-updated_at: 2026-10-04T15:24:54Z
+updated_at: 2026-11-29T10:25:20Z
 parent: qou-10v9
 ---
 
@@ -104,3 +104,8 @@ the probe, the Lean file, and the citation of the predecessor probe. Returned to
 working the derivation.
 
 - **Round 56 Progress (`2026-11-16T21:20:58Z`)**: Opened [`litlfred/qou#8207`](https://github.com/litlfred/qou/pull/8207) (`cfc03c4131df1ea758c17554768f2274e708f38b`, Commit 1 `0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd`). Keeping bean at `status: in-progress` pending owner review.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-m45w
 title: per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace
-status: in-progress
+status: todo
 type: bug
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-27T20:31:47Z
-updated_at: 2026-11-28T11:40:00Z
+updated_at: 2026-11-29T10:26:30Z
 parent: qou-myts
 ---
 
@@ -50,3 +50,8 @@ Before → after, B (T1+T2+T3, MeV): ²H 3.146 → 3.047, ³H 7.650 → 7.561, �
 Still open: T2/T3 read per-generator V̂ under weight_scheme="normalized_plancherel", which is not a Markov trace, so T1 (convention D) and T2/T3 (Plancherel) now use different traces. Not changed here.
 
 2026-11-28 (merge-steward): PR #10004 (`AlphaSeniorityPreformation.lean` 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on `origin/main` (`ef0b7571363f020ecc4cb69a0c66b14e42c96c88`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

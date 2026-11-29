@@ -1,13 +1,13 @@
 ---
 # qou-5gai
 title: Hyperbolic-volume theory Mathlib infra (tiered H1-H5) — the T2 blocker
-status: in-progress
+status: todo
 type: feature
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T17:05:00Z
-updated_at: 2026-11-22T21:16:03Z
+updated_at: 2026-11-29T10:25:10Z
 parent: qou-c8p8
 ---
 
@@ -155,3 +155,8 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 ## 2026-11-22 — correction to this bean's wording (bean `qou-6eik`, site B)
 
 This bean says Mathlib's `UpperHalfPlane` carries "no Riemannian metric" and calls the gap "total, not partial". The first half is false: `Mathlib/Analysis/Complex/UpperHalfPlane/Metric.lean` gives ℍ the hyperbolic metric (`Dist ℍ`, `dist_eq`, isometries incl. `ModularGroup.S`), and `Manifold.lean` a manifold structure. What it lacks is a volume measure and geodesics, and it is 2-dimensional; the dimension is the real reason it is not a route to H³, so the H1–H5 tier plan stands. Sibling `qou-b84o` already said this. Lean site A corrected on branch `claude/volume-conjecture-bean-drain-2026-11-22`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

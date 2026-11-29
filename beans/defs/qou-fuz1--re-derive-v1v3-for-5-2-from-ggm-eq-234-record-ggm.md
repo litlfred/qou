@@ -1,14 +1,13 @@
 ---
 # qou-fuz1
 title: Re-derive V1,V3 for 5_2 from GGM eq (234) (record GGM-vs-GGMW normalization) and re-run B1
-status: in-progress
-pr: 8208
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-26T12:51:31Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-29T10:25:54Z
 parent: qou-r9ih
 ---
 
@@ -26,3 +25,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **APPLIES.** pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,11 +1,11 @@
 ---
 # qou-t1dx
 title: 'T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-10-12T20:38:55Z
-updated_at: 2026-11-27T23:00:00Z
+updated_at: 2026-11-29T10:26:11Z
 parent: qou-533l
 ---
 
@@ -55,3 +55,8 @@ Still open: the converse (a torsor trivial on each U i is isomorphic to the tors
 ## 2026-11-27 (later, PR #9748)
 
 Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With #9740 (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (qou-0xk8) and central extensions of gerbes (Def 3.21) in the D3 setting.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-wrtv
 title: 'B1/B2: reformulate alpha_blend_tower with the chirality term H_A^2 Phi_3 and excise the fitted alpha*'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T00:31:29Z
-updated_at: 2026-11-16T17:58:00Z
+updated_at: 2026-11-29T10:26:28Z
 parent: qou-3l2l
 ---
 
@@ -82,3 +82,8 @@ else.
   - The B1/B2 measurement above and the conditional per-loop assembly `folio/quantum-observable-universe/lean/QOU/Archimedean/PerLoopMeasureShadowAssembly.lean` (landed in `d68b998f91`, moved to `folio/` in `114b24ba5b`, `0` `sorry`) + `computations/alpha_em_b5_shadow_assembly_probe.py` (`computations/alpha-em-b5-shadow-assembly.witness.json`) are on `main`.
   - Cross-linked with the $(4,1)$ standard block Hoefsmit/Markov Gram and Schur reduction formalization in `folio/quantum-observable-universe/lean/QOU/AlphaEM/StdBlockHoefsmitMarkovSchur.lean` (`qou-mxnu`, `qou-vbz4`, commit `593cd323f3c15de52fd2e46e8f2346c6fd815c68`, PR `https://github.com/litlfred/qou/pull/8141`).
 - Kept at `status: in-progress` per owner governance.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

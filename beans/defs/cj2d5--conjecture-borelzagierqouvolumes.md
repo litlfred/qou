@@ -1,13 +1,13 @@
 ---
 # cj2d5
 title: 'Conjecture carrier: BorelZagierQouVolumes (BorelZagierQouVolumes.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-29T10:26:49Z
 parent: qou-cv7z
 ---
 
@@ -20,3 +20,8 @@ parent: qou-cv7z
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **APPLIES.** §3b open-conjecture carrier; no retired premise found; never closed (rule 13a).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

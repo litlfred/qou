@@ -1,10 +1,11 @@
 ---
 # qou-0pe3
 title: 'GAP: SpechtDimension assumes a dimension that Partition.dimIrrep already proves -- blocked by a Partition type collision'
-status: in-progress
+status: todo
 type: task
+priority: normal
 created_at: 2026-08-21T15:17:07Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:26:12Z
 parent: qou-1oif
 ---
 
@@ -82,3 +83,8 @@ Parent `(none)` → `qou-1oif`. The old parent was missing or absent, so the bea
 
 ### Progress (Round 71 — PR litlfred/qou#8300)
 - Formalized in PR `litlfred/qou#8300` (`feat/round71-deltalambda-idempotent-ajtrefoil-n5-gbdepth-43c1`, Commit 1 `a2b0ac0a51416e015d2c71b026de5cf8836daab0`, Head `432940fd4ad329afd23f7d920528ba787ac8691a`, `scriptHash: 06c965f4587d`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

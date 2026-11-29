@@ -1,13 +1,13 @@
 ---
 # qou-vwu3
 title: Is the Markov-trace bond-multiplicativity defect CHARGE-sensitive? The n=4 cross term is derived on BARE generators; the production bonds are charge-dressed
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T17:46:48Z
-updated_at: 2026-11-21T06:30:00Z
+updated_at: 2026-11-29T10:25:17Z
 parent: qou-v2om
 ---
 
@@ -293,3 +293,8 @@ number moves either way.
 ## 2026-11-21: revived on `claude/cyclic-square-dressing-blind-revive-2026-11-17`
 
 Three commits cherry-picked onto current main (the q0-anchor fix was dropped: main already fixed it). `RevisitClassCrossTerm.lean` builds against main with `lean -DautoImplicit=false -s 65536`, sorry-free, axioms propext/Classical.choice/Quot.sound; the probe passes 12/12. No PR yet: waiting for the owner. The bean stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

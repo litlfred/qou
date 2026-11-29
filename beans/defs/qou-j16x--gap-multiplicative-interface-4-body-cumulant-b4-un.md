@@ -1,14 +1,13 @@
 ---
 # qou-j16x
 title: 'GAP: multiplicative interface 4-body cumulant b4 undershoots He4 target (6.3% production / 36% bar-invariant)'
-status: in-progress
-pr: 8295
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:36:28Z
-updated_at: 2026-10-04T15:20:14Z
+updated_at: 2026-11-29T10:24:40Z
 parent: qou-v2om
 ---
 
@@ -43,3 +42,8 @@ board, not re-attacked here:
 - Lean: `folio/quantum-observable-universe/lean/QOU/MassTheory/B4MultiplicativeCumulant.lean`
 - Audit: `docs/audits/2026-08-02-option-e-b4-multiplicative-cumulant.md`
 - PR: #4605  ·  Nothing wired; B_AME diagnostic-only; free_parameters=0.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

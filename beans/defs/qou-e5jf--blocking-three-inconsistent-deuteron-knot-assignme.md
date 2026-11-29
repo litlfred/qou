@@ -1,14 +1,14 @@
 ---
 # qou-e5jf
 title: 'BLOCKING: three inconsistent deuteron knot assignments block any Bloch-group magnitude'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T13:41:44Z
-updated_at: 2026-11-27T14:18:29Z
+updated_at: 2026-11-29T10:25:55Z
 parent: qou-10v9
 ---
 
@@ -52,3 +52,8 @@ Verified: lean-direct exit 0 against the main checkout's oleans (read-only LEAN_
 The UNDETERMINED verdict is unchanged. What changed is that one of its two structural legs is now machine-checked.
 
 - **Round 55 Progress (`2026-11-16T21:09:27Z`)**: Opened [`litlfred/qou#8202`](https://github.com/litlfred/qou/pull/8202) (`61d4706edbc97c195108082e38b072c982ba2984`, Commit 1 `842a8da69cdb997861cc48f6f16593cc33e1e707`). Keeping bean at `status: in-progress` pending owner review.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

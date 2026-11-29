@@ -1,13 +1,13 @@
 ---
 # qou-ix0x
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T08:46:20Z
-updated_at: 2026-11-15T17:10:00Z
+updated_at: 2026-11-29T10:24:31Z
 parent: qou-v2om
 ---
 
@@ -540,3 +540,8 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 ## Round 68 Formalization Progress (PR #8285)
 - Formalized `QOU.Mass.MilnorCarriesOrderNotMagnitude.geometric_order_step_diff_and_hankel_zero` (sorry-free, 0 advisories across all 6 static vacuity audits).
 - Verified at 80-dps `mpmath` (`computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py`, `scriptHash: 39a564805d3e`, Commit 1 `70bec575bb493c7f91cf1b39cb54e58ef8343777`, Commit 2 / Witness `250465c60a6cea44d9f569e88cc79ee2c8d8051b`, PR `litlfred/qou#8285`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

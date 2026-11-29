@@ -1,13 +1,13 @@
 ---
 # qou-mfdq
 title: 'The pole-to-cusp bijection: the .md clause is a cardinality mismatch, and the Lean named for it proves no bijection and no cusp'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T15:56:47Z
-updated_at: 2026-10-04T15:15:07Z
+updated_at: 2026-11-29T10:26:45Z
 parent: b9cj
 ---
 
@@ -391,3 +391,8 @@ with the **n ideal tetrahedra** of a hyperbolic triangulation of … K_S, the ro
 k labelling the tetrahedron whose shape parameter it seeds", and `thurston-relaxation.md`
 matches. The n-set ↔ 4-set mismatch is gone (cardinalities agree). Whether such an
 n-tetrahedron triangulation exists for every n is the open conjecture itself. Not edited.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

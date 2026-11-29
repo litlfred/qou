@@ -1,13 +1,13 @@
 ---
 # qou-augu
 title: Fourteen of 57 committed LP/SDP witnesses report a zero net-constraint dual — the cause is t = G e0, not the radical
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T12:19:51Z
-updated_at: 2026-10-04T15:19:22Z
+updated_at: 2026-11-29T10:25:16Z
 parent: qou-5vkl
 ---
 
@@ -418,3 +418,8 @@ witnesses. Validator 6 → **1**.
 - [x] The non-trace scripts — one of the two was miscounted; see above.
 
 In-progress in Round 100 PR litlfred/qou#8447.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

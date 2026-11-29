@@ -1,14 +1,13 @@
 ---
 # qou-im4m
 title: 'Nucleon crossing counts: the corpus derives a 13-crossing neutron, hecke_core implements 11'
-status: in-progress
-pr: 8260
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T01:37:42Z
-updated_at: 2026-10-04T15:13:23Z
+updated_at: 2026-11-29T10:25:28Z
 parent: qou-v2om
 ---
 
@@ -71,3 +70,8 @@ repr and put all 22 crossings in "other". Compare the `mpf` directly.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

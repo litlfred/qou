@@ -1,14 +1,13 @@
 ---
 # qou-qyef
 title: 'GAP: probes reading muon q-pinning-50-digit against proton-pinned inputs — straddle sweep + SDP-witness pin provenance'
-status: in-progress
-pr: 8182
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:34:15Z
-updated_at: 2026-10-04T15:20:19Z
+updated_at: 2026-11-29T10:23:27Z
 parent: qou-2002
 ---
 
@@ -40,3 +39,8 @@ Priority: normal. Not blocking anything; it is a correctness-hygiene sweep.
 - [x] **50-dps Verification Probe & Witness (`0` raw `float64` fields)**:
   - `computations/probes/cross_anchor_straddle_and_self_certification_probe.py` -> `computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json` (`allPassed: true`, 5/5 assertions, `scriptHash: ccf81d198aee`, `scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a`).
 - [x] **PR**: `litlfred/qou#8182` (`e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

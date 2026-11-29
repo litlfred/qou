@@ -1,13 +1,13 @@
 ---
 # qou-cweq
 title: derivation_chain.Q_0 is proton-pinned but c-q-q0 target is muon (11.5ppb, derivation-chain audit FAIL)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T22:07:45Z
-updated_at: 2026-11-16T19:04:00Z
+updated_at: 2026-11-29T10:24:30Z
 parent: qou-2002
 ---
 
@@ -65,3 +65,8 @@ Recommend option 1 (internal muon consistency), pending owner sign-off.
 
 - `computations/c-q-q0.derivation.json` was repinned to the proton anchor `q_0 = 1.1099785827513808...` (`target_value = 9.0926794561502453911039703556573825637151463686661`) under the 2026-08-07 owner directive (`qou-ibcv`), matching `derivation_chain.Q_0` to `< 10^{-48}`.
 - Formalised `cq_hbarQ_cross_identity` and `cq_anchor_relative_shift` (`(c_q(q_p) - c_q(q_\mu)) / c_q(q_p) = (q_\mu - q_p) / (q_\mu - 1)`) in `folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean` (`0` `sorry`) and verified at 50 dps in `computations/probes/substrate_parameter_locality_varying_constants_probe.py`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-bt3u
 title: Formalize fiber-adjoint-involution categorical machinery
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:19:09Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-29T10:25:31Z
 parent: qou-o9ge
 ---
 
@@ -22,3 +22,6 @@ parent: qou-o9ge
 **Verdict: APPLIES.** No retired premise found; only evidence is open batch PR #8382 (module not on main).
 
 
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,14 @@
 ---
 # qou-8274
 title: 'OWNER DECISION: is the level-local H_6 deuteron word the right binding object, or only the faster one? (qou-w6x3 residual)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-12T07:39:47Z
-updated_at: 2026-11-27T14:18:22Z
+updated_at: 2026-11-29T10:23:46Z
 parent: qou-v2om
 ---
 
@@ -121,3 +121,8 @@ four `computations/deltalambda/` probes.
 - **PR**: [`litlfred/qou#8263`](https://github.com/litlfred/qou/pull/8263) (branch `feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1`, Commit 1 `30d0d4f4e437e19904cd4438468a9ecf56eadd3a`, Commit 2 / Head `545135545dc8e721846ea1fb0e54556f69a5a166`).
 - **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/Hecke/ContiguousCouplingGraph.lean (`isCoupling_of_ne_iff_boundary_strand`, `coupled_consecutive_pair`)` (0 sorry, 0 findings across all 6 static vacuity audits).
 - **80-dps Witness**: `computations/probes/hooksum_formality_charge_ocneanu_coupling_probe.py` (`scriptHash: dae747aae6b4`) + `test/results/witnesses/hooksum-formality-charge-ocneanu-coupling.witness.json` (`allPassed: true`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

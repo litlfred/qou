@@ -1,7 +1,7 @@
 ---
 # qou-q0pl
 title: 'alpha_em vs the two-term q0 re-pin: q0 determinations split two-against-two ({m_p 1-term, alpha_B} vs {m_p 2-term, m_mu})'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - two-term-qed
     - compute-accuracy
 created_at: 2026-11-20T16:00:00Z
-updated_at: 2026-11-27T14:18:41Z
+updated_at: 2026-11-29T10:25:35Z
 parent: qou-3l2l
 ---
 
@@ -38,3 +38,8 @@ Open:
 - alpha_em_anchor_preference_probe.py docstring/witness source carry the
   CODATA-2018 '0.245 ppb' (form A); 2022 value is -0.145 ppb.
 - Not formalised: monotonicity of the form-B root in q on q > 1.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qcz6
 title: 'ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion'
-status: in-progress
+status: todo
 type: feature
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:46:17Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-29T10:24:52Z
 parent: qcz14
 ---
 
@@ -52,3 +52,8 @@ Scope: the formal ring ℤ[q^{±1}] only; says nothing about `reaches_cycle` or 
 ## 2026-11-22T21:58:00Z: applicability review — RESCOPE
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The affine (A != 1) cycle-exclusion half is done by #8846 (qcz8 completed). Corrected question: reaches_cycle convergence only. #8466 open, unmerged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

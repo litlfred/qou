@@ -1,7 +1,7 @@
 ---
 # qou-dx7g
 title: 'GAP: axiom-field scanner cited by qou-dxbw is missing from the repo'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - axiom-field-audit
     - reproducibility
 created_at: 2026-11-20T08:12:14Z
-updated_at: 2026-11-20T14:26:55Z
+updated_at: 2026-11-29T10:25:02Z
 parent: qou-dxbw
 ---
 
@@ -35,3 +35,8 @@ The scanner is rewritten at the cited path, with explicit definitions and a 4-ca
 Owner instruction: repair, don't close or delete. Part A: 4 encode the claim, 2 partial, 5 GAP.
 Part B: 0 full, 8 partial/GAP, DiscreteVortex left to main's #8180 repair. Residuals: qou-k7ra,
 qou-k7rb. Bean stays in-progress (per-carrier verdicts for the rest of the 1007 still open).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

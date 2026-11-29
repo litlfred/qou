@@ -1,13 +1,13 @@
 ---
 # qou-xbyp
 title: '§7c push: Mass/AtomicMass cluster (MagicNumbersFromQ, PaddedShapeLevelRational, RogersSzegoInhabited, TauQuantumIntegerForm, mass_categorical_descent) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-11-17T06:35:30Z
+updated_at: 2026-11-29T10:23:42Z
 parent: qou-rtxm
 ---
 
@@ -30,3 +30,8 @@ Ran the **canonical folio-assistant checkers** (`wall-side-correct`, `wall-base-
 ## 2026-11-17 — §7c Generic-Ring Mass/AtomicMass Cluster Foundations (`litlfred/qou#8227`)
 - Formalized `rogersSzegoStep_at_one`, `rogersSzego_H2_identity`, and `mass_categorical_descent_telescope` over generic `CommRingOps R` (zero `ℝ` occurrences) in `folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `6ea0f626b6fd6e4a73ad6fb742931324e3efe377`, PR [https://github.com/litlfred/qou/pull/8227](https://github.com/litlfred/qou/pull/8227)).
 - Kept `status: in-progress` per no-unilateral-closure policy.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

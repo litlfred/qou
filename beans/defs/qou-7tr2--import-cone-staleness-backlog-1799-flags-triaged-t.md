@@ -1,13 +1,13 @@
 ---
 # qou-7tr2
 title: 'Import-cone staleness backlog: 1799 flags triaged to 7 module questions — one real class'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T16:19:30Z
-updated_at: 2026-10-04T15:20:48Z
+updated_at: 2026-11-29T10:25:32Z
 parent: qou-5vkl
 ---
 
@@ -93,3 +93,8 @@ consumers**. The module diff is half the test; the other half is the symbol's
 importers. Withdrawn same day.
 
 - **Round 96 (`litlfred/qou#8428`)**: Advanced in `feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1` (Commit 1 `22d991a251c6bf1bcf86f7ea08f935c2c280b7b3`, Commit 2 `391eb320415cc99c2e005cd0ffab67710cb6bc1d`, probe sha256 `94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,14 @@
 ---
 # qou-n2un
 title: 'GAP: statements behind removed True markers and false axioms (epic N2)'
-status: in-progress
+status: todo
 type: task
+priority: normal
 tags:
     - lean-foundations
     - devacuify
 created_at: 2026-11-15T14:05:00Z
-updated_at: 2026-11-21T12:00:00Z
+updated_at: 2026-11-29T10:24:47Z
 parent: qou-6qbv
 ---
 
@@ -108,3 +109,8 @@ Progress on the Baer-* row: PR #8534 (commit 98fa99ede6) proves `baerStarRing_ma
 
 ## 2026-11-21 (owner request, PR #8699): `beta_decay_energy_negative` row closed by restatement
 The declaration was vacuous: `∃ (𝒮_par E_dau : ℝ), E_dau < 𝒮_par` with all hypotheses unused, proved by `⟨1, 0, one_pos⟩`. It is removed. In its place, sorry-free in `groebner-shirshov-energy.lean`: `beta_decay_energy_sub_shortModel` (E(p) − E(n) = −|h| for every real h) and `beta_decay_energy_negative_shortModel` (daughter lower for q > 1), both for the short typed-crossing model only. No model-free statement is supported, because #8682 measured the opposite sign in the 11-letter model (scope (a)). The vacuity detector does not see this unbound-existential shape (0 hits before and after); recorded in the ledger by hand. Still open in this bean: the general-n path independence (`energy_path_independent` repair) and the Baer-* Hecke row. Bean stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

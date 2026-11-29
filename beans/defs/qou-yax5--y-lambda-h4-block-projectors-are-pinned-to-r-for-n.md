@@ -1,13 +1,13 @@
 ---
 # qou-yax5
 title: y_lambda / H4 block projectors are pinned to R for no reason — lift to LinearOrderedField, then generic Field + poincare-nonzero
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T17:21:11Z
-updated_at: 2026-11-17T06:22:00Z
+updated_at: 2026-11-29T10:23:52Z
 parent: qou-rtxm
 ---
 
@@ -131,3 +131,8 @@ already carry.
 - Formalized `qInt2`, `qInt3`, `qInt4`, `h4PoincareFactored`, `h4_poincare_invertible_of_qint_invertible`, and `h4_normalized_projector_idempotent` in `folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).
 - Commit: `71263060fde5e0d5c09fecd66cf05ada5b6cd208` | PR: `https://github.com/litlfred/qou/pull/8223`
 - Kept at `status: in-progress` per merge-manager protocol.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,8 +1,7 @@
 ---
 # qou-vs2i
 title: 'PROVE(lean): shell_filling_rule.lean — 3 cited sorries [cited bertsimas1997,manuscript]'
-status: in-progress
-pr: 8216
+status: todo
 type: task
 priority: normal
 tags:
@@ -14,7 +13,7 @@ tags:
     - cite-bertsimas1997
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:06Z
-updated_at: 2026-10-04T15:22:45Z
+updated_at: 2026-11-29T10:24:18Z
 parent: qou-wp6m
 ---
 
@@ -47,3 +46,8 @@ parent: qou-wp6m
 - [x] Non-vacuous Lean 4 theorem proved (`0` `sorry`, `0` vacuity advisories) in `folio/quantum-observable-universe/lean/QOU/Eightfold/HyperchargeWritheRotationJordanGlobalGroupOctonionAndShellFilling.lean`
 - [x] 50-dps `mpmath` probe and witness stamped (`4e815f9543024d961ef648f5d19347ad79739059`, `scriptHash: 34801c11045c`)
 - [ ] Awaiting Merge Manager merge of `litlfred/qou#8216`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

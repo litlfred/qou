@@ -1,13 +1,13 @@
 ---
 # qou-hprp
 title: '23 conjecture carriers assert nothing — the `holds : Prop` shape'
-status: in-progress
+status: todo
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T18:10:00Z
-updated_at: 2026-11-24T00:28:33Z
+updated_at: 2026-11-29T10:23:34Z
 parent: qou-5p7n
 ---
 
@@ -381,3 +381,8 @@ Was in-progress with no bean update since 2026-09-05 and no main commit naming i
 ## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)
 - **Re-measured live on `origin/main` (`cfd526231ce`):** Running `python3 scripts/lean-overclaim-audit.py` across `folio/` shows `contentless-carrier` has been drained from `39` -> **`1`**! Only **1** `holds : Prop` carrier remains in `folio/`: `HigherStrandCharacterBifurcation` (`folio/quantum-observable-universe/lean/QOU/KnotTheory/MetallicPiecewise.lean:70`), alongside `9` `empty-carrier` declarations (`QuantumDilogarithm`, `Saturated`, `Unknot`, `FigureEight`, `Knot5_2`, `DerivedAtom`, `LinkComplement`, `GBCategory`, `UGB.UnitalGroebnerBasis`) and the D11 ref mismatch (`WignerSu4` vs `WignerSU4`). (Unmerged PR #8474 remains hollow scalar counts.)
 - **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** (1) Encode or retire the single remaining `contentless-carrier` `HigherStrandCharacterBifurcation` (`QOU/KnotTheory/MetallicPiecewise.lean:70`) and resolve the D11 `lean.ref` mismatch; (2) Rule 13a 0-instance conjecture classes `CrystalBasisCorrespondence`, `KazhdanLusztigClassicalLimit`, `ModularSTransformQQTilde`, `QuantumLanglandsDual` (`0` instances on `origin/main`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,15 +1,14 @@
 ---
 # qou-9ugp
 title: 'GAP: retired muon pin literal 1.10997859555733471 still hardcoded in ~180 computations/ producers outside the alpha cluster — all unstamped, invisible to the qou-3f7a anchor drain'
-status: in-progress
-pr: 8184
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - sm-26
 created_at: 2026-09-03T16:32:23Z
-updated_at: 2026-11-16T20:16:00Z
+updated_at: 2026-11-29T10:26:37Z
 parent: qou-2002
 ---
 
@@ -326,3 +325,7 @@ stamp has turned out to be wrong.
 - [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py` and stamped witness `computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c`).
 - [ ] Awaiting merge of PR [`litlfred/qou#8184`](https://github.com/litlfred/qou/pull/8184) (`0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd`).
 
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

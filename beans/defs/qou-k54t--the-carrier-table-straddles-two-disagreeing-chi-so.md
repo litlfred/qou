@@ -1,13 +1,13 @@
 ---
 # qou-k54t
 title: The carrier table straddles TWO disagreeing chi sources — A<=4 reads a rust chain whose witness records 8ms for a 15-minute computation
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T11:14:56Z
-updated_at: 2026-11-21T04:29:34Z
+updated_at: 2026-11-29T10:23:28Z
 parent: qou-5vkl
 ---
 
@@ -576,3 +576,8 @@ binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run o
 ## 2026-11-21 γγ closure volumes (PR #8749)
 
 Pre-registered SnapPy + Regina run on 20 γγ closures (nucleon V³/V⁶, free and bonded, arms L/R, A ≤ 4). N3 = L6a4 (7.32772475…, = 8G to 5e-51); N6 = L12a1882 (21.6315987). No atom closure is hyperbolic for A ≥ 2: free = split, bonded = composite (V³: Borromean # P₄ per bond, P₄ = Borromean with one component doubled, JSJ L6a4 + pants×S¹). v₃‖M‖ = A·Vol(B) for V³ (bond adds 0) vs production VOL_K (1, 8₁₁, 1, 2)·Vol(B). Arms identical. Which invariant replaces Vol(K_bind) is an open owner decision; adopts nothing.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

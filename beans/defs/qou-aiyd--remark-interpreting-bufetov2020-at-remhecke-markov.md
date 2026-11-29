@@ -1,13 +1,13 @@
 ---
 # qou-aiyd
 title: Remark interpreting [bufetov2020] at rem:hecke-markov-interpretation
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:34:22Z
-updated_at: 2026-10-04T15:23:43Z
+updated_at: 2026-11-29T10:24:07Z
 parent: qou-aqfj
 ---
 
@@ -21,3 +21,8 @@ Source: `bufetov2020` (bib key; PDF not committed to this repo)
 Relevance: **core** — agent assessment, not yet adjudicated.
 
 Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

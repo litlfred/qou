@@ -1,13 +1,13 @@
 ---
 # qou-pzsi
 title: 'GAP: no map from a braid word to a curve on the Bring surface — the embedding-energy selection rule cannot be built without it'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T16:50:05Z
-updated_at: 2026-11-23T22:14:15Z
+updated_at: 2026-11-29T10:24:58Z
 parent: qou-v2om
 ---
 
@@ -411,3 +411,8 @@ So route 1's seen-candidate results stand withdrawn, per the 2026-10-11 correcti
 Claimed by claude/w10-continuum-ecat-intranuc-em-20261123 (Worker 18, 2026-11-23)
 
 EOS 2026-11-23 (PR #9219, HEAD 23ab7c141ec): Proved regInvDistSq_lipschitz, regPairKernel_lipschitz, subdivision_riemann_error_bound, subdivision_dyadic_step_bound, regPairKernel_dyadic_step_bound, and ecat_regular_block_decomposition in QOU/QBeta/ContinuumECatIntraNucleonEM.lean (0 sorry, 0 custom axioms). Verified N=16..256 Richardson/Shanks convergence < 10^-12 at 80 dps, plus primitive Bring cusp-torus O'Hara geodesics (0,1) -> 0 and (2,3) -> 122.1997 (and recorded that non-primitive (0,3)=3*(0,1) is a 3-fold self-covering curve with infinite O'Hara energy).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

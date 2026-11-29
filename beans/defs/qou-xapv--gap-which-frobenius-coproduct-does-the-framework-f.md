@@ -1,11 +1,11 @@
 ---
 # qou-xapv
 title: 'GAP: which Frobenius coproduct does the framework fix (density u in m = |∫(u·ϱ)|)?'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-10-13T17:34:21Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:23:56Z
 parent: qou-v2om
 ---
 
@@ -44,3 +44,8 @@ Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bea
 
 ## Round 79 progress (PR #8358)
 - Advanced in PR #8358 (`3d5e94f03a32259e850c4108650709877896bfd7`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

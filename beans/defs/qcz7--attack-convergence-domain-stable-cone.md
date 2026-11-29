@@ -1,13 +1,13 @@
 ---
 # qcz7
 title: 'Attack A: reaches_cycle — convergence over the domain-stable cone'
-status: in-progress
+status: todo
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:46:17Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-29T10:26:01Z
 parent: qcz14
 ---
 
@@ -54,3 +54,8 @@ Was in-progress with no bean update since 2026-07-24 and no main commit naming i
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Convergence over the domain-stable cone is open and is the live half of q-Collatz.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-ga7i
 title: 'TRANCHE: monoidality of the pivotor — and the tensor-dual pairing Mathlib lacks'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T18:00:27Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-29T10:23:33Z
 parent: qou-o9ge
 ---
 
@@ -22,3 +22,8 @@ parent: qou-o9ge
 **Verdict: APPLIES.** Pivotor monoidality is the same gap as rtqd (pivotal structure); work them together.
 
 Only evidence is open batch PR #8382 (module not on main).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

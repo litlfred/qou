@@ -1,13 +1,13 @@
 ---
 # qou-ssf9
 title: 'Trace #9395 witness movers: gram-matrix-dual, a-K LP dual, unified-low-isotope, atom-level tower'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-24T21:01:22Z
-updated_at: 2026-11-27T14:18:46Z
+updated_at: 2026-11-29T10:24:12Z
 parent: qou-s028
 ---
 
@@ -34,3 +34,8 @@ Owner ruling card 3 / answer "1 intervals" implemented on branch `claude/ak-lp-d
 - `lp_dual_witness_validator.py`: `check_unidentified_intervals()` accepts null only with a valid interval (exact comparison). Validator totals unchanged (5/31 WARN, pre-existing).
 - Determined fields (y0_star ~0, degeneracy flag, a_K null) unchanged in meaning; no consumer moves.
 - Still open (not done here): the He-4 chi-cache producer computing at 50 dps vs 80 (data hygiene), and re-posing the LP on the two-row quotient (this bean).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

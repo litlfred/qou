@@ -1,14 +1,13 @@
 ---
 # qou-q05m
 title: 5₂ cross-knot narrowed the bar-odd normalization fork (qou-yh67/qou-pzzl) to 'which ι-odd combination of {3,4}'
-status: in-progress
-pr: 8236
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:38:29Z
-updated_at: 2026-11-17T06:55:00Z
+updated_at: 2026-11-29T10:24:26Z
 parent: qou-avtq
 ---
 
@@ -43,3 +42,8 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 
 - [x] PR #8236 (`62b8fce5d1e824cf9dd59a1d9845d15631382086`): formalized `linear_functional_iota_odd_on_52_iff`, `linear_functional_iota_odd_properties`, and `iota_even_sum_multiple_never_iota_odd` in `QOU/QBeta/StokesDiagonalVsOffDiagonalAndCrossKnotSplit.lean` (`0 sorry`, `0 axiom`, `0 vacuity`), classifying all integer linear iota-odd functionals (`alpha + beta = 0`).
 - [ ] Awaiting Merge Manager integration and owner review (kept `in-progress` per no-unilateral-closure policy).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

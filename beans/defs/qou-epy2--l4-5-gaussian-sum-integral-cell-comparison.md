@@ -1,14 +1,13 @@
 ---
 # qou-epy2
 title: 'L4-5: Gaussian sum -> integral cell comparison'
-status: in-progress
-pr: 8212
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T00:36:11Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-29T10:26:17Z
 parent: qou-r9ih
 ---
 
@@ -32,3 +31,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **ALREADY-DONE.** its own 2026-08-19 rescope says the cell comparison is GaussianSumBound.lean:43/57 + CorrectedTrapezoid/CompositeEulerMaclaurin, all on main; left in-progress only for a consumer to confirm it needs nothing more.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

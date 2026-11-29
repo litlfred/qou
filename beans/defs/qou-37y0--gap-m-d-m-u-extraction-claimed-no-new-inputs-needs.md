@@ -1,14 +1,14 @@
 ---
 # qou-37y0
 title: 'GAP: m_d - m_u extraction claimed ''no new inputs'' — needs the underived EM coupling k, and does not cite the existing substrate split'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-08-08T08:11:57Z
-updated_at: 2026-11-23T22:14:15Z
+updated_at: 2026-11-29T10:23:28Z
 parent: qou-8lxd
 ---
 
@@ -107,3 +107,8 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 Claimed by claude/w10-continuum-ecat-intranuc-em-20261123 (Worker 18, 2026-11-23)
 
 EOS 2026-11-23 (PR #9219, HEAD 23ab7c141ec): Proved proton_pair_charge_sum_eq_zero (0), neutron_pair_charge_sum_eq_neg_third (-1/3), pn_pair_charge_diff_eq_third (+1/3), pn_self_charge_diff_eq_third (+1/3), odd_milnor_functional_vanishes, even_milnor_sq_distinguishes_borromean_from_unlink, strong_md_sub_mu_decomposition, and route1_self_consistent_em_pos in Lean (0 sorry). Evaluated derived Form-B alpha_q(q_0) (zero new EM coupling input) across 11 pre-registered Route-1 (no m_pi) shapes f in Delta_EM = alpha_q(q_0)*m_model(q_0)*f: constituent Compton f=1/9 gives 0.76077 MeV (m_d-m_u=2.0541 MeV), coherent f=1/6 gives 1.14116 MeV (m_d-m_u=2.4345 MeV vs PDG 2.52(17) MeV), Compton-HO gives 0.386-0.580 MeV, while O(hbar_q^4) connected braid trace gives 0.00295 MeV; spatial kernel selection remains open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

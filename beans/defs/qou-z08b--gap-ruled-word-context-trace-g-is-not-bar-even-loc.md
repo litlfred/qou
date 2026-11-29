@@ -1,10 +1,11 @@
 ---
 # qou-z08b
 title: 'GAP: ruled-word context trace g is not bar-even; locate the bar-breaking part of nuc11_interleaved structurally'
-status: in-progress
+status: todo
 type: task
+priority: normal
 created_at: 2026-11-15T09:59:54Z
-updated_at: 2026-11-15T11:30:00Z
+updated_at: 2026-11-29T10:24:46Z
 parent: qou-qs0e
 ---
 
@@ -48,3 +49,8 @@ Probe qbeta_isospin_module_map_probe.py, 11/11, exact over Q(q); audit section 1
 ## 2026-11-15 — γγ-built nucleon (PR #7741, `h2_gg_atom/`, `h2_gg_electron/`; owner decision C)
 
 On three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (#7896). Scope (a). Bearing on this bean: the γγ nucleon V^m has no census gluon pair, so the bar-breaking part identified here is absent from it (V^m bar-evenness not separately checked).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

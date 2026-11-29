@@ -1,14 +1,14 @@
 ---
 # qou-j3w6
 title: 'DECISION (owner): condition 5 and the eightfold fundamental — keep N=2 + second object W, weaken to epimorphism, top-power Λ^N, or nothing'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - 8f-decide
 created_at: 2026-09-03T15:35:48Z
-updated_at: 2026-11-27T14:42:13Z
+updated_at: 2026-11-29T10:24:16Z
 parent: qou-8lxd
 ---
 
@@ -42,3 +42,8 @@ Owner (Carl), project thread 'Close gaps in 8-fold and Standard Model derivation
 ## 2026-11-27 — option A formalised in PR #9450
 
 `QOU/Core/FlavouredQuantumObservableUniverse.lean` + `def:flavoured-quantum-observable-universe`. Clause `Hom(1, W⊗W) = 0` added beyond the frame's option A, because without it the classical `Sym²V` satisfies the datum inside the fibre category. Leave in-progress until merged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-17mq
 title: 'EM-linking O2 (neutrality obstruction): on a COMPACT quotient int(Laplacian u)=0 forces total charge zero — ''two like charges alone'' is NOT admissible as stated; the Green''s fn acquires a -1/vol(M) offset. Re-pose the two-like-charge invariant relative to a neutralizing background (only charge-neutral combinations well-posed; physically the nucleus IS neutral). Blocks/reshapes the STATEMENT of qou-o6ml, not just its solution'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T20:31:20Z
-updated_at: 2026-11-23T22:14:15Z
+updated_at: 2026-11-29T10:25:00Z
 parent: qou-10v9
 ---
 
@@ -587,3 +587,8 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 Claimed by claude/w10-continuum-ecat-intranuc-em-20261123 (Worker 18, 2026-11-23)
 
 EOS 2026-11-23 (PR #9219, HEAD 23ab7c141ec): Proved intranucleon_em_cancels_in_nuclear_binding and o2_neutralized_h3_green_positivity_window (0 < h3GreenO2 u c_0 <-> u < (c_0+1)/(c_0-1) for 1 < u, 1 < c_0) in QOU/QBeta/ContinuumECatIntraNucleonEM.lean (0 sorry), and verified positivity at Vol(B_3)=8G (c_0(B_3)=1.5699369) across u in {q_0^2, q_0^4, exp(R_{B3})} at 80 dps.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

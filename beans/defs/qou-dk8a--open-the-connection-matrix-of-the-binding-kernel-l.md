@@ -1,13 +1,13 @@
 ---
 # qou-dk8a
 title: 'OPEN: the connection matrix of the binding kernel L_K between 0 and infinity — the one surviving resurgence route'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T07:17:06Z
-updated_at: 2026-10-04T15:13:25Z
+updated_at: 2026-11-29T10:26:35Z
 parent: qou-v2om
 ---
 
@@ -70,3 +70,8 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 - **PR**: [`litlfred/qou#8274`](https://github.com/litlfred/qou/pull/8274) (branch `feat/round66-young-alien-lp-dt-spectral-43c1`, Commit 1 `efa6ab9e44128d259563d9e6208d6ab9d32edd74`, Commit 2 / Head `5423d4a1b0e6c19be96012412c48bd64329fdf2c`).
 - **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/Mass/BindingNoAlienPlane.lean (`isoformalDim_two_slope_closed_form`)` (0 sorry, 0 findings across all 6 static vacuity audits).
 - **80-dps Witness**: `computations/probes/young_kernel_alien_lp_dt_spectral_probe.py` (`scriptHash: 68202cff458f`) + `test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json` (`allPassed: true`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

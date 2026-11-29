@@ -1,11 +1,11 @@
 ---
 # qou-rdg8
 title: 'gb-residue-spectral-sum: make mass a definition and the spectral decomposition a lemma (3-block change)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-09-04T23:34:22Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:26:46Z
 parent: qou-v2om
 ---
 
@@ -69,3 +69,8 @@ Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bea
 - **PR**: [`litlfred/qou#8274`](https://github.com/litlfred/qou/pull/8274) (branch `feat/round66-young-alien-lp-dt-spectral-43c1`, Commit 1 `efa6ab9e44128d259563d9e6208d6ab9d32edd74`, Commit 2 / Head `5423d4a1b0e6c19be96012412c48bd64329fdf2c`).
 - **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean (`mass_sub_abs_descended_eq_sum_residue`)` (0 sorry, 0 findings across all 6 static vacuity audits).
 - **80-dps Witness**: `computations/probes/young_kernel_alien_lp_dt_spectral_probe.py` (`scriptHash: 68202cff458f`) + `test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json` (`allPassed: true`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

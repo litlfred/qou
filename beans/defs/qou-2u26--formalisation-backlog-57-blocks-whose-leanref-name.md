@@ -1,13 +1,13 @@
 ---
 # qou-2u26
 title: 'Formalisation backlog: 57 blocks whose lean.ref names a declaration that exists nowhere'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T23:25:59Z
-updated_at: 2026-11-22T09:20:44Z
+updated_at: 2026-11-29T10:26:06Z
 parent: qou-6qbv
 ---
 
@@ -481,3 +481,8 @@ for whoever does:
 
 
 2026-11-22: ref-resolution audit re-run on main (PR #8933, #8977). confined_knot_binding still has no declaration of that name; successor choice is qou-g7nn. Five blocks whose self-assuming projection was deleted are qou-02q4. Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md §3.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

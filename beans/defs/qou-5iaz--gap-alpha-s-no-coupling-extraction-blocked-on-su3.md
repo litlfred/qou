@@ -1,7 +1,7 @@
 ---
 # qou-5iaz
 title: 'GAP: alpha_s — no coupling extraction; blocked on SU(3) action (see qou-ni4b)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - sm-26
     - 8f-colour
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-11-16T17:48:00Z
+updated_at: 2026-11-29T10:23:36Z
 parent: qou-8lxd
 blocked_by:
     - qou-ni4b
@@ -102,3 +102,8 @@ Tower status [reading: qou-ggdk]: ORDER-ZERO-ONLY so far (single bracket ratios 
 ## Progress update 2026-11-16 (PR #8139, `0435e799b9eb320f989c979717153b33245cefc1`)
 
 Recorded the 3-strand Wedderburn tower weights $y_{(3)}(q_0), y_{(2,1)}(q_0), y_{(1^3)}(q_0)$ ($y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = 1$ to 70 dps) and the `qou-ni4b` dimension / derived-Lie-algebra / cubic-anomaly boundary in `folio/quantum-observable-universe/lean/QOU/StandardModel/ThreeStrandColourTowerCP.lean` and `computations/probes/three_strand_colour_tower_cp_probe.py` (PR #8139). Per the honesty gate, no $\alpha_s$ constant is wired; kept `in-progress`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

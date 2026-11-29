@@ -1,14 +1,14 @@
 ---
 # qou-usft
 title: 'Light-nucleus regime: derive the Coulomb radius AND density shape from binding + q-CLT, not r0*A^(1/3)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-08-09T10:35:13Z
-updated_at: 2026-11-27T20:59:58Z
+updated_at: 2026-11-29T10:23:53Z
 parent: qou-8lxd
 ---
 
@@ -452,3 +452,8 @@ So the ³He−³H radius stays CONDITIONAL. Next step for this bean: a derived E
 
 ## 2026-11-28 — derived p-shell shape (PR #9870)
 ν = 3/2 q-Hankel, f 0.514→0.509 for Z 3..8 (index alternates ≤0.5%); A=5 jump gone. Comparison (c=1): misses one-signed +7..+28%; lever is c (owner card). Not wired (17 witnesses).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

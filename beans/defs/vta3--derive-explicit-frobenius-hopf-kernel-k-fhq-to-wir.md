@@ -1,7 +1,7 @@
 ---
 # vta3
 title: Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
@@ -9,7 +9,7 @@ tags:
     - blocked-domain
     - reorg-2026-10-04
 created_at: 2026-07-06T04:31:27Z
-updated_at: 2026-11-27T15:30:00Z
+updated_at: 2026-11-29T10:24:35Z
 parent: b9cj
 ---
 
@@ -160,3 +160,8 @@ from it, whatever nabla is chosen.
 ## 2026-11-27: PR #8491 closed unmerged (stale reference)
 
 PR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main `22b1f41263`. Already on main in some form: `LiTwo_neg_one` (`QCalculus/LiTwoNegOne.lean`, `MathlibExt/DilogarithmArchimedeanLimit.lean`), `chord_le_arc` (`QOU/BringsSurface/MobiusKernel.lean`), `not_subsingleton_unit_hom_of_nontrivial` (`QOU/Core/WitnessObstruction.lean`). Not on main, and only corollaries or wrappers of the above: `twelve_mul_LiTwo_neg_one`, `twelve_mul_cLiTwoExt_neg_one`, `chord_sq_le_arc_sq`, `mobiusKernel_symm`, `moduleCat_not_subsingleton_unit_hom_of_ne_zero`, `qou_eulerChar_nonzero` (a projection of a class field), and two `decide` checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

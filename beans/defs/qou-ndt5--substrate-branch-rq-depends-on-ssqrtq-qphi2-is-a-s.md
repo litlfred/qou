@@ -1,13 +1,13 @@
 ---
 # qou-ndt5
 title: 'Substrate branch: r(q) depends on s=sqrt(q); q=phi^2 is a second degeneration missing from the regime table'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T12:24:17Z
-updated_at: 2026-11-17T10:13:44Z
+updated_at: 2026-11-29T10:25:05Z
 parent: b9cj
 ---
 
@@ -206,3 +206,8 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 - **Status:** `in-progress` (opened `litlfred/qou#8304`, branch `claude/round58-devacuify-6qbv-b9cj`, HEAD `e72e4e04168ffebca669be8e58b6df711ee7f5ed`, C1 `e3528dd09222e2ddccf5556168d0aa31aca7f5d7`).
 - **Target:** `folio/quantum-observable-universe/lean/QOU/BringsSurface/ColourCurveBarVsBranch.lean` + 80-dps witness `computations/probes/round58-devacuify-6qbv-b9cj.witness.json` (`scriptHash = a44d91e59ddc`, `allPassed = true`, `0` `float64`).
 - **Updated at:** `2026-11-17T10:34:25Z`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

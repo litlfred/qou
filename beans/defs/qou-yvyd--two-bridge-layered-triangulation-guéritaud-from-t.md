@@ -1,13 +1,13 @@
 ---
 # qou-yvyd
 title: 'Two-bridge layered triangulation (Guéritaud) from the Farey word of p/q: NZ data for 5₂ = S(7,3) and the cross-knot gate'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T09:52:25Z
-updated_at: 2026-10-04T15:14:17Z
+updated_at: 2026-11-29T10:26:21Z
 parent: qou-v2om
 ---
 
@@ -41,3 +41,8 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 - **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/StateIntegralBridgeAndTwoBridgeLayeredNZBrick.lean` (`gueritaud_two_bridge_layered_tetrahedron_count_and_farey_sum`)
 - **Summary**: Proved Gueritaud pillowcase layered tetrahedron counts `N_tet(4) = 2` (`4_1`), `N_tet(5) = 4` (`5_2`), step increment `N_tet(c + 1) - N_tet(c) = 2`, and Farey continued fractions `5 / 2 = 2 + 1 / 2` and `7 / 3 = 2 + 1 / 3`.
 - **80-dps Probe & Witness**: `computations/probes/state_integral_bridge_and_two_bridge_layered_nz_brick_probe.py` -> `computations/probes/state-integral-bridge-and-two-bridge-layered-nz-brick.witness.json` (`scriptCommitSha: 5a0a98fc8762e45b734969dd4e71c7271737dbf3`, PR head `564a7f62489ee3d8fa99df6e5a109d1af0b09d37`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

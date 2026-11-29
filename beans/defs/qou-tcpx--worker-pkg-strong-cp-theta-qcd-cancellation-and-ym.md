@@ -1,11 +1,11 @@
 ---
 # qou-tcpx
 title: 'SM/Eightfold Worker Pkg 5 (Q-Gap-11): Strong-CP theta_QCD=0 via 3x3 Singlet Writhe Cancellation & Multiscale Yang-Mills Freeze-Out'
-status: in-progress
+status: todo
 type: feature
 priority: medium
 created_at: 2026-11-23T20:06:00Z
-updated_at: 2026-11-24T00:10:29Z
+updated_at: 2026-11-29T10:26:04Z
 parent: qou-sm8w
 ---
 
@@ -26,3 +26,8 @@ parent: qou-sm8w
 - **Pre-registered 80-dps Probe & Stamped Witness (`q0Anchor = "proton"`, `stale: False`, `7/7` assertions):** `computations/probes/sm8w_strong_cp_string_tension/` (`PREREGISTRATION.md` committed first in `c16267ee045`, witness stamped in `c48102d2974`).
   - **Arm A:** Dense rotated `3x3` Hermitian Yukawa pair (`J_CP = 3.513e-5`) gives `|Im det(M_u M_d)| = 1.96e-86 < 1e-78` (`\bar{\theta}_{\mathrm{tree}} = 0`) and 1-loop chiral-dressed `|Im det| = 1.37e-86 < 1e-78`; finite 3-loop Ellis–Gaillard shift `2.52e-20` (envelope `3.20e-22`, induced `|d_n| = 6.04e-36 e*cm`) sits `10^10` below `PDG-2024`, while UV counterterm finiteness remains open.
   - **Arm B (honest hits & misses, `selectedCandidate = "none"`):** From `z_3(q_0) = q_0^3/[3]_{q_0} = 0.449305`, `0/7` zero-parameter candidates lie strictly inside `[420, 440] MeV`; half-proton-radius Y-junction arm `S5b_rp_half = 419.62 MeV` (`-2.41%` vs `430 MeV`, `-0.38 MeV` below `420 MeV`) and `N_c=3` bar-symmetric pion subcell `S3_pi_nc3_sym = 441.75 MeV` (`+2.73%` vs `430 MeV`, `+1.75 MeV` above `440 MeV`) bracket the lattice/Regge band, while `S2_pi_nc3 = 374.52 MeV` (`-12.90%`), `S6_rp_half_sym = 494.95 MeV` (`+15.10%`), `S1_pi_bare = 124.84 MeV` (`-70.97%`), `S5a_rp_full = 209.81 MeV` (`-51.21%`), and `S4_mp_compton = 839.24 MeV` (`+95.17%`) miss as reported.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-s7ld
 title: 'chi scaling wall: the Rust GP minimal-length reduction is the cost, not dim — a dim-free seminormal path-sum makes 5Li/6Li seconds'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T04:08:11Z
-updated_at: 2026-11-16T19:46:00Z
+updated_at: 2026-11-29T10:25:03Z
 parent: qou-v2om
 ---
 
@@ -42,3 +42,8 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
   - Every contiguous level-local segment has generator span $\le 2$ (at most 2 adjacent generators in a single 3-strand block, so local SYT orbit size $\le |S_3| = 6$), with exact segment counts $2A - 1$ (`borromean` $W_{\text{atom}}$), $A$ (`borromean` $W_{\text{free}}$), $3A - 1$ (`grouped` $W_{\text{atom}}$), and $2A$ (`grouped` $W_{\text{free}}$).
 - **New sorry-free Lean 4 module `folio/quantum-observable-universe/lean/QOU/Hecke/LevelLocalPathSumSupport.lean`:**
   - Proves `atomWordLength_eq` ($6(2A - 1) + (A - 1) = 12A - 1$ for $A \ge 1$), `borromeanAtomSegments_eq` ($A + (A - 1) = 2A - 1$), `groupedAtomSegments_eq` ($2A + (A - 1) = 3A - 1$), `twChainSupport_values` ($6^A$ chain support at $A = 1..6$), and `twChainSupport_lt_fullSymGroupCard` ($6^5 = 7776 < 15! = 1{,}307{,}674{,}368{,}000$ and $6^6 = 46{,}656 < 18! = 6{,}402{,}373{,}705{,}728{,}000{,}000$).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

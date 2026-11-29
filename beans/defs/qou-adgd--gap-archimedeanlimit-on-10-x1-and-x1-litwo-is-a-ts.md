@@ -1,11 +1,11 @@
 ---
 # qou-adgd
 title: 'GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T18:12:20Z
-updated_at: 2026-11-23T20:54:32Z
+updated_at: 2026-11-29T10:26:49Z
 parent: qou-r9ih
 ---
 
@@ -47,3 +47,8 @@ Still open on this bean: the endpoint `x = -1` (the same route needs the limit a
 ## 2026-11-23 Merge Update (Rule 13a Guard)
 
 PR #9189 (`bdb0f07969a`) merged `ArchimedeanLimitNegative.lean` & `ArchimedeanLimitEndpoints.lean` (`x = ±1`, Default B1); kept open per Rule 13a (`x > 1` `Re Li₂` case & `ArchimedeanLimit` class instantiation remain open).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

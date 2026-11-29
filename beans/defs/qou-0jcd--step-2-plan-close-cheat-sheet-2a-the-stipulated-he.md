@@ -1,13 +1,13 @@
 ---
 # qou-0jcd
 title: 'Step-2 plan: close cheat-sheet §2a (the stipulated Hecke curvature) — conjecture class + Picard–Lefschetz classical shadow + KZ real-q prune'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T06:45:49Z
-updated_at: 2026-10-04T15:13:59Z
+updated_at: 2026-11-29T10:26:36Z
 parent: qou-m6dn
 ---
 
@@ -25,3 +25,8 @@ Was in-progress with no bean update since 2026-09-06 and no main commit naming i
 
 ## Round 74 Progress (PR #8509)
 - De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8509` (C1 `ffa6f4009ea1d8bfb9fcdb4c0721e486e42a5dca`, C2 `521dae553af743d7b8435ff34bef6f8099a8afcf`, 80-dps mpmath witness verified, 0 static audit findings).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

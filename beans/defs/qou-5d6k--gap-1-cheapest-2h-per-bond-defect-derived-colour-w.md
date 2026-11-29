@@ -1,13 +1,13 @@
 ---
 # qou-5d6k
 title: 'GAP-1 (cheapest): 2H per-bond defect - derived colour weight gives t=0.4997, target needs t=0.1195'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T16:43:39Z
-updated_at: 2026-10-04T15:19:34Z
+updated_at: 2026-11-29T10:23:17Z
 parent: qou-10v9
 ---
 
@@ -111,3 +111,8 @@ recorded status is FAIL, 79 days old).
 - **Status**: `in-progress` (awaiting PR merge)
 - **PR**: https://github.com/litlfred/qou/pull/8238 (`dcfad8a84dddbefde9a4efb59eba72ba663b1d84`, scriptCommitSha `2b4b5612016793df004e2f2990d7681285f78653`)
 - **Summary**: Added `mu_singlet_closed_form_conventionD`, `mu_triplet_closed_form_conventionD`, and `stacked_crossing_trace_conventionD` in `QOU/QBeta/InterfaceScalar.lean`, verified by 80-dps mpmath probe `interface_kappa_geodesic_em_connsum_probe.py` (`scriptHash: 5c337ec3fbc3`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

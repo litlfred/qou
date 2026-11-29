@@ -1,11 +1,11 @@
 ---
 # qou-zoyv
 title: 'GAP: the Drinfeld category D_ℏ (Rep gl2 with KZ associator) is a ribbon category'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:13:09Z
-updated_at: 2026-11-22T21:18:49Z
+updated_at: 2026-11-29T10:26:13Z
 parent: qou-59vq
 ---
 
@@ -136,3 +136,8 @@ Parent `qou-xhci` → `qou-59vq`. The old parent was missing or absent, so the b
 ## 2026-11-22 — close candidate (wave-2 drain), left open for the owner
 
 The title is delivered on main: `QOU.KZ.Drinfeld.ribbon` (a RibbonCategory instance on DH) and `qDim_V_eq_qint_two`, verified this session with lean-direct, axioms [propext, Classical.choice, Quot.sound]. Not closed only because the last section names a 'stream goal' (KZ braid rep vs Jimbo R-matrix) as still open; that goal is tracked by `qou-gzsp` and `qou-dgsw`. If the owner reads the stream goal as outside this bean, it can be completed.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

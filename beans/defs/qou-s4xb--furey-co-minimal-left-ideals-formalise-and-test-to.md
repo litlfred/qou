@@ -1,11 +1,11 @@
 ---
 # qou-s4xb
 title: 'Furey C⊗O minimal left ideals: formalise and test tower flavour/chirality embedding'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T10:23:47Z
-updated_at: 2026-11-15T11:01:41Z
+updated_at: 2026-11-29T10:24:31Z
 parent: qou-8lxd
 ---
 
@@ -21,3 +21,8 @@ Added to FureyIdealTowerTest.lean, sorry-free, axioms propext/Classical.choice/Q
 `level1_decomp`/`level2_decomp` (each level = span of its three Fock vectors), and
 `level1_irreducible`/`level2_irreducible` (every nonzero su3-stable subspace meeting a level
 contains all three Fock vectors). Over any char-0 field with i*i = -1. Verdict unchanged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

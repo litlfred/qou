@@ -1,13 +1,13 @@
 ---
 # cj434
 title: 'Conjecture carrier: archimedean_agreement (archimedean_agreement.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-29T10:24:44Z
 parent: qou-j5ch
 ---
 
@@ -20,3 +20,8 @@ parent: qou-j5ch
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The generic carrier is word-independent and compares two internal evaluations, so the absolute-mass ruling (qou-exam) does not bite. FLAG for the sibling block, not this bean: conj:gs-archimedean-agreement-residue records 2.1225825095 for the proton word T_w(Z=1,N=0) at u0 = sqrt(q0) without naming the Markov z or the q0 pin, and it predates both the 2026-11-15 supersession of the single-crossing atom letters and the 2026-11-22 ruling that selects beta_Bor = (s0 s1^-1)^3 by energy minimisation. That value should not be cited until recomputed or scoped. #8415 open, unmerged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

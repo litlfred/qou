@@ -1,13 +1,13 @@
 ---
 # qou-dld9
 title: 'GAP: 12 producers compare results against a q0 reference at the OTHER anchor (11 are the tr_m_q_hecke defect exactly)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:42:27Z
-updated_at: 2026-10-04T15:19:36Z
+updated_at: 2026-11-29T10:25:59Z
 parent: qou-5vkl
 ---
 
@@ -173,3 +173,8 @@ Per-producer, the fix's own effect:
    catastrophic regression, residual `8.5e-8 -> 1.347`. The producer printed
    `1.347e-50  PASS`; my diff sliced the string to 22 chars and cut the `e-50`.
    The fix had worked perfectly. Caught by reading the producer's own output.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

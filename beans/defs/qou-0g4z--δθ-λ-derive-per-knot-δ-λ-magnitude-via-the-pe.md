@@ -1,13 +1,13 @@
 ---
 # qou-0g4z
 title: 'Δθ_λ: derive per-knot Δ_λ magnitude via the per-vertex q-Reeb eigenphase (surviving qou-3q7t lead)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:37:19Z
-updated_at: 2026-10-04T15:25:45Z
+updated_at: 2026-11-29T10:23:35Z
 parent: qou-v2om
 ---
 
@@ -74,3 +74,8 @@ neither is closed. Do NOT re-run a v7 eigenphase scan — it re-treads v4/v5/v6 
 - **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/StateIntegralBridgeAndTwoBridgeLayeredNZBrick.lean` (`reeb_eigenphase_scale_gauge_invariance_and_difference_lock`)
 - **Summary**: Proved radial scale invariance `(s * chi) / (s * d) = chi / d` for `s != 0` and additive gauge cancellation `(gamma + e1) - (gamma + e2) = e1 - e2` in the Reeb eigenphase channel.
 - **80-dps Probe & Witness**: `computations/probes/state_integral_bridge_and_two_bridge_layered_nz_brick_probe.py` -> `computations/probes/state-integral-bridge-and-two-bridge-layered-nz-brick.witness.json` (`scriptCommitSha: 5a0a98fc8762e45b734969dd4e71c7271737dbf3`, PR head `564a7f62489ee3d8fa99df6e5a109d1af0b09d37`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,13 @@
 ---
 # qou-px38
 title: unified_iterative_correction_jet still carries the disproved sign gate (zero callers, so not changed)
-status: in-progress
-pr: 8336
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T22:56:20Z
-updated_at: 2026-10-04T15:25:16Z
+updated_at: 2026-11-29T10:23:21Z
 parent: qou-v2om
 ---
 
@@ -58,3 +57,8 @@ Related: `qou-ai7v` (the q-Gaussian tier, same argument, also unchanged),
 
 ## Round 77 Progress (2026-11-17T12:34:08Z)
 - Advanced in PR `litlfred/qou#8342` (branch `feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1`, head `5cf054672f4eaf9dc177beab1666e1bca45dbc19`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-0qmr
 title: A=4 / mu_4 helium interface operator
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T00:53:31Z
-updated_at: 2026-11-17T07:28:00Z
+updated_at: 2026-11-29T10:26:40Z
 parent: qou-v2om
 ---
 
@@ -53,3 +53,8 @@ touch the walled magnitude. That is the honest next step here, if this bean is w
 
 ## Round 62 Update (PR #8255)
 - Formalized in PR https://github.com/litlfred/qou/pull/8255 (head `b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa`, Commit 1 `c715790dad2efe16f1713c8a17825e912524e641`, `scriptHash: e2eb499467fc`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

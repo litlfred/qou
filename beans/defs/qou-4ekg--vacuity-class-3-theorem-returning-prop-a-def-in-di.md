@@ -1,14 +1,13 @@
 ---
 # qou-4ekg
 title: 'VACUITY class 3: theorem-returning-Prop — a def in disguise that proves nothing'
-status: in-progress
-pr: 8259
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T11:54:19Z
-updated_at: 2026-11-22T21:23:48Z
+updated_at: 2026-11-29T10:25:29Z
 parent: qou-6qbv
 ---
 
@@ -90,3 +89,8 @@ regex, and it is a hard error rather than a heuristic — a theorem whose type i
 Session https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF.
 
 Both decls are now `def`s on main, so the instances are fixed. The detector half is not done: no audit flags `theorem … : Prop :=` yet.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

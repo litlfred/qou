@@ -1,14 +1,14 @@
 ---
 # qou-2t9y
 title: 'GAP: the cross-anchor Stage B probe panics in the Rust engine — its committed PASS is 70 days old and records the mu-p separation 0.719% wrong'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T07:02:45Z
-updated_at: 2026-11-27T14:18:15Z
+updated_at: 2026-11-29T10:26:02Z
 parent: qou-2002
 ---
 
@@ -103,3 +103,8 @@ named correctly, resolves correctly, and panics.
 - [x] **50-dps Verification Probe & Witness (`0` raw `float64` fields)**:
   - `computations/probes/cross_anchor_straddle_and_self_certification_probe.py` -> `computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json` (`allPassed: true`, 5/5 assertions, `scriptHash: ccf81d198aee`, `scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a`).
 - [x] **PR**: `litlfred/qou#8182` (`e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

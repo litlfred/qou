@@ -1,7 +1,7 @@
 ---
 # 6chz
 title: 'T3 [BLOCKED]: geometric-Langlands infra (q-opers, eigensheaves, LocSys, Bun_G) → q-GL family'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - tier3
     - reorg-2026-10-04
 created_at: 2026-06-25T17:06:54Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-29T10:23:26Z
 parent: qou-rtxm
 ---
 
@@ -26,3 +26,8 @@ q_oper_hecke + q_gl_fiber_functor + q_gl_kummer_filtration + q_gl_classical_limi
 **Verdict: NEEDS-OWNER.** Geometric-Langlands objects (q-opers, Bun_G) are absent from Mathlib and QOU, and nothing on the current derivation chain (γγ, confinement SDP, two-term trace) reads the q-GL family. Recommend leaving it as a documented wall or scrapping; owner call.
 
 Round-91 note cites open batch PR #8487, not evidence.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

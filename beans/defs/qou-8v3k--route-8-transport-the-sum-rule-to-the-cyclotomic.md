@@ -1,7 +1,7 @@
 ---
 # qou-8v3k
 title: 'Route 8: transport the 5₂ sum rule along GGM''s deformation to the cyclotomic point x = −1'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - reorg-2026-10-04
     - qbeta
 created_at: 2026-08-07T16:40:00Z
-updated_at: 2026-11-23T20:54:32Z
+updated_at: 2026-11-29T10:26:31Z
 parent: qou-n4nr
 ---
 
@@ -211,3 +211,8 @@ No change. The latest note above points at batch PR #8193, which is still open a
 ## 2026-11-23 Merge Update (Rule 13a Guard)
 
 PR #9189 (`bdb0f07969a`) merged `FiveTwoCyclotomicBloch.lean` algebraic Vieta/cyclotomic steps; kept open per Rule 13a pending analytic envelope transport proof (`qou-trns`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

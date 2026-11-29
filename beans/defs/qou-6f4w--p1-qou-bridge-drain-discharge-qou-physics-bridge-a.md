@@ -1,7 +1,7 @@
 ---
 # qou-6f4w
 title: 'P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards & Toy Instances'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T10:23:37Z
 parent: qou-dxbw
 ---
 
@@ -108,3 +108,8 @@ parent: qou-dxbw
 - **Holder:** ws1-precision (`487a37fa`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`
 - **Branch:** `claude/drain-6f4w-p1-provable-carriers-toy-discharge-20261128`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

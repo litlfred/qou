@@ -1,13 +1,13 @@
 ---
 # qou-qmnb
 title: 'CANDIDATE ONLY: CuspShapeBarParity bar-odd cycle as the theta_K identification'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:10:14Z
-updated_at: 2026-11-15T17:33:13Z
+updated_at: 2026-11-29T10:24:18Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -99,3 +99,8 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 - **PR**: [`litlfred/qou#8267`](https://github.com/litlfred/qou/pull/8267) (branch `feat/round65-radical-branching-bond-habiro-cusp-43c1`, Commit 1 `20143712c434683951cbe6f568953fd4a98454bc`, Commit 2 / Head `1ee46ede72413597113d706dd733554a25e327d5`).
 - **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/Knot/CuspShapeBarParity.lean (`cusp_holonomy_hyperbola_and_reconstruct`)` (0 sorry, 0 findings across all 6 static vacuity audits).
 - **80-dps Witness**: `computations/probes/radical_branching_bond_habiro_cusp_probe.py` (`scriptHash: 949a90321cd5`) + `test/results/witnesses/radical-branching-bond-habiro-cusp.witness.json` (`allPassed: true`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

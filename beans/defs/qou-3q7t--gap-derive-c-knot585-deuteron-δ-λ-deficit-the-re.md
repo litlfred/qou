@@ -1,14 +1,14 @@
 ---
 # qou-3q7t
 title: 'GAP: derive C_knot=5.85 (deuteron Δ_λ deficit) — the real ''improve binding'' target, not the scale-ambiguous A=3 near-miss'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:41:01Z
-updated_at: 2026-11-27T14:18:17Z
+updated_at: 2026-11-29T10:25:59Z
 parent: qou-v2om
 ---
 
@@ -87,3 +87,8 @@ Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16,
 - Pre-registered 80-dps witness `computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json` (`q0Anchor = "proton"`):
   - Certifies GGM Stokes series through $q^{40}$ and at substrate $q_{\mathrm{sub}} = q_0^{-1} \approx 0.900918$ (`ORD_SUB = 1600`): $R_1 = S^+_{12} \approx 1.58516$, $R_2 = S^+_{12}/S^+_{11} \approx 3.70673$, $R_3 = (S^+_{12}+S^+_{21})/S^+_{11} = 3$ to $8.82 \times 10^{-74}$; at $A_\omega = 3$ the T5 pure-boost cap lifts to $0.014143 > S_\mu = 0.009683$ (while $\vartheta_K$ in `qou-qnnq` and the per-block $\ell^1$ ceiling remain open).
   - Records both legacy Convention-C `C_knot(D) = 5.85` and canonical Convention-D `C_knot = 6.0679 / 6.7061 / 4.9054 / 290.007` alongside $\kappa = 0.2911 / 0.4137 / 0.2944 / 0.007955$, and evaluates the additive $6q/9q/12q$ Schur-complement colour-reconnection carrier (`G2__V2` in $E_{\mathrm{osc}}(q_0)$ chart gives $2.2648\;\mathrm{MeV}$ at ${}^2\mathrm{H}$ vs CODATA $2.2246\;\mathrm{MeV}$, $+1.81\%$; in $E_0(q_0)$ chart $0.2244\;\mathrm{MeV}$).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

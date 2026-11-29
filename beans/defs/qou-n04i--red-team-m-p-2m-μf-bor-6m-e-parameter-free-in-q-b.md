@@ -1,13 +1,13 @@
 ---
 # qou-n04i
 title: 'RED-TEAM: m_p = 2(m_μ·F_Bor − 6·m_e) — parameter-free-in-q₀ but fitted-by-selection (β_Bor/q³/2/6)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T20:34:54Z
-updated_at: 2026-10-04T15:23:18Z
+updated_at: 2026-11-29T10:26:15Z
 parent: qou-wp3h
 ---
 
@@ -33,3 +33,8 @@ Follow-ups (not done, read-only): (1) scrub refuted −1/12 from conj+def blocks
 ### Progress Update (2026-11-16, PR #8171)
 - Retired the refuted `(the Ocneanu −1/12 leading-pole inverse)` parenthetical on `|S₃| = 6` in `folio/quantum-observable-universe/lean/QOU/AppendixQValues/ProtonBorromeanAssembly.lean` (lines 21 and 59), aligning with `f-bor-borromean-observable.lean:109-114`.
 - Opened PR `litlfred/qou#8171` (`1c72739193707fef67fbebe3aa153f994c73933e`). Keeping status `in-progress` pending owner review.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

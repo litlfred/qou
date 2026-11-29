@@ -1,13 +1,13 @@
 ---
 # qou-x5mi
 title: 'MEASURED: the environment staleness hazard is REAL here — 4 producers do not reproduce in this container'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:45:51Z
-updated_at: 2026-10-04T15:21:33Z
+updated_at: 2026-11-29T10:25:41Z
 parent: qou-5vkl
 ---
 
@@ -83,3 +83,8 @@ Also note qbeta_ck_qholonomic_recurrence_test is BROKEN ON MAIN independently of
 all this: `TypeError: cannot create mpf from None` at :359, `ext[f"c_{k}"]` is
 None. Verified by running main's version with my patch stashed. It cannot be
 re-run at all, in any environment, until that is fixed.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

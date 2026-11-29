@@ -1,14 +1,14 @@
 ---
 # qou-innq
 title: 'q-NS classical: remaining WALLS (Clay-level, not code-closable)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-07-24T15:49:33Z
-updated_at: 2026-11-27T17:50:00Z
+updated_at: 2026-11-29T10:24:57Z
 parent: qou-a3n3
 ---
 
@@ -56,3 +56,8 @@ docs/audits/2026-11-27-qns-part-a-enstrophy-order-parameter.md
 ## 2026-11-27 follow-up (sibling thread "Prove q-NS Part A blowup"), branch claude/qns-part-a-paths-2026-11-27
 
 Owner ruling: weaken property 3, keep Part A open. Done in Lean on the branch: `modal_inequality` → `modal_balance` with a transfer term `T_k`; spectral decay is a theorem for transfer-free flows only. The weakened class cannot carry Part A by itself (`partA_trivial_over_weakened_class`); gap bean `qou-pa7n`. V2 (`substrate_envelope`: `α ≤ 2` on the energy-small class), V3 (Hecke threshold `≥ 1 + c_q`, diverges; no link to enstrophy claimed), V4 (Beltrami eigen-data excluded; helicity gives a floor `H² ≤ E·Ω`, not a ceiling) are sorry-free in `q_ns_part_a_paths.lean`. PR not yet opened (owner card first). Status unchanged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

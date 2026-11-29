@@ -1,11 +1,11 @@
 ---
 # qou-tm3c
 title: 'Follow-ups of the topological-mass split: provable blocks now depending on conj:topological-mass, stale labels in Lean/compute/generated files'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-20T09:10:00Z
-updated_at: 2026-11-20T19:00:00Z
+updated_at: 2026-11-29T10:25:11Z
 parent: qou-ncxf
 ---
 
@@ -93,3 +93,8 @@ Not a closure of anything here. Proved (sorry-free, `QOU/Torsion/TopologicalMass
 - #8745 demotes lem:bond-order-eq-jet-degree, because it reads the GS length through the conjectural jet-prefix order.
 - binding-closure is now stated as conditional on (C) and (B), and gains the missing 2πi.
 - Sec 3b: 32 -> 30.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

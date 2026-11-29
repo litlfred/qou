@@ -1,13 +1,13 @@
 ---
 # qou-zf9n
 title: Convention-D migration for the H_3 Gram Lean file and its spectrahedral-phase-collapse consumer
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T19:27:04Z
-updated_at: 2026-10-10T07:47:10Z
+updated_at: 2026-11-29T10:25:58Z
 parent: qou-cdx1
 ---
 
@@ -602,3 +602,8 @@ python3 computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.p
 
 ## Round 76 Progress (2026-11-17T12:02:46Z)
 - Advanced in PR `litlfred/qou#8337` (branch `feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1`, head `df1ab810bdd422f72dc74878dc341f5f55564271`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

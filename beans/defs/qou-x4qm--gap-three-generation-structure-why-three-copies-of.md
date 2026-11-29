@@ -1,7 +1,7 @@
 ---
 # qou-x4qm
 title: 'GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,12 +10,11 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-10-10T12:47:10Z
+updated_at: 2026-11-29T10:25:03Z
 parent: qou-8lxd
 blocked_by:
     - qou-xtcl
     - qou-7opd
-pr: 8229
 ---
 
 STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:
@@ -114,3 +113,8 @@ Owner selected option 1 (record as open problem, adopt no criterion) on
 
 ## Implementation Note (PR #8229)
 - Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean` and `computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py` (witness `computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json`, `f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

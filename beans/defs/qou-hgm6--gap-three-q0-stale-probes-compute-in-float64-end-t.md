@@ -1,14 +1,14 @@
 ---
 # qou-hgm6
 title: 'GAP: three q0-stale probes compute in float64 end-to-end — the literal cannot be drained without fixing that first'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-04T02:45:28Z
-updated_at: 2026-11-27T14:18:33Z
+updated_at: 2026-11-29T10:26:39Z
 parent: qou-2002
 ---
 
@@ -86,3 +86,8 @@ deliberately left alone.
   - `berezinianEvenLift_fit_and_residual`: proves zero-mixing lift `= 1`, exact surjectivity fit witness `B* = A(1 - r*)D C⁻¹`, and residual formula.
   - `rho_binding_mirror_mismatch_zero_of_universal`: proves mirror ratio cancellation under a single universal `α_M`.
 - **50-dps verification probe**: `computations/probes/plancherel_normalisation_and_scale_bounds_probe.py` and `computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json` (PR `litlfred/qou#8169`, head `32d6039de208cfa3dab898932c88023a55ef3267`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

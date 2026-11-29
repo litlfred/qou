@@ -1,13 +1,13 @@
 ---
 # qou-m8zb
 title: 'GAP: deprecated aliases + call-site migration for the 10 cellContent / 3 axialDistance copies (cdup follow-up)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:50:56Z
-updated_at: 2026-10-04T15:19:55Z
+updated_at: 2026-11-29T10:23:22Z
 parent: qou-5vkl
 ---
 
@@ -58,3 +58,8 @@ enclosing namespace beats `open`, so a `rw` across two rfl-equal-but-distinct
 That is a correctness hazard rather than tidiness -- but it is now *mitigated by
 the bridges*, so it argues for finishing the aliases, not for forcing the
 migration.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

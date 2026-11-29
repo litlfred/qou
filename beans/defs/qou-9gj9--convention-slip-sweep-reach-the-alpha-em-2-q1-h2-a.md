@@ -1,14 +1,14 @@
 ---
 # qou-9gj9
 title: 'Convention-slip sweep: reach the alpha_EM = [2]_q(1-h^2 alpha) / EM self-energy sign surface and the gravity+information channels (not reached in 2026-08-08 sweep)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T13:05:02Z
-updated_at: 2026-11-27T14:18:23Z
+updated_at: 2026-11-29T10:26:23Z
 parent: qou-3l2l
 ---
 
@@ -18,3 +18,8 @@ parent: qou-3l2l
   - `hecke_h_eq_q_plus_one_mul_hbar_q`: `q² - 1 = (q + 1)(q - 1)`, proving the exact ratio `h / ℏ_q = q + 1` (`= 2` at `q = 1`, `≈ 2.105` at `q₀`) separating the Hecke constant `h = q - q⁻¹` from the mass-chain parameter `ℏ_q = 1 - q⁻¹`.
   - `np_em_sign_convention_immune`: proves that the cleared pairwise quark Coulomb factor `9 ∑_{i<j} qᵢ qⱼ` is `0` on proton `uud` (`2, 2, -1`) and `-3` on neutron `udd` (`2, -1, -1`), with gap `+3 > 0`, which depends only on the signed writhe `Q = ½(n₊ - n₋)` (the sound half of `coulomb-charge.md`) and is completely immune to the negative-crossing energy sign slip.
 - **50-dps / Exact Probe + Witness:** `computations/probes/h3_green_coth_saturation_probe.py` and `.witness.json` (11/11 assertions passed).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

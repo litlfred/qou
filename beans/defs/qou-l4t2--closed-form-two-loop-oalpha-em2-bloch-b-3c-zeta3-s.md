@@ -1,13 +1,13 @@
 ---
 # qou-l4t2
 title: Closed-Form Two-Loop O(alpha_EM^2) Bloch-B_3(C) / zeta(3) Schwinger Coefficient c_2 in 1/alpha_EM
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-11-28T00:09:00Z
+updated_at: 2026-11-29T10:23:22Z
 parent: qou-3l2l
 ---
 
@@ -120,3 +120,8 @@ R1 flat sunset ζ(3).
 ## 2026-11-28 — μ₁ stated as a conditional (PR #9932)
 
 Lean now states μ₁ = 1/(8π) as an implication from two hypotheses with no instances: `GermPeriodShare` (Φ / R2, generic) and `HeatKernelLeadingCoeff` (Clause A, under Transcendental/). The generic class supplies only the factor 1/2 (`perLoop_share_satisfiable`). μ₁ is still **not derived**. The next step is the owner-gated 08a2 Gauss–Manin keystone, which discharges Φ. This bean stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

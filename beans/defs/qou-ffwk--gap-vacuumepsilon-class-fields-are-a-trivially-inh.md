@@ -1,13 +1,13 @@
 ---
 # qou-ffwk
 title: 'GAP: 10 conjecture carriers use a trivially-inhabited ''residual = 0'' placeholder'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T15:15:21Z
-updated_at: 2026-11-21T12:20:00Z
+updated_at: 2026-11-29T10:25:02Z
 parent: qou-5p7n
 ---
 
@@ -833,3 +833,8 @@ The four fabricated `PhiD4FConjecture` / `GeneralPhiD4FConjecture` instances are
 ## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, PR #8819)
 - Re-read to the 2026-11-19 entry (#8523 removed the four fabricated `PhiD4FConjecture` instances). Open as stated there: the placeholder residual field is not yet tied to a character difference, and the 2026-08-30 widening (any field whose conjunction admits a witness, and `.md` lean blocks as a second surface) was not re-run. Not re-run here either: it is a corpus-wide search and needs elaborated Lean, which this session does not have.
 - Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): none found.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

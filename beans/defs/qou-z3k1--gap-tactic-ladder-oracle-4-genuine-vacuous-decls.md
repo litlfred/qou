@@ -1,7 +1,7 @@
 ---
 # qou-z3k1
 title: 'GAP: tactic-ladder oracle finds 3 vacuous decls the vacuity audit misses (+2 definitional restatements)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-08T00:05:00Z
-updated_at: 2026-11-24T00:28:33Z
+updated_at: 2026-11-29T10:25:22Z
 parent: qou-6qbv
 ---
 
@@ -289,3 +289,8 @@ Fixed on main: hadron_operations_closure, cp_violation. Still open: (1) `QOU/Bra
 ## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)
 - **Audited against `origin/main` (`cfd526231ce`):** Landed items: `hadron_operations_closure` (`b67ed293ec6` / `dc257cfe444`, PR #8001), `cp_violation_spectral_form` (`237c6aab718`, PR #6782), `markovTrace` particle-keying (`0bfb673e14e`), and `cases-decide` triviality rung + 156-skip re-probe (`a63d9f40a0c`, `d7bf4e59930`, PR #8994).
 - **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** (1) 0-instance classes `CPViolationSpectralForm`, `ConfinementLevel`, and `LevelSufficient` (`0` instances each on `origin/main`); (2) self-assuming projection `LevelSufficiency` (`lean/QOU/BraidKnot/LevelSufficiency.lean:112`, awaiting constructive Hecke character-tower Markov trace); (3) finite-enum `cases term <;> decide` proof in `mass-theory/mass-tower-coefficient-stratification.lean:61` and definitional restatements `strangelet_double_beta` / `borel_partial`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

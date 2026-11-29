@@ -1,13 +1,13 @@
 ---
 # qou-t7az
 title: 'RELATED-WORK + ROAST: McPhail-Snyder 2601.05136 diagrammatic state integrals vs the qnnq braid->data gap — verdict: relocates the gap, does NOT close it (ρ is an INPUT; k∈Z^E is SUMMED not selected; root-of-unity/fibre object, not q₀; targets Volume Conjecture not c₃)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T18:52:13Z
-updated_at: 2026-11-22T21:33:00Z
+updated_at: 2026-11-29T10:26:28Z
 parent: qou-n4nr
 ---
 
@@ -86,3 +86,8 @@ No change; related work only. The latest note above points at batch PR #8222, wh
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: RESCOPE.** RESCOPE with qou-qnnq: the related-work comparison is still useful, but the "qnnq braid→data" leg it reviews is now formal mathematics only (see qou-qnnq verdict).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

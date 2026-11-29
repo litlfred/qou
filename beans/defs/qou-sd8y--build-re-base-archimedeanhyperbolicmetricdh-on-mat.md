@@ -1,13 +1,13 @@
 ---
 # qou-sd8y
 title: 'BUILD: re-base Archimedean.HyperbolicMetric.dH on Mathlib Geometry/Manifold/Riemannian PathELength'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:08:08Z
-updated_at: 2026-11-17T06:55:30Z
+updated_at: 2026-11-29T10:24:07Z
 parent: qou-rtxm
 ---
 
@@ -50,3 +50,8 @@ Source: `docs/audits/2026-09-04-mathlib-infrastructure-inventory.md` §B5, §H3.
 ## 2026-11-17 — Poincaré Hyperbolic Chord Symmetry & Path-Length Reversal (`litlfred/qou#8237`)
 - Formalized `poincareChordSq_symm_and_self` and `path_length_reversal_symmetric` over generic `CommRingOps R` in `folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `62b14488de4f16d02964a9976964f16ed12bcdcd`, PR [https://github.com/litlfred/qou/pull/8237](https://github.com/litlfred/qou/pull/8237)).
 - Kept `status: in-progress` per no-unilateral-closure policy.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

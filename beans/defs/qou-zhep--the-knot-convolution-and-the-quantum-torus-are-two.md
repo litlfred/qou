@@ -1,13 +1,13 @@
 ---
 # qou-zhep
 title: The knot convolution and the quantum torus are two layers with no morphism between them (44 files vs 9, zero overlap)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:53Z
-updated_at: 2026-11-22T21:33:02Z
+updated_at: 2026-11-29T10:24:05Z
 parent: qou-n4nr
 ---
 
@@ -70,3 +70,8 @@ No change. The latest note above points at batch PR #8238, which is still open a
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES. The missing morphism between the knot-convolution layer and the quantum torus is a structural gap; no ruling touches it.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

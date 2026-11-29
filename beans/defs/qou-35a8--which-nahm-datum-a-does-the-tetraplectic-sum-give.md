@@ -1,10 +1,11 @@
 ---
 # qou-35a8
 title: Which Nahm datum A does the tetraplectic sum give beyond 4_1?
-status: in-progress
+status: todo
 type: task
+priority: normal
 created_at: 2026-11-27T17:26:40Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-11-29T10:25:34Z
 parent: qou-b9cj
 ---
 
@@ -61,3 +62,8 @@ New ladder (#9908): e = Hopf, μ = σ₀⁴σ₁⁻¹, τ = Whitehead. Whitehead
 Coverage caveat: RᵃL results are for the punctured-torus BUNDLE of the monodromy (braid closure + axis). The
 closure of σ₀⁴σ₁⁻¹ alone destabilises to T(2,4), a torus link, volume 0. So "μ = R⁴L, a = 4" applies only if
 the lepton object is the bundle. Old μ = R²L has det B = 0 (a = 2). Still open: interior maximum.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

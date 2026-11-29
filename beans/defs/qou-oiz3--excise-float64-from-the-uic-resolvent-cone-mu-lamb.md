@@ -1,14 +1,14 @@
 ---
 # qou-oiz3
 title: excise float64 from the UIC resolvent cone (mu_lambda, s_*) -- owner directive 2026-09-12
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-12T20:47:33Z
-updated_at: 2026-11-27T14:18:40Z
+updated_at: 2026-11-29T10:26:43Z
 parent: qou-9nnz
 ---
 
@@ -599,3 +599,8 @@ The peel **pins** `c_2 = −1` and `c_3 = −2`, so the entire discrepancy lands
 **Defect 2 — found by the probe failing its own first version.** The witness's `commitSha` (`69f7ec22fef`) holds `c_4 = −1.14353678` while **HEAD** holds `−2.537865912`: it was re-committed after that sha was stamped, so `commitSha` does not identify the content at HEAD. AGENTS.md records this class for `scriptCommitSha`; it applies to `commitSha` too, and it is why a gate must baseline against **HEAD**, not the recorded sha. Asserted as a check so it cannot silently stop being true.
 
 **Attribution is NOT available, and saying so is part of the result.** The only commit this clone's log attributes to the upstream witness in the window is `806d5146227`, which **is** a shallow boundary (checked against `.git/shallow`), so the log is truncated there. The values are reliable — both read out of git — but which commit moved `Q_N1` cannot be determined here. **Do not quote `806d5146227` as the cause.**
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

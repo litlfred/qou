@@ -1,13 +1,13 @@
 ---
 # qou-kifs
 title: 'Kummer identity: corpus D := Lambda-sum is NOT the standard Bloch-Wigner (Im Li_2 + log|z|arg(1-z))'
-status: in-progress
+status: todo
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T19:20:00Z
-updated_at: 2026-11-23T20:54:33Z
+updated_at: 2026-11-29T10:26:22Z
 parent: qou-r9ih
 ---
 
@@ -117,3 +117,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 ## 2026-11-23 Merge Update (Rule 13a Guard)
 
 PR #9189 (`bdb0f07969a`) merged `BlochWignerLobachevskyLowerHalf.lean` (`D(z) = -Λ-sum(z̄)` for `Im z < 0`); kept open per bean body (`BlochWigner_lob` rename & geometric `H_4` factor).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

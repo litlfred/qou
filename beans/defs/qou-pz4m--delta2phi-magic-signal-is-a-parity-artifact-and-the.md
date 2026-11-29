@@ -1,13 +1,13 @@
 ---
 # qou-pz4m
 title: delta2-Phi magic signal is a parity artifact, and the K=10 table has no producer
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-10-04T15:14:49Z
+updated_at: 2026-11-29T10:26:14Z
 parent: qou-5vkl
 ---
 
@@ -104,3 +104,8 @@ Z-set ({2,8,20} vs {8,20,28}). At most one reading is right.
 3. The parity structure is worth a look on its own: `Phi` alternating with
    period 2 in Z is a real feature of the Hoefsmit weights and may be the
    pairing term, which *is* nuclear physics — just not magic numbers.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

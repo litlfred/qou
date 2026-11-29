@@ -1,11 +1,11 @@
 ---
 # qou-q3dc
 title: 'GAP: q-NS Part A needs the q-Clebsch-Gordan triad coefficients or a 3-complex DEC model'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-11-28T02:02:54Z
+updated_at: 2026-11-29T10:24:22Z
 parent: qou-pa7n
 ---
 
@@ -124,3 +124,8 @@ Not established: the link to nabla_q, any nonzero coupling, Part A. The bean sta
 
 
 2026-11-28 (triad thread): #9957 merged (83c8b371fe): q-Legendre Haar norms are positive over an ordered field, for q²>1 and for 0<q²<1. #9961 (open): cancelled form nf_eq_nfc; normalised squared raising coupling Rc defined at q=1; Rc 1 s = (s+1)²(s+2)⁴/((2s+3)(2s+4)²(2s+5)) ≥ (s+1)²/16. So the coupling is unbounded at q=1 but decays like q^{-4s} at fixed q>1, which is non-uniform as q→1⁺. Still open: a uniform neighbourhood statement, the 1/‖βδ‖² factor, Part A itself.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

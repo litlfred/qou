@@ -1,14 +1,14 @@
 ---
 # qou-aemx
 title: The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T16:32:49Z
-updated_at: 2026-11-27T14:18:25Z
+updated_at: 2026-11-29T10:24:33Z
 parent: qou-3l2l
 ---
 
@@ -421,3 +421,8 @@ own, labelled, until one is derived. Bean stays open.
 ## 2026-11-20T14:39:28Z W13 — owner asked "if derived+proved, update compute; if not, work on it"
 
 Form-B status for the default question: conditional + selected. Uses only q0 and Bring data (not circular), but H=[2]_q/(8pi) is 'empirical' in its own docstring; AlphaEmFixedPointNormalization carries codata_consistent as a field, no instance; the solver keeps the form with the smallest CODATA residual (alpha_em_4pi_fixed_point_solve.py:188); residual is +76 ppb at the q_2t pin. Not switched to default. Note: that witness compares against the Cs-recoil 137.035999084 (experimental_constants.py keeps it deliberately) — PR #8574 now names this in sm-params-gauge-couplings.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,15 +1,13 @@
 ---
 # qou-l6fz
 title: 'el8w tranche 5 (Watson uniqueness): brick1 Stirling UPPER bound n!<=e*sqrt(2pi n)(n/e)^n from factorial_isEquivalent_stirling; brick2 Gevrey1 remainder=>exp(-1/(sigma r)) decay; brick3 sector Phragmen-Lindelof uniqueness. Multi-session; NOT axiomatizable (anti-laundering). Mathlib lacks the upper Stirling bound.'
-status: in-progress
-pr: 8230
-updated_at: 2026-11-21T12:40:00Z
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-13T00:31:38Z
-updated_at: 2026-10-04T15:12:27Z
+updated_at: 2026-11-29T10:25:01Z
 parent: qou-frzo
 ---
 
@@ -27,3 +25,8 @@ Was in-progress with no bean update since 2026-07-13 and no main commit naming i
 ## 2026-11-21T12:40:00Z — alien-calculus drain (thread "Build the q-native alien calculus")
 
 **Status of the three bricks on main 2ae54ab401 (re-verified lean-direct exit 0, standard axioms):** brick 1 `QOU.Mathlib.Borel.factorial_le_stirling_upper` (n! ≤ e√n(n/e)ⁿ, sharper than the √(2πn) form in the title) DONE; brick 2 `gevrey1_remainder_expDecay` DONE; brick 3 partly: `watson_uniqueness_rhp_open` needs decay exp(−b xˢ) with s > 1 STRICTLY along the real axis, and `watson_uniqueness_sector` transports it to sectors. A Gevrey-1 remainder gives s = 1 in the 1/r variable, so the classical Watson case (opening > π, s = 1) is NOT closed by these. Leaving open for that gap. Batch PR #8230 (W4: NEEDS-REWORK, lean-direct FAIL) does not close it. Superseded-premise check: none.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,13 @@
 ---
 # qou-onfk
 title: 'Promote bond saturation to a model parameter: f(type, coordination) as the natural relaxation'
-status: in-progress
-pr: 8295
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T06:48:03Z
-updated_at: 2026-10-04T15:22:14Z
+updated_at: 2026-11-29T10:24:04Z
 parent: qou-v2om
 ---
 
@@ -65,3 +64,8 @@ it is taken, it must be taken with that stated, and the derivation owed.
       That is a hard ceiling on what this bean can deliver and it should be
       stated before any effort goes in.
 - [ ] Derive the saturation, or concede it is fitted.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,7 +1,7 @@
 ---
 # qou-ct0m
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - hyperbolic-geometry
     - 3-manifolds
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T10:25:10Z
 parent: qou-dxbw
 ---
 
@@ -68,3 +68,8 @@ parent: qou-dxbw
 - **Holder:** ws3-l2-physics (`d24ec6e1`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`
 - **Branch:** `claude/drain-ct0m-hurwitz-84-triangle-groups-20261128`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

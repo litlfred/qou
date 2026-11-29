@@ -1,18 +1,18 @@
 ---
 # qou-wkcj
 title: 'Convention-D chirality remark + corner sl2 persistence (n>=4): exclusive at n=4 only, weighted [3]_q:1'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
     - chirality
     - weak
+created_at: 2026-11-15T10:30:00Z
+updated_at: 2026-11-29T10:25:26Z
 parent: qou-qs0e
 blocking:
     - qou-hlx7
-created_at: 2026-11-15T10:30:00Z
-updated_at: 2026-11-15T10:30:00Z
 ---
 
 Owner decisions relayed 2026-11-15 by coordinator session_01M5GA1LmsEf8tSMxFjMkmnn after #7855 merged:
@@ -55,3 +55,8 @@ the 16 names rem:convention-d-chirality-side (its interprets/uses/cites all reso
 are pre-existing (unresolved cites faddeev1996/manuscript/bokut1978/milnor1950, unlisted blocks,
 deferred simulators, one missing Lean decl). The earlier attempt filled the disk via the
 folio-assistant clone; re-run with a disk guard succeeded at 14 GB free.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,7 +1,7 @@
 ---
 # qou-supr
 title: 'The QA sidecar has no supersession mechanism: 28 criterion-slots carry two contradictory verdicts on identical source'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - qa-sidecar
 created_at: 2026-08-22T07:30:00Z
-updated_at: 2026-10-04T15:24:59Z
+updated_at: 2026-11-29T10:25:57Z
 parent: qou-5vkl
 ---
 
@@ -184,3 +184,8 @@ capability limit: 28 edits to other agents' verdicts should be applied
 deliberately — by extending the checker with a `--resolve` mode that drops the
 un-noted default, or by whoever owns the axis — not as a side effect of an
 audit that happened to notice them.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

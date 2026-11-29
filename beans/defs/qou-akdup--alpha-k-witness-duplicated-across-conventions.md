@@ -1,13 +1,13 @@
 ---
 # qou-akdup
 title: alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-10-04T15:16:19Z
+updated_at: 2026-11-29T10:25:03Z
 parent: qou-5vkl
 ---
 
@@ -122,3 +122,8 @@ read is not a drive-by, and the four are the last of tier C precisely because
 they need this decision rather than more authoring.
 
 In-progress in Round 100 PR litlfred/qou#8447.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

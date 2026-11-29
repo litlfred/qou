@@ -1,11 +1,11 @@
 ---
 # qou-mi15
 title: 'GAP: m_qclt_approx fails its own assertion after refresh'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-24T20:49:37Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-11-29T10:24:01Z
 parent: qou-10v9
 ---
 
@@ -40,3 +40,8 @@ B_qCLT_fac_chain_within_1p25x_T_3He restored to 0.25 and now FAILS (1.5002). Bot
 
 ## 2026-11-25T10:14:12Z — diagnosis moved to an INTERACTIVE child session (owner directive)
 Interactive research session: session_01EucfRoGm8awMWkCqgZi628 (title 'qou-mi15: A=3 binding 1.5x vs 1.25x gap — diagnosis'). The owner can steer it directly.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

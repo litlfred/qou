@@ -1,13 +1,13 @@
 ---
 # qou-g94g
 title: 'per_irrep_pole_atom_crystal: pole_u off by exactly one at the first atom'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:15:38Z
-updated_at: 2026-11-16T19:43:00Z
+updated_at: 2026-11-29T10:26:18Z
 parent: qou-trd0
 ---
 
@@ -117,3 +117,8 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
   - Confirmed the 2026-09-07 updates (`measured_law_fit` `16Z + 20N + 2` vs `18Z + 21N + 1` with gap `2Z + N - 1`, `n=15, 18` `KeyError` diagnostics, and string-formatted `elapsed_sec` / `computed`) are live on `main`.
   - Added `--self-test` / `--selftest` to `computations/per_irrep_pole_atom_crystal.py` verifying proton (`pole_u = 18` vs `19`) and deuteron (`pole_u = 38` vs `40`) without overwriting the witness.
 - **Status:** Kept `in-progress` pending PR #8152 merge and owner decision on the `16Z + 20N + 2` vs `18Z + 21N + 1` convention.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

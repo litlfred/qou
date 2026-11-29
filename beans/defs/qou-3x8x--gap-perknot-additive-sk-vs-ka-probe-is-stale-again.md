@@ -1,13 +1,13 @@
 ---
 # qou-3x8x
 title: 'GAP: perknot-additive-sk-vs-kA probe is stale against a 31x upstream move, and its verdict prose hardcodes the OLD numbers'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T06:05:43Z
-updated_at: 2026-10-04T15:20:17Z
+updated_at: 2026-11-29T10:26:48Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,8 @@ Fixing the hardcoded literals to interpolate the computed values falls under the
 **Not** in scope here, and left for the owner: whether the ⁴He `mu_ext_target` of 290 is itself right. It is 31× its previous value and 43× the next-largest isotope, which is a large enough discontinuity that it deserves its own look; this bean does not assume either value is correct, only that the consumer and the upstream disagree.
 
 - **Round 94 (`litlfred/qou#8424`)**: Advanced in `feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1` (Commit 1 `c1698951b30460bb111c1e97552482f0b0622bd0`, Commit 2 `5a166eac86b999ab31c9bdd39f5908e1c848e122`, probe sha256 `1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

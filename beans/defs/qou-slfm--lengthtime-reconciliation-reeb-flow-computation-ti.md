@@ -1,13 +1,13 @@
 ---
 # qou-slfm
 title: Length/Time Reconciliation (Reeb Flow, Computation Time, E = m c_q^2, L_cal) & Bekenstein-Hawking Entropy via Light-Cone (LCQ) Approach
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
     - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-11-24T21:22:50Z
+updated_at: 2026-11-29T10:23:46Z
 parent: qou-s028
 ---
 
@@ -37,3 +37,8 @@ Backing branch origin/claude/reeb-length-time-bh-lcq-20261123 last commit 9fda5b
 
 ## 2026-11-24T21:22:50Z — takeover result
 All 5 commits of the old branch are already on main (the Lean file was moved to QOU/Core/ReebLengthTimeAndLightConeEntropy.lean by 559a7210bf5, the reservoir refactor), so there was no code to carry over. Follow-up: PR #9402 (draft) adds QOU/Core/ReebHamiltonianChartBridge.lean, which identifies causalSpeed/planckTick/categoricalEnergy with 1e8db432857's lightconeSpeed/planckTickChart and with worldlineEnergy at rest. The bean stays in-progress because the conjecture LCQHorizonPunctureAreaConjecture is still open (Rule 13a).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

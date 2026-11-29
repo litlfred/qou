@@ -1,14 +1,14 @@
 ---
 # qou-pdix
 title: 'GAP: derive the Q_beta ladder eigenphase alpha (S1 blocker) — carrier is vacuous, exact-bridge route refuted'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2026-11-27T14:18:40Z
+updated_at: 2026-11-29T10:25:04Z
 parent: qou-avtq
 ---
 
@@ -3443,3 +3443,8 @@ Mirror projection alpha_D - h^2/4: algebra proved (LadderPhaseMirrorCovariance.l
 - On the scored V³ base (0.325433928735 MeV, conditional on C1-C3), the D rungs recover −0.0083 %. Closing the gap would need a uniform |c| ≥ 7982.
 - The cosh and GPMT levers of the bridge probe (48f446490c) do NOT close the gap on V³. cosh(6 ln q) gives F = 2.00. The full twist inserted into the trace gives F = 1.86. GPMT adds exactly 0, because the weight spaces carry no (1³) block. On nuc11 the full-twist insertion is ×1.7427, not cosh 6u. Scope (a). Audit: docs/audits/2026-11-21-cosh-gpmt-levers-audit.md.
 - Still open: on the ruled base no derived object supplies a factor above 1. This bean stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

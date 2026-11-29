@@ -1,10 +1,11 @@
 ---
 # qou-9634
 title: 'GAP: Lean n-strand Drinfeld–Kohno (KZ holonomy on Conf_n = Jimbo R-matrix)'
-status: in-progress
+status: todo
 type: task
+priority: normal
 created_at: 2026-10-11T06:39:25Z
-updated_at: 2026-11-16T18:30:00Z
+updated_at: 2026-11-29T10:24:22Z
 parent: qou-ywyq
 ---
 
@@ -48,3 +49,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
     2. `heckeIdempotentPlus`, `heckeIdempotentMinus`, and `heckeIdempotent_sum_eq_one`: explicit rational spectral projectors in $(q, q^{-1})$ outside $q + q^{-1} = 0$.
     3. `IntertwinedAt` (`intertwinedAt_refl`, `intertwinedAt_symm`, `intertwinedAt_trans`) and `intertwinedAt_reanchor`: re-anchoring simultaneous generator conjugacy from the classical base point $p_0$ ($q = 1$) to any generic real pin $p_{\mathrm{pin}} \in S$ ($q_0 > 1$), plus concrete non-vacuity witness `non_vacuity_unrescaled_perm_fails_heckeQuad`.
 - Kept at `status: in-progress` pending PR merge and owner review.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

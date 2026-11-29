@@ -1,13 +1,13 @@
 ---
 # qou-loqn
 title: 'Impact analysis: catalogue all bare_mass / intrinsic_mass occurrences needing change'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T19:09:25Z
-updated_at: 2026-11-16T19:07:00Z
+updated_at: 2026-11-29T10:25:11Z
 parent: qou-wp3h
 ---
 
@@ -53,3 +53,8 @@ Scanned `origin/main` (`dc12b128ccc4bb1cccf496d04e3d548db0c4501a`) across `folio
   - `folio/quantum-observable-universe/observations/electron-immortality.md:22`
   - `computations/deuteron_from_scratch_ledger.py:169,579`, `computations/knot-particle-generation.py:148,154,327`, `computations/DERIVATION-STATUS.md:308`
   - Note: `folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md:36` uses `"bare mass number $A$"` (standard nuclear physics nucleon count $A$, not bare mass — keep).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

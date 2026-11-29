@@ -1,13 +1,13 @@
 ---
 # qou-jvua
 title: 'BUILD: differential k-forms on a manifold as ContMDiffSection of the alternating bundle — Mathlib has them on normed spaces only'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:07:55Z
-updated_at: 2026-11-20T21:35:13Z
+updated_at: 2026-11-29T10:25:14Z
 parent: qou-c8p8
 ---
 
@@ -74,3 +74,8 @@ Proved, sorry-free: `extDeriv_pullback` (naturality d∘φ* = φ*∘d for C² ma
 ## 2026-11-20 — tranche 2 (PR #8678)
 
 `ManifoldForm.extDeriv` (global, chart-wise), `inChart_extDeriv`, `extDeriv_extDeriv` (d∘d = 0 for C² forms, boundaryless), `IsSmoothForm.extDeriv`, linearity, `extDeriv_modelSpace`. Sorry-free. STILL NOT BUILT: alternating-form vector bundle / ContMDiff sections; pullback along maps M → N; wedge, integration, Stokes; boundary. Bean stays open for the bundle.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

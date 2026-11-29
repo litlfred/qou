@@ -1,7 +1,7 @@
 ---
 # qou-ltwg
 title: 'M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - hecke-algebra
     - representation-theory
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T10:26:42Z
 parent: qou-dxbw
 ---
 
@@ -102,3 +102,8 @@ already had it. What was open was arbitrary z; closed in PR #8689 (see qou-uer7)
 - **Holder:** ws16-stalled-prs (`292fbece`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws16-stalled-prs`
 - **Branch:** `claude/drain-ltwg-general-n-ocneanu-markov-trace-20261128`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

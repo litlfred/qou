@@ -1,11 +1,11 @@
 ---
 # qou-kdh5
 title: 'GAP: Peter–Weyl step 3 — Haar biorthogonality of L-eigenbases on dual components (Lean)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T23:10:57Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-11-29T10:23:43Z
 parent: qou-rtxm
 ---
 
@@ -16,3 +16,8 @@ MEASURED (exact sympy, PBW model, eigenvectors n,n' <= 3, (a,m) in {(1,0),(1,1),
 Not established: any Lean proof. Candidate route: h o X± = 0 (q_ns_haar_field_invariance_full) gives twisted integration by parts h(x L y) = h(L' x y) with L' ~ X₋X₊; on each torus weight X₊X₋ - q^2 X₋X₊ is a scalar [n]_{q^-2} (checked in model, not formalized), so L' is affine in L and shares its eigenbases. Then distinct cdiag eigenvalues give orthogonality via cdiag_injective. Algebraic, no empirical values.
 
 2026-11-27: PR #9829 proves Haar biorthogonality (n != n') for both dual pairs (alpha^a beta^m <-> delta^a gamma^m, alpha^a gamma^m <-> delta^a beta^m), sorry-free, via h(x L y) = h((L x - S x) R^2 y). Still open: diagonal h(x_n y_n) != 0 (sympy-checked a,m,n<=3 only) and assembly of quadrants into one Peter-Weyl decomposition.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

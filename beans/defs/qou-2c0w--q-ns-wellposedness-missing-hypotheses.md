@@ -1,13 +1,13 @@
 ---
 # qou-2c0w
 title: q ns wellposedness missing hypotheses
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T00:00:00Z
-updated_at: 2026-11-27T17:50:00Z
+updated_at: 2026-11-29T10:26:24Z
 parent: qou-uot9
 ---
 
@@ -39,3 +39,8 @@ PR #8225 was closed unmerged on 2026-11-22 as superseded, on the owner's decisio
 ## 2026-11-27: stale `pr: 8225` front-matter removed
 
 Removed `pr: 8225` (closed unmerged 2026-11-22). Status unchanged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

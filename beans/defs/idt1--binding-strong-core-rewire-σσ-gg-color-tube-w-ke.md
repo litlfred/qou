@@ -1,14 +1,14 @@
 ---
 # idt1
 title: 'Binding strong-core rewire: σ/σ⁻¹ → gg color-tube W (keystone-gated, 754x step 5b)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-06-30T23:51:28Z
-updated_at: 2026-10-04T15:16:42Z
+updated_at: 2026-11-29T10:26:47Z
 parent: qou-v2om
 ---
 
@@ -41,3 +41,8 @@ charge-symmetric core using the full **9-channel color-tube weight `W_{c₁c₂}
 - `docs/coordination/s5-so3-keystone.md` §"Binding-side test routed in"
 
 - **Round 90 (`https://github.com/litlfred/qou/pull/8410`, head `507a878f2b14ab11470e7af5019207b486d15e86`)**: Formalized theorem + 80-dps witness (`status: in-progress`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

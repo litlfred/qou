@@ -1,13 +1,13 @@
 ---
 # qou-085a
 title: 'covariance_kernel_conjecture: general k open; proved k<=8 in Lean'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T10:50:58Z
-updated_at: 2026-11-21T12:20:00Z
+updated_at: 2026-11-29T10:24:39Z
 parent: qou-m6dn
 ---
 
@@ -59,3 +59,8 @@ research-level.
 Conjecture unchanged, open.
 
 Premise check vs `docs/coordination/owner-rulings.md` (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise. kernelValue is pure S_k combinatorics (Plancherel, contents), independent of q, photon, trace convention or any fitted value.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

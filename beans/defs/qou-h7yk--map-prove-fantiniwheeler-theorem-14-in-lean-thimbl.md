@@ -1,15 +1,13 @@
 ---
 # qou-h7yk
 title: 'MAP: prove Fantini–Wheeler Theorem 1.4 in Lean (thimble→state-integral + Borel–Laplace summability + tail-algorithm termination) — the premise discharging [BorelSummableToStateIntegral]'
-status: in-progress
-pr: 8235
-updated_at: 2026-11-17T06:55:36Z
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T19:19:59Z
-updated_at: 2026-10-04T15:21:27Z
+updated_at: 2026-11-29T10:25:17Z
 parent: qou-frzo
 ---
 
@@ -88,3 +86,8 @@ these and call it "proved" (AGENTS.md §"Axiomatization is NOT a Proof").
 - **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8235` at `83fd5b4cb41e61d75f72ddd82bda505e34bd92f4`).
 - **Lean Formalization**: `QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.fantini_wheeler_thimble_state_integral_decomposition_balance` (Conjugate Lefschetz-thimble state-integral decomposition with terminating tail algorithm cancels Stokes ambiguity delta identically.)
 - **80-dps Witness**: `computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json` (`scriptHash: e55db77fb2bb`, `scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

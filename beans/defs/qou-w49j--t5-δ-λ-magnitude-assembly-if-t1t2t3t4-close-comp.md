@@ -1,13 +1,13 @@
 ---
 # qou-w49j
 title: 'T5: Δ_λ magnitude assembly — if T1+T2+T3+T4 close, compose the chain braid→cusp→(m,ℓ)→A_ω→S→Δ_λ'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-27T14:57:31Z
-updated_at: 2026-10-04T15:24:48Z
+updated_at: 2026-11-29T10:25:09Z
 parent: qou-v2om
 ---
 
@@ -22,3 +22,7 @@ parent: qou-v2om
   - Witness: `computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.witness.json` (Commit 2 / HEAD: `687a015fcc42c84733dfecead6ca9f6e13e3d31d`, `allPassed = true`, `rawFloatCount = 0`).
 - **PR**: `litlfred/qou#8360` (`feat/qou-b9cj-w49j-wjw8-wuxx-wy2h-xs2c`).
 
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-l1gv
 title: 'GAP: alpha* is 14.7% stale in the corpus and its determining producer cannot run'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T13:05:13Z
-updated_at: 2026-10-04T15:19:42Z
+updated_at: 2026-11-29T10:24:59Z
 parent: qou-5vkl
 ---
 
@@ -277,3 +277,8 @@ the `beans update` argument was eaten by shell command substitution — the run
 printed "z_m: command not found" and substituted empty output. Restored, and
 recorded because a silently truncated sentence in a bean is exactly the kind of
 thing a later reader takes at face value.)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

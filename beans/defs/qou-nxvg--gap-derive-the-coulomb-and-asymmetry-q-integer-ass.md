@@ -1,15 +1,14 @@
 ---
 # qou-nxvg
 title: 'GAP: derive the Coulomb and asymmetry q-integer assignments lambda_C = (q - 1/q)[6]_q m_e and a_asym = 3[2]_q[7]_q m_e'
-status: in-progress
-pr: 8185
+status: todo
 type: task
 priority: normal
 tags:
     - 8f-decide
     - no-fitting
 created_at: 2026-10-11T06:45:00Z
-updated_at: 2026-10-11T07:30:00Z
+updated_at: 2026-11-29T10:26:04Z
 parent: qou-8lxd
 ---
 
@@ -153,3 +152,8 @@ Its proof asserts the k = 5 scale and cites agreement with a fitted 68.9 MeV.
 - [x] Formalized non-vacuous Lean 4 theorems (`0` `sorry`, `0` vacuity advisories across all 6 static audits) in `folio/quantum-observable-universe/lean/QOU/Eightfold/ColourConjugationGMODeviationAndAsymmetry.lean` and wired into `QOU.lean`.
 - [x] Added 50-dps `mpmath` probe `computations/probes/colour_conjugation_gmo_deviation_and_asymmetry_probe.py` and 2-commit stamped witness `computations/probes/colour-conjugation-gmo-deviation-and-asymmetry.witness.json` (`scriptCommitSha: dc490df3193b70802e4608a98cc9402380f4dbcd`, `HEAD: ea791bb906663eb37105b3486abd6e07818699ed`).
 - [x] Opened `litlfred/qou#8185` (status kept at `in-progress` per no-unilateral-closure policy).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

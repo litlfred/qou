@@ -1,13 +1,13 @@
 ---
 # qou-7zff
 title: 'GAP: canonical_tr_m_via_rust REPO_ROOT was off by one — the canonical tr_M was never computed'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T17:53:15Z
-updated_at: 2026-11-16T19:29:47Z
+updated_at: 2026-11-29T10:24:21Z
 parent: qou-trd0
 ---
 
@@ -155,3 +155,8 @@ canonical", and this note does not claim it is.
 
 - Added `--self-test` to `computations/canonical_tr_m_via_rust.py` locking in `REPO_ROOT == HERE.parent`, `(REPO_ROOT / 'tools' / 'hecke-engine' / 'Cargo.toml').is_file()`, and `canonical_word_for(1, 0)` / `canonical_word_for(1, 1)` wire-format encoding.
 - PR: https://github.com/litlfred/qou/pull/8170 (`8b83507c7e14547848b5b991bdd3396fc7f3a703`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

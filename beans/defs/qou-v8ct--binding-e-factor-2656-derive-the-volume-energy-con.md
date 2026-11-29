@@ -1,13 +1,13 @@
 ---
 # qou-v8ct
 title: 'Binding E₀ factor 2.656: derive the volume-energy conversion without routing through m_e, or show the residual belongs to the bond factors (decision-frame avenue 1; queued, not dispatched)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:27:14Z
-updated_at: 2026-10-04T15:12:00Z
+updated_at: 2026-11-29T10:26:26Z
 parent: qou-v2om
 ---
 
@@ -132,3 +132,8 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
 ## Round 69 Formalization Progress (PR #8293)
 - Formalized `QOU.Hecke.BindingScaleCandidates.fPP_div_fNN_eq_pow_four` (sorry-free, 0 advisories across all 6 static vacuity audits).
 - Verified at 80-dps `mpmath` (`computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py`, `scriptHash: ae187b673714`, Commit 1 `9b139cda51963d9af6817b576a80c90bb2f74d00`, Commit 2 / Witness `474ee8c61ef5b687f244b6a129aeb23ef9956372`, PR `litlfred/qou#8293`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

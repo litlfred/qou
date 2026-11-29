@@ -1,13 +1,13 @@
 ---
 # qou-hlbx
 title: 'Formalize-first: LR-pushforward of the free composite, entangled deviation determines the binding, substrate-phase recursion class'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-16T01:38:59Z
-updated_at: 2026-10-04T15:12:39Z
+updated_at: 2026-11-29T10:25:15Z
 parent: qou-v2om
 ---
 
@@ -26,3 +26,8 @@ Was in-progress with no bean update since 2026-09-16 and no main commit naming i
 - **PR**: [`litlfred/qou#8267`](https://github.com/litlfred/qou/pull/8267) (branch `feat/round65-radical-branching-bond-habiro-cusp-43c1`, Commit 1 `20143712c434683951cbe6f568953fd4a98454bc`, Commit 2 / Head `1ee46ede72413597113d706dd733554a25e327d5`).
 - **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/MassTheory/BranchingPushforwardMultiplicativity.lean (`trM_eq_tensor₃_add_weighted_deviation`, `weighted_deviation₃_eq_of_trM_eq_mul`)` (0 sorry, 0 findings across all 6 static vacuity audits).
 - **80-dps Witness**: `computations/probes/radical_branching_bond_habiro_cusp_probe.py` (`scriptHash: 949a90321cd5`) + `test/results/witnesses/radical-branching-bond-habiro-cusp.witness.json` (`allPassed: true`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

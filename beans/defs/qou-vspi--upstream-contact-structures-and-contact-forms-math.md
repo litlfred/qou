@@ -1,13 +1,13 @@
 ---
 # qou-vspi
 title: 'UPSTREAM: contact structures and contact forms — Mathlib has none (measured 0 across five probes); blocked on manifold k-forms'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:08:08Z
-updated_at: 2026-11-20T21:43:42Z
+updated_at: 2026-11-29T10:24:41Z
 parent: qou-c8p8
 ---
 
@@ -62,3 +62,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8320, closed o
 ## 2026-11-20 — first tranche (PR #8678): `QOU/Mathlib/ContactForms.lean`
 
 Sorry-free: `wedge12` (1∧2 → continuous alternating 3-form), `IsContactFormOn` (α∧dα ≠ 0 via Mathlib `extDeriv`), `alphaStd_isContact` (dz − y dx, α∧dα = det), `dzConst_not_contact`, `finrank_contactPlane` (ker α has finrank 2 in dim 3). NOT built: general k∧l wedge / (dα)^n for n ≥ 2; manifold level (ManifoldForms now exists on the same PR); Reeb, Darboux. Upstreaming to Mathlib not attempted.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

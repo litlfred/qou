@@ -1,13 +1,13 @@
 ---
 # qou-fq0f
 title: 'Convention D is Wenzl level r=2 exactly: the row cap the closure block argues against'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:24:30Z
-updated_at: 2026-11-16T19:27:00Z
+updated_at: 2026-11-29T10:26:50Z
 parent: qou-rtxm
 ---
 
@@ -254,3 +254,8 @@ Tracked under carriers M6 and M8 of epic `qou-d8c7` "Mass endomorphism" (issue l
 - Formalized `wenzlLevelRTwoResidual`, `conventionD_wenzl_level_two_residual_eq_one`, `conventionD_wenzl_level_two_identity`, `threeRowFactor`, and `conventionD_three_row_factor_vanishes` in `folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDFrobeniusMarkovTower.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).
 - Commit: `246ab0f17af473b433e680ddc0223712e5c0d13c` | PR: `https://github.com/litlfred/qou/pull/8166`
 - Kept at `status: in-progress` per merge-manager protocol.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

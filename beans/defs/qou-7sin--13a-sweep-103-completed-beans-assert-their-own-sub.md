@@ -1,13 +1,13 @@
 ---
 # qou-7sin
 title: '13a sweep: 103 completed beans assert their own subject is still open (candidates, NOT a violation count)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:13:32Z
-updated_at: 2026-10-10T14:48:42Z
+updated_at: 2026-11-29T10:23:21Z
 parent: qou-5vkl
 ---
 
@@ -158,3 +158,8 @@ witness. Re-closed, with the evidence appended there. The discriminator should r
 these beans are append-only ledgers and supersession is always by a later section.
 
 - **Round 96 (`litlfred/qou#8428`)**: Advanced in `feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1` (Commit 1 `22d991a251c6bf1bcf86f7ea08f935c2c280b7b3`, Commit 2 `391eb320415cc99c2e005cd0ffab67710cb6bc1d`, probe sha256 `94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

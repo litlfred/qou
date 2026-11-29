@@ -1,15 +1,13 @@
 ---
 # qou-gkco
 title: 'Add the missing Mathlib: complex dilogarithm (continuation + reflection + inversion), upstreamable'
-status: in-progress
-pr: 8233
-updated_at: 2026-11-22T22:50:00Z
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-06T22:48:21Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-29T10:26:44Z
 parent: qou-r9ih
 ---
 
@@ -377,3 +375,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **RESCOPE.** continuation landed (cLiTwoExt on ℂ∖[1,∞), MathlibExt/ComplexDilogarithm*.lean) and Rogers inversion (cRogersL_add_inv, ComplexRogersDilog.lean:229). Corrected question: reflection off the disc + upstream packaging.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

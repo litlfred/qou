@@ -1,13 +1,13 @@
 ---
 # qou-ewc4
 title: 'GAP: LieValuedStokes + NonAbelianStokes are self-certifying carriers (Prop field + its own witness)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T17:00:30Z
-updated_at: 2026-11-23T20:54:33Z
+updated_at: 2026-11-29T10:23:26Z
 parent: qou-6qbv
 ---
 
@@ -116,3 +116,8 @@ Lie-algebra-valued 1-forms on a normed space).
 ## 2026-11-23 Merge Update (Rule 13a Guard)
 
 PR #9191 (`b52f24ae74`) merged Group 8 `non_abelian_stokes.lean` & `stokes_holonomy_surface_ordering.lean`; kept open per Rule 13a (`LieValuedStokes` / `NonAbelianStokes` non-degenerate model remains open).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-960k
 title: Quantum Teichmuller is held in 35 library dirs and used in ZERO content blocks
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:54Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T10:26:38Z
 parent: qou-mub3
 ---
 
@@ -58,3 +58,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8434, closed o
 - **Holder:** ws17-oa-exp-tangent (`5dae88fc`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws17-oa-exp-tangent`
 - **Branch:** `claude/drain-960k-quantum-teichmuller-higher-rank-gluing-20261128`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

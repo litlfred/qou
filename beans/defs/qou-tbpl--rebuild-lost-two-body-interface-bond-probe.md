@@ -1,15 +1,15 @@
 ---
 # qou-tbpl
 title: Rebuild the lost two_body_interface_bond_probe (committed 0-byte in 079fd5e51b)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - compute
     - provenance
-parent: qou-v2om
 created_at: 2026-10-13T14:10:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-29T10:24:19Z
+parent: qou-v2om
 ---
 
 Owner ruling 2026-10-13 (option 1, "delete + bean"): the producer
@@ -43,3 +43,8 @@ finding to report, not a bug to fit away.
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-v2om`: old parent `qou-ales` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

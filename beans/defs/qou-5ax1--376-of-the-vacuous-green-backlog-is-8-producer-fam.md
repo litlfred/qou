@@ -1,13 +1,13 @@
 ---
 # qou-5ax1
 title: 37.6% of the vacuous-green backlog is 8 producer families, not 423 problems
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:35:45Z
-updated_at: 2026-10-04T15:16:04Z
+updated_at: 2026-11-29T10:25:38Z
 parent: qou-5vkl
 ---
 
@@ -119,3 +119,8 @@ has anything falsifiable to assert. Only reading the source establishes that, an
 the largest row is exactly where that shortcut costs the most.
 
 - **Round 95 (`litlfred/qou#8426`)**: Advanced in `feat/round95-layout-lowerbound-bondrule-maxcontact-simplex-43c1` (Commit 1 `d482ea2750e00fbd6e9e74457e935101b2f8b093`, Commit 2 `8ed5dd0ff69b4804c5e40f393e7c9157a2067a42`, probe sha256 `8b786124c3dfda15d0d1672a05f3bc16f486d17a5f41250533162305ad901679`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

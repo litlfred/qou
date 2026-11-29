@@ -1,15 +1,20 @@
 ---
 # qou-j0kz
 title: 'OPEN PATH (P-vs-NP faithfulness leg): the chi(A) residue = the wall. PNeqNpEquivalence still sorry (faithfulness leg); separation_of_residue_nonzero is the modus-tollens skeleton needing (hequiv faithfulness) + (hres residue nonzero). Gated by algebrization (Aaronson-Wigderson): residue must be a genuinely non-algebraic cohomological invariant, not polynomial data. THE Millennium wall -- do not fabricate the instance.'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T20:37:26Z
-updated_at: 2026-10-04T15:21:47Z
+updated_at: 2026-11-29T10:24:49Z
 parent: b9cj
 ---
 
 ## Round 73 Progress (PR #8503)
 - De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8503` (C1 `7012166c0cf66b2883aa7183a77bd000b539ef13`, C2 `d9fae15d67f0d833c14c2b32b05fb5476e3d714f`, 80-dps mpmath witness verified, 0 static audit findings).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

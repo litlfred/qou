@@ -1,11 +1,11 @@
 ---
 # qou-3fdg
 title: 'Constructive: rational Drinfeld associator existence (Bar-Natan descent, then algebraic obstruction)'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 created_at: 2026-11-27T17:52:55Z
-updated_at: 2026-11-27T23:10:26Z
+updated_at: 2026-11-29T10:24:38Z
 parent: qou-dk7p
 ---
 
@@ -187,3 +187,8 @@ Proved, sorry-free (RationalAssociator/FurushoReduction.lean):
 - assocU4_of_pentagon / assocU4_iff_pentagon: assume GroupLikeKAssociatorTower and PentagonHexagonLie d for every d >= 3. Then a group-like Phi that is an associator mod degree 3 and satisfies the pentagon in U4 N is an associator in U4 N.
 Open: PentagonHexagonLie d for d >= 3, stated as a Prop. It is the Lie form of Furusho's theorem. By hand computation it fails at d=2 (h=[A,B]).
 NOT achieved: GroupLikeKAssociatorTower is not reduced to a pentagon-only tower, because each degree step compares against a K-associator taken from that tower. Audit §17i. Bean stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

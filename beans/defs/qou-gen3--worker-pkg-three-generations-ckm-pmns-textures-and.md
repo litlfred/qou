@@ -1,11 +1,11 @@
 ---
 # qou-gen3
 title: 'SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, & Satellite Tau Carrier'
-status: in-progress
+status: todo
 type: feature
 priority: high
 created_at: 2026-11-23T20:06:00Z
-updated_at: 2026-11-24T02:18:47Z
+updated_at: 2026-11-29T10:24:19Z
 parent: qou-sm8w
 ---
 
@@ -26,3 +26,8 @@ parent: qou-sm8w
   - Honest hits & misses: `PMNS-P1b` gives `sin^2(theta_13) = h^2/2 = 0.021853` (`-0.67%`), `sin^2(theta_12) = 0.297722` (`-3.02%`), `sin^2(theta_23) = 0.488829` (`-10.47%`); `CKM-C1a` gives `|V_us|` `-6.79%`, `|V_cb|` `+3.57%`, `|V_ub|` `-23.81%`, `J_CP` `-17.25%`; all parameter-free satellite `T(2,7)--4_1` and bare `5_2` / `T(2,7)` `tau/e` candidates miss CODATA `3477.23` (closest bare `Vol(5_2)/hbar_{q_0}^3 = 2907.49` at `-16.39%`, cabled Alexander ratio `2390.74` at `-31.25%`, `H_6(q_0)` cabled Markov bend `1.01703` vs observed `12.2952`), leaving `m_tau` and unconditional chiral selection open.
 
 Follow-up Gap 3 primary derivation (qou-hlea) staged at ff3ae6c8158 on origin/claude/gap3-ngen3-bring-prym-riemann-roch-20261123.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-48is
 title: 'GAP: the canonical cross-species nucleon ordering p...pn...n is an unlicensed choice and tr_M depends on it by O(10%) for A>=3'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T04:34:20Z
-updated_at: 2026-11-17T07:34:00Z
+updated_at: 2026-11-29T10:25:51Z
 parent: qou-v2om
 ---
 
@@ -422,3 +422,8 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
 
 ## Round 63 Update (PR #8257)
 - Formalized in PR https://github.com/litlfred/qou/pull/8257 (head `18cf0bc120a9baf3be0677bec0817855b4de7a7a`, Commit 1 `2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca`, `scriptHash: 1bf530249a70`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

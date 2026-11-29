@@ -1,11 +1,11 @@
 ---
 # qou-mba8
 title: Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-23T20:04:00Z
-updated_at: 2026-11-24T08:06:18Z
+updated_at: 2026-11-29T10:25:53Z
 parent: qou-s028
 blocked_by:
     - qou-qzvs
@@ -41,3 +41,8 @@ Once the in-flight derivation wave (`qou-qzvs`, `qou-udad`, `qou-h6ef`, `qou-5lc
    - Present 3-4 concrete structural options (e.g., compact 5-page QOU-Delta Annex organized by `L_0..L_4` + Witness Verification vs. folding into Ch. 12/13 and retiring `app:mass-binding-algorithms` vs. unified Computational Specification Appendix merging `MBA` + `NF-witnesses`), with exact line/page savings, cross-reference blast radius, and uniform Input/Output/Complexity/Precision algorithm templates.
 
 Read-only audit & 6-part AskUserQuestion options brief completed on origin/claude/annex-mba-consolidation-options-20261123 (196f34d7152); caught ram1991 & hoefsmit1974 DOI/author bugs.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

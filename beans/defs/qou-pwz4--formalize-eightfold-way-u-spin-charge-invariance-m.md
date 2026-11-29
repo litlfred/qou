@@ -1,11 +1,11 @@
 ---
 # qou-pwz4
 title: Formalize Eightfold Way U-Spin Charge Invariance, Microscopic Coleman-Glashow Borromean V3 QED Identity, & Lambda-Sigma0 e_{(2,1)} Sub-Projector Resolution
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-18T22:15:53Z
-updated_at: 2026-11-23T23:06:44Z
+updated_at: 2026-11-29T10:25:13Z
 parent: qou-rgj8
 ---
 
@@ -21,3 +21,8 @@ Formalize QOU/Eightfold/USpinColemanGlashowLambdaSigma.lean (0 sorry, 0 axiom): 
 - Lean 4 (`QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean`): 0 errors, 0 warnings, 0 placeholders, standard axioms `[propext, Classical.choice, Quot.sound]` only.
 - 80-dps Probe & Witness (`computations/probes/sm8w_eightfold_clasp_diquark_gmo/`): passed `probe-float64-guard --diff`, `witness_raw_float64_audit --strict`, `mpf_context_dps_audit --strict`, and `lean-orphan-audit --diff`.
 - Proved `projDiquark_complete_orthogonal_idempotents`, `jm2_jm3_comm_and_diquark_split`, and `trace_projDiquark_V_and_V3_split` on `S^{(2,1)}` (agreeing with 3D weight-space `eLambda`, `eSigma0`), breaking `m_Lambda = m_{Sigma^0}` weight-only degeneracy without free parameters: `tr(P_Lambda V^3) - tr(P_{Sigma^0} V^3) = (q - q^{-1})^3 (q^2 + q^{-2})[3]_q / [2]_q = +0.02826481` at `q_0`. Kept `in-progress` on the honest quantitative gap (`31.535 MeV`, `-59.0%` vs PDG `76.959 MeV`; single-crossing `q_0` gives `122.701 MeV`, `+59.4%`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

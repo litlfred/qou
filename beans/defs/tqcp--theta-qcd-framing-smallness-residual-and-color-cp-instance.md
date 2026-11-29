@@ -1,7 +1,7 @@
 ---
 # tqcp
 title: 'GAP: θ_QCD framing route — <10⁻¹⁰ smallness residual + ColorSectorCPEven instance (needs SU(3) 3×3 writhe cancellation)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-02T00:00:00Z
-updated_at: 2026-11-16T17:48:00Z
+updated_at: 2026-11-29T10:26:27Z
 parent: qou-8lxd
 blocked_by:
     - qou-ni4b
@@ -57,3 +57,8 @@ Upgraded the strong-CP framing route from `ORDER-ZERO-ONLY` to the full-tower 3-
 - `SingletTubeConfig`, `mirrorConfig`, `totalWrithe_mirror_eq_self_iff`, `totalWrithe_eq_zero_of_balanced`, `mirrorConfig_eq_self_of_balanced`: proves that a $3$-tube + $3$-antitube configuration has bar-symmetric total writhe iff $\sum_{a=1}^3 (w_a + \bar{w}_a) = 0$.
 - `contentSum3_transpose`, `towerChiralMoment_eq`, `towerChiralMoment_eq_zero_iff`: across $\lambda \in \{(3), (2,1), (1^3)\}$, the Young content sums $(+3, 0, -3)$ satisfy $c_{\lambda'} = -c_\lambda$ and factor the full-tower chiral moment as $3w(y_{(3)} - y_{(1^3)})$, which vanishes for $y_{(3)} \ne y_{(1^3)}$ iff $w = 0$.
 - `cpEvenSingletWitness_of_balanced` & `balancedT29Singlet_cpEven` vs `gluonT29_not_cpEven` & `gluonT29_qpow_ne_one`: discharges the division-free CP-even framing witness conditionally on any balanced $3 \times \bar{3}$ singlet tube configuration without supplying a fake unconditional `ColorSectorCPEven` instance by fiat. The $|\theta_{\mathrm{QCD}}| < 10^{-10}$ smallness residual remains open; kept `in-progress`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

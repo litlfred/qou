@@ -1,13 +1,13 @@
 ---
 # qou-mtx9
 title: the chi bottleneck is the Geck-Pfeiffer reduction, it scales with WORD LENGTH, and a batched entry point already exists unused in 9 producers
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T07:11:37Z
-updated_at: 2026-10-04T15:24:52Z
+updated_at: 2026-11-29T10:24:54Z
 parent: qou-5vkl
 ---
 
@@ -292,3 +292,8 @@ measured **0.12 s** with it alive and **0.07 s** after it was killed — a
 ~2x inflation on every GP timing in the prefix table. The qualitative
 result is far outside that (0.29 s vs >300 s), but do not treat the
 prefix numbers as a calibration curve.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

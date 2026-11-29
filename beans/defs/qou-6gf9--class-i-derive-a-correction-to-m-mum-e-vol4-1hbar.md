@@ -1,14 +1,14 @@
 ---
 # qou-6gf9
 title: 'Class I: derive a correction to m_mu/m_e = Vol(4_1)/hbar_q^2 (the 11.5 ppb mu-p residual)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T09:31:00Z
-updated_at: 2026-11-27T17:36:29Z
+updated_at: 2026-11-29T10:23:33Z
 parent: qou-2002
 ---
 
@@ -380,3 +380,8 @@ Owner chose "both" new paths. Open worldline (unknot-normalised projector insert
 ## 2026-11-27 — full Hecke weights, scope (a) (PR #9512)
 
 2026-11-27 (thread "Test mu-p with full Hecke weights", PR #9512, branch claude/mu-p-full-hecke-weights-2026-11-27): owner chose "both" routes; this is the full-Hecke one. Scope (a) NEGATIVE for photon-projector insertions on 4_1 under the full Ocneanu trace on H_3 with symbolic z (y111 != 0; comparison family, convention D canonical, no z chosen). Exact weights in Q(q,z); z = q^3/(q^2+1) reproduces #9445 (Lean pairCorrZ_su2). Single insertion = -(z-q)R/((q^2+1)W), so every observable has the factor (z-q) (trivial-only trace); at q=1 it is (z-1)/z. SU(N) slice z = q^N/[N], N symbolic: O(1)=O(w)=0 only at N=+-1 (degenerate traces, correlators trivial; Lean suN_vanishing_forces_degenerate); rank 3, w^2 unforced off roots of 7N^4+126N^2-621 (suN_w2_not_forced). General bar-covariant z = sinh h(1+2c/h+2k1 h+2k3 h^3): O(1)=O(w)=0 pins c=1/2, k1=1/6 (the z=q values), leaving O(w^2) = 2(k3+1/90), a free Taylor coefficient of z (general_z_w2_free, F_one_one). Hitting -3alpha/4pi would need choosing k3: selection. Lean MuPFullHeckeWeights.lean sorry-free, axioms clean. Audit docs/audits/2026-11-27-mu-p-full-hecke-weights.md. GAP still open: open-worldline non-Markov reduction (sibling thread).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

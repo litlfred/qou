@@ -1,14 +1,13 @@
 ---
 # qou-381n
 title: 'SCREEN: 46 Lean files carry numeric literals citing a producer whose witness no longer matches its source — 1 confirmed (JetOrderIndependence), 45 unverified'
-status: in-progress
-pr: 8350
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T20:56:23Z
-updated_at: 2026-10-04T15:24:21Z
+updated_at: 2026-11-29T10:23:42Z
 parent: qou-5vkl
 ---
 
@@ -541,3 +540,8 @@ the document that exists to warn against exactly that.
 
 ## Round 57 Implementation (PR #8350)
 - Implemented on branch `claude/round57-trd0-9nnz-fixes` (commit `35175f892e4827e826a23a3d007073dd800ff733`, https://github.com/litlfred/qou/pull/8350).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

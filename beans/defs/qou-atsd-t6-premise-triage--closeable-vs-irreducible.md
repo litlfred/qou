@@ -1,14 +1,14 @@
 ---
 # qou-atsd-t6-premise-triage
 title: 'T6: atomicity premise triage — sp₂=sl₂ (closeable) + de-axiomatize su2 torus + wire-in; rank G=rank Lie G and Tannakian G↪Sp(V) are IRREDUCIBLE premises (do not launder)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - 8f-atomicity
     - reorg-2026-10-04
 created_at: 2026-07-26T20:55:00Z
-updated_at: 2026-10-10T07:16:15Z
+updated_at: 2026-11-29T10:23:23Z
 parent: qou-8lxd
 ---
 
@@ -60,3 +60,8 @@ Was in-progress with no bean update since 2026-07-26 and no main commit naming i
 
 ## Progress Note (2026-11-16)
 - Formalized T6 `sp_2 = sl_2` algebraic core (`J*M + M^T*J = 0 <-> a + d = 0`) in `QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean` (`sp2_eq_sl2_trace_zero_iff`) + 50-dps probe `atomicity_sp2_electroweak_and_partition_unification_probe.py` (PR `litlfred/qou#8172`, head `89a2a31a65a0d7dbf47567c813f9c48b755fae24`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,13 @@
 ---
 # qou-6x01
 title: Cite 1806.09450v1.pdf at conj:sm-hypercharge-invariant
-status: in-progress
-pr: 8216
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:36:32Z
-updated_at: 2026-10-04T15:17:13Z
+updated_at: 2026-11-29T10:25:14Z
 parent: qou-6t49
 ---
 
@@ -34,3 +33,8 @@ The library registration backlog is drained to zero. NOT closing this bean — t
 - [x] Non-vacuous Lean 4 theorem proved (`0` `sorry`, `0` vacuity advisories) in `folio/quantum-observable-universe/lean/QOU/Eightfold/HyperchargeWritheRotationJordanGlobalGroupOctonionAndShellFilling.lean`
 - [x] 50-dps `mpmath` probe and witness stamped (`4e815f9543024d961ef648f5d19347ad79739059`, `scriptHash: 34801c11045c`)
 - [ ] Awaiting Merge Manager merge of `litlfred/qou#8216`
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

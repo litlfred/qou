@@ -1,11 +1,11 @@
 ---
 # qou-n2aa
 title: 'Route Z: Bring lifting obstruction as integral Euler class; derive kappa_0 = e'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-10-12T19:30:20Z
-updated_at: 2026-11-22T21:45:00Z
+updated_at: 2026-11-29T10:26:47Z
 parent: qou-vo9t
 ---
 
@@ -36,3 +36,8 @@ APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2
 ## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)
 
 Reviewed for the χ = −6 chain thread. Still missing: (i) local real lifts and (ii) deg c₁(TΣ₄) = χ (Poincaré–Hopf, a Mathlib gap). Not attempted. Stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

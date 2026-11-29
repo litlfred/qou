@@ -1,13 +1,13 @@
 ---
 # qou-lz8f
 title: Wire mpf_json_encoder_audit.py (--self-test + _ser recognizer) into precision-gates.sh & guard atomic witness writes
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-09-13T17:29:26Z
-updated_at: 2026-11-27T14:18:37Z
+updated_at: 2026-11-29T10:25:49Z
 parent: qou-9nnz
 ---
 
@@ -315,3 +315,8 @@ Parent `(none)` → `qou-9nnz`. The old parent was missing or absent, so the bea
 ## 2026-11-23 — Q-Drain-1 Audit & Narrowing against origin/main (`e330ab6aa04`)
 - **Landed on `origin/main`:** All 5 confirmed witness-destroying producers among the 38 static candidates (`a12aee299b0`, `5b9a15d6e67`, `6c9fbbfb64b`, `41d3d523391`) plus `brane_tower_isospin_diagnosis.py` (`47d61f4b857`) are fixed on `origin/main`, and `computations/audits/mpf_json_encoder_audit.py` is committed.
 - **Surviving open sub-problem:** Land the `_ser(...)` sanitizer recognizer + `--self-test` in `computations/audits/mpf_json_encoder_audit.py` (open PR `#8161`), wire it into `scripts/precision-gates.sh`, and route raw `open(out, 'w') + json.dump` callers through atomic write-then-rename so serialization errors cannot truncate committed witnesses.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

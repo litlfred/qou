@@ -1,13 +1,13 @@
 ---
 # qou-aj91
 title: 'ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:35:38Z
-updated_at: 2026-11-28T16:30:00Z
+updated_at: 2026-11-29T10:26:02Z
 parent: qou-5vkl
 ---
 
@@ -985,3 +985,8 @@ In-progress in Round 100 PR litlfred/qou#8447.
 - Owner rulings 2026-11-28 (`docs/coordination/owner-rulings.md` on main `effc413854`): *"Work the proton pin only; the muon pin is on hold until rederivation"* and *"Move the producers to the proton pin; keep the muon pin one switch away."*
 - So the premise of this bean — that the muon anchor-defining witness `q-pinning-50-digit.witness.json` is the live value 85 producers should reach through `q_parameter` — is now narrower: the producers are to move to proton, and the muon pin only has to stay reachable behind one switch. Re-measure the 85 against that target before acting; a producer that reads the muon witness directly is now a migration item, not only an architecture smell.
 - Not closed (rule 13a does not bind here; the work is simply not done). Also listed under the qou-xip2 Q-Drain subtree, which owns it; no status change made here.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

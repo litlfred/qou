@@ -1,14 +1,14 @@
 ---
 # qou-brng
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-21T15:05:00Z
-updated_at: 2026-11-27T20:08:56Z
+updated_at: 2026-11-29T10:24:16Z
 parent: qou-v2om
 ---
 
@@ -3612,3 +3612,8 @@ Nine strands, 2727 γγ bond words (all of length ≤ 4, plus length-5 non-produ
 
 ## 2026-11-27 A=4 sweep complete (PR #9786)
 A=4 (12 strands), length ≤ 4: 1392 bond words, 12 pass reading 3 at q0. All 12 are rearrangements of V2V3V4V8: merges 4, -ln r = 2.810070771, 4.05 merge units (11.88 MeV scorecard only). None of the 1296 classically failing words pass. Correction: the reading-3 cap of 2 merges at A=3 holds only through length 4; at length 5 four-merge words pass (#9587, #9618). The classical bound is sharp (#9590). No q0-specific cap is known. Still open: a derived bond rule and the merges-per-junction invariant.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

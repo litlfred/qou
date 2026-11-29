@@ -1,14 +1,14 @@
 ---
 # qou-qpj9
 title: 'GAP: define canonical meson flux-tube threading braid (J/ψ underived)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T00:00:00Z
-updated_at: 2026-11-23T23:06:44Z
+updated_at: 2026-11-29T10:24:23Z
 parent: qou-8lxd
 ---
 
@@ -276,3 +276,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed o
 - Lean 4 (`QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean`): 0 errors, 0 warnings, 0 placeholders, standard axioms `[propext, Classical.choice, Quot.sound]` only.
 - 80-dps Probe & Witness (`computations/probes/sm8w_eightfold_clasp_diquark_gmo/`): passed `probe-float64-guard --diff`, `witness_raw_float64_audit --strict`, `mpf_context_dps_audit --strict`, and `lean-orphan-audit --diff`.
 - Delivered the canonical parameter-free 3-strand gluon-clasp braid `beta_clasp(n_1, n_2) = sigma_1^{n_1} sigma_2^{-n_2} sigma_1 sigma_2^{-1} in B_3` (`tr_{SL_2(Z)} = 2 n_1 n_2 + n_1 + n_2 + 3 in {27,41,55,63,85,115} > 2`) separating `Dbar^0` from `K^0`. Kept `in-progress` for downstream `J/psi` absolute mass/volume closure.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

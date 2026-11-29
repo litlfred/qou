@@ -1,15 +1,14 @@
 ---
 # qou-atsd-t3
 title: 'T3: rank Sp(2m)=m — m=1 torus fully pinned (lower + torus-upper + self-centralizing over a field); remaining gap = MAXIMALITY via connected-reductive structure theory (root count)'
-status: in-progress
-pr: 8203
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-atomicity
 created_at: 2026-07-26T00:55:56Z
-updated_at: 2026-10-10T07:16:13Z
+updated_at: 2026-11-29T10:23:22Z
 parent: qou-8lxd
 ---
 
@@ -36,3 +35,8 @@ Was in-progress with no bean update since 2026-07-26 and no main commit naming i
 
 ## Progress (2026-11-16, PR #8203)
 - [x] Formalized `symplecticShortRootCount`, `symplecticLongRootCount`, `symplecticTotalRootCount`, `symplecticLieDim`, and `symplectic_root_and_dimension_identities` in `folio/quantum-observable-universe/lean/QOU/Eightfold/RootOfUnityCutoffIsotopeHyperfineBetaCoulombAndSymplecticRoots.lean` + 50-dps mpmath witness (`qou_atsd_t3_symplectic_root_and_dimension_identities`) in PR #8203 (`74a091a53fd300f6f906db42c72c6a5e3e84e7b3`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

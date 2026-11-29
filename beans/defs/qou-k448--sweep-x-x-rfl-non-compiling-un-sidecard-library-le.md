@@ -1,13 +1,13 @@
 ---
 # qou-k448
 title: 'Sweep: ''X = X := rfl'' + non-compiling un-sidecar''d library Lean files'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T08:35:57Z
-updated_at: 2026-10-04T15:24:41Z
+updated_at: 2026-11-29T10:26:16Z
 parent: qou-5vkl
 ---
 
@@ -78,3 +78,8 @@ Data + full writeup: `docs/audits/2026-08-08-library-lean-red-sweep-partial.md` 
 modules (cheap now — ~1268 QOU oleans exist); fix the 6 cascade roots first (clears 13 for
 the price of 6); triage the 19 `Invalid field` cases as ONE class; and close the
 structural hole — a green tree today means nothing while nothing watches it.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

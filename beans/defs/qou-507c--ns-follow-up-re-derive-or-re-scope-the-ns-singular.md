@@ -1,11 +1,11 @@
 ---
 # qou-507c
 title: 'NS follow-up: re-derive or re-scope the NS singularity chain after item 3 retraction'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-10-12T20:08:02Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-11-29T10:26:00Z
 parent: qou-vo9t
 ---
 
@@ -52,3 +52,8 @@ Updated `ns-regular-qou.{md,ts,lean}`, `ns-obstruction.{md,ts,lean}`, `ns-obstru
 
 Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
 State on main: PR #7982 merged 2026-11-15 (NS(A) = global Euler class, consumers re-scoped, 3D bridge scoped open). Every item listed above as owner-pending has been applied. What remains is the open dynamical/Clay question, which this bean cannot close. Recommend (judgement) completing this bean with that evidence and leaving the open question to qou-ocof; not done here because status changes on in-progress beans with an open conjecture go through the owner.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

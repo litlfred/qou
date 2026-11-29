@@ -1,13 +1,13 @@
 ---
 # qou-rjyt
 title: 'GAP-row sentinel scoring: audit other producers for the 0.0-means-no-prediction pattern'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:31:33Z
-updated_at: 2026-10-04T15:19:35Z
+updated_at: 2026-11-29T10:24:25Z
 parent: qou-5vkl
 ---
 
@@ -33,3 +33,8 @@ audit reports as a bare `0.0` in an error column is a candidate.
 NOT yet checked: `binding_link_volumes.py`, `magic_A_formula.py`,
 `per_atom_rho_deviation.py`, `canonical_mass_table_extended.py`, and the
 `sweeps/` producers all carry err_pct-style columns.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

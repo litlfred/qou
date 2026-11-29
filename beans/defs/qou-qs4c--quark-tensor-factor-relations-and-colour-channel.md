@@ -1,13 +1,13 @@
 ---
 # qou-qs4c
-title: 'Relations among colour x spin x flavour x chirality x momentum; settle the colour channel'
-status: in-progress
+title: Relations among colour x spin x flavour x chirality x momentum; settle the colour channel
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-11-21T08:00:00Z
+updated_at: 2026-11-29T10:25:22Z
 parent: qou-qs0e
 ---
 
@@ -30,3 +30,8 @@ Scope (a)/(b) discipline on any exclusion.
 ## 2026-11-15 — owner asked "I vs II; does II throw away D; deep impact of II" (from PR #7845 branch, restored 2026-11-21)
 `docs/audits/2026-11-15-option-ii-colour-deformation-impact.md`. Same algebra/words/characters; I and II are r=2 and r=3 of one proved Wenzl family; D = level-3 trace conditioned to two colours (Levi argument, not formalised, G1). II keeps every theorem but retires D as the observable; reverses R1 + D7. Measured (exact rationals): Q_beta base -43.16% (D) -> -61.43% (z3); mass-channel weight -18%; compute 119x at n=12; Borromean 1100x cost frame-independent (writhe 0) - corrects my earlier "re-run in SU(3) frame". D1 = C stands.
 2026-11-21: the audit is cherry-picked onto `claude/port-unowned-leftovers-2026-11-21` (session https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr). Caveat for readers: those Q_beta percentages predate the 2026-11-21 two-term-trace ruling (docs/coordination/owner-rulings.md); re-check before quoting.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

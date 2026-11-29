@@ -1,13 +1,13 @@
 ---
 # qou-47nf
 title: 'TRANCHE: the non-geometric Ptolemy component at n=3 — route E''s one surviving branch'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T07:09:45Z
-updated_at: 2026-11-22T21:33:01Z
+updated_at: 2026-11-29T10:23:38Z
 parent: qou-v2om
 ---
 
@@ -883,3 +883,8 @@ No change in this pass; last substantive note 2026-10-12 (the §(xliii) regressi
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: NEEDS-OWNER.** NEEDS-OWNER (framed in the report, no card yet). Route E reads the n = 3 Ptolemy / SL(3) holonomy as a flavour carrier. Today's working assumption (2026-11-22) gives each strand three colour states with true U_q(gl₃) colour braided by Ř_colour ⊗ Ř_flavour. Whether an SL(3) holonomy on the knot complement should now be read as colour, as flavour, or neither changes what this route is for. Until that is settled the tranche can proceed only as the mathematical question (does the non-geometric Ptolemy component at n = 3 give a non-self-dual rep?).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

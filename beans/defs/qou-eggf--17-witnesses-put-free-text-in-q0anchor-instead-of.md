@@ -1,13 +1,13 @@
 ---
 # qou-eggf
 title: 17 witnesses put free text in q0Anchor instead of the token; the vocabulary cannot parse it
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T04:57:50Z
-updated_at: 2026-11-27T15:30:00Z
+updated_at: 2026-11-29T10:24:34Z
 parent: qou-5vkl
 ---
 
@@ -336,3 +336,8 @@ token"), and the test asserts the value is stamped verbatim **and warned about**
 warning, not a legality test. `w.Q0_ANCHOR_VOCABULARY` is the canonical set and
 the audit agrees with it. The two artifacts are consistent; only a grep for the
 string makes them look otherwise.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

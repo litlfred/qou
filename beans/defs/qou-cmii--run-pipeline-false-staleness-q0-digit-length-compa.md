@@ -1,11 +1,11 @@
 ---
 # qou-cmii
 title: 'run_pipeline false staleness: q0 digit-length compare and _path_bridge drift'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-24T21:01:22Z
-updated_at: 2026-11-25T01:31:20Z
+updated_at: 2026-11-29T10:23:43Z
 parent: qou-s028
 ---
 
@@ -15,3 +15,8 @@ parent: qou-s028
 
 ## 2026-11-25 owner ruling 'Change it' implemented (https://github.com/litlfred/qou/pull/9404, 0fc223c65c0)
 A witness-less dependency propagates only if its last commit is newer than the dependent witness's computedAt, or it has uncommitted edits. Dry-run: 1422 -> 1250 stale (172 cleared, 0 new); content-only 225 -> 177. CORRECTION to my 2026-11-24 note: _path_bridge.py DID change after most of the cascaded witnesses (77b39c7d1f3, 2026-10-10, deprecated-witness fallback moved to the fsh-guts mount), so 457 flags (104 content-only) remain under the rule as ruled. Options A/B/C are framed on https://github.com/litlfred/qou/pull/9404. .infra-hashes.json is not tracked: its absence produces 0 flags (measured).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

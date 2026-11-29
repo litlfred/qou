@@ -1,7 +1,7 @@
 ---
 # qou-r16m
 title: 'PROVE(lean): instance:VacuumEpsilon — noncomputable instance : VacuumEpsilon  [cited manuscript]'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - infra-blocked
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-29T10:24:54Z
 parent: qou-gdcu
 ---
 
@@ -31,3 +31,8 @@ parent: qou-gdcu
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Open section-3b vacuum-epsilon conjecture. #8483 open, unmerged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,14 @@
 ---
 # qou-eg4l
 title: mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T19:29:11Z
-updated_at: 2026-11-27T14:18:29Z
+updated_at: 2026-11-29T10:26:26Z
 parent: qou-9nnz
 ---
 
@@ -90,3 +90,8 @@ Full 41-bean triage table and the method behind it: [`docs/coordination/conventi
 
 ## Round 52 Progress
 - [x] PR https://github.com/litlfred/qou/pull/8226 (`523155d5604cc384f307eb1cb22785f1fded85da`): replaced `mpf.__format__` (`:.10f`, `:.2e`) sites with `mp.nstr(...)` in `computations/markov/markov_pipeline_cross_validator.py`, wired `record_upstream` + `w.add_upstream_records`, and regenerated `markov-pipeline-cross-validation.witness.json`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

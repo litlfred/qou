@@ -1,7 +1,7 @@
 ---
 # qou-vr3q
 title: 'Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-18T17:08:37Z
-updated_at: 2026-11-28T02:14:03Z
+updated_at: 2026-11-29T10:24:12Z
 parent: qou-avtq
 ---
 
@@ -113,3 +113,8 @@ products, and `block_eq_Fc` / `tet_block`. The 5₂ three-block identity stays
 open (not a product of tetrahedron blocks). Next: GGM Conjecture 5.2 needs Borel
 resummation defined in Lean, or a class carrying it as free data is trivially
 instantiable — put to Carl on a card.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

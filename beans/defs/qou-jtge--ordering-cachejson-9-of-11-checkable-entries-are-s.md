@@ -1,13 +1,13 @@
 ---
 # qou-jtge
 title: 'ordering-cache.json: 9 of 11 checkable entries are stale, and a plain re-run TRUNCATES it 270 to 11'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T02:59:18Z
-updated_at: 2026-10-04T15:21:53Z
+updated_at: 2026-11-29T10:23:45Z
 parent: qou-5vkl
 ---
 
@@ -44,3 +44,8 @@ cache — is **wrong here** and would destroy data.
 **Consumers first.** Before any of that, grep what reads `ordering-cache.json`
 and whether the 9 changed entries feed anything committed. The staleness is
 established; the blast radius is not.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

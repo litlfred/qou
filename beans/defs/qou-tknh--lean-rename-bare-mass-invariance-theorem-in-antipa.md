@@ -1,13 +1,13 @@
 ---
 # qou-tknh
 title: 'Lean: rename bare_mass_invariance theorem in antiparticle_crossing_reversal.lean'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T19:09:26Z
-updated_at: 2026-11-16T19:07:00Z
+updated_at: 2026-11-29T10:23:51Z
 parent: qou-wp3h
 ---
 
@@ -17,3 +17,8 @@ parent: qou-wp3h
   - Verified that the Lake module `folio/quantum-observable-universe/lean/QOU/Torsion/antiparticle_crossing_reversal.lean` was already updated to `m_topological` / `impl_topological_mass_invariance`, whereas the content-block sibling `folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean` still defined `theorem bare_mass_invariance`.
   - Renamed `bare_mass_invariance` in `folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean` to `topological_mass_invariance` (matching Claim 4 in `antiparticle-crossing-reversal.md`), updated `antiparticle_crossing_reversal` to invoke `topological_mass_invariance`, updated docstrings from "bare mass" to "topological (relational) mass", and kept `@[deprecated topological_mass_invariance (since := "2026-11-16")] abbrev bare_mass_invariance` for backwards compatibility (`0` `sorry`, `0` self-assuming audit hits).
   - Status kept at `in-progress` pending PR #8160 merge and owner verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

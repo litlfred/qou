@@ -1,7 +1,7 @@
 ---
 # hhl9
 title: 'T3 [BLOCKED]: motivic Galois group + Goncharov periods → JointGaloisBraidAction Galois side'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - tier3
     - reorg-2026-10-04
 created_at: 2026-06-25T17:06:54Z
-updated_at: 2026-10-04T15:24:45Z
+updated_at: 2026-11-29T10:26:14Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,8 @@ GMot abstract; no Mathlib/QOU motivic-Galois infra. Galois-side stays abstract; 
 - Commit 1 (code + probe): `ac300d2c8e5f49854ec28ab33d09e033225201c1`
 - Commit 2 (`.witness.json`): `e92637de21c829df89a2f80bfc1da64dc805a438`
 - PR: https://github.com/litlfred/qou/pull/8487
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

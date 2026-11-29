@@ -1,13 +1,13 @@
 ---
 # qou-l155
 title: Pin lambda_SW so the Picard-Lefschetz thimble action is computable
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T09:30:03Z
-updated_at: 2026-10-04T15:22:05Z
+updated_at: 2026-11-29T10:26:11Z
 parent: qou-wp3h
 ---
 
@@ -60,3 +60,8 @@ is missing was wrong.
 - **Status**: `in-progress` (awaiting PR merge)
 - **PR**: https://github.com/litlfred/qou/pull/8244 (`457d28e500f11a4249f57fd33fcd18112faef23b`, scriptCommitSha `1086b0ae6f630df61ca513a195514ef5d6137b5c`)
 - **Summary**: Added `disc_at_pm_one_and_wCubic_vals` and `ddz_linear_comb_residue_slot_eq_zero` in `QOU/Brings/ColourCubicBranchLocus.lean`, verified by 80-dps mpmath probe `frust_cubic_tower_jhopf_whitehead_probe.py`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

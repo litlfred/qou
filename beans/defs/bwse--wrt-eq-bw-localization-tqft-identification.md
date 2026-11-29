@@ -1,13 +1,13 @@
 ---
 # bwse
 title: 'bwS0-closure: WRT = BW-localization identification (irreducible cited input)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-27T00:30:00Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-29T10:24:36Z
 parent: qou-o9ge
 ---
 
@@ -40,3 +40,8 @@ accept it as empirically validated (the ~200 ppb mass agreement) rather than Lea
 **Verdict: APPLIES (owner-gated).** Its two irreducible inputs are unchanged: the cited RT/Kirby theorem and the BW = Hecke physics identification, which AGENTS §Axiomatization-is-NOT-a-Proof forbids laundering.
 
 The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

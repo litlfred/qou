@@ -1,7 +1,7 @@
 ---
 # qou-jk6g
 title: 'V3: L at braid/framing level + check L=0 on a single quark'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,11 +9,10 @@ tags:
     - reorg-2026-10-04
     - 8f-gen
 created_at: 2026-08-10T18:23:24Z
-updated_at: 2026-10-10T12:23:59Z
+updated_at: 2026-11-29T10:24:17Z
 parent: qou-8lxd
 blocked_by:
     - qou-h0zz
-pr: 8229
 ---
 
 Follows LeptonNumberCarrierChirality.lean: L cannot factor through the UNFRAMED
@@ -92,3 +91,8 @@ that both close to the unknot.
 
 ## Implementation Note (PR #8229)
 - Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean` and `computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py` (witness `computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json`, `f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

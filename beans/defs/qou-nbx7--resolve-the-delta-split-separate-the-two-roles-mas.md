@@ -1,13 +1,13 @@
 ---
 # qou-nbx7
 title: 'resolve the delta split: separate the two roles (mass observable vs crossing tilt); subleading coefficient is 1.3147, not 1'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T00:45:37Z
-updated_at: 2026-10-04T15:24:07Z
+updated_at: 2026-11-29T10:25:52Z
 parent: qou-wp3h
 ---
 
@@ -91,3 +91,8 @@ than k=1, so the missing physics is not in higher geometric terms.
 - Formalized Role (a) (`deltaMassObservable : ℝ → ℝ`) and Role (b) (`pnCrossingTemplateFour : ℝ → ℝ → ℝ`) in `folio/quantum-observable-universe/lean/QOU/AppendixQValues/ProtonBorromeanAssembly.lean`, proving `pnCrossingTemplateFour_diff` and `pnCrossingTemplateFour_subleading_shift` (`0` `sorry`).
 - Verified numerically to 80 dps at $q_0$ in `computations/probes/delta_split_mrel_four_phi_resummation_probe.py` (`computations/probes/delta-split-mrel-four-phi-resummation.witness.json`, `scriptCommitSha: 66da8967c7bbb2544d7558251e982ed669439326`).
 - Opened PR `litlfred/qou#8171` (`1c72739193707fef67fbebe3aa153f994c73933e`). Keeping status `in-progress` pending owner review.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

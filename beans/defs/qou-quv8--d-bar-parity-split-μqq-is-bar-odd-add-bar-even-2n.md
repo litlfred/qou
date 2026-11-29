@@ -1,14 +1,14 @@
 ---
 # qou-quv8
 title: 'D: bar-parity split — μ₀∝(q−q⁻¹) is bar-odd; add bar-even 2nd-order term (mirrors Q_β c_k); cross-check A'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-19T17:54:15Z
-updated_at: 2026-11-27T14:18:43Z
+updated_at: 2026-11-29T10:23:19Z
 parent: qou-wp3h
 ---
 
@@ -21,3 +21,8 @@ parent: qou-wp3h
     - `naStokesMuEff_bar_parity_split`: proves $\mu_{\text{eff}}(h) + \mu_{\text{eff}}(-h) = 2 \mu_{\text{even}}(h)$ and $\mu_{\text{eff}}(h) - \mu_{\text{eff}}(-h) = 2 \mu_{\text{odd}}(h)$.
   - Verified to 50+ dps (`< 1e-72` residual) at $q_0$ in `computations/probes/na_stokes_bar_parity_local_bond_probe.py` (`na-stokes-bar-parity-local-bond.witness.json`).
   - Status kept at `in-progress` pending PR #8164 merge and owner verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

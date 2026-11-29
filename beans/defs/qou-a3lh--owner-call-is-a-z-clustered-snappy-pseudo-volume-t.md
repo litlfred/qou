@@ -1,14 +1,14 @@
 ---
 # qou-a3lh
 title: 'OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-12T20:15:44Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:25:30Z
 parent: qou-v2om
 ---
 
@@ -88,3 +88,8 @@ anyone re-attempts the trend.
 Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.
 
 In-progress in Round 99 PR litlfred/qou#8444.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

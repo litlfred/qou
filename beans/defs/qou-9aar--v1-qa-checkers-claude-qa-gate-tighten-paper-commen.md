@@ -1,7 +1,7 @@
 ---
 # qou-9aar
 title: 'V1 [QA Checkers & Claude QA Gate]: Tighten paper-commentary-audit.ts, qa-checkers-voice.ts & claude-redteam-and-qa.ts for L1-L4 Leaks'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - fourth-wall-lean
     - qa-checkers
 created_at: 2026-11-19T08:35:24Z
-updated_at: 2026-11-20T17:50:00Z
+updated_at: 2026-11-29T10:23:59Z
 parent: qou-d4kh
 ---
 
@@ -37,3 +37,8 @@ Branch `claude/voice-leak-checkers-2026-11-20`, PR #8538. Built `folio/pipeline/
 
 ## 2026-11-20 (late) — W14
 Checker shipped: voice-leak-audit.ts (#8538), 2a/3a/1b exemptions (#8610); W14b's voice-leak-ratchet.ts is the merge gate (#8585). Item 3 (LLM qa-prose gate) still blocked: scripts/claude-redteam-and-qa.ts does not exist. Platform qa-checkers-voice.ts not patched (other repo).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

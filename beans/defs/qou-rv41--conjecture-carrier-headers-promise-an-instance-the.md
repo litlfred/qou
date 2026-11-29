@@ -1,13 +1,13 @@
 ---
 # qou-rv41
 title: Conjecture-carrier headers promise an instance the file no longer has
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T04:11:52Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-29T10:25:35Z
 parent: qou-5p7n
 ---
 
@@ -48,3 +48,8 @@ Was in-progress with no bean update since 2026-09-03 and no main commit naming i
 ## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)
 - Verified on main 2ae54ab40: none of the three headers (`BorelZagierQouVolumes.lean`, `SingleVolumeIrrationality.lean`, `GActionOnSubstrate.lean`) still contains 'carries a placeholder field' or 'structural placeholder' (grep count 0 each). The defect this bean records is fixed on main. Recommend completed (judgement); left in-progress for the owner of qou-5p7n because the DiophantineBirthday ledger correction was not re-checked.
 - Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

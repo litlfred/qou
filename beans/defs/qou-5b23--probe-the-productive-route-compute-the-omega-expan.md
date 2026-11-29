@@ -1,13 +1,13 @@
 ---
 # qou-5b23
 title: 'Probe the productive route: compute the omega-expansion of the q-deformed volume triple (Vol~ 4_1, 5_2, B_3) in eps and test for a negative-grade annihilator -- ord(P(V~))<0 iff P(V)=0, so the grade DOES separate at the lifted level (unlike standard reals, see 2026-08-09 prune audit)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T22:06:33Z
-updated_at: 2026-11-22T21:33:01Z
+updated_at: 2026-11-29T10:25:20Z
 parent: qou-n4nr
 ---
 
@@ -29,3 +29,8 @@ No change; probe not run. The latest note above points at batch PR #8252, which 
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: RESCOPE.** RESCOPE. The ω-expansion of q-deformed volumes is formal mathematics and applies. If the knot triple (4₁, 5₂, …) was chosen as particle assignments by volume, that is census selection, replaced by γγ construction plus the confinement SDP (owner 2026-09-08, qou-ales). Compute the expansion per knot as mathematics; attach no particle until a γγ-selected word picks the knot.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

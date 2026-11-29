@@ -1,13 +1,13 @@
 ---
 # qou-offl
 title: 'Route 1 (parent: qnnq): off-lattice ϑ_K = cone-manifold / generalized-Dehn-filling deformation. Non-integer (m,ℓ) is standard geometry: Thurston generalized Dehn surgery coefficients ∈ ℝ², Hodgson–Kerckhoff cone-manifold rigidity, Gukov/Murakami generalized volume conjecture (continuous parameter u off the complete structure). Probe: fit probed ϑ values (4₁: proton 0.203, muon 0.059) to real filling coefficients on the NZ volume function; Lean: conditional NZ dVol/du statement.'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-31T19:30:00Z
-updated_at: 2026-11-22T21:32:59Z
+updated_at: 2026-11-29T10:25:36Z
 parent: qou-n4nr
 ---
 
@@ -143,3 +143,8 @@ No change; open research. The latest note above points at batch PR #8213, which 
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: RESCOPE.** RESCOPE, same reasons as parent qou-qnnq. Keep the geometric question (cone-manifold / generalized Dehn filling deformation of 4₁ and the Borromean rings, Hodgson–Kerckhoff rigidity) as formal mathematics. Drop any comparison to the T4-inverted ϑ values (data-conditioned) and the Δ_λ-magnitude role (see qou-qnnq). Stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

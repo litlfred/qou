@@ -1,13 +1,13 @@
 ---
 # qou-e4ri
 title: '§7c push: HeckeAlgebra/Torsion/AlgebraicSubstrate cluster (JonesMarkovWenzl, YekutieliTriple, quantum_dilogarithm, QVonMangoldtFunction, QChebyshevFunction, WedderburnBlockDecomposition) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:47Z
-updated_at: 2026-11-17T07:06:58Z
+updated_at: 2026-11-29T10:24:43Z
 parent: qou-rtxm
 ---
 
@@ -104,3 +104,8 @@ The consumer instantiating at `ℝ` is the §7c-correct shape: the generic group
 - **Module:** `QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity` (`folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean`), wired into `QOU.lean`.
 - **Theorems:** `tlSemisimple_nonvanishing_quantumDim`, `tlSemisimple_wenzl_denom_invertible`, `tlSemisimple_cell_gram_nondegenerate`, `tlSemisimple_iff_all_quantumDims_unit`, `tlFailureAtRootOfUnity_not_semisimple` — proving Wenzl's semisimplicity criterion for `TL_n(d)` iff `∏_{k=1}^n [k]_q ∈ Rˣ` (and non-semisimplicity at root of unity `[p]_q = 0`).
 - **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,7 +1,7 @@
 ---
 # qou-pqmw
 title: Add disclosure — 78 bare projections currently exempt (tracked, triage pending)
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
@@ -9,7 +9,7 @@ tags:
     - issue-2472
     - reorg-2026-10-04
 created_at: 2026-08-10T01:47:54Z
-updated_at: 2026-10-04T15:25:46Z
+updated_at: 2026-11-29T10:24:52Z
 parent: qou-6qbv
 ---
 
@@ -384,3 +384,8 @@ carrier-shape change".
 
 ## Round 57 Progress (PR litlfred/qou#8286)
 - Status updated to `in-progress` (`litlfred/qou#8286`, C1 `6c7a20f3289e7e0671ce65ef402e1a06fd77c443`, C2 `dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-j1ld
 title: 'Garoufalidis-Le q-holonomic colored Jones (0309214v3): C_{K,n} linear q-recursion for odd-channel Habiro element'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T22:17:25Z
-updated_at: 2026-11-22T21:33:01Z
+updated_at: 2026-11-29T10:24:09Z
 parent: c7vs
 ---
 
@@ -28,3 +28,8 @@ No change. The latest note above points at batch PR #8252, which is still open a
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES as formal mathematics (Garoufalidis–Lê q-holonomicity, finite-depth recursion). Its physical consumers (binding kernel R(q,x), the Q_β odd-channel Habiro element) are not current: the Q_β c_k/Habiro work is convention-C-frame pending qou-cds1, and binding-from-volume is retired for the deuteron (Ruling A). Do not cite a result here as a physics closure.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

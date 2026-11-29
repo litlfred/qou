@@ -1,11 +1,11 @@
 ---
 # qou-wt0l
 title: 'S3: cocenter / inaudible kernel — correct ''states not audible'' (radical of the trace form, not [H,H]); mutants vs characters'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T15:36:29Z
-updated_at: 2026-11-25T16:22:55Z
+updated_at: 2026-11-29T10:25:18Z
 parent: qou-y2o9
 ---
 
@@ -17,3 +17,8 @@ DONE: correction landed in #9430. Responses determine a state modulo the radical
 NEXT: radical at z_D for H_4, H_5 (expected: the three-row Ocneanu blocks) — measure, then state. Any Geck–Pfeiffer cocenter formalisation goes through the 'formalise-literature-result' process (owner 2026-11-25) and ONLY if requested or needed by a conjecture (record the edge).
 BLOCKERS: none.
 ROUTE: research child; heads to merge manager.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

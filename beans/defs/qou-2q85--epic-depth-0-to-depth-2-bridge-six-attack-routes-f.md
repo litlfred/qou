@@ -1,13 +1,13 @@
 ---
 # qou-2q85
 title: Depth-0 to depth-2 bridge - six attack routes for the convolution/volume gap
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T20:42:08Z
-updated_at: 2026-11-22T21:33:01Z
+updated_at: 2026-11-29T10:23:47Z
 parent: qou-n4nr
 ---
 
@@ -58,3 +58,8 @@ No change. Routes A–D closed or non-crossing per the earlier notes; E (`qou-96
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES as recorded: the epic itself reports no surviving depth-crossing route (A, B, C closed; D template; E → qou-47nf). Nothing in today's rulings reopens one. Stays open as the record of the gap; see qou-47nf for the colour/flavour question on route E.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

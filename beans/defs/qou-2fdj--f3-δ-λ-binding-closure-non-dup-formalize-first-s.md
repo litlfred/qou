@@ -1,13 +1,13 @@
 ---
 # qou-2fdj
 title: 'F3: Δ_λ binding closure — non-dup formalize-first slice (scoping agent running). Swarm-owned: PRs #3808/#3802/#4006. Jet-filtration graded-dim derivation route (owner-opened 2026-07-13); anti-fit stands.'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T00:42:34Z
-updated_at: 2026-10-04T15:19:05Z
+updated_at: 2026-11-29T10:23:45Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,8 @@ Non-dup: no open PR touches the character-sum kernel (#3808 envelope, #3802 PSD,
 - **PR**: [`litlfred/qou#8274`](https://github.com/litlfred/qou/pull/8274) (branch `feat/round66-young-alien-lp-dt-spectral-43c1`, Commit 1 `efa6ab9e44128d259563d9e6208d6ab9d32edd74`, Commit 2 / Head `5423d4a1b0e6c19be96012412c48bd64329fdf2c`).
 - **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/YoungDiagramKernel.lean (`five_mul_M6_eq_seven_mul_threeM4`)` (0 sorry, 0 findings across all 6 static vacuity audits).
 - **80-dps Witness**: `computations/probes/young_kernel_alien_lp_dt_spectral_probe.py` (`scriptHash: 68202cff458f`) + `test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json` (`allPassed: true`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

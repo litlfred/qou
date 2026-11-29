@@ -1,11 +1,11 @@
 ---
 # qou-za3q
 title: magnus-Omega2 probes call the Plancherel weight y_lambda; 91% of their work is on shapes tr_M annihilates
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-09-06T10:49:41Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-29T10:25:39Z
 parent: qou-x631
 ---
 
@@ -601,3 +601,8 @@ Status set back to `todo` per the ruling.
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: RESCOPE. Decision 1 (ADOPT WENZL, 2026-09-13) stands. But all three sign tables (deuteron/triton/He4, both arms) come from atom_braid_word_3A(1,1)/(1,2)/(2,2) (deuteron_magnus_omega2_sign_probe.py:27, triton_...:28, he4_...:54), whose single-crossing interface letters were superseded by the gamma-gamma rule on 2026-11-15; the re-scope audit names exactly this sign map (docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md line 17). So 'no sign change at the production weight in A = 2,3,4' is a record of the old word, not a current result. Corrected question: redo P_total (Wenzl, faithful-window scan per qou-uir6) on a gamma-gamma-selected word per nucleus once #7876 lands. Today's colour rulings (b = -qX on singlets) leave flavour trace values unchanged, so they do not add a further correction. The surviving word-independent statement is sign-indefiniteness at A=2 (commutator trace pairing). Status left as is; the convention-D/faithful-window part belongs to the qou-uir6 thread.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

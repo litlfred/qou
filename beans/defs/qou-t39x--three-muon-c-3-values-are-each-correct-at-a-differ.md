@@ -1,13 +1,13 @@
 ---
 # qou-t39x
 title: Three muon c_3 values are each correct at a different muon anchor; -2.0097 matches none, and four files pair it with three different pins
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:27:01Z
-updated_at: 2026-11-15T17:33:14Z
+updated_at: 2026-11-29T10:26:27Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -203,3 +203,8 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 
 ### Progress (Round 73 — PR litlfred/qou#8318)
 - Formalized in PR `litlfred/qou#8318` (`feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1`, Commit 1 `d5360fac6f1464f5fd03c06ef76e726e30c785fd`, Head `e58aca150b7054a3222889e8bb9937602e515ca4`, `scriptHash: 19f0b8589c79`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

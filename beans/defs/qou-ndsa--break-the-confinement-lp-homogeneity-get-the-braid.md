@@ -1,13 +1,13 @@
 ---
 # qou-ndsa
 title: 'Break the confinement-LP homogeneity: get the braid into t or G, not just n_target'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:16:15Z
-updated_at: 2026-11-16T19:46:00Z
+updated_at: 2026-11-29T10:26:07Z
 parent: qou-v2om
 ---
 
@@ -219,3 +219,8 @@ Was in-progress with no bean update since 2026-08-16 and no main commit naming i
   - Formalises primal cone-LP scaling homogeneity (`sumFin_scaleVec`, `dotFin_scaleVec_right`, `frobeniusRow_nonneg_scaleVec`), the exact radical pairing identity $\langle t, v \rangle = y_0 \langle \mathbf{1}, v \rangle$ (`radical_pairing_eq_shadow_price_mul_net`), the **converse non-degeneracy theorem** (`radical_pairing_ne_zero_of_shadow_price_ne_zero`: $y_0 \ne 0 \implies \langle t, v \rangle \ne 0$ whenever $\langle c, v \rangle = 0$ and $\langle \mathbf{1}, v \rangle \ne 0$), and shadow-price uniqueness (`shadow_price_unique_of_radical`).
   - Wires `QOU.ParticleInteractions.operator_selection_lp`, `QOU.MassTheory.UICGateNotFromComplementarySlackness`, and `QOU.Interactions.ConfinementLPHomogeneity` into `QOU.lean`.
 - **Verified in `computations/probes/low_isotope_binding_substrate_probe.py` (`low-isotope-binding-substrate-probe.witness.json`):** assertions `qou_ndsa_markov_cost_orthogonal_to_radical` and `qou_ndsa_converse_radical_coupled_cost_gives_nonzero_y0` PASS over exact $\mathbb{Q}(q)$ (`Fraction`) and 50-dps `mpmath`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

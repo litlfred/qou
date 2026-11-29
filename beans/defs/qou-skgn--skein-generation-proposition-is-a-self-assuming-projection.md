@@ -1,14 +1,14 @@
 ---
 # qou-skgn
 title: prop:skein-generation is a self-assuming projection — the class field IS the conclusion
-status: in-progress
+status: todo
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
     - 8f-decide
 created_at: 2026-08-30T08:20:00Z
-updated_at: 2026-11-24T00:28:34Z
+updated_at: 2026-11-29T10:26:04Z
 parent: qou-8lxd
 ---
 
@@ -195,3 +195,8 @@ corpus's only hadron-restricted statement of the claim.
 ## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)
 - **Audited against `origin/main` (`cfd526231ce`):** Route-(2) strong-induction de-vacuification (`skein_generation` / `skein_generation_top` over `complexity`/`base`/`resolve` in `folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean`, `dc12b128ccc`) is on `origin/main` (`QOU/scratch_skein.lean` is already removed on `origin/main`; unmerged PR #8229 does not touch `SkeinGenerationContext`).
 - **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** (1) 0-instance class `SkeinGenerationContext` (`0` instances on `origin/main`); (2) owner-gated route-(3) hadron restriction + `ℤ[q^{±1}]` coefficient ring specialization of `prop:skein-generation`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

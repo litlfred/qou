@@ -1,7 +1,7 @@
 ---
 # qou-f64g
 title: 'INFRA: drain f64_into_mpmath_audit F64_CAST/LAUNDERED/F64_ENGINE_ENTRY backlog to flip advisory gate blocking'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - ci
     - reorg-2026-10-04
 created_at: 2026-08-08T09:10:00Z
-updated_at: 2026-11-24T00:32:15Z
+updated_at: 2026-11-29T10:24:35Z
 parent: qou-9nnz
 ---
 
@@ -164,3 +164,8 @@ Was in-progress with no bean update since 2026-08-08 and no main commit naming i
   1. Both unparseable `.py` files are fixed (`ast.parse` across all `5,062` `computations/**/*.py` files on `e330ab6aa04` reports `0` `SyntaxError`s).
   2. Blocking gates wired in `scripts/precision-gates.sh`: `mpf_float_source_audit.py --strict` (line 72), `numpy_mpmath_dtype_leak_audit.py` (line 233), `mpf_mixed_arithmetic_audit.py --strict` (line 398), plus advisory `f64_into_mpmath_audit.py` (line 241, which already separates benign `F64_DISPLAY` print/format casts from `F64_CAST`/`LAUNDERED`/`F64_ENGINE_ENTRY`).
 - **Surviving open sub-problem:** Drain the real `LAUNDERED`, `F64_CAST`, and `F64_ENGINE_ENTRY` tiers in `computations/f64_into_mpmath_audit.py` and flip the high-precision tiers to blocking in `scripts/precision-gates.sh`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

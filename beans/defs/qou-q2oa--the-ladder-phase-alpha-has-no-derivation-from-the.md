@@ -1,13 +1,13 @@
 ---
 # qou-q2oa
 title: The ladder phase alpha has no derivation from the actual Wedderburn weights
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:40:16Z
-updated_at: 2026-11-16T17:56:00Z
+updated_at: 2026-11-29T10:24:50Z
 parent: qou-wxhi
 ---
 
@@ -187,3 +187,8 @@ Was in-progress with no bean update since 2026-08-21 and no main commit naming i
     - `eigenphase_bar_sum_eq_half_heckeH_sq`: $\alpha_D(q^{-1}) + \alpha_D(q) = h(q)^2 / 2$;
     - `eigenphase_mirror_covariant_projection`, `eigenphase_mirror_covariant_projection_sub_harmonic`, and `eigenphase_mirror_covariant_projection_bar_odd`.
 - **PR**: `https://github.com/litlfred/qou/pull/8142` (`7ba86df415ad231cf6e834adee99dcb383115c6d`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

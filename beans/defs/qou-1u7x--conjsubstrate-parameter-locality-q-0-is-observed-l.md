@@ -1,13 +1,13 @@
 ---
 # qou-1u7x
 title: conj:substrate-parameter-locality — q_0 is observed-local (not derived); state d log(O_i)/d log q_0 co-variation as the falsifiable varying-constants signature (Webb alpha / quasar mu bounds). NOT yet in corpus.
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T11:30:59Z
-updated_at: 2026-11-16T19:04:00Z
+updated_at: 2026-11-29T10:26:34Z
 parent: qou-2002
 ---
 
@@ -20,3 +20,7 @@ parent: qou-2002
 - Verified at 50 dps in `computations/probes/substrate_parameter_locality_varying_constants_probe.py` (+ witness `computations/probes/substrate-parameter-locality-varying-constants-probe.witness.json`):
   - At $q_0$: $\kappa_\mu(q_0) = -18.1853589123\dots$, $\kappa_\alpha^{[3]}(q_0) = -0.276241313056\dots$, $\kappa_\alpha^{[2]}(q_0) = -0.103963709937\dots$, giving $R_{\mu/\alpha}^{[3]}(q_0) = +65.8314236604\dots$ and $R_{\mu/\alpha}^{[2]}(q_0) = +174.920257301\dots$ (with quasar $|\Delta\mu/\mu| < 10^{-7}$ bounding $|\delta q_0 / q_0| < 5.4989 \times 10^{-9}$ and $|\Delta\alpha/\alpha| < 1.519 \times 10^{-9}$).
 
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

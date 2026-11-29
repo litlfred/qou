@@ -1,7 +1,7 @@
 ---
 # qou-j0j8
 title: 'PROVE(lean): neutron_proton_splitting — theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_ [cited faddeev1994,manuscript]'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -13,7 +13,7 @@ tags:
     - lean
     - cited-sorry
 created_at: 2026-08-01T23:31:09Z
-updated_at: 2026-11-27T14:18:35Z
+updated_at: 2026-11-29T10:25:11Z
 parent: qou-qqyb
 ---
 
@@ -32,3 +32,8 @@ parent: qou-qqyb
 - Branch: `feat/round82-confdiff-gevreypos-hyproot-tracesq-normchain-43c1`
 - Commit 1 (code + probe): `9fc5597f0f6558c185cf46ffd6acdc86ad1d4b21`
 - Commit 2 (witness): `4a084d4105014f8457a64297f35613ebb0f95d6b` (`scriptSha256 = 0b271ed473fcb7e2f06260119e75930af659f57c2419e9542b05b4df69271355`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

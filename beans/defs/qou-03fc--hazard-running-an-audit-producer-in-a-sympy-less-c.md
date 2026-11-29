@@ -1,13 +1,13 @@
 ---
 # qou-03fc
 title: 'HAZARD: running an audit producer in a sympy-less container silently DEGRADES its witness (two q0 witnesses are also genuinely stale on main)'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T12:39:42Z
-updated_at: 2026-10-04T15:15:43Z
+updated_at: 2026-11-29T10:24:17Z
 parent: qou-5vkl
 ---
 
@@ -200,3 +200,8 @@ Recommendation 2 (refresh the two genuinely-stale q0 witnesses from a
 sympy-having container) is unchanged and independent of the above.
 
 - **Round 91 (`https://github.com/litlfred/qou/pull/8413`, head `1d95d75db1b41a96e3b4987d5771f9fd945187c9`)**: Formalized theorem + 80-dps witness (`status: in-progress`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

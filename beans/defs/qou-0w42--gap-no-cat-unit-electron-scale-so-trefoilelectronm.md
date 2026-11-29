@@ -1,13 +1,13 @@
 ---
 # qou-0w42
 title: 'GAP: no cat-unit electron scale, so TrefoilElectronMassConj stays dischargeable'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T09:27:59Z
-updated_at: 2026-11-16T19:07:00Z
+updated_at: 2026-11-29T10:26:21Z
 parent: qou-wp3h
 ---
 
@@ -61,3 +61,8 @@ separate limitation, not this gap.
   - Introduced the parameter-pinned primary conjecture class `TrefoilCanonicalElectronMassConj (T : HeckeElement 2) : Prop` extending `TrefoilElectronMassConj T trefoil_multiplicity_canonical m_e_cat_canonical`, and proved `trefoilCanonicalElectronMassConj_iff_absMarkovTrace_eq_one : TrefoilCanonicalElectronMassConj T ↔ absMarkovTrace 2 T = 1` and `trefoil_canonical_absMarkovTrace_eq_one` (`0` `sorry`, `0` self-assuming audit hits).
   - Eliminates the `m_e_cat := 1 / |tr_M T|` free-parameter rescaling loophole noted in `qou-lo1t`.
   - Status kept at `in-progress` pending PR #8160 merge and owner verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

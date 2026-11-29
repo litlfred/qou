@@ -1,13 +1,13 @@
 ---
 # w5tg
 title: 'Lever 2: edge-set/occupancy beyond refuted static-integer graph (halo-D + magic-α blockers)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-23T14:19:27Z
-updated_at: 2026-10-04T15:13:13Z
+updated_at: 2026-11-29T10:24:06Z
 parent: qou-10v9
 ---
 
@@ -37,3 +37,8 @@ Was in-progress with no bean update since 2026-06-23 and no main commit naming i
 
 ### Progress (Round 74 — PR litlfred/qou#8322)
 - Formalized in PR `litlfred/qou#8322` (`feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1`, Commit 1 `82ec77a3b69cc6d79a85c01e64b63d422fa51c45`, Head `d13ffedea3175ba61da12a5b2abf5cf08d471608`, `scriptHash: 79ed375a0246`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

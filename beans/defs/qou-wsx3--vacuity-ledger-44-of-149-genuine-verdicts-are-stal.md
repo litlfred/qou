@@ -1,13 +1,13 @@
 ---
 # qou-wsx3
 title: 'Vacuity ledger: 44 of 149 genuine verdicts are stale and 4 name files that no longer exist — at least 4 are demonstrably already fixed'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:55:14Z
-updated_at: 2026-11-20T09:10:00Z
+updated_at: 2026-11-29T10:26:39Z
 parent: qou-6qbv
 ---
 
@@ -69,3 +69,8 @@ this bean records the measurement, not the drain. The drain is a per-entry judge
 ## W8 note 2026-11-20 (PR #8533)
 
 Root cause of most staleness found: after the content/ -> folio/ rename (#7485) every ledger key and every `vacuous-prop-carrier-baseline.json` key still named `content/`, so no verdict matched and probe seeding returned nothing. Both re-keyed in #8533 (verdicts and file_sha untouched). Un-reviewed candidates 96 -> 75. The 4 keys naming deleted files were left as they were.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

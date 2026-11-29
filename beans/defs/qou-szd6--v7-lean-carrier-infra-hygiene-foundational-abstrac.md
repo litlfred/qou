@@ -1,13 +1,13 @@
 ---
 # qou-szd6
 title: 'V7 Lean carrier + infra hygiene (foundational): abstract keystone carriers (#3773), de-fabricate vacuous carriers (#3793 needs reconcile vs current main), sign audit (#4054). Formalization spine + olean cone growth.'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T02:56:27Z
-updated_at: 2026-10-04T15:25:24Z
+updated_at: 2026-11-29T10:23:19Z
 parent: qou-5vkl
 ---
 
@@ -272,3 +272,8 @@ census hit. Reworded to name the label indirectly.
 target theorem names its block in prose, so the evidence is one step weaker than
 the leray case and each deserves its own look. `prop:q-jacobiator` left alone
 pending a read of whether the cross-reference is intentional.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

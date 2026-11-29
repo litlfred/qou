@@ -1,11 +1,11 @@
 ---
 # qou-5jqv
 title: lem:bond-order-eq-jet-degree cites prop:gb-spectral-sequence for a filtration that block does not name
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-09-14T20:06:19Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:23:18Z
 parent: qou-v2om
 ---
 
@@ -139,3 +139,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## Round 75 Progress (2026-11-17T11:49:05Z)
 - Advanced in PR `litlfred/qou#8329` (branch `feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1`, head `d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

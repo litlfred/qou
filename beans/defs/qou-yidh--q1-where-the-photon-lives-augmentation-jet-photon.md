@@ -1,11 +1,11 @@
 ---
 # qou-yidh
 title: 'Q1: where the photon lives — augmentation jet, photon filtration, Frobenius Gram on W'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T10:30:31Z
-updated_at: 2026-11-25T15:32:57Z
+updated_at: 2026-11-29T10:25:50Z
 parent: qou-y2o9
 ---
 
@@ -20,3 +20,8 @@ parent: qou-y2o9
 2026-11-25 round 5: CORRECTED my claim that the two-photon factorisation of V^3 is unique over all photons; Singular shows 8 points, 2 real extra at q0. #9415 head 4635901077.
 
 2026-11-25 round 6: L(n)=floor(n^2/4) for n=3..6 (conj); bounds proved on paper, Lean core; external discussion part 2 not incorporated. PR #9427 stacked on #9415.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

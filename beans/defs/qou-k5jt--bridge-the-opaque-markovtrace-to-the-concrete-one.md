@@ -1,13 +1,13 @@
 ---
 # qou-k5jt
 title: 'Bridge the opaque markovTrace to the concrete one: make the Hecke interface axioms provable'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T03:35:23Z
-updated_at: 2026-11-16T19:05:00Z
+updated_at: 2026-11-29T10:25:21Z
 parent: qou-rtxm
 ---
 
@@ -35,3 +35,8 @@ Was in-progress with no bean update since 2026-08-26 and no main commit naming i
 ## 2026-11-16 — Concrete Wedderburn Character Bridge for Hecke Trace Axioms (PR #8157)
 - Formalized `TwoBlockWedderburnTrace`, `concrete_wedderburn_trace_add`, `concrete_wedderburn_trace_cyclic`, `concrete_wedderburn_trace_one`, and the explicit `H₂(q)` 2-block witness `h2_concrete_trace_nonvacuity` in `folio/quantum-observable-universe/lean/QOU/Foundations/FrobeniusHopfMarkovBridge.lean` (wired into `QOU.lean`, 0 `sorry`, 0 `axiom`, generic `CommRingOps R` per §7c).
 - PR: https://github.com/litlfred/qou/pull/8157 (commit `16f8c01498462170d1ad98f5b5426233d3feea7d`). Status kept `in-progress`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-9f1c
 title: 'Issues-Cluster-1: Precision Gates, CODATA-2022 Pin Refresh & Retired Muon c3 (4 Open GitHub Issues)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-11-27T14:18:23Z
+updated_at: 2026-11-29T10:25:01Z
 parent: qou-xip2
 ---
 
@@ -34,3 +34,8 @@ Verified all 4 open GitHub issues (plus guarded `#9154`) against `origin/main` (
   3. **`#8010`** (comment `#issuecomment-7118468322`): 5/11 ratchets (`import-time dps`, `raw-float64`, `CODATA stale-edition`, `docstring label carriers`, `mixed mpf/f64 -> serializer`) are **GREEN** on `origin/main`; remaining 6/11 match `#9104` (5/6 fixed in PR **#9237**). Linked to `qou-9f1c`, `qou-1scg`, `qou-q0rf`.
   4. **`#7589`** (comment `#issuecomment-7118468727`): `rem-qstar-decay-sector-q0.md` on `origin/main` still carries CODATA-2018 `80.3%` / `4.7e6` figures; paired PR `#7590` belongs to `PR-Drain-5` (`qou-i7r4`). Linked to `qou-9f1c`, `qou-iax1`, `qou-i7r4`.
   - **`#9154` Special Guard respected:** Kept open; PR **#9237** (`dd9498d6e10`, `Part of #9154`) registers BHK 2009 in `references.ts`, while CAK 2025 (`arXiv:2501.03260`) library ingestion awaits `#9095`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,14 @@
 ---
 # qou-4zu7
 title: 'Sorry: single_calibration_framework needs struct constraint'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-04T01:39:43Z
-updated_at: 2026-11-27T14:18:18Z
+updated_at: 2026-11-29T10:25:55Z
 parent: qou-rtxm
 ---
 
@@ -18,3 +18,8 @@ compound-beta-shell-calibration.lean: single_calibration_framework claims chain.
 - Formalized `CalibratedBetaChain`, `calibratedShellEnergy`, and `single_calibration_framework_pinned` in `folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).
 - Commit: `71263060fde5e0d5c09fecd66cf05ada5b6cd208` | PR: `https://github.com/litlfred/qou/pull/8223`
 - Kept at `status: in-progress` per merge-manager protocol.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

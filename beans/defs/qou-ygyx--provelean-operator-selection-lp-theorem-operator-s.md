@@ -1,7 +1,7 @@
 ---
 # qou-ygyx
 title: 'PROVE(lean): operator_selection_lp — theorem operator_selection_lp [ctx : OperatorSelectionLpContext] : OperatorSelectionLpCont [cited bertsimas1997,manuscript]'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - cite-bertsimas1997
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:07Z
-updated_at: 2026-11-18T07:49:45Z
+updated_at: 2026-11-29T10:23:56Z
 parent: qou-l2vh
 ---
 
@@ -51,3 +51,8 @@ only the Next-step verdict is being corrected.
 - Branch: `feat/round83-lambdasum-taupos-pairenergy-c1eval-nobranch-43c1`
 - Commit 1 (code + probe): `e226ba66ce53cea91430549ce1efc48cd1eeef24`
 - Commit 2 (witness): `17c21a76b062fd76e16d4f84b23687e02fc0050c` (`scriptSha256 = 0635fcc96bfd3bd66e7452f9553ce1314e6829b0b1a6b7202ea86d48b4b232a6`)
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

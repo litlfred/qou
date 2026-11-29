@@ -1,16 +1,17 @@
 ---
 # qou-pc7n
 title: 'Constructive: per-N positivity certificates for the volume conjecture in Q(zeta_N)+'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-11-27T18:45:00Z
+updated_at: 2026-11-29T10:26:25Z
 parent: qou-dk7p
 ---
+
 Owner choice 2026-11-27 ("Both, quantale cut + certificates").
 
 Goal: for each N, a lower bound on the Kashaev / colored-Jones value at
@@ -66,3 +67,8 @@ N -> infinity limit on [Coev E]. Exponential growth at e^{2 pi i/N} for 4_1 is
 already proved analytically (KashaevAsymptoticBounds). Bean stays open.
 
 2026-11-27 stage 3b (PR #9749): Kashaev values of 4_1, 8_18 and 10_123 are positive at every Galois conjugate for N <= 20 (state-sum probe galois_conjugate_state_sum_probe.py; controls agree). The Habiro c_k route was abandoned past k = 15 as too slow. Uniform-in-N certificate still open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

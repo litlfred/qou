@@ -1,13 +1,13 @@
 ---
 # qou-kx92
 title: mass-theory conditional-class theorems conclude :True (2)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T18:41:39Z
-updated_at: 2026-11-16T18:02:18Z
+updated_at: 2026-11-29T10:24:18Z
 parent: qou-wp3h
 ---
 
@@ -25,3 +25,8 @@ Was in-progress with no bean update since 2026-07-18 and no main commit naming i
   1. `folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean`: de-vacuified in commits `62d3235885` and `a2842b21ac` (`2026-07-12`, plus `6190601130` on `2026-09-04`), proving `calibrated_mass_pos_of_borromeanQuark` (`0 < 4 * Real.pi * h ^ 2 * G * m_e`).
   2. `folio/quantum-observable-universe/mass-theory/hoefsmit-scattering-pipeline.lean`: de-vacuified in commits `0912f1aa53` (`2026-07-12`) and `709b8cc166` / `3bbc8619fb` (`2026-07-18`), proving `conditional_on_HyperbolicVolumeIndependence` (deriving $\mathbb{Q}$-linear independence `a = 0 ∧ b = 0` from `a * vol_fig8 + b * vol_borr = 0` under `[HyperbolicVolumeIndependence]`) and `pipeline_functoriality`.
 - Kept at `status: in-progress` per owner rule (no unilateral bean closure; ready for owner review).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

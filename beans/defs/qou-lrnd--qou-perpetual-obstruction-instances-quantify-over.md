@@ -1,15 +1,14 @@
 ---
 # qou-lrnd
 title: QOU perpetual-obstruction instances quantify over p but conclude about a constant
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T15:26:08Z
-updated_at: 2026-11-16T20:28:25Z
+updated_at: 2026-11-29T10:26:24Z
 parent: qou-6qbv
-pr: 8189
 ---
 
 FOUND 2026-08-22 while resolving qou-oy4r (main red on
@@ -864,3 +863,8 @@ Tracked under the in-scope list (not merged) of epic `qou-d8c7` "Mass endomorphi
 - [x] Verified with Lean v4.24.0 (`lean -DautoImplicit=false -s 65536`: 0 errors, 0 warnings, 0 `sorry`) and all 6 static vacuity audits (0 findings).
 - [x] Verified with 80-dps `mpmath` probe (`computations/probes/round50_devacuify_6qbv_probe.py`) and 2-commit stamped witness (`computations/probes/round50-devacuify-6qbv.witness.json`, `scriptCommitSha: 357a63280dd6b77b067855dfd2ebaeb6340b2c28`, `scriptHash: 3ff73a87c2af`).
 - [ ] Awaiting review and merge of PR https://github.com/litlfred/qou/pull/8189 (`status: in-progress` maintained per repo rule).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

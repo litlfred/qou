@@ -1,11 +1,11 @@
 ---
 # qou-txc1
 title: 'QFT-1 (math): S(U(3)×U(2)) ≅ (SU(3)×SU(2)×U(1))/Z₆ and sin²θ_W = 3/8 as a hypercharge trace ratio; Bring pushforward producing the embedding as a conjecture'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-19T16:48:44Z
-updated_at: 2026-11-24T03:35:27Z
+updated_at: 2026-11-29T10:23:43Z
 parent: qou-3fjn
 ---
 
@@ -47,3 +47,8 @@ Parts (a) and (b) are on main in `QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.
 
 ## 2026-11-27T22:15Z — part (c) carrier retired (PR #9754, commit 2564f59c7)
 Carl card 21:53Z "Retire carrier, link to flavour W". BringKummerSU5EmbeddingHypothesis and BringKummerCarrierVacuity.lean removed (satisfied by alpha=1/6). Part (c) = substrate supplies W (qou-j3w6); alpha^2=1/36 then follows from neutral_lepton_iff_three_eighths. Note chi=-6 thread: Bring H^1 = 2W_4 has no A5-equivariant 3+2.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

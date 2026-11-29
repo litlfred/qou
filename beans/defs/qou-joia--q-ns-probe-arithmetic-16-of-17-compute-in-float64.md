@@ -1,14 +1,14 @@
 ---
 # qou-joia
 title: 'q-NS probe arithmetic: 16 of 17 compute in float64 — wider than the two witness-tier beans, and the directive that scopes it postdates them'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-14T08:11:29Z
-updated_at: 2026-11-27T14:18:35Z
+updated_at: 2026-11-29T10:25:57Z
 parent: qou-a3n3
 ---
 
@@ -106,3 +106,8 @@ ask-the-owner rule exists to stop.
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Still live. #8509 merged and names this bean, but it touched only Lean files, not the q-NS probe arithmetic, so the float64 finding is unaddressed.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

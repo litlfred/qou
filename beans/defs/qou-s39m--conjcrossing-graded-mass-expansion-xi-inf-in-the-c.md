@@ -1,14 +1,13 @@
 ---
 # qou-s39m
 title: 'conj:crossing-graded-mass-expansion: xi -> +inf in the classical limit; the block is wrong as written'
-status: in-progress
-pr: 8187
+status: todo
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T13:45:00Z
-updated_at: 2026-11-16T20:22:00Z
+updated_at: 2026-11-29T10:24:16Z
 parent: qou-wp3h
 ---
 
@@ -81,3 +80,8 @@ which is the claim the block actually makes.
 
 - [x] Added `descartes_cubic_at_q_one_factorization`, `descartes_quadratic_factor_complete_sq`, `descartes_cubic_eval_neg_two_thirds`, `descartes_cross_ratio_eq_I_coords`, `xi_product_at_zero_hbar`, and `xi_ne_zero_of_mul_hbar_sq_eq` in `folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean` + 80-dps `mpmath` probe (`litlfred/qou#8187`, `28237151a70df9ecb11495b374e141771a7b4a76`).
 - [ ] Await review and merge of `litlfred/qou#8187`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

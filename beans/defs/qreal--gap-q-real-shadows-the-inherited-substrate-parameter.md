@@ -1,7 +1,7 @@
 ---
 # qreal
 title: 'GAP: a redundant `q_real : ℝ` shadows the inherited substrate parameter `q : R`'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean
     - soundness
 created_at: 2026-08-08T13:30:00Z
-updated_at: 2026-11-24T00:28:32Z
+updated_at: 2026-11-29T10:24:02Z
 parent: qou-rtxm
 ---
 
@@ -131,3 +131,8 @@ real. Read each before acting.
 ## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)
 - **Mechanical `q_real` tie 100% landed on `origin/main`:** PR #8151 was ported in commit `cecac49f8ef` (`QOU/Shared/ArchimedeanEval.lean`, `mobius_energy.lean`, `wedderburn_bratteli_recursion.lean`, `antiparticle_crossing_reversal.lean`, `reeb_operations_per_planck.lean`, `toffoli_transfer_matrix.lean`, `strangelet_crossing_energy.lean`, `brane_tower_q_laplacian_decay.lean`, `mass-theory/conj-im-q-physical-role.lean`); corpus grep confirms zero untied `q_real : ℝ` fields remain in `folio/`.
 - **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** `QOU.Observations.BraneTowerQLaplacianDecayContext` (`folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean:53`) remains a 0-instance conditional class on `origin/main` (`cfd526231ce`). Do not close until instantiated by a non-vacuous proof.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

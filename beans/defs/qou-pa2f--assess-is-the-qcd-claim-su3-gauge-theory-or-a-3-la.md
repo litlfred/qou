@@ -1,14 +1,14 @@
 ---
 # qou-pa2f
 title: 'Assess: is the QCD claim SU(3) gauge theory or a 3-label colour index'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - 8f-decide
     - reorg-2026-10-04
 created_at: 2026-09-14T18:08:47Z
-updated_at: 2026-11-16T17:50:00Z
+updated_at: 2026-11-29T10:25:06Z
 parent: qou-8lxd
 ---
 
@@ -23,3 +23,8 @@ MEASURED (subagent). NO SU(3): 'LieAlgebra' occurs ONCE in QOU code and it is sl
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

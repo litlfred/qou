@@ -1,10 +1,11 @@
 ---
 # qou-u81q
 title: 'OPEN: Maass (Laplace) harmonics on Bring''s surface by S5 type (Transcendental)'
-status: in-progress
+status: todo
 type: task
+priority: normal
 created_at: 2026-11-27T21:59:36Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-11-29T10:25:49Z
 parent: qou-b9cj
 ---
 
@@ -32,3 +33,8 @@ The 7 characters are built from fix1, fix2, Λ² and sign. They are proved ortho
 
 ## 2026-11-28 PR #9924
 Discrete sunset on the Bring vertex graph: spec {0,2^11,4^5,5^4,6^5,7^4}; selection rule exact; std+ std+ [3,2]+ allowed but zero; sum G^3 = 18364201/22680000. Orbifold signatures of the 38 quotients B/H, B/(H x c). Open: hyperbolic eigenvalues only.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

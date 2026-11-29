@@ -1,13 +1,13 @@
 ---
 # qou-ales
 title: 'OWNER RULING 2026-09-08: braid-word selection via gamma-gamma production + confinement SDP at q0 — no census'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T07:40:02Z
-updated_at: 2026-11-21T06:46:35Z
+updated_at: 2026-11-29T10:24:57Z
 parent: qou-v2om
 ---
 
@@ -301,3 +301,8 @@ The ruled reading 3 has no state argument, so it cannot select different words f
 - "V^k feasible ⇔ 3∣k" is FALSE at q₀ (measured at 60 digits): θ = 2π/3 + 0.025423. The first violation is k = 23 (≡ 2 mod 3, feasible); the first infeasible multiple of 3 is k = 63. The selection is unaffected.
 - D1 = A: ε_flavour(X) = −h·tr_W(X)/[2]³, and tr_W(V³) = 3 − h⁴[3] (`FlavourSplitWordShare.lean`, sorry-free). The word fixes −0.194 % of the scored 0.325434 MeV. The other 99.8 % comes from the T³ split, the K-weight, [2]³ and E₀, none of which the selection rule supplies.
 - Still open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

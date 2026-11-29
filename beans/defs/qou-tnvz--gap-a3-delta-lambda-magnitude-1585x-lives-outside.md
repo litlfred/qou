@@ -1,13 +1,13 @@
 ---
 # qou-tnvz
 title: 'GAP: A=3 Delta_lambda magnitude 1.585x lives OUTSIDE the finite-type filtration of the single Borromean deficit'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:13:32Z
-updated_at: 2026-10-04T15:19:40Z
+updated_at: 2026-11-29T10:26:44Z
 parent: qou-v2om
 ---
 
@@ -38,3 +38,8 @@ weight of `1−τ_Borr` — that route is closed. Anti-fit still gates: a Δ_λ 
 
 ### Progress (Round 72 — PR litlfred/qou#8311)
 - Formalized in PR `litlfred/qou#8311` (`feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1`, Commit 1 `120f8595e20646e98de0e5ba129245b973aa1574`, Head `be2282b84c903a928b1e78fc59abcd496c8ceea5`, `scriptHash: 3cfc48bf2b24`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

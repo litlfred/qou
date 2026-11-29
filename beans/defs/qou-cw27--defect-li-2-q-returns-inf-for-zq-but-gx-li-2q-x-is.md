@@ -1,14 +1,13 @@
 ---
 # qou-cw27
 title: 'DEFECT: li_2_q returns inf for |z|>=q, but g(x)=-Li_2^q(-x) is finite for ALL x>0 -- ''atom-word tower diverges'' is false as stated'
-status: in-progress
-pr: 8208
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T22:45:51Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-29T10:23:54Z
 parent: qou-r9ih
 ---
 
@@ -89,3 +88,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **APPLIES.** continuation defect in li_2_q is real (precision fix); its binding consumer’s route status is unsettled, so no binding number from it is current.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

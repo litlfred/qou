@@ -1,14 +1,14 @@
 ---
 # qou-l1je
 title: 'B2 tau-lift resolution: build explicit H1(Bring) Hodge model, reduce lift to minimal tau-dictionary core (alpha_EM per-loop)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-02T19:03:03Z
-updated_at: 2026-11-27T14:18:36Z
+updated_at: 2026-11-29T10:25:07Z
 parent: qou-3l2l
 ---
 
@@ -37,3 +37,8 @@ Follow-up options: (1) land the PeriodMapWeight interface reduction as real Lean
   - `bradenNorthoverC_spectral_decomposition`: formalizes the `4 × 4` Braden–Northover / Riera–Rodríguez period matrix `C = 5 I₄ - J₄` on `V_std` (`Ω = τ₀ C`), proving `Cᵀ = C`, `tr(C) = 16`, `(C - 5 I₄)(C - I₄) = 0`, explicit eigenbasis `e₁ - e₄, e₂ - e₄, e₃ - e₄` with eigenvalue `5` (the `E_{5τ₀}³` isogeny block) and `(1, 1, 1, 1)` with eigenvalue `1` (the `S₄`-invariant `E_{τ₀}` quotient block), and `det(C) = 5³ · 1 = 125`.
   - `bring_elliptic_factors_non_cm`: proves `(-121945) % 32 ≠ 0` and `(-25) % 2 ≠ 0`, confirming neither `j(τ₀) = -121945/32` nor `j(5τ₀) = -25/2` is an integer, foreclosing CM period closure and reducing the B2 lift to the single-field `PeriodMapWeight` MOC.
 - **50-dps / Exact Probe + Witness:** `computations/probes/h3_green_coth_saturation_probe.py` and `.witness.json` (11/11 assertions passed).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

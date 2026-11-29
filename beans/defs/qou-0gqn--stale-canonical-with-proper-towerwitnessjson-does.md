@@ -1,13 +1,13 @@
 ---
 # qou-0gqn
 title: 'STALE: canonical-with-proper-tower.witness.json does not reproduce -- E_0 collapses 3.59e6x, taking every B_MeV with it'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T20:29:47Z
-updated_at: 2026-10-04T15:24:36Z
+updated_at: 2026-11-29T10:25:53Z
 parent: qou-5vkl
 ---
 
@@ -266,3 +266,8 @@ threshold (`amp > 50`) failed at 48.24 and forced the correction. Recorded in th
 module docstring so the wrong figure cannot be re-derived from an old draft.
 
 - **Round 91 (`https://github.com/litlfred/qou/pull/8413`, head `1d95d75db1b41a96e3b4987d5771f9fd945187c9`)**: Formalized theorem + 80-dps witness (`status: in-progress`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

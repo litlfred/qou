@@ -1,13 +1,13 @@
 ---
 # qou-bg3w
 title: Which element is Delta? Two nucleon-word models (1-/2-crossing vs 11-crossing) both carry the name, and a possible third in pyhecke
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:47:38Z
-updated_at: 2026-11-24T02:15:35Z
+updated_at: 2026-11-29T10:25:06Z
 parent: qou-5vkl
 ---
 
@@ -390,3 +390,8 @@ agent set it.
 In-progress in Round 101 PR litlfred/qou#8450.
 
 6-model Delta = NF(n)-NF(p) 80-dps audit witness staged at 19f6177c368.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

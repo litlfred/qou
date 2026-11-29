@@ -1,13 +1,13 @@
 ---
 # z2bn
 title: 'Lever 1 [FOCUS]: derive/test fibre q-difference kernel R(q,x) for binding genfun; kill-switch = magic-A ⁴He +5.87%'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-23T14:19:27Z
-updated_at: 2026-10-04T15:13:13Z
+updated_at: 2026-11-29T10:24:06Z
 parent: qou-v2om
 ---
 
@@ -400,3 +400,8 @@ Was in-progress with no bean update since 2026-06-28 and no main commit naming i
 
 ### Progress (Round 72 — PR litlfred/qou#8311)
 - Formalized in PR `litlfred/qou#8311` (`feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1`, Commit 1 `120f8595e20646e98de0e5ba129245b973aa1574`, Head `be2282b84c903a928b1e78fc59abcd496c8ceea5`, `scriptHash: 3cfc48bf2b24`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

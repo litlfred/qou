@@ -1,13 +1,13 @@
 ---
 # qou-mo1n
 title: 'B3: Andersen-Kashaev/GGM normalization literature check — evidence tier only (parent qou-yh67)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T02:49:30Z
-updated_at: 2026-11-22T21:32:59Z
+updated_at: 2026-11-29T10:26:44Z
 parent: qou-n4nr
 ---
 
@@ -30,3 +30,8 @@ No change. The latest note above points at batch PR #8222, which is still open a
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES (evidence tier only, as the bean says). It feeds qou-yh67's derivation, not a fit. Same guard as qou-yh67: the measured A is a comparison, not an input.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

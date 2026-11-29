@@ -1,13 +1,13 @@
 ---
 # qou-2v7k
 title: 'FRONTIER B: s5-so3 keystone archimedean continuation — RT/WRT fibre root-of-unity → real q0 hyperbolic (τ=tr B geometric)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T03:32:44Z
-updated_at: 2026-11-22T21:33:02Z
+updated_at: 2026-11-29T10:26:19Z
 parent: qou-n4nr
 ---
 
@@ -68,3 +68,8 @@ No change; the wall is the Beasley–Witten localization construction. The lates
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES as the bean's own 2026-07-19 re-scope states it: the real wall is bwS0_eq_hecke (no genuine instance), not the continuation. Same W_λ weight-family note as qou-sib1.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

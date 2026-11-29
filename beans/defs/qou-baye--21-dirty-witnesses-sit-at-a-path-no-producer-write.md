@@ -1,13 +1,13 @@
 ---
 # qou-baye
 title: 21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T17:37:47Z
-updated_at: 2026-10-04T15:16:00Z
+updated_at: 2026-11-29T10:26:22Z
 parent: qou-5vkl
 ---
 
@@ -223,3 +223,8 @@ session keeps rediscovering them by size ranking. Until it is made, **skip these
 four when picking a target**; the size ranking will keep offering them.
 
 In-progress in Round 101 PR litlfred/qou#8450.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

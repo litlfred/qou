@@ -1,14 +1,14 @@
 ---
 # qou-r1bn
 title: 'R1: does the Braden-Northover real structure on Jac(Bring) induce a real structure on S_p that fixes lambda without a choice?'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
     - real-structure
 created_at: 2026-11-15T09:00:00Z
-updated_at: 2026-11-21T08:00:00Z
+updated_at: 2026-11-29T10:24:57Z
 parent: qou-qs0e
 ---
 
@@ -39,3 +39,8 @@ This bean existed only on PR #7834's branch (`beans/` moved to the branch mount,
 here verbatim from that branch tip `bd78f30278`. The audit and `QOU/StandardModel/BringRealStructureTransport.lean`
 are cherry-picked (-x) onto `claude/port-unowned-leftovers-2026-11-21` (thread "Port unowned leftover QOU PRs",
 session https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr). #7834 closes only after the owner taps close.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

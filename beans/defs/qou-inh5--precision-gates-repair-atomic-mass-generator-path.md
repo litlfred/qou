@@ -1,11 +1,11 @@
 ---
 # qou-inh5
 title: 'Precision gates: repair atomic-mass generator path, witness-provenance alias, dps-via-import detection'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T17:39:54Z
-updated_at: 2026-11-28T17:46:25Z
+updated_at: 2026-11-29T10:26:32Z
 ---
 
 Branch `claude/ci-green-gates-20261128`. Repairs three precision-gate checkers, not math content:
@@ -22,3 +22,8 @@ Owner consent: decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme
 
 
 PR: litlfred/qou#10105 (draft).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

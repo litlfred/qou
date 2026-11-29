@@ -1,13 +1,13 @@
 ---
 # qou-0ie7
 title: 'REV_n sharpness: the dropped Σβ = n + ℓ(ℓ−1)/2 constraint after the (ℓ,W) route closed (takeover of #7093, qou-hok7)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:06:40Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-29T10:23:50Z
 parent: qou-3e6w
 ---
 
@@ -118,3 +118,8 @@ six_mul_hminClosed and hminClosed_step_continuity are on main (HookSumRowTangent
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

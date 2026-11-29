@@ -1,13 +1,13 @@
 ---
 # qou-bstl
 title: Open beans whose work has already landed — measured, and it cost this session three times
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-10-04T15:14:59Z
+updated_at: 2026-11-29T10:23:50Z
 parent: qou-5vkl
 ---
 
@@ -356,3 +356,8 @@ later absorbed.** Only the body separates them, which is the argument for the
 read queue rather than a filter.
 
 In-progress in Round 101 PR litlfred/qou#8450.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,10 +1,16 @@
 ---
 # qou-5rmx
 title: 'Prove the three-calibration count: classify S5-equivariant polarised Hodge structures on 2W'
-status: in-progress
+status: todo
 type: task
+priority: normal
 created_at: 2026-11-28T20:22:51Z
-updated_at: 2026-11-28T20:22:51Z
+updated_at: 2026-11-29T10:24:07Z
 ---
 
 Thread 'Prove the three-calibration count' (2026-11-28). Restates conj:calibration-cohomology-alignment non-vacuously. Lean: MathlibExt/RepresentationTheory/SymFiveStandard.lean (real Schur + invariant forms for the S5 standard rep), MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean (classification ≃ ℝˣ × ℍ, 3 real params; with a fixed equivariant real structure, 2). Finding: the count is 3 but the decomposition is (polarisation scale, Re τ, Im τ), not (scale, modulus, orthogonal meson scale): the meson scale is not an H¹ datum. Bridge H¹(Bring;ℚ) ≅ 2W queued in thread 'Build missing Mathlib topology infrastructure'. Branch claude/three-calibration-hodge-count-2026-11-28. Follows qou-tm3c.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

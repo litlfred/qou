@@ -1,11 +1,11 @@
 ---
 # qou-vstf
 title: Agent-kind QA verdicts are never recomputed — some quote prose that was never in the block
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-29T10:24:23Z
 parent: qou-5vkl
 ---
 
@@ -193,3 +193,8 @@ then the whole population is stale-and-clearable, and the right change is in
 ## Parented 2026-11-15 (owner-approved bean triage)
 
 Parent `(none)` → `qou-5vkl`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

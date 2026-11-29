@@ -1,11 +1,11 @@
 ---
 # qou-27ys
 title: 'RT finding: thm:topological-mass is a `theorem` whose Lean is a self-assuming projection and whose own proof says equality is open'
-status: in-progress
+status: todo
 type: bug
 priority: high
 created_at: 2026-11-20T08:40:00Z
-updated_at: 2026-11-20T16:45:00Z
+updated_at: 2026-11-29T10:24:15Z
 parent: qou-ncxf
 ---
 
@@ -40,3 +40,8 @@ Branch claude/topological-mass-ray-followup-2026-11-20: ray-alignment sentence a
 
 ## 2026-11-20 W11 note: converged with PR #8581
 W11 independently reached the same reduction, then dropped its duplicate equality lemmas in favour of `mass_decomposition_eq_iff` (#8581), which is stronger: pairwise and necessary-and-sufficient. One new piece is kept, on branch `claude/topological-mass-alignment-2026-11-20`: `QOU.Torsion.transient_trace_eq_zero_of_global_compat` (sorry-free, axiom propext only). If tr_{n+1} = tr_n ∘ 𝔡 holds on the WHOLE algebra, every transient trace is 0. The sibling `topological-mass.lean::descended_trace_is_base_level` assumes exactly that global form. The narrative proof of `lem:topological-mass-cat-descended`, and `CatDescendedInputs.trace_compat`, use the honest image-only form. So, under the global form, the equality holds trivially and there are no Φ_q contributions. The producer `mass_from_tower` reports positive transient pieces, which is consistent only with the image-only form.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

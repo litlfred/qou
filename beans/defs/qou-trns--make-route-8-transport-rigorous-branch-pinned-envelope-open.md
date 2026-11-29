@@ -1,7 +1,7 @@
 ---
 # qou-trns
 title: 'Route 8 transport: branch integer now PINNED by the base point; envelope theorem still open'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - 5two
     - analysis
 created_at: 2026-08-07T21:15:00Z
-updated_at: 2026-11-22T21:33:08Z
+updated_at: 2026-11-29T10:24:10Z
 parent: qou-n4nr
 ---
 
@@ -1414,3 +1414,8 @@ The direct proof (complex pentagon at the saddle pair, then branch equations fro
 Build check: rebuilt the cone from source (stale cached oleans replaced, `.srcsha`-checked) and ran `scripts/lean-verify.sh`: all six theorems above compile, and `#print axioms` on each gives `[propext, Classical.choice, Quot.sound]`.
 
 Recommendation: mark `completed` (owner card in the thread). Status left unchanged here per the no-unilateral-closure rule.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

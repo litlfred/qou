@@ -1,14 +1,13 @@
 ---
 # qou-sw8n
 title: def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes
-status: in-progress
-pr: 8336
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T17:53:42Z
-updated_at: 2026-10-10T07:01:40Z
+updated_at: 2026-11-29T10:26:18Z
 parent: qou-v2om
 ---
 
@@ -98,3 +97,8 @@ Tracked under related carrier M12 (wpdb) of epic `qou-d8c7` "Mass endomorphism" 
 ## Progress Update (PR #8336)
 - Formalized in Lean 4.24.0 (`0` sorries, `0` advisories across all 6 static audit scripts in directory mode) and wired into `QOU.lean`.
 - Verified at `mp.dps = 50` with 2-commit witness stamp (`03d44f353473173a3c5099bb1c73d25e13571021` -> `ece176bc167f5646b3158b046f0540fa97d681a7`) in PR #8336.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-mxnu
 title: 'A (SUPPORT): Wedderburn-block identification — pin the (4,1)/std block of H_n(q) + its explicit Markov weight matrix'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:54:56Z
-updated_at: 2026-11-16T17:58:00Z
+updated_at: 2026-11-29T10:24:28Z
 parent: qou-3l2l
 ---
 
@@ -24,3 +24,8 @@ Was in-progress with no bean update since 2026-07-25 and no main commit naming i
   - Defines the cleared-denominator diagonal Hoefsmit / Markov Gram weights `hoefsmitGramDiag` and matrix `hoefsmitGramMatrix` over generic `R`, proves symmetry `hoefsmitGramMatrix_symm`, off-diagonal orthogonality `hoefsmitGramMatrix_offDiag_zero`, the three exact Hoefsmit contravariant recurrences `hoefsmitGram_recurrence_step12`, `hoefsmitGram_recurrence_step23`, `hoefsmitGram_recurrence_step34` ($\tilde{g}(T_i)([d]_q^2 - 1) = \tilde{g}(T_{i+1})[d]_q^2$ for $d = 2, 3, 4$), and the classical $q \to 1$ specialization `hoefsmitGram_classical_values` ($(576, 432, 384, 360)$) and `hoefsmitGram_classical_ratios` ($(1, 3/4, 2/3, 5/8)$).
 - **50-dps `mpmath` + exact rational/symbolic probe & witness:** `computations/alpha_em/std_block_hoefsmit_markov_schur_probe.py` and `computations/alpha_em/std-block-hoefsmit-markov-schur.witness.json` (9/9 assertions PASS at 50 dps / 60 dps working precision, zero `float64`), certifying $d_q(4,1)(q_0) = 4.10968241120794116176\dots$, $w_{(4,1)}(q_0) = 0.12862000417524688333\dots$, Hecke quadratic & braid relations to $< 4 \times 10^{-61}$, and contravariant Gram invariance $\sigma_k^T G_M = G_M \sigma_k$ to $1.1 \times 10^{-61}$.
 - Kept at `status: in-progress` pending PR merge and owner review.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

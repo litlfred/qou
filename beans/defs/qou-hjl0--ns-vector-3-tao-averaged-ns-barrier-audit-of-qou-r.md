@@ -1,11 +1,11 @@
 ---
 # qou-hjl0
 title: 'NS vector 3: Tao averaged-NS barrier audit of QOU regularity claims'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T20:57:49Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-11-29T10:25:10Z
 parent: qou-vo9t
 ---
 
@@ -36,3 +36,8 @@ Resolved the `def:ns-regular-qou` vs `thm:ns-singularity-descartes` item 3 contr
 
 Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
 Audit and PR #7982 (merged) resolved the def:ns-regular-qou contradiction. Remaining items from audit §4 (q > 1 well-posedness proof gaps; q → 1 limit is Euler, not NS; surreal-rate blowup scoping) are content edits waiting on the owner. Not touched in this pass.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-orb6
 title: 'MEASURE: witnesses whose producer declares upstreams but that record no edge are invisible to witness_dependency_drift'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T16:15:24Z
-updated_at: 2026-10-04T15:21:32Z
+updated_at: 2026-11-29T10:24:26Z
 parent: qou-5vkl
 ---
 
@@ -325,3 +325,8 @@ Not a blocking gate — `witness_dependency_drift` runs only in
    reader fix; it is a witness change and belongs with (1).
 3. **The undeclared half** — 211 producers / 270 edges that declare nothing at
    all. Much larger than everything above, and measured by the same audit.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

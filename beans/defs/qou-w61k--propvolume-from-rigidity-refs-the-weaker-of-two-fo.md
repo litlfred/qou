@@ -1,14 +1,13 @@
 ---
 # qou-w61k
 title: prop:volume-from-rigidity refs the WEAKER of two formalisations
-status: in-progress
-pr: 8206
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:38:07Z
-updated_at: 2026-11-16T21:22:30Z
+updated_at: 2026-11-29T10:23:53Z
 parent: b9cj
 ---
 
@@ -57,3 +56,8 @@ block has one formalisation rather than two disagreeing ones.
 - [x] Unified `QOU/volume_from_rigidity.lean` and `quantum-observable-universes/volume-from-rigidity.lean`: added `VolumeFormFactorisation` + `volume_form_is_nondegen`, defined `exteriorSquareDim d = d * (d - 1) / 2` and proved `exteriorSquareDim_eq_one_iff : exteriorSquareDim d = 1 ↔ d = 2`, replaced self-assuming `claim_rank_eq_two` with `exterior_rank_eq_one` + `neg_involutive`, derived `volume_from_rigidity` and `symplectic_neg_phiDual_eq_phi`, and constructed `canonicalSymplecticSelfDualContext` on `ℤ × ℤ` (PR #8206, HEAD `aecfe3f528c442bfb5e105f53d801fa139604119`).
 - [x] Verified 80-dps `mpmath` witness `round51-devacuify-6qbv.witness.json` (`allPassed: true`, `0` float64 values) and `0` findings across all 6 vacuity audits.
 - [ ] Awaiting Merge Manager merge of PR #8206.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

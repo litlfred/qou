@@ -1,13 +1,14 @@
 ---
 # qou-c1fz
 title: 'CAL-3 dataset: AME-2020 vs CODATA-2022'
-status: in-progress
+status: todo
 type: task
+priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-11-16T18:12:00Z
+updated_at: 2026-11-29T10:26:16Z
 parent: qou-2002
 ---
 
@@ -21,3 +22,8 @@ Added `cal3_q_beta_dataset_diagnostics()` and `assert_cal3_q_beta_dataset_consis
 - **Option 2 (CODATA-2022 registry):** `Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT = M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV = M_N_MINUS_P_MEV - M_E_MEV = 0.78233355931(38)` MeV (internal identity verified to `< 1e-11` MeV).
 - **Dataset separation:** `+1.4931e-7` MeV (`+190.85 ppb`), `0.207σ` combined (`sqrt(0.61² + 0.38²) × 1e-6` MeV).
 - Kept at `status: in-progress` (`needs-owner`) with default unchanged on AME-2020 pending owner dataset decision (`docs/audits/2026-09-08-qbeta-bar-odd-qq-coefficient-leg.md` §5). PR #8146 (`5c6c5fb610a38f0405e9d280b16b0999a8124c8f`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

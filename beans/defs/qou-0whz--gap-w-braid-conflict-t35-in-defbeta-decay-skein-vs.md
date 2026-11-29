@@ -1,11 +1,11 @@
 ---
 # qou-0whz
 title: 'GAP: W braid conflict — T(3,5) in def:beta-decay-skein vs T(2,4)=σ₁⁴ in weak-spectral-completeness'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-29T10:25:06Z
 parent: qou-avtq
 ---
 
@@ -29,3 +29,8 @@ Key points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The rul
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

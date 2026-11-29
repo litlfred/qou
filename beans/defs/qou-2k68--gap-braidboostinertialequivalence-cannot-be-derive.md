@@ -1,11 +1,11 @@
 ---
 # qou-2k68
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-25T10:14:12Z
+updated_at: 2026-11-29T10:25:46Z
 parent: qou-s028
 ---
 
@@ -46,3 +46,8 @@ So imposing covariance at q0 would derive q0 from the substrate (forbidden, 2026
 
 ## 2026-11-25T10:14:11Z — step (1) moved to an INTERACTIVE child session (owner directive)
 Interactive research session: session_01EucfRpTfEzeh6w5EMGiM6Q (title 'qou-2k68: E=mc_q^2 open step — braid-attached Hecke Dirac datum'). The owner can steer it directly. The earlier background agent was stopped with no unpushed work.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

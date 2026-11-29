@@ -1,14 +1,14 @@
 ---
 # qou-8dlq
 title: Remark interpreting 2205.01282v2.pdf at QOU.QBeta.StokesDTBPSBridge
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:35:19Z
-updated_at: 2026-11-27T14:18:22Z
+updated_at: 2026-11-29T10:23:48Z
 parent: qou-aqfj
 ---
 
@@ -73,3 +73,8 @@ Not worked. Stays open per AGENTS 13a: its subject (Stokes data for Q_beta) is a
 Checked during the library re-ingest (issue #9121): the remark this bean asks for is already in stokes-dt-bps-bridge.md, citing [murakami-y2022]. Status left as is; re-close only when the bean body says its work is done.
 
 Session: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

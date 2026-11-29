@@ -1,14 +1,13 @@
 ---
 # qou-00c5
 title: Six sites report the twist exponent q^{2c} as Lean-PROVED; ChiralityWritheRibbon axiomatizes it as an uninhabited class
-status: in-progress
-pr: 8206
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:30:27Z
-updated_at: 2026-11-16T21:22:30Z
+updated_at: 2026-11-29T10:25:43Z
 parent: qou-6qbv
 ---
 
@@ -141,3 +140,8 @@ committed avoids the first, and this note guards the second.
 - [x] Proved `halfTwist_sq_eq_fullTwist`, `h2_fullTwist_eigenvalue_sym`, `h2_fullTwist_eigenvalue_alt`, and `h3_fullTwist_eigenvalues` in `QOU/BraidKnot/ChiralityWritheRibbon.lean`, inhabited `canonicalRibbonTwistEigenvalue`, and replaced the vacuous existential in `PNCrossingRule` with `pnCrossingProduct` (`pnCrossingProduct_deuteron`, `pnCrossingProduct_triton`, `pnCrossingProduct_alpha`) (PR #8206, HEAD `aecfe3f528c442bfb5e105f53d801fa139604119`).
 - [x] Verified 80-dps `mpmath` witness `round51-devacuify-6qbv.witness.json` (`allPassed: true`, `0` float64 values) and `0` findings across all 6 vacuity audits.
 - [ ] Awaiting Merge Manager merge of PR #8206.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

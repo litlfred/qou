@@ -1,13 +1,13 @@
 ---
 # qou-h315
 title: Analytic machinery to discharge the M1>0 (CS)-margin input (hCS)
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T01:33:54Z
-updated_at: 2026-11-27T22:08:41Z
+updated_at: 2026-11-29T10:25:48Z
 parent: qou-m6dn
 ---
 
@@ -51,3 +51,8 @@ Verdict: APPLIES. CS-margin machinery for M_1 > 0; reduction skeleton YoungDiagr
 
 ## 2026-11-27: Jucys–Murphy form of the CS-margin inputs (PR #9774)
 P(n) = (n(n−1)(n−2)/3)·[(1 2 n)]|J_n| (single JM element; P>0 ⇔ that coefficient > 0); −N and M₁ likewise via Σ_{k≠l} δ(J_k=J_l). Verified exactly n=3..7, group algebra vs hook formula. Reformulation only, no bound. Open next question: do the moments [(1 2 n)]J_n^m (Lassalle / star factorizations) give an explicit finite-n bound? Gap qou-k5r5 unchanged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

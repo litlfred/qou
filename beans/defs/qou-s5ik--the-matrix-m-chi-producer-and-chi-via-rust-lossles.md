@@ -1,13 +1,13 @@
 ---
 # qou-s5ik
 title: the matrix-m chi producer and chi_via_rust_lossless write the SAME witness filename
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:43:16Z
-updated_at: 2026-10-04T15:24:57Z
+updated_at: 2026-11-29T10:24:29Z
 parent: qou-5vkl
 ---
 
@@ -57,3 +57,8 @@ which is the right defensive fix but not the root fix.
 Whether the two producers actually agree numerically on a shared atom. If they
 do, the collision has been harmless so far and the fix is pure hygiene. If they
 do not, the corpus has been silently serving whichever ran last.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

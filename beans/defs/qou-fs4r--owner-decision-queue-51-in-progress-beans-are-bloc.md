@@ -1,13 +1,13 @@
 ---
 # qou-fs4r
 title: 'Owner-decision queue: 51 in-progress beans are blocked on a ruling, uncounted until now'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:57Z
-updated_at: 2026-10-04T15:13:27Z
+updated_at: 2026-11-29T10:25:38Z
 parent: qou-5vkl
 ---
 
@@ -126,3 +126,8 @@ owner rulings.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

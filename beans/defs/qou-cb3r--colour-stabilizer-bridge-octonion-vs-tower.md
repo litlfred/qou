@@ -1,14 +1,14 @@
 ---
 # qou-cb3r
 title: 'Bridge between the two SU(3)s: octonion su3 e vs tower gl3 Jimbo colour (conj:sm-colour-stabilizer-action)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
     - 8f-arch
 created_at: 2026-11-15T10:40:00Z
-updated_at: 2026-11-15T10:40:00Z
+updated_at: 2026-11-29T10:25:24Z
 parent: qou-8lxd
 ---
 
@@ -32,3 +32,8 @@ Over ℚ(q), every U_q(g₂)-endomorphism of V₇⊗V₇ that preserves 3⊗3 is
 
 ## 2026-11-15: A and B done (PR #7866, 4e669e4b0 and 27b552af9)
 B: a calibration note on the conjecture block. A: `ColourBridge K g q` in `QOU/StandardModel/ColourBridge.lean`; the conjecture's lean.ref now points to it. Proved: E01 in the image forces q = 1; the class is satisfiable at q = 1 by gl3. Still open: the intended instance g = su3 e (x) Q(i), which needs complexification to be formalised. The bean stays open.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

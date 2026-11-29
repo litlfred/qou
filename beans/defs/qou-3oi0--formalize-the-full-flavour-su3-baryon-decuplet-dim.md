@@ -1,7 +1,7 @@
 ---
 # qou-3oi0
 title: Formalize the FULL flavour-SU(3) baryon decuplet (dim Sym^3 = 10, needs N = 3) -- blocked by qou-j3w6 (split from nmib)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - split-from-nmib
 created_at: 2026-10-10T08:27:45Z
-updated_at: 2026-11-23T23:06:44Z
+updated_at: 2026-11-29T10:26:10Z
 parent: qou-8lxd
 blocked_by:
     - qou-j3w6
@@ -91,3 +91,8 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 - Lean 4 (`QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean`): 0 errors, 0 warnings, 0 placeholders, standard axioms `[propext, Classical.choice, Quot.sound]` only.
 - 80-dps Probe & Witness (`computations/probes/sm8w_eightfold_clasp_diquark_gmo/`): passed `probe-float64-guard --diff`, `witness_raw_float64_audit --strict`, `mpf_context_dps_audit --strict`, and `lean-orphan-audit --diff`.
 - Wired `QOU.EightfoldWay.SymmetricChannelDimension` (`decuplet_dim = 10 != 4 = quadruplet_dim`) into `QOU.lean` and proved `quantum_cube_3x3x3_and_decuplet_10` (`(q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1 = [3]_q^3` and rank-3 Ocneanu weight normalization at `z_3 = q^3/[3]_q`). Kept `in-progress` solely on the upstream `qou-j3w6` gate (constructing `W_3` categorically inside the multi-fibre groupoid).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,7 +1,7 @@
 ---
 # qou-ycjd
 title: 'V3 [Part II-IV & Appendices Drain]: Drain Corpus-Wide L1 (671), L2 (2,513) & L3 (1,135) Fourth-Wall & Voice Leaks Outside Ch 1-2'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - exposition
     - compute-accuracy
 created_at: 2026-11-19T08:35:24Z
-updated_at: 2026-11-27T14:18:51Z
+updated_at: 2026-11-29T10:26:48Z
 parent: qou-d4kh
 ---
 
@@ -108,3 +108,8 @@ STILL OPEN (192, each needs the block's later result; the ratchet on #8637 stays
 
 
 2026-11-21T07:25Z (W14): owner picked record-as-debt + dim_q-defined-in-place + fix-outro. #8756 head 114e87c06d: dim_q rule (18->14), baseline records the 14 (ratchet green), stochastic-mechanics/outro-braids-and-knots renamed outro-substrate-arithmetic (was not a duplicate; two blocks shared a filename). Remaining recorded debt (14): mi-sw-abelianisation, gluon-stabiliser-ledger, mass-endomorphism-conjecture x2, hecke-baer-star-generic-proof, chirality-period-pairing, bring-embeddable-knots, knot-operator-energy-exists, geom-yekutieli-alignment, gs-residue-at-root-existence, confined-knot-binding, ns-regular-qou, ns-singularity-descartes-proof, transcendental-accounting-table. Three are citation defects (target lacks claimed fact).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

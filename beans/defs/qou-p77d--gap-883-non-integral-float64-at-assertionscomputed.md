@@ -1,14 +1,14 @@
 ---
 # qou-p77d
 title: 'GAP: 883 non-integral float64 at .assertions[].computed/.expected across 300 witnesses — the class #5910 deferred'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-29T02:28:37Z
-updated_at: 2026-11-27T14:18:40Z
+updated_at: 2026-11-29T10:24:36Z
 parent: qou-9nnz
 ---
 
@@ -602,3 +602,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## Progress 2026-11-17 (PR #8290)
 
 Drained the remaining binary64 downcast `float(canonical_resolvent(q, n))` and `round(v, 20)` in `computations/probe_bring_residue_resolvent.py` by evaluating distinctness directly in `mpf` via `mp.nstr(v, 40)` and regenerated `computations/bring-residue-resolvent-probe.witness.json` on PR #8290 (`1c907342f24ac048c99eb24f30832b0b87b024b0`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

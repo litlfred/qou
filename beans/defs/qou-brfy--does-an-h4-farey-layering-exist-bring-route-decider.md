@@ -1,13 +1,13 @@
 ---
 # qou-brfy
 title: Does an H_4 Farey layering exist? — the one search that decides the Bring route
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T11:52:20Z
-updated_at: 2026-11-23T11:25:00Z
+updated_at: 2026-11-29T10:25:18Z
 parent: qou-v2om
 ---
 
@@ -209,3 +209,8 @@ Route 2 lets the Bring route proceed without answering it. No energy has been ch
 ## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)
 
 Reviewed for the χ = −6 chain thread. Route 2 (commensurability) still bypasses the layering; the residual existence question is unchanged. Not attempted.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

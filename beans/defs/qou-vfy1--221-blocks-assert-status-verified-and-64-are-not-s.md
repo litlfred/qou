@@ -1,13 +1,13 @@
 ---
 # qou-vfy1
 title: 221 blocks assert computation.status "verified"; 64 are not supported by the witness they cite
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T05:20:00Z
-updated_at: 2026-10-04T15:11:44Z
+updated_at: 2026-11-29T10:24:00Z
 parent: qou-5vkl
 ---
 
@@ -599,3 +599,8 @@ drop the `computation` block), and §🟥 ASK THE OWNER governs. Framed with
 costs and consequences for the owner at the end of the 2026-10-10 session;
 nothing changes if they say nothing, and the block renders exactly as it does
 today.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

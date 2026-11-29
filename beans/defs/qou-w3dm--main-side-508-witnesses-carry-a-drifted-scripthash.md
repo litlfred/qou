@@ -1,14 +1,14 @@
 ---
 # qou-w3dm
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-11-27T14:18:49Z
+updated_at: 2026-11-29T10:25:23Z
 parent: qou-5vkl
 ---
 
@@ -137,3 +137,8 @@ sweep needing sign-off, not an idle-time drain.
 ## 2026-11-23 — Q-Drain-1 Audit & Narrowing against origin/main (`e330ab6aa04`)
 - **Landed on `origin/main`:** `computations/witness_provenance_audit.py --strict` (P30 `scriptFile` producer-write verification) is wired **blocking** and GREEN in `scripts/precision-gates.sh:463`; `computations/audits/witness_provenance_audit.py --strict` (`engine/scriptFile/commitSha` completeness) is wired **advisory** in `scripts/precision-gates.sh:513`.
 - **Surviving open sub-problem:** Drain `PROV_MISSING` in `computations/audits/witness_provenance_audit.py` so it can flip to blocking, and cross-reference drifted `scriptHash` witnesses against active L2/dashboard consumers (respecting the GUARD against blind mass-regeneration).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

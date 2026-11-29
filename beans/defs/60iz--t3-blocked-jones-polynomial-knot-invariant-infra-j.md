@@ -1,7 +1,7 @@
 ---
 # 60iz
 title: 'T3 [BLOCKED]: Jones polynomial / knot-invariant infra → jet_filtered_knot_factor value side'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - tier3
     - reorg-2026-10-04
 created_at: 2026-06-25T17:06:54Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-29T10:23:49Z
 parent: qou-rtxm
 ---
 
@@ -44,3 +44,6 @@ Was in-progress with no bean update since 2026-06-26 and no main commit naming i
 **Verdict: APPLIES.** `BraidKnot/JonesViaMarkovTrace.lean` is on main; `KnotTheory/JonesPolynomial.lean` still has `opaque jonesAt`. The Round-91 note cites open batch PR #8487, not evidence.
 
 
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

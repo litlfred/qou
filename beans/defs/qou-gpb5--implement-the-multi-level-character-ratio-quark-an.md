@@ -1,13 +1,13 @@
 ---
 # qou-gpb5
 title: 'Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T06:49:42Z
-updated_at: 2026-11-23T22:17:28Z
+updated_at: 2026-11-29T10:24:34Z
 parent: qou-10v9
 ---
 
@@ -334,3 +334,8 @@ Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16,
 - Built the quark-to-nuclear $3A$-quark $\mathcal{U}_q(\mathfrak{sl}_3)$-singlet basis level ($A \in \{1,2,3,4\}$, $\dim S^{[A,A,A]} = 1, 5, 42, 462$) in Lean (`QOU/Nuclear/ColourReconnectionStokesAssembly.lean`, `0 sorry`, `0 custom axioms`) and at 80 dps (`computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json`, Hoefsmit $H_{3A}(q_0)$ matrices certified to $\le 2.02 \times 10^{-80}$).
 - Demonstrates algebraically (`sixQuark_R23_overlap`: $\langle \varepsilon_q^{\otimes 2} \mid \check{R}_{2,3}(q) \mid \varepsilon_q^{\otimes 2} \rangle / \|\varepsilon_q\|^4 = q^3/[3]_q$, hidden-colour leakage $v_q^2 = [2]_q[4]_q/[3]_q^2 > 0$) and numerically why factorized nucleon-level character products fail (wrong-sign $\gamma\gamma$-chain unbinding when projected onto $|\mathbf{1}^A\rangle$ alone) while retaining the $(4, 41, 461)$ inter-nucleon hidden-colour channels in $S^{[A,A,A]}(q_0)$ strictly lowers the ground state ($E_- < 0$ across all 6 pre-registered Hamiltonians).
 - Remaining open: coupling $S^{[A,A,A]}_{\mathrm{col}}$ to the nuclear-jet / $\mathrm{SU}(4)$ spin-isospin Wigner supermultiplet character sector and W6 absolute energy scale.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

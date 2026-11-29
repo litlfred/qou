@@ -1,14 +1,14 @@
 ---
 # qou-oc4v
 title: '§7c push: BraidKnot cluster (KeystoneC2QDimTranspose, DepthStratifiedFrobeniusReciprocity, knot_mass_unified, hoefsmit_*, KnotFactor*, QBetaWenzlDecomposition, six_term_mass_formula) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-11-27T14:18:39Z
+updated_at: 2026-11-29T10:25:31Z
 parent: qou-rtxm
 ---
 
@@ -46,3 +46,8 @@ Verified by compiler **and** by the canonical `wall-side-correct` checker, not b
 ## 2026-11-17 — §7c Generic-Ring Braid–Knot Cluster Foundations (`litlfred/qou#8227`)
 - Formalized `keystone_c2_transpose_antisym`, `qbeta_wenzl_level_two_decomp`, and `six_term_mass_paired_decomposition` over generic `CommRingOps R` (zero `ℝ` occurrences) in `folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `6ea0f626b6fd6e4a73ad6fb742931324e3efe377`, PR [https://github.com/litlfred/qou/pull/8227](https://github.com/litlfred/qou/pull/8227)).
 - Kept `status: in-progress` per no-unilateral-closure policy.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-u96j
 title: Walk the canonical derivation chain step by step and catalogue where CONDITIONS emerge
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T07:49:59Z
-updated_at: 2026-10-04T15:14:22Z
+updated_at: 2026-11-29T10:24:19Z
 parent: qou-v2om
 ---
 
@@ -500,3 +500,8 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 
 ## Round 76 Progress (2026-11-17T12:02:46Z)
 - Advanced in PR `litlfred/qou#8337` (branch `feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1`, head `df1ab810bdd422f72dc74878dc341f5f55564271`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

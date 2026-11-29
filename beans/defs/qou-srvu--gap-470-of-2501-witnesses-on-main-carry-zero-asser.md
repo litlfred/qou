@@ -1,13 +1,13 @@
 ---
 # qou-srvu
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-10-04T15:19:37Z
+updated_at: 2026-11-29T10:25:08Z
 parent: qou-5vkl
 ---
 
@@ -202,3 +202,8 @@ to be something else — a per-witness opt-out, a separate field, or leaving the
 detection to the two audits and never gating on `allPassed` for an empty list.
 Not proposed here; recorded so the next attempt starts from the constraint
 rather than rediscovering it.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-oots
 title: 'Phi_k weight family is unjustified: dim_q^2 misuses a quantum dimension where f^lambda*dim_q (Molien, Lean-proved exactly normalized) or y_lambda (Markov, canonical Frobenius pairing) may belong'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T05:55:40Z
-updated_at: 2026-11-17T23:08:22Z
+updated_at: 2026-11-29T10:23:40Z
 parent: qou-3l2l
 ---
 
@@ -896,3 +896,8 @@ PR #7894 rebased onto main `dc12b128cc` 2026-11-17 (probe-only; this note moved 
 ## 2026-11-17 sibling sweep
 PR #7894 (ready): the Molien weight does not reach m_K/m_pi. Left: review + merge on owner tap.
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

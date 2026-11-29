@@ -1,13 +1,13 @@
 ---
 # qou-8ex3
 title: 'GAP-8: Habiro / cyclotomic-basis expansion of the q-heat kernel — expand exp(-mu_lambda s_*) in the (q;q)_n basis rather than Taylor (q-dilog-habiro-ring, z-habiro-ring). Fibre-level object per the AGENTS.md Im(q) fibre-vs-observable rule; Garoufalidis et al 3D index (library/topologicalinvariance3dindex/topological.invariance.3Dindex.pdf) is a topologically-invariant q-series candidate of exactly this type. (parent qou-xu6t)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-28T02:25:44Z
-updated_at: 2026-11-16T18:00:00Z
+updated_at: 2026-11-29T10:24:54Z
 parent: qou-avtq
 ---
 
@@ -28,3 +28,8 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
   - `habiroPartialSum`, `habiroPartialSum_eq_of_pow_eq_one` (exact finite truncation at $N$-th roots of unity $q^N = 1$).
   - `qPoch_one_in_eps`, `qPoch_two_in_eps`, `qPoch_three_in_eps`, `heatKernelHabiroCoeff`, `triangular_solve_order3_unique`, `habiro_quadratic_jet_remainder`, `habiro_cubic_jet_remainder` ($a_0 = 1, a_1 = \alpha, a_2 = \alpha^2/4, a_3 = \alpha^2(2\alpha+3)/72, a_4 = \alpha^2(\alpha+3)^2/576$).
   - `habiroTerm_reflection`, `habiroTerm_abs_ge_of_one_lt`, `habiro_heat_kernel_trichotomy` (exact $q$-Borel reflection factor $q^{n(n+1)/2}$ and archimedean divergence on $q_0 > 1$ past turnaround threshold $N_0 = 6$).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

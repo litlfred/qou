@@ -1,13 +1,13 @@
 ---
 # qou-pwgw
 title: 'physics lead: |u|=HA scale-match, exact 4₁ A-poly branch tracking + phase'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T14:42:20Z
-updated_at: 2026-11-22T21:32:58Z
+updated_at: 2026-11-29T10:24:54Z
 parent: c7vs
 ---
 
@@ -24,3 +24,8 @@ No change. The latest note above points at batch PR #8257, which is still open a
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: RESCOPE.** RESCOPE. The title's "|u| = ℏ·A scale-match" matches the A-polynomial deformation to ℏ_q times the boost factor A ≈ 2.054, and qou-yh67 records that A as MEASURED (read off the CAL-2 channel), not derived. A match against a measured scale is a fit under §NO FITTING. Corrected question: the 4₁ A-polynomial branch tracking and phase as formal mathematics (branch discriminant, norm-one locus), with no scale matched to data until qou-yh67 derives A. Blocked on qou-yh67 for any physical reading.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

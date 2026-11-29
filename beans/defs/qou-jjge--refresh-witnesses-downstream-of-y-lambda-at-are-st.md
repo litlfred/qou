@@ -1,13 +1,13 @@
 ---
 # qou-jjge
 title: 'REFRESH: witnesses downstream of y_lambda_at are stale in their last ~20 digits after the 30->50 cap raise'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T12:50:17Z
-updated_at: 2026-10-04T15:23:19Z
+updated_at: 2026-11-29T10:26:14Z
 parent: qou-5vkl
 ---
 
@@ -62,3 +62,8 @@ beyond the one being targeted.
   claims were FALSE while the cap read 30 and are TRUE as of #5641, so that
   item's premise has inverted — the sites may now be correct as written.
   Re-check before editing them.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

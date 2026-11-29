@@ -1,13 +1,13 @@
 ---
 # dgpc
 title: 'Tier C: family chains — one chain drains many witnesses'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-10-04T15:14:14Z
+updated_at: 2026-11-29T10:23:45Z
 parent: qou-5vkl
 ---
 
@@ -215,3 +215,8 @@ measured and blind to how the tree was spelled.
 Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
 
 - **Round 94 PR (`litlfred/qou#8500`)**: Formalized `FamilyChainErrorPartitionLedger`, `canonicalFamilyChainErrorPartitionLedger`, `family_chain_three_way_decomposition`, and `family_chain_cubic_factorization` in `QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot` with 80-dps witness (`HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

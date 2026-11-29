@@ -1,14 +1,14 @@
 ---
 # qou-gld2
 title: 'OWNER DECISION (G2): IsOcneanuWeightSystem single-Z field cannot carry normalised weights'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - quark-state
     - schur-weyl
 created_at: 2026-11-15T12:00:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-29T10:26:23Z
 parent: qou-qs0e
 ---
 
@@ -50,3 +50,8 @@ normaliser is forced. It is derived from G1/G2, `heckeProduct` bijectivity and M
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-qs0e`: old parent `qou-qs4c` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

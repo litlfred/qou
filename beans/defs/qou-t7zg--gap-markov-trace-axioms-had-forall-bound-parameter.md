@@ -1,13 +1,13 @@
 ---
 # qou-t7zg
 title: 'GAP: Markov-trace axioms had forall-bound parameters that collapsed tr_M to zero'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T15:43:35Z
-updated_at: 2026-11-17T06:48:00Z
+updated_at: 2026-11-29T10:26:10Z
 parent: qou-rtxm
 ---
 
@@ -107,3 +107,8 @@ have not been read.
 ## 2026-11-17 — `∀`-Bound Markov Parameter Collapse vs Fixed-Parameter Non-Collapse (`litlfred/qou#8234`)
 - Formalized `forall_bound_markov_param_collapses` and `canonicalFixedParamWitness_nondegenerate` over generic `CommRingOps R` in `folio/quantum-observable-universe/lean/QOU/Foundations/SpechtH4MarkovCascadeFoundations.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `586d33b13c7ee8fa730d8f63e5c0a4eab181c898`, PR [https://github.com/litlfred/qou/pull/8234](https://github.com/litlfred/qou/pull/8234)).
 - Kept `status: in-progress` per no-unilateral-closure policy.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

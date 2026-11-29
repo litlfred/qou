@@ -1,13 +1,13 @@
 ---
 # qou-k00d
 title: 'Exact c_σ closed form (OPTIONAL research): identify the numerical Whitehead prefactor c_σ≈0.5946 with a closed form (Reidemeister torsion / 1-loop invariant of the Whitehead complement). Off critical path; anti-fit discipline applies.'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T08:47:49Z
-updated_at: 2026-11-22T21:33:03Z
+updated_at: 2026-11-29T10:24:46Z
 parent: qou-n4nr
 ---
 
@@ -23,3 +23,8 @@ Pointer: `qou-vdvS` (completed) gives the closed form for the whole `b = 1` fami
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** APPLIES, nearly done: qou-vdvS gives c_σ = 2^{−3/4} for the Whitehead link (the b = 1 family closed form). Remaining step is to check that identification is proved, not only matched numerically, then complete. No premise retired.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

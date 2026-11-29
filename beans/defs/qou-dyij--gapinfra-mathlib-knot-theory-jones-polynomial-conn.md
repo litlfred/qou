@@ -1,13 +1,13 @@
 ---
 # qou-dyij
 title: 'GAP/INFRA: Mathlib knot theory — Jones polynomial, connected sum, Markov-trace multiplicativity'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:33:56Z
-updated_at: 2026-11-17T07:06:58Z
+updated_at: 2026-11-29T10:26:40Z
 parent: qou-rtxm
 ---
 
@@ -163,3 +163,8 @@ Was in-progress with no bean update since 2026-08-30 and no main commit naming i
 - **Module:** `QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity` (`folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean`), wired into `QOU.lean`.
 - **Theorems:** `jonesConnectedSum_mul`, `jonesConnectedSum_unit_left`, `jonesConnectedSum_unit_right`, `jonesConnectedSum_assoc`, `jonesConnectedSum_comm`, `reducedJones_trefoil_connected_sum_eq_sq` — proving reduced Jones polynomial multiplicativity `Vtilde(K_1 # K_2) = Vtilde(K_1) Vtilde(K_2)` from connected-sum writhe additivity `w(K_1 # K_2) = w(K_1) + w(K_2)` and reduced Kauffman bracket multiplicativity.
 - **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-tmmt
 title: 'GAP: adjudicate the 9 projection-shaped §3b-cond item-5 candidates'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T14:12:30Z
-updated_at: 2026-11-22T10:33:31Z
+updated_at: 2026-11-29T10:26:22Z
 parent: qou-5p7n
 ---
 
@@ -381,3 +381,8 @@ markovTrace_disjointProduct proves DisjointProductLaw from the restricted IsMark
 
 
 2026-11-22 (Lean backlog thread, session_01Qmmkt8ZNqpSFQQHuWejKfe, branch claude/project-thread-tcbklh commit 9981046df): vacuous markovTraceRecursiveReducer_terminates (constant tracer) and FueledTracer removed. trWord_expansion_length_le: a word of length l expands to at most 2^l Hecke-basis terms (sorry-free). Kernel-checked examples tie trWord to markov_trace_recursive.py's witness: short words over any CommRing; sigma1^7 sigma2^4 and sigma1^6 sigma2^4 sigma1^-1 exactly in Q at q = 2, 3, 1/2. Not formalised: the Python reducer's O(l n!) memoised bound (different algorithm). With this, the remaining item of this bean is the sigma-shell block (convention-D question).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

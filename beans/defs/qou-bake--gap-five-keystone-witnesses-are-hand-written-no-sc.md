@@ -1,13 +1,13 @@
 ---
 # qou-bake
 title: 'GAP: five keystone witnesses are hand-written — no script emits them, and probes read them as inputs'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:36:18Z
-updated_at: 2026-10-04T15:19:59Z
+updated_at: 2026-11-29T10:23:59Z
 parent: qou-5vkl
 ---
 
@@ -86,3 +86,8 @@ witness until it is established which computation is correct. Emitting would
 silently overwrite a recorded conclusion with a different one.
 
 In-progress in Round 101 PR litlfred/qou#8450.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-yb2b
 title: 'Sewing: does the knot-as-operator action extend across the complement, or degenerate there?'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:23:16Z
-updated_at: 2026-10-04T15:24:23Z
+updated_at: 2026-11-29T10:24:16Z
 parent: qou-v2om
 ---
 
@@ -55,3 +55,8 @@ ALSO FROM THE OWNER: the Frobenius dual is a QOU axiom, and the operator basis a
 
 ## Round 78 progress (PR #8351)
 - Advanced in PR #8351 (`5905e086a748f98972bca5ebd225e0c19c3a6223`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

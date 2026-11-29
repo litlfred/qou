@@ -1,11 +1,11 @@
 ---
 # qou-mbfv
 title: 'GAP: n-p EM term needs a derived energy-to-length map'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T20:11:35Z
-updated_at: 2026-11-27T22:24:11Z
+updated_at: 2026-11-29T10:24:08Z
 parent: qou-myts
 ---
 
@@ -43,3 +43,8 @@ The n−p EM term needs a derived energy-to-length map. All representations are 
 Unit CAL-3 λ̄_π, A^(1/3) derived (#9859); only c selected. Arms c=1 and c³=3/2 recorded, none adopted (owner card). Next lever: derived p-shell shape (A≥5) replacing the imported ball.
 
 2026-11-28: owner ruling. c stays open with two labelled arms (c = 1, c³ = 3/2); neither is adopted. Recorded in owner-rulings.md (PR #9905).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

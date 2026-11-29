@@ -1,13 +1,13 @@
 ---
 # cj4bb
 title: 'Conjecture carrier: TwoFiltrationBridge (TwoFiltrationBridge.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-29T10:24:17Z
 parent: qou-cv7z
 ---
 
@@ -23,3 +23,8 @@ parent: qou-cv7z
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **RESCOPE.** 2026-11-16 demoted-conjecture verdict: d_II is a definition; restate the carrier around H-match / H-parity (open conjecture: never closed).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-mrel
 title: Where does m_e come from? — relational mass and the unexplained −6·m_e term
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-11-18T09:58:42Z
+updated_at: 2026-11-29T10:24:12Z
 parent: qou-wp3h
 ---
 
@@ -96,3 +96,8 @@ AGENTS.md §"Canonical derivation chain" (CAL-1 = m_e as "the dimensional unit")
 ## 2026-11-18 — owner ruling: the 12 is labelled a FIT
 
 Owner tapped "Label as fit + open gap bean". PR #8418 / issue #8417 label the integer 12 (= 2·6 in −|S_3|·m_e) as fitted in `partition-sum-proton-residual` (prose + authorNotes) and in the `canonical_mass.py` docstring. Context: PR #8120 (merged 670bafd) showed the residual vs the live convention-D tower is −12 m_e at the proton pin (round trip, q₀ solved from the identity) and −11.99955 m_e at the muon pin (m_p 244 ppb low). Chance estimate: nearest integer multiple of m_e is always within ~272 ppm, so 244 ppb is ~1e-3 by chance, before look-elsewhere on the formula shape. This bean stays OPEN: the −6·m_e term still has no derivation (open conjecture-level gap, do not close).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

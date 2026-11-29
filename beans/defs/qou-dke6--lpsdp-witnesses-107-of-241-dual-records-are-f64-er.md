@@ -1,14 +1,14 @@
 ---
 # qou-dke6
 title: 'LP/SDP witnesses: 107 of 241 dual records are f64-era or unattributable; re-running moves residuals ~36 orders'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-04T08:14:33Z
-updated_at: 2026-11-27T14:18:28Z
+updated_at: 2026-11-29T10:23:18Z
 parent: qou-5vkl
 ---
 
@@ -277,3 +277,8 @@ The direction is consistent and worth noting for whoever reads this next:
 **every correction made the problem smaller.** A detector written before its
 subject is understood over-flags, and this bean is four instances of that in a
 row.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

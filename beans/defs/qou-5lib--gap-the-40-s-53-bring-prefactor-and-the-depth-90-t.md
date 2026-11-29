@@ -1,13 +1,13 @@
 ---
 # qou-5lib
 title: 'GAP: the 40 = |S_5|/3 Bring prefactor and the depth-90 tower are not derived — only their arithmetic consequence is'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T21:48:29Z
-updated_at: 2026-11-22T21:52:52Z
+updated_at: 2026-11-29T10:24:49Z
 parent: qou-n4nr
 ---
 
@@ -83,3 +83,8 @@ Done on PR #9141, commit 0b29d648f: v_over_m_e_bridge docstring now labels it a 
 
 ## 2026-11-22 — merged
 PR #9141 merged to main (3a1a9e87e).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

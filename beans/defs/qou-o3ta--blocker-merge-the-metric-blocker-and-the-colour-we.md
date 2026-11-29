@@ -1,13 +1,13 @@
 ---
 # qou-o3ta
 title: 'BLOCKER MERGE: the metric blocker and the colour-weight blocker are the SAME null vector, and convention D created it'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T13:52:13Z
-updated_at: 2026-10-10T07:56:23Z
+updated_at: 2026-11-29T10:23:21Z
 parent: qou-cdx1
 ---
 
@@ -166,3 +166,8 @@ was `qou-m7py` (called satisfied off one grepped line), the second was the
 
 ## Round 76 Progress (2026-11-17T12:02:46Z)
 - Advanced in PR `litlfred/qou#8337` (branch `feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1`, head `df1ab810bdd422f72dc74878dc341f5f55564271`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

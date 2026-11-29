@@ -1,14 +1,13 @@
 ---
 # qou-2pnv
 title: 'DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation'
-status: in-progress
-pr: 8198
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T18:53:53Z
-updated_at: 2026-11-16T20:55:00Z
+updated_at: 2026-11-29T10:26:45Z
 parent: qou-10v9
 ---
 
@@ -92,3 +91,8 @@ measurement); the scale half closed 2026-09-05 with the tower ruling
 - [x] Added `deprecated_vs_canonical_prefactor_ratio`, `prefactor_ratio_eq_inv_cq_sq_hbar_cu`, and `binding_ratio_scale_invariant` to `folio/quantum-observable-universe/lean/QOU/Hecke/BindingExtensivity.lean` (`0 sorry`, `0` vacuity hits).
 - [x] Verified 80-dps prefactor ratio `q₀³ / (q₀ - 1) = 12.43471049...` and scale cancellation in `computations/probes/boxcontent_ward_nv_interface_binding_probe.py` (`computations/probes/boxcontent-ward-nv-interface-binding.witness.json`).
 - [ ] Await CI verification and Merge Manager merge of PR #8198 (`1f80984f96ba3e6334bf43a2df76dd82a90eba3e`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-9w89
 title: 'Lean scaffolds for the new blocks: HKR as conjecture class, trace-level separation, no vacuous stubs'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T18:28:32Z
-updated_at: 2026-11-21T12:20:00Z
+updated_at: 2026-11-29T10:25:20Z
 parent: qou-5p7n
 ---
 
@@ -26,3 +26,8 @@ Was in-progress with no bean update since 2026-09-15 and no main commit naming i
 ## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, PR #8819)
 - Re-read. Its Lean landed in PR #7426 (19 files). HKR stays an open conjecture class, which is the correct §3b state; nothing to disclose.
 - Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): none found.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

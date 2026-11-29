@@ -1,11 +1,11 @@
 ---
 # qou-nr6r
 title: 'Issues-Cluster-2: Library Ingestion, Bibliography/Attestations & Exposition/Citation Drains (16 Open GitHub Issues)'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-11-24T00:59:37Z
+updated_at: 2026-11-29T10:24:14Z
 parent: qou-xip2
 ---
 
@@ -53,3 +53,8 @@ Actionable GitHub Issues cluster (`16` open issues on `litlfred/qou`).
   - **#8802**: Waves 1+2 #8883 (`078a6c14bf5`) merged (~40/47); remaining 7 -> `qou-hjnx`, `qou-c9uj`, `qou-1rgm`, `qou-njry`, `qou-udpt`, `qou-jncu`, `qou-xugx`.
   - **#7528**: B1/B2/B3/B4/B5 + rulings 1/2/4 merged; open on B6 (`references.bib` retirement) + T12 -> `qou-8tlx`, `qou-oumk`.
   - **#7427**: Phase 1 (`qou-ehgk`, `qou-l2cr`) completed; open on Phase 2 orphan slugs + `grounds[]` + BPMN -> `qou-ziag`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

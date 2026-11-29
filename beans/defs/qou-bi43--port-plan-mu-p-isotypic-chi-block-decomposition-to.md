@@ -1,13 +1,13 @@
 ---
 # qou-bi43
 title: 'PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:30:53Z
-updated_at: 2026-10-04T15:22:08Z
+updated_at: 2026-11-29T10:26:41Z
 parent: qou-5vkl
 ---
 
@@ -115,3 +115,8 @@ is a numerical-sampling change, not a Rust port; note it as an option, keep
 the Rust kernel as the canonical route.
 
 In-progress in Round 101 PR litlfred/qou#8450.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

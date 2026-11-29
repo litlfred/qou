@@ -1,11 +1,11 @@
 ---
 # qou-slck
 title: '#7705 dispatch B: GL_n vector rep K^n with the Hecke R-matrix as a nondegenerate OS(z,t) datum; go to the trace'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T18:13:10Z
-updated_at: 2026-11-18T07:46:25Z
+updated_at: 2026-11-29T10:24:09Z
 parent: qou-59vq
 ---
 
@@ -39,3 +39,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 OS faithfulness is closed for m+1 ≤ n. **Still open:** m+1 > n. This bean now tracks only that.
 
 - Round 72 (`lane-e667`): Formalized `qou-sx5r`, `qou-slck`, `qou-dgsw`, `qou-jfr8`, `qou-zoyv` in `QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy` with 80-dps `mpmath` 2-commit witness stamp (`c95261a9c444144dd0cc07d50ddaabb0b496a13f` -> `c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10`, `scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8`) in PR `litlfred/qou#8390` (`status: in-progress`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

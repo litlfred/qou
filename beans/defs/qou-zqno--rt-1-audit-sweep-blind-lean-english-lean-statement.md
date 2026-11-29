@@ -1,11 +1,11 @@
 ---
 # qou-zqno
 title: 'RT-1 (Audit Sweep): Blind `Lean -> English -> Lean` Statement Round-Trip & Paper Statement Equivalence Across Provable Claims'
-status: in-progress
+status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-11-24T00:28:34Z
+updated_at: 2026-11-29T10:25:41Z
 parent: qou-ncxf
 ---
 
@@ -37,3 +37,8 @@ Pass 3 done: 20 blocks at --offset 40 (population 408), four blind legs + my adj
 ## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)
 - **Audited against `origin/main` (`cfd526231ce`, including #9180..#9219):** Pass 1 (`--offset 0`, 10 blocks, PR #8528), sampler dotted-decl/`--offset` fixes (`24c44167e`), and Pass 3 (`--offset 40`, 20 blocks, `35a56274abb`, `docs/audits/2026-11-22-roundtrip-blind-audit-pass3.md`) are landed on `origin/main`.
 - **Narrowed remaining open sub-problem (`in-progress`):** Blind round-trip passes on `--offset 15..39` (25 blocks skipped between Pass 1 and Pass 3) and `--offset 60..407` (`348` remaining eligible provable blocks).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

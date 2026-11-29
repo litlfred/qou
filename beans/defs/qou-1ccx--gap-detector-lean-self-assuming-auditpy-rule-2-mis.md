@@ -1,14 +1,13 @@
 ---
 # qou-1ccx
 title: 'GAP (detector): lean-self-assuming-audit.py rule 2 misses the ANONYMOUS instance binder - [C X] + ClassName.field. Successor cause to qou-24m2, which fixed the NAMED [ctx : C] case'
-status: in-progress
-pr: 8350
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:44:54Z
-updated_at: 2026-11-21T18:00:00Z
+updated_at: 2026-11-29T10:25:16Z
 parent: qou-5vkl
 ---
 
@@ -80,3 +79,8 @@ of the 5 that fix surfaced), `qou-qf8t` (type-equality half, completed),
 ## 2026-11-21 (thread: Design the remaining Lean vacuity detectors)
 
 Ported the PR #8350 hunk (anonymous binder keyed by class name, depth-aware := split) onto main in PR #8919 (issue #8918), owner ruling 2026-11-21. Corpus +5 candidates, 0 existing ledger entries moved; the 5 are needs-agent ledger rows under category proof-self-assuming-projection-py. Bean stays open until #8919 merges and the 5 are adjudicated. Follow-up: the TS audit (lean-vacuity-axiom-audit.ts) still skips anonymous binders.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

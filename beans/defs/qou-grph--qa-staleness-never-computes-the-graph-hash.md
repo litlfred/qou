@@ -1,14 +1,14 @@
 ---
 # qou-grph
 title: qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-29T16:10:00Z
-updated_at: 2026-10-04T15:15:02Z
+updated_at: 2026-11-29T10:23:20Z
 parent: qou-5vkl
 ---
 
@@ -78,3 +78,8 @@ the registry. The graph dependency is correct — a detangler verdict really
 is invalidated when the `uses[]` graph changes, which is why the sweep
 records it. The defect is only that the *other* tool never learned to
 compute it.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

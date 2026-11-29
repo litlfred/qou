@@ -1,14 +1,13 @@
 ---
 # qou-qlma
 title: 'alpha = m_e/(q0(q0-1)) cannot be the nucleon-scale energy: derived bound alpha <= B_AME(2H)/ln2 = 3.2094 MeV, actual 4.1860 (+30.43%)'
-status: in-progress
-pr: 8260
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T00:05:33Z
-updated_at: 2026-10-10T07:01:43Z
+updated_at: 2026-11-29T10:24:27Z
 parent: qou-v2om
 ---
 
@@ -375,3 +374,8 @@ already-disputed mass channel.
 ## 2026-10-10 — pointer
 
 Tracked under carrier M8 (qou-n1dj) of epic `qou-d8c7` "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,14 +1,13 @@
 ---
 # qou-vd7j
 title: 'GAP(knot-solver): canonical knot-assignment SDP admits 0/3558 at Frobenius level — open R5 gap (finitude/search-bounds/K(H) structural id)'
-status: in-progress
-pr: 8344
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T13:56:51Z
-updated_at: 2026-11-20T15:40:00Z
+updated_at: 2026-11-29T10:24:56Z
 parent: qou-v2om
 ---
 
@@ -95,3 +94,8 @@ computations/probes/frobenius_admissibility_net_row_probe.py (proton pin, 60 dps
 
 ## 2026-11-20 — PR #8564: the over-determination fix, in Lean
 The 2026-08-02 net-row diagnosis was convention C. Under D (net_row_probe, on main: rank 5, 1'v = 0.0902) Lean now states both halves: net_row_satisfiable (once G x0 = nf, the net row is met along the radical) and demand_infeasible_of_radical (G x = nf fails iff <v, nf> != 0). chi_(1^3)(V^k) = 1 for k = 0..10, so gammaGamma_demand_infeasible_of_pairing_eq_altChar (pairing = altChar carried as a hypothesis, measured) shows the G x = nf test admits NO gamma-gamma word, ever. That is a property of the test. The owner-ruled admissibility is reading 3; run per nucleus on #8564. Bean stays in-progress: items 1-3 of the R5 gap (finitude, SDP search bounds, K(H) identification) are not touched.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

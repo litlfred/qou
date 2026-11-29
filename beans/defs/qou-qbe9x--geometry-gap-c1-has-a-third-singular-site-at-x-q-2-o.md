@@ -1,13 +1,13 @@
 ---
 # qou-qbe9x
 title: 'Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T10:10:00Z
-updated_at: 2026-11-24T03:03:20Z
+updated_at: 2026-11-29T10:25:29Z
 parent: qou-frzo
 ---
 
@@ -141,3 +141,8 @@ Was in-progress with no bean update since 2026-08-08 and no main commit naming i
 - [ ] Awaiting Merge Manager merge of PR #8195 (`4d59250dbada4070a6545f88b8d6f14fb94d89f6`).
 
 Third singular site x = q^-2 gauge-invariant torus degree -1 proved sorry-free at 8bddf72a4dd.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

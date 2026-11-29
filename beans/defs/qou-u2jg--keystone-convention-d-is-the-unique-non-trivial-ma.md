@@ -1,13 +1,13 @@
 ---
 # qou-u2jg
 title: 'KEYSTONE: convention D is the UNIQUE non-trivial Markov trace on H3 killing the antisymmetriser -- z is free at n=2, forced at n=3'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T16:17:25Z
-updated_at: 2026-11-16T21:54:00Z
+updated_at: 2026-11-29T10:26:09Z
 parent: qou-rtxm
 ---
 
@@ -188,3 +188,8 @@ Was in-progress with no bean update since 2026-08-09 and no main commit naming i
 - Formalized `h3AntisymWeightNum`, `h3MixedWeightFactor`, `h3MixedWeightConventionDNum`, `h3SymWeightConventionDNum`, `h3_antisym_and_mixed_vanish_at_trivial_branch`, `h3_antisym_vanishes_at_conventionD`, and `conventionD_h3_normalisation_identity` in `folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDKeystoneTraceTower.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).
 - Commit: `7cc3c04b0719e92286ff6279855cbf3f0b9a7826` | PR: `https://github.com/litlfred/qou/pull/8214`
 - Kept at `status: in-progress` per merge-manager protocol.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

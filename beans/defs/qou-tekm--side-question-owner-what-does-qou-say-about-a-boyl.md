@@ -1,14 +1,14 @@
 ---
 # qou-tekm
 title: 'SIDE QUESTION (owner): what does QOU say about a Boyle resonance at q_0?'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - 8f-decide
     - reorg-2026-10-04
 created_at: 2026-09-01T20:07:53Z
-updated_at: 2026-11-16T17:50:00Z
+updated_at: 2026-11-29T10:25:47Z
 parent: qou-8lxd
 ---
 
@@ -79,3 +79,8 @@ to:
 
 Not started. No claim made either way. Cheap to close if step 2 shows the
 framework has no virial expansion — that is a legitimate and useful answer.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

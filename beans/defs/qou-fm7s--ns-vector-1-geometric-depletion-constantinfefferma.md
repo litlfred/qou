@@ -1,11 +1,11 @@
 ---
 # qou-fm7s
 title: 'NS vector 1: geometric depletion (Constantin–Fefferman) mapped to the QOU direction/Levi field'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T20:57:48Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-11-29T10:24:22Z
 parent: qou-vo9t
 ---
 
@@ -88,3 +88,8 @@ lean-direct exit 0; `qou_internal_ns_singular` uses no axioms,
 
 Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
 No change on main since 2026-11-15; branch (B) of conj:levi-degeneracy remains open. Not touched in this pass.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

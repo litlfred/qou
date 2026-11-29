@@ -1,13 +1,13 @@
 ---
 # qou-oyde
 title: 'GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T04:25:11Z
-updated_at: 2026-10-04T15:19:36Z
+updated_at: 2026-11-29T10:24:10Z
 parent: qou-5vkl
 ---
 
@@ -61,3 +61,8 @@ Do not blanket-rewrite 252 files. Cheapest real reduction, in order:
 ## Coordination
 
 The truncating commit belongs to qou-4383 (in-progress, idle >24 h at the time of writing). Its SUBJECT is grouped-era |tr_M| by fingerprint, not witness I/O, and it did not notice the loss -- so scope does not overlap. But its sweep RE-RUNS PRODUCERS, so a re-run before this fix lands would re-truncate. Flagged on that PR.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

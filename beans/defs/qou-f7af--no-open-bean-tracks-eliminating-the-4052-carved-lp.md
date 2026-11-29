@@ -1,14 +1,14 @@
 ---
 # qou-f7af
 title: No open bean tracks eliminating the 4,052 carved LP-dual float64s — qou-ftuv closed with route 2's solver half undone
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T07:36:54Z
-updated_at: 2026-11-27T14:18:30Z
+updated_at: 2026-11-29T10:25:45Z
 parent: qou-9nnz
 ---
 
@@ -104,3 +104,8 @@ bean's parenthesis.
       prevent.
 - [ ] Either way, consider a ceiling or a per-witness cap on the excused
       count, so growth is a decision rather than a side effect.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

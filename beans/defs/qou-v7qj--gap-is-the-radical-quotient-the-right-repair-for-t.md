@@ -1,13 +1,13 @@
 ---
 # qou-v7qj
 title: 'GAP: is the radical quotient the right repair for the convention-D operator-selection LP?'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:23:19Z
-updated_at: 2026-10-10T07:47:09Z
+updated_at: 2026-11-29T10:26:22Z
 parent: qou-cdx1
 ---
 
@@ -178,3 +178,8 @@ Full 41-bean triage table and the method behind it: [`docs/coordination/conventi
 
 ## Round 77 Progress (2026-11-17T12:34:08Z)
 - Advanced in PR `litlfred/qou#8342` (branch `feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1`, head `5cf054672f4eaf9dc177beab1666e1bca45dbc19`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

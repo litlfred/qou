@@ -1,13 +1,13 @@
 ---
 # qou-cgbd
 title: 'CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:53:56Z
-updated_at: 2026-11-16T19:04:00Z
+updated_at: 2026-11-29T10:23:31Z
 parent: qou-2002
 ---
 
@@ -53,3 +53,8 @@ near-match; nothing rescues that.
   - AME-derived $m_n$: $Q_\beta^{\mathrm{AME}} = m_n^{\mathrm{AME}} - m_p^{\mathrm{CODATA}} - m_e = 0.782332775808\dots\text{ MeV}$.
   - Split: $\Delta Q_\beta = 1.5\times 10^{-7}\text{ MeV}$ ($191.7\text{ ppb}$), shifting extracted $c_3$ by $\Delta c_3 = 0.310316$ vs $\sigma(c_3) = 1.16017$ ($0.2675\sigma$).
   - Note: the `"Q_AME"` JSON key in `q-beta-operator-valued-N3.witness.json` is retained for schema compatibility with `computations/sweeps/binding_q_target_sweep.py:135`.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

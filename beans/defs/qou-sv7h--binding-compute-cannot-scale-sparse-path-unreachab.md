@@ -1,14 +1,14 @@
 ---
 # qou-sv7h
 title: 'Binding compute cannot scale: sparse path unreachable, zero Rust, float64 straddle'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T15:41:58Z
-updated_at: 2026-11-28T02:00:00Z
+updated_at: 2026-11-29T10:24:55Z
 parent: qou-v2om
 ---
 
@@ -1082,3 +1082,8 @@ Precision trap found: at 768 bits the sequential sweep loses every digit at A = 
 ## 2026-11-27 — 12C sequential cells (PR #9802, head fbc25df8e15)
 
 over −234.18 keV (15575 s), under −251.00 keV (15482 s), both at 3072 bits, width 14, 2.67e6 terms. Both unbind. The A = 9–12 grid is now complete. Sequential cost runs from 0.5 s (6Li) to 15500 s (12C), about ×4.6 per nucleon.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

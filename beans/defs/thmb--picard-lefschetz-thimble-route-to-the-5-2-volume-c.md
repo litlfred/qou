@@ -1,7 +1,7 @@
 ---
 # thmb
 title: Picard–Lefschetz / thimble route to the 5₂ volume conjecture — literature + feasibility
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - "5_2"
     - reorg-2026-10-04
 created_at: 2026-08-09T19:15:46Z
-updated_at: 2026-11-22T21:15:55Z
+updated_at: 2026-11-29T10:25:51Z
 parent: qou-n4nr
 ---
 
@@ -128,3 +128,8 @@ and none of it is formalised. The identification above is a bridge to the
 ## 2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")
 
 No change; oscillatory control for 5₂ not formalised. Round 58 PR #8298 was closed unmerged.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

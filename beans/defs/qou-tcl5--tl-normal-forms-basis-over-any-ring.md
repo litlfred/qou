@@ -1,14 +1,14 @@
 ---
 # qou-tcl5
 title: 'Spanning theorem: Jones normal forms are a basis of TL_n(δ) over any R; then blocks + Ext¹/HH² vanishing'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - term-completeness
     - lean
 created_at: 2026-11-27T21:05:00Z
-updated_at: 2026-11-27T21:50:00Z
+updated_at: 2026-11-29T10:23:23Z
 parent: qou-tcl0
 ---
 
@@ -47,3 +47,8 @@ of the normal forms for general n.
   Σ_{2T≤N} (2T+1)², i.e. the matrix-coefficient count behind `multiplet_rank_count`,
   now as a basis statement over any R rather than a sum identity. The TL pivot lemma
   covers the block side.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

@@ -1,13 +1,13 @@
 ---
 # qou-a28x
 title: 'AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-10-04T15:16:31Z
+updated_at: 2026-11-29T10:24:41Z
 parent: qou-5vkl
 ---
 
@@ -492,3 +492,8 @@ attached eleven false sources that this axis could never afterwards detect,
 which is the failure mode the whole triage exists to prevent.
 
 In-progress in Round 98 PR litlfred/qou#8442.
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

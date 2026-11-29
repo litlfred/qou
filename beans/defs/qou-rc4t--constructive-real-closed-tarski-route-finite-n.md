@@ -1,14 +1,14 @@
 ---
 # qou-rc4t
 title: 'Constructive: real-closed (Tarski) route for finite-N comparisons'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:25:00Z
-updated_at: 2026-11-27T20:03:45Z
+updated_at: 2026-11-29T10:24:07Z
 parent: qou-dk7p
 ---
 
@@ -43,3 +43,8 @@ Still open: Bernstein completeness proof; locatedness without the bounds hypothe
 - exists_bernstein_certificate : f ≥ δ > 0 on [0,1] gives some degree-N Bernstein certificate, so the generator's search always terminates. Uniform δ is needed (over Q a polynomial positive at rationals can vanish at an irrational). Sorry-free.
 - Floors of <4_1>_N for N = 17..24 (TarskiSignKashaevGen2, stepwise value proofs): 13404, 20128, 30092, 44814, 66501, 98361, 145056, 213336.
 - Still open: the N → ∞ limit (stays on [Coev E]); N > 24 (compile time is about 3 min per 8 levels, so this is mechanical).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

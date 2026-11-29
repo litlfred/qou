@@ -1,13 +1,13 @@
 ---
 # qou-2szo
 title: 'Conjecture: kashaev_volume_conjecture (2 sorries)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:49:55Z
-updated_at: 2026-11-22T21:33:00Z
+updated_at: 2026-11-29T10:25:48Z
 parent: qou-n4nr
 ---
 
@@ -22,3 +22,8 @@ No change. `mass-theory/kashaev-volume-conjecture.lean` carries the conjecture a
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: RESCOPE.** RESCOPE. The carrier `mass-theory/kashaev-volume-conjecture.lean` holds the Kashaev volume conjecture as classes (pure mathematics: APPLIES, and it stays open). But the bean's framing "calibration algebraic mass" and the file's line ~212 note (Catalan's constant "entering the proton mass formula") belong to the absolute-mass reading excised 2026-08-11 (qou-exam) and to the Vol(𝓑₃)·ρ form that AGENTS.md calls non-canonical (2026-06-24). Corrected scope: the volume conjecture as a mathematical statement; drop the mass framing (a comment edit that needs the owner, since it is not a precision fix).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.

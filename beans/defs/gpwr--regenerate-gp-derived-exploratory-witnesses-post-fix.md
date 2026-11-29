@@ -1,13 +1,13 @@
 ---
 # gpwr
 title: Regenerate GP-derived exploratory witnesses after the qou-b2ie GP fix (needs pyhecke_native wheel; canonical chain confirmed clean)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T01:30:00Z
-updated_at: 2026-10-04T15:23:20Z
+updated_at: 2026-11-29T10:26:25Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,8 @@ diff the witness. Each GP result can be pre-screened for free with the new
 `pyhecke_native.chi_gp_trivial_rep_consistent(n, word)` (χ_[n]=q^writhe).
 
 - **Round 95 PR (`litlfred/qou#8505`)**: Formalized `CyclicShiftExploratoryWitnessLedger`, `canonicalCyclicShiftExploratoryWitnessLedger`, `cyclic_shift_witness_quadratic_balance`, `cyclic_shift_witness_diff_sq_nonneg`, and `cyclic_shift_exploratory_recovery` in `QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging` with 80-dps witness (`HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435`, `scriptCommitSha = d704f443921c13d8784b9596ab759935d4d924a5`, `scriptHash = 4eb2afa633ca8746d20ab0222a78a41d73e277dc6132a4d1b3d4f66a6a76f479`).
+
+
+
+## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
+Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
