@@ -27,7 +27,7 @@
     "constructivist",
     "jackson-chart"
   ],
-  "leanRef": "qou:MathlibExt.DividedPowersExpLog.mul_oneSubExpNeg_sq_eq_iff",
+  "leanRef": "qou:DividedPowers.mul_oneSubExpNeg_sq_eq_iff",
   "text": "divided-power-exp-log.md",
   "provenance": "authored"
 }

@@ -27,7 +27,7 @@
     "constructivist",
     "generating-functions"
   ],
-  "leanRef": "qou:MathlibExt.DividedPowersExpLog.dpSeries_mul",
+  "leanRef": "qou:DividedPowers.dpSeries_mul",
   "text": "divided-power-generating-functions.md",
   "provenance": "authored"
 }
