@@ -38338,6 +38338,16 @@
           "size": "4.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ChiralLabellingObstruction.lean",
+          "bytes": 4736,
+          "size": "4.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ChiralTwistTransfer.lean",
+          "bytes": 3914,
+          "size": "3.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ChiralityWritheRibbon.lean",
           "bytes": 19835,
           "size": "19.4 KB"
@@ -38391,6 +38401,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/CompoundBetaShellCalibration.lean",
           "bytes": 3069,
           "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ConedBallTransfer.lean",
+          "bytes": 7238,
+          "size": "7.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ConfinedParticle.lean",
@@ -39303,6 +39318,11 @@
           "size": "7.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/PachnerInvariantCounts.lean",
+          "bytes": 2662,
+          "size": "2.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/PartitionHookProductBridge.lean",
           "bytes": 8000,
           "size": "7.8 KB"
@@ -39481,6 +39501,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean",
           "bytes": 5340,
           "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QSphereChiralPatch.lean",
+          "bytes": 5614,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/QSubstrate.lean",
@@ -40296,6 +40321,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean",
           "bytes": 46185,
           "size": "45.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringOnionShell.lean",
+          "bytes": 10319,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringOrbifoldSignatures.lean",
@@ -49769,8 +49799,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTopWindow.lean",
-          "bytes": 6785,
+          "bytes": 6751,
           "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTopWindowCumulant.lean",
+          "bytes": 32228,
+          "size": "31.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTopWindowMoment.lean",
+          "bytes": 21104,
+          "size": "20.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTreeBound.lean",
