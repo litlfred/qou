@@ -1,14 +1,14 @@
 ---
 # qou-uabo
 title: prop:habiro-residue-sum-equivalence cites a cross-pipeline witness that does not exist
-status: in-progress
+status: completed
 pr: 8250
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T23:12:20Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T02:26:00Z
 parent: qou-avtq
 ---
 
@@ -210,3 +210,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8250, closed o
 - **Holder:** ws12-pr9180 (`a508bf94`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
 - **Branch:** `claude/drain-uabo-close-and-ik5e-jy04-jack-stein-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10236 (`7bfe13ffa68` + `a48bb1df83d` — Convention-D Habiro witness wired at `prop:habiro-residue-sum-equivalence` + 85-dps Jack/Stein transfer probe) (`a48bb1df83d33aae57da8f8a896ff9a68195fead`).

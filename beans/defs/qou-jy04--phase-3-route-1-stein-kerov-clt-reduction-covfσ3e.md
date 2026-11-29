@@ -1,13 +1,13 @@
 ---
 # qou-jy04
 title: 'Phase 3 route 1: Stein + Kerov-CLT reduction Cov(f,Σ3)~E[f]Cov(ln f,Σ3)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:37Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-11-29T02:26:00Z
 parent: qou-m6dn
 ---
 
@@ -38,3 +38,6 @@ Verdict: APPLIES. Stein + Kerov-CLT reduction; pure combinatorics, no premise to
 - **Holder:** ws12-pr9180 (`a508bf94`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
 - **Branch:** `claude/drain-uabo-close-and-ik5e-jy04-jack-stein-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10236 (`7bfe13ffa68` + `a48bb1df83d` — 85-dps Stein + Kerov-CLT transfer bound witness & `commitSha` stamp) (`a48bb1df83d33aae57da8f8a896ff9a68195fead`).
