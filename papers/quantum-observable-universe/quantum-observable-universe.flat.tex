@@ -1585,18 +1585,18 @@ The induced \hyperref[def:frobenius-pairing]{Frobenius pairings} $\langle \cdot,
   \label{prf:frobenius-pairing-unique}
   \blockannot[drafted]{prf:frobenius-pairing-unique}{}{quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md}
   \uses{prop:frobenius-pairing-unique}
-Uniqueness reduces to the one-dimensionality of the relevant
-Hom-space: when $A$ is simple, a Schur-type argument forces a
-one-dimensional space of forms, so any two Frobenius forms must
-agree up to a unit scalar.  Concretely, each non-degenerate
-$\int_A^{(i)} \colon A \to\allowbreak{} \mathbf{1}$ factors
-uniquely through the isomorphism $A \xrightarrow{\sim} A^\vee$ as a
-morphism $A^\vee \to \mathbf{1}$.  The space
-$\mathrm{Hom}_{\mathbf{C}}(A^\vee, \mathbf{1}) \cong\allowbreak{} \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A) \otimes \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)$ is one-dimensional when
-$A$ is simple, by the Schur-type argument above.  Hence any
-two Frobenius forms differ by a unit scalar $c$, and the composite
-$\int_A^{(2)} \circ \mu =\allowbreak{} c \cdot \int_A^{(1)} \circ \mu$ inherits
-the same scaling.
+Uniqueness is Schur's lemma applied to $\mathrm{Hom}_{\mathbf{C}}(A, \mathbf{1})$.
+The unit object is simple, since $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong\allowbreak{} R$
+(\hyperref[def:quantum-universe]{quantum universe}), and $A$ is simple by hypothesis.
+A non-degenerate Frobenius form $\int_A^{(i)} \colon A \to\allowbreak{} \mathbf{1}$ is
+non-zero, so by Schur's lemma it is an isomorphism.  Set
+$c :=\allowbreak{} \int_A^{(2)} \circ \bigl(\int_A^{(1)}\bigr)^{-1} \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$.
+It is a composite of isomorphisms, hence $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1})$,
+and $\int_A^{(2)} =\allowbreak{} c \circ \int_A^{(1)} =\allowbreak{} c \int_A^{(1)}$.  Composing with
+$\mu$ gives $\int_A^{(2)} \circ \mu =\allowbreak{} c \cdot \int_A^{(1)} \circ \mu$, so the
+induced Frobenius pairings differ by the same scalar.  No dual object of
+$A$ is used: a quantum universe is not assumed rigid, and the argument
+takes place entirely in $\mathrm{Hom}_{\mathbf{C}}(A, \mathbf{1})$.  $\square$
 \end{proof}
 
 \begin{example}[{The Frobenius pairing on $\mathcal{O}(\mathrm{SU}(2))$}]
@@ -2535,7 +2535,7 @@ This construction intrinsically satisfies the volume form requirement of the QOU
   \label{prf:volume-from-rigidity}
   \blockannot[drafted]{prf:volume-from-rigidity}{}{quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.md}
   \uses{lem:volume-from-rigidity}
-Because $\phi$ is alternating, the pairing
+\emph{Proof sketch.} Because $\phi$ is alternating, the pairing
 $B =\allowbreak{} \mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)$ satisfies
 $B \circ \tau_{V,V} = -B$, where $\tau_{V,V}$ is the symmetry (or
 braiding) isomorphism. Hence $B$ vanishes on symmetric tensors and
@@ -2546,6 +2546,16 @@ non-degeneracy of $\mathrm{ev}_V$ (guaranteed by rigidity) and the
 isomorphism $\phi$. The duality axioms
 $(\mathrm{ev}_V \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \mathrm{coev}_V) =\allowbreak{} \mathrm{id}_V$ ensure that
 $\epsilon$ is preserved by the rigid dualities of $\mathbf{C}$.
+
+\emph{Rank.} If $\epsilon \colon \Lambda^2 V \to\allowbreak{} \mathbf{1}$ is an isomorphism,
+then $\mathrm{rank}(\Lambda^2 V) = 1$, and since
+$\mathrm{rank}(\Lambda^2 V) =\allowbreak{} \binom{\mathrm{rank}(V)}{2}$ this forces
+$\mathrm{rank}(V) = 2$. The alternating condition alone does not give
+this: symplectically self-dual simple objects of every even rank exist,
+and for them $\epsilon$ is an epimorphism from an object of rank
+$\binom{\mathrm{rank}(V)}{2} > 1$. The gap is that the argument does not
+show $\epsilon$ is an isomorphism; that is an additional hypothesis,
+$\Lambda^2 V \cong \mathbf{1}$, under which the rank conclusion holds.
 \end{proof}
 
 \begin{example}[{$\mathrm{SU}(2)$ volume form from the lemma}]
@@ -3628,9 +3638,12 @@ coordinate $\varphi \in S^1$.
 \textbf{Scope of the claim.}  The statement does \emph{not} say the geometric
 fibre $\mathcal{S}_p$ itself collapses --- it remains
 $\mathbb{P}^1(\mathbb{C}) \cong S^2$.  What collapses is the
-$\mathrm{U}(1)$-invariant observable algebra, which reduces to
-functions on $S^1$ modulo the two polar fixed points.  The physical
-interpretation of this $S^1$ as the single $\mathrm{U}(1)$ phase
+observable algebra: the $\mathrm{U}(1)$-invariant observables reduce to
+functions on the orbit space $[0, \pi]$, and the equivariant observables
+of non-zero weight reduce, over the interior $(0, \pi)$, to sections of
+the free $\mathrm{U}(1)$-bundle whose fibre is the phase circle $S^1$
+(these vanish at the two polar fixed points).  The physical
+interpretation of this phase circle as the single $\mathrm{U}(1)$ phase
 tube is taken up in the chapter on nuclear interactions and binding. $\square$
 \end{proof}
 
@@ -4167,7 +4180,7 @@ where $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ is the Lagrangian endomorphism. Th
   \label{prop:categorical-action-exists}
   \blockannot[compiled]{prop:categorical-action-exists}{QOU.CategoricalAction.exists}{quantum-observable-universe/quantum-observable-universes/categorical-action-exists.md}
   \uses{def:categorical-action}
-Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} and $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ a Lagrangian endomorphism. The \refterm{categorical-action}{categorical action} $\mathfrak{S}_\Phi =\allowbreak{} \mathrm{ev}_A \circ (\mathrm{id}_{A^\vee} \otimes \Phi) \circ \mathrm{coev}_A$ exists as a morphism in $\mathbf{C}$ and equals the categorical trace $\mathrm{tr}(\Phi)$.
+Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} and $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ a Lagrangian endomorphism. The \refterm{categorical-action}{categorical action} $\mathfrak{S}_\Phi =\allowbreak{} \mathrm{ev}_A \circ \mathrm{swap} \circ (\Phi \otimes \mathrm{id}_{A^\vee}) \circ \mathrm{coev}_A$, with $\mathrm{swap} \colon A \otimes A^\vee \to\allowbreak{} A^\vee \otimes A$ the transposition, exists as a morphism in $\mathbf{C}$ and equals the categorical trace $\mathrm{tr}(\Phi)$.
 \end{proposition}
 
 \begin{proof}[{Proof of existence of the categorical action}]
@@ -4178,21 +4191,26 @@ The rigid structure of $\mathbf{C}$ supplies the evaluation and
 coevaluation morphisms $\mathrm{ev}_A \colon A^\vee \otimes A \to\allowbreak{} \mathbf{1}$
 and $\mathrm{coev}_A \colon \mathbf{1} \to\allowbreak{} A \otimes A^\vee$
 (\hyperref[def:rigid-monoidal-category]{rigid \refterm{monoidal-category}{monoidal category}}).  The
-tensor $\mathrm{id}_{A^\vee} \otimes \Phi$ is a morphism by
-functoriality.  The three-fold composition
+tensor $\Phi \otimes \mathrm{id}_{A^\vee}$ is an endomorphism of
+$A \otimes A^\vee$ by functoriality of $\otimes$, and the transposition
+$\mathrm{swap} \colon A \otimes A^\vee \to\allowbreak{} A^\vee \otimes A$ brings its
+target into the source of $\mathrm{ev}_A$.  The composition
 
 \[
   \mathbf{1}
   \xrightarrow{\mathrm{coev}_A}
   A \otimes A^\vee
-  \xrightarrow{\Phi \otimes \mathrm{id}}
+  \xrightarrow{\Phi \otimes \mathrm{id}_{A^\vee}}
   A \otimes A^\vee
+  \xrightarrow{\mathrm{swap}}
+  A^\vee \otimes A
   \xrightarrow{\mathrm{ev}_A}
   \mathbf{1}
 \]
-is therefore a morphism $\mathbf{1} \to \mathbf{1}$.  The equality
-with the categorical trace follows from the definition of
-$\mathrm{tr}(\Phi)$ via the rigid structure.
+is therefore a morphism $\mathbf{1} \to \mathbf{1}$.  It is, by
+definition, the categorical trace $\mathrm{tr}(\Phi)$ of $\Phi$ formed
+from the rigid structure and the transposition, so
+$\mathfrak{S}_\Phi =\allowbreak{} \mathrm{tr}(\Phi)$.  $\square$
 \end{proof}
 
 \begin{proposition}[{Uniqueness of the categorical action (given $\Phi$)}]
@@ -4369,9 +4387,10 @@ $\delta\mathfrak{S}_q = 0$ for all $\delta\!\int_A$ gives, by
 non-degeneracy of the categorical trace,
 $R_{\int} -\allowbreak{} \tfrac{1}{2}\mathrm{tr}(R_{\int})\mathrm{id}_A =\allowbreak{} T_q[\nabla, \psi]$,
 where the stress-energy $T_q$ collects the $\int_A$-dependence of the
-gauge and matter terms.  The trace subtraction ensures
-$\mathrm{tr}(T_q) =\allowbreak{} \tfrac{1}{2}\mathrm{tr}(R_{\int})$ (the
-contracted Bianchi identity).
+gauge and matter terms.  Taking the categorical trace of both sides,
+with $\mathrm{tr}(\mathrm{id}_A) = \dim A$, gives the trace condition
+$\mathrm{tr}(T_q) =\allowbreak{} \bigl(1 -\allowbreak{} \tfrac{1}{2}\dim A\bigr)\mathrm{tr}(R_{\int})$,
+which any admissible stress-energy endomorphism must satisfy.
 
 \emph{Item (2): Vary $\nabla$.}
 The gauge term
@@ -4385,10 +4404,12 @@ the non-commutativity of the $q$-deformed wedge product; it vanishes
 when $q = 1$ (the abelian/\refterm{classical-limit-functor}{classical limit}).
 
 \emph{Item (3): Vary $\psi$.}
-The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is linear
-in $\psi$.  Varying $\psi \mapsto \psi + \delta\psi$ and using
-$(\delta\psi)^* \cdot D_\nabla\psi =\allowbreak{} 0$ for
-all $\delta\psi$ gives $D_\nabla\psi = 0$ by non-degeneracy
+The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is quadratic
+in the field: linear in $\psi$ and linear in $\psi^*$.  Treating
+$\psi$ and $\psi^*$ as independent variables, as for any complex field,
+the variation $\psi^* \mapsto\allowbreak{} \psi^* +\allowbreak{} (\delta\psi)^*$ changes the term
+by $\int_A\bigl((\delta\psi)^* \cdot D_\nabla\psi\bigr)$.  Requiring
+this to vanish for all $\delta\psi$ gives $D_\nabla\psi = 0$ by non-degeneracy
 of $\int_A$ and the dagger structure
 (\hyperref[prop:positive-definite-dagger]{positive definite dagger}).
 \end{proof}
@@ -4473,13 +4494,25 @@ is the unique morphism satisfying:
   \label{prf:categorical-q-ext-deriv-unique}
   \blockannot[drafted]{prf:categorical-q-ext-deriv-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique-proof.md}
   \uses{prop:categorical-q-ext-deriv-unique}
-Any morphism $d'$ satisfying (1), (2), (3) must agree with $d_q$ on
-horizontal forms ($q^{-1} d$ by hypothesis) and on vertical forms
-($d$ by hypothesis).  Since $\pi_H + \pi_V = \mathrm{id}$
-(\hyperref[def:weight-decomposition]{weight decomposition}), every form
-decomposes uniquely as a sum of horizontal and vertical parts, and
-$R$-linearity extends $d'$ to the whole space by the formula
-$d' =\allowbreak{} q^{-1} d \circ \pi_H +\allowbreak{} d \circ \pi_V =\allowbreak{} d_q$.  Hence $d' = d_q$.
+The $T$-action on $A$ extends to the non-commutative de Rham complex
+by automorphisms of differential graded algebras
+(\hyperref[def:weight-decomposition]{weight decomposition}), so $d$ is
+$T$-equivariant and preserves weights.  Hence $d$ commutes with the
+weight projections: $\pi_V \circ d = d \circ \pi_V$ and
+$\pi_H \circ d = d \circ \pi_H$.
+
+\emph{$d_q$ satisfies (1)–(3).}  On a horizontal form $\alpha = \pi_H\alpha$
+one has $\pi_V d\alpha = d\pi_V\alpha = 0$, so
+$d_q\alpha = q^{-1} d\alpha$.  On a vertical form $\alpha = \pi_V\alpha$
+one has $\pi_V d\alpha =\allowbreak{} d\pi_V\alpha =\allowbreak{} d\alpha$, so
+$d_q\alpha =\allowbreak{} q^{-1}d\alpha +\allowbreak{} (1 -\allowbreak{} q^{-1})d\alpha =\allowbreak{} d\alpha$.  Linearity
+over $R$ is clear from the formula.
+
+\emph{Uniqueness.}  Let $d'$ satisfy (1), (2), (3).  Since
+$\pi_H + \pi_V = \mathrm{id}$, every form splits uniquely as
+$\alpha = \pi_H\alpha + \pi_V\alpha$, and $R$-linearity gives
+$d'\alpha =\allowbreak{} q^{-1} d\pi_H\alpha +\allowbreak{} d\pi_V\alpha$.  By the commutation
+above, $q^{-1} d\pi_H +\allowbreak{} d\pi_V =\allowbreak{} q^{-1} d +\allowbreak{} (1 -\allowbreak{} q^{-1}) d\pi_V =\allowbreak{} q^{-1} d +\allowbreak{} (1 -\allowbreak{} q^{-1})\pi_V d =\allowbreak{} d_q$.  Hence $d' = d_q$.  $\square$
 \end{proof}
 
 \begin{definition}[{Particle ($q$-harmonic form)}]
@@ -4904,19 +4937,21 @@ Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum o
   \label{prf:categorical-irreducible}
   \blockannot[compiled]{prf:categorical-irreducible}{QOU.categorical_irreducible}{quantum-observable-universe/quantum-observable-universes/categorical-irreducible-proof.md}
   \uses{lem:categorical-irreducible}
-Suppose $s \colon \mathbf{1} \to\allowbreak{} \mathrm{Ad}(A)$ is a non-zero
-invariant morphism.  The following diagram commutes:
+Suppose $s \colon \mathbf{1} \to\allowbreak{} \mathrm{Ad}(A)$ is a morphism.  By the
+$\mathrm{SU}(2)$ emergence theorem
+(\hyperref[thm:su2-emergence]{$\mathrm{SU}(2)$ emergence}) the reconstructed
+gauge group is $G \cong \mathrm{SU}(2)$, and $\mathrm{Ad}(A)$, the
+trace-free part of $A \otimes A^*$, carries the adjoint representation
+$\mathfrak{su}(2)$, which is simple of dimension $3$ and not isomorphic
+to the unit object $\mathbf{1}$.  A morphism between non-isomorphic simple
+objects is zero by Schur's lemma, so $s = 0$.  Hence
+$\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) =\allowbreak{} 0$, and every
+categorical instanton $\nabla$ is irreducible.
 
-\begin{tikzcd}[row sep=2.5em, column sep=3em]
-  \mathbf{1} \ar[r, "s"] \ar[dr, "0"']
-  & \mathrm{Ad}(A) \ar[d, "\int_A|_{\mathrm{Ad}}"] \\
-  & \mathbf{1}
-\end{tikzcd}
-
-Since $\mathrm{Ad}(A)$ is the trace-free part of $A \otimes A^*$,
-the Frobenius form $\int_A$ vanishes on it:
-$\int_A \circ s = 0$.  But $\int_A$ is non-degenerate by the
-observability axiom, so $s = 0$.
+The Frobenius form plays no role in this step: $\int_A$ vanishes on
+every trace-free morphism, so its non-degeneracy on $A$ cannot by
+itself exclude a non-zero $s$; the exclusion comes from simplicity of
+the adjoint object.  $\square$
 \end{proof}
 
 \begin{proposition}[{Categorical self-duality}]
@@ -5948,18 +5983,22 @@ they are equal as subgroups of $\mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
 
 \textbf{Explicit parameterisation (corollary).} The two parameterisations
 differ only by a scale and sign determined by SU(2) conventions. With
-$\xi =\allowbreak{} e_3 =\allowbreak{} \tfrac{1}{2}\mathrm{diag}(1, -1)$ and $Z = y x^{-1}$
-($x$ weight $+\tfrac{1}{2}$, $y$ weight $-\tfrac{1}{2}$, so $Z$ has
-$T_q$-weight $-1$), the flow acts as
+$\xi =\allowbreak{} e_3 =\allowbreak{} \tfrac{i}{2}\mathrm{diag}(1, -1) \in \mathfrak{su}(2)$ and
+$Z = y x^{-1}$ ($x$ weight $+\tfrac{1}{2}$, $y$ weight $-\tfrac{1}{2}$, so
+$Z$ has $T_q$-weight $-1$), $\exp(t\xi)$ multiplies $x$ by $e^{it/2}$ and
+$y$ by $e^{-it/2}$, so the flow acts as
 
 \[
-  \phi_t \cdot Z  =  e^{-t}\, Z  =  \rho_{i t}(Z)
-  \qquad (\text{equivalently } \varTheta = i\,t),
+  \phi_t \cdot Z  =  e^{-it}\, Z  =  \rho_{-t}(Z)
+  \qquad (\text{equivalently } \varTheta = -t),
 \]
-consequently the chart-swap parameter $\varTheta$ and the Reeb parameter $t$
-are related by Wick rotation $\varTheta = i\,t$ (real Reeb time
-$\leftrightarrow$ imaginary chart-swap angle, recovering the
-Bargmann–Hall–Wightman forward-tube reading). $\square$
+a phase rotation, as Steps 2–4 require. The real diagonal element
+$\tfrac{1}{2}\mathrm{diag}(1,-1) =\allowbreak{} -i\xi$ lies in the complexification
+$\mathfrak{sl}_2(\mathbb{C})$, not in $\mathfrak{su}(2)$; its flow
+$Z \mapsto e^{-t} Z = \rho_{it}(Z)$ is a real dilation, outside $T_q$.
+The two are related by the Wick rotation $t \mapsto -it$, under which
+real dilation time corresponds to the imaginary chart-swap angle
+$\varTheta = i\,t$ (the Bargmann–Hall–Wightman forward-tube reading). $\square$
 \end{proof}
 
 \phantomsection\label{rem:reeb-u1-five-roles}\begin{proposition}[{The categorical-coordinate ring $R[i, q^{\pm 1}]$ of chart-transition data on $\mathbb{P}_q(V)$}]
@@ -6005,9 +6044,10 @@ chart-transition group on the affine coordinate $z$:
 so $\iota \cdot q \cdot \iota^{-1} =\allowbreak{} q^{-1}$.  The chart-swap inverts
 the scaling parameter — a non-trivial $\mathbb{Z}_2$ action on
 $\langle q \rangle$ — forcing the \emph{semi}direct (not direct) product.
-Equivalent reading: $q$ and $q^{-1}$ are the two eigenvalues of the
-braiding ($\lambda_+ = q$, $\lambda_- = -q^{-1}$), and the chart-swap
-is exactly the involution exchanging them
+Equivalent reading in terms of the braiding eigenvalues
+$\lambda_+ = q$ and $\lambda_- = -q^{-1}$: the chart-swap $q \mapsto q^{-1}$
+sends $\lambda_+$ to $-\lambda_- = q^{-1}$, so it exchanges $\lambda_+$
+with $-\lambda_-$ (not with $\lambda_-$)
 (\hyperref[rem:braiding-unit-circle-convention]{the unit-circle convention for the braiding eigenvalue}).
 
 The same semidirect persists in the commutative limit: in
@@ -6035,13 +6075,13 @@ recorded in \hyperref[rem:affine-chart-origin-of-i-and-q]{affine-chart origin of
 \textbf{Specialisations.}
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.376\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.246\linewidth}>{\raggedright\arraybackslash}p{0.335\linewidth}>{\raggedright\arraybackslash}p{0.335\linewidth}}
 \toprule
 Specialisation & Resulting ring & Interpretation \\
 \midrule
-$q \mapsto 1$, $R = \mathbb{C}$ & $\mathbb{C}$ (as $i \in \mathbb{C}$) & Archimedean commutative limit \\
-$q \mapsto 1$, $R = \mathbb{R}$ & $\mathbb{C} = \mathbb{R}[i]$ & Smallest archimedean ring with $i$ \\
-$q \mapsto e^{2\pi i/N}$, $R = \mathbb{C}$ & $\mathbb{C}$ & Root-of-unity (anyonic) limit \\
+$q \mapsto 1$, $R = \mathbb{C}$ & $\mathbb{C}[i]/(i^2+\allowbreak{}1) \cong\allowbreak{} \mathbb{C} \times \mathbb{C}$; $\mathbb{C}$ after choosing $i \mapsto \sqrt{-1}$ & Archimedean commutative limit \\
+$q \mapsto 1$, $R = \mathbb{R}$ & $\mathbb{R}[i]/(i^2+\allowbreak{}1) \cong\allowbreak{} \mathbb{C}$ & Smallest archimedean ring with $i$ \\
+$q \mapsto\allowbreak{} \zeta_N =\allowbreak{} e^{2\pi\sqrt{-1}/N}$, $R = \mathbb{C}$ & $\mathbb{C} \times \mathbb{C}$; $\mathbb{C}$ after choosing $i \mapsto \sqrt{-1}$ & Root-of-unity (anyonic) limit \\
 Universal $R = \mathbb{Z}$ & $\mathbb{Z}[i, q, q^{-1}]$ & Lusztig integral form with $i$ \\
 \bottomrule
 \end{tabular}
@@ -6646,7 +6686,7 @@ This states that $\tau(\pi_V \circ d) =\allowbreak{} \varTheta \wedge \mathcal{L
 \begin{proof}
   \label{prf:categorical-archimedean-bridge}
   \blockannot[drafted]{prf:categorical-archimedean-bridge}{}{quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md}
-The claim is that the image of the categorical differential $d_q$ under the fibre functor $\tau$ equals the archimedean $q$-exterior derivative.
+\textbf{Proof sketch.} The claim is that the image of the categorical differential $d_q$ under the fibre functor $\tau$ equals the archimedean $q$-exterior derivative.
 
 The functor $\tau$ dictates the following geometric correspondences:
 
@@ -6663,12 +6703,12 @@ Let $\alpha \in \Omega^k(M)$ be a differential form. The vertical projection $\p
   = \varTheta \wedge (\mathcal{L}_\xi\alpha - d(\iota_\xi\alpha)).
 \]
 
-For horizontal forms ($\iota_\xi\alpha = 0$), this simplifies to $\varTheta \wedge \mathcal{L}_\xi\alpha$. For arbitrary forms, write $\alpha =\allowbreak{} \alpha_H +\allowbreak{} \varTheta \wedge \beta$. Because $\mathcal{L}_\xi\varTheta = 0$, the identity $\pi_V(d\alpha) =\allowbreak{} \varTheta \wedge \mathcal{L}_\xi\alpha$ holds in all cases. Hence
+For horizontal forms ($\iota_\xi\alpha = 0$), this simplifies to $\varTheta \wedge \mathcal{L}_\xi\alpha$. Hence, on $\Omega^k_H(M)$,
 
 \[
   \tau(d_q) = q^{-1} d + (1 - q^{-1})\varTheta \wedge \mathcal{L}_\xi,
 \]
-which matches the archimedean definition of $d_q$ (\hyperref[ex:q-ext-deriv]{archimedean $q$-exterior derivative}).
+which matches the archimedean definition of $d_q$ (\hyperref[ex:q-ext-deriv]{archimedean $q$-exterior derivative}). The gap is the vertical summand. For $\alpha = \varTheta \wedge \beta$ with $\beta$ horizontal, $\iota_\xi\alpha = \beta$ and $\mathcal{L}_\xi\alpha =\allowbreak{} \varTheta \wedge \mathcal{L}_\xi\beta$ (because $\mathcal{L}_\xi\varTheta = 0$), so the formula above gives $\pi_V(d\alpha) =\allowbreak{} -\varTheta \wedge d\beta$, whereas $\varTheta \wedge \mathcal{L}_\xi\alpha =\allowbreak{} 0$. On all of $\Omega^k(M)$ the vertical derivative is $\varTheta \wedge (\mathcal{L}_\xi -\allowbreak{} d\,\iota_\xi)$, and the square with bottom arrow $\varTheta \wedge \mathcal{L}_\xi$ commutes on horizontal forms only.
 \end{proof}
 
 \phantomsection\label{rem:physicist-translation}\phantomsection\label{rem:categorical-action-vs-chern-simons}\section{Non-Archimedean models}
@@ -7390,6 +7430,8 @@ Both outer groups vanish: $H^2(\mathbb{CP}^1, \mathcal{O}) = 0$ because $\mathbb
   \label{prf:yekutieli-lifting}
   \blockannot[drafted]{prf:yekutieli-lifting}{}{quantum-observable-universe/lifting-and-descent/yekutieli-lifting-proof.md}
   \uses{prop:yekutieli-lifting}
+\textbf{Proof sketch.} This argument identifies the obstruction with $\kappa_n$ only after Steps 1 and 2 are granted: the \hyperref[prop:jet-prolongation]{jet prolongation} provides at each level the Hopf algebra $T(A)$ with the splitting $r \circ \ell = \mathrm{id}_A$, which is not a quantum observable universe, so the stack of lifts in Step 1 has to be taken as a stack of Hopf lifts over $T(A)$, and its banding by $\mathcal{B}$ in Step 2 is asserted rather than derived.
+
 By \cite[Theorem 4.17]{yekutieli2010}, any central extension of gerbes
 banded by an abelian sheaf on a ringed space satisfies the lifting
 criterion: an object in the base gerbe admits a lift to the total gerbe
@@ -7441,7 +7483,7 @@ Let $(\mathbf{C}, A, \tau)$ be a \hyperref[def:quantum-universe]{quantum univers
   \item \emph{\refterm{descent}{Descent} terminates.} The geometric \refterm{descent} tower has finite length, bounded by $\mathrm{Krulldim} Z(\mathrm{End}_{\mathbf{C}}(A))$. Observability ensures each step is a strict reduction because the $G_q$-action is faithful.
   \item \emph{First obstruction equals the Euler class.} Let $\xi$ be the Reeb $\mathrm{U}(1)$-bundle over the base surface $\mathcal{S}$. The obstruction to lifting $\xi$ along the central extension $1 \to\allowbreak{} \underline{\mathbb{Z}} \to\allowbreak{} \underline{\mathbb{R}} \to\allowbreak{} \underline{\mathrm{U}(1)} \to\allowbreak{} 1$ of sheaves of smooth functions is $\kappa_0 =\allowbreak{} c_1(\xi) =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$. When $\xi$ is the unit tangent bundle of the closed oriented surface $\mathcal{S}$, $e(\xi) = \chi(\mathcal{S})$.
   \item \emph{Kummer persistence.} For each $n \geq 1$, $\xi$ admits an $n$-th root, a lift along $1 \to\allowbreak{} \mu_n \to\allowbreak{} \mathrm{U}(1) \xrightarrow{(\cdot)^n} \mathrm{U}(1) \to\allowbreak{} 1$, if and only if $n \mid \chi(\mathcal{S})$. The obstruction is $\chi(\mathcal{S}) \bmod n \in H^2(\mathcal{S}, \mu_n) \cong\allowbreak{} \mathbb{Z}/n$. If $\chi(\mathcal{S}) \neq 0$, it is non-zero for all but finitely many $n$.
-  \item \emph{Branch point formula.} The geometric \refterm{descent} from $\mathbb{P}(V)$ (\hyperref[def:projective-line-object]{projective line object}) to points has $B$ branch points with total ramification $R_{\mathrm{tot}} =\allowbreak{} 2d +\allowbreak{} \lvert\chi(A)\rvert$ via Riemann--Hurwitz, where $d$ is the degree of the covering.
+  \item \emph{Branch point formula.} The geometric \refterm{descent} from $\mathbb{P}(V)$ (\hyperref[def:projective-line-object]{projective line object}) to points has $B$ branch points; for a branched covering $S \to \mathbb{P}(V)$ of degree $d$ from a closed surface $S$, the total ramification is $R_{\mathrm{tot}} = 2d - \chi(S)$ via Riemann--Hurwitz.
   \item \emph{Terminal fiber data.} At each branch point $p$, the QOU reduces to fiber data $(A, \tau, q(p))$ with the involution $\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$ (\hyperref[prop:fiber-adjoint-involution]{fibre adjoint involution}).
   \item \emph{Lifting criterion.} Suppose a level transition is presented as a central extension $1 \to\allowbreak{} \mathcal{B} \to\allowbreak{} \mathcal{E} \to\allowbreak{} \mathcal{G} \to\allowbreak{} 1$ of presheaves of groups, and suppose the level-$n$ torsor lifts locally on the overlaps of a cover. Then it lifts to an $\mathcal{E}$-torsor if and only if its obstruction class in $\check{H}^2(\mathcal{B})$ is trivial.
 \end{enumerate}
@@ -7816,24 +7858,32 @@ their relative order; new generators $\omega_i$ are ordered
 after all level-$n$ generators.  This preserves the ordering
 on the image of $\ell_n$ and well-orders the new monomials.
 
-(2) \textbf{Compatibility.}  The Frobenius–Hopf structure on
-$A_{n+1}$ is inherited from $A_n$ by jet prolongation
-(\hyperref[prop:jet-prolongation]{jet prolongation}).  The
-comultiplication $\Delta_{n+1}$ and multiplication
-$\mu_{n+1}$ satisfy the same Hecke relation
-$T^2 = (q - q^{-1})T + 1$ at level $n+1$.
-Degree-lexicographic orderings are compatible with any
-associative multiplication whose defining relations have
-leading terms of bounded degree — the Hecke relation is
-quadratic, so this holds.
+(2) \textbf{Compatibility.}  Compatibility is a property of
+$\prec_{n+1}$ as an order on words in the generators of
+$A_{n+1}$, and it holds for the degree-lexicographic order on
+any finite ordered alphabet, independently of the defining
+relations of $A_{n+1}$.  Let $u \prec_{n+1} v$ be words and
+$w$ a word.  If $\deg u < \deg v$, then
+$\deg wu < \deg wv$ and $\deg uw < \deg vw$.  If
+$\deg u = \deg v$ and $u$ precedes $v$ lexicographically,
+let $k$ be the first position at which $u$ and $v$ differ;
+then $wu$ and $wv$ agree up to position $\lvert w\rvert + k$
+and first differ there in the same two letters, and $uw$,
+$vw$ first differ at position $k$ in the same two letters.
+Hence $wu \prec_{n+1} wv$ and $uw \prec_{n+1} vw$, which is
+the left and right compatibility of the
+admissible system
+on monomials.
 
 (3) \textbf{Well-foundedness.}  The degree-lexicographic ordering
 on $B_{n+1}$ is well-ordered because: (a) total degree is
-bounded below by $0$; (b) at fixed degree, lexicographic
-ordering on a finite alphabet is well-ordered.  The
-finiteness of the alphabet at each level is guaranteed by
-the Frobenius–Hopf axioms (the algebra is finitely generated
-at each level).
+bounded below by $0$; (b) at fixed degree there are finitely
+many words over a finite alphabet.  The alphabet at each level
+is finite by induction: $A_0$ has the finitely many Hecke
+generators, and if $A_n$ is generated by $x_1, \ldots, x_m$,
+then $\Omega^1_{A_n}$ is generated as an $A_n$-module by
+$dx_1, \ldots, dx_m$, so $A_{n+1} = A_n \oplus \Omega^1_{A_n}$
+is generated by the $x_i$ together with finitely many $dx_i$.
 
 (4) \textbf{Direct limit.}  For any $a \in \mathcal{A}_\infty$,
 there exists $n$ such that $a \in \mathrm{End}(A_n)$.  The
@@ -8040,22 +8090,16 @@ The Euler characteristic of the total space $\mathcal{S}_n$ is \textbf{not} stab
   \label{prf:euler-char-stability}
   \blockannot[drafted]{prf:euler-char-stability}{}{quantum-observable-universe/lifting-and-descent/euler-char-stability-proof.md}
   \uses{prop:euler-char-stability}
-\textbf{Part (1).} The categorical trace $\mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \mathrm{ev}_n \circ \mathrm{coev}_n$ is the rigidity trace of the identity, the composition $\mathbf{1} \xrightarrow{\mathrm{coev}_n} A_n \otimes A_n^{\vee} \xrightarrow{\mathrm{ev}_n} \mathbf{1}$; in a \refterm{pivotal-category}{pivotal category} this is the quantum dimension $\dim_q(A_n)$.
+\textbf{Proof sketch.} \textbf{Part (1).} The categorical trace $\mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \mathrm{ev}_n \circ \mathrm{coev}_n$ is the rigidity trace of the identity, the composition $\mathbf{1} \xrightarrow{\mathrm{coev}_n} A_n \otimes A_n^{\vee} \xrightarrow{\mathrm{ev}_n} \mathbf{1}$; in a \refterm{pivotal-category}{pivotal category} this is the quantum dimension $\dim_q(A_n)$.
 
-Jet prolongation is a functor on $\mathbf{C}$ that preserves the Frobenius–Hopf structure (\hyperref[prop:jet-prolongation]{jet prolongation}): the prolonged object $A_{n+1}$ inherits its rigidity data from $A_n$. Specifically, the unit $\eta_{n+1}$ and counit $\varepsilon_{n+1}$ of $A_{n+1}$ are the images of $\eta_n$ and $\varepsilon_n$ under the prolongation functor, and likewise for the evaluation and coevaluation morphisms: $\mathrm{ev}_{n+1} = \mathrm{ev}_n$ and $\mathrm{coev}_{n+1} =\allowbreak{} \mathrm{coev}_n$ as elements of $\mathrm{Hom}(\mathbf{1}, \mathbf{1}) \cong\allowbreak{} R$.
-
-Therefore
+The \hyperref[prop:jet-prolongation]{jet prolongation} supplies at each level only the Hopf structure of $A_{n+1}$ and the splitting $r_{n+1} \circ \ell_{n+1} =\allowbreak{} \mathrm{id}_{A_n}$, which exhibits $A_n$ as a direct summand of $A_{n+1}$; it does not supply a Frobenius form on $A_{n+1}$, and nothing identifies the rigidity morphisms $\mathrm{ev}_{n+1} \colon A_{n+1} \otimes A_{n+1}^{\vee} \to\allowbreak{} \mathbf{1}$ and $\mathrm{coev}_{n+1}$ with $\mathrm{ev}_n$ and $\mathrm{coev}_n$, which are morphisms of different objects. The categorical trace is additive on direct sums, so on the degree-$\le 1$ part $J^1(A_n) =\allowbreak{} A_n \oplus\allowbreak{} \Omega^1_{A_n}$ one has
 
 \[
-  \mathrm{tr}(\mathrm{id}_{A_{n+1}})
+  \mathrm{tr}(\mathrm{id}_{J^1(A_n)})
   =
-  \mathrm{ev}_{n+1} \circ \mathrm{coev}_{n+1}
-  =
-  \mathrm{ev}_n \circ \mathrm{coev}_n
-  =
-  \mathrm{tr}(\mathrm{id}_{A_n}),
+  \mathrm{tr}(\mathrm{id}_{A_n}) + \mathrm{tr}(\mathrm{id}_{\Omega^1_{A_n}}),
 \]
-and by induction $\mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \mathrm{tr}(\mathrm{id}_{A_0})$ for all $n \geq 0$. The vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) =\allowbreak{} 0$ ensures that the prolongation functor cannot introduce non-trivial twisting of the trace: there are no non-scalar $G_q$-invariant endomorphisms that could modify the rigidity pairing at each level. This proves the stability of the categorical trace; it says nothing about the base. $\square$
+whenever $\Omega^1_{A_n}$ is dualisable. The equality $\mathrm{tr}(\mathrm{id}_{A_{n+1}}) =\allowbreak{} \mathrm{tr}(\mathrm{id}_{A_n})$ therefore requires the complement of $A_n$ in $A_{n+1}$ to have quantum dimension $0$ (and, for the full tangent algebra $T(A_n)$, to be dualisable at all), and this is not established here. Granting it, induction gives $\mathrm{tr}(\mathrm{id}_{A_n}) =\allowbreak{} \mathrm{tr}(\mathrm{id}_{A_0})$ for all $n \geq 0$. The statement concerns the categorical trace only; it says nothing about the base. $\square$
 \end{proof}
 
 \section{Betti Numbers and Harmonic Basis}
@@ -8416,6 +8460,8 @@ where the left-hand side is the Čech coboundary $\delta^2(g^{(n)})_{ijk}$ and t
   \label{prf:descent-condition}
   \blockannot[drafted]{prf:descent-condition}{}{quantum-observable-universe/lifting-and-descent/descent-condition-proof.md}
   \uses{prop:descent-condition, lem:descent-cocycle-deviation}
+\textbf{Proof sketch.} The twisted equation of the statement is not index-consistent: its left side $d(g^{(n)}_{ijk})$ is a Čech $3$-cochain, indexed by quadruple overlaps, while its right side is indexed by the triple $(i,j,k)$; and \hyperref[lem:descent-cocycle-deviation]{cocycle deviation as a twisted Čech 2-cocycle} records only the recursion $g^{(n+1)}_{ijk} =\allowbreak{} a^{(n)}_{ij}a^{(n)}_{jk}(a^{(n)}_{ik})^{-1}g^{(n)}_{ijk}$, not a cocycle equation. The argument below therefore reduces the descent condition to the lifting criterion of \cite{yekutieli2010} and does not derive the displayed equation.
+
 Let $\{U_i\}$ be a good cover trivialising the tower. On $U_i \cap U_j$ the gauge transition function $g_{ij}^{(n)}$ patches the connection $A_n$:
 
 \[
@@ -8425,7 +8471,7 @@ Let $\{U_i\}$ be a good cover trivialising the tower. On $U_i \cap U_j$ the gaug
 
 On a triple overlap $U_i \cap U_j \cap U_k$, the ordinary cocycle condition $g_{ij}^{(n)} \cdot g_{jk}^{(n)} =\allowbreak{} g_{ik}^{(n)}$ holds if and only if the connection $A_n$ is globally well-defined at level $n$ without twists. Passing from level $n$ to $n{+}1$ via the central extension $\mathfrak{G}_{n+1} \to\allowbreak{} \mathfrak{G}_n$ introduces the $2$-morphism twist.
 
-By \hyperref[lem:descent-cocycle-deviation]{cocycle deviation as a twisted Čech 2-cocycle}, the cocycle deviation at level $n+1$ satisfies the twisted Čech $2$-cocycle equation, with cohomology class in $H^2(M, \mathcal{O}_M^{\times})$. This is exactly the obstruction class $\kappa_n$ of \hyperref[def:quantum-characteristic-classes]{quantum characteristic classes}. It vanishes if and only if the cocycle deviation at level $n$ can be absorbed by the $2$-morphism data, meaning the lift from $\mathfrak{G}_n$ to $\mathfrak{G}_{n+1}$ is unobstructed.
+By \hyperref[lem:descent-cocycle-deviation]{cocycle deviation as a twisted Čech 2-cocycle}, the cocycle deviation at level $n+1$ differs from that at level $n$ by the Čech coboundary $a^{(n)}_{ij}a^{(n)}_{jk}(a^{(n)}_{ik})^{-1}$ of the lift data; for a central extension by $\mathcal{O}_M^{\times}$ the standard argument for lifting transition functions shows that the deviation $g^{(n)}_{ijk}$ is a Čech $2$-cocycle with values in $\mathcal{O}_M^{\times}$, and its class in $H^2(M, \mathcal{O}_M^{\times})$ is independent of the lift data. This is exactly the obstruction class $\kappa_n$ of \hyperref[def:quantum-characteristic-classes]{quantum characteristic classes}. It vanishes if and only if the cocycle deviation at level $n$ can be absorbed by the $2$-morphism data, meaning the lift from $\mathfrak{G}_n$ to $\mathfrak{G}_{n+1}$ is unobstructed.
 
 By \cite{yekutieli2010}, this is equivalent to the vanishing of the obstruction class, completing the lifting criterion (\hyperref[prop:yekutieli-lifting]{Yekutieli lifting}). $\square$
 \end{proof}
@@ -8666,7 +8712,7 @@ Dimension preservation is one of the \textbf{defining conditions} of a jet prolo
   \label{prf:jet-prolongation-C}
   \blockannot[drafted]{prf:jet-prolongation-C}{}{quantum-observable-universe/lifting-and-descent/jet-prolongation-C-proof.md}
   \uses{cor:jet-prolongation-C}
-Apply \hyperref[prop:jet-prolongation]{jet prolongation} to the categorical data $(\mathbf{C}, A, \tau)$ underlying the archimedean \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[ex:c-quantum-observable-universe]{$\mathbb{C}$-quantum observable universe}) with \refterm{aether-parameter}{aether parameter} $q$. Here, $\mathbf{C} =\allowbreak{} \mathrm{Rep}(\mathrm{SU}_{q}(2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$, and $\tau$ is the forgetful functor. The fibre functor $\tau$ translates the \refterm{categorical-jet}{categorical jet} object $J^1(A)$ into the geometric first jet bundle $J^1 \mathcal{S}$, the inherited Frobenius–Hopf structure into the connection $A'$, and the non-degeneracy and vanishing conditions into the analytic criteria of a \hyperref[ex:c-quantum-observable-universe]{$\mathbb{C}$-quantum observable universe}.
+\textbf{Proof sketch.} Apply \hyperref[prop:jet-prolongation]{jet prolongation} to the categorical data $(\mathbf{C}, A, \tau)$ underlying the archimedean \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[ex:c-quantum-observable-universe]{$\mathbb{C}$-quantum observable universe}) with \refterm{aether-parameter}{aether parameter} $q$. Here, $\mathbf{C} =\allowbreak{} \mathrm{Rep}(\mathrm{SU}_{q}(2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$, and $\tau$ is the forgetful functor. The fibre functor $\tau$ translates the \refterm{categorical-jet}{categorical jet} object $J^1(A)$ into the geometric first jet bundle $J^1 \mathcal{S}$, the inherited Frobenius–Hopf structure into the connection $A'$, and the non-degeneracy and vanishing conditions into the analytic criteria of a \hyperref[ex:c-quantum-observable-universe]{$\mathbb{C}$-quantum observable universe}. The \hyperref[prop:jet-prolongation]{jet prolongation} assumes $A$ commutative, and $\mathcal{O}_q(\mathrm{SU}(2))$ is commutative only at $q = 1$; moreover the prolongation object carries a Hopf structure and a splitting but no inherited Frobenius form (\hyperref[prop:categorical-jet-prolongation]{categorical jet prolongation}). For $q \neq 1$ the construction of $A'$ from a noncommutative prolongation of $\mathcal{O}_q(\mathrm{SU}(2))$ is therefore not supplied by this argument, and at $q = 1$ it yields the tangent Hopf algebra $\mathcal{O}(T\,\mathrm{SU}(2))$ rather than a Frobenius--Hopf structure.
 \end{proof}
 
 \phantomsection\label{rem:yekutieli-archimedean-band}\begin{proof}[{Proof of QU with observability and categorical lifting is a QOU}]
@@ -8716,10 +8762,11 @@ By item (2), $H^1(\mathcal{S}, \underline{\mathrm{U}(1)}) \cong\allowbreak{} H^2
 Cohomological persistence of $\kappa_0$ therefore holds in the Kummer tower of item (3) rather than at every level of the jet tower. In the jet tower, the holomorphic extension classes of the tangent bundle are non-zero at every level except $n = 3$; see the \hyperref[rem:jet-tower-splitting-bring]{remark on jet-tower splitting}.
 
 \emph{Item (4): Riemann--Hurwitz.}
-The branched covering $\pi \colon S \to \mathbb{P}(V)$ of degree $d$ has
-total ramification $R_{\mathrm{tot}} =\allowbreak{} 2d +\allowbreak{} \lvert\chi(A)\rvert$ by
-Riemann--Hurwitz: $\chi(S) =\allowbreak{} d \cdot \chi(\mathbb{P}(V)) -\allowbreak{} R_{\mathrm{tot}}$
-with $\chi(\mathbb{P}(V)) = 2$.
+The branched covering $\pi \colon S \to \mathbb{P}(V)$ of degree $d$ from
+a closed surface $S$ satisfies the Riemann--Hurwitz formula
+$\chi(S) =\allowbreak{} d \cdot \chi(\mathbb{P}(V)) -\allowbreak{} R_{\mathrm{tot}}$
+with $\chi(\mathbb{P}(V)) = 2$, so $R_{\mathrm{tot}} = 2d - \chi(S)$;
+when $S$ has genus at least $1$ this is $2d + \lvert\chi(S)\rvert$.
 
 \emph{Item (5): Terminal fiber data.}
 At a branch point $p$, the Krull dimension of the centre is $0$, so the
@@ -11061,6 +11108,8 @@ of the weight-$(-1)$ isotypical components of the coordinate rings. This identif
   \label{prf:x5-bring-weight-identification}
   \blockannot[drafted]{prf:x5-bring-weight-identification}{}{quantum-observable-universe/brings-surface/x5-bring-weight-identification-proof.md}
   \uses{prop:x5-bring-weight-identification}
+\textbf{Proof sketch.} The argument establishes a $\mathbb{Z}_5$-equivariant linear isomorphism between the subspaces spanned by the powers of $x$ and of $w_1$; it does not identify the full isotypical components, since $\mathcal{O}(\mathcal{X}_5)_{\zeta_5^{-1}}$ and $\mathcal{O}(\mathcal{B}_{\mathrm{Br}})_{\zeta_5^{-1}}$ are modules over the respective invariant subrings, not one-dimensional, and no map of these modules is constructed.
+
 Eigenvalue on $\mathcal{X}_5$: the automorphism $\phi_5(x, y) = (\zeta_5 x, y)$
 pulls back the coordinate function $x$ to
 $(\phi_5^{-1})^{*}(x) =\allowbreak{} \zeta_5^{-1} x$ under the left-action convention
@@ -11072,13 +11121,18 @@ diagonalises on the Lagrange resolvents as $\sigma(w_k) = \zeta_5^{-k} w_k$
 (\hyperref[prop:lagrange-resolvent-transform]{discrete Fourier transform diagonalising $C_5$ on Bring's surface});
 specialising to $k = 1$ gives $\sigma(w_1) = \zeta_5^{-1} w_1$.
 
-Both $x$ and $w_1$ span their respective weight-$(-1)$ eigenspaces
-(one-dimensional in each coordinate ring).  The linear map
-$x \mapsto w_1$ is therefore a canonical $\mathbb{Z}_5$-equivariant
-isomorphism of weight-$(-1)$ subspaces, and the extension to powers
-$x^{k} \mapsto w_1^{\,k}$ carries weight $\zeta_5^{-k}$ on both sides,
-hence is $\mathbb{Z}_5$-equivariant on the five-term cyclic isotypical
-decomposition.  $\square$
+The isotypical component $\mathcal{O}(\mathcal{X}_5)_{\zeta_5^{-1}}$ contains,
+besides $x$, every product of $x$ with a $\mathbb{Z}_5$-invariant function (for
+example $xy$ and $x^{6}$), and likewise on Bring's surface; neither component is
+one-dimensional.  What the two eigenvalue computations give is the following.
+The powers $x^{k}$ are linearly independent in $\mathcal{O}(\mathcal{X}_5)$,
+since $x$ is non-constant, and the powers $w_1^{\,k}$ are linearly independent
+in the homogeneous coordinate ring of $\mathcal{B}_{\mathrm{Br}}$, since they
+have distinct degrees and $w_1$ does not vanish identically on the curve.
+Hence $x^{k} \mapsto w_1^{\,k}$ defines a linear isomorphism
+$\mathrm{span}\{x^k\} \to\allowbreak{} \mathrm{span}\{w_1^{\,k}\}$, and it is
+$\mathbb{Z}_5$-equivariant because $x^{k}$ and $w_1^{\,k}$ both carry the weight
+$\zeta_5^{-k}$.  $\square$
 \end{proof}
 
 \phantomsection\label{rem:x5-bring-weight-geometric-content}\section{Bring's surface as a QOU}
@@ -11171,15 +11225,20 @@ The cycles of right multiplication by $g$ are the left cosets of $\langle g \ran
   \label{prf:brings-riemann-hurwitz}
   \blockannot[drafted]{prf:brings-riemann-hurwitz}{}{quantum-observable-universe/brings-surface/brings-riemann-hurwitz-proof.md}
   \uses{lem:brings-riemann-hurwitz}
-The Reeb quotient $M_S \to \Sigma_4$ collapses the $\mathrm{U}(1)$-orbits
-of the circle bundle (weight-$0$ subalgebra $A_0 = A^{\mathrm{U}(1)}$).
-The covering $\pi \colon \Sigma_4 \to\allowbreak{} \mathbb{P}(V)$ is the map to the
-projective line induced by the linear system $\vert K_{\Sigma_4}\vert $; it has
-degree $4$ and genus $4$ source, so by Riemann--Hurwitz
-$R_{\mathrm{tot}} =\allowbreak{} 2g(\Sigma_4) -\allowbreak{} 2 -\allowbreak{} 4(2g(\mathbb{P}^1) -\allowbreak{} 2) =\allowbreak{} 6 -\allowbreak{} 4(-2) =\allowbreak{} 14$.
-The $S_5$-symmetry of $\Sigma_4$ forces the $14$ units of ramification to
-be distributed over exactly $6$ branch points (with ramification indices
-determined by the cycle types of $S_5$).  $\square$
+By hypothesis $\pi \colon \Sigma_4 \to\allowbreak{} \mathbb{P}^1$ is a branched covering of
+degree $d = 4$ from a curve of genus $g(\Sigma_4) = 4$.  The Riemann--Hurwitz
+formula $2g(\Sigma_4) -\allowbreak{} 2 =\allowbreak{} d\,(2g(\mathbb{P}^1) -\allowbreak{} 2) +\allowbreak{} R_{\mathrm{tot}}$, with
+$g(\mathbb{P}^1) = 0$, gives
+
+\[
+  R_{\mathrm{tot}}
+  = 2g(\Sigma_4) - 2 - 4\,(2g(\mathbb{P}^1) - 2)
+  = 6 - 4 \cdot (-2)
+  = 14.
+\]
+
+The number of branch points is not determined by this computation; it is a
+hypothesis of the lemma.  $\square$
 \end{proof}
 
 \begin{proof}[{Proof of Bring's surface is a quantum observable universe}]
@@ -11205,12 +11264,20 @@ calculus axiom; the left-covariant (not bi-covariant) $3D$
 calculus of \cite{woronowicz1987-twisted-su2} is used throughout.
 
 \emph{Item (2).}
-The adjoint representation $\mathrm{Ad}(A)$ decomposes under
-$\mathrm{SU}_q(2)$ into irreducible representations of spin $j \geq 1$
-(the spin-$0$ component vanishes because
-$\mathrm{Ad} \cong\allowbreak{} V_1 \oplus\allowbreak{} V_2 \oplus\allowbreak{} \cdots$ with no trivial
-summand).  Therefore $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) =\allowbreak{} 0$ by
-the quantum Schur lemma.
+The adjoint object of $\mathbf{C}$ is $\mathrm{Ad}(A) \cong V_1$, the simple
+object of spin $1$ and dimension $3$
+(\hyperref[prop:spin-labels]{spin labels}).  The quantum Casimir acts on $V_j$ by
+$[j]_q[j+1]_q$, so its eigenvalues on $V_0 = \mathbf{1}$ and on $V_1$ differ by
+$[1]_q[2]_q -\allowbreak{} [0]_q[1]_q =\allowbreak{} [2]_q =\allowbreak{} q +\allowbreak{} q^{-1}$.  This difference is a unit
+whenever $q + q^{-1}$ is invertible; at $q = 1$ it equals $2$, a unit since
+$30 \in R^{\times}$.  An intertwiner
+$\mathbf{1} \to V_1$ commutes with the Casimir, hence is annihilated by this
+difference, and therefore vanishes.  Thus
+$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) =\allowbreak{} 0$.  (The full adjoint coaction of
+$A$ on itself, by contrast, decomposes as
+$\bigoplus_j \mathrm{End}(V_j)$ and contains one trivial summand for each
+$j$; the observability condition concerns the adjoint object $V_1$, not this
+coaction.)
 
 \emph{Item (3).}
 By \hyperref[prop:jet-prolongation]{jet prolongation}, each first-order jet space
@@ -11228,10 +11295,12 @@ The categorical Euler characteristic equals $-6$ on \refterm{brings-surface}{Bri
 by (\hyperref[lem:brings-euler-characteristic]{Bring Euler-characteristic computation}).
 
 \emph{Item (5).}
-The canonical-system covering $\pi \colon \Sigma_4 \to\allowbreak{} \mathbb{P}(V)$
-has degree $4$, genus $4$ source, and total ramification
-$R_{\mathrm{tot}} = 14$ over exactly $6$ branch points by
-(\hyperref[lem:brings-riemann-hurwitz]{Riemann--Hurwitz for $\Sigma_4 \to \mathbb{P}(V)$}).
+A covering $\pi \colon \Sigma_4 \to\allowbreak{} \mathbb{P}(V) \cong\allowbreak{} \mathbb{P}^1$ of
+degree $4$ from the genus-$4$ source has total ramification
+$R_{\mathrm{tot}} = 14$ by
+(\hyperref[lem:brings-riemann-hurwitz]{Riemann--Hurwitz for $\Sigma_4 \to \mathbb{P}(V)$});
+the distribution of this ramification over $6$ branch points is the
+hypothesis of that lemma, compatible with two branch points of ramification contribution $3$ and four of contribution $2$, since $2 \cdot 3 + 4 \cdot 2 = 14$.
 $\square$
 \end{proof}
 
@@ -12172,14 +12241,29 @@ Let $(\mathbf{C}, A, \tau)$ be a Descartes universe (\hyperref[def:archimedean-c
   \label{prf:descartes-braid-structure}
   \blockannot[drafted]{prf:descartes-braid-structure}{}{quantum-observable-universe/brings-surface/descartes-braid-structure-proof.md}
   \uses{cor:descartes-braid-structure}
-\emph{Item (1)} follows from \hyperref[prop:braid-action-tensor]{braid action on tensor products}
-applied to the fundamental representation $V$ of
-$\mathrm{SU}_q(2)$, which is $2$-dimensional.  The braiding
-$c_{V,V}$ is computed by the $R$-matrix of
-$\mathcal{U}_q(\mathfrak{su}(2))$
-(\hyperref[rem:r-matrix-braiding]{$R$-matrix braiding}), and faithfulness follows from the
-fact that the eigenvalues of $c_{V,V}$ are $q$ and $-q^{-1}$, which
-are distinct for $q \neq \pm 1$.
+\textbf{Proof sketch.} Item (2) as stated cannot hold together with item (1): the
+braid group $B_3$ is infinite and torsion-free, so a faithful $\rho_3$ has
+infinite image, whereas $\mathrm{Dic}_3$ has order $12$; the argument below
+proves item (1) for transcendental $q$ and item (2) for the homomorphism
+$B_3 \to \mathrm{SU}(2)$, $\sigma_1 \mapsto \alpha$, $\sigma_2 \mapsto \beta$,
+which is a different representation from $\rho_3$.
+
+\emph{Item (1).} The braiding on $V^{\otimes 3}$, with $V$ the $2$-dimensional
+fundamental representation of $\mathrm{SU}_q(2)$, defines $\rho_3$ by
+\hyperref[prop:braid-action-tensor]{braid action on tensor products}; the braiding
+$c_{V,V}$ is computed by the $R$-matrix of $\mathcal{U}_q(\mathfrak{su}(2))$
+(\hyperref[rem:r-matrix-braiding]{$R$-matrix braiding}) and has eigenvalues $q$ and
+$-q^{-1}$.  The decomposition $V^{\otimes 3} \cong\allowbreak{} V_{3/2} \oplus\allowbreak{} V_{1/2}^{\oplus 2}$
+is preserved by $\rho_3$.  On the $2$-dimensional multiplicity space of
+$V_{1/2}$, $\rho_3$ is, up to a character of $B_3$, the reduced Burau
+representation at $t = q^{2}$, the character being $b \mapsto q^{m\,e(b)}$ for a
+fixed integer $m$, where $e(b)$ is the exponent sum of $b \in B_3$.  The reduced Burau representation
+of $B_3$ is faithful over $\mathbb{Z}[t, t^{-1}]$ (Magnus--Peluso 1969), hence
+at every transcendental $t$.  If $\rho_3(b) = 1$, the summand $V_{3/2}$,
+on which every $\sigma_i$ acts by $q$, gives $q^{e(b)} = 1$, so
+$e(b) = 0$, the character is trivial on $b$, and faithfulness of the
+Burau specialisation gives $b = 1$.  Distinct eigenvalues of $c_{V,V}$
+alone do not imply faithfulness.
 
 For \emph{item (2)}, the fibre functor $\tau$ sends the braiding to the
 matrix $\check{R} = P \circ \mathcal{R}$ acting on
@@ -16111,7 +16195,7 @@ about $B_n$. $\square$
   \item \emph{\textbf{Transitivity:}} \emph{If $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$ and $w_{q^Z}^{(2)} = w_{q^Z}^{(3)}$, then $w_{q^Z}^{(1)} = w_{q^Z}^{(3)}$ by transitivity of equality in $S_{n(K)}$.}
 \end{itemize}
 
-\emph{The equivalence classes at fixed $Z$ are parameterized by the neutron-quark block $w_{\bar q^N}$ and the inter-nucleon connector $w_{\mathrm{inter}}$. This gives the standard isotope chart for element $Z$ (for example, $Z = 6$: ${}^{12}\mathrm{C}, {}^{13}\mathrm{C}, {}^{14}\mathrm{C}, \ldots$).}
+\emph{An equivalence class of block agreement is labelled by its common proton-quark block $w_{q^Z}$, and its members are parameterized by the neutron-quark block $w_{\bar q^N}$ and the inter-nucleon connector $w_{\mathrm{inter}}$. This gives the standard isotope chart for element $Z$ (for example, $Z = 6$: ${}^{12}\mathrm{C}, {}^{13}\mathrm{C}, {}^{14}\mathrm{C}, \ldots$).}
 
 \textbf{Quotient structure.}
 \emph{The quotient $\{\text{atom-knots}\}/{\sim}$ at fixed $Z$ is the \textbf{element class} for $Z$. This recovers the chemical element concept categorically: an element is an isotope class.} $\square$
@@ -18652,7 +18736,7 @@ by the Pythagorean law, not additively.)}
   \label{prf:topological-mass-cat-eigenspace}
   \blockannot[drafted]{prf:topological-mass-cat-eigenspace}{}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace-proof.md}
   \uses{lem:topological-mass-cat-eigenspace}
-By the (\hyperref[def:mass-identity]{mass identity}), the mass of $\varrho$ is
+\textbf{Proof sketch.} By the (\hyperref[def:mass-identity]{mass identity}), the mass of $\varrho$ is
 
 \[
   \mathfrak{m}(\varrho)
@@ -18687,15 +18771,18 @@ Frobenius norm.  Therefore:
   = 
   \lVert \hat{\tau}_n(\alpha) \rVert^2
   + 
-  \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2,
+  \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2.
 \]
 
 The categorical trace is linear, so
-$\mathrm{tr}(\alpha) =\allowbreak{} \mathrm{tr}(\hat{\tau}_n(\alpha)) +\allowbreak{} \mathrm{tr}(\alpha -\allowbreak{} \hat{\tau}_n(\alpha))$, and the same
-$*$-compatibility carries the descended/transient orthogonality through
-the trace: $\mathrm{tr}(\hat{\tau}_n(\alpha)) \perp \mathrm{tr}(\alpha -\allowbreak{} \hat{\tau}_n(\alpha))$. Orthogonal vectors add in
-\textbf{quadrature}, not linearly (additivity would require alignment, not
-orthogonality), so the Pythagorean identity gives
+$\mathrm{tr}(\alpha) =\allowbreak{} \mathrm{tr}(\hat{\tau}_n(\alpha)) +\allowbreak{} \mathrm{tr}(\alpha -\allowbreak{} \hat{\tau}_n(\alpha))$ in
+$\mathrm{End}(\mathbf{1}) \cong R$. The two traces are scalars, and
+for scalars $a, b$ one has $\lvert a +\allowbreak{} b\rvert^2 =\allowbreak{} \lvert a\rvert^2 +\allowbreak{} \lvert b\rvert^2$ exactly when $\mathrm{Re}(a \bar b) = 0$; the
+orthogonality of $\hat{\tau}_n(\alpha)$ and $\alpha - \hat{\tau}_n(\alpha)$
+in $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ does not imply this condition for
+their traces. Under the additional hypothesis
+$\mathrm{Re}\bigl(\mathrm{tr}(\hat{\tau}_n(\alpha))\, \overline{\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))}\bigr) =\allowbreak{} 0$ the
+Pythagorean identity gives
 
 \[
   \mathfrak{m}(\varrho)^2
@@ -21453,7 +21540,7 @@ This section proves existence, uniqueness, continuity, and local constancy of th
 
 \emph{Uniqueness holds "up to base ring equivalence": the same shadow price evaluated under equivalent absolute values yields equal energies.}
 
-\textbf{Proof.} \emph{The shadow price $u_\lambda(q)$ is unique in $R$ by LP duality (complementary slackness dictates a unique dual variable per binding constraint). The absolute value $\vert \cdot\vert _v$ is unique up to equivalence within each place by Ostrowski's theorem (over $\mathbb{Q}$). For $R \in \{\mathbb{R}, \mathbb{Q}_p, \mathbb{F}_p\}$, the base ring itself fixes the canonical choice.}
+\textbf{Proof.} \emph{By \hyperref[def:knot-operator-energy]{knot operator energy}, the shadow price is given in closed form by $u_\lambda(q) =\allowbreak{} w_\lambda(q)/d_\lambda(q) -\allowbreak{} 1/[k]_q!$ with $w_\lambda(q) =\allowbreak{} d_q(\lambda)^2/[k]_q!$ and $d_\lambda(q) = \dim_q V_\lambda$, so it is a single element of $R$ determined by $\lambda \vdash k$ and $q$ in the generic locus, where $[k]_q!$ and $d_\lambda(q)$ are invertible. No uniqueness of LP dual optima is used; dual optimal solutions need not be unique in general, and the definition fixes this one. Hence $E(\lambda, q) =\allowbreak{} \vert u_\lambda(q)\vert _v$ is determined by $\lambda$, $q$ and $\vert \cdot\vert _v$. Equivalent absolute values are related by $\vert \cdot\vert _{v'} =\allowbreak{} \vert \cdot\vert _v^{\,s}$ for some $s > 0$, so the energies they yield are related by $E_{v'} = E_v^{\,s}$; and over $\mathbb{Q}$ every non-trivial absolute value is equivalent to the real one or to a $p$-adic one by Ostrowski's theorem. For $R \in \{\mathbb{R}, \mathbb{Q}_p\}$ the base ring fixes the canonical choice; $\mathbb{F}_p$ carries only the trivial absolute value, as recorded in the definition.}
 \end{proposition}
 
 \begin{definition}[{Local shadow-price ordering $\preceq_q$}]
@@ -25386,10 +25473,13 @@ The coefficients $(1, -(q - q^{-1}))$ for nn crossings are forced by the
 Hecke inverse relation $\sigma^{-1} = \sigma - (q - q^{-1})$: since
 $(c\sigma +\allowbreak{} d)\sigma =\allowbreak{} c +\allowbreak{} (c(q -\allowbreak{} q^{-1}) +\allowbreak{} d)\sigma$, the equation
 $(c\sigma + d)\sigma = 1$ has the unique solution $c = 1$,
-$d = -(q - q^{-1})$.  The unimodularity
-$\det T = -1$ is a theorem (consequence of the Hecke relation
-$\sigma^2 = (q - q^{-1})\sigma + 1$, which forces eigenvalues
-$q, -q^{-1}$ with product $-1$), not an assumption.
+$d = -(q - q^{-1})$.  For the
+$\mathfrak{p}$-$\mathfrak{p}$ and $\mathfrak{n}$-$\mathfrak{n}$ crossings
+the transfer matrix below has $\det T_j = -1$, a consequence of the Hecke
+relation $\sigma^2 = (q - q^{-1})\sigma + 1$, which forces the eigenvalues
+$q, -q^{-1}$ of $\sigma$ (and of $\sigma^{-1}$) with product $-1$. For the
+mixed crossing $\det T_j =\allowbreak{} -1 -\allowbreak{} \tfrac14 (q -\allowbreak{} q^{-1})^2$. The degree bound
+below does not use the determinant.
 
 The \refterm{transfer-matrix-operator}{transfer matrix} at each crossing:
 
@@ -26427,7 +26517,7 @@ $\mathbf{1}$ — a singlet of $R$-rank one.}
   c_{A,A} \;=\; q^{1/2}\, e_+ \;-\; q^{-1/2}\, e_-,
 \]
 \emph{and $\{q^{1/2},\, -q^{-1/2}\}$ are the only eigenvalues of
-$c_{A,A}$ on $A \otimes A$. Equivalently, the rescaled generator $\sigma :=\allowbreak{} q^{1/2}\,c_{A,A} =\allowbreak{} q\,e_+\allowbreak{} - q^{-1}\,e_-\allowbreak{}$ satisfies the monograph's integer-power Iwahori--Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ with eigenvalues $\{q,\, -q^{-1}\}$ and identical central idempotents $e_\pm$.}
+$c_{A,A}$ on $A \otimes A$. The integer-power Iwahori--Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$, with eigenvalues $\{q,\, -q^{-1}\}$ and the same central idempotents $e_\pm$, is obtained from this one by the substitution $q^{1/2} \mapsto q$; no rescaling of $c_{A,A}$ produces it, since a rescaling preserves the eigenvalue ratio $-q$.}
   \item \emph{(Trace completeness.) With $\dim_q V_+ = [3]_q$ and $\dim_q V_- = 1$,
 the normalised categorical traces of the idempotents}
 \[
@@ -26456,13 +26546,12 @@ minimal polynomial splits over $R$ and Bezout produces orthogonal
 idempotents
 
 \[
-  e_- \;=\; \frac{q^{1/2} \cdot \mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}}
-      \;=\; \frac{q \cdot \mathrm{id} - \sigma}{q + q^{-1}},
+  e_- \;=\; \frac{q^{1/2} \cdot \mathrm{id} - c_{A,A}}{q^{1/2} + q^{-1/2}},
   \qquad
   e_+ \;=\; \mathrm{id} - e_-
-      \;=\; \frac{\sigma + q^{-1} \cdot \mathrm{id}}{q + q^{-1}},
+      \;=\; \frac{c_{A,A} + q^{-1/2} \cdot \mathrm{id}}{q^{1/2} + q^{-1/2}},
 \]
-where $\sigma := q^{1/2}\,c_{A,A}$ satisfies the integer-power Hecke quadratic $(\sigma - q)(\sigma + q^{-1}) = 0$, i.e. $\sigma^2 = (q - q^{-1})\sigma + 1$, over the subring $\mathbb{Z}[q^{\pm 1}, (q +\allowbreak{} q^{-1})^{-1}] \subset R$.  These idempotents are central in $E$ since $c_{A,A}$ (or $\sigma$) generates the centraliser of
+and $c_{A,A} =\allowbreak{} q^{1/2}\,e_+\allowbreak{} - q^{-1/2}\,e_-\allowbreak{}$.  The denominator is a unit in $R$ because $q -\allowbreak{} q^{-1} =\allowbreak{} (q^{1/2} -\allowbreak{} q^{-1/2})(q^{1/2} +\allowbreak{} q^{-1/2})$ is.  These idempotents are central in $E$ since $c_{A,A}$ generates the centraliser of
 the diagonal $R$-action by Schur--Weyl-Hecke duality.  Statement (2)
 follows from $H_2(R, q) \cong E$ being free of rank $2$ over $R$: $E$
 has at most two simple summands, and $e_\pm$ realise them.  The
@@ -28677,11 +28766,17 @@ value $0$, which matches the primal optimum above.
   \label{prf:operator-selection-lp}
   \blockannot[drafted]{prf:operator-selection-lp}{}{quantum-observable-universe/mass-theory/operator-selection-lp-proof.md}
   \uses{prop:operator-selection-lp}
-The feasible set is non-empty: any element $\Phi_0$ with
-$\mathrm{tr}_M(\Phi_0) > 0$ can be rescaled to satisfy the net constraint,
-and the Frobenius positivity constraints admit interior points (the identity
-$\gamma = \mathbf{1}$ satisfies $G \cdot e_1 > 0$ componentwise for
-generic $q$).  The boundedness constraint $x_i \geq -M$, together with the net
+The feasible set is non-empty whenever $t_j \geq 0$ for every $j$.
+Indeed, since $b_1 = \mathbf{1}$ one has $G_{i1} = \mathrm{tr}_M(b_i) = t_i$,
+so the point $x = n_{\mathrm{target}}\, e_1$ (the operator
+$\Phi =\allowbreak{} n_{\mathrm{target}} \cdot \mathbf{1}$) satisfies the net constraint,
+the box $x_i \geq -M$, and $(Gx)_i =\allowbreak{} n_{\mathrm{target}}\, t_i \geq\allowbreak{} 0$.
+The sign condition holds when the basis consists of positive words and
+$q \geq 1$, $z \geq 0$: the Markov property and the relation
+$\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ express each $\mathrm{tr}_M(b_j)$
+as a polynomial in $z$ and $q - q^{-1}$ with non-negative integer
+coefficients. For a basis containing words with $\mathrm{tr}_M(b_j) < 0$,
+non-emptiness of the feasible set is an additional hypothesis.  The boundedness constraint $x_i \geq -M$, together with the net
 constraint, gives $-M \leq\allowbreak{} x_i \leq\allowbreak{} n_{\mathrm{target}} +\allowbreak{} (d-\allowbreak{}1)M$, so the
 feasible polyhedron is bounded.  By the LP strong duality theorem
 (no duality gap for feasible, bounded linear programs), the primal
@@ -30599,7 +30694,7 @@ not constructed in this paper.
   \label{prf:binding-genfun-qdifference}
   \blockannot[drafted]{prf:binding-genfun-qdifference}{}{quantum-observable-universe/mass-theory/binding-genfun-qdifference-proof.md}
   \uses{prop:binding-genfun-qdifference}
-Write $G(x;q)=\sum_{n\geq 0}B_n x^n$ and, for polynomial $R$,
+\textbf{Proof sketch.} Write $G(x;q)=\sum_{n\geq 0}B_n x^n$ and, for polynomial $R$,
 $R(q,x)=\sum_{j=0}^{d} r_j(q)\,x^{j}$. The coefficient of $x^{n}$ in $G(qx;q)$ is
 $q^{n}B_{n}$, and in $R(q,x)G(x;q)$ it is $\sum_{j=0}^{d} r_j B_{n-j}$. Hence
 
@@ -30612,15 +30707,20 @@ shifts the indices but leaves the factor $q^n$ on the $B_n$ coefficient. This is
 the standard fact that a $q$-holonomic series has $q$-recursive coefficients; it
 fixes every term from $R$ and the first $d$ terms. (Note that the factor $q^n$ makes the recurrence coefficients $r_j/(q^n - r_0)$ depend explicitly on the index $n$, rather than being constant in $n$.)
 
-For the Archimedean image, apply $\tau$ at $q=q_0$ and let $q\to q_0$ act on the
-shift operator $x\mapsto qx$: the multiplicative $q$-shift degenerates to the
-infinitesimal generator $x\,\partial_x$ (the confluent limit of a $q$-difference
-operator), so $G(qx;q)=R(q,x)G(x;q)$ passes to a linear differential equation
-$x\,\partial_x \widehat{G} =\allowbreak{} \rho(x)\,\widehat{G}$ on the realised
-$\widehat{G}=\tau G$ — the Dirac-type equation. Given the depth-$d$
-recurrence, with position-dependent coefficients, the term identity follows;
-the existence of $R$ for the binding $G$ is the conjectural input
-(carried as a hypothesis). $\qquad\blacksquare$
+For the Archimedean image, write $R(q,x) =\allowbreak{} 1 +\allowbreak{} (q-\allowbreak{}1)\,\rho(x) +\allowbreak{} O((q-\allowbreak{}1)^2)$.
+Then
+
+\[
+  \frac{G(qx;q) - G(x;q)}{q - 1} \;=\; \frac{R(q,x) - 1}{q - 1}\,G(x;q),
+\]
+and in the confluent limit $q \to 1$ the left side tends to $x\,\partial_x G$
+and the right side to $\rho(x)\,G$, giving the linear differential equation
+$x\,\partial_x \widehat{G} =\allowbreak{} \rho(x)\,\widehat{G}$. At a fixed $q_0 \neq 1$
+the realised equation $\widehat{G}(q_0 x) =\allowbreak{} R(q_0, x)\,\widehat{G}(x)$ remains a
+$q_0$-difference equation, so item 2 holds in the confluent limit and not at
+$q_0$ itself. Given the depth-$d$ recurrence, with position-dependent
+coefficients, the term identity follows; the existence of $R$ for the binding
+$G$ is the conjectural input (carried as a hypothesis). $\qquad\blacksquare$
 \end{proof}
 
 \phantomsection\label{rem:bond-order-eq-jet-degree-context}\phantomsection\label{rem:bond-order-eq-jet-degree-sketch}\begin{proposition}[{$\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ is a DT/3d-index Euler characteristic with geometric chirality}]
@@ -33459,9 +33559,7 @@ This is the formalize-first gate for the bar-even invariant. The candidate is a 
   \label{prf:q-beta-bar-even-kernel-invariant}
   \blockannot[drafted]{prf:q-beta-bar-even-kernel-invariant}{}{quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant-proof.md}
   \uses{prop:q-beta-bar-even-kernel-invariant}
-\emph{(One-line ring identity.)}
-
-The N=2 instance is the prototype. With $u = b \cdot \hbar_q^2$:
+\textbf{Proof sketch.} The N=2 instance is the prototype. With $u = b \cdot \hbar_q^2$:
 
 \[
 1 \;-\; u^2
@@ -33470,12 +33568,18 @@ The N=2 instance is the prototype. With $u = b \cdot \hbar_q^2$:
 \]
 
 This is a polynomial identity in any commutative ring containing $b$ and
-$\hbar_q$. Both factors are bar-even at the Taylor level: $b^2(q) =\allowbreak{} [3]_q/[2]_q^2 =\allowbreak{} (q^4 +\allowbreak{} q^2 +\allowbreak{} 1)/(q^2 +\allowbreak{} 1)^2$
+$\hbar_q$. The factor $b^2(q) =\allowbreak{} [3]_q/[2]_q^2 =\allowbreak{} (q^4 +\allowbreak{} q^2 +\allowbreak{} 1)/(q^2 +\allowbreak{} 1)^2$
 satisfies $b^2(q^{-1}) = b^2(q)$ exactly, because the symmetric
-$q$-integers $[n]_q$ are invariant under $q \mapsto q^{-1}$, and $\hbar_q^4$ is even in $t$ to leading order
-($\hbar_q = t - t^2 + O(t^3)$, so $\hbar_q^2 = t^2 - 2t^3 + O(t^4)$ and
-$\hbar_q^4 = t^4 + O(t^5)$ — the odd-in-$t$ content sits at orders $t^5$
-and higher, which the bar-even ladder absorbs trivially).
+$q$-integers $[n]_q$ are invariant under $q \mapsto q^{-1}$. The factor
+$\hbar_q^4$ is not: $\hbar_q(q^{-1}) =\allowbreak{} 1 -\allowbreak{} q =\allowbreak{} -q\,\hbar_q(q)$, so
+$\hbar_q^4 \mapsto q^4 \hbar_q^4$ and the N=2 factor changes by
+$b^2 \hbar_q^4 (q^4 - 1)$ under $q \mapsto q^{-1}$. Nor is it even in
+$t = q - 1$: $\hbar_q = t - t^2 + O(t^3)$ gives
+$\hbar_q^4 = t^4 - 4t^5 + O(t^6)$. The gap is therefore at the prototype
+itself: the N=2 factor $1 - u^2$ is neither invariant under
+$q \mapsto q^{-1}$ nor even in $t$, so it does not exhibit the bar-even
+case of the criterion, and the equivalence with a clean integer-$u$
+Taylor representation is not established by this computation.
 
 \paragraph{Contrast: α\_EM template vs $\mathfrak{Q}_\beta$ trace-difference}\mbox{}\par
 
@@ -33551,11 +33655,12 @@ take as hypothesis that the canonical $N = 3$ correction has, in the
 \refterm{classical-limit-functor}{classical limit}, the value of the Jones polynomial of the Hopf link;
 for $q \ne 1$ the coefficient is only a near-match, and that is not used
 here. It remains to evaluate $J_{\mathrm{Hopf}}(1)$. Work in the normalization
-$J_{\mathrm{unknot}} = 1$ with the skein relation
-$J_{L_+} -\allowbreak{} J_{L_-} =\allowbreak{} (q -\allowbreak{} q^{-1})\,J_{L_0}$.
+$J_{\mathrm{unknot}} = 1$ with the Jones skein relation
+$q^{-1} J_{L_+} -\allowbreak{} q\, J_{L_-} =\allowbreak{} (q^{1/2} -\allowbreak{} q^{-1/2})\,J_{L_0}$.
 
 \begin{enumerate}
-  \item At $q = 1$ the right-hand side vanishes, so
+  \item At $q = 1$ the right-hand side vanishes and both coefficients on
+the left equal $1$, so
 $J_{L_+}(1) = J_{L_-}(1)$: the evaluation at $q = 1$ is invariant
 under crossing changes.
   \item Crossing changes transform any diagram of an $n$-component link
@@ -36933,7 +37038,7 @@ adjacency restriction. $\square$
   \label{prf:vhat-pair-commutation-trace}
   \blockannot[drafted]{prf:vhat-pair-commutation-trace}{}{quantum-observable-universe/mass-theory/vhat-pair-commutation-trace-proof.md}
   \uses{lem:vhat-pair-commutation-trace}
-The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
+\textbf{Proof sketch.} The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
 construction
 (\hyperref[def:algebraic-quantum-volume]{algebraic quantum volume $\mathrm{Vol}_q(K)$}, partial-product expansion),
 an element of the \textbf{commutative} Laurent polynomial ring
@@ -36949,11 +37054,15 @@ Two elements of a commutative ring commute. Hence
   \hat V_i \cdot \hat V_j \;=\; \hat V_j \cdot \hat V_i.
 \]
 
-Applying $\mathrm{tr}_M$ (which is $\mathbb{Z}[q^{\pm 1/2}, z]$-
-linear) and invoking the pair Markov-trace identity
-(\hyperref[prop:markov-pair-z2]{the all-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) =\allowbreak{} z^2$}) gives the second
-equality $\mathrm{tr}_M(\hat V_i \hat V_j) =\allowbreak{} z^2$ for \textbf{all}
-$i, j$ — adjacent or not.
+The Markov trace is $\mathbb{Z}[q^{\pm 1/2}, z]$-linear with
+$\mathrm{tr}_M(\mathbf{1}) = 1$, so on these scalars
+$\mathrm{tr}_M(\hat V_i \hat V_j) =\allowbreak{} \hat V_i \hat V_j =\allowbreak{} \hat V_j \hat V_i =\allowbreak{} \mathrm{tr}_M(\hat V_j \hat V_i)$.
+The gap is the final value $z^2$: the pair identity
+(\hyperref[prop:markov-pair-z2]{the all-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) =\allowbreak{} z^2$})
+concerns the generators $\sigma_i \sigma_j$, not the scalars
+$\hat V_i \hat V_j$, and $\hat V_i \hat V_j \neq z^2$ in general
+(for a single $\mathfrak{p}$-$\mathfrak{p}$ crossing
+$\hat V_0 = (q^4+1)/(q^2+1)$, and $\hat V_0^2 \neq z^2$).
 
 \paragraph{Validity of the pentagon ascension}
 
@@ -37567,13 +37676,23 @@ content through the Pieri rule
   \label{prf:phi-q-tower-algebraic-stratification}
   \blockannot[drafted]{prf:phi-q-tower-algebraic-stratification}{}{quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification-proof.md}
   \uses{prop:phi-q-tower-algebraic-stratification}
+Throughout, $\Phi_q$ denotes the quantum dilogarithm of the
+\hyperref[prop:mass-endomorphism-tower]{mass endomorphism tower},
+$\Phi_q(x) =\allowbreak{} \prod_{k \geq 1} (1 -\allowbreak{} q^{-k} x)^{-1}$, read as a formal
+power series in $x$.
+
 \begin{enumerate}
-  \item \textbf{Algebraic stratification exists.} For each $S$, $\beta_S$ is
-a well-defined element of the \refterm{braid-group}{braid group} $B_n$ (skein-smoothing
-commutes with the braid-group structure). The image
-$\rho(\beta_S)$ in $H_n(R, q)$ is an explicit Laurent polynomial
-in the Hecke generators. \emph{Direct from the definition of
-skein smoothing.}
+  \item \textbf{Algebraic stratification exists.} Fix a braid word for $\beta$
+and, for a set $S$ of its letters, let $\beta_S$ be the word obtained
+by the oriented skein smoothing $L_\pm \mapsto L_0$ at the crossings
+in $S$. In a braid diagram both strands at a crossing
+$\sigma_i^{\pm 1}$ run downward, so the oriented smoothing replaces
+the letter by two vertical strands, that is, deletes it. Hence
+$\beta_S$ is again a word in the generators of the
+\refterm{braid-group}{braid group} $B_n$, and its image
+$\rho(\beta_S)$ in $H_n(R, q)$ is the corresponding product of
+Hecke generators and their inverses, an explicit element of
+$H_n(R, q)$.
   \item \textbf{The mass formula sums over levels.} Per the
 \hyperref[prop:mass-endomorphism-tower]{mass endomorphism tower}
 formula, the categorical mass equals
@@ -37591,17 +37710,21 @@ plus a residual that ascends to level $(n+1)$ as a new singleton
 or pair. Iteration covers all higher orders.
 \emph{This step is an argument, not a proof: it is the hypothesis of the
 proposition, expressed algebraically as a regrouping in which the level-$\geq 3$ sum, minus
-the lower-stratum corrections, lies in the next-jet-level submodule $J$. The truncated product
-$\Phi_q(x) = \prod_m (1 - q^m x)$ vanishes only where $q^m x = 1$ for some
-$m$, so ascension cannot mean that the
+the lower-stratum corrections, lies in the next-jet-level submodule $J$. Every truncation
+$\prod_{k=1}^{K} (1 - q^{-k} x)^{-1}$ of $\Phi_q$ is nowhere zero
+where it is defined, so ascension cannot mean that the
 level-$\geq 3$ summands are identically zero.}
   \item \textbf{Each summand is in $\mathbb{Z}[q^{\pm 1/2}]$.} $\hat V_S$ is a
 Laurent polynomial in $q^{1/2}$ with integer coefficients
-(\hyperref[def:algebraic-quantum-volume]{algebraic quantum volume}); the
-quantum dilogarithm $\Phi_q$ is given as a formal product
-$\prod_{n \geq 0} (1 - q^n \cdot x)$ in $\mathbb{Z}[q]\![[x]\!]$
-and reduces to a polynomial when truncated at the GB-filtration
-level appropriate for the partition data. \textbf{No convergence
+(\hyperref[def:algebraic-quantum-volume]{algebraic quantum volume}); each factor
+$(1 -\allowbreak{} q^{-k}x)^{-1} =\allowbreak{} \sum_{j \geq 0} q^{-kj} x^j$ has coefficients in
+$\mathbb{Z}[q^{-1}]$, so truncating the product at $k \leq K$ and the
+$x$-expansion at degree $\leq D$, at the GB-filtration level
+appropriate for the partition data, gives a polynomial in $x$ with
+coefficients in $\mathbb{Z}[q^{-1}]$, whose value at an element of
+$\mathbb{Z}[q^{\pm 1/2}]$ lies in $\mathbb{Z}[q^{\pm 1/2}]$. The
+untruncated series does not: its coefficient of $x$ is
+$\sum_{k \geq 1} q^{-k}$. \textbf{No convergence
 condition on $\vert q\vert $ is required for the algebraic-side statement.}
 \end{enumerate}
 
@@ -39649,7 +39772,7 @@ $\mathrm{tr}_M$ via $q$-hook products
 $[k]_q = (q^k - q^{-k})/(q - q^{-1})$, also cyclotomic in $u$.
 Markov–Jones integrality \cite{jones1987} Thm 3 gives
 $\mathrm{tr}_M(T_w, q) \in \mathbb{Z}[u, u^{-1}] \cdot D(u)^{-1}$;
-multiplying by $D(u)$ yields $p(u) \in \mathbb{Z}[u, u^{-1}]$.
+multiplying by $D(u)$ yields a Laurent polynomial in $\mathbb{Z}[u, u^{-1}]$, and multiplying further by a suitable power $u^{e}$ clears its negative powers. We write $p(u) \in \mathbb{Z}[u]$ for the resulting polynomial and $d := \deg p$.
 
 \subparagraph{Step 2: Sequential cyclotomic division}
 
@@ -39668,11 +39791,14 @@ gives \textbf{integrality} and the \textbf{degree bound}.
 
 \subparagraph{Step 3: Termination}
 
-At each step $\deg p_{m+1} =\allowbreak{} \deg p_m -\allowbreak{} (m+\allowbreak{}1) +\allowbreak{} \deg a_m \leq\allowbreak{} \deg p_m -\allowbreak{} 1$, so $\deg p_m$ is strictly decreasing in any step
-producing a nonzero $a_m$. The process terminates after finitely
-many steps. The total degree gain $\sum_{k=0}^m (k+1) =
-\binom{m+2}{2}$ then gives $m_{\max} \leq\allowbreak{} \lceil \sqrt{2d} \rceil$
-where $d = \deg p$.
+If $\deg p_m \leq m$, then $a_m = p_m$ and $p_{m+1} = 0$, so the
+recursion stops. If $\deg p_m > m$, then $\deg(p_m - a_m) = \deg p_m$
+because $\deg a_m \leq m$, and therefore
+$\deg p_{m+1} = \deg p_m - (m+1)$. Hence, as long as the recursion
+runs, $\deg p_m =\allowbreak{} d -\allowbreak{} \sum_{k=0}^{m-1}(k+\allowbreak{}1) =\allowbreak{} d -\allowbreak{} \binom{m+1}{2}$,
+which is strictly decreasing, and the process terminates after finitely
+many steps. Since $\binom{m+1}{2} \leq d$ for every step that is
+reached, $m_{\max} \leq\allowbreak{} \lceil \sqrt{2d} \rceil$.
 
 \subparagraph{Step 4: Reconstruction and uniqueness}
 
@@ -40237,7 +40363,7 @@ This section establishes the depth-3 cyclotomic identities of the mass tower: th
   \frac{4 \pi^3}{125}.
 \]
 
-\emph{Because $4\pi^3/125$ lies in $(2\pi i)^3 \cdot \mathbb{Q}$, it is Tate-rational. It projects to zero under the Beilinson regulator quotient $\mathcal{P}_3 \to\allowbreak{} \mathcal{P}_3 / \mathrm{Tate}$.}
+\emph{Because $i\,\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) =\allowbreak{} 4\pi^3 i/125 =\allowbreak{} -(2\pi i)^3/250$ lies in $(2\pi i)^3 \cdot \mathbb{Q}$, it is Tate-rational. It projects to zero under the Beilinson regulator quotient $\mathcal{P}_3 \to\allowbreak{} \mathcal{P}_3 / \mathrm{Tate}$.}
 
 This proposition halves the depth-3 unproved surface. The imaginary part resolves to a known rational multiple of $\pi^3$. The Borel-predicted 2-dimensional regulator image is generated entirely by the real parts $\mathrm{Cl}_3(2\pi/5)$ and $\mathrm{Cl}_3(4\pi/5)$. The real part $\mathrm{Cl}_3(2\pi/5)$ stands alone as the genuinely new depth-3 period.
 \end{proposition}
@@ -40287,7 +40413,13 @@ Compute:
 \]
 
 \emph{Combine.} $2 i\,S_3(2\pi/5) = 8 i \pi^3 / 125$, so
-$S_3(2\pi/5) = 4 \pi^3 / 125$. $\square$
+$S_3(2\pi/5) = 4 \pi^3 / 125$.
+
+\emph{Tate-rationality.} Since $(2\pi i)^3 = -8 \pi^3 i$,
+
+\[
+  i\,\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) \;=\; \frac{4 \pi^3 i}{125} \;=\; -\frac{(2\pi i)^3}{250} \;\in\; (2\pi i)^3 \cdot \mathbb{Q}. \qquad \square
+\]
 \end{proof}
 
 \begin{proposition}[{Cl$_3$(2$\pi$/5) + Cl$_3$(4$\pi$/5) = $-$(12/25)$\zeta$(3) — depth-3 reduces to a 1-dim antisymmetric generator}]
@@ -40658,9 +40790,17 @@ and dividing by 2:
 For even $N$, the middle term $k = N/2$ gives
 $\mathrm{Cl}_3(\pi) =\allowbreak{} \sum_{j \geq 1} \cos(j\pi)/j^3 =\allowbreak{} \sum_{j \geq 1} (-1)^j/j^3 =\allowbreak{} -\frac{3}{4}\zeta(3)$ (alternating
 Dirichlet series for $\zeta(3)$), and the other $(N - 2)/2$
-pairs contribute symmetrically.  The closed form then takes the
-form recorded above ($N = 2$ in the table below verifies
-$-\frac{3}{4}\zeta(3)$ directly).
+pairs contribute symmetrically, so
+
+\[
+  \sum_{k = 1}^{N/2 - 1} \mathrm{Cl}_3(2\pi k/N)
+  \;=\;
+  \frac{1}{2}\Bigl( -\frac{N^2 - 1}{N^2} + \frac{3}{4} \Bigr) \zeta(3)
+  \;=\;
+  \frac{4 - N^2}{8 N^2}\, \zeta(3)
+\]
+
+(at $N = 4$ this is $\mathrm{Cl}_3(\pi/2) =\allowbreak{} -\frac{3}{32}\zeta(3)$).
 
 \subparagraph{Verifications at small $N$}
 
@@ -40690,7 +40830,7 @@ As $N \to \infty$:
   \;\to\;
   -\zeta(3),
 \]
-approaching from below.  The fractional remainder $\frac{1}{N^2}\zeta(3)$
+approaching from above, since $-\frac{N^{2}-1}{N^{2}}\zeta(3) =\allowbreak{} -\zeta(3) +\allowbreak{} \frac{\zeta(3)}{N^{2}}$.  The fractional remainder $\frac{1}{N^2}\zeta(3)$
 captures how close to "saturating" $\zeta(3)$ the orbit sum is.  This
 reflects the Riemann-sum interpretation:
 
@@ -42017,7 +42157,7 @@ $\square$
 \emph{Proof.}
 \emph{Since $K$ is unstable, the ILP $\{x \in \mathbb{Z}_{\geq 0}^N : \mathrm{G}(q) x \geq\allowbreak{} 0\}$ has no solution within the \refterm{confinement-level}{confinement filtration} $J^{\ell(K, q)}(q)$.}
 
-\emph{Run the LP relaxation $\{x \in \mathbb{R}_{\geq 0}^N : \mathrm{G}(q) x \geq\allowbreak{} 0\}$. This is always feasible. The trivial $x = 0$ vector satisfies $G \cdot 0 = 0 \geq 0$, and the relaxation is the convex hull of integer solutions. Pick the unique optimal vertex $x^*_{LP} \in \mathbb{R}_{\geq 0}^N$ closest to an integer point.}
+\emph{Run the LP relaxation $\{x \in \mathbb{R}_{\geq 0}^N : \mathrm{G}(q) x \geq\allowbreak{} 0\}$. This is always feasible. The trivial $x = 0$ vector satisfies $G \cdot 0 = 0 \geq 0$. Pick the unique optimal vertex $x^*_{LP} \in \mathbb{R}_{\geq 0}^N$ closest to an integer point.}
 
 \emph{The \textbf{violated constraint} is:}
 
@@ -43179,12 +43319,9 @@ $V_{(1^p)}$, and
 \]
 
 This is a single Laurent monomial with pole order exactly
-$k(p - 1)$ at $q = 0$. There is no within-partition cancellation
-because the SYT path visits distinct axial distances at every
-step (no adjacent contents differ by $\pm 1$), so the
-$b^2 =\allowbreak{} (1 -\allowbreak{} q^{2\rho - 2})(1 -\allowbreak{} q^{2\rho + 2})/(1 -\allowbreak{} q^{2\rho})^2$
-zeroing on adjacent contents in the $2 \times 2$ Hoefsmit blocks
-never fires on $V_{(1^p)}$.
+$k(p - 1)$ at $q = 0$. No cancellation can occur: $V_{(1^p)}$ is
+one-dimensional, so no $2 \times 2$ Hoefsmit block arises and each
+$\sigma_i$ acts by the scalar $-q^{-1}$.
 
 \subparagraph{Maximality across irreps}
 
@@ -43654,25 +43791,6 @@ This is the \textbf{dimension of the strand-pair coupling representation}
 (\hyperref[rem:borromean-baryon-interpretation]{borromean-baryon-interpretation})
 where each pair of three strands forms a Borromean cycle.}
 
-\textbf{Connection to Hecke / quantum dimension.}
-
-\emph{Under the $q$-deformation $H_{10}(q)$, the same direct-sum
-decomposition holds with q-dimensions:}
-
-\[
-\dim_q \Lambda^2 V_{\mathrm{nat}}
-\;=\; \dim_q V_{(9,1)} + \dim_q V_{(8,1,1)}
-\;=\; [9]_q + \binom{[9]_q}{2}_q,
-\]
-
-\emph{where $\binom{n}{k}_q$ is the q-binomial.  At $q = 1$ this gives
-$9 + 36 = 45$.}
-
-\emph{The α\_EM formula uses the \textbf{classical} integer $45 = \binom{10}{2}$
-in $\binom{10}{2} \cdot [3]_q \cdot (1 +\allowbreak{} \delta_{CS} +\allowbreak{} \cdots)$.
-This is consistent with $45$ being the q-deformation-INVARIANT
-underlying combinatorial count.}
-
 \textbf{Origin of $V_{\mathrm{nat}}^{10}$.}
 
 The \refterm{atomic-braid}{atomic braid} for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
@@ -43959,61 +44077,7 @@ of Whitehead's lemma, not Whitehead's lemma itself).  A semisimple
 algebra over a field of characteristic zero is separable.  The
 spectral sequence $E_r^{p, q} \Rightarrow \mathrm{HH}^{p+q}$ then has
 $E_\infty^{p,q} = 0$ for $p + q \geq 1$, and $E_\infty^{0, 0} =\allowbreak{} \mathrm{HH}^0 =\allowbreak{} Z(A)$. Nothing here forces the differentials $d_r$ to
-vanish.
-
-\textbf{Corollary (mass functional is a q-deformed Wedderburn-weighted centre projection).}
-\emph{The categorical mass functional pairs the Frobenius integral
-$\int_A : A \to R$ with the centre via the Wedderburn decomposition
-(\hyperref[prop:categorical-mass-markov]{categorical mass, Markov}):}
-
-\[
-  \mathfrak{m}_{q,\mathcal{K}}
-  \;=\; \sum_{\lambda \,\vdash\, n} w_\lambda(q) \cdot \frac{\chi_\lambda(\rho(\beta_\mathcal{K}))}{\dim_q V_\lambda},
-  \qquad w_\lambda(q) = \frac{\dim_q^2 V_\lambda}{[n]_q!},
-\]
-
-\emph{The $q$-deformed Wedderburn weights $w_\lambda(q)$ are bounded, but
-$\sum w_\lambda(q) \neq 1$ at $q \neq 1$ in general (cf.
-\hyperref[prop:plancherel-weight-boundedness]{Plancherel weights define a probability distribution: $\sum_\lambda w_\lambda = 1$, $0 \leq w_\lambda \leq 1$}
-for the classical Plancherel measure $w_\lambda(1) =\allowbreak{} (\dim V_\lambda)^2/n!$
-that does sum to $1$).  Binning by GB-depth
-(\hyperref[conj:curvature-rank-gb-stratification]{curvature-rank stratification})
-gives the \refterm{curvature-rank} decomposition
-$\mathfrak{m}_{q,\mathcal{K}} =\allowbreak{} \sum_k \alpha_k \cdot \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
-(\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula}).}
-
-\textbf{Frobenius duality of strata.}
-\emph{The \refterm{frobenius-pairing}{Frobenius pairing} $\langle a, b \rangle =\allowbreak{} \int_A a \cdot b$ gives
-a self-duality $A \cong A^{\vee}$
-(\hyperref[prop:vol-through-tau]{Yekutieli rigidity}).
-Under this duality the GB filtration
-$J^0 \supset J^1 \supset \cdots \supset J^N$ maps to its annihilator
-filtration}
-
-\[
-  (J^\ell)^\perp \;=\; \{a : {\textstyle\int_A}\, a \cdot J^\ell = 0\} \;=\; J^{N - \ell}.
-\]
-
-\emph{This is \textbf{Poincaré duality of curvature-rank strata}: rank-$\ell$
-contributions pair with rank-$(N - \ell)$ contributions under the
-Frobenius integral.  The chirality stratum (S-anti-invariant rank
-$\geq 2$) is self-dual under combined S-reversal and rank inversion.}
-
-The duality of strata fails on the centre; see \hyperref[rem:spectral-sequence-collapse-strata]{the remark on strata duality}.
-
-\textbf{Practical consequence.}
-\emph{categorical derivation steps need only enumerate central idempotents $e_\lambda$,
-compute their GB-depth, evaluate $\chi_\lambda$ via Hoefsmit seminormal
-form (\hyperref[conj:hoefsmit-scattering-pipeline]{Hoefsmit pipeline}), and
-sum $\sum_\lambda w_\lambda \cdot \chi_\lambda(\beta) / \dim_q V_\lambda$
-binning by $\mathrm{depth}(\lambda)$.  This uses only the centre
-$Z(A) = E_\infty^{0,0}$, so no page of the spectral sequence is
-needed. That is not because the differentials $d_r$ vanish, which
-is not shown.}
-
-The grading of the centre by partition depth used in this step is not established; see \hyperref[rem:spectral-sequence-collapse-strata]{the remark on strata duality}.
-
-$\square$
+vanish. $\square$
 \end{proof}
 
 \phantomsection\label{rem:spectral-sequence-collapse-strata}\begin{proof}[{Proof of Universal residue at curvature-rank $k \geq 4$ (Molien-weighted log functional)}]
@@ -44700,13 +44764,18 @@ its knot factor is $(1 - h^2)^2$, a derived value. $\square$
   \label{prf:knot-factor-shell-closed}
   \blockannot[drafted]{prf:knot-factor-shell-closed}{}{quantum-observable-universe/mass-theory/knot-factor-shell-closed-proof.md}
   \uses{cor:knot-factor-shell-closed}
-Under $Z = N$ even-even, every \refterm{categorical-neutron}{neutron} crossing is matched
+\textbf{Proof sketch.} Under $Z = N$ even-even, every \refterm{categorical-neutron}{neutron} crossing is matched
 by a \refterm{categorical-proton}{proton} crossing of opposite sign, and the Wigner pairing
 (\hyperref[prop:wigner-np-pairing]{Wigner $np$ pairing}) annihilates all
 non-trivial $\lambda$-block contributions.  The only surviving
 projection is onto the trivial irrep $e_{(n)}$, on which
 $\chi_{(n)}(\beta_\mathcal{K} \cdot \beta_\mathcal{K}^*) =\allowbreak{} \chi_{(n)}(\mathbf{1})^2$.  The ratio in
-(\hyperref[prop:knot-factor-spectral-form]{knot factor}) is therefore $1$.
+(\hyperref[prop:knot-factor-spectral-form]{knot factor}) is therefore $1$, and
+the spectral form gives $a_\mathcal{K} =\allowbreak{} w_{(n)}\cdot 1 =\allowbreak{} w_{(n)}$.
+The gap is the final step: since $\sum_\lambda w_\lambda = 1$, the
+equality $a_\mathcal{K} = 1$ requires $w_{(n)} = 1$, that is,
+$w_\lambda = 0$ for every $\lambda \neq (n)$, which does not hold at
+the Markov parameter of the spectral form.
 
 \textbf{Application.} ${}^4\mathrm{He}$, ${}^{12}\mathrm{C}$,
 ${}^{16}\mathrm{O}$, ${}^{40}\mathrm{Ca}$, ${}^{56}\mathrm{Fe}$,
@@ -45920,44 +45989,45 @@ This factorisation guarantees a clean closed form for $y_\lambda$ over $\mathbb{
   \label{prf:y-lambda-cyclotomic-factorization}
   \blockannot[drafted]{prf:y-lambda-cyclotomic-factorization}{}{quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization-proof.md}
   \uses{prop:y-lambda-cyclotomic-factorization}
-By \hyperref[prop:y-lambda-closed-form-wenzl-bridge]{Wenzl bridge},
-$y_\lambda(q) =\allowbreak{} s_{\lambda, \check{q}}(Q) / Z_n$ with $Q = q^2$ and
-$X =\allowbreak{} Q^{\check{q}} =\allowbreak{} q \cdot z / (1 -\allowbreak{} Q +\allowbreak{} q \cdot z)$.
-
-Substitute $q = \check{q}^2$ throughout: $Q = \check{q}^4$, $z = \check{q} / (\check{q}^2 + 1)$,
-$qz =\allowbreak{} \check{q}^3 / (\check{q}^2 +\allowbreak{} 1)$, and
+By the \hyperref[prop:y-lambda-closed-form-wenzl-bridge]{Wenzl bridge},
 
 \[
-  X(\check{q}) = \frac{\check{q}^3}{1 + \check{q}^2 + \check{q}^3 - \check{q}^4 - \check{q}^6}.
+  y_\lambda \;=\; \frac{s_\lambda(1, Q, \ldots, Q^{r-1})}
+                       {\sum_{\mu \vdash n} d_\mu\, s_\mu(1, Q, \ldots, Q^{r-1})},
+  \qquad Q = q^2,
 \]
+where $r$ solves $qz = Q^r(1 - Q)/(1 - Q^r)$. With $z = q^3/(q^2+1)$
+one has $qz = q^4/(q^2+1) = Q^2/(1 + Q)$, and $r = 2$ solves the
+equation, since $Q^2(1 - Q)/(1 - Q^2) = Q^2/(1 + Q)$. The
+specialisation is therefore the two-variable one, $(x_1, x_2) = (1, Q)$.
 
-The Schur principal-specialisation factor is
+\textbf{Numerator.} The Schur polynomial $s_\lambda(x_1, x_2)$ has integer
+coefficients and vanishes when $\ell(\lambda) \geq 3$. Hence
+$s_\lambda(1, Q) =\allowbreak{} s_\lambda(1, \check{q}^{4}) \in \mathbb{Z}[\check{q}]$.
+
+\textbf{Denominator.} By the Frobenius expansion
+$p_1^n =\allowbreak{} \sum_{\mu \vdash n} d_\mu\, s_\mu$ of the power sum
+$p_1 = x_1 + x_2$, and the vanishing of $s_\mu(x_1, x_2)$ for
+$\ell(\mu) \geq 3$,
 
 \[
-  s_{\lambda, \check{q}}(Q) = Q^{n(\lambda)} \prod_{x \in \lambda}
-    \frac{1 - X \cdot Q^{c(x)}}{1 - Q^{h(x)}}.
+  \sum_{\mu \vdash n} d_\mu\, s_\mu(1, Q) \;=\; (1 + Q)^n
+  \;=\; (1 + \check{q}^{4})^n \;=\; \Phi_8(\check{q})^n .
 \]
 
-The denominator $\prod (1 -\allowbreak{} Q^{h(x)}) =\allowbreak{} \prod (1 -\allowbreak{} \check{q}^{4 h(x)})$
-factors over $\mathbb{Z}[\check{q}]$ as
+Hence
 
 \[
-  1 - \check{q}^{4h} \;=\; \prod_{d \mid 4h} \Phi_d(\check{q}).
+  y_\lambda(\check{q}) \;=\; \frac{s_\lambda(1, \check{q}^{4})}{\Phi_8(\check{q})^{n}} .
 \]
 
-Hence each $s_{\lambda, \check{q}}(Q)$, before normalisation, has a
-denominator that is a product of $\Phi_d(\check{q})$ for $d \mid 4 h(x)$.
-The sum $Z_n =\allowbreak{} \sum_\mu d_\mu s_{\mu, \check{q}}$ has a common denominator
-that is the LCM of these — itself a product of $\Phi_d(\check{q})$.
-
-After reducing $y_\lambda = s_\lambda / Z$, the \textbf{denominator
-$D_n(\check{q})$ is a product of cyclotomic polynomials} by the closure of
-cyclotomic factorisations under multiplication and division.
-
-The \textbf{numerator} $P_\lambda(\check{q})$ encodes the specific $X$
-substitution and the per-partition Schur structure; it is not
-cyclotomic in general. Its degree is bounded by $\sum_x 4 h(x)$
-(the total hook content). $\square$
+This is the asserted form with $P_\lambda(\check{q}) =\allowbreak{} s_\lambda(1, \check{q}^{4}) \in \mathbb{Z}[\check{q}]$
+and $D_n(\check{q}) =\allowbreak{} \Phi_8(\check{q})^{n}$, a pure product of cyclotomic
+polynomials independent of $\lambda$. The argument holds for every $n$, in
+particular for $n \in \{2, 3, 4\}$. Since
+$s_\lambda(x_1, x_2) =\allowbreak{} (x_1 x_2)^{\lambda_2}\, h_{\lambda_1 - \lambda_2}(x_1, x_2)$
+for $\ell(\lambda) \leq 2$, the numerator has degree $4\lambda_1$ in
+$\check{q}$; it is not cyclotomic in general. $\square$
 \end{proof}
 
 \begin{proposition}[{Recipe: $\lambda \mapsto y_\lambda(q)$ — explicit q-rational construction over $\mathbb{Q}(q)$}]
@@ -47149,7 +47219,7 @@ $n$ & $p(n)$ & conj. pairs & self-conj. & nucleus covered \\
 \midrule
 $3$ & $3$ & $1$ & $1$ ((2,1)) & $\mathfrak{p}, \mathfrak{n}$ (single-vortex) \\
 $6$ & $11$ & $5$ & $1$ ((3,2,1)) & ${}^{4}$He (H\_\{12\} block; ) \\
-$7$ & $15$ & $7$ & $1$ ((4,2,1)) & A $\ge$ 5 nuclei \\
+$7$ & $15$ & $7$ & $1$ ((4,1,1,1)) & A $\ge$ 5 nuclei \\
 $8$ & $22$ & $10$ & $2$ ((4,2,1,1), (3,3,2)) & ${}^4$He / ${}^{16}$O / ${}^{20}$Ne \\
 \bottomrule
 \end{tabular}
@@ -54685,20 +54755,7 @@ Here, $J_{\min} = 0$ for even $A$ and $J_{\min} = \tfrac{1}{2}$ for odd $A$. Eve
 Explicitly, the $q$-Clebsch--Gordan decomposition $V_{1/2} \otimes V_J =\allowbreak{} V_{J+1/2} \oplus\allowbreak{} V_{J-1/2}$ (for $J \geq 1/2$) adds $\tfrac{1}{2}$ at each step. After $A$ tensor factors, the spin parity equals $A/2 \bmod 1$.
 
 \textbf{The \refterm{braid-group}{braid group} perspective.}
-In the braid group $B_A$, the writhe $w(\beta)$ of the standard nuclear braid representative has parity:
-
-\[
-  w(\beta) \equiv \binom{A}{2} \pmod{2}.
-\]
-
-Writhe parity determines statistics:
-
-\begin{itemize}
-  \item $w$ even $\Leftrightarrow$ bosonic statistics $\Leftrightarrow$ $J \in \mathbb{Z}$.
-  \item $w$ odd $\Leftrightarrow$ fermionic statistics $\Leftrightarrow$ $J \in \mathbb{Z} + \tfrac{1}{2}$.
-\end{itemize}
-
-Since $\binom{A}{2} = A(A-1)/2$, the writhe is even if and only if $A \equiv 0$ or $1 \pmod{4}$. However, the $q$-deformed spin-statistics theorem follows directly from representation theory, independent of writhe.
+The braid group $B_A$ acts on $V_{1/2}^{\otimes A}$ by $\mathrm{SU}_q(2)$-module endomorphisms, so it preserves each isotypic summand $V_J^{\oplus m_J}$ and cannot change the parity of $J$. The parity is therefore fixed by the number $A$ of strands, not by the writhe of a braid representative: braids of either writhe parity act on the same module, whose summands all satisfy $J \equiv A/2 \pmod 1$.
 
 \textbf{The Jones--Wenzl projector.}
 In the Temperley--Lieb algebra $TL_A(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$, the Jones--Wenzl projector $p_A$ projects onto the highest-weight irreducible representation $V_{A/2}$. The embedding of the nuclear link in the TL algebra and the action of $p_A$ determine the ground state spin. $\square$
@@ -55291,7 +55348,7 @@ The initial conditions are $\hat{V}(0, q) = 1$ (no crossings) and $\hat{V}(1, q)
   \label{prf:shell-structure-eigenvalues}
   \blockannot[drafted]{prf:shell-structure-eigenvalues}{}{quantum-observable-universe/predicted-spectra/shell-structure-eigenvalues-proof.md}
   \uses{prop:shell-structure-eigenvalues}
-The matrix identity $T^{n+1} = T \cdot T^n$ directly yields $(T^{n+1})_{21} =\allowbreak{} (T)_{11} (T^n)_{21} +\allowbreak{} (T)_{12} (T^n)_{22}$. Substitute $(T)_{11} = q - q^{-1}$ and $(T)_{12} = 1$. Using $\det T = -1$, identify $(T^n)_{22} = (T^{n-1})_{21}$. This produces the Chebyshev recurrence.
+The characteristic polynomial of $T = T_{\gamma e}$ is $\lambda^2 - (q - q^{-1})\lambda - 1$, so by Cayley--Hamilton $T^2 = (q - q^{-1})T + \mathbb{I}$, and multiplying by $T^{n-1}$ gives $T^{n+1} =\allowbreak{} (q -\allowbreak{} q^{-1})\,T^n +\allowbreak{} T^{n-1}$ for $n \geq 1$. Every entry of $T^n$ therefore satisfies the three-term recurrence, and so does $\hat{V}(n, q) =\allowbreak{} z\,(T^n)_{11} +\allowbreak{} (T^n)_{21}$, which is linear in the entries. This is the Chebyshev recurrence.
 
 The coefficient $q - q^{-1}$ in the recurrence defines the \textbf{Hecke deformation}. This is the identical parameter controlling parity violation (\hyperref[prop:parity-violation-skein]{Lee--Yang--Wu}). At $q = 1$, the recurrence degenerates to $\hat{V}(n+1) = \hat{V}(n-1)$ (period 2, erasing shell structure).
 
@@ -55326,7 +55383,7 @@ For the dominant term ($n \gg 1$):
   \cdot \lambda_+^n \cdot (\lambda_+ - 1)
 \]
 
-In the regime $\lambda_+ = 1 + \epsilon$ with $\epsilon = \lambda_+ - 1$ small, for low shells ($n = 1, 2, 3, \ldots$):
+Since $\lambda_+ = q$, write $\lambda_+ = 1 + \epsilon$ with $\epsilon = q - 1$; in the regime where $\epsilon$ is small, for low shells ($n = 1, 2, 3, \ldots$):
 
 \[
   \lambda_+^n \approx e^{n\epsilon}
@@ -55666,7 +55723,7 @@ proton–neutron Hopf linking:
 in $H_1(q)$).
   \item \textbf{Hopf-link} the next nucleon: append crossings
 $\sigma_j^{\epsilon(j,k)}$ for all existing nucleons $j < k$.
-  \item \textbf{Reduce} via the Gröbner--Shirshov basis $G =\allowbreak{} \{\sigma_i^2 -\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i -\allowbreak{} 1, \text{YB}, \text{far-comm}\}$.
+  \item \textbf{Reduce} via the Gröbner--Shirshov basis $G$ of $H_A(q)$ (\hyperref[def:hecke-normal-form]{Hecke normal form}, \hyperref[prop:nuclear-groebner-reduction]{nuclear reduction}): the Hecke relation $\sigma_i^2 -\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i -\allowbreak{} 1$, far commutativity, and the Bokut--Shiao family $\sigma_i\sigma_{i-1}\cdots\sigma_j\sigma_i -\allowbreak{} \sigma_{i-1}\sigma_i\sigma_{i-1}\cdots\sigma_j$ ($1 \leq j \leq i-1$), which contains the Yang--Baxter relation as its case $j = i-1$. The three defining families alone are not a Gröbner--Shirshov basis once $A \geq 4$.
   \item Record the \textbf{Hecke reduction energy} $\Delta E_k$
 (\hyperref[thm:groebner-shirshov-energy]{Gröbner–Shirshov energy})
 and the \textbf{word-length histogram} $h_k(\ell) =\allowbreak{} \#\{w \in \mathrm{supp}(\mathcal{N}) : |w| =\allowbreak{} \ell\}$.
@@ -55681,8 +55738,8 @@ $A \geq 1$, by induction on $A$:
 
 \begin{itemize}
   \item \textbf{Base case.} $\mathcal{N}(1, 0) = \mathbf{1}$ is by definition
-in normal form (the empty word has no squares, no YB triples, no
-far-comm pairs).
+in normal form (the empty word contains no leading monomial of any
+$g \in G$).
   \item \textbf{Inductive step.} Given $\mathcal{N}$ at step $A$ in normal
 form in $H_A(q)$, the Hopf-link step produces
 \end{itemize}
@@ -55700,7 +55757,7 @@ linear in $\sigma_j$, no squares). The product $\xi_{A+1}$ may
 contain $\sigma_j^2$ terms from multiplying $\sigma_j$ factors.
 Apply the Gröbner--Shirshov division algorithm
 (division algorithm)
-with the Hecke basis $G$:
+with the completed basis $G$ of step 3:
 
 \[
    \mathcal{N}(A+1)
@@ -56158,6 +56215,8 @@ $6$ & $131.3$ & $32.88$ & \textbf{Yes} \\
   \label{prf:skein-finiteness-bound}
   \blockannot[drafted]{prf:skein-finiteness-bound}{}{quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.md}
   \uses{prop:skein-finiteness-bound, prop:skein-polynomial-transfer-matrix}
+\emph{Proof sketch.} The argument below is a heuristic estimate supported by the build tables; it does not derive the boxed inequality from the Markov trace, and the gap is stated where the bound is introduced.
+
 \paragraph{The transfer matrix eigenvalue inequality}
 
 Each generator $\sigma_i$ of the nuclear braid contributes a traced volume $\hat{V}_i =\allowbreak{} z \cdot M_{11}^{(i)} +\allowbreak{} M_{21}^{(i)}$ (\hyperref[prop:skein-polynomial-transfer-matrix]{transfer matrix}). The Skein polynomial is the product
@@ -56217,7 +56276,7 @@ At $A = 6$, the product becomes negative ($P = -0.0053$) even though individual 
 
 \paragraph{The closed-form bound}
 
-The sign flip comes from factorial versus exponential competition. The Hecke normal form $\mathcal{N}$ has at most $A!$ terms (the dimension of $H_A(q)$). The dominant term has coefficient $\sim q^{\binom{A}{2}}$. The Yang–Baxter cross-terms redistribute the coefficient among up to $(A-1)!$ reduced words. The Markov trace weights each word by $z^{f(w)}$ where $z = 1/[2]_q$ and $f(w)$ is the Markov height. The trace magnitude is
+The sign flip comes from factorial versus exponential competition. The Hecke normal form $\mathcal{N}$ has at most $A!$ terms (the dimension of $H_A(q)$). The dominant term has coefficient $\sim q^{\binom{A}{2}}$. The Yang–Baxter cross-terms redistribute the coefficient among up to $(A-1)!$ reduced words. The Markov trace weights each word by $z^{f(w)}$ where $z = q^{3}/(q^{2}+1)$ and $f(w)$ is the Markov height. The trace magnitude is
 
 \[
   |P(q)|  \leq  \sum_w |c_w| \cdot z^{f(w)}
@@ -56228,7 +56287,7 @@ The dominant contribution without cross-term cancellation scales as $q^{\binom{A
 
 See \hyperref[tbl:skein-finiteness-bound-table3-data]{Table 3}.
 
-The sign flips when $(A-1)!$ cross-terms overwhelm the dominant term, i.e. $(A-1)! > [2]_q^{A-1}$. The $q$-deformed version uses $q$-factorials throughout, removing the classical Stirling approximation and Euler $e$, and becomes $[A-1]_q! > [2]_q^{A-1}$. Equivalently, the average $q$-integer exceeds $[2]_q$:
+The sign flips when the $(A-1)!$ cross-terms overwhelm the dominant term. Measured against the normalisation $z^{-(A-1)}$ of the dominant term, this comparison reads $(A-\allowbreak{}1)! >\allowbreak{} z^{-(A-1)} =\allowbreak{} \bigl([2]_q\,q^{-2}\bigr)^{A-1}$, since $z^{-1} = (q^2+1)/q^3 = q^{-2}[2]_q$. The boxed bound $[A-1]_q! > [2]_q^{A-1}$ is instead the $q$-deformation of the classical comparison $(A-1)! > 2^{A-1}$, obtained by replacing each integer by its $q$-integer; this replacement is not derived from the trace estimate, and closing that step is the gap in the argument. Equivalently, the average $q$-integer exceeds $[2]_q$:
 
 \[
   \frac{1}{A-1}\sum_{k=1}^{A-1} \ln [k]_q
@@ -59623,17 +59682,19 @@ At macroscopic and cosmological scales, the same graded-trace residue that gener
   \label{prf:gravity-spectral-prefactor}
   \blockannot[drafted]{prf:gravity-spectral-prefactor}{}{quantum-observable-universe/observations/gravity-spectral-prefactor-proof.md}
   \uses{prop:gravity-spectral-prefactor}
-\emph{Proof.} The unified mass formula (\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula}) decomposes mass as $\sum_k \alpha_k \mathfrak{m}^{(k)}_{q,\mathcal{K}}$. For $k \geq 4$, no specific hyperbolic-knot ideal remains in the centre $Z(A)$ (\hyperref[prop:plancherel-term-7-formulation]{universal residue}). The surviving structure is the dualizing-complex residue. Its normalisation is $\alpha = m_e \cdot 8 G$ by the Planck-unit convention. Solving for $G$ yields the displayed expression.
+\emph{Proof.} Write the prefactor of the curvature-rank tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the unified mass formula (\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula}, \hyperref[prop:plancherel-term-7-formulation]{universal residue}) as $\alpha$, and set $G_q := \alpha/(8\,m_e)$. Since $m_e > 0$, this is well defined and $\alpha = m_e \cdot 8\,G_q$ holds identically, so the extraction of $G_q$ from $\alpha$ is well posed; this is the unconditional part of the statement. Its value is the displayed limit because $\alpha(q)$ is, by definition of the tail prefactor, the limiting ratio of $\mathfrak{m}^{\geq k}_{q,\mathcal{K}}(\mathcal{T})$ to $\sum_{j \geq k} \Phi_j(\mathcal{K}, \mathcal{T})$ as $k \to \infty$.
+
+Now assume, as \hyperref[conj:binding-scale-catalan]{binding scale from Catalan's constant} conjectures, that $\alpha = m_e \cdot 8\,G$ with $G$ Catalan's constant. Then $m_e \cdot 8\,G_q = m_e \cdot 8\,G$, and dividing by $8\,m_e \neq 0$ gives $G_q = G$. Finally, the Borromean complement decomposes into two regular ideal octahedra, each of volume $4G$, so $8G = \mathrm{Vol}(\mathcal{B}_3)$; under the hypothesis the coefficient $8$ is therefore the octahedral count and not a free choice.
 
 \textbf{Connection to \refterm{aether} geometry.}
 
-The remarks \hyperref[rem:gravity-emergent]{Gravity emergent} and \hyperref[rem:gr-aether-geometry]{GR aether geometry} describe gravity as the CR-manifold curvature of the aether. The proposition above identifies the categorical counterpart: gravity is the high-stratum residue of the Hecke-algebraic mass functional, carrying $G$ as its universal prefactor. The two viewpoints are dual. CR geometry is the aether face; the Plancherel residue is the categorical face.
+The remarks \hyperref[rem:gravity-emergent]{Gravity emergent} and \hyperref[rem:gr-aether-geometry]{GR aether geometry} describe a curvature of the aether. The proposition supplies a categorical counterpart of a different kind: a dimensionless spectral invariant $G_q$ of the high-stratum residue of the Hecke-algebraic mass functional. No identification of $G_q$ with a dimensionful coupling is asserted.
 
 \textbf{Corollaries.}
 
 \begin{enumerate}
-  \item \emph{No fitting.} The \refterm{gravitational-constant}{gravitational constant} $G$ is not an independent parameter. It is strictly the prefactor $\alpha/8m_e$ from the spectral tail. Its numerical value is fixed by Planck-unit normalisation.
-  \item \emph{$q$-dependence.} If the residual cyclotomic pole structure (\hyperref[prop:full-pole-structure-mass-trace]{full pole structure}) varies with $q$, then $G_q$ must vary identically.
+  \item \emph{No fitting.} Under the hypothesis, the tail prefactor contains no independent parameter: $\alpha/(8\,m_e) = G$ is Catalan's constant, and $8G$ is the Borromean volume.
+  \item \emph{$q$-dependence.} If the residual cyclotomic pole structure (\hyperref[prop:full-pole-structure-mass-trace]{full pole structure}) varies with $q$, then $G_q$ varies identically, and the hypothesis $G_q = G$ fails away from the $q$ at which it holds.
   \item \emph{Falsifiability.} Any deviation of the deep-tower mass from $\alpha \cdot \sum_{k \geq 4} \Phi_k$ implies either a new stratum prefactor or a violation of Plancherel completeness.
 \end{enumerate}
 
@@ -63968,6 +64029,8 @@ lemma, and the Casimir computation.
   \label{prf:q-spectral-sobolev}
   \blockannot[drafted]{prf:q-spectral-sobolev}{}{quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev-proof.md}
   \uses{prop:q-spectral-sobolev}
+\textbf{Proof sketch.} Parts (a) and the exact eigenvalues in (b) are proved below; the displayed lower bound in (b) and the constant $C_q$ in (c) do not hold as stated, since $\mu_k^{(q)}(q-\allowbreak{}q^{-1})^2 =\allowbreak{} q^{2k} -\allowbreak{} 2 +\allowbreak{} q^{-2k} <\allowbreak{} q^{2k}$ for $k \geq 1$, and the Cauchy--Schwarz constant obtained in (c) is $\bigl(\sum_{k \in \mathbb{Z}} (1+\allowbreak{}[k]_q^2)^{-1}\bigr)^{1/2}$, which exceeds $C_q$.
+
 \textbf{Part (a).}
 
 The argument adapts the classical Rellich--Kondrachov
@@ -63986,8 +64049,10 @@ This is immediate from Step 1.
 
 \emph{Step 3: Eigenvalue computation.}
 The \hyperref[prop:kelvin-dispersion-derivation]{Kelvin dispersion derivation}
-shows $\Delta_q(z^k) = -[k]_q^2z^k$ by direct computation of
-the $q$-derivative $D_q(z^k) = [k]_qz^{k-1}$.
+computes, from the $q$-derivative $D_q(z^k) = [k]_qz^{k-1}$, the relation
+$\Delta_q(z^k) = -[k]_q^2z^k$ in the analyst's sign convention; for the
+non-negative operator of Step 2 this reads $\mu_k^{(q)} = [k]_q^2$ on $z^k$.
+
 \emph{Step 4: Completeness of eigenbasis.}
 The eigenfunctions $\{z^k\}_{k \in \mathbb{Z}}$ form a complete
 orthogonal system in $\overline{\Omega^1(A)}$.
@@ -63999,22 +64064,35 @@ $A \cong\allowbreak{} \bigoplus_j \mathrm{End}(\tau(V_j))$, spanned by
 matrix coefficients) and Schur's lemma.
 
 \emph{Step 5: Compact resolvent.}
-Given completeness, the resolvent
-$(\lambda - \Delta_q)^{-1}$ acts on the eigenbasis as
-$(\lambda -\allowbreak{} \Delta_q)^{-1}(z^k) =\allowbreak{} (\lambda +\allowbreak{} [k]_q^2)^{-1}z^k$.
-Since $[k]_q^2 \to \infty$ exponentially, the eigenvalues
-$(\lambda + [k]_q^2)^{-1} \to 0$ exponentially, so the
-resolvent is compact and \textbf{trace-class}:
+Given completeness, the resolvent acts on the eigenbasis as
+$(\lambda -\allowbreak{} \Delta_q)^{-1}(z^k) =\allowbreak{} (\lambda -\allowbreak{} [k]_q^2)^{-1}z^k$.
+Since $[k]_q =\allowbreak{} q^{k-1} +\allowbreak{} q^{k-3} +\allowbreak{} \cdots +\allowbreak{} q^{-(k-1)} \geq\allowbreak{} q^{k-1}$ for
+$k \geq 1$, the eigenvalues $[k]_q^2$ grow exponentially, so
+$\vert \lambda -\allowbreak{} [k]_q^2\vert \geq\allowbreak{} \tfrac12 [k]_q^2$ for all but finitely many $k$ and
+$(\lambda - [k]_q^2)^{-1} \to 0$.  The resolvent is therefore compact and
+\textbf{trace-class}, since
 
 \[
-  \sum_{k=1}^\infty \frac{1}{|\lambda + [k]_q^2|}
-   \leq 
   \sum_{k=1}^\infty \frac{1}{[k]_q^2}
    \leq 
-  \frac{(q - q^{-1})^2q^2}{q^2 - 1}
-   <  \infty,
+  \sum_{k=1}^\infty q^{-2(k-1)}
+   = 
+  \frac{q^2}{q^2 - 1}
+   <  \infty .
 \]
-using $[k]_q \geq q^{k-1}/(q - q^{-1})$ for $k \geq 1$.
+
+\textbf{Part (b).}
+By Step 3, $\mu_k^{(q)} = [k]_q^2$ with
+$[k]_q = (q^k - q^{-k})/(q - q^{-1})$, so
+
+\[
+  \mu_k^{(q)}
+  = \frac{q^{2k} - 2 + q^{-2k}}{(q - q^{-1})^2}
+  \;\leq\;
+  \frac{q^{2k}}{(q - q^{-1})^2}\left(1 + q^{-4k}\right),
+\]
+and, from $[k]_q \geq q^{k-1}$, $\mu_k^{(q)} \geq q^{2k-2}$ for $k \geq 1$.
+Hence $\mu_k^{(q)} = \Theta(q^{2k})$.
 
 \textbf{Proof of (c): Sobolev embedding.}
 
@@ -64030,9 +64108,17 @@ $\lVert v \rVert_{H^1_q}^2 =\allowbreak{} \sum_k (1 +\allowbreak{} [k]_q^2)|\hat
   \!\cdot\!
   \left(\sum_k (1+[k]_q^2)|\hat{v}_k|^2\right)^{1/2}
 \]
-by Cauchy--Schwarz. The first factor is $C_q$ (finite for
-$q > 1$ since $[k]_q^{-2} = O(q^{-2k})$); the second is
-$\lVert v \rVert_{H^1_q}$.
+by Cauchy--Schwarz, using $\vert z^k(s)\vert  = 1$. The second factor is
+$\lVert v \rVert_{H^1_q}$. The first factor is
+
+\[
+  \Bigl(1 + 2\sum_{k=1}^\infty \frac{1}{1+[k]_q^2}\Bigr)^{1/2}
+  \;\leq\;
+  \bigl(1 + 2C_q^2\bigr)^{1/2},
+\]
+using $[-k]_q = -[k]_q$; it is finite for $q > 1$ since
+$[k]_q^{-2} = O(q^{-2k})$, and it is attained by
+$\hat{v}_k = (1+[k]_q^2)^{-1}$, so no smaller constant serves.
 \end{proof}
 
 \phantomsection\label{rem:quantum-peter-weyl-interpretation}\begin{proposition}[{Nonlinear estimates and uniqueness for the $q$-Navier--Stokes system}]
@@ -64282,15 +64368,19 @@ If $(\mathbf{C}, A, \tau)$ sustains the observability axiom over one section $q 
   \blockannot[drafted]{prf:observability-q-independent}{}{quantum-observable-universe/fluid-dynamics/observability-q-independent-proof.md}
   \uses{thm:observability-q-independent}
 The space $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$
-is computed in the category $\mathbf{C}$, which is defined
-independently of $q$.  The \refterm{aether-parameter}{aether parameter} $q$ determines
-only the differential $d_q$ on $\Omega^\bullet(A)$; it does
-not modify the objects, morphisms, tensor product, or braiding
-of $\mathbf{C}$.  The adjoint object $\mathrm{Ad}(A)$ is
-defined via the conjugation action
-$a \mapsto S(a_{(1)})xa_{(2)}$, which involves only the
-Hopf structure $(\mu, \Delta, S)$ — none of which depends on
-$q$.
+is computed in the category $\mathbf{C}$.  Over the
+\hyperref[def:aether-line-bundle]{aether line bundle} the triple
+$(\mathbf{C}, A, \tau)$ is the base datum, held fixed, and a section
+$q \colon M \to \mathbb{G}_m$ determines only the differential $d_q$ on
+$\Omega^\bullet(A)$; varying the section does not modify the objects,
+morphisms, tensor product or braiding of $\mathbf{C}$.  The adjoint object
+$\mathrm{Ad}(A)$ is defined via the conjugation action
+$a \mapsto S(a_{(1)})xa_{(2)}$, which involves only the Hopf structure
+$(\mu, \Delta, S)$ of the fixed algebra $A$, and is therefore the same object
+for every section.  This is a statement about one fixed triple: when $A$ is
+itself a $q$-deformation such as $\mathcal{O}_{q'}(\mathrm{SU}(2))$, its
+deformation parameter $q'$ is part of the base datum and is not varied with
+the section $q$.
 
 The subscript $\mathbf{C}_q$ in the notation
 $\mathrm{Hom}_{\mathbf{C}_q}$ refers to the category equipped
@@ -67168,7 +67258,7 @@ Writing $u = q^2 \geq 0$, the numerator is $p(u) = u^5 + u^3 - u^2 + u - 1$. For
   (b - a)\Bigl[(b^4 + b^3 a + b^2 a^2 + b a^3 + a^4) + \tfrac{1}{2}\bigl((a-1)^2 + (b-1)^2 + (a+b)^2\bigr)\Bigr]
   \;>\; 0,
 \]
-so $p$ is strictly increasing on $[0,\infty)$. Because $p(1/4) =\allowbreak{} -815/1024 <\allowbreak{} 0 <\allowbreak{} 238259/1000000 =\allowbreak{} p(81/100)$ (where $(9/10)^2 = 81/100$ and $p(1) = 1$), $(G\vec{t})_5(q)$ has a unique positive root $q_c \in (1/2, 9/10)$ ($q_c \approx 0.8944802929$) and satisfies $(G\vec{t})_5(q) > 0$ for every $q \geq 9/10$.
+so $p$ is strictly increasing on $[0,\infty)$. Because $p(1/4) =\allowbreak{} -815/1024 <\allowbreak{} 0 <\allowbreak{} 340194401/10000000000 =\allowbreak{} p(81/100)$ (where $(9/10)^2 = 81/100$ and $p(1) = 1$), $(G\vec{t})_5(q)$ has a unique positive root $q_c \in (1/2, 9/10)$ ($q_c \approx 0.8944802929$) and satisfies $(G\vec{t})_5(q) > 0$ for every $q \geq 9/10$.
 
 Meanwhile $W_{\mathrm{std}}(q) =\allowbreak{} (q^2+\allowbreak{}1)^2/(q^4+\allowbreak{}4q^2+\allowbreak{}1) >\allowbreak{} 0$ and $P_{7,7}(q)W_{\mathrm{std}}(q) > 0$ for all $q > 0$, while $P_{7,6}(q) =\allowbreak{} -\hbar_\times(q^6+\allowbreak{}q^4+\allowbreak{}2q^2+\allowbreak{}1)/(2(q^2+\allowbreak{}1)^2)$ satisfies $P_{7,6}(q)\,\hbar_\times \leq 0$ everywhere on $(0,\infty)$ and remains strictly positive at both $q = 1/2$ and $q = 9/10$. No monomial product of $P_{7,7}W_{\mathrm{std}}$ with a sign determined by $P_{7,6}$ can vanish at $q_c \neq 1$. Clearing the common denominator $q^6(q^2+1)^4$ verifies directly both the degree-2 polynomial identity in $(M_{00}, M_{33}, M_{44}, P_{7,7})$ and the degree-4 curve identity $\hbar_\times^3 z -\allowbreak{} \hbar_\times^2 z^2 +\allowbreak{} 4\hbar_\times z -\allowbreak{} 4z^2 +\allowbreak{} 1 =\allowbreak{} 0$. $\square$
 \end{proof}
@@ -67555,25 +67645,25 @@ Equating this to $\sum_m a_m x^m$ forces the recursion $a_{m+1} = a_m / [m+1]_q$
   a_n \;=\; \prod_{k=1}^{n} \frac{1}{[k]_q} \;=\; \frac{1}{[n]_q!}.
 \]
 
-This verifies the claimed coefficient. Convergence on a neighbourhood of $0$ holds because $[n]_q! \to \infty$ faster than geometrically when $\vert q\vert  < 1$ or $\vert q\vert  > 1$. When $\vert q\vert  = 1$, write $q = e^{2\pi i\theta}$; for irrational $\theta$ convergence holds by Diophantine estimates on $\theta$. This series provides the archimedean realisation of the universal grouplike. Its existence over $\mathbb{C}$ forms a theorem about the $\mathbb{C}$-fibre of the moduli of grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
+This verifies the claimed coefficient. For the archimedean realisation, the radius of convergence is $\rho =\allowbreak{} \liminf_n \vert [n]_q!\vert ^{1/n}$. When $\vert q\vert  > 1$, $\vert [k]_q\vert \geq\allowbreak{} (\vert q\vert ^k -\allowbreak{} 1)/\vert q -\allowbreak{} 1\vert$ grows geometrically, so $[n]_q!$ grows faster than geometrically and $\rho = \infty$. When $\vert q\vert  < 1$, $[k]_q \to 1/(1-q)$, so $\vert [n]_q!\vert ^{1/n} \to\allowbreak{} \vert 1 -\allowbreak{} q\vert ^{-1}$ and $\rho = \vert 1 - q\vert ^{-1}$, finite but positive. When $\vert q\vert  = 1$, write $q = e^{2\pi i\theta}$ with $\theta$ irrational; then $\vert [n]_q!\vert =\allowbreak{} \prod_{k=1}^n \vert 2\sin(\pi k\theta)\vert / \vert 1-\allowbreak{}q\vert ^n$. For Diophantine $\theta$ the geometric mean of $\vert 2\sin(\pi k\theta)\vert $ tends to $\exp\int_0^1 \log\vert 2\sin \pi x\vert \,dx =\allowbreak{} 1$, so $\rho = \vert 1-q\vert ^{-1} > 0$; for suitable Liouville $\theta$ the factors $\vert 2\sin(\pi k\theta)\vert $ can be small enough that $\rho = 0$, and no neighbourhood of convergence is asserted. This series provides the archimedean realisation of the universal grouplike. Its existence over $\mathbb{C}$ forms a theorem about the $\mathbb{C}$-fibre of the moduli of grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
 
 \textbf{Special values.}
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.282\linewidth}>{\raggedright\arraybackslash}p{0.364\linewidth}}
 \toprule
 Regime & $[n]_q!$ asymptotic & $\exp_q(x)$ behaviour \\
 \midrule
 $q = 1$ & $n!$ (classical) & $\exp_q(x) = e^x$ (ordinary exponential) \\
-$0 < q < 1$ & $(1 - q)^{-n}\,n!\,(1 + O(q^n))$ & slow-growth; radius $\infty$ \\
-$q > 1$ & $q^{\binom{n}{2}}\,n!_{q^{-1}}$ & faster-than-classical growth \\
-$q \to \infty$ & $q^{\binom{n}{2}}$ & entire, type $\log q$ \\
+$0 < q < 1$ & $(q;q)_\infty\,(1 -\allowbreak{} q)^{-n}\,(1 +\allowbreak{} O(q^n))$ & radius $1/(1-q)$ \\
+$q > 1$ & $q^{\binom{n}{2}}\,[n]_{q^{-1}}!$ & entire \\
+$q \to \infty$ & $q^{\binom{n}{2}}$ & entire, of order $0$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
 \textbf{Convergence for real $q > 1$.}
-For every real $q > 1$, $[n]_q! =\allowbreak{} q^{\binom{n}{2}}\, n!_{q^{-1}}$ grows super-exponentially, so the series \textbf{converges for all $x \in \mathbb{C}$}. $\square$
+For every real $q > 1$, $[n]_q! =\allowbreak{} q^{\binom{n}{2}}\, [n]_{q^{-1}}!$ grows super-exponentially, so the series \textbf{converges for all $x \in \mathbb{C}$}. $\square$
 \end{proof}
 
 \phantomsection\label{rem:q-exponential-taylor-comparison}\begin{proposition}[{Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)}]
@@ -67634,7 +67724,7 @@ Here $\nabla^2 = \sum \partial_i^2$ is the non-positive analyst's Laplacian and 
 
 Multiplying the second equation by $q^{-2}$ yields the first. Hence $\partial_t G_q = -\Delta_q G_q$. The initial-data condition $G_q(t,\cdot) \to \delta_0$ as $t \downarrow 0$ follows from standard properties of the Gaussian heat kernel.
 
-\textbf{Existence at arbitrary $q > 0$.} The formula for $G_q$ defines a classical Gaussian with variance $\sigma^2 = t/q^2$. It is convergent and strictly positive for every $q > 0$ and $t > 0$. $\square$
+\textbf{Existence at arbitrary $q > 0$.} The formula for $G_q$ defines a classical Gaussian, $\exp(-q^2\vert x\vert ^2/4t) =\allowbreak{} \exp(-\vert x\vert ^2/2\sigma^2)$, with variance $\sigma^2 = 2t/q^2$ in each coordinate. It is convergent and strictly positive for every $q > 0$ and $t > 0$. $\square$
 \end{proof}
 
 \phantomsection\label{rem:q-gaussian-solves-q-heat-comparison}\phantomsection\label{rem:q-gaussian-solves-q-heat-interpretation}\begin{proposition}[{Peter--Weyl decomposition of the $q$-heat kernel (archimedean)}]
@@ -68538,7 +68628,7 @@ $(3,2,1)$ reverse & $3$ & $\sigma_1 \sigma_2 \sigma_1$ & $3(q + q^{-1})$ \\
   \label{prf:sorting-color-energy}
   \blockannot[drafted]{prf:sorting-color-energy}{}{quantum-observable-universe/measurement-observation/sorting-color-energy-proof.md}
   \uses{prop:sorting-color-energy}
-Sorting deposits energy because a disordered pair sits in the
+\textbf{Proof sketch.} Sorting deposits energy because a disordered pair sits in the
 antisymmetric eigenspace at eigenvalue $-q^{-1}$, and sorting lifts
 it to the symmetric eigenspace at eigenvalue $q$; the exchange must
 therefore pay the gap between the two.  This is made precise by
@@ -68560,12 +68650,15 @@ eigenvalue $q$); the image of $e_-$ is $\bigwedge^2(V)$
 (2) A disordered pair occupies $\bigwedge^2(V)$: the two
 items are in the wrong order, so the state is antisymmetric
 under exchange.  Sorting swaps them into the correct order,
-moving the state to $\mathrm{Sym}^2(V)$.  This is the
-projection $e_+$.  In the observation
-(\hyperref[def:observation]{observation}), $e_+$ is the
-$\mathrm{Ad}$ component: it acts on the colour fibre by
-conjugation, rotating the antisymmetric state to the
-symmetric eigenspace.
+moving the state to $\mathrm{Sym}^2(V)$.  This step is not
+realised by $e_+$: since $e_+ e_- = 0$, the idempotent $e_+$ annihilates
+$\bigwedge^2(V) =\allowbreak{} \operatorname{im} e_-\allowbreak{}$, and $\sigma_i$ preserves each
+eigenspace, so no element of the algebra generated by $\sigma_i$ maps
+$\bigwedge^2(V)$ isomorphically onto $\mathrm{Sym}^2(V)$. The gap is
+therefore part (2): the passage from the disordered to the ordered
+eigenspace needs an operator outside $\langle \sigma_i \rangle$, which is
+not constructed here, and parts (3) and (4) take the eigenvalue gap as the
+energy of that passage.
 
 (3) The energy deposited is the eigenvalue difference:
 $q - (-q^{-1}) = q + q^{-1}$.
@@ -74148,16 +74241,16 @@ where the 5-term relations are
 \]
 for all $x, y \in F^\times$ with $x, y, x/y \neq 1$.
 
-The Bloch–Wigner dilogarithm $D \colon F \to \mathbb{R}$ extends
-$\mathbb{Q}$-linearly to a \emph{well-defined} map
+Let $\sigma_1, \ldots, \sigma_{r_2} \colon F \hookrightarrow \mathbb{C}$ be representatives of the complex places of $F$. For each $\sigma_j$, the Bloch–Wigner dilogarithm $D$ extends $\mathbb{Q}$-linearly to a \emph{well-defined} map
 
 \[
-  D \;\colon\; \mathfrak{B}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R} \big/ \pi^2 \mathbb{Q}
+  D \circ \sigma_j \;\colon\; \mathfrak{B}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
+  \qquad \{x\}_2 \longmapsto D(\sigma_j(x)),
 \]
 because $D$ satisfies the 5-term relation as a function on
-$F$-points (Wigner 1955; Bloch 1978).
+$\mathbb{C} \setminus \{0, 1\}$ (Wigner 1955; Bloch 1978). At a real place $D$ vanishes identically, so only the complex places contribute.
 
-\textbf{Step 2 (Suslin's isomorphism, Suslin 1986).} \emph{Theorem (Suslin).}
+\textbf{Step 2 (Suslin's isomorphism).} \emph{Theorem (Suslin).}
 There is a natural isomorphism of $\mathbb{Q}$-vector spaces
 
 \[
@@ -74165,19 +74258,23 @@ There is a natural isomorphism of $\mathbb{Q}$-vector spaces
   \;\cong\;
   \mathfrak{B}(F) \otimes \mathbb{Q}
 \]
-induced by sending the generator $\{x\}_2 \in \mathfrak{B}(F)$ to
-the corresponding class in $K_3^{\mathrm{ind}}$ via the
-Bloch–Wigner / Beilinson regulator. The composed map
+
+(Suslin, \emph{$K_3$ of a field and the Bloch group}, Proc. Steklov Inst. Math. 183, 1991). The composed map
 
 \[
+  \mathrm{reg}_2 \;\colon\;
   K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
   \;\xrightarrow{\;\sim\;}\;
   \mathfrak{B}(F) \otimes \mathbb{Q}
-  \;\xrightarrow{\;D\;}\;
-  \mathbb{R} \big/ \pi^2 \mathbb{Q}
+  \;\xrightarrow{\;(D \circ \sigma_j)_{j=1}^{r_2}\;}\;
+  \mathbb{R}^{r_2}
 \]
-is the \textbf{Bloch–Suslin regulator}, and it is \emph{injective after
-tensoring with $\mathbb{R}$} (Borel + Suslin).
+is the \textbf{Bloch–Suslin regulator}. It agrees with the Borel regulator up to a non-zero rational factor, so by Borel's theorem (Borel 1977, Theorem 12.3) its image is a lattice of full rank in $\mathbb{R}^{r_2}$ and
+
+\[
+  \mathrm{reg}_2 \otimes \mathbb{R} \;\colon\; K_3^{\mathrm{ind}}(F) \otimes \mathbb{R} \;\xrightarrow{\;\sim\;}\; \mathbb{R}^{r_2}
+\]
+is an isomorphism. A single coordinate $D \circ \sigma_j$ is injective after tensoring with $\mathbb{R}$ only when $r_2 = 1$.
 
 \textbf{Step 3 (archimedean image of $G^{(2)}$, this paper).} The
 \refterm{aether} convolution algebra $\mathcal{H}_q$'s depth-2 grouplike
@@ -74212,8 +74309,8 @@ modulo $\pi^2 \mathbb{Q}$. Comparing:
   \begin{array}{rcl}
     G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1
     & \xrightarrow{\;\;\tau_{\mathrm{arch}}\;\;} &
-    \mathbb{R} / \pi^2 \mathbb{Q} \\
-    \downarrow \text{(generated by $\mathrm{Li}_2^q(z),\ z \in F^\times$)} & & \uparrow D \\
+    \mathbb{R}^{r_2} \\
+    \downarrow \text{(generated by $\mathrm{Li}_2^q(z),\ z \in F^\times$)} & & \uparrow \mathrm{reg}_2 \\
     \mathfrak{B}(F) \otimes \mathbb{Q}
     & \xrightarrow[\;\;\sim\;\;]{\text{Suslin}} &
     K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
@@ -74222,8 +74319,10 @@ modulo $\pi^2 \mathbb{Q}$. Comparing:
 
 The diagonal arrow $G^{(2)}\big\vert _F \big/ \mathcal{P}_1 \to\allowbreak{} K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
 is \textbf{bijective after tensoring with $\mathbb{R}$} by the
-combination of Suslin's isomorphism and Borel's regulator
-injectivity.
+combination of Suslin's isomorphism and Borel's theorem, applied
+to the regulator $\mathrm{reg}_2$ with all $r_2$ complex places
+as coordinates; the top arrow is read place by place, $\tau_{\mathrm{arch}}$
+being taken at each embedding $\sigma_j$.
 
 \subparagraph{Scope of the result}
 
@@ -74360,45 +74459,30 @@ This is the soft sharpness half of the depth correspondence \hyperref[conj:gb-de
   \label{prf:b1-soft-sharpness-theorem}
   \blockannot[drafted]{prf:b1-soft-sharpness-theorem}{}{quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem-proof.md}
   \uses{prop:b1-soft-sharpness-theorem}
-\emph{Step 1 (Borel non-vanishing).} By \hyperref[prop:borel-partial-resolution]{Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions},
-$\dim_\mathbb{Q} K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q} \geq\allowbreak{} 1$
-for $n \geq 2$ when $F$ is non-trivial cyclotomic (specifically:
-$F =\allowbreak{} \mathbb{Q}(\zeta_5), \mathbb{Q}(\zeta_6), \mathbb{Q}(i)$, all
-of which have $r_2 \geq 1$). The Beilinson–Borel regulator
+\textbf{Proof sketch.} The argument below establishes that the polylogarithm class of $z_K$ has a non-zero real regulator; it does not establish that this regulator value lies outside $\mathcal{P}_{n-1}$, which for $n \geq 3$ also requires the class $\{z_K\}_n$ to be non-zero in $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ and, for every $n$, a transcendence statement of period-conjecture type.
+
+\emph{Step 1 (Borel).} Let $F = \mathbb{Q}(z_K)$ with $r_1$ real and $r_2$ complex places. Assume $z_K$ is non-real, as is the shape parameter of an ideal tetrahedron of positive volume; then $r_2 \geq 1$. By \hyperref[prop:borel-partial-resolution]{Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions},
+$\dim_\mathbb{Q} K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ equals $r_2$ for $n$ even and $r_1 + r_2$ for $n \geq 3$ odd, hence is at least $1$ for every $n \geq 2$. The Borel regulator
 
 \[
-  K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \;\longrightarrow\;
-  \mathbb{R} / \pi^{2(n-1)} \mathbb{Q}
+  K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{R}
+  \;\xrightarrow{\;\sim\;}\;
+  \mathbb{R}^{d_n},
+  \qquad
+  d_n = \dim_\mathbb{Q} K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q},
 \]
-is \textbf{injective} after tensoring with $\mathbb{R}$ (Borel 1977,
-Theorem 12.3 — the regulator is rationally injective).
+whose coordinates are the single-valued polylogarithm $D_n$ evaluated at the embeddings of $F$ (one per complex place, and one per real place when $n$ is odd), is an isomorphism (Borel 1977, Theorem 12.3).
 
-\emph{Step 2 (polylog non-vanishing).} The single-valued $\mathrm{Li}_n$
-companion (Bloch–Wigner $D$ at $n = 2$, Goncharov $D_n$ for $n \geq 3$)
-is \textbf{non-zero on every algebraic argument $z \in \overline{\mathbb{Q}}^\times \setminus \{0, 1\}$}
-(Lewin 1991, Polylogarithms and Associated Functions §2):
+\emph{Step 2 (non-vanishing at $n = 2$).} The Bloch–Wigner dilogarithm $D = D_2$ satisfies $D(z) = \mathrm{Vol}(\Delta(z)) > 0$ for $\mathrm{Im}\, z > 0$, where $\Delta(z)$ is the ideal hyperbolic tetrahedron of shape $z$, and $D(\bar z) = -D(z)$. Hence $D(z_K) \neq 0$ for non-real $z_K$. The function $D$ vanishes identically on $\mathbb{R} \setminus \{0, 1\}$, so for real $z_K$ the statement at $n = 2$ is not reached by this argument. For $n \geq 3$ no general non-vanishing of $D_n$ on algebraic arguments is available; the non-vanishing of $D_n(z_K)$ is the first gap named above.
 
-\[
-  D_n(z) \;\neq\; 0
-  \quad\text{for } z \in \overline{\mathbb{Q}}^\times \setminus \{0, 1\}.
-\]
-
-Equivalently: no algebraic point is a "regulator zero" of $D_n$.
-
-\emph{Step 3 (composition).} Combining Steps 1 and 2:
+\emph{Step 3 (composition).} By \hyperref[prop:categorical-laplace-unique]{Uniqueness of the categorical Laplace transform},
 
 \[
   \tau_{\mathrm{arch}}(\mathrm{Li}_n^q(z_K))
-  \;=\;
-  \mathrm{Li}_n(z_K) \pmod{\mathcal{P}_{n-1}}
-  \;\sim\;
-  D_n(z_K) \neq 0
-  \pmod{\mathcal{P}_{n-1}}.
+  \;\equiv\;
+  \mathrm{Li}_n(z_K) \pmod{\mathcal{P}_{n-1}},
 \]
-
-The non-vanishing is preserved under the regulator embedding into
-$\mathcal{P}_n / \mathcal{P}_{n-1}$. $\square$
+and $D_n(z_K)$ is the real or imaginary part of $\mathrm{Li}_n(z_K)$ corrected by products of $\log\vert z_K\vert $ with lower polylogarithms of $z_K$. Step 2 gives $D_n(z_K) \neq 0$ for $n = 2$. Concluding $\tau_{\mathrm{arch}}(\mathrm{Li}_n^q(z_K)) \not\equiv\allowbreak{} 0 \pmod{\mathcal{P}_{n-1}}$ from a non-zero real value requires that $D_n(z_K)$ is not a period of depth at most $n-1$; this is the second gap named above. $\square$
 \end{proof}
 
 \phantomsection\label{rem:b1-soft-sharpness-significance}\begin{proposition}[{The depth correspondence is theorem-level at the figure-8 row (Bloch--Suslin + Murakami--Murakami)}]
