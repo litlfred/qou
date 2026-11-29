@@ -6,7 +6,7 @@ The existing infrastructure maps to the open $2/(3\pi)$ derivation. The numerica
 
 The missing step connects the current machinery to the coupling side.
 
-### 1. Hopf fibration $S^3 \to S^2$ as the substrate geometry
+### 1. Hopf fibration $S^3 \to S^2$ as the aether geometry
 
 The [Reeb bundle](#def:reeb-bundle) at a brane point $p$ is
 
@@ -52,7 +52,7 @@ The factor $1/3$ arises from chromaticity averaging.
 
 ### Option B — Stratum-prefactor approach via spectral sequence collapse
 
-**Claim:** The mass-formula spectral-sequence machinery ([Unified curvature-rank mass formula (clarifies six terms + Term 7)](#prop:unified-curvature-rank-mass-formula)) applies to the coupling side. The $\alpha_{EM}$ correction equals the depth-$\ell$ stratum prefactor of the filtration.
+**Claim:** The mass-formula spectral-sequence machinery ([Unified curvature-rank mass formula (clarifies six terms + Term 7)](#conj:unified-curvature-rank-mass-formula)) applies to the coupling side. The $\alpha_{EM}$ correction equals the depth-$\ell$ stratum prefactor of the filtration.
 
 **Concretely:** The bare formula $1/\alpha = q\cdot[9]_q\cdot[10]_q$ is the depth-$0$ centre contribution. The $2/(3\pi)$ correction expresses a Plancherel-weighted Markov pairing on the depth-$\ell$ stratum for $\ell \ge 1$.
 
@@ -83,7 +83,7 @@ The constant emerges from the universal $k \to \infty$ asymptotics.
 Option B utilises existing infrastructure and clarifies the relationship between the mass and coupling formulas.
 
 A practical execution follows:
-1. Implement Option B in $H_3$ ([explicit $d_1, d_2$ on $H_3(q)$](#conj:spectral-sequence-h3-explicit)).
+1. Implement Option B in $H_3$ ([explicit $d_1, d_2$ on $H_3(q)$](#prop:spectral-sequence-h3-explicit)).
 2. Define the depth-$\ell$ coupling functional.
 3. Compute the value at $q_0$ for each $\ell$ to isolate $2/(3\pi)$.
 4. Generalise to higher $H_n$ and verify consistency.

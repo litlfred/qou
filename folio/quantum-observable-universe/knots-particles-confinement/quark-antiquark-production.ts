@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quark-antiquark-production",
+  defines: ["quark-antiquark-production"],
   title: "Quark--antiquark production from pair creation",
   tags: [
     "quark",
@@ -12,7 +13,7 @@ export default definition({
     "hecke-algebra",
     "colored-photon",
   ],
-  lean: { ref: "qou:QOU.Archimedean.QuarkAntiquarkProduction",
+  lean: { ref: "qou:QOU.MassTheory.QuarkAntiquarkProduction",
     validation: "not_checked",
   },
   // Detangler forward-ref demote (bean foxn): def:breit-wheeler-pair-production

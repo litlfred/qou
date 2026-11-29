@@ -34,12 +34,13 @@ export default conjecture({
   title:
     "Frobenius-reciprocity ideal restriction at low curvature-rank",
   lean: {
-    ref: "qou:QOU.BraidKnot.DepthStratifiedFrobeniusReciprocity",
+    ref: "qou:TwistedFrobeniusHopf.DepthStratifiedFrobeniusReciprocity",
     validation: "not_checked",
   },
   uses: [
     "cor:lr-tensor-character-bridge",
     "prop:chirality-from-frobenius-self-pairing",
+    "conj:unified-curvature-rank-mass-formula",
   ],
   cites: ["frobenius1898", "macdonald1995", "lewin1981"],
   computation: {

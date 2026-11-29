@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:spin-involution",
+  defines: ["spin-involution"],
   title: "Spin involution on a Frobenius $*$-algebra",
   lean: {
     ref: "qou:QOU.BraidKnot.SpinInvolution",

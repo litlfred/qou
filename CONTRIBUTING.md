@@ -141,7 +141,7 @@ Per [`AGENTS.md`](AGENTS.md) §"Branch + PR workflow" (**STRICT**):
 | Gate | What it checks |
 |---|---|
 | `validate` (witness-pipeline.yml) | 9 substrate-precision scripts pass (hyperbolic_volumes, codata_masses, …) |
-| `lean_ci.yml` | Root Lake workspace builds (`lake build`) — covers all 3 paper packages (QOU, UGB, fred2005) |
+| `lean_ci.yml` | Root Lake workspace builds (`lake build`) — covers all 3 paper packages (QOU, UGB, leitner2005) |
 | `publish.yml` | Content pipeline → LaTeX → PDF → gh-pages preview |
 | `blueprint.yml` | LeanBlueprint dependency graph + axiom report |
 | `paper-builder-image.yml` | Prebuilt `ghcr.io/litlfred/qou-paper-builder` Docker image used by `publish.yml` |

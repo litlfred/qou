@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:algebraic-primality",
+  defines: ["algebraic-primality"],
   title: "Algebraic primality of a strand count",
   lean: {
     ref: "qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",

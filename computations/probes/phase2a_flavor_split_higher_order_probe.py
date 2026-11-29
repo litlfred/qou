@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE.parent))
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 
@@ -50,7 +50,7 @@ def main():
     t0 = time.time()
     set_compute_dps()
 
-    q = mp.mpf(Q_50_DIGIT_STR)
+    q = Q_MP
     h = q - 1/q
     m_e = mp.mpf(M_E_MEV)
     m_mu = mp.mpf(M_MU_MEV_VALIDATION)
@@ -232,7 +232,7 @@ def main():
         "for rational structure in the h-variable. Identifies the "
         "leading correction order and coefficient."
     )
-    w.set_content_block("prop:flavor-split-substrate")
+    w.set_content_block("prop:flavor-split-aether")
     w.add_data("delta_X", str(mp.nstr(delta_X, 20)))
     w.add_data("delta_X_ppm_of_X", str(mp.nstr(delta_X/X_current*1e6, 10)))
     w.add_data("best_correction", {

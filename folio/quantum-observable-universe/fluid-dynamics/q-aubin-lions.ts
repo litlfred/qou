@@ -15,9 +15,13 @@ export default conjecture({
     "convergence",
     "weak-limit",
     "counter-example",
-    "millennium-problem",
   ],
   authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-11-28",
+      body: "Limit corrected from classical Navier--Stokes to Euler (owner ruling 2026-11-28, NS audit): nu_q -> 0, so the q-NS family converges to an inviscid limit, as conj:regularity-breakdown already states. The Navier--Stokes limit is kept only for the modified fixed-viscosity family of Step 6. The Lean carrier QAubinLions is numeric and does not encode either limit.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

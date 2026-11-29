@@ -2,13 +2,14 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:observation",
+  defines: ["observation"],
   title: "Observation",
   tags: ["observation", "quantum"],
-  lean: { ref: "qou:QOU.Intent",
+  lean: { ref: "qou:QOU.Core.Intent",
     validation: "not_checked",
   },
   uses: [
-    "def:substrate-parameter",
+    "def:aether-parameter",
     "def:categorical-point",
     "prop:fibre-functor-atlas",
   ],

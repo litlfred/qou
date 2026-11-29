@@ -14,16 +14,27 @@ export default simulator({
       date: "2026-11-23",
       body: "Bean qou-x9tm: retired the un-derived default slider claim q = 1.020 under NO FITTING, EXCEPT CAL-1/2/3. Aperture-averaged wall-grazing evaluation at 80 working dps (50 dps serialized, proton pin, zero float64) in `computations/probes/double_slit_wall_grazing_q_local/double_slit_wall_grazing_q_local_probe.py` (`double_slit_wall_grazing_q_local_probe.witness.json`) gives <q_local - 1>_{a=50 nm} = 6.2195832e-9 (pion Yukawa r_pi) to 1.6987700e-6 (electron reduced Compton lambda_bar_{C,e}) even at saturating wall amplitude q_0 - 1, 4 to 6 orders of magnitude below 0.020.",
     },
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Empirical interferometry provenance: Merli, Missiroli, and Pozzi (1976, Am. J. Phys. 44, 306-307) and Tonomura, Endo, Matsuda, Kawasaki, and Ezawa (1989, Am. J. Phys. 57, 117-120) establish electrostatic-biprism single-electron interference buildup; Arndt et al. (1999, Nature 401, 680-682) supply the C_60 fullerene (lambda_dB ~ 2.5 pm, 100 nm SiN grating) benchmark motivating the fullerene simulator preset; Eibenberger, Gerlich, Arndt, Mayor, and Tüxen (2013, PCCP 15, 14696-14700, arXiv:1310.8343) extend macromolecular matter-wave interference beyond 10,000 u.",
+    },
   ],
   label: "sim:double-slit-analytical",
   title: "Double-Slit Analytical Simulator",
   html: "simulators/double_slit_simulator.html",
   uses: [
-    "prop:local-substrate-q",
+    "prop:local-aether-q",
     "def:categorical-dirac-operator",
     "prop:variational-equations",
   ],
-  cites: ["bach2013"],
+  cites: [
+    "merli-missiroli-pozzi1976",
+    "tonomura1989",
+    "arndt1999",
+    "bach2013",
+    "eibenberger2013",
+  ],
   computation: {
     engine: "mpmath",
     script:

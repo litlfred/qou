@@ -33,7 +33,7 @@ export default remark({
   // and (a',b',c') give the same (vanishing) second difference, so the
   // rule cannot select between mechanisms.
   lean: {
-    ref: "qou:QOU.Eightfold.DecupletEqualSpacing.equal_spacing_cannot_discriminate",
+    ref: "qou:QOU.EightfoldWay.DecupletEqualSpacing.equal_spacing_cannot_discriminate",
   },
   uses: [
     "prop:borromean-decuplet",
@@ -41,6 +41,6 @@ export default remark({
   ],
   cites: ["gellmann1962"],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): This is a\ntheorem, machine-checked in\n`QOU/Eightfold/DecupletEqualSpacing.lean`: the three\n\n(`octet_casimir_not_function_of_hypercharge`, derived from the octet weight\ndata rather than asserted)" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): This is a\ntheorem, machine-checked in\n`QOU/EightfoldWay/DecupletEqualSpacing.lean`: the three\n\n(`octet_casimir_not_function_of_hypercharge`, derived from the octet weight\ndata rather than asserted)" },
   ],
 });

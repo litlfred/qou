@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
@@ -13,7 +13,7 @@
   ],
   "label": "lem:piece-a-hook-content-identity",
   "kind": "lemma",
-  "title": "Piece A — the hook–content identity $\\sum_{\\square} h(\\square)^2 = \\sum_{\\square} c(\\square)^2 + n^2$",
+  "title": "The hook–content identity $\\sum_{\\square} h(\\square)^2 = \\sum_{\\square} c(\\square)^2 + n^2$",
   "cites": [
     "references/macdonald1995",
     "references/stanley1999"

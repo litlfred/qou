@@ -1,34 +1,34 @@
-Every mathematical symbol used in this paper belongs to exactly one register. The tables below group symbols by the chapter where one first introduces each. Within a chapter, one sorts entries alphabetically by concept name.
+Every mathematical symbol used in this paper belongs to exactly one register. The tables below group symbols by the part of the paper that first introduces them. Notation that a single chapter fixes for its own use is listed in [Where each notation is introduced](#prose:notation-sources), and by volume in [the volume indices](#sec:volume-indices). Within a chapter, one sorts entries alphabetically by concept name.
 
-### Quantum universes (Chapter 1)
+### Quantum universes
 
 See [Table 1](#tbl:notation-register-table1-data).
 
-### Quantum observable universes (Chapter 2)
+### Quantum observable universes
 
 See [Table 2](#tbl:notation-register-table2-data).
 
-### Braids and knots (Chapter 4)
+### Braids and knots
 
 See [Table 3](#tbl:notation-register-table3-data).
 
-### Algebraic substrate (Chapter 6)
+### Algebraic layer
 
 See [Table 4](#tbl:notation-register-table4-data).
 
-### Information theory (Chapter 8)
+### Information theory
 
 See [Table 5](#tbl:notation-register-table5-data).
 
-### Descartes universe (Chapter 9)
+### Descartes universe
 
 See [Table 6](#tbl:notation-register-table6-data).
 
-### Particle interactions (Chapter 10)
+### Particle interactions
 
 See [Table 7](#tbl:notation-register-table7-data).
 
-### Observations (Chapter 11)
+### Observations
 
 See [Table 8](#tbl:notation-register-table8-data).
 

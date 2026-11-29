@@ -45,7 +45,6 @@ number that looks independent and is not.
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -63,7 +62,7 @@ sys.path.insert(0, str(_COMP))
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,
@@ -72,8 +71,9 @@ from codata_constants import (  # noqa: E402
 )
 
 set_compute_dps()
+mp.dps = max(mp.dps, 80)
 
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = q_at(80)
 M_E = mp.mpf(str(M_E_MEV))
 
 B_AME = {
@@ -97,10 +97,17 @@ B_AME["5Li"] = mp.mpf(str(AME_B_LI5_MEV_VALIDATION))
 B_AME["6Li"] = mp.mpf(str(AME_B_LI6_MEV_VALIDATION))
 
 
+def _int_factorial(n: int) -> int:
+    acc = 1
+    for k in range(2, n + 1):
+        acc *= k
+    return acc
+
+
 def dim_sn(lam) -> int:
     """f^λ by hook length. Same formula both paths use; there is only one."""
     n = sum(lam)
-    num = math.factorial(n)
+    num = _int_factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):

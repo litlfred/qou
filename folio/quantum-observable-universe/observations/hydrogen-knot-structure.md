@@ -1,4 +1,4 @@
-Hydrogen $\mathcal{A}(1, 0)$ is the simplest atom: one proton, zero neutrons, one electron.
+Hydrogen $\mathcal{A}(1, 0)$ is the simplest atom: one :refterm[proton]{#categorical-proton}, zero neutrons, one :refterm[electron]{#electron-knot}.
 
 $$
   \mathcal{A}(1, 0)
@@ -31,7 +31,7 @@ $$
   =  13.6 \text{ eV}
 $$
 
-Here $\alpha$ is the fine structure constant. The framework relates $\alpha$ to the substrate parameter via:
+Here $\alpha$ is the fine structure constant. The framework relates $\alpha$ to the :refterm[aether parameter]{#aether-parameter} via:
 
 $$
   \alpha =  \frac{\tanh(\ln q)}{C_{\mathrm{geom}}}
@@ -60,7 +60,7 @@ $$
 
 **Physical reading:** the electromagnetic coupling is the antisymmetric braiding eigenvalue $q^{-1}$ divided by the total topological complexity $[9]_q \cdot [10]_q$ of the strong and weak force sectors. In the crossing-asymmetry form $\alpha = \tanh(\ln q)/C_{\mathrm{geom}}$, the factor $\tanh(\ln q) = (q - q^{-1})/(q + q^{-1})$ acts as the EM-to-strong ratio, while $C_{\mathrm{geom}}$ absorbs the force-carrier $q$-integers.
 
-The $\alpha^2$ dependence of the ionisation energy reflects **two Skein resolutions**: the mediating photon must resolve one crossing at the electron and one at the proton.
+The $\alpha^2$ dependence of the ionisation energy reflects **two Skein resolutions**: the mediating :refterm[photon]{#photon} must resolve one crossing at the electron and one at the proton.
 
 **Shell transitions.**
 
@@ -72,6 +72,6 @@ $$
   \text{ eV}
 $$
 
-The $1/n^2$ dependence emerges from the Skein resolution of the Hopf link at linking level $n$: the crossing energy of a level-$n$ Hopf link scales as $1/n^2$ because the Seifert surface area grows as $n^2$.
+The $1/n^2$ dependence is a heuristic, not a derivation: the argument is that the :refterm[crossing energy]{#crossing-energy} of a level-$n$ Hopf link scales as $1/n^2$ because the Seifert surface area grows as $n^2$. The 13.6 eV scale is a measured input, used only at this comparison.
 
 See [Table 3](#tbl:hydrogen-knot-structure-table3-data).

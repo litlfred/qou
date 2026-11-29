@@ -6,7 +6,7 @@ $$
   \kappa \;\approx\; 1.722.
 $$
 
-No committed producer reproduces this evaluation, and the product it evaluates is not yet well defined ([open conjecture](#conj:gram-determinant-plancherel-ratio)), so its agreement with the value computed from the [Gram determinants](#def:cs-gram-determinant-ratio) is unverified.
+No independent symbolic evaluation reproduces this figure, and the product it evaluates is not yet well defined ([open conjecture](#conj:gram-determinant-plancherel-ratio)), so its agreement with the value computed from the [Gram determinants](#def:cs-gram-determinant-ratio) is unverified.
 
 **Structural comparison.**
 
@@ -23,4 +23,4 @@ The formula evaluates symbolically over $R$ to a $q$-rational expression for $\k
 
 **Sensitivity.**
 
-The logarithmic derivative $\partial \ln \kappa / \partial \ln q$ at $q_0$ measures the shift of Wedderburn block weights with the substrate parameter. The $q$-deformed weights do **not** sum to $1$ away from $q = 1$ ($\sum_\lambda w_\lambda(q) = 0.987$ at $n = 3$, $1.051$ at $n = 8$); the sum is finite because $\lambda$ ranges over the partitions of $n$, not because it is normalised. The sensitivity is bounded by $\max_\lambda |c_\lambda^{(s)} c_\lambda^{(w)}| \cdot |\partial \ln(\dim_q V_\lambda)/\partial \ln q|$. This bound is finite and computable.
+The logarithmic derivative $\partial \ln \kappa / \partial \ln q$ at $q_0$ measures the shift of Wedderburn block weights with the :refterm[aether parameter]{#aether-parameter}. The $q$-deformed weights do **not** sum to $1$ away from $q = 1$ ($\sum_\lambda w_\lambda(q) = 0.987$ at $n = 3$, $1.051$ at $n = 8$); the sum is finite because $\lambda$ ranges over the partitions of $n$, not because it is normalised. The sensitivity is bounded by $\max_\lambda |c_\lambda^{(s)} c_\lambda^{(w)}| \cdot |\partial \ln(\dim_q V_\lambda)/\partial \ln q|$. This bound is finite and computable.

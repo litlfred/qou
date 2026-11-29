@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # lean-content-mathlib-gap.sh — the Mathlib modules content blocks import that
-# `lake build QOU UGB Fred2005` does NOT build.
+# `lake build QOU UGB Leitner2005` does NOT build.
 #
 # WHY THIS EXISTS
 #
@@ -14,7 +14,7 @@
 # Measured 2026-09-06 (bean `qou-tpdg`, PR #6827): content blocks import 252
 # distinct Mathlib modules; 4 were missing, and those 4 accounted for all 8 REDs
 # of a 938-file sweep. The first reseed that day inherited the gap because the
-# recipe was `lake build QOU UGB Fred2005` and nothing else.
+# recipe was `lake build QOU UGB Leitner2005` and nothing else.
 #
 # USAGE
 #   scripts/lean-content-mathlib-gap.sh           # list the gap

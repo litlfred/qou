@@ -1,4 +1,4 @@
-*Let $K$ be a field and $q\in K^\times$ with $q^2+1\ne0$ and $q^4+q^2+1\ne0$. Let $H_3=H_3(K,q)$ have generators $\sigma_1,\sigma_2$ with $\sigma_i^2=(q-q^{-1})\sigma_i+1$ and standard basis $\{T_w\}_{w\in S_3}$. Write $h=q-q^{-1}$, $[2]_q=q+q^{-1}$, and let $\kappa(\lambda)$ be the content sum of $\lambda$. The canonical symmetrising form is $\tau_0(T_w)=\delta_{w,1}$, with dual basis $T_w^\vee=T_{w^{-1}}$. Its Frobenius Casimir is $C_{\mathrm{Frob}}:=\sum_{w\in S_3}T_wT_{w^{-1}}$. For $z\in K$, $\mathrm{tr}^z$ is the Ocneanu trace ($\mathrm{tr}^z(1)=1$, $\mathrm{tr}^z(x\sigma_2)=z\,\mathrm{tr}^z(x)$ for $x\in H_2$), and write $z_0 = q^3/(q^2+1)$ for the two-row Markov parameter. Then:*
+*Let $K$ be a field and $q\in K^\times$ with $q^2+1\ne0$ and $q^4+q^2+1\ne0$. Let $H_3=H_3(K,q)$ have generators $\sigma_1,\sigma_2$ with $\sigma_i^2=(q-q^{-1})\sigma_i+1$ and :refterm[standard basis]{#su2-basis} $\{T_w\}_{w\in S_3}$. Write $h=q-q^{-1}$, $[2]_q=q+q^{-1}$, and let $\kappa(\lambda)$ be the content sum of $\lambda$. The canonical symmetrising form is $\tau_0(T_w)=\delta_{w,1}$, with dual basis $T_w^\vee=T_{w^{-1}}$. Its Frobenius Casimir is $C_{\mathrm{Frob}}:=\sum_{w\in S_3}T_wT_{w^{-1}}$. For $z\in K$, $\mathrm{tr}^z$ is the Ocneanu trace ($\mathrm{tr}^z(1)=1$, $\mathrm{tr}^z(x\sigma_2)=z\,\mathrm{tr}^z(x)$ for $x\in H_2$), and write $z_0 = q^3/(q^2+1)$ for the two-row Markov parameter. Then:*
 
 1. *(Casimir.) $C_{\mathrm{Frob}} = 6+3h(T_{s_1}+T_{s_2})+h^2(T_{s_1s_2}+T_{s_2s_1})+(q^3-q^{-3})T_{w_0}$. It is central and acts on the block $\lambda$ by $c_\lambda d_\lambda$, where $d_\lambda$ is the block dimension and the Schur elements of $\tau_0$ are $c_\lambda = q^{\kappa(\lambda)}\prod_{x\in\lambda}[h_x]_q$: $c_{(3)}=q^3[3]_q!$, $c_{(2,1)}=[3]_q$, $c_{(1^3)}=q^{-3}[3]_q!$.*
 2. *(Markov weights.) $\mathrm{tr}^z=\sum_\lambda y_\lambda(z)\chi_\lambda$ with*
@@ -14,7 +14,9 @@ $$
 $$
 *and at $z_0 = q^3/(q^2+1)$*
 $$
-\mathrm{tr}^{z_0}(C_{\mathrm{Frob}})=\frac{(q^4+q^2+1)(q^6+q^4+q^2+5)}{(q^2+1)^2},\qquad
+\mathrm{tr}^{z_0}(C_{\mathrm{Frob}})=\frac{(q^4+q^2+1)(q^6+q^4+q^2+5)}{(q^2+1)^2},
+$$
+$$
 \mathrm{tr}^{z_0}(C_{\mathrm{Frob}})-\Bigl(2+\frac1{[2]_q}\Bigr)=\frac{q^{10}+2q^8+3q^6+5q^4-q^3+2q^2-q+3}{(q^2+1)^2}.
 $$
 *In particular $\mathrm{tr}^{z_0}(C_{\mathrm{Frob}})\ne 2+1/[2]_q$ as rational functions of $q$ (at $q=1$ the two sides are $6$ and $5/2$).*

@@ -1,5 +1,5 @@
 **Conditional on the additive self-consistency postulate and the $[10]_q$ tree coefficient.**
-*Let $g = 4$ denote the genus of Bring's surface. This is the unique Riemann surface supporting the genus-$4$ torus knots $T_{2,9}$ and $T_{3,5}$ ([force-carrier uniqueness](#prop:force-carrier-bring-uniqueness)). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then*
+*Let $g = 4$ denote the genus of :refterm[Bring's surface]{#brings-surface}. This is the unique Riemann surface supporting the genus-$4$ torus knots $T_{2,9}$ and $T_{3,5}$ ([force-carrier uniqueness](#prop:force-carrier-bring-uniqueness)). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then*
 
 $$
   \frac{1}{\alpha_{EM}}
@@ -17,23 +17,23 @@ $$
 
 1. **Hodge / Gauss-Bonnet ratio:**
    $$\frac{2g}{4\pi(g-1)} \;=\; \frac{\dim H^1(M_{\text{Bring}};\,\mathbb{R})}{\mathrm{Area}(M_{\text{Bring}})}.$$
-   *The area evaluates under constant negative curvature $-1$ as $\mathrm{Area} = -2\pi\chi = 4\pi(g-1) = 12\pi$.*
+   *The area evaluates under constant negative curvature $-1$ by the hyperbolic Gauss–Bonnet theorem (hyperbolic triangle area equal to angle defect $\pi - \alpha - \beta - \gamma$ summed over the $240$ triangles of the $(2,4,5)$ tiling \cite{riera-rodriguez-1992}, \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}) as $\mathrm{Area} = -2\pi\chi = 4\pi(g-1) = 12\pi$.*
 2. **Sphere-volume ratio:**
    $$\frac{2}{3\pi} \;=\; \frac{\mathrm{Vol}(S^2)}{3\cdot\mathrm{Vol}(S^3)} \;=\; \frac{4\pi}{3\cdot 2\pi^2}.$$
 
 ## Numerical match
 
-Evaluation at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) using 60 dps precision yields:
+Evaluation at $q_0 = {{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 16 }}\ldots$ (muon pin, 16 dps) using 60 dps precision yields:
 
 | Quantity | Value |
 |----------|------:|
-| $q\cdot[9]_q\cdot[10]_q$ | $136.823219729\ldots$ |
-| $2/(3\pi) = 2g/(4\pi(g-1))$ | $0.212206591\ldots$ |
-| Sum | $137.035426320\ldots$ |
-| CODATA-2022 $1/\alpha$ | $137.035999177(21)$ |
-| **Residual** (relative) | $\mathbf{-4.2 \times 10^{-6}}$ |
+| $q\cdot[9]_q\cdot[10]_q$ | ${{ qou.computations.alpha-em-form-ladder.data.ladder.muon.tree | precision: 12 }}\ldots$ |
+| $2/(3\pi) = 2g/(4\pi(g-1))$ | ${{ qou.computations.alpha-em-form-ladder.data.ladder.muon.zero_mode | precision: 9 }}\ldots$ |
+| Sum | ${{ qou.computations.alpha-em-form-ladder.data.ladder.muon.additive | precision: 12 }}\ldots$ |
+| CODATA-2022 $1/\alpha$ | ${{ folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant }}(21)$ |
+| **Residual** (relative) | ${{ qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.3.refreshed_at_muon_pin | precision: 2 | scientific }}$ |
 
-The second additive term $\alpha/(4\pi) \approx 5.81 \times 10^{-4}$ brings the relative residual to $+5.7 \times 10^{-8}$. This approaches the CODATA standard deviation $\sigma_\alpha = 1.5 \times 10^{-10}$.
+The second additive term $\alpha/(4\pi) \approx {{ qou.computations.alpha-em-no-pi-correction-probe.data.correction_alpha_over_4pi | precision: 3 | scientific }}$ brings the relative residual to $+{{ qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.5.refreshed_at_muon_pin | precision: 2 | scientific }}$. This approaches the CODATA standard deviation $\sigma_\alpha \approx 1.5 \times 10^{-10}$.
 
 ## Conjectural physical interpretation
 

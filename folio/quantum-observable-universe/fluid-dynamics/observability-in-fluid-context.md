@@ -12,7 +12,7 @@ Observability does not translate into everywhere non-degeneracy of a Levi form $
 **Fluid-dynamical translation.**
 Evaluated on the [brane fluid](#sec:brane-fluid):
 
-1. **No stagnant directions.** Every spatial direction in the brane actively drives fluid dynamics. The gauge structure strictly forbids directions supporting an identically zero velocity field.
+1. **No stagnant directions.** Every spatial direction in the :refterm[brane]{#brane} actively drives fluid dynamics. The gauge structure strictly forbids directions supporting an identically zero velocity field.
 2. **No hidden laminar sectors.** If $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) \neq 0$, a gauge symmetry would render a designated direction dynamically trivial, yielding a guaranteed laminar sector. Observability precludes this: every direction forces dynamic engagement.
 3. **Vortex stretching is isotropic.** The [weight-space decomposition](#def:weight-decomposition) of the adjoint bundle lacks a trivial component. Consequently, the stretching term $(\omega \cdot \nabla)v$ applies pressure in all directions. Vorticity cannot vent into a "neutral" axis.
 
@@ -23,6 +23,6 @@ A surviving morphism $\phi \colon \mathbf{1} \to \mathrm{Ad}(A)$ would establish
 - A designated axis where vortex stretching zeroes out.
 - A physical channel permitting vorticity to drain without local concentration.
 
-This structural leak would provide a persistent **regularity mechanism**: vorticity would dissipate cleanly along the preferred direction rather than concentrating into a blowup.
+This structural leak would provide an algebraic **laminar channel**: vorticity could relax along the preferred gauge direction without nonlinear engagement.
 
-**Observability asserts that no such escape route exists.** The brane fluid remains dynamically active; colliding vortices lack any structural geometry to dissipate through.
+**Observability excludes such a gauge-invariant neutral axis within the model.** Every internal direction of the brane fluid participates in the gauge-covariant coupling; whether classical vortex interactions concentrate or remain smooth in the $q \to 1^+$ degeneration remains a separate analytical question.

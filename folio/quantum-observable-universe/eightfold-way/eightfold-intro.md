@@ -9,12 +9,12 @@ braiding --- but the chapter must open with a warning about the shape of
 that answer, because the obvious reading of it is wrong.
 
 **Two different $A_2$s.**
-The braid group $B_3$ and its $q$-deformation $H_3(q)$ have Coxeter type
+The :refterm[braid group]{#braid-group} $B_3$ and its $q$-deformation $H_3(q)$ have Coxeter type
 $A_2$: the Coxeter quotient of $B_3$ is $W(A_2) \cong S_3$, permuting the
 three *strands*.  This is true, but it is true *by construction* --- the
 braid group on $n$ strands has Coxeter type $A_{n-1}$ by definition, so
 choosing $n = 3$ is what puts $A_2$ there.  It is not a structural theorem
-about the substrate, and nothing is derived from it.
+about the :refterm[aether]{#aether}, and nothing is derived from it.
 
 The $A_2$ that the eightfold way needs is a *different* one: the Lie
 algebra $\mathfrak{sl}_3$ of flavour $\mathrm{SU}(3)_{\mathrm{f}}$, which in quantum
@@ -42,7 +42,7 @@ relations of $H_3(q)$ and identifies the hexagonal weight lattice.
 constructs the flavor triplet and
 antitriplet from unknot configurations and assigns the charge quantum
 numbers (isospin $I_3$, hypercharge $Y$).
-[The meson-octet section](#sec:meson-octet) derives the meson octet via
+[The meson-octet section](#sec:meson-octet) derives the :refterm[meson]{#categorical-meson} octet via
 the tensor
 decomposition $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus
 \mathbf{1}$, realised through the $\bowtie_K$ product.

@@ -1,18 +1,18 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-root-of-unity-truncation",
+  "@id": "papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:root-of-unity-truncation",
-  "kind": "proposition",
+  "label": "conj:root-of-unity-truncation",
+  "kind": "conjecture",
   "title": "Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-vorticity-lower-bound",
@@ -27,8 +27,7 @@
     "verlinde",
     "modular-tensor-category",
     "regularity",
-    "accumulation-point",
-    "millennium-problem"
+    "accumulation-point"
   ],
   "leanRef": "qou:QOU.FluidDynamics.root_of_unity_truncation_conditional",
   "text": "root-of-unity-truncation.md",

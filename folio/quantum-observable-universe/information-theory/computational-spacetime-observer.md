@@ -31,20 +31,22 @@ Read this dictionary as a proposed correspondence: the computational time-step f
 The relationship between time, algebraic distance, and computational cost is carried by the first two coordinates of [Bring's surface](#def:brings-surface). Bring's surface has $2$ complex dimensions; under the action of the natural involution these supply the $4$ real dimensions interpreted as physical spacetime. The first two coordinates of Bring's surface map into the computational spacetime metric.
 
 **Relative distance as computational cost.**
-On this reading, physical distance is relative computational time: the separation between two events is the number of discrete lattice applications of the $R$-matrix (dependent on the local substrate parameter $q$) required to connect their state spaces. While this computational distance is relative to the observer, it remains consistent across observers: the algebraic consistency of the state space (the Yang--Baxter equations on the $R$-matrix) makes the computational distance agree across observers, so macroscopic symmetries such as Lorentz covariance would emerge as information-theoretic agreement. This recovery of Lorentz covariance is an interpretive expectation, not a derivation.
+On this reading, physical distance is relative computational time: the separation between two events is the number of discrete lattice applications of the $R$-matrix (dependent on the local aether parameter $q$) required to connect their state spaces. While this computational distance is relative to the observer, it remains consistent across observers: the algebraic consistency of the state space (the Yang--Baxter equations on the $R$-matrix) makes the computational distance agree across observers, so macroscopic symmetries such as Lorentz covariance would emerge as information-theoretic agreement. This recovery of Lorentz covariance is an interpretive expectation, not a derivation.
 
-## The substrate parameter and the mass ratio
+## The aether parameter and the mass ratio
 
-In the trace-based mass channel, particle masses are computed from the Markov trace of their respective topological knots,
-
-$$
-  \mathfrak{m}(K) \;\approx\; \mathrm{tr}_M(K, q) \cdot \mathfrak{E}_0 ,
-$$
-
-with $\mathfrak{E}_0$ the scaling energy. For the ratio between two flavor generations (the muon and the electron), the scaling energy cancels, leaving an algebraic relation
+In the trace-based mass channel, composite and elementary masses are governed by Markov-trace invariants of their braid and link representations against the scaling energy $\mathfrak{E}_0$,
 
 $$
-  \frac{\mathfrak{m}_\mu}{\mathfrak{m}_e} \;=\; \frac{\mathrm{tr}_M(K_\mu, q)}{\mathrm{tr}_M(K_e, q)} .
+  \mathfrak{m}(K) \;\approx\; \mathrm{tr}_M(K, q) \cdot \mathfrak{E}_0 .
 $$
 
-This identity suggests a physical reading of the substrate parameter $q$: rather than a hidden background parameter, $q$ is tied directly to the mass ratio itself. If $q$ is a local field $q(p)$ that evolves in response to local interactions (for example in regions of extreme electromagnetic field or gravity), then a topological deformation of the local geometry would manifest as a shift in the local mass ratio $\mathfrak{m}_\mu(p)/\mathfrak{m}_e(p)$, and tracking the evolution of $q(p)$ over the spacetime lattice would be observationally equivalent to tracking a drift of the flavor mass hierarchy. Both the local-field promotion of $q$ and the resulting drift are speculative interpretations of the trace identity.
+In dimensionless ratios between states, the overall energy unit cancels, tying the aether parameter $q$ directly to observable mass ratios ([epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)). In the active calibration, $q_0$ is locked primarily by the proton-to-electron mass ratio through the Borromean binding identity
+
+$$
+  2\,\frac{\mathrm{Vol}(4_1)}{\hbar_q^2}\,F_{\mathrm{Bor}}(q) - 12 \;=\; \frac{\mathfrak{m}_{\mathfrak{p}}}{\mathfrak{m}_e} ,
+$$
+
+where $\hbar_q = 1 - q^{-1}$ and $F_{\mathrm{Bor}}(q)$ is the closed-form Borromean binding factor, while charged-lepton generation ratios are evaluated on the three-strand / two-component link ladder (with the standalone muon period-coupling relation held pending rederivation from $\sigma_0^4\sigma_1^{-1}$).
+
+This algebraic lock suggests a physical reading of the aether modulus $q$: rather than an unobservable background constant, $q$ is reflected directly in dimensionless baryon-to-lepton mass ratios. Promoting $q$ to a local field $q(p)$ that responds to extreme local curvature or gauge interactions would manifest observationally as a coordinated shift in $\mathfrak{m}_{\mathfrak{p}}(p)/\mathfrak{m}_e(p)$ across the spacetime lattice. Both the local-field promotion of $q$ and any resulting spatial drift remain speculative interpretations of the algebraic mass lock.

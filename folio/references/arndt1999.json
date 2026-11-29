@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arndt1999",
+  "type": "article-journal",
+  "title": "Wave–particle duality of C60 molecules",
+  "author": [
+    {
+      "family": "Arndt",
+      "given": "Markus"
+    },
+    {
+      "family": "Nairz",
+      "given": "Olaf"
+    },
+    {
+      "family": "Vos-Andreae",
+      "given": "Julian"
+    },
+    {
+      "family": "Keller",
+      "given": "Claudia"
+    },
+    {
+      "family": "van der Zouw",
+      "given": "Gerbrand"
+    },
+    {
+      "family": "Zeilinger",
+      "given": "Anton"
+    }
+  ],
+  "container-title": "Nature",
+  "volume": "401",
+  "issue": "6754",
+  "page": "680-682",
+  "issued": {
+    "date-parts": [
+      [
+        1999,
+        10
+      ]
+    ]
+  },
+  "DOI": "10.1038/44348",
+  "URL": "https://doi.org/10.1038/44348",
+  "note": "Nature 401 (1999), no. 6754, 680-682. Far-field matter-wave diffraction of C_60 fullerene molecules (720 u, de Broglie wavelength ~2.5 pm) through a 100 nm SiN grating, grounding the C_60 fullerene preset in `sim:double-slit-analytical`. Verified via Crossref & OpenAlex APIs (2026-11-28)."
+}

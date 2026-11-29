@@ -23,6 +23,7 @@ export default chapter({
       blocks: [
         "qou-definition-intro",
         "quantum-observable-universe",
+        "quantum-observable-universe-remark",
         "qou-axioms-physical-reading",
         "braiding-induced-ordering",
         "braiding-induced-ordering-proof",
@@ -86,8 +87,10 @@ export default chapter({
       blocks: [
         "weight-decomposition-intro",
         "maximal-torus",
+        "maximal-torus-remark",
         "maximal-torus-su2",
         "weight-decomposition",
+        "weight-decomposition-def-su2",
         "weight-decomposition-exists",
         "weight-decomposition-exists-proof",
         "weight-decomposition-su2",
@@ -124,8 +127,10 @@ export default chapter({
         "categorical-reeb-unique-proof",
         "reeb-su2",
         "projective-line-object",
+        "projective-line-object-remark",
         "projective-line-su2",
         "contact-affine-chart",
+        "contact-affine-chart-remark",
       ],
     }),
     section({
@@ -147,8 +152,9 @@ export default chapter({
 
     // ── Substrate parameter ───────────────────────────────────────────
     section({
-      title: "Substrate parameter and deformation",
-      label: "sec:substrate-parameter",
+      title: "Aether parameter and deformation",
+      label: "sec:aether-parameter",
+      renamedFrom: ["sec:substrate-parameter"],
       blocks: [
         "substrate-parameter-intro",
         "braiding-eigenvalue-extraction",
@@ -158,6 +164,8 @@ export default chapter({
         "substrate-parameter",
         "substrate-parameter-limits-and-lusztig",
         "q-generic-ground-ring",
+        "ontological-transcription-counting-ring",
+        "ontological-transcription-counting-ring-proof",
         "substrate-parameter-exists",
         "substrate-parameter-exists-proof",
         "substrate-parameter-unique",
@@ -166,10 +174,12 @@ export default chapter({
         "substrate-parameter-brings",
         "quantum-universe-explication",
         "quantum-gauge-group",
+        "quantum-gauge-group-remark",
         "su2-characters-and-quantum-dimension",
         "quantum-planck-constant",
         "planck-limits",
         "q-hodge-star",
+        "q-hodge-star-remark",
         // Brane geometry primitives relocated from braids-and-knots/
         // per the PR #823 fit-section-chapter audit. These supply
         // the state-bundle fibre + U(1)-equivariant machinery that
@@ -179,6 +189,7 @@ export default chapter({
         // fix): a QOU-axioms definition (commutative specialisation) that
         // u1-equivariant-reduction below depends on.
         "commutative-qou",
+        "commutative-qou-remark",
         "u1-equivariant-reduction",
         "u1-equivariant-reduction-proof",
       ],
@@ -187,7 +198,7 @@ export default chapter({
     // ── Existence of a quantum observable universe ───────────────────
     // Moved here from sec:qou-definition (reading-order drain L4,
     // 2026-11-21): the existence proof exhibits Rep(U_q(g)) with O_q(G),
-    // so it follows sec:substrate-parameter, where q is introduced.
+    // so it follows sec:aether-parameter, where q is introduced.
     section({
       title: "Existence of a quantum observable universe",
       label: "sec:qou-existence",
@@ -223,25 +234,30 @@ export default chapter({
     }),
 
     // ── Algebraic substrate and the Reeb derivation ──────────────────
-    // Absorbed from former `algebraic-substrate / sec:algebraic-substrate-reeb`
+    // Absorbed from former `algebraic-substrate / sec:algebraic-layer-reeb`
     // (now dissolved). These 12 blocks deepen the substrate parameter
     // into the Frobenius--Hopf substrate, Reeb derivation, and Brings
     // coordinate ring — content that is genuinely foundational and
     // referenced from braids, fluid, info-theory, QOU itself.
     section({
-      title: "The algebraic substrate and the Reeb derivation",
-      label: "sec:algebraic-substrate-reeb",
+      title: "The algebraic layer and the Reeb derivation",
+      label: "sec:algebraic-layer-reeb",
+      renamedFrom: ["sec:algebraic-substrate-reeb"],
       blocks: [
         "algebraic-substrate-intro",
         "substrate-preamble",
-        "frobenius-hopf-substrate",
+        "frobenius-hopf-substrate-remark",
         "brings-coordinate-ring",
+        "brings-coordinate-ring-remark",
         // Moved from sec:differential-structures-reeb (reading-order drain,
         // qou-d4kh): the example lives on O_q(B) and uses
         // def:brings-coordinate-ring, which now precedes it.
         "categorical-reeb-brings",
         "substrate-parameter-planck",
+        "substrate-parameter-planck-remark",
         "categorical-reeb-derivation",
+        "categorical-reeb-derivation-remark",
+        "categorical-reeb-derivation-su2",
         "reeb-flow-bridge",
         "reeb-contact-universal-computer",
         // conj:magic-numbers-bring relocated to observations/
@@ -278,6 +294,7 @@ export default chapter({
       blocks: [
         "categorical-dirac-operator-intro",
         "categorical-dirac-operator",
+        "categorical-dirac-operator-remark",
         "categorical-dirac-operator-exists",
         "categorical-dirac-operator-exists-proof",
         "categorical-dirac-operator-unique",
@@ -293,6 +310,7 @@ export default chapter({
       blocks: [
         "categorical-lagrangian-intro",
         "categorical-lagrangian",
+        "categorical-lagrangian-remark",
         "categorical-lagrangian-exists",
         "categorical-lagrangian-exists-proof",
         "categorical-lagrangian-unique",
@@ -306,6 +324,7 @@ export default chapter({
       blocks: [
         "categorical-action-intro",
         "categorical-action",
+        "categorical-action-remark",
         "categorical-action-exists",
         "categorical-action-exists-proof",
         "categorical-action-unique",
@@ -314,6 +333,7 @@ export default chapter({
         "categorical-action-notation-su2",
         "qou-canonical-action",
         "canonical-action-obstruction",
+        "categorical-hamiltonian",
       ],
     }),
 
@@ -335,6 +355,7 @@ export default chapter({
       blocks: [
         "particles-intro",
         "categorical-q-ext-deriv",
+        "categorical-q-ext-deriv-remark",
         "categorical-q-ext-deriv-exists",
         "categorical-q-ext-deriv-exists-proof",
         "categorical-q-ext-deriv-unique",
@@ -342,7 +363,9 @@ export default chapter({
         "q-harmonic-form",
         "fermion-boson-decomposition",
         "categorical-point",
+        "categorical-point-remark",
         "categorical-point-explication",
+        "categorical-point-su2",
         "observation",
         "observation-physical-roles",
         "observation-energy",
@@ -385,6 +408,7 @@ export default chapter({
       blocks: [
         "instanton-intro",
         "categorical-instanton",
+        "categorical-instanton-remark",
         "categorical-instanton-exists",
         "categorical-instanton-exists-proof",
         "categorical-instanton-unique",
@@ -409,6 +433,7 @@ export default chapter({
         "categorical-dq-squared-proof",
         "categorical-q-lie-bracket",
         "categorical-q-connection",
+        "categorical-q-connection-remark",
         "categorical-q-connection-exists",
         "categorical-q-connection-exists-proof",
         "categorical-q-connection-unique",
@@ -456,6 +481,7 @@ export default chapter({
         "q-heat-equation-unique",
         "q-heat-equation-unique-proof",
         "categorical-laplace-transform",
+        "categorical-laplace-transform-remark",
         "categorical-laplace-transform-properties",
         "categorical-laplace-three-contexts",
         "categorical-laplace-q-heat-resolvent",
@@ -511,6 +537,7 @@ export default chapter({
         "q-exp-p-adic",
         "q-exp-p-adic-table-data",
         "q-logarithm",
+        "q-logarithm-remark",
         "q-logarithm-properties",
         "q-logarithm-exists",
         "q-logarithm-exists-proof",
@@ -538,13 +565,14 @@ export default chapter({
         "dilog-pentagon-is-associator",
         // Generating-functions-as-Reeb-flow-solutions synthesis (Commit 3).
         "generating-functions-solve-reeb-flow",
+        "pre-archimedean-figure-eight-bloch-class",
         "archimedean-realisation-volume-compatibility",
       ],
     }),
 
     // ── Braiding conventions: eigenvalue labelling, ribbon, orientation ─
     // Held out of the core definition sections (sec:qou-definition,
-    // sec:substrate-parameter) so the convention/elaboration content does
+    // sec:aether-parameter) so the convention/elaboration content does
     // not pollute the QU/QOU axiomatic statements.
     section({
       title: "Braiding conventions: eigenvalue labelling, ribbon, orientation",

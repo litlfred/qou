@@ -162,7 +162,7 @@ To verify the Lake workspace builds:
 ```bash
 lake build QOU        # quantum-observable-universe package
 lake build UGB        # unital-groebner-bases package
-lake build Fred2005   # fred2005-formal-groups package
+lake build Leitner2005   # leitner2005-formal-groups package
 ```
 
 ---

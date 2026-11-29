@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawvere1973",
+  "type": "article-journal",
+  "title": "Metric spaces, generalized logic, and closed categories",
+  "author": [
+    {
+      "family": "Lawvere",
+      "given": "F. William"
+    }
+  ],
+  "container-title": "Rendiconti del Seminario Matematico e Fisico di Milano",
+  "volume": "43",
+  "issue": "1",
+  "page": "135-166",
+  "issued": {
+    "date-parts": [
+      [
+        1973,
+        12
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02924844",
+  "URL": "https://doi.org/10.1007/BF02924844",
+  "note": "Rend. Sem. Mat. Fis. Milano 43 (1973), no. 1, 135-166 (reprinted in Repr. Theory Appl. Categ. 1 (2002), 1-37). Introduces enriched profunctors / bimodules and Cauchy completion over a closed category, providing the categorical `ev` (soundness) vs `coev` (locatedness) foundation formalized in `QOU/Core/LawvereCut.lean` and `QOU/Core/StagedSurrealLawvereCut.lean`. Verified via Crossref API (2026-11-28)."
+}

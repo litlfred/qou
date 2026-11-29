@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:maximal-ideal-defect",
+  defines: ["maximal-ideal-defect"],
   title: "Maximal ideal at the unit coordinate",
   lean: { ref: "qou:QOU.AlgebraicSubstrate.MaximalIdealDefect",
     validation: "not_checked",

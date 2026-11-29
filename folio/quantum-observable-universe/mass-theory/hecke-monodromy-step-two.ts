@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "The Hecke quadratic is the q-deformed branch-point monodromy of the colour cubic (Step 2 of the canonical chain as a conjecture)",
   lean: {
-    ref: "qou:QOU.Mass.HeckeMonodromy",
+    ref: "qou:HeckeTemperleyLieb.HeckeMonodromy",
     validation: "not_checked",
   },
   computation: {
@@ -15,7 +15,7 @@ export default conjecture({
     status: "verified",
   },
   uses: ["conj:lifted-crossing-locality"],
-  cites: ["kohno1987", "drinfeld1985", "jones1987"],
+  cites: ["kohno1987", "drinfeld1985", "drinfeld1990", "jones1987"],
   tags: [
     "tier:keystone",
     "step-2",

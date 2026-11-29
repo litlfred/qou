@@ -47,19 +47,18 @@ $\mathrm{tr}_M(\mathcal{B}_p) - \mathrm{tr}_M(\mathcal{B}_n)$ factors as
 $$
   c_3 \cdot b^3 \cdot \hbar_q^6
    \;=\;
-   J_{\text{Hopf}}(q=1) \cdot (\text{Hoefsmit substrate factor}) \cdot \hbar_q^6
+   J_{\text{Hopf}}(q=1) \cdot (\text{Hoefsmit aether factor}) \cdot \hbar_q^6
    \;=\;
    (-2) \cdot b^3 \cdot \hbar_q^6,
 $$
 
 giving $c_3 = -2$ as a **structural prediction**, not an empirical fit.
 
-## Empirical confirmation
+## Empirical confirmation (auxiliary $z_{\mathrm{aux}}$ expansion)
 
-Per the canonical formalism,
-the prediction is empirically observable:
+Within the auxiliary loop-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ evaluated at the muon-ratio $q_0$ anchor (currently on hold; at the canonical Markov parameter $z = q^3/(q^2+1)$ and proton-pinned $q_0$, no corresponding $c_k$ ladder has yet been derived):
 
-The N=2 step (Kashiwara $b^2$ alone) gives a residual of $+1.25$ ppm, well above CODATA's $0.4$ ppm floor. The N=3 step (structural $c_3 = -2$) yields $+0.011$ ppm, inside the floor. This represents a 112$\times$ tightening at N=3, observable above CODATA noise, verifying the categorical-chain prediction empirically.
+The $N=2$ step (Kashiwara $b^2$ alone) gives a residual of $+1.25$ ppm against CODATA's $0.4$ ppm floor, and the $N=3$ step (structural $c_3 = -2$) yields $+0.011$ ppm, a $112\times$ reduction within that auxiliary expansion.
 
 **Near-match tier (not Taylor-exact).**
 The identification $c_3 = J_{\text{Hopf}}(q=1) = -2$ forms a classical-limit near-match, not a Taylor-exact coefficient. Only $c_2 = -1$ is exact — and structurally rather than by proof: it is the $u^2$ coefficient of the explicit-factor product read off the $N{=}2$ factor's form, not derived from it. Evaluated against the empirical $c_3$ extracted from the operator-valued $N=3$ tower ($c_3^{\text{emp}} \approx -2.0216$), the simple model $c_3 = J_{\text{Hopf}}(q=1) - \hbar_q^2$ has a residual of $\approx 0.58\%$. This residual measures the near-match gap.

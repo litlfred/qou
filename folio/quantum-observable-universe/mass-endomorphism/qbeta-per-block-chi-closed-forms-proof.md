@@ -1,4 +1,4 @@
-Each closed form is a rational expression in $q$. The vanishing at $q = 1$ follows directly from the $(q^2 - 1)$ factor present in all three forms. The antipode pairing reduces to the rational identity $-(q^2-1)(q^2+1)^2/(4q^5) = q^{-4} [-(q^2-1)(q^2+1)^2/(4q)]$, which simplifies to $1/q^5 = q^{-4} (1/q)$. All three parts are identities of rational functions on $q > 0$, where every denominator is nonzero. $\square$
+Each closed form is a rational expression in $q$. The vanishing at $q = 1$ follows directly from the $(q^2 - 1)$ factor present in all three forms. The antipode pairing reduces to the rational identity $-(q^2-1)(q^2+1)^2/(4q^5) = q^{-4} [-(q^2-1)(q^2+1)^2/(4q)]$, which simplifies to $1/q^5 = q^{-4} (1/q)$. All three parts are identities of rational functions on $q > 0$, where every denominator is nonzero.
 
 ## Scope and structural insight
 
@@ -31,4 +31,4 @@ $$
 
 These weights are rational in $q$, so no $\sqrt q$ appears. The normalisation is the identity $(q^4+1) + 2q^2 = (q^2+1)^2$. These weights are the unique solved Markov weights at $z = q^3/(q^2+1)$.
 
-**Extension 5: $z$-recursion class.** Consider the three-term recursion $4(n+1)a_{n+1} + 6na_n + (2n-1)a_{n-1} = 0$ on the Taylor coefficients of $z(q)$ at $q = 1$, with seeds $a_0 = 1/2$ and $a_1 = 0$. Strong induction with a linear-solve step proves that its solution is unique. This auxiliary recursion supports the general $c_k$ ladder recursion ([$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](../mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md)).
+**Extension 5: $z$-recursion class.** Consider the three-term recursion $4(n+1)a_{n+1} + 6na_n + (2n-1)a_{n-1} = 0$ on the Taylor coefficients of $z(q)$ at $q = 1$, with seeds $a_0 = 1/2$ and $a_1 = 0$. Strong induction with a linear-solve step proves that its solution is unique. This auxiliary recursion supports the general $c_k$ ladder recursion ([$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](../mass-theory/q-beta-c-k-recursion-from-habiro-q-difference.md)). $\square$

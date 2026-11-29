@@ -1,4 +1,4 @@
-*Let $(A, \tau)$ be a Frobenius algebra with an involution $*$ and a spin involution $\sigma$ commuting with $*$. Let $c \in A$ be $\sigma$-invariant. Let $\Sigma$ be a $\sigma$-stable set of central idempotents of $A$. For any $\beta \in A$, the optimal dual variable $y_0^*$ of the operator-selection LP*
+*Let $(A, \tau)$ be a Frobenius algebra with an involution $*$ and a :refterm[spin involution]{#spin-involution} $\sigma$ commuting with $*$. Let $c \in A$ be $\sigma$-invariant. Let $\Sigma$ be a $\sigma$-stable set of central idempotents of $A$. For any $\beta \in A$, the optimal dual variable $y_0^*$ of the operator-selection LP*
 
 $$
   \min_{x \in A}\; \tau(c \cdot x)

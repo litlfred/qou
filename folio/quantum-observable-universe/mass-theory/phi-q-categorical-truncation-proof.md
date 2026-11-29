@@ -30,9 +30,9 @@ $$
 This sum is intrinsically finite (over partitions $\lambda \vdash n$)
 and supported on $\mathrm{supp}(T_w) = \{\lambda : \chi_\lambda(\rho(\beta)) \neq 0\}$.
 
-*Step 3 (curvature-rank stratification).*
+*Step 3 (:refterm[curvature-rank]{#curvature-rank} stratification).*
 [Curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-supplies the filtration of $H_n(R, q)$ by the curvature rank $r(T_w)$ of
+supplies the filtration of $H_n(R, q)$ by the :refterm[curvature rank]{#curvature-rank} $r(T_w)$ of
 **words**. The grading of the centre by *partition* depth used below is a
 further step, not stated there and assumed here.
 Granting it, the centre $Z(A)$ admits a GB-depth filtration
@@ -55,7 +55,7 @@ $$
 
 where $\mathfrak{m}^{(k)}_{q,\mathcal{K}}$ is the depth-$k$ centre
 projection
-([unified mass formula](#prop:unified-curvature-rank-mass-formula)).
+([unified mass formula](#conj:unified-curvature-rank-mass-formula)).
 
 *Step 4 ($\Phi_q$-product representation).* By
 [quantum dilogarithm = localized torsion volume](#cor:quantum-dilogarithm),
@@ -65,7 +65,7 @@ trace with the whole dilogarithm and says nothing about levels. The
 level-by-level refinement this step needs is
 [partition-depth stratification of $\Phi_q$](#conj:quantum-dilogarithm-stratified),
 and with it the analytic representation of the curvature-rank-$k$
-stratum on the $i$-th exceptional divisor is
+stratum on the $i$-th :refterm[exceptional divisor]{#exceptional-divisor} is
 
 $$
   \mathfrak{m}^{(k)}_{q,\mathcal{K}}\big|_{i\text{-th divisor}}
@@ -121,7 +121,7 @@ $$
 $$
 
 holds as a Frobenius-paired equality, derived from depth-orthogonality
-under the Frobenius pairing on $Z(A)$.
+under the :refterm[Frobenius pairing]{#frobenius-pairing} on $Z(A)$.
 
 **Remaining gap (canonical, not structural).**
 The Frobenius-paired identity above is a **categorical equality**: the
@@ -138,13 +138,13 @@ with $T_w$, but the **uniform canonical bound** on the truncated
 remainder is the open part — the conjectural target of
 [$z$-Habiro completion](#conj:brane-tower-z-habiro).
 
-The structural content of the proposition — that the brane tower is
+The structural content of the proposition — that the :refterm[brane]{#brane} tower is
 centre-stratified, truncates categorically at a finite depth
 $k_\star(T_w)$ structurally determined by NF support, and the analytic
 $\Phi_q$ infinite product is a faithful Frobenius-pairing
 representation up to the depth-$k_\star$ truncation — is closed
 modulo the depth-stratified version of $\Phi_q$
-([conj:quantum-dilogarithm-stratified](#conj:quantum-dilogarithm-stratified)).
+([partition-depth stratification of the quantum dilogarithm](#conj:quantum-dilogarithm-stratified)).
 The remaining gap is between the categorical equality and its
 real-valued canonical evaluation at $|\hat{V}|\approx 1$.
 

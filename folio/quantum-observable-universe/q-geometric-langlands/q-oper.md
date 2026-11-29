@@ -1,4 +1,4 @@
-Let $\check{G}_q$ be the $q$-Langlands dual group ([q-Langlands dual](#def:q-langlands-dual)) and let $\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q$ be a Borel subalgebra. A **$q$-oper** on $X$ is a $q$-flat connection ([q-flat connection](#def:q-flat-connection))
+Let $\check{G}_q$ be the $q$-Langlands dual group ([q-Langlands dual](#def:q-langlands-dual)) and let $\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q$ be a Borel subalgebra. A **:defterm[$q$-oper]{#q-oper}** on $X$ is a $q$-flat connection ([q-flat connection](#def:q-flat-connection))
 
 $$
   (\mathcal{P}_{\check{G}_q}, \nabla_q)
@@ -12,5 +12,3 @@ $$
 $$
 
 The moduli stack of $q$-opers is denoted $\mathrm{Op}_{\check{G}_q}(X)$.
-
-For the rank-2 case $\check{G}_q = \mathrm{SU}_{q^{-1}}(2)$, a $q$-oper on a brane curve $X$ is a rank-2 $q$-flat bundle with an invariant line subbundle $\mathcal{L} \subset \mathcal{V}$ satisfying the transversality condition $\nabla_q(\mathcal{L}) \not\subset \mathcal{L} \otimes \Omega^1_q$. This geometric data is equivalent to a $q$-deformed Sturm--Liouville operator $\partial_q^2 + t(z)$, where $t(z) \in H^0(X, (\Omega^1_q)^{\otimes 2})$, providing the rigid spectral data dual to $q$-Hecke eigensheaves.

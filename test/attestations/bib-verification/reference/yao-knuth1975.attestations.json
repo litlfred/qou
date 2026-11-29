@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "yao-knuth1975",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 495,
+      "entry": {
+        "id": "yao-knuth1975",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1073/pnas.72.12.4720"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T14:40:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref REST API (DOI 10.1073/pnas.72.12.4720, PNAS 72 (1975) 4720-4722).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Proves that the average sum of continued-fraction partial quotients of reduced/rational fractions of denominator N is (6/pi^2)*(ln N)^2 + O(ln N (ln ln N)^2).",
+          "keyResults": [
+            {
+              "locator": "Main Theorem (pp. 4720-4722)",
+              "statement": "Mean sum of Euclidean partial quotients equals (6/pi^2)*(ln N)^2 + O(ln N (ln ln N)^2).",
+              "useForFolio": "Supplies the exact 6/pi^2 factor turning (Vol(4_1)/(2*pi))*Sigma_CF into h_Weil(J_N) ~ (3*Vol(4_1)/pi^3)*(ln N)^2.",
+              "targets": [
+                "QOU.Core.StagedSurrealLawvereCut"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in StagedSurrealLawvereCut.lean and 2026-11-28 Weil-height audit."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T14:40:00Z"
+        }
+      }
+    }
+  ]
+}

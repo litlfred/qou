@@ -11,7 +11,7 @@ in the framework's knot-operator basis:
  multivariable form; the single-variable $\Delta(t) = 0$ for the
  Hopf link in the literature should not be confused with this).
  In the QOU framework's reading the Hopf link is the
- *by definition-non-trivial* link — its Alexander structure carries
+ *cohomologically minimal non-trivial* link — its Alexander structure carries
  no signed information, which is the link-theoretic fact behind
  its $E^{0, *}$-only cohomological location.
 - Fundamental group: $\mathbb{Z} \oplus \mathbb{Z}$ — abelian.
@@ -19,11 +19,11 @@ in the framework's knot-operator basis:
 **Cohomological location in the framework.**
 The Hopf link lives entirely in the $E_\infty^{0, *}$ slot of the
 brane-tower spectral sequence
-([conj:mass-endomorphism](#conj:mass-endomorphism)) — the
+([the mass-endomorphism conjecture](#conj:mass-endomorphism)) — the
 *descended Markov-trace* piece.
 
 **Non-magic shells use the Hopf link.**
-At non-magic $n$ at substrate $q_0$, the SDP optimum
+At non-magic $n$ at :refterm[aether]{#aether} $q_0$, the SDP optimum
 $T^*(n, q_0)$ is **Hopf-decomposable**, expressible as a tensor
 product of Hopf links and trivial ribbons. It lives entirely in
 $E_\infty^{0, *}$ (the descended Markov-trace piece per
@@ -50,6 +50,6 @@ Selection of the active knot operator at strand count $n$ is a
 | magic | non-Hopf Bring torus knot ($T_{p, q}$ with $q \geq 3$, $p \in \{2, 3\}$) | $E_\infty^{p \geq 1, q \geq 1}$ |
 
 This matches the empirical mass-decomposition observation
-([conj:mass-endomorphism](#conj:mass-endomorphism)) that descended
+([the mass-endomorphism conjecture](#conj:mass-endomorphism)) that descended
 $\mathrm{tr}_M$ contributes $\lesssim 0.5\%$ of magic-shell binding;
 the rest is brane-tower (= higher-cohomological) contribution.

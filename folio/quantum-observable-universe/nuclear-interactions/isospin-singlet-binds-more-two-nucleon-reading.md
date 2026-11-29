@@ -2,8 +2,11 @@ This remark records how the ordering $\mu_- < \mu_+$ of [the isospin interface s
 
 ### What it selects
 
-Binding is $B = -\alpha\log\mu$ with $\alpha > 0$, a decreasing function of $\mu$, so
-the smaller scalar is the more strongly bound channel. The singlet is thus predicted
+The interface scalars $\mu_\pm$ are elements of $\mathbb{Q}(q)$, and that is the model
+statement. Binding is their comparison reading $B = -\alpha\log\varphi(\mu)$, with
+$\varphi$ evaluation at a real $q > 0$ and $\alpha > 0$
+([mass identity](#def:mass-identity), comparison paragraph). It is a decreasing
+function of $\varphi(\mu)$, so the smaller scalar is the more strongly bound channel. The singlet is thus predicted
 to bind harder than the triplet at every $q$, and nature agrees: of the four
 two-nucleon channels --- $pp$, $nn$ and $pn({}^1S_0)$, all $T = 1$, against
 $pn({}^3S_1)$, the deuteron at $T = 0$ --- exactly the $T = 0$ channel binds.
@@ -16,9 +19,9 @@ nucleon content of the pair, is not only unnecessary; it is unavailable --- see
 [the content-keyed refutation](#prop:content-keyed-interface-refuted).
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the
-substrate wall: it invokes real- or complex-analytic constructs --- real-valued
+algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
 physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the substrate parameter $q_0$. Any generic categorical or
+evaluation at the aether parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. At
 $q_0 = 1.10997858275138080759$ the two scalars are

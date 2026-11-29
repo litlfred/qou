@@ -1,6 +1,6 @@
 One explicitly constructs the [vacuum state](#prop:vacuum-state) $\varphi$ for the [direct limit algebra](#def:direct-limit-algebra) of $\mathrm{SU}(2)$. One replaces the abstract direct-limit existence argument with a closed-form formula.
 
-**Step 1: the Frobenius trace at finite level.** At level $n$ of the brane tower, the endomorphism algebra $\mathrm{End}(A_n)$ carries the Frobenius trace:
+**Step 1: the Frobenius trace at finite level.** At level $n$ of the :refterm[brane]{#brane} tower, the endomorphism algebra $\mathrm{End}(A_n)$ carries the Frobenius trace:
 $$
   \mathrm{tr}_n(\alpha)
   = (\varepsilon \circ \alpha \circ \eta)(\mathbf{1}),
@@ -15,7 +15,7 @@ $$
 $$
 The map $\mathrm{tr}_n$ is the Haar integral restricted to representations of spin $\leq n$.
 
-**Step 2: the $q$-deformed Haar integral.** In the quantum group $\mathcal{O}_q(\mathrm{SU}(2))$, the Haar state $\varphi$ is the unique $\mathrm{SU}_q(2)$-invariant linear functional normalised by $\varphi(1) = 1$. Its action on the matrix coefficients $t^j_{m,m'}$ is:
+**Step 2: the $q$-deformed Haar integral.** In the :refterm[quantum group]{#quantum-su2} $\mathcal{O}_q(\mathrm{SU}(2))$, the Haar state $\varphi$ is the unique $\mathrm{SU}_q(2)$-invariant linear functional normalised by $\varphi(1) = 1$. Its action on the matrix coefficients $t^j_{m,m'}$ is:
 $$
   \varphi(t^j_{m,m'}) = \delta_{j,0}\,\delta_{m,0}\,\delta_{m',0}.
 $$
@@ -35,7 +35,7 @@ $$
 $$
 The convergence is exact after finitely many steps. The discrete Peter–Weyl decomposition eliminates the need for an $\epsilon$-$\delta$ argument.
 
-**Bring's surface specialisation.** On Bring's QOU at the specific substrate parameter $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:
+**:refterm[Bring's surface]{#brings-surface} specialisation.** On Bring's QOU at the specific :refterm[aether parameter]{#aether-parameter} $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:
 $$
   \varphi(t^j_{m,m'})
   = \frac{\delta_{j,0}\,\delta_{m,0}\,\delta_{m',0}}{1},

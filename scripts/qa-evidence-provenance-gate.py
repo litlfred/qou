@@ -109,14 +109,57 @@ def classify(entry: dict) -> list[tuple[str, str]]:
     return hits
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--strict", action="store_true",
-                    help="exit 1 if any live verdict rests on a flagged signature")
-    ap.add_argument("--json", dest="json_out",
-                    help="write the full finding list to this path")
-    ap.add_argument("--glob", default="content/**/*.qa.json")
-    args = ap.parse_args()
+def run_selftest() -> int:
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        empty_rc = _scan(os.path.join(td, "missing/**/*.qa.json"), strict=True, json_out=None, quiet=True)
+        if empty_rc != 2:
+            print(f"SELFTEST FAIL: empty glob returned {empty_rc}, expected 2", file=sys.stderr)
+            return 1
+
+        clean_p = os.path.join(td, "clean.qa.json")
+        with open(clean_p, "w") as fh:
+            json.dump(
+                {"criteria": {"wall-side-proof": [{"field_hash": {"lean": "abc"}, "result": "pass", "notes": "ok"}]}},
+                fh,
+            )
+        if _scan(os.path.join(td, "*.qa.json"), strict=True, json_out=None, quiet=True) != 0:
+            print("SELFTEST FAIL: clean sidecar failed --strict", file=sys.stderr)
+            return 1
+
+        bad_p = os.path.join(td, "bad.qa.json")
+        with open(bad_p, "w") as fh:
+            json.dump(
+                {
+                    "criteria": {
+                        "wall-side-proof": [
+                            {
+                                "field_hash": {"lean": "def"},
+                                "result": "fail",
+                                "evidence": "object file '/Users/alice/qou/.lake/foo.olean' does not exist",
+                            }
+                        ]
+                    }
+                },
+                fh,
+            )
+        if _scan(os.path.join(td, "*.qa.json"), strict=True, json_out=None, quiet=True) != 1:
+            print("SELFTEST FAIL: missing-olean live fail did not exit 1", file=sys.stderr)
+            return 1
+    print("SELFTEST PASS")
+    return 0
+
+
+def _scan(pattern: str, strict: bool, json_out: str | None, quiet: bool = False) -> int:
+    matched_paths = sorted(glob.glob(pattern, recursive=True))
+    if not matched_paths:
+        if not quiet:
+            print(
+                f"ERROR: qa-evidence-provenance-gate matched 0 sidecars for {pattern!r} "
+                f"(refusing silent vacuous pass).",
+                file=sys.stderr,
+            )
+        return 2
 
     findings: list[dict] = []
     by_sig: Counter = Counter()
@@ -125,8 +168,7 @@ def main() -> int:
     blocks: set[str] = set()
     unresolvable = 0
 
-    pattern = os.path.join(REPO, args.glob)
-    for qa_path in sorted(glob.glob(pattern, recursive=True)):
+    for qa_path in matched_paths:
         rel = os.path.relpath(qa_path, REPO)
         try:
             with open(qa_path) as fh:
@@ -137,11 +179,6 @@ def main() -> int:
             if not isinstance(entries, list) or not entries:
                 continue
             latest = entries[-1]
-            # RESOLVABLE ONLY (2026-08-29). A verdict with no `field_hash`
-            # records no block version, so a provenance defect found in it
-            # cannot be attributed to any content and cannot be discharged by
-            # fixing any block. Counting it inflates the gate with findings
-            # nobody can act on. Measured: 232 of 3144 live findings (7.4%).
             if not latest.get("field_hash"):
                 unresolvable += 1
                 continue
@@ -149,7 +186,6 @@ def main() -> int:
             if not hits:
                 continue
             result = latest.get("result")
-            # An already-invalidated verdict is not live; it is a record.
             is_live = result not in ("n/a", "pass")
             for sig, matched in hits:
                 by_sig[sig] += 1
@@ -168,35 +204,56 @@ def main() -> int:
                     "live": is_live,
                 })
 
-    print(f"QA evidence-provenance gate — {len(findings)} finding(s) "
-          f"across {len(blocks)} block(s); {live} live")
-    if unresolvable:
-        print(f"  ({unresolvable} entr(y|ies) skipped: no field_hash, so no "
-              f"block version to attribute a defect to)")
-    if by_sig:
-        print("\nby signature:")
-        for sig, n in by_sig.most_common():
-            why = next(w for s, _p, w in SIGNATURES if s == sig)
-            print(f"  {n:5d}  {sig:16s} {why}")
-    if by_criterion:
-        print("\nby criterion:")
-        for crit, n in by_criterion.most_common(12):
-            print(f"  {n:5d}  {crit}")
+    if not quiet:
+        print(f"QA evidence-provenance gate — {len(findings)} finding(s) "
+              f"across {len(blocks)} block(s) ({len(matched_paths)} scanned); {live} live")
+        if unresolvable:
+            print(f"  ({unresolvable} entr(y|ies) skipped: no field_hash, so no "
+                  f"block version to attribute a defect to)")
+        if by_sig:
+            print("\nby signature:")
+            for sig, n in by_sig.most_common():
+                why = next(w for s, _p, w in SIGNATURES if s == sig)
+                print(f"  {n:5d}  {sig:16s} {why}")
+        if by_criterion:
+            print("\nby criterion:")
+            for crit, n in by_criterion.most_common(12):
+                print(f"  {n:5d}  {crit}")
 
-    if args.json_out:
-        with open(args.json_out, "w") as fh:
+    if json_out:
+        with open(json_out, "w") as fh:
             json.dump({"findings": findings,
                        "live": live,
                        "blocks": len(blocks)}, fh, indent=2)
             fh.write("\n")
-        print(f"\nwrote {args.json_out}")
+        if not quiet:
+            print(f"\nwrote {json_out}")
 
-    if args.strict and live:
-        print(f"\nFAIL: {live} live verdict(s) rest on evidence from the "
-              f"reviewer's environment rather than this repository.",
-              file=sys.stderr)
+    if strict and live:
+        if not quiet:
+            print(f"\nFAIL: {live} live verdict(s) rest on evidence from the "
+                  f"reviewer's environment rather than this repository.",
+                  file=sys.stderr)
         return 1
     return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 1 if any live verdict rests on a flagged signature")
+    ap.add_argument("--self-test", action="store_true",
+                    help="run positive, negative, and empty-glob self-tests")
+    ap.add_argument("--json", dest="json_out",
+                    help="write the full finding list to this path")
+    ap.add_argument("--glob", default="folio/**/*.qa.json")
+    args = ap.parse_args()
+
+    if args.self_test:
+        return run_selftest()
+
+    pattern = os.path.join(REPO, args.glob)
+    return _scan(pattern, strict=args.strict, json_out=args.json_out)
 
 
 if __name__ == "__main__":

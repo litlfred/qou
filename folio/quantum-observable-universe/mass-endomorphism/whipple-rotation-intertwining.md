@@ -32,7 +32,7 @@ $$
   grid of generic non-integer, non-half-integer $(\nu,\mu)$ points;
 - the order $\mu = \tfrac{1}{2}$ and the half-integer degree are forced by the
   Hoefsmit mixing structure
-  ([prop:hoefsmit-toroidal-ladder-locus](../braids-and-knots/hoefsmit-toroidal-ladder-locus.md));
+  ([the toroidal locus of the Hoefsmit mixing ladder](../braids-and-knots/hoefsmit-toroidal-ladder-locus.md));
 - the exchange holds *at the physical forced windings themselves*: at
   $(\mu, \nu) = (\tfrac{1}{2}, d - \tfrac{1}{2})$ for axial distances $d \in \{2, 3, 4\}$
   (the meson is $d = 2$) the same $\Gamma$-constant identity is exact to
@@ -45,7 +45,7 @@ $$
 Ismail–Masson pair \cite{ismail-masson1994} — the map carrying the bar-even
 recurrence to the bar-odd one — descends to the toroidal family *as* the
 Whipple exchange, i.e. that the two winding oscillations of a bound vortex
-pair are swapped by the substrate bar involution. This is stated as
+pair are swapped by the aether bar involution. This is stated as
 a primary conjecture: the rotation swaps the two winding
 gradings and is involutive on ladder data. No proof is given; the
 conjecture is open.

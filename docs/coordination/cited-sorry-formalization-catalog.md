@@ -59,11 +59,11 @@ open conjecture. They are marked tier **B** with reason *§3b conjecture-instanc
 `QOU/Mathlib/EllipticDivisorDegree.lean` (qou catalog bean below) and
 `QOU/Mathlib/QGevreyOrder.lean`. This catalog is built from **current `main`**.
 
-## fred2005-formal-groups (Fred2005)
+## leitner2005-formal-groups (Leitner2005)
 
 | File | Decl | Line | Tier | Cited | Literature | Bean |
 |------|------|-----:|:----:|-------|------------|------|
-| [`Fred2005/FormalGroups.lean`](https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean#L222) | `grobner_shirshov_basis_exists` | 222 | P (repo-infra) | fred2005 | [`[fred2005]` Integration of Skewed-Poisson Structures on Non-commutative Formal Groups](https://repository.arizona.edu/handle/10150/193802) | `qou-vjqq` |
+| [`Leitner2005/FormalGroups.lean`](https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean#L222) | `grobner_shirshov_basis_exists` | 222 | P (repo-infra) | leitner2005 | [`[leitner2005]` Integration of Skewed-Poisson Structures on Non-commutative Formal Groups](https://repository.arizona.edu/handle/10150/193802) | `qou-vjqq` |
 
 ## quantum-observable-universe (QOU)
 
@@ -163,7 +163,7 @@ open conjecture. They are marked tier **B** with reason *§3b conjecture-instanc
 | `boyd-vandenberghe-2004` | Boyd, Vandenberghe | 2004 | Convex Optimization | (no DOI/URL) |
 | `cardona2021` | Cardona, Miranda, Peralta-Salas, Presas | 2021 | Constructing Turing complete Euler flows in dimension 3 | https://doi.org/10.1073/pnas.2026818118 |
 | `faddeev1994` | Faddeev, Kashaev | 1994 | Current-like variables in massive and massless integrable models | https://doi.org/10.1007/BF02101594 |
-| `fred2005` | Fred | 2005 | Integration of Skewed-Poisson Structures on Non-commutative Formal Groups | https://repository.arizona.edu/handle/10150/193802 |
+| `leitner2005` | Leitner | 2005 | Integration of Skewed-Poisson Structures on Non-commutative Formal Groups | https://repository.arizona.edu/handle/10150/193802 |
 | `james1984representation` | James, Kerber | 1984 | The Representation Theory of the Symmetric Group | (no DOI/URL) |
 | `jones1987` | Jones | 1987 | Hecke algebra representations of braid groups and link polynomials | https://doi.org/10.2307/1971403 |
 | `kassel1995` | Kassel | 1995 | Quantum Groups | https://doi.org/10.1007/978-1-4612-0783-2 |

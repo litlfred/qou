@@ -1,5 +1,5 @@
-Everything described so far is mathematics. The words *electron*,
-*proton*, *mass* and *binding energy* name constructions inside the
+Everything described so far is mathematics. The words *:refterm[electron]{#electron-knot}*,
+*:refterm[proton]{#categorical-proton}*, *mass* and *binding energy* name constructions inside the
 model, and a statement about them is a statement about those
 constructions. The physical content of the paper is located in one
 place: where a quantity computed in the model is set beside a measured
@@ -15,12 +15,15 @@ of freedom of the first cohomology of the genus-four state space
 [three calibration inputs](#conj:three-calibration-inputs)):
 
 - the electron mass $m_e$ fixes the unit of mass, the *scale*;
-- the neutron $\beta$-decay channel fixes the substrate parameter
-  $q_0$, the *modulus*; because that modulus is overdetermined, its
-  numerical value is read off the most precisely measured mass ratio
-  available;
-- the pion channel fixes the one remaining *orthogonal* class, the
-  meson scale.
+- the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$ fixes the
+  :refterm[aether parameter]{#aether-parameter} $q_0 \approx 1.10997858$, the *modulus*, through
+  the proton pin above; the older muon relation
+  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a labelled
+  calibration, not a derivation, and $m_\mu/m_e$ is scored as a
+  forward comparison at $q_0$
+  ([which pin the numbers use](#rem:epistemic-status-of-calibrations));
+- the charged-pion mass $m_{\pi^\pm}$ fixes the one remaining
+  *orthogonal* class, the :refterm[meson]{#categorical-meson} scale.
 
 Nothing else is fitted. In particular no object — a knot, a partition,
 a truncation order — is chosen because it reproduces a measured value;
@@ -41,3 +44,7 @@ reports every residual against that standard, including the misses,
 which at present are the majority. A derived quantity that misses is
 reported as a miss rather than tuned away, because only an untuned
 model can be corrected by what its errors teach.
+[Table](#tbl:intro-sm-26-parameters) groups all twenty-six parameters of
+the Standard Model (including massive neutrinos) against these three
+calibration pins, recording which relations are proved algebraically,
+which are conditional on named hypotheses, and which are open.

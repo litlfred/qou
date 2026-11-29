@@ -31,7 +31,7 @@ $1 \times 1$ with value $a_\rho = q$ (if $i$ and $i{+}1$ are in
 the same row) or $a_\rho = -q^{-1}$ (same column).
 
 **Connection to the $R$-matrix.**
-In the quantum group $U_q(\mathfrak{sl}_2)$, the universal $R$-matrix
+In the :refterm[quantum group]{#quantum-su2} $U_q(\mathfrak{sl}_2)$, the universal $R$-matrix
 $\mathcal{R} \in U_q(\mathfrak{sl}_2)^{\otimes 2}$ acts on the tensor
 product $V_\lambda \otimes V_\mu$ of irreducible representations.  The
 Hoefsmit matrix $\rho_\lambda(\sigma_i)$ is the evaluation of $\check{R}

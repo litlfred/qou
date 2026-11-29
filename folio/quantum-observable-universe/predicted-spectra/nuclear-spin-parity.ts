@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:nuclear-spin-parity",
+  uses: ["prop:fermion-boson-knot-link"],
   title:
     "Nuclear spin is integral for even $A$ and half-integral for odd $A$",
   tags: [
@@ -14,7 +15,7 @@ export default proposition({
     "nitrogen-14",
     "statistics",
   ],
-  lean: { ref: "qou:QOU.Archimedean.nuclear_spin_parity",
+  lean: { ref: "qou:QOU.MassTheory.nuclear_spin_parity",
     validation: "not_checked",
   },
 });

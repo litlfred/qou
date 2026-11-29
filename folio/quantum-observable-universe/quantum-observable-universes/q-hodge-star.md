@@ -1,4 +1,4 @@
-The **$q$-Hodge star** is the deformed involution $\star_q \colon \Omega^k(A) \to \Omega^{n-k}(A)$, defined by:
+The **:defterm[$q$-Hodge star]{#q-hodge-star}** is the deformed involution $\star_q \colon \Omega^k(A) \to \Omega^{n-k}(A)$, defined by:
 
 $$
   \alpha \wedge_q \star_q \beta
@@ -14,5 +14,3 @@ $$
 \end{tikzcd}
 \end{equation}
 ```
-
-The extra factor $q$ scales the inner product, coupling Hodge duality directly to the deformation.

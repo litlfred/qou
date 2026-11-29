@@ -6,12 +6,18 @@ export default proposition({
     "Additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
   uses: [
     "prop:exterior-square-borromean",
+    "prop:em-coupling-projection",
   ],
-  cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992"],
+  cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992", "beardon1983", "ratcliffe"],
   computation: {
     engine: "mpmath",
-    script: "computations/q_pinning_50_digit.py",
-    witness: "computations/q-pinning-50-digit.witness.json",
+    script: "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
+    witness: [
+      "computations/q-pinning-50-digit.witness.json",
+      "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.witness.json",
+      "computations/alpha-em-form-ladder.witness.json",
+      "computations/alpha-em-no-pi-correction-probe.witness.json",
+    ],
     status: "verified",
   },
   tags: [

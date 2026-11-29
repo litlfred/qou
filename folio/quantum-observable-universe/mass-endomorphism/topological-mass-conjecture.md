@@ -1,4 +1,4 @@
-The mass $\mathfrak{m}(\varrho)$ of a vortex in any quantum observable universe ([mass identity](#def:mass-identity)) decomposes as a sum of a descended holonomy contribution and finitely many transient contributions localised at the exceptional divisors of the brane boundary ([brane boundary](#def:brane-boundary)):
+The mass $\mathfrak{m}(\varrho)$ of a vortex in any :refterm[quantum observable universe]{#quantum-observable-universe} ([mass identity](#def:mass-identity)) decomposes as a sum of a descended holonomy contribution and finitely many transient contributions localised at the exceptional divisors of the brane boundary ([brane boundary](#def:brane-boundary)):
 
 $$
   \mathfrak{m}(\varrho)
@@ -17,4 +17,4 @@ The analogous decomposition for morphisms supported along the recursive brane to
 
 The present conjecture concerns the vortex case: $\varrho$ forms a closed cycle whose support does not necessarily factor through a finite brane-tower extension. The holonomy $\mathrm{Hol}_{\nabla_A}$ along $\varrho_0$ (the flat gauge-field holonomy of the base-level connection) replaces the :refterm[descent]{#descent}-trace part. The quantum-dilogarithm sum captures the transient blow-up contributions at the exceptional divisors of the brane boundary $\partial A$.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

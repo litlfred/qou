@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:gravitational-constant",
+  defines: ["gravitational-constant"],
   title: "Gravitational constant from information geometry",
   tags: [
     "gravitational-constant",
@@ -16,8 +17,8 @@ export default definition({
   },
   uses: [
     "def:information-speed-of-light",
-    "rem:gr-substrate-geometry",
-    "rem:c-substrate-via-levi",
+    "rem:gr-aether-geometry",
+    "rem:c-aether-via-levi",
   ],
   cites: [
     "jacobson1995",

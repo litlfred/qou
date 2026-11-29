@@ -28,7 +28,7 @@ disc $|\xi| < A$.
 
 Suppose $\mathcal{B}\tilde f$ continues analytically along the ray
 $e^{i\theta} \mathbb{R}_{\geq 0}$ with at most exponential growth. The
-**lateral Laplace–Borel sum** of $\tilde f$ in the direction $\theta$
+**:defterm[lateral Laplace–Borel sum]{#ecalle-borel-resummation}** of $\tilde f$ in the direction $\theta$
 is
 
 $$

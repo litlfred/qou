@@ -1,8 +1,8 @@
-import QOU.Basic
-import QOU.Glossary
+import QOU.Core.Basic
+import QOU.Core.Glossary
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import QOU.BraidKnot.KeystoneBalancedRibbon
+import BraidKnotOctonion.KeystoneBalancedRibbon
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
@@ -12,6 +12,9 @@ import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Basic
 import Mathlib.CategoryTheory.NatTrans
+import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.CategoryTheory.Linear.LinearFunctor
 import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Ring.Basic
@@ -108,7 +111,7 @@ end FrobeniusHopfData
     on `FrobeniusHopfData` above).  Keep field-for-field in sync.
 
     LaTeX: `\label{def:quantum-universe}` -/
-structure QuantumUniverse (R : Type*) [CommRing R] where
+structure QuantumUniverse (R : Type w) [CommRing R] where
   /-- The monoidal category `C`. Represented as an opaque type with
       `Category` and `MonoidalCategory` instances. -/
   C : Type u
@@ -168,12 +171,25 @@ structure QuantumUniverse (R : Type*) [CommRing R] where
   [balancedInst : @QOU.BraidKnot.Balanced.BalancedCategory C catInst monInst braidedInst]
   /-- The Frobenius–Hopf object `A` in `C`. -/
   frobHopf : @FrobeniusHopfData C catInst monInst
-  /-- The fibre functor `τ : C → Type*` (abstracting `Vect_R` / `R-Mod`).
-      The paper asks for it to be exact, faithful, `R`-linear and monoidal;
-      NONE of those four is carried by this type, which is a bare functor to
-      `Type`.  Recorded rather than silently implied — the gap is real and
-      separate from the `R`-linearity of `C` now carried above. -/
-  fibreFunctor : @CategoryTheory.Functor C catInst (Type w) inferInstance
+  /-- The **transcription functor** (fibre functor) `τ : C ⥤ R-Mod` of
+      `def:quantum-universe` item 3: it transcribes each system of `C` into an
+      `R`-module and each process into a linear map.  Monoidal, faithful,
+      additive and `R`-linear, carried as the instance fields below; exactness
+      is not carried (`C` is not assumed abelian).  Kept field-for-field in sync
+      with `QOU.QuantumUniverse` in `QOU/Core/CategoricalFoundations.lean`. -/
+  fibreFunctor : @CategoryTheory.Functor C catInst (ModuleCat.{w} R) inferInstance
+  /-- `τ` is (strong) monoidal: `τ(X ⊗ Y) ≅ τX ⊗_R τY`, `τ𝟙 ≅ R`, coherently. -/
+  [fibreMonoidal : @CategoryTheory.Functor.Monoidal C catInst monInst (ModuleCat.{w} R)
+    inferInstance inferInstance fibreFunctor]
+  /-- `τ` is faithful: it loses no process. -/
+  [fibreFaithful : @CategoryTheory.Functor.Faithful C catInst (ModuleCat.{w} R) inferInstance
+    fibreFunctor]
+  /-- `τ` is additive. -/
+  [fibreAdditive : @CategoryTheory.Functor.Additive C (ModuleCat.{w} R) catInst inferInstance
+    preInst inferInstance fibreFunctor]
+  /-- `τ` is `R`-linear. -/
+  [fibreLinear : @CategoryTheory.Functor.Linear R _ C (ModuleCat.{w} R) catInst inferInstance
+    preInst inferInstance linInst inferInstance fibreFunctor]
   /-- **Symmetric Frobenius** (axiom 3).  A closed loop has one amplitude:
       closing a worldline on the left and closing it on the right compute the
       same endomorphism of the unit.  Equivalently, the Frobenius form `∫_A`
@@ -185,85 +201,10 @@ structure QuantumUniverse (R : Type*) [CommRing R] where
       depend on a drawing convention. -/
   frobenius_symmetric : ∀ f : frobHopf.obj ⟶ frobHopf.obj,
     frobHopf.leftTrace f = frobHopf.rightTrace f
-  /-- **The ground ring is `End(𝟙_C)`.**  The block data below lands in `R`
-      rather than in `End(𝟙_C)`, which presumes the two agree.  That is a
-      genuine extra assumption, NOT a consequence of `R`-linearity:
-      `Linear R C` supplies only a ring map `R → End(𝟙_C)`, `r ↦ r • 𝟙`,
-      and its being bijective needs `𝟙` simple.  Carried explicitly so the
-      assumption is visible instead of hiding in a docstring.
-
-      Surfaced on the paper side in `def:quantum-universe`. -/
+  /-- **The ground ring is `End(𝟙_C)`.**  Scalar invariants of morphisms and
+      objects (categorical traces, ribbon twist scalars, and `SemisimpleBlockData`
+      weights) land in `R` rather than in `End(𝟙_C)` via this isomorphism. -/
   unitEndEquiv : R ≃+* CategoryTheory.End (𝟙_ C)
-  /-- **Wedderburn semisimplicity** (axiom 4).  The substrate has *channels*:
-      `A` decomposes into finitely many blocks that do not mix, and no block
-      is degenerate.
-
-      Encoded here: a `Fintype` of blocks, an idempotent endomorphism of `A`
-      per block, their mutual orthogonality, their completeness, and
-      invertibility of each block's Frobenius weight and quantum dimension.
-
-      **`blocks` indexes the NON-NEGLIGIBLE blocks, and vanishing elsewhere is
-      permitted.**  `dimQ_isUnit` below is therefore a specification of what
-      `blocks` ranges over, NOT a prohibition on the ambient category.  This
-      matters at a root of unity (and in char p), where some `dim_q(λ)` really
-      does vanish: those λ are *negligible* — they form a tensor ideal, the
-      categorical trace kills anything factoring through them, and the standard
-      construction quotients by that ideal (semisimplification) before reading
-      off blocks.  Read as a prohibition, the field would exclude the
-      root-of-unity categories outright; read as an index specification, it
-      says the decomposition is that of the semisimplified quotient.
-
-      The corpus already relies on this shape elsewhere: `y_(1^3) ≡ 0` in
-      `h3-markov-wenzl-weights` (the Temperley-Lieb quotient kills the 3-row
-      partition), and `tr_M = Σ_λ y_λ χ^λ` sums over all λ with zero weights on
-      some.  That vanishing is a DIFFERENT mechanism from negligibility — a row
-      cap at generic q, not a root-of-unity phenomenon — but it is the same
-      pattern, and it is why no sum over blocks needs re-indexing here.
-
-      Orthogonality needs a zero morphism and completeness needs a finite
-      sum; both come from the `Preadditive` instance field above.
-
-      `frobWeight` and `dimQ` land in `R` via `unitEndEquiv`, which is
-      carried as a field rather than left to a docstring — see its comment
-      for why `R`-linearity alone does not supply it (bean `qou-w1g8`).
-
-      Given this axiom, the co-Casimir trace identity
-      `tr_M(C_dimQ) = Σ_λ 1/dim_q(λ)` is a *consequence*, proved as
-      `QOU.BraidKnot.frobenius_codim_universal` by linearity of the trace
-      over the central idempotents.  It is deliberately NOT an axiom here:
-      asserting it would assert something already proved, and would collide
-      with the unrelated `def:mass-identity` (the vortex integral). -/
-  blocks : Type v
-  [blocksFintype : Fintype blocks]
-  /-- The central idempotent `p_λ` of each block. -/
-  centralIdem : blocks → (frobHopf.obj ⟶ frobHopf.obj)
-  /-- Each `p_λ` is idempotent. -/
-  centralIdem_idem : ∀ b, centralIdem b ≫ centralIdem b = centralIdem b
-  /-- **Blocks do not mix.**  Distinct central idempotents are orthogonal, so a
-      state resolving into one channel has no component in another.  This is the
-      half of semisimplicity that costs only a zero morphism. -/
-  centralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0
-  /-- **The blocks span.**  `Σ_λ p_λ = 𝟙_A`: every state resolves into the
-      channels, with nothing left over.  Together with orthogonality this is
-      what "Wedderburn decomposition" means; without it the blocks could sit
-      inside `A` without exhausting it.
-
-      This is the field the axiom's NAME promised and its TYPE did not
-      deliver.  It needs the finite sum that `Preadditive` supplies. -/
-  centralIdem_complete : ∑ b, centralIdem b = 𝟙 frobHopf.obj
-  /-- The Frobenius weight `∫_A p_λ` of each block. -/
-  frobWeight : blocks → R
-  /-- Every block's Frobenius weight is a **unit**: none is invisible to the
-      trace.  `IsUnit`, not `≠ 0` — the paper says "invertible in `R`", and
-      over a ring those differ (`2 ≠ 0` in `ℤ`, and `2` is not a unit).  The
-      two coincide only over a field, which is why `≠ 0` survived while the
-      base ring was one. -/
-  frobWeight_isUnit : ∀ b, IsUnit (frobWeight b)
-  /-- The quantum dimension `dim_q(λ)` of each block. -/
-  dimQ : blocks → R
-  /-- Every block's quantum dimension is a **unit**: each can be normalised
-      against.  `IsUnit` for the same reason as `frobWeight_isUnit`. -/
-  dimQ_isUnit : ∀ b, IsUnit (dimQ b)
   /-- **`A` admits a universal first-order calculus.**  `Ω¹(A)` is a
       kernel of the multiplication `μ : A ⊗ A ⟶ A` in `C`: an object with a
       morphism `ι : Ω¹(A) ⟶ A ⊗ A` such that `ι ≫ μ = 0`, universal among
@@ -277,6 +218,29 @@ structure QuantumUniverse (R : Type*) [CommRing R] where
   /-- The fork `differentialForms` is a limit: `Ω¹(A)` *is* the kernel of
       `μ`. -/
   differentialForms_isLimit : CategoryTheory.Limits.IsLimit differentialForms
+
+section SemisimpleBlocks
+
+attribute [local instance] QuantumUniverse.catInst QuantumUniverse.monInst
+  QuantumUniverse.preInst QuantumUniverse.linInst
+  QuantumUniverse.braidedInst QuantumUniverse.balancedInst
+
+/-- **Finite Wedderburn Semisimple Block Data** (`qou-ig2d`, Owner Ruling `2026-11-19`),
+    factored out of `QuantumUniverse` in sync with `QOU/Core/CategoricalFoundations.lean`. -/
+structure SemisimpleBlockData {R : Type w} [CommRing R]
+    (U : QuantumUniverse.{u, v, w} R) where
+  blocks : Type v
+  [blocksFintype : Fintype blocks]
+  centralIdem : blocks → (U.frobHopf.obj ⟶ U.frobHopf.obj)
+  centralIdem_idem : ∀ b, centralIdem b ≫ centralIdem b = centralIdem b
+  centralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0
+  centralIdem_complete : ∑ b, centralIdem b = 𝟙 U.frobHopf.obj
+  frobWeight : blocks → R
+  frobWeight_isUnit : ∀ b, IsUnit (frobWeight b)
+  dimQ : blocks → R
+  dimQ_isUnit : ∀ b, IsUnit (dimQ b)
+
+end SemisimpleBlocks
 
 /-- **Quantum Observable Universe** over a commutative ring `R`.
 
@@ -294,7 +258,7 @@ structure QuantumUniverse (R : Type*) [CommRing R] where
           `ε : Λ²V → 𝟙` preserved by the rigid dualities.
 
     LaTeX: `\label{def:quantum-observable-universe}` -/
-structure QuantumObservableUniverse (R : Type*) [CommRing R]
+structure QuantumObservableUniverse (R : Type w) [CommRing R]
     extends QuantumUniverse R where
   /-- **Rigidity** (condition 0): every object of `C` has left and right
       duals, with `ev`/`coev` satisfying the snake identities.  A dual is a
@@ -373,22 +337,58 @@ structure QuantumObservableUniverse (R : Type*) [CommRing R]
 
       LaTeX: `\label{eq:categorical-volume-constraint}` -/
   volumeIso : exteriorSquare ≅ (𝟙_ C)
-/-- The **quantum gauge group** `G_q = Aut⊗(ω)`: the group of monoidal
-    natural automorphisms of the fibre functor.
 
-    The full definition is `Aut⊗(ω)` — natural isomorphisms `ω ≅ ω`
-    that are compatible with the monoidal structure (tensor products
-    and unit).  The type `ω ≅ ω` captures `Aut(ω)`; the monoidal
-    constraint is enforced by `fibreFunctor_monoidal` on `QuantumUniverse`,
-    which restricts to monoidal natural transformations.
+  /-- **Twist scalar on `V`.**  `θ_V = s • 𝟙_V` with `s` a unit.  This names the scalar the
+      twist already carries; `q` is not added as a field.  Paired with the pin below it fixes
+      the normalisation of the braiding on `Λ²V`. -/
+  twistScalar : R
+  /-- Inverse of `twistScalar`. -/
+  twistScalarInv : R
+  twistScalar_mul_inv : twistScalar * twistScalarInv = 1
+  /-- `θ_V = s • 𝟙_V`. -/
+  twist_fundamental :
+    _root_.QOU.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
+  /-- **`Λ²V` is the antisymmetric quotient** (adopted 2026-11-27, proposal
+      `docs/audits/2026-11-27-pin-exterior-quotients-proposal.md`): the braiding acts on it by
+      `-s⁻¹`.  Without this field `exteriorSquare` could be any quotient of `V ⊗ V`, and
+      `V = 𝟙` met condition (iii).
 
-    By Tannaka–Krein duality, `G_q` is a compact group (or algebraic
-    group over `k`) that can be recovered from `ω`.
+      The scalar is `-s⁻¹`, **not** the Hecke `-q⁻¹` with `θ_V = q^{1/2}`: balancing forces
+      `s²c² = 1` on `Λ²V ≅ 𝟙` (`ExteriorQuotientNormalisation.exteriorSquare_balancing`), and
+      the pair `θ_V = q^{1/2}`, `c = -q⁻¹` forces `q = 1`
+      (`ExteriorQuotientNormalisation.hecke_halfTwist_forces_q_one`).  The sign picks the
+      antisymmetric root of `c² = s⁻²`. -/
+  exteriorSquare_antisym :
+    (β_ fundamentalObj fundamentalObj).hom ≫ exteriorSquareProj
+      = (-twistScalarInv) • exteriorSquareProj
+
+/-- The **quantum gauge group** `Aut⊗(τ)`: the monoidal natural automorphisms of
+    the transcription functor, as a subgroup of `Aut(τ)`.  Kept in sync with
+    `QOU.QuantumUniverse.gaugeGroup` (`QOU/Core/CategoricalFoundations.lean`).
+    For `q² − 1` invertible its points on `Rep(SU_q(2))` are only the maximal
+    torus (`QOU.AlgebraicSubstrate.OqSU2.charEquivUnits`).
 
     Ref: [lusztig1993] https://doi.org/10.1007/978-0-8176-4717-9 -/
-noncomputable def QuantumUniverse.gaugeGroup {R : Type*} [CommRing R]
-    (QU : QuantumUniverse.{u, v, w} R) : Type (max u w) :=
+def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
+    (QU : QuantumUniverse.{u, v, w} R) :
+    letI := QU.catInst
+    Subgroup (CategoryTheory.Aut QU.fibreFunctor) :=
   letI := QU.catInst
-  QU.fibreFunctor ≅ QU.fibreFunctor
+  letI := QU.monInst
+  letI := QU.fibreMonoidal
+  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.hom}
+    mul_mem' := by
+      intro a b ha hb
+      simp only [Set.mem_setOf_eq] at ha hb ⊢
+      change CategoryTheory.NatTrans.IsMonoidal (b.hom ≫ a.hom)
+      infer_instance
+    one_mem' := by
+      change CategoryTheory.NatTrans.IsMonoidal (𝟙 QU.fibreFunctor)
+      infer_instance
+    inv_mem' := by
+      intro a ha
+      simp only [Set.mem_setOf_eq] at ha ⊢
+      change CategoryTheory.NatTrans.IsMonoidal a.inv
+      infer_instance }
 
 end QOU

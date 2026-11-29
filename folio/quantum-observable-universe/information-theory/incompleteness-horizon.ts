@@ -17,8 +17,9 @@ export default remark({
   ],
   uses: [
     "prop:incompleteness-implies-horizon",
-    "rem:substrate-computation",
-    "rem:p-vs-np-event-horizon",
+    "rem:aether-computation",
+    "def:computational-horizon",
+    "def:jet-horizon",
   ],
   cites: ["goedel1931", "turing1936",
     "hawking1975",

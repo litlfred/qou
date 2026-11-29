@@ -35,7 +35,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.jm_esymm_central",
     validation: "not_checked",
   },
-  uses: ["prop:frobenius-self-duality-forces-lp-dual-extraction"],
+  uses: ["prop:frobenius-self-duality-forces-lp-dual-extraction", "rem:hecke-algebra-from-braiding"],
   cites: ["murphy1992", "jucys1974", "kassel1995", "mathas1999"],
   tags: [
     "jucys-murphy",

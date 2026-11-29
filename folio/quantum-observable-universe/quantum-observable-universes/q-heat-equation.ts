@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-heat-equation",
+  defines: ["q-heat-equation"],
   title: "$q$-Heat equation",
   tags: ["q-laplacian", "heat-equation", "reeb-flow", "evolution"],
   lean: { ref: "qou:QOU.QHeatEquation",
@@ -9,7 +10,7 @@ export default definition({
   },
   uses: [
     "def:q-harmonic-form",
-    "prop:substrate-radial-coordinate",
+    "prop:aether-radial-coordinate",
   ],
   authorNotes: [
     {

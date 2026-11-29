@@ -5,12 +5,13 @@ export default theorem({
   title:
     "Unified mass formula: tower + Frobenius co-Casimir correction",
   lean: {
-    ref: "qou:QOU.BraidKnot.knot_mass_unified",
+    ref: "qou:BraidKnotOctonion.knot_mass_unified",
     validation: "not_checked",
   },
   uses: [
     "thm:frobenius-codim-universal",
     "conj:knot-factor-frobenius-pairing",
+    "prop:atomic-mass-gb-nf",
   ],
   cites: ["kassel1995"],
   tags: [

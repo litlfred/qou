@@ -4,7 +4,7 @@ y_{(3)}(q) + 2 \, y_{(2,1)}(q) + y_{(1,1,1)}(q)
 = 1
 $$
 
-This holds for every $q > 0$. $\square$
+This holds for every $q > 0$.
 
 ## Scope of the explicit choice
 
@@ -42,8 +42,8 @@ $$
 
 ## Numerical sanity check
 
-At the substrate parameter $q = q_0 \approx 1.10998$, the auxiliary function evaluates to $\sqrt{q_0} / (1 + q_0) \approx 0.499$ (distinct from the Markov parameter $q_0^3/(q_0^2+1) \approx 0.6127$), yielding $y_{(3)}(q_0) \approx 0.499$, $y_{(2,1)}(q_0) \approx 0.001$, and $y_{(1,1,1)}(q_0) \approx 0.499$, with $0.499 + 2(0.001) + 0.499 = 1.000$.
+At the aether parameter $q = q_0 \approx 1.10998$, the auxiliary function evaluates to $\sqrt{q_0} / (1 + q_0) \approx 0.499$ (distinct from the Markov parameter $q_0^3/(q_0^2+1) \approx 0.6127$), yielding $y_{(3)}(q_0) \approx 0.499$, $y_{(2,1)}(q_0) \approx 0.001$, and $y_{(1,1,1)}(q_0) \approx 0.499$, with $0.499 + 2(0.001) + 0.499 = 1.000$.
 
 By contrast, the canonical Wenzl–Markov weights at $q_0$ (for $z = q^3/(q^2+1)$) are $y_{(3)} = [4]_q/[2]_q^3 \approx 0.5054042$, $y_{(2,1)} = 1/[2]_q^2 \approx 0.2472979$, and $y_{(1^3)} = 0$, satisfying $\sum_\lambda y_\lambda d_\lambda = 1$ with $d = (1, 2, 1)$ and zero truncation residue.
 
-The difference between the auxiliary witness and the canonical Wenzl–Markov weights is concentrated on the mixed and alternating blocks: while on the symmetric block $(3)$ the auxiliary value $y_{(3)} = z(q_0) \approx 0.4993$ differs from the canonical $\approx 0.5054$ by $\approx 1.2\,\%$, on the remaining blocks the explicit choice gives $y_{(2,1)} \approx 0.0007$ against the canonical $\approx 0.2473$, and $y_{(1,1,1)} \approx 0.4993$ where the canonical weight vanishes identically. The hypothesis admits infinitely many algebraic solutions; the explicit choice witnesses its non-vacuity over $\mathbb{R}$, whereas the canonical choice supplies the unique Wenzl–Ocneanu weights of the production trace.
+The difference between the auxiliary witness and the canonical Wenzl–Markov weights is concentrated on the mixed and alternating blocks: while on the symmetric block $(3)$ the auxiliary value $y_{(3)} = z(q_0) \approx 0.4993$ differs from the canonical $\approx 0.5054$ by $\approx 1.2\,\%$, on the remaining blocks the explicit choice gives $y_{(2,1)} \approx 0.0007$ against the canonical $\approx 0.2473$, and $y_{(1,1,1)} \approx 0.4993$ where the canonical weight vanishes identically. The hypothesis admits infinitely many algebraic solutions; the explicit choice witnesses its non-vacuity over $\mathbb{R}$, whereas the canonical choice supplies the unique Wenzl–Ocneanu weights of the production trace. $\square$

@@ -35,15 +35,15 @@ algebraic object that encodes:*
    ([Frobenius universal](#thm:frobenius-codim-universal)):
    $C_{\dim_q} = \sum_{i, j} (G^{-1})_{ij} \cdot b_i \cdot b_j$
    in a non-central-idempotent basis (standard Frobenius
-   identity), with $i, j$ running over the two-row stratum only.*
+   identity), with $i, j$ running over the :refterm[two-row stratum]{#two-row-stratum} only.*
 3. *The **spectral-sequence pairing**: each $E_\infty^{p, *}$ is
    paired with $\mathrm{tr}_M$ via the Gram matrix restricted to
    the stratum — so $E_\infty^{p, *}(T_w) \to R$ is really
    $T_w \mapsto G_{T_w, *}$ projected to the stratum.*
-4. *The **knot-factor Frobenius pairing**
+4. *The **knot-factor :refterm[Frobenius pairing]{#frobenius-pairing}**
    ([knot factor Frobenius pairing](#conj:knot-factor-frobenius-pairing))
    computes $G_{\beta, \beta^*}$ for braid-mirror pairs — the
-   chirality factor $a_K$ of Term 5 is a normalised Gram-matrix
+   :refterm[chirality factor]{#frobenius-self-pairing-chirality} $a_K$ of Term 5 is a normalised Gram-matrix
    entry.*
 
 **Gram matrix in the three derived terms.**
@@ -51,7 +51,7 @@ algebraic object that encodes:*
 | term | Gram matrix role |
 |---|---|
 | Term 1 (descended) | $G_{T_w, \mathbf{1}} = \tau(T_w)$ — single matrix entry |
-| Term 2, 3 (brane tower) | $G_{\sigma_i, \sigma_i} = \tau(\sigma_i^2) = hz + 1$; pair $G_{\sigma_i \sigma_j, \sigma_j \sigma_i}$ |
+| Term 2, 3 (:refterm[brane]{#brane} tower) | $G_{\sigma_i, \sigma_i} = \tau(\sigma_i^2) = hz + 1$; pair $G_{\sigma_i \sigma_j, \sigma_j \sigma_i}$ |
 | Term 4 (Frobenius co-Casimir) | $\tau(C_{\dim_q}) = \mathrm{tr}(G^{-1} \cdot D)$ where $D_{ij} = \delta_{ij}/\dim_q$ per block basis — on the non-degenerate quotient $H_n/\mathrm{rad} \cong \mathrm{TL}_n$ ($G$ is singular on $H_n$ at $z = q^3/(q^2+1)$) |
 | Term 5 (chirality) | $a_K = G_{\beta, \beta^*} / G_{\mathbf{1}, \mathbf{1}}$ |
 | Term 6 (jet-prefix) | $G$ restricted to higher filtration strata |
@@ -59,7 +59,7 @@ algebraic object that encodes:*
 **Gram matrix for $H_3(R, q)$ over $R$.**
 
 *Basis: $\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}$.
-Markov trace on standard basis ([Markov trace factorization](#thm:markov-trace-factorization)):
+Markov trace on :refterm[standard basis]{#su2-basis} ([Markov trace factorization](#thm:markov-trace-factorization)):
 $\tau(T_w) = z^{\ell(w)}$ when the reduced word of $w$ uses each
 generator at most once, where $\ell(w)$ is the length.  So $\tau(1) = 1$, $\tau(\sigma_i) = z$,
 $\tau(\sigma_i \sigma_j) = z^2$. The naïve length rule $z^{\ell(w)}$
@@ -140,5 +140,5 @@ spectral-sequence differentials $d_r$ are encoded in the
 *So the Gram matrix is the **single algebraic object** whose
 block structure generates the entire spectral sequence and its
 mass-term identification.  Computing $G$ explicitly for $H_3(R, q)$
-([spectral-sequence H3 explicit](#conj:spectral-sequence-h3-explicit))
+([spectral-sequence H3 explicit](#prop:spectral-sequence-h3-explicit))
 is equivalent to computing all pages $E_r^{p, *}$.*

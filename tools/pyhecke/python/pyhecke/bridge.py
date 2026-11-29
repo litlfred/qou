@@ -1,4 +1,4 @@
-"""Subprocess dispatch to the Rust tools/hecke-engine/ binaries.
+"""Subprocess dispatch to the Rust crates/hecke-engine/ binaries.
 
 Keeps backward-compatible with the existing hecke_rust_bridge.py helper
 in computations/.
@@ -15,7 +15,7 @@ from typing import Optional
 
 
 def engine_dir(override: Optional[str | Path] = None) -> Path:
-    """Return the tools/hecke-engine/ directory."""
+    """Return the crates/hecke-engine/ directory (falling back to legacy tools/hecke-engine/)."""
     if override:
         return Path(override)
     env = os.environ.get("HECKE_ENGINE_DIR")
@@ -23,13 +23,13 @@ def engine_dir(override: Optional[str | Path] = None) -> Path:
         return Path(env)
 
     d = Path(__file__).resolve()
-    # walk up until a folder containing "tools/hecke-engine" is found
     for anc in d.parents:
-        cand = anc / "tools" / "hecke-engine"
-        if cand.is_dir():
-            return cand
+        for rel in (("crates", "hecke-engine"), ("tools", "hecke-engine")):
+            cand = anc.joinpath(*rel)
+            if cand.is_dir():
+                return cand
     raise FileNotFoundError(
-        "Could not locate tools/hecke-engine/. Set $HECKE_ENGINE_DIR."
+        "Could not locate crates/hecke-engine/. Set $HECKE_ENGINE_DIR."
     )
 
 
@@ -37,13 +37,26 @@ def binary_path(name: str) -> Optional[Path]:
     """Locate a compiled hecke-engine binary by name.
 
     Search order:
-      1. $HECKE_ENGINE_DIR/target/release/<name>
-      2. tools/hecke-engine/target/release/<name>
-      3. $PATH lookup (shutil.which)
+      1. $HECKE_ENGINE_DIR/target/release/<name> (when $HECKE_ENGINE_DIR is set)
+      2. $CARGO_TARGET_DIR/release/<name>
+      3. <repo-root>/target/release/<name> (Cargo workspace target)
+      4. crates/hecke-engine/target/release/<name>
+      5. $PATH lookup (shutil.which)
     """
-    release = engine_dir() / "target" / "release" / name
-    if release.is_file() and os.access(release, os.X_OK):
-        return release
+    eng = engine_dir()
+    candidates: list[Path] = []
+    if os.environ.get("HECKE_ENGINE_DIR"):
+        candidates.append(eng / "target" / "release" / name)
+    cargo_target = os.environ.get("CARGO_TARGET_DIR")
+    if cargo_target:
+        candidates.append(Path(cargo_target) / "release" / name)
+    repo_root = eng.parent.parent
+    candidates.append(repo_root / "target" / "release" / name)
+    candidates.append(eng / "target" / "release" / name)
+
+    for release in candidates:
+        if release.is_file() and os.access(release, os.X_OK):
+            return release
     which = shutil.which(name)
     if which:
         return Path(which)
@@ -60,7 +73,7 @@ def run(
     if bin_path is None:
         raise FileNotFoundError(
             f"hecke-engine binary {name!r} not found. "
-            f"Build with `cd tools/hecke-engine && cargo build --release`."
+            f"Build with `cargo build --release -p hecke-engine --bin {name}`."
         )
     cmd = [str(bin_path), *args]
     return subprocess.run(
@@ -133,11 +146,29 @@ def gram_from_rust(q: Optional[float] = None) -> dict:
     return run_json("hecke-gram", args)
 
 
+def _native_convergent() -> bool:
+    """True iff `pyhecke_native` is importable AND passes `pyhecke.gram._native_ok()`.
+
+    Prevents `bridge` from calling a pre-2026-08-15 convention-C `.so` wheel
+    after `pyhecke.gram` has already quarantined it (`_NATIVE_VERIFIED = False`).
+    """
+    if _NATIVE is None:
+        return False
+    from . import gram as _pg
+    return _pg._native_ok()
+
+
+def _default_q0() -> float:
+    """Canonical proton-pinned substrate `q_0` from `pyhecke.gram`."""
+    from . import gram as _pg
+    return float(_pg.q0)
+
+
 def gram_matrix_from_rust(q: Optional[float] = None):
     """Return just the 6×6 Gram matrix as a numpy array (Rust-computed).
 
     Dispatches in this order:
-      1. `pyhecke_native` (PyO3 in-process) — fastest, ~20ns/call.
+      1. `pyhecke_native` (PyO3 in-process, gated on `gram._native_ok()`) — ~20ns/call.
       2. `hecke-gram` subprocess — ~20ms/call (fork+exec).
       3. FileNotFoundError if neither is available.
     """
@@ -146,8 +177,8 @@ def gram_matrix_from_rust(q: Optional[float] = None):
     except ImportError as e:  # pragma: no cover
         raise ImportError("pyhecke.bridge.gram_matrix_from_rust requires numpy") from e
 
-    if _NATIVE is not None:
-        q_val = q if q is not None else 1.1099785955541805
+    if _native_convergent():
+        q_val = q if q is not None else _default_q0()
         return np.array(_NATIVE.gram_matrix(q_val))
 
     cert = gram_from_rust(q=q)
@@ -155,8 +186,8 @@ def gram_matrix_from_rust(q: Optional[float] = None):
 
 
 def gram_det_from_rust(q: Optional[float] = None) -> float:
-    """Return det(G) at `q`. Fast path via PyO3, fallback via subprocess."""
-    if _NATIVE is not None:
-        q_val = q if q is not None else 1.1099785955541805
+    """Return det(G) at `q`. Fast path via verified PyO3, fallback via subprocess."""
+    if _native_convergent():
+        q_val = q if q is not None else _default_q0()
         return float(_NATIVE.gram_determinant(q_val))
     return float(gram_from_rust(q=q)["determinant"])

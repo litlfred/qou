@@ -1,0 +1,49 @@
+19
+
+6. L'ESPACE PROJECTIF COMPLEXE DE DIMENSION 3
+Dans cette section h = iR @ su(2), g = sp(2), l’algébre de Lie de Sp(2).
+
+Lemme 6.1. I y a un seul plongement possible, à conjugaison près, de iR@su(2) dans
+sp(2), donné par la composition des plongements naturels IR — sp(1) et su(2) —> sp(1)
+et du plongement diagonal sp(1) @ sp(1) © sp(2).
+
+Démonstration. On cherche les plongements j : iR @ su(2) — sp(2). On considère la
+représentation complexe p de dimension 4 induite par la restriction de j à su(2). Elle
+commute à tout élément X de l’image de iR. Comme tout endomorphisme de sp(2), on
+peut voir X comme un endomorphisme complexe via l’inclusion sp(2) C su(4). Il est alors
+diagonalisable et son spectre est de la forme { Xi, ui, — Xi, —ui} où À, € R car quel que
+soit le vecteur propre u de X, ju est un vecteur propre pour la valeur propre opposée. Si
+À = p, c'est à dire X est la multiplication dans H? par un nombre imaginaire pur, p est
+la somme directe de deux représentations irréductibles de dimension 2, nécéssairement
+conjuguées. Cependant j n’est alors pas un plongement, son image étant isomorphe
+à su(2). Par conséquent À # y et on doit nécéssairement avoir À ou pp = 0 sinon
+p préserverait les 4 sous-espaces propres de dimension 1, c’est à dire serait triviale.
+Comme la somme des sous-espaces propres de À et —A est stable par la multiplication
+par 7, j,k, ce cas est exactement celui décrit dans l’énoncé du lemme. O
+
+Dans le cas de groupes simples, l’espace homogène obtenu est Sp(2)/S! x SU(2),
+isomorphe à CP(3).
+
+En général CP(2n—1) est isomorphe à Sp(n)/S! x Sp(n—1). En effet le groupe Sp(n)
+agit transitivement sur C?”, identifié à H”, en préservant les droites complexes et le
+groupe d’isotropie en u € CP(2n—1) de l’action induite est constitué d’endomorphismes
+qui préservent non seulement u mais ju et agissent comme S'p(n — 1) sur l’orthogonal,
+vu comme H"-1, Pour n = 2, Sp(2) ~ Spin(5) agit transitivement sur la sphère S*
+par l'intermédiaire de SO(5) et le groupe d’isotropie est l’image réciproque, par le
+revêtement à 2 feuillets 7 : Spin(5) —+ SO(5), de SO(4) ie. Spin(4). Par conséquent
+S* ~ Sp(2)/Spin(4) et on définit une fibration CP(3) — S4 par le plongement naturel
+St x Sp(1) — Sp(1) x Sp(1) ~ Spin(4). C'est en fait la fibration de l’espace de twisteurs
+de S* comme expliqué dans p45
+
+Dès lors si on décompose l’algébre de Lie de Sp(2) en sp(5) = spin(4) @ m, m est
+identifié à l’espace tangent à l’origine de $*. L'espace tangent à l’origine de CP(3) est
+lui identifié à mŒn où n est un supplémentaire de &R dans su(2) si bien que g = hOmOn,
+spin(4) étant isomorphe à su(2) & su(2).
+
+Explicitement, on note a + a*, a € H la conjugaison quaternionique (soit pour
+u,v € C, ut+ jury U— jv). On représente habituellement g = sp(2) dans l’espace des
+matrices carrées 2 x 2 à coefficients quaternioniques et on pose
+
+m={( 2 6 )leem)
+
+n=((f 9 )la=det hy ny eR)

@@ -1,9 +1,12 @@
 {
   "_comment": "This repository's CatHarness instance DECLARATION. Renamed from `harness.json` on 2026-09-26: platform main composes both filenames from the instance's own name (`instanceDeclarationFilename(name) = <name>.json`, `instanceConfigFilename(name) = <name>.config.json` in cat-harness/schemas/cat-harness.ts), and `findDeclarationFile` accepts a file ONLY when its filename stem equals its own `name` field. Stem `harness` against name `qou` failed that test -- the platform's own words for the state are 'the rename-half-done case check:instance-config already reports'. Stem `qou` now agrees. Paired with `qou.config.json` (what this instance IS); this file is WHERE its tree is.",
   "name": "qou",
+  "title": "Quantum Observable Universe",
   "description": "Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories",
   "repository": "litlfred/qou",
   "canonicalUrl": "https://litlfred.github.io/qou",
+  "iriBase": "https://litlfred.github.io/qou/",
+  "version": "0.1.0",
   "_needs_comment": "Added 2026-10-04 (bean qou-n4r9, story S1): the stack this paper folio is built on. Names only; the fetchable edge (git + ref) is authored in qou.config.json `dependencies.folioAssistant`, because a name carries no URL or version. `dependents` was removed from every directory entry: the platform retired the key on 2026-09-30 (inheritance is automatic).",
   "needs": [
     "folio-assistant-sci"
@@ -36,6 +39,14 @@
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj)."
     },
     {
+      "id": "glossary",
+      "path": "glossary/",
+      "graphTypologies": [
+        "glossary"
+      ],
+      "description": "Glossary schemes (folio-glossary/v1, SKOS). build-glossary writes paper-quantum-observable-universe.glossary.json from every block's defines[]; glossary:pot extracts its authored terms to translations/<locale>/glossary/ for translation ahead of the narrative (owner, 2026-11-28)."
+    },
+    {
       "id": "computations",
       "path": "computations/",
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
@@ -43,7 +54,26 @@
         "code",
         "computation-witness"
       ],
-      "_graphTypologies_comment": "`code` for the Python computations, and `computation-witness` for the witnesses they write (platform kind added in folio-assistant#2129, story TOOLS T1/T2, beans qou-qb6t and qou-4r5m). One directory, two graph kinds: a directory is a place to look, and the witnesses are told apart by their `.witness.json` suffix. `bun run witness:conformance` reports which witnesses meet the producer contract; it never edits one. Addressable as {{ qou.computations.<witness>.<json path> }} (#7490)."
+      "_graphTypologies_comment": "`code` for the Python computations, and `computation-witness` for the witnesses they write (platform kind added in folio-assistant#2129, story TOOLS T1/T2, beans qou-qb6t and qou-4r5m). One directory, two graph kinds: a directory is a place to look, and the witnesses are told apart by their `.witness.json` suffix. `bun run witness:conformance` reports which witnesses meet the producer contract; it never edits one. Addressable as {{ qou.computations.<witness>.<json path> }} (#7490).",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/accuracy/index.html",
+            "title": "Accuracy",
+            "writer": [
+              "scripts/generate-accuracy-scorecard.py"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "crates",
+      "path": "crates/",
+      "graphTypologies": [
+        "code"
+      ],
+      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries."
     },
     {
       "id": "tools",
@@ -51,8 +81,8 @@
       "graphTypologies": [
         "tools"
       ],
-      "description": "qou's Tool nodes: one per computation script a content block wires to a witness, generated from the block manifests by scripts/gen-producer-tools.ts (story TOOLS T5, bean qou-a3l1).",
-      "_comment": "At tool-defs/, not tools/: qou's tools/ holds its Rust and Python packages, and renaming it would touch 601 files including paper content and every producer's script hash. Owner ruling 2026-10-05, option A on bean qou-kbqy: declare the Tool graph at a new path instead. Overrides match on id, so this is the instance's `tools` graph."
+      "description": "qou's Tool nodes: one per computation script a content block wires to a witness (scripts/gen-producer-tools.ts, story TOOLS T5, bean qou-a3l1), plus one per top-level Rust crate under crates/ (scripts/gen-crate-tools.ts, owner ruling A2 2026-11-28, bean qou-crwk).",
+      "_comment": "At tool-defs/, not tools/: qou's tools/ holds its Python and multi-language wrapper packages, and renaming it would touch 601 files including paper content and every producer's script hash. Owner ruling 2026-10-05, option A on bean qou-kbqy (reaffirmed 2026-11-28, ruling A2): declare the Tool graph at tool-defs/ while Rust crates live at top-level crates/. Overrides match on id, so this is the instance's `tools` graph."
     },
     {
       "id": "processes",
@@ -72,7 +102,18 @@
         "branch": "cat/cat-harness/qa-reports",
         "keyedBy": "commit"
       },
-      "description": "What a QA process produced about this folio, published to the qa-reports branch keyed by commit and never committed (owner ruling 2026-10-04, decision 11: QA results go to the cat-harness qa-reports store). Today it holds the compute-QA verdicts, one qou-compute-qa/v1 file per gate under compute-qa/, written by scripts/compute-qa.py (TOOLS T7, bean qou-4dj1) and published by .github/workflows/compute-qa.yml. The directory is gitignored except for a .gitkeep, so it is present in every checkout and a reader never mistakes an absent directory for a clean run. Story S3, bean qou-4rhu."
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "qa/index.html",
+            "title": "QA",
+            "writer": [
+              "cat-harness-tools/scripts/qa-page-standalone.ts"
+            ]
+          }
+        ]
+      },
+      "description": "What a QA process produced about this folio, published to the qa-reports branch keyed by commit and never committed (owner ruling 2026-10-04, decision 11: QA results go to the cat-harness qa-reports store). It holds what the writers declared under `qa.writers` produce (owner decision 2026-11-24, the integrated QA page): the compute-QA verdicts, one qou-compute-qa/v1 file per gate under compute-qa/ (scripts/compute-qa.py, TOOLS T7, bean qou-4dj1), the Lean vacuity/axiom audit under lean/, and the rendered-paper record under rendering/. Published by .github/workflows/compute-qa.yml (a caller of the platform's layer-qa-publish.yml) and, after a merge, by scripts/qa-publish-local.sh. The directory is gitignored except for a .gitkeep, so it is present in every checkout and a reader never mistakes an absent directory for a clean run. Story S3, bean qou-4rhu."
     },
     {
       "id": "attestations",
@@ -106,7 +147,7 @@
         "keyedBy": "family",
         "keyFrom": "<package>-<version>-<cpython-tag>-<platform>-<source-key>, e.g. pyhecke-native-0.9.0-cp313-linux_x86_64-<12 hex>"
       },
-      "description": "Built wheels of qou's native Python extensions, today only `pyhecke-native` (not on PyPI; a maturin build takes about 2.5 min per container). One orphan branch per package, version, CPython tag, platform and source key, where the source key hashes the git trees of `tools/pyhecke-native` and `tools/hecke-engine`. Read and written by scripts/wheel-cache.sh, which keeps its git objects in a private bare repository rather than the checkout; scripts/build-pyhecke-native.sh restores before it builds by default, but seeds origin only when PYHECKE_NATIVE_PUSH=1 (and never when PYHECKE_NATIVE_NO_SEED=1), after a clean build passes its convention gate. `wheel-cache/` is where a member is mounted; nothing is tracked there. Bean qou-dgkf."
+      "description": "Built wheels of qou's native Python extensions, today only `pyhecke-native` (not on PyPI; a maturin build takes about 2.5 min per container). One orphan branch per package, version, CPython tag, platform and source key, where the source key hashes the git trees of `crates/pyhecke-native` and `crates/hecke-engine`. Read and written by scripts/wheel-cache.sh, which keeps its git objects in a private bare repository rather than the checkout; scripts/build-pyhecke-native.sh restores before it builds by default, but seeds origin only when PYHECKE_NATIVE_PUSH=1 (and never when PYHECKE_NATIVE_NO_SEED=1), after a clean build passes its convention gate. `wheel-cache/` is where a member is mounted; nothing is tracked there. Bean qou-dgkf."
     },
     {
       "id": "qou-typologies",
@@ -139,7 +180,7 @@
       "storage": {
         "branchPrefix": "cat/qou/trace-cache/",
         "keyedBy": "family",
-        "keyFrom": "<function>-<engine-key>-q<q-key>-dps<dps>, e.g. tr-m-atomic-mpfr-suffixes-<12 hex>-q<12 hex>-dps40; function is tr-m-atomic-mpfr or tr-m-atomic-mpfr-suffixes, one member per route because two routes to one exact value may round its last digits differently; engine-key hashes the git trees of tools/hecke-engine and tools/pyhecke-native (the wheel-cache source key), q-key hashes the q0 decimal string"
+        "keyFrom": "<function>-<engine-key>-q<q-key>-dps<dps>, e.g. tr-m-atomic-mpfr-suffixes-<12 hex>-q<12 hex>-dps40; function is tr-m-atomic-mpfr or tr-m-atomic-mpfr-suffixes, one member per route because two routes to one exact value may round its last digits differently; engine-key hashes the git trees of crates/hecke-engine and crates/pyhecke-native (the wheel-cache source key), q-key hashes the q0 decimal string"
       },
       "description": "Exact results of qou's native trace producers (`pyhecke_native.tr_m_atomic_mpfr` and `tr_m_atomic_mpfr_suffixes`), stored so a long probe run resumes and a re-run recomputes nothing. One orphan branch per producer function, engine source key, q0 string and dps; inside it, content-addressed JSONL shards of (n, signed word, suffix) -> the producer's exact decimal string, never a float. A dirty engine tree has no key, so a stale value is never served, and `computations/trace_cache.py` re-evaluates a sample of loaded entries against the live binary before using any. Read and written by scripts/trace-cache.sh, whose git objects live in a private bare repository; computations/trace_cache.py restores by default but seeds origin only when QOU_TRACE_CACHE_PUSH=1; a seed adds a shard on top of the tip and never forces. `trace-cache/` is where a member is mounted; nothing is tracked there. The kind is `typologies/trace-cache.json`."
     },
@@ -152,7 +193,7 @@
       "storage": {
         "branchPrefix": "cat/qou/mn-chi-cache/",
         "keyedBy": "family",
-        "keyFrom": "mn-chi-q-<engine-key>, where engine-key is the wheel-cache / trace-cache source key (git trees of tools/pyhecke-native and tools/hecke-engine)"
+        "keyFrom": "mn-chi-q-<engine-key>, where engine-key is the wheel-cache / trace-cache source key (git trees of crates/pyhecke-native and crates/hecke-engine)"
       },
       "description": "Exact values of `pyhecke_native.mn_chi_q(lambda, mu)`, the q-Murnaghan-Nakayama Hecke character table, stored so a sweep that needs a heavy table (n = 24, 27) computes each entry once. One orphan branch per engine source key; inside it, content-addressed JSONL shards of (lambda, mu) -> the producer's exact [q-degree, coefficient-string] pairs, never a float. Before 2026-11-22 this was the in-tree file computations/.derived-chi-mn-cache.json, keyed by (lambda, mu) alone, so an entry from one engine build was served to every later one. Read and written by computations/derived_chi_catalogue_mn_disk_cache.py through the shared layer (scripts/lib/branch-cache.sh, computations/_branch_cache.py); it restores by default but seeds origin only when QOU_MN_CHI_CACHE_PUSH=1. A dirty engine tree has no key and nothing is served from the store; loaded entries are re-checked against the live binary first. `mn-chi-cache/` is where a member is mounted; nothing is tracked there. The kind is `typologies/mn-chi-cache.json`."
     },
@@ -182,7 +223,44 @@
         "beans"
       ],
       "description": "The bean work-plan (beans/beans.json + beans/defs/, the layout the `beans` CLI reads through .beans.yml). Kept on its own branch, `cat/cat-harness/beans`, not on main (owner, 2026-10-10, re-confirmed 2026-11-15; issue #7642). The session-start hook installs the platform if it is absent and mounts it at `beans/` (`state:mount`); there is no read-only fallback (owner, 2026-11-15). An edit is pushed back with `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id beans`, a splice with `expect` that never forces, so a bean edit is no longer a commit in a PR.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "beans/index.html",
+            "title": "Work plan",
+            "writer": [
+              "cat-harness-tools/scripts/beans-board.ts"
+            ]
+          }
+        ]
+      },
       "_comment": "Same shape as the platform's own beans declaration (`scope: repository`, which dependents do not inherit, so qou declares its own) and as qou's fsh-guts entry above. The branch name is the owner's choice over the documented folio convention `cat/qou/beans`; the declaration names it explicitly, so no tool needs to compose it."
+    },
+    {
+      "id": "lean-docs",
+      "path": "lean/",
+      "scope": "repository",
+      "source": {
+        "kind": "branch",
+        "branch": "cat/folio-assistant-sci/lean-docs",
+        "keyedBy": "tip"
+      },
+      "graphTypologies": [
+        "lean"
+      ],
+      "description": "The rendered Lean library: the Lean knowledge-graph viewer (one thin page plus data/ shards loaded on demand) made by folio-assistant-sci's lean-kg-publish from doc-gen4's declaration data, kept on its own branch and mounted here by state:mount, never committed to main (skill lean-html-docs). scripts/build-site.sh copies the mount to _site/lean/, the route the `lean` entry below declares as its visualiser, so a site build needs no Lean toolchain.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/lean/index.html",
+            "title": "Lean (by package)",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "The Lean store: the combined render of all three packages (cat/folio-assistant-sci/lean-docs, mounted at lean/), which the per-package sub-KGs (lean, lean-ugb, lean-leitner2005) are cut from. The site does not publish the combined render; /en/lean/ is a page listing the three sub-KGs, written by scripts/site-step.sh lean; the old /lean/ addresses have no redirect (owner, 2026-11-28: localized under en/, clean break)."
+      }
     },
     {
       "id": "lean",
@@ -190,20 +268,171 @@
       "graphTypologies": [
         "lean"
       ],
-      "description": "The qou Lake package (library QOU). Its doc-gen4 render is the folio's Lean visualiser, built at publish by folio-assistant-sci (skill lean-html-docs, process lean-docs-publish) and never committed.",
+      "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
       "coverage": {
         "visualiser": [
           {
-            "ref": "_site/lean/index.html",
-            "title": "Lean",
+            "ref": "en/lean/qou/index.html",
+            "title": "Lean: QOU",
             "writer": [
-              "folio-assistant/folio-assistant-sci/adapters/paper/lean/lean-docs-build.sh",
-              "folio-assistant/folio-assistant-sci/adapters/paper/lean/lean-render.ts"
+              "scripts/site-step.sh"
             ]
           }
-        ]
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` (never committed): folio-assistant-sci lean-kg-publish --from-kg cuts this package's sub-KG out of the mounted Lean store (lean-docs, cat/folio-assistant-sci/lean-docs) with --modules the roots of its lakefile and --sibling the other packages' roots, at route en/lean/qou/, so no Lean is built for the site. It is staged before the document pages (site:document passes it as --lean-docs-index, so each block's ∀ links into its own paper's sub-KG) and moved into the site by site:lean. Ruling \"2 verso\" later adds the Verso render at verso/qou/."
       }
+    },
+    {
+      "id": "lean-ugb",
+      "path": "folio/unital-groebner-bases/lean/",
+      "graphTypologies": [
+        "lean"
+      ],
+      "description": "Lean sub-KG of the ugb Lake package (libraries UGB and UGBBlocks). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/ugb/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/lean/ugb/index.html",
+            "title": "Lean: UGB",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` (never committed): folio-assistant-sci lean-kg-publish --from-kg cuts this package's sub-KG out of the mounted Lean store (lean-docs, cat/folio-assistant-sci/lean-docs) with --modules the roots of its lakefile and --sibling the other packages' roots, at route en/lean/ugb/, so no Lean is built for the site. It is staged before the document pages (site:document passes it as --lean-docs-index, so each block's ∀ links into its own paper's sub-KG) and moved into the site by site:lean. Ruling \"2 verso\" later adds the Verso render at verso/ugb/."
+      }
+    },
+    {
+      "id": "lean-leitner2005",
+      "path": "folio/leitner2005-formal-groups/lean/",
+      "graphTypologies": [
+        "lean"
+      ],
+      "description": "Lean sub-KG of the leitner2005 Lake package (libraries Leitner2005 and Leitner2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/leitner2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/lean/leitner2005/index.html",
+            "title": "Lean: Leitner2005",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` (never committed): folio-assistant-sci lean-kg-publish --from-kg cuts this package's sub-KG out of the mounted Lean store (lean-docs, cat/folio-assistant-sci/lean-docs) with --modules the roots of its lakefile and --sibling the other packages' roots, at route en/lean/leitner2005/, so no Lean is built for the site. It is staged before the document pages (site:document passes it as --lean-docs-index, so each block's ∀ links into its own paper's sub-KG) and moved into the site by site:lean. Ruling \"2 verso\" later adds the Verso render at verso/leitner2005/."
+      }
+    },
+    {
+      "id": "translation-sources",
+      "path": "translations/",
+      "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
+      "graphTypologies": [
+        "translation-sources"
+      ]
     }
   ],
+  "moves": [
+    {
+      "from": "tools/hecke-engine",
+      "to": "crates/hecke-engine",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    },
+    {
+      "from": "tools/pyhecke-native",
+      "to": "crates/pyhecke-native",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    },
+    {
+      "from": "tools/borromean-recurrence-crt",
+      "to": "crates/borromean-recurrence-crt",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    },
+    {
+      "from": "tools/hecke-engine-c",
+      "to": "crates/hecke-engine-c",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    },
+    {
+      "from": "tools/hecke-engine-node",
+      "to": "crates/hecke-engine-node",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    },
+    {
+      "from": "tools/hecke-engine-wasm",
+      "to": "crates/hecke-engine-wasm",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    },
+    {
+      "from": "tools/hecke-engine-jvm",
+      "to": "crates/hecke-engine-jvm",
+      "until": "2027-06-30",
+      "because": "2026-11-28 crates/ workspace migration (ruling A2, bean qou-crwk)"
+    }
+  ],
+  "qa": {
+    "writers": [
+      {
+        "id": "accuracy-scorecard",
+        "axis": "domain",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" accuracy",
+        "writes": [
+          "compute-qa/accuracy-scorecard.json"
+        ],
+        "title": "Accuracy against measurement",
+        "because": "ACCURACY.md set against CODATA, PDG and AME2020: the comparison boundary where the model's physical claims are made."
+      },
+      {
+        "id": "compute-qa",
+        "axis": "compute",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" compute",
+        "writes": [
+          "compute-qa/**"
+        ],
+        "title": "Compute gates"
+      },
+      {
+        "id": "lean-vacuity-axiom-audit",
+        "axis": "lean",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" lean",
+        "writes": [
+          "lean/**"
+        ],
+        "title": "Lean vacuity and axiom audit"
+      },
+      {
+        "id": "lean-build",
+        "axis": "lean",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" lean-build",
+        "writes": [
+          "lean/lean-build.json"
+        ],
+        "title": "Lean modules that do not build",
+        "because": "The rendered Lean library badges a module that failed to build; this row counts them, so a broken module is a red QA result rather than an empty page."
+      },
+      {
+        "id": "paper-render-qa",
+        "axis": "rendering",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" rendering",
+        "writes": [
+          "rendering/**"
+        ],
+        "title": "Rendered paper"
+      }
+    ],
+    "axes": [
+      "rendering",
+      "lean",
+      "compute",
+      "domain",
+      "kg"
+    ]
+  },
+  "_qa_comment": "The integrated QA page (cat-harness-tools scripts/qa-page.ts, schemas/sdlc/qa-axis.ts) draws one section per axis from what the writers above publish to the qa-reports branch. Each `run` is executed from the index checkout by layer-qa-publish.yml (INSTANCE=qou, QA_HOME=qou/test/results) and from qou's root by scripts/qa-publish-local.sh; scripts/qa-writer.sh resolves both. Owner decision 2026-11-24 (\"4y\").",
   "_platform_scope_comment": "LOAD-BEARING since 2026-10-04: the pin moved to 26c5d37b9 (platform main), which reads this file through readDeclaration. The 2026-09-26 note that it was inert applied to the old pin df28d02."
 }

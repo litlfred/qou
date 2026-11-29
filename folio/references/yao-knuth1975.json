@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yao-knuth1975",
+  "type": "article-journal",
+  "title": "Analysis of the subtractive algorithm for greatest common divisors",
+  "author": [
+    {
+      "family": "Yao",
+      "given": "Andrew C."
+    },
+    {
+      "family": "Knuth",
+      "given": "Donald E."
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences",
+  "volume": "72",
+  "issue": "12",
+  "page": "4720-4722",
+  "issued": {
+    "date-parts": [
+      [
+        1975,
+        12
+      ]
+    ]
+  },
+  "DOI": "10.1073/pnas.72.12.4720",
+  "URL": "https://doi.org/10.1073/pnas.72.12.4720",
+  "note": "Proc. Natl. Acad. Sci. USA 72 (1975), no. 12, 4720-4722. Proves that the average sum of continued-fraction partial quotients Sigma_CF(a/N) equals (6/pi^2)*(ln N)^2 + O(ln N (ln ln N)^2), which combined with Zagier-Bettin-Drappeau reciprocity yields the leading (3*Vol(4_1)/pi^3)*(ln N)^2 asymptotic for the absolute logarithmic Weil height h_Weil(J_N(4_1)). Verified via Crossref API (2026-11-28)."
+}

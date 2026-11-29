@@ -32,6 +32,7 @@ export default chapter({
       blocks: [
         "rigid-monoidal-intro",
         "snake-identity",
+        "snake-identity-remark",
         "rigid-monoidal-category",
         "monoidal-justification",
         "rigid-monoidal-vect",
@@ -43,6 +44,7 @@ export default chapter({
       label: "sec:quantum-universe",
       blocks: [
         "quantum-universe-intro",
+        "frobenius-hopf-substrate",
         "quantum-universe",
         // Light-touch physical motivation for each axiom, and the
         // foreshadow of ch:knots-particles-confinement §1 (the braiding's
@@ -72,11 +74,16 @@ export default chapter({
         "higher-forms-su2",
         "fundamental-object-explication",
         "fundamental-object",
+        "fundamental-object-remark",
+        "fundamental-object-su2",
         "tannaka-dual",
+        "tannaka-dual-remark",
+        "tannaka-dual-su2",
         "simple-objects-V",
         "unit-simplicity",
         "hochschild-homology",
         "grothendieck-group-of-a-qou",
+        "grothendieck-group-of-a-qou-remark",
         "chern-character",
       ],
     }),
@@ -90,6 +97,7 @@ export default chapter({
         "frobenius-relation-proof",
         "frobenius-relation-su2",
         "involutive-structure",
+        "involutive-structure-example",
         "positive-definite-dagger",
         "positive-definite-dagger-proof",
         "positive-dagger-su2",
@@ -105,6 +113,7 @@ export default chapter({
       blocks: [
         "qu-structures-intro",
         "categorical-connection",
+        "categorical-connection-remark",
         "categorical-connection-exists",
         "categorical-connection-exists-proof",
         "categorical-connection-unique",
@@ -112,6 +121,7 @@ export default chapter({
         "categorical-connection-su2",
         "categorical-jet",
         "categorical-hodge-star",
+        "categorical-hodge-star-remark",
         "categorical-hodge-star-exists",
         "categorical-hodge-star-exists-proof",
         "categorical-hodge-star-unique",

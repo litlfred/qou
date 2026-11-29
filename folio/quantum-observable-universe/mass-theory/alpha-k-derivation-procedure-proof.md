@@ -6,12 +6,12 @@ generic $q$, so the $\chi$-matrix is invertible — the system has a
 unique solution.  $\square$
 
 **Closed-form available via Wenzl-bridge.**
-*By [prop:y-lambda-closed-form-wenzl-bridge](#prop:y-lambda-closed-form-wenzl-bridge),
+*By [Wenzl's hook-content closed form for $y_\lambda$](#prop:y-lambda-closed-form-wenzl-bridge),
 $y_\lambda(q)$ has the explicit q-rational expression
 $y_\lambda = s_{\lambda, r}(Q) / \sum_\mu d_\mu s_{\mu, r}(Q)$ with
 $Q = q^2$ and $r = 2$ ($X = Q^2 = q^4$), in
 $O(p(n) \cdot \max\text{hooks})$ time.  The recipe is detailed in
-[prop:y-lambda-recipe-from-partition](#prop:y-lambda-recipe-from-partition).
+[the partition-to-$y_\lambda(q)$ rational recipe](#prop:y-lambda-recipe-from-partition).
 The 4-step linear-system algorithm below remains valid as an
 alternative derivation, and was historically the first method used in
 this paper.*
@@ -36,7 +36,7 @@ this paper.*
 **Stratum prefactors $\alpha_k$ at depth $k$.**
 *Once $\{y_\lambda\}$ is known, the depth-$k$ stratum prefactor in
 the unified mass formula
-([unified mass formula](#prop:unified-curvature-rank-mass-formula))
+([unified mass formula](#conj:unified-curvature-rank-mass-formula))
 is the Markov-pairing of $\mathrm{tr}_M$ with a chosen $E_\infty^{0,
 0}$-page representative $r_k$ of the depth-$k$ class:*
 
@@ -51,7 +51,7 @@ $$
 *with $\Lambda_k$ the depth-$k$ stratum
 (enumeration).  The
 representatives $r_k$ at $H_3(R, q)$ are explicitly identified in
-([H_3 explicit](#conj:spectral-sequence-h3-explicit)); analogues
+([H_3 explicit](#prop:spectral-sequence-h3-explicit)); analogues
 for $H_n(R, q)$ at $n \geq 4$ follow the same pattern (depth-$k$
 reduced word of length $\geq k$).*
 
@@ -60,7 +60,7 @@ reduced word of length $\geq k$).*
 *Jones–Markov weights $y_\lambda$ for $n \in \{2, 3, \ldots, 12\}$
 are tabulated by the formal derivation.  Each table records:*
 
-- *partition $\lambda \vdash n$ and curvature-rank
+- *partition $\lambda \vdash n$ and :refterm[curvature-rank]{#curvature-rank}
   $\mathrm{depth}(\lambda)$;*
 - *Jones–Markov weight $y_\lambda$: at $z = q^{3}/(q^{2}+1)$ it vanishes on
   every shape with three or more rows and equals
@@ -83,7 +83,7 @@ $$
 $$
 
 *Solution
-([H_3 explicit](#conj:spectral-sequence-h3-explicit)):
+([H_3 explicit](#prop:spectral-sequence-h3-explicit)):
 $y_{(3)}, y_{(2,1)}, y_{(1,1,1)}$ are explicit $q$-rational
 expressions.  The depth-$k$ prefactors are*
 
@@ -151,7 +151,7 @@ a compiled kernel for higher-$n$ probes).
 | $n$ | $p(n)$ | $y_\lambda$ witness | $\alpha_k$ closed form |
 |---|---|---|---|
 | $2$ | $2$ | available | trivial: $\alpha_0 = 1$, $\alpha_1$ from singlet |
-| $3$ | $3$ | available | done: $\alpha_0, \alpha_1, \alpha_2, \alpha_3$ ([H_3 explicit](#conj:spectral-sequence-h3-explicit)) |
+| $3$ | $3$ | available | done: $\alpha_0, \alpha_1, \alpha_2, \alpha_3$ ([H_3 explicit](#prop:spectral-sequence-h3-explicit)) |
 | $4$ — $12$ | $5$ — $77$ | available | $\alpha_k$ pending: requires depth-$k$ representatives $r_k$ at each $n$ |
 
 *Per-$n$ $\alpha_k$ derivation reduces to: (i) selecting depth-$k$
@@ -160,4 +160,4 @@ Markov pairing $\langle \mathrm{tr}_M, r_k \rangle$ via the
 witnessed $y_\lambda$.  Step (i) is the open work; step (ii) is
 mechanical once (i) is fixed.*
 
-Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the Quantum Observable Universe.
+Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the :refterm[Quantum Observable Universe]{#quantum-observable-universe}.

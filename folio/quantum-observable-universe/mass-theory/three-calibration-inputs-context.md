@@ -1,8 +1,8 @@
 | ID | Canonical observable | canonical proxy | What it fixes | DOF of $H^1 = 2W$ |
 |----|-----------|-------------|--------------|-------------------|
-| **CAL-1** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | electron mass (Penning trap) | the dimensional unit | $W$-plane scale |
-| **CAL-2** | $P_{\mathrm{skew}}^{\beta}$ (neutron $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | substrate $q_0$ | $W$-plane modulus |
-| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | meson scale | orthogonal class |
+| **CAL-1** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | :refterm[electron]{#electron-knot} mass (Penning trap) | the dimensional unit | $W$-plane scale |
+| **CAL-2** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
+| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
 
 All three are the three real degrees of freedom of the single $H^1 = 2W$
 (rank-2 $W$-plane scale + modulus, plus one orthogonal class: $2+1=3$),
@@ -15,10 +15,11 @@ are read off their most precisely measured **proxies** — the masses
 $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
 (dimensionless) modulus $q_0$ is pinned by the ratio $m_\mu/m_\mathfrak{e}$
-— the most precise anchor for CAL-2.
+— the ideal proxy for CAL-2. The computed values take the numerical pin on
+the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead
+([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
 
-$\mathfrak{Q}_\beta$ is the **measured proxy for CAL-2** ($P_{\mathrm{skew}}^{\beta}$),
-the bar-odd $\sinh$ partner of the bar-even $\cosh$ meson scale $m_\pi$;
+$\mathfrak{Q}_\beta$ is the **measured proxy for CAL-2** ($P_{\mathrm{skew}}^{\beta}$);
 it is **not** a fourth calibration. Because the modulus is overdetermined,
 $\mathfrak{Q}_\beta$ and the lepton ratio $m_\mu/m_\mathfrak{e}$ are
 alternative handles on the *same* CAL-2 — whichever is used to pin $q_0$,
@@ -69,7 +70,7 @@ The framework forbids:
   $\{2, 8, 20, 28, 50, 82, 126\}$ asserted as data; they must be
   derived from Bring's surface period structure or the BB / LR
   homological framework).
-- *A second pinning of $q_0$*. The substrate uncertainty floor
+- *A second pinning of $q_0$*. The aether uncertainty floor
   $\delta q_0$ propagated from CODATA $m_\mu/m_e$ is a CAL-2 cross-check;
   it may not be supplemented by independent fits to $m_e$, $m_\mu$,
   $m_\tau$, or any other mass.
@@ -103,7 +104,7 @@ characters of $H_3(R, q)$, which are the three cohomology classes
 that survive the on-shell / gauge-invariance quotient. The
 framework is rigid in this sense: increasing or decreasing the
 number of calibrations would require deforming the categorical
-substrate to a different on-shell quotient, which would no longer
+aether to a different on-shell quotient, which would no longer
 satisfy the QOU axioms.
 
 ## Comparison with the Standard Model

@@ -1,4 +1,4 @@
-Let $\mathcal{S}$ denote Bring's surface ([Bring's surface](#def:brings-surface)). Let $q\in\mathbb{C}$ with $0<\lvert q\rvert\le 1$, and set $r=-\ln\lvert q\rvert$ so that $\lvert q\rvert=e^{-r}$. Write $\mathbf{i},\mathbf{j},\mathbf{k}$ for the standard basis of $\mathrm{Im}\mathbb{H}$. Using the Lusztig $q$-exponential and $q$-logarithm,
+Let $\mathcal{S}$ denote Bring's surface ([Bring's surface](#def:brings-surface)). Let $q\in\mathbb{C}$ with $0<\lvert q\rvert\le 1$, and set $r=-\ln\lvert q\rvert$ so that $\lvert q\rvert=e^{-r}$. Write $\mathbf{i},\mathbf{j},\mathbf{k}$ for the :refterm[standard basis]{#su2-basis} of $\mathrm{Im}\mathbb{H}$. Using the Lusztig $q$-exponential and $q$-logarithm,
 
 ```tex
 \begin{equation}\label{eq:q-exp}
@@ -8,7 +8,7 @@ Let $\mathcal{S}$ denote Bring's surface ([Bring's surface](#def:brings-surface)
 \end{equation}
 ```
 
-define the **quaternionic spectral resolvents** $\omega_k\colon\mathcal{S}\to J^\infty E$ by
+define the **:defterm[quaternionic spectral resolvents]{#quaternionic-spectral-resolvents}** $\omega_k\colon\mathcal{S}\to J^\infty E$ by
 
 ```tex
 \begin{align}
@@ -36,5 +36,3 @@ define the **quaternionic spectral resolvents** $\omega_k\colon\mathcal{S}\to J^
     \label{eq:omega-3}
 \end{align}
 ```
-
-By the first power sum, $\omega_0=0$ in the balanced state. The remaining coordinates embed $\mathcal{S}$ into the infinite jet shell $J^\infty E$ ([jet shell](#rem:jet-shell)).

@@ -6,6 +6,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:q-momentum",
+  defines: ["q-momentum"],
   title: "$q$-Momentum from the braid writhe",
   tags: [
     "momentum",
@@ -16,7 +17,7 @@ export default definition({
     "crossing",
     "kinematic",
   ],
-  lean: { ref: "qou:QOU.Archimedean.QMomentum",
+  lean: { ref: "qou:QOU.MassTheory.QMomentum",
     validation: "not_checked",
   },
   uses: [],

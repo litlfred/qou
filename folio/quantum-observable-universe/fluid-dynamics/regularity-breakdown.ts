@@ -9,7 +9,8 @@ export default conjecture({
     "prop:q-turbulence-spectrum",
     "rem:hamilton-jacobi-phase",
     "def:leray-profile",
-    "def:substrate-parameter",
+    "def:aether-parameter",
+    "def:qns-unit-layers",
   ],
   cites: [
     "leray1934",
@@ -23,13 +24,18 @@ export default conjecture({
   tags: [
     "tier:famous",
     "navier-stokes",
-    "millennium-problem",
     "regularity",
     "critical-exponent",
     "blowup",
     "discretely-self-similar",
   ],
   authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-11-27",
+      body: "Owner ruling (Carl): Part A's data are held fixed in the substrate layer. Data fixed in the physical layer satisfy Part A with exponent 2 by the unit conversion alone (`physical_layer_conversion_diverges`). Over the weakened `QNsWellposednessContext` (modal balance with a free transfer term) Part A is trivially satisfiable (`partA_trivial_over_weakened_class`), so a Lean carrier for Part A needs a modal model of the actual nonlinearity; it is not encoded yet.",
+      see: "docs/audits/2026-11-27-qns-part-a-enstrophy-order-parameter.md",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",
@@ -58,7 +64,7 @@ export default conjecture({
       kind: "refined-framing",
       date: "2026-11-21",
       body:
-        "Restated on owner instruction (issue #8864; owner chose 'Full restatement plus Lean'). The conjecture is split into Part A (the $q$-family: $\\Omega(q) \\to \\infty$ as $q \\to 1^+$) and Part B (a classical backward discretely self-similar Navier--Stokes solution). Removed: the period 'set by the root-of-unity scaling $\\lambda_\\kappa$' ($q_\\kappa = e^{i\\pi/\\kappa}$ is a root of unity, Lean `qKappa_is_root_of_unity`); the vortex-sheet clause $d_H = 2$ (Chae--Wolf: one singular point; also contradicted `conj:ns-counterexample`); the 'QOU dictates a phase transition' sentence (an analogy, not derived); the explicit limit $\\varepsilon_k^{-1/3}$ in obstruction 3 (it did not match `prop:q-turbulence-spectrum`); and the Clay reframing as the limit $q \\to 1$ (that endpoint is Euler, since $\\nu_q \\to 0$). Enstrophy blow-up is now derived from Part B (Lean `RegularityBreakdown.enstrophy_blowup`). Part B is restricted to the class that survives Nečas--Růžička--Šverák, Tsai, Seregin and Chae: $|V| \\sim |y|^{-1}$, not in $L^3$. Lean backing: `QOU/FluidDynamics/DSSObstructions.lean`.",
+        "Restated on owner instruction (issue #8864; owner chose 'Full restatement plus Lean'). The conjecture is split into Part A (the $q$-family: $\\Omega(q) \\to \\infty$ as $q \\to 1^+$) and Part B (a classical backward discretely self-similar Navier--Stokes solution). Removed: the period 'set by the root-of-unity scaling $\\lambda_\\kappa$' ($q_\\kappa = e^{i\\pi/\\kappa}$ is a root of unity, Lean `qKappa_is_root_of_unity`); the vortex-sheet clause $d_H = 2$ (Chae--Wolf: one singular point; also contradicted `conj:ns-counterexample`); the 'QOU dictates a phase transition' sentence (an analogy, not derived); the explicit limit $\\varepsilon_k^{-1/3}$ in obstruction 3 (it did not match `prop:q-turbulence-spectrum`); and the Clay reframing as the limit $q \\to 1$ (that endpoint is Euler, since $\\nu_q \\to 0$). Enstrophy blow-up is now derived from Part B (Lean `RegularityBreakdown.enstrophy_blowup`). Part B is restricted to the class that survives Nečas--Růžička--Šverák, Tsai, Seregin and Chae: $|V| \\sim |y|^{-1}$, not in $L^3$. Lean backing: `QOU/Transcendental/FluidDynamics/DSSObstructions.lean`.",
     },
     {
       kind: "note",

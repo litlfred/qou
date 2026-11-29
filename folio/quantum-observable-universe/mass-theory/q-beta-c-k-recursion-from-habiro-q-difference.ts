@@ -14,6 +14,10 @@ export default proposition({
     "prop:alpha-em-habiro-bar-involution",
     "rem:markov-trace-inductive-limit",
   ],
+  proofs: [
+    "prf:q-bessel-c-k-recurrence-cfinite",
+    "prf:q-bessel-second-order-qdifference",
+  ],
   cites: ["jones1987", "wenzl1988", "habiro2004", "koelink1994", "garoufalidis-le-2005"],
   computation: {
     engine: "sympy",

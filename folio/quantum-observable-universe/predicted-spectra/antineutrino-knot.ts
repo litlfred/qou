@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:antineutrino-knot",
+  defines: ["antineutrino-knot"],
   title: "Antineutrino as mirror unknot $T_{1,0}^{\\sigma}$",
   tags: [
     "antineutrino",

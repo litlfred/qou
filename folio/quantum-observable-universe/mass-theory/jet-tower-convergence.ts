@@ -7,6 +7,6 @@ export default proposition({
   lean: { ref: "qou:QOU.MassEndomorphism.jet_tower_tail_bound",
     validation: "not_checked",
   },
-  uses: ["prop:confinement-sdp"],
+  uses: ["prop:confinement-sdp", "prop:mass-endomorphism-tower"],
   cites: ["leitner2026"],
 });

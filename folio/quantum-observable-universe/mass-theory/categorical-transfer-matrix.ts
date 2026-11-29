@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-transfer-matrix",
+  defines: ["categorical-transfer-matrix"],
   lean: { ref: "qou:QOU.CategoricalTransferMatrix", validation: "not_checked" },
   title: "Categorical transfer matrix",
   tags: [

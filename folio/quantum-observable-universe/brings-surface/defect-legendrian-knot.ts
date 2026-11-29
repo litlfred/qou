@@ -11,6 +11,7 @@ export default conjecture({
     "def:categorical-reeb-derivation",
   ],
   tags: ["legendrian", "knot", "contact-geometry", "torsion-leaf"],
+  cites: ["geiges2008"],
   authorNotes: [
     {
       kind: "status",

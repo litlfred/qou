@@ -3,7 +3,7 @@ quantum mechanics \cite{thooft2016} introduces the notion of a
 **beable algebra** $\mathcal{A}_{\mathrm{beable}}$ — a maximal
 commuting subalgebra of observables whose simultaneous eigenstates
 constitute the ontological basis of the underlying deterministic
-substrate. The framework's observable subcategory
+:refterm[aether]{#aether}. The framework's :refterm[observable subcategory]{#observable-subcategory}
 $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$
  realises
 this notion structurally, with the following dictionary:
@@ -13,8 +13,8 @@ this notion structurally, with the following dictionary:
 | beable algebra $\mathcal{A}_{\mathrm{beable}}$ | degree-$0$ algebra $\Gamma(\mathcal{S}, A_0)$ |
 | ontological basis | simultaneous eigenstates of the algebra $\Gamma(\mathcal{S}, A_0)$ |
 | "elements of reality" | degree-$0$ observables  |
-| beable axiom (maximal commuting) | non-degeneracy of the Frobenius pairing on $A_0$ |
-| epistemological / templated states | degree-$> 0$ floors of the brane tower |
+| beable axiom (maximal commuting) | non-degeneracy of the :refterm[Frobenius pairing]{#frobenius-pairing} on $A_0$ |
+| epistemological / templated states | degree-$> 0$ floors of the :refterm[brane]{#brane} tower |
 
 **Structural vs. axiomatic.**
 't Hooft posits the beable algebra as an additional axiom — one

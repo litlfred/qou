@@ -5,6 +5,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:spectator-normalization",
+  defines: ["spectator-normalization"],
   title:
     "Spectator normalization factor",
   tags: [
@@ -13,7 +14,7 @@ export default definition({
     "fermionic",
     "factorization",
   ],
-  lean: { ref: "qou:QOU.ParticleInteractions.SpectatorNormalization",
+  lean: { ref: "qou:QOU.Confinement.SpectatorNormalization",
     validation: "not_checked",
   },
   uses: [

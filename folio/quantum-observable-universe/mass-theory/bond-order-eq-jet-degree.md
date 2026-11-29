@@ -1,4 +1,4 @@
-Let $\mathcal{B}_K$ be the canonical atomic braid of a nucleus with $A$
+Let $\mathcal{B}_K$ be the canonical :refterm[atomic braid]{#atomic-braid} of a :refterm[nucleus]{#stable-nucleus} with $A$
 nucleons — each nucleon a $3$-strand block, assembled by
 the canonical atomic braid word — and equip $H_{3A}(q)$ with the Gröbner--Shirshov
 filtration by Coxeter length $\ell(w)$
@@ -24,4 +24,4 @@ The obligation-(C) identification, the exhaustiveness of the cluster
 decomposition, and the physical framing are collected in
 [the bond-order context](#rem:bond-order-eq-jet-degree-context).
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

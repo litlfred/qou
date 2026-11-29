@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
@@ -13,7 +13,7 @@
   ],
   "label": "prf:wigner-coefficient-derivation",
   "kind": "proof",
-  "title": "Proof of wigner coefficient derivation",
+  "title": "Proof of Wigner coefficient $[5]_q! \\cdot m_e$ from Frobenius reciprocity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-derivation"
   ],

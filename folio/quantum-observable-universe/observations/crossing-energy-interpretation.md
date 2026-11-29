@@ -1,4 +1,4 @@
-The [decomposition](#prop:crossing-energy-decomposition) separates crossing energy into two channels.
+The [decomposition](#prop:crossing-energy-decomposition) separates :refterm[crossing energy]{#crossing-energy} into two channels.
 
 **Channel identification.**
 
@@ -29,7 +29,7 @@ $$
   \frac{E_{\mathrm{asym}}}{E_{\mathrm{sym}}} = \tanh(\ln q_0) \approx 0.104.
 $$
 
-The antisymmetric channel carries roughly $10\%$ of the symmetric channel's magnitude. This is a ratio of the two channel weights at the substrate anchor, not a running coupling ratio: no renormalisation scale is attached to it, and it should not be read as a value of $\alpha / \alpha_s$, which varies over the accessible energy range. The electromagnetic coupling proper is obtained from the antisymmetric eigenvalue by the [EM coupling projection](#prop:em-coupling-projection).
+The antisymmetric channel carries roughly $10\%$ of the symmetric channel's magnitude. This is a ratio of the two channel weights at the :refterm[aether]{#aether} anchor, not a running coupling ratio: no renormalisation scale is attached to it, and it should not be read as a value of $\alpha / \alpha_s$, which varies over the accessible energy range. The electromagnetic coupling proper is obtained from the antisymmetric eigenvalue by the [EM coupling projection](#prop:em-coupling-projection).
 
 **Crossing energy table** for a particle with $n_c$ positive crossings:
 
@@ -41,4 +41,4 @@ The antisymmetric channel carries roughly $10\%$ of the symmetric channel's magn
 | Pair net energy | $n_c(q - q^{-1})$ | $3(q - q^{-1})$ | $0.630$ |
 | Channel ratio | $\tanh(\ln q)$ | $\tanh(\ln q)$ | $0.104$ |
 
-By [Hopf stability](#prop:torus-hopf-stability), $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. The strong symmetric channel dominates the Coulomb antisymmetric channel, ensuring proton stability.
+By [Hopf stability](#prop:torus-hopf-stability), $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. The strong symmetric channel dominates the Coulomb antisymmetric channel, ensuring :refterm[proton]{#categorical-proton} stability.

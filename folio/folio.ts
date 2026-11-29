@@ -17,7 +17,7 @@ export default folio({
       // as text and cannot follow an import; an import made the README fall back
       // to the directory name (S3, bean qou-4rhu). It read "Quantum Observable
       // Universe" until 2026-10-05, the same drift identity.ts was made to end.
-      title: "On the Mechanics of Quantum Observable Universes",
+      title: "The Mechanics and Elements of Quantum Observable Universes",
       description:
         "A framework for quantum physics via rigid monoidal categories, " +
         "higher-form symmetries, and observable algebras.",
@@ -25,15 +25,16 @@ export default folio({
       url: "/viewer/#/view/quantum-observable-universe",
     }),
     paperRef({
-      dir: "bach2013-double-slit",
-      title: "Controlled Double-Slit Electron Diffraction",
+      dir: "speculative-open-problems",
+      title:
+        "Speculative Formulations of Classical Open Problems in the Quantum Observable Universe",
       description:
-        "Full realization of Feynman's double-slit thought experiment: " +
-        "controlled single/double slit electron diffraction with " +
-        "single-electron buildup (6235 events). Benchmark dataset for " +
-        "the QOU two-mode scattering prediction.",
-      tags: ["experimental", "double-slit", "electron-diffraction", "imported"],
-      url: "/viewer/#/view/bach2013-double-slit",
+        "Speculative categorical, skein-theoretic, and surreal-number " +
+        "formulations of the Yang--Mills, Riemann, Birch--Swinnerton-Dyer, " +
+        "P versus NP, and Collatz problems, separated from the proved algebra " +
+        "of the Quantum Observable Universe.",
+      tags: ["conjectures", "open-problems", "speculative", "category-theory"],
+      url: "/viewer/#/view/speculative-open-problems",
     }),
     paperRef({
       dir: "unital-groebner-bases",
@@ -45,14 +46,14 @@ export default folio({
       url: "/viewer/#/view/unital-groebner-bases",
     }),
     paperRef({
-      dir: "fred2005-formal-groups",
-      title: "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
+      dir: "leitner2005-formal-groups",
+      title: "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
       description:
-        "Skew-Poisson integration on formal groups over Z_p: " +
-        "lifts commutative formal groups to non-commutative ones via " +
-        "Gröbner-Shirshov deformation and strong multiplicativity.",
+        "F. C. Leitner's 2005 thesis, chapter by chapter with errata: " +
+        "a 1-geometric formal group in characteristic p is the weak " +
+        "deformation of a commutative one by a skewed-Poisson structure.",
       tags: ["formal-groups", "skew-poisson", "formalization"],
-      url: "/viewer/#/view/fred2005-formal-groups",
+      url: "/viewer/#/view/leitner2005-formal-groups",
     }),
     paperRef({
       dir: "visualizer",

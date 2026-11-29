@@ -10,3 +10,5 @@ $$
 $$
 
 Here $\mathrm{Ric}_{g_\varTheta}$ denotes the Tanaka–Webster Ricci curvature and $T^{(q)}$ denotes a $q$-weighted stress-energy $2$-tensor on $H$. Both are coordinate-free objects.
+
+**The weight $q(p)$.** The [$q$-weighted curvature–Levi functional](#def:q-yang-mills-levi) couples the :refterm[instanton]{#categorical-instanton} energy to the :refterm[aether]{#aether} by weighting the horizontal self-dual curvature by the local Levi-form magnitude $q(p)$. Regions where $F_A^+$ overlaps the Levi form $L_\varTheta$ contribute more strongly.

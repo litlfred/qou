@@ -17,9 +17,7 @@ $$
 ### canonical witness (50-digit precision)
 
 Computed via `exact algebraic structures.polylog` at `mp.dps = 50` (formalism
-the canonical formalism,
-computation record
-[GB-depth period on Bring for the figure-eight](https://github.com/litlfred/qou/blob/main/computations/gb-depth-period-bring-fig8.witness.json)):
+the canonical formalism):
 
 $$
   2\,\mathrm{Cl}_2(\pi/3)
@@ -58,7 +56,7 @@ the paper are consistent with the depth-2 reading:
 - The $\pi$ in $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and the
   $\pi$ in the Bring zero-mode $\alpha_{EM}$ correction
   $2g/(4\pi(g-1))|_{g=4} = 2/(3\pi)$ share a single provenance — the
-  unique archimedean shadow of pentagon-coherent substrate data on
+  unique archimedean shadow of pentagon-coherent aether data on
   Bring's surface (cf.
   [Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy](#rem:figure-8-archimedean-illustration)).
 - Both factor through the Bloch–Wigner dilogarithm at a Bring shape

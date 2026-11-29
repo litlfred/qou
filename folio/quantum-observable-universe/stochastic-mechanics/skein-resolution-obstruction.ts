@@ -11,6 +11,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:skein-resolution-obstruction",
+  defines: ["skein-resolution-obstruction"],
   title:
     "Skein resolution obstruction $\\kappa_c^{\\mathrm{comp}}(L, q)$",
   tags: [
@@ -22,7 +23,7 @@ export default definition({
     "q-dependent",
     "cohomology",
   ],
-  lean: { ref: "qou:QOU.SkeinResolutionObstruction",
+  lean: { ref: "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction",
     validation: "not_checked",
   },
   // Detangler forward-ref demote (bean foxn): def:computational-horizon

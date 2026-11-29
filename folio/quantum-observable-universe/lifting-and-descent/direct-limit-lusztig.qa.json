@@ -35,7 +35,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "bib-cite-resolves": [
@@ -130,7 +130,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-false-claim": [
@@ -188,7 +188,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-vacuous": [
@@ -246,7 +246,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-circular": [
@@ -304,7 +304,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-overclaim": [
@@ -362,7 +362,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-hidden-dof": [
@@ -420,7 +420,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-non-sequitur": [
@@ -478,7 +478,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -536,7 +536,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-citation-misuse": [
@@ -594,7 +594,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-definitional-ambiguity": [
@@ -652,7 +652,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-empirical-fragility": [
@@ -710,7 +710,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-physical-implausibility": [
@@ -768,7 +768,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-reproducibility": [
@@ -826,7 +826,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "da-referee-verdict": [
@@ -884,7 +884,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "expo-milnor-clarity": [
@@ -914,7 +914,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "milnor-brevity": [
@@ -957,7 +957,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "voice-status-leak": [
@@ -1337,7 +1337,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "voice-title-scholarly": [
@@ -1437,7 +1437,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "voice-author-notes-pollution": [
@@ -1678,7 +1678,7 @@
         "reviewed_at": "2026-08-09T16:53:02.544Z",
         "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.md:1 — root-of-unity construction used without explicit regime declaration — We explicitly realise the algebra $\\mathcal{A}_\\infty$ ([direct limit algebra](#def:direct-limit-algebra)) as the Lusztig integral form of the quantised enveloping algebra $\\mathcal{U}_q(\\mathfrak{su}(2))$ \\[lusztig1993]. At each level $n$, we obtain the fibre algebra $\\mathrm{SU}_{q_n}(2)$ by specialising the $\\mathbb{Z}[q,q^{-1}]$-form $\\mathcal{U}^{\\mathbb{Z}}_q(\\mathfrak{su}(2))$ ([substrate parameter](#def:substrate-parameter)) along $q \\mapsto q_n \\in k^{\\times}$. The direct limit inherits the divided power basis $(E^{(m)}, F^{(m)}, K^{\\pm 1})$ from the integral form. This ensures that the quaternionic jet embedding ([quaternionic spectral resolvents](#def:quaternionic-spectral-resolvents)) remains robust under the arithmetic :refterm[descent]{#descent} to $M_0$. The $q$-deformed scaling function $\\exp_q(r) - 1$ (equation [eq:q-exp](#eq:q-exp)) regulates the transition between the divided power bases of the space-like and time-like resolvents."
+        "evidence": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.md:1 — root-of-unity construction used without explicit regime declaration — We explicitly realise the algebra $\\mathcal{A}_\\infty$ ([direct limit algebra](#def:direct-limit-algebra)) as the Lusztig integral form of the quantised enveloping algebra $\\mathcal{U}_q(\\mathfrak{su}(2))$ \\[lusztig1993]. At each level $n$, we obtain the fibre algebra $\\mathrm{SU}_{q_n}(2)$ by specialising the $\\mathbb{Z}[q,q^{-1}]$-form $\\mathcal{U}^{\\mathbb{Z}}_q(\\mathfrak{su}(2))$ ([substrate parameter](#def:aether-parameter)) along $q \\mapsto q_n \\in k^{\\times}$. The direct limit inherits the divided power basis $(E^{(m)}, F^{(m)}, K^{\\pm 1})$ from the integral form. This ensures that the quaternionic jet embedding ([quaternionic spectral resolvents](#def:quaternionic-spectral-resolvents)) remains robust under the arithmetic :refterm[descent]{#descent} to $M_0$. The $q$-deformed scaling function $\\exp_q(r) - 1$ (equation [eq:q-exp](#eq:q-exp)) regulates the transition between the divided power bases of the space-like and time-like resolvents."
       }
     ],
     "q-usage-narrative-chapter-mismatch": [
@@ -2535,7 +2535,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -2584,7 +2584,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-em-dash": [
@@ -2633,7 +2633,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-triples": [
@@ -2682,7 +2682,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-closing-aphorism": [
@@ -2731,7 +2731,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-meta-commentary": [
@@ -2780,7 +2780,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-thesis-restatement": [
@@ -2829,7 +2829,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-performed-warmth": [
@@ -2878,7 +2878,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-superlative": [
@@ -2927,7 +2927,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "trap-nonspeakable": [
@@ -2976,7 +2976,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites fred2005, leitnerpawloski2004 dropped. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). The Groebner-Shirshov / Dist(G) / Witt-lift paragraph is replaced by one sentence: flatness of the specialisation because the divided-power basis of the integral form is free over Z[q,q^-1] (lusztig1993). cites leitner2005, leitnerpawloski2004 dropped. No instance of this criterion."
       }
     ],
     "wall-base-ring-minimal": [

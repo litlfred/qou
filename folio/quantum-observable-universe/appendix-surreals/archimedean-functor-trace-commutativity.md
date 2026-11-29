@@ -1,6 +1,8 @@
-**Archimedean specialisation.** ## Archimedean realisation & Trace Commutativity
+**Archimedean specialisation.**
 
-Two independently defined binding traces — the exact active-partition factorization $B_{\mathrm{sym}}$ and the Q-CLT statistical limit $B_{\mathrm{qCLT}}$ — must land on the *same* macroscopic observable, and the standard-part map is what guarantees it. Here $\mathcal{F}_{Arch}$ denotes the **object-level standard-part map** $\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}$ — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part *functor* $\mathrm{St}$ ([def:standard-part-functor](#def:standard-part-functor)), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces rigorously commutes as the scale $A \to \infty$. The payoff is already concrete in the tritium / helium-3 splitting: both routes agree that the $n$–$n$ bond of tritium binds more tightly than the $p$–$p$ bond of helium-3.
+## Archimedean realisation and trace commutativity
+
+Two independently defined binding traces — the exact active-partition factorization $B_{\mathrm{sym}}$ and the Q-CLT statistical limit $B_{\mathrm{qCLT}}$ — must land on the *same* macroscopic observable, and the standard-part map is what guarantees it. Here $\mathcal{F}_{Arch}$ denotes the **object-level standard-part map** $\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}$ — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part *functor* $\mathrm{St}$ ([the standard-part functor](#def:standard-part-functor)), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces rigorously commutes as the scale $A \to \infty$. The payoff is already concrete in the tritium / helium-3 splitting: both routes agree that the $n$–$n$ bond of tritium binds more tightly than the $p$–$p$ bond of helium-3.
 
 ```mermaid
 flowchart TD
@@ -33,7 +35,7 @@ flowchart TD
 ### Numerical realization
 
 The scale $\alpha$ in the diagram is the canonical energy scale $\alpha = E_0 =
-\mathfrak{m}_e/\bigl(q_0(q_0-1)\bigr)$, the electron mass lifted by the substrate
+\mathfrak{m}_e/\bigl(q_0(q_0-1)\bigr)$, the electron mass lifted by the aether
 factor — a derived quantity, not a free parameter (in particular it is neither
 the neutron $\beta$-decay value $\mathfrak{Q}_\beta$ nor a deuteron-pinned fit). Writing the
 bond suppression $s(K) = 1 - \mathrm{tr}_M(W_{\mathrm{atom}})/\mathrm{tr}_M(W_{\mathrm{free}})$

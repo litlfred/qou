@@ -1,7 +1,7 @@
 | $K_1$ | $K_2$ | $K_3$ | Result | Physical baryon |
 |-------|-------|-------|--------|----------------|
-| $T_{2,3}$ | $T_{2,3}$ | $T_{2,3}^{\sigma}$ | $\mathcal{B}_3(u,u,d)$ | Proton $\mathfrak{p}$ |
-| $T_{2,3}$ | $T_{2,3}^{\sigma}$ | $T_{2,3}^{\sigma}$ | $\mathcal{B}_3(u,d,d)$ | Neutron $\mathfrak{n}$ |
+| $T_{2,3}$ | $T_{2,3}$ | $T_{2,3}^{\sigma}$ | $\mathcal{B}_3(u,u,d)$ | :refterm[Proton]{#categorical-proton} $\mathfrak{p}$ |
+| $T_{2,3}$ | $T_{2,3}^{\sigma}$ | $T_{2,3}^{\sigma}$ | $\mathcal{B}_3(u,d,d)$ | :refterm[Neutron]{#categorical-neutron} $\mathfrak{n}$ |
 | $T_{2,3}$ | $T_{2,3}^{\sigma}$ | $T_{2,5}^{\sigma}$ | $\mathcal{B}_3(u,d,s)$ | Lambda $\Lambda$ |
 | $T_{2,3}$ | $T_{2,3}$ | $T_{2,5}^{\sigma}$ | $\mathcal{B}_3(u,u,s)$ | Sigma$^+$ $\Sigma^+$ |
 | $T_{2,3}^{\sigma}$ | $T_{2,3}^{\sigma}$ | $T_{2,5}^{\sigma}$ | $\mathcal{B}_3(d,d,s)$ | Sigma$^-$ $\Sigma^-$ |

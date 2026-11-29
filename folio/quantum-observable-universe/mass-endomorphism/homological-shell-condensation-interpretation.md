@@ -10,7 +10,7 @@ non-saturation (residual capacity to absorb crossing energy).
 The phenomenology this picks up is standard. At
 $n \in \mathfrak{M}$ the binding-energy curve flattens, the next
 nucleon adds nearly-zero binding, and the shell is mathematically
-"full". The refactor identifies this directly in the spectral sequence,
+"full". The homological formulation identifies this directly in the spectral sequence,
 rather than via shell-model fitting.
 
 ## Conditional content via the categorical-neutrality conjecture
@@ -31,19 +31,19 @@ This conditional structure justifies authoring both conjectures
 together. The categorical conjecture forms the Hecke-side
 content; the homological conjecture forms its brane-tower-side image
 under Yekutieli rigidity. A proof of either implies the other under
-the substrate axioms.
+the aether axioms.
 
 ## Relation to the Hoefsmit / matrix-evaluation programme
 
 Numerical verification at $k = 3, \dots, 10$
-([conj:magic-numbers-from-q](../observations/magic-numbers-from-q.md))
+([the Wedderburn-weighted nuclear shell-structure conjecture](../observations/magic-numbers-from-q.md))
 empirically confirms $E_\infty^{p, >0}(n) = 0$ at $n = 2, 8, 20$ via
 direct computation of :refterm[descent]{#descent} residues from Hoefsmit matrices. The
 combinatorial blow-up at $k \geq 12$ blocks the matrix-evaluation
 approach. The homological framework analytically bypasses this
 barrier by replacing per-partition matrix computation with
 spectral-sequence arithmetic
-([rem:k12-barrier-bypass](../observations/k12-barrier-bypass.md)).
+([homological bypass of the $k \geq 12$ matrix barrier](../observations/k12-barrier-bypass.md)).
 
 ## Operator-level support (clarification)
 

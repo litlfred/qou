@@ -1,6 +1,6 @@
-*The number of distinct ILP solutions at a given confinement level dictates the **unwrap depth** required to uniquely specify an atom-knot's normal form.*
+*The number of distinct ILP solutions at a given :refterm[confinement level]{#confinement-level} dictates the **unwrap depth** required to uniquely specify an atom-knot's normal form.*
 
-*Let $K$ be an atom at substrate parameter $q$ with normal form currently expressed at level $\ell$. Let $N_\ell(K, q)$ be the number of integer solutions $x \in \mathbb{Z}_{\geq 0}^M$ to the Frobenius positivity ILP $\mathrm{G}(q)\, x \geq 0$ within the confinement filtration $J^\ell(q)$.*
+*Let $K$ be an atom at :refterm[aether parameter]{#aether-parameter} $q$ with normal form currently expressed at level $\ell$. Let $N_\ell(K, q)$ be the number of integer solutions $x \in \mathbb{Z}_{\geq 0}^M$ to the Frobenius positivity ILP $\mathrm{G}(q)\, x \geq 0$ within the :refterm[confinement filtration]{#confinement-level} $J^\ell(q)$.*
 
 *The **unwrap depth** at level $\ell$ is:*
 
@@ -18,7 +18,7 @@ $$
 *Each unwrap step expands a shorthand word at level $\ell$ into its normal form at level $\ell - 1$. The finer level accesses a larger filtration $J^{\ell-1}(q) \supsetneq J^\ell(q)$. This richer operator basis distinguishes previously tied ILP solutions. When a coarse effective description exhibits multiple solutions, zooming to the next-finer scale resolves the ambiguity via operator content.*
 
 **Computational benefit.**
-*Non-magic atoms typically exhibit $N_\ell = 1$ at the coarsest useful level. A single inter-nucleon configuration suffices. Magic atoms exhibit $N_\ell \geq 2$ at the nucleon level. Shell closure permits multiple equivalent assemblies of the closed shell. Each corresponds to a distinct normal form at the quark level. Double-magic atoms exhibit $N_\ell \geq 3$ because both proton and neutron closures contribute degeneracy.*
+*Non-magic atoms typically exhibit $N_\ell = 1$ at the coarsest useful level. A single inter-nucleon configuration suffices. Magic atoms exhibit $N_\ell \geq 2$ at the nucleon level. Shell closure permits multiple equivalent assemblies of the closed shell. Each corresponds to a distinct normal form at the quark level. Double-magic atoms exhibit $N_\ell \geq 3$ because both :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} closures contribute degeneracy.*
 
 **Formal statement.**
 *Let $K$ be an atom-knot. Then:*

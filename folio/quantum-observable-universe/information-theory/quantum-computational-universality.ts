@@ -16,14 +16,14 @@ export default conjecture({
     "path-integral",
   ],
   lean: {
-    ref: "qou:QOU.QuantumComputationalUniversality.QuantumComputationalUniversality",
+    ref: "qou:QOU.InformationTheory.QuantumComputationalUniversality",
     validation: "not_checked",
   },
   uses: [
     "prop:reeb-turing-completeness-classical",
     "rem:toffoli-q-and",
     "rem:jet-planck-steps",
-    "rem:complex-substrate-interpretation",
+    "rem:complex-aether-interpretation",
   ],
   cites: [
     "freedman2003",

@@ -3,7 +3,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.RepresentationTheory.FDRep
@@ -173,8 +172,7 @@ noncomputable def heckeH3DimQ (q : ℝ) (i : Fin 3) : ℝ :=
 
 @[simp] theorem heckeH3DimQ_two  (q : ℝ) : heckeH3DimQ q 2 = 1 := by
   unfold heckeH3DimQ
-  have : ((2 : Fin 3).val) = 2 := rfl
-  simp [this]
+  simp
 
 /-- **H_3 specialisation: τ(C_dim_q) = Σ_{λ⊢3} 1/dim_q(λ) = 2 + 1/[2]_q.**
 

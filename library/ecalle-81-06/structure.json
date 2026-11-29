@@ -1,0 +1,3539 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "ecalle-81-06",
+ "source": {
+  "file": "ecalle-81-06.pdf",
+  "sha256": "28c59a0d75df42013c69b276e7e20c1d47423a57f964d56c5621cb9395bbe992",
+  "bytes": 9466932,
+  "pages": 287,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:14Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "Les fonctions r\u00e9surgentes, Tome II: Les fonctions r\u00e9surgentes appliqu\u00e9es \u00e0 l'it\u00e9ration",
+  "authors_raw": "LES FONCTIONS RESURGENTES",
+  "title_lines": [
+   "--'ICATIONS",
+   "l\\l i'-THEI\\L~",
+   "TIQUES"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "Acrobat Pro 20 Paper Capture Plug-in",
+   "Creator": "Adobe Acrobat 7.0",
+   "CreationDate": "D:20070120104521+03'00'"
+  },
+  "title_raw": "Les fonctions r\u00e9surgentes, Tome II: Les fonctions r\u00e9surgentes appliqu\u00e9es \u00e0 l'it\u00e9ration",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "PUBI --'ICATIONS l\\l i'-THEI\\L~ TIQUES",
+   "outline": "Introduction \u00e0 la deuxi\u00e8me partie",
+   "text": "Les fonctions r\u00e9surgentes, Tome II: Les fonctions r\u00e9surgentes appliqu\u00e9es \u00e0 l'it\u00e9ration",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction \u00e0 la deuxi\u00e8me partie.",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "251"
+  },
+  {
+   "level": 1,
+   "title": "Chapitre 8 : Le groupe G\u00b0 et les groupes apparent\u00e9s.",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "257"
+  },
+  {
+   "level": 2,
+   "title": "8a : Introduction. La notion de groupe plein.",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "257"
+  },
+  {
+   "level": 2,
+   "title": "8b : Le prototype des groupes pleins et la triade G\u00b0, G', ...",
+   "page": 20,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "265"
+  },
+  {
+   "level": 2,
+   "title": "8c : R\u00e9sultats classique s relatifs au groupe maximal ...",
+   "page": 27,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "272"
+  },
+  {
+   "level": 2,
+   "title": "8d : R\u00e9sultats classiques relatifs au groupe minimal G\u00b0",
+   "page": 30,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "275"
+  },
+  {
+   "level": 2,
+   "title": "8e : Les ultrarayons et l'intervalle de Lie. [G', ...]",
+   "page": 36,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "281"
+  },
+  {
+   "level": 2,
+   "title": "8f : La transformation de Borel et l'intervalle critique [G\u00b0, G']",
+   "page": 55,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "300"
+  },
+  {
+   "level": 2,
+   "title": "8g : R\u00e9sum\u00e9.",
+   "page": 61,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "306"
+  },
+  {
+   "level": 1,
+   "title": "Chapitre 9 : L'it\u00e9ration continue dans G\u00b0 et les groupes apparent\u00e9s. Le ph\u00e9nom\u00e8ne de la r\u00e9surgence.",
+   "page": 63,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "308"
+  },
+  {
+   "level": 2,
+   "title": "9a : Introduction. Les quatre \u00e9quations fondamentales.",
+   "page": 63,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "308"
+  },
+  {
+   "level": 2,
+   "title": "9b : It\u00e9ration continue dans les groupes G' et ...",
+   "page": 65,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "310"
+  },
+  {
+   "level": 2,
+   "title": "9c : It\u00e9ration continue dans le groupes G\u00b0.",
+   "page": 76,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "321"
+  },
+  {
+   "level": 2,
+   "title": "9d : It\u00e9ration continue dans les groupes apparent\u00e9s \u00e0 G\u00b0.",
+   "page": 83,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "328"
+  },
+  {
+   "level": 2,
+   "title": "9e : Les \u00e9quations de r\u00e9surgence. Formes d\u00e9ploy\u00e9es et formes restreintes.",
+   "page": 92,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "337"
+  },
+  {
+   "level": 2,
+   "title": "9f : Le cas g\u00e9n\u00e9ral (p, ..., ... quelconques)",
+   "page": 101,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "346"
+  },
+  {
+   "level": 2,
+   "title": "9g : R\u00e9sum\u00e9.",
+   "page": 109,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "354"
+  },
+  {
+   "level": 1,
+   "title": "Chapitre 10 : Les alg\u00e8bres de r\u00e9surgence r\u00e9duites.",
+   "page": 111,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "356"
+  },
+  {
+   "level": 2,
+   "title": "10a : L'alg\u00e8bre r\u00e9duite ...",
+   "page": 111,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "356"
+  },
+  {
+   "level": 2,
+   "title": "10b : Calculs dans l'alg\u00e8bre r\u00e9duite.",
+   "page": 116,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "361"
+  },
+  {
+   "level": 2,
+   "title": "10c : Formules de Taylor et d\u00e9compositions canoniques.",
+   "page": 126,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "371"
+  },
+  {
+   "level": 2,
+   "title": "10d : D\u00e9composition canonique de <f*> et <*f>",
+   "page": 133,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "378"
+  },
+  {
+   "level": 2,
+   "title": "10e : Les alg\u00e8bres r\u00e9duites ...",
+   "page": 135,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "380"
+  },
+  {
+   "level": 2,
+   "title": "10f : R\u00e9sum\u00e9.",
+   "page": 138,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "383"
+  },
+  {
+   "level": 1,
+   "title": "Chapitre 11 : Le ph\u00e9nom\u00e8ne de l'enrichissement alg\u00e9brique et les th\u00e9or\u00e8mes d'ind\u00e9pendance.",
+   "page": 139,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "384"
+  },
+  {
+   "level": 2,
+   "title": "11a : Enrichissement alg\u00e9brique des extensions.",
+   "page": 139,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "384"
+  },
+  {
+   "level": 2,
+   "title": "11b : Th\u00e9or\u00e8mes d'ind\u00e9pendance faible.",
+   "page": 146,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "391"
+  },
+  {
+   "level": 2,
+   "title": "11c : Th\u00e9or\u00e8mes d'ind\u00e9pendance forte.",
+   "page": 152,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "397"
+  },
+  {
+   "level": 2,
+   "title": "11d : R\u00e9sum\u00e9.",
+   "page": 157,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "402"
+  },
+  {
+   "level": 1,
+   "title": "Chapitre 12 : L'analyse harmonique sur G\u00b0 et les groupes apparent\u00e9s.",
+   "page": 158,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "403"
+  },
+  {
+   "level": 2,
+   "title": "12a : Introduction. Fonctions centrales et invariants.",
+   "page": 158,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "403"
+  },
+  {
+   "level": 2,
+   "title": "12b : Analyse harmonique sur ...",
+   "page": 159,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "404"
+  },
+  {
+   "level": 2,
+   "title": "12c Analyse harmonique sur G\u00b0.",
+   "page": 170,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "415"
+  },
+  {
+   "level": 2,
+   "title": "12d : Analyse harmonique sur les groupes apparent\u00e9s \u00e0 G\u00b0.",
+   "page": 178,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "423"
+  },
+  {
+   "level": 2,
+   "title": "12e : Calcul pratique des invariants fondamentaux.",
+   "page": 181,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "426"
+  },
+  {
+   "level": 2,
+   "title": "12f : Le cas g\u00e9n\u00e9ral (p, ..., ... quelconques). Analyse harmonique multiple.",
+   "page": 189,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "434"
+  },
+  {
+   "level": 2,
+   "title": "12g : Repr\u00e9sentation de G\u00b0 et des groupes apparent\u00e9s dans des Hilberts.",
+   "page": 191,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "436"
+  },
+  {
+   "level": 2,
+   "title": "12h : R\u00e9sum\u00e9.",
+   "page": 194,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "439"
+  },
+  {
+   "level": 1,
+   "title": "Chapitre 13 : La synth\u00e8se harmonique sur G\u00b0 et les groupes apparent\u00e9s.",
+   "page": 197,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "442"
+  },
+  {
+   "level": 2,
+   "title": "13a : Introduction. Position du probl\u00e8me.",
+   "page": 197,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "442"
+  },
+  {
+   "level": 2,
+   "title": "13b : Synth\u00e8se harmonique sur ....",
+   "page": 198,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "443"
+  },
+  {
+   "level": 2,
+   "title": "13c : Synth\u00e8se harmonique sur G\u00b0. Existence et construction.",
+   "page": 204,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "449"
+  },
+  {
+   "level": 2,
+   "title": "13d : Repr\u00e9sentants canoniques. Invariants et coinvariants.",
+   "page": 211,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "456"
+  },
+  {
+   "level": 2,
+   "title": "13e : Repr\u00e9sentants canoniques. Le cas unitaire.",
+   "page": 227,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "472"
+  },
+  {
+   "level": 2,
+   "title": "13f : Repr\u00e9sentants canoniques. Le cas binaire.",
+   "page": 231,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "476"
+  },
+  {
+   "level": 2,
+   "title": "13g : Repr\u00e9sentants canoniques. Le cas unilt\u00e9ral.",
+   "page": 247,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "492"
+  },
+  {
+   "level": 2,
+   "title": "13h : Repr\u00e9sentants canoniques. Le cas bilat\u00e9ral.",
+   "page": 272,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "517"
+  },
+  {
+   "level": 2,
+   "title": "13i : Synth\u00e8se harmonique sur les grouopes apparent\u00e9s \u00e0 G\u00b0.",
+   "page": 280,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "525"
+  },
+  {
+   "level": 2,
+   "title": "13j : Le cas g\u00e9n\u00e9ral (p, ..., ... quelconques). Questions connexes.",
+   "page": 281,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "526"
+  },
+  {
+   "level": 2,
+   "title": "13k : R\u00e9sum\u00e9.",
+   "page": 283,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "528"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": "248",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "249",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "250",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "251",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "252",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "253",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "254",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "255",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "256",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "257",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "258",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "259",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "260",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "261",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "262",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "263",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "264",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "265",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "266",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "267",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "268",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "269",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "270",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "271",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "272",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "273",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "274",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "275",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "276",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "277",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "278",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "279",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "280",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "281",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "282",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "283",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "284",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "285",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "286",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "287",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "288",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "289",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "290",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "291",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "292",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "293",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "294",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "295",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "296",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "297",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "298",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "299",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "300",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "301",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "302",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "303",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "304",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "305",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "306",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "307",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "308",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "309",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "310",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "311",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "312",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "313",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "314",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "315",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "316",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "317",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "318",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": "319",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 75,
+   "label": "320",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 76,
+   "label": "321",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 77,
+   "label": "322",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 78,
+   "label": "323",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 79,
+   "label": "324",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 80,
+   "label": "325",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 81,
+   "label": "326",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 82,
+   "label": "327",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 83,
+   "label": "328",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 84,
+   "label": "329",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 85,
+   "label": "330",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 86,
+   "label": "331",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 87,
+   "label": "332",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 88,
+   "label": "333",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 89,
+   "label": "334",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 90,
+   "label": "335",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 91,
+   "label": "336",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 92,
+   "label": "337",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 93,
+   "label": "338",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 94,
+   "label": "339",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 95,
+   "label": "340",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 96,
+   "label": "341",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 97,
+   "label": "342",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 98,
+   "label": "343",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 99,
+   "label": "344",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 100,
+   "label": "345",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 101,
+   "label": "346",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 102,
+   "label": "347",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 103,
+   "label": "348",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 104,
+   "label": "349",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 105,
+   "label": "350",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 106,
+   "label": "351",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 107,
+   "label": "352",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 108,
+   "label": "353",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 109,
+   "label": "354",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 110,
+   "label": "355",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 111,
+   "label": "356",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 112,
+   "label": "357",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 113,
+   "label": "358",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 114,
+   "label": "359",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 115,
+   "label": "360",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 116,
+   "label": "361",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 117,
+   "label": "362",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 118,
+   "label": "363",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 119,
+   "label": "364",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 120,
+   "label": "365",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 121,
+   "label": "366",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 122,
+   "label": "367",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 123,
+   "label": "368",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 124,
+   "label": "369",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 125,
+   "label": "370",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 126,
+   "label": "371",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 127,
+   "label": "372",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 128,
+   "label": "373",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 129,
+   "label": "374",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 130,
+   "label": "375",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 131,
+   "label": "376",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 132,
+   "label": "377",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 133,
+   "label": "378",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 134,
+   "label": "379",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 135,
+   "label": "380",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 136,
+   "label": "381",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 137,
+   "label": "382",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 138,
+   "label": "383",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 139,
+   "label": "384",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 140,
+   "label": "385",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 141,
+   "label": "386",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 142,
+   "label": "387",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 143,
+   "label": "388",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 144,
+   "label": "389",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 145,
+   "label": "390",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 146,
+   "label": "391",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 147,
+   "label": "392",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 148,
+   "label": "393",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 149,
+   "label": "394",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 150,
+   "label": "395",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 151,
+   "label": "396",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 152,
+   "label": "397",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 153,
+   "label": "398",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 154,
+   "label": "399",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 155,
+   "label": "400",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 156,
+   "label": "401",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 157,
+   "label": "402",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 158,
+   "label": "403",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 159,
+   "label": "404",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 160,
+   "label": "405",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 161,
+   "label": "406",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 162,
+   "label": "407",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 163,
+   "label": "408",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 164,
+   "label": "409",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 165,
+   "label": "410",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 166,
+   "label": "411",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 167,
+   "label": "412",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 168,
+   "label": "413",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 169,
+   "label": "414",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 170,
+   "label": "415",
+   "source": "interpolated",
+   "confidence": 0.5,
+   "evidence": [
+    "interpolated"
+   ]
+  },
+  {
+   "physical": 171,
+   "label": "416",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 172,
+   "label": "417",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 173,
+   "label": "418",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 174,
+   "label": "419",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 175,
+   "label": "420",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 176,
+   "label": "421",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 177,
+   "label": "422",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 178,
+   "label": "423",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 179,
+   "label": "424",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 180,
+   "label": "425",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 181,
+   "label": "426",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 182,
+   "label": "427",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 183,
+   "label": "428",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 184,
+   "label": "429",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 185,
+   "label": "430",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 186,
+   "label": "431",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 187,
+   "label": "432",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 188,
+   "label": "433",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 189,
+   "label": "434",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 190,
+   "label": "435",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 191,
+   "label": "436",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 192,
+   "label": "437",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 193,
+   "label": "438",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 194,
+   "label": "439",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 195,
+   "label": "440",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 196,
+   "label": "441",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 197,
+   "label": "442",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 198,
+   "label": "443",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 199,
+   "label": "444",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 200,
+   "label": "445",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 201,
+   "label": "446",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 202,
+   "label": "447",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 203,
+   "label": "448",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 204,
+   "label": "449",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 205,
+   "label": "450",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 206,
+   "label": "451",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 207,
+   "label": "452",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 208,
+   "label": "453",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 209,
+   "label": "454",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 210,
+   "label": "455",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 211,
+   "label": "456",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 212,
+   "label": "457",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 213,
+   "label": "458",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 214,
+   "label": "459",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 215,
+   "label": "460",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 216,
+   "label": "461",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 217,
+   "label": "462",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 218,
+   "label": "463",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 219,
+   "label": "464",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 220,
+   "label": "465",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 221,
+   "label": "466",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 222,
+   "label": "467",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 223,
+   "label": "468",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 224,
+   "label": "469",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 225,
+   "label": "470",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 226,
+   "label": "471",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 227,
+   "label": "472",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 228,
+   "label": "473",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 229,
+   "label": "474",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 230,
+   "label": "475",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 231,
+   "label": "476",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 232,
+   "label": "477",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 233,
+   "label": "478",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 234,
+   "label": "479",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 235,
+   "label": "480",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 236,
+   "label": "481",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 237,
+   "label": "482",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 238,
+   "label": "483",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 239,
+   "label": "484",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 240,
+   "label": "485",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 241,
+   "label": "486",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 242,
+   "label": "487",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 243,
+   "label": "488",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 244,
+   "label": "489",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 245,
+   "label": "490",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 246,
+   "label": "491",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 247,
+   "label": "492",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 248,
+   "label": "493",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 249,
+   "label": "494",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 250,
+   "label": "495",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 251,
+   "label": "496",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 252,
+   "label": "497",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 253,
+   "label": "498",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 254,
+   "label": "499",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 255,
+   "label": "500",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 256,
+   "label": "501",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 257,
+   "label": "502",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 258,
+   "label": "503",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 259,
+   "label": "504",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 260,
+   "label": "505",
+   "source": "interpolated",
+   "confidence": 0.5,
+   "evidence": [
+    "interpolated"
+   ]
+  },
+  {
+   "physical": 261,
+   "label": "506",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 262,
+   "label": "507",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 263,
+   "label": "508",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 264,
+   "label": "509",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 265,
+   "label": "510",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 266,
+   "label": "511",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 267,
+   "label": "512",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 268,
+   "label": "513",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 269,
+   "label": "514",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 270,
+   "label": "515",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 271,
+   "label": "516",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 272,
+   "label": "517",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 273,
+   "label": "518",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 274,
+   "label": "519",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 275,
+   "label": "520",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 276,
+   "label": "521",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 277,
+   "label": "522",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 278,
+   "label": "523",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 279,
+   "label": "524",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 280,
+   "label": "525",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 281,
+   "label": "526",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 282,
+   "label": "527",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 283,
+   "label": "528",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 284,
+   "label": "529",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 285,
+   "label": "530",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 286,
+   "label": "531",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 287,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 6,
+   "n_chars": 3717,
+   "n_words": 535,
+   "label_start": null,
+   "label_end": "251"
+  },
+  {
+   "id": "sec-000-introduction-\u00e0-la-deuxi\u00e8me-partie",
+   "number": null,
+   "title": "Introduction \u00e0 la deuxi\u00e8me partie.",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 12,
+   "n_chars": 7461,
+   "n_words": 1168,
+   "label_start": "251",
+   "label_end": "257"
+  },
+  {
+   "id": "sec-001-chapitre-8-le-groupe-g-et-les-groupes-apparent\u00e9s",
+   "number": null,
+   "title": "Chapitre 8 : Le groupe G\u00b0 et les groupes apparent\u00e9s.",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 40,
+   "n_words": 6,
+   "label_start": "257",
+   "label_end": "257"
+  },
+  {
+   "id": "sec-002-8a-introduction-la-notion-de-groupe-plein",
+   "number": null,
+   "title": "8a : Introduction. La notion de groupe plein.",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 20,
+   "n_chars": 13068,
+   "n_words": 2055,
+   "label_start": "257",
+   "label_end": "265"
+  },
+  {
+   "id": "sec-003-8b-le-prototype-des-groupes-pleins-et-la-triade",
+   "number": null,
+   "title": "8b : Le prototype des groupes pleins et la triade G\u00b0, G', ...",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 27,
+   "n_chars": 10443,
+   "n_words": 1788,
+   "label_start": "265",
+   "label_end": "272"
+  },
+  {
+   "id": "sec-004-8c-r\u00e9sultats-classique-s-relatifs-au-groupe-maxi",
+   "number": null,
+   "title": "8c : R\u00e9sultats classique s relatifs au groupe maximal ...",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 36,
+   "n_chars": 11206,
+   "n_words": 1870,
+   "label_start": "272",
+   "label_end": "281"
+  },
+  {
+   "id": "sec-005-8e-les-ultrarayons-et-lintervalle-de-lie-g",
+   "number": null,
+   "title": "8e : Les ultrarayons et l'intervalle de Lie. [G', ...]",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 55,
+   "n_chars": 17034,
+   "n_words": 3130,
+   "label_start": "281",
+   "label_end": "300"
+  },
+  {
+   "id": "sec-006-8f-la-transformation-de-borel-et-lintervalle-cri",
+   "number": null,
+   "title": "8f : La transformation de Borel et l'intervalle critique [G\u00b0, G']",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 63,
+   "n_chars": 9508,
+   "n_words": 1545,
+   "label_start": "300",
+   "label_end": "308"
+  },
+  {
+   "id": "sec-007-9a-introduction-les-quatre-\u00e9quations-fondamental",
+   "number": null,
+   "title": "9a : Introduction. Les quatre \u00e9quations fondamentales.",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 76,
+   "n_chars": 14129,
+   "n_words": 2591,
+   "label_start": "308",
+   "label_end": "321"
+  },
+  {
+   "id": "sec-008-9c-it\u00e9ration-continue-dans-le-groupes-g",
+   "number": null,
+   "title": "9c : It\u00e9ration continue dans le groupes G\u00b0.",
+   "level": 2,
+   "page_start": 76,
+   "page_end": 83,
+   "n_chars": 7568,
+   "n_words": 1324,
+   "label_start": "321",
+   "label_end": "328"
+  },
+  {
+   "id": "sec-009-9d-it\u00e9ration-continue-dans-les-groupes-apparent\u00e9",
+   "number": null,
+   "title": "9d : It\u00e9ration continue dans les groupes apparent\u00e9s \u00e0 G\u00b0.",
+   "level": 2,
+   "page_start": 83,
+   "page_end": 92,
+   "n_chars": 9072,
+   "n_words": 1582,
+   "label_start": "328",
+   "label_end": "337"
+  },
+  {
+   "id": "sec-010-9e-les-\u00e9quations-de-r\u00e9surgence-formes-d\u00e9ploy\u00e9es",
+   "number": null,
+   "title": "9e : Les \u00e9quations de r\u00e9surgence. Formes d\u00e9ploy\u00e9es et formes restreintes.",
+   "level": 2,
+   "page_start": 92,
+   "page_end": 111,
+   "n_chars": 21627,
+   "n_words": 3780,
+   "label_start": "337",
+   "label_end": "356"
+  },
+  {
+   "id": "sec-011-chapitre-10-les-alg\u00e8bres-de-r\u00e9surgence-r\u00e9duites",
+   "number": null,
+   "title": "Chapitre 10 : Les alg\u00e8bres de r\u00e9surgence r\u00e9duites.",
+   "level": 1,
+   "page_start": 111,
+   "page_end": 111,
+   "n_chars": 38,
+   "n_words": 5,
+   "label_start": "356",
+   "label_end": "356"
+  },
+  {
+   "id": "sec-012-10a-lalg\u00e8bre-r\u00e9duite",
+   "number": null,
+   "title": "10a : L'alg\u00e8bre r\u00e9duite ...",
+   "level": 2,
+   "page_start": 111,
+   "page_end": 116,
+   "n_chars": 6365,
+   "n_words": 1073,
+   "label_start": "356",
+   "label_end": "361"
+  },
+  {
+   "id": "sec-013-10b-calculs-dans-lalg\u00e8bre-r\u00e9duite",
+   "number": null,
+   "title": "10b : Calculs dans l'alg\u00e8bre r\u00e9duite.",
+   "level": 2,
+   "page_start": 116,
+   "page_end": 126,
+   "n_chars": 10906,
+   "n_words": 1853,
+   "label_start": "361",
+   "label_end": "371"
+  },
+  {
+   "id": "sec-014-10c-formules-de-taylor-et-d\u00e9compositions-canoniq",
+   "number": null,
+   "title": "10c : Formules de Taylor et d\u00e9compositions canoniques.",
+   "level": 2,
+   "page_start": 126,
+   "page_end": 133,
+   "n_chars": 9319,
+   "n_words": 1650,
+   "label_start": "371",
+   "label_end": "378"
+  },
+  {
+   "id": "sec-015-10d-d\u00e9composition-canonique-de-f-et-f",
+   "number": null,
+   "title": "10d : D\u00e9composition canonique de <f*> et <*f>",
+   "level": 2,
+   "page_start": 133,
+   "page_end": 135,
+   "n_chars": 2722,
+   "n_words": 449,
+   "label_start": "378",
+   "label_end": "380"
+  },
+  {
+   "id": "sec-016-10e-les-alg\u00e8bres-r\u00e9duites",
+   "number": null,
+   "title": "10e : Les alg\u00e8bres r\u00e9duites ...",
+   "level": 2,
+   "page_start": 135,
+   "page_end": 139,
+   "n_chars": 4556,
+   "n_words": 736,
+   "label_start": "380",
+   "label_end": "384"
+  },
+  {
+   "id": "sec-017-chapitre-11-le-ph\u00e9nom\u00e8ne-de-lenrichissement-alg\u00e9",
+   "number": null,
+   "title": "Chapitre 11 : Le ph\u00e9nom\u00e8ne de l'enrichissement alg\u00e9brique et les th\u00e9or\u00e8mes d'ind\u00e9pendance.",
+   "level": 1,
+   "page_start": 139,
+   "page_end": 139,
+   "n_chars": 97,
+   "n_words": 12,
+   "label_start": "384",
+   "label_end": "384"
+  },
+  {
+   "id": "sec-018-11a-enrichissement-alg\u00e9brique-des-extensions",
+   "number": null,
+   "title": "11a : Enrichissement alg\u00e9brique des extensions.",
+   "level": 2,
+   "page_start": 139,
+   "page_end": 146,
+   "n_chars": 10987,
+   "n_words": 1797,
+   "label_start": "384",
+   "label_end": "391"
+  },
+  {
+   "id": "sec-019-11b-th\u00e9or\u00e8mes-dind\u00e9pendance-faible",
+   "number": null,
+   "title": "11b : Th\u00e9or\u00e8mes d'ind\u00e9pendance faible.",
+   "level": 2,
+   "page_start": 146,
+   "page_end": 152,
+   "n_chars": 6924,
+   "n_words": 1123,
+   "label_start": "391",
+   "label_end": "397"
+  },
+  {
+   "id": "sec-020-11c-th\u00e9or\u00e8mes-dind\u00e9pendance-forte",
+   "number": null,
+   "title": "11c : Th\u00e9or\u00e8mes d'ind\u00e9pendance forte.",
+   "level": 2,
+   "page_start": 152,
+   "page_end": 158,
+   "n_chars": 7769,
+   "n_words": 1253,
+   "label_start": "397",
+   "label_end": "403"
+  },
+  {
+   "id": "sec-021-12a-introduction-fonctions-centrales-et-invarian",
+   "number": null,
+   "title": "12a : Introduction. Fonctions centrales et invariants.",
+   "level": 2,
+   "page_start": 158,
+   "page_end": 159,
+   "n_chars": 1910,
+   "n_words": 275,
+   "label_start": "403",
+   "label_end": "404"
+  },
+  {
+   "id": "sec-022-12b-analyse-harmonique-sur",
+   "number": null,
+   "title": "12b : Analyse harmonique sur ...",
+   "level": 2,
+   "page_start": 159,
+   "page_end": 179,
+   "n_chars": 24148,
+   "n_words": 4271,
+   "label_start": "404",
+   "label_end": "424"
+  },
+  {
+   "id": "sec-023-12d-analyse-harmonique-sur-les-groupes-apparent\u00e9",
+   "number": null,
+   "title": "12d : Analyse harmonique sur les groupes apparent\u00e9s \u00e0 G\u00b0.",
+   "level": 2,
+   "page_start": 179,
+   "page_end": 181,
+   "n_chars": 3913,
+   "n_words": 633,
+   "label_start": "424",
+   "label_end": "426"
+  },
+  {
+   "id": "sec-024-12e-calcul-pratique-des-invariants-fondamentaux",
+   "number": null,
+   "title": "12e : Calcul pratique des invariants fondamentaux.",
+   "level": 2,
+   "page_start": 181,
+   "page_end": 198,
+   "n_chars": 22714,
+   "n_words": 3773,
+   "label_start": "426",
+   "label_end": "443"
+  },
+  {
+   "id": "sec-025-13b-synth\u00e8se-harmonique-sur",
+   "number": null,
+   "title": "13b : Synth\u00e8se harmonique sur ....",
+   "level": 2,
+   "page_start": 198,
+   "page_end": 211,
+   "n_chars": 17103,
+   "n_words": 2863,
+   "label_start": "443",
+   "label_end": "456"
+  },
+  {
+   "id": "sec-026-13d-repr\u00e9sentants-canoniques-invariants-et-coinv",
+   "number": null,
+   "title": "13d : Repr\u00e9sentants canoniques. Invariants et coinvariants.",
+   "level": 2,
+   "page_start": 211,
+   "page_end": 227,
+   "n_chars": 18161,
+   "n_words": 3056,
+   "label_start": "456",
+   "label_end": "472"
+  },
+  {
+   "id": "sec-027-13e-repr\u00e9sentants-canoniques-le-cas-unitaire",
+   "number": null,
+   "title": "13e : Repr\u00e9sentants canoniques. Le cas unitaire.",
+   "level": 2,
+   "page_start": 227,
+   "page_end": 231,
+   "n_chars": 4670,
+   "n_words": 808,
+   "label_start": "472",
+   "label_end": "476"
+  },
+  {
+   "id": "sec-028-13f-repr\u00e9sentants-canoniques-le-cas-binaire",
+   "number": null,
+   "title": "13f : Repr\u00e9sentants canoniques. Le cas binaire.",
+   "level": 2,
+   "page_start": 231,
+   "page_end": 247,
+   "n_chars": 17418,
+   "n_words": 3009,
+   "label_start": "476",
+   "label_end": "492"
+  },
+  {
+   "id": "sec-029-13g-repr\u00e9sentants-canoniques-le-cas-unilt\u00e9ral",
+   "number": null,
+   "title": "13g : Repr\u00e9sentants canoniques. Le cas unilt\u00e9ral.",
+   "level": 2,
+   "page_start": 247,
+   "page_end": 272,
+   "n_chars": 28919,
+   "n_words": 4791,
+   "label_start": "492",
+   "label_end": "517"
+  },
+  {
+   "id": "sec-030-13h-repr\u00e9sentants-canoniques-le-cas-bilat\u00e9ral",
+   "number": null,
+   "title": "13h : Repr\u00e9sentants canoniques. Le cas bilat\u00e9ral.",
+   "level": 2,
+   "page_start": 272,
+   "page_end": 280,
+   "n_chars": 12239,
+   "n_words": 1941,
+   "label_start": "517",
+   "label_end": "525"
+  },
+  {
+   "id": "sec-031-13i-synth\u00e8se-harmonique-sur-les-grouopes-apparen",
+   "number": null,
+   "title": "13i : Synth\u00e8se harmonique sur les grouopes apparent\u00e9s \u00e0 G\u00b0.",
+   "level": 2,
+   "page_start": 280,
+   "page_end": 287,
+   "n_chars": 10467,
+   "n_words": 1598,
+   "label_start": "525",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 1,
+  "likely_scanned": false,
+  "toc_entries": 50,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 33,
+  "chars_total": 346218,
+  "furniture_lines_stripped": 429
+ }
+}

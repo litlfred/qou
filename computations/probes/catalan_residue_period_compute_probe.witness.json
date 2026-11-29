@@ -1,0 +1,143 @@
+{
+  "schema": "probe-witness/v1",
+  "probe": "catalan_residue_period_compute_probe",
+  "source": "QOU/Core/CatalanConstantTermPeriodResidues.lean: unified x = 1/2 Eisenstein-chord Catalan constant-term kernel ((n+1) C_n) / 16^n for pi (weight 1) and Vol(4_1) (weight 2)",
+  "scriptFile": "catalan_residue_period_compute_probe.py",
+  "constant_term_identities": {
+    "verified_through_n": 14,
+    "all_identities_hold": true,
+    "sample_rows": [
+      {
+        "n": 0,
+        "central_binom": 1,
+        "catalan_ct": 1,
+        "np1_times_catalan": 1
+      },
+      {
+        "n": 1,
+        "central_binom": 2,
+        "catalan_ct": 1,
+        "np1_times_catalan": 2
+      },
+      {
+        "n": 2,
+        "central_binom": 6,
+        "catalan_ct": 2,
+        "np1_times_catalan": 6
+      },
+      {
+        "n": 3,
+        "central_binom": 20,
+        "catalan_ct": 5,
+        "np1_times_catalan": 20
+      },
+      {
+        "n": 4,
+        "central_binom": 70,
+        "catalan_ct": 14,
+        "np1_times_catalan": 70
+      },
+      {
+        "n": 5,
+        "central_binom": 252,
+        "catalan_ct": 42,
+        "np1_times_catalan": 252
+      },
+      {
+        "n": 6,
+        "central_binom": 924,
+        "catalan_ct": 132,
+        "np1_times_catalan": 924
+      }
+    ]
+  },
+  "pi_ref_85dps": "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+  "vol41_ref_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+  "benchmark_85dps_N141": {
+    "pi_abs_err": "2.16023444747e-89",
+    "pi_time_us": 99,
+    "vol41_abs_err": "1.41153463085e-91",
+    "vol41_time_us": 111
+  },
+  "benchmark_250dps_N415": {
+    "pi_abs_err": "4.63113321484e-255",
+    "pi_time_us": 385,
+    "vol41_abs_err": "3.69909208691e-258",
+    "vol41_time_us": 495
+  },
+  "stage_comparison": [
+    {
+      "stage_N": 10,
+      "num_terms": 11,
+      "pi_abs_err": "6.71423244238e-9",
+      "pi_staged_cut_width": "4.14641007133e-8",
+      "pi_time_us": 20,
+      "vol41_abs_err": "1.90362469479e-10",
+      "vol41_staged_cut_width": "1.20185799169e-9",
+      "vol41_time_us": 14,
+      "pi_slow_x1_abs_err": "0.341422690084",
+      "kashaev_4_1_abs_err_at_same_N": "2.04155113474"
+    },
+    {
+      "stage_N": 30,
+      "num_terms": 31,
+      "pi_abs_err": "1.36872564093e-21",
+      "pi_staged_cut_width": "1.37676466347e-20",
+      "pi_time_us": 28,
+      "vol41_abs_err": "1.43466668291e-23",
+      "vol41_staged_cut_width": "1.45689382378e-22",
+      "vol41_time_us": 27,
+      "pi_slow_x1_abs_err": "0.202928969329",
+      "kashaev_4_1_abs_err_at_same_N": "1.01505887042"
+    },
+    {
+      "stage_N": 67,
+      "num_terms": 68,
+      "pi_abs_err": "2.27269213332e-44",
+      "pi_staged_cut_width": "3.35166044372e-43",
+      "pi_time_us": 53,
+      "vol41_abs_err": "1.10082526149e-46",
+      "vol41_staged_cut_width": "1.63097831811e-45",
+      "vol41_time_us": 56,
+      "pi_slow_x1_abs_err": "0.136919037299",
+      "kashaev_4_1_abs_err_at_same_N": "0.566502317279"
+    },
+    {
+      "stage_N": 133,
+      "num_terms": 134,
+      "pi_abs_err": "1.52104683190e-84",
+      "pi_staged_cut_width": "3.13522615412e-83",
+      "pi_time_us": 98,
+      "vol41_abs_err": "3.76053863210e-87",
+      "vol41_staged_cut_width": "7.77007720972e-86",
+      "vol41_time_us": 112,
+      "pi_slow_x1_abs_err": "0.0975072620482",
+      "kashaev_4_1_abs_err_at_same_N": "0.333768480276"
+    },
+    {
+      "stage_N": 415,
+      "num_terms": 416,
+      "pi_abs_err": "4.63113321484e-255",
+      "pi_staged_cut_width": "1.67671248242e-253",
+      "pi_time_us": 401,
+      "vol41_abs_err": "3.69909208691e-258",
+      "vol41_staged_cut_width": "1.34190674864e-256",
+      "vol41_time_us": 511
+    }
+  ],
+  "checks": {
+    "constant_term_identities_through_n14": true,
+    "pi_85dps_err_below_1e_85": true,
+    "vol41_85dps_err_below_1e_85": true,
+    "pi_250dps_err_below_1e_250": true,
+    "vol41_250dps_err_below_1e_250": true
+  },
+  "scriptHash": "3b5214330a5e",
+  "scriptCommitSha": "03624d630b145f00be2b6bad8e9c3b4f8ae1e9d4",
+  "commitSha": "03624d630b145f00be2b6bad8e9c3b4f8ae1e9d4",
+  "engine": "python",
+  "computedAt": "2026-11-28T15:52:13.738283+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+}

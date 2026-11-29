@@ -1,7 +1,7 @@
 The linear $\mathrm{C}_6$ chain and benzene represent two different topological states.
 
 **Energy accounting via reduced Alexander polynomials.**
-The crossing energy is conjectured ([conj:ring-closure-barrier](#conj:ring-closure-barrier)) to be proportional to the reduced Alexander polynomial weight at the substrate parameter $q$:
+The :refterm[crossing energy]{#crossing-energy} is conjectured ([the ring-closure barrier conjecture](#conj:ring-closure-barrier)) to be proportional to the reduced Alexander polynomial weight at the :refterm[aether parameter]{#aether-parameter} $q$:
 
 | Structure | Binding topology | $\tilde\Delta(q)$ | At $q \approx 1$ |
 |-----------|-----------------|-------------|------------------:|
@@ -12,7 +12,7 @@ The crossing energy is conjectured ([conj:ring-closure-barrier](#conj:ring-closu
 The threaded ring binds 6 carbons with reduced Alexander weight $\approx 3$, less than the chain's weight of 5.
 
 **Existence of the chain.**
-The chain exists because the transition is discontinuous. It cannot continuously deform into the ring. The binding structure must dissolve, the atoms must reconfigure into a hexagon, and the threading link must form. This geometric reconfiguration is the activation barrier.
+The chain exists because the transition is discontinuous. It cannot continuously deform into the ring. The binding structure must dissolve, the atoms must reconfigure into a hexagon, and the :refterm[threading link]{#threading-link} must form. This geometric reconfiguration is the activation barrier.
 
 Once the threading forms, the energy drops below the chain. The threading link cannot be broken by a local perturbation.
 

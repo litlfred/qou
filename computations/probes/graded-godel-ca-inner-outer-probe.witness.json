@@ -1,0 +1,189 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T20:46:39.918275+00:00",
+  "commitSha": "7035850d1fbcacee1ffaaa9bf1eb707e1d785141",
+  "assertions": [
+    {
+      "name": "outer_observer_and_reverse_schedule_exact_across_ca_shells_3_to_8",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "source": "Exhaustive check across all 2^N configurations for N = 3..8 (504 states x 6 ticks): reverse-order Toffoli gate schedule inverts step on both sides, and decoupled outer observer achieves 100% exact trajectory prediction with zero back-action."
+    },
+    {
+      "name": "inner_counter_intent_defeats_all_65810_predictor_tables_reversibly",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "source": "Exhaustive sweep over all 66066 internal predictor tables Code -> (Code -> Bool) for |Code| = 1..4: every counterIntentGate circuit is a bijection on Code x Bool and defeats 100% of self-predictors on (c, False)."
+    },
+    {
+      "name": "guarded_jet_unique_coherent_fixed_point_and_frontier_alternation_orders_0_to_16",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "source": "Verified across orders N = 0..16: GuardedFeedbackOp converges in N+1 steps from arbitrary seed sections to the unique coherent jet x*, restrict_N(x*_{N+1}) = x*_N, frontier bits alternate 1,0,1,0,... (no degree-0 horizon limit), and dyadic counting ring Z/2^{N+1}Z shrinks indistinguishability fibers strictly by factor 2 per stage."
+    },
+    {
+      "name": "graded_godel_completeness_pullback_and_consistency_reflection_orders_0_to_3",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "source": "Exhaustive verification across stages N = 0..3 on boolJetTower: signed analytic tableau ProvableOn matches SemanticallyValidOn 100%, comap(restrict_N) preserves evaluation and provability across bounded quantifiers, and order N+1 syntactically proves innerConsistencySentence while refuting ProvableOn(N, bot)."
+    },
+    {
+      "name": "proton_pinned_85dps_convention_d_toffoli_signs_and_horizon_decay",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Evaluated at 85-dps active proton pin q_0 = q_at(95) > 1 (zero float64): Convention-D Toffoli diagonal P_{7,7}^D(q_0) > 0 and q-AND flip amplitude P_{7,6}^D(q_0) < 0 (non-zero away from q = 1), with monotone resolution scale q_0^{-N}."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 116,
+  "computation": "graded-godel-ca-inner-outer-probe",
+  "scriptFile": "graded_godel_ca_inner_outer_probe.py",
+  "scriptHash": "2eb235383af0",
+  "scriptCommitSha": "7035850d1fbcacee1ffaaa9bf1eb707e1d785141",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/graded_godel_ca_inner_outer_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/graded_godel_ca_inner_outer_probe.py"
+  },
+  "description": "Verifies inner vs outer cellular-automaton decidability, Lawvere diagonal collision under reversible counter-intent actuation, unique coherent fixed points of 1-tick guarded feedback on boolJetTower (with frontier alternation obstructing any degree-0 horizon limit), dyadic counting-ring indistinguishability contraction, graded Gödel soundness/completeness/conservative pullback/consistency reflection, and 85-dps proton-pinned q_0^{-N} resolution scaling.",
+  "contentBlock": "thm:graded-observational-completeness-and-inner-outer-ca",
+  "parameters": {
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "work_dps": 95,
+    "output_dps": 85
+  },
+  "data": {
+    "convention_d_toffoli_at_q0": {
+      "P77_D": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
+      "P76_D": "-0.1437693700038092949913679400814109512238451111980296652135512123368018418562234257531",
+      "ln_q0": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061"
+    },
+    "ca_shells_summary": [
+      {
+        "shell_width_bits": 3,
+        "state_space_cardinality": 8,
+        "ticks_verified": 6,
+        "reversible_bijection_verified": true,
+        "outer_observer_exact_predictions": 48
+      },
+      {
+        "shell_width_bits": 4,
+        "state_space_cardinality": 16,
+        "ticks_verified": 6,
+        "reversible_bijection_verified": true,
+        "outer_observer_exact_predictions": 96
+      },
+      {
+        "shell_width_bits": 5,
+        "state_space_cardinality": 32,
+        "ticks_verified": 6,
+        "reversible_bijection_verified": true,
+        "outer_observer_exact_predictions": 192
+      },
+      {
+        "shell_width_bits": 6,
+        "state_space_cardinality": 64,
+        "ticks_verified": 6,
+        "reversible_bijection_verified": true,
+        "outer_observer_exact_predictions": 384
+      },
+      {
+        "shell_width_bits": 7,
+        "state_space_cardinality": 128,
+        "ticks_verified": 6,
+        "reversible_bijection_verified": true,
+        "outer_observer_exact_predictions": 768
+      },
+      {
+        "shell_width_bits": 8,
+        "state_space_cardinality": 256,
+        "ticks_verified": 6,
+        "reversible_bijection_verified": true,
+        "outer_observer_exact_predictions": 1536
+      }
+    ],
+    "guarded_jet_tower": {
+      "max_order_verified": 16,
+      "frontier_bits_b0_true": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "dyadic_indistinguishability_fiber_sizes": [
+        65536,
+        32768,
+        16384,
+        8192,
+        4096,
+        2048,
+        1024,
+        512,
+        256,
+        128,
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1
+      ]
+    },
+    "resolution_horizon_scaling": {
+      "orders_required_for_precision_targets": {
+        "1_ppm_1e-6": 133,
+        "1_ppb_1e-9": 199,
+        "1_ppQ_1e-15": 332,
+        "85_dps_1e-85": 1876
+      },
+      "q0_pow_minus_N": {
+        "N=1": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+        "N=2": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+        "N=4": "0.6587818169760303180113037345402395018434538319964893516366646120494737732608459540539",
+        "N=8": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076258",
+        "N=12": "0.2859070148768916818946102107386989654058066980565810713820360953570683342636284882284",
+        "N=16": "0.1883503427467916332857807713730947419902880754082393893060705213975181486334160807693"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

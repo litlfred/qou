@@ -1,11 +1,11 @@
-The energy cost of converting an electron into a positron depends on
+The energy cost of converting an :refterm[electron]{#electron-knot} into a :refterm[positron]{#positron-knot} depends on
 what "convert" means. The QOU framework distinguishes three energy
 scales.
 
 **Standard physics: conversion is forbidden; only pair creation is possible.**
-An isolated electron cannot become a positron — lepton number
+An isolated electron cannot become a positron — :refterm[lepton number]{#lepton-number-categorical}
 conservation forbids it.  The minimum process is **pair production**:
-a photon near a nucleus creates an $e^- e^+$ pair, requiring
+a :refterm[photon]{#photon} near a :refterm[nucleus]{#stable-nucleus} creates an $e^- e^+$ pair, requiring
 
 $$
   E_{\gamma}  \geq  2m_ec^2 =  1.022  \text{MeV}.
@@ -60,7 +60,7 @@ $$
 
 | Process | Energy | QOU description |
 |---------|--------|-----------------|
-| Pair production ($\gamma \to e^- e^+$) | $2m_e c^2 \approx 1.022$ MeV | New pair from photons; electron braid + mirror created at exceptional divisor |
+| Pair production ($\gamma \to e^- e^+$) | $2m_e c^2 \approx 1.022$ MeV | New pair from photons; electron braid + mirror created at :refterm[exceptional divisor]{#exceptional-divisor} |
 | Crossing energy gap (one electron) | $3(q + q^{-1}) \approx 6.03$ Skein units | Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ |
 | Complex-$q$ barrier ($\theta = 0 \to \pi$) | Topological, not energetic | Continuous rotation in pre-observable sector; no energy cost in observable sector |
 
@@ -100,12 +100,12 @@ $$
    Flipping all $3$ positive crossings of the electron braid $\sigma_0\sigma_1\sigma_0 \in B_3$ (closing to the positive Hopf link $T(2,2)$ with linking number $+1$, or $T_{2,3}$ in the single-component alternative) into its negative-crossing mirror $(\sigma_0\sigma_1\sigma_0)^{-1}$ (closing to the negative Hopf link, or $T_{2,3}^{\sigma}$) would require passing through a singular unlinking transition. In the observable sector ($q$ real, $\theta = 0$), no smooth ambient isotopy accomplishes this: the positive and negative closures lie in distinct oriented isotopy classes.
 
 3. **Complex-$q$ rotation (pre-observable).**  In the
-   [complex substrate](#rem:complex-substrate-interpretation)
+   [complex aether](#rem:complex-aether-interpretation)
    framework, the chirality operator
    $\mathcal{X}_\varphi \colon \theta \to \theta + \varphi$ rotates
    continuously from electron to positron.  This has **zero energy
    cost** in the pre-observable sector (the rotation is along a
-   flat direction of the categorical action).  The energy cost
+   flat direction of the :refterm[categorical action]{#categorical-action}).  The energy cost
    appears only upon **projection to the observable sector**, where
    the continuous rotation collapses to the discrete pair-creation
    event with threshold $2m_e$.

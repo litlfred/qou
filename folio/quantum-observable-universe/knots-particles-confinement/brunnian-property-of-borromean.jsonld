@@ -1,25 +1,26 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-brunnian-property-of-borromean",
+  "@id": "papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:brunnian-property-of-borromean",
-  "kind": "conjecture",
+  "label": "prop:brunnian-property-of-borromean",
+  "kind": "proposition",
   "title": "Brunnian property of $\\mathcal{B}_3$: every two-component sub-link is the unlink",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
     "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement"
   ],
   "cites": [
-    "references/kawauchi1996"
+    "references/kawauchi1996",
+    "references/dgkmsv2009"
   ],
   "tags": [
     "tier:S",
@@ -28,9 +29,7 @@
     "link-theory",
     "knot-complement",
     "color-confinement",
-    "topology",
-    "conditional-on-class",
-    "open-problem"
+    "topology"
   ],
   "leanRef": "qou:QOU.KnotTheory.Brunnian.borromean_brunnian",
   "text": "brunnian-property-of-borromean.md",

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:hecke-mass-element",
+  defines: ["hecke-mass-element"],
   title: "Hecke mass element",
   tags: [
     "hecke-algebra",
@@ -10,7 +11,7 @@ export default definition({
     "fibre-functor",
     "schur-weyl",
   ],
-  lean: { ref: "qou:QOU.Torsion.HeckeMassElement.HeckeMassElement",
+  lean: { ref: "qou:QOU.Braiding.HeckeMassElement",
     validation: "not_checked",
   },
   uses: [

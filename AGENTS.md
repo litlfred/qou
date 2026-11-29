@@ -65,6 +65,48 @@ chat-app / project memory. Current headline rulings: the photon form above;
 backup)**; the up quark is an unknot strand; Q_β from γγ pair production;
 two-term Lagrangian trace on the scoreboard and all β-decay routes.
 
+## 🟥 AGENT PROCESS RULES LIVE IN THE KG (owner directive 2026-11-27) — STRICT
+
+Verbatim: *"make it not a project instruction but a KG process instruction.
+NO PROJECT MEMORY.... put in KG"*. The canonical statements are KG requirement
+nodes in cat-harness. Where this file repeats one of them, the KG node wins.
+
+- **Questions:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#question-on-a-card`, `#no-close-with-open-question`,
+  `#research-paths-on-a-card` (procedure: cat-harness skill `ask-the-person`).
+- **Merging:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
+- **Tracking:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#beans-primary-tracker`.
+- **Context:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#context-stays-small`.
+- **Proofs:** [`req:content-lifecycle`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/content-lifecycle.json) `#no-measured-values-in-proofs`, `#one-nonconstructive-axiom`.
+- **Owner's commands:** cat-harness `memory/interaction.json`,
+  `users.litlfred.commands` (one paste-ready line from `~/space_cats`, branch
+  switch first).
+
+## 🟥 FAST MERGES: ONE PRE-MERGE GATE, QA AFTER (owner ruling 2026-11-27) — STRICT
+
+Verbatim: *"i dont want to have slow merge times, no red gates (excpet
+json(ld) KG publication). all QA runs after. can be agent, does not need to be
+github action w/ runner queue issues."* (and: *"current harness merge/CI
+workflow WAY TOO SLOW"*). Recorded in
+[`docs/coordination/owner-rulings.md`](docs/coordination/owner-rulings.md), 2026-11-27.
+
+- **Before a merge, only two things can block it:** the merge guard run by the
+  merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
+  advisory on a non-release merge), and the JSON-LD KG publication check
+  (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+- **Everything else runs after the merge, on `main`:** the Lean sweep,
+  `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
+  `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
+  and the site + QA publish (`site-publish.yml` on push to main;
+  `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
+  post-merge failure becomes a bean and a follow-up PR, never a revert by
+  default.
+- **No GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`, no
+  Actions merge-guard callers, no required status checks.
+- **This supersedes** the Phase 1b / Phase 4 "verification gate" in §Branch +
+  PR workflow rule 10 and in `prepare-merge-auto`, wherever they make the
+  listed checks pre-merge. Those checks still run; they run after.
+- **KG node:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
+
 ## 🟥 REBUILD THE SITE AFTER EVERY MERGE TO MAIN (owner directive 2026-11-23) — STRICT
 
 Verbatim: *"agents should rebuild when merge to main if github actions not
@@ -112,7 +154,45 @@ Adapt ALL responses accordingly:
 - **Short answers.** One-liners when possible — but read this together
   with **Terse ≠ compressed** below: "short" cuts ceremony, never
   evidence, implications, or options.
-- **Offer choices as numbered lists** so the user can reply "1" or "2".
+- **Keep foreground chat open — dispatch a subagent whenever thinking or investigation takes more than a brief moment (STRICT, owner directive 2026-11-28).** Verbatim: *"modify foreground discussion rules: if you need to think more than a brief period of time, you still dispatch agent so foreground stays open. let user know you are waiting for a report back (how long expected to take, potential outcomes). if needed ask for clarifications. once done update user"*. Operational rules (also in [`.claude/skills/local/dispatch-agent.md` §0c](.claude/skills/local/dispatch-agent.md)):
+  1. **Never block foreground chat on multi-step research or deep thinking (>1 quick lookup / ~15–20 s), even in foreground discussion mode.** Dispatch a background research/analysis subagent immediately so the foreground stays open for user input.
+  2. **Tell the user immediately upon dispatch** that you are waiting on the subagent's report, stating: (a) **expected duration (ETA)**, and (b) **potential outcomes** and what each outcome implies.
+  3. **Ask for clarifications** (via a structured `AskUserQuestion` card with `🟡` + full chat mirror below) if needed up front while the subagent runs.
+  4. **Update the user promptly** once the subagent reports back.
+- **Persistent niche-specialist research agents + selective cross-fertilization (STRICT, owner directive 2026-11-28).** Verbatim: *"updates skills: if you have queue of research agents, generally keep them researching deep into niche topic areas. so related questions go to same agent. occasionally, if hints of cross-fertilization, ask questions of multiple agents to see if connections can be made"*. Keep research agents specialized deep in coherent niche areas and route related follow-up questions to the same specialist (`send_message`) rather than spawning fresh cold agents; when a hint of cross-domain connection appears, query multiple specialists in parallel to test whether a synthesis holds (see [`.claude/skills/local/dispatch-agent.md` §0d](.claude/skills/local/dispatch-agent.md)).
+- **Evidence gathering, multi-database KG ingestion & authoring provenance (STRICT, owner directive 2026-11-28).** Verbatim: *"research agents need to also use evidence gathering skills and process (may need to add this / update this in KG) when researching a topic... write up topic areas of research, for each, develop a short list of papers, data etc needed, retrieve and ingest into KG, assess for relevancy. also make use of other databases that agent or user may have access to google scholar, DOI, arxiv, pubmed, etc... this should be a part of document authoring. provenance of paper recorded as part of notes in authoring process and linked in paper as relevant"*. Follow [`.claude/skills/local/evidence-gathering-and-provenance.md`](.claude/skills/local/evidence-gathering-and-provenance.md) and [`processes/content/evidence-gathering-and-provenance.bpmn`](processes/content/evidence-gathering-and-provenance.bpmn): (1) write up topic areas and shortlist needed papers/datasets; (2) query Crossref/DOI, arXiv, INSPIRE-HEP, PubMed, Semantic Scholar/OpenAlex/Google Scholar, and CODATA/PDG/AME2020; (3) ingest into QOU's KG (`folio/references/<key>.json` + `library/<doc-id>/` + `test/attestations/bib-verification/<key>.json` + `folio/schema/references.ts` / `references.bib`); (4) assess relevancy and in-paper theorem/measurement scope; (5) record provenance in block `authorNotes` (`kind: "note"`) during authoring and link via `cites: [...]` / `\cite{key}` in paper prose as relevant.
+- **Cited results escalate to Lean (STRICT, owner directive 2026-11-28).** Every math paper's key results are extracted; a result QOU actually cites goes further: cite the result (`-- Ref: [key] Theorem 3.2`, `\cite[Thm. 3.2]{key}`), state it in Lean as a named hypothesis whose doc comment says `Cited result: <claim_id>` (minimum), then prove it (goal); never `sorry`/`axiom`. A result proved elsewhere builds on the external result's own node. Ingest requests (including `for-agy` beans) name the cited result and locator. Skill: `folio-assistant-sci` [`cited-result-escalation`](folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md); qou procedure: [`skills/local/document-intake.md`](skills/local/document-intake.md) §"Ingest requested for a cited result"; report: `python3 scripts/library-claim-citation-audit.py`.
+- **Every question is a card with numbered options and a recommendation**: [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#question-on-a-card` (see §AGENT PROCESS RULES above).
+- **🟥 ASK WITH A CARD. NEVER WITH PROSE THE USER HAS TO ANSWER BY TYPING
+  (STRICT, owner instruction 2026-11-20).** Verbatim: *"If you have questions
+  use cards"* / *"Please tell every sibling that you can access to only use
+  cards when asking questions. I am disabled and it is really hard to type all
+  of these things out"*.
+
+  **"Card" = an `AskUserQuestion` call with clickable options.** Every question
+  put to the owner goes through one. A question asked as a chat sentence — even
+  a numbered list, even a single yes/no — is a defect, because answering it
+  costs the owner keystrokes that a click would not. This is the whole reason
+  the rule exists; it is an accessibility requirement, not a formatting
+  preference.
+
+  This **does not** relax the mirror rule below: the card's question, every
+  option label and the full evidence still go into the chat prose immediately
+  above the call, because the chat is the durable record and the card is
+  ephemeral. The card is **in addition to** the prose, never instead of it —
+  and the prose is there to be *read*, not to be answered by typing.
+
+  **The failure mode is the trailing question.** Ending a turn with *"want me
+  to also do X?"*, *"should I use A or B?"*, or *"let me know if you would
+  rather…"* forces the owner to type. Put it in a card with `multiSelect: true`
+  so "all of them" or "1 and 3" is one click, and include the no-op as an
+  option so declining is also a click. §"NAMING A DECISION IS ASKING A
+  QUESTION" below applies in full: a card is owed wherever a decision is
+  handed over, not only where a question mark appears.
+
+  **Propagate it.** The owner asked that every reachable sibling be told. A
+  session that opens or comments on a PR should state the rule there; this
+  file is the durable channel for every later session.
 - **Run commands proactively** — don't ask "shall I run X?", just run it.
 - **Branch/commit/push without asking** unless destructive.
 - **Files attached in chat are not in the repo (owner directive 2026-11-22).** When the owner attaches a file to a chat message, decide by context, or ask once with numbered options, whether it goes into `library/` (fully ingested), into `uploads/` (parked), or is used for the task only. Papers default to `library/`. Ingest fully and verify each section holds real text. The procedure lives in folio-assistant core, `skills/library/ingestion/document-intake.md` §Files attached in the agent chat (litlfred/folio-assistant-core#866); in qou the ingested-document directory is `library/`.
@@ -538,6 +618,33 @@ Concretely:
   assessment — is a source of robustness. The cheapest way to catch a
   wrong turn is a second agent walking in from a different direction.
 
+## Handoff envelope (owner directive 2026-11-25)
+
+Verbatim: *"(improve swarm managem,etc. process, when passing to child sibling, then give them the porcess/task they are enging in , their role, your role. this should be a part of general agent to agenet communication use by swarm/merge managers, etc. .)"*
+
+Every agent-to-agent handoff opens with four to six lines before the body.
+That covers an `Agent`-tool subagent, a child session created with
+`create_session`, and a `send_message` to a sibling, swarm or merge-manager
+session:
+
+```
+PROCESS / TASK: <process or skill by name, e.g. "merge (prepare-merge-auto)",
+                "research swarm front", "library intake (document-intake)">
+                — <the task>; done when <criteria>.
+YOUR ROLE:      <merge manager | research child | verifier | …>. You decide <…>;
+                escalate <…> to <the owner directly | me>.
+MY ROLE:        <coordinator | swarm manager | …>, session <id>; reply by
+                <send_message to <id> | the PR>.
+```
+
+Then the existing body: the owner's words verbatim, constraints, fences and
+the reporting format. The rules on questions to the owner are unchanged.
+The canonical rule is the platform skill
+`folio-assistant/cat-harness/sdlc/skills/sdlc-core/agent-handoff.md` §0 (litlfred/cat-harness#1405). `dispatch-agent`, `swarm-management`, `swarm-monitor` and
+`merge-manager-watcher` point to it. Since AGENTS.md edits do not reach
+subagents in the session that makes them (§Subagents below), put the
+envelope in the prompt itself.
+
 ## Subagents with persistent memory (`.claude/agents/`)
 
 Five subagents are defined under [`.claude/agents/`](.claude/agents/), each
@@ -664,6 +771,16 @@ procedure. Memory summarises; the skill governs. Where the two disagree, the
 skill wins and the memory entry is wrong — fix it.
 
 ## Agent work-plan policy (STRICT)
+
+> **🟥 BEANS ARE THE TRACKER; GITHUB ISSUES ARE INTAKE ONLY (owner ruling 2026-11-27).**
+> Every work item an agent plans, claims, works or closes is a **bean** on the beans
+> branch, managed with the `beans` CLI and pushed with `branch-store.ts push --id beans`.
+> Do **not** open a GitHub issue to track your own work, and do not make a session epic
+> an issue. GitHub issues are the **submission channel** for the owner and for reviewers:
+> when one arrives, mirror it into a bean that cites the issue number (check before you
+> create), work the bean, and close the issue from the bean's result. Ledger row:
+> [`owner-rulings.md`](docs/coordination/owner-rulings.md), 2026-11-27. KG node:
+> [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#beans-primary-tracker`.
 
 Every session must run from a **prioritized work-plan** maintained
 as **beans** — the [`beans`](https://github.com/hmans/beans) CLI
@@ -847,6 +964,8 @@ user's last message, not the most recently mentioned file.
    parallel tool calls. Use background `Agent(run_in_background=true)`
    for independent research / triage that does not block the
    foreground task.
+
+   **Research fronts are interactive child sessions, not background agents (owner directive 2026-11-25, STRICT).** A background `Agent` cannot be steered by the owner. Any research / derivation / open-question front that may need the owner's input is launched as an interactive child session (`mcp__claude-code-remote__create_session`) that the owner can see, talk to, and that asks the owner at forks. Background agents are only for mechanical work with one right answer. When unsure, launch interactive. Procedure: [`dispatch-agent.md` §0a](.claude/skills/local/dispatch-agent.md).
 
 5. **Work the queue while idle.** When you are waiting on a
    long-running script, a background agent, a Lean build, or a CI
@@ -1576,7 +1695,15 @@ ephemeral.
     >   content-block siblings only) — nothing but the agent checks it.
     > - **Content blocks changed** → [`scripts/check-sidecars.sh`](scripts/check-sidecars.sh)
     >   clean + `qa-sweep` on the touched criteria; math-bearing `.md`
-    >   also needs the render-QA gate.
+    >   also needs the render-QA gate. **Its knowledge-graph step is
+    >   BLOCKING** (owner, 2026-11-25, after the photon PRs left 11 block
+    >   nodes stale): it runs `scripts/gen-block-jsonld.sh --check --paper
+    >   <paper>` for every paper the branch touches and exits 1 on a stale
+    >   or missing `<block>.jsonld`. Regenerate with
+    >   `scripts/gen-block-jsonld.sh --paper <paper>`. The wrapper refuses
+    >   (exit 3) on the light platform, which would rewrite every node; the
+    >   session-start hook now replays `index.lock.json` so the root mounts
+    >   are there.
     > - **Compute changed** → the producer re-run + witness refreshed.
     >
     > Do **not** write "CI green" in a PR or merge rationale unless a
@@ -1669,6 +1796,22 @@ table, against a path-filtered trigger and against full push+PR triggers. So
 this script is not a stopgap until CI returns; it *is* the gate. Treat a skipped
 run the way you would treat a skipped CI check, and do not re-propose enabling
 the trigger without a new reason.
+
+**Lint ratchet — every language, report-only (2026-11-28, bean `qou-p52r`).**
+Owner, 2026-11-28: linting is part of the development process for every
+language we use. [`scripts/lint-gates.sh`](scripts/lint-gates.sh) runs ruff
+(the must-pass set in [`ruff.toml`](ruff.toml)), `cargo clippy` and `cargo fmt
+--check`, `shellcheck -S error`, actionlint ≥ 1.7.12, eslint with the platform
+config, Batteries `runLinter` per community Lean library (warm `.lake` only),
+the critical count of `lean-best-practices-lint.py`, and the sorry / axiom
+counts. It prints one table and exits 1 only when a count **rises** above
+[`scripts/lint-baseline.json`](scripts/lint-baseline.json); a missing tool is
+skipped with a note. It is part of the post-merge sweep, not a pre-merge gate
+(ruling 2026-11-27), and `lint-report.yml` is its dispatch-only Actions route.
+Before committing, run it on the tools your change touches
+(`--only ruff,clippy`), and lint only the files you changed: never reformat a
+file you did not touch. `--write-baseline` only lowers an entry. When a row
+reaches 0, promote that rule to an error in the tool's own config.
 
 **A warn-only commit hook now surfaces the blocking gate (2026-08-25).** The
 paragraph above was true and nothing acted on it: `core.hooksPath` was unset,
@@ -1945,7 +2088,7 @@ corpus — run the **corpus-grep checklist**:
 
    ```sh
    grep -in <topic> library/INDEX.md              # ~513 briefs (527 lines); re-count, do not trust
-   cat library/<doc-id>/summary.json              # ~300 tokens: is it worth opening?
+   scripts/summarize-library.py --show <doc-id>   # ~300 tokens: is it worth opening?
    grep -rln <topic> library/<doc-id>/sections/   # the text itself
    ```
 
@@ -1972,8 +2115,23 @@ corpus — run the **corpus-grep checklist**:
    document's own abstract, section titles and extracted claims, nothing
    written by a model — so a brief is only as good as the abstract it came
    from. Regenerate with `scripts/summarize-library.py --apply`; a
-   hand-written summary marked `provenance.kind: "agent"` survives
-   regeneration.
+   hand-written summary (`narrative.drafted_by.kind` `agent` or `human`)
+   survives regeneration.
+
+   **The tier-2 summary is the `narrative` of the entry's KG node,
+   `library/<doc-id>/manifest.jsonld` (since 2026-11-24).** It was
+   `library/<doc-id>/summary.json`, a file the platform's library gate
+   (`check:l1-complete`) does not allow in an entry. The owner ruled that
+   summaries are held as library components are elsewhere in the harness
+   (PR #9399), so each is now a platform narrative record: the brief, a
+   blank line, then the extended summary as `text`, with `state` and
+   `drafted_by` (`script` for the extractive ones, `agent` for the
+   hand-written ones). Read one with
+   `scripts/summarize-library.py --show <doc-id>` or
+   `jq -r ".narrative[0].text" library/<doc-id>/manifest.jsonld`; grep them all
+   with `grep -il <topic> library/*/manifest.jsonld` (that also matches
+   titles). Audit docs dated before the move cite the old path; read them
+   through this note.
 
    The full-text grep, for when you want it directly:
    `grep -rln <topic> library/*/sections/` — the **ingested sources**.
@@ -4371,12 +4529,12 @@ The repo uses a **single root Lake workspace** (`/lakefile.toml`,
 |---------|-----------------|----------------|
 | `qou` | `folio/quantum-observable-universe/lean/` | `QOU` |
 | `ugb` | `folio/unital-groebner-bases/lean/` | `UGB` |
-| `fred2005` | `folio/fred2005-formal-groups/lean/` | `Fred2005` |
+| `leitner2005` | `folio/leitner2005-formal-groups/lean/` | `Leitner2005` |
 
 **Preferred build commands** (always run from repo root):
 
 ```bash
-lake build QOU UGB Fred2005   # build every paper package
+lake build QOU UGB Leitner2005   # build every paper package
 lake build QOU                # single paper library
 lake exe cache get            # fetch Mathlib cache for the workspace
 ```
@@ -4431,7 +4589,7 @@ lean: { ref: "qou:QOU.Torsion.lifting_exists" }
 lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 ```
 
-- **Package prefix** must be one of `qou`, `ugb`, `fred2005` — see
+- **Package prefix** must be one of `qou`, `ugb`, `leitner2005` — see
   `folio-assistant/schemas/lean-packages.ts` for the registry and
   `parseLeanRef()` helper.
 - The legacy `decl:` / `file:` shape is **removed**.  Validation fails
@@ -5212,6 +5370,24 @@ author approval per the skill's §3 "Apply mechanical fixes").
 Prior to that, banners lived in prose; the migration is gradual —
 new authoring should use `authorNotes` from the start.
 
+### 4e. Aether, not substrate; brane is a base (owner ruling 2026-11-27)
+
+*Aether* is the preferred term. See `rem:glossary-aether` and
+`rem:glossary-brane` (Ch 8).
+
+| Old usage | New term | Meaning |
+|---|---|---|
+| substrate (the medium, Frobenius–Hopf algebra `A`) | **aether** | the categorical medium, no state of motion |
+| substrate parameter `q ∈ End(𝟙)` | **aether parameter** | the fibre coordinate `q` |
+| substrate-derived / -pure / -only | **aether-derived / -pure / -only** | built from `q` and `(C, A, τ)` alone, no empirical input |
+| substrate layer, substrate→archimedean wall (§7c) | **algebraic layer**, **algebraic→archimedean wall** | statements over a generic ring `R` |
+| adelic / motivic / Hahn substrate | **adelic / motivic / Hahn base ring** | a coefficient ring |
+| brane, brane tower, brane point, brane fluid | unchanged | always a *base* object; never a synonym for aether |
+
+New prose uses the new terms. Existing labels (`def:aether-parameter`, …)
+and Lean identifiers (`SubstrateParameter`, …) are renamed in phased PRs;
+Lean renames keep a `@[deprecated]` alias for the old name.
+
 ### 5. Tactic strategy (try in order)
 
 | Goal pattern | Try first | Then try |
@@ -5241,7 +5417,10 @@ new authoring should use `authorNotes` from the start.
   Calligraphic letters are reserved for sheaves, sites, algebras,
   bundles, and curves (`$\mathcal{S}$` = state bundle,
   `$\mathcal{E}_q$` = elliptic curve, `$\mathcal{O}$`, `$\mathcal{A}$`).
-- **Fibre functor**: Always `$\tau$` (not `$\omega$` or `$U$`).
+- **Fibre functor**: Always `$\tau$` (not `$\omega$` or `$U$`). Its name in prose is the
+  **transcription functor** (owner ruling 2026-11-27): it transcribes each object of
+  `$\mathbf{C}$` into an `$R$`-module. "Fibre functor" remains acceptable as the
+  standard Tannakian synonym.
   Minimise its appearance — write `$(\mathbf{C}, A)$` when the functor
   is not needed; write `$(\mathbf{C}, A, \tau)$` only when `$\tau$` is
   explicitly used.
@@ -5770,7 +5949,7 @@ lake exe cache get && lake build
 # Or build a single paper package
 lake build QOU        # quantum-observable-universe
 lake build UGB        # unital-groebner-bases
-lake build Fred2005   # fred2005-formal-groups
+lake build Leitner2005   # leitner2005-formal-groups
 ```
 
 ### Local Mathlib cache
@@ -5864,9 +6043,9 @@ git fetch --depth=1 origin "$BR" \
 # used, because the real limit is a per-session quota near 38G.
 
 # 🟩 RESEEDED 2026-11-21, head `7c61a1ba876` (bean qou-56qy): an incremental
-# `lake build QOU UGB Fred2005` at main 9428c3511c, 7464 jobs green. 24 parts,
+# `lake build QOU UGB Leitner2005` at main 9428c3511c, 7464 jobs green. 24 parts,
 # 2.1 GB, 61436 tar entries: 7478 oleans / 7479 traces (mathlib 3697, QOU 3466,
-# UGB 35, Fred2005 2). Paper paths are stored as `folio/...`, so the
+# UGB 35, Leitner2005 2). Paper paths are stored as `folio/...`, so the
 # content->folio transform below is a no-op on this seed. Checked: a clean
 # restore plus scripts/lake-restore-package-git.sh, then `lake build`, rebuilds
 # 0 modules. The figures below (a792c46d01b, 2026-09-06) are history.
@@ -5874,7 +6053,7 @@ git fetch --depth=1 origin "$BR" \
 # 🛑 MEASURE the traces; do NOT assume them either way. This block used to state
 # flatly that "a RESTORED tree has oleans but NO .trace files". That WAS true and
 # is now FALSE for this branch: `lake-cache/qou-v4-24-0` was RESEEDED AGAIN
-# 2026-09-06 from a full `lake build QOU UGB Fred2005`, then GAP-FILLED the same
+# 2026-09-06 from a full `lake build QOU UGB Leitner2005`, then GAP-FILLED the same
 # day. Measured on the branch head `a792c46d01b` (part19 of a 20-part seed
 # stamped "fresh f897ebc"; parts 00-19 are 19x94371840 + 28770096 B = 1.70 GiB):
 # **6492 oleans / 6492 PAIRED traces = 100.0% coverage**, 32461 tar entries,
@@ -5929,9 +6108,9 @@ git fetch --depth=1 origin "$BR" \
 # real build and risks the cache). Keep preferring lean-direct.
 #
 # The eviction, measured 2026-08-15 (bean qou-r13s) running `lake build QOU UGB
-# Fred2005` at the root against an UNTRACED restore: root mathlib oleans
+# Leitner2005` at the root against an UNTRACED restore: root mathlib oleans
 # 6990 -> 334, and of the 536 oleans written in ten minutes, 520 were
-# mathlib/aesop/batteries and ZERO were QOU/UGB/Fred2005. It is silent — the
+# mathlib/aesop/batteries and ZERO were QOU/UGB/Leitner2005. It is silent — the
 # output reads as ordinary build progress. Verify with lean-direct instead
 # (2.4 s vs 50 minutes of nothing); guard any build step with:
 #     [ -f "$ROOT/.lake/RESTORED-NO-TRACES" ] && echo "restored — do NOT lake build"
@@ -6116,7 +6295,7 @@ re-restore the cache branch before `lean`-direct. Full recipe + recovery:
 > computed against *this* container's olean tree, so a result is
 > **container-scoped**: two sessions measured the same dependency as stale and
 > as current, and both were right. And neither script sweeps the **UGB** or
-> **Fred2005** packages.
+> **Leitner2005** packages.
 >
 > **A source-change count is the wrong population.** Six of those 74 have no
 > olean at all — a *new* file inherits its dependencies' staleness without ever
@@ -6223,9 +6402,10 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 | `simulators/` | Interactive HTML simulators |
 | `computations/` | Computation scripts and witness data (Layer 3 in-repo path; see `docs/ARCHITECTURE.md`) |
 | `qou-mass/` | `qou-mass` package — external-researcher facade (`predict()`, `compute_tr_M()`, `canonical_braid()`). **v1.0.0; NOT on PyPI** (`pypi.org/pypi/qou-mass/json` → 404). 5 in-repo importers. Its `_internal/` is **generated** — see the note below. |
+| `Cargo.toml`, `crates/` | **Top-level Rust Cargo workspace** (owner rulings A1/A2/A3, 2026-11-28; skill [`.claude/skills/local/rust-crates-and-values.md`](.claude/skills/local/rust-crates-and-values.md), process [`processes/tools/rust-crates-and-values.bpmn`](processes/tools/rust-crates-and-values.bpmn)): general domain-neutral math (`crates/gs-basis`, reusable by `folio-assistant-sci`), QOU $\gamma\gamma$ / atomic-chart / Clarabel / 80-dps proton-pinned witnessed-value crates (`crates/qou-gg-core`, `crates/qou-gg-eval`, `crates/qou-clarabel`, `crates/qou-values`), `crates/hecke-engine`, `crates/pyhecke-native`, `crates/borromean-recurrence-crt`, and `crates/hecke-engine-{c,wasm,node,jvm}`. Always build with `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15`. Every crate under `crates/*` is registered in `tool-defs/` via `bun run scripts/gen-crate-tools.ts` (`bun run cat check:tools`). |
 | `tools/qou-substrate/` | `qou-substrate` package — Layer 2a (q₀, mpmath precision, `WitnessBuilder`). **Not on PyPI** (404). 309 in-repo importers. |
 | `tools/pyhecke/` | `pyhecke` — Layer 2b (Hecke / Gram / Markov trace). **Not on PyPI** (404). 70 in-repo importers. |
-| `tools/pyhecke-native/` | `pyhecke-native` — PyO3 bindings into `hecke-engine`. **Not on PyPI** (404); [`pyhecke-native-wheel.yml`](.github/workflows/pyhecke-native-wheel.yml) builds a wheel but is `workflow_dispatch`-only and has no publish step. Build locally with `maturin build --release`. 89 in-repo importers. |
+| `crates/pyhecke-native/` | `pyhecke-native` — PyO3 bindings into `hecke-engine` (moved from `tools/pyhecke-native/` on 2026-11-28, ruling A2). **Not on PyPI** (404); [`pyhecke-native-wheel.yml`](.github/workflows/pyhecke-native-wheel.yml) builds a wheel (`--out target/wheels`) and `scripts/build-pyhecke-native.sh` restores/builds from `wheel-cache`. 89 in-repo importers. |
 | `schemas/witness-schema/` | `witness-schema` PyPI + `@litlfred/witness-schema` npm — cross-language `*.witness.json` interchange schemas. **Under `schemas/`, not `tools/`** — moved back from folio-assistant by `e2ded2c607`. Install the package root (`pip install -e schemas/witness-schema`); `python/` under it holds the module but no `pyproject.toml`. |
 
 > **Importer counts are measured, not maintained.** The five above were
@@ -6248,9 +6428,9 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 > uploads nothing — building an artifact is not publishing it.)
 >
 > **Consequence for agents.** `pyhecke_native` cannot be `pip install`ed, so a
-> container without it is the *default*, not an anomaly. Build it from
-> `tools/pyhecke-native/` with `maturin build --release` (works: produces
-> `pyhecke_native-0.9.0-cp311-...whl`) when a witness's `environment` block
+> container without it is the *default*, not an anomaly. Restore or build it via
+> `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15 bash scripts/build-pyhecke-native.sh`
+> (from `crates/pyhecke-native/` with `maturin build --release --out target/wheels`) when a witness's `environment` block
 > records it. **Do not cite `binding_canonical` as evidence that its absence
 > changes results** — I did, and it was wrong: with the native extension
 > installed the producer reproduces the same `tr_M_atom` byte-identically. That
@@ -6265,8 +6445,8 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 > and was green only because the mirror was stale. Run `--check` after any
 > change to a module in the cone; it is the gate.
 | ~~`tools/block-qa-schema/`~~ | **No longer in this repo.** The QA-sidecar interchange schemas (`<block>.qa.json` block-qa/v1 + `<criterion-id>.script.json` qa-script/v1) left with the platform code in `39fc90f6d6` (miga) and live in `litlfred/folio-assistant`; producing types are `folio-assistant/schemas/block-qa.ts`, reachable here via [`scripts/setup-folio-assistant.sh`](scripts/setup-folio-assistant.sh). Do not look for it under `tools/` — this row described an in-repo path for weeks after the directory was deleted. |
-| `tools/hecke-engine/` | `hecke-engine` Rust crate — Layer 1 canonical compute core (Gröbner-Shirshov reducer, Hoefsmit, Markov trace, Clarabel SDP backend). |
-| `tools/hecke-engine-{wasm,node,r,jvm,c}/` | Multi-language bindings of `hecke-engine` (WASM, Node napi-rs, R/JVM/C — last three Tier-3). |
+| `crates/hecke-engine/` | `hecke-engine` Rust crate — Layer 1 canonical compute core (Gröbner-Shirshov reducer, Hoefsmit, Markov trace, Clarabel LP/SDP MPFR backend; moved from `tools/hecke-engine/` on 2026-11-28, ruling A2). |
+| `crates/hecke-engine-{c,wasm,node,jvm}/`, `tools/hecke-engine-{r,octave,julia,gap}/` | Multi-language bindings of `hecke-engine` (Rust crates under `crates/`; R/Octave/Julia/GAP host wrappers under `tools/`). |
 | `folio.config.json` | Adapter config (content type, adapter module, feedback dir) |
 | `main.tex` | LaTeX preamble and document structure (rendering target) |
 | `chapters/*.tex` | Generated LaTeX chapters (from content pipeline) |
@@ -6274,7 +6454,7 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 | `lakefile.toml`, `lean-toolchain` | **Root Lake workspace** — aggregates every paper package; `lake build` here builds all |
 | `folio/quantum-observable-universe/lean/` | `qou` Lake package (lib: `QOU`) |
 | `folio/unital-groebner-bases/lean/` | `ugb` Lake package (lib: `UGB`) |
-| `folio/fred2005-formal-groups/lean/` | `fred2005` Lake package (lib: `Fred2005`) |
+| `folio/leitner2005-formal-groups/lean/` | `leitner2005` Lake package (lib: `Leitner2005`) |
 | `folio-assistant/schemas/lean-packages.ts` | Registry mapping `lean.ref` URI prefixes → Lake packages |
 | `blueprint/src/` | LeanBlueprint source (content.tex, preamble.tex, web.tex, print.tex) |
 | `home_page/` | Jekyll landing page for GitHub Pages |

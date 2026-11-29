@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
     }
   ],
@@ -13,7 +13,7 @@
   ],
   "label": "rem:figure-eight-reeb-theta-value",
   "kind": "remark",
-  "title": "The q-Reeb angle at the substrate: $\\theta(q_0)\\approx 117.09^\\circ$, $\\theta(1)=2\\pi/3$",
+  "title": "The q-Reeb angle at the aether: $\\theta(q_0)\\approx 117.09^\\circ$, $\\theta(1)=2\\pi/3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation"
   ],

@@ -24,9 +24,9 @@ export default remark({
     "def:contact-affine-chart",
     "thm:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
-    "def:frobenius-hopf-substrate",
-    "def:adelic-substrate",
-    "rem:yang-mills-surreal-bound",
+    "def:frobenius-hopf-aether",
+    "def:adelic-base-ring",
+    "speculative-open-problems:rem:yang-mills-surreal-bound",
     "conj:os-reflection-positivity-from-reeb",
   ],
   cites: [

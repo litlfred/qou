@@ -35,7 +35,9 @@ import mpmath as mp
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
-sys.path.insert(0, str(HERE.parents[1] / "tools" / "qou-substrate" / "python"))
+_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parents[1])
+sys.path.insert(0, str(_QOU_ROOT / "tools" / "qou-substrate" / "python"))
 
 import pyhecke_native as nat  # noqa: E402
 from chi_at_q0_via_matrix_m_mpfr import _split_atom_braid  # noqa: E402

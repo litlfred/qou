@@ -1,10 +1,10 @@
 import Mathlib.Tactic
-import QOU.QBeta.SweedlerWeakDegreeCount
-import QOU.LiftingDescent.SweedlerFrobenius
+import QOU.Nuclear.SweedlerWeakDegreeCount
+import TwistedFrobeniusHopf.SweedlerFrobenius
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakVevGaps
-import QOU.BraidKnot.HiggsCategoricalMassFormula
-import QOU.QuantumObservableUniverses.CategoricalHiggsIdempotent
+import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
+import QOU.Core.CategoricalHiggsIdempotent
 
 /-!
 # QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds — Sweedler `(q² - 1)^k` EWSB Scale
@@ -293,12 +293,12 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
 by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴` inside the `EwVevGaps` loop assembly. -/
 theorem ewVev_sweedler_loop_shift_eq (q α_v : ℝ) (hfp : IsElectroweakVevFixedPoint q α_v) :
     (ewFixedPointConst q - (q ^ 2 - 1) ^ 4 * ewHabiroNorm q *
-        (1 - (ewHbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
+        (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
       -ewHabiroNorm q * ((q ^ 2 - 1) ^ 4 - α_v) *
-        (1 - (ewHbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
+        (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
   rw [hfp]
   exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConst q) (ewHabiroNorm q) ((ewHbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
+    (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
 
 end SweedlerBridge
 
@@ -482,8 +482,9 @@ theorem categoricalHiggs_mH_sq_eq_two_lam_v_sq
   have hlam : 0 < 2 * inst.higgs_self_coupling := by linarith [inst.higgs_self_coupling_pos]
   have hv : 0 < inst.vev_v_GeV := inst.vev_v_pos
   refine ⟨?_, ?_⟩
-  · rw [mul_pow, Real.sq_sqrt hlam.le]
-  · positivity
+  · rw [mul_pow, inst.higgs_root_sq]
+  · have := inst.higgs_root_pos
+    positivity
 
 /-- Bridge to remediated `QOU.BraidKnot.scalarOverGaugeRatio` (`catalanG = Cl_2 (π / 2)`):
 for every `|h| ≤ 1 / 2`, the `h⁴` Borromean-Catalan scalar/gauge factor `(6 / 5)(1 - 2 G h⁴)` is

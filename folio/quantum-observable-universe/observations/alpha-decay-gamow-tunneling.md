@@ -1,4 +1,4 @@
-Heavy-nucleus $\alpha$-decay $(Z, A) \to (Z - 2, A - 4) + {}^{4}\mathrm{He}$ tests simultaneously the derived fine-structure coupling, the nuclear contact length set by the pion Compton scale, and the vacuum behaviour of the [$q$-exterior derivative](#def:categorical-q-ext-deriv) outside a hadronic core. Following Hans Geiger and John Mitchell Nuttall (1911), George Gamow (1928) \cite{gamow1928}, and Ronald W. Gurney and Edward U. Condon (1928), an $\alpha$ cluster separating from a daughter nucleus $(Z_d, A_d) = (Z - 2, A - 4)$ releases exact inter-fragment proton-pair count
+Heavy-nucleus $\alpha$-decay $(Z, A) \to (Z - 2, A - 4) + {}^{4}\mathrm{He}$ tests simultaneously the derived fine-structure coupling, the nuclear contact length set by the pion Compton scale, and the vacuum behaviour of the [$q$-exterior derivative](#def:categorical-q-ext-deriv) outside a hadronic core. Following Hans Geiger and John Mitchell Nuttall (1911), George Gamow (1928) \cite{gamow1928}, and Ronald W. Gurney and Edward U. Condon (1928), an $\alpha$ cluster separating from a daughter :refterm[nucleus]{#stable-nucleus} $(Z_d, A_d) = (Z - 2, A - 4)$ releases exact inter-fragment proton-pair count
 
 $$
   \binom{Z}{2} - \binom{Z - 2}{2} - 1 = 2(Z - 2) = Z_\alpha Z_d
@@ -6,7 +6,7 @@ $$
 
 and tunnels from contact radius $R_{\mathrm{touch}}$ to classical turning radius $R_{\mathrm{turn}} = 2 Z_d \alpha_q \hbar c / Q_\alpha$ in exterior vacuum where the effective deformation relaxes to $q_{\mathrm{local}}(r) \to 1$.
 
-With zero fitted nuclear parameters, all inputs are fixed by the three calibrations: the [substrate parameter](#def:substrate-parameter) $q_0$ determines the Bring--Schwinger coupling $\alpha_q^{-1} \approx 137.036$, while the charged-pion Compton length $r_\pi = \hbar c / m_{\pi^\pm} \approx 1.4138\;\mathrm{fm}$ fixes the tetrahedral bond $\ell_{\mathrm{bond}} = \tfrac{3}{2} r_\pi$ and the face-centred cubic Wigner--Seitz radius constant
+With zero fitted nuclear parameters, all inputs are fixed by the three calibrations: the [aether parameter](#def:aether-parameter) $q_0$ determines the Bring--Schwinger coupling $\alpha_q^{-1} \approx 137.036$, while the charged-pion Compton length $r_\pi = \hbar c / m_{\pi^\pm} \approx 1.4138\;\mathrm{fm}$ fixes the tetrahedral bond $\ell_{\mathrm{bond}} = \tfrac{3}{2} r_\pi$ and the face-centred cubic Wigner--Seitz radius constant
 
 $$
   r_0^{\mathrm{FCC}}

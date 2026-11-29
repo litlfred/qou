@@ -11,7 +11,7 @@ an involution ($P^2 = \mathrm{id}$) and is **distinct from**:*
 - *charge conjugation [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](#conj:c-from-color-flavor-swap),
   which acts on color-sheet flavor labels with no Hecke-
   generator action;*
-- *time-reversal [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#conj:t-from-trace-cyclicity),
+- *time-reversal [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity),
   which reverses the braid word at the Markov-trace level.*
 
 ## The action
@@ -81,7 +81,7 @@ factor.
 
 - **The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$** is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^+$. Its profile is that of $C$, or of $CT$ if $q \mapsto q^{-1}$ is read as antilinear.
 - **The map $\sigma_i \mapsto -\sigma_i^{-1}$** keeps $q$, exchanges $P_+$ and $P_-$, and sends $e^-$ to $-e^+$. Its profile is that of $CP$.
-- **The map $\sigma_i \mapsto -\sigma_i$ together with $q \mapsto q^{-1}$** exchanges $P_+$ and $P_-$ and sends $e^-$ to $-e^-$. It is the only one of the three with the profile of $P$. It is not linear over the scalars unless $q^2 = 1$, and $q \mapsto q^{-1}$ has no counterpart at the real substrate value $q_0$.
+- **The map $\sigma_i \mapsto -\sigma_i$ together with $q \mapsto q^{-1}$** exchanges $P_+$ and $P_-$ and sends $e^-$ to $-e^-$. It is the only one of the three with the profile of $P$. It is not linear over the scalars unless $q^2 = 1$, and $q \mapsto q^{-1}$ has no counterpart at the real aether value $q_0$.
 
 **The bar involution as composite $CPT$.** At the letter level the bar involution keeps both eigenlines. A map with the profile of $CPT$ would exchange them, as $P$ does. So the factorisation bar $= P \cdot C \cdot T$ in the summary below is not supported at the letter level, where bar has the profile of $C$ (or $CT$).
 
@@ -116,3 +116,9 @@ The conjecture asserts an involution $P$ on braid-group elements ($P^2 = \mathrm
   [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../brings-surface/c-from-color-flavor-swap.md),
   [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](../nuclear-interactions/t-from-trace-cyclicity.md)
 - Bar-involution: [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) Tables 1-4
+
+## Refutation of trace preservation at fixed $q$
+
+The mirror with $q$ held fixed does not preserve the Markov trace. The smallest counterexample is the one-letter braid $\sigma_0 \in B_2$: $\mathrm{tr}_M(\sigma_0) = z$ while $\mathrm{tr}_M(\sigma_0^{-1}) = z - (q - q^{-1})$, and the failure already occurs for a concrete trace on $H_2$.
+
+What the mirror does instead is change parameters. The inverses $\sigma_i^{-1}$ satisfy the Hecke relation with $q - q^{-1}$ replaced by $q^{-1} - q$, and the Markov trace with parameter $z$ is a Markov trace for them with parameter $z - (q - q^{-1})$. So the mirror carries the Markov trace at $(q, z)$ to the Markov trace at $(q^{-1}, z - (q - q^{-1}))$.

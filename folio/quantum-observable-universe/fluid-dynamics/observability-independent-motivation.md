@@ -9,7 +9,7 @@ Within the archimedean realisation, observability translates to $H^0(M, \mathrm{
 This item formerly identified observability with non-degeneracy of a Levi form. That identification is withdrawn. The chapter's plane field lives on the three-dimensional flow domain, where its Levi datum is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ of the vorticity direction $\xi$ ([core Levi form](#prop:core-levi-form)). No result in the corpus links that scalar to $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.
 
 **3. Tannaka--Krein reconstruction.**
-The fibre functor $\tau$ reconstructs $A$ as a functional Hopf algebra using Tannaka--Krein duality. For this algebra to survive as a **quantum group** (avoiding degeneration into a quantum groupoid), its representation category must be semisimple. Observability ensures the adjoint representation remains **simple** (rejecting any trivial sub-representation), a strict requirement for $\mathrm{Rep}(\mathrm{SU}_q(2))$ semisimplicity.
+The fibre functor $\tau$ reconstructs $A$ as a functional Hopf algebra using Tannaka--Krein duality. For this algebra to survive as a **:refterm[quantum group]{#quantum-su2}** (avoiding degeneration into a quantum groupoid), its representation category must be semisimple. Observability ensures the adjoint representation remains **simple** (rejecting any trivial sub-representation), a strict requirement for $\mathrm{Rep}(\mathrm{SU}_q(2))$ semisimplicity.
 
 **4. Mass non-degeneracy.**
 The [mass identity](#def:mass-identity) $m \propto \oint_\varrho \|\nabla_A q\| \cdot \|L \wedge F^+\|$ yields a nonzero value for a stable vortex $\varrho$ strictly when $L \neq 0$ at the vortex points. If observability drops at $\varrho$, $L \to 0$ and $m \to 0$: the vortex becomes physically massless, reduced to a gauge artifact.
@@ -28,12 +28,12 @@ See [Table](#tbl:observability-independent-motivation-table-data).
 
 The QPU supplies a fundamentally weaker framework, and it permits NS regularity.
 
-**The relationship between observability and NS.**
+**The relationship between observability and internal NS-singularity.**
 
-The logic proceeds strictly one way:
+Within the QOU framework, the expected topological pairing runs one way:
 
 $$
-  \text{Observability} \Longrightarrow \text{NS singular}
+  \text{Observability} \Longrightarrow \mathrm{NS}(A) = e(\xi) \neq 0
 $$
 
-The converse fails. Classical NS blowup could trigger without observability via entirely unrelated PDE mechanics; conversely, categorical NS-regularity ($\mathrm{NS}(A) = e(\xi) = 0$, $\chi(A) = 0$) fits within a QPU. Within the QOU model, the observability axiom encodes a measurement principle spanning gauge theory, geometry, and representation theory, from which $\mathrm{NS}(A) = e(\xi) \neq 0$ follows as a downstream topological consequence; identifying that internal class with classical 3D PDE blowup is the separate model-to-PDE bridge ([NS-regular QOU](#def:ns-regular-qou)).
+under the unproved structural expectation that $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ excludes $\chi(A) = 0$ ([NS-regular QOU](#def:ns-regular-qou)). The converse fails even as a heuristic: classical PDE blowup could occur without any categorical realisation, while categorical NS-regularity ($\mathrm{NS}(A) = e(\xi) = 0$, $\chi(A) = 0$) is realised by quantum pre-universes such as the two-torus. Within the model, observability encodes a gauge, geometric, and representation-theoretic measurement principle rather than a fluid-dynamical blowup assumption, and $\mathrm{NS}(A) \neq 0$ remains an internal surface Euler class rather than a three-dimensional PDE blowup proof ([NS-regular QOU](#def:ns-regular-qou)).

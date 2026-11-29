@@ -1,10 +1,10 @@
 Let $\mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a
-[hadron](#def:hadron) at a brane point $p$
+[hadron](#def:hadron) at a :refterm[brane]{#brane} point $p$
 ([localized hadron](#def:localized-hadron)), and let $\mathcal{S}_p$ be the
 exceptional divisor at $p$
 ([exceptional divisor](#def:exceptional-divisor)).
 
-A **categorical transfer matrix** for $\mathfrak{H}_p$ is the equivalence
+A **:defterm[categorical transfer matrix]{#categorical-transfer-matrix}** for $\mathfrak{H}_p$ is the equivalence
 class
 
 $$
@@ -25,9 +25,3 @@ $$
   \hat{V}(T_1, q) = \hat{V}(T_2, q)
   \quad\text{as polynomials in } q.
 $$
-
-This is well-defined because the vertex volume $\hat{V}_i(q)$
-depends only on the Markov trace of the Hecke-reduced element.
-It does not depend on the specific braid representative, the
-decomposition of $\mathfrak{H}$ into constituents, or the path of
-braiding operations within $\mathcal{S}_p$.

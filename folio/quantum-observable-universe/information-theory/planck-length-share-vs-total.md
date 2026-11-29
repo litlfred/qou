@@ -2,12 +2,12 @@ The symbol $\ell_P$ appears twice in this chapter with two different referents, 
 read carelessly the two look like a disagreement by a factor of $t_P \approx 10.1$.
 They are not in disagreement. One is a share and the other is the total.
 
-**The share.** At a point $p$ of the brane,
+**The share.** At a point $p$ of the :refterm[brane]{#brane},
 [the Planck information unit](#sec:planck-info-unit) sets the minimal quantisable grain
 of an information unit and scales it with $\hbar_q = 1 - q^{-1}$. What is
 being named is the fraction of one Reeb circuit traversed by a single application of
 the connection: the per-step share. The scaling carries $\hbar_q$ as a weight: it is
-the Reeb coefficient of the categorical Dirac operator, which is what
+the Reeb coefficient of the :refterm[categorical Dirac operator]{#categorical-dirac-operator}, which is what
 [the Reeb coefficient identity](#prop:reeb-coefficient-is-hbar-q) establishes.
 
 **The total.** After one Planck step, the displacement is

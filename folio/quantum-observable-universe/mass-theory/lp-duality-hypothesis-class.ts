@@ -19,9 +19,9 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:lp-duality-hypothesis-class",
+  defines: ["lp-duality-hypothesis-class"],
   title:
-    "Finite LP strong-duality + complementary-slackness " +
-    "hypothesis class (§3b-cond)",
+    "Finite LP strong-duality and complementary-slackness hypothesis class",
   uses: [
     "prop:operator-selection-lp",
   ],

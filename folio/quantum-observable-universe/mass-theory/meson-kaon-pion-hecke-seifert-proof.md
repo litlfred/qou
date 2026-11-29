@@ -22,7 +22,7 @@ $$
   \frac{V_S(T(2,5))}{V_S(T(2,3))} = \frac{9}{5}.
 $$
 
-The squaring exponent $n_q = 2$ reflects the meson's two-body composite
+The squaring exponent $n_q = 2$ reflects the :refterm[meson]{#categorical-meson}'s two-body composite
 structure: each quark constituent contributes one factor of the Seifert
 volume ratio to the geometric part of the mass formula.  A power scan
 over exponents $1$, $2$, $3$ is consistent with that reading, giving
@@ -36,7 +36,7 @@ against the data would look no different.  What the scan establishes is
 only that the a-priori exponent is not contradicted.
 
 Combining: $(q_0^5 - q_0^{-5}) \times (9/5)^2 \approx 1.0914 \times
-3.24 = 3.5361$. $\square$
+3.24 = 3.5361$.
 
 ## Computational witness
 
@@ -63,7 +63,7 @@ proved" downstream.
 1. **The exponent $n_q=2$** has a *physical rationale* (two-quark
    composite) and is *not contradicted* by the power scan ($290$ ppm at
    $n_q=2$ vs $4.4\times 10^5$ ppm at $n_q=1$). It is **not derived** from
-   the substrate, and the scan does not supply the missing derivation —
+   the aether, and the scan does not supply the missing derivation —
    see the caveat in the proof body. Recording the value $n_q = 2$
    does not select it.
 2. **The canonical exact match to the PDG ratio** ($\approx 290$ ppm) is a
@@ -95,4 +95,4 @@ observable's accuracy target of $263.6$ parts per billion by a factor of
 $1{,}099$, while the canonical route sits at $51.5$ parts per billion.
 A reader who takes the $290$ ppm figure as the framework's accuracy on
 $m_K/m_\pi$ will be wrong by more than three orders of magnitude in the
-conservative direction.
+conservative direction. $\square$

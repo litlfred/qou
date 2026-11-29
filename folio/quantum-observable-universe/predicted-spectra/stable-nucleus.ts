@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:stable-nucleus",
+  defines: ["stable-nucleus"],
   title: "Stable nucleus (Skein energy minimum)",
   tags: [
     "nucleus",

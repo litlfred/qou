@@ -1005,7 +1005,7 @@
         "reviewed_at": "2026-11-15T22:00:12.582Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
-        "evidence": "[sidecar review 2026-11-15, issue #8030] Step 1: SU(2) gauge action on the CP¹ fibre does not give invariance under Möbius transformations of the ambient space acting on the curve (non sequitur). Step 3: \"agrees with E/4 up to χ(Σ_γ)·const for any Seifert surface\" is ill-defined, since χ depends on the chosen surface (χ = 1 − 2g). The referenced Lean `QOU.MobiusEnergy` is a self-assuming projection: `classicalLimit` and `mobiusInvariant` are structure fields, and the theorem rewrites with them."
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Step 1: SU(2) gauge action on the CP\u00b9 fibre does not give invariance under M\u00f6bius transformations of the ambient space acting on the curve (non sequitur). Step 3: \"agrees with E/4 up to \u03c7(\u03a3_\u03b3)\u00b7const for any Seifert surface\" is ill-defined, since \u03c7 depends on the chosen surface (\u03c7 = 1 \u2212 2g). The referenced Lean `QOU.MobiusEnergy` is a self-assuming projection: `classicalLimit` and `mobiusInvariant` are structure fields, and the theorem rewrites with them."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1133,7 +1133,7 @@
         "reviewed_at": "2026-06-28T07:55:41.531Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The Lean sibling fails compilation, indicating a reproducibility failure: folio/quantum-observable-universe/climax-volume-mass/mobius-energy-proof.lean:25:13: error: unexpected token 'section'; expected 'lemma'.",
-        "evidence": "folio/quantum-observable-universe/climax-volume-mass/mobius-energy-proof.lean:1 — folio/quantum-observable-universe/climax-volume-mass/mobius-energy-proof.lean:25:13: error: unexpected token 'section'; expected 'lemma'",
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/mobius-energy-proof.lean:1 \u2014 folio/quantum-observable-universe/climax-volume-mass/mobius-energy-proof.lean:25:13: error: unexpected token 'section'; expected 'lemma'",
         "severity": "minor"
       },
       {

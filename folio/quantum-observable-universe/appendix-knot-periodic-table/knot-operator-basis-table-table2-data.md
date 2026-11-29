@@ -1,4 +1,4 @@
-**Table 2.** Action of the electron operator
+**Table 2.** Action of the :refterm[electron]{#electron-knot} operator
 $\beta(T_{2,2}^{(3)}) = e^- = \sigma_0\sigma_1\sigma_0$, whose closure
 in $B_3$ is the Hopf link, on NF basis pairs. Each cell gives the coefficient of the column NF basis
 operator in the product $b_i \cdot e^- \cdot b_j$, exact in the Hecke

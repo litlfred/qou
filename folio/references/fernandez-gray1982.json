@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fernandez-gray1982",
+  "type": "article-journal",
+  "title": "Riemannian manifolds with structure group G₂",
+  "author": [
+    {
+      "family": "Fernández",
+      "given": "Marisa"
+    },
+    {
+      "family": "Gray",
+      "given": "Alfred"
+    }
+  ],
+  "container-title": "Annali di Matematica Pura ed Applicata",
+  "volume": "132",
+  "issue": "1",
+  "page": "19-45",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01760975",
+  "URL": "https://doi.org/10.1007/BF01760975",
+  "note": "Crossref-verified (DOI 10.1007/BF01760975). Establishes the 16-class Fernandez-Gray classification of G_2-structures on 7-manifolds and proves that nabla phi = 0 iff d phi = 0 and d(*phi) = 0."
+}

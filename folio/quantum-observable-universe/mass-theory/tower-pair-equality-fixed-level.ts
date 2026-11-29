@@ -8,7 +8,7 @@ export default lemma({
     ref: "qou:QOU.BraidKnot.TowerPairEqualityFixedLevel",
     validation: "not_checked",
   },
-  uses: ["lem:vhat-pair-commutation-trace"],
+  uses: ["lem:vhat-pair-commutation-trace", "prop:markov-pair-z2"],
   cites: [
     "kassel1995",
     "geckpfeiffer2000",

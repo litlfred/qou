@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
@@ -13,7 +13,7 @@
   ],
   "label": "prf:confined-knot-binding",
   "kind": "proof",
-  "title": "Proof of confined knot binding",
+  "title": "Proof of Confined knot binding mechanism: character ratio decomposition per jet level",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confined-knot-binding"
   ],

@@ -1,7 +1,7 @@
 The quark-gluon plasma (QGP) deconfinement transition corresponds to the **golden ratio degeneration** of the Descartes elliptic curve ([golden ratio threshold](#rem:golden-ratio-degeneration)). Hadrons dissolve into free quarks and gluons.
 
 **Deconfinement mechanism.**
-Color confinement in QOU is enforced by the $S_5$-invariance of the Skein module on Bring's surface ([chromaticity](#rem:q-chromaticity)). Only $S_5$-invariant combinations of knots in the three color tubes yield positive $\tau$-evaluation. This $S_5$-invariance is a property of the **smooth elliptic fiber** $\mathcal{E}_q$. The fiber relates the three color tubes.
+Color confinement in QOU is enforced by the $S_5$-invariance of the Skein module on :refterm[Bring's surface]{#brings-surface} ([chromaticity](#rem:q-chromaticity)). Only $S_5$-invariant combinations of knots in the three color tubes yield positive $\tau$-evaluation. This $S_5$-invariance is a property of the **smooth elliptic fiber** $\mathcal{E}_q$. The fiber relates the three color tubes.
 
 At $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$, the elliptic fiber degenerates. $\mathcal{E}_q$ acquires a node. Two roots of the Weierstrass equation coincide. The three color tubes collapse to a degenerate configuration. At this point:
 1. The $S_5$ symmetry that enforces color neutrality **breaks**.
@@ -24,7 +24,7 @@ $$
 3. **Order parameter.** The order parameter is the **$j$-invariant** of the elliptic fiber. $j(q)$ is finite and continuous for $q > q_{\mathrm{gold}}$. It diverges as $q \to q_{\mathrm{gold}}$ ($j \to \infty$ at the node). The divergence of $j$ signals the breakdown of the elliptic structure. The Polyakov loop jumps from zero (confined) to nonzero (deconfined) at the transition.
 
 **Effective $q$ at finite temperature.**
-The physical substrate has $q = q_0$. Temperature changes the **effective crossing energy** available to disrupt the Borromean structure. At temperature $T$, thermal fluctuations supply energy $\sim k_B T$ per degree of freedom. Deconfinement occurs when thermal energy matches the Hopf binding energy per baryon:
+The physical :refterm[aether]{#aether} has $q = q_0$. Temperature changes the **effective :refterm[crossing energy]{#crossing-energy}** available to disrupt the Borromean structure. At temperature $T$, thermal fluctuations supply energy $\sim k_B T$ per degree of freedom. Deconfinement occurs when thermal energy matches the Hopf binding energy per baryon:
 
 $$
   k_B T_c

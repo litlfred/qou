@@ -12,7 +12,7 @@ export default proposition({
     "audit",
   ],
   lean: {
-    ref: "qou:QOU.Descent.descended_level_zero",
+    ref: "qou:QOU.LiftingDescent.descended_level_zero",
     validation: "not_checked",
   },
   authorNotes: [
@@ -37,6 +37,6 @@ export default proposition({
         "visibly open instead of discharging it by assumption.",
     },
   ],
-  uses: ["prf:topological-mass"],
+  uses: ["prf:topological-mass", "prop:mass-endomorphism-tower", "thm:markov-trace-factorization"],
   cites: ["leitner2026"],
 });

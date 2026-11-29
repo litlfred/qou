@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lp-dual-stability",
-  lean: { ref: "qou:QOU.ParticleInteractions.lp_dual_stability", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Confinement.lp_dual_stability", validation: "not_checked" },
   title:
     "LP dual stability: the confined optimum is LP-stable and strongly dual",
   tags: [
@@ -23,6 +23,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-11-28",
+      body: "Resolved `qou-9b3p` / `qou-etfq`: aligned `QOU.Confinement.lp_dual_stability` namespace with `lean.ref` (retaining `QOU.ParticleInteractions` exports), added `[CommRing R]` radical-quotient invariance `lpStable_radical_invariant`, glossed `t_i = tr_M(b_i)` explicitly in prose, and updated `tbl:lp-dual-stability-table-data` to Convention-D proton-pin values.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

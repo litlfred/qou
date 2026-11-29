@@ -2,6 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:shell-schur-weyl-self-duality",
+  uses: [
+    "def:stable-atom",
+    "def:quantum-su2",
+    "thm:jones-markov-trace",
+  ],
   title:
     "Schur-Weyl justification of shell-operator self-duality",
   lean: { ref: "qou:QOU.BraidKnot.ShellSchurWeylSelfDuality.fixed_iff_coeff_symm",

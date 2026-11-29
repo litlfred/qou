@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:graded-baer-star-Hq",
   title:
     "Graded Baer-* on $\\mathcal{H}_q$ across the depth filtration",
-  lean: { ref: "qou:QOU.BraidKnot.GradedBaerStarHq", validation: "stub" },
+  lean: { ref: "qou:BraidKnotOctonion.GradedBaerStarHq", validation: "stub" },
   cites: ["bloch2000", "kontsevich1995"],
   tags: [
     "tier:S",
@@ -16,7 +16,7 @@ export default conjecture({
     "open-problem",
   ],
   uses: [
-    "def:frobenius-hopf-substrate",
+    "def:frobenius-hopf-aether",
     "conj:gb-depth-period-correspondence",
     "prop:hecke-baer-star-generic",
   ],

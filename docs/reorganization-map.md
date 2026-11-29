@@ -34,7 +34,7 @@ auto-derived at runtime.
 | Old | New |
 |-----|-----|
 | `bach2013-double-slit/ch0-*` | `bach2013-double-slit/<slug>/` |
-| `fred2005-formal-groups/ch0-*` | `fred2005-formal-groups/<slug>/` |
+| `leitner2005-formal-groups/ch0-*` | `leitner2005-formal-groups/<slug>/` |
 | `unital-groebner-bases/ch0-*, ch1-*, ch2-*` | `unital-groebner-bases/<slug>/` |
 | `visualizer/ch0-*` | `visualizer/<slug>/` |
 
@@ -75,7 +75,7 @@ auto-derived at runtime.
 - **Lean:** the `.lean` namespace `QOU.Torsion` stays unchanged; Lake builds the library tree under `folio/quantum-observable-universe/lean/`, not chapter-dir siblings, so the file move is transparent to the Lake build.
 - **Watcher:** detangler-integration-watcher, branch `claude/amazing-hopper-c0MLc`, PR #884.
 
-### P34 — `def:motivic-substrate` moved earlier (braids-and-knots → lifting-and-descent)
+### P34 — `def:motivic-base-ring` moved earlier (braids-and-knots → lifting-and-descent)
 
 - **Source:** `braids-and-knots/sec:classical-limit`.
 - **Target:** `lifting-and-descent/sec:yekutieli-lifting`, immediately before `motivic-galois-character`.
@@ -241,7 +241,7 @@ that did not tell a single story.
 
 | Source section | Blocks | Destination |
 |----------------|-------:|-------------|
-| §1 `sec:algebraic-substrate-reeb` | 12 | `quantum-observable-universes / sec:algebraic-substrate-reeb` (new) |
+| §1 `sec:algebraic-layer-reeb` | 12 | `quantum-observable-universes / sec:algebraic-layer-reeb` (new) |
 | §2 `sec:cohomological-defect` | 7 | `descartes-universe / sec:cohomological-defect` (new) |
 | §3 `sec:spectral-trace-tannaka` | 7 | `q-geometric-langlands / sec:q-gl-spectral-trace-tannaka` (new) |
 | §4 `sec:weil-bound-stability` | 6 | `q-geometric-langlands / sec:q-gl-weil-bound-stability` (new) |
@@ -368,18 +368,18 @@ arrays.
 
 | Block | Change | Story |
 |-------|--------|-------|
-| `def:quantum-universe` (quantum-universes) | dropped `def:frobenius-hopf-substrate` from `uses[]`; prose anchor retained in the `.md` | The edge was a pointer, not an editorial dependency — axiom 2 of `quantum-universe.md` spells out the whole Frobenius–Hopf datum ($\mu, \Delta, \eta, \varepsilon, S$, $\rho_V$) inline. |
+| `def:quantum-universe` (quantum-universes) | dropped `def:frobenius-hopf-aether` from `uses[]`; prose anchor retained in the `.md` | The edge was a pointer, not an editorial dependency — axiom 2 of `quantum-universe.md` spells out the whole Frobenius–Hopf datum ($\mu, \Delta, \eta, \varepsilon, S$, $\rho_V$) inline. |
 
 **Why the edge was dropped rather than the block relocated.** The `uses[]`
 graph carries a genuine 3-cycle,
 
 ```
-def:quantum-universe → def:frobenius-hopf-substrate → def:frobenius-pairing → def:quantum-universe
+def:quantum-universe → def:frobenius-hopf-aether → def:frobenius-pairing → def:quantum-universe
 ```
 
 (`quantum-observable-universes/frobenius-hopf-substrate.ts:9`,
 `quantum-universes/frobenius-pairing.ts:10`). **No placement orders a cycle.**
-Relocating `def:frobenius-hopf-substrate` into `quantum-universes` would have
+Relocating `def:frobenius-hopf-aether` into `quantum-universes` would have
 driven the classifier to 0 only by making the cycle intra-chapter, where the
 classifier — which measures cross-chapter edges — cannot see it. That is
 concealment, not a fix. It would additionally have orphaned the block from 8 of
@@ -447,7 +447,7 @@ Rebuilt `folio/quantum-observable-universe/appendix-mass-binding-algorithms/` fr
   3. `twisted-star-gram-radical-quotient` (`alg:twisted-star-gram-radical-quotient`, replacing `mba-step06-frobenius-pairing`): involution-twisted $\ast$-Gram radical projection onto $TL_n(q) = H_n(q)/\mathrm{rad}\,\tau_q$ and Nakayama-twisted Frobenius verification on non-involutory Hopf models.
   4. `ecat-radical-shadow-price` (`alg:ecat-radical-shadow-price`, replacing `mba-step10-confinement-sdp`): solver-free algebraic $(1^3)$ radical shadow-price extraction on $H_3(q_0)$.
   5. `confinement-tower-chamber-gs` (`alg:confinement-tower-chamber-gs`, replacing `mba-step07-gb-filtration`): five-layer `ConfinementLayer` ($\mathcal{L}_0 \to \mathcal{L}_4$) promotion, 11-rule physical nuclear cluster chamber $\mathcal{G}_{\mathrm{phys}}$, Mayer–Jensen shells, and chemical toric stoichiometry.
-  6. `substrate-period-mass-resolvent` (`alg:substrate-period-mass-resolvent`, renamed from `alg:mass-identity` in `mba-step09a-mass-identity`): 80-dps Clausen/Borromean ratio root (marking $q^{-3}$ asserted) and inhomogeneous $4_1$ lepton loop resolvent from $(m_e, \mathfrak{D}_\beta, m_\pi)$.
+  6. `substrate-period-mass-resolvent` (`alg:aether-period-mass-resolvent`, renamed from `alg:mass-identity` in `mba-step09a-mass-identity`): 80-dps Clausen/Borromean ratio root (marking $q^{-3}$ asserted) and inhomogeneous $4_1$ lepton loop resolvent from $(m_e, \mathfrak{D}_\beta, m_\pi)$.
   7. `q-beta-chirality-jet-evaluation` (`alg:q-beta-chirality-jet-evaluation`, consolidating `mba-step08-jet-prefix`, `mba-step11-q-beta-truncation`, `mba-sidecar-ck-truncation-ladder`): two-term chiral trace and tiered $\mathfrak{Q}_\beta$ jet evaluation.
   8. `rationalized-dual-slack-certificate` (`alg:rationalized-dual-slack-certificate`, replacing `mba-sidecar-lp-sdp-dual-emission` and retiring `mba-sidecar-witness-json-pipeline`): solver-external rationalized dual-slack optimality and support-uniqueness certification.
   9. `lp-sdp-bootstrap-prior-art` (`rem:lp-sdp-bootstrap-prior-art`): retained intact alongside `alg:rationalized-dual-slack-certificate`.
@@ -475,3 +475,39 @@ Consolidated the 14 back-matter appendices (`glossary`, `notation`, `appendix-kn
 | **Annex E** (`E`) | `appendix-formalisation-notes/` (`app:formalisation-notes`) | `appendix-formalisation-notes/` (24) + `mathlib-upstreaming-laurent-pl-links` (1) + `lean-community-libraries-dag` & 6 Reservoir library specs (`qou-lanx`, 7) | Lean 4 Formalisation Architecture, `Mathlib4` Upstreaming, and Standalone Community Libraries. |
 | **Annex F** (`F`) | `notation/` (`chap:notation`) | `notation/` (13) + `glossary/` (31, consolidated into `sec:glossary-categorical-foundations` and `sec:glossary-homological-geometric`) + `index-of-definitions/` (1) | Notation Register, Categorical Glossary, and Index of Definitions. |
 
+---
+
+## 2026-11-24 — Q3 Option 1 Lean 4 Multi-`lean_lib` Isolation & `83 -> 12` `QOU.<Chapter>` Consolidation (`qou-lref`)
+
+- **Owner Decision (`2026-11-24`):** Selected **Option 1** (`Process_GraphDetanglement` Stage 3 `Isolate in-place`) from [`docs/audits/2026-11-23-lean-kg-detangler-and-reservoir-options.md`](audits/2026-11-23-lean-kg-detangler-and-reservoir-options.md).
+- **Authoritative Module Map:** [`docs/audits/2026-11-24-lean-reservoir-module-map.json`](audits/2026-11-24-lean-reservoir-module-map.json) (`3,890` library modules mapped bijectively; automated via [`scripts/apply-lean-reservoir-migration.py`](../scripts/apply-lean-reservoir-migration.py)).
+- **7 Top-Level Pure-Math `[[lean_lib]]` Roots (`folio/quantum-observable-universe/lean/<Lib>/`):**
+  1. `MathlibExt` (L1 — Tier-A `leanprover-community/mathlib4` core PR staging; `0` Tier-B and `0` `QOU.*` imports)
+  2. `QCalculus` (L2 — $q$-numbers, Gaussian binomials, $q$-Pochhammer, Thomae–Jackson $q$-calculus, dilogarithms, Habiro rings)
+  3. `TwistedFrobeniusHopf` (L3 — Nakayama-twisted Frobenius algebras, Sweedler $H_4$ & Taft Hopf algebras, Higman norm map)
+  4. `ToricConicOpt` (L4 — Sturmfels–Thomas toric Gröbner chambers, Graver bases, LP/SDP dual certificates)
+  5. `CompactQuantumMetrics` (L5 — Finite-dimensional Rieffel–Connes compact quantum metric spaces, Woronowicz $\mathcal{O}_q(\mathrm{SU}(2))$)
+  6. `HeckeTemperleyLieb` (L6 — Iwahori–Hecke $H_n(q)$, Temperley–Lieb $TL_n(q)$, Jones/Markov/Ocneanu traces, Hoefsmit/Young/SYT/Schur–Weyl)
+  7. `BraidKnotOctonion` (L7 — Artin braid groups, Burau/Krammer/Alexander invariants, PL knot topology, Kashaev/Whitehead/Borromean volume bounds, octonions/$\mathfrak{g}_2$, Bring's curve)
+- **12 Canonical Monograph `QOU/<Chapter>/` Subgraphs (`83 dirs + 106 loose -> 12 dirs + 0 loose`):**
+  `QOU/Core/`, `QOU/LiftingDescent/`, `QOU/BraidsAndKnots/`, `QOU/BringsSurface/`, `QOU/Confinement/`, `QOU/EightfoldWay/`, `QOU/MassTheory/`, `QOU/Nuclear/`, `QOU/StandardModel/`, `QOU/FluidDynamics/`, `QOU/InformationTheory/`, `QOU/Observations/`.
+- **Open-PR Fixup Command:** Run `nice -n 10 python3 scripts/apply-lean-reservoir-migration.py --fixup-branch` on any branch authored against legacy `QOU/<OldSynonym>/` paths.
+
+## 2026-11-28 — `bach2013-double-slit` retired to its library entry
+
+Owner, verbatim: *"this is not a leitner paper so just should be in library as
+extracted KG"*; no redirects. The folio paper `folio/bach2013-double-slit/` and
+its `paperRef` are removed. Its extracted content is held by the library entry
+`library/arxiv-1210.6243v1/` (cite as `\cite{bach2013}`).
+
+| Old block | Now |
+|-----------|-----|
+| `fig:bach-setup`, `fig:bach-mask-movement`, `fig:bach-electron-buildup` | `images/img-p006-1.png`, `figures/vfig-p007.png`, `images/img-p008-1.png`; captions as draft narratives in `images.json` / `vector-figures.json` |
+| `rem:bach-apparatus`, `rem:bach-slit-parameters` | `tables/table-1-apparatus-and-geometry.csv`; claims `blocks/prop-sec-001-01`, `prop-sec-001-02` |
+| `rem:bach-mask-control` | `tables/table-2-fig2-mask-positions.csv`; claims `blocks/prop-sec-002-01`, `prop-sec-002-02` |
+| `ex:bach-single-electron-buildup` | `tables/table-3-fig3-buildup.csv`; claims `blocks/prop-sec-002-03`, `prop-sec-003-01` |
+| `ex:bach-intensity-profile` | `tables/table-4-fig3e-profile-digitised.csv` |
+| `sec:bach-intro-prose` | the paper's own introduction, `sections/sec-000-1-introduction.md` |
+| `library/bach2013-import-meta.json` | removed; its bibliographic fields are in `folio/references/bach2013.json` |
+
+`sec:double-slit-intro` no longer `uses` `bach2013-double-slit:rem:bach-slit-parameters`; it cites `bach2013`.

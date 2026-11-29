@@ -67,7 +67,7 @@ Items 1–4 and 7 are field identities and would hold over any field.
 
 Ref: [leitner2026] observations/three-calibration-discipline; bean qou-91w7; bean qou-6gf9.
 -/
-import QOU.QBeta.E0WeightAllWords
+import QOU.Nuclear.E0WeightAllWords
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Tactic
 
@@ -196,10 +196,10 @@ theorem mixed_map (me me_cat mX κ : ℝ) :
 /-! ## 4. The muon carrier is not a ratio of braid-word traces -/
 
 /-- `ℏ_q = 1 − q⁻¹` (the same definition as `QOU.QBeta.E0WeightAllWords.hbar`). -/
-noncomputable abbrev hbar (q : ℝ) : ℝ := QOU.QBeta.E0WeightAllWords.hbar q
+noncomputable abbrev hbarQ (q : ℝ) : ℝ := QOU.QBeta.E0WeightAllWords.hbarQ q
 
-theorem hbar_ne_zero {q : ℝ} (hq : 1 < q) : hbar q ≠ 0 := by
-  unfold hbar QOU.QBeta.E0WeightAllWords.hbar
+theorem hbar_ne_zero {q : ℝ} (hq : 1 < q) : hbarQ q ≠ 0 := by
+  unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ
   have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   intro h
   linarith
@@ -237,17 +237,17 @@ theorem not_tendsto_of_pole (R u : ℝ → ℝ) (k : ℕ) (hk : 1 ≤ k) (c L : 
 
 /-- `(V/ℏ_q²) · (q − 1)² = V q²`. -/
 theorem carrier_mul_sq (V q : ℝ) (hq : 1 < q) :
-    V / hbar q ^ 2 * (q - 1) ^ 2 = V * q ^ 2 := by
+    V / hbarQ q ^ 2 * (q - 1) ^ 2 = V * q ^ 2 := by
   have hq0 : q ≠ 0 := by positivity
   have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
-  unfold hbar QOU.QBeta.E0WeightAllWords.hbar
+  unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ
   have : (1 : ℝ) - q⁻¹ = (q - 1) / q := by field_simp
   rw [this]
   field_simp
 
 /-- **`Vol/ℏ_q²` has no finite limit at `1⁺`** (for `Vol ≠ 0`). -/
 theorem carrier_not_tendsto (V L : ℝ) (hV : V ≠ 0) :
-    ¬ Tendsto (fun q => V / hbar q ^ 2) (𝓝[>] 1) (𝓝 L) := by
+    ¬ Tendsto (fun q => V / hbarQ q ^ 2) (𝓝[>] 1) (𝓝 L) := by
   refine not_tendsto_of_pole _ (fun q => V * q ^ 2) 2 (by norm_num) V L hV ?_
     (fun q hq => carrier_mul_sq V q hq)
   have : ContinuousAt (fun q : ℝ => V * q ^ 2) 1 := continuousAt_const.mul (continuousAt_id.pow 2)
@@ -279,9 +279,9 @@ theorem trace_ratio_tendsto (wX : List (Letter α)) (we : List (Letter β)) (fX 
 theorem muon_carrier_not_trace_ratio (wmu : List (Letter α)) (we : List (Letter β))
     (fmu fe : ℝ → ℝ) (hfmu : ContinuousAt fmu 1) (hfe : ContinuousAt fe 1) (hfe1 : fe 1 ≠ 0)
     (V : ℝ) (hV : V ≠ 0) :
-    ¬ ∀ q : ℝ, 1 < q → fmu q * traceD q wmu = V / hbar q ^ 2 * (fe q * traceD q we) := by
+    ¬ ∀ q : ℝ, 1 < q → fmu q * traceD q wmu = V / hbarQ q ^ 2 * (fe q * traceD q we) := by
   intro h
-  obtain ⟨L, hL⟩ := trace_ratio_tendsto wmu we fmu fe (fun q => V / hbar q ^ 2) hfmu hfe hfe1 h
+  obtain ⟨L, hL⟩ := trace_ratio_tendsto wmu we fmu fe (fun q => V / hbarQ q ^ 2) hfmu hfe hfe1 h
   exact carrier_not_tendsto V L hV hL
 
 /-- **`E₀/m_e = 1/(q(q − 1))` is not a ratio of framed braid-word traces.** -/
@@ -304,9 +304,9 @@ end Traces
     electron-side weight vanishes at `1`. -/
 theorem electron_weight_vanishes (wmu we : ℝ → ℝ) (hmu : ContinuousAt wmu 1)
     (he : ContinuousAt we 1) (V : ℝ) (hV : V ≠ 0)
-    (h : ∀ q : ℝ, 1 < q → wmu q = V / hbar q ^ 2 * we q) : we 1 = 0 := by
+    (h : ∀ q : ℝ, 1 < q → wmu q = V / hbarQ q ^ 2 * we q) : we 1 = 0 := by
   by_contra hne
-  obtain ⟨L, hL⟩ : ∃ L, Tendsto (fun q => V / hbar q ^ 2) (𝓝[>] 1) (𝓝 L) :=
+  obtain ⟨L, hL⟩ : ∃ L, Tendsto (fun q => V / hbarQ q ^ 2) (𝓝[>] 1) (𝓝 L) :=
     ⟨_, ratio_tendsto wmu we _ hmu he hne h⟩
   exact carrier_not_tendsto V L hV hL
 
@@ -348,7 +348,7 @@ theorem carrier_const_mem_of_rational (K : Subfield ℝ) (a b c d : K[X]) (hc : 
     (hb : ∀ q : ℝ, 1 < q → (b.map K.subtype).eval q ≠ 0)
     (hd : ∀ q : ℝ, 1 < q → (d.map K.subtype).eval q ≠ 0) (V : ℝ)
     (h : ∀ q : ℝ, 1 < q → (a.map K.subtype).eval q / (b.map K.subtype).eval q
-        = V / hbar q ^ 2 * ((c.map K.subtype).eval q / (d.map K.subtype).eval q)) :
+        = V / hbarQ q ^ 2 * ((c.map K.subtype).eval q / (d.map K.subtype).eval q)) :
     V ∈ K := by
   have hb0 : b ≠ 0 := by
     rintro rfl
@@ -363,7 +363,7 @@ theorem carrier_const_mem_of_rational (K : Subfield ℝ) (a b c d : K[X]) (hc : 
     have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
     simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_sub, Polynomial.map_X,
       Polynomial.map_one, eval_mul, eval_pow, eval_sub, eval_X, eval_one]
-    unfold hbar QOU.QBeta.E0WeightAllWords.hbar at e
+    unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ at e
     have : (1 : ℝ) - q⁻¹ = (q - 1) / q := by field_simp
     rw [this] at e
     field_simp at e
@@ -372,20 +372,20 @@ theorem carrier_const_mem_of_rational (K : Subfield ℝ) (a b c d : K[X]) (hc : 
 /-! ## 6. The corpus chart is the trivial instance -/
 
 /-- The mass-formula weights `m(K)/unit`: electron `ℏ_q²`, muon `Vol`. -/
-noncomputable def massFormulaElectron (q : ℝ) : ℝ := hbar q ^ 2
+noncomputable def massFormulaElectron (q : ℝ) : ℝ := hbarQ q ^ 2
 
 /-- **The carrier holds in the mass-formula chart by definition.** -/
 theorem massFormula_carrier (V q : ℝ) (hq : 1 < q) :
-    V = V / hbar q ^ 2 * massFormulaElectron q := by
-  have hh : hbar q ≠ 0 := hbar_ne_zero hq
+    V = V / hbarQ q ^ 2 * massFormulaElectron q := by
+  have hh : hbarQ q ≠ 0 := hbar_ne_zero hq
   unfold massFormulaElectron
   field_simp
 
 /-- **At the CAL-2 point the mass-formula unit `m_e/ℏ_q²` is `m_μ/Vol`.** -/
 theorem massFormula_unit (me mmu V q : ℝ) (hV : V ≠ 0)
-    (hpin : mmu / me = V / hbar q ^ 2) (hme : me ≠ 0) :
-    me / hbar q ^ 2 = mmu / V := by
-  have hmmu : mmu = me * (V / hbar q ^ 2) := by
+    (hpin : mmu / me = V / hbarQ q ^ 2) (hme : me ≠ 0) :
+    me / hbarQ q ^ 2 = mmu / V := by
+  have hmmu : mmu = me * (V / hbarQ q ^ 2) := by
     field_simp at hpin ⊢
     linear_combination hpin
   rw [hmmu]

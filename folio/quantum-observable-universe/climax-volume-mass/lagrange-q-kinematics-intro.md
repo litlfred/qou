@@ -1,1 +1,1 @@
-Diagonalizing the cyclic sheet permutation $C_5 \subset S_5$ on the five branch sheets of Bring's surface via the discrete Fourier transform produces the Lagrange resolvents $w_0, \ldots, w_4$ ([Proposition](#prop:lagrange-resolvent-transform)).
+Diagonalizing the cyclic sheet permutation $C_5 \subset S_5$ on the five branch sheets of :refterm[Bring's surface]{#brings-surface} via the discrete Fourier transform produces the Lagrange resolvents $w_0, \ldots, w_4$ ([Proposition](#prop:lagrange-resolvent-transform)).

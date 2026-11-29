@@ -11,6 +11,8 @@ allowed-tools: Read Edit Bash Grep Glob
 
 # Lean Environment Setup
 
+> **Platform rules win (owner, 2026-11-27).** Where this local skill differs from the cat-harness KG rules (`req:agent-workflow`, `req:content-lifecycle`) or from [`lean-cache-manager`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/lean-cache-manager.md), those win. In short: questions only on cards; beans are the tracker; threads never self-merge and send the PR number and full head SHA to the merge manager; the KG JSON-LD check is the only red pre-merge gate and all other QA runs after the merge; merges run under time-boxed grants, with the owner's card outside one; no repository secrets; one shared non-constructive axiom; no unverified external report as a source. The Lake cache branch, its overlays, lean-direct verification for threads without Lean, and pin drift are the merge manager's Lean cache lane.
+
 > **CPU & Verification Guard ([`lean-build-hygiene.md`](lean-build-hygiene.md)):** On shared/8-core hosts, ALWAYS export `LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1`, prefix commands with `nice -n 15`, pass `-j 1` to cone scripts, and verify edits via `scripts/lean-overlay-env.sh` rather than bare `lake build`.
 
 ## ⮕ FAST ROUTE — read this BEFORE declaring Lean "unavailable"
@@ -246,13 +248,13 @@ elan / cache hosts are network-restricted.
 > preferring `lean`-direct.
 >
 > The eviction, measured 2026-08-15 (bean `qou-r13s`) running
-> `lake build QOU UGB Fred2005` from the root against an **untraced** restore:
+> `lake build QOU UGB Leitner2005` from the root against an **untraced** restore:
 >
 > | | before | during (10 min) | after kill |
 > |---|---|---|---|
 > | root `mathlib` oleans | **6990** | — | **334** |
 > | oleans written | — | 536 (520 of them mathlib/aesop/batteries) | — |
-> | `QOU`/`UGB`/`Fred2005` oleans written | — | **0** | — |
+> | `QOU`/`UGB`/`Leitner2005` oleans written | — | **0** | — |
 >
 > Ten minutes, zero paper-library progress, cache destroyed, and **silently** —
 > the output reads as ordinary build progress, so a generous `timeout` will
@@ -696,11 +698,13 @@ restore for every other agent and every later run.
 Use [`scripts/lean-overlay-env.sh`](../../scripts/lean-overlay-env.sh):
 
 ```bash
-scripts/lean-overlay-env.sh init                                  # once
-scripts/lean-overlay-env.sh build QOU/SchurWeyl/Edited.lean       # your version
-scripts/lean-overlay-env.sh check /tmp/importer.lean              # now sees it
-scripts/lean-overlay-env.sh selftest                              # invariant holds
+scripts/lean-overlay-env.sh init                                      # once (links all 7 Reservoir libs + QOU)
+scripts/lean-overlay-env.sh build HeckeTemperleyLieb/Edited.lean      # or QOU/<Chapter>/Edited.lean
+scripts/lean-overlay-env.sh check /tmp/importer.lean                  # now sees it
+scripts/lean-overlay-env.sh selftest                                  # invariant holds
 ```
+
+> **Q3 Option 1 Multi-`lean_lib` Layout (`2026-11-24`, `qou-lref`):** All `7 + 1` `[[lean_lib]]` targets (`MathlibExt`, `QCalculus`, `TwistedFrobeniusHopf`, `ToricConicOpt`, `CompactQuantumMetrics`, `HeckeTemperleyLieb`, `BraidKnotOctonion`, and `QOU` with its `12` canonical `QOU/<Chapter>/` subgraphs) share `srcDir = "."` inside `folio/quantum-observable-universe/lean/` and emit `.olean`s under the single root `folio/quantum-observable-universe/lean/.lake/build/lib/lean/`. If rebasing an open branch authored before `qou-lref` (with files under legacy `QOU/<OldSynonym>/`), run `nice -n 10 python3 scripts/apply-lean-reservoir-migration.py --fixup-branch`.
 
 > **🟥 An overlay is NOT a shadowing layer, and a PARTIAL overlay is worse than
 > none.** Lean resolves a module by taking the **first `LEAN_PATH` root that
@@ -1020,7 +1024,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 
 > **🗄️ RESEEDED 2026-09-06 — this is the current production seed.**
 > `lake-cache/qou-v4-24-0` @ `1c496980587`, seeded from a full
-> **`lake build QOU UGB Fred2005`** at the workspace root (6484 jobs, **0
+> **`lake build QOU UGB Leitner2005`** at the workspace root (6484 jobs, **0
 > errors**), so every olean carries the `.trace` Lake needs to honour it:
 >
 > | | oleans | traces |
@@ -1028,7 +1032,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > | mathlib | 3471 | **3471** |
 > | QOU | 2702 | **2702** |
 > | UGB | 28 | 28 |
-> | Fred2005 | 1 | 1 |
+> | Leitner2005 | 1 | 1 |
 >
 > 32 416 files, 20 parts (~1.8 GB), **100 % trace coverage**.
 >
@@ -1041,7 +1045,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > **How to reproduce it:**
 >
 > ```bash
-> lake build QOU UGB Fred2005                                  # traced tree
+> lake build QOU UGB Leitner2005                                  # traced tree
 > scripts/lean-content-mathlib-gap.sh --build                  # ← do not skip
 > # measure the OUTGOING branch first — there is no flag for this, and once
 > # you force-push, its head is unreachable (GitHub refuses arbitrary-sha
@@ -1056,7 +1060,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > ```
 >
 > **🛑 The gap step is not optional, and a seed without it is structurally
-> incomplete.** `lake build QOU UGB Fred2005` builds the dependency cone of the
+> incomplete.** `lake build QOU UGB Leitner2005` builds the dependency cone of the
 > three *libraries*. Content-block `.lean` files live **outside** the package,
 > so anything they import and the libraries do not is never built, never in the
 > tree, and therefore never in the cache — a restoring agent's content sweep
@@ -1067,7 +1071,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > `Analysis.Complex.UpperHalfPlane.Basic`, `Analysis.Real.Pi.Bounds`,
 > `RingTheory.HopfAlgebra.Basic`, `Topology.FiberBundle.Basic` — and those 4
 > accounted for **all 8 REDs** of a 938-file sweep. The reseed earlier that same
-> day inherited the gap, because its recipe was `lake build QOU UGB Fred2005`
+> day inherited the gap, because its recipe was `lake build QOU UGB Leitner2005`
 > and nothing else. `lean-content-mathlib-gap.sh` closes it, and goes through
 > `lake` rather than `lean -o` so the oleans carry the `.trace` the coverage
 > guard needs.
@@ -1115,7 +1119,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > **Reseeded 2026-07-02:** `lake-cache/qou-v4-24-0` then held a near-complete
 > library build @ main `c3a94315` — **859 QOU oleans (96% of the library;
 > the ~38 misses are the known pre-existing red files + their dependents),
-> 19 UGB, 1 Fred2005, and 2962 mathlib oleans (the RepThy/Wedderburn addon
+> 19 UGB, 1 Leitner2005, and 2962 mathlib oleans (the RepThy/Wedderburn addon
 > is folded in — the separate addon branch above is now redundant, per
 > bean `bnyo`)**. 10 chunks (~930 MB), restore-checked in a clean temp dir.
 > Built lean-direct (topological orchestrator, no lake — this sandbox's git
@@ -1253,7 +1257,7 @@ Never silently rebuild Mathlib and throw the oleans away.
 >   `LEAN_PATH` consumer needs. Bean `02kc`'s finding was that such a cache
 >   *"only ever worked for direct `lean` + LEAN_PATH invocations"* — a
 >   limitation on the consumer, not a prohibition on seeding.
-> * Paper (`QOU`/`UGB`/`Fred2005`) oleans are excluded from the **monolithic**
+> * Paper (`QOU`/`UGB`/`Leitner2005`) oleans are excluded from the **monolithic**
 >   branch by default, valid there only right after `lake build QOU` at the
 >   pinned rev (`SEED_PAPER=1`). The addon route carries them fine.
 >

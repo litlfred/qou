@@ -1,10 +1,10 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe equipped with connection $\nabla$, substrate parameter $q$, $q$-Hodge star $\star_q$, and state $\psi \colon \mathbf{1} \to A$. Then $(\mathbf{C}, A, \tau)$ determines a categorical action, unique up to a scalar $\lambda \in R^{\times}$:
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} equipped with connection $\nabla$, :refterm[aether parameter]{#aether-parameter} $q$, $q$-Hodge star $\star_q$, and state $\psi \colon \mathbf{1} \to A$. Then $(\mathbf{C}, A, \tau)$ determines a :refterm[categorical action]{#categorical-action}, unique up to a scalar $\lambda \in R^{\times}$:
 
 $$
   \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),
 $$
 
-where $\mathcal{L}_q = \mathcal{L}_q(\nabla, \psi)$ is the categorical Lagrangian. The square of the Dirac operator decomposes as:
+where $\mathcal{L}_q = \mathcal{L}_q(\nabla, \psi)$ is the :refterm[categorical Lagrangian]{#categorical-lagrangian}. The square of the Dirac operator decomposes as:
 
 $$
   \mathcal{D}_\nabla^{2} = q \cdot R_{\int} + \mathrm{tr}_A\!\bigl(F_\nabla \wedge_q \star_q F_\nabla\bigr).

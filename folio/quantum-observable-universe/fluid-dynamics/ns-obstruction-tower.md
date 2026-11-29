@@ -1,5 +1,5 @@
 **Proposition (conditional collision-locus criterion;
-"NS obstruction tower").**
+":refterm[NS obstruction]{#ns-obstruction} tower").**
 
 Let $(\mathbf{C}, A, \tau)$ be a QOU carrying Euler characteristic $\chi(A)$ and [obstruction classes](#def:quantum-characteristic-classes) $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$, and let $\Sigma \subset \mathcal{S}$ be a posited collision locus with restriction map
 
@@ -21,7 +21,7 @@ Assuming the sufficiency and necessity hypotheses linking singular behaviour to 
 
 **(a) Global surface class vs.\ tower bands.**
 
-By the [QU-to-QOU theorem](#thm:qu-to-qou), the base discrete-band obstruction of the Reeb $\mathrm{U}(1)$-bundle $\xi$ is $\kappa_0 = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$ of degree $\chi(\mathcal{S}) = \chi(A)$. In the Kummer filtration $1 \to \mu_n \to \mathrm{U}(1) \xrightarrow{(\cdot)^n} \mathrm{U}(1) \to 1$, the $n$-th-root obstruction $\chi(\mathcal{S}) \bmod n \in H^2(\mathcal{S}, \mu_n)$ vanishes if and only if $n \mid \chi(\mathcal{S})$. On a closed complex curve $\mathcal{S}$ (such as Bring's surface $\Sigma_4$), $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0$ and $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}^{\times}) = 0$, so sheaf-cohomological jet corrections $\delta_n \in \mathrm{im}\bigl(H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) \to H^2(\mathcal{S}, \mathcal{B})\bigr)$ vanish identically.
+By the [QU-to-QOU theorem](#thm:qu-to-qou), the base discrete-band obstruction of the Reeb $\mathrm{U}(1)$-bundle $\xi$ is $\kappa_0 = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$ of degree $\chi(\mathcal{S}) = \chi(A)$. In the Kummer filtration $1 \to \mu_n \to \mathrm{U}(1) \xrightarrow{(\cdot)^n} \mathrm{U}(1) \to 1$, the $n$-th-root obstruction $\chi(\mathcal{S}) \bmod n \in H^2(\mathcal{S}, \mu_n)$ vanishes if and only if $n \mid \chi(\mathcal{S})$. On a closed complex curve $\mathcal{S}$ (such as :refterm[Bring's surface]{#brings-surface} $\Sigma_4$), $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0$ and $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}^{\times}) = 0$, so sheaf-cohomological jet corrections $\delta_n \in \mathrm{im}\bigl(H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) \to H^2(\mathcal{S}, \mathcal{B})\bigr)$ vanish identically.
 
 **(b) Vanishing on a one-dimensional collision curve.**
 

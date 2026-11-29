@@ -5,6 +5,7 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:torus-hopf-stability",
+  uses: ["rem:skein-crossing-asymmetry"],
   title:
     "Torus knot composites on Bring's surface are stable hadrons",
   tags: [

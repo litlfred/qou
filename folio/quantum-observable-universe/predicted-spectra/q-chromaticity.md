@@ -1,4 +1,4 @@
-The three color tubes of the Bring's surface ([color tube interpretation](#rem:color-tube-interpretation)) and the three $S_3$ subgroups of its automorphism group ([chirality of the trefoil](#rem:chirality-trefoil)) form a categorical basis for the color space. This basis fails to span all colors with positive coefficients. This geometric restriction constitutes the topological origin of color confinement.
+The three color tubes of the :refterm[Bring's surface]{#brings-surface} ([color tube interpretation](#rem:color-tube-interpretation)) and the three $S_3$ subgroups of its automorphism group ([chirality of the trefoil](#rem:chirality-trefoil)) form a categorical basis for the color space. This basis fails to span all colors with positive coefficients. This geometric restriction constitutes the topological origin of color confinement.
 
 **The chromaticity problem.**
 
@@ -35,7 +35,7 @@ Each $S_3$ acts on one color fiber. Elements of $S_5$ outside all three $S_3$ su
 
 Just as spectral colors require negative primary coefficients, some Skein elements carry negative coefficients in the color-tube basis.
 
-An individual quark is an unknot strand carrying one crossing letter within a single color tube; the trefoil $T_{2,3}$ is the lepton partner of $\mathfrak{u}$ and $\mathfrak{d}$, not their knot type. This primary color fails to span the full Skein module with positive coefficients. Generic physical processes resolve into Skein sums containing $-q^{-1}$ factors. These terms hold physical meaning only upon evaluation of the complete Skein sum. Isolated evaluation of a single color component yields a meaningless negative probability.
+An individual quark is an unknot strand carrying one crossing letter within a single :refterm[color tube]{#color-tube-fibers}; the trefoil $T_{2,3}$ is the lepton partner of $\mathfrak{u}$ and $\mathfrak{d}$, not their knot type. This primary color fails to span the full Skein module with positive coefficients. Generic physical processes resolve into Skein sums containing $-q^{-1}$ factors. These terms hold physical meaning only upon evaluation of the complete Skein sum. Isolated evaluation of a single color component yields a meaningless negative probability.
 
 Confinement resolves this negativity. Combinations invariant under all three $S_3$ subgroups remain invariant under the full $S_5$ color permutation. Only these color-neutral combinations guarantee positive evaluations under the fibre functor:
 
@@ -63,6 +63,6 @@ $$
 
 These coordinates sum to unity, spanning the $q$-simplex chromaticity triangle.
 
-Color-neutral hadron states sit at the centroid $\hat{c}_r = \hat{c}_g = \hat{c}_b = 1/3$. Individual quarks push some coordinates above $1$ and drive others negative. These states fall outside the physical triangle, mirroring spectral colors outside a primary gamut.
+Color-neutral :refterm[hadron]{#hadron} states sit at the centroid $\hat{c}_r = \hat{c}_g = \hat{c}_b = 1/3$. Individual quarks push some coordinates above $1$ and drive others negative. These states fall outside the physical triangle, mirroring spectral colors outside a primary gamut.
 
-The physical gamut containing all strictly positive $\tau$-evaluations forms a $q$-deformed convex region inscribed within the triangle. The $q$-spectral locus bounds this region, formed by the $q$-chromaticity projection of pure knot types. At $q = 1$, the gamut fills the entire triangle, rendering confinement unnecessary. At the physical substrate parameter $q$, the gamut shrinks. It excludes individual colors and admits only confined, near-centroid combinations.
+The physical gamut containing all strictly positive $\tau$-evaluations forms a $q$-deformed convex region inscribed within the triangle. The $q$-spectral locus bounds this region, formed by the $q$-chromaticity projection of pure knot types. At $q = 1$, the gamut fills the entire triangle, rendering confinement unnecessary. At the physical :refterm[aether parameter]{#aether-parameter} $q$, the gamut shrinks. It excludes individual colors and admits only confined, near-centroid combinations.

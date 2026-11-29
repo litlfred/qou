@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:operator-selection-lp",
-  lean: { ref: "qou:QOU.ParticleInteractions.operator_selection_lp", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Confinement.operator_selection_lp", validation: "not_checked" },
   title: "Knot operator selection as linear program with LP duality",
   tags: [
     "linear-programming",
@@ -13,7 +13,7 @@ export default proposition({
     "knot-operator",
     "motivic-shadows",
   ],
-  uses: ["prop:confinement-lp"],
+  uses: ["prop:confinement-lp", "def:motivic-base-ring"],
   computation: {
     engine: "python",
     script: "computations/operator_selection_lp_symbolic_qq.py",

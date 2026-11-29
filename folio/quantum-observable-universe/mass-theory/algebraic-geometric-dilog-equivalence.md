@@ -1,4 +1,4 @@
-> **Superseded.** The scalar substrate density $\rho_q = 1/\hbar_q^2$ used
+> **Superseded.** The scalar :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^2$ used
 > below is the structurally-wrong leading-order ansatz; the operator-valued
 > form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md));
 > the canonical replacement is the operator-valued $A^\lambda_{\mu, \nu}(I)$
@@ -65,8 +65,7 @@ table row 4) and the cusp-seeding computation both count: it takes
 $n$ to be the number of tetrahedra and emits one algebraic seed per tetrahedron, eight
 for the eight-tetrahedron $\mathtt{L6a4}$. But the same symbol is the Hecke
 index and GB-depth $k_\star(T_w) = n$ in that carrier's own hypothesis, a free
-truncation order swept over $1, \dots, 4$ in
-[q-pochhammer-seed.witness.json](../../../computations/q-pochhammer-seed.witness.json),
+truncation order swept over $1, \dots, 4$ in the partial-product seed computation,
 and unbounded in clause (2) below, which takes $n \to \infty$. For the
 figure-eight $4_1$ these disagree: the triangulation has **2** tetrahedra and
 **1** cusp, while the braid whose closure it is has Hecke index **3**. So
@@ -137,7 +136,7 @@ anchor-dependent leak $S = c_3 + \mathrm{Vol}(4_1)$, carried not by the
 compact $\Phi_q$ but by the Faddeev non-compact $\Phi_b$
 (modular double). The open item is the
 **argument-identification map**: the structural map $q_0 \mapsto z(q_0)$
-— the substrate-to-meridian-holonomy map supplied by the same
+— the aether-to-meridian-holonomy map supplied by the same
 pole-to-cusp matching as items 1–2 — such that the fibre-branch Faddeev
 phase at the identified argument reproduces $S$:
 
@@ -161,7 +160,7 @@ hypothesis:
 
 2. (**Zero crossing — conditional on a sign flip the data does not
    establish.**) *If* $S$ changes sign between the anchors, continuity of
-   $S$ on $q_0 > 1$ forces by the intermediate value theorem a substrate
+   $S$ on $q_0 > 1$ forces by the intermediate value theorem an aether
    $q^{*}$ where $S(q^{*}) = 0$: there $c_3 = -\mathrm{Vol}(4_1)$ and the
    $\Phi_b$ readout is $1$ (the flip enters as an explicit hypothesis).
    The premise is **not established by the data**: each anchor value
@@ -179,7 +178,7 @@ hypothesis:
 The physical regime of the bar-odd face is the **fibre branch**: real
 $b$, where the modular parameter $q_b = e^{i\pi b^2}$ satisfies
 $\lvert q_b \rvert = 1$ and equals the pure phase $e^{i \ln q_0 / 2}$ at
-the substrate map. On
+the aether map. On
 this branch the modular-double product diverges and the construction is
 the real single integral defining $\Phi_b$, whose structural laws —
 self-duality $\Phi_{b^{-1}} = \Phi_b$, unitarity
@@ -218,24 +217,22 @@ explicit hypothesis ($u(q_0)$ map + deformed volume + the identity
 $S = \mathrm{Im}\,\mathfrak{V}(u(q_0))$), and its composition with the
 argument-identification map is derived, not assumed: the $\Phi_b$ phase then
 equals the imaginary part of the deformed volume, equivalently a deformed
-Chern–Simons phase, and the sign flip of $S$ forces a substrate point with
+Chern–Simons phase, and the sign flip of $S$ forces an aether point with
 vanishing deformed Chern–Simons part.
 
-## Witness
+## Numerical bracketing
 
-Two witnesses bracket the matching, and neither is a SnapPy cusp solve
+Two numerical evaluations bracket the matching, and neither is a SnapPy cusp solve
 driven from the algebraic seeds.
 
-[q-pochhammer-seed.witness.json](../../../computations/q-pochhammer-seed.witness.json)
-sweeps the partial-product order over $n = 1, \dots, 4$; at each order it
-extracts the $n$ denominator zeros $q_0^{-k}$, lifts them off the real line by a
-fixed imaginary perturbation, and drives Newton-Raphson from each seed onto the
-**colour-tube discriminant** $\Delta(z) = 0$ — not onto the Thurston gluing
-equations. Nine of its ten runs converge, in at most 11 iterations. Its own
-caveat records that it *"does not yet drive a SnapPy Newton iteration"*.
+Sweeping the $q$-Pochhammer partial-product order over $n = 1, \dots, 4$, extracting
+at each order the $n$ denominator zeros $q_0^{-k}$, lifting them off the real line by a
+fixed imaginary perturbation, and driving Newton-Raphson from each seed onto the
+**colour-tube discriminant** $\Delta(z) = 0$ — rather than onto the Thurston gluing
+equations — converges in nine of ten runs within at most 11 iterations, without
+driving a SnapPy Newton iteration.
 
-[snappy-cusp-seeding.witness.json](../../../computations/snappy-cusp-seeding.witness.json)
-is the SnapPy side. It compares the bare algebraic seeds against SnapPy's
+On the SnapPy side, comparing the bare algebraic seeds directly against SnapPy's
 converged tetrahedral shape parameters for the figure-eight $4_1$
 ($\mathtt{m004}$), its sister $\mathtt{m003}$, and the Borromean rings
-$\mathtt{L6a4}$, and reports the pairing distance; it seeds no solve.
+$\mathtt{L6a4}$ measures the pairing distance directly and seeds no solve.

@@ -18,13 +18,13 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:wenzl-A-operator",
+  defines: ["wenzl-a-operator"],
   title:
     "Wenzl A-operator $A^\\lambda_{\\mu\\nu}(I)$: the $(\\mu, \\nu)$-block of an interface generator",
   uses: ["prop:lr-coefficient-hecke"],
   cites: ["wenzl1988", "hoefsmit1974"],
-  defines: [],
   lean: {
-    ref: "qou:QOU.BraidKnot.WenzlAOperator",
+    ref: "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator",
     validation: "stub",
   },
   computation: {

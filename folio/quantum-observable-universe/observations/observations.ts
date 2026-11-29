@@ -14,8 +14,9 @@ export default chapter({
   sections: [
     // ── Central result: overdetermination of q ──────────────────────────
     section({
-      title: "The Substrate Consistency Window",
-      label: "sec:substrate-consistency",
+      title: "The Aether Consistency Window",
+      label: "sec:aether-consistency",
+      renamedFrom: ["sec:substrate-consistency"],
       blocks: [
         "observations-intro",
         "einstein-ether-substrate",
@@ -60,8 +61,9 @@ export default chapter({
 
     // ── Substrate parameter from lepton masses ────────────────────────
     section({
-      title: "Substrate Parameter from Lepton Masses",
-      label: "sec:substrate-from-leptons",
+      title: "Aether Parameter from Lepton Masses",
+      label: "sec:aether-from-leptons",
+      renamedFrom: ["sec:substrate-from-leptons"],
       blocks: [
         "substrate-from-leptons-intro",
         // Phase 7 orphan reconnection (2026-05-25):
@@ -230,7 +232,7 @@ export default chapter({
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
         // Relocated from quantum-observable-universes/
-        // sec:algebraic-substrate-reeb (2026-07-07): the conjectured
+        // sec:algebraic-layer-reeb (2026-07-07): the conjectured
         // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice
         // ranks, sibling to conj:magic-numbers-from-q's {2,8,20,28}
         // derivation.
@@ -306,6 +308,7 @@ export default chapter({
         // — Phase diagram: deconfinement, CFL, equation of state
         "deconfinement-golden-threshold",
         "hopf-diquark",
+        "hopf-diquark-remark",
         "hopf-diquark-physical",
         "hopf-diquark-crossing-energy",
         "borromean-hopf-energy-crossover",
@@ -415,6 +418,7 @@ export default chapter({
         "time-reversal-energy-barrier",
         "virtual-particles-exceptional-divisor",
         "virtual-subword",
+        "virtual-subword-remark",
         "vacuum-polarization-virtual-pairs",
         // Detangler R3 (2026-05-23): 6-row QFT-to-QOU dictionary
         // extracted from vacuum-polarization-virtual-pairs.md.

@@ -1,4 +1,4 @@
-*Let $\Delta = \mathrm{NF}(n) - \mathrm{NF}(p)$ be the single-wrap normal-form difference of the neutron and proton typed-crossing elements in $H_3(q)$, and write $h = q - q^{-1}$. Let $\varepsilon$ denote the coordinate-sum functional $\sigma \mapsto 1$ (see the scope section below — it is *not* a counit) and $\mathfrak{E}_0 = m_e/(q(q-1))$ the per-Hecke-step energy scale. Then:*
+*Let $\Delta = \mathrm{NF}(n) - \mathrm{NF}(p)$ be the single-wrap normal-form difference of the :refterm[neutron]{#categorical-neutron} and :refterm[proton]{#categorical-proton} typed-crossing elements in $H_3(q)$, and write $h = q - q^{-1}$. Let $\varepsilon$ denote the coordinate-sum functional $\sigma \mapsto 1$ (see the scope section below — it is *not* a counit) and $\mathfrak{E}_0 = m_e/(q(q-1))$ the per-Hecke-step energy scale. Then:*
 $$
   \varepsilon(\Delta)\cdot\mathfrak{E}_0
   \;=\;
@@ -14,7 +14,7 @@ $$
   \mathrm{tr}_M(\Delta) = \frac{h^2}{2} - h\,z.
 $$
 
-On $\Delta$ the coordinate sum agrees with the Markov trace at the trivial loop value $z = 1$, and the trivial-loop value is never attained on the substrate, so the two are genuinely distinct functionals there.
+On $\Delta$ the coordinate sum agrees with the Markov trace at the trivial loop value $z = 1$, and the trivial-loop value is never attained on the aether, so the two are genuinely distinct functionals there.
 
 **That agreement is a property of $\Delta$, not an identity.** The Markov trace at $z = 1$ weights the standard basis as $[1,1,1,1,1,h+1]$, while the coordinate sum weights it as $[1,1,1,1,1,1]$, so
 $$

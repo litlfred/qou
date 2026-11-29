@@ -38,7 +38,9 @@ sys.path.insert(0, str(HERE.parent / "hecke"))
 try:
     import qou_substrate.constants as qs
 except ImportError:
-    sys.path.insert(0, str(HERE.parent.parent.parent / "tools" / "qou-substrate" / "python"))
+    _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                          if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parent.parent.parent)
+    sys.path.insert(0, str(_QOU_ROOT / "tools" / "qou-substrate" / "python"))
     import qou_substrate.constants as qs
 
 from hecke_characters import chi_lambda_braid, partitions_of, dim_q

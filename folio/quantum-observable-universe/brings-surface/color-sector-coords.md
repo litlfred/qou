@@ -1,4 +1,4 @@
-With notation as in [exceptional divisor](#def:exceptional-divisor), fix the substrate parameter $q$ ([substrate parameter](#def:substrate-parameter)) and set $\phi \in [0,\pi]$, $\psi \in [0, 2\pi/3]$. Define the **color sector coordinates** — the **red**, **green**, and **blue** sector embeddings — by
+With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether parameter $q$ ([aether parameter](#def:aether-parameter)) and set $\phi \in [0,\pi]$, $\psi \in [0, 2\pi/3]$. Define the **:defterm[color sector coordinates]{#color-sector-coords}** — the **red**, **green**, and **blue** sector embeddings — by
 
 ```tex
 \begin{align*}
@@ -12,12 +12,4 @@ With notation as in [exceptional divisor](#def:exceptional-divisor), fix the sub
 \end{align*}
 ```
 
-The *color twist* $q\phi$ rotates each sector by $q$ full turns as the latitude $\phi$ runs from the south pole ($0$) to the north pole ($\pi$). This encodes the chirality of the substrate parameter.
-
-The three sectors tile the exceptional divisor precisely:
-
-$$
-  \mathcal{S}_p =  \mathfrak{r}(p) \cup \mathfrak{g}(p) \cup \mathfrak{b}(p).
-$$
-
-Adjacent sectors share only their boundary meridians (at $\psi = 0$ and $\psi = 2\pi/3$ in each sector's local coordinate). The union covers $\mathcal{S}_p$ without overlap.
+The summand $q\phi$ is the **color twist**.

@@ -1,6 +1,6 @@
 The per-rung coefficients $c_k$ below are the Taylor coefficients of the
 finite Habiro sum $\sum_{m=0}^{M} a_m(u)\,(u;u)_m$ with $a_m \in \mathbb{Z}[u]$
-and $M = 8$ for the proton and neutron
+and $M = 8$ for the :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron}
 ([Habiro–ladder equivalence](habiro-precision-ladder-equivalence.md)).
 The exact evaluation uses that sum directly, with no rung-by-rung truncation;
 the ladder records how the per-rung structure arises.
@@ -26,7 +26,7 @@ Two supersessions, in order. The earlier $c_4 = b^2 + 1/2$ form is superseded: i
 The KL decategorification governs the appearance of
 classical-limit Jones values: the mass observable lives in the KL
 classical limit of the Hecke / quantum-group representation theory, so
-Jones invariants enter at $q = 1$ rather than at substrate $q_0$.
+Jones invariants enter at $q = 1$ rather than at aether $q_0$.
 
 ## Truncation order and error estimate
 
@@ -67,16 +67,16 @@ $q_0$-independent by definition. It is not **proved**: the $N{=}2$ factor is re-
 rather than derived. And it is Taylor-exact *for that series* — the
 normalised series (cosine factor inside) has $\tilde c_2 = c_2 - 1/8 = -9/8$; $c_k$ for $k \geq 3$ are at present **structural
 near-matches** — their empirical value swings with the $q_0$ anchor
-(e.g. $c_3$: $-2.010$ at the muon-pin $q_0$, $-2.069$ at the $m_p$-pin
+(e.g. $c_3$: $-2.0202$ at the on-hold muon-ratio $q_0$, $-2.0693$ at the proton-pinned
 $q_0$), so they are not yet Taylor-exact derivations. A near-match that
 beats the experimental target is a genuine result *and* not a
 derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor
 coefficients *are* the $c_k$.
 
-## canonical precision ladder
+## Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)
 
-Verified at $q_0$ via the canonical formalism at 50 dps:
+Evaluated at 50 dps in the auxiliary phase-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ (with the muon-ratio $q_0$ pin in Tables 2–3 and the proton-pinned $q_0$ in the $N=4 \to 5$ comparison below; at the canonical Markov parameter $z = q^3/(q^2+1)$, no corresponding $c_k$ ladder has yet been derived):
 
 See [Table 2](#tbl:q-beta-categorical-precision-ladder-table2-data).
 
@@ -162,10 +162,9 @@ canonical basis or a Khovanov–Rozansky spectral sequence.
 
 Tables 2 and 3 above are computed
 at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and
-$c_5 = -(b^2 + 1/2)$. That producer is the first in the corpus to evaluate the
-boxed five-rung product itself: the block's previously declared producer
-stops at $N=3$, carries no $c_5$, and is
-not the generator of these tables at all — its own witness records
+$c_5 = -(b^2 + 1/2)$. This evaluation computes the
+boxed five-rung product directly, whereas an earlier three-rung calculation
+stopped at $N=3$, carried no $c_5$, and recorded
 $\varepsilon_{N=1} = 674.83$ ppm against the $+73.80$ ppm of the $N=1$ row,
 because its first rung is $\cos(\alpha_{N=1})$ rather than the boxed
 $\cos(\alpha - b\hbar_q^2/2)$.

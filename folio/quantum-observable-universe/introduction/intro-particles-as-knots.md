@@ -1,7 +1,7 @@
 The state space on which all of this lives is not free to take any
 shape. It is a compact Riemann surface, and its Euler characteristic
 $\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the
-foundational chapters force $g \geq 1$; the *Descartes condition*
+foundational chapters force $g \geq 1$; the *:refterm[Descartes condition]{#archimedean-condition}*
 $\chi = -6$ fixes $g = 4$. Among the universes satisfying that
 condition one surface is terminal: Bring's curve of genus four, whose
 automorphism group is the symmetric group $S_5$
@@ -12,10 +12,10 @@ Particles are modelled as knots and links in this setting. The
 dictionary is a naming convention for constructions inside the model,
 in the way a topologist calls a particular knot "the trefoil": a loop
 with no crossings is the lightest, most elusive particle, the
-neutrino; a single over–under knot, the trefoil, is the electron; two
+:refterm[neutrino]{#neutrino-knot}; a single over–under knot, the trefoil, is the :refterm[electron]{#electron-knot}; two
 loops linked once, the Hopf link, is the strong binding of quarks;
 three loops linked so that no two are directly joined, the Borromean
-rings, is the proton or neutron. The same objects can be read as
+rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as
 vortex lines in a fluid, and the later chapters use both pictures.
 
 The idea that particles are knots has a history. Helmholtz proved in
@@ -49,7 +49,7 @@ Two later programmes share the categorical setting without the knots.
 In algebraic quantum field theory in four spacetime dimensions, Sergio
 Doplicher, Rudolf Haag, and John E. Roberts showed that the local
 superselection sectors form a symmetric tensor category in which the
-braid group factors through the symmetric group
+:refterm[braid group]{#braid-group} factors through the symmetric group
 \cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E.
 Roberts reconstructed a compact gauge group from that category
 \cite{doplicher-roberts1989}; braided sector statistics arise in two and
@@ -68,8 +68,11 @@ category with $\sigma_i^2 \neq 1$ and testing whether dimensionless
 invariants can be read off closed braids through a Markov trace. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
-$m_{\mathfrak{p}}/m_e$ serves as the calibration pin that fixes the
-evaluation point $q_0$, not as a derived output; the overall magnitude
+$m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
+the evaluation point $q_0$, not as a derived output (the older muon
+relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a
+labelled calibration, not a derivation;
+[which pin the numbers use](#rem:epistemic-status-of-calibrations)); the overall magnitude
 of nuclear binding energies is open; and a derivation of the
 fermion generation count from Bring's curve is not established. How far
 the derived ratios agree with experiment within those boundaries is the
@@ -93,7 +96,7 @@ $n = 3$ the splitting is
 $\mathbb{C}[S_3] \cong \mathbb{C} \oplus \mathbb{C} \oplus M_2(\mathbb{C})$,
 of total dimension six; the deformation keeps this shape.
 
-The photon stands apart. It is not a knot but a blend of the four
+The :refterm[photon]{#photon} stands apart. It is not a knot but a blend of the four
 simplest operations,
 
 $$
@@ -108,6 +111,11 @@ $H_3(q)$ ([pair production](#prop:gamma-gamma-generates-particles)).
 The embeddability bound on the genus-four surface keeps the operator
 content at exactly that six-dimensional algebra, so the list of
 elementary interactions is finite.
+[Table](#tbl:intro-gg-hadron-highlights) summarises the resulting
+two-photon :refterm[hadron]{#hadron} and nuclear-junction invariants evaluated at $q_0$,
+and [Table](#tbl:intro-eightfold-status) records which Eightfold Way and
+first-generation multiplet statements are proved over generic
+commutative rings and which rest on assumed or open inputs.
 
 One object recurs at the framework's hardest edges: an obstruction
 class, the precise measure of when local data fails to extend

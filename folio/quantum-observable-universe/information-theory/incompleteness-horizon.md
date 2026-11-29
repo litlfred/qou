@@ -14,7 +14,7 @@ These three vertices share a common mechanism: the categorical distinction betwe
 
 **Incompleteness is horizon non-emptiness.**
 
-A section $E \in \Gamma(\mathcal{S}, A_0)$ that does not factor through any finite braid ([non-computable bundles](#rem:skein-turing-machine)) constitutes a degree-$0$ truth that no finite computation can yield. It acts as a Gödelian sentence. The locus of all such sections is precisely the computational horizon $\mathcal{H}_c = V(\mathfrak{h}_c)$ ([computational horizon](#def:computational-horizon)). This horizon defines the frontier of the polynomial observable subcategory $\mathcal{R}^{\circ}$:
+A section $E \in \Gamma(\mathcal{S}, A_0)$ that does not factor through any finite braid ([non-computable bundles](#rem:skein-turing-machine)) constitutes a degree-$0$ truth that no finite computation can yield. It acts as a Gödelian sentence. The locus of all such sections is precisely the computational horizon $\mathcal{H}_c = V(\mathfrak{h}_c)$ ([computational horizon](#def:computational-horizon)). This horizon defines the frontier of the :refterm[polynomial observable subcategory]{#polynomial-observable-subcategory} $\mathcal{R}^{\circ}$:
 
 $$
   \text{G\"{o}del sentence}
@@ -25,7 +25,7 @@ $$
   E\big|_{\mathcal{H}_c} = 0.
 $$
 
-A true-but-unprovable statement thus functions as a degree-$0$ section that vanishes on the computational boundary. It persists in the full algebra but remains invisible to any polynomial-time observer.
+A true-but-unprovable statement thus functions as a degree-$0$ section that vanishes on the :refterm[computational boundary]{#computational-boundary}. It persists in the full algebra but remains invisible to any polynomial-time observer.
 
 **The physical horizon as incompleteness.**
 
@@ -45,11 +45,11 @@ Gödel's theorem requires self-reference: the system must encode statements abou
 
 The argument is linear:
 
-1. The QOU is Turing-complete ($q \neq 1$ suffices: [substrate computation](#rem:substrate-computation)).
+1. The QOU is Turing-complete ($q \neq 1$ suffices: [aether computation](#rem:aether-computation)).
 2. It can therefore encode self-referential statements (programs analysing their own Skein polynomials).
 3. By Gödel--Turing, degree-$0$ sections exist that no finite braid produces.
 4. These sections populate the computational horizon $\mathcal{H}_c$.
-5. The computational horizon is structurally identical to the jet horizon $\mathcal{H}$ ([dictionary](#rem:p-vs-np-event-horizon)).
+5. The computational horizon mirrors the vanishing structure of the [jet horizon](#def:jet-horizon).
 6. Therefore, a Turing-complete universe necessarily manifests horizons.
 
 The black hole is not an accident of general relativity: it follows from any universe expressive enough to encode arithmetic. Any universe with $q \neq 1$ — where Toffoli gates carry non-zero amplitude — must host regions where degree-$0$ truth remains inaccessible.

@@ -8,7 +8,7 @@ view:
 Every fundamental particle in the knot--particle dictionary
 ([Knot--particle dictionary](#rem:knot-particle-dictionary))
 has a unique Gröbner normal form in the Iwahori--Hecke algebra
-$H_3(q)$ evaluated at the substrate parameter $q = q_0^{(p)} \approx 1.109978582751381$ (proton-ratio pin; muon-ratio comparison pin $q_0^{(\mu)} \approx 1.109978595642739$).
+$H_3(q)$ evaluated at the :refterm[aether parameter]{#aether-parameter} $q = q_0^{(p)} \approx 1.109978582751381$ (proton-ratio pin; muon-ratio comparison pin $q_0^{(\mu)} \approx 1.109978595642739$).
 
 The **basis** of $H_3(q)$ in normal form is
 $\{\ \mathbf{1},\ \sigma_0,\ \sigma_1,\ \sigma_0\sigma_1,\
@@ -22,7 +22,7 @@ See [Table](#tbl:particle-nf-table-table-data).
 
 **Quark knot type** ([Borromean baryon](#def:borromean-baryon)).
 Quarks are **unknots** $K_{0_1}$ Borromean-linked in the
-exceptional divisor.  The up/down flavour arises from the
+:refterm[exceptional divisor]{#exceptional-divisor}.  The up/down flavour arises from the
 **crossing orientation** of each unknot within $\mathcal{B}_3$:
 $\mathfrak{u} = \sigma$ (positive), $\mathfrak{d} = \sigma^{-1}$
 (negative).  Table 4 of the
@@ -34,19 +34,19 @@ own knot type.
 
 **Key observations:**
 
-1. **Up quark** $\mathfrak{u} = \sigma_0$ (positive crossing
+1. **:refterm[Up quark]{#up-quark}** $\mathfrak{u} = \sigma_0$ (positive crossing
    orientation within $\mathcal{B}_3$).  Same Hecke word as
    $\sigma_0$; the quark is distinguished by its Borromean
    environment, not its Hecke algebra element.
 
-2. **Down quark** $\mathfrak{d} = \sigma_0^{-1} = \sigma_0 -
+2. **:refterm[Down quark]{#down-quark}** $\mathfrak{d} = \sigma_0^{-1} = \sigma_0 -
    (q - q^{-1})\mathbf{1}$.  The negative crossing orientation
    bleeds the Hecke amplitude $-h_{\mathrm{A}} \approx -0.209$ (with
    $h_{\mathrm{A}} = q - q^{-1}$) into the $\gamma$ (identity)
    channel.  This leakage is the origin of the $\mathfrak{d}$--$\mathfrak{u}$
    mass splitting.
 
-3. **Positron** $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$
+3. **:refterm[Positron]{#positron-knot}** $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$
    contains all six basis elements.  The net $\approx 0.451$ is
    the mirror-trefoil's Jones polynomial at $q_0$.
 
@@ -58,7 +58,7 @@ own knot type.
 
 5. **Hopf self-link** $\sigma_i^2 = h_{\mathrm{A}}\cdot\sigma_i +
    \mathbf{1}$.  This is the Hecke relation itself — squaring
-   any crossing yields the identity (photon) plus an
+   any crossing yields the identity (:refterm[photon]{#photon}) plus an
    $h_{\mathrm{A}}$-weighted crossing.
 
 6. **Single-crossing unknot quarks.**  Each quark enters as a

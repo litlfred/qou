@@ -25,7 +25,7 @@ export default proposition({
     "thoma-simplex",
     "partly-established",
   ],
-  uses: ["prop:wedderburn-weight-canonical", "prop:algebraic-gns-embedding"],
+  uses: ["prop:wedderburn-weight-canonical", "prop:algebraic-gns-embedding", "prop:plancherel-term-7-formulation"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Molien fake-degree weight is that of `QOU.MathlibExt.MolienFakeDegreeGeneralN.molienSum`; exact-rational verification for $n = 1,\\dots,9$ ([`probes/molien_feray_meliot_bridge_probe.py`](../../../computations/probes/molien_feray_meliot_bridge_probe.py)); `molienSum_eq_qFactorial` (Lean) says $\\sum_\\lambda f^\\lambda q^{-\\kappa_\\lambda}\\dim_q(\\lambda) = [n]_q!$, and" },
     {
@@ -36,6 +36,18 @@ export default proposition({
     {
       kind: "note",
       body: "Two citation defects were found in the course of this and are only partly repaired. The block cited `feray2010`, which is Féray, *Stanley's formula for characters of the symmetric group* (Ann. Comb. 13(4)) — a different paper by one of the two authors, not the $q$-Plancherel one. That is corrected here to `feray-meliot2012`. Separately, the previous text stated clause 2 as a variance bound $O(1/\\sqrt{n-3})$; that expression does not occur anywhere in [`feray-meliot2012`] (all 27 sections searched), whose fluctuation result is a central limit theorem at scale $\\sqrt{n}$. Clause 2 is restated above as what that paper proves. Where the $O(1/\\sqrt{n-3})$ form came from is not established — a Féray–Śniady-style character upper bound is the plausible family and the corpus holds one (`arxiv-math-0701051v4`), but it has not been checked there, and the honest status is \"unsourced\" rather than \"wrong\".",
+    },
+    {
+      kind: "note",
+      date: "2026-11-27",
+      body:
+        "**Base-ring note superseded (bean qou-e1uf, epic qou-dk7p).** The Lean module " +
+        "`lean/QOU/Observations/QPlancherelAsymptoticSkeleton.lean` no longer uses " +
+        "`Real.sqrt`: the majorant is carried squared, $v_n^2 (n-3) \\le 1$, over any " +
+        "Archimedean ordered field, and the conclusion is located-cut convergence " +
+        "(`QOU.Core.CutLimit.ConvergesTo`). The $\\mathbb{R}$ / `Real.sqrt` / `Tendsto` " +
+        "form is `QOU.Transcendental.QPlancherelSqrtBridge`, behind the transcendental " +
+        "boundary. The 2026-08-07 note below records the earlier encoding.",
     },
     {
       kind: "note",

@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Bundle initial conditions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hadron"
+    "papers/quantum-observable-universe/blocks/def-hadron",
+    "papers/quantum-observable-universe/blocks/def-localized-knot"
   ],
   "tags": [
     "bundle",
@@ -23,6 +24,9 @@
     "knot",
     "categorical",
     "configuration-space"
+  ],
+  "defines": [
+    "bundle-initial-conditions"
   ],
   "leanRef": "qou:QOU.BundleInitialConditions",
   "text": "bundle-initial-conditions.md",

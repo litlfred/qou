@@ -47,9 +47,13 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
+import os
 import sys
 import time
 from pathlib import Path
+
+os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -57,8 +61,8 @@ sys.path.insert(0, str(HERE))
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(95)
+mp.mp.dps = max(mp.mp.dps, 95)
 
 from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -71,12 +75,20 @@ from _li_2_q_util import (  # noqa: E402
 )
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402  (canonical facade)
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
+from coulomb_isospin_channel import em_energy_mev, r_rms_cal3_conditional  # noqa: E402  (EM channel, gap G3)
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
 # `record_upstream` in qou_substrate.witness for why it is not global.
 _UPSTREAM_RECORDS: list = []
+
+from decimal import Decimal as _Decimal, ROUND_HALF_EVEN as _ROUND_HALF_EVEN  # noqa: E402
+
+_DP_QUANT: dict[int, _Decimal] = {p: _Decimal(1).scaleb(-p) for p in range(16)}
+_DP_POW10: dict[int, int] = {p: 10 ** p for p in range(16)}
+_DP_TIE_LO = mp.mpf("0.4999999999")
+_DP_TIE_HI = mp.mpf("0.5000000001")
 
 
 def _dp(x, places: int = 6):
@@ -112,12 +124,36 @@ def _dp(x, places: int = 6):
     """
     if x is None:
         return None
-    # mpf.__format__ exists only from mpmath 1.4; the declared range is
-    # >=1.3, where f"{x:.6f}" raises. Round the full-precision decimal
-    # string instead, so this stays exact-then-round on every version.
-    from decimal import Decimal, ROUND_HALF_EVEN
-    d = Decimal(mp.nstr(mp.mpf(x), mp.mp.dps, min_fixed=-mp.inf, max_fixed=mp.inf))
-    return str(d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN))
+    xm = x if isinstance(x, mp.mpf) else mp.mpf(x)
+    # Fast exact integer-scaled rounding when safely away (>1e-10 vs 1e-68 ulp
+    # at 80 dps) from a half-way tie; falls back to full Decimal quantize near ties.
+    if 0 <= places <= 6 and mp.mp.dps >= 40 and mp.isfinite(xm):
+        scale = _DP_POW10[places]
+        neg = xm < 0
+        ax = -xm if neg else xm
+        scaled = ax * scale
+        fl = int(mp.floor(scaled))
+        rem = scaled - fl
+        if rem < _DP_TIE_LO:
+            n_int = fl
+        elif rem > _DP_TIE_HI:
+            n_int = fl + 1
+        else:
+            n_int = -1
+        if n_int > 0:
+            sign = "-" if neg else ""
+            if places == 0:
+                return f"{sign}{n_int}"
+            q_int, r_int = divmod(n_int, scale)
+            return f"{sign}{q_int}.{r_int:0{places}d}"
+        if n_int == 0 and not neg:
+            return "0" if places == 0 else f"0.{'0' * places}"
+    quant = _DP_QUANT.get(places)
+    if quant is None:
+        quant = _Decimal(1).scaleb(-places)
+        _DP_QUANT[places] = quant
+    d = _Decimal(mp.nstr(xm, mp.mp.dps, min_fixed=-mp.inf, max_fixed=mp.inf))
+    return str(d.quantize(quant, rounding=_ROUND_HALF_EVEN))
 
 
 def _fmt_or_none(x):
@@ -217,6 +253,12 @@ for z in range(2, 119):
 _CANONICAL_PN_CACHE: tuple[mp.mpf, mp.mpf] | None = None
 _VOL_WITNESS_CACHE: dict | None = None
 _VOL_WITNESS_LOADED = False
+_M_E_MP_CACHE: dict[int, mp.mpf] = {}
+_LINKING_WEIGHT_CACHE: dict[tuple[int, mp.mpf], mp.mpf] = {}
+_TAU_NUC_H3_CACHE: dict[tuple[int, mp.mpf], tuple[mp.mpf, mp.mpf]] = {}
+_SYM_LOG_TRACE_BASIS_CACHE: dict[int, tuple | None] = {}
+_RULED_TZ_EVEN_CACHE: dict[tuple[int, mp.mpf], tuple[mp.mpf, mp.mpf, mp.mpf]] = {}
+_QCLT_SLOT_LOGS_CACHE: dict[tuple, tuple[mp.mpf, dict[str, mp.mpf]]] = {}
 
 
 def borromean_mass_prediction(
@@ -244,12 +286,10 @@ def borromean_mass_prediction(
     for binding *ratios*, where the scale cancels.
     """
     global _CANONICAL_PN_CACHE, _VOL_WITNESS_CACHE, _VOL_WITNESS_LOADED
-    m_e = mp.mpf(str(M_E_MEV))
-
     # Canonical nucleon masses via the single facade — the muon-anchored Hecke
     # energy m_p = 2(m_μ·F_Bor − 6·m_e) (substrate-identity, ≈938.27/939.56).
-    # The λ_A Family-A fallback (m_e·Vol(𝓑₃)·ρ/ℏ_q²) is a FIT and was removed
-    # 2026-06-24 (owner ruling) — see docs/canonical-mass-formula-guardrail.md.
+    # Note: importing `canonical_mass` inside `proton_neutron_mass_mev()` calls
+    # `set_compute_dps()`, so read `mp.mp.prec` AFTER `_CANONICAL_PN_CACHE` init.
     if _CANONICAL_PN_CACHE is None:
         _mp_can, _mn_can = proton_neutron_mass_mev()
         _CANONICAL_PN_CACHE = (mp.mpf(str(_mp_can)), mp.mpf(str(_mn_can)))
@@ -261,9 +301,18 @@ def borromean_mass_prediction(
             _up_p = HERE / _up_name
             if _up_p.exists():
                 record_upstream(_up_p, _UPSTREAM_RECORDS)
+    prec = mp.mp.prec
+    m_e = _M_E_MP_CACHE.get(prec)
+    if m_e is None:
+        m_e = mp.mpf(str(M_E_MEV))
+        _M_E_MP_CACHE[prec] = m_e
     m_p_pred, m_n_pred = _CANONICAL_PN_CACHE
     _source = "canonical_mass facade (muon-anchored Hecke energy)"
-    linking_weight = linking_weight_family_a(q)   # reported for diagnostics only
+    lw_key = (prec, q)
+    linking_weight = _LINKING_WEIGHT_CACHE.get(lw_key)
+    if linking_weight is None:
+        linking_weight = linking_weight_family_a(q)   # reported for diagnostics only
+        _LINKING_WEIGHT_CACHE[lw_key] = linking_weight
 
     # Base definition (q-CLT statistical average).
     m_nucleus_unbound_approx = Z * m_p_pred + N * m_n_pred
@@ -284,8 +333,14 @@ def borromean_mass_prediction(
                 if vol_key in vol_data:
                     from closed_form_tau_M import compute_tau_M_nucleon_H3, closed_form_tau_M
                     from _li_2_q_util import per_knot_density_per_block
-                    tau_p_H3 = compute_tau_M_nucleon_H3("p", q)
-                    tau_n_H3 = compute_tau_M_nucleon_H3("n", q)
+                    taus = _TAU_NUC_H3_CACHE.get(lw_key)
+                    if taus is None:
+                        taus = (
+                            compute_tau_M_nucleon_H3("p", q),
+                            compute_tau_M_nucleon_H3("n", q),
+                        )
+                        _TAU_NUC_H3_CACHE[lw_key] = taus
+                    tau_p_H3, tau_n_H3 = taus
                     tr_M_K = closed_form_tau_M(Z, N, q, tau_p_H3, tau_n_H3)
                     vol_K_used = mp.mpf(str(vol_data[vol_key]))
                     m_pb = m_e * per_knot_density_per_block(vol_K_used, tr_M_K, q)
@@ -325,22 +380,22 @@ def try_binding_canonical(Z: int, N: int, q_str: str) -> dict | None:
     if A < 2:
         return {"B_pred_MeV": mp.mpf(0), "B_E0_MeV": mp.mpf(0), "method": "no binding (single nucleon)"}
 
-    # If A>12 and alpha cluster, try alpha_cluster_binding first
+    # If A>12 and alpha cluster, use Lean-backed tetrahedral alpha-simplex coordination
     if A > 12 and Z == N and A % 4 == 0:
         try:
-            from alpha.alpha_cluster_recursion import alpha_cluster_binding
-            r = alpha_cluster_binding(Z, N)
+            from alpha.tetrahedral_alpha_simplex import alpha_simplex_cluster_binding
+            r = alpha_simplex_cluster_binding(Z, N)
             if r.get("applicable"):
                 b_ac = mp.mpf(str(r["B_pred_MeV"]))
                 return {
                     "B_pred_MeV": b_ac,
                     "B_E0_MeV": b_ac,  # same scale
-                    "method": "alpha_cluster_recursion (recursive-on-⁴He)",
+                    "method": "tetrahedral_alpha_simplex (Lean-backed 3D simplex, 0-fit)",
                     "formula": r.get("formula"),
                 }
         except Exception as e:
             print(
-                f"WARN: alpha_cluster_binding failed for (Z={Z}, N={N}, A={A}): {e!s}",
+                f"WARN: alpha_simplex_cluster_binding failed for (Z={Z}, N={N}, A={A}): {e!s}",
                 file=sys.stderr,
             )
 
@@ -392,75 +447,195 @@ def try_binding_symbolic_log_trace(Z: int, N: int) -> dict | None:
     if Z + N < 2:
         return None
     try:
+        prec = mp.mp.prec
+        if prec not in _SYM_LOG_TRACE_BASIS_CACHE:
+            from binding_canonical import binding_canonical
+            from closed_form_tau_M import markov_z, hecke_h
+            from _li_2_q_util import flavor_split_leading
+
+            # Probe (1, 1) once through `binding_canonical(use_closed_form=True)` so
+            # `_closed_form_tau_cache` is populated with the exact H_3 building blocks.
+            r11 = binding_canonical(1, 1, use_closed_form=True, verbose=False)
+            tau_cache = getattr(binding_canonical, "_closed_form_tau_cache", None) or {}
+            if r11.get("status") == "solved" and tau_cache:
+                tau_p_raw, tau_n_raw = next(iter(tau_cache.values()))
+                q_val = mp.mpf(Q_50_DIGIT_STR)
+                z_v = markov_z(q_val)
+                h_v = hecke_h(q_val)
+                delta_v = flavor_split_leading(q_val)
+                zh_v = z_v - h_v
+                fpn_v = z_v - h_v * (mp.mpf(1) / 2 - delta_v / 4)
+                tp_v = mp.mpf(tau_p_raw)
+                tn_v = mp.mpf(tau_n_raw)
+                alpha = M_E_MEV * 8 * mp.catalan
+                if tp_v > 0 and tn_v > 0 and z_v > 0 and zh_v > 0 and fpn_v > 0:
+                    dps_orig = mp.mp.dps
+                    with mp.workdps(dps_orig + 16):
+                        ln_tp = mp.log(+tp_v)
+                        ln_tn = mp.log(+tn_v)
+                        ln_z = mp.log(+z_v)
+                        ln_zh = mp.log(+zh_v)
+                        ln_fpn = mp.log(+fpn_v)
+                    _SYM_LOG_TRACE_BASIS_CACHE[prec] = (
+                        alpha, ln_tp, ln_tn, ln_z, ln_zh, ln_fpn, dps_orig
+                    )
+                else:
+                    _SYM_LOG_TRACE_BASIS_CACHE[prec] = None
+            else:
+                _SYM_LOG_TRACE_BASIS_CACHE[prec] = None
+
+        basis = _SYM_LOG_TRACE_BASIS_CACHE[prec]
+        if basis is not None:
+            alpha, ln_tp, ln_tn, ln_z, ln_zh, ln_fpn, dps_orig = basis
+            n_pp = max(0, Z - 1)
+            n_nn = max(0, N - 1)
+            has_pn = 1 if (Z >= 1 and N >= 1) else 0
+            with mp.workdps(dps_orig + 16):
+                ln_tr_g = (
+                    Z * ln_tp
+                    + N * ln_tn
+                    + n_pp * ln_z
+                    + n_nn * ln_zh
+                    + has_pn * ln_fpn
+                )
+            ln_tr = +ln_tr_g
+            return {
+                "B_pred_MeV": -alpha * ln_tr,
+                "method": "Exact symbolic (-alpha * ln|tau_M|)",
+            }
+
         from binding_canonical import binding_canonical
-        import mpmath as mp
-        from codata_constants import M_E_MEV
-        
-        # Use closed-form to evaluate trace over active partitions (no explosion)
         r = binding_canonical(Z, N, use_closed_form=True, verbose=False)
         if r.get("status") != "solved":
             return None
-            
-        # `tr_M_atom` is the decimal string `binding_canonical` serializes at
-        # the compute dps. `float(...)` read that decimal as a binary64 and
-        # discarded ~34 of its digits before `log` ever saw it — the same
-        # defect `binding_factor_f_sequence.py` documents at length for these
-        # exact two fields. `mpmathify` parses a decimal as a decimal.
-        # (`use_closed_form=True` traces are real by construction, so a
-        # complex repr cannot reach here; the strip is defensive.)
         tr_s = str(r["tr_M_atom"]).replace("(", "").replace(")", "")
         tr = mp.mpmathify(tr_s.split("+")[0] if "j" in tr_s else tr_s)
         if tr <= 0:
             return None
-
-        # B = -alpha * ln|tau_M|.  `float(mp.catalan)` truncated a constant
-        # mpmath will supply at any precision, to 17 digits, in order to
-        # multiply it by an m_e that was itself already mpf.
         alpha = M_E_MEV * 8 * mp.catalan
         B_pred = -alpha * mp.log(tr)
-
         return {
             "B_pred_MeV": B_pred,
-            "method": "Exact symbolic (-alpha * ln|tau_M|)"
+            "method": "Exact symbolic (-alpha * ln|tau_M|)",
         }
-    except Exception as e:
+    except Exception:
         return None
+
+
+def binding_ruled_tz_even(Z: int, N: int, q) -> dict | None:
+    """Binding with the free baseline subtracted and the T_z-even bond letter.
+
+    Two corrections to the Q-CLT proxy (owner card 2026-11-27, thread
+    "Fix the Q_beta ladder sign", recommended option; PR #9675):
+
+    1. FREE BASELINE (owner ruling 2026-11-25, B = E0*log(tr_free/tr_atom)).
+       The proxy B = -alpha*sum ln|V| ran over the atom alone, so each lone
+       nucleon "bound" -0.5095 MeV (p) / +0.0462 MeV (n): nucleon self-energy
+       counted again on top of m_n - m_p. The intra-nucleon volumes are
+       identical in the atom and free walks (atom_per_generator_volumes), so
+       subtracting the free walk leaves exactly the inter-nucleon bonds.
+    2. T_z-EVEN BOND. The bond factor is f = z_D - h*t, t = (1 - T_z)/2, i.e.
+       affine in T_z, and its T_z-odd part (h/2)*T_z vanishes only at q = 1
+       (QOU.MassTheory.BondChannelTzParity). A strong-channel object must be
+       even in T_z (same file); the odd part belongs to the electromagnetic
+       channel. So pp and nn bonds both take the even part z_D - h/2. The pn
+       bond (T_z = 0) is unchanged: z_D + pn_interface_offset(q).
+
+    Chain p..p n..n (atom_per_generator_volumes ordering): Z-1 pp, N-1 nn and,
+    when Z, N >= 1, one pn bond. Scale alpha = m_e*8*Catalan as in the proxy;
+    the scale question (alpha vs E0) is NOT addressed here.
+    """
+    A = Z + N
+    if A < 2:
+        return None
+    key = (mp.mp.prec, q)
+    cached = _RULED_TZ_EVEN_CACHE.get(key)
+    if cached is None:
+        from pyhecke.constants import pn_interface_offset
+        h = q - 1 / q
+        z = q ** 3 / (q ** 2 + 1)
+        f_like = z - h / 2
+        alpha = M_E_MEV * 8 * mp.catalan
+        f_pn = z + pn_interface_offset(q)
+        cached = (alpha, mp.log(abs(f_like)), mp.log(abs(f_pn)))
+        _RULED_TZ_EVEN_CACHE[key] = cached
+    alpha, log_f_like, log_f_pn = cached
+    if Z >= 1 and N >= 1:
+        s = (A - 2) * log_f_like + log_f_pn
+    else:
+        s = (A - 1) * log_f_like
+    return {"B_pred_MeV": -alpha * s,
+            "method": "ruled free-baseline log law, T_z-even bond (PR #9675)"}
+
 
 def try_binding_q_clt_proxy(Z: int, N: int) -> dict | None:
     """Compute binding energy via the rigorous Q-CLT per-crossing ln|V_i| proxy."""
     if Z + N < 2:
         return None
     try:
-        from hecke_core import atom_per_generator_volumes
-        import mpmath as mp
-        from codata_constants import M_E_MEV
-        
-        vols = atom_per_generator_volumes(Z, N, include_inter=True)
-        # This accumulates 3A logs — up to ~1254 terms at A = 418 — and it did
-        # so in binary64. Be precise about what moving it to mpf buys and what
-        # it does not: `atom_per_generator_volumes` may itself hand back
-        # doubles, in which case the INPUTS are still f64 and no digit is
-        # recovered. What is fixed is the SUMMATION, whose error grew with A
-        # and so was worst exactly where the table is least checked. Claiming
-        # more than that would be the "float64 agreement reported as exact"
-        # error AGENTS.md forbids.
-        sum_log_V = mp.mpf(0)
-        _tiny = mp.mpf("1e-30")
-        for v in vols:
-            x = v["full"] if isinstance(v, dict) else v
-            xm = mp.mpmathify(x) if isinstance(x, str) else mp.mpf(x)
-            if abs(xm) > _tiny:
-                sum_log_V += mp.log(abs(xm))
+        from pyhecke import atom as _py_atom
+        key = (
+            mp.mp.prec,
+            type(_py_atom.h),
+            _py_atom.h,
+            _py_atom.q0,
+            _py_atom.qi,
+            _py_atom.z,
+            _py_atom.D_PN,
+            tuple(_py_atom._PROTON_G0),
+            tuple(_py_atom._PROTON_G1),
+            tuple(_py_atom._NEUTRON_G0),
+            tuple(_py_atom._NEUTRON_G1),
+        )
+        slot_entry = _QCLT_SLOT_LOGS_CACHE.get(key)
+        if slot_entry is None:
+            from hecke_core import atom_per_generator_volumes
+            # Probe (2, 2) once: ordering p, p, n, n has all 7 distinct slot types
+            # at indices 0 (p_g0), 1 (p_g1), 2 (pp), 5 (pn), 6 (n_g0), 7 (n_g1), 8 (nn).
+            v22 = atom_per_generator_volumes(2, 2, include_inter=True)
+            _tiny = mp.mpf("1e-30")
+            dps_orig = mp.mp.dps
+            raw_slots = {
+                "p_g0": v22[0],
+                "p_g1": v22[1],
+                "pp": v22[2],
+                "pn": v22[5],
+                "n_g0": v22[6],
+                "n_g1": v22[7],
+                "nn": v22[8],
+            }
+            slot_logs: dict[str, mp.mpf] = {}
+            for sk, v in raw_slots.items():
+                x = v["full"] if isinstance(v, dict) else v
+                xm = mp.mpmathify(x) if isinstance(x, str) else mp.mpf(x)
+                if abs(xm) > _tiny:
+                    with mp.workdps(dps_orig + 16):
+                        slot_logs[sk] = mp.log(abs(+xm))
+                else:
+                    slot_logs[sk] = mp.mpf(0)
+            alpha = M_E_MEV * 8 * mp.catalan
+            slot_entry = (alpha, slot_logs, dps_orig)
+            _QCLT_SLOT_LOGS_CACHE[key] = slot_entry
 
-        # Binding energy is the negative of the mass correction
-        alpha = M_E_MEV * 8 * mp.catalan
+        alpha, slot_logs, dps_orig = slot_entry
+        n_pp = max(0, Z - 1)
+        n_nn = max(0, N - 1)
+        n_pn = 1 if (Z >= 1 and N >= 1) else 0
+        with mp.workdps(dps_orig + 16):
+            sum_log_g = (
+                Z * (slot_logs["p_g0"] + slot_logs["p_g1"])
+                + N * (slot_logs["n_g0"] + slot_logs["n_g1"])
+                + n_pp * slot_logs["pp"]
+                + n_pn * slot_logs["pn"]
+                + n_nn * slot_logs["nn"]
+            )
+        sum_log_V = +sum_log_g
         B_pred = -alpha * sum_log_V
-        
         return {
             "B_pred_MeV": B_pred,
-            "method": "Q-CLT derivation (alpha * sum ln|V|)"
+            "method": "Q-CLT derivation (alpha * sum ln|V|)",
         }
-    except Exception as e:
+    except Exception:
         return None
 
 
@@ -497,7 +672,7 @@ def main() -> int:
     # dps is captured authoritatively in precisionMetadata.compute_dps;
     # not duplicated here (see Copilot review #1756, witness-line 23/40).
 
-    q = q_at(80)
+    q = q_at(95)
 
     # Compute nucleon masses once
     nucleon = borromean_mass_prediction(q, 1, 0)
@@ -559,6 +734,17 @@ def main() -> int:
                 B_pred = binding.get("B_pred_MeV") or mp.mpf(0)
                 B_method = binding.get("method", "?")
 
+        rb = binding_ruled_tz_even(Z, N, q)
+        B_ruled = rb["B_pred_MeV"] if rb else mp.mpf(0)
+        m_ruled = (m_unbound_approx - B_ruled) if (m_unbound_approx is not None and (B_ruled > 0 or A == 1)) else None
+        # EM channel (gap G3, PR #9691, owner card 2026-11-27 "wire with the bond-slope fix"):
+        # E_EM = eps*Z(Z-1)/2, eps = 2 f alpha hbar_c / r_rms, f = q-Hankel (PR #9665).
+        # Subtracted from the RULED binding only, whose strong bond is T_z-even, so the
+        # T_z dependence is counted once. r_rms is OPEN: the CAL-3 length (coefficient
+        # selected, A^{1/3} assumed) is carried as a labelled conditional.
+        E_EM = em_energy_mev(Z, A, r_rms_cal3_conditional(A)) if (rb and Z >= 2) else mp.mpf(0)
+        B_ruled_em = (B_ruled - E_EM) if rb else None
+        m_ruled_em = (m_unbound_approx - B_ruled_em) if (m_unbound_approx is not None and B_ruled_em is not None) else None
         m_symbolic = (m_unbound_approx - B_pred) if (m_unbound_approx is not None and (B_pred > 0 or A == 1)) else None
         m_approx = (m_unbound_approx - B_qCLT) if (m_unbound_approx is not None and (B_qCLT > 0 or A == 1)) else None
         B_AME = AME_BINDING.get(name, mp.mpf(0))
@@ -594,8 +780,8 @@ def main() -> int:
             atlas_tag = ATLAS_TAG[name]
         elif B_method and "Exact symbolic" in B_method:
             atlas_tag = "principled-derivation (Q-CLT proxy)"
-        elif B_method and "alpha_cluster_recursion" in B_method:
-            atlas_tag = "recursive-on-⁴He"
+        elif B_method and "tetrahedral_alpha_simplex" in B_method:
+            atlas_tag = "principled-derivation (3D tetrahedral alpha-simplex)"
         else:
             atlas_tag = "principled-derivation (extrapolated)"
 
@@ -615,6 +801,16 @@ def main() -> int:
             "m_err_pct_sym": _dp(m_err_pct_sym, 4) if m_err_pct_sym is not None else None,
             "B_pred_MeV": _dp(B_pred) if B_pred else None,
             "B_qCLT_MeV": _dp(B_qCLT) if B_qCLT else None,
+            # Ruled-law binding (free baseline + T_z-even bond, PR #9675).
+            # Consumed by scorecard Table 3.4b only; every other consumer
+            # still reads B_pred / m_symbolic until the owner rules on them.
+            "B_ruled_MeV": _dp(B_ruled) if B_ruled else None,
+            "m_ruled_MeV": _dp(m_ruled) if m_ruled else None,
+            # Ruled binding minus the EM channel (gap G3, PR #9691). E_EM is CONDITIONAL
+            # on the CAL-3 length; the charge structure a + b T_z + c T_z^2 is exact.
+            "E_EM_MeV": _dp(E_EM) if E_EM else None,
+            "B_ruled_em_MeV": _dp(B_ruled_em) if B_ruled_em is not None else None,
+            "m_ruled_em_MeV": _dp(m_ruled_em) if m_ruled_em is not None else None,
             "B_AME_MeV": _dp(B_AME),
             "B_err_pct": _dp(B_err_pct, 4) if B_err_pct is not None else None,
             "binding_method": B_method,
@@ -788,7 +984,11 @@ def main() -> int:
     # records collapse to one edge per distinct upstream.
     builder.add_upstream_records(_UPSTREAM_RECORDS)
 
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "proton-ratio substrate pin q_at(95) for comprehensive mass table",
+        "q0Value": fmt(q),
+    })
     print(f"\n→ Witness: {out}")
     return 0
 

@@ -1,46 +1,52 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T16:17:51.458340+00:00",
-  "commitSha": "bd6cd22b8c7092ad8fd1ac2a69e2ff2b10ce48e2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T15:45:41.821305+00:00",
+  "commitSha": "740a99bd6058f78f9afa99c782c3057755a3d148",
   "assertions": [
     {
-      "name": "c_2/c_0 = (N-Z)^2/2 + (5-A)/8 exactly, for every A = 3..10 and every Z",
+      "name": "c_2/c_0 = (N-Z)^2/2 + (5-A)/8 on the bare product, for every A = 3..10 and every Z",
       "computed": "1",
       "expected": "1",
       "passed": true
     },
     {
-      "name": "the additive L's type-2 piece is LINEAR in Z — no quadratic term survives the logarithm",
+      "name": "both -log P and +log P have [h^2] strictly linear in Z — pair convolution e_2(b) cancels identically in every product-additive binding law",
       "computed": "1",
       "expected": "1",
       "passed": true
     },
     {
-      "name": "the all-pairs coefficient is C(A/2,2), growing like A^2/8 — further from the 1/A the SEMF needs than the chain's constant 1/2",
+      "name": "the bare all-pairs coefficient is C(A/2,2), growing like A^2/8 rather than 1/A",
       "computed": "1",
       "expected": "1",
       "passed": true
     },
     {
-      "name": "the volume-like coefficient is more than an order of magnitude below SEMF's",
+      "name": "the bare-product alpha/8 diagnostic is more than an order of magnitude below SEMF a_V",
       "computed": "1",
       "expected": "1",
       "passed": true
     },
     {
-      "name": "the asymmetry term is A-independent, so it cannot match SEMF's 1/A at more than one mass number",
+      "name": "the bare-product (N-Z)^2 coefficient is A-independent (lacks 1/A)",
+      "computed": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "gamma-gamma V^3 bond has [h^1]=[h^2]=[h^3]=0 and additive [h^4] in both bare product and log(prod) (Chebyshev stationarity at tr V(1) = -1)",
       "computed": "1",
       "expected": "1",
       "passed": true
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 14,
   "computation": "the_asymmetry_term_lives_at_vassiliev_type_two_probe",
   "scriptFile": "the_asymmetry_term_lives_at_vassiliev_type_two_probe.py",
-  "scriptHash": "b3653f928cc7",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "0c7e3f60c86d",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -48,14 +54,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -63,17 +70,31 @@
     ],
     "reproduce": "python3 -u computations/probes/the_asymmetry_term_lives_at_vassiliev_type_two_probe.py"
   },
-  "description": "The (N-Z)^2 asymmetry term lives at Vassiliev type two. For the chain trace written as a product of bond factors, c_2/c_0 = (N-Z)^2/2 + (5-A)/8 exactly, verified symbolically for every A = 3..10 and every Z. The mechanism is that the type-2 coefficient of a product contains sum_{i<j} f_i' f_j', a sum over PAIRS of bonds, quadratic in the bond counts; taking -log turns the product into a sum and removes exactly that term, which is why the resummed L is additive, linear in Z, and has no valley of stability. Read as -alpha c_2/c_0 this gives a volume-like term linear in A and an asymmetry term quadratic in N-Z, both with the SEMF's sign and functional form. Magnitudes are wrong (volume 0.52 vs 15.8 MeV/nucleon) and the asymmetry lacks the 1/A. The all-pairs factor product is also exactly quadratic but with coefficient C(A/2,2), which is worse. Compare qou-xwur, where the partition route gave only log[2T+1]_q. No binding number, no fit, nothing wired. Bean qou-oooq.",
+  "description": "Scoped Vassiliev type-two pair-convolution algebra (beans qou-oooq, qou-zlra). On a chain-factored single-crossing product P = prod_i f_i, the bare-product ratio satisfies c_2/c_0 = (N-Z)^2/2 + (5-A)/8 via the pair convolution e_2(b) = sum_{i<j} b_i b_j. Per QOU.MassTheory.GradedBindingFunctionalPairTerm, every product-additive binding functional (+log P, -log P, alpha*log P) cancels e_2(b) identically, so the sign-dependent -alpha c_2/c_0 reading is retracted as a statement about any log-resummed framework functional and retained strictly as a property of the bare product. Under the 2026-11-15 / 2026-11-27 gamma-gamma V^3 = (sigma_1 sigma_2^{-1})^3 nuclear bond rule, Chebyshev stationarity at tr V(1) = -1 kills [h^1], [h^2], and [h^3] identically and makes [h^4] additive across bonds in both the bare product and log(prod).",
   "data": {
+    "substrate_pin": "proton",
+    "q0_80dps": "1.10997858275138080759166909561076887987449912187357873607281",
     "chain_c2_over_c0_closed_form": "(N-Z)^2/2 + (5-A)/8",
     "allpairs_quadratic_coefficient": "C(A/2,2)",
-    "volume_like_MeV_per_nucleon": "0.523248",
-    "asymmetry_MeV_per_NZ2": "2.092991"
+    "volume_like_MeV_per_nucleon": "0.5232477",
+    "asymmetry_MeV_per_NZ2": "2.092991",
+    "graded_binding_resolution": "RETRACTED_FOR_LOG_FUNCTIONAL_RETAINED_FOR_BARE_PRODUCT",
+    "lean_module": "QOU.MassTheory.GradedBindingFunctionalPairTerm",
+    "gamma_gamma_v3_norm_trace_jet_h0_to_h6": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "-3/2",
+      "0",
+      "-3/4"
+    ],
+    "gamma_gamma_v3_norm_tr_minus_1_at_q0": "-0.000178759512309896529747369123945472919083846707065261927456164"
   },
   "caveats": [
-    "Shape result only. No binding number is produced, nothing is fitted or wired, and the sign convention (binding as -c_2 rather than +c_2) is assumed rather than derived: c_2/c_0 is MINIMISED at N = Z.",
-    "The all-pairs case uses the naive factor product, not the true all-pairs trace, which qou-bygw showed is not well defined until a bond ordering is fixed. That ambiguity is untouched here.",
-    "Does not show that the LP/SDP per-type reading of vassiliev-filtration-mass-tower is the correct one. If the framework resums, the logarithm returns and so does the obstruction."
+    "Bare-product algebra only (qou-zlra resolution): every product-additive binding functional (+log, -log, alpha*log) cancels e_2(b) identically. Within a log-trace observable, multi-bond pair terms require a non-factoring multi-branch Wedderburn block trace (QOU.MassTheory.UICPerBlockLogPairTerm).",
+    "Single-crossing interface letters in §§1-4 are superseded for nuclear bonds by the gamma-gamma V^3 = (sigma_s sigma_{s+1}^{-1})^3 rule (§5), where [h^1]=[h^2]=[h^3]=0 and [h^4] is additive across bonds.",
+    "The all-pairs case in §3 uses the commutative factor product rather than a non-commutative multi-strand braid trace."
   ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

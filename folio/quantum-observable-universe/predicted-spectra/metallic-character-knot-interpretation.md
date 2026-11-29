@@ -1,7 +1,7 @@
-Noble gases possess closed sub-Hopf links. Metals possess an incomplete outermost sub-Hopf link with low crossing energy. This allows neighbouring atoms to share sites.
+Noble gases possess closed sub-Hopf links. Metals possess an incomplete outermost sub-Hopf link with low :refterm[crossing energy]{#crossing-energy}. This allows neighbouring atoms to share sites.
 
 **Metallic bonding.**
-In a metallic lattice, adjacent residual sub-links $R_a$ and $R_b$ merge their open linking sites. Outermost electrons Hopf-link to the neighbour offering the lowest crossing energy. This models electron delocalisation:
+In a metallic lattice, adjacent residual sub-links $R_a$ and $R_b$ merge their open linking sites. Outermost electrons Hopf-link to the neighbour offering the lowest crossing energy. This models :refterm[electron]{#electron-knot} delocalisation:
 
 $$
   R_a \oplus R_b
@@ -17,7 +17,7 @@ Delocalised electrons form a lattice-spanning sub-Hopf chain. This acts as a con
 Macroscopic properties translate into structural conditions on sub-Hopf links. Macroscopic conductivity corresponds to Reidemeister II mobility. Shared bonding becomes merged linking sites. Energetic inequalities derive from crossing energies, parametrized by the residual index $\lambda(R)$.
 
 **Classification.**
-The residual sub-link size $|R|$ and shell capacity $2n_{k+1}^2$ govern metallic behaviour.
+The residual sub-link size $|R|$ and :refterm[shell capacity]{#electron-shell-braid-capacity} $2n_{k+1}^2$ govern metallic behaviour.
 
 | $\lvert R\rvert$ vs. capacity | Character | Examples |
 |--------------------:|-----------|----------|
@@ -31,7 +31,7 @@ Alkali metals ($|R| = 1$) contain one loose electron. The minimal crossing energ
 
 Transition metals have partially filled $d$-sub-links. These have $\ell = 2$, Seifert genus $2$, and $10$ linking sites. For $|R_d|$ between $1$ and $9$, multiple open sites exist at similar crossing energies. This yields:
 - Variable oxidation states: Electrons detach or share at similar energy costs.
-- Catalytic activity: Open $d$-sites temporarily Hopf-link to substrate electrons.
+- Catalytic activity: Open $d$-sites temporarily Hopf-link to :refterm[aether]{#aether} electrons.
 - Magnetic behaviour: Unpaired electrons carry uncompensated writhe ($+3$ each), producing a net magnetic moment.
 
 **Conductivity.**

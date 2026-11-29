@@ -1,5 +1,5 @@
 **Interpretation.**
-One Planck time equals the period of a single full circuit of the $q$-Reeb flow ([$q$-Reeb flow](#ex:q-reeb-flow)). One measures this in discrete $f_q$-iterations on the exceptional divisor. One circuit comprises $t_P(q)$ iterations of $f_q(z) = z^2 + c(q)$. At the deep-quantum limit ($t_P = 1$), one iteration completes one circuit. At the physical substrate value $q = q_0$ ([local substrate $q$](#prop:local-substrate-q)), roughly $10$ iterations compose one circuit. The reciprocal $\hbar_q = 1/t_P$ represents the angular velocity: the fraction of a full circuit completed per $f_q$-iteration.
+One :refterm[Planck time]{#planck-time} equals the period of a single full circuit of the $q$-Reeb flow ([$q$-Reeb flow](#ex:q-reeb-flow)). One measures this in discrete $f_q$-iterations on the :refterm[exceptional divisor]{#exceptional-divisor}. One circuit comprises $t_P(q)$ iterations of $f_q(z) = z^2 + c(q)$. At the deep-quantum limit ($t_P = 1$), one iteration completes one circuit. At the physical :refterm[aether]{#aether} value $q = q_0$ ([local aether $q$](#prop:local-aether-q)), roughly $10$ iterations compose one circuit. The reciprocal $\hbar_q = 1/t_P$ represents the angular velocity: the fraction of a full circuit completed per $f_q$-iteration.
 
 **Regime table.**
 
@@ -12,7 +12,7 @@ One Planck time equals the period of a single full circuit of the $q$-Reeb flow 
 **Field realisations.**
 
 - Over $\mathbb{F}_\pp$: $t_P = q/(q-1) \in \mathbb{F}_\pp$ for $q \in \mathbb{F}_\pp^\times \setminus \{1\}$. One Planck step evaluates $f_q(z) = z^2 + c(q)$ once.
-- Over $\mathbb{Q}_\pp$: The valuation $v_\pp(t_P) = v_\pp(q) - v_\pp(q-1)$ encodes the $\pp$-adic proximity of $q$ to the classical limit.
+- Over $\mathbb{Q}_\pp$: The valuation $v_\pp(t_P) = v_\pp(q) - v_\pp(q-1)$ encodes the $\pp$-adic proximity of $q$ to the :refterm[classical limit]{#classical-limit-functor}.
 - Over $\mathbb{C}$: This reproduces the angular period $T = 2\pi/\hbar_q$, up to the conventional factor $2\pi$.
 
 **Planck length.**

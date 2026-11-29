@@ -9,7 +9,8 @@ export default definition({
   },
   uses: [
     "def:categorical-connection",
-    "def:substrate-parameter",
+    "def:aether-parameter",
+    "def:categorical-q-connection",
   ],
   defines: ["categorical-dirac-operator"],
 });

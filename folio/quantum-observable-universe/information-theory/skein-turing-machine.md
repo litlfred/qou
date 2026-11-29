@@ -15,7 +15,7 @@ This constitutes the path integral at Planck resolution. Each resolution is exac
 | Action weight $e^{iS/\hbar}$ | Skein weight $q^{\pm 1}$ or $s$ per crossing |
 | Partition function $Z$ | Skein polynomial $P_L(q) = \sum_{\text{paths}}(\text{weights})$ |
 | Path integral measure | Markov trace $\mathrm{tr}_M$ |
-| Planck time step | One crossing resolution |
+| :refterm[Planck time]{#planck-time} step | One crossing resolution |
 
 **Information before and after the trace.**
 Before the Markov trace, the braid word $\beta \in H_n(q)$ retains the full gate address fine structure: $O(N \log n)$ bits of exact generator wiring.

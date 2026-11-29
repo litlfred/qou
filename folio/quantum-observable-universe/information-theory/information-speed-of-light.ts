@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:information-speed-of-light",
+  defines: ["information-speed-of-light"],
   title: "Speed of light as Lieb--Robinson velocity",
   tags: [
     "speed-of-light",
@@ -28,7 +29,7 @@ export default definition({
     {
       kind: "caveat",
       date: "2026-11-24",
-      body: "Formalisation reachability audit (`qou-x60n`): `2026-09-05-two-of-the-four-junk-points-are-unreachable-probe.lean` (`speedOfLight_zero_at_classicality`) proves `q = 1` satisfies `ArchimedeanSubstrateField.field_ge_one`, confirming `1 / (q - 1) = 0` at `q = 1` is reachable.",
+      body: "Formalisation reachability audit (`qou-x60n`): `2026-09-05-two-of-the-four-junk-points-are-unreachable-probe.lean` (`speedOfLight_zero_at_classicality`) proves `q = 1` satisfies `ArchimedeanAetherField.field_ge_one`, confirming `1 / (q - 1) = 0` at `q = 1` is reachable.",
       see: "docs/audits/2026-09-05-two-of-the-four-junk-points-are-unreachable-probe.lean",
     },
   ],

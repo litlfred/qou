@@ -1,18 +1,28 @@
-Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. **718 of 725 (99%) provable claims** (theorems, lemmas, propositions, corollaries) carry **full Lean proofs**; the remainder bear the `sorry` marker against an explicit bibliographic reference. The paper poses **102 primary open conjectures** of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which **76 (74.5%) are class-axiomatised in Lean** using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at [https://github.com/litlfred/qou](https://github.com/litlfred/qou).
+Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. **777 of 782 (99.4%) provable claims** (theorems, lemmas, propositions, corollaries) carry **full Lean proofs**; the remainder bear the `sorry` marker against an explicit bibliographic reference. The paper poses **104 primary open conjectures** of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which **74 (71.2%) are class-axiomatised in Lean** using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at [https://github.com/litlfred/qou](https://github.com/litlfred/qou).
 
-## Four-tier formalisation architecture
+## Four-tier knowledge-graph directed acyclic graph
 
-Across approximately $4{,}850$ Lean 4 modules under `QOU/`, formalised declarations are stratified into a strict four-tier directed acyclic graph so that reusable pure mathematics never depends on physical interpretations or numerical constants:
+Across $5{,}416$ Lean 4 modules in the main Lake workspace ($4{,}511$ library modules across eight `[[lean_lib]]` targets sharing `srcDir = "."` plus $905$ content-block sibling modules in `QOUBlocks`), together with $47$ modules in the companion non-commutative Gröbner--Shirshov package `ugb` and $4$ formal-group modules in `fred2005`, every declaration sits inside a strict four-tier directed acyclic graph so that reusable pure mathematics never imports physical interpretations or numerical constants:
 
-1. **Tier 0 — `Mathlib4` foundation.** Commutative algebra, monoidal and rigid categories, representation theory, algebraic topology, measure theory, and analytic special functions imported directly from `Mathlib`.
-2. **Tier A — `Mathlib4` core upstreaming additions (`QOU/MathlibExt/`).** General-purpose theorems filling immediate upstream library gaps—including the unit group $\mathbb{Z}[q,q^{-1}]^\times = \{\pm q^m\}$, the Clausen and Bloch--Wigner dilogarithm pentagon identities, and piecewise-linear link isotopy—designed to drop directly into existing `Mathlib` namespaces.
-3. **Tier B — Six standalone Reservoir community libraries (`QOU/MathlibInfra/`, `QOU/HeckeAlgebra/`, `QOU/Nuclear/`).** Self-contained pure-mathematics packages covering Iwahori--Hecke and Temperley--Lieb towers, Nakayama-twisted Frobenius--Hopf algebras, generic-ordered-ring conic duality and toric Gröbner bases, finite Rieffel compact quantum metric spaces, Thomae--Jackson $q$-calculus, and Artin braid / Bring surface / octonionic colour geometry.
-4. **Tier C — QOU categorical core and Archimedean boundary (`QOU/QuantumUniverse/`, `QOU/Torsion/`, `QOU/Archimedean/`).** Pre-wall categorical constructions over arbitrary commutative rings $R$ (`|q| > 1` or $q \in R^\times$), separated explicitly from the post-wall real comparison layer at $q_0 \in \mathbb{R}_{>1}$.
+```mermaid
+flowchart TD
+  T0["Tier 0: Mathlib4 + Cross-Paper ugb (HeckeGS / Non-Commutative Grobner-Shirshov, 47 modules)"]
+  TA["Tier A: MathlibExt Core Upstreaming Staging (295 modules, 0 QOU.* upward edges)"]
+  TB["Tier B: 6 Standalone Reservoir Community Libraries (1,465 modules: QCalculus, TwistedFrobeniusHopf, ToricConicOpt, CompactQuantumMetrics, HeckeTemperleyLieb, BraidKnotOctonion)"]
+  TC1["Tier C1: QOU [CommRing R] & Ordered-Ring Categorical Core (2,349 modules across 13 subgraphs: QuantumUniverse, HurwitzSeries R, StagedCut)"]
+  TC2["Tier C2: QOU/Transcendental Archimedean & Empirical Comparison Boundary (402 modules; outside-boundary ratchet <= 377)"]
 
-## Kernel trust and non-vacuity discipline
+  T0 --> TA
+  T0 --> TB
+  TA --> TB
+  TA --> TC1
+  TB --> TC1
+  TA --> TC2
+  TB --> TC2
+  TC1 --> TC2
+```
 
-Every closed theorem in Tiers A--C satisfies three mechanical verification invariants:
-
-- **Standard kernel axioms only.** Inspecting the kernel axiom footprint of any complete theorem yields at most Lean's three standard foundational axioms `propext`, `Classical.choice`, and `Quot.sound`. Zero custom `axiom` declarations are permitted anywhere in the formalisation.
-- **Explicit typeclass packaging of open hypotheses.** Unproved mathematical or physical conjectures are encoded as explicit Lean `class` or `structure` parameters rather than global axioms, ensuring that every downstream theorem displays its exact conditional dependencies in its type signature.
-- **Automated non-vacuity auditing.** A four-rule syntactic and semantic vacuity gate scans every module for self-assuming hypotheses, tautological typeclass field projections, conjunction projections, and direct hypothesis rewrites, preventing vacuous wrappers from masquerading as substantive derivations.
+1. **Tier 0 — `Mathlib4` and `ugb` foundation.** Commutative algebra, monoidal and rigid categories, representation theory, algebraic topology, measure theory, and analytic special functions imported from `Mathlib`, paired with the standalone package `ugb` supplying confluent Gröbner--Shirshov normal forms (`HeckeGS`).
+2. **Tier A — `MathlibExt` core staging library ($295$ modules).** Top-level Lake target `MathlibExt` containing general-purpose theorems engineered for upstream `Mathlib` namespaces: Laurent polynomial unit groups $\mathbb{Z}[q,q^{-1}]^\times = \{\pm q^m\}$, Clausen and Bloch--Wigner dilogarithm identities, piecewise-linear polygonal links, categorical polynomial jets (`CategoricalPolyJets`), Grothendieck--Berthelot divided-power Hurwitz series (`DividedPowerHurwitzRing`), Borel $K$-rank and motivic period filtrations (`MotivicPeriodFiltration`), $R$-module spectral sequences (`PagedSpectralSequence`), cubical Serre fibrations (`HomotopyLifting`), and Grothendieck-site torsor gerbes (`CechGerbe`, `StackGerbe`).
+3. **Tier B — Six standalone Reservoir community libraries ($1{,}465$ modules).** Top-level Lake targets `QCalculus` ($75$), `TwistedFrobeniusHopf` ($24$), `ToricConicOpt` ($19$), `CompactQuantumMetrics` ($37$), `HeckeTemperleyLieb` ($532$), and `BraidKnotOctonion` ($778$), ordered acyclically in `lakefile.toml` with zero upward imports into `QOU.*`.
+4. **Tier C — `QOU` categorical core ($2{,}349$ modules) and `QOU/Transcendental/` Archimedean comparison boundary ($402$ modules).** Pre-evaluation constructions over generic commutative rings `[CommRing R]` (`QOU/Core/`, `QOU/BraidsAndKnots/`, `QOU/BringsSurface/`, `QOU/Confinement/`, `QOU/EightfoldWay/`, `QOU/Nuclear/`, `QOU/MassTheory/`, `QOU/StandardModel/`, `QOU/FluidDynamics/`, `QOU/LiftingDescent/`, `QOU/InformationTheory/`, `QOU/Observations/`, `QOU/GaussManin/`) separated from real and complex analytic evaluations (`QOU/Transcendental/`) by an automated import ratchet capping legacy real-importing modules outside `QOU/Transcendental/` at $\le 377$ ($0$ new additions permitted).

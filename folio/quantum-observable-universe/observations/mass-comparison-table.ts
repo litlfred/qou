@@ -6,8 +6,13 @@ export default remark({
   title: "Mass predictions from knot formulas vs. CODATA/PDG values",
   computation: {
     engine: "mpmath",
-    script: "computations/q_pinning_50_digit.py",
-    witness: ["computations/q-pinning-50-digit.witness.json", "computations/codata-masses.witness.json"],
+    script: "computations/master_atlas_jacobian_80dps.py",
+    witness: [
+      "computations/master-atlas-80dps.witness.json",
+      "computations/per-observable-100x-status.witness.json",
+      "computations/q-pinning-50-digit.witness.json",
+      "computations/codata-masses.witness.json",
+    ],
     status: "verified",
   },
   tags: [
@@ -19,7 +24,7 @@ export default remark({
     "knot",
     "experimental",
   ],
-  uses: ["rem:mass-from-generators"],
+  uses: ["rem:mass-from-generators", "rem:knot-formula-table"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Proton/neutron LO rows (witness: [`atomic-mass-via-rho-k.witness.json`](../../../computations/atomic-mass-via-rho-k.witness.json)). Retired Form A: Witness: [`q-beta-predicted.witness.json`](../../../computations/q-beta-predicted.witness.json). LO footnote: Witness: [`atomic-mass-via-rho-k.witness.json`](../../../computations/atomic-mass-via-rho-k.witness.json). See `certificate-to-mass.witness.json` for validation." },
     {

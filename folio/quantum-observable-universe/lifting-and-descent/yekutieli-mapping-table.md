@@ -1,5 +1,5 @@
 [Table](#tab:yekutieli-mapping) summarises the correspondence between the
-core structures of the Quantum Observable Universe and the formal results
+core structures of the :refterm[Quantum Observable Universe]{#quantum-observable-universe} and the formal results
 of Yekutieli on central extensions of gerbes, twisted deformation
 quantization, and nonabelian multiplicative integration.
 
@@ -39,8 +39,8 @@ Vacuum State $\tau$
 Mass Identity (Def.~\ref{def:mass-identity})
   & Nonabelian multiplicative integral; 2D nonabelian Stokes theorem
   & \cite[Ch.~5--6]{yekutieli2015} \\[6pt]
-Substrate field $q(p)$
-  (Def.~\ref{def:substrate-parameter})
+Aether field $q(p)$
+  (Def.~\ref{def:aether-parameter})
   & Local twisted deformation parameter; MC element varying over $M$
   & \cite{yekutieli2008, yekutieli2009} \\[6pt]
 $\mathrm{SU}_q(2)$ gauge flow

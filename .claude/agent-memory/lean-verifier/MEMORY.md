@@ -6,8 +6,10 @@ Entry types: **STABLE** (trust it) · **TRAP** (durable failure mode) ·
 Seeded 2026-08-29 from `AGENTS.md` + the skill (governs where they disagree).
 NOTHING is auto-injected here (measured) — read this yourself. Sibling files:
 
+- 2026-11-24: standard restore = base + gap + refresh addons (`lean-cache-restore.sh` apply_addons); base reseed has no `.srcsha` — `session-log.md`
 - 2026-11-22: cache branch is now `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`; restored UGB oleans STALE (5/8 of HeckeCompletion cone) — `session-log.md`
 
+- 2026-11-24 TRAP: `559a7210bf5` moved ~all QOU modules to new paths/libs (Q3 restructure); the 2026-11-21 cache is layout-stale (3591/3908 never built). Build the file's cone into a `cp -al` shadow — recipe in `session-log.md` 2026-11-24
 - `verification-harness.md` — false greens, partial overlays, exit-139, cone triage, FQN guards
 - `authoring-traps-v4-24-0.md` — module moves, lexer tokens, the small-determinant recipe
 - `session-log.md` — per-session ledger (append there, not here; restructured 2026-09-03)
@@ -110,7 +112,7 @@ Check the manifests agree on the mathlib rev first; here both were `f897ebcf72cd
 ## STABLE — workspace shape
 
 - Single **root** Lake workspace (`/lakefile.toml`, `/lean-toolchain`); packages
-  `qou`→`QOU` (`folio/quantum-observable-universe/lean/`), `ugb`→`UGB`, `fred2005`→`Fred2005`.
+  `qou`→`QOU` (`folio/quantum-observable-universe/lean/`), `ugb`→`UGB`, `leitner2005`→`Leitner2005`.
 - A bare root `lake build` is a **no-op** (exit 0, "0 jobs"); name the targets.
 - `lean.ref` URIs are package-qualified (`qou:QOU.Torsion.lifting_exists`).
 - Toolchain: `export PATH="$HOME/.elan/bin:$PATH" ELAN_NO_OVERRIDE_NOTICE=1`.
@@ -153,7 +155,7 @@ overflows the default stack and aborts as a bare exit 134 with no source error).
 A restored tree has oleans but **no `.trace` files**; Lake treats every one as
 stale, rebuilds from source and deletes the restore, silently. Measured
 2026-08-15 (bean `qou-r13s`): root mathlib oleans **6990 → 334**, and of 536
-oleans written in ten minutes **zero** were QOU/UGB/Fred2005. Guard:
+oleans written in ten minutes **zero** were QOU/UGB/Leitner2005. Guard:
 `[ -f "$ROOT/.lake/RESTORED-NO-TRACES" ] && echo "restored — do NOT lake build"`.
 (The marker is absent in some containers; its absence is NOT proof of traces.)
 
@@ -373,7 +375,7 @@ Check `ps aux | grep '[l]ean -o'` before blaming your own harness.
 **The heading below is SUPERSEDED; the recipe under it is still the fallback.**
 `lake-cache/qou-v4-24-0` head **`a792c46d01b`** (the 2026-09-06 gap-filled,
 20-part, 1.70 GiB seed) extracts **6492 oleans** and carries all three paper
-packages: root packages **3758**, QOU **2703**, **UGB 29**, **Fred2005 2** —
+packages: root packages **3758**, QOU **2703**, **UGB 29**, **Leitner2005 2** —
 plus the seven `mathlib-gap` modules (`RingTheory/HopfAlgebra/Basic`,
 `Topology/FiberBundle/Basic`, `Analysis/Complex/UpperHalfPlane/Basic`, … all
 verified PRESENT). So on a fresh container **one restore is the whole job**:
@@ -640,10 +642,10 @@ merge is not a current claim.
 |---|---|---|---|
 | root mathlib oleans, healthy tree | `find .lake/packages/mathlib -name '*.olean' \| wc -l` | **3480** on the `a792c46d01b` seed — REPRODUCED exactly 2026-09-13 (3470 on 2026-09-04; 6990 on 2026-09-03) | 2026-09-13 |
 | per-paper mathlib oleans (the OTHER half — check, but it may not EXIST) | `find folio/quantum-observable-universe/lean/.lake/packages -name '*.olean' \| wc -l` | **10**, and NONE is a `Mathlib/` olean — a `lake update` clones the deps and builds only the `cache` exe (5 `mathlib/Cache/*` + 3 batteries + 2 `lakefile.olean`). So still **ONE `Mathlib/` olean root, no shadowing, no union mirror** — but the SOURCE clone now lives here and a restore must not clobber it (0 on 2026-09-11; 2846 on 2026-09-04) | 2026-09-13 |
-| whole restore, fresh container | `find . -name '*.olean' \| wc -l` | **6492** = root 3758 (mathlib 3480) + QOU 2703 + UGB 29 + Fred2005 2; archive = 32461 entries / 6492 olean / 6493 trace. Tree read 6502 = those +10 pre-existing. Trace coverage **100.0 % (3758/3758)** | 2026-09-13 |
+| whole restore, fresh container | `find . -name '*.olean' \| wc -l` | **6492** = root 3758 (mathlib 3480) + QOU 2703 + UGB 29 + Leitner2005 2; archive = 32461 entries / 6492 olean / 6493 trace. Tree read 6502 = those +10 pre-existing. Trace coverage **100.0 % (3758/3758)** | 2026-09-13 |
 | restore cost, streamed (no tarball on disk) | §STABLE streaming recipe | fetch **1m33s** (1.70 GiB, 20 parts), extract **58 s**; disk 16 G → 25 G used, 14 G free | 2026-09-13 |
 | lean-direct, 3-import Mathlib-only file (`Mathlib.Tactic` + `Ring.Defs` + `Fin.VecNotation`) | `time lean -DautoImplicit=false -s 65536 <f>` | **19.8 s cold / 2.9 s warm**; `user` 2.0 s BOTH — cold page cache, not a rebuild | 2026-09-13 |
-| restore ALREADY present + bg build running | as above | **6502** = root packages 3758 (mathlib 3480) + per-paper build 2703 + per-paper packages 10 + UGB 28 + Fred2005 2. Root 3758 AND per-paper-build 2703 both matched the seed EXACTLY ⇒ restore in place, **no fetch** (10408 on 2026-09-12, when per-paper packages held 3813). Root mathlib **100 % trace-paired** (3480/3480) | 2026-09-14 |
+| restore ALREADY present + bg build running | as above | **6502** = root packages 3758 (mathlib 3480) + per-paper build 2703 + per-paper packages 10 + UGB 28 + Leitner2005 2. Root 3758 AND per-paper-build 2703 both matched the seed EXACTLY ⇒ restore in place, **no fetch** (10408 on 2026-09-12, when per-paper packages held 3813). Root mathlib **100 % trace-paired** (3480/3480) | 2026-09-14 |
 | union mirror over both trees, one `MathlibExt` file | `cp -aln` per §17 | **6687 oleans, 5.1 G apparent, `df` free UNMOVED** (12 G before AND after `rm -rf`) — hardlinks; also immune to the concurrent `lake build`. Real trees unchanged after removal (3758 / 2816 / 3813), so the `rm -f`-before-write rule held | 2026-09-12 |
 | lean-direct, `MathlibExt/HeckeTowerWitness.lean` (warm) | `time lean -DautoImplicit=false -s 65536 <f>` | **2.9 s** wall / 4.0 s user; dep rebuilds 51 s cold (user 5.6 s — page cache) and 2.8 s warm | 2026-09-12 |
 | cold vs warm lean-direct, `QBeta/ConventionDAdmissibleRoots.lean` | `time lean -DautoImplicit=false -s 65536 <f>` | **1m05s cold / 4.5 s warm**; `user` 3.3 s both — cold PAGE CACHE, not a rebuild | 2026-09-11 |

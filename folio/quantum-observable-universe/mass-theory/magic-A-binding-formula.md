@@ -1,7 +1,7 @@
 **Theorem (conditional on [magic numbers as Bring period sub-lattice ranks](../observations/magic-numbers-bring.md),
 [Catalan's $G$ as the universal-residue prefactor of the unified mass formula](../observations/gravity-spectral-prefactor.md),
 and [Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](../observations/diagrammatic-double-magic-lr-fusion.md)).**
-*For a light nucleus $^A_Z\mathfrak{X}$ that is doubly magic
+*For a light :refterm[nucleus]{#stable-nucleus} $^A_Z\mathfrak{X}$ that is doubly magic
 (both $Z \in \mathfrak{M}$ and $N \in \mathfrak{M}$, with
 $\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$), the binding energy
 admits the closed form*
@@ -13,7 +13,7 @@ $$
 *where $G$ is Catalan's constant, $8G = \mathrm{Vol}(L6a4) =
 \mathrm{Vol}(\mathrm{Borromean})$ is the universal residue prefactor
 ([Catalan's $G$ as the universal-residue prefactor of the unified mass formula](../observations/gravity-spectral-prefactor.md)),
-and $\rho_F \in \mathbb{R}$ is the substrate-determined structural
+and $\rho_F \in \mathbb{R}$ is the aether-determined structural
 prefactor for the doubly-magic regime.*
 
 *Specialised to* $^4_2\mathrm{He}$ *with* $\rho_F = 2$:

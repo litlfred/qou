@@ -1,4 +1,4 @@
-Every relation in the QU/QUO presentation ([vertex algebra relations](#prop:vertex-algebra-relations)) lifts to the jet bundle $J^n(A) = A_n$ via the brane tower ([recursive brane tower](#def:recursive-brane-tower)). The jet prolongation $L_{-1}\colon A_n \to A_{n+1}$ promotes each level-$n$ Iwahori--Hecke algebra $H^{(n)}(q)$ to a level-$(n{+}1)$ Hecke algebra $H^{(n+1)}(q)$. Write $\sigma_i^{(n)}$ for the Hecke generators, $\mathrm{tr}_M^{(n)}$ for the level-$n$ Markov trace, and $\check{R}^{(n)}$ for the level-$n$ $R$-matrix; the jet embedding $\ell_n$ and the descent $\mathfrak{d}_{n+1}$ satisfy
+Every relation in the QU/QUO presentation ([vertex algebra relations](#prop:vertex-algebra-relations)) lifts to the jet bundle $J^n(A) = A_n$ via the :refterm[brane]{#brane} tower ([recursive brane tower](#def:recursive-brane-tower)). The jet prolongation $L_{-1}\colon A_n \to A_{n+1}$ promotes each level-$n$ Iwahori--Hecke algebra $H^{(n)}(q)$ to a level-$(n{+}1)$ Hecke algebra $H^{(n+1)}(q)$. Write $\sigma_i^{(n)}$ for the Hecke generators, $\mathrm{tr}_M^{(n)}$ for the level-$n$ Markov trace, and $\check{R}^{(n)}$ for the level-$n$ $R$-matrix; the jet embedding $\ell_n$ and the descent $\mathfrak{d}_{n+1}$ satisfy
 
 $$
   \ell_n(\sigma_i^{(n)}) = \sigma_i^{(n+1)}, \qquad
@@ -24,7 +24,7 @@ The Hecke generators at every brane level satisfy the identical quadratic, braid
 
 **(J-1c)** $\sigma_i^{(n)} \sigma_j^{(n)} =  \sigma_j^{(n)} \sigma_i^{(n)} \qquad (|i - j| \geq 2)$
 
-The substrate parameter $q$ is the **same at every level**. This manifests the Euler characteristic stability $\chi(A_n) = \chi(A_0)$.
+The aether parameter $q$ is the **same at every level**. This manifests the Euler characteristic stability $\chi(A_n) = \chi(A_0)$.
 
 ### J-2: Jet-prolonged Frobenius--Hopf relations
 

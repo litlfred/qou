@@ -104,15 +104,15 @@ cd content && bun run migrate-lean-refs
 When authoring the `.ts` manifest for a new block, set
 `lean: { ref: "<pkg>:<Decl>" }` (never the legacy `decl:` / `file:`
 shape). Use `<pkg>` from `LEAN_PACKAGES` in
-[`schemas/lean-packages.ts`](../../schemas/lean-packages.ts) (`qou`, `ugb`, `fred2005`,
+[`schemas/lean-packages.ts`](../../schemas/lean-packages.ts) (`qou`, `ugb`, `leitner2005`,
 …).
 
 ### Subgraph placement & Two-Tier Reservoir rule (MANDATORY)
 
 Before creating any `.lean` library file, apply the placement gate from
 [`lean-mathlibext-curator.md`](lean-mathlibext-curator.md) and [`content-graph.md`](content-graph.md):
-- **Pure non-QOU mathematics (`0` QOU physics/axiom coupling):** place in Tier-A (`MathlibExt` for small general `mathlib4` core PR lemmas) or the appropriate Tier-B Lean Reservoir community `lean_lib` subgraph (`HeckeTemperleyLieb`, `TwistedFrobeniusHopf`, `ToricConicOpt`, `CompactQuantumMetrics`, `QCalculus`, `BraidKnotOctonion`) with **strictly zero `QOU.*` model imports** (`BP008`), `set_option autoImplicit false` (`BP001`), and zero `sorry`/`axiom` (`BP007`).
-- **QOU model / physics formalizations:** place in the single canonical chapter subgraph (`QOU.Core`, `QOU.LiftingDescent`, `QOU.BraidsAndKnots`, `QOU.BringsSurface`, `QOU.Confinement`, `QOU.EightfoldWay`, `QOU.MassTheory`, `QOU.Nuclear`, `QOU.StandardModel`, `QOU.FluidDynamics`, `QOU.InformationTheory`, `QOU.Observations`). **Never** create new synonym directories under `lean/QOU/` (`BP009`).
+- **Pure non-QOU mathematics (`0` QOU physics/axiom coupling):** place in the isolated top-level `[[lean_lib]]` root under `folio/quantum-observable-universe/lean/<Lib>/` — Tier-A (`MathlibExt/` for small general `mathlib4` core PR lemmas) or the appropriate Tier-B Lean Reservoir library (`QCalculus/`, `TwistedFrobeniusHopf/`, `ToricConicOpt/`, `CompactQuantumMetrics/`, `HeckeTemperleyLieb/`, `BraidKnotOctonion/`) — with **strictly zero `QOU.*` model imports** (`BP008`), `set_option autoImplicit false` (`BP001`), and zero `sorry`/`axiom` (`BP007`).
+- **QOU model / physics formalizations:** place in one of the **12 canonical chapter subgraphs** under `folio/quantum-observable-universe/lean/QOU/<Chapter>/` (`QOU.Core`, `QOU.LiftingDescent`, `QOU.BraidsAndKnots`, `QOU.BringsSurface`, `QOU.Confinement`, `QOU.EightfoldWay`, `QOU.MassTheory`, `QOU.Nuclear`, `QOU.StandardModel`, `QOU.FluidDynamics`, `QOU.InformationTheory`, `QOU.Observations`). **Never** create loose `QOU/*.lean` files or new synonym directories under `lean/QOU/` (`BP009`); if rebasing a pre-Option-1 branch, run `nice -n 10 python3 scripts/apply-lean-reservoir-migration.py --fixup-branch`.
 
 ## When to Use This Skill
 
@@ -396,7 +396,7 @@ Based on the glossary types, import the correct Mathlib modules:
 ## Lean Output Structure
 
 The Lean source tree lives **per paper** under `folio/<paper>/lean/` (e.g. `folio/quantum-observable-universe/lean/`),
-with the repo's root [`/lakefile.toml`](../../lakefile.toml) aggregating every package (`qou`, `ugb`, `fred2005`). Do **not**
+with the repo's root [`/lakefile.toml`](../../lakefile.toml) aggregating every package (`qou`, `ugb`, `leitner2005`). Do **not**
 create a top-level `lean/` directory.
 
 ## Proven Patterns
@@ -615,7 +615,7 @@ the new resolution also fails.
 
 The repo is a **single Lake workspace** rooted at [`/lakefile.toml`](../../lakefile.toml)
 with one [`/lean-toolchain`](../../lean-toolchain) at the root. Every paper is a Lake
-**package** (`qou`, `ugb`, `fred2005`) mapped in [`schemas/lean-packages.ts`](../../schemas/lean-packages.ts).
+**package** (`qou`, `ugb`, `leitner2005`) mapped in [`schemas/lean-packages.ts`](../../schemas/lean-packages.ts).
 
 > **CRITICAL (`lean-build-hygiene.md`):** Bare `lake build` at the root builds **0 targets**, and running `lake build` against a restored `.olean` tree can evict cached Mathlib `.olean`s! Always verify single-threaded via `scripts/lean-overlay-env.sh`, `scripts/lean-direct-cone.sh -j 1`, or `scripts/lean-verify.sh` with `LEAN_NUM_THREADS=1 nice -n 15`.
 
@@ -746,7 +746,7 @@ iterative proof development.
 
 ## QOU tactic ladder (QS18)
 
-When filling a `sorry` in `QOU/` (or `UGB/`, `Fred2005/`), attempt
+When filling a `sorry` in `QOU/` (or `UGB/`, `Leitner2005/`), attempt
 these tactics in order via `lean_multi_attempt` before reaching
 for hand-written proof structure.  Empirically derived from ~30
 sorry-closing commits on `main`; reorders the generic Lean

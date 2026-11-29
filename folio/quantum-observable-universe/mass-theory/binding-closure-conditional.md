@@ -28,13 +28,13 @@ This is a **rigorous-conditional** result: it is proved modulo two named
 inputs taken as hypotheses. Input (C), the grading coincidence, is
 [a conjecture](#conj:bond-order-eq-jet-degree): its argument reads the
 normal-form length through the conjectural jet-prefix order. Input (B), the
-per-term mass identity, is open; it is equivalent to the existence of the
+per-term :refterm[mass identity]{#mass-identity}, is open; it is equivalent to the existence of the
 $q$-difference kernel $R$ realising the prolongation symbol. The residue form
 is the residue theorem, $\oint_\gamma = 2\pi i \sum_{p \in E}
 \mathrm{Res}_p$; which poles $E$ the period encloses is not settled there.
 When (C) and (B) are derived, this theorem promotes the many-body conjecture to
 an unconditional identity.
 
-While the formal proof utilizes a standard conditional factor-out strategy over a finite set, packaging the multi-body sum structure through this specific closure mechanism to capture the Seiberg-Witten periods establishes a mathematically novel structural abstraction within the Quantum Observable Universe.
+While the formal proof utilizes a standard conditional factor-out strategy over a finite set, packaging the multi-body sum structure through this specific closure mechanism to capture the Seiberg-Witten periods establishes a mathematically novel structural abstraction within the :refterm[Quantum Observable Universe]{#quantum-observable-universe}.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

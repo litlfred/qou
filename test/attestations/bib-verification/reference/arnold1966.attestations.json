@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "arnold1966",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 505,
+      "entry": {
+        "id": "arnold1966",
+        "source": {
+          "kind": "external",
+          "url": "https://www.numdam.org/item/AIF_1966__16_1_319_0/"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:07:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via OpenAlex API & Numdam (DOI 10.5802/aif.233, Ann. Inst. Fourier 16(1), 319-361, 1966).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Establishes that the incompressible Euler equation on (M, g) is the geodesic equation on SDiff(M) under the right-invariant L^2 metric.",
+          "keyResults": [
+            {
+              "locator": "Sections 1-4 (pp. 319-343)",
+              "statement": "Proves Eulerian ideal-fluid dynamics equals geodesic flow nabla_{dot phi} dot phi = 0 on SDiff(M).",
+              "useForFolio": "Direct mathematical foundation of Arnold geodesic hydrodynamics in rem:braid-fluid.",
+              "targets": [
+                "rem:braid-fluid"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks / Lean formalization."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:07:00Z"
+        }
+      }
+    }
+  ]
+}

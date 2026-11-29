@@ -20,7 +20,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.isEmCoupling_iff",
     validation: "not_checked",
   },
-  uses: ["thm:em-spectral-completeness"],
+  uses: ["thm:em-spectral-completeness", "prop:force-carrier-bring-uniqueness"],
   computation: {
     engine: "python",
     script: "computations/probes/em_coupling_projection_probe.py",

@@ -1,13 +1,13 @@
 The prediction is two structurally distinct scattering modes:
 
-| | **Mode 1: Massive particle** | **Mode 2: Photon** |
+| | **Mode 1: Massive particle** | **Mode 2: :refterm[Photon]{#photon}** |
 |---|---|---|
 | **Geometric identity** | $q$-harmonic form ($\Delta_q\alpha = 0$) | Color-dressed identity $\gamma$ |
 | **Phase mechanism** | $q$-Laplacian cross-coupling | Color twist $q\phi$ |
 | **Interference formula** | $\cos^2(\Delta\Phi_q / 2)$ | $\cos^2(\Delta\Phi_q^{(\mathrm{color})} / 2)$ |
 | **Envelope** | $q$-corrected sinc${}^2$ | Julia-set measure $\mu_J$ |
 | **Band-width shift** | Wider by $(1 - q^{-1})^2$ | Power-law tails |
-| **Classical limit** ($q \to 1$) | Fraunhofer | Airy |
+| **:refterm[Classical limit]{#classical-limit-functor}** ($q \to 1$) | Fraunhofer | Airy |
 
 ## Band-width predictions versus observation
 
@@ -19,7 +19,7 @@ Standard theory predicts band widths from slit geometry alone.
 
 ## Observation and coherence loss
 
-A detector at one slit shifts the substrate parameter $q \mapsto q + \delta q$ via Hopf coaction ([observation](#def:observation)). The Reeb phases become incommensurate. Fringes vanish, and the single-slit pattern carries an asymmetry of order $\delta q / q$.
+A detector at one slit shifts the aether parameter $q \mapsto q + \delta q$ via Hopf coaction ([observation](#def:observation)). The Reeb phases become incommensurate. Fringes vanish, and the single-slit pattern carries an asymmetry of order $\delta q / q$.
 
 ## Experimental discriminant
 

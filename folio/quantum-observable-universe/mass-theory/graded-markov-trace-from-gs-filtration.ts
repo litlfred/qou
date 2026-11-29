@@ -2,10 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:graded-markov-trace-from-gs-filtration",
+  uses: ["prop:gb-spectral-sequence", "prop:confinement-level-exists"],
   title:
     "Graded Markov trace as the induced trace on $J^\\ell / J^{\\ell+1}$",
   lean: {
-    ref: "qou:QOU.BraidKnot.GradedMarkovTraceFromGSFiltration",
+    ref: "qou:QOU.BraidsAndKnots.GradedMarkovTraceFromGSFiltration",
     validation: "not_checked",
   },
   cites: [

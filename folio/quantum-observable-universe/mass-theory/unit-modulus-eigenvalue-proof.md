@@ -21,7 +21,7 @@ $$
 
 which satisfies the braid relation, with $\sigma_2^{-1} = \sigma_2 - h$.
 Multiplying out $(\sigma_1\sigma_2^{-1})^3$ and taking the trace gives the
-displayed formula. $\square$
+displayed formula.
 
 ## Values
 
@@ -50,4 +50,4 @@ The earlier "baryon--meson duality" in this section rested on
 $\theta_{\mathrm{Bor}} = \pi$. Since $\chi_{(2,1)}(\beta_{\mathrm{Bor}}) \approx +1.994$
 at $q_0$, the Borromean $(2,1)$ channel contributes with positive sign there,
 and the claimed origin of the factor $\dim V_{(2,1)} = 2$ in the proton
-substrate identity as a subtracted channel does not hold.
+aether identity as a subtracted channel does not hold. $\square$

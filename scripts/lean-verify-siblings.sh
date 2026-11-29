@@ -17,7 +17,7 @@
 #     and reports `unknown module prefix 'UGB'`. This is the same class as the
 #     missing-object-file miss — a cache-cone limitation, NOT a defect — so it
 #     is NEUTRAL-SKIPPED, but ONLY for the known paper-package roots
-#     (QOU / UGB / Fred2005). A typo'd prefix (`Mathlibb`, `Qou`) still FAILs.
+#     (QOU / UGB / Leitner2005). A typo'd prefix (`Mathlibb`, `Qou`) still FAILs.
 #
 #   - GENUINE — a real parse / elaboration / type error (`unexpected token`,
 #     `unsolved goals`, `unknown identifier`, IR check, …) that surfaces only
@@ -100,7 +100,7 @@ QOU_SRC_ROOT="$REPO_ROOT/folio/quantum-observable-universe/lean"
 
 fail=0; pass=0; skip=0
 for f in "$@"; do
-  out=$(env LEAN_PATH="$LP" ELAN_NO_OVERRIDE_NOTICE=1 lean "$f" 2>&1)
+  out=$(env LEAN_PATH="$LP" ELAN_NO_OVERRIDE_NOTICE=1 lean -DautoImplicit=false -s 65536 "$f" 2>&1)
   # Reclassify missing-object-file misses whose module provably does not exist
   # (removed/renamed Mathlib module, or QOU module with no source) → stale.
   stale=""
@@ -119,7 +119,7 @@ for f in "$@"; do
   # typo'd import prefix is still caught as a fail.
   genuine=$(echo "$out" | grep 'error:' \
     | grep -v "object file '.*' of module .* does not exist" \
-    | grep -vE "unknown module prefix '(QOU|UGB|Fred2005)'" || true)
+    | grep -vE "unknown module prefix '(QOU|UGB|Leitner2005)'" || true)
   if [ -n "$stale" ]; then
     fail=$((fail+1))
     echo "::error file=$f::STALE IMPORT — module(s) do not exist at the pinned Mathlib rev / in the QOU source tree:$stale"

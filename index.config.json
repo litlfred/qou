@@ -1,0 +1,252 @@
+{
+  "$schema": "folio-index-config/v1",
+  "_comment": "qou as a platform LAYER (owner ruling 2026-11-24, \"1 qou is platform later\"), laid out as the dth-hrh folio is: the layers it runs on are mounted at the repository root from index.lock.json (gitignored), and the site is built by cat-harness-tools' build-instance-site.ts from the recipe under site.build. The `folio-assistant/` platform link (scripts/setup-folio-assistant.sh, .folio-assistant-pin) is kept as a COMPATIBILITY path for the hooks and scripts that still name it; each moves to the root mounts on its own. The qou entry overlays qou.config.json, which the compatibility path still reads.",
+  "instances": [
+    {
+      "name": "qou",
+      "source": {
+        "local": {
+          "at": "."
+        }
+      },
+      "adapterModule": "./folio-assistant-sci/adapters/paper/index.ts",
+      "translation": {
+        "defaultLocale": "en",
+        "supportedLocales": [
+          "ar",
+          "es",
+          "fr",
+          "ru",
+          "zh"
+        ]
+      },
+      "dependencies": {
+        "folioAssistant": [
+          {
+            "name": "folio-assistant-sci",
+            "path": "folio-assistant-sci"
+          },
+          {
+            "name": "folio-assistant-core",
+            "path": "folio-assistant-core"
+          }
+        ]
+      },
+      "viewer": {
+        "dir": "cat-harness-tools/viewer",
+        "port": 8080
+      },
+      "site": {
+        "build": {
+          "pre": [
+            "site:qa-fetch"
+          ],
+          "sourceSteps": [
+            "site:document",
+            "site:landing"
+          ],
+          "siteSteps": [
+            "site:export",
+            "site:relink",
+            "site:accuracy",
+            "site:beans",
+            "site:qa",
+            "site:lean",
+            "site:papers",
+            "site:repo-files",
+            "site:simulations"
+          ],
+          "links": "report",
+          "coverage": "report",
+          "keep": [
+            "papers"
+          ]
+        }
+      },
+      "_site_comment": "The recipe (cat-harness-tools build-instance-site.ts): site:document writes the Documents landing and one interactive page per paper at en/<slug>/ (folio-assistant-core build-document-site.ts; qou, ugb, leitner2005). The site steps run on the built site: the LaTeX PDF as each paper's export (en/<slug>/export/<slug>-latest.pdf), the accuracy scorecard (/en/accuracy/; no redirect from the old /accuracy/, owner 2026-11-28 \"clean break\"), the work plan (/beans/), the integrated QA panel (/qa/), the Lean library render (/lean/: the stored render for now; owner ruling 2026-11-24 \"2 verso\" moves it to the Verso tool, so it is one declared slot, scripts/site-step.sh lean), the /papers/<slug>/ redirects, and CONTRIBUTING and LICENSE. keep: [papers] because papers/ on gh-pages belongs to paper-pdf.yml (scripts/publish-paper-pdf.sh writes papers/<slug>/<slug>.pdf, .json and .flat.tex there). Without it every root publish replaced the branch and deleted the paper PDF that the README links and the export step reads (from 2026-11-27 22:13Z, the first root publish by this recipe). A kept entry is not overwritten by the build, so the redirects site:papers writes reach gh-pages only for a paper whose papers/<slug>/ is not there yet. coverage is `report` because the work plan and QA writers ship in cat-harness-tools#2511/#2512, not yet on the pinned platform; flip it to `refuse` once they are. links is `report` (owner ruling 2026-11-27: no red gates except JSON-LD KG publication); unresolved links are listed in the run log and fixed after."
+    },
+    {
+      "name": "folio-assistant-sci",
+      "source": {
+        "remote": {
+          "repository": "litlfred/folio-assistant-sci",
+          "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
+          "overrides": {
+            "folio-assistant-sci": {
+              "whole": true
+            },
+            "folio-assistant-core": {
+              "skip": true
+            },
+            "cat-harness": {
+              "skip": true
+            },
+            "cat-harness-tools": {
+              "skip": true
+            },
+            "bootstrap": {
+              "skip": true
+            },
+            "bootstrap-tools": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-11-29",
+              "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "folio-assistant-core",
+      "source": {
+        "remote": {
+          "repository": "litlfred/folio-assistant-core",
+          "ref": "6a0ccb03d11ba731135680ca82ab4882d71c029b",
+          "overrides": {
+            "folio-assistant-core": {
+              "whole": true
+            },
+            "cat-harness": {
+              "skip": true
+            },
+            "cat-harness-tools": {
+              "skip": true
+            },
+            "bootstrap": {
+              "skip": true
+            },
+            "bootstrap-tools": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-11-29",
+              "ref": "6a0ccb03d11ba731135680ca82ab4882d71c029b",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 7: cat-harness#1425 (811175e), folio-assistant-core#898 (6a0ccb0)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "cat-harness",
+      "source": {
+        "remote": {
+          "repository": "litlfred/cat-harness",
+          "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
+          "overrides": {
+            "cat-harness": {
+              "whole": true
+            },
+            "bootstrap": {
+              "skip": true
+            },
+            "bootstrap-tools": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-11-29",
+              "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 9: cat-harness#1427 (aff2e90)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "cat-harness-tools",
+      "source": {
+        "remote": {
+          "repository": "litlfred/cat-harness-tools",
+          "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
+          "overrides": {
+            "cat-harness-tools": {
+              "whole": true
+            },
+            "cat-harness": {
+              "skip": true
+            },
+            "bootstrap": {
+              "skip": true
+            },
+            "bootstrap-tools": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-11-29",
+              "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bootstrap",
+      "source": {
+        "remote": {
+          "repository": "litlfred/bootstrap",
+          "ref": "417192bef3ca2b9d6f3481b41c39f1f747cae57f",
+          "overrides": {
+            "bootstrap": {
+              "whole": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-11-24",
+              "ref": "417192bef3ca2b9d6f3481b41c39f1f747cae57f",
+              "evidence": "litlfred 2026-11-24, owner rulings answering the four site questions: \"1 qou is platform later\" (qou becomes a standard platform layer, set up as the dth-hrh folio is). Refs are those qou's platform pin 42bd8d6 (.folio-assistant-pin) already locks, except cat-harness-tools at main 856f1e9, which carries cat-harness-tools#2510 (the `qa` declaration qou.json now uses)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bootstrap-tools",
+      "source": {
+        "remote": {
+          "repository": "litlfred/bootstrap-tools",
+          "ref": "60e5ffc23b88137c0d9eaef00601da89237df094",
+          "overrides": {
+            "bootstrap-tools": {
+              "whole": true
+            },
+            "bootstrap": {
+              "skip": true
+            }
+          },
+          "trust": {
+            "consent": {
+              "by": "litlfred",
+              "on": "2026-11-24",
+              "ref": "60e5ffc23b88137c0d9eaef00601da89237df094",
+              "evidence": "litlfred 2026-11-24, owner rulings answering the four site questions: \"1 qou is platform later\" (qou becomes a standard platform layer, set up as the dth-hrh folio is). Refs are those qou's platform pin 42bd8d6 (.folio-assistant-pin) already locks, except cat-harness-tools at main 856f1e9, which carries cat-harness-tools#2510 (the `qa` declaration qou.json now uses)."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "site": {
+    "landing": "qou"
+  },
+  "mountApprovers": [
+    "litlfred"
+  ]
+}

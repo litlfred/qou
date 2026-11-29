@@ -15,8 +15,12 @@ allowed-tools: Read Write Edit Bash Grep Glob Agent
 # Paper relevance triage
 
 `paper-importer` converts a paper into content blocks. `document-intake` owns
-the extraction pipeline. **This skill sits before both**: it decides whether a
-document is worth importing at all, and what the author should do with it.
+the extraction pipeline. [`evidence-gathering-and-provenance`](evidence-gathering-and-provenance.md)
+(`processes/content/evidence-gathering-and-provenance.bpmn`, owner directive 2026-11-28)
+governs topic-area shortlisting across DOI/arXiv/PubMed/Scholar/INSPIRE-HEP,
+KG ingestion, and recording source provenance in block `authorNotes` + `cites[]`
+during authoring. **This skill sits between ingestion and authoring**: it decides whether a
+document is worth importing or citing at all, and what the author should do with it.
 
 Most uploads do not become content blocks. They supply a lemma, corroborate a
 constant, or turn out to be background the paper already has. Triage produces
@@ -119,7 +123,7 @@ Consult `library/<doc-id>/candidates.json` (`ingest-candidates/v1`), which pre-c
 - **`evidence_kind`**: `"deductive-proof"`, `"axiomatic-definition"`, `"analytic-derivation"`, `"empirical-measurement"`, `"computational-simulation"`, `"conjectural"`, or `"explanatory"`.
 - **`evidence_location`**: `"in-paper"` (proved, derived, or measured in this document), `"elsewhere"` (attributed to an external citation `[14]` or `(Rumer, Teller, Weyl)` — do not credit a paper for proving a theorem it merely quotes from elsewhere!), `"both"`, or `"none"`.
 - **`block_iri` and `claim_id`**: deterministic claim-level node IRI (`library/<doc-id>/blocks/<block-id>`) and identifier (`<doc-id>#<kind>:<number>`). **Every citation in QOU must link to the actual result/claim in the paper (`block_iri` / `claim_id`), never just the bare paper.**
-- **`lean_status`, `lean_decls`, and `needs_lean_proof`** (for `"math"` claims): indicates whether the math claim is already proved in a sorry-free `.lean` module (`"proved-here"` or `"proved-in-mathlib"`, `needs_lean_proof: false`) or still needs a Lean proof (`"unformalized"`, `"sorry-in-lean"`, or `"doc-cited-in-lean-unlinked-claim"`, `needs_lean_proof: true`). **If QOU cites a math claim that is not yet Lean-proved (`needs_lean_proof: true`), it must be proved in Lean** (check with `python3 scripts/library-claim-citation-audit.py`).
+- **`lean_status`, `lean_decls`, and `needs_lean_proof`** (for `"math"` claims): indicates whether the math claim is already proved in a sorry-free `.lean` module (`"proved-here"` or `"proved-in-mathlib"`, `needs_lean_proof: false`) or still needs a Lean proof (`"unformalized"`, `"sorry-in-lean"`, or `"doc-cited-in-lean-unlinked-claim"`, `needs_lean_proof: true`). **When QOU **cites** a math claim, escalate it ([`cited-result-escalation`](../../folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md), owner 2026-11-28): state it in Lean as a named hypothesis (`class …Hypothesis : Prop`) whose doc comment says `Cited result: <claim_id>` at minimum, then prove it (a theorem with the same link). Never a `sorry`, never an `axiom`. A claim whose `evidence_location` is `elsewhere`/`both` builds on the external result's own node, escalated too. Report the rung of every cited result with `python3 scripts/library-claim-citation-audit.py` (runs the platform Tool `cited-result-audit`).**
 
 For `core` and `supporting`, list the results the folio could actually consume.
 Each needs an in-source locator (`Thm 3.2`, `§4.1`, `eq. (12)`, `p. 87`), the

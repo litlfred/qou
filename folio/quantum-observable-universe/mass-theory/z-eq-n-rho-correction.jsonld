@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
@@ -13,9 +13,9 @@
   ],
   "label": "conj:z-eq-n-rho-correction",
   "kind": "conjecture",
-  "title": "Z=N substrate-q correction to the Kashaev law",
+  "title": "Z=N aether-q correction to the Kashaev law",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-substrate-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "tags": [
     "tier:E",
@@ -27,7 +27,7 @@
     "1ppb",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ZeqNRhoCorrection",
+  "leanRef": "qou:BraidKnotOctonion.ZeqNRhoCorrection",
   "text": "z-eq-n-rho-correction.md",
   "provenance": "authored"
 }

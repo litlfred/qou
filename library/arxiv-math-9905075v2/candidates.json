@@ -1,0 +1,218 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-9905075v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "cd14ae98bd4fc51a7997669ac38810f51fb749307262e04a010681e30fcc5f74",
+  "file": "arxiv-math-9905075v2.pdf"
+ },
+ "provenance": {
+  "title": "arXiv:math/9905075v2 [math.GT] 10 Jun 1999",
+  "authors": "HITOSHI MURAKAMI AND JUN MURAKAMI",
+  "arxiv": {
+   "id": "math/9905075",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "10 Jun 1999"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 14,
+  "by_kind": {
+   "theorem": 2,
+   "remark": 4,
+   "proposition": 2,
+   "lemma": 5,
+   "conjecture": 1
+  },
+  "formalization_candidates": 9
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.1",
+   "name": null,
+   "statement": "The Akutsu\u2013Deguchi\u2013Ohtsuki invariant with all the colors p =",
+   "section_file": "sections/sec-001-2-the-intersection-of-the-generalized-alexander.md",
+   "section_title": "The intersection of the generalized Alexander polynomials and the colored Jones polynomials",
+   "pages": "3-10",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2.2",
+   "name": null,
+   "statement": "After \ufb01nishing this work we were informed by Deguchi that it has",
+   "section_file": "sections/sec-001-2-the-intersection-of-the-generalized-alexander.md",
+   "section_title": "The intersection of the generalized Alexander polynomials and the colored Jones polynomials",
+   "pages": "3-10",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.2",
+   "name": null,
+   "statement": "Let RK and RJ be the \u02c7R-matrices de\ufb01ned by as above. Then",
+   "section_file": "sections/sec-002-4-kashaevs-r-matrix-and-his-invariant.md",
+   "section_title": "Kashaev's R-matrix and his invariant",
+   "pages": "10-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "4.3",
+   "name": null,
+   "statement": "The matrices D and D\u22121 can go through RJ in pair, that is, the",
+   "section_file": "sections/sec-002-4-kashaevs-r-matrix-and-his-invariant.md",
+   "section_title": "Kashaev's R-matrix and his invariant",
+   "pages": "10-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.4",
+   "name": "Kashaev",
+   "statement": "Kashaev\u2019s \u02c7R-matrix RK satis\ufb01es the Yang\u2013Baxter",
+   "section_file": "sections/sec-002-4-kashaevs-r-matrix-and-his-invariant.md",
+   "section_title": "Kashaev's R-matrix and his invariant",
+   "pages": "10-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "4.8",
+   "name": null,
+   "statement": "Let \u03be be an n-braid. Then",
+   "section_file": "sections/sec-002-4-kashaevs-r-matrix-and-his-invariant.md",
+   "section_title": "Kashaev's R-matrix and his invariant",
+   "pages": "10-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.9",
+   "name": null,
+   "statement": "For any link L and any integer N \u22652, \u27e8L\u27e9N and JN(L) coincide.",
+   "section_file": "sections/sec-002-4-kashaevs-r-matrix-and-his-invariant.md",
+   "section_title": "Kashaev's R-matrix and his invariant",
+   "pages": "10-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "5.2",
+   "name": null,
+   "statement": "First note that if Kashaev\u2019s conjecture is true then our conjecture",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "5.3",
+   "name": null,
+   "statement": "Note however that the volume conjecture does not hold for links since",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": "5.4",
+   "name": "V. Vassiliev",
+   "statement": "Assume that every Vassiliev (\ufb01nite-type) invariant",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "5.5",
+   "name": "[8, Corollary 4.2]",
+   "statement": "If \u2225K\u2225= 0 then K is obtained from the trivial",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "5.6",
+   "name": null,
+   "statement": "If \u2225K\u2225= 0, then the Alexander polynomial \u2206(K) of K is trivial if",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "5.7",
+   "name": null,
+   "statement": "It was pointed out by Vaintrob and Bar-Natan that using the Melvin\u2013",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": null,
+   "name": null,
+   "statement": "A.1. The following formulas hold.",
+   "section_file": "sections/sec-003-5-relation-between-the-simplicial-volume-and-the.md",
+   "section_title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "pages": "15-18",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

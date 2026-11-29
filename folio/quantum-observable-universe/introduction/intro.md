@@ -3,11 +3,12 @@ observer interacts with the world. Colours are seen, and three of them
 mix to produce white. An observer moves around, rotates, and looks
 from different angles, yet the things measured do not depend on where
 the observer stands or which way it faces. Time flows in one
-direction, and observers are carried along with it. Three-fold structure recurs throughout nature — three
-colours, three generations of matter, three-fold chirality — too
-insistently to be coincidence; it asks for explanation rather than
-stipulation. Multiple observers share the same world; they do not
-each illuminate a private universe but navigate a common landscape.
+direction, and observers are carried along with it. Three-fold
+structure recurs throughout nature (three colours, three generations
+of matter, three-fold chirality) too insistently to be coincidence; it
+asks for explanation rather than stipulation. Many observers share one
+world: they do not each illuminate a private universe but navigate a
+common landscape.
 
 Some observations run deeper. Observers measure, record, and compare,
 and the comparisons are consistent: there is a pairing between what is
@@ -15,23 +16,22 @@ observed and the instruments used. Smooth change is the rule across
 scales, so linear approximation describes the world from planetary
 orbits to particle scattering, with integration and differentiation
 as its native operations. Things occupy space, and that space can be
-measured — the universe has *volume*. There is the experience of
+measured: the universe has *volume*. There is the experience of
 choice: an observer decides what to measure and when, and the decision
 shapes what is recorded. Whether that experience reflects something in
 the structure of the world, or only ignorance of it, is a question
 rather than a premise; the paper returns to it when observation is
 treated as a process inside the structure
 ([Measurement and Observation](#chap:measurement-observation)). Even
-the capacity for computation — to reason, count, and calculate —
+the capacity for computation, to reason, count and calculate,
 seems woven into the fabric rather than added on.
 
 One assumption is deliberately left out: that the constants of nature
 are constant. A physical theory usually takes its constants as fixed
 numbers, measured once and then held still. If they are allowed to
-vary — not arbitrarily, but in a controlled, algebraic way — how does
-that change the mechanics, or more precisely the mechanics of
-observation? That is the question the paper asks, and the
-[substrate parameter](#sec:introduction-substrate-parameter) below is
+vary, not arbitrarily but in a controlled, algebraic way, how does
+that change the mechanics of observation? That is the question the paper asks, and the
+[aether parameter](#sec:introduction-aether-parameter) below is
 the form it takes.
 
 Einstein taught that geometry and mass are bound together: spacetime
@@ -45,12 +45,14 @@ of particles that failure can carry. Gravity itself is taken up in
 its own chapter
 ([Gravity and Spacetime Emergence](#chap:gravity-spacetime-emergence)).
 
-Heisenberg wrote that "what we observe is not nature in itself but nature exposed to our method of questioning" \cite{heisenberg1958}. So the question is not what
+Heisenberg observed that scientific inquiry records not "nature in itself"
+but nature exposed to a chosen "method of questioning" \cite{heisenberg1958}.
+So the question is not what
 the universe *is* but what its mechanics *do* — how its processes
-compose and transform. Wigner found the effectiveness of mathematics
-in describing nature "unreasonable", a "wonderful gift which we neither understand nor deserve" \cite{wigner1960}. The approach of this paper is to take
+compose and transform. Wigner famously called the effectiveness of mathematics
+in the natural sciences "unreasonable", an undeserved gift \cite{wigner1960}. This paper takes
 that unreasonableness not as a mystery to be explained but as a
-principle to be *axiomatised*: the paper posits that the observable universe
+principle to be *axiomatised*: it posits that the observable universe
 *is* the mathematical structure its own observations force, so that
 the fit between mathematics and the world is built in rather than
 discovered.
@@ -87,7 +89,7 @@ a **quantum observable universe** (QOU)
 thesis is that the observations *determine* the ingredients; nothing
 else is added by hand.
 
-This starting point is relational in the sense Gottfried Wilhelm
+The approach is relational in the sense Gottfried Wilhelm
 Leibniz set out in his 1715--1716 correspondence with Samuel Clarke
 \cite{leibniz-clarke1717,earman1989}: sequential composition ($\circ$)
 records the chronological order of successions, the monoidal product
@@ -129,19 +131,21 @@ conjectural
 
 The categorical language then recovers, as internal pieces of the
 structure, the concepts that describe a universe's mechanics. The
-Lagrangian is a trace and the action is an integral
+Dirac operator is a connection twisted by the system's own internal
+time-flow ([categorical Dirac operator](#def:categorical-dirac-operator));
+the Lagrangian is an endomorphism built from it, and the action is
+the trace of that endomorphism, the categorical integral
 ([categorical action](#def:categorical-action)); curvature, the gauge
-field, and the matter current are specific processes in the category;
-the Dirac operator is a connection twisted by the system's own
-internal time-flow ([categorical Dirac operator](#def:categorical-dirac-operator)).
+field and the matter current are specific processes in the category.
 Each is a construction the axioms allow, not an entry borrowed from
 the classical dictionary.
 
 Noether taught that every continuous symmetry of a physical system
 yields a conserved quantity: invariance under rotation gives angular
 momentum, under translation in time gives energy, under a change of
-gauge gives charge. Her theorem is the bridge from the symmetries that are
-*observed* to the quantities that are *measured*, and it suggests why a trace
+gauge gives charge. Her theorem is the bridge from the symmetries
+that are *observed* to the quantities that are *measured*, and it
+suggests why a trace
 should be the notion of integration here: a trace is a device for
 extracting one number from a symmetric process. Once the structure is
 deformed by the parameter of the next section, the bridge bends

@@ -1,7 +1,8 @@
 import Mathlib.Tactic
-import QOU.Conjectures.WeakSpectralCompleteness
+import QOU.Core.WeakSpectralCompleteness
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
-import QOU.Archimedean.BringSchwingerNormalizationDerivation
+import QOU.MassTheory.BringSchwingerNormalizationDerivation
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
 
 /-!
 # QOU.StandardModel.ElectroweakVevFixedPointDecomposition — what the electroweak vev
@@ -204,7 +205,7 @@ def ewShapeCubic (T H c α : ℝ) : ℝ := c * H * α ^ 3 - H * α ^ 2 + T * α 
 `c = ℏ_q²`. -/
 theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
     ewFixedPointCubic q α =
-      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) ((ewHbarQ q) ^ 2) α := by
+      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) α := by
   unfold ewFixedPointCubic ewShapeCubic
   ring
 
@@ -279,7 +280,7 @@ theorem ew_vev_unique_in_window (q α_v : ℝ) [inst : ElectroweakVevFixedPointC
   have hroot := (ew_vev_is_fixed_point_root q α_v).1
   rw [ewFixedPointCubic_eq_shape] at hroot hPβ
   obtain ⟨γ, _, huniq⟩ :=
-    ewShapeCubic_existsUnique_root hT hH (sq_nonneg (ewHbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT hH (sq_nonneg (hbarQ q)) hHT
   have e1 := huniq β ⟨hβ, hPβ⟩
   have e2 := huniq α_v ⟨⟨inst.alpha_v_pos, hwin⟩, hroot⟩
   rw [e1, e2]
@@ -305,7 +306,7 @@ class EwVevHypotheses (q Nv treeTerm zeroMode s c αloop : ℝ) : Prop where
   /-- Loop sign `s = −1`. -/
   sign : s = -1
   /-- Loop deformation parameter `c = ℏ_q²`. -/
-  c_loop : c = (ewHbarQ q) ^ 2
+  c_loop : c = (hbarQ q) ^ 2
   /-- Self-consistency: the loop coupling is `1/N_v`. -/
   self_consistency : αloop * Nv = 1
 

@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Tactic
-import QOU.Archimedean.BlochWignerLobachevsky
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 open scoped UpperHalfPlane
 
@@ -201,7 +201,7 @@ class AlgebraicGeometricEquivalence (q x : ℝ) where
       volume). -/
   volume : ℝ
   /-- Hypothesis (i): the volume-conjecture saddle asymptotic. -/
-  -- Ref: [murakami-murakami2001] volume conjecture; Ohtsuki asymptotic for 4₁
+  -- Ref: [murakami-murakami2001] Conjecture 5.1; [ohtsuki2016], [andersen-hansen2006] asymptotic expansion for 4₁
   vc_asymptotic :
     ∀ ε > (0 : ℝ),
       ∃ N : ℕ, ∀ m, N ≤ m →
@@ -293,7 +293,7 @@ conditional** wiring of the bar-EVEN mass part (`Re 𝔙 = Vol`); the bar-ODD
     (the pole-cusp matched cusp volume), then the §2 Bloch–Wigner asymptotic
     holds. The content is the two hypotheses; the composition is a limit-point
     substitution. -/
--- Ref: [murakami-murakami2001] volume conjecture; Ohtsuki asymptotic expansion for 4₁
+-- Ref: [murakami-murakami2001] Conjecture 5.1; [ohtsuki2016], [andersen-hansen2006] asymptotic expansion for 4₁
 theorem asymptotic_volume_of_vc (q x V : ℝ) (z : ℍ)
     (h_vc_asymptotic : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ m, N ≤ m →
       ‖(1 - q) * Real.log (partialProductLocal q x m) - V‖ < ε)

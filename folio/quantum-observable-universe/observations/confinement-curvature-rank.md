@@ -1,9 +1,9 @@
-**Remark (curvature-rank as confinement layer).**
+**Remark (:refterm[curvature-rank]{#curvature-rank} as confinement layer).**
 By [confinement-categorical](#prop:confinement-categorical), the collapse of the GB-filtration spectral sequence provides the categorical content of color confinement. Translating this algebraic statement into QCD vocabulary yields the following dictionary.
 
 **Confinement layers.**
 The GB filtration $J^0 \supset J^1 \supset \cdots$ stratifies $A = H_n(R, q)$ by curvature-rank $k = \mathrm{depth}(\lambda) - 1$. Each stratum $J^k / J^{k+1}$ acts as a confinement layer:
-- $k = 0$ (centre): elements are gauge-invariant. This forms the observable hadron content.
+- $k = 0$ (centre): elements are gauge-invariant. This forms the observable :refterm[hadron]{#hadron} content.
 - $k \geq 1$: extracting an element requires energy proportional to the curvature 2-cocycle $F$ (the combined Hecke and Yang-Baxter obstruction). This is categorically the **string tension**.
 
 **String tension = curvature 2-cocycle.**
@@ -13,7 +13,7 @@ The Hecke relation $T^2 = (q - q^{-1}) T + 1$ and Yang-Baxter relations define a
 The chirality cells $D_q^2 = 0$ in the q-Dirac cell scanner ($\lambda = (2, 1)$ for $H_3$ and higher-$n$ analogues) coincide with the S-fixed central elements of $A$. They produce a persistent gauge-invariant background. This is the categorical analogue of the **gluon condensate** in QCD. The volume match $\mathrm{Vol}(B_3) = 8 G$ with the gluon octet dimension $\dim \mathfrak{su}(3) = 8$ provides the operator-side identification.
 
 **Hadron mass = sum of confinement layers.**
-The unified mass formula ([unified mass formula](#prop:unified-curvature-rank-mass-formula)) reads physical hadron mass as a sum over confinement layers:
+The unified mass formula ([unified mass formula](#conj:unified-curvature-rank-mass-formula)) reads physical hadron mass as a sum over confinement layers:
 
 $$
   \mathfrak{m}_{q,\mathcal{K}}

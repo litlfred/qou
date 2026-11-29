@@ -77,6 +77,7 @@ export default chapter({
         "yekutieli-lifting-condition",
         "yekutieli-lifting-condition-su2",
         "quantum-characteristic-classes",
+        "quantum-characteristic-classes-remark",
         "quantum-characteristic-classes-exists",
         "quantum-characteristic-classes-exists-proof",
         "quantum-characteristic-classes-unique",
@@ -102,11 +103,12 @@ export default chapter({
         "hochschild-kummer-connection",
         "hkr-theorem",
         "s1-action-and-loop-space",
-        // def:motivic-substrate — substrate of the classical-limit
+        // def:motivic-base-ring — substrate of the classical-limit
         // functor; lives here alongside motivic-galois-character +
         // qou-motivic-galois-instance (its consumers). Detangler
         // P34 (2026-05-22).
         "motivic-galois-character",
+        "motivic-galois-character-remark",
         "motivic-perpetual-obstruction",
         "kummer-tower-motivic-galois",
       ],
@@ -119,6 +121,7 @@ export default chapter({
       blocks: [
         "direct-limit-intro",
         "direct-limit-algebra",
+        "direct-limit-algebra-remark",
         "direct-limit-algebra-su2",
         "direct-limit-lusztig",
         "jet-shell",
@@ -131,6 +134,9 @@ export default chapter({
         "global-gluing-interpretation",
         "ordering-jet-compatibility",
         "ordering-jet-compatibility-proof",
+        // Moved here from unital-groebner-bases (owner ruling 2026-11-28).
+        "jet-stratified-reduction",
+        "jet-stratified-benchmark",
       ],
     }),
 
@@ -176,6 +182,7 @@ export default chapter({
         "descent-eigenspaces-su2",
         "descent-eigenspaces-proof",
         "brane-boundary",
+        "brane-boundary-remark",
         "brane-boundary-su2",
         "brane-boundary-structure",
         "descent-reduction-zero",
@@ -194,8 +201,10 @@ export default chapter({
       blocks: [
         "cosimplicial-intro",
         "yekutieli-triple",
+        "yekutieli-triple-remark",
         "cosimplicial-crossed-groupoid",
         "ccg-cosimplicial-identities",
+        "ccg-cosimplicial-identities-remark",
         "ccg-crossed-module-structure",
         "ccg-crossed-module-structure-proof",
         "cosimplicial-crossed-groupoid-proof",
@@ -220,6 +229,7 @@ export default chapter({
       blocks: [
         "localized-knot-intro",
         "localized-knot",
+        "localized-knot-remark",
       ],
     }),
 

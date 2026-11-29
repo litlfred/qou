@@ -26,10 +26,11 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:frobenius-self-duality-forces-lp-dual-extraction",
+  uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity"],
   title:
     "Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
   lean: {
-    ref: "qou:QOU.BraidKnot.FrobeniusSelfDualityForcesLPDualExtraction",
+    ref: "qou:QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction",
     validation: "not_checked",
   },
   tags: [

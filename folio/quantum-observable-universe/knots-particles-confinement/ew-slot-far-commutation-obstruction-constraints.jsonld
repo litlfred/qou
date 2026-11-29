@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
     }
   ],
@@ -13,7 +13,7 @@
   ],
   "label": "rem:ew-slot-far-commutation-obstruction-constraints",
   "kind": "remark",
-  "title": "Where the non-abelian structure must reside",
+  "title": "Localization of non-abelian electroweak structure to inter-slot linking",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ew-slot-far-commutation-obstruction"
   ],

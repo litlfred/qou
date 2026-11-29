@@ -35,7 +35,7 @@ Branch naming pattern: `lake-cache/<package>-<toolchain-slug>`
 | `lake-cache/mathlib-v4-16-0` | Mathlib oleans (workspace root `.lake/`) |
 | `lake-cache/qou-v4-16-0` | QOU paper oleans |
 | `lake-cache/ugb-v4-16-0` | UGB paper oleans |
-| `lake-cache/fred2005-v4-16-0` | fred2005 paper oleans |
+| `lake-cache/leitner2005-v4-16-0` | leitner2005 paper oleans |
 
 **Granularity wins**:
 - A change to `folio/quantum-observable-universe/lean/lakefile.toml` invalidates only `lake-cache/qou-*` — not the other three. Saves ~2-3× cold time on per-paper changes.

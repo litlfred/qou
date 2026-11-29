@@ -12,6 +12,17 @@ cross-references and renders them through specialized visualization modes:
   fundamental group presentations, and homology for knot complements in
   the particle registry.
 
+- **Double-slit interferometry** — controlled single-particle buildup,
+  piezoelectric single-slit/double-slit masking ($P_1 \to P_{12} \to P_2$),
+  evanescent wall-grazing $q_{\mathrm{local}}(y)$ boundary layers, cylindrical
+  Jackson $q$-Bessel diffraction, photonic Golden–Julia fractal envelopes, and
+  secondary Huygens wavelet rings compiled to WebAssembly.
+
+- **Evolving particle and vortex networks** — symplectic Velocity–Verlet
+  simulation of deformable double-slit atomic lattices, multi-generation
+  2-component lepton link clusters, quantized vortex-filament $q^{-2}$
+  reconnection conserving categorical helicity $\mathcal{H}$, and Huygens's
+  1673 cycloid tautochrone with evolute cheek constraints.
+
 - **Dependency graph** — the content-object DAG, showing how definitions,
-  theorems, and conjectures depend on each other, with formalization status
-  overlaid from the Lean build.
+  theorems, and conjectures depend on each other, with formal verification status overlaid on each node.

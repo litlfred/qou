@@ -83,4 +83,4 @@ of `BWVacuumRowIsHecke`. Redirect (i) is no longer among them.
 No fit; the S-matrix is transcribed verbatim from the validated (2,3,5) probe
 with only PVEC/P changed; nothing wired; CAL-1/2/3 untouched.
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694 (eqs. 3.1, 3.8)
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004 (eqs. 3.1, 3.8)

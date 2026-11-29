@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \otimes, \mathbf{1})$ be an $R$-linear rigid monoidal category. An **involutive structure** on $\mathbf{C}$ is a contravariant endofunctor $\dagger \colon \mathbf{C}^{\mathrm{op}} \to \mathbf{C}$ satisfying:
+Let $(\mathbf{C}, \otimes, \mathbf{1})$ be an $R$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category}. An **:defterm[involutive structure]{#involutive-structure}** on $\mathbf{C}$ is a contravariant endofunctor $\dagger \colon \mathbf{C}^{\mathrm{op}} \to \mathbf{C}$ satisfying:
 
 1. **Identity on objects:** $X^{\dagger} = X$.
 2. **Involutivity:** $f^{\dagger\dagger} = f$:
@@ -39,5 +39,3 @@ Let $(\mathbf{C}, \otimes, \mathbf{1})$ be an $R$-linear rigid monoidal category
    \end{tikzcd}
    \end{equation}
    ```
-
-For the Hopf algebra $A$ in a quantum universe, the antipode $S$ provides an involutive structure via $f^{\dagger} = \int_A \circ \mu(S(f) \otimes -)$.

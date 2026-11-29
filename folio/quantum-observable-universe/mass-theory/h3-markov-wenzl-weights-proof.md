@@ -50,7 +50,7 @@ $$
 $$
 
 Then Step 2 gives $y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
-= [4]_q / [2]_q^3$ using Step 1's identity. $\square$
+= [4]_q / [2]_q^3$ using Step 1's identity.
 
 **Direction of the argument.** Step 3 determines $y_{(2,1)}$ *from* the
 Borromean closed form, which already uses the Jones–Temperley–Lieb parameter $z = q^3/(q^2+1)$. The step is
@@ -58,4 +58,4 @@ therefore an internal consistency computation at $z = q^3/(q^2+1)$ rather than a
 characterisation of $z = q^3/(q^2+1)$ is the Temperley–Lieb uniqueness argument
 ($y_{(1^3)}(z) = 0$ has the unique non-trivial root $z = q^3/(q^2+1)$), whose premise — that the
 relevant fibre functor lands in $\mathrm{Rep}(\mathrm{SU}_q(2)) \simeq
-\mathrm{TL}_3$ — is a separate question.
+\mathrm{TL}_3$ — is a separate question. $\square$

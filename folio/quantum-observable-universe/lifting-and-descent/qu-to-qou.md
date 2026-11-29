@@ -1,8 +1,8 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) over a Noetherian ring $R$ with substrate parameter $q$, satisfying the observability condition
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) over a Noetherian ring $R$ with :refterm[aether parameter]{#aether-parameter} $q$, satisfying the observability condition
 $$
   \mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0
 $$
-([quantum observable universe](#def:quantum-observable-universe)). Assume the brane tower $\{A_n\}_{n \geq 0}$ constructed via [jet prolongation](#prop:jet-prolongation) satisfies the [Quantum lifting condition](#def:yekutieli-lifting-condition). Then $(\mathbf{C}, A, \tau)$ is a quantum observable universe with the following structural properties:
+([quantum observable universe](#def:quantum-observable-universe)). Assume the :refterm[brane]{#brane} tower $\{A_n\}_{n \geq 0}$ constructed via [jet prolongation](#prop:jet-prolongation) satisfies the [Quantum lifting condition](#def:yekutieli-lifting-condition). Then $(\mathbf{C}, A, \tau)$ is a quantum observable universe with the following structural properties:
 
 1. *:refterm[Descent]{#descent} terminates.* The geometric :refterm[descent]{#descent} tower has finite length, bounded by $\mathrm{Krulldim} Z(\mathrm{End}_{\mathbf{C}}(A))$. Observability ensures each step is a strict reduction because the $G_q$-action is faithful.
 2. *First obstruction equals the Euler class.* Let $\xi$ be the Reeb $\mathrm{U}(1)$-bundle over the base surface $\mathcal{S}$. The obstruction to lifting $\xi$ along the central extension $1 \to \underline{\mathbb{Z}} \to \underline{\mathbb{R}} \to \underline{\mathrm{U}(1)} \to 1$ of sheaves of smooth functions is $\kappa_0 = c_1(\xi) = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$. When $\xi$ is the unit tangent bundle of the closed oriented surface $\mathcal{S}$, $e(\xi) = \chi(\mathcal{S})$.

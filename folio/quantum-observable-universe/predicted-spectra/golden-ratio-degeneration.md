@@ -25,11 +25,11 @@ $$
    \approx  0.382.
 $$
 
-At $q = q_{\mathrm{gold}}$, the constant term $r(q)$ vanishes and the Weierstrass equation reduces to $y^2 = x^3 + p(q_{\mathrm{gold}})x = x(x^2 + p)$. The curve acquires a node at the origin. The smooth elliptic fiber pinches to a rational curve with a double point. The chiral fibration of Bring's surface loses its elliptic structure — the three color tubes $(r, g, b)$ collapse to a degenerate configuration where two roots coincide.
+At $q = q_{\mathrm{gold}}$, the constant term $r(q)$ vanishes and the Weierstrass equation reduces to $y^2 = x^3 + p(q_{\mathrm{gold}})x = x(x^2 + p)$. The curve acquires a node at the origin. The smooth elliptic fiber pinches to a rational curve with a double point. The chiral fibration of :refterm[Bring's surface]{#brings-surface} loses its elliptic structure — the three color tubes $(r, g, b)$ collapse to a degenerate configuration where two roots coincide.
 
 **Origin of the golden ratio.**
 
-The polynomial $s^2 + s - 1$ is the minimal polynomial of $1/\varphi$ over $\mathbb{Q}$. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{CP}^4$. The $S_5$ symmetry of this quintic acts on the Lagrange resolvents through fifth roots of unity $\zeta = e^{2\pi i/5}$. The golden ratio satisfies $\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)$, directly linking it to the $\zeta$-action on the color tube coordinates. The degeneration at $q = 1/\varphi^2$ occurs exactly when the substrate deformation resonates with the $S_5$ symmetry of Bring's surface.
+The polynomial $s^2 + s - 1$ is the minimal polynomial of $1/\varphi$ over $\mathbb{Q}$. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{CP}^4$. The $S_5$ symmetry of this quintic acts on the Lagrange resolvents through fifth roots of unity $\zeta = e^{2\pi i/5}$. The golden ratio satisfies $\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)$, directly linking it to the $\zeta$-action on the :refterm[color tube coordinates]{#color-tube-coordinates}. The degeneration at $q = 1/\varphi^2$ occurs exactly when the :refterm[aether]{#aether} deformation resonates with the $S_5$ symmetry of Bring's surface.
 
 **Physical significance.**
 

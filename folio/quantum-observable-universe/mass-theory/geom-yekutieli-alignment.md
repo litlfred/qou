@@ -5,7 +5,7 @@ the baryon period-ratio remark).**
 *The piecewise geometric invariant
 $\mathrm{Geom}(K)$
 ([topological mass formula](#conj:topological-mass-formula))
-is the evaluation of the Yekutieli rigid dualizing complex
+is the evaluation of the Yekutieli :refterm[rigid dualizing complex]{#rigid-dualizing-complex}
 $\omega_A^\bullet$ on the algebraic stratification of the braid
 $\beta$ with closure $K = \widehat\beta$ (the $\tau$-image of this evaluation is the geometric reading on
 $S^3 \setminus K$, classified by Thurston's geometrization at the
@@ -26,13 +26,13 @@ $$
 
 *where $\langle -, - \rangle_{\mathrm{Frob}}$ is the Frobenius
 pairing induced by the rigid dualizing complex, and
-$\hbar_q = 1 - 1/q$ is the quantum Planck constant.*
+$\hbar_q = 1 - 1/q$ is the :refterm[quantum Planck constant]{#quantum-planck-constant}.*
 
 *Proof.*
 The argument has three parts.
 
 **Part 1: the rigid dualizing complex mediates duality.**
-The Frobenius--Hopf algebra $A$ at the substrate parameter $q$
+The Frobenius--Hopf algebra $A$ at the :refterm[aether parameter]{#aether-parameter} $q$
 carries a rigid dualizing complex $\omega_A^\bullet$
 (Van den Bergh's definition, as in \cite[Def. 3.1]{yekutieli-zhang1999-auslander-dualizing}), which satisfies the rigidifying
 isomorphism
@@ -43,7 +43,7 @@ $$
   R\mathrm{Hom}_{A^e}(A, A^e)
 $$
 
-in the derived category $D(A^e)$.  The Frobenius form
+in the :refterm[derived category]{#derived-category} $D(A^e)$.  The Frobenius form
 $\lambda\colon A \to \mathbf{1}$ makes $A$ self-dual with respect
 to $\omega_A^\bullet$, inducing the non-degenerate pairing
 
@@ -78,7 +78,7 @@ $$
   \mathrm{CS}_q(\beta) \cdot \hbar_q^2
 $$
 
-with the $\hbar_q$ factors normalising the Frobenius pairing. For
+with the $\hbar_q$ factors normalising the :refterm[Frobenius pairing]{#frobenius-pairing}. For
 the algebraic-side derivation no Thurston-geometrization input is
 required; the Wedderburn-Artin block decomposition of $H_n(R, q)$
 selects which of the two summands dominates for a given braid:
@@ -86,7 +86,7 @@ selects which of the two summands dominates for a given braid:
 - *Algebraic-hyperbolic regime* ($\mathrm{Vol}_q(\beta) \ne 0$
   in $\mathbb{Z}[q^{\pm 1/2}]$): the first summand carries the
   contribution. The fundamental class pairs against the algebraic
-  quantum volume, and the Frobenius normalisation introduces
+  :refterm[quantum volume]{#quantum-volume}, and the Frobenius normalisation introduces
   $1/\hbar_q^2$ as the mass scale.
 
 - *Algebraic-torus regime* ($\mathrm{Vol}_q(\beta) = 0$ in
@@ -134,9 +134,9 @@ $1 - h^2 = 4 - [3]_q$ and $h[2]_q = q^2 - q^{-2}$.
 
 **Connection to transcendence.**
 The non-vanishing obstruction classes $\kappa_n \neq 0$
-at every level of the brane tower — the content of the
+at every level of the :refterm[brane]{#brane} tower — the content of the
 [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction)
-applied to the substrate's motivic Galois character at every
+applied to the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} at every
 finite place — ensure that the evaluation $\mathrm{Geom}(K)$ for
 distinct hyperbolic knots produces algebraically independent
 values. A polynomial relation among the

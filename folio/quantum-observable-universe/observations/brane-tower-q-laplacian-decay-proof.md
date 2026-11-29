@@ -8,7 +8,7 @@ $$
 $$
 Squaring and applying $\hbar_q = (q - 1)/q$ gives $\lambda_k^{(q)} = [k]_q^2 \hbar_q / L_q^2 \leq C\,q^{2k}$ for a constant $C = \hbar_q / \bigl((q - q^{-1})^2 L_q^2\bigr)$.
 
-**Step 2: Single-jet bound.** The $\hbar_q^2 \Delta^{(1)}$ term on a normalised mode $e_k$ of the Reeb bundle yields
+**Step 2: Single-jet bound.** The $\hbar_q^2 \Delta^{(1)}$ term on a normalised mode $e_k$ of the :refterm[Reeb bundle]{#reeb-bundle} yields
 $$
   \bigl|\langle e_k, \hbar_q^2 \Delta^{(1)} e_k \rangle\bigr|
   \;=\;
@@ -33,7 +33,7 @@ $$
   \bigl(\hbar_q^2 \, C \, q^{2k}\bigr)^n.
 $$
 
-**Step 4: Geometric-series sum.** Sum over $n$ with $k = 1$ fixed to extract the dominant mode contribution. Use $\hbar_q^2 C q^2 < 1$, which holds for $q \in (1, q_*)$ with $q_* \approx 1.2$. This range comfortably covers the substrate $q_0 \approx 1.110$:
+**Step 4: Geometric-series sum.** Sum over $n$ with $k = 1$ fixed to extract the dominant mode contribution. Use $\hbar_q^2 C q^2 < 1$, which holds for $q \in (1, q_*)$ with $q_* \approx 1.2$. This range comfortably covers the :refterm[aether]{#aether} $q_0 \approx 1.110$:
 $$
   \sum_{n=1}^{\infty} \hbar_q^{2n} C^n q^{2n}
   \;=\;

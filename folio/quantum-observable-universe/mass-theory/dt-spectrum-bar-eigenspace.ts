@@ -9,7 +9,7 @@ export default proposition({
   title:
     "The DT-spectrum split is the bar-eigenspace decomposition of the $q\\to0$ Stokes constants",
   uses: [],
-  cites: ["garoufalidis-gu-marino2021"],
+  cites: ["garoufalidis-gu-marino2023peacock", "garoufalidis-gu-marino2021"],
   tags: [
     "g3-aomega",
     "route-c",

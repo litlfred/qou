@@ -5,12 +5,13 @@ export default proposition({
   title:
     "$E_\\infty$-page identifications with the six mass-formula terms",
   lean: {
-    ref: "qou:QOU.BraidKnot.e_infinity_identifications",
+    ref: "qou:QOU.BraidsAndKnots.e_infinity_identifications",
     validation: "not_checked",
   },
   uses: [
     "conj:jet-prefix-gb-filtration",
     "prop:chirality-from-frobenius-self-pairing",
+    "prop:gb-spectral-sequence",
   ],
   tags: [
     "spectral-sequence",

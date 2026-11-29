@@ -10,7 +10,7 @@ numerical values at $q_0$.
 
 **The variational origin of $G$.**
 The field equation $\mathrm{Ric}_{g_\varTheta} = T^{(q)}$
-([GR substrate geometry](#rem:gr-substrate-geometry)) arises from
+([GR aether geometry](#rem:gr-aether-geometry)) arises from
 varying the $q$-Yang--Mills--Levi functional
 ([$q$-YM-Levi](#def:q-yang-mills-levi))
 
@@ -25,23 +25,23 @@ coupling $G$ is the normalisation of this variation: it sets
 the ratio of curvature ($\mathrm{Ric}_{g_\varTheta}$) to
 stress-energy ($T^{(q)}$).  In standard GR, this normalisation
 is postulated.  In the QOU, it is **determined by the information
-content of the brane tower at each fibre**.
+content of the :refterm[brane]{#brane} tower at each fibre**.
 
 **In-progress braids: sections that gravitate.**
 At any fibre over a point $p \in M$, the jet tower
 $A_0 \hookrightarrow A_1 \hookrightarrow \cdots$
 ([jet-Planck steps](#rem:jet-planck-steps)) carries sections at
-every level.  In one Planck time, $n_R(q) \approx 10$ jet
+every level.  In one :refterm[Planck time]{#planck-time}, $n_R(q) \approx 10$ jet
 prolongations complete.  But the tower does not stop at level
 $n_R$: **braids with crossing number $c > n_R$ are partially
 evaluated**.
 
-A proton ($c \sim 18$ for its Borromean linking) at jet level $10$
+A :refterm[proton]{#categorical-proton} ($c \sim 18$ for its Borromean linking) at jet level $10$
 is an in-progress section — its braid word $\beta \in B_n$ has
 been partially resolved ($10$ of $\sim 18$ $R$-matrix evaluations
 complete) but not yet descended to an observable knot.  These
 in-progress braids are **real sections of $J^k\mathcal{S}$ over
-$p$**: they carry partial crossing energy, they couple to the
+$p$**: they carry partial :refterm[crossing energy]{#crossing-energy}, they couple to the
 $q$-connection, and they contribute to $T^{(q)}$.
 
 This is the categorical analog of virtual particles: the vacuum at
@@ -73,7 +73,7 @@ component at each level has support localised to exceptional
 divisors of codimension $\geq 2$.
 
 **Quadratic suppression from surface area.**
-The exceptional divisor $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$
+The :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$
 is a $2$-sphere.  Each jet level $k$ adds a shell of in-progress
 braids whose **information surface area** scales as $\hbar_q^2$
 (the square of the linear Reeb dimension), not $\hbar_q$.  Read

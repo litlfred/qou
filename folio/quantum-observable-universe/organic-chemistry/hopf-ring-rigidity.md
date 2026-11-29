@@ -1,5 +1,5 @@
-**Crossing energy of the ring.**
-The crossing energy is conjectured ([conj:ring-closure-barrier](#conj:ring-closure-barrier)) to be determined by the reduced Alexander polynomial evaluated at the substrate parameter:
+**:refterm[Crossing energy]{#crossing-energy} of the ring.**
+The crossing energy is conjectured ([the ring-closure barrier conjecture](#conj:ring-closure-barrier)) to be determined by the reduced Alexander polynomial evaluated at the :refterm[aether parameter]{#aether-parameter}:
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathcal{R}_N)
@@ -8,7 +8,7 @@ $$
 $$
 
 **Contrast with the pairwise picture.**
-A naïve pairwise ring has crossing energy proportional to $N$. The threading link evaluates to roughly $N/2$. The threading is topologically more efficient.
+A naïve pairwise ring has crossing energy proportional to $N$. The :refterm[threading link]{#threading-link} evaluates to roughly $N/2$. The threading is topologically more efficient.
 
 | Structure | Binding | reduced Alexander weight | Crossings |
 |-----------|---------|:---:|:---:|

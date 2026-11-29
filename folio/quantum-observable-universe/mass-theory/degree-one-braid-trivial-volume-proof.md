@@ -9,7 +9,7 @@ convention ([Kashaev--Murakami--Murakami convention](#conj:kashaev-volume-conjec
    strands, an $(n-1)$-component unlink. It is not hyperbolic, so
    $\mathrm{Vol}(\overline{\sigma_i^{\pm 1}}) = 0$.
 
-These are all the words in the support of $\gamma$. $\blacksquare$
+These are all the words in the support of $\gamma$.
 
 **Why the volume is not linear.** The two cases above cannot be combined by extending $\mathrm{Vol}$ to a linear functional on $H_n(q)$, because no such linear extension exists. The
 six positive permutation braids $\mathbf{1}, \sigma_1, \sigma_2, \sigma_1\sigma_2,
@@ -32,9 +32,9 @@ of its words. A hyperbolic closure needs a word with at least two crossings
 (in fact at least four, since every link with crossing number at most $3$ is
 non-hyperbolic).
 
-**Relation to higher-degree contributions.** When the photon couples to
+**Relation to higher-degree contributions.** When the :refterm[photon]{#photon} couples to
 a massive state $\beta_m$, the product $\gamma \cdot \beta_m$ shifts in
 the degree-lex filtration by $+1$ but otherwise transforms representation
 content through the Pieri rule
 ([Pieri photon shift](#prop:pieri-photon-shift)). The lemma here is the
-*base case* of that ladder.
+*base case* of that ladder. $\blacksquare$

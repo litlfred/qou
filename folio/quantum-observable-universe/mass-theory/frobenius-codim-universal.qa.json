@@ -1502,7 +1502,7 @@
         "reviewed_at": "2026-07-07T14:26:56.772312Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "The Lean theorem statement matches the mathematical statement in the markdown file.",
-        "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 — Lean file exists",
+        "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 \u2014 Lean file exists",
         "severity": "minor"
       }
     ],
@@ -1523,8 +1523,23 @@
         "reviewed_at": "2026-07-07T14:26:56.772312Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "Lean proof contains compilation errors.",
-        "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 — folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RepresentationTheory/FDRep.olean' of module Mathlib.RepresentationTheory.FDRep does not exist",
+        "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 \u2014 folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RepresentationTheory/FDRep.olean' of module Mathlib.RepresentationTheory.FDRep does not exist",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "b4c39214568c",
+          "ts": "3a05ef689aa7",
+          "lean": "801f2361f332"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/reaudit-da-compile-claims"
+        },
+        "reviewed_at": "2026-11-28T15:20:45.309243+00:00",
+        "reviewed_sha": "e8c9a97154c2256e71fa925f668e7aa5b99d5c17",
+        "notes": "Invalidated: the prior 'fail' verdict is grounded on 'frobenius-codim-universal.lean fails to compile', and it does. Compiled lean-direct against a built import cone: exit 0. "
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -1556,7 +1571,7 @@
         },
         "reviewed_at": "2026-11-15T21:57:24.559Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "frobenius-codim-universal.lean:40-45 `class SemisimpleFrobeniusAlgebra (Λ) where dim_q : Λ → ℝ … tau_idem_ne_zero : ∀ μ, tau_idem μ ≠ 0` (extra hypothesis not in md:1-8); :84-90 sum identity only; centrality 'C ∈ Z(A)' not encoded; ℝ",
+        "evidence": "frobenius-codim-universal.lean:40-45 `class SemisimpleFrobeniusAlgebra (\u039b) where dim_q : \u039b \u2192 \u211d \u2026 tau_idem_ne_zero : \u2200 \u03bc, tau_idem \u03bc \u2260 0` (extra hypothesis not in md:1-8); :84-90 sum identity only; centrality 'C \u2208 Z(A)' not encoded; \u211d",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
       },
       {
@@ -2165,7 +2180,7 @@
         "reviewed_at": "2026-07-07T14:26:56.772312Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "The Lean sibling fails compilation, indicating a reproducibility failure.",
-        "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 — folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RepresentationTheory/FDRep.olean' of module Mathlib.RepresentationTheory.FDRep does not exist",
+        "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 \u2014 folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RepresentationTheory/FDRep.olean' of module Mathlib.RepresentationTheory.FDRep does not exist",
         "severity": "minor"
       },
       {

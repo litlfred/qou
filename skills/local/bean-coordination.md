@@ -10,6 +10,8 @@ description: >
 
 # Bean Coordination
 
+> **Platform rules win (owner, 2026-11-27).** Where this local skill differs from the cat-harness KG rules (`req:agent-workflow`, `req:content-lifecycle`) or from [`merge-manager-watcher`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-manager-watcher.md), those win. In short: questions only on cards; beans are the tracker; threads never self-merge and send the PR number and full head SHA to the merge manager; the KG JSON-LD check is the only red pre-merge gate and all other QA runs after the merge; merges run under time-boxed grants, with the owner's card outside one; no repository secrets; one shared non-constructive axiom; no unverified external report as a source.
+
 The **bean-based work-plan system** — the [`beans`](https://github.com/hmans/beans)
 CLI, a flat-file issue tracker storing issues as markdown under `.beans/` — is
 how every session tracks its work-plan and how agents hand off across sessions.
@@ -24,6 +26,7 @@ how every session tracks its work-plan and how agents hand off across sessions.
 - [`pending-show.md`](pending-show.md) — read-only "what is this session
   working on?" display.
 - [`idle-backlog.md`](idle-backlog.md) — pull right-scoped beans while idle.
+- [`epic-continuity-and-stall-handover.md`](epic-continuity-and-stall-handover.md) — write-ahead epic checkpointing at dispatch time (`checkpoint:` / `handover:` / `triage:` / `reentry:` notes on `origin/cat/cat-harness/beans`, never mutating claimed child beans) + 5-step non-destructive stall takeover and returning-agent re-entry via `scripts/swarm-handover-snapshot.py`.
 - [`prepare-merge-auto.md`](prepare-merge-auto.md) & [`integration-watcher.md`](integration-watcher.md) §5g.6 — post-merge bean reconciliation onto `origin/cat/cat-harness/beans`.
 
 **Install the CLI:** [`scripts/install-beans.sh`](../../scripts/install-beans.sh)

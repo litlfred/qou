@@ -23,7 +23,7 @@
  *
  *   leak-reading-order (L4)  (L4a) a `q`-dependent token (`$q$`, `[n]_q`,
  *       `\Phi_d`, `SU_q`, Hecke, "archimedean wall") in a block read before
- *       the first block of `sec:substrate-parameter`, where `q` is
+ *       the first block of `sec:aether-parameter`, where `q` is
  *       introduced. An `outro-*` block may name what the next chapter
  *       introduces;
  *       (L4b) a `](#label)` link to a block later in reading order.
@@ -63,7 +63,7 @@ export interface LeakHit {
   advisory?: boolean;
 }
 
-export const Q_INTRO_SECTION = "sec:substrate-parameter";
+export const Q_INTRO_SECTION = "sec:aether-parameter";
 /** Back matter a forward link may always point to. */
 export const BACK_MATTER = new Set(["glossary", "notation", "index-of-definitions"]);
 /** Chapters that preview what follows, exempt from L4 (owner ruling 2026-11-20: exempt the introduction). */
@@ -135,7 +135,7 @@ export function classifyCode(span: string): string | null {
   if (!s || /[$\\]/.test(s)) return null; // TeX in code: not an identifier
   if (/^(?:def|thm|lem|prop|cor|conj|rem|ex|sim|sec|chap|app|eq|fig|tab|alg|defn|obs):[\w.:-]+$/.test(s)) return "block-id";
   if (/\.lean\b/.test(s)) return "lean-file";
-  if (/^(?:QOU|Mathlib|UGB|Fred2005|CategoryTheory)\.[\w.'₀-₉]+/.test(s)) return "fqn";
+  if (/^(?:QOU|Mathlib|UGB|Leitner2005|CategoryTheory)\.[\w.'₀-₉]+/.test(s)) return "fqn";
   if (/\.(?:py|ts|json|md|sh|toml)\b/.test(s) || /^(?:computations|scripts|tools|folio|docs)\//.test(s)) return "repo-file";
   if (/^\[[A-Z][\w']*(?:\s+[\w'.]+)*\]$/.test(s)) return "typeclass";
   const head = s.split(/\s+/)[0]!;

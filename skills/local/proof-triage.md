@@ -71,7 +71,7 @@ that doesn't require a full `lake build` between attempts.
   always source `scripts/lean-overlay-env.sh` and compile targeted files single-threaded via
   `LEAN_NUM_THREADS=1 nice -n 15 ./scripts/lean-direct-cone.sh -j 1 <file.lean>`
 - paper-assistant / `lean-lsp` MCP server configured (`.mcp.json`)
-- Mathlib4 and sibling libraries (`UGB`, `Fred2005`, plus future Reservoir `lean_lib` targets) are configured in `folio/quantum-observable-universe/lean/lakefile.toml`
+- Mathlib4 and sibling libraries (`UGB`, `Leitner2005`, plus future Reservoir `lean_lib` targets) are configured in `folio/quantum-observable-universe/lean/lakefile.toml`
 - All Lean files pass `nice -n 15 python3 scripts/lean-best-practices-lint.py --diff` (`BP001`–`BP009`)
 
 ## Workflow

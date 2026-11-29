@@ -1,0 +1,130 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-11-28T21:24:53.367168+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
+  "assertions": [
+    {
+      "name": "huygens_cycloid_isochrony_across_6_amplitudes_85dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "max |tau(theta_0) - pi*sqrt(R/g)| / exact = 7.41621e-108 < 1e-85 across 6 amplitudes"
+    },
+    {
+      "name": "abel_half_integral_and_catalan_inverse_exact_90dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "HuygensTautochroneAndAbelCatalanBridge.lean Part 1: (1-4X)B^2=1 & B*(1-2X C_TL)=1 (< 1e-90)"
+    },
+    {
+      "name": "cycloid_evolute_self_duality_and_quadratic_arclength_90dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "HuygensTautochroneAndAbelCatalanBridge.lean Part 2: s_bot^2 = 8Rh, rho = 4R sin(theta/2), E = shifted cycloid (< 1e-90)"
+    },
+    {
+      "name": "shared_x16_euler_resolvent_bridges_abel_kernel_to_pi_and_vol41_90dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "(2 theta_X + 1)^(-k) B(1/16): k=1 -> pi err 3.32653e-110, k=2 -> Vol(4_1) err 6.65306e-111"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "huygens-tautochrone-abel-catalan-probe",
+  "scriptFile": "huygens_tautochrone_abel_catalan_probe.py",
+  "scriptHash": "08e33b733ac6",
+  "scriptCommitSha": "031ba351eb1f9161f4c9dc4d0ecb2bd3f96388c1",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/huygens_tautochrone_abel_catalan_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/huygens_tautochrone_abel_catalan_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of Huygens's cycloid tautochrone isochrony across 6 release amplitudes, division-free Abel fractional half-integral B(X) = sum C(2n,n) X^n and Temperley-Lieb Catalan inverse B^-1(X) = 1 - 2 sum C_n X^(n+1), cycloid evolute-involute self-duality and intrinsic arc-length harmonic potential s_bot^2 = 8 R h, and the Euler (2 theta_X + 1)^(-k) resolvent bridge at X = 1/16 yielding pi (k=1) and Vol(4_1) (k=2).",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "q0_anchor": "physical_proton"
+  },
+  "data": {
+    "proton_pinned_scale": {
+      "R_eq_q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "isochronous_descent_time_pi_sqrt_R_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+      "X_proton_eval_85dps": "0.1184846149831548073537597475260671180273745088304577521823216733454664463084002408378",
+      "B_at_X_proton_85dps": "1.378737931572110440774372416260899711126216926604677681314741624032699706840114238734",
+      "B_inv_catalan_at_X_proton_85dps": "0.7253009996321394637878891906901202671975212167386806125053867829140523119776778393615"
+    },
+    "isochrony_vs_circular_pendulum": [
+      {
+        "amplitude": "pi/12",
+        "tau_cycloid_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+        "rel_err_vs_pi_sqrt_R_over_g": "7.41620847146e-108",
+        "circular_pendulum_rel_drift": "0.00430057917346517888"
+      },
+      {
+        "amplitude": "pi/6",
+        "tau_cycloid_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+        "rel_err_vs_pi_sqrt_R_over_g": "2.96688540558e-108",
+        "circular_pendulum_rel_drift": "0.0174087975959560087"
+      },
+      {
+        "amplitude": "pi/4",
+        "tau_cycloid_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+        "rel_err_vs_pi_sqrt_R_over_g": "1.66937556188e-108",
+        "circular_pendulum_rel_drift": "0.0399733431968038603"
+      },
+      {
+        "amplitude": "pi/3",
+        "tau_cycloid_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+        "rel_err_vs_pi_sqrt_R_over_g": "1.52766457198e-109",
+        "circular_pendulum_rel_drift": "0.0731820071493643751"
+      },
+      {
+        "amplitude": "2pi/3",
+        "tau_cycloid_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+        "rel_err_vs_pi_sqrt_R_over_g": "7.63832285988e-110",
+        "circular_pendulum_rel_drift": "0.372880500618350165"
+      },
+      {
+        "amplitude": "5pi/6",
+        "tau_cycloid_85dps": "3.309841311216892292495342296238455160872156700695390201312060151546607125357122578305",
+        "rel_err_vs_pi_sqrt_R_over_g": "2.52265662872e-109",
+        "circular_pendulum_rel_drift": "0.762203729503756028"
+      }
+    ],
+    "cycloid_evolute_at_inv_q0": {
+      "theta_p_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "s_bot_sq_minus_8Rh": "1.33061245e-110",
+      "rho_minus_4R_sin_half": "1.6632655625e-111",
+      "evolute_congruence_err": "1.71445489941e-111",
+      "double_evolute_return_err": "2.53784294905e-111"
+    },
+    "euler_resolvent_x16_bridge": {
+      "k1_three_sum_eq_pi_85dps": "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+      "k2_two_sum_eq_vol41_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "pi_abs_err": "3.32653112501e-110",
+      "vol41_abs_err": "6.65306225001e-111"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

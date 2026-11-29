@@ -11,7 +11,7 @@ At a primitive $p$-th root of unity $q = \zeta_p$, the
 representation theory of $H_n(\zeta_p)$ acquires *p*-ary
 structure: when $\geq p$ copies of the fundamental representation
 $V$ are tensored, certain summands in the $q$-Schur--Weyl
-decomposition become trivial (Lusztig's small quantum group
+decomposition become trivial (Lusztig's small :refterm[quantum group]{#quantum-su2}
 $\mathfrak{u}_q(\mathfrak{sl}_2)$ is finite-dimensional, with
 truncation governed by $p$).
 
@@ -23,7 +23,7 @@ $\mathbf{On}_p$ in characteristic $p$ (Lenstra--Conway).
 
 ## Note on this paper
 
-This conjecture is **not** load-bearing for QOU's main results; the substrate value $q_0$ is generic (not a root of unity). The binary Hoefsmit / char-$0$ surreal picture applies throughout this paper. The char-$p$ extension is included here as a conceptual companion. It records how the Hoefsmit machinery maps into the modular setting.
+This conjecture is **not** load-bearing for QOU's main results; the aether value $q_0$ is generic (not a root of unity). The binary Hoefsmit / char-$0$ surreal picture applies throughout this paper. The char-$p$ extension is included here as a conceptual companion. It records how the Hoefsmit machinery maps into the modular setting.
 
 ## Background: nimber surreals
 

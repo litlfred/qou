@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Joint motivic-Galois $\\times$ braid action commutes on every bi-filtration cell — discharged",
   lean: {
-    ref: "qou:QOU.AlgebraicSubstrate.JointGaloisBraidDischarged.joint_action_discharged",
+    ref: "qou:QOU.BringsSurface.JointGaloisBraidDischarged.joint_action_discharged",
     validation: "not_checked",
   },
   uses: ["conj:joint-galois-braid-figure-8-verified"],
@@ -18,5 +18,12 @@ export default proposition({
     "bar-transposition",
     "graded-mikusinski",
     "theorem-level",
+  ],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "**`[CommRing R]` `TensorProduct` bifunctoriality & central-idempotent discharge (`9tyj`, §7c `0 Real.*`).** `lean/QOU/BringsSurface/JointGaloisBraidDischarged.lean` is now wired into `QOU.lean` with matching namespace `QOU.BringsSurface.JointGaloisBraidDischarged`, proving unconditionally (`0 sorry`) over any `[CommRing R]`: (1) `tensorBifunctor_galois_braid_commute` & `tensorCell_galois_braid_commute` on full `M ⊗[R] N` via `TensorProduct.map_comp` (and `tensorPermJointGaloisBraidAction` realising `JointGaloisBraidAction n` on `M ⊗[R] (Fin n → R)`); (2) `braidConjAct_central_smul` and `centralCell_galois_braid_commute` formalising Manuscript Steps 1–3 ($\\beta$-conjugation on $r \\cdot e_{\\lambda_K} \\in Z(H_{n_K}(q))$ composed with $e_{\\lambda_K} \\mapsto e_{\\lambda_K'}$); alongside the §3b-cond `JointGaloisBraidDecomposition` theorem `joint_action_discharged`.",
+    },
   ],
 });

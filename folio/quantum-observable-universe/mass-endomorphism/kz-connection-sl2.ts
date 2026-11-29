@@ -2,11 +2,11 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:kz-connection-sl2",
+  defines: ["kz-connection-sl2"],
   lean: { ref: "qou:QOU.Mass.KZConnectionSl2.kzResidue", validation: "not_checked" },
   title: "The $\\mathfrak{sl}_2$ Knizhnik--Zamolodchikov connection and its flatness",
   tags: ["kz-connection", "flat-connection", "braid-group", "drinfeld-kohno"],
   uses: ["prop:categorical-mass-markov"],
-  cites: ["kohno1987", "drinfeld1991"],
   authorNotes: [
     {
       kind: "status",

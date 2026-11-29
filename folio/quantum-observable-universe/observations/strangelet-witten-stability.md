@@ -5,8 +5,8 @@ The [strangelet crossing energy](#prop:strangelet-crossing-energy) provides a tr
 **Crossing-energy argument.**
 The strangelet proposition yields three facts.
 1. SQM is electromagnetically neutral ($Q = 0$).
-2. Its crossing energy is purely strong.
-3. Its strong binding per baryon exceeds neutron matter by a factor of $4/3$.
+2. Its :refterm[crossing energy]{#crossing-energy} is purely strong.
+3. Its strong binding per baryon exceeds :refterm[neutron]{#categorical-neutron} matter by a factor of $4/3$.
 
 Replacing down quarks (lepton partner $T_{2,3}^{\sigma}$, $3$ negative crossings) with strange quarks (lepton partner $T_{2,5}^{\sigma}$, $5$ negative crossings) grants each baryon $2q^{-1}$ additional strong binding. At $q = q_0$, this gives $1.802$ Skein units per baryon.
 
@@ -21,7 +21,7 @@ The skein resolution ([skein generation](#prop:skein-generation)), read through 
 | Down $\mathfrak{d}$ | $T_{2,3}^{\sigma}$ | $-q^{4} + q^{3} + q$ | $0.960$ |
 | Strange $\mathfrak{s}$ | $T_{2,5}^{\sigma}$ | $-q^{10} + q^{9} - q^{8} + q^{7} + q^{5}$ | $1.176$ |
 
-The strange quark Jones polynomial evaluates $22\%$ higher than the down quark Jones polynomial. The Skein polynomial cost per strange quark (replacing $\mathfrak{d} \to \mathfrak{s}$) is:
+The strange quark Jones polynomial evaluates $22\%$ higher than the :refterm[down quark]{#down-quark} Jones polynomial. The Skein polynomial cost per strange quark (replacing $\mathfrak{d} \to \mathfrak{s}$) is:
 
 $$
   \delta M_{\mathrm{Skein}}
@@ -45,7 +45,7 @@ The Skein polynomial cost exceeds the crossing-energy gain ($1.80$ Skein units) 
 | Borromean volume | $V_B = 7.328$ | $V_B = 7.328$ | Tie |
 
 **Neutron star cores.**
-At finite baryon density $\rho$, the Fermi energy $E_F$ adds energy per baryon. When $E_F$ exceeds $\delta M_{\mathrm{Skein}} \approx 168$ Skein units, strange quarks become accessible. Scaling by the proton mass gives:
+At finite baryon density $\rho$, the Fermi energy $E_F$ adds energy per baryon. When $E_F$ exceeds $\delta M_{\mathrm{Skein}} \approx 168$ Skein units, strange quarks become accessible. Scaling by the :refterm[proton]{#categorical-proton} mass gives:
 
 $$
   E_F^{(\mathrm{threshold})}
@@ -68,10 +68,10 @@ Strangelets require hadrons (confinement) and accessible strange quarks. This li
 |--------|-----------|:------------|-----|
 | Deconfined | $q < q_{\mathrm{gold}} \approx 0.382$ | **No** | No hadrons; elliptic fiber degenerate, $S_5$ broken, quarks free |
 | Sub-classical | $q_{\mathrm{gold}} < q < 1$ | **No** | Hadrons exist, but $\lvert J_{\mathfrak{s}}\rvert/\lvert J_{\mathfrak{d}}\rvert$ diverges as $q \to q_{\mathrm{gold}}$ |
-| Classical limit | $q = 1$ | **Trivial** | All Jones polynomials evaluate to $1$; no mass differences |
+| :refterm[Classical limit]{#classical-limit-functor} | $q = 1$ | **Trivial** | All Jones polynomials evaluate to $1$; no mass differences |
 | Physical | $q > 1$ (observed: $q_0$) | **Yes, at high density** | Jones polynomial cost finite; Fermi energy overcomes it at $\rho \gtrsim 2\rho_0$ |
 
-Strangelets are a high-density phenomenon at the physical substrate parameter.
+Strangelets are a high-density phenomenon at the physical :refterm[aether parameter]{#aether-parameter}.
 
 **Strange force.**
 Witten posited a "strange force" mediating attraction between strangelets. In QOU, this is the $5$-crossing component of the strong channel. The cinquefoil braiding generates stronger $R$-matrix binding than the trefoil. The "strange force" is the strong force evaluated at higher crossing number.

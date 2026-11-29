@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "arndt1999",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 503,
+      "entry": {
+        "id": "arndt1999",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1038/44348"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:07:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref & OpenAlex APIs (DOI 10.1038/44348, Nature 401(6754), 680-682, 1999).",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Experimental demonstration of far-field matter-wave diffraction of C_60 fullerene molecules (~2.5 pm de Broglie wavelength).",
+          "keyResults": [
+            {
+              "locator": "pp. 680-682, Figs. 2-3",
+              "statement": "Observes high-contrast far-field de Broglie diffraction of C_60 molecules through a 100 nm SiN grating.",
+              "useForFolio": "Experimental basis for the C_60 fullerene preset in sim:double-slit-analytical.",
+              "targets": [
+                "sim:double-slit-analytical"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks / Lean formalization."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:07:00Z"
+        }
+      }
+    }
+  ]
+}

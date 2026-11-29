@@ -1,8 +1,15 @@
-# Paper PDF: build the paper with LaTeX and publish it to gh-pages on every
+# Paper PDF: build every paper with LaTeX and publish it to gh-pages on every
 # merge to main (owner, 2026-11-18: "1a"). The same command an agent runs by
-# hand when Actions billing blocks this workflow:
+# hand when Actions billing blocks this workflow, once per paper:
 #
-#     scripts/publish-paper-pdf.sh
+#     scripts/publish-paper-pdf.sh --paper <slug>
+#
+# Every folio/<slug>/<slug>.ts is a paper (qou site audit, 2026-11-28: only the
+# default paper was built, so the site's export step found no PDF for the other
+# five documents and their public-comment PDF links were dead). Each paper is
+# built and gated on its own: one that does not build is said and the others
+# still publish; the run fails only when the default paper fails. Each publish
+# also writes the paper's per-chapter PDFs (papers/<slug>/chapters/).
 #
 # This is the one automatic trigger in this repository; the 2026-06-30
 # directive that made every other workflow manual-only (Actions billing) is
@@ -37,7 +44,7 @@ concurrency:
 jobs:
   pdf:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -48,13 +55,18 @@ jobs:
       # The package set measured to build the paper cleanly on Ubuntu 24.04
       # (2026-11-18). cm-super is required: microtype aborts on page 1 without
       # scalable fonts.
+      # texlive-extra-utils carries latexpand, which publish-paper-pdf.sh runs
+      # after the PDF builds (main-flat.tex). Without it every run since the
+      # flattening step landed failed with exit 127 after a clean build.
+      # python3-pypdf: the per-chapter split (split-pdf-by-chapter.py).
       - name: Install TeX
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends \
             latexmk texlive-latex-extra texlive-science texlive-fonts-recommended \
             texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber \
-            texlive-plain-generic texlive-lang-greek lmodern cm-super latexdiff
+            texlive-plain-generic texlive-lang-greek lmodern cm-super latexdiff \
+            texlive-extra-utils python3-pypdf
 
       - name: Platform checkout (at .folio-assistant-pin)
         run: bash scripts/setup-folio-assistant.sh
@@ -67,9 +79,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$DIFF_BRANCH" ]; then
             bash scripts/paper-diff-pdf.sh --branch "$DIFF_BRANCH"
-          else
-            bash scripts/publish-paper-pdf.sh
+            exit 0
           fi
+          ROOT=$PWD; . scripts/lib/paper-env.sh
+          failed=""
+          for f in folio/*/*.ts; do
+            slug=$(basename "$(dirname "$f")")
+            [ "$f" = "folio/$slug/$slug.ts" ] || continue
+            echo "::group::paper $slug"
+            if bash scripts/publish-paper-pdf.sh --paper "$slug"; then
+              echo "::endgroup::"
+            else
+              echo "::endgroup::"
+              echo "::warning::paper $slug did not build or publish; its site export has no PDF"
+              failed="$failed $slug"
+            fi
+          done
+          echo "not published:${failed:- none}"
+          case " $failed " in *" $DEFAULT_PAPER "*) echo "::error::the default paper $DEFAULT_PAPER did not publish"; exit 1 ;; esac
 
       - name: Upload the PDF and logs
         if: always()

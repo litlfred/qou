@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:sign-sequence-of-braid",
+  defines: ["sign-sequence-of-braid"],
   lean: {
     ref: "qou:QOU.AppendixSurreals.signSequenceOfBraid",
     validation: "not_checked",

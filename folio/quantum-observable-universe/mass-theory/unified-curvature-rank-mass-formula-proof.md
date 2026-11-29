@@ -1,11 +1,11 @@
-*Proof.*
+*Sketch (not a proof).* The argument below assumes the depth identification and does not determine the $\alpha_k$.
 
 By [spectral sequence collapse](#prop:spectral-sequence-collapse),
 $\mathrm{HH}^k(H_n(R, q)) = 0$ for $k \geq 1$ at generic $q$, so only
 $\mathrm{HH}^0 = Z(H_n(R, q)) = \bigoplus_\lambda R \cdot e_\lambda$
 survives the GB-filtration spectral sequence.
 [Curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-stratifies $H_n(R, q)$ by the curvature rank of **words**; that
+stratifies $H_n(R, q)$ by the :refterm[curvature rank]{#curvature-rank} of **words**; that
 $e_\lambda$ carries a GB-depth $\mathrm{depth}(\lambda)$ indexed by the
 *partition* is a further identification, not stated there and assumed
 here.
@@ -15,10 +15,10 @@ $\int_{A_\lambda} = \int_A \circ\, e_\lambda$
 ([Markov–Frobenius pairing](#conj:knot-factor-frobenius-pairing))
 extracts the $\lambda$-component. Wedderburn-weighted logarithms of
 those components, binned by depth, give the $\mathfrak{m}^{(k)}$
-functionals. $\square$
+functionals.
 
 **Mapping to the "six terms + Term 7" labelling.**
-*The seven named terms each map to a curvature-rank stratum or
+*The seven named terms each map to a :refterm[curvature-rank]{#curvature-rank} stratum or
 partial sum:*
 
 See [Table](#tbl:unified-curvature-rank-mass-formula-table-data).
@@ -32,7 +32,7 @@ $\mathfrak{m}^{(k)}$ uniformly.*
 
 **Chirality / non-chirality refinement.**
 
-*Per [prop:chirality-residue-mass-term](#prop:chirality-residue-mass-term),
+*Per [the chiral/non-chiral mass split](#prop:chirality-residue-mass-term),
 the mass tower further splits along the signed-content predicate
 $c_\lambda = 0$ (chirality cells, where $D_q^2(\lambda) = 0$):*
 
