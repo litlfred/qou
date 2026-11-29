@@ -7,7 +7,7 @@ priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-11-29T20:00:00Z
+updated_at: 2026-11-29T20:05:00Z
 parent: qou-tpzf
 ---
 
@@ -30,3 +30,6 @@ Interface for item (f), from the Kirchhoff thread: MathlibExt.Electrical TriLeve
 - **"2–3 move cured by reweighting": WRONG as stated.** Both complexes have the same 5 vertices and no interior vertex. Their response matrices are their Laplacians, and these are equal only if the new axial conductance is 0. Matching the single apex resistance (g0 + 3/2·g' = 3/2) is a tuning of one number, not an invariance. The 2–3 move is not a Kron move.
 - **(e) "ILP ⇔ QTet positivity is literal": OVERSTATED.** It is true that the two-row Hecke irreps are the ones that survive in TL, with trunk colour n−2k, so both sides live in the same TL sectors. It is also true that Δc > 0 for real q > 1. But the ILP asks for the signs of characters of specific words, and positive quantum dimensions do not imply those. Plausible route, unproved.
 - **(b) twist.** θ_c − θ_c⁻¹ = 0 for generic A only when c = 0: correct. Their θ2 = q², θ4 = q⁶ uses q = A⁴. With θ_c = (−1)^c A^{c(c+2)} the values are A⁸ and A²⁴, so fix one convention before use. The link to writhe in the γγ reduction is [S].
+
+## Progress 20:05Z
+- (a) proved, PR #10439: QOU/BraidsAndKnots/PhotonSixJ.lean. `F_sq` shows the rational conjugate F = D^(1/2) U D^(-1/2) satisfies F*F = 1 over any field with d^2-1 and d^2-2 nonzero. `F_twentytwo_zero`: the self-exchange entry is zero iff d^2 = 3. Probe: computations/probes/photon_6j/photon_channels_6j.py. Deep link until per-bean IRIs exist: https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md
