@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-07-31T19:30:00Z
-updated_at: 2026-08-01T22:05:47Z
+updated_at: 2026-11-29T12:30:16Z
 ---
 
 Literature anchors:
@@ -45,3 +45,19 @@ its Rademacher shadow, remains open.
 
 Probe: computations/probes/qbeta_rdmr_rademacher_winding_probe.py
 Note:  docs/scope/2026-08-01-theta-independent-routes.md §1
+
+**2026-11-29 note (lean-verifier, PR #10319).** The line above, "A different
+quasimorphism ... remains open", is stale for every **homogeneous,
+conjugation-invariant** quasimorphism. `QOU/Observations/ConnectorObstructions.lean`
+proves at the B₃ level, sorry-free with only the standard axioms:
+`homogeneous_vanish_of_isConj_inv` (any conjugation-invariant homogeneous function into a
+2-torsion-free abelian group vanishes on any element conjugate to its inverse),
+`V_pow_isConj_inv` ((σ₀σ₁⁻¹)ⁿ is conjugate to its inverse in B₃ via σ₀²σ₁, so both
+anchors, 4₁ at n=2 and 𝔹₃ at n=3, are covered) and `g_isConj_g_inv` (μe⁻¹ is too). The
+combined statement is `homogeneous_vanish_V_pow_and_g`. So no such quasimorphism can
+produce a nonzero ϑ on these words, and none can separate them, and μe⁻¹ is excluded the
+same way. This generalises the SL(2,ℤ) Rademacher case
+(`RademacherReversible.rademacher_eq_zero_of_homogeneous`, qou-aspz). What remains open:
+inhomogeneous quasimorphisms (bounded-defect but not homogeneous), functions that are not
+conjugation invariant, and the full linking datum rather than a class function.
+Scope (a). The bean's status is left as it was.
