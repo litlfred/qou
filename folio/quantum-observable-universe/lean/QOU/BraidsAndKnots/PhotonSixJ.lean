@@ -6,7 +6,9 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 
 Item (a) of bean `qou-g2ph` (options doc §6). Four colour-2 (spin-1) legs recouple through the
 `s`-channel `i ∈ {0, 2, 4}` or the `t`-channel `k ∈ {0, 2, 4}`. With loop parameter `d`
-(`d = q + q⁻¹`) and quantum dimensions `Δ₂ = d² − 1`, `Δ₄ = d⁴ − 3d² + 1`, the unitary
+(`d = q + q⁻¹ = [2]` with QOU's Hecke `q`, skill `qou-notation` §7a; the Kauffman loop value
+`−A² − A⁻²` is `−d` at `q = A²`, and every entry of `F` is even in `d`, so the sign does not
+matter) and quantum dimensions `Δ₂ = d² − 1`, `Δ₄ = d⁴ − 3d² + 1`, the unitary
 recoupling matrix `U` has entries with square roots of `Δ₂, Δ₄`. Its conjugate
 `F = D^{1/2} U D^{−1/2}` (`D = diag(1, Δ₂, Δ₄)`) is rational in `d`:
 

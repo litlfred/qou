@@ -26,7 +26,10 @@ speculative and enters nothing here.
    `[n] = Σ_{k<n} q^(n−1−2k)` is invariant under `q ↦ q⁻¹`, so every expression in quantum
    integers (the Kauffman–Lins `6j`-symbol among them) takes the same value on a tetrahedron and
    on its mirror. `twist_inv_mul`: the twist `θ_a = q^(a(a+2))` (in the variable `q = A`,
-   up to the sign `(−1)^a`) is inverted by `q ↦ q⁻¹`.
+   up to the sign `(−1)^a`) is inverted by `q ↦ q⁻¹`. Convention: the variable of
+   `twist_inv_mul` is the Kauffman variable `A`. In QOU's Hecke convention
+   (`(σᵢ − q)(σᵢ + q⁻¹) = 0`, skill `qou-notation` §7a) `q = A²`, so `θ_c = q^(c(c+2)/2)`:
+   `θ₀ = 1`, `θ₂ = q⁴`, `θ₄ = q¹²`. The statement holds verbatim with `A` in place of `q`.
 4. **Network transfer is not invariant under the 2–3 move.** `bipyramid_current` and
    `three_tet_current`: with unit conductances, the current between the two apexes of the
    triangular bipyramid (two tetrahedra on one face) is `3/2` at unit voltage, and it is `5/2`

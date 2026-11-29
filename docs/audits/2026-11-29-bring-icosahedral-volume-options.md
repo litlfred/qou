@@ -161,3 +161,10 @@ What this fixes:
 - **Edges carry the current.** Braid relations act as local rewrites of the edge currents.
 
 Next derivation (f), added to qou-g2ph: on the coned icosahedron (12 boundary vertices, a centre, 20 inner tetrahedra) and its Kennelly 1→3 refinements, prove the tower is Kron-exact. Then compute the apex-to-apex transfer between two such balls glued on one face, level by level. The lift to Bring and the stellated dodecahedron uses the 60-triangle table.
+
+### Conventions (aligned 20:08Z)
+All of §6 uses QOU's Hecke convention (skill `qou-notation` §7a): (σᵢ − q)(σᵢ + q⁻¹) = 0 and [n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹).
+- **Loop value.** d = [2] = q + q⁻¹. The Kauffman loop value −A² − A⁻² equals −d at q = A². The photon recoupling matrix (`PhotonSixJ.F`) is even in d, so the sign does not matter there.
+- **Twist.** θ_c = q^{c(c+2)/2} on colour c = 2j, which gives θ₀ = 1, θ₂ = q⁴ and θ₄ = q¹². `twist_inv_mul` is stated in the Kauffman variable A = q^{1/2}. The external analysis's θ₂ = q², θ₄ = q⁶ uses a variable equal to A⁴ = q², so it has to be rewritten before use.
+- **Electrical locus.** The locus d = 0 of `ElectricalTL` is q + q⁻¹ = 0, that is q = ±i. The point d² = 3, where the spin-1 self-exchange vanishes, is q = e^{±iπ/6}.
+- **Photon edges.** These carry colour 2, that is spin 1.
