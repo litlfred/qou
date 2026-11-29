@@ -33,3 +33,15 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
 - **Answer to the bean question, structural part.** The per-generator volumes V̂_i = tr_M(W_i) are exactly local one-slot expectations [L]. The tower mass 𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|) is nonlinear in them. So the mass is a sum of one-slot and nearest-neighbour terms in the local expectations, but it is not ⟨Σ h_e⟩ for any fixed H. "The energy is the expectation of a local Hamiltonian" is false at the tower layer and true at the linear layer.
 - **Not done.** No Z = 1–118 comparison. The volume target is untrustworthy past light nuclei (qou-2tuv pole; H_{3A} fails for 3A ≳ 35), and the structural answer does not need it.
 - **Possible next (owner's call).** (i) Ask whether Φ_q(|V̂|) is itself ⟨f(h_i)⟩ for a spectral function f: true if the word's two eigenvalues are both inside the cap, since then f(h_i) = f(λ₊)P₊ + f(λ₋)P₋. That needs Φ_q(⟨h⟩) vs ⟨Φ_q(h)⟩, which differ by Jensen. (ii) Stop here.
+
+## Progress 23:25Z: A and B (light part) done (#10477, #10478 merged)
+- **Lean #10477 OneLoopDefect.lean.** τ(s₀s₁s₀) − z³ = z(1 + hz − z²), zero iff z = q or z = −q⁻¹. A word that revisits a strand is not the product of its slot traces. A word using each strand once in increasing order factors exactly (Markov rule).
+- **A, Jensen test (jensen_tower_gap.py, Z = 1–118, most bound isotope, production clip 0.98 q).**
+  - 35,057 of 86,966 slot eigenvalues and 14,531 of 43,483 slot volumes are past the Φ_q pole: exactly one slot per nucleon.
+  - Relative gap Σ⟨Φ(h_i)⟩ / Σ Φ(|V̂_i|) − 1 is 0.09 at Z = 1, 0.26 at Z = 2, and settles at 0.44–0.46 from Z ≈ 8.
+  - Both sums are set by the clipped pole slots (≈ 2.67e7 each), so the tower's one-slot term is a function of the clip, not of the algebra. The tower is not a local spectral expectation, and the reason is the qou-2tuv pole.
+- **B, light part (nucleon_loop_residual.py).** Exact tr_M of the alternating nucleon block vs the product of its two slot volumes: proton 0.62933 vs 1.14576 (ratio 0.549), neutron 0.47513 vs 0.98774 (ratio 0.481).
+  - The product equals the grouped-order trace recorded in atom_braid_word_3A (1.145759692457). So per-generator volumes are blind to the alternating Borromean ordering of the qou-hu1f ruling: they compute the grouped word.
+  - Bridge slots factor exactly, so every deviation of tr_M(x_A) from ∏ V̂_i sits inside the nucleons, at about a factor 0.55 (p) and 0.48 (n) per nucleon.
+- **Not done.** Normalized ⟨H⟩ = tr_M(Hx)/tr_M(x) on the global H_{3A} states for A ≤ 11. The existing H_{3A} trace (markov_trace_3A) is the deprecated Plancherel form, and the canonical tr_M_word cannot expand 3A-strand atom words, so this needs a new evaluator.
+- **Findings worth an owner decision.** (1) The tower's per-generator volumes cannot see the Borromean ordering inside a nucleon. (2) One slot per nucleon is always past the Φ_q pole, so that slot's tower contribution is the clip value.
