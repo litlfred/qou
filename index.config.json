@@ -72,7 +72,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "6894ad2988eb8e91be064dfb212894413b09ade3",
+          "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -97,8 +97,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "6894ad2988eb8e91be064dfb212894413b09ade3",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
+              "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
         }
@@ -132,7 +132,7 @@
               "by": "litlfred",
               "on": "2026-11-29",
               "ref": "02d74a923e7d46a159ccb060572355078204ae71",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
         }
@@ -160,7 +160,7 @@
               "by": "litlfred",
               "on": "2026-11-29",
               "ref": "5756e295966d1492fd79d4d195b111aad618dc47",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
         }
@@ -191,7 +191,7 @@
               "by": "litlfred",
               "on": "2026-11-29",
               "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
         }
