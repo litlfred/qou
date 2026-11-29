@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feray-meliot-nikeghbali2019",
+  "library": {
+    "docId": "arxiv-1705.10485v2",
+    "dir": "library/arxiv-1705.10485v2",
+    "pdf": "library/arxiv-1705.10485v2/1705.10485v2.pdf",
+    "stage": "sections",
+    "pages": 53,
+    "sections": 27,
+    "arxiv": "1705.10485v2"
+  },
+  "type": "chapter",
+  "title": "Mod-$\\phi$ convergence, II: Estimates on the speed of convergence",
+  "author": [
+    {
+      "family": "Féray",
+      "given": "Valentin"
+    },
+    {
+      "family": "Méliot",
+      "given": "Pierre-Loïc"
+    },
+    {
+      "family": "Nikeghbali",
+      "given": "Ashkan"
+    }
+  ],
+  "container-title": "Séminaire de Probabilités L",
+  "collection-title": "Lecture Notes in Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-030-28535-7_15",
+  "note": "arXiv:1705.10485 [math.PR]. Held at library/arxiv-1705.10485v2/. Cited result: Corollary 30 (Section 4.1, pp. 28-31 of the arXiv v2 numbering): a Kolmogorov-distance (Berry-Esseen) bound for S_n/sqrt(Var S_n) under the uniform cumulant bounds of Definition 28, |kappa^(r)(S_n)| <= N_n r^(r-2) (2D_n)^(r-1) A^r. DOI and container from the Springer chapter page; volume number and page range not verified."
+}
