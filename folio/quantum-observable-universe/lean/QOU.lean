@@ -435,8 +435,9 @@ import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import BraidKnotOctonion.PLSlice
 import QOU.Transcendental.BraidKnotOctonion.PLTies
 import BraidKnotOctonion.PLTies
-import BraidKnotOctonion.PLConical
-import BraidKnotOctonion.PLDoublePoint
+import QOU.Transcendental.BraidKnotOctonion.PLConical
+import QOU.Transcendental.BraidKnotOctonion.PLDoublePoint
+import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
 import BraidKnotOctonion.PLCone
 import BraidKnotOctonion.PLDerived
 import BraidKnotOctonion.PLConeMap
