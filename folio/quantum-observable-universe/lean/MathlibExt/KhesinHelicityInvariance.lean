@@ -45,6 +45,26 @@ definition"). It is **proved** here (`khesinTheorem22_holds`), relative to the s
 
 **Named hypothesis.** `KhesinTheorem22`. Cited result: helicity03mmj#theorem:2.2
 
+## Errata (departures from the source)
+
+Every place this file departs from the printed source is listed here, and is marked
+`-- Erratum (x)` at the declaration that uses it.
+**Status of every entry: unconfirmed reading.** The owner ruled on 2026-11-29 that these are
+flagged as unconfirmed until the source PDF is checked. A statement here that rests on an
+entry is the source's result *under that reading*, not the result as printed.
+
+(a) *Def. 2.1, independence of the primitive.* Printed: `H(ξ)` does not depend on the
+primitive `α` with `ω_ξ = dα`. That is false for a manifold with boundary and `H¹ ≠ 0` (solid
+torus, core field: changing `α` by `dθ` changes `H` by `2π · flux`). Used: the standing
+hypothesis `WellPosed` (`M` closed, or `H¹_dR(M) = 0`). Used in `WellPosed`, hence
+`integral_primitive_indep`, `KhesinTheorem22` and `khesinTheorem22_holds`.
+
+## Provenance
+
+Source: Khesin, *Geometry of higher helicities*, Moscow Math. J. 3 (2003), from the extracted
+text held at `library/helicity03mmj/sections/`. The statement follows Def. 2.1 and Thm 2.2
+there. Every change from them is listed above. Added 2026-11-29.
+
 §7c: helicity is a real number and forms are real-valued, as in the source (`ℝ`).
 -/
 
@@ -128,6 +148,7 @@ def NullHomologous (ξ : VF I M) : Prop := ∃ α : Ω 1, C.d 1 α = C.flux ξ
 /-- `ξ` is tangent to `∂M`, through its consequence that `i_ξμ|_{∂M} = 0`. -/
 def Tangent (ξ : VF I M) : Prop := ∀ g : Ω 0, C.bdryIntegral (C.mul02 g (C.flux ξ)) = 0
 
+-- Erratum (a): the source assumes this implicitly; it is a hypothesis here.
 /-- The standing hypothesis under which `H` is independent of the primitive: `M` closed, or
 every closed 1-form exact. -/
 def WellPosed : Prop :=

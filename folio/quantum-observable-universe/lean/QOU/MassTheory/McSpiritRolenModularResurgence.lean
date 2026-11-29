@@ -71,6 +71,31 @@ variable `z + d/c` in direction `π/2`; for Types 5 and 6, the expansion at `0` 
 **Proved here.** `borel_summable_of_gevrey1` (Lemma 2.3: the Borel transform of a Gevrey-1
 series converges near `0`), and `type6_summable` (the `q`-series `Σ d(n) qⁿ` converges on `ℍ`).
 
+## Errata (departures from the source)
+
+Every place this file departs from the printed source is listed here, and is marked
+`-- Erratum (x)` at the declaration that uses it.
+**Status of every entry: unconfirmed reading.** The owner ruled on 2026-11-29 that these are
+flagged as unconfirmed until the source PDF is checked. A statement here that rests on an
+entry is the source's result *under that reading*, not the result as printed.
+
+(a) *Cor. 1.6 (c), "recovers"* (source issue 1 above). Printed: median resummation of the
+asymptotic series recovers the function. The paper's own Prop. (eisenstein med) gives an extra
+contour term. Used: `g = (singular part) + S_med(φ₀)`; identifying that term with the singular
+part is our reading. Used in `McSpiritRolenCor16c`.
+
+(b) *Cor. 1.6 (b), not a change* (source issue 2). Stated as printed. On `SL₂(ℤ)` no Maass
+cusp form has `s = ½`, so (b) is vacuous. Used in `McSpiritRolenCor16b`.
+
+(c) *Weight range, a choice between two printed ranges* (source issue 3). Thm 1.5's
+`2 − κ ∈ ½ + ℕ₀` is used, not Cor. 1.2's `k ∈ ½ + ℕ`. Used in `HalfIntegralCuspForm`.
+
+## Provenance
+
+Source: McSpirit–Rolen, arXiv:2505.00799v2, from the TeX source held at
+`library/arxiv-2505.00799v2/source/`. The statement follows Cor. 1.6 and Thm 1.5 there. Every
+change from them is listed above. Added 2026-11-29.
+
 §7c: the base field is `ℂ` (complex power series, functions on `ℍ`, complex multipliers); the
 group is `SL₂(ℤ)` and `Γ₀(N) ⊂ SL₂(ℤ)`, as in the source; Gevrey constants and the geodesic
 parameter are real.
@@ -266,6 +291,7 @@ def McSpiritRolenCor16a (R : ResurgenceTheory) : Prop :=
         ∀ z ∈ upperHalf, F.eichler z = R.medianResum φ (π / 2) (z + γ.d / γ.c)) ∧
     IsHolQMF F.eichler (2 - ((m : ℂ) + 1 / 2)) (Gamma0 N) F.μ
 
+-- Erratum (b): stated as printed; vacuous on `SL₂(ℤ)` (no Maass cusp form with `s = ½`).
 /-- **(b)** Periodic functions of Maass waveforms with `s = ½` on `SL₂(ℤ)` (weight `κ = 1`). -/
 def McSpiritRolenCor16b (R : ResurgenceTheory) : Prop :=
   ∀ U : MaassWaveformHalf,
@@ -273,6 +299,7 @@ def McSpiritRolenCor16b (R : ResurgenceTheory) : Prop :=
       R.ModularResurgent φ ∧ ∀ z ∈ upperHalf, U.periodic z = R.medianResum φ (π / 2) z) ∧
     IsHolQMF U.periodic 1 Set.univ (fun _ => 1)
 
+-- Erratum (a): the singular leading part is split off; the printed (c) has no such term.
 /-- **(c)** The periodic function of `E_{1/2}` (weight `κ = 1`), with the singular leading part of
 its expansion split off (reading 1 of the module docstring). -/
 def McSpiritRolenCor16c (R : ResurgenceTheory) : Prop :=

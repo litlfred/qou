@@ -51,6 +51,30 @@ up to a sign".
 **Degenerate instances.** `nablaJ` is not tied to the Levi-Civita connection of `g` (Mathlib
 lacks it), so an instance may carry a tensor that is not `∇J`; the statement is relative.
 
+## Errata (departures from the source)
+
+Every place this file departs from the printed source is listed here, and is marked
+`-- Erratum (x)` at the declaration that uses it.
+**Status of every entry: unconfirmed reading.** The owner ruled on 2026-11-29 that these are
+flagged as unconfirmed until the source PDF is checked. A statement here that rests on an
+entry is the source's result *under that reading*, not the result as printed.
+
+(a) *Theorem 1 with Def. 1.2.* Printed: "nearly Kähler", which by Def. 1.2 includes Kähler
+manifolds, and with that reading Theorem 1 is false (flat `ℂ³`, flat tori, Fubini–Study `ℂP³`).
+Used: **strict** nearly Kähler (`∇J ≠ 0`). Used in the field `NKStructure.strict`.
+
+(b) *Reading, not a change.* "Homogeneous" is read as homogeneous under automorphisms of the
+nearly Kähler structure. Used in `HomogeneousModel`.
+
+(c) *Reading, not a change.* "Unique up to homothety" is read as `g' = c g`, `J' = ±J`, after
+the source's Prop. 2.5 ("up to homothety, up to a sign"). Used in `ButruilleThm1`.
+
+## Provenance
+
+Source: Butruille, arXiv:math/0612655v1, from the extracted text held at
+`library/arxiv-math-0612655v1/` (`sections/`, `ocr/`). The statement follows Theorem 1 and
+Def. 1.2 there. Every change from them is listed above. Added 2026-11-29.
+
 §7c: the base field is `ℝ` (Riemannian 6-manifolds, `G₂ ⊂ GL(7, ℝ)`); `SU(n)` are complex,
 `Sp(2)` quaternionic matrix groups, as in the source.
 
@@ -188,6 +212,7 @@ structure NKStructure (M : Type) [TopologicalSpace M] [ChartedSpace E6 M] where
   nearlyKahler : ∀ x X, nablaJ x X X = 0
   /-- `∇_X J` anticommutes with `J` (differentiate `J² = −1`). -/
   nablaJ_anti : ∀ x X v, nablaJ x X (J x v) = -(J x (nablaJ x X v))
+  -- Erratum (a): strictness is added; the source's Def. 1.2 allows `∇J = 0`.
   /-- Strict: not Kähler. -/
   strict : ∃ x, nablaJ x ≠ 0
 
@@ -256,6 +281,7 @@ structure ButruilleTheory where
   cp3 : HomogeneousModel Sp2 U1Sp1
   flag : HomogeneousModel (SU 3) torusSU3
 
+-- Errata (a)–(c) apply: strict nearly Kähler; homogeneous under NK automorphisms; homothety with `J' = ±J`.
 /-- **Butruille, Theorem 1** (named hypothesis): every homogeneous strict nearly Kähler
 6-manifold is a finite quotient of one of the four models, and each model's invariant nearly
 Kähler structure is unique up to homothety.

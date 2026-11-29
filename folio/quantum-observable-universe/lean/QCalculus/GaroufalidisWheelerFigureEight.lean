@@ -68,6 +68,31 @@ convention (§2.4, §3.3). The state-integral clause of (b) ("elementary functio
 integrals (34)") is not stated: the paper defers the integrals' definition to [31] and the
 "elementary functions" are not specified, so there is no precise statement to formalise.
 
+## Errata (departures from the source)
+
+Every place this file departs from the printed source is listed here, and is marked
+`-- Erratum (x)` at the declaration that uses it.
+**Status of every entry: unconfirmed reading.** The owner ruled on 2026-11-29 that these are
+flagged as unconfirmed until the source PDF is checked. A statement here that rests on an
+entry is the source's result *under that reading*, not the result as printed.
+
+(a) *Eq. (204), the middle coefficient* (source error 1 above). Printed: `2ξ B(q^{1/2}ξ)`.
+Used: `2q^{1/2}ξ B(q^{1/2}ξ)`. Used in `Bfuel`, hence `Bcont` and `f1`.
+
+(b) *Eq. (201), the sign* (source error 2). Printed: `(−1)^k`. Used: `(−1)^{k+1}`, as in the
+paper's (200). Used in `fMinus1`, hence `U`, `M` and the monodromy law (30)–(31).
+
+(c) *The weights in (29)/(32)* (source error 3). Printed: `κ = (1, 0)`. Used: `κ = (0, 1)`, as
+§5.2 implies. Used in `kappa`; the printed value is kept as `kappaSource`.
+
+## Provenance
+
+Source: Garoufalidis–Wheeler, *Modular q-holonomic modules*, from the extracted text held at
+`library/modularqholonomicmodules/sections/`. The PDF was not consulted, so (a) and (b) may be
+extraction artefacts rather than misprints. The checks are numerical (mpmath, 60 digits, no
+floating point) in `computations/audits/gw_modular_qholonomic_checks.py`; they test the paper's
+equations against each other and are not proofs. Added 2026-11-29.
+
 §7c: all functions are complex-valued in `(z, u, τ) ∈ ℂ³` with `Im τ > 0`, as in the source.
 -/
 
@@ -97,6 +122,7 @@ def harm (q : ℂ) (k : ℕ) : ℂ := ∑ j ∈ Finset.Icc 1 k, (1 + q ^ j) / (1
 
 /-! ## The solutions at `t = 0` and `t = ∞` -/
 
+-- Erratum (b): sign `(−1)^(k+1)`, not the printed `(−1)^k` of (201).
 /-- `f⁽⁻¹⁾(t; q) = (q;q)²_∞ θ(q⁻¹t; q)⁻¹ Σ_k (−1)^{k+1} q^{k(k+1)/2} c_k(q) t^k`, eq. (201) with
 the sign of (200) (see source error 2). -/
 def fMinus1 (z τ : ℂ) : ℂ :=
@@ -123,6 +149,7 @@ def Bcoef (τ : ℂ) (k : ℕ) : ℂ :=
 /-- The series (203), convergent for `|ξ| < |q|^{−1/4}`. -/
 def Bser (τ ξ : ℂ) : ℂ := ∑' k : ℕ, Bcoef τ k * ξ ^ k
 
+-- Erratum (a): coefficient `2q^{1/2}ξ`, not the printed `2ξ` of (204).
 /-- `n` applications of the functional equation (204) (corrected, source error 1), solved for
 `B(ξ)`: `B(ξ) = (B(qξ) − 2q^{1/2}ξ B(q^{1/2}ξ))/(1 − q^{1/2}ξ²)`, falling back to the series
 (203) once `|ξ| < 1`. -/
@@ -178,6 +205,7 @@ def M21 (z u τ : ℂ) : ℂ := M21Num z u τ / M21Den z u τ
 /-- The monodromy matrix (30): `[[−1, 0], [M₂₁, 1]]`. -/
 def Mmat (z u τ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![-1, 0; M21 z u τ, 1]
 
+-- Erratum (c): weights `κ = (0, 1)`, not the printed `(1, 0)` (kept as `kappaSource`).
 /-- The weights consistent with §5.2 (source error 3). -/
 def kappa : Fin 2 → ℤ := ![0, 1]
 
