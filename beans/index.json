@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1683,
+      "count": 1681,
       "unit": "open beans"
     }
   },
@@ -46071,14 +46071,14 @@
     {
       "id": "qou-ik5e",
       "title": "Phase 3 route 3: exact Jack β-derivative dE_β[Σ3]/dβ|_{β=2} (engine for route 1)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-m6dn",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-24T16:21:37Z",
-      "updatedAt": "2026-11-28T23:31:27Z",
+      "updatedAt": "2026-11-29T02:26:00Z",
       "preview": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 86 Progress (`litlfred/qou#8317`)\n- **Lean 4.24.0 Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/BesserDeJeuDilogAndMayaHookVarianceBrick.lean` (`0` `sorry`, `0` `axiom`, `0` w",
       "file": "beans/defs/qou-ik5e--phase-3-route-3-exact-jack-β-derivative-de-βσ3d.md"
     },
@@ -48898,14 +48898,14 @@
     {
       "id": "qou-jy04",
       "title": "Phase 3 route 1: Stein + Kerov-CLT reduction Cov(f,Σ3)~E[f]Cov(ln f,Σ3)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-m6dn",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-24T16:21:37Z",
-      "updatedAt": "2026-11-28T23:31:27Z",
+      "updatedAt": "2026-11-29T02:26:00Z",
       "preview": "Route 1 (Stein/Kerov-CLT). Phases 5-7 done. Phase 5: exchangeable pair, ω₃ eigenfunction τ₃=3/n, local Dirichlet-form reformulation. Phase 5b: per-edge certificate FAILS. Phase 6 (#4170): marginal 3-cycle Berry-Esseen (rate ~n^-0.3, Var_P(ω₃)=n(n-1)(n-2)/3). Phase 7 (THIS): transfer-error BOUND. g(θ)=E_{2+θ}[ω₃]; kernel=g(1), main=g'(0)=Cov_Planch(ln f,ω₃)<0; Taylor remainder R=g(1)-g'(0). BOUND H",
       "file": "beans/defs/qou-jy04--phase-3-route-1-stein-kerov-clt-reduction-covfσ3e.md"
     },
@@ -57005,6 +57005,20 @@
       "file": "beans/defs/qou-nvoq--a4-pairing-term-the-proved-delta-lambda-chirality.md"
     },
     {
+      "id": "qou-nvqa",
+      "title": "Negative-voice & audience audit across monograph prose (qou-nvqa)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T02:26:00Z",
+      "updatedAt": "2026-11-29T02:26:00Z",
+      "preview": "## Active Lease (`qou-s028` Write-Ahead, 2026-11-29T02:26:00Z)\n- **Holder:** Coordinator (`92bff8c9`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`\n- **Branch:** `claude/qa-negative-voice-audience-audit-20261128`",
+      "file": "beans/defs/qou-nvqa--drain-queue-lease.md"
+    },
+    {
       "id": "qou-nwal",
       "title": "T3: pivot to a different 1ppQ front (α_EM genus-4 follow-up / other L2 miss)",
       "status": "completed",
@@ -59269,7 +59283,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T01:42:54Z",
-      "updatedAt": "2026-11-29T02:06:29Z",
+      "updatedAt": "2026-11-29T02:37:23Z",
       "preview": "Owner, 2026-11-29 (thread \"Try polytope methods for three particles\"): \"We should keep an audit of the algorithms that are not linear ... part of a bean to be worked on for computational bottleneck.\" And: \"nature is linear ... It's a rule. That rule may depend on q value, but it is something that can be executed in linear time.\"\n\n## Measured so far (PR #10243, exact/60-dps, proton q0)\n- LINEAR: Ma",
       "file": "beans/defs/qou-oyhc--audit-non-linear-algorithms-computational-bottlene.md"
     },
@@ -66725,8 +66739,8 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T23:31:27Z",
-      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-11-28T23:31:27Z` — `#138–#162` LANDED @ `origin/main` `755b6242ee5eb9938c65eeda6998c606d11f98e7`)\n\n### §A. Continuity & Mainline QA State (`162` Session Merges: `155` `litlfred/qou` + `7` Platform KG PRs)\n- **`origin/main` Tip:** `755b6242ee5eb9938c65eeda6998c606d11f98e7` (landed `#162` PR `#10235` `qou-xjfp` `755b6242ee5e`, `#161` P",
+      "updatedAt": "2026-11-29T02:26:00Z",
+      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-11-29T02:26:00Z` — Quota Reset Resumption @ `origin/main` `8dcfbb845023cda7571f34ac6cec0436d57e7e89`)\n\n### §A. Continuity & Mainline QA State (`166` Cumulative Merges Including `#10209`, `#10236`, `#10240`)\n- **`origin/main` Tip:** `8dcfbb845023cda7571f34ac6cec0436d57e7e89` (landed `PR #10236` `a48bb1df83d` **closing `qou-uabo`, `qou",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
     {
@@ -71997,14 +72011,14 @@
     {
       "id": "qou-uabo",
       "title": "prop:habiro-residue-sum-equivalence cites a cross-pipeline witness that does not exist",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-avtq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-15T23:12:20Z",
-      "updatedAt": "2026-11-28T23:31:27Z",
+      "updatedAt": "2026-11-29T02:26:00Z",
       "preview": "## What\n\nFound as one of the three genuine orphans in `qou-a28x` — blocks quoting\nhigh-precision values that appear in no witness anywhere.\n\n`prop:habiro-residue-sum-equivalence` presents a cross-pipeline agreement table:\n\n| Atom | Polynomial path | Residue path | \\|rel diff\\| |\n|---|---|---|---|\n| p (proton) | 2.1225825095 | 2.1225825095 | 0 |\n| n (neutron) | 1.5893934460 | 1.5893934460 | 2.79e-1",
       "file": "beans/defs/qou-uabo--prophabiro-residue-sum-equivalence-cites-a-cross-p.md"
     },
@@ -89167,13 +89181,13 @@
         "status": "in-progress",
         "epics": 23,
         "total": 840,
-        "closed": 308,
-        "open": 532,
-        "inProgress": 271,
+        "closed": 309,
+        "open": 531,
+        "inProgress": 270,
         "todo": 261,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.36666666666666664
+        "share": 0.3678571428571429
       },
       {
         "id": "qou-lpep",
@@ -89212,13 +89226,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 122,
-        "open": 271,
-        "inProgress": 176,
+        "closed": 124,
+        "open": 269,
+        "inProgress": 174,
         "todo": 94,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.3104325699745547
+        "share": 0.3155216284987277
       },
       {
         "id": "qou-0uga",
@@ -89241,19 +89255,19 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 14,
-        "total": 544,
+        "total": 545,
         "closed": 282,
-        "open": 262,
-        "inProgress": 151,
+        "open": 263,
+        "inProgress": 152,
         "todo": 109,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.5183823529411765
+        "share": 0.5174311926605505
       }
     ],
     "orphanOpen": 57,
-    "openTotal": 1683,
-    "coveredOpen": 1619,
+    "openTotal": 1681,
+    "coveredOpen": 1617,
     "duplicateIds": 0
   }
 }

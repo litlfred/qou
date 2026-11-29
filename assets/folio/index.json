@@ -35156,8 +35156,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 129867,
-          "size": "126.8 KB"
+          "bytes": 129922,
+          "size": "126.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/AJMinimality.lean",
@@ -37310,6 +37310,11 @@
           "size": "5.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/HurwitzBoundAndTriangleGroups.lean",
+          "bytes": 59631,
+          "size": "58.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/IcosahedralBranchedCoversG2.lean",
           "bytes": 42920,
           "size": "41.9 KB"
@@ -38258,6 +38263,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/BoostCovarianceRigidity.lean",
           "bytes": 4769,
           "size": "4.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/BridgeCarrierConstructiveDischarges.lean",
+          "bytes": 22540,
+          "size": "22.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CRRealisation.lean",
@@ -41778,11 +41788,6 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/GammaGammaSelectorH3.lean",
           "bytes": 17161,
           "size": "16.8 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/MassTheory/GammaGammaStageLadder.lean",
-          "bytes": 13802,
-          "size": "13.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/GammaGammaTraceFloor.lean",
@@ -48203,6 +48208,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FlatSunsetConnectedPeriod.lean",
           "bytes": 5368,
           "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/GammaGammaStageLadder.lean",
+          "bytes": 13802,
+          "size": "13.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/GeodesicFaceH3.lean",
@@ -58116,8 +58126,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/confinement-sdp.lean",
-          "bytes": 2380,
-          "size": "2.3 KB"
+          "bytes": 4303,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/confinement-sdp.md",
@@ -60336,8 +60346,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-classical-limit.lean",
-          "bytes": 3195,
-          "size": "3.1 KB"
+          "bytes": 4301,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/feynman-classical-limit.md",
@@ -67426,8 +67436,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.lean",
-          "bytes": 4729,
-          "size": "4.6 KB"
+          "bytes": 6041,
+          "size": "5.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.md",
@@ -76886,8 +76896,8 @@
         },
         {
           "path": "quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.lean",
-          "bytes": 17320,
-          "size": "16.9 KB"
+          "bytes": 18171,
+          "size": "17.7 KB"
         },
         {
           "path": "quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.md",
@@ -94180,6 +94190,31 @@
           "size": "1.7 KB"
         },
         {
+          "path": "quantum-observable-universe/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.jsonld",
+          "bytes": 2667,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.lean",
+          "bytes": 16369,
+          "size": "16.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.md",
+          "bytes": 8938,
+          "size": "8.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.qa.json",
+          "bytes": 37099,
+          "size": "36.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.ts",
+          "bytes": 1860,
+          "size": "1.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/q-geometric-langlands/intro-orphan-reconnect.jsonld",
           "bytes": 518,
           "size": "518 B"
@@ -94411,8 +94446,8 @@
         },
         {
           "path": "quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts",
-          "bytes": 6194,
-          "size": "6.0 KB"
+          "bytes": 6256,
+          "size": "6.1 KB"
         },
         {
           "path": "quantum-observable-universe/q-geometric-langlands/q-gl-automorphic-observability.jsonld",
