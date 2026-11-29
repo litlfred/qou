@@ -10,4 +10,4 @@
 
 **Potential new experiments.**
 * Statistical analysis of cosmic-web filament handedness as a probe of global $q$-torsion.
-* Void-shape analysis to detect signatures of monodromy fixed points in the brane tower.
+* Void-shape analysis to detect signatures of monodromy fixed points in the :refterm[brane]{#brane} tower.

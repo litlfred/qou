@@ -1,6 +1,6 @@
 | atom | $n$ | symbolic (existing) | crystal (cache hit) | speedup |
 |------|----:|---------------------------:|---------------------------:|--------:|
-| proton    | 3  | $\sim 1\;\mathrm{s}$              | $0.00\;\mathrm{s}$  | $\gg 100\times$ |
+| :refterm[proton]{#categorical-proton}    | 3  | $\sim 1\;\mathrm{s}$              | $0.00\;\mathrm{s}$  | $\gg 100\times$ |
 | deuteron  | 6  | $\sim 5\;\mathrm{min}$             | $0.00\;\mathrm{s}$  | $\gg 30000\times$ |
 | tritium   | 9  | $441\;\mathrm{s}$ (own measurement) | $0.20\;\mathrm{s}$  | $\sim 2200\times$ |
 | ${}^3\mathrm{He}$ | 9 | $\gtrsim 441\;\mathrm{s}$ (n=9 same scale) | $0.18\;\mathrm{s}$ | $\sim 2400\times$ |

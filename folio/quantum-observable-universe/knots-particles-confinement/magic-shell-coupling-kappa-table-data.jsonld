@@ -13,7 +13,7 @@
   ],
   "label": "tbl:magic-shell-coupling-kappa-table-data",
   "kind": "table",
-  "title": "Data table from def:magic-shell-coupling-kappa (retained; the comparison it tabulates is withdrawn)",
+  "title": "Numerical evaluation of the constituent factors of $\\kappa_{\\mathrm{closed}}$ at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-magic-shell-coupling-kappa"
   ],

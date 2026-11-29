@@ -16,7 +16,7 @@ $q \to \infty$, where the operator becomes purely contact. At the opposite end,
 $q = 1$, the Reeb share vanishes and the operator is pure gradient --- the classical
 point, where there is no Reeb period at all.
 
-At the aether parameter the mixture is lopsided in the *wrong* direction for the
+At the :refterm[aether parameter]{#aether-parameter} the mixture is lopsided in the *wrong* direction for the
 step-count reading. The gradient carries $90.09\,\%$ of the weight and the Reeb
 direction $9.908\,\%$, so nine parts in ten of what the metric measures is not Reeb
 transport. Any identification of $d_{\mathrm{Connes}}$ with a minimal step count at

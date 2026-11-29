@@ -1,4 +1,4 @@
-Let $\Sigma_4 = \Gamma\backslash\mathbb{H}$ be [Bring's surface](#def:brings-surface) with its hyperbolic metric of curvature $-1$, where $\Gamma \subset \mathrm{PSL}_2(\mathbb{R})$ is a torsion-free Fuchsian group of genus $4$. Let $M = \mathrm{UT}(\Sigma_4) \cong \Gamma\backslash\mathrm{PSL}_2(\mathbb{R})$ be its unit tangent bundle, the total space of the Reeb bundle of the [Descartes universe](#thm:ns-singularity-descartes). In $\mathfrak{sl}_2(\mathbb{R})$ put
+Let $\Sigma_4 = \Gamma\backslash\mathbb{H}$ be [Bring's surface](#def:brings-surface) with its hyperbolic metric of curvature $-1$, where $\Gamma \subset \mathrm{PSL}_2(\mathbb{R})$ is a torsion-free Fuchsian group of genus $4$. Let $M = \mathrm{UT}(\Sigma_4) \cong \Gamma\backslash\mathrm{PSL}_2(\mathbb{R})$ be its unit tangent bundle, the total space of the :refterm[Reeb bundle]{#reeb-bundle} of the [Descartes universe](#thm:ns-singularity-descartes). In $\mathfrak{sl}_2(\mathbb{R})$ put
 
 $$
   X = \tfrac{1}{2}H, \qquad Y = \tfrac{1}{2}(E + F), \qquad V = \tfrac{1}{2}(E - F),

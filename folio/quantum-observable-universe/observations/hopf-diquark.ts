@@ -5,6 +5,8 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:hopf-diquark",
+  uses: ["def:coulomb-charge"],
+  defines: ["hopf-diquark"],
   title: "Hopf diquark",
   tags: [
     "diquark",
@@ -13,7 +15,7 @@ export default definition({
     "color-superconductivity",
     "color-antitriplet",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.HopfDiquark",
+  lean: { ref: "qou:QOU.Archimedean.HopfDiquark",
     validation: "not_checked",
   },
 });

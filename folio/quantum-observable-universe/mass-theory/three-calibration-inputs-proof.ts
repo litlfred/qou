@@ -5,7 +5,7 @@ import { remark } from "../../schema/builders";
 // qou-tm3c), so the argument is recorded as a sketch (AGENTS.md §3b).
 export default remark({
   label: "rem:three-calibration-inputs-sketch",
-  title: "Why three calibration inputs (sketch)",
+  title: "Necessity and independence of the three calibration inputs (sketch)",
   interprets: "conj:three-calibration-inputs",
   uses: ["conj:three-calibration-inputs"],
 });

@@ -1,4 +1,4 @@
-| Nucleus | $A$ | $\mathcal{Q}_{\mathrm{exp}}$ (MeV) | $t_{1/2}^{\mathrm{obs}}$ |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\mathcal{Q}_{\mathrm{exp}}$ (MeV) | $t_{1/2}^{\mathrm{obs}}$ |
 |---------|-----|------|------|
 | ${}^{3}\mathrm{H}$ | 3 | $0.01861$ | $12.32$ yr |
 | ${}^{14}\mathrm{C}$ | 14 | $0.15648$ | $5730$ yr |

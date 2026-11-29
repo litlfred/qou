@@ -1,8 +1,8 @@
-*The Higgs boson is the torus link $T(2,8)$ — the unique genus-$3$ link on the Bring's surface whose Seifert surface spans all three exceptional divisors simultaneously.*
+*The Higgs boson is the torus link $T(2,8)$ — the unique genus-$3$ link on the :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
 
 **The three exceptional divisors.**
 
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#def:color-tube-coordinates)). The brane tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#conj:borromean-quark)) lies at the intersection of these three divisors.
+The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#def:color-tube-coordinates)). The :refterm[brane]{#brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#conj:borromean-quark)) lies at the intersection of these three divisors.
 
 The torus links $T(2, 2k)$ on the Bring's surface have genus $k - 1$ and interact with the exceptional divisors by genus:
 
@@ -39,11 +39,11 @@ $$
 
 where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and the link $L$.
 
-Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The photon ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see [confined-particle](#def:confined-particle)) has zero crossings with $T(2, 8)$ and remains massless.
+Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The :refterm[photon]{#photon} ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see [confined-particle](#def:confined-particle)) has zero crossings with $T(2, 8)$ and remains massless.
 
 **Mass of the Higgs.**
 
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three exceptional divisor volumes. The self-crossing energy of $T(2,8)$ determines its mass ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
+The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[exceptional divisor]{#exceptional-divisor} volumes. The self-crossing energy of $T(2,8)$ determines its mass ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
 
 $$
   m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
@@ -52,7 +52,7 @@ $$
 
 Here $c_{\mathcal{B}}$ is the historical common-scale factor of the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula) (the purged $\lambda_{\mathrm{scale}}$ literal, since re-expressed there as the common Borromean term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$). It is recorded as a near-form resting on an acknowledged calibration input. The canonical production mass shape absorbs it into the per-block density, $m = m_e\,\mathrm{Vol}(K)\,\varrho(K)/\hbar_q^2$ (no standalone scale factor). This $\sim 125$ GeV heuristic estimate remains exploratory, conditional on that open closure.
 
-The Higgs mass stems from the genus-$3$ Seifert surface volume, determined by the three color tube volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
+The Higgs mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
 $$
   m_H^{(W)} \;=\; m_W\,\frac{P_4(h_0)}{P_2(h_0)}\,\frac{6}{5}\,\frac{[2]_{q_0}}{2}\,C_{\mathrm{loop}},
   \qquad

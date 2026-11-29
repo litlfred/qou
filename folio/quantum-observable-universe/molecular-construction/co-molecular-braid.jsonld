@@ -24,6 +24,9 @@
     "heteronuclear",
     "molecular-braid"
   ],
+  "defines": [
+    "co-molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.COBraid",
   "text": "co-molecular-braid.md",
   "leanSource": "co-molecular-braid.lean",

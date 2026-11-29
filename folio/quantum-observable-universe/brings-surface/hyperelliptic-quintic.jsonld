@@ -26,6 +26,9 @@
     "bolza",
     "roots-of-unity"
   ],
+  "defines": [
+    "hyperelliptic-quintic"
+  ],
   "leanRef": "qou:QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic",
   "text": "hyperelliptic-quintic.md",
   "leanSource": "hyperelliptic-quintic.lean",

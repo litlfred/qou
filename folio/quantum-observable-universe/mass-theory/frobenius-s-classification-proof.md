@@ -18,11 +18,11 @@ underlying field of fractions and acts on each coefficient:
   exchanges the two loop values. Equivalently, the Markov trace commutes with
   $S$, $\mathrm{tr}_M(S(X)) = S(\mathrm{tr}_M(X))$, and the relation
   $z(q^{-1}) = z(q) - h_{\mathrm{A}}$ is exactly the condition for this.
-- Catalan's constant $G$, Borromean volume $8G$, electron mass
+- Catalan's constant $G$, Borromean volume $8G$, :refterm[electron]{#electron-knot} mass
   $m_e$, and binding scale $\alpha$ are real canonical constants
   unaffected by the algebraic action.
 
-**Functional $\Phi_2$.** The transfer matrix is
+**Functional $\Phi_2$.** The :refterm[transfer matrix]{#transfer-matrix-operator} is
 $T(c, d) = \begin{pmatrix} ch_{\mathrm{A}} + d & c \\ c & d \end{pmatrix}$
 with $\det T = d(ch_{\mathrm{A}} + d) - c^2$.  The Frobenius antipode
 maps the primitive factor $(c, d)$ to $(\bar c, \bar d - \bar c h_{\mathrm{A}})$,
@@ -40,7 +40,7 @@ $\det$ is multiplicative on chain products, $\Phi_2 = \sum_i
 **Functional $\Phi_3$.** Write an element of the two-strand Hecke algebra as
 $X = c\,\sigma + d$, with characters $\chi^{\mathrm{sym}}(X) = cq + d$ and
 $\chi^{\mathrm{alt}}(X) = -c q^{-1} + d$ (the eigenvalues $q$ and $-q^{-1}$ of
-$\sigma$). The bar involution sends $\sigma \mapsto \sigma^{-1} = \sigma - h_{\mathrm{A}}$
+$\sigma$). The :refterm[bar involution]{#bar-involution} sends $\sigma \mapsto \sigma^{-1} = \sigma - h_{\mathrm{A}}$
 and $q \mapsto q^{-1}$, so $S(c\sigma + d) = \bar c\,\sigma + (\bar d - \bar c\,h_{\mathrm{A}})$,
 where $\bar{\ }$ is $q \mapsto q^{-1}$ on the coefficients. It is a ring
 automorphism (semilinear over $q \mapsto q^{-1}$), so $S$ of a chain product is
@@ -94,7 +94,7 @@ sign change in general. Example: $X = \sigma + 1$ is not homogeneous, and the
 product of the two ratios is
 $-(q+1)^2/(q-1)^2 \neq \pm 1$, so $\Phi_3 + \Phi_3 \circ S$ picks up
 $2\log\lvert (q_0+1)/(q_0-1) \rvert \neq 0$ from this factor.
-Numerically, one finds $\lvert\Phi_3 + \Phi_3 \circ S\rvert \lesssim 10^{-51}$ at the proton
+Numerically, one finds $\lvert\Phi_3 + \Phi_3 \circ S\rvert \lesssim 10^{-51}$ at the :refterm[proton]{#categorical-proton}
 pin (mpmath, 50 digits) on all seven of its chains.
 
 **Functional $\Phi_1$.** Because the canonical Markov trace commutes with

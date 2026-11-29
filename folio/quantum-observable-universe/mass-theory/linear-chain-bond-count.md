@@ -1,4 +1,4 @@
-*The canonical atomic braid is a **linear chain** of $A$ nucleon blocks
+*The canonical :refterm[atomic braid]{#atomic-braid} is a **linear chain** of $A$ nucleon blocks
 (consecutive blocks joined by a single inter-nucleon crossing). Consequently, in
 the body-order (jet-filtration) binding [Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$](#conj:binding-manybody-eq-jet-filtration),*
 
@@ -26,6 +26,6 @@ the hyperbolic volume of the $n$-body sub-link (the isospin carrier).
 *magnitude* $B(K) = \mathfrak{m}_e \sum_{n} M_n\,\mathrm{Vol}_n(K)$ — which
 reproduces the tritium binding to $\approx 0.16\%$ with no fit
  — is an *empirical* consequence that also
-multiplies in the topological link volumes and the electron scale $\mathfrak{m}_e$;
+multiplies in the topological link volumes and the :refterm[electron]{#electron-knot} scale $\mathfrak{m}_e$;
 it is **not** part of this proposition, and it carries a $\sim 3\%$ mirror-pair
 residual plus a deuteron ($\mathrm{Vol}=0$ Hopf) exception.

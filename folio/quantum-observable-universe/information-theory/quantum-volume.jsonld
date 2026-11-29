@@ -24,6 +24,9 @@
     "s3-fibre",
     "reeb-bundle"
   ],
+  "defines": [
+    "quantum-volume"
+  ],
   "leanRef": "qou:QOU.Information.quantumVolume",
   "text": "quantum-volume.md",
   "leanSource": "quantum-volume.lean",

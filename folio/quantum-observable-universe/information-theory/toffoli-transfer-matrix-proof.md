@@ -49,7 +49,7 @@ $$
 $$
 establishing item 3. Evaluating the reverse transition from its own parent input column replaces the sextic factor by $2q^6 + q^4 + q^2 + 1$, giving $P_{6,7}(q) \neq -P_{7,6}(q)$ (item 4).
 
-**Classical limit.**
+**:refterm[Classical limit]{#classical-limit-functor}.**
 At $q = 1$, $q - q^{-1} = 0$, so all crossing types coincide and $\Delta_0 = 0$; every target-flip amplitude carries the factor $(q - 1)$ (item 5).
 
 **Toffoli diagonals.**

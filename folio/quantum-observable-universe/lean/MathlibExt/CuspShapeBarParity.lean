@@ -33,7 +33,8 @@ root-of-unity structure the bar-odd phase channel accumulates in.
 
 Generic field, §7c. No `c_k` wired; no archimedean evaluation.
 
--- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7
+-- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7 (§4, Lemma 4.1(a)–(b))
+-- Ref: [dimofte-garoufalidis-2013] https://doi.org/10.2140/gt.2013.17.1253 (Defns. 1.1–1.2, §2.6 4₁ NZ datum)
 -- Ref: [leitner2026] conj:algebraic-geometric-dilog-equivalence
 -- Ref: [leitner2026] docs/audits/2026-07-11-qbeta-c3-barodd-nz-deformation-gap.md
 -/

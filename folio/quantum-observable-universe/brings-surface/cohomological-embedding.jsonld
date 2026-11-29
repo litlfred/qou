@@ -30,7 +30,7 @@
     "magic-numbers",
     "shell-model"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.cohomological_embedding",
+  "leanRef": "qou:QOU.Archimedean.cohomological_embedding",
   "text": "cohomological-embedding.md",
   "leanSource": "cohomological-embedding.lean",
   "provenance": "authored"

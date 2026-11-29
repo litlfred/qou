@@ -13,7 +13,7 @@
   ],
   "label": "rem:ns-singularity-descartes-interpretation",
   "kind": "remark",
-  "title": "What $\\chi(\\mathcal{S})=-6$ fixes about the Reeb bundle, and what it does not",
+  "title": "Global Reeb Euler class on Bring's surface and vanishing curve restrictions",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ns-singularity-descartes"
   ],

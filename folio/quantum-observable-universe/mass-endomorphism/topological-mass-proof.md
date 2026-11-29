@@ -33,8 +33,8 @@ $$
   \bigl\lVert \mathrm{MI}\!\!\int_{E_i} (\nabla_A q, L \wedge F^+) \bigr\rVert,
 $$
 
-the upper bound of [prop:topological-mass-upper-bound](#prop:topological-mass-upper-bound) in its archimedean form, and an upper bound for the conjectured decomposition
-[eq:topological-mass-decomp](#eq:topological-mass-decomp).  Equality, and hence the conjectured decomposition itself, would need equality
+the upper bound of [the topological-mass upper bound](#prop:topological-mass-upper-bound) in its archimedean form, and an upper bound for the conjectured decomposition
+[the topological mass decomposition](#eq:topological-mass-decomp).  Equality, and hence the conjectured decomposition itself, would need equality
 in both inequalities above. Both are open: neither is forced by the disc
 splitting and support hypotheses.  If each
 exceptional-divisor summand equals the symmetric $q$-dilogarithm

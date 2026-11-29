@@ -1,4 +1,4 @@
-*Let $\mathcal{H}_q$ be the aether convolution Hopf algebra
+*Let $\mathcal{H}_q$ be the :refterm[aether]{#aether} convolution Hopf algebra
 ([Frobenius–Hopf aether](#def:frobenius-hopf-aether)) and let
 $G(\mathcal{H}_q)$ be its sub-Hopf-algebra of grouplikes. Filter
 $G(\mathcal{H}_q)$ by **iterated-integral depth**:*

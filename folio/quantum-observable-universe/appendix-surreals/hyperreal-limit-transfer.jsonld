@@ -25,7 +25,7 @@
     "nonstandard-analysis",
     "limit-transfer"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.HyperrealTransfer.st_ofSeq_of_tendstoReal",
+  "leanRef": "qou:QOU.AppendixSurreals.HyperrealTransfer.st_ofSeq_of_tendstoReal",
   "text": "hyperreal-limit-transfer.md",
   "provenance": "authored"
 }

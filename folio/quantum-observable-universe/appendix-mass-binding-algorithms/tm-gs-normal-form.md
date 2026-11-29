@@ -1,4 +1,4 @@
-*Let $\mathcal{N}(Z, N)$ be a nucleus with $A \geq 2$ nucleons, with each crossing between nucleons of types $\tau_i$ and $\tau_j$ at generator $\sigma_i$ the linear element $c\,\sigma_i + d \in H_A(q)$, and let*
+*Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#stable-nucleus} with $A \geq 2$ nucleons, with each crossing between nucleons of types $\tau_i$ and $\tau_j$ at generator $\sigma_i$ the linear element $c\,\sigma_i + d \in H_A(q)$, and let*
 
 $$
 \Xi_A \;=\; \prod_{i=0}^{A-2} \; \prod_{j=A-1}^{i+1} \bigl(c_{ji}\,\sigma_i + d_{ji}\bigr)

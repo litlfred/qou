@@ -5,7 +5,7 @@ export default remark({
   label: "rem:geometric-rh-exposition",
   title: "Castelnuovo--Severi positivity and Frobenius eigenvalues over $\\mathbb{F}_q$",
   tags: ["exposition", "weil-bound", "unitary", "chern-classes", "flatness"],
-  uses: ["rem:unitary-stability"],
+  uses: ["rem:unitary-stability", "rem:yekutieli-stokes"],
   cites: [
     "yekutieli2015",
   ],

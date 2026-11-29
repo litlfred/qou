@@ -24,7 +24,7 @@
     "references/freedman1994",
     "references/ohara1991"
   ],
-  "leanRef": "qou:BraidKnotOctonion.JonesMobiusDiagonal.markov_eq_mobius_contact",
+  "leanRef": "qou:QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact",
   "text": "jones-mobius-diagonal.md",
   "provenance": "authored"
 }

@@ -16,7 +16,8 @@
   "title": "The mass-tower $h$-expansion is a Vassiliev filtration",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-archimedean-image-table",
-    "papers/quantum-observable-universe/blocks/rem-operator-valued-magnitude-budget"
+    "papers/quantum-observable-universe/blocks/rem-operator-valued-magnitude-budget",
+    "papers/quantum-observable-universe/blocks/def-knot-operator-energy"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
   "cites": [

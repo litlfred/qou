@@ -9,5 +9,5 @@ export default proposition({
     validation: "not_checked",
   },
   cites: ["jones1987"],
-  uses: ["def:hadron"],
+  uses: ["def:hadron", "prop:knot-eigenbasis-complete", "def:localized-knot"],
 });

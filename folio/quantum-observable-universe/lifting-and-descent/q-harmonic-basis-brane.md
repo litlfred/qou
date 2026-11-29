@@ -1,4 +1,4 @@
-For each level $n$, the $q$-harmonic $1$-forms $\alpha_{n,i}$ belong to the space $\mathcal{H}^1(\mathcal{S}_n, \mathrm{ad} \mathcal{S}_n)$ of harmonic $1$-forms on $\mathcal{S}_n$ with values in the adjoint bundle $\mathrm{ad} \mathcal{S}_n$. They are characterised by the self-duality condition relative to the instanton connection $A_n$ ([recursive brane tower](#def:recursive-brane-tower)):
+For each level $n$, the $q$-harmonic $1$-forms $\alpha_{n,i}$ belong to the space $\mathcal{H}^1(\mathcal{S}_n, \mathrm{ad} \mathcal{S}_n)$ of harmonic $1$-forms on $\mathcal{S}_n$ with values in the adjoint bundle $\mathrm{ad} \mathcal{S}_n$. They are characterised by the self-duality condition relative to the :refterm[instanton]{#categorical-instanton} connection $A_n$ ([recursive brane tower](#def:recursive-brane-tower)):
 
 $$
   \alpha_{n,i} \in \mathcal{H}^1

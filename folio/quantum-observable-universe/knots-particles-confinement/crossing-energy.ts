@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:crossing-energy",
+  defines: ["crossing-energy"],
   title: "Crossing energy of a knot composite",
   tags: ["crossing", "energy", "skein", "r-matrix", "stability"],
   lean: { ref: "qou:QOU.Braiding.CrossingEnergy",
@@ -16,5 +17,6 @@ export default definition({
     "def:categorical-hamiltonian",
     "prop:nuclear-groebner-reduction",
     "prop:pairwise-interaction-decomposition",
+    "rem:r-matrix-braiding",
   ],
 });

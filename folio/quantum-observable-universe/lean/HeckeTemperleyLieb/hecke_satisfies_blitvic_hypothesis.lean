@@ -33,8 +33,8 @@ Sorry-free, no axioms beyond Mathlib's.
 
 ## References
 
-- [blitvic2012] Blitvić, *The (q,t)-Gaussian process*, J. Funct. Anal.
-  DOI:10.1016/j.jfa.2012.08.006.
+-- Ref: [blitvic2012-clt] Blitvić (2014), Two-parameter non-commutative Central Limit Theorem, Ann. Inst. H. Poincaré Probab. Statist. 50(4), 1456-1473 (arXiv:1205.4003v1), Theorem 2 eqs. (12)-(13) at t = 1 — vanishing odd moments (eq. 12) and pair-partition moments (eq. 13)
+-- Ref: [wenzl1988] Wenzl (1988), Hecke algebras of type A_n and subfactors, Invent. Math. 92(2), 349-383
 -/
 
 namespace QOU.Observations

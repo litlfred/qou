@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity",
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity",
+    ref: "qou:QOU.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity",
     validation: "not_checked",
   },
   uses: [

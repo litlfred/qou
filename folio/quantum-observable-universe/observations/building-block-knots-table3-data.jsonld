@@ -13,7 +13,7 @@
   ],
   "label": "tbl:building-block-knots-table3-data",
   "kind": "table",
-  "title": "Data table 3 from rem:building-block-knots",
+  "title": "Fundamental multi-component links, Jones polynomials, hyperbolic volumes, and particle roles",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-building-block-knots"
   ],

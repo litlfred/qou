@@ -1,11 +1,11 @@
-*Let $\mathcal{H}_q$ be the aether convolution Hopf algebra ([Frobenius–Hopf aether](#def:frobenius-hopf-aether)), filtered by iterated-integral depth:*
+*Let $\mathcal{H}_q$ be the :refterm[aether]{#aether} convolution Hopf algebra ([Frobenius–Hopf aether](#def:frobenius-hopf-aether)), filtered by iterated-integral depth:*
 
 $$
   G^{(0)}(\mathcal{H}_q) \;\subseteq\; G^{(1)}(\mathcal{H}_q)
   \;\subseteq\; G^{(2)}(\mathcal{H}_q) \;\subseteq\; \cdots.
 $$
 
-*Each filtration piece $G^{(n)}(\mathcal{H}_q)$ is a Baer-*-ring under the bar involution, and the inclusions $G^{(n)} \hookrightarrow G^{(n+1)}$ are **Baer-*-morphisms**: they send projections to projections and preserve the annihilator-generation property. Equivalently, $\mathcal{H}_q$ admits a system of orthogonal projections $\{p_n^{(i)}\}_{n,i}$ indexed by depth $n$ and intra-depth label $i$, with*
+*Each filtration piece $G^{(n)}(\mathcal{H}_q)$ is a Baer-*-ring under the :refterm[bar involution]{#bar-involution}, and the inclusions $G^{(n)} \hookrightarrow G^{(n+1)}$ are **Baer-*-morphisms**: they send projections to projections and preserve the annihilator-generation property. Equivalently, $\mathcal{H}_q$ admits a system of orthogonal projections $\{p_n^{(i)}\}_{n,i}$ indexed by depth $n$ and intra-depth label $i$, with*
 
 - *each $p_n^{(i)}$ self-adjoint under $* \colon q \mapsto q^{-1}$,*
 - *$p_n^{(i)} p_m^{(j)} = 0$ when $(n, i) \neq (m, j)$,*

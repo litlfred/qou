@@ -25,7 +25,7 @@
     "quantum-factorial",
     "frobenius-reciprocity"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.wigner_coefficient",
+  "leanRef": "qou:QOU.BraidKnot.wigner_coefficient",
   "text": "wigner-coefficient-derivation.md",
   "leanSource": "wigner-coefficient-derivation.lean",
   "provenance": "authored"

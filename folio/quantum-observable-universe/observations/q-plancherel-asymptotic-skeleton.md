@@ -36,11 +36,11 @@ $$
   \kappa_\lambda \;=\; \sum_{\square \in \lambda} c(\square),
 $$
 
-verified in exact rational arithmetic for every partition of $n = 1,\dots,9$. So this proposition is not being restated over a *new* object; it is being restated over one the corpus has had all along, with the substitution $Q = q^2$ making the identification.
+verified in exact rational arithmetic for every partition of $n = 1,\dots,9$. So this proposition is not being restated over a *new* object; it is being restated over the existing fake-degree measure, with the substitution $Q = q^2$ making the identification.
 
 **The exponent $\kappa_\lambda$ is forced, not chosen.** Substituting $Q = q^2$ into the display above leaves $q^{2n(\lambda) - \sum_\square h(\square) + n}$, which collapses to $q^{-\kappa_\lambda}$ by two identities — $\sum_\square h(\square) = n(\lambda) + n(\lambda') + n$ and $\kappa_\lambda = n(\lambda') - n(\lambda)$ — each verified independently over all partitions of $n \leq 10$ in the same probe. Without them the identity would be an agreement at $96$ sample points; with them it is a derivation.
 
-This also explains a coincidence the corpus carried without comment: the proved identity $\sum_\lambda f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda) = [n]_q!$ holds for every $n$, and $\mathbb{M}_{n,q}$ is a probability measure by construction. Those are the same theorem.
+This also explains an algebraic identity underlying the normalisation: the proved identity $\sum_\lambda f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda) = [n]_q!$ holds for every $n$, and $\mathbb{M}_{n,q}$ is a probability measure by construction. Those are the same theorem.
 
 ## The aether sits at $q > 1$, and that costs an orientation, not the theorem
 
@@ -52,7 +52,7 @@ Two published routes reach a limit-shape and fluctuation theorem for a deformed 
 
 *The Jack deformation.* Replacing symmetric-group characters by Jack characters with parameter $\alpha > 0$ ($\alpha = 1$ recovers the classical case) gives a deformed Plancherel measure whose bulk has a deterministic limit shape and Gaussian fluctuations \cite[§1.1--§1.2]{dolega-feray2014}, and the construction extends to a general measure $P^\chi$ attached to a family of characters on partitions \cite[§1.4--§1.7]{dolega-sniady2018}. The tool that makes the argument run is that the structure constants of Jack characters are polynomial in the deformation parameter \cite[§1.5, §4]{dolega-feray2014}. The Jack parameter is a different deformation from $q$, so this is a template, not a proof: a $q$-analogue along this route would first need a polynomiality or degree bound on the structure constants of the characters that define $\mathbb{M}_{n,q}$.
 
-*Approximate factorization.* Biane proves concentration for any normalized positive-definite function $\psi$ on the symmetric group whose values on a permutation $\rho$ of support size $l$ are bounded by $c_l N^{-l/2}$ and approximately factorize on disjointly supported permutations: the induced measure on Young diagrams concentrates, and character values satisfy $|\chi^\lambda(\rho) - \psi(\rho)| \le K(\delta + N^{-1})^{1/4} N^{-l/2}$ \cite[Def. 1.3, Thms 1--2]{biane2000}. Here $N$ is the size of the symmetric group, written $q$ in the source; it is unrelated to the deformation parameter $q$ of this block. Using this route would require exhibiting $\mathbb{M}_{n,q}$ as the measure of such a $\psi$ and checking both bounds, which has not been done.
+*Approximate factorization.* Biane proves concentration for any normalized positive-definite function $\psi$ on the symmetric group whose values on a permutation $\rho$ of support size $l$ are bounded by $c_l N^{-l/2}$ and approximately factorize on disjointly supported permutations: the induced measure on Young diagrams concentrates, and character values satisfy $|\chi^\lambda(\rho) - \psi(\rho)| \le K(\delta + N^{-1})^{1/4} N^{-l/2}$ \cite[Def. 1.3, Thms 1--2]{biane2000}. Here $N$ is the size of the symmetric group, written $q$ in the source; it is unrelated to the aether parameter $q$. Using this route would require exhibiting $\mathbb{M}_{n,q}$ as the measure of such a $\psi$ and checking both bounds, which has not been done.
 
 ## What is still open
 

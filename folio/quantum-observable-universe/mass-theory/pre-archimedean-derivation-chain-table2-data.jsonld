@@ -13,7 +13,7 @@
   ],
   "label": "tbl:pre-archimedean-derivation-chain-table2-data",
   "kind": "table",
-  "title": "Table 2 from prose:pre-archimedean-derivation-chain",
+  "title": "Finite-slice $H_{n_0}(q)$ avatars of two-categorical holonomy data in the pre-archimedean chain",
   "uses": [
     "papers/quantum-observable-universe/blocks/prose-pre-archimedean-derivation-chain"
   ],

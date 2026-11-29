@@ -19,7 +19,8 @@
     "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian",
     "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",
-    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical"
+    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical",
+    "papers/quantum-observable-universe/blocks/rem-skein-crossing-asymmetry"
   ],
   "tags": [
     "lagrangian",
@@ -29,6 +30,9 @@
     "coulomb",
     "strong-force",
     "pauli"
+  ],
+  "defines": [
+    "skein-binding-lagrangian"
   ],
   "leanRef": "qou:QOU.Braiding.SkeinBindingLagrangian",
   "text": "skein-binding-lagrangian.md",

@@ -22,7 +22,7 @@
     "quantum-group",
     "braid-group"
   ],
-  "leanRef": "qou:BraidKnotOctonion.ColourRelabel.swap01_eps_proportional_iff",
+  "leanRef": "qou:QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff",
   "text": "colour-relabel-singlet.md",
   "provenance": "authored"
 }

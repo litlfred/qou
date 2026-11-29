@@ -39,3 +39,4 @@ Library entries whose PDF is held there (their derived KG, sections and structur
 - `library/arxiv-2501.03260v1/2501.03260v1.pdf`
 - `library/arxiv-cond-mat-0404617v2/cond-mat-0404617v2.pdf`
 - `library/arxiv-math-0103228v2/0103228v2.pdf`
+- `uploads/leitner2005-thesis/leitner2005-thesis.pdf` (the author's dissertation, ingested 2026-11-28 as `library/leitner2005-thesis/`; gitignored here, sha256 `26365162cfb7f939648e38ce1e3d7d33e0e11f3f10718355e42afb891d34eb12`; not yet copied to qou-private)

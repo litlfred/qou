@@ -1,6 +1,5 @@
-This remark records the $\mathbb{Z}/2\mathbb{Z}$ bar-grading induced by the
-[bar-involution](#def:bar-involution): the bar-grading subring/module structure,
-with proofs.
+The $\mathbb{Z}/2\mathbb{Z}$ bar-grading induced by the
+[bar-involution](#def:bar-involution) endows $R$ with the following subring and projection identities.
 
 ## Proofs
 
@@ -54,14 +53,14 @@ The results split into three sections by structural prerequisite.
 
 ### Projection theorems (require $R$ to be a field)
 
-**Proposition.** $\overline{x^{-1}} = (\overline x)^{-1}$ over a field.
-*Proof.* If $x = 0$: both sides are $0$ (from $\overline 0 = 0$ + $0^{-1} = 0$ convention). If $x \neq 0$: $\overline x \neq 0$ (bar is injective by involutivity), and $\overline x \cdot \overline{x^{-1}} = \overline{x \cdot x^{-1}} = \overline 1 = 1$, hence $\overline{x^{-1}} = (\overline x)^{-1}$. $\square$
+**Proposition.** $\overline{x^{-1}} = (\overline x)^{-1}$ for $x \in R^\times$ over a field.
+*Proof.* Since $x \neq 0$ and the bar involution is injective, $\overline x \neq 0$; moreover $\overline x \cdot \overline{x^{-1}} = \overline{x \cdot x^{-1}} = \overline 1 = 1$, hence $\overline{x^{-1}} = (\overline x)^{-1}$. $\square$
 
 **Proposition.** $\overline{1/2} = 1/2$ over a field.
 *Proof.* $\overline{1/2} = \overline{1 \cdot 2^{-1}} = \overline 1 \cdot (\overline 2)^{-1} = 1 \cdot 2^{-1} = 1/2$, using $\overline{x^{-1}} = (\overline x)^{-1}$ and $\overline 2 = 2$. $\square$
 
 **Proposition.** Every integer scalar is bar-symmetric.
-*Proof.* For $n = \mathrm{ofNat}\, k$: use $\overline k = k$. For $n = \mathrm{negSucc}\, k = -(k+1)$: $\overline{-(k+1)} = -\overline{k+1} = -(k+1)$, since bar commutes with negation and fixes natural-number scalars. $\square$
+*Proof.* For $n \ge 0$, $\overline n = n$ holds by the natural-number case above; for $n = -(k+1) < 0$, $\overline{-(k+1)} = -\overline{k+1} = -(k+1)$ since the bar involution commutes with negation and fixes natural-number scalars. $\square$
 
 **Proposition.** If $x$ is bar-symmetric, $P_{\mathrm{avg}}(x) = x$.
 *Proof.* $P_{\mathrm{avg}}(x) = (x + \overline x)/2 = (x + x)/2 = x$. $\square$
@@ -79,7 +78,7 @@ The results split into three sections by structural prerequisite.
 *Proof.* $x^{2n}$ is bar-symmetric (above); apply the bar-symmetric case of $P_{\mathrm{avg}}$. $\square$
 
 **Theorem.** For bar-anti-sym $x$: $P_{\mathrm{avg}}(x^{2n+1}) = 0$.
-*Proof.* $x^{2n+1}$ is bar-anti-sym (above); apply the bar-anti-symmetric case of $P_{\mathrm{avg}}$. **This is "the framework projects away odd-power components" at the formal level.** $\square$
+*Proof.* $x^{2n+1}$ is bar-anti-sym (above); apply the bar-anti-symmetric case of $P_{\mathrm{avg}}$. Thus $P_{\mathrm{avg}}$ annihilates all odd powers of a bar-anti-symmetric element. $\square$
 
 **Theorem.** $P_{\mathrm{avg}}(x)$ is bar-symmetric for every $x$.
 *Proof.* $\overline{P_{\mathrm{avg}}(x)} = \overline{(x + \overline x)/2} = \overline{x + \overline x} \cdot \overline{1/2} = (\overline x + x) \cdot (1/2) = P_{\mathrm{avg}}(x)$, using $\overline{1/2} = 1/2$. $\square$

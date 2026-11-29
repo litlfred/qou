@@ -4,7 +4,7 @@ For a homogeneous gas exhibiting uniform $q$ throughout $U$, all fibres are stri
 $$
   V_q(U) = |U| \cdot \mathrm{Vol}(S^3_q),
 $$
-where $|U|$ is the number of brane points in $U$. The term
+where $|U|$ is the number of :refterm[brane]{#brane} points in $U$. The term
 $$
   \mathrm{Vol}(S^3_q) = \pi^2 \cdot [2]_q = \pi^2(q + q^{-1})
 $$

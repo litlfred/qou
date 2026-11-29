@@ -27,7 +27,7 @@
     "bound-state",
     "alpha-em"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.force_carrier_intertwining_correspondence",
+  "leanRef": "qou:QOU.BraidKnot.force_carrier_intertwining_correspondence",
   "text": "force-carrier-intertwining-correspondence.md",
   "leanSource": "force-carrier-intertwining-correspondence.lean",
   "provenance": "authored"

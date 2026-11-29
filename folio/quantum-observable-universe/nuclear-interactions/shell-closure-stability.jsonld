@@ -15,7 +15,9 @@
   "kind": "proposition",
   "title": "Shell closure stability: categorical shell closures are local terminal objects",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-dressed-particle"
+    "papers/quantum-observable-universe/blocks/def-dressed-particle",
+    "papers/quantum-observable-universe/blocks/prop-confinement-topological",
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp"
   ],
   "tags": [
     "stability",
@@ -24,7 +26,7 @@
     "frobenius-stability",
     "multi-operator-binding"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ShellClosureStability",
+  "leanRef": "qou:QOU.BraidKnot.shell_closure_terminality",
   "text": "shell-closure-stability.md",
   "provenance": "authored"
 }

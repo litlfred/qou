@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-formula-validation-table3-data",
   "kind": "table",
-  "title": "Data table 3 from rem:mass-formula-validation",
+  "title": "Predicted versus experimental $\\beta$-decay $Q$-values for free neutron and tritium decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-formula-validation"
   ],

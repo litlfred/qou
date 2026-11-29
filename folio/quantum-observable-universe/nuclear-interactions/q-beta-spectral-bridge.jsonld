@@ -30,7 +30,7 @@
     "beta-decay",
     "prediction"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.q_beta_spectral_bridge",
+  "leanRef": "qou:QOU.Interactions.q_beta_spectral_bridge",
   "text": "q-beta-spectral-bridge.md",
   "leanSource": "q-beta-spectral-bridge.lean",
   "provenance": "authored"

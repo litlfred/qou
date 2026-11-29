@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Restricted-product surreal valuations: local $\\varepsilon_v$ orders across places",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-adelic-reeb-restricted-product"
+    "papers/quantum-observable-universe/blocks/prop-adelic-reeb-restricted-product",
+    "papers/quantum-observable-universe/blocks/def-q-from-epsilon"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-adelic-reeb-restricted-product",
   "cites": [

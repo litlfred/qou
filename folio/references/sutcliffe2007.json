@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sutcliffe2007",
+  "library": {
+    "docId": "arxiv-0705.1468v1",
+    "dir": "library/arxiv-0705.1468v1",
+    "pdf": "library/arxiv-0705.1468v1/0705.1468v1.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 6,
+    "arxiv": "0705.1468v1"
+  },
+  "type": "article-journal",
+  "title": "Knots in the Skyrme-Faddeev model",
+  "author": [
+    {
+      "family": "Sutcliffe",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+  "volume": "463",
+  "issue": "2087",
+  "page": "3001-3020",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.2007.0038",
+  "URL": "https://doi.org/10.1098/rspa.2007.0038",
+  "note": "arXiv:0705.1468 [hep-th]. Crossref-verified DOI 10.1098/rspa.2007.0038. Held at library/arxiv-0705.1468v1/. Rated supporting in the bean qou-jl8h library relevance triage (Skyrme-Faddeev Hopf solitons up to charge 16 (knotted solitons); background for knots-as-particles)."
+}

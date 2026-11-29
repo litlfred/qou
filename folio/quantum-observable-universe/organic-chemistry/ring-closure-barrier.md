@@ -1,4 +1,4 @@
-Closing a molecular Hopf chain into a ring is a **topological phase transition**: pairwise Hopf links are replaced by a single threading link $T(2,N)$. The energy barrier arises from reorganising the binding topology.
+Closing a :refterm[molecular Hopf chain]{#molecular-hopf-chain} into a ring is a **topological phase transition**: pairwise Hopf links are replaced by a single :refterm[threading link]{#threading-link} $T(2,N)$. The energy barrier arises from reorganising the binding topology.
 
 **Statement.**
 Let $\mathcal{C}_N$ be a molecular Hopf chain, and $\mathcal{R}_N$ the threaded ring. The crossing energies are:
@@ -16,7 +16,7 @@ $$
   \quad (\text{for even } N).
 $$
 
-For $N = 6$, the ring has lower crossing energy than the chain.
+For $N = 6$, the ring has lower :refterm[crossing energy]{#crossing-energy} than the chain.
 
 **The barrier: topological reorganisation.**
 The transition $\mathcal{C}_N \to \mathcal{R}_N$ requires a discontinuous change in topology. $N - 1$ separate Hopf links are replaced by a single threading link $T(2,N)$. 

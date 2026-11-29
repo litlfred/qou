@@ -6,7 +6,7 @@ Existence is immediate: $\mu$ and $\int_A$ are part of the quantum-
 universe data, so the composite $\int_A \circ \mu$ is a morphism in
 $\mathbf{C}$ by composition.
 
-Non-degeneracy is where the provenance matters. A quantum universe is
+Non-degeneracy is where the provenance matters. A :refterm[quantum universe]{#quantum-universe} is
 **not** rigid — $\mathbf{C}$ carries no duality functor, so there is no
 ambient $A^\vee$ to map into and no ambient snake identities to invoke.
 What plays that role is supplied by axiom 2 on $A$ alone: the
@@ -21,4 +21,4 @@ The pairing is therefore non-degenerate **because the
 Frobenius–Hopf data says so**, and the self-duality $A \cong A^\vee$ is a
 conclusion about $A$ rather than an instance of a duality every object
 enjoys. Rigidity is imposed one level up, on a
-quantum observable universe (Chapter 2).
+:refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universes](#chap:qou)).

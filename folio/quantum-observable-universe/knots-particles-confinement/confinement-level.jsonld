@@ -14,12 +14,18 @@
   "label": "def:confinement-level",
   "kind": "definition",
   "title": "Confinement level via shadow-price filtration",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
   "tags": [
     "confinement",
     "filtration",
     "shadow-price",
     "subalgebra",
     "knot-operator"
+  ],
+  "defines": [
+    "confinement-level"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.ConfinementLevel",
   "text": "confinement-level.md",

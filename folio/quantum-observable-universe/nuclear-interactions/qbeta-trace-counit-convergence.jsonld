@@ -25,7 +25,7 @@
     "per-braid-mass-tower",
     "conjecture"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.QBetaConvergence.QBetaTraceCounitConvergence",
+  "leanRef": "qou:QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence",
   "text": "qbeta-trace-counit-convergence.md",
   "leanSource": "qbeta-trace-counit-convergence.lean",
   "provenance": "authored"

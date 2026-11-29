@@ -1,4 +1,4 @@
-The aether parameter $q(p)$ is conjectured to evolve by the **$q$-harmonic-map heat flow**:
+The :refterm[aether parameter]{#aether-parameter} $q(p)$ is conjectured to evolve by the **$q$-harmonic-map heat flow**:
 
 $$
   \partial_t\, q \;=\; -\,\Delta_q\, q,

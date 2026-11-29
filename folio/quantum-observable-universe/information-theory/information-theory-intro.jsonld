@@ -13,6 +13,9 @@
   ],
   "label": "sec:info-theory-intro",
   "kind": "prose",
+  "cites": [
+    "references/rucker2012"
+  ],
   "text": "information-theory-intro.md",
   "meta": {
     "position": "opening"

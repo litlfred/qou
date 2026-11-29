@@ -13,7 +13,7 @@
   ],
   "label": "tbl:polynomial-bar-involution-table-data",
   "kind": "table",
-  "title": "Data table from prop:polynomial-bar-involution",
+  "title": "Algebraic identities of the polynomial bar involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution"
   ],

@@ -1,4 +1,4 @@
-*For any partition $\lambda \vdash k$ and aether parameter $q > 1$,
+*For any partition $\lambda \vdash k$ and :refterm[aether parameter]{#aether-parameter} $q > 1$,
 the Frobenius character of the figure-eight braid
 $4_1 = \sigma_0\sigma_1^{-1}\sigma_0^{-1}\sigma_1$ in the irreducible
 representation $\rho_\lambda$ of $H_k(R, q)$ is determined by three

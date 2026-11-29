@@ -2,8 +2,9 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:classical-riemann-zeta",
+  defines: ["classical-riemann-zeta"],
   title: "Classical Riemann zeta function as adelic limit",
-  lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.ClassicalRiemannZeta",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta",
     validation: "not_checked",
   },
   uses: ["def:classical-limit-functor"],

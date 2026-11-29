@@ -93,7 +93,7 @@ where `ℏ_q = 1 - 1/q` is the quantum Planck constant. -/
 
     This is the central equation of the QOU mass derivation.
     Ref: Manuscript Conjecture 4.25. -/
--- Ref: [kronheimer2004] Kronheimer & Mrowka, "Witten's conjecture and Property P," arXiv:math/0311489
+-- Ref: [leitner2026] Conjecture 4.25 (CAL-2 muon-to-electron topological mass calibration; [kronheimer2004] Property P was miscited here)
 theorem skein_mass_residue (q : ℝ) (_hq : q > 1) :
     let h_q := quantum_planck q
     h_q ≠ 0 →
@@ -236,7 +236,7 @@ theorem derived_q_gt_one :
         → |derived_q - 1.1097| < 0.001
 
     Knot Atlas: <http://katlas.org/wiki/4_1> -/
--- Ref: [kronheimer2004] https://doi.org/10.2140/gt.2004.8.295 — Topological mass conjecture
+-- Ref: [leitner2026] Conjecture 4.25 (CAL-2 muon-to-electron topological mass calibration; [kronheimer2004] Property P was miscited here)
 theorem full_derivation_chain :
     let vol := figureEightEntry.volume.value
     let ratio := experimental_mu_e_ratio

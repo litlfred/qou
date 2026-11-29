@@ -1,4 +1,4 @@
-Every braid move acts on the three sectors of the categorical action $\mathfrak{S}_q = \mathfrak{S}_q^{\mathrm{grav}} + \mathfrak{S}_q^{\mathrm{gauge}} + \mathfrak{S}_q^{\mathrm{matter}}$ ([canonical action](#prop:qou-canonical-action)). For a nucleus $\mathcal{N}(Z, N)$ evaluated at the braid representative $\beta \in B_A$,
+Every braid move acts on the three sectors of the :refterm[categorical action]{#categorical-action} $\mathfrak{S}_q = \mathfrak{S}_q^{\mathrm{grav}} + \mathfrak{S}_q^{\mathrm{gauge}} + \mathfrak{S}_q^{\mathrm{matter}}$ ([canonical action](#prop:qou-canonical-action)). For a :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ evaluated at the braid representative $\beta \in B_A$,
 
 $$
   \mathfrak{S}_q[\beta]

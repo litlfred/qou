@@ -1,0 +1,59 @@
+where the 3 x 3 matrices M (resp. N) represent u (resp. v) in the old base.
+We have the first essential simplification of (14):
+
+Lemma 2.2. Let w be a non degenerate invariant 2-form on S° x S°. Then, w,
+v= $dw satisfy (Q) if and only if there exists a cyclic co-frame (e1, €2, €3, fi, f2, f3)
+such that
+
+w=rAre1 A fi trA2€2 A fa tAze3 A fs (16)
+where Vi = 1,2,3, i € R*.
+
+Proof. Starting from (14), we calculate wAwAw. The 2-form w is non degenerate
+if and only if
+‘ACB + detC 40 (17)
+
+Then, we calculate ~ = adu using the relations (iii), in the definition of a
+cyclic co-frame. We find that w A ~ = 0 is equivalent to ‘AC = CB = 0.
+Reintroducing these equations in (17), we get det C = 0, ie. C is nonsingular,
+andso A= B=0.
+
+Secondly, we can always suppose that C is diagonal. Indeed, we write C' as
+the product of a symmetric matrix S' and an orthogonal matrix O € SO(3). We
+diagonalize S: there exists an orthogonal matrix P such that S = ‘PDP where
+D is diagonal. Thus C = ‘PD(PO) and by (15), w can always be written in
+the form (16) where D = diag(A1, A2, A3). Oo
+
+This is a key lemma that will constitute the base of our next calculations.
+
+Lemma 2.3. Let w be the invariant 2-form given by (16) in a cyclic co-frame.
+Then, w, y = zdu define an SU(3) structure on S° x S° if and only if:
+
+(i) (M1 — Ao — 03) (—Ar + Av — Ag)(— At — Ag + AZ)(At + AQ + As) <0
+
+(ii) A1A2A3 > 0
+
+Proof. The first condition is simply (8). Indeed,
+3W = Ar (E23 A fi — e1 A fa3) + A2(es1 A fo — €2 A fai) + As (e12 A f3 — 3 A fiz)
+and we calculate
+
+817 (a) = AE FAS + AS — DAZAZ — 2A3.43 — 27.3) @ vol? (18)
+
+where vol = e123 A fi23. Now, the polynomial of degree 4 on the \; in (8)
+factors into (i) of lemma [2.3]
+
+The second condition comes from the positivity of the metric. Note that
+the product A1A2A3. = detC is independent on the choice of the co-frame
+(e1, €2, 3, fi, fo, f3), the determinant of the matrices M, N, in (15), being
+equal to 1. First, we compute the almost complex structure in the dual frame
+(X1, X2, X3, Vi, Yo, Y3):
+
+IX; =aiXi+BiYi, JY =—B:Xi— aiY; (19)
+
+where
+
+: 2
+a = (A? — Naa - Niv2) and A= ~ Zin rin2
+
+ale
+
+11

@@ -35,7 +35,7 @@
     "kernel-invariant",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.BarEvenKernelTypeclass.BarEvenKernel",
+  "leanRef": "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel",
   "text": "q-beta-bar-even-kernel-typeclass.md",
   "leanSource": "q-beta-bar-even-kernel-typeclass.lean",
   "provenance": "authored"

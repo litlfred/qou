@@ -1,1 +1,1 @@
-When $G = C_5$ and $q = 1$, the transform degenerates to the classical discrete Fourier transform on $\mathbb{Z}/5$. Fourier decomposition separates spectral components, rendering collision invisible and securing the smoothness of the Briggs--Klein chart on Bring's surface.
+When $G = C_5$ and $q = 1$, the transform degenerates to the classical discrete Fourier transform on $\mathbb{Z}/5$. Fourier decomposition separates spectral components, rendering collision invisible and securing the smoothness of the Briggs--Klein chart on :refterm[Bring's surface]{#brings-surface}.

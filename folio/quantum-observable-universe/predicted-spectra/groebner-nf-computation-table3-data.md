@@ -1,4 +1,4 @@
-| Nucleus | $A$ | $F_{\mathrm{Pauli}}^{(A)}$ | Magic? |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $F_{\mathrm{Pauli}}^{(A)}$ | Magic? |
 |:---:|:---:|:---:|:---:|
 | ${}^4\mathrm{He}$ | $4$ | $0.812$ | $\star\star$ doubly magic |
 | ${}^5\mathrm{He}$ | $5$ | $0.638$ | |

@@ -32,7 +32,7 @@
   "defines": [
     "cemetery-group"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.CemeteryGroup",
+  "leanRef": "qou:QOU.BraidKnot.CemeteryGroup",
   "text": "cemetery-group.md",
   "leanSource": "cemetery-group.lean",
   "provenance": "authored"

@@ -1,6 +1,6 @@
 By the [MI--SW abelianisation](#prop:mi-sw-abelianisation), the $n$-th prolonged
 Seiberg--Witten differential $\lambda_{\mathrm{SW}}^{(n)}$ is the Cartan
-component of the abelianised connection on the exceptional divisor
+component of the abelianised connection on the :refterm[exceptional divisor]{#exceptional-divisor}
 $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$. As a connection $1$-form on a
 genus-zero curve it is meromorphic, with poles confined to the branch points
 $z_c$ (the only points where the prolonged connection degenerates).

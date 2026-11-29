@@ -22,7 +22,7 @@ $$
   \frac{V_S(T(2,5))}{V_S(T(2,3))} = \frac{9}{5}.
 $$
 
-The squaring exponent $n_q = 2$ reflects the meson's two-body composite
+The squaring exponent $n_q = 2$ reflects the :refterm[meson]{#categorical-meson}'s two-body composite
 structure: each quark constituent contributes one factor of the Seifert
 volume ratio to the geometric part of the mass formula.  A power scan
 over exponents $1$, $2$, $3$ is consistent with that reading, giving

@@ -4,10 +4,11 @@ export default proposition({
   label: "prop:shell-closure-stability",
   title:
     "Shell closure stability: categorical shell closures are local terminal objects",
-  lean: { ref: "qou:QOU.BraidsAndKnots.ShellClosureStability",
-    validation: "not_checked",
+  lean: {
+    ref: "qou:QOU.BraidKnot.shell_closure_terminality",
+    validation: "leanok",
   },
-  uses: ["def:dressed-particle"],
+  uses: ["def:dressed-particle", "prop:confinement-topological", "prop:confinement-sdp"],
   computation: {
     engine: "mpmath",
     script: "computations/sigma_f_electron_shell_chain.py",
@@ -23,9 +24,23 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body:
+        "Formalisation & QA drain (`12zf`, `qou-s028`): removed the vacuous " +
+        "`isOneStepDressing D D` instance and replaced the self-assuming " +
+        "`ShellClosureMonotone` projection in " +
+        "`QOU/BraidsAndKnots/ShellClosureStability.lean` with an explicit " +
+        "dual-lift shadow-price witness (`σ_F = n_target · u₀*`, `0 ≤ n_target`, " +
+        "`u0Prev ≤ u0Next`), adding ordered-group block-domination lemmas " +
+        "(`dualLift_zero_multiplier_iff`, `dualLift_positive_multiplier_tightens`), " +
+        "marginal-peak compatibility (`marginalPeak_compatible_with_monotone`), " +
+        "and the multi-block energetic barrier (`shell_closure_terminality_barrier`).",
+    },
+    {
       kind: "caveat",
       date: "2026-11-24",
-      body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` (`shellClosureMonotone_always`) shows `local instance : LE R_q := ⟨fun _ _ => True⟩` makes `ShellClosureMonotone` hold trivially for all `(D_prev, D, q)`.",
+      body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` (`shellClosureMonotone_always`) shows `local instance : LE R_q := ⟨fun _ _ => True⟩` makes `ShellClosureMonotone` hold trivially for all `(D_prev, D, q)`. Fixed 2026-09-02 (`ℝ`-valued `sigma`) and 2026-11-28 (dual-lift factorisation).",
       see: "docs/audits/2026-08-30-context-classes-hand-adjudicated.lean",
     },
   ],

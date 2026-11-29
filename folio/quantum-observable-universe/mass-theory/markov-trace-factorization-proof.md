@@ -48,7 +48,7 @@ $z = \sqrt q/(q+1)$ rather than the canonical Markov parameter $z = q^3/(q^2+1)$
 $z(q_0) \approx 0.61269$). The ratio column is independent of the choice of
 $z$, because the factorization is an algebraic identity in $z$.
 
-| Nucleus | $A$ | $\binom{A}{2}$ | $\prod_i \hat{V}_i$ | Direct trace | Ratio |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\binom{A}{2}$ | $\prod_i \hat{V}_i$ | Direct trace | Ratio |
 |---------|-----|:-:|------|------|:-----:|
 | ${}^{2}\mathrm{H}$ | 2 | 1 | $0.49932008$ | $0.49932008$ | $1$ |
 | ${}^{3}\mathrm{H}$ | 3 | 3 | $0.65630083$ | $0.65630083$ | $1$ |

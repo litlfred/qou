@@ -6,6 +6,8 @@ export default prose({
     "rem:golden-ratio-degeneration",
     "sec:confinement-selection-intro",
     "prop:nuclear-chamber-groebner-basis",
+    "conj:borromean-quark",
+    "def:crossing-energy",
   ],
   meta: { position: "opening" },
   cites: [

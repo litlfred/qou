@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) with differential calculus $\Omega^1(A)$. The **higher differential forms** are the graded $A$-bimodule:
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) with differential calculus $\Omega^1(A)$. The **:defterm[higher differential forms]{#higher-forms}** are the graded $A$-bimodule:
 
 $$
   \Omega^k(A) =  \bigwedge\nolimits_A^k \Omega^1(A), \qquad k = 0, 1, 2, \ldots

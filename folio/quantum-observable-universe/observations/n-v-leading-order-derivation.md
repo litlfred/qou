@@ -11,7 +11,7 @@ $$
 
 *Assume (i) the Markov-trace-residual rescaling factor is $|S_5| = 120$, which is the content of [S_5 action on H_n(q) at the electroweak slice](n-v-bring-action.md), and (ii) the depth is $90$ generations, which is the content of [Brane-tower depth from m_e to v equals 90](n-v-tower-depth-ninety.md). Combining these yields the bridge identity $v/m_e = 40 \cdot q_0^{90}$. Substituting into $N_v = 3v/m_e$ gives $N_v = 120 \cdot q_0^{90}$.*
 
-*The step from (i) and (ii) to the displayed form is arithmetic and holds as stated. **Neither premise is established**: both are conjectures this block declares in its own `uses[]`, and the depth-$90$ input is tracked as open. The section is therefore a conditional derivation, not a proof, and carries no $\square$.*
+*The step from (i) and (ii) to the displayed form is arithmetic and holds as stated. **Neither premise is established**: both inputs remain open conjectures. The section is therefore a conditional derivation, not a proof, and carries no $\square$.*
 
 ## Sub-leading correction
 

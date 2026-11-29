@@ -9,10 +9,10 @@ the quark's own knot type.
 
 | Particle | Knot / link | Antiparticle | Knot / link |
 |----------|------|-------------|------|
-| Neutrino $\nu$ | $T_{1,0}$ | $\nu^{\sigma}$ | $T_{1,0}^{\sigma} = T_{1,0}$ |
-| Electron $e^-$ | $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) | Positron $e^+$ | $T(2,2)^{\sigma}$ (alt. $T_{2,3}^{\sigma}$) |
+| :refterm[Neutrino]{#neutrino-knot} $\nu$ | $T_{1,0}$ | $\nu^{\sigma}$ | $T_{1,0}^{\sigma} = T_{1,0}$ |
+| :refterm[Electron]{#electron-knot} $e^-$ | $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) | :refterm[Positron]{#positron-knot} $e^+$ | $T(2,2)^{\sigma}$ (alt. $T_{2,3}^{\sigma}$) |
 | Up quark $\mathfrak{u}$ (partner) | $T_{2,3}$ | $\mathfrak{u}^{\sigma}$ | $T_{2,3}^{\sigma}$ |
-| Down quark $\mathfrak{d}$ (partner) | $T_{2,3}^{\sigma}$ | $\mathfrak{d}^{\sigma}$ | $T_{2,3}$ |
+| :refterm[Down quark]{#down-quark} $\mathfrak{d}$ (partner) | $T_{2,3}^{\sigma}$ | $\mathfrak{d}^{\sigma}$ | $T_{2,3}$ |
 | Charm quark $\mathfrak{c}$ (partner) | $T_{2,5}$ | $\mathfrak{c}^{\sigma}$ | $T_{2,5}^{\sigma}$ |
 | Strange quark $\mathfrak{s}$ (partner) | $T_{2,5}^{\sigma}$ | $\mathfrak{s}^{\sigma}$ | $T_{2,5}$ |
 | Bottom quark $\mathfrak{b}$ (partner) | $T_{2,7}^{\sigma}$ | $\mathfrak{b}^{\sigma}$ | $T_{2,7}$ |

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:feynman-qou-dictionary-table-data",
   "kind": "table",
-  "title": "Data table from rem:feynman-qou-dictionary",
+  "title": "Dictionary between Feynman path-integral functionals and categorical Hecke–Markov traces",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-feynman-qou-dictionary"
   ],

@@ -1,10 +1,10 @@
 Let $\mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a
-[hadron](#def:hadron) at a brane point $p$
+[hadron](#def:hadron) at a :refterm[brane]{#brane} point $p$
 ([localized hadron](#def:localized-hadron)), and let $\mathcal{S}_p$ be the
 exceptional divisor at $p$
 ([exceptional divisor](#def:exceptional-divisor)).
 
-A **categorical transfer matrix** for $\mathfrak{H}_p$ is the equivalence
+A **:defterm[categorical transfer matrix]{#categorical-transfer-matrix}** for $\mathfrak{H}_p$ is the equivalence
 class
 
 $$

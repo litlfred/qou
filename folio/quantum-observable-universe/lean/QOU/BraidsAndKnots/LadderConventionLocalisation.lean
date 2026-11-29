@@ -51,7 +51,7 @@ noncomputable def ckTail (q : ℝ) : ℝ :=
     supplies the mirror-covariant `alpha_D − h²/4`. Every other input is
     convention-blind. -/
 noncomputable def Q_beta_categorical_ofPhase (φ q m_e : ℝ) : ℝ :=
-  Q_beta_form_A q m_e * Real.cos (φ - hoefsmitB q * (hbarQ' q) ^ 2 / 2) * ckTail q
+  Q_beta_form_A q m_e * Real.cos (φ - hoefsmitB q * (hbarQ q) ^ 2 / 2) * ckTail q
 
 /-- **The Markov-parameter convention enters the categorical ladder only through
     the N=1 eigenphase.** `Q_beta_categorical` is exactly the `φ = alpha q`
@@ -68,9 +68,9 @@ theorem Q_beta_categorical_eq_ofPhase (q m_e : ℝ) :
     the division-free cross-multiplied form. -/
 theorem Q_beta_categorical_ofPhase_tail_common (φ₁ φ₂ q m_e : ℝ) :
     Q_beta_categorical_ofPhase φ₁ q m_e
-        * Real.cos (φ₂ - hoefsmitB q * (hbarQ' q) ^ 2 / 2)
+        * Real.cos (φ₂ - hoefsmitB q * (hbarQ q) ^ 2 / 2)
       = Q_beta_categorical_ofPhase φ₂ q m_e
-        * Real.cos (φ₁ - hoefsmitB q * (hbarQ' q) ^ 2 / 2) := by
+        * Real.cos (φ₁ - hoefsmitB q * (hbarQ q) ^ 2 / 2) := by
   unfold Q_beta_categorical_ofPhase
   ring
 
@@ -217,7 +217,7 @@ theorem hoefsmitB_sq_eq_bracketThree_div_bracketTwo_sq (q : ℝ) (hq : q ≠ 0) 
     parameter. `N2_factor = 1 − ([3]_q/[2]_q²)·ℏ_q⁴`, with the coupling supplied
     by the forced D weights rather than assumed. -/
 theorem N2_factor_eq_bracketRatio (q : ℝ) (hq : q ≠ 0) :
-    N2_factor q = 1 - ((q ^ 2 + 1 + (q ^ 2)⁻¹) / (q + q⁻¹) ^ 2) * (hbarQ' q) ^ 4 := by
+    N2_factor q = 1 - ((q ^ 2 + 1 + (q ^ 2)⁻¹) / (q + q⁻¹) ^ 2) * (hbarQ q) ^ 4 := by
   unfold N2_factor
   rw [hoefsmitB_sq_eq_bracketThree_div_bracketTwo_sq q hq]
 

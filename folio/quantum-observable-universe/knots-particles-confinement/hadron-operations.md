@@ -1,6 +1,6 @@
 The braiding and Hopf link structure of $\mathbf{C}$ induce natural operations on the symmetric product $\mathrm{Sym}^n(K)$.
 
-**Braiding.** The braiding $\beta_{K_i, K_j}$ permutes constituent knots within a hadron. Because $\mathrm{Sym}^n$ quotients by the symmetric group action, this descends to an involution.
+**Braiding.** The braiding $\beta_{K_i, K_j}$ permutes constituent knots within a :refterm[hadron]{#hadron}. Because $\mathrm{Sym}^n$ quotients by the symmetric group action, this descends to an involution.
 
 **Hopf linking.** Two knots link via the Hopf link $\mathcal{L}_{\mathrm{Hopf}}$. The linking operation replaces two constituents with a linked pair. The inverse decomposes a linked pair when the linking number is trivial.
 
