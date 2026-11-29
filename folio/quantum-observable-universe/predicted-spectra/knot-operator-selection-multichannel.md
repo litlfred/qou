@@ -21,9 +21,9 @@ All channels fire simultaneously. Two incoming photons can:
 
 * change polarisation (trivial operator, no pair created),
 * exchange a gluon ($T_{2,2}$, Hopf link),
-* pass through the trefoil operator $T_{2,3}$; under the electron ruling ([electron](#def:electron-knot)) the $e^-e^+$ pair is read from the $\sigma_0\sigma_1\sigma_0$ coefficient ([Breit--Wheeler pair production](#def:breit-wheeler-pair-production)), not from this channel,
-* pass through the cinquefoil operator $T_{2,5}$, suppressed by higher crossing energy; the muon word is not ruled, so this is not yet a $\mu^-\mu^+$ channel.
+* pass through the trefoil operator $T_{2,3}$; under the three-strand electron assignment ([electron](#def:electron-knot)) the $e^-e^+$ pair is read from the $\sigma_0\sigma_1\sigma_0$ coefficient ([Breit--Wheeler pair production](#def:breit-wheeler-pair-production)), not from this channel,
+* pass through the cinquefoil operator $T_{2,5}$, suppressed by higher crossing energy; the muon braid assignment on this channel remains open, so this is not established as a $\mu^-\mu^+$ channel.
 
 These events occur in a single interaction. The quantum dimension $d_\lambda(q)$ weights each channel. The branching ratios depend entirely on $q$ and the incoming photon polarisation content $\varphi_0, \varphi_1$.
 
-Experiments detect the dominant channel, which carries the largest weight. The subdominant channels contribute to radiative corrections, vacuum polarisation, and the running of coupling constants. The elastic channel ($T_{1,0}$) is always present: photon--photon scattering without pair creation is the leading process, and pair creation is a threshold-activated subdominant channel.
+Experiments detect the dominant channel, which carries the largest weight. Which channel that is depends on $q$; it is decided at the comparison with measurement, by evaluating the weights at the observed value of $q$, and is not part of [knot operator selection](#prop:knot-operator-selection). The subdominant channels contribute to radiative corrections, vacuum polarisation, and the running of coupling constants. The elastic channel ($T_{1,0}$) is always present: photon--photon scattering without pair creation is the leading process, and pair creation is a threshold-activated subdominant channel.

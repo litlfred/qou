@@ -10,6 +10,7 @@ export default proposition({
   tags: ["hecke-algebra", "markov-trace", "closed-form", "hopf-braid", "binomial-series"],
   uses: ["thm:jones-markov-trace"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration TrMHopfSigma1SqClosedForm is a class whose field asserts the closed form; the identity $(q-q^{-1})z + 1 = (q^4+1)/(q^2+1)$ at $z = q^3/(q^2+1)$ is proved as `QOU.QBeta.JonesNormalisation.trace_sigma_sq_conventionD`, while the step $\\mathrm{tr}_M(\\sigma_1^2) = (q-q^{-1})z + 1$ from the quadratic relation and the Markov property, the alternative closed forms and the $\\varepsilon$-expansion are not formalised." },
     {
       kind: "note",
       date: "2026-08-07",

@@ -4,7 +4,7 @@ import Mathlib.Tactic.Positivity
 
 
 /-!
-# QOU.Archimedean.eos_borromean_cfl
+# QOU.Transcendental.MassTheory.eos_borromean_cfl
 
 Equation of state for Borromean (confined) and CFL (superconducting)
 phases.  The key result: the CFL phase is ~2300× stiffer because

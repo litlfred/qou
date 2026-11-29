@@ -6,10 +6,10 @@ $$
   \delta_{\lambda, (n)} \cdot \chi_{(n)}(\mathbf{1})^2.
 $$
 
-*This forces the knot factor to unity:*
+*This forces the knot factor to equal the trivial-block weight:*
 
 $$
-  a_\mathcal{K} \;=\; 1.
+  a_\mathcal{K} \;=\; w_{(n)}.
 $$
 
 *The result is an exact algebraic cancellation.*

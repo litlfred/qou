@@ -7,7 +7,7 @@ export default definition({
   tags: ["heisenberg", "uncertainty", "commutator", "reeb", "fibre-coordinate"],
   uses: ["def:quantum-planck-constant", "def:aether-parameter"],
   lean: {
-    ref: "qou:QOU.BraidsKnots.NsiQDeformedKernelContext.qDeformedCommutator",
+    ref: "qou:QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator",
     validation: "not_checked",
   },
 });

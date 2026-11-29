@@ -19,6 +19,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration sorting_color_energy defines the eigenvalue assignment as a proposition, and sorting_color_energy_of_heckeRelation derives the eigenvalues $q$ and $-q^{-1}$ of item 1 from the Hecke relation; the projection of item 2 and the energy statements of items 3 and 4 are not formalised.",
+    },
+    {
+      kind: "caveat",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` inhabits `SortingColorEnergyContext ℚ` on `Unit` with `sigma := id`.",
       see: "docs/audits/2026-08-30-context-classes-hand-adjudicated.lean",

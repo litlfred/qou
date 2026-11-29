@@ -1,5 +1,6 @@
 import QCalculus.LocalUniformLimitEntire
 import QCalculus.PhiBProdMeromorphic
+import QOU.Transcendental.QCalculus.PhiBProd
 import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
 
 /-!
@@ -179,7 +180,7 @@ products are entire (local-uniform limits of entire partial products) and their 
 meromorphic. -/
 theorem phiBProd_meromorphicOn (b : ℂ) (hβ : 0 < (b ^ 2).im) :
     MeromorphicOn (phiBProd b) univ :=
-  PhiBProdMeromorphic.phiBProd_meromorphicOn_of_analytic b
+  PhiBProdMeromorphic.phiBProd_meromorphicOn_of_analytic (numFactor b) (denFactor b)
     (analyticOnNhd_num_tprod b hβ) (analyticOnNhd_den_tprod b hβ)
 
 /-- **`phiBProd` is meromorphic at the physical substrate b-map** (`t = ln q₀ > 0`), with no

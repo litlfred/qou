@@ -18,6 +18,7 @@ export default proposition({
     // and into everything that cites it, CAL-1/2/3 included.
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `sl2_prolongation_recurrence` proves that $B^2 = \\tau B - 1$ implies $B^{n+2} = \\tau B^{n+1} - B^n$; that $\\det B = 1$ follows from preservation of the principal polarisation, and the Cayley–Hamilton reduction on the Hodge multiplicity plane, are taken as hypotheses and not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): This is\nthe reading already recorded downstream in\n[The depth-2 prolongation recurrence has a conserved first integral](#prop:sl2-period-conserved-quantity), which\nuses this block: a" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): is proved for every $n$ in the Lean sibling." },
     {

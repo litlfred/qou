@@ -6,11 +6,11 @@
   "author": [
     {
       "family": "Serre",
-      "given": "J-P."
+      "given": "Jean-Pierre"
     }
   ],
-  "publisher": "W. A. Benjamin, Inc.",
-  "publisher-place": "New York-Amsterdam",
+  "publisher": "W. A. Benjamin",
+  "publisher-place": "New York",
   "issued": {
     "date-parts": [
       [
@@ -18,5 +18,5 @@
       ]
     ]
   },
-  "note": "Bibliographic data as printed in the bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (library/arxiv-math-0409565v2/source/e-print), which cites this work; given names are kept as the initials printed there. Not checked against a publisher record (Crossref was unreachable from the session, 2026-11-28), so no DOI or ISBN is claimed. Registered for the unital-groebner-bases restoration."
+  "note": "Cited as [22] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
 }

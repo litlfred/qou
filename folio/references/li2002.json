@@ -6,13 +6,13 @@
   "author": [
     {
       "family": "Li",
-      "given": "H."
+      "given": "Huishi"
     }
   ],
-  "collection-title": "Lecture Notes in Mathematics",
-  "collection-number": "1795",
   "publisher": "Springer-Verlag",
   "publisher-place": "Berlin",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": 1795,
   "issued": {
     "date-parts": [
       [
@@ -20,5 +20,5 @@
       ]
     ]
   },
-  "note": "Bibliographic data as printed in the bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (library/arxiv-math-0409565v2/source/e-print), which cites this work; given names are kept as the initials printed there. Not checked against a publisher record (Crossref was unreachable from the session, 2026-11-28), so no DOI or ISBN is claimed. Registered for the unital-groebner-bases restoration."
+  "note": "Cited as [18] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
 }

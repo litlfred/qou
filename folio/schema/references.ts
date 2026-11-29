@@ -413,6 +413,28 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "leitner2005" },
   { id: "leitner2006" },
   { id: "luweinstein1990" },
+  // the dissertation's own bibliography, [1]-[24] (2026-11-28)
+  { id: "abe1977" },
+  { id: "cannasdasilvaweinstein1999" },
+  { id: "cortinas2000" },
+  { id: "demazuregabriel1980" },
+  { id: "dieudonne1973" },
+  { id: "frohlich1968" },
+  { id: "degraaf2000" },
+  { id: "gerstenhaber1964" },
+  { id: "gerstenhaberschack1988" },
+  { id: "gerstenhaberschack1992" },
+  { id: "gerstenhaber1963" },
+  { id: "helsloot1991" },
+  { id: "jantzen2003" },
+  { id: "korogodskisoibelman1998" },
+  { id: "lazard1975" },
+  { id: "li2002" },
+  { id: "manin1963" },
+  { id: "mora1994" },
+  { id: "serre1965" },
+  { id: "sweedler1969" },
+  { id: "yekutieli2003" },
 
   // ── Schrijver 1986 ────────────────────────────────────────────
   { id: "schrijver1986theory" },
@@ -764,6 +786,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "minkov1996" },
 
   { id: "negadi1992" },
+
+  { id: "kibler1991" },
+
+  { id: "castro2015" },
 
   { id: "raychev1998" },
 
@@ -1330,6 +1356,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Féray-Méliot 2012 (q-Plancherel CLT) ──────────────────────
   { id: "feray-meliot2012" },
+  { id: "feray-meliot-nikeghbali2019" },
 
   // ── Satuła et al. 1997 (Wigner energy in nuclei) ──────────────
   { id: "satula1997" },
@@ -3023,6 +3050,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "earman1989" },
   { id: "fefferman1976" },
   { id: "lee1986" },
+  { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
@@ -3131,11 +3159,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // The bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (the
   // unital-groebner-bases paper), restored 2026-11-28.
   { id: "adamsloustaunau1994" },
-  { id: "degraaf2000" },
-  { id: "li2002" },
   { id: "madlenerreinert1993" },
-  { id: "mora1994" },
-  { id: "serre1965" },
   { id: "goedel1930" },
   { id: "loeb1955" },
   { id: "lawvere1969" },
@@ -3359,8 +3383,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "blatt-vorderobermeier2019" },
   { id: "silliman1963" },
 
+  // ── Quantum Berry–Esseen and concentration for lattice states (cited results, 2026-11-29) ──
+  { id: "brandao-cramer2015" },
+  { id: "anshu2016" },
+  { id: "kuwahara-saito2020" },
+
   // ── Literary epigraphs (enter no proof) ──────────────────────
   { id: "rucker2012" },
+  { id: "hurwitz1892" },
+  { id: "macbeath1961" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

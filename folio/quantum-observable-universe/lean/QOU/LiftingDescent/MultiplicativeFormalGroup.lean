@@ -16,7 +16,7 @@ first-order part of that statement to make the energy reading algebraic.
 * `multiplicative_isComm`.
 * `one_add_mul_one_add`: `(1 + X)(1 + Y) = 1 + F(X, Y)`, i.e. `F` is the law of `q = 1 + t`.
 
--- Ref: [leitner2005]
+-- Ref: [leitner2005] Ex. 4.1.9 (the multiplicative formal group G_m)
 -/
 
 namespace QOU.FormalGroups

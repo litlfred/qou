@@ -1,7 +1,9 @@
-The per-new-nucleon increment is invariant in 6 transitions
+**Proof sketch.** The induction below is valid once the increments $18$ and $21$ are known for every $(Z,N)$, but they are established only for the computed transitions; the recurrence for all $(Z,N)$ needs a general argument for the $u = 0$ pole order of $\mathrm{tr}_M$ of the atomic word under appending one nucleon block, including a proof that the leading term does not cancel, and the pole counts $+9$ and $+10.5$ quoted for that purpose are not derived.
+
+The per-new-nucleon increment is the same in the six computed transitions
 ($A : 2 \to 3$, $A : 3 \to 4$, etc.) for both :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron}
-additions, regardless of starting atom (witness §1). This linearity
-identifies the closed form by induction:
+additions, regardless of starting atom. Given these increments, the
+closed form follows by induction:
 
 - *Base case:* $\mathrm{shift}(D) = 40 = 18 \cdot 1 + 21 \cdot 1 + 1$.
 - *Step (+proton):*
@@ -19,45 +21,30 @@ average.
 
 ### Generator-decomposition reading of (18, 21)
 
-Each new generator's DP-max contribution to the q=0 pole is 1
-(the canonical formalism),
-so DP-max increment per new nucleon is $12$. The actual pole
+Each new generator's DP-max contribution to the $q=0$ pole is $1$,
+so the DP-max increment per new nucleon is $12$. The actual pole
 increments are:
 - **per-new-proton:** pole $+9$ (cancellation $= 12 - 9 = 3$),
   shift $= 2 \cdot 9 = 18$.
 - **per-new-neutron:** pole $+10.5$ (cancellation $= 1.5$,
   half-integer), shift $= 2 \cdot 10.5 = 21$.
 
-#### Categorical verification (proton + deuteron)
+#### Exact pole orders for the proton and the deuteron
 
 Both the per-proton coefficient $18$ and the multi-nucleon
-combination $18 + 21 + 1 = 40$ are verified by direct symbolic
-Hoefsmit pole-order analysis:
+combination $18 + 21 + 1 = 40$ follow from an exact symbolic
+Hoefsmit pole-order computation:
 
 - **Proton ($A = 1$, $H_3$):**
-  the canonical formalism
-  (witness:
-  [proton $H_3$ pole record](../../../computations/per-irrep-pole-proton-h3.witness.json))
-  computes $\chi^\lambda_q(\mathcal{B}_p)$ for each $\lambda \vdash 3$
-  via the Hoefsmit seminormal, sums
+  computing $\chi^\lambda_q(\mathcal{B}_p)$ for each $\lambda \vdash 3$
+  in the Hoefsmit seminormal basis, summing
   $\mathrm{tr}_M(\mathcal{B}_p) = \sum_\lambda y_\lambda(q) \chi^\lambda_q(\mathcal{B}_p)$
-  with the canonical Wenzl Jones-Markov weights, substitutes $q = u^2$
-  (per the $D(u)$ convention from
-  the canonical formalism)
-  and reports $\mathrm{ord}_{u=0}(\mathrm{tr}_M(\mathcal{B}_p)) = 19$,
+  with the Jones–Markov weights and substituting $q = u^2$
+  gives $\mathrm{ord}_{u=0}(\mathrm{tr}_M(\mathcal{B}_p)) = 19$,
   matching $18 \cdot 1 + 21 \cdot 0 + 1$ exactly.
 - **Deuteron ($A = 2$, $H_6$):**
-  the canonical formalism
-  (witness:
-  [deuteron $H_6$ pole record](../../../computations/per-irrep-pole-deuteron-h6.witness.json))
-  uses three optimisations to make the symbolic $H_6$ analysis
-  tractable: (a) cached symbolic $y_\lambda(q)$ from
-  the symbolic Wenzl-bridge weights (skipping the >5 min
-  symbolic solve at $n = 6$), (b) cached symbolic
-  $\chi^\lambda_q(\beta_D)$ in
-  [the deuteron $H_6$ character record](../../../computations/chi-deuteron-h6.witness.json)
-  (first-run ~131 s, then <1 s), (c) per-term
-  $\mathrm{ord}_{u=0}(y_\lambda \cdot \chi^\lambda)$ analysis. The
+  computing $\chi^\lambda_q(\beta_D)$ symbolically in $H_6(q)$ and the
+  per-term orders $\mathrm{ord}_{u=0}(y_\lambda \cdot \chi^\lambda)$, the
   per-term maximum is **uniquely $40$ at $\lambda = (4, 1, 1)$**
   (next-highest $39$ at $(4, 2)$); since the maximum is unique,
   lower-order terms cannot cancel it, so

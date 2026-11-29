@@ -5,7 +5,7 @@ $$
   = q^{(Z-N)(A-1)/2} \cdot \Bigl(\frac{[2]_q}{2}\Bigr)^{\!ZN}
 $$
 
-*Its logarithm expands in the isospin variable $T = |Z - N|/2$ as:*
+*Its logarithm expands in the signed isospin variable $T = (Z - N)/2$ as:*
 
 $$
   \ln|\Lambda_{\mathrm{sym}}|
