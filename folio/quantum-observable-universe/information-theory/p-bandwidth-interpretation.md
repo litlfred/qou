@@ -9,7 +9,7 @@ Polynomial-bandwidth extraction succeeds when $I(\mathrm{poly}(c))$ suffices to 
 
 | Regime | Condition | Interpretation |
 |--------|-----------|----------------|
-| Sub-horizon | Effective tree $\leq \mathrm{poly}(c)$ | Interference collapses tree; no computational horizon |
+| Sub-horizon | Effective tree $\leq \mathrm{poly}(c)$ | Interference collapses tree; no :refterm[computational horizon]{#computational-horizon} |
 | Critical | Effective tree $= c^{O(\log c)}$ | Quasi-polynomial; horizon marginally transparent |
 | Super-horizon | Effective tree $= 2^{\Omega(c)}$ | Horizon opaque; bandwidth saturated exponentially |
 

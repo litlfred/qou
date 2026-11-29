@@ -1,8 +1,8 @@
 **Sketch.**
 
-The $T_{3,5}$ weak vertex acts as a **mediator** between the parent tau $T_{2,7}$ and the daughter lepton $T_{2,n_\ell}$. In the Iwahori--Hecke algebra $H_3(q)$, one may form the product $T_{2,n_\ell} \cdot T_{3,5} \cdot T_{2,7}$ and reduce to normal form. However, the correct physical amplitude is **not** this product trace.
+The $T_{3,5}$ weak vertex acts as a **mediator** between the parent tau carrier $\mathfrak{K}_\tau$ (Whitehead closure $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$ in the primary three-strand ladder, or $T_{2,7}$ in the two-strand torus-knot model) and the daughter lepton $\mathfrak{K}_\ell$ ($2^2_1 / 4^2_1$, or two-strand $T_{2,n_\ell}$). In the Iwahori--Hecke algebra $H_3(q)$, one may form the naive algebra product $\mathfrak{K}_\ell \cdot T_{3,5} \cdot \mathfrak{K}_\tau$ and reduce to normal form. However, the physical amplitude is **not** this composed-braid trace.
 
-The key observation is that the weak vertex **creates** the daughter lepton (preserving the topological quantum number), rather than composing with it. The $T_{3,5}$ braid mediates the crossing change. The daughter lepton $T_{2,n_\ell}$ and the two neutrinos ($\nu = \mathbf{1}$) are produced as separate link components. The transition amplitude therefore **factorises**:
+The key observation is that the weak vertex **creates** the daughter lepton (preserving the topological quantum number), rather than composing with it on the same strands. The $T_{3,5}$ braid mediates the crossing change, while the daughter lepton $\mathfrak{K}_\ell$ and the two neutrinos ($\nu = \mathbf{1}$) are produced as separate link components. Whether $\mathfrak{K}_\ell$ and $\mathfrak{K}_\tau$ are represented on the primary three-strand link ladder or on the two-strand $T_{2,n_\ell}$ backup ladder, the transition amplitude **factorises**:
 
 $$
   \mathcal{M}(\tau \to \ell\bar\nu\nu_\tau)

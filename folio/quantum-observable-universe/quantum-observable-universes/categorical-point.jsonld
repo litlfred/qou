@@ -17,9 +17,15 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-categorical-point-su2"
+  ],
   "tags": [
     "point",
     "categorical"
+  ],
+  "defines": [
+    "categorical-point"
   ],
   "leanRef": "qou:QOU.CategoricalPoint",
   "text": "categorical-point.md",

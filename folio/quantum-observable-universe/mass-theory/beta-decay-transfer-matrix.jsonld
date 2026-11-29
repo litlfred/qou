@@ -27,7 +27,7 @@
     "universal",
     "matrix"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.BetaDecayTransfer.beta_decay_transfer_matrix",
+  "leanRef": "qou:QOU.Archimedean.BetaDecayTransfer.beta_decay_transfer_matrix",
   "text": "beta-decay-transfer-matrix.md",
   "leanSource": "beta-decay-transfer-matrix.lean",
   "provenance": "authored"

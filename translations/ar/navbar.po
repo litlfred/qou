@@ -1,0 +1,88 @@
+# The qou site's navbar (rail) labels: the rail's own words and qou's folder rows.
+# Read by cat-harness-tools scripts/lib/navbar-strings.ts writeNavbarStrings into
+# assets/navbar/strings-ar.js. Owner, 2026-11-28: "turn on qou chrome translation too".
+# Translated by an agent (Claude), NOT reviewed by a person: an unofficial translation.
+# Paper titles and harness names are left in English on purpose (content and proper names).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#. Navbar section heading: the site's pages.
+msgid "Pages"
+msgstr "الصفحات"
+
+#. Navbar section heading: the headings of the page being read.
+msgid "On this page"
+msgstr "في هذه الصفحة"
+
+#. Navbar section heading: the site's folders (its graphs).
+msgid "Folders"
+msgstr "المجلدات"
+
+#. Navbar section heading: the harnesses (layers) the site is built on.
+msgid "Harnesses"
+msgstr "الأطر"
+
+#. Tooltip and accessible name of the navbar's open/close control.
+msgid "Open or close navigation"
+msgstr "فتح التنقل أو إغلاقه"
+
+#. Tooltip and accessible name of the navbar's drag-to-resize edge.
+msgid "Drag to widen or narrow the navigation"
+msgstr "اسحب لتوسيع التنقل أو تضييقه"
+
+#. Navbar row: the site's documents (landing page).
+msgid "Documents"
+msgstr "الوثائق"
+
+#. Navbar folder row.
+msgid "Attestations"
+msgstr "الشهادات"
+
+#. Navbar folder row.
+msgid "Code"
+msgstr "الشيفرة"
+
+#. Navbar folder row.
+msgid "Graph typologies"
+msgstr "أنماط الرسوم البيانية"
+
+#. Navbar folder row; Lean is a proof assistant's name.
+msgid "Lean packages"
+msgstr "حزم Lean"
+
+#. Navbar folder row: ingested source documents.
+msgid "Library"
+msgstr "المكتبة"
+
+#. Navbar folder row: the work plan.
+msgid "Plans and work"
+msgstr "الخطط والعمل"
+
+#. Navbar folder row: BPMN processes.
+msgid "Processes"
+msgstr "العمليات"
+
+#. Navbar folder row: quality assurance results.
+msgid "QA"
+msgstr "ضمان الجودة"
+
+#. Navbar row: tool definitions.
+msgid "Tools"
+msgstr "الأدوات"
+
+#. Navbar page row.
+msgid "Bibliography"
+msgstr "المراجع"
+
+#. Navbar/landing row: the accuracy scorecard against measurement.
+msgid "Accuracy"
+msgstr "الدقة"
+
+#. Navbar/landing row: the beans work plan.
+msgid "Work plan"
+msgstr "خطة العمل"
+

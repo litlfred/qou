@@ -402,7 +402,8 @@ def main() -> int:
     if c6b is not None:
         wb.add_assertion("C6b_index_route_equals_W_route", computed=1 if c6b else 0,
                          expected=1, tolerance=0, source="qbeta_g3_ggm_stokes_41 W-route sandwich")
-    wb.save()
+    wb.save({"q0Anchor": "independent",
+            "q0AnchorReason": "formal q-series (3d index Laurent coefficients); no substrate q0 is read (q_at in the assembly module is used only by its own main)"})
     return 0 if ok else 1
 
 

@@ -8,6 +8,12 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["def:gauge-action-groupoid", "conj:sm-gauge-truncation"],
+  cites: [
+    "baez2002",
+    "dubois-violette2016",
+    "furey2016",
+    "dubois-violette-todorov2018",
+  ],
   tags: [
     "appendix",
     "standard-model",

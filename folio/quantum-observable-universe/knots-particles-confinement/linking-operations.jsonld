@@ -27,7 +27,7 @@
   "defines": [
     "linking-operations"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.LinkingOperation",
+  "leanRef": "qou:QOU.Torsion.LinkingOperation",
   "text": "linking-operations.md",
   "leanSource": "linking-operations.lean",
   "provenance": "authored"

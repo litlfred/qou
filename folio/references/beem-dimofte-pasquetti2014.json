@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beem-dimofte-pasquetti2014",
+  "type": "article-journal",
+  "title": "Holomorphic Blocks in Three Dimensions",
+  "author": [
+    {
+      "family": "Beem",
+      "given": "Christopher"
+    },
+    {
+      "family": "Dimofte",
+      "given": "Tudor"
+    },
+    {
+      "family": "Pasquetti",
+      "given": "Sara"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2014",
+  "issue": "12",
+  "page": "177",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1007/JHEP12(2014)177",
+  "URL": "https://arxiv.org/abs/1211.1986",
+  "note": "JHEP 12 (2014) 177; DOI 10.1007/JHEP12(2014)177; arXiv:1211.1986 [hep-th]. Crossref/arXiv verified: third author is Sara Pasquetti (not J. Pasukonis). Establishes the bilinear holomorphic-block decomposition $\\mathcal{Z} = \\sum_\\alpha B^\\alpha(q) B^\\alpha(\\tilde{q})$ of 3d $\\mathcal{N}=2$ sphere/lens/state-integral partition functions via contour pole-residue summation and proves single-valuedness across Stokes walls under unimodular $\\mathrm{SL}(N, \\mathbb{Z})$ Stokes jumps."
+}

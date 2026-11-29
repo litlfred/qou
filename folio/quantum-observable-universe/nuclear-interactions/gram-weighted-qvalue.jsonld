@@ -15,7 +15,9 @@
   "kind": "proposition",
   "title": "Gram-weighted $\\mathcal{Q}_q$-value from Frobenius norm of conversion channels",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-typed-garside-element"
+    "papers/quantum-observable-universe/blocks/def-typed-garside-element",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [
     "q-value",

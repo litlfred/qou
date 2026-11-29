@@ -27,7 +27,7 @@
     "hecke",
     "decomposition"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.eigenbasis_decomposition",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.eigenbasis_decomposition",
   "text": "feynman-eigenbasis-decomposition.md",
   "provenance": "authored"
 }

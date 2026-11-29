@@ -31,8 +31,6 @@ $$
   = \frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.
 $$
 
-$\square$
-
 ## The $h$-expansion (purely even)
 
 Taylor-expanding around $h = 0$:
@@ -89,14 +87,13 @@ Frobenius expansion $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$.
 >    the formal derivation), whose
 >    weights are all non-zero and whose trace value on
 >    $\beta_{\mathrm{Bor}}$ **differs** from the closed form above
->    (e.g. $0.91926$ vs $0.93917$ at $q = 1.3$; that witness
->    records `lean_form_matches: false`).
+>    (e.g. $0.91926$ vs $0.93917$ at $q = 1.3$).
 >
-> An earlier revision of this section tabulated the bridge-convention
-> budget $(5/128, -20/128, 15/128)$ without labelling the convention —
-> those numbers decompose the *bridge* trace, **not** the closed form
-> above. Both budgets sum to zero (each trace separately has
-> $h^2 = 0$), which masked the mismatch.
+> Tabulating the bridge-convention budget $(5/128, -20/128, 15/128)$ without
+> labelling the convention would conflate the two: those numbers decompose the
+> *bridge* trace, **not** the closed form above. Both budgets sum to zero (each
+> trace separately has $h^2 = 0$), so only the per-partition breakdown
+> distinguishes them.
 
 In the **Jones-closure convention used here**, the per-partition
 decomposition is:
@@ -200,4 +197,4 @@ Cross-isotope verification: the deuteron ($H_6$), tritium ($H_9$),
 and ${}^3\mathrm{He}$ ($H_9$) atom braids have $h^2 \ne 0$
 ($12.7$, $18.7$, $36.6$ respectively). The three conditions are
 sufficient for every $n$, so each of these braids violates at least one
-of them.
+of them. $\square$

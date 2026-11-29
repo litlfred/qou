@@ -38,10 +38,10 @@ If $\tau(X \cdot X^\dagger) = S^2$, then Step 3 forces $\tau\bigl((X - S \cdot 1
 
 Conversely, if $X = S \cdot 1_A$, then $X^\dagger = S \cdot 1_A$ and $X \cdot X^\dagger = S^2 \cdot 1_A$ by Step 1, hence $\tau(X \cdot X^\dagger) = S^2\, \tau(1_A) = S^2$ (and the constraint $\tau(X) = S \, \tau(1_A) = S$ holds automatically).
 
-Therefore the lower bound $S^2$ is attained exactly at $X = S \cdot 1_A$. $\blacksquare$
+Therefore the lower bound $S^2$ is attained exactly at $X = S \cdot 1_A$.
 
 The cyclicity hypothesis $\tau(xy) = \tau(yx)$ is part of what makes $\tau$ a trace and the Frobenius pairing $\langle X, Y \rangle_\tau = \tau(X \cdot Y)$ symmetric; the argument above uses only the $R$-linearity of $\tau$ and $\dagger$ (anti-multiplicativity of $\dagger$ is not used; it is assumed so that the positivity hypothesis is not automatic, since the degenerate map $X \mapsto \tau(X) \cdot 1_A$ would otherwise make $\tau(Y \cdot Y^\dagger) = \tau(Y)^2 \ge 0$ on every algebra), the normalisation, $1_A^\dagger = 1_A$, $\tau(X^\dagger) = \tau(X)$, positivity of the twisted form, and (for uniqueness) its non-degeneracy.
 
 ## Specialisations
 
-With $X^\dagger = X$ this is the untwisted statement, and for $A = R$, $\tau = \mathrm{id}$ it reduces to the scalar identity $x^2 = (x - S)^2 + 2 S x - S^2$. For $A = H_n(R, q)$ with $\tau = \mathrm{tr}_M$, the untwisted choice fails for $n \ge 3$ ($\mathrm{tr}_M(X \cdot X) < 0$ at $X = \sigma_1\sigma_2 - \sigma_2\sigma_1$); the anti-involution fixing each $\sigma_i$ gives a positive twisted form, degenerate at $z = q^3/(q^2+1)$, so $T_\beta = S \cdot 1_H$ holds up to its radical.
+With $X^\dagger = X$ this is the untwisted statement, and for $A = R$, $\tau = \mathrm{id}$ it reduces to the scalar identity $x^2 = (x - S)^2 + 2 S x - S^2$. For $A = H_n(R, q)$ with $\tau = \mathrm{tr}_M$, the untwisted choice fails for $n \ge 3$ ($\mathrm{tr}_M(X \cdot X) < 0$ at $X = \sigma_1\sigma_2 - \sigma_2\sigma_1$); the anti-involution fixing each $\sigma_i$ gives a positive twisted form, degenerate at $z = q^3/(q^2+1)$, so $T_\beta = S \cdot 1_H$ holds up to its radical. $\blacksquare$

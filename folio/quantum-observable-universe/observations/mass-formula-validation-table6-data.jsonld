@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-formula-validation-table6-data",
   "kind": "table",
-  "title": "Data table 6 from rem:mass-formula-validation",
+  "title": "Predicted versus observed nuclear reaction and decay $Q$-values",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-formula-validation"
   ],

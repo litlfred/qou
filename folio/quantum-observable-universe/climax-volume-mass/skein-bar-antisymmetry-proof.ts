@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:skein-bar-antisymmetry",
-  title: "Proof of skein bar antisymmetry",
+  title: "Proof of Skein relation $L_+ - L_- = (q - q^{-1})\\,L_0$ is bar-antisymmetric",
   uses: ["prop:skein-bar-antisymmetry"],
   authorNotes: [
     {

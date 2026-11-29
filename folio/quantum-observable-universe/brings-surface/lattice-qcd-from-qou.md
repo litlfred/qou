@@ -21,7 +21,7 @@ computational scaffold rather than a physical scale.
 Ordinary lattice quantum chromodynamics is recovered as the $q\to 1$
 (classical) shadow of this construction: the quantum-group cell data degenerate
 to ordinary gauge holonomies and the surface-ordered product becomes the
-plaquette product of the Wilson action.
+plaquette product of the Wilson action, analogous in the gravitational sector to coordinate-free simplicial deficit-angle discretisation due to Tullio Regge \cite{regge1961}.
 
 This correspondence is a structural observation, not a theorem. Agreement
 between a $q$-deformed surface state-sum and a lattice-gauge computation is an

@@ -255,6 +255,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     results = run_benchmark()
+    # The checks below compare against 1e-85 / 1e-250, so they are built at
+    # the benchmark's 260 dps. run_benchmark() already leaves mp.dps there;
+    # state it here so the bound does not depend on that side effect.
+    set_compute_dps(260)
     checks = {
         "constant_term_identities_through_n14": bool(
             results["constant_term_identities"]["all_identities_hold"]

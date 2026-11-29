@@ -7,6 +7,7 @@ export default definition({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([bundle initial conditions](#def:bundle-initial-conditions))" },
   ],
   label: "def:information-theoretic-time",
+  defines: ["information-theoretic-time"],
   title: "Information-Theoretic Time",
   tags: [
     "information-theory",

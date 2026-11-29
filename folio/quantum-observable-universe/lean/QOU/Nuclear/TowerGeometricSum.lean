@@ -45,16 +45,15 @@ namespace QOU.QBeta
 
 open scoped Topology
 
-/-- `ℏ_q = 1 - 1/q`, the substrate deformation parameter. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - 1 / q
+/-- `ℏ_q = 1 - q⁻¹`, the substrate deformation parameter (`qou-6bla`). -/
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
 /-- At `q > 1` the tower ratio `ℏ_q²` is in `[0, 1)`, so the grading converges.
 At the substrate pin `q₀ ≈ 1.11` this gives `ℏ_q² ≈ 0.0098`. -/
 theorem hbarQ_sq_lt_one {q : ℝ} (hq : 1 < q) : hbarQ q ^ 2 < 1 := by
   have hq0 : (0:ℝ) < q := lt_trans zero_lt_one hq
-  have h1 : 0 < 1 / q := by positivity
-  have h2 : 1 / q < 1 := by
-    rw [div_lt_one hq0]; exact hq
+  have h1 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have h2 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have hlb : (0:ℝ) ≤ hbarQ q := by
     unfold hbarQ; linarith
   have hub : hbarQ q < 1 := by
@@ -101,7 +100,7 @@ theorem towerSum_le_of_uniform_bound {q : ℝ} (hq : 1 < q) (Δ : ℕ → ℝ) (
       ≤ ∑ n ∈ Finset.range N, hbarQ q ^ (2 * n) * M := by
   have hq0 : (0:ℝ) < q := lt_trans zero_lt_one hq
   have hlb : (0:ℝ) ≤ hbarQ q := by
-    have h2 : 1 / q < 1 := by rw [div_lt_one hq0]; exact hq
+    have h2 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
     unfold hbarQ; linarith
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   refine Finset.sum_le_sum fun n _ => ?_

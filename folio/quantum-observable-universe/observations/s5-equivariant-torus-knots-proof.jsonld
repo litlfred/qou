@@ -13,7 +13,7 @@
   ],
   "label": "prf:s5-equivariant-torus-knots",
   "kind": "proof",
-  "title": "Proof of s5 equivariant torus knots",
+  "title": "Proof of $S_5$-equivariant torus-knot embeddings: the $\\mathbb{Z}_s$ and monodromy tests",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-s5-equivariant-torus-knots"
   ],

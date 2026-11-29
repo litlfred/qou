@@ -17,7 +17,7 @@
 #     and reports `unknown module prefix 'UGB'`. This is the same class as the
 #     missing-object-file miss — a cache-cone limitation, NOT a defect — so it
 #     is NEUTRAL-SKIPPED, but ONLY for the known paper-package roots
-#     (QOU / UGB / Fred2005). A typo'd prefix (`Mathlibb`, `Qou`) still FAILs.
+#     (QOU / UGB / Leitner2005). A typo'd prefix (`Mathlibb`, `Qou`) still FAILs.
 #
 #   - GENUINE — a real parse / elaboration / type error (`unexpected token`,
 #     `unsolved goals`, `unknown identifier`, IR check, …) that surfaces only
@@ -119,7 +119,7 @@ for f in "$@"; do
   # typo'd import prefix is still caught as a fail.
   genuine=$(echo "$out" | grep 'error:' \
     | grep -v "object file '.*' of module .* does not exist" \
-    | grep -vE "unknown module prefix '(QOU|UGB|Fred2005)'" || true)
+    | grep -vE "unknown module prefix '(QOU|UGB|Leitner2005)'" || true)
   if [ -n "$stale" ]; then
     fail=$((fail+1))
     echo "::error file=$f::STALE IMPORT — module(s) do not exist at the pinned Mathlib rev / in the QOU source tree:$stale"

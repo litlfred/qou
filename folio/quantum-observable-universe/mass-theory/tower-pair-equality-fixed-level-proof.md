@@ -24,12 +24,12 @@ $$
     \Phi_q\!\bigl(\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr),
 $$
 
-as an exact equality. $\square$
+as an exact equality.
 
 ## Nature of the empirical residual
 
 The empirical table on light atoms
-([rem:mass-endomorphism-jet-tower §all-pairs vs adjacent error](#rem:mass-endomorphism-jet-tower))
+([jet-brane reformulation of the mass tower](#rem:mass-endomorphism-jet-tower), all-pairs vs adjacent error)
 shows that the all-pairs sum at jet level $0$ leaves a sub-1%
 residual to CODATA — e.g., $0.57\%$ for $^6\mathrm{Li}$, $0.86\%$
 for $^{16}\mathrm{O}$. The lemma above says **this residual is not
@@ -39,7 +39,7 @@ contribution** of the brane tower not yet captured by the level-$0$
 truncation.
 
 This is consistent with the jet-tower formula
-([eq:jet-tower-mass](#rem:mass-endomorphism-jet-tower)):
+([the jet-tower mass expansion](#rem:mass-endomorphism-jet-tower)):
 
 $$
   \mathfrak{m}(\varrho)
@@ -57,4 +57,4 @@ Each term is exact at its level; the truncation error at level $N$
 is bounded by
 [Geometric-series tail bound for the $\hbar_q^2$ brane-tower sum](#prop:jet-tower-convergence) at
 $\le \Delta_{\max}\,\hbar_q^{2(N+1)} / (1 - \hbar_q^2)$ once the
-uniform $\Delta_{\max}$ bound is established (still open).
+uniform $\Delta_{\max}$ bound is established (still open). $\square$

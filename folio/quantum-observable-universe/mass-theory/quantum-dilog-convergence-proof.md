@@ -10,7 +10,7 @@ $g_k = (1 - a_k)^{-1} - 1 = a_k/(1 - a_k)$ satisfy
 $\lvert g_k\rvert \leq \lvert a_k\rvert /(1 - \lvert z\rvert/q)$ and are
 summable by comparison. Multipliability of $\prod_k (1 + g_k) =
 \prod_k (1 - a_k)^{-1}$ then follows from the one-plus-summable
-criterion for infinite products. $\square$
+criterion for infinite products.
 
 *This is the **convergence half** of the brane-tower programme — the
 claim of [brane tower in $z$-Habiro](#conj:brane-tower-z-habiro) that
@@ -27,4 +27,4 @@ physical brane-tower argument $z_i = \lvert\hat V_i^{\mathrm{full}}\rvert
 mass tower [mass-endomorphism tower](#prop:mass-endomorphism-tower)
 evaluates the bounded symmetric form $-\mathrm{Li}_2^q(-\lvert\hat
 V_i\rvert)$ rather than $\Phi_q$. The proposition closes the analytic
-existence question, not the regularization question.*
+existence question, not the regularization question.* $\square$

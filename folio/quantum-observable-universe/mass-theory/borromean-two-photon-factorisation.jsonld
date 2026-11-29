@@ -29,7 +29,7 @@
     "gamma-gamma",
     "nucleon-element"
   ],
-  "leanRef": "qou:QOU.MassTheory.BorromeanPhotonFactorisation.borromean_eq_photon_product",
+  "leanRef": "qou:QOU.Mass.BorromeanPhotonFactorisation.borromean_eq_photon_product",
   "text": "borromean-two-photon-factorisation.md",
   "provenance": "authored"
 }

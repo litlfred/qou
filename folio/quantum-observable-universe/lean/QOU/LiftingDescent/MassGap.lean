@@ -143,6 +143,45 @@ theorem crossingEnergyGap_pos {q : ℝ} (hq : 1 < q) :
 theorem crossingEnergyGap_at_one : crossingEnergyGap 1 = 0 :=
   massGapBound_at_one
 
+/-- `crossingEnergyGap (-1) = 0` at the second `μ₂` root `q = -1`
+    (`yang-mills-mass-gap.md`: `Δ_q` vanishes on `μ₂ = {1, -1}`). -/
+theorem crossingEnergyGap_at_neg_one : crossingEnergyGap (-1) = 0 := by
+  unfold crossingEnergyGap massGapBound minCrossingEnergy
+  norm_num
+
+/-- Division-free `[CommRing R]` cleared crossing-energy gap polynomial
+    `2q · Δ_q = (q² - 1)(q - 1)² = (q + 1)(q - 1)³`, exhibiting multiplicity-3
+    vanishing at `q = 1` and multiplicity-1 vanishing at `q = -1`. -/
+def clearedCrossingGap {R : Type*} [CommRing R] (q : R) : R :=
+  (q + 1) * (q - 1) ^ 3
+
+theorem two_mul_q_mul_crossingEnergyGap {q : ℝ} (hq : q ≠ 0) :
+    2 * q * crossingEnergyGap q = clearedCrossingGap q := by
+  unfold crossingEnergyGap massGapBound clearedCrossingGap
+  rw [minCrossingEnergy_eq hq]
+  have h2q : 2 * q ≠ 0 := mul_ne_zero two_ne_zero hq
+  calc 2 * q * ((q ^ 2 - 1) / (2 * q) * (q - 1) ^ 2)
+      = (2 * q * ((q ^ 2 - 1) / (2 * q))) * (q - 1) ^ 2 := by ring
+    _ = (q ^ 2 - 1) * (q - 1) ^ 2 := by rw [mul_div_cancel₀ _ h2q]
+    _ = (q + 1) * (q - 1) ^ 3 := by ring
+
+/-- Exact `μ₂ = {1, -1}` vanishing locus on `ℝ \ {0}` (`yang-mills-mass-gap.md`):
+    for `q ≠ 0`, `crossingEnergyGap q = 0 ↔ q = 1 ∨ q = -1`. -/
+theorem crossingEnergyGap_eq_zero_iff {q : ℝ} (hq : q ≠ 0) :
+    crossingEnergyGap q = 0 ↔ q = 1 ∨ q = -1 := by
+  constructor
+  · intro h0
+    have hcl : clearedCrossingGap q = 0 := by
+      rw [← two_mul_q_mul_crossingEnergyGap hq, h0, mul_zero]
+    unfold clearedCrossingGap at hcl
+    rcases mul_eq_zero.mp hcl with hqp | hqm
+    · exact Or.inr (by linarith)
+    · have hqm1 : q - 1 = 0 := pow_eq_zero hqm
+      exact Or.inl (by linarith)
+  · rintro (rfl | rfl)
+    · exact crossingEnergyGap_at_one
+    · exact crossingEnergyGap_at_neg_one
+
 /-- `crossingEnergyGap` is monotonically non-decreasing on `(1, ∞)`. -/
 theorem crossingEnergyGap_mono {q₁ q₂ : ℝ} (hq₁ : 1 < q₁) (hq₂ : q₁ ≤ q₂) :
     crossingEnergyGap q₁ ≤ crossingEnergyGap q₂ :=
@@ -228,42 +267,48 @@ theorem yang_mills_gap_lower_bound (ymg : YangMillsMassGap) :
     0 < massGapBound ymg.q ∧ massGapBound ymg.q ≤ ymg.transferMatrix.gapValue :=
   ⟨massGapBound_pos ymg.hq, ymg.mass_gap⟩
 
-/-- **Typeclass version of the Yang–Mills mass gap conjecture**.
+/-- **Content-bearing §3b typeclass carrier for the categorical Yang–Mills mass gap**
+    (`qou-d1td`).
 
-    Pattern 4 (typeclass conversion): instead of asserting existence
-    for all `q > 1`, callers instantiate this class for their specific
-    `q` and transfer matrix. The `sorry` in instances is understood as
-    **conjecture**, not missing proof (per AGENTS.md §3b).
+    Replaces the earlier antecedent-asserting `mass_gap_holds : Prop` / `gap_present`
+    wrapper with the two concrete spectral hypotheses (`1 < q` and
+    `massGapBound q ≤ tm.gapValue`); strict gap positivity `tm.hasMassGap` and the
+    packaged `YangMillsMassGap` structure are **derived** unconditionally below.
+    Per `AGENTS.md §3b`, no global physical instance is supplied (only the explicit
+    crossing-graded model spectrum `crossingGradedTM` instantiates this class).
 
     Ref: [jaffe2006] https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-    Ref: [leitner2026] Chapter 5, §1 -/
-class HasYangMillsMassGap (q : ℝ) (tm : CategoricalTransferMatrix) where
-  /-- Proposition: the Yang-Mills mass gap holds for (q, tm). -/
-  mass_gap_holds : Prop
-  /-- Hypothesis that the mass gap holds. -/
-  gap_present : mass_gap_holds
-  /-- Implication: a `YangMillsMassGap` instance exists. -/
-  impl_witness : mass_gap_holds → YangMillsMassGap
-  /-- Implication: the witness has the expected substrate parameter. -/
-  impl_q_eq : ∀ (h : mass_gap_holds), (impl_witness h).q = q
-  /-- Implication: the witness uses the expected transfer matrix. -/
-  impl_tm_eq : ∀ (h : mass_gap_holds), (impl_witness h).transferMatrix = tm
+    Ref: [leitner2026] speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.md -/
+class HasYangMillsMassGap (q : ℝ) (tm : CategoricalTransferMatrix) : Prop where
+  /-- Substrate regime `1 < q`. -/
+  hq : 1 < q
+  /-- First excited eigenvalue bounded below by `Δ_q = ½(q - q⁻¹)(q - 1)²`. -/
+  mass_gap : massGapBound q ≤ tm.gapValue
+
+/-- Strict spectral-gap positivity `0 < tm.gapValue` derived from `[HasYangMillsMassGap q tm]`. -/
+theorem HasYangMillsMassGap.gap_positive {q : ℝ} {tm : CategoricalTransferMatrix}
+    [h : HasYangMillsMassGap q tm] : tm.hasMassGap :=
+  lt_of_lt_of_le (massGapBound_pos h.hq) h.mass_gap
+
+/-- Canonical `YangMillsMassGap` witness assembled from `[HasYangMillsMassGap q tm]`. -/
+noncomputable def HasYangMillsMassGap.toYangMillsMassGap (q : ℝ)
+    (tm : CategoricalTransferMatrix) [h : HasYangMillsMassGap q tm] : YangMillsMassGap where
+  q := q
+  hq := h.hq
+  transferMatrix := tm
+  mass_gap := h.mass_gap
+  gap_positive := h.gap_positive
 
 /-- **The millennium conjecture**: per-instance form derived from
-    `HasYangMillsMassGap`. The deprecated universal axiom
-    `yangMillsMassGap_construction` has been removed; callers must
-    bind `[HasYangMillsMassGap q tm]` to obtain a witness for the
-    specific `(q, tm)` they care about.
+    `HasYangMillsMassGap`. Callers bind `[HasYangMillsMassGap q tm]` to obtain a
+    `YangMillsMassGap` witness for the specific `(q, tm)` under consideration.
 
-    Ref: [jaffe2006] https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-    Ref: [leitner2026] Chapter 5, §1 -/
--- Ref: [jaffe2006] Jaffe & Witten, "Quantum Yang-Mills Theory," in The Millennium Prize Problems, Clay Math. Inst. (2006)
--- Ref: [leitner2026] Chapter 5, §1
+    Ref: [jaffe2006] Jaffe & Witten, "Quantum Yang-Mills Theory," Clay Math. Inst. (2006)
+    Ref: [leitner2026] speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.md -/
 theorem yangMillsMassGap_construction (q : ℝ) (_ : 1 < q)
     (tm : CategoricalTransferMatrix) [h : HasYangMillsMassGap q tm] :
-    ∃ ymg : YangMillsMassGap, ymg.q = q ∧ ymg.transferMatrix = tm := by
-  have active := h.gap_present
-  exact ⟨h.impl_witness active, h.impl_q_eq active, h.impl_tm_eq active⟩
+    ∃ ymg : YangMillsMassGap, ymg.q = q ∧ ymg.transferMatrix = tm :=
+  ⟨HasYangMillsMassGap.toYangMillsMassGap q tm, rfl, rfl⟩
 
 /-! ## Confinement corollary -/
 

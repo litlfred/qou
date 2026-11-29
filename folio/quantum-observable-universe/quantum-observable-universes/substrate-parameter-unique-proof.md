@@ -1,4 +1,4 @@
-Suppose $q, q' \in \mathrm{End}(\mathbf{1})$ are both aether
+Suppose $q, q' \in \mathrm{End}(\mathbf{1})$ are both :refterm[aether]{#aether}
 parameters for the same QOU $(\mathbf{C}, A, \tau)$.  Each extracts
 from the same braiding $c_{V,V}$ via the spectral decomposition
 of [existence](#thm:aether-parameter-exists).

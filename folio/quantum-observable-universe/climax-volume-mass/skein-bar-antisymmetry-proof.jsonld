@@ -13,7 +13,7 @@
   ],
   "label": "prf:skein-bar-antisymmetry",
   "kind": "proof",
-  "title": "Proof of skein bar antisymmetry",
+  "title": "Proof of Skein relation $L_+ - L_- = (q - q^{-1})\\,L_0$ is bar-antisymmetric",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-bar-antisymmetry"
   ],

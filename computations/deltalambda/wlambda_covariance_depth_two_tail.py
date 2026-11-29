@@ -79,7 +79,9 @@ def main(nmax=26):
         w.add_data("rows", rows)
         w.add_assertion("depth_two_tail_closed_form", computed=str(int(ok)), expected="1", tolerance=0,
                         source=f"brute vs k-sum vs closed form, n=4..{nmax}")
-        print(f"Witness: {w.save()}")
+        anchor = {"q0Anchor": "independent",
+                  "q0AnchorReason": "exact Fraction / integer combinatorics; no substrate q0 is read"}
+        print(f"Witness: {w.save(anchor)}")
     except ImportError as e:
         print(f"(witness skipped — witness_base unavailable: {e})")
     return 0 if ok else 1

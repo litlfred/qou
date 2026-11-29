@@ -13,6 +13,6 @@ export default remark({
     "jones-polynomial",
   ],
   interprets: "def:quantum-observable-universe",
-  uses: ["conj:hoefsmit-scattering-pipeline"],
+  uses: ["conj:hoefsmit-scattering-pipeline", "prop:hoefsmit-seminormal-form"],
   cites: ["conway1976", "gonshor1986", "costin-ehrlich-friedman2015"],
 });

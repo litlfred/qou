@@ -17,7 +17,7 @@ appearing in the QOU manuscript:
 
 2. **`Dist(G)`** — the distribution algebra of a non-commutative
    formal group over `ℤ_p`.  The GS basis yields the flat deformation
-   of `Dist(H)` from [fred2005, §3].
+   of `Dist(H)` from [leitner2005, §3].
 
 ## Key results
 
@@ -30,7 +30,7 @@ appearing in the QOU manuscript:
 
 ## References
 
-- [fred2005, §3, Proposition 3.8]
+- [leitner2005, §3, Proposition 3.8]
 - Lusztig, *Introduction to Quantum Groups*, Birkhäuser 1993, Ch. 3.
 - Bokut & Malcolmson, *Gröbner–Shirshov bases for quantum enveloping
   algebras*, Israel J. Math. 96 (1996), 97–113.
@@ -722,10 +722,10 @@ structure DistAlgGenerators where
     system at `n = 4` is not a GS basis
     (`Hecke.NotAGSBasis.hecke_not_gs_basis_four`), which refutes it; the
     refutation is `dist_algebra_gs_basis_false` in
-    `UGB.GrobnerShirshov.HeckeGS` (it cannot live here, because `HeckeGS`
+    `QOU.GrobnerShirshov.HeckeGS` (QOU package; it cannot live here, because `HeckeGS`
     imports this file).
 
-    The true statement ([fred2005, Proposition 3.8]) needs the concrete
+    The true statement ([leitner2005, Proposition 3.8]) needs the concrete
     rewriting system of `Dist(G)` built from the formal group law; it is
     open in Lean. -/
 

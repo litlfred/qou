@@ -90,9 +90,9 @@ LEAN_PACKAGES = {
     "ugb":      {"paperDir": "unital-groebner-bases",
                  "lakeRoot": "folio/unital-groebner-bases/lean",
                  "lib": "UGB"},
-    "fred2005": {"paperDir": "fred2005-formal-groups",
-                 "lakeRoot": "folio/fred2005-formal-groups/lean",
-                 "lib": "Fred2005"},
+    "leitner2005": {"paperDir": "leitner2005-formal-groups",
+                 "lakeRoot": "folio/leitner2005-formal-groups/lean",
+                 "lib": "Leitner2005"},
 }
 
 # Only match `ref: "..."` inside a `lean: { ... }` block, not

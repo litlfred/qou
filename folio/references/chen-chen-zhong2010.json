@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-chen-zhong2010",
+  "library": {
+    "docId": "czechmathj-60-2010-1-4",
+    "dir": "library/czechmathj-60-2010-1-4",
+    "pdf": "library/czechmathj-60-2010-1-4/CzechMathJ_60-2010-1_4.pdf",
+    "stage": "candidates",
+    "pages": 19,
+    "sections": 19
+  },
+  "type": "article-journal",
+  "title": "Composition-diamond lemma for modules",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Yuqun"
+    },
+    {
+      "family": "Chen",
+      "given": "Yongshan"
+    },
+    {
+      "family": "Zhong",
+      "given": "Chanyan"
+    }
+  ],
+  "container-title": "Czechoslovak Mathematical Journal",
+  "volume": "60",
+  "issue": "1",
+  "page": "59-76",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://dml.cz/handle/10338.dmlcz/140549",
+  "note": "Metadata verified from page 1 of held source. Held at library/czechmathj-60-2010-1-4/. Rated supporting in bean qou-xjfp non-arXiv library triage (Gröbner-Shirshov composition-diamond lemma for modules over associative algebras)."
+}

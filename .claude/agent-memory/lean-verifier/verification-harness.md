@@ -464,13 +464,13 @@ before calling the code broken.
 Fix — include every paper package:
 
 ```bash
-for pkg in quantum-observable-universe unital-groebner-bases fred2005-formal-groups; do
+for pkg in quantum-observable-universe unital-groebner-bases leitner2005-formal-groups; do
   d="$R/content/$pkg/lean/.lake/build/lib/lean"
   [ -d "$d" ] && LP="${LP:+$LP:}$d"
 done
 ```
 
-The other packages are small (UGB 21 oleans, Fred2005 2), so this costs
+The other packages are small (UGB 21 oleans, Leitner2005 2), so this costs
 nothing and removes a whole false-positive class.
 
 **And the siblings are unchecked by anything else.** They live outside the

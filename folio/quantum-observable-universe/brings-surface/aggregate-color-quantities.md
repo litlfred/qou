@@ -1,4 +1,4 @@
-Define the following $C_5$-equivariant quantities in color tube coordinates, with $\zeta = e^{2\pi i/5}$:
+Define the following $C_5$-equivariant quantities in :refterm[color tube coordinates]{#color-tube-coordinates}, with $\zeta = e^{2\pi i/5}$:
 
 ```tex
 \begin{align}

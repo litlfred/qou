@@ -13,7 +13,7 @@
   ],
   "label": "tbl:feynman-qou-comparison-table1-data",
   "kind": "table",
-  "title": "Table 1 from rem:feynman-qou-comparison",
+  "title": "Term-by-term scaling comparison between the semi-empirical mass formula and Hecke mass functionals",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-feynman-qou-comparison"
   ],

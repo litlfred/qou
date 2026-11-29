@@ -28,7 +28,7 @@
     "defect-report",
     "limit-transfer"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.HyperrealTransfer.flatBirthday_avg_le",
+  "leanRef": "qou:QOU.AppendixSurreals.HyperrealTransfer.flatBirthday_avg_le",
   "text": "birthday-axioms-underdetermine.md",
   "provenance": "authored"
 }

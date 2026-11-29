@@ -26,6 +26,9 @@
     "unfolding",
     "dressing"
   ],
+  "defines": [
+    "confinement-category"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.ConfinementCategory",
   "text": "confinement-category.md",
   "leanSource": "confinement-category.lean",

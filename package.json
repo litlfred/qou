@@ -14,7 +14,9 @@
     "site:repo-files": "bash scripts/site-step.sh repo-files",
     "site:build": "bash scripts/build-site.sh",
     "site:landing": "bash scripts/site-step.sh landing",
-    "site:relink": "bash scripts/site-step.sh relink"
+    "site:qa-fetch": "bash scripts/site-step.sh qa-fetch",
+    "site:relink": "bash scripts/site-step.sh relink",
+    "site:simulations": "bash scripts/site-step.sh simulations"
   },
   "_workspaces_comment": "The layers mounted at the root from index.lock.json (gitignored), as dth-hrh lists them: they import each other by package name (@litlfred/cat-harness-tools, ...), which only one hoisted root node_modules resolves (bunfig.toml).",
   "workspaces": [

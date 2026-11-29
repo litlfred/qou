@@ -167,7 +167,7 @@ The repo uses a **single root Lake workspace** ([`/lakefile.toml`](../lakefile.t
 |---|---|---|
 | `qou` | `folio/quantum-observable-universe/lean/` | `QOU` |
 | `ugb` | `folio/unital-groebner-bases/lean/` | `UGB` |
-| `fred2005` | `folio/fred2005-formal-groups/lean/` | `Fred2005` |
+| `leitner2005` | `folio/leitner2005-formal-groups/lean/` | `Leitner2005` |
 
 **Preferred build commands** (from repo root):
 

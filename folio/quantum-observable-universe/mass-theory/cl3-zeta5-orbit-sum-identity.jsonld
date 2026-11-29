@@ -31,7 +31,7 @@
     "theorem-level",
     "50-dps-numerical"
   ],
-  "leanRef": "qou:BraidKnotOctonion.Cl3Zeta5OrbitSum.orbit_sum_identity",
+  "leanRef": "qou:QOU.BraidKnot.Cl3Zeta5OrbitSum.orbit_sum_identity",
   "text": "cl3-zeta5-orbit-sum-identity.md",
   "provenance": "authored"
 }

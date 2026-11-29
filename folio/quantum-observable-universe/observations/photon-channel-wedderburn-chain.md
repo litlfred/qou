@@ -1,4 +1,4 @@
-The color-tube cubic $c^3 + a_2 c^2 + a_1 c + a_0 = 0$ encodes the pair-production vertex. Its four coefficients correspond to four photon polarisation channels. Its three roots are the three quark color charges.
+The color-tube cubic $c^3 + a_2 c^2 + a_1 c + a_0 = 0$ encodes the pair-production vertex. Its four coefficients correspond to four :refterm[photon]{#photon} polarisation channels. Its three roots are the three quark color charges.
 
 The Vieta symmetric functions generate exactly three independent quantities:
 

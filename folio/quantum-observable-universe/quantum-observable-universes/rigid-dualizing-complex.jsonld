@@ -27,7 +27,10 @@
     "yekutieli",
     "self-duality"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.RigidDualizingComplex",
+  "defines": [
+    "rigid-dualizing-complex"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.RigidDualizingComplex",
   "text": "rigid-dualizing-complex.md",
   "leanSource": "rigid-dualizing-complex.lean",
   "provenance": "authored"

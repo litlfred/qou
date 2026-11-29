@@ -23,7 +23,7 @@ Five classes. The first three are cheap, mechanical, and CORRECT-in-substance;
 the fourth is the expensive one; the fifth is not a defect at all.
 
   WRONGPKG   the same path under a DIFFERENT library root exists. Every paper has
-             its own Lake library -- `QOU`, `UGB`, `Fred2005` -- and a block in
+             its own Lake library -- `QOU`, `UGB`, `Leitner2005` -- and a block in
              one paper that writes `lean/QOU/...` when its library is `UGB` names
              a file that does exist, under the right name, in the wrong package.
              A one-token fix, and calling it rot would misdescribe it.
@@ -84,7 +84,7 @@ from pathlib import Path
 #
 # `(?<![\w./-])` is the whole fix: it refuses to start mid-path.
 POINTER_RE = re.compile(
-    r"(?<![\w./-])((?:\.\./|[A-Za-z0-9_.-]+/)*lean/(?:QOU|UGB|Fred2005)/[A-Za-z0-9_/]+\.lean)"
+    r"(?<![\w./-])((?:\.\./|[A-Za-z0-9_.-]+/)*lean/(?:QOU|UGB|Leitner2005)/[A-Za-z0-9_/]+\.lean)"
 )
 
 # Prose that marks a mention as a historical record rather than a live claim.
@@ -139,7 +139,7 @@ def other_library_root(src: Path, rest: str) -> str:
     Never returns `src` itself. A file whose leaf name matches the mention it
     contains would otherwise be reported as a WRONGPKG fix pointing at itself,
     and a mechanical rewrite then turns a comment about a PLANNED module into a
-    self-reference. Measured: `Fred2005/FormalGroups.lean` carries a TODO naming
+    self-reference. Measured: `Leitner2005/FormalGroups.lean` carries a TODO naming
     a hypothetical `lean/QOU/FormalGroups.lean` bridge; the unguarded version
     rewrote it to name the very file the comment sits in.
     """

@@ -1,6 +1,6 @@
 *The tensor product of the fundamental triplet and its conjugate
 decomposes as $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8}
-\oplus \mathbf{1}$, yielding the meson octet and the flavor singlet.*
+\oplus \mathbf{1}$, yielding the :refterm[meson]{#categorical-meson} octet and the flavor singlet.*
 
 A meson is a quark--antiquark bound state.  In the flavor
 $\mathrm{SU}(3)_{\mathrm{f}}$ classification, a quark transforms in the fundamental
@@ -43,7 +43,7 @@ $$
 In the knot-particle dictionary, each meson is a quark--antiquark pair
 joined by the $\bowtie_K$ product.  The splitting
 $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
-is the trace splitting of a rigid category.  Let $V$ be the fundamental
+is the trace splitting of a :refterm[rigid category]{#rigid-category}.  Let $V$ be the fundamental
 of $U_q(\mathfrak{sl}_3)$ at generic $q$ and $V^*$ its dual, with
 coevaluation $c\colon \mathbf{1} \to V \otimes V^*$ and evaluation
 $e\colon V \otimes V^* \to \mathbf{1}$ (using the pivotal structure).

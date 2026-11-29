@@ -19,10 +19,12 @@
     "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
     "papers/quantum-observable-universe/blocks/sec-webster-inner-product",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword"
+    "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword",
+    "papers/quantum-observable-universe/blocks/rem-skein-crossing-asymmetry"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
   "cites": [
+    "references/arnold1966",
     "references/moffatt1969",
     "references/birman-williams1983",
     "references/ghys2007",

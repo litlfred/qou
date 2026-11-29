@@ -13,7 +13,7 @@
   ],
   "label": "tbl:categorical-proton-table3-data",
   "kind": "table",
-  "title": "Table 3 from def:categorical-proton",
+  "title": "Hecke normal-form basis coefficients of the eleven-crossing categorical proton",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-proton"
   ],

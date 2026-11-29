@@ -29,7 +29,10 @@
     "archimedean",
     "functor"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.standardPart",
+  "defines": [
+    "standard-part-functor"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.standardPart",
   "text": "standard-part-functor.md",
   "leanSource": "standard-part-functor.lean",
   "provenance": "authored"

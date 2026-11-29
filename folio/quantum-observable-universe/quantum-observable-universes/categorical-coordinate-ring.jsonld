@@ -26,7 +26,7 @@
     "ring-extension",
     "universal-property"
   ],
-  "leanRef": "qou:QOU.Core.QuantumObservableUniverse.CategoricalCoordinateRing",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.CategoricalCoordinateRing",
   "text": "categorical-coordinate-ring.md",
   "leanSource": "categorical-coordinate-ring.lean",
   "provenance": "authored"

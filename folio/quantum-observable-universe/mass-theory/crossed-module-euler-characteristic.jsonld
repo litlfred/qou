@@ -14,7 +14,7 @@
   "label": "prop:crossed-module-euler-characteristic",
   "kind": "proposition",
   "title": "Borromean quaternion $h^2$ trace equals $-12$",
-  "leanRef": "qou:BraidKnotOctonion.CrossedModuleEulerCharacteristic.crossed_module_euler_characteristic",
+  "leanRef": "qou:crossed_module_euler_characteristic",
   "text": "crossed-module-euler-characteristic.md",
   "provenance": "authored"
 }

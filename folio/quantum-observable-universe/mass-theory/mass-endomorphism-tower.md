@@ -15,6 +15,6 @@ $$
 
 *where $z = q^{3}/(q^{2}+1)$ is the Markov parameter and $\mathrm{Li}_2^q$ is the symmetric q-dilogarithm $\mathrm{Li}_2^q(z) = \sum_{n \geq 1} z^n / (n \cdot [n]_q)$.*
 
-The three sums isolate the three types of blow-up centers in the brane tower. The descended term is the base-level regular-representation trace. The single-generator blow-ups and the pair blow-ups apply the $\mathrm{Li}_2^q$ functional across the generator loci. The weight $z^2$ for pairs strictly follows from the Markov-trace factorization.
+The three sums isolate the three types of blow-up centers in the :refterm[brane]{#brane} tower. The descended term is the base-level regular-representation trace. The single-generator blow-ups and the pair blow-ups apply the $\mathrm{Li}_2^q$ functional across the generator loci. The weight $z^2$ for pairs strictly follows from the Markov-trace factorization.
 
 The comparison at $q_0$ behind the choice of $\mathrm{Li}_2^q$ over the Faddeev $\Phi_q$ form is recorded in [this remark](#rem:mass-endomorphism-tower-phi-q-history).

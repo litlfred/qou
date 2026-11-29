@@ -1,4 +1,4 @@
-*The **adelic base ring** of the QOU framework is the ring of adeles of $\mathbb{Q}$,*
+*The **:defterm[adelic base ring]{#adelic-base-ring}** of the QOU framework is the ring of adeles of $\mathbb{Q}$,*
 
 $$
   \mathbb{A}

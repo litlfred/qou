@@ -43,7 +43,7 @@ namespace QOU.Substrate
 -- ═══════════════════════════════════════════════════════════════
 
 /-- The q-integer `[k]_q = (qᵏ - 1)/(q - 1)` -/
-noncomputable def qInt (q : ℝ) (k : ℕ) : ℝ :=
+noncomputable def qIntGeo (q : ℝ) (k : ℕ) : ℝ :=
   (q ^ k - 1) / (q - 1)
 
 /-- **Bridge to the canonical GEOMETRIC bracket** — note which one.
@@ -55,29 +55,29 @@ form is bar-*covariant* with weight `−(k−1)`, not bar-even, so it cannot car
 bar-even quantity.  The `q ≠ 1` hypothesis is `geom_sum_eq`'s and is real —
 at `q = 1` the closed form is `0/0 = 0` while the sum is `k`. -/
 theorem qInt_eq_canonical (q : ℝ) (k : ℕ) (hq : q ≠ 1) :
-    qInt q k = QOU.QInteger.qIntGeo q k := by
-  rw [qInt, QOU.QInteger.qIntGeo_def, geom_sum_eq hq]
+    qIntGeo q k = QOU.QInteger.qIntGeo q k := by
+  rw [qIntGeo, QOU.QInteger.qIntGeo_def, geom_sum_eq hq]
 
 /-- `[2]_q = q + 1` for `q ≠ 1`. -/
 theorem qInt_two (q : ℝ) (hq : q ≠ 1) :
-    qInt q 2 = q + 1 := by
-  unfold qInt
+    qIntGeo q 2 = q + 1 := by
+  unfold qIntGeo
   have hq1 : q - 1 ≠ 0 := sub_ne_zero.mpr hq
   field_simp; ring
 
 /-- `[3]_q = q² + q + 1` for `q ≠ 1`. -/
 theorem qInt_three (q : ℝ) (hq : q ≠ 1) :
-    qInt q 3 = q ^ 2 + q + 1 := by
-  unfold qInt
+    qIntGeo q 3 = q ^ 2 + q + 1 := by
+  unfold qIntGeo
   have hq1 : q - 1 ≠ 0 := sub_ne_zero.mpr hq
   field_simp; ring
 
 theorem qInt_two_pos (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    qInt q 2 > 0 := by
+    qIntGeo q 2 > 0 := by
   rw [qInt_two q hq1]; linarith
 
 theorem qInt_three_pos (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    qInt q 3 > 0 := by
+    qIntGeo q 3 > 0 := by
   rw [qInt_three q hq1]; nlinarith
 
 -- ═══════════════════════════════════════════════════════════════
@@ -92,7 +92,7 @@ theorem qInt_three_pos (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
     [3]_q·P + 1 = q·[2]_q·P + (P+1) is divisible by [2]_q. -/
 -- Ref: [leitner2026] Ch 8 §5
 theorem skein_divisibility (q : ℝ) (hq : q ≠ 1) :
-    qInt q 3 = q * qInt q 2 + 1 := by
+    qIntGeo q 3 = q * qIntGeo q 2 + 1 := by
   rw [qInt_two q hq, qInt_three q hq]; ring
 
 -- ═══════════════════════════════════════════════════════════════
@@ -108,19 +108,19 @@ theorem skein_divisibility (q : ℝ) (hq : q ≠ 1) :
     At q = 1: 2² - 3 = 1.  At q₀ ≈ 1.1097: 2.11² - 3.34 ≈ 1.11. -/
 -- Ref: [lagarias2010] The Ultimate Challenge: The $3x+1$ Problem — see folio/schema/references.ts
 theorem qInt_gap (q : ℝ) (hq : q ≠ 1) :
-    qInt q 2 ^ 2 - qInt q 3 = q := by
+    qIntGeo q 2 ^ 2 - qIntGeo q 3 = q := by
   rw [qInt_two q hq, qInt_three q hq]; ring
 
 /-- Direct consequence: `[3]_q < [2]_q²` for `q > 0`. -/
 theorem qInt3_lt_qInt2_sq (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    qInt q 3 < qInt q 2 ^ 2 := by
+    qIntGeo q 3 < qIntGeo q 2 ^ 2 := by
   have h := qInt_gap q hq1; linarith
 
 /-- The relative margin: `[2]_q² / [3]_q = 1 + q/[3]_q`. -/
 theorem relative_margin (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    qInt q 2 ^ 2 / qInt q 3 = 1 + q / qInt q 3 := by
+    qIntGeo q 2 ^ 2 / qIntGeo q 3 = 1 + q / qIntGeo q 3 := by
   have h3 := qInt_three_pos q hq hq1
-  have h3ne : qInt q 3 ≠ 0 := ne_of_gt h3
+  have h3ne : qIntGeo q 3 ≠ 0 := ne_of_gt h3
   have hgap := qInt_gap q hq1
   field_simp
   linarith
@@ -131,15 +131,15 @@ theorem relative_margin (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
 
 /-- The contraction ratio `[3]_q/[2]_q²` is strictly below 1. -/
 theorem contraction_ratio_lt_one (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    qInt q 3 / qInt q 2 ^ 2 < 1 := by
-  have h2sq_pos : (0 : ℝ) < qInt q 2 ^ 2 := by
+    qIntGeo q 3 / qIntGeo q 2 ^ 2 < 1 := by
+  have h2sq_pos : (0 : ℝ) < qIntGeo q 2 ^ 2 := by
     have := qInt_two_pos q hq hq1; positivity
   exact (div_lt_one h2sq_pos).mpr (qInt3_lt_qInt2_sq q hq hq1)
 
 /-- The geometric mean contraction per cycle: `√([3]_q/[2]_q²) < 1`. -/
 -- Ref: [collatz1937]
 theorem geometric_mean_contraction (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    Real.sqrt (qInt q 3 / qInt q 2 ^ 2) < 1 := by
+    Real.sqrt (qIntGeo q 3 / qIntGeo q 2 ^ 2) < 1 := by
   rw [← Real.sqrt_one]
   apply Real.sqrt_lt_sqrt
   · apply div_nonneg (le_of_lt (qInt_three_pos q hq hq1))
@@ -176,7 +176,7 @@ theorem skein_convex_coeff (q : ℝ) (hq : q > 1) :
     would require `[3]^{k_odd} = [2]^k`, which is impossible. -/
 -- Ref: [collatz1937]
 theorem qInt_coprime (q : ℝ) (hq : q ≠ 1) :
-    qInt q 3 - q * qInt q 2 = 1 := by
+    qIntGeo q 3 - q * qIntGeo q 2 = 1 := by
   -- This IS the Skein divisibility identity, rearranged.
   have h := skein_divisibility q hq
   linarith
@@ -206,10 +206,10 @@ theorem qInt_coprime (q : ℝ) (hq : q ≠ 1) :
     (Trivial case: 9 ≫ 4 classically.) -/
 -- Ref: [leitner2026] Ch 8 §5
 theorem qInt_gap_3_4 (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    qInt q 3 ^ 2 - qInt q 4 > 0 := by
+    qIntGeo q 3 ^ 2 - qIntGeo q 4 > 0 := by
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  have h4 : qInt q 4 = q ^ 3 + q ^ 2 + q + 1 := by
-    unfold qInt; field_simp; ring
+  have h4 : qIntGeo q 4 = q ^ 3 + q ^ 2 + q + 1 := by
+    unfold qIntGeo; field_simp; ring
   rw [qInt_three q hq1, h4]
   -- Goal: (q²+q+1)² - (q³+q²+q+1) > 0, i.e. q⁴+q³+2q²+q > 0 for q > 0.
   nlinarith [hq, sq_nonneg q, mul_pos hq hq, mul_pos (mul_pos hq hq) hq,
@@ -222,11 +222,11 @@ theorem qInt_gap_3_4 (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
     contraction gap for all q > 0 — unlike Collatz (2,3). -/
 -- Ref: [leitner2026] Ch 8 §5
 theorem qInt_gap_3_8_fails (q : ℝ) (hq : q > 2) (hq1 : q ≠ 1) :
-    qInt q 3 ^ 2 < qInt q 8 := by
+    qIntGeo q 3 ^ 2 < qIntGeo q 8 := by
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
   have hqp : q > 0 := by linarith
-  have h8 : qInt q 8 = q^7 + q^6 + q^5 + q^4 + q^3 + q^2 + q + 1 := by
-    unfold qInt; field_simp; ring
+  have h8 : qIntGeo q 8 = q^7 + q^6 + q^5 + q^4 + q^3 + q^2 + q + 1 := by
+    unfold qIntGeo; field_simp; ring
   rw [qInt_three q hq1, h8]
   -- Goal: (q²+q+1)² < q⁷+q⁶+q⁵+q⁴+q³+q²+q+1
   -- i.e. 0 < q⁷+q⁶+q⁵-q³-2q²-q  for q > 2.
@@ -255,17 +255,17 @@ theorem qInt_gap_3_8_fails (q : ℝ) (hq : q > 2) (hq1 : q ≠ 1) :
     avoids transcendental quantities entirely. -/
 -- Ref: [collatz1937]
 theorem contact_threshold_lt_two (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
-    Real.log (qInt q 3) / Real.log (qInt q 2) < 2 := by
+    Real.log (qIntGeo q 3) / Real.log (qIntGeo q 2) < 2 := by
   -- Strategy: [3] < [2]² and [2] > 1, so log[3] < log([2]²) = 2·log[2]
-  have h2pos : qInt q 2 > 0 := qInt_two_pos q hq hq1
-  have h3pos : qInt q 3 > 0 := qInt_three_pos q hq hq1
-  have h2gt1 : qInt q 2 > 1 := by rw [qInt_two q hq1]; linarith
-  have hlog2pos : Real.log (qInt q 2) > 0 := Real.log_pos h2gt1
+  have h2pos : qIntGeo q 2 > 0 := qInt_two_pos q hq hq1
+  have h3pos : qIntGeo q 3 > 0 := qInt_three_pos q hq hq1
+  have h2gt1 : qIntGeo q 2 > 1 := by rw [qInt_two q hq1]; linarith
+  have hlog2pos : Real.log (qIntGeo q 2) > 0 := Real.log_pos h2gt1
   rw [div_lt_iff₀ hlog2pos]
-  have h2cast : (2 : ℝ) * Real.log (qInt q 2) = Real.log ((qInt q 2) ^ 2) := by
+  have h2cast : (2 : ℝ) * Real.log (qIntGeo q 2) = Real.log ((qIntGeo q 2) ^ 2) := by
     rw [Real.log_pow]; push_cast; ring
   rw [h2cast]
-  have hsq : qInt q 3 < (qInt q 2) ^ 2 := qInt3_lt_qInt2_sq q hq hq1
+  have hsq : qIntGeo q 3 < (qIntGeo q 2) ^ 2 := qInt3_lt_qInt2_sq q hq hq1
   exact Real.log_lt_log h3pos hsq
 
 end QOU.Substrate

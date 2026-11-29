@@ -15,7 +15,7 @@ allowed-tools: Read Bash Grep Glob Agent
 
 ## 1. Role & Mandatory CPU Discipline
 
-Verify that every paper's Lean 4 formalization under `folio/<paper>/` (`quantum-observable-universe`, `unital-groebner-bases`, `fred2005-formal-groups`) is structurally complete, acyclic, non-vacuous, and aligned with Mathlib4 / Lean Reservoir standards.
+Verify that every paper's Lean 4 formalization under `folio/<paper>/` (`quantum-observable-universe`, `unital-groebner-bases`, `leitner2005-formal-groups`) is structurally complete, acyclic, non-vacuous, and aligned with Mathlib4 / Lean Reservoir standards.
 
 Always export single-thread caps and run under `nice -n 15` (see [`lean-build-hygiene.md`](lean-build-hygiene.md)):
 ```bash
@@ -62,7 +62,7 @@ export LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 
 ## 4. Checklist
 
-- [ ] All `lean-toolchain` and `lakefile.toml` Mathlib pins match across `/`, `qou`, `ugb`, and `fred2005`
+- [ ] All `lean-toolchain` and `lakefile.toml` Mathlib pins match across `/`, `qou`, `ugb`, and `leitner2005`
 - [ ] `lean-static-census.py` reports 0 unexpected `sorry` or `axiom` growth
 - [ ] `dead-lean-pointer-audit.py` and `scripts/run-validate.ts` pass cleanly
 - [ ] `lean-best-practices-lint.py --diff` reports `critical=0` (`BP001`–`BP009`)

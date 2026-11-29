@@ -27,7 +27,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_PATH = SCRIPT_DIR / "atomic_mass_data.json"
-OUT_PATH = SCRIPT_DIR.parent / "QOU" / "AtomicMass.lean"
+OUT_PATH = SCRIPT_DIR.parent / "QOU" / "MassTheory" / "AtomicMass.lean"
 
 BANNER = """\
 -- ╔═══════════════════════════════════════════════════════════════════╗
@@ -46,7 +46,7 @@ BANNER = """\
 TEMPLATE = r'''import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
-import QOU.AtomicMass.MagicNumbersFromQ
+import QOU.MassTheory.MagicNumbersFromQ
 
 /-!
   QOU Atomic Mass Predictions — CODATA 2022 vs AME2020 Audit

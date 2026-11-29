@@ -13,7 +13,7 @@
   ],
   "label": "tbl:spectral-decomposition-qvalue-table2-data",
   "kind": "table",
-  "title": "Table 2 from cor:spectral-decomposition-qvalue",
+  "title": "Stratification of Bring-surface torus-knot basis elements by jet order $k$",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
   ],

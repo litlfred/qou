@@ -1,4 +1,4 @@
-**Conjecture.** The proton and neutron arise from three independent $\gamma\gamma$ pair productions using the full 4-term photon color content.
+**Conjecture.** The :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} arise from three independent $\gamma\gamma$ pair productions using the full 4-term :refterm[photon]{#photon} color content.
 
 ## The 4-term photon
 

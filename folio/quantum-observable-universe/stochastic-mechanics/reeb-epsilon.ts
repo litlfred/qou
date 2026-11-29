@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:reeb-epsilon",
+  defines: ["reeb-epsilon"],
   title: "The Reeb infinitesimal $\\varepsilon$",
   lean: {
     ref: "qou:QOU.BringsSurface.ReebEpsilon",

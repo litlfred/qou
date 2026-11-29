@@ -22,16 +22,14 @@ $q_{0}$ is confined to step 3 alone.
 
 See [Table](#tbl:mass-table-z1-20-table-data).
 
-The row values tabulated here are reproduced by
-[the mass-table computation](https://github.com/litlfred/qou/blob/main/computations/wedderburn_mass_table_z1_20.py),
-evaluating the
+The row values tabulated here evaluate the
 formula above at the proton-pin $q_{0}$ with zero fitted parameters: the
 three coefficients are fixed by $m_{e}$, Catalan's constant and $q_{0}$
 through the formula's own definitions.
 
 These values supersede an earlier table computed with a third coefficient
 of $0.0499$ in place of $h_{\mathrm{A}}^{2}$. That coefficient has no
-derivation in the corpus, and it is inconsistent with the same table's
+algebraic derivation, and it is inconsistent with the same table's
 second coefficient: since
 $[3]_{q} - 3 = q^{2} - 2 + q^{-2} = h_{\mathrm{A}}^{2}$, the two are locked
 as $-2[3]_{q} = -6 - 2h_{\mathrm{A}}^{2}$, and the recorded

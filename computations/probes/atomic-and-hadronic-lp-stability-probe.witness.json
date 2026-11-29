@@ -1,0 +1,103 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T17:15:21.869337+00:00",
+  "commitSha": "8632012fdcb4f44c43b9170e40a18025927cd84c",
+  "assertions": [
+    {
+      "name": "proton_pin_cds1_algebraic_lock_residual",
+      "computed": "1.53286554240293e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-98",
+      "source": "cds1 proton-pin lock at q_at(110)"
+    },
+    {
+      "name": "h2_bare_annihilator_and_wedderburn_dressed_stability",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Confinement.AtomicAndHadronicLpStabilityCommRing.h2_wedderburn_bare_unstable_and_dressed_stable"
+    },
+    {
+      "name": "h3_convention_d_gram_radical_and_singular_determinant",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Confinement.AtomicAndHadronicLpStabilityCommRing.h3_conventionD_gram_kills_antisymmetriser"
+    },
+    {
+      "name": "h3_convention_d_subbraid_sigma0_sigma1_inv_strict_positivity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Confinement.AtomicAndHadronicLpStabilityCommRing.h3_conventionD_subBraid_gram_strictly_pos"
+    },
+    {
+      "name": "h3_operator_selection_lp_closed_form_strong_duality",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Confinement.AtomicAndHadronicLpStabilityCommRing.h3_opSel_closed_form_strong_duality"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "atomic-and-hadronic-lp-stability-probe",
+  "scriptFile": "atomic_and_hadronic_lp_stability_probe.py",
+  "scriptHash": "a55a662f2f68",
+  "scriptCommitSha": "8632012fdcb4f44c43b9170e40a18025927cd84c",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/atomic_and_hadronic_lp_stability_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/atomic_and_hadronic_lp_stability_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of constructive H_2(q) atomic LP bare-instability / B_3-dressed stability (qou-k6ub, qou-aei3) and H_3(q) Convention-D Gram radical, sub-braid positivity, and exact closed-form LP strong duality (qou-etfq, qou-ihbz).",
+  "parameters": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "q0_anchor": "proton",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "z_convention_D_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+    "h2_bare_annihilator_alpha_star_85dps": "1.32854682137082318329716379676184136374103763293342924420723336219524324464592869445",
+    "h2_bare_annihilator_beta_star_85dps": "-0.5362383488030841030186259563432494266169852634551452201182564981060671035950700238144",
+    "dressed_ratio_q_minus_10_85dps": "0.3522524393425678823489268205133035974087546962140551781996352133627294035921796295059",
+    "h3_convention_D_subbraid_Gx_85dps": [
+      "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+      "0.455327908445900221541799648112838374274120546948987405606422026990979119518371119389",
+      "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "0.3753866308623883839993723033790099114533072198803040843101702024088209782733755505437",
+      "1.128088744114353785593151654999246049283482818755208765636198359511145775263856757075",
+      "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877"
+    ],
+    "h3_lp_y0_star_zD_sq_85dps": "0.3753866308623883839993723033790099114533072198803040843101702024088209782733755505437",
+    "h3_lp_duality_gap_85dps": "0.0"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

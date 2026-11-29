@@ -17,7 +17,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
     "papers/quantum-observable-universe/blocks/thm-generation-completeness",
-    "papers/quantum-observable-universe/blocks/rem-knot-exhaustiveness"
+    "papers/quantum-observable-universe/blocks/rem-knot-exhaustiveness",
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-shell-transition-knot",
   "tags": [

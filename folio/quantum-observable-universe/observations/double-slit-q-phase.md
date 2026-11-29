@@ -1,6 +1,6 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with aether parameter $q \in k^{\times}$ ([aether parameter](#def:aether-parameter)), and let $\gamma_i$ ($i = 1,2$) be two paths through slits of width $a$ separated by distance $d$.
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with aether parameter $q \in k^{\times}$ ([aether parameter](#def:aether-parameter)), and let $\gamma_i$ ($i = 1,2$) be two paths through slits of width $a$ separated by distance $d$.
 
-For a massive excitation of rest mass $m$, the spatial wavelength is not an external optical parameter; it is forced by Lorentz covariance of the internal meridian clock. In its rest frame, the excitation ticks at the Compton angular frequency $\omega_0 = m c^2 / \hbar$ of the exceptional-divisor meridian cycle ([meridian Compton tick](#rem:meridian-exceptional-divisor-note)). Following Louis de Broglie (1924), boosting along the beam axis at velocity $v$ with Lorentz factor $\gamma^2(1 - v^2 / c^2) = 1$ transforms proper time as $\tau_{\mathrm{prop}} = \gamma(t - v x / c^2)$ and decomposes the invariant clock phase into temporal and spatial components:
+For a massive excitation of rest mass $m$, the spatial wavelength is not an external optical parameter; it is forced by Lorentz covariance of the internal meridian clock. In its rest frame, the excitation ticks at the Compton angular frequency $\omega_0 = m c^2 / \hbar$ of the exceptional-divisor meridian cycle ([meridian Compton tick](#rem:meridian-exceptional-divisor-note)). Following Louis de Broglie \cite{debroglie1925}, boosting along the beam axis at velocity $v$ with Lorentz factor $\gamma^2(1 - v^2 / c^2) = 1$ transforms proper time as $\tau_{\mathrm{prop}} = \gamma(t - v x / c^2)$ and decomposes the invariant clock phase into temporal and spatial components:
 
 $$
   \omega_0 \tau_{\mathrm{prop}}
@@ -15,7 +15,7 @@ $$
 
 The spatial gradient fixes the relativistic de Broglie wavenumber $k_{\mathrm{dB}} = p / \hbar$ and wavelength $\lambda_{\mathrm{dB}} = 2\pi\hbar / p = h / (\gamma m v)$, with phase velocity $E / p$ satisfying $(E / p)\,v = c^2$.
 
-Along each slit trajectory $\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d$ splits the accumulated **$q$-deformed path phase** into horizontal and vertical parts:
+Along each slit trajectory $\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d$ splits the accumulated **:defterm[$q$-deformed path phase]{#double-slit-q-phase}** into horizontal and vertical parts:
 
 $$
   \Phi_q^{(i)}(y)
@@ -41,4 +41,4 @@ $$
       + (1 - q^{-1})\Delta\phi_\xi(y),
 $$
 
-where $\Delta\phi_\xi(y)$ is the Reeb phase mismatch and $\lambda_q = q\lambda_{\mathrm{dB}}$ is the stretched effective fringe wavelength. At detector distance $L$, the horizontal $q^{-1}$ factor stretches the Young fringe spacing to $\Delta y_q = q\lambda_{\mathrm{dB}} L / d$, whereas the $q^{-2}\Delta$ classical Hodge core of the [$q$-Laplacian expansion](#rem:q-laplacian-expansion) broadens the single-slit diffraction envelope by $q^2$ for controlled comparison with relativistic $600\;\mathrm{eV}$ electron interferometry \cite{bach2013}. At $q = 1$, the Reeb mismatch vanishes and $\lambda_q$ reduces to $\lambda_{\mathrm{dB}}$.
+where $\Delta\phi_\xi(y)$ is the Reeb phase mismatch and $\lambda_q = q\lambda_{\mathrm{dB}}$ is the stretched effective fringe wavelength. At detector distance $L$, the horizontal $q^{-1}$ factor stretches the Young fringe spacing to $\Delta y_q = q\lambda_{\mathrm{dB}} L / d$, whereas the $q^{-2}\Delta$ classical Hodge core of the [$q$-Laplacian expansion](#rem:q-laplacian-expansion) broadens the single-slit diffraction envelope by $q^2$ for controlled comparison with relativistic $600\;\mathrm{eV}$ :refterm[electron]{#electron-knot} interferometry \cite{bach2013}. At $q = 1$, the Reeb mismatch vanishes and $\lambda_q$ reduces to $\lambda_{\mathrm{dB}}$.

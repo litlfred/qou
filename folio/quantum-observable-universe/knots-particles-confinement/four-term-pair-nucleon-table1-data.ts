@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:four-term-pair-nucleon-table1-data",
-  title: "Data table 1 from conj:four-term-pair-nucleon",
+  title: "Normal-form coefficients in $H_3(q)$ of two-photon pair-production products at $q_0$",
   uses: ["conj:four-term-pair-nucleon"],
   tags: ["extracted-table"],
   computation: {

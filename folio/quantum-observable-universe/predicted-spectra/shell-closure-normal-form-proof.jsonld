@@ -13,7 +13,7 @@
   ],
   "label": "prf:shell-closure-normal-form",
   "kind": "proof",
-  "title": "Proof of shell closure normal form",
+  "title": "Proof of Shell closure as symmetric Poincaré distribution in the Hecke normal form",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
   ],

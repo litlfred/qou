@@ -42,7 +42,7 @@ form.*
 *By the Leibniz rule and Step 1, $F^{\,r}(T_w) \in I^r$ but
 $F^{\,r-1}(T_w) \not\in I^r$ when $T_w$ requires exactly $r$
 GB reductions.  Combined with Step 2, $F^{\,r}(T_w) \in J^r$,
-$F^{\,r-1}(T_w) \not\in J^r$, so the curvature-rank
+$F^{\,r-1}(T_w) \not\in J^r$, so the :refterm[curvature-rank]{#curvature-rank}
 $r(T_w)$ as defined matches the GB filtration depth.*
 
 **Step 4: Spectral sequence pages stratify by curvature-rank.**
@@ -69,7 +69,7 @@ paired with the Markov-trace functional.*
 the formal derivation and
 the formal derivation
 identify hyperbolic-knot ideals at specific GB positions for the
-proton and neutron braids.  The neutron's extra ideal at
+:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} braids.  The neutron's extra ideal at
 (GB depth 3, jet 1, std channel) — the $6_1$ knot — is the
 **curvature-rank-3 std-stratum residue** that is structurally
 absent from the proton.  This residue is the algebraic origin of

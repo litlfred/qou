@@ -14,7 +14,7 @@ S = Path(os.environ.get("L3_WORK", "/tmp/lean-blocks-baseline"))  # plan.json, m
 S.mkdir(parents=True, exist_ok=True)
 PKGS = [("folio/quantum-observable-universe/lean", "QOU"),
         ("folio/unital-groebner-bases/lean", "UGB"),
-        ("folio/fred2005-formal-groups/lean", "Fred2005")]
+        ("folio/leitner2005-formal-groups/lean", "Leitner2005")]
 IMPORT_RE = re.compile(r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.«»']+)")
 
 

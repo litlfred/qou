@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "CMB as boundary datum of a big bang state",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aeon"
+    "papers/quantum-observable-universe/blocks/def-aeon",
+    "papers/quantum-observable-universe/blocks/def-big-bang-state"
   ],
   "tags": [
     "cmb",
@@ -24,6 +25,9 @@
     "big-bang-state",
     "aeon",
     "degree-one"
+  ],
+  "defines": [
+    "cmb-boundary-datum"
   ],
   "leanRef": "qou:QOU.CMBBoundaryDatum",
   "text": "cmb-boundary-datum.md",

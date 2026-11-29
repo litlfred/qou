@@ -1,0 +1,63 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0010054v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-math-0010054v1",
+  "contains": [
+    "library/arxiv-math-0010054v1/sections/sec-front-matter",
+    "library/arxiv-math-0010054v1/sections/sec-000",
+    "library/arxiv-math-0010054v1/sections/sec-001",
+    "library/arxiv-math-0010054v1/sections/sec-002",
+    "library/arxiv-math-0010054v1/sections/sec-003",
+    "library/arxiv-math-0010054v1/sections/sec-004",
+    "library/arxiv-math-0010054v1/sections/sec-005",
+    "library/arxiv-math-0010054v1/sections/sec-006",
+    "library/arxiv-math-0010054v1/sections/sec-007",
+    "library/arxiv-math-0010054v1/sections/sec-008",
+    "library/arxiv-math-0010054v1/sections/sec-009",
+    "library/arxiv-math-0010054v1/sections/sec-010",
+    "library/arxiv-math-0010054v1/sections/sec-011",
+    "library/arxiv-math-0010054v1/sections/sec-012",
+    "library/arxiv-math-0010054v1/sections/sec-013",
+    "library/arxiv-math-0010054v1/sections/sec-014",
+    "library/arxiv-math-0010054v1/sections/sec-015",
+    "library/arxiv-math-0010054v1/sections/sec-016",
+    "library/arxiv-math-0010054v1/sections/sec-017",
+    "library/arxiv-math-0010054v1/sections/sec-018",
+    "library/arxiv-math-0010054v1/sections/sec-019",
+    "library/arxiv-math-0010054v1/sections/sec-020",
+    "library/arxiv-math-0010054v1/sections/sec-021",
+    "library/arxiv-math-0010054v1/sections/sec-022",
+    "library/arxiv-math-0010054v1/sections/sec-023",
+    "library/arxiv-math-0010054v1/sections/sec-024",
+    "library/arxiv-math-0010054v1/sections/sec-025",
+    "library/arxiv-math-0010054v1/sections/sec-026"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "arXiv:math/0010054v1 [math.DG] 5 Oct 2000 — We study the special algebraic properties of alternating 3-forms in 6 and 7 dimensions and introduce a diﬀeomorphism-invariant functional on the space of\n\n**arXiv:math/0010054v1 [math.DG] 5 Oct 2000**\n\n*Nigel Hitchin*\n\n38 pp, 28 sections.\n\n**Abstract.** We study the special algebraic properties of alternating 3-forms in 6 and 7 dimensions and introduce a diﬀeomorphism-invariant functional on the space of diﬀerential 3-forms on a closed manifold M in these dimensions. Restricting the functional to a de Rham cohomology class in H3(M, R), we ﬁnd that a critical point which is generic in a suitable sense deﬁnes in the 6-dimensional case a complex threefold with trivial canonical bundle and in 7 dimensions a Riemannian manifold with holonomy G2. This approach gives a direct method of showing that an open set in H3(M, R), with a special geometry, is a local moduli space for these structures.\n\n**Outline.** Front matter; 1 Introduction; 2 Linear algebra; 2.1 The complex case; 2.2 The real case; 3 Symplectic geometry; 3.1 The moment map; 3.2 The Hamiltonian function φ; 3.3 The complex structure on U; 3.4 Special geometry of U; 4 Self-duality of 3-forms; 4.1 Lorentzian self-duality; 4.2 Lagrangian aspects; 4.3 Spinor formulation; 5 An invariant functional; 5.1 Critical points; 5.2 Nondegeneracy; 6 The moduli space\n\n**Extracted claims (proposals, not verified).**\n- Theorem 13: Let M be a compact complex 3-manifold with trivial canonical bundle\n- Theorem 19: Let M be a closed 7-manifold with a metric with holonomy G2, with\n- Proposition 1: For Ω∈Λ3V ∗, λ(Ω)̸ = 0 if and only if Ω= α + β where α, β are\n- Proposition 2: Suppose that λ(Ω)̸ = 0 for Ω∈Λ3W ∗. Then\n- Proposition 3: The moment map for SL(W) acting on Λ3W ∗is given by\n- Proposition 4: Let Ω7→ˆΩbe the transformation of Deﬁnition 2, then",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-math-0010054v1",
+    "source_file": "arxiv-math-0010054v1.pdf",
+    "source_sha256": "8c24b3314c27dccb36efeb1513941a39213b79ff4c8ecb9f58dc03065e021dc4",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

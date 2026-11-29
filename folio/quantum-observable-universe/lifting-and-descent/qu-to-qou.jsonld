@@ -30,7 +30,7 @@
     "yekutieli",
     "descent"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.YekutieliTriple.qu_to_qou",
+  "leanRef": "qou:QOU.Torsion.qu_to_qou",
   "text": "qu-to-qou.md",
   "leanSource": "qu-to-qou.lean",
   "provenance": "authored"

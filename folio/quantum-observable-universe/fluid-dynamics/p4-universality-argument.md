@@ -1,4 +1,4 @@
-**Argument from the brane tower.**
+**Argument from the :refterm[brane]{#brane} tower.**
 Euler characteristic stability states that $\chi(E_n) = \chi(A)$ across the brane tower. The critical exponent $\alpha$ is determined by two quantities that depend only on this uniform structure:
 1. **The Sobolev constant scaling.** The Sobolev constant $C_q$ depends on the eigenvalue growth rate $[k]_q^2$. This is determined by the representation theory of $\mathrm{SU}_q(2)$ — a categorical invariant.
 2. **The cascade depth scaling.** The number of active modes depends on $\mathrm{Re}_q$, which is a function of $q$ alone. The Kolmogorov scaling $\Omega \sim N^{5/3}$ follows from $d = 3$ and quadratic nonlinearity.

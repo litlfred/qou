@@ -49,10 +49,12 @@ if str(HERE) not in sys.path:
 from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
+mp.mp.dps = max(mp.mp.dps, 80)
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from per_irrep_pole_atom import ATOMS, ATOM_ALIASES, parts_of  # noqa: E402
-from q_parameter import Q as Q_0_FLOAT, Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q as Q_0_FLOAT, Q_50_DIGIT_STR, q_at  # noqa: E402
+from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 from tr_m_wenzl_bridge_mpfr import (  # noqa: E402
     anchor_of_q0,
     _build_seminormal_matrices_mpf,
@@ -265,6 +267,7 @@ def build_chi_cache_at_q0(
         # a fresh label is indistinguishable by inspection; only the
         # cross-check caught it.
         prev_q = str(existing.get("q_0_50dps", "")).strip()
+        prev_dps = int(existing.get("dps") or 0)
         # `--fresh` is the repair path for a cache ALREADY relabelled. The q0
         # check above compares against the stored q0, so a witness that was
         # wrongly stamped with the new anchor looks consistent and resumes
@@ -274,22 +277,30 @@ def build_chi_cache_at_q0(
             print(f"    --fresh: discarding "
                   f"{len(existing.get('by_partition', []))} cached "
                   f"partition(s) and recomputing from scratch")
-        elif prev_q and prev_q != str(q_str).strip():
+        elif prev_q and not str(q_str).strip().startswith(prev_q[:48]):
             print(f"    q0 CHANGED ({prev_q[:22]}… -> {str(q_str)[:22]}…): "
                   f"discarding {len(existing.get('by_partition', []))} cached "
                   f"partition(s) and recomputing")
+        elif prev_dps < dps:
+            print(f"    dps UPGRADED ({prev_dps} -> {dps}): discarding "
+                  f"{len(existing.get('by_partition', []))} cached "
+                  f"partition(s) and recomputing at {dps} dps")
         else:
             for entry in existing.get("by_partition", []):
                 already[tuple(entry["partition"])] = entry
             if already:
                 print(f"    resume: {len(already)} partition(s) already cached")
 
-    with mp.workdps(dps):
+    with mp.workdps(dps + 10):
         q = mp.mpf(q_str)
-        # y_λ at the SAME layer as q₀. `_load_y_lambda(n, None)` reads the
-        # default cache, which is the ideal (muon) one — pairing it with a
-        # proton q₀ is the straddle AGENTS.md forbids, built into the producer.
-        y_table = load_y_lambda_for_q0(n, q_str)
+        # y_λ at the SAME layer and full working precision (`dps >= 80` exceeds
+        # the 70-dps serialized `y-lambda-mpfr-proton-witness.json`, so compute
+        # Convention-D `y_lambda_su_n(n, q, 2)` directly at full precision when
+        # `dps > 70`, falling back to `load_y_lambda_for_q0` otherwise).
+        if dps > 70 and _anchor in (None, "proton", "muon"):
+            y_table = {tuple(k): v for k, v in y_lambda_su_n(n, q, 2).items()}
+        else:
+            y_table = load_y_lambda_for_q0(n, q_str)
         shapes = list(parts_of(n))
         per_partition: list[dict] = []
         running_total = mp.mpf(0)
@@ -423,9 +434,9 @@ def build_chi_cache_at_q0(
             entry = {
                 "partition": list(shape_t),
                 "dim": dim,
-                "y_lambda": str(y_lam),
-                "chi_lambda": str(chi),
-                "contribution": str(contrib),
+                "y_lambda": mp.nstr(y_lam, dps + 2),
+                "chi_lambda": mp.nstr(chi, dps + 2),
+                "contribution": mp.nstr(contrib, dps + 2),
                 "compute_time_sec": f"{time.time() - t_part:.2f}",
             }
             per_partition.append(entry)
@@ -442,7 +453,8 @@ def build_chi_cache_at_q0(
                     f"remaining ones."
                 ),
                 "convention": convention,
-                "q_0_50dps": str(q),
+                "q_0_50dps": Q_50_DIGIT_STR,
+                "q_0_dps_str": mp.nstr(q, dps + 2),
                 "dps": dps,
                 "n_strands": n,
                 "atom": atom_name,
@@ -451,7 +463,7 @@ def build_chi_cache_at_q0(
                 "n_partitions_total": len(shapes),
                 "partial": len(per_partition) < len(shapes),
                 "compute_time_sec_so_far": f"{time.time() - t0:.2f}",
-                "tr_M_at_q0": str(running_total),
+                "tr_M_at_q0": mp.nstr(running_total, dps + 2),
                 "by_partition": per_partition,
             }
             _save_partial(out_path, payload)
@@ -464,13 +476,14 @@ def build_chi_cache_at_q0(
         "atom": atom_name,
         "Z": Z, "N": N,
         "dps": dps,
+        "q_0_dps_str": mp.nstr(q, dps + 2),
         "n_strands": n,
         "n_partitions": len(per_partition),
         "n_partitions_total": len(shapes),
         "partial": len(per_partition) < len(shapes),
         "convention": convention,
         "compute_time_sec": f"{elapsed:.2f}",
-        "tr_M_at_q0": str(running_total),
+        "tr_M_at_q0": mp.nstr(running_total, dps + 2),
         "by_partition": per_partition,
     }
 
@@ -506,6 +519,7 @@ def save_witness(record: dict) -> Path:
         "n_partitions_total": record["n_partitions_total"],
         "partial": record["partial"],
         "q_0_50dps": Q_50_DIGIT_STR,
+        "q_0_dps_str": record.get("q_0_dps_str", Q_50_DIGIT_STR),
         "dps": rec_dps,
         "n_strands": n,
         "atom": atom_name,
@@ -556,12 +570,16 @@ def main() -> int:
         atoms = [ATOM_ALIASES.get(a, a) for a in args.atoms]
 
     mp.mp.dps = args.dps
-    # Per Q6 audit: use the canonical 50-dps decimal string, not the
-    # f64-quantised `repr(Q_FLOAT)` (which truncates to ~16 digits).
-    q_str = Q_50_DIGIT_STR
+    # Evaluate at full `args.dps` proton-pin precision (`q_at(args.dps)`) when on
+    # the default proton anchor, falling back to `Q_50_DIGIT_STR` if muon env is set.
+    if _env_anchor() in (None, "proton") and args.dps > 50:
+        with mp.workdps(args.dps + 10):
+            q_str = mp.nstr(q_at(args.dps + 10), args.dps + 4)
+    else:
+        q_str = Q_50_DIGIT_STR
     print("=" * 80)
     print(f" Building numerical χ^λ caches at q_0 ({args.dps} dps)")
-    print(f" q_0 = {Q_50_DIGIT_STR}")
+    print(f" q_0 = {q_str}")
     print("=" * 80)
     print(f"  {'atom':>9}  {'n':>3}  {'n_partitions':>14}  {'tr_M(q_0)':>22}  {'time':>10}")
     print("  " + "-" * 70)

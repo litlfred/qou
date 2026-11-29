@@ -23,6 +23,7 @@
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion"
   ],
   "cites": [
+    "references/debroglie1925",
     "references/bach2013"
   ],
   "tags": [
@@ -31,6 +32,9 @@
     "q-deformation",
     "interference",
     "de-broglie"
+  ],
+  "defines": [
+    "double-slit-q-phase"
   ],
   "leanRef": "qou:QOU.Experimental.double_slit_q_phase",
   "text": "double-slit-q-phase.md",

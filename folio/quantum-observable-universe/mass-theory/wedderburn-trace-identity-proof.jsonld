@@ -13,7 +13,7 @@
   ],
   "label": "prf:wedderburn-trace-identity",
   "kind": "proof",
-  "title": "Proof of wedderburn trace identity",
+  "title": "Proof of Markov-trace normalization for $H_n(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],

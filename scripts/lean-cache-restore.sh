@@ -68,7 +68,7 @@ relocate_legacy_paper_trees() {
 # fresh session current without a 2 h lean-direct rebuild:
 #   1. lean-restore-gap-oleans.sh      Mathlib modules the base seed lacks
 #                                      (fills only; never replaces a base olean)
-#   2. lean-restore-refresh-oleans.sh  every QOU/UGB/Fred2005 olean rebuilt
+#   2. lean-restore-refresh-oleans.sh  every QOU/UGB/Leitner2005 olean rebuilt
 #                                      lean-direct from a later main, each with a
 #                                      .srcsha stamp, so lean-direct-cone.sh
 #                                      rebuilds only what changed since

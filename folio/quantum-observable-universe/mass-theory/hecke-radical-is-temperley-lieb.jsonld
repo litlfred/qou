@@ -36,7 +36,7 @@
     "convention-d",
     "trace-convention"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TLKernelEquality.mem_tlKernelPulled_iff",
+  "leanRef": "qou:QOU.IwahoriHecke.TLKernelEquality.mem_tlKernelPulled_iff",
   "text": "hecke-radical-is-temperley-lieb.md",
   "provenance": "authored"
 }

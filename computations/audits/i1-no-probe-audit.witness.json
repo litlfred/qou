@@ -50,12 +50,12 @@
     },
     "rows": [
       {
-        "path": "content/fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.ts",
+        "path": "content/leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.ts",
         "label": "thm:grobner-shirshov-basis-exists",
         "kind": "theorem",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.lean",
+        "lean_path": "content/leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -63,12 +63,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/fred2005-formal-groups/formal-groups-chapter/reduction-mod-p.ts",
+        "path": "content/leitner2005-formal-groups/formal-groups-chapter/reduction-mod-p.ts",
         "label": "thm:reduction-mod-p",
         "kind": "theorem",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/fred2005-formal-groups/formal-groups-chapter/reduction-mod-p.lean",
+        "lean_path": "content/leitner2005-formal-groups/formal-groups-chapter/reduction-mod-p.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -76,12 +76,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.ts",
+        "path": "content/leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.ts",
         "label": "thm:skew-poisson-integrates",
         "kind": "theorem",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.lean",
+        "lean_path": "content/leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -89,12 +89,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.ts",
+        "path": "content/leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.ts",
         "label": "thm:strong-multiplicativity",
         "kind": "theorem",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.lean",
+        "lean_path": "content/leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -102,12 +102,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/fred2005-formal-groups/formal-groups-chapter/unit-root-iff-integrable.ts",
+        "path": "content/leitner2005-formal-groups/formal-groups-chapter/unit-root-iff-integrable.ts",
         "label": "thm:unit-root-iff-integrable",
         "kind": "theorem",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/fred2005-formal-groups/formal-groups-chapter/unit-root-iff-integrable.lean",
+        "lean_path": "content/leitner2005-formal-groups/formal-groups-chapter/unit-root-iff-integrable.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -115,12 +115,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/fred2005-formal-groups/formal-groups-chapter/witt-vector-lift-exists.ts",
+        "path": "content/leitner2005-formal-groups/formal-groups-chapter/witt-vector-lift-exists.ts",
         "label": "thm:witt-vector-lift-exists",
         "kind": "theorem",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/fred2005-formal-groups/formal-groups-chapter/witt-vector-lift-exists.lean",
+        "lean_path": "content/leitner2005-formal-groups/formal-groups-chapter/witt-vector-lift-exists.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,

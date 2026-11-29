@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:ns-regular-qou",
+  defines: ["ns-regular-qou"],
   title: "NS-regular quantum observable universe",
   // Was `qou:QOU.FluidDynamics.NSRegularQOU`. Neither that namespace nor that
   // declaration exists anywhere in the tree, and the canonical resolver returns
@@ -16,7 +17,7 @@ export default definition({
   // the real declaration went unchecked. A sibling stub MASKS a broken library
   // ref — see bean `qou-2u26`.
   lean: {
-    ref: "qou:QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability",
+    ref: "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability",
     validation: "not_checked",
   },
   uses: ["def:q-navier-stokes"],

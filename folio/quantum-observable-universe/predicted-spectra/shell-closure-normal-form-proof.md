@@ -74,7 +74,7 @@ The proof is by induction on $A$. Adding strand $A$ creates cross-terms $\sigma_
 - If $|i - (A-1)| = 1$: This forms an adjacency pair. I$_{8}$ absorbs this term since the prefix $\sigma_{A-1}$ is present.
 - If $i = A - 1$: The Hecke relation yields $\sigma_{A-1}^2 = (q - q^{-1})\sigma_{A-1} + \mathbf{1}$. Both terms are already in the basis.
 
-The identity term $\mathbf{1}$ survives because $d \neq 0$ for nn and pn crossings. The condition $N \geq Z - 1$ ensures at least one nn or pn crossing exists at every generator. $\square$
+The identity term $\mathbf{1}$ survives because $d \neq 0$ for nn and pn crossings. The condition $N \geq Z - 1$ ensures at least one nn or pn crossing exists at every generator.
 
 This is verified computationally for all $A \leq 8$ (reducing 14,256 terms to 8 for ${}^8\mathrm{Be}$).
 
@@ -83,4 +83,4 @@ The optimality fails for $N < Z - 1$ (proton-heavy nuclei). When all crossings a
 
 See [Table 4](#tbl:shell-closure-normal-form-table4-data).
 
-The boundary $N \geq Z - 1$ matches the nuclear valley of stability.
+The boundary $N \geq Z - 1$ matches the nuclear valley of stability. $\square$

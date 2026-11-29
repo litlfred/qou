@@ -39,4 +39,22 @@ theorem isQGeneric_real {q : ℝ} (hq : 1 < q) : IsQGeneric ℝ q where
   isUnit_q := isUnit_iff_ne_zero.mpr (by linarith)
   isUnit_cyclotomic d _ := isUnit_iff_ne_zero.mpr (cyclotomic_pos' d hq).ne'
 
+/-- **Every geometric quantum bracket sum `∑_{k < n} q^k` (`n ≥ 1`) is strictly positive for
+every real `q > 0` (`qou-ig2d`):** Dipper–James / Wenzl semisimplicity of `H_n(q)` holds
+automatically at every positive real `q` (including `q = 1` as well as `q > 1`). -/
+theorem qBracketSum_real_pos {q : ℝ} (hq : 0 < q) {n : ℕ} (hn : 0 < n) :
+    0 < ∑ k ∈ Finset.range n, q ^ k := by
+  refine Finset.sum_pos (fun k _ => pow_pos hq k) ?_
+  exact ⟨0, Finset.mem_range.mpr hn⟩
+
+/-- Non-vanishing of `∑_{k < n} q^k` (`n ≥ 1`) for every real `q > 0`. -/
+theorem qBracketSum_real_ne_zero {q : ℝ} (hq : 0 < q) {n : ℕ} (hn : 0 < n) :
+    (∑ k ∈ Finset.range n, q ^ k) ≠ 0 :=
+  (qBracketSum_real_pos hq hn).ne'
+
+/-- Invertibility in `ℝ` of `∑_{k < n} q^k` (`n ≥ 1`) for every real `q > 0`. -/
+theorem qBracketSum_real_isUnit {q : ℝ} (hq : 0 < q) {n : ℕ} (hn : 0 < n) :
+    IsUnit (∑ k ∈ Finset.range n, q ^ k) :=
+  isUnit_iff_ne_zero.mpr (qBracketSum_real_ne_zero hq hn)
+
 end QOU.AlgebraicSubstrate

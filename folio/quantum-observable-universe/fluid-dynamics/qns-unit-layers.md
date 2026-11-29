@@ -1,4 +1,4 @@
-The classical limit $q \to 1^+$ of the internal $q$-Navier–Stokes dynamics may be taken in two unit systems, which differ by the canonical aether scale $c_q = 1/(q-1)$. Every statement about the classical limit of a $q$-fluid quantity carries exactly one of the two layer tags below.
+The :refterm[classical limit]{#classical-limit-functor} $q \to 1^+$ of the internal $q$-Navier–Stokes dynamics may be taken in two unit systems, which differ by the canonical :refterm[aether]{#aether} scale $c_q = 1/(q-1)$. Every statement about the classical limit of a $q$-fluid quantity carries exactly one of the two layer tags below.
 
 **Algebraic layer.** Coordinates $(x, t)$ as carried by the aether: wavenumbers are the $q$-integers $[n]_q$, and the viscosity is the derived ladder quantity
 
@@ -8,7 +8,7 @@ $$
 
 which vanishes as $q \to 1^+$. In this layer the classical limit is a *vanishing-viscosity* (Euler-type) limit.
 
-**Physical layer.** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes
+**:defterm[Physical layer.]{#qns-unit-layers}** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes
 
 $$
   \nu_{\mathrm{phys}} \;=\; c_q\,\nu_q \;=\; \frac{1}{2q},

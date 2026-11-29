@@ -28,7 +28,10 @@
     "mass-energy",
     "kinematic"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.QEnergy",
+  "defines": [
+    "q-energy"
+  ],
+  "leanRef": "qou:QOU.Archimedean.QEnergy",
   "text": "q-energy.md",
   "leanSource": "q-energy.lean",
   "provenance": "authored"

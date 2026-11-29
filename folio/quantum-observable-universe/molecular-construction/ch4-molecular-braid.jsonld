@@ -24,6 +24,9 @@
     "single-bond",
     "molecular-braid"
   ],
+  "defines": [
+    "ch4-molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.CH4Braid",
   "text": "ch4-molecular-braid.md",
   "leanSource": "ch4-molecular-braid.lean",

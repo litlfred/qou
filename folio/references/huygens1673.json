@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huygens1673",
+  "type": "book",
+  "title": "Horologium Oscillatorium sive de motu pendulorum ad horologia aptato demonstrationes geometricae",
+  "author": [
+    {
+      "family": "Huygens",
+      "given": "Christiaan"
+    }
+  ],
+  "publisher": "F. Muguet",
+  "publisher-place": "Paris",
+  "issued": {
+    "date-parts": [
+      [
+        1673
+      ]
+    ]
+  },
+  "DOI": "10.5479/sil.127979.39088002701910",
+  "URL": "https://doi.org/10.5479/sil.127979.39088002701910",
+  "note": "F. Muguet, Paris (1673). Establishes the cycloidal tautochrone (isochronous pendulum) property and the differential-geometric theory of evolutes and involutes. Verified via Crossref / Smithsonian Libraries DOI 10.5479/sil.127979.39088002701910 (2026-11-28)."
+}

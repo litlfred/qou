@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vorderobermeier2020",
+  "library": {
+    "docId": "arxiv-1904.13129v1",
+    "dir": "library/arxiv-1904.13129v1",
+    "pdf": "library/arxiv-1904.13129v1/1904.13129v1.pdf",
+    "stage": "candidates",
+    "pages": 24,
+    "sections": 11,
+    "arxiv": "1904.13129v1"
+  },
+  "type": "article-journal",
+  "title": "On the regularity of critical points for O'Hara's knot energies: From smoothness to analyticity",
+  "author": [
+    {
+      "family": "Vorderobermeier",
+      "given": "Nicole"
+    }
+  ],
+  "container-title": "Communications in Contemporary Mathematics",
+  "volume": "23",
+  "issue": "08",
+  "page": "2050045",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0219199720500455",
+  "URL": "https://doi.org/10.1142/S0219199720500455",
+  "note": "arXiv:1904.13129 [math.AP]. Crossref-verified DOI 10.1142/S0219199720500455. Held at library/arxiv-1904.13129v1/. Rated supporting in the bean qou-jl8h library relevance triage (analyticity of critical points of O'Hara knot energies)."
+}

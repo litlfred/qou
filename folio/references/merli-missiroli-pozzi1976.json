@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "merli-missiroli-pozzi1976",
+  "type": "article-journal",
+  "title": "On the statistical aspect of electron interference phenomena",
+  "author": [
+    {
+      "family": "Merli",
+      "given": "Pier Giorgio"
+    },
+    {
+      "family": "Missiroli",
+      "given": "Gian Franco"
+    },
+    {
+      "family": "Pozzi",
+      "given": "Giulio"
+    }
+  ],
+  "container-title": "American Journal of Physics",
+  "volume": "44",
+  "issue": "3",
+  "page": "306-307",
+  "issued": {
+    "date-parts": [
+      [
+        1976,
+        3
+      ]
+    ]
+  },
+  "DOI": "10.1119/1.10184",
+  "URL": "https://doi.org/10.1119/1.10184",
+  "note": "American Journal of Physics 44 (1976), no. 3, 306-307. First experimental observation of single-electron statistical buildup of an electron interference pattern using an electrostatic Möllenstedt-Düker biprism and image-intensifier television recording. Verified via OpenAlex API (2026-11-28)."
+}

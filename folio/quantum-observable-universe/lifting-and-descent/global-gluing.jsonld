@@ -26,7 +26,7 @@
     "twisted-quantization",
     "global-gluing"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.global_gluing",
+  "leanRef": "qou:QOU.Torsion.global_gluing",
   "text": "global-gluing.md",
   "leanSource": "global-gluing.lean",
   "provenance": "authored"

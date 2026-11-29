@@ -36,7 +36,8 @@
   "defines": [
     "grothendieck-group"
   ],
-  "leanRef": "qou:QOU.Core.GrothendieckChern.K0",
+  "leanRef": "qou:QOU.GrothendieckChern.K0",
   "text": "grothendieck-group-of-a-qou.md",
+  "leanSource": "grothendieck-group-of-a-qou.lean",
   "provenance": "authored"
 }

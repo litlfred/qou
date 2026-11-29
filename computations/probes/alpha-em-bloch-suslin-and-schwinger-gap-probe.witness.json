@@ -1,0 +1,279 @@
+{
+  "engine": "mpmath+fractions",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-28T21:12:18.647190+00:00",
+  "commitSha": "60c1eebe5dfe3efce202908b4fe7ed0159bb1dcd",
+  "assertions": [
+    {
+      "name": "proton_q0_inside_1e19_rational_cut",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "q_at(115) strictly enclosed in [q_lo, q_hi] of width 10^-19"
+    },
+    {
+      "name": "catalan_stage26_pi_width_lt_1e17_and_brackets_pi",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "AlphaEmBlochCatalanConditionalDischarge.catalan26_pi_and_apery10_zeta3_enclosures"
+    },
+    {
+      "name": "catalan_stage26_vol41_width_lt_1e19_and_brackets_vol41",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "CatalanConstantTermPeriodResidues.vol41CatalanStagedCut stage N=26"
+    },
+    {
+      "name": "apery_stage10_zeta3_width_lt_1e15_and_brackets_zeta3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "AlphaEmBlochCatalanConditionalDischarge.aperyZeta3StagedCut stage N=10"
+    },
+    {
+      "name": "oqsu2_haar_variance_schwinger_heat_kernel_lock",
+      "computed": "9.913835302014254778414158421213060729779761131644904615648673129841705851130076070048e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "AlphaEmBlochCatalanConditionalDischarge.haar_variance_schwinger_heat_kernel_lock"
+    },
+    {
+      "name": "propagated_catalan_apery_intervals_inside_lean_certified_boxes",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Rational propagation from Catalan-26 pi & Apery-10 zeta(3) inside Lean boxes"
+    },
+    {
+      "name": "form_b_proton_inv_alpha_inside_2e16_lawvere_cut",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "AlphaEmBlochCatalanConditionalDischarge.emFormB_and_rydberg_catalan_proton_cut_certified"
+    },
+    {
+      "name": "form_c_proton_inv_alpha_inside_2e16_lawvere_cut",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "AlphaEmBlochCatalanConditionalDischarge.emFormC_and_rydberg_catalan_proton_cut_certified"
+    },
+    {
+      "name": "form_c_within_quarter_sigma_and_q_to_1_subtraction_load_bearing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Proton-pinned Form C (-0.0241 ppb, -0.157 sigma) vs Form B (-0.3652 ppb, -2.383 sigma) & SP sign"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 19,
+  "computation": "alpha-em-bloch-suslin-and-schwinger-gap-probe",
+  "scriptFile": "alpha_em_bloch_suslin_and_schwinger_gap_probe.py",
+  "scriptHash": "018ac204432c",
+  "scriptCommitSha": "aa3d190c8e7e66d6c3a5cda4180341029fadb860",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/alpha_em_bloch_suslin_and_schwinger_gap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/alpha_em_bloch_suslin_and_schwinger_gap_probe.py"
+  },
+  "description": "85-dps strictly proton-pinned audit & Catalan/Apery StagedCut tightening (< 10^-15) for Scorecard Bean qou-aemd (alpha_EM^-1 & Rydberg R_inf Form B discharge & Form C narrowing).",
+  "auditOnly": "docs/audits/2026-11-28-alpha-em-bloch-catalan-discharge.md",
+  "parameters": {
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "compute_dps": 115,
+    "output_dps": 85,
+    "selectedCandidate": "none"
+  },
+  "data": {
+    "proton_pin_substrate_and_haar_schwinger_invariants": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h_log_q0": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "h_hecke_q0_minus_q0inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "two_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "tree_q0_9q_10q": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+      "bring_zero_mode_2_div_3pi": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+      "t0_tree_plus_zero_mode": "137.0354154443717780890712837556048309776426080407346353285272734992304113487452385885",
+      "schwinger_1_div_2pi": "0.1591549430918953357688837633725143620344596457404564487476673440588967976342265350901",
+      "heat_kernel_a0_1_div_4pi": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+      "bring_per_loop_mu1_1_div_8pi": "0.03978873577297383394222094084312859050861491143511411218691683601472419940855663377253",
+      "habiro_norm_2q_div_8pi": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+      "oqsu2_haar_p_plus": "0.5519818550262050728383264292681950677830993020808955179235442833280691271334681456293",
+      "oqsu2_haar_p_minus": "0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543707",
+      "oqsu2_haar_variance_4p_plus_p_minus": "0.9891915469921383936248825935190554486792976045003812746958873715907008120380751738735",
+      "haar_weighted_habiro_sq_minus_a0_sq": "9.913835302014254778414158421213060729779761131644904615648673129841705851130076070048e-119"
+    },
+    "catalan_and_apery_staged_cut_certificates": {
+      "pi_catalan_stage26_lo": "13627364873840006264402992276514034311128024314678323/4337724961976999318306871522541873717535320729190400",
+      "pi_catalan_stage26_hi": "13627364873840006281915145466616384609874800956542003/4337724961976999318306871522541873717535320729190400",
+      "pi_catalan_stage26_width": "0.000000000000000004037174635000569237904115156693892045454545454545454545454545454545454545454545454545",
+      "vol41_catalan_stage26_width": "0.00000000000000000004893545012121902106550442614174414600550964187327823691460055096418732782369146005510",
+      "apery_zeta3_stage10_lo": "10671544746036375152619267010346857/8877736751052574156546997250048000",
+      "apery_zeta3_stage10_hi": "196828812477014155007661811222513/163743340235933605132783429632000",
+      "apery_zeta3_stage10_width": "0.0000000000000001115849963951538019619189000061915740235997909606072742926539000088701780394108584124",
+      "form_b_lawvere_cut_q": [
+        "1370359991269509123/10000000000000000",
+        "10962879930156073/80000000000000"
+      ],
+      "form_c_lawvere_cut_q": [
+        "685179995868478803/5000000000000000",
+        "171294998967119701/1250000000000000"
+      ],
+      "lawvere_cut_width_q": "1/5000000000000000",
+      "form_c_minus_form_b_cut_gap_q": "467448481/10000000000000000"
+    },
+    "proton_pinned_codata2022_comparison": {
+      "codata22_inv_alpha_value": "137.0359991770000000000000000000000000000000000000000000000000000000000000000000000000",
+      "codata22_inv_alpha_unc": "0.00000002100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "codata22_inv_from_alpha_rounded": "137.0359991775901264028227870722285638874788277029390287369317094405527323741671117492",
+      "form_b_inv_alpha": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "form_b_inv_alpha_ppb": "-0.3652258375931008190745641098573410410904698839991315638578893451138385797709761543962",
+      "form_b_inv_alpha_sigma": "-2.383289884753680928741904440954491642584854962202298973978307011522716789943158911539",
+      "form_c_inv_alpha": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "form_c_inv_alpha_ppb": "-0.02411219923942256846660638745329403692434004100869935736205082977306397891163546695182",
+      "form_c_inv_alpha_sigma": "-0.1573447292918652913497666220491687985668033081398224469193536380863696433763439621397",
+      "li3_q0_inv_sq": "0.9263200169232857025770845789741656610457297319951230170056388238851394930756859121455",
+      "delta_b3_q0": "0.2757368862363085828226535825372843297192565603453758647866327314566987127106271780410",
+      "delta_req_codata22": "0.2952278182774098994233822187736197160331500612915629998432753220090893147744617345774",
+      "delta_req_minus_delta_b3": "0.01949093204110131660072863623633538631389350094618713505664259055239060206383455653648",
+      "rydberg_ev_codata22": "13.60569312299000000000000000000000000000000000000000000000000000000000000000000000000",
+      "rydberg_ev_form_b": "13.60569313285238884959853003744661761810465684033847639630555431939583536846064913759",
+      "rydberg_form_b_ppb": "0.7248722105111806408300195074532813300035070333553920617653335035519529608477668053624",
+      "rydberg_form_b_sigma": "2.315041517918141845487428900081942742600331332249763152138118003578837778468753690142",
+      "rydberg_ev_form_c": "13.60569312357021387721598777771354201455824044706656017084620199513945339553860626837",
+      "rydberg_form_c_ppb": "0.04264493340920505980220277713787315992500640957205661496788221817431660813684216965572",
+      "rydberg_form_c_sigma": "0.1361961321452002348952373387036347207912442736050147359311132356416541056183892031244"
+    },
+    "premise_discharge_ledger_and_2loop_candidates": {
+      "form_b_discharged_unconditionally": [
+        "ArchimedeanLimit on [0, 1) (archimedeanLimit_Ico_zero_one)",
+        "BlochSuslinRigidity on C \\ {0, 1} (blochSuslinRigidity_blochD; real slice = 0)",
+        "BringZeroModeBlochClass bypassed via finite S_5 map chi=-6, g=4, b_1=8 (em_bringZeroMode_from_finite_map)",
+        "SU(2)_q [9]_q[10]_q Clebsch-Gordan & bar-odd -h^2 photon join (EmPhotonJoinRules.barOdd_eq)",
+        "Constant L-loop Form-B measure mu_L = mu_1 (EmFormBLoopMeasure.formB_measure_const)",
+        "4-topology tadpole cancellation 1 - h^2 alpha (EmFermionLoopFourTopology)",
+        "Sub-10^-15 (2e-16) proton-pinned LawvereCut.Cut Q from stage-26 Catalan pi"
+      ],
+      "form_b_open_irreducible_premises": [
+        "Phase-4 per-loop normalization mu_1 = 1/(8*pi) (GermPeriodShare + HeatKernelLeadingCoeff)",
+        "Additive self-energy assembly 1/alpha = T_tree + b_1/Area + c_0*alpha + c_1*alpha^2 with Delta_2 = 0"
+      ],
+      "form_c_open_irreducible_premises": [
+        "Connected 2-loop period derivation kappa_2 = (zeta(3) - Li_3(q^-2)) / (64*pi^2) (deltaB3 = deltaReq)",
+        "Canonical Form-B vs Form-C arm selection (qou-aemx)"
+      ],
+      "two_loop_candidate_audit_proton_q0": [
+        {
+          "id": "form_b_zero_excess",
+          "description": "Form B (Delta_2 = 0, constant per-loop measure mu_L = mu_1)",
+          "c2_add": "0.0",
+          "inv_alpha_proton": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+          "ppb_vs_codata22": "-0.3652258375931008190745641098573410410904698839991315638578893451138385797709761543962",
+          "sigma_vs_codata22": "-2.383289884753680928741904440954491642584854962202298973978307011522716789943158911539"
+        },
+        {
+          "id": "form_c_bloch_b3",
+          "description": "Form C (H * (zeta(3) - Li_3(q_0^-2)) / (8*pi))",
+          "c2_add": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+          "inv_alpha_proton": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "ppb_vs_codata22": "-0.02411219923942256846660638745329403692434004100869935736205082977306397891163546695182",
+          "sigma_vs_codata22": "-0.1573447292918652913497666220491687985668033081398224469193536380863696433763439621397"
+        },
+        {
+          "id": "haar_var_dressed_bloch_b3",
+          "description": "Haar variance 4*p_+*p_- * c_2^Bloch",
+          "c2_add": "0.0008683310712580311400489463276941817920334766254212410233044423881972247210450541409562",
+          "inv_alpha_proton": "137.0359991731905211893831798982893429108403873881299908073628111429692082183489167784",
+          "ppb_vs_codata22": "-0.02779910996742087922077440006901065317628781310547636418778889859745867339474874212860",
+          "sigma_vs_codata22": "-0.1814037528865152429386027185314101243747623425065328027157519896024325343625857344027"
+        },
+        {
+          "id": "bare_haar_tiling_1_div_64pi2_2q",
+          "description": "Bare Haar variance 1 / (64 * pi^2 * [2]_q)",
+          "c2_add": "0.0007872822921067811808214615524073626111962027679223415703549540578471078074917370872448",
+          "inv_alpha_proton": "137.0359991688745823027862723769300004976585574372710299285409857837459084625927658916",
+          "ppb_vs_codata22": "-0.05929403766902653773226626620739498855348262975404432779585344955628172956931064979462",
+          "sigma_vs_codata22": "-0.3869246522482727439557142620162591696537604795932863912501948351146301956400090842721"
+        },
+        {
+          "id": "theta_graph_product_measure",
+          "description": "Corpus theta-graph product -[3]_q / (64 * pi^2)",
+          "c2_add": "-0.004818623682938238825912595240190890753117562661903177764921524508154498123759883139681",
+          "inv_alpha_proton": "137.0359988703537661645501898394355020802618490148362644274179027388926204732224783165",
+          "ppb_vs_codata22": "-2.237705680821693463592181751190225431380945631798216178457042634029916295645882393688",
+          "sigma_vs_codata22": "-14.60220161121189572193164275808276909453160645583724272671939902508464388969085849452"
+        },
+        {
+          "id": "sp_zeta3_piece_tiling",
+          "description": "Unregulated SP (3/4)*zeta(3) over (8*pi)^2",
+          "c2_add": "0.002870095635693252664994213619287115216637616764969755270705255310440337068562988703840",
+          "inv_alpha_proton": "137.0359992797867414156007738484946647246603332130617724106984783229601331003591951620",
+          "ppb_vs_codata22": "0.7500710910484053955262289124226241873440663664647617992604796833805275590660522711168",
+          "sigma_vs_codata22": "4.894606734076227326118793558317158724431512971938022777283815861921866436285778948257"
+        },
+        {
+          "id": "unregulated_zeta3_tiling",
+          "description": "Unregulated full zeta(3) over (8*pi)^2",
+          "c2_add": "0.003826794180924336886658951492382820288850155686626340360940340413920449424750651605120",
+          "inv_alpha_proton": "137.0359993307320175958928274986219564927489020562659709315387166513239120413272836876",
+          "ppb_vs_codata22": "1.121836732823232279197744550866142235756305138496291818454800772276104959798002575863",
+          "sigma_vs_codata22": "7.320572266471087023743902690130900097917427187216129364348757716253680175602128527245"
+        },
+        {
+          "id": "qed_sommerfield_petermann_signed",
+          "description": "QED 2-loop C_2^SP / pi^2 (signed)",
+          "c2_add": "-0.03328187759409464115644303700787155920675779286164630356125086792547151805586734291769",
+          "inv_alpha_proton": "137.0359973546533512249353387219167059015987728601648554839720618687034127710885559247",
+          "ppb_vs_codata22": "-13.29830599053949685843201208870623176497463357869575420617868515509770663709305290359",
+          "sigma_vs_codata22": "-86.77841184643165053705158543325720129237310211981085419672840891566244971787004930330"
+        },
+        {
+          "id": "qed_sommerfield_petermann_abs",
+          "description": "QED 2-loop |C_2^SP| / pi^2",
+          "c2_add": "0.03328187759409464115644303700787155920675779286164630356125086792547151805586734291769",
+          "inv_alpha_proton": "137.0360008992483819305442500083319790503324711057393345656520625114078433781852830042",
+          "ppb_vs_codata22": "12.56785364629650457478586097156291814342231943870385125488687225364197107148165975310",
+          "sigma_vs_codata22": "82.01182771097829761944437995477773671932092069360247916720989730372310871448659686170"
+        },
+        {
+          "id": "qed_jost_luttinger_1_div_4pi2",
+          "description": "QED 2-loop Jost-Luttinger 1 / (4*pi^2)",
+          "c2_add": "0.02533029591058444286096986580243190972608969366806163721140225797354328024055886029780",
+          "inv_alpha_proton": "137.0360004758177092163177633040608945965518631973408722295444445967154600382966446055",
+          "ppb_vs_codata22": "9.477930740948763559246426514611933249094850522742975749541613166693746758475396232771",
+          "sigma_vs_codata22": "61.84846234363417920495528069507389824749242248712116402841502190658555450502289599661"
+        }
+      ],
+      "elapsed_ns": 57953229
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(115)); muon pin on hold until rederivation."
+}

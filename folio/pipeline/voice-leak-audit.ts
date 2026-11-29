@@ -135,7 +135,7 @@ export function classifyCode(span: string): string | null {
   if (!s || /[$\\]/.test(s)) return null; // TeX in code: not an identifier
   if (/^(?:def|thm|lem|prop|cor|conj|rem|ex|sim|sec|chap|app|eq|fig|tab|alg|defn|obs):[\w.:-]+$/.test(s)) return "block-id";
   if (/\.lean\b/.test(s)) return "lean-file";
-  if (/^(?:QOU|Mathlib|UGB|Fred2005|CategoryTheory)\.[\w.'₀-₉]+/.test(s)) return "fqn";
+  if (/^(?:QOU|Mathlib|UGB|Leitner2005|CategoryTheory)\.[\w.'₀-₉]+/.test(s)) return "fqn";
   if (/\.(?:py|ts|json|md|sh|toml)\b/.test(s) || /^(?:computations|scripts|tools|folio|docs)\//.test(s)) return "repo-file";
   if (/^\[[A-Z][\w']*(?:\s+[\w'.]+)*\]$/.test(s)) return "typeclass";
   const head = s.split(/\s+/)[0]!;

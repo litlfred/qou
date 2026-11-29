@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:aether-parameter",
+  defines: ["aether-parameter"],
   renamedFrom: ["def:substrate-parameter"],
   cites: ["lusztig1993"],
   title: "Aether parameter",

@@ -18,9 +18,15 @@
     "papers/quantum-observable-universe/blocks/def-maximal-torus",
     "papers/quantum-observable-universe/blocks/def-higher-forms"
   ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-weight-decomposition-def-su2"
+  ],
   "tags": [
     "weight",
     "decomposition"
+  ],
+  "defines": [
+    "weight-decomposition"
   ],
   "leanRef": "qou:QOU.WeightDecomposition",
   "text": "weight-decomposition.md",

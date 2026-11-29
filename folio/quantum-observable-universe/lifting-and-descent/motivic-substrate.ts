@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:motivic-base-ring",
+  defines: ["motivic-base-ring"],
   renamedFrom: ["def:motivic-substrate"],
   title:
     "The motivic base ring $(K_0(\\mathrm{Var}_k), \\mathbb{L}, \\{\\rho_v\\})$",
@@ -16,7 +17,7 @@ export default definition({
   uses: ["def:frobenius-hopf-aether", "def:adelic-base-ring"],
   cites: ["kontsevich1995", "denef-loeser2001", "tate1967"],
   lean: {
-    ref: "qou:QOU.BringsSurface.MotivicBaseRing",
+    ref: "qou:QOU.AlgebraicSubstrate.MotivicBaseRing",
     validation: "not_checked",
   },
   authorNotes: [

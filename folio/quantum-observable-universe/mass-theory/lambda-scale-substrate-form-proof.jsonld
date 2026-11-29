@@ -13,7 +13,7 @@
   ],
   "label": "prf:lambda-scale-aether-form",
   "kind": "proof",
-  "title": "Proof of lambda scale aether form",
+  "title": "Proof of Borromean baryon $\\lambda_{\\text{scale}}$ empirical form $5/2 - h^2 \\cdot G$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lambda-scale-aether-form"
   ],

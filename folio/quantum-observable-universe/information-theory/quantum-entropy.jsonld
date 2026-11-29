@@ -30,6 +30,9 @@
     "operational-entropy",
     "yekutieli"
   ],
+  "defines": [
+    "quantum-entropy"
+  ],
   "leanRef": "qou:QOU.Information.quantumEntropy",
   "text": "quantum-entropy.md",
   "leanSource": "quantum-entropy.lean",

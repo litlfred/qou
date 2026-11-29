@@ -14,6 +14,11 @@ were refuted by a 3 h 35 m run that finished < 40 of 176 partitions, bean qou-d9
     Rust chi_q_via_gp/λ    1.2 ms     26 ms      5.6 s      (~21 min extrapolated)
     path-sum, ALL λ        17 ms      131 ms     655 ms     2.5 s     8.8 s
 
+What `main()` actually pays today is less than the last row: the loop below
+computes only the ≤ 2-row λ (bean qou-e9le), 8 of 176 at n=15 and 10 of 385 at
+n=18. Re-measured 2026-11-28 (bean qou-d9wf), `--fresh 5Li 6Li`, default
+backend: both atoms < 0.1 s of χ compute, 0.9 s wall for the whole process.
+
 The Rust route's cost is `reduce_basis_to_minimal_length_complete` (Hecke
 conjugation of the T_w expansion toward minimal-length class representatives),
 not dim V_λ and not the expansion itself — the borromean atom word's T_w support
@@ -228,7 +233,13 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
         print(f"  {atom:>10} H{n}: {len(shapes)} partitions via Rust chi_q_via_gp "
               f"(measured 5.6 s/λ at n=12 and >5 min/λ at n=15 — budget accordingly)",
               flush=True)
-    for i, shape in enumerate(shapes):
+    # λ actually computed (≤ 2 rows with a y_λ entry), so the ETA counts work
+    # done rather than partitions skipped by the filter below.
+    n_todo = sum(1 for s in shapes
+                 if len(tuple(s)) <= 2 and y_table.get(tuple(s)) is not None)
+    step = max(1, n_todo // 20)
+    last_log = t0
+    for shape in shapes:
         shape_t = tuple(shape)
         # Convention D (Wenzl level r = 2) vanishes identically on >2-row
         # shapes (QOU.MassTheory.TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl);
@@ -251,10 +262,16 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
             "contribution": mp.nstr(contrib, 50),
             "compute_time_sec": int(time.monotonic() - t1),
         })
-        if (i + 1) % 40 == 0:
-            el = time.monotonic() - t0
-            print(f"     [{i+1}/{len(shapes)}] {el:.1f}s  ETA {el/(i+1)*(len(shapes)-i-1):.1f}s",
-                  flush=True)
+        # Progress per AGENTS.md long-compute discipline: a line every ~10 s
+        # or ~5 % of the computed λ, with wall elapsed + ETA. Logging only —
+        # no value above depends on it (bean qou-d9wf).
+        now = time.monotonic()
+        done = len(per_partition)
+        if now - last_log >= 10 or done % step == 0 or done == n_todo:
+            el = now - t0
+            print(f"     [{done}/{n_todo} λ] last λ {now - t1:.1f}s  elapsed {el:.1f}s  "
+                  f"ETA {el / done * (n_todo - done):.1f}s", flush=True)
+            last_log = now
     elapsed = time.monotonic() - t0
 
     backend_note = (
@@ -355,8 +372,8 @@ def main() -> int:
     wb.set_description(
         "Lossless per-λ χ(q₀) caches for arbitrary nuclides (generalizes "
         "chi_4he_via_rust_lossless.py). Default backend is the dim-free "
-        "seminormal path-sum (chi_path_sum_seminormal.py; ⁵Li H₁₅ 176 λ in ~3 s, "
-        "⁶Li H₁₈ 385 λ in ~9 s); `--backend gp` selects the Rust chi_q_via_gp "
+        "seminormal path-sum (chi_path_sum_seminormal.py; ⁵Li H₁₅ + ⁶Li H₁₈ "
+        "in 0.9 s wall, computing their 8 and 10 ≤2-row λ); `--backend gp` selects the Rust chi_q_via_gp "
         "route (5.6 s/λ at n=12, infeasible at n=15 — bean qou-d9wf). Consumes "
         "the closed-form y_λ tower for n>12. Produces the canonical "
         "chi-{atom}-h{n}-...-matrix-m.witness.json the active-set / binding "

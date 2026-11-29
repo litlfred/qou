@@ -13,7 +13,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table9-data",
   "kind": "table",
-  "title": "Data table 9 from conj:e-hartree-categorical-derivation",
+  "title": "Bare $H_4(q_0)$ partition weights and strand-intertwining interpretations",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],

@@ -25,7 +25,10 @@
     "reeb",
     "fibre-coordinate"
   ],
-  "leanRef": "qou:QOU.MassTheory.ArchimedeanUniverse.qDeformedCommutator",
+  "defines": [
+    "q-deformed-commutator"
+  ],
+  "leanRef": "qou:QOU.BraidsKnots.NsiQDeformedKernelContext.qDeformedCommutator",
   "text": "q-deformed-commutator.md",
   "leanSource": "q-deformed-commutator.lean",
   "provenance": "authored"

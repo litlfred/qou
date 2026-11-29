@@ -26,7 +26,7 @@
     "markov-stabilisation",
     "orbital"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringsSurfaceRoot.hydrogen_shell_writhe_ruled",
+  "leanRef": "qou:QOU.BringsSurface.hydrogen_shell_writhe_ruled",
   "text": "hydrogen-shell-writhe.md",
   "leanSource": "hydrogen-shell-writhe.lean",
   "provenance": "authored"

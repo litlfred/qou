@@ -2,7 +2,8 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:su2-basis",
-  lean: { ref: "qou:QOU.StandardModel.PathIntegrals.SU2Basis", validation: "not_checked" },
+  defines: ["su2-basis"],
+  lean: { ref: "qou:QOU.PathIntegrals.SU2Basis", validation: "not_checked" },
   title: "$\\mathfrak{su}(2)$ basis",
   tags: ["lie-algebra", "su2"],
   uses: [],

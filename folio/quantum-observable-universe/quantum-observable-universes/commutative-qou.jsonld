@@ -22,6 +22,9 @@
     "classical-limit",
     "frobenius-hopf"
   ],
+  "defines": [
+    "commutative-qou"
+  ],
   "leanRef": "qou:QOU.CommutativeQOU",
   "text": "commutative-qou.md",
   "leanSource": "commutative-qou.lean",

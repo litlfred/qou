@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cho2004",
+  "library": {
+    "docId": "arxiv-nucl-th-0309051v5",
+    "dir": "library/arxiv-nucl-th-0309051v5",
+    "pdf": "library/arxiv-nucl-th-0309051v5/0309051v5.pdf",
+    "stage": "candidates",
+    "pages": 4,
+    "sections": 3,
+    "arxiv": "nucl-th/0309051v5"
+  },
+  "type": "article-journal",
+  "title": "Reinterpretation of Faddeev-Niemi Knot in Skyrme Theory",
+  "author": [
+    {
+      "family": "Cho",
+      "given": "Y. M."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "603",
+  "issue": "1-2",
+  "page": "88-93",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2004.09.077",
+  "URL": "https://doi.org/10.1016/j.physletb.2004.09.077",
+  "note": "arXiv:nucl-th/0309051 [nucl-th]. Crossref-verified DOI 10.1016/j.physletb.2004.09.077. Held at library/arxiv-nucl-th-0309051v5/. Rated supporting in the bean qou-jl8h library relevance triage (nuclear structure)."
+}

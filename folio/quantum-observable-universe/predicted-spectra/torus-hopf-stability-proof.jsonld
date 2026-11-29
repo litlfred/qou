@@ -13,7 +13,7 @@
   ],
   "label": "prf:torus-hopf-stability",
   "kind": "proof",
-  "title": "Proof of torus hopf stability",
+  "title": "Proof of Torus knot composites on Bring's surface are stable hadrons",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability"
   ],

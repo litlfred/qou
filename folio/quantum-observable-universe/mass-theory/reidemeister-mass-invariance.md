@@ -42,9 +42,9 @@ $$
    \text{is invariant under R-I, R-II, R-III.}
 $$
 
-The electron mass $\mathfrak{m}_e \approx 0.511$ MeV (from vacuum drag, since
+The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (from vacuum drag, since
 $\mathrm{Vol}(T_{2,3}) = 0$) does not change when the electron
-is excited.  The proton mass $\mathfrak{m}_{\mathfrak{p}} \approx 938$ MeV
+is excited.  The :refterm[proton]{#categorical-proton} mass $\mathfrak{m}_{\mathfrak{p}} \approx 938$ MeV
 (from $\mathrm{Vol}(\mathcal{B}_3)$) does not change when the
 atom is ionised.  Mass is a property of the **knot type**, not
 the diagram.
@@ -52,7 +52,7 @@ the diagram.
 **Binding energy: invariant under R-II and R-III only.**
 
 The binding energy of a linked pair (electron--proton, or
-nucleon--nucleon) is the crossing energy of the Hopf link
+nucleon--nucleon) is the :refterm[crossing energy]{#crossing-energy} of the Hopf link
 connecting them:
 
 $$
@@ -90,10 +90,10 @@ $$
 
 **Shell transitions are R-I moves.**
 
-When a photon is absorbed by the hydrogen atom, the electron
+When a :refterm[photon]{#photon} is absorbed by the hydrogen atom, the electron
 trefoil $T_{2,3}$ undergoes a **Reidemeister I move** within its
 Hopf link to the proton: a curl is added to the trefoil diagram
-at the exceptional divisor.  The writhe changes from $w$ to
+at the :refterm[exceptional divisor]{#exceptional-divisor}.  The writhe changes from $w$ to
 $w + 2$ (a pair of R-I moves adding two curls to preserve the
 knot type's minimal crossing structure):
 
@@ -126,7 +126,7 @@ R-III), not a knot invariant (R-I + R-II + R-III).
 **Physical consequence.**
 
 A particle's **identity** (which knot type: electron, muon,
-proton, neutron) is determined by R-I + R-II + R-III invariants
+proton, :refterm[neutron]{#categorical-neutron}) is determined by R-I + R-II + R-III invariants
 — the topological knot type.  A particle's **state** (which
 shell, which orbital) is determined by R-II + R-III invariants
 — the regular isotopy class of the embedding.  The difference
@@ -138,4 +138,4 @@ electron is still a trefoil (knot type unchanged by R-I).  But
 it is in a different state: the trefoil's writhe is different
 (embedding changed by R-I), and the binding energy differs.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

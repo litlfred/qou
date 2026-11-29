@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:knot-formula-table-table2-data",
-  title: "Data table 2 from rem:knot-formula-table",
+  title: "Braid and closure assignments, genera, and crossing counts for fundamental leptons and the photon",
   uses: ["rem:knot-formula-table"],
   tags: ["extracted-table"],
   authorNotes: [
