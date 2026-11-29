@@ -1238,12 +1238,12 @@
           "heading": false
         },
         {
-          "term": "asymptotic series",
-          "heading": true
-        },
-        {
           "term": "eqref phi",
           "heading": false
+        },
+        {
+          "term": "asymptotic series",
+          "heading": true
         }
       ],
       "extract": "\\label{sub.borel41} In this section we explain how Conjecture~\\ref{conj.41M} identifies the Borel resummations of the factorially divergent series $\\Phi(x;\\tau)$ with the descendant state-integrals, thus lifting the Borel resummation to holomorphic functions on the cut-plane $\\BC'$. This is interesting theoretically, but also practically in the numerical computation of Borel resummations. After multiplying the",

@@ -2622,11 +2622,11 @@
           "heading": false
         },
         {
-          "term": "p-adic",
+          "term": "primes",
           "heading": false
         },
         {
-          "term": "primes",
+          "term": "p-adic",
           "heading": false
         },
         {
@@ -5250,11 +5250,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ihara bracket",
+          "term": "harmonic ihara",
           "heading": true
         },
         {
-          "term": "harmonic ihara",
+          "term": "ihara bracket",
           "heading": true
         },
         {
@@ -7018,11 +7018,11 @@
           "heading": false
         },
         {
-          "term": "witt groups",
+          "term": "milnor k-theory",
           "heading": false
         },
         {
-          "term": "milnor k-theory",
+          "term": "witt groups",
           "heading": false
         }
       ],
@@ -9712,11 +9712,11 @@
           "heading": false
         },
         {
-          "term": "canonical height",
+          "term": "odd residue",
           "heading": false
         },
         {
-          "term": "odd residue",
+          "term": "canonical height",
           "heading": false
         },
         {

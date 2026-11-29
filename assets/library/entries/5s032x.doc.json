@@ -740,8 +740,8 @@
           "heading": false
         },
         {
-          "term": "dimensional",
-          "heading": true
+          "term": "celestial",
+          "heading": false
         }
       ],
       "extract": "Despite the nonassociativity of the octonions, the general picture described above is still valid. As before, we can take matrices of the form X = 1 2 \u0012 x0 + x9 x1 −P7 i=1 xi+1ei x1 + P7 i=1 xi+1ei x0 −x9 \u0013 (35) to parametrize the light-cone in 9 + 1-dimensional Minkowski space (recall that such matrices always have a well- defined determinant, Eq. (8)), on which the Lorentz transformations are realized via",

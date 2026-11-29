@@ -601,10 +601,6 @@
           "heading": false
         },
         {
-          "term": "dist",
-          "heading": false
-        },
-        {
           "term": "arclength parametrized",
           "heading": false
         },
@@ -614,6 +610,10 @@
         },
         {
           "term": "frac rho",
+          "heading": false
+        },
+        {
+          "term": "dist",
           "heading": false
         },
         {

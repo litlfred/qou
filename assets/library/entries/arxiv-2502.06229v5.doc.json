@@ -815,12 +815,12 @@
           "heading": false
         },
         {
-          "term": "braiding morphisms",
-          "heading": false
-        },
-        {
           "term": "quantum group",
           "heading": true
+        },
+        {
+          "term": "braiding morphisms",
+          "heading": false
         },
         {
           "term": "braided tensor",

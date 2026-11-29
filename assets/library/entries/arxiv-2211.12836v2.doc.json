@@ -1660,11 +1660,11 @@
       "heading": false
     },
     {
-      "term": "leq vert",
+      "term": "frac vert",
       "heading": false
     },
     {
-      "term": "frac vert",
+      "term": "leq vert",
       "heading": false
     },
     {

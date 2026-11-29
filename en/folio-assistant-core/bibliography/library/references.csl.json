@@ -14947,6 +14947,20 @@
     "note": "arXiv:1006.3501"
   },
   {
+    "id": "leitner2005-thesis",
+    "type": "document",
+    "title": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
+    "author": [
+      {
+        "family": "Type",
+        "given": "Item"
+      }
+    ],
+    "issued": {
+      "raw": "D:20260320"
+    }
+  },
+  {
     "id": "arxiv-1108.1048v3",
     "type": "article-journal",
     "title": "CONSTRUCTION OF IRREDUCIBLE REPRESENTATIONS OVER KHOVANOV-LAUDA-ROUQUIER ALGEBRAS",

@@ -39,6 +39,15 @@ EP  - 334
 DO  - 10.1038/nature08574
 ER  - 
 
+TY  - BOOK
+ID  - abe1977
+AU  - Abe, Eiichi
+TI  - Hopf Algebras
+PY  - 1977
+DA  - 1977
+PB  - Cambridge University Press
+ER  - 
+
 TY  - JOUR
 ID  - abel1823
 AU  - Abel, Niels Henrik
@@ -3397,6 +3406,16 @@ AU  - CANARY, RICHARD D.
 TI  - IHP LECTURES ON HYPERBOLIC 3-MANIFOLDS
 ER  - 
 
+TY  - BOOK
+ID  - cannasdasilvaweinstein1999
+AU  - Cannas da Silva, Ana
+AU  - Weinstein, Alan
+TI  - Geometric Models for Noncommutative Algebras
+PY  - 1999
+DA  - 1999
+PB  - American Mathematical Society
+ER  - 
+
 TY  - JOUR
 ID  - cantarella-deturck-gluck2001
 AU  - Cantarella, Jason
@@ -4251,6 +4270,15 @@ TI  - Overpartitions, lattice paths and Rogers-Ramanujan identities
 ER  - 
 
 TY  - JOUR
+ID  - cortinas2000
+AU  - Cortiñas, Guillermo
+TI  - An Explicit Formula for PBW Quantization
+PY  - 2000
+DA  - 2000
+UR  - https://arxiv.org/abs/math/0001127
+ER  - 
+
+TY  - JOUR
 ID  - corwin-deift-its2022
 AU  - Corwin, Ivan Z.
 AU  - Deift, Percy A.
@@ -4563,15 +4591,6 @@ UR  - https://doi.org/10.1051/anphys/192510030022
 ER  - 
 
 TY  - BOOK
-ID  - degraaf2000
-AU  - de Graaf, W.
-TI  - Lie Algebras: Theory and Algorithms
-PY  - 2000
-DA  - 2000
-PB  - North-Holland Publishing Co.
-ER  - 
-
-TY  - BOOK
 ID  - deloera-hemmecke-koeppe2013
 AU  - De Loera, Jesús A.
 AU  - Hemmecke, Raymond
@@ -4721,6 +4740,16 @@ DA  - 1973
 VL  - 10
 SP  - 1
 EP  - 97
+ER  - 
+
+TY  - BOOK
+ID  - demazuregabriel1980
+AU  - Demazure, Michel
+AU  - Gabriel, Pierre
+TI  - Introduction to Algebraic Geometry and Algebraic Groups
+PY  - 1980
+DA  - 1980
+PB  - North-Holland
 ER  - 
 
 TY  - CPAPER
@@ -4876,6 +4905,15 @@ SP  - 189
 EP  - 192
 DO  - 10.1002/anie.198901891
 UR  - https://doi.org/10.1002/anie.198901891
+ER  - 
+
+TY  - BOOK
+ID  - dieudonne1973
+AU  - Dieudonné, Jean
+TI  - Introduction to the Theory of Formal Groups
+PY  - 1973
+DA  - 1973
+PB  - Marcel Dekker
 ER  - 
 
 TY  - JOUR
@@ -6792,6 +6830,15 @@ SP  - 186
 EP  - 208
 ER  - 
 
+TY  - BOOK
+ID  - frohlich1968
+AU  - Fröhlich, Albrecht
+TI  - Formal Groups
+PY  - 1968
+DA  - 1968
+PB  - Springer-Verlag
+ER  - 
+
 TY  - JOUR
 ID  - frohlich-gabbiani1990
 AU  - Fröhlich, Jürg
@@ -7698,6 +7745,57 @@ EP  - 2199
 DO  - 10.1103/PhysRev.175.2195
 ER  - 
 
+TY  - JOUR
+ID  - gerstenhaber1963
+AU  - Gerstenhaber, Murray
+TI  - The Cohomology Structure of an Associative Ring
+T2  - Annals of Mathematics. Second Series
+PY  - 1963
+DA  - 1963
+VL  - 78
+SP  - 267
+EP  - 288
+ER  - 
+
+TY  - JOUR
+ID  - gerstenhaber1964
+AU  - Gerstenhaber, Murray
+TI  - On the Deformation of Rings and Algebras
+T2  - Annals of Mathematics. Second Series
+PY  - 1964
+DA  - 1964
+VL  - 79
+IS  - 1
+SP  - 59
+EP  - 103
+ER  - 
+
+TY  - CHAP
+ID  - gerstenhaberschack1988
+AU  - Gerstenhaber, Murray
+AU  - Schack, Samuel D.
+TI  - Algebraic Cohomology and Deformation Theory
+T2  - Deformation Theory of Algebras and Structures and Applications
+PY  - 1988
+DA  - 1988
+PB  - Kluwer
+SP  - 11
+EP  - 264
+ER  - 
+
+TY  - CHAP
+ID  - gerstenhaberschack1992
+AU  - Gerstenhaber, Murray
+AU  - Schack, Samuel D.
+TI  - Algebras, Bialgebras, Quantum Groups, and Algebraic Deformations
+T2  - Deformation Theory and Quantum Groups with Applications to Mathematical Physics
+PY  - 1992
+DA  - 1992
+PB  - American Mathematical Society
+SP  - 51
+EP  - 92
+ER  - 
+
 TY  - CPAPER
 ID  - ghys2007
 AU  - Ghys, Étienne
@@ -8026,6 +8124,15 @@ SP  - 2097
 EP  - 2118
 DO  - 10.1137/090746525
 UR  - https://arxiv.org/abs/0809.3480
+ER  - 
+
+TY  - BOOK
+ID  - degraaf2000
+AU  - Graaf, Willem A.
+TI  - Lie Algebras: Theory and Algorithms
+PY  - 2000
+DA  - 2000
+PB  - North-Holland
 ER  - 
 
 TY  - JOUR
@@ -8963,6 +9070,15 @@ DO  - 10.1515/crll.1858.55.25
 UR  - https://zenodo.org/records/1448878
 ER  - 
 
+TY  - BOOK
+ID  - helsloot1991
+AU  - Helsloot, Ira
+TI  - Covariant Formal Group Theory and Some Applications
+PY  - 1991
+DA  - 1991
+PB  - Stichting Mathematisch Centrum
+ER  - 
+
 TY  - JOUR
 ID  - hemmecke-koeppe-weismantel2014
 AU  - Hemmecke, Raymond
@@ -9611,6 +9727,15 @@ IS  - 3
 SP  - 33
 DO  - 10.1007/s10955-022-02992-6
 UR  - https://doi.org/10.1007/s10955-022-02992-6
+ER  - 
+
+TY  - BOOK
+ID  - jantzen2003
+AU  - Jantzen, Jens Carsten
+TI  - Representations of Algebraic Groups
+PY  - 2003
+DA  - 2003
+PB  - American Mathematical Society
 ER  - 
 
 TY  - JOUR
@@ -11094,6 +11219,16 @@ DO  - 10.1209/0295-5075/119/60006
 UR  - https://doi.org/10.1209/0295-5075/119/60006
 ER  - 
 
+TY  - BOOK
+ID  - korogodskisoibelman1998
+AU  - Korogodski, Leonid I.
+AU  - Soibelman, Yan S.
+TI  - Algebras of Functions on Quantum Groups. Part I
+PY  - 1998
+DA  - 1998
+PB  - American Mathematical Society
+ER  - 
+
 TY  - JOUR
 ID  - koroteev-zeitlin2022
 AU  - Koroteev, Peter
@@ -11497,6 +11632,15 @@ DO  - 10.1007/BF02924844
 UR  - https://doi.org/10.1007/BF02924844
 ER  - 
 
+TY  - BOOK
+ID  - lazard1975
+AU  - Lazard, Michel
+TI  - Commutative Formal Groups
+PY  - 1975
+DA  - 1975
+PB  - Springer-Verlag
+ER  - 
+
 TY  - JOUR
 ID  - le-murakami1996
 AU  - Le, Thang T. Q.
@@ -11681,16 +11825,6 @@ DA  - 2004
 UR  - https://arxiv.org/abs/math/0409565
 ER  - 
 
-TY  - THES
-ID  - leitner2005
-AU  - Leitner, Frederick
-TI  - Integration of Skewed-Poisson Structures on Non-commutative Formal Groups
-PY  - 2005
-DA  - 2005
-PB  - University of Arizona
-UR  - https://repository.arizona.edu/handle/10150/193802
-ER  - 
-
 TY  - JOUR
 ID  - leitner2006
 AU  - Leitner, Frederick
@@ -11698,6 +11832,16 @@ TI  - Non-Commutative Formal Groups in Positive Characteristic
 PY  - 2006
 DA  - 2006
 UR  - https://arxiv.org/abs/math/0602138
+ER  - 
+
+TY  - THES
+ID  - leitner2005
+AU  - Leitner, Frederick Carl
+TI  - Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic
+PY  - 2005
+DA  - 2005
+PB  - University of Arizona
+UR  - http://hdl.handle.net/10150/193802
 ER  - 
 
 TY  - JOUR
@@ -11888,7 +12032,7 @@ ER  -
 
 TY  - BOOK
 ID  - li2002
-AU  - Li, H.
+AU  - Li, Huishi
 TI  - Noncommutative Gröbner Bases and Filtered-Graded Transfer
 PY  - 2002
 DA  - 2002
@@ -12445,6 +12589,19 @@ AU  - Malkin, Nikolay
 TI  - On the Galois action on motivic fundamental groups of punctured elliptic and rational curves
 PY  - 2021
 DA  - 2021
+ER  - 
+
+TY  - JOUR
+ID  - manin1963
+AU  - Manin, Yuri I.
+TI  - Theory of Commutative Formal Groups over Fields of Finite Characteristic
+T2  - Uspekhi Matematicheskikh Nauk
+PY  - 1963
+DA  - 1963
+VL  - 18
+IS  - 6 (114)
+SP  - 3
+EP  - 90
 ER  - 
 
 TY  - JOUR
@@ -13191,7 +13348,7 @@ ER  -
 
 TY  - JOUR
 ID  - mora1994
-AU  - Mora, T.
+AU  - Mora, Teo
 TI  - An Introduction to Commutative and Noncommutative Gröbner Bases
 T2  - Theoretical Computer Science
 PY  - 1994
@@ -16049,11 +16206,11 @@ ER  -
 
 TY  - BOOK
 ID  - serre1965
-AU  - Serre, J-P.
+AU  - Serre, Jean-Pierre
 TI  - Lie Algebras and Lie Groups: 1964 Lectures Given at Harvard University
 PY  - 1965
 DA  - 1965
-PB  - W. A. Benjamin, Inc.
+PB  - W. A. Benjamin
 ER  - 
 
 TY  - BOOK
@@ -16557,6 +16714,15 @@ TI  - SL2 tilting modules in the mixed case
 PY  - 2023
 DA  - 2023
 UR  - https://arxiv.org/abs/2105.07724
+ER  - 
+
+TY  - BOOK
+ID  - sweedler1969
+AU  - Sweedler, Moss E.
+TI  - Hopf Algebras
+PY  - 1969
+DA  - 1969
+PB  - W. A. Benjamin
 ER  - 
 
 TY  - JOUR
@@ -18235,6 +18401,15 @@ T2  - Journal of Algebra
 PY  - 1999
 DA  - 1999
 UR  - https://arxiv.org/abs/math/9804005
+ER  - 
+
+TY  - JOUR
+ID  - yekutieli2003
+AU  - Yekutieli, Amnon
+TI  - Deformation Quantization in Algebraic Geometry
+PY  - 2003
+DA  - 2003
+UR  - https://arxiv.org/abs/math/0310399
 ER  - 
 
 TY  - JOUR

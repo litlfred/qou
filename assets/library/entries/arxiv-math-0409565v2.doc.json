@@ -135,10 +135,6 @@
           "heading": true
         },
         {
-          "term": "s-polynomials",
-          "heading": false
-        },
-        {
           "term": "vli",
           "heading": false
         },
@@ -148,6 +144,10 @@
         },
         {
           "term": "quasi-zeros",
+          "heading": false
+        },
+        {
+          "term": "s-polynomials",
           "heading": false
         },
         {
@@ -189,15 +189,15 @@
       "heading": false
     },
     {
-      "term": "quasi-zeros",
-      "heading": false
-    },
-    {
       "term": "basis techniques",
       "heading": false
     },
     {
       "term": "two-sided ideal",
+      "heading": false
+    },
+    {
+      "term": "quasi-zeros",
       "heading": false
     },
     {

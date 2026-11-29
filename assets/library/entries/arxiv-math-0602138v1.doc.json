@@ -67,11 +67,11 @@
           "heading": false
         },
         {
-          "term": "charac teristic",
+          "term": "formal groups",
           "heading": false
         },
         {
-          "term": "formal groups",
+          "term": "charac teristic",
           "heading": false
         },
         {
@@ -83,7 +83,7 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "graded algebra",
           "heading": false
         }
       ],
@@ -130,11 +130,11 @@
           "heading": false
         },
         {
-          "term": "coordinate algebras",
+          "term": "bi-derivation law",
           "heading": false
         },
         {
-          "term": "commutative algebra",
+          "term": "coordinate algebras",
           "heading": false
         }
       ],
@@ -202,23 +202,23 @@
           "heading": true
         },
         {
+          "term": "xpr δyps",
+          "heading": false
+        },
+        {
+          "term": "kps yps",
+          "heading": false
+        },
+        {
+          "term": "δyps δxayb",
+          "heading": false
+        },
+        {
+          "term": "kδxpr kps",
+          "heading": false
+        },
+        {
           "term": "commutative formal",
-          "heading": false
-        },
-        {
-          "term": "obner bases",
-          "heading": false
-        },
-        {
-          "term": "formal varieties",
-          "heading": false
-        },
-        {
-          "term": "math ematical",
-          "heading": false
-        },
-        {
-          "term": "lie groups",
           "heading": false
         }
       ],
@@ -240,11 +240,11 @@
       "heading": false
     },
     {
-      "term": "yps δxpr",
+      "term": "commutative formal",
       "heading": false
     },
     {
-      "term": "commutative formal",
+      "term": "yps δxpr",
       "heading": false
     },
     {
@@ -256,15 +256,15 @@
       "heading": false
     },
     {
-      "term": "poisson structure",
-      "heading": false
-    },
-    {
       "term": "formal groups",
       "heading": true
     },
     {
       "term": "non-commutative formal",
+      "heading": false
+    },
+    {
+      "term": "poisson structure",
       "heading": false
     },
     {

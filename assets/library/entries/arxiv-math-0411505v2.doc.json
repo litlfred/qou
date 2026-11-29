@@ -394,7 +394,7 @@
           "heading": false
         },
         {
-          "term": "ref def",
+          "term": "begin definition",
           "heading": false
         }
       ],
@@ -1084,12 +1084,12 @@
           "heading": false
         },
         {
-          "term": "ordering",
-          "heading": false
-        },
-        {
           "term": "combinatorial",
           "heading": true
+        },
+        {
+          "term": "ordering",
+          "heading": false
         },
         {
           "term": "structures",

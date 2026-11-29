@@ -975,11 +975,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tractrix",
+          "term": "hyperbolic space",
           "heading": false
         },
         {
-          "term": "hyperbolic space",
+          "term": "tractrix",
           "heading": false
         },
         {
@@ -4625,12 +4625,12 @@
           "heading": false
         },
         {
-          "term": "ﬁnite",
-          "heading": true
-        },
-        {
           "term": "visual measure",
           "heading": false
+        },
+        {
+          "term": "ﬁnite",
+          "heading": true
         },
         {
           "term": "upper half-space",

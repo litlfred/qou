@@ -2121,12 +2121,12 @@
       "heading": true
     },
     {
-      "term": "series eqref",
-      "heading": false
-    },
-    {
       "term": "p-completed habiro",
       "heading": true
+    },
+    {
+      "term": "series eqref",
+      "heading": false
     },
     {
       "term": "admissible series",

@@ -674,11 +674,11 @@
           "heading": false
         },
         {
-          "term": "bases",
+          "term": "hom",
           "heading": false
         },
         {
-          "term": "hom",
+          "term": "bases",
           "heading": false
         }
       ],
@@ -869,12 +869,12 @@
           "heading": false
         },
         {
-          "term": "ordering",
-          "heading": true
-        },
-        {
           "term": "sub simplex",
           "heading": false
+        },
+        {
+          "term": "ordering",
+          "heading": true
         },
         {
           "term": "invariance",

@@ -228,15 +228,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "k-algebra",
-          "heading": false
-        },
-        {
           "term": "chx",
           "heading": false
         },
         {
           "term": "prd",
+          "heading": false
+        },
+        {
+          "term": "k-algebra",
           "heading": false
         },
         {
@@ -1123,11 +1123,11 @@
       "heading": false
     },
     {
-      "term": "map doy",
+      "term": "non-isomorphic simple",
       "heading": false
     },
     {
-      "term": "non-isomorphic simple",
+      "term": "map doy",
       "heading": false
     }
   ],

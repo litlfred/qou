@@ -560,12 +560,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "variety",
-          "heading": true
-        },
-        {
           "term": "hyperbolic",
           "heading": false
+        },
+        {
+          "term": "variety",
+          "heading": true
         },
         {
           "term": "rho",

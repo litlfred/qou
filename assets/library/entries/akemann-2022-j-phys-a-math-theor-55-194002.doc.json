@@ -381,6 +381,10 @@
           "heading": false
         },
         {
+          "term": "δxa",
+          "heading": false
+        },
+        {
           "term": "soft edge",
           "heading": false
         },
@@ -391,10 +395,6 @@
         {
           "term": "airy",
           "heading": true
-        },
-        {
-          "term": "bulk statistics",
-          "heading": false
         }
       ],
       "extract": "The spacing between consecutive eigenvalues of random matrices with unitary symmetry in the bulk of the spectrum is well-approximated by Wigner’s surmise [1, 11] for 2 × 2 GUE matrices, pWigner(s) = 32s2 π2 e−4s2/π. (1) We will also give a much more precise expression in appendix A, cf [14], which is universal. In the present case of the χGUE also called complex Wishart–Laguerre ensemble, deviations should show up",

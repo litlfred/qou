@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "lie bracket",
+          "term": "lie group",
           "heading": false
         },
         {
-          "term": "lie group",
+          "term": "lie bracket",
           "heading": false
         },
         {
@@ -3016,8 +3016,8 @@
           "heading": false
         },
         {
-          "term": "numerical schemes",
-          "heading": false
+          "term": "numerical",
+          "heading": true
         },
         {
           "term": "transition probabilities",

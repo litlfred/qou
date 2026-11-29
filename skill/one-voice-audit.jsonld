@@ -9,7 +9,7 @@
       "name": "one-voice-audit",
       "title": "One-Voice Audit",
       "instructionsPath": "skills/local/one-voice-audit.md",
-      "instructionLines": 333,
+      "instructionLines": 369,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

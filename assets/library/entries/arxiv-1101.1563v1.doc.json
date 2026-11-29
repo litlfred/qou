@@ -312,10 +312,6 @@
           "heading": false
         },
         {
-          "term": "obner-shirshov basis",
-          "heading": false
-        },
-        {
           "term": "simplicial category",
           "heading": true
         },
@@ -324,11 +320,15 @@
           "heading": true
         },
         {
-          "term": "obner bases",
+          "term": "obner-shirshov basis",
           "heading": false
         },
         {
           "term": "yongshan chen",
+          "heading": false
+        },
+        {
+          "term": "obner bases",
           "heading": false
         },
         {
@@ -386,11 +386,11 @@
       "heading": false
     },
     {
-      "term": "obner-shirshov basis",
+      "term": "gröbner bases",
       "heading": false
     },
     {
-      "term": "gröbner bases",
+      "term": "obner-shirshov basis",
       "heading": false
     },
     {

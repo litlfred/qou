@@ -233,8 +233,8 @@
           "heading": false
         },
         {
-          "term": "introduction",
-          "heading": true
+          "term": "lawrence",
+          "heading": false
         }
       ],
       "extract": "[]{#INTRODUCTION label=\"INTRODUCTION\"} Let $B_n$ denote Artin's braid group on $n$ strands. Recently, Krammer [@krammer] proved that a certain representation of the braid groups is faithful on $B_4$. The representation he used is essentially the same as one used by Lawrence in [@lawrence] to give a topological definition of a certain summand of the Jones representation. We call this representation the",

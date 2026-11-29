@@ -2484,11 +2484,11 @@
           "heading": false
         },
         {
-          "term": "ring matheur",
+          "term": "ovl bigr",
           "heading": false
         },
         {
-          "term": "ovl bigr",
+          "term": "ring matheur",
           "heading": false
         },
         {
@@ -3833,12 +3833,12 @@
           "heading": false
         },
         {
-          "term": "shimura",
-          "heading": true
-        },
-        {
           "term": "ell nmid",
           "heading": false
+        },
+        {
+          "term": "shimura",
+          "heading": true
         }
       ],
       "extract": "\\label{sub:7.4} \\begin{para}\\label{para:7.4.1} The first historical example of global uniformization in the above sense is the \\v{C}erednik uniformization of ``Shimura curves'' (modular curves for fake elliptic curves) at a critical prime $p$, \\cf \\cite{uoacbdsopwcq}. \\v{C}erednik's method was of group-theoretic nature and did not involve formal groups. A modular proof was subsequently proposed by Drinfeld",

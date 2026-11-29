@@ -343,7 +343,7 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "vectors",
           "heading": false
         }
       ],
@@ -744,12 +744,12 @@
       "heading": false
     },
     {
-      "term": "unit balls",
-      "heading": true
-    },
-    {
       "term": "touching neighbours",
       "heading": false
+    },
+    {
+      "term": "unit balls",
+      "heading": true
     },
     {
       "term": "lattice packing",

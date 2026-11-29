@@ -956,15 +956,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "k-isomorphic",
-          "heading": false
-        },
-        {
           "term": "wkad",
           "heading": false
         },
         {
           "term": "xet",
+          "heading": false
+        },
+        {
+          "term": "k-isomorphic",
           "heading": false
         }
       ],

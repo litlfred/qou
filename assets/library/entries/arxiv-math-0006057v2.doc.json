@@ -640,12 +640,12 @@
           "heading": false
         },
         {
-          "term": "antipode",
-          "heading": true
-        },
-        {
           "term": "coalgebra anti-homomorphism",
           "heading": false
+        },
+        {
+          "term": "antipode",
+          "heading": true
         }
       ],
       "extract": "The properties of the antipode of a quantum groupoid are similar to those of a finite-dimensional Hopf algebra. ::: proposition []{#properties of S label=\"properties of S\"} The antipode $S$ is unique and bijective. Also, it is both algebra and coalgebra anti-homomorphism. ::: ::: proof *Proof.* Let $f*g = m(f\\otimes g)\\Delta$ be the convolution of $f,g \\in \\mbox{End}_k(H)$. Then $S*\\mbox{id}=\\varepsilon_s,\\,",

@@ -1712,7 +1712,7 @@
           "heading": false
         },
         {
-          "term": "triangulated categories",
+          "term": "derived bifunctors",
           "heading": false
         }
       ],
@@ -2294,11 +2294,11 @@
           "heading": false
         },
         {
-          "term": "k-module structure",
+          "term": "aop",
           "heading": false
         },
         {
-          "term": "aop",
+          "term": "k-module structure",
           "heading": false
         }
       ],
@@ -4297,7 +4297,7 @@
           "heading": false
         },
         {
-          "term": "trfun",
+          "term": "full triangulated",
           "heading": false
         }
       ],
@@ -6804,11 +6804,11 @@
           "heading": false
         },
         {
-          "term": "commutative dualizing",
+          "term": "aen",
           "heading": false
         },
         {
-          "term": "aen",
+          "term": "commutative dualizing",
           "heading": false
         }
       ],

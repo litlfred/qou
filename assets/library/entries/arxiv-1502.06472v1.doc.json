@@ -209,11 +209,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "obner-shirshov bases",
+          "term": "south china",
           "heading": false
         },
         {
-          "term": "south china",
+          "term": "obner-shirshov bases",
           "heading": false
         },
         {
@@ -264,11 +264,11 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "composition-diamond lemmas",
           "heading": false
         },
         {
-          "term": "composition-diamond lemmas",
+          "term": "lie algebras",
           "heading": false
         },
         {
@@ -788,12 +788,12 @@
       "heading": false
     },
     {
-      "term": "obner-shirshov basis",
-      "heading": false
-    },
-    {
       "term": "gröbner-shirshov bases",
       "heading": true
+    },
+    {
+      "term": "obner-shirshov basis",
+      "heading": false
     },
     {
       "term": "free lie",

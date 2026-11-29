@@ -312,12 +312,12 @@
           "heading": false
         },
         {
-          "term": "fibered categories",
-          "heading": true
-        },
-        {
           "term": "pseudo-algebraic map",
           "heading": false
+        },
+        {
+          "term": "fibered categories",
+          "heading": true
         },
         {
           "term": "called pseudo-algebraic",
