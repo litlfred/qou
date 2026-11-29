@@ -1,6 +1,6 @@
 ---
 # qou-r4js
-title: Bring refinement tower from q-tetrahedra: each level a finer triangulation, coarsening = Kron
+title: "Bring refinement tower from q-tetrahedra: each level a finer triangulation, coarsening = Kron"
 status: todo
 type: task
 created_at: 2026-11-29T18:05:00Z

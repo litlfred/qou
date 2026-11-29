@@ -1,6 +1,6 @@
 ---
 # qou-a0ez
-title: Non-abelian Kron reduction: matrix-valued Schur complement as discrete non-abelian Stokes
+title: "Non-abelian Kron reduction: matrix-valued Schur complement as discrete non-abelian Stokes"
 status: todo
 type: task
 created_at: 2026-11-29T18:05:00Z

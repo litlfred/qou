@@ -1,6 +1,6 @@
 ---
 # qou-8xus
-title: Backup braid-word networks: Kauffman state graph and TL diagram-basis graph
+title: "Backup braid-word networks: Kauffman state graph and TL diagram-basis graph"
 status: todo
 type: task
 created_at: 2026-11-29T18:05:00Z
