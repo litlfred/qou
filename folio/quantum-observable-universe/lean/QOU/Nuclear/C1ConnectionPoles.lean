@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.CircleIntegral
-import MathlibExt.CircleIntegralFinsetSum
+import QOU.Transcendental.MathlibExt.CircleIntegralFinsetSum
 
 /-!
 # The q-theta zero locus — where the C1 connection matrix has its poles

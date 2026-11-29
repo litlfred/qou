@@ -1,5 +1,5 @@
-import MathlibExt.JensenZeroCounting
-import MathlibExt.HadamardFactorization
+import QOU.Transcendental.MathlibExt.JensenZeroCounting
+import QOU.Transcendental.MathlibExt.HadamardFactorization
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!

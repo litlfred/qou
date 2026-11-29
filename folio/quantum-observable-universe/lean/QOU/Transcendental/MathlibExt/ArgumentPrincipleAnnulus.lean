@@ -1,4 +1,4 @@
-import MathlibExt.ArgumentPrinciple
+import QOU.Transcendental.MathlibExt.ArgumentPrinciple
 
 /-!
 # QOU.Mathlib.ArgumentPrincipleAnnulus — the argument principle on an annulus

@@ -1,5 +1,5 @@
-import MathlibExt.HadamardFactorization
-import QCalculus.HadamardApplicability
+import QOU.Transcendental.MathlibExt.HadamardFactorization
+import QOU.Transcendental.QCalculus.HadamardApplicability
 
 /-!
 # Growth of the Weierstrass canonical product (Borel's theorem)

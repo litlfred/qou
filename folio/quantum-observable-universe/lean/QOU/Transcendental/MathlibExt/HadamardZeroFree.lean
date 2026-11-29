@@ -2,8 +2,8 @@ import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Algebra.Polynomial.BigOperators
-import MathlibExt.BorelCaratheodory
-import MathlibExt.HadamardFactorization
+import QOU.Transcendental.MathlibExt.BorelCaratheodory
+import QOU.Transcendental.MathlibExt.HadamardFactorization
 
 /-!
 # The zero-free step of Hadamard factorization
