@@ -318,3 +318,9 @@ required-features = ["mpfr"]
 [[bin]]
 name = "chi-word-exact"
 path = "src/bin/chi_word_exact.rs"
+
+# Auto-discovered before; declared so `--no-default-features` skips it (uses rug).
+[[bin]]
+name = "two_row_tower_trace"
+path = "src/bin/two_row_tower_trace.rs"
+required-features = ["mpfr"]

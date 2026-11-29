@@ -287,6 +287,13 @@
           "requiredFeatures": [
             "mpfr"
           ]
+        },
+        {
+          "name": "two_row_tower_trace",
+          "path": "src/bin/two_row_tower_trace.rs",
+          "requiredFeatures": [
+            "mpfr"
+          ]
         }
       ],
       "defaultFeatures": [
