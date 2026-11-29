@@ -160,3 +160,32 @@ The owner's design: the ball grows by one prism shell per tick (R_k = q^k R_0), 
 - **K:** define the medial-knot state on a triangulated sphere: the darts σ0, σ1 of #10425, with edge states. Then define facet gluing as dart splicing. Prove by decide what 1 and 2 shared facets do to two unknots.
 - **T:** compute the full twisted transfer on the coned icosahedron, with per-edge channels, and test its sign.
 - **C:** search for a refinement that is Kron-exact and has bounded aspect ratio, or prove that none exists.
+
+## Progress 21:10Z: K, T, C, E and the lazy model (PR #10455)
+Lean file: QOU/BringsSurface/GluedSphereKnotsTransfer.lean.
+- **T, solved.**
+  - F T F = Θ, so the eigenvalues are 1, q⁴, q¹².
+  - The D-form is a sum Σ θ_i Δ_i y_i², so T is positive definite in the D metric.
+  - The entries have mixed signs; for example T_{2,4} < 0, numerically at q = 1.1, 1.5, 2. This agrees with the owner's analysis.
+- **E.**
+  - With QOU Hecke framing, `chain_trace` gives tr(σ₁σ₂σ₃) = q³ − q on weight one. By Schur–Weyl (cited) χ_[3,1] = −q < 0.
+  - The probe confirms the photon exchange σ₂σ₁σ₃σ₂ on P₂⊗P₂ has eigenvalues q⁻², −1, q⁴, matching the owner's corrected framing.
+  - **Correction to my 20:40Z note:** the values +q⁻⁴, −q⁻², +q² are in the zero-writhe Kauffman normalisation. QOU's Hecke σ carries an extra q^{1/2} per crossing, which gives q⁻², −1, q⁴.
+  - So face admissibility does not imply character positivity. The converse is still open.
+- **K.**
+  - Model: the alternating medial diagram, where every edge is a crossing.
+  - The tetrahedron's link is the Borromean rings (3 components). Two tetrahedra glued on one face give a 1-component, 9-crossing knot (`bipyramid_knot`).
+  - By Menasco, every sphere triangulation's medial link is prime and non-split [C].
+  - Glued icosahedra: components 7 (m=1), 6 (m=2), 3 (m=3), 3 (5-star). Determinants are the spanning-tree counts (probe medial.py).
+  - The bipyramid knot has det 75; the knot-table name is to verify.
+  - In the owner's model, with crossings only on interior patch edges, m = 1 keeps unknots unknotted. The two models answer different questions; choosing one is the owner's call.
+- **C.**
+  - Proved: in a Kron-exact step every fine tet has at most 1 new vertex (`clique_one_new`), and fine cells ≤ 2 × old triangles (`fine_cells_le`).
+  - Splitting an edge whose ring is not a clique leaks (fill-in). A full no-go is NOT proved, because refinements that remove degree-3 edges are not excluded.
+  - The owner's dichotomy (exact but needle cells, versus shape-regular and only exact in the limit) is plausible [C].
+- **Bring selection rule, solved.** The mismatched resistance is exactly 68327565206/416338375877 ≈ 0.16412 (integer certificate). It is larger than the matched 0.15955 (`matched_lt_mismatched`).
+- **Lazy (interaction-triggered) triangulation, owner 21:04Z.**
+  - One branch refined k times has 1 + 3k cells (`lazy_cells`).
+  - The 1->3 boundary split coned to the apex has new vertex neighbours {A,u,v,w}, a K4 clique, so `stellar_tet_exact` applies. This holds before gluing only: a split of a glued face sees both apexes, which are not adjacent, so it leaks.
+  - The terminal-facet resistance on the coned icosahedron, uncompensated, at d = 0..5: 0.2765, 0.2742, 0.2846, 0.3221, 0.3290, 0.3352 (probe narrow.py). It rises as the contact shrinks.
+- **Still open:** choice of knot model; the converse in (e); a full refinement no-go; positivity of word characters on Hermitian squares; the Gresnigt citation; a variational selection model with a perimeter cost, which is [S] until the cost is defined.
