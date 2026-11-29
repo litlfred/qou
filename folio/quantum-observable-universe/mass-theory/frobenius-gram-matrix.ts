@@ -50,6 +50,7 @@ export default proposition({
     // in places. Repairing that is authoring, not a status fix.
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration frobenius_gram_matrix proves only that the $(0,0)$ entry of the displayed matrix, defined entrywise, is $1$, and the file proves the matrix symmetric; that its entries equal $\\mathrm{tr}_M(b_i b_j)$ on the normal-form basis of $H_3(q)$ is not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): measured $2.89\\times10^{-51}$ at 50 dps ([`GramSignature.lean`](../lean/QOU/QBeta/GramSignature.lean))" },
     {
       kind: "refined-framing",

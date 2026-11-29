@@ -14,6 +14,7 @@ export default proposition({
     // conj:qdifference-kernel-prolongation-symbol removed (qou-tm3c): the conjecture consumes this block's theta growth, not the reverse.
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `connChi_c1ConnMatrix_eq_closedForm` proves item 6, the closed form of the connection cross-ratio $\\chi$ away from the zero and pole orbits; items 1–5 (zeros of $\\theta_p$, winding increment, exact zero divisor, analyticity of the canonical solutions, and the pole divisor of $P$) are not formalised by this declaration." },
     {
       kind: "status",
       date: "2026-08-08",

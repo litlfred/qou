@@ -2,17 +2,17 @@ import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.variational_equations
+# QOU.Core.variational_equations
 
 **Placeholder canonical** for content block at
 [`quantum-observable-universe/quantum-observable-universes/variational-equations.ts`](quantum-observable-universe/quantum-observable-universes/variational-equations.ts).
 
 The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.variational_equations` resolves to a real declaration in the `qou`
+`lean.ref` URI `qou:QOU.Core.variational_equations` resolves to a real declaration in the `qou`
 Lake package.
 -/
 
-namespace QOU
+namespace QOU.Core
 
 
 /-- Abstract context for the `variational_equations` claim — the
@@ -111,4 +111,4 @@ def variational_equations (ctx : VariationalEquationsContext) : Prop :=
     ctx.YM_LHS = ctx.J_psi ∧
     ctx.D_psi = ctx.zero_A
 
-end QOU
+end QOU.Core

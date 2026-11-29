@@ -25,7 +25,7 @@
     "enveloping-algebra",
     "pure-braid"
   ],
-  "leanRef": "qou:QOU.QFTMath.InfPureBraid.lift_unique",
+  "leanRef": "qou:QOU.QFTMath.InfPureBraid.enveloping_universal",
   "text": "drinfeld-kohno-enveloping-algebra.md",
   "provenance": "authored"
 }

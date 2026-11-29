@@ -22,6 +22,7 @@ export default proposition({
     "conj:braid-boost-inertial-equivalence",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration energy is the definition $\\mathfrak{E}(q,m) = m/(q-1)^2$; part 1 is proved by worldline_legendre_energy, worldline_rest_eq_energy and worldline_mass_shell, and part 2 by braidRestEnergy_eq_energy_of_boost_equiv only under the class BraidBoostInertialEquivalence, which carries the conjecture." },
     {
       kind: "refined-framing",
       date: "2026-11-24",

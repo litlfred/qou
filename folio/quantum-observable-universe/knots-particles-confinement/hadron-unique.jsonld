@@ -12,7 +12,7 @@
   ],
   "label": "prop:hadron-unique",
   "kind": "proposition",
-  "title": "Uniqueness of hadrons up to braid isotopy",
+  "title": "Uniqueness of hadrons up to Hecke class",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-exists",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"

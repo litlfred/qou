@@ -32,4 +32,11 @@ export default proposition({
     "prop:ordering-jet-compatibility",
     "def:jet-stratified-reduction",
   ],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration nucleon_ordering_factorization defines the three-channel decomposition as a proposition, and the file derives ordering independence of the trace from it; the decomposition itself and the $2 \\times 2$ transfer-matrix structure of items (ii) to (iv) are not formalised.",
+    },
+  ],
 });

@@ -33,6 +33,7 @@ export default theorem({
   proofs: ["prf:ontological-transcription-counting-ring"],
   cites: ["lusztig1993", "lawvere1973", "habiro2008"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration ConstructiveCountingTower.distinguishable_mono proves that distinguishability at stage $M$ persists at every stage $N \\ge M$; this is one clause of item 3, and items 1, 2 and 4 together with the remaining clauses of item 3 are not reached from this reference." },
     {
       kind: "note",
       date: "2026-11-28",

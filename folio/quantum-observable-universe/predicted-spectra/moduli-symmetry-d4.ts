@@ -21,4 +21,11 @@ export default proposition({
     "prop:golden-quartet-galois",
     "prop:bar-t-duality-aether",
   ],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration moduli_symmetry_d4 proves $\\sigma^4 = \\mathrm{id}$, $\\tau^2 = \\mathrm{id}$ and $(\\sigma\\tau)^2 = \\mathrm{id}$ on $\\mathbb{C}^\\times$; faithfulness of the $D_4$ action and the description of the golden octet are not formalised.",
+    },
+  ],
 });

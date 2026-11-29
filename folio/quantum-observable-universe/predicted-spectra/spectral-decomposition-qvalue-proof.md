@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** The steps below indicate the argument; three of them are asserted rather than proved. Step 1 needs a proof that the torus-knot invariants in $\mathcal{E}_g$ span the representation ring in the stated degrees (the Möbius-inversion and inner-product claims are not carried out); step 4 needs the claim that the symmetric and standard components cancel on a filled shell; and step 5 needs a proof that no embeddable knot exists at degree $3$ and that the jet tower stops there.
 
 1. **Completeness.** The Rosso–Jones formula decomposes $J_{\tau(r,s)}(q) = \sum_{\lambda \vdash r} d_\lambda(q) \cdot \omega_\lambda^s$ into irreps of $H_r(q)$. Every irrep $\lambda$ is recoverable from the torus knot data by Möbius inversion on the power sums $\omega^s$. The self-duality $\tau(r,s) \leftrightarrow \tau(s,r)$ provides the required inner product. Thus, $\mathcal{E}_g$ spans the representation ring at each degree $\leq \lfloor 2g/(g-1) \rfloor$.
 
@@ -35,13 +35,10 @@ $$
     }{
       \bigl(J(\tau(2,9)) + J(\tau(3,4))\bigr)
       \cdot \mathrm{tr}_M(\Delta_\beta)
-    }
-  \approx 3.6844,
+    },
 $$
 
 where $J(\tau(r,s)) = \sum_{\lambda \vdash r} d_\lambda(q) \cdot \omega_\lambda^s$ is the Rosso--Jones invariant. This is the quantum-dimension weighted trace of the full twist on each irrep of $H_r(q)$. The operator $\Delta_\beta = T_{\mathrm{mix}} - T_{nn}$ is the beta-decay difference operator. The Rosso--Jones weights form the [canonical inner product on $R(H_r(q))$](#prop:rj-canonical-inner-product). Schur orthogonality forces this structure. They assign each degree-$2$ knot its Rosso--Jones invariant $J(\tau)$ with zero fitting freedom.
-
-At $q = q_0$, with the $\mathfrak{sl}_2$ quantum dimensions $d_\lambda(q) = \prod_{\square}[2+c(\square)]_q/[h(\square)]_q$ (so $d_{(1^3)} = 0$), $J(\tau(2,9)) \approx 7.3936$ and $J(\tau(3,4)) \approx 16.3851$, giving $\tau(3,4)$ approximately $2.216\times$ the weight of $\tau(2,9)$. With these weights and the Markov traces at $z = q^3/(q^2+1)$ — $\mathrm{tr}_M(\tau(2,9)\cdot\Delta_\beta) \approx 0.89764$, $\mathrm{tr}_M(\tau(3,4)\cdot\Delta_\beta) \approx 0.91725$, and $\mathrm{tr}_M(\Delta_\beta) \approx 0.24730$ (for $\Delta_\beta = \sigma_0\sigma_1^{-1}$) — the displayed ratio evaluates to $F_{\mathrm{deg2}} \approx 3.6844 > 1$, so it acts as an amplification rather than a suppression.
 
 **Kummer tower decomposition.**
 The two degree-$2$ knots correspond to the prime factorisation of the Euler characteristic $|\chi(A)| = 6 = 2 \times 3$ through the Kummer tower filtration ([Kummer filtration](#rem:kummer-filtration-obstruction)):
@@ -73,4 +70,4 @@ $$
     \times F_{\mathrm{Pauli}}^{[N \in \mathrm{magic}]},
 $$
 
-where $[\cdot]$ is the Iverson bracket. At $z = q^3/(q^2+1)$, $F_{\mathrm{deg2}} \approx 3.6844$ and the Markov-trace Pauli factor vanishes on filled magic-number shells (such as ${}^{137}\mathrm{Cs}$ with $N = 82$).
+where $[\cdot]$ is the Iverson bracket. At $z = q^3/(q^2+1)$ the Markov-trace Pauli factor vanishes on filled magic-number shells (such as ${}^{137}\mathrm{Cs}$ with $N = 82$).

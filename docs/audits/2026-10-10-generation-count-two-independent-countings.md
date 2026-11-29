@@ -186,3 +186,37 @@ measured.
   a block claims or how strongly.
 - It **closes no bean.** `qou-xtcl` and `qou-x4qm` track open conjectures and
   stay open per AGENTS.md rule 13a.
+
+## Addendum 2026-11-28: the essential-curve filter on two-component leptons
+
+The owner ruling of 2026-11-28 makes the charged leptons two-component links
+(`e` = Hopf, `μ` = `T(2,4)`, `τ` = Whitehead), so the knot filter of
+`EssentialSeparatingLeptonCount.lean` (`n ∈ {3,5,7}`) no longer applies to
+them. `QOU/BringsSurface/EssentialSeparatingLinkCount.lean` (sorry-free, core
+Lean, standard axioms) extends it to Seifert surfaces `Σ_{h,2} ⊂ Σ₄`.
+
+| reading | condition on `Σ₄ ∖ ∂F` | admitted `h` at `g = 4` | ladder `e, μ, τ` (`h = 0,1,1`) |
+|---|---|---|---|
+| strict (multicurve; equals the knot filter when `r = 1`) | no disk, no annulus | `{1, 2}` | `e` excluded (Hopf band is an annulus), `μ`, `τ` pass |
+| weak | no disk | `{0, 1, 2, 3}` | all pass, at two genus levels |
+
+- The filter depends only on `(g, h, r)`, so it cannot separate `μ` from `τ`
+  (`filter_blind_mu_tau`).
+- Genus is computed twice and the two computations agree: from the
+  homogeneous braid words, and from the two-variable Alexander polynomials of
+  commit `a28cdee0d`.
+- **Conditional, not cited** (owner ruling 2026-11-28). The topological facts
+  these computations rest on are not proved in this repository. They are
+  carried as three named hypothesis classes with no instance:
+  `SubsurfaceClassification` (curves on surfaces), `StallingsHomogeneous`
+  (minimal genus of homogeneous braid closures) and
+  `AlternatingAlexanderGenus` (genus of alternating links from `Δ`). The
+  topological statements `ladder_strict_embeds`, `ladder_weak_embeds` and
+  `ladder_strict_both_orientations` take them as explicit hypotheses. The
+  Hopf band annulus itself is proved on draft PR #10156 (not merged).
+- The genus in both orientation classes is `e (0,0)`, `μ (1,0)`, `τ (1,1)`.
+  This separates the three links, but it is not a count that stops at three.
+
+**Candidate 5, counted as in the table above:** strict gives **2**. Weak gives
+no bound: it admits all three, but at two genus levels, and a genus bound does
+not bound crossing number. Neither reading gives 3. No criterion is adopted.

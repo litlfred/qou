@@ -228,3 +228,28 @@ msgstr "作者说明"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Status: a work in progress"
+msgstr "现状：尚在进行中的工作"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Verification and source"
+msgstr "验证与源代码"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Authoring method"
+msgstr "撰写方法"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Compute infrastructure"
+msgstr "计算基础设施"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Contributions and authorship"
+msgstr "贡献与作者身份"

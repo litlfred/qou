@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Foundations"
+msgstr "Fundamentos"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Quantum Universes"
+msgstr "Universos cuánticos"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Introducción"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Preliminary: rigid monoidal categories"
+msgstr "Preliminar: categorías monoidales rígidas"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "The Quantum Universe"
+msgstr "El universo cuántico"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Uniqueness and the $\\mathrm{SU}(2)$ realisation"
+msgstr "Unicidad y la realización $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Consequences of the QU axioms"
+msgstr "Consecuencias de los axiomas del QU"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Structures on a Quantum Universe"
+msgstr "Estructuras sobre un universo cuántico"

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:q-beta-bar-even-kernel-invariant",
   title:
-    "$\\mathfrak{Q}_\\beta$ precision-ladder $\\bar{}$-even discriminant — the kernel $R(q,\\xi)$ produces a clean integer-$u$ ladder $\\prod_k(1+c_k\\,u^k)$ if and only if $R$ is even under $t \\mapsto -t$ ($t = q-1$); $(1-u^2)$ at N=2 is the prototype",
+    "Bar-evenness of the $\\alpha_{\\mathrm{EM}}$ kernel and failure of bar-evenness for the N=2 factor of the $\\mathfrak{Q}_\\beta$ ladder",
   lean: {
     ref: "qou:QOU.QBeta.BarEvenInvariant.bar_even_quadratic_term_in_t_squared",
     validation: "not_checked",
@@ -31,6 +31,7 @@ export default proposition({
     "formalize-first",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration bar_even_quadratic_term_in_t_squared proves the ring identity $1 - b^2\\hbar^4 = 1 - (b\\hbar^2)^2$; items 1--3 are not formalised. The former statement asserted that a clean integer-$u$ ladder exists if and only if $R$ is bar-even, with bar-evenness read as evenness in $t = q - 1$; that equivalence is unproved and the two readings of bar-evenness differ." },
     {
       kind: "status",
       body:

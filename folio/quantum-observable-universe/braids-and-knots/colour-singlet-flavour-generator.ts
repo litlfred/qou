@@ -13,6 +13,7 @@ export default proposition({
     "thm:jones-markov-trace",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration singlet_rescale proves only the scalar identity −q(−q⁻¹b) = b (its file adds the Hecke relation for −q⁻¹b and the cubic for commuting Hecke elements); Jimbo's braiding on (K³)^⊗n and its commutation with the coproducts (item 1), the colour-singlet line spanned by ε_q (item 2) and the trace scaling by (−q⁻¹)^{e(w)} (item 4) are not formalised." },
     {
       kind: "note",
       date: "2026-11-22",

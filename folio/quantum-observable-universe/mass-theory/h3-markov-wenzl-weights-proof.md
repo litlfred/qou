@@ -6,7 +6,7 @@ $\mathrm{TL}_n(q)$ (Kauffman bracket), which is the quotient of
 $\mathrm{H}_n(q)$ annihilating every $V_\lambda$ with more than two
 rows. For $n = 3$ the only such partition is $(1^3)$, so the
 Jones-normalised Markov trace assigns it weight zero **identically in
-$q$**. Equivalently, the vanishing is the algebraic identity
+$q$**. Step 3 also uses the algebraic identity
 
 $$
   [2]_q^{3} - 2\,[2]_q - [4]_q \;=\; 0,

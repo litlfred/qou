@@ -52,9 +52,10 @@ abbrev YekutieliTriple (M : Type*) := QOU.Torsion.YekutieliTriple R_q M
 
 /-- A crossed module in the sense of Yekutieli [yekutieli2014-descent]:
     a pair of (possibly non-abelian) groups `N`, `G`, a boundary
-    homomorphism `∂ : N → G`, and a conjugation action of `G` on
-    `N` satisfying the Peiffer identity
-    `∂(g · n) = g · ∂n · g⁻¹`.
+    homomorphism `∂ : N → G`, and an action of `G` on `N` by
+    automorphisms, satisfying equivariance `∂(g · n) = g · ∂n · g⁻¹`
+    (Def 1.2(i)) and the Peiffer identity `∂(n) · m = n m n⁻¹`
+    (Def 1.2(ii)).
 
     Note: the formal-chain layer keeps the carriers polymorphic
     rather than fixing them to `R_q`; the commutative ring `R_q`
@@ -67,10 +68,13 @@ structure CrossedModule where
   G : Type
   [grpN : Group N]
   [grpG : Group G]
-  boundary : N → G
-  action : G → N → N
-  peiffer : ∀ (g : G) (n : N),
+  boundary : N →* G
+  action : G →* MulAut N
+  /-- Def 1.2(i), equivariance: `∂(g · n) = g · ∂(n) · g⁻¹`. -/
+  equivariant : ∀ (g : G) (n : N),
     boundary (action g n) = g * boundary n * g⁻¹
+  /-- Def 1.2(ii), the Peiffer identity: `∂(n) · m = n m n⁻¹`. -/
+  peiffer : ∀ (n m : N), action (boundary n) m = n * m * n⁻¹
 
 attribute [instance] CrossedModule.grpN CrossedModule.grpG
 
@@ -105,8 +109,9 @@ theorem cosimplicial_crossed_groupoid_exists (M : Type*)
     crossedMod := fun _ =>
       { N := PUnit
         G := PUnit
-        boundary := id
-        action := fun _ n => n
+        boundary := 1
+        action := 1
+        equivariant := fun _ _ => Subsingleton.elim _ _
         peiffer := fun _ _ => Subsingleton.elim _ _ }
     coface_coface := fun _ _ => by simp
     codegen_codegen := fun _ _ => by simp

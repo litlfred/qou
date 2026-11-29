@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum Observable Universes"
+msgstr "الأكوان الكمومية القابلة للرصد"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "The Quantum Observable Universe"
+msgstr "الكون الكمومي القابل للرصد"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Emergence from observability"
+msgstr "الانبثاق من قابلية الرصد"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Volume from rigidity"
+msgstr "الحجم انطلاقًا من الصلابة"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Spin labels"
+msgstr "تسميات اللف المغزلي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Maximal torus and weight decomposition"
+msgstr "الطوق الأعظمي وتفكيك الأوزان"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Vectors, hadrons, and the PawLei basis"
+msgstr "المتجهات والهادرونات وقاعدة PawLei"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Differential structures: categorical Reeb"
+msgstr "البنى التفاضلية: ريب الفئوي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Differential structures: fibre-adjoint involution"
+msgstr "البنى التفاضلية: الالتفاف التبديلي الليفي-المرافق"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Aether parameter and deformation"
+msgstr "وسيط الأثير والتشويه"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Existence of a quantum observable universe"
+msgstr "وجود كون كمومي قابل للرصد"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Heisenberg commutator"
+msgstr "مبدِّل هايزنبرغ"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "The algebraic layer and the Reeb derivation"
+msgstr "الطبقة الجبرية واشتقاق ريب"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Examples of quantum observable universes"
+msgstr "أمثلة على الأكوان الكمومية القابلة للرصد"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Categorical Dirac operator"
+msgstr "مؤثر ديراك الفئوي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Categorical Lagrangian"
+msgstr "اللاغرانجي الفئوي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Categorical action"
+msgstr "الفعل الفئوي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Variational equations and wavefronts"
+msgstr "المعادلات التغايرية وجبهات الموجة"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Particle types and observation"
+msgstr "أنواع الجسيمات والرصد"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Geometric interpretations"
+msgstr "التفسيرات الهندسية"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Categorical instanton and self-duality"
+msgstr "اللحظون الفئوي والثنوية الذاتية"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Non-vanishing of $d_q^2$ and jet prolongation"
+msgstr "عدم انعدام $d_q^2$ وإطالة النفاثات"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "$q$-Deformed operators"
+msgstr "المؤثرات المشوَّهة $q$"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Linear $q$-transforms: heat, Laplace, Fourier"
+msgstr "تحويلات $q$ الخطية: الحرارة، ولابلاس، وفورييه"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "$q$-Resolvent and categorical Wick rotation"
+msgstr "المحلِّل $q$ ودوران فيك الفئوي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "$q$-Exponential and $q$-logarithm"
+msgstr "الأسّي $q$ واللوغاريتم $q$"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "$q$-Dilogarithm"
+msgstr "اللوغاريتم الثنائي $q$"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding conventions: eigenvalue labelling, ribbon, orientation"
+msgstr "اصطلاحات الضفر: تعليم القيم الذاتية، والشريط، والتوجيه"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Elaboration: categorical context"
+msgstr "تفصيل: السياق الفئوي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Non-vanishing of $d_q^2$ and the $q$-jacobiator"
+msgstr "عدم انعدام $d_q^2$ والجاكوبياتور $q$"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Physical elaborations"
+msgstr "تفصيلات فيزيائية"

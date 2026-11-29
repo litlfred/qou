@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hoffman2000",
+  "type": "article-journal",
+  "title": "Quasi-shuffle products",
+  "author": [
+    {
+      "family": "Hoffman",
+      "given": "Michael E."
+    }
+  ],
+  "container-title": "Journal of Algebraic Combinatorics",
+  "volume": "11",
+  "issue": "1",
+  "page": "49-68",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1023/A:1008791603281",
+  "URL": "https://arxiv.org/abs/math/9907173",
+  "note": "arXiv:math/9907173 (v1, 1999-07-27): checked on the arXiv abstract page. Pages and DOI checked on the EMIS JACO Volume 11(1) page; journal, volume and issue confirmed by Guo's arXiv:math/0506418 ref. [26]. Defines the quasi-shuffle (stuffle) product on words over a graded commutative semigroup alphabet, its Hopf structure, the exp isomorphism with the shuffle Hopf algebra over Q, and a q-deformation. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}

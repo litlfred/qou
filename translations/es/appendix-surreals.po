@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"
+msgstr "Levantamiento surreal y no arquimediano del éter y frontera del continuo"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Motivation, scope, and survival across the lift"
+msgstr "Motivación, alcance y supervivencia a través del levantamiento"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Transcendental accounting and discharge"
+msgstr "Contabilidad y descarga de lo trascendente"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Theorem-level rows of the depth correspondence"
+msgstr "Filas de nivel de teorema de la correspondencia de profundidad"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Status of the depth correspondence"
+msgstr "Estado de la correspondencia de profundidad"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Surreal construction as a grading"
+msgstr "La construcción surreal como graduación"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Standard-part replaces classical limits"
+msgstr "La parte estándar sustituye a los límites clásicos"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Conway normal form and asymptotic notation"
+msgstr "Forma normal de Conway y notación asintótica"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Named surreals for singular objects"
+msgstr "Surreales con nombre para objetos singulares"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Relaxing strict equalities to $1 + \\varepsilon$"
+msgstr "Relajación de las igualdades estrictas a $1 + \\varepsilon$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Speculative reformulations"
+msgstr "Reformulaciones especulativas"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Surreal rate calculus and the squeeze inequality"
+msgstr "Cálculo surreal de tasas y la desigualdad del encaje"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics"
+msgstr "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Categorical Hom groups and localisation kernel"
+msgstr "Grupos Hom categóricos y núcleo de localización"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+msgstr "Dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
+msgstr "Especialización arquimediana: resumación de Écalle--Borel y funtor de parte estándar en $q_0$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions"
+msgstr "Especialización arquimediana: cumpleaños diofántico y compañeros en característica $p$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
+msgstr "Especialización arquimediana: positividad de reflexión, unitariedad de Wenzl y perspectivas"

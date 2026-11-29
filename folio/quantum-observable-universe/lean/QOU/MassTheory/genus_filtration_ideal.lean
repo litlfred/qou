@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.Prime.Defs
 
 
 /-!
-# QOU.Archimedean.genus_filtration_ideal
+# QOU.MassTheory.genus_filtration_ideal
 
 Canonical Lean declaration for content block at
 [`quantum-observable-universe/archimedean-universe/genus-filtration-ideal.ts`](quantum-observable-universe/archimedean-universe/genus-filtration-ideal.ts).
@@ -21,7 +21,7 @@ honestly recording the conditional conjecture rather than projecting
 context fields.  A Lean instance would be the conjecture.
 -/
 
-namespace QOU.Archimedean
+namespace QOU.MassTheory
 
 
 /-- Abstract context (inputs) for the `genus_filtration_ideal` claim —
@@ -108,4 +108,4 @@ def genus_filtration_ideal (ctx : GenusFiltrationIdealContext) : Prop :=
   ctx.ideal_exponent = 5 ∧
   (∀ p : ℕ, 11 ≤ p → Nat.Prime p → Odd p → ctx.kills_T_2p p)
 
-end QOU.Archimedean
+end QOU.MassTheory

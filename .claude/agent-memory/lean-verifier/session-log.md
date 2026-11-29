@@ -515,11 +515,18 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - Restore already present on arrival (root mathlib 3697, QOU pkg 3466, UGB 35, traced, gap modules incl. PicardLindelof/GroupCohomology.LowDegree present) — no fetch.
 - **TRAP (measured)**: `559a7210bf5` (2026-11-24, "Q3 Option 1 7+1 Reservoir lean_libs & 83->12 QOU chapter consolidation") moved modules to new paths/libs (`QOU/Core/*`, `CompactQuantumMetrics/*`, `HeckeTemperleyLieb/*`, `QOU/BringsSurface/PlanckStepAtomicity` ...). The cache (seed 2026-11-21) predates it: `lean-library-sweep.py --report --package QOU` says 3591 of 3908 never built. Namespaces were KEPT; only module paths moved. Pre-restructure branches fail on `import` (object file does not exist), not on content.
 - **STABLE recipe that worked**: own cone walker (scratchpad cone.py) over source roots `folio/quantum-observable-universe/lean:folio/unital-groebner-bases/lean`; shadow = `cp -al` of QOU pkg lib -> `$SH/QOUPKG`, UGB lib -> `$SH/UGB`; rebuild cone topologically with `rm -f` then `lean -DautoImplicit=false -s 65536 <rel>.lean -o -i` from cwd = pkg dir; LEAN_PATH = `$SH/QOUPKG:$SH/UGB:<root .lake/packages/*/.lake/build/lib/lean>`. 30 modules in 1m58s (NucleonWeightSpaceTwoTerm 43 s). Real tree untouched (3466 before/after).
+## 2026-11-29 — CollisionSDPStructure (E)-(H), branch claude/collision-barrier-2026-11-28
+- **BASELINE** Mathlib-only file (PosDef + Real) lean-direct: first run 2m42s wall / 3.7s user (cold page cache), warm rerun seconds. Command: `source scripts/lean-direct-env.sh; cd folio/quantum-observable-universe/lean; lean -DautoImplicit=false -s 65536 <file>`.
+- **STABLE** v4.24 Mathlib: `PosSemidef.one`, `hX.smul ha`, `.add`, `abs_sub_le_iff`, `div_le_iff₀`, `Finset.inf'_le` all as expected; ordered field = `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`.
 
 ## 2026-11-29 — ChainLocalDP.lean (Mathlib-only file), no restore needed
 - STABLE: a file importing Mathlib only verifies against the root `.lake/packages/*/.lake/build/lib/lean` already present (3744 mathlib oleans); no cache fetch, ~3 s per run.
 - TRAP (v4.24.0 Mathlib): `List.Chain'` / `chain'_reverse` / `chain'_cons'` are deprecated -> `List.IsChain`, `isChain_reverse`, `isChain_cons'`. `∑ x : α, f` needs `Mathlib.Algebra.BigOperators.Group.Finset.Basic`. Defs valued in `ℕ∞` with `Finset.inf` need `noncomputable section` (instCompleteLinearOrderENat has no code).
 
+## 2026-11-29 — MatrixTestCertificate.lean (Mathlib-only), fresh container, no hook
+- STABLE: toolchain via GitHub release zip `github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.zip` (730 MB, 27 s), unzipped to `/tmp/lean-tc/lean-4.24.0-linux`; `by decide` + `#eval` smoke test exit 0.
+- BASELINE (2026-11-29): throwaway-repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876` 4m29s (2.1 G, 24 parts); streamed extract PIPESTATUS 0 0; root mathlib 3697 oleans; net disk +11 G.
+- TRAP: `unknown tactic` at a `linarith`/`nlinarith` line = the tactic is not imported (BigOperators/Chebyshev/Matrix.Mul do not pull `Mathlib.Tactic.Linarith`; `ring`/`gcongr` are). The error reads like a parse failure; add the import.
 ## 2026-11-29 — ConnectorVol41Chain (branch claude/connector-vol41-chain-2026-11-29, 842ab3a005f)
 - STABLE: shadow recipe still works on this container: `cp -al` of the QOU pkg lib, srcsha-based cone walker, 9 stale modules (Clausen, BlochWignerLobachevsky, Rivin*, FigureEightVolume, GluingData, HabiroCyclotomicSeries) rebuilt in ~60 s.
 - TRAP (own walker): parse `import` lines ANYWHERE at line start; RivinConcavity has a 76-line docstring before its imports, and an early-break parser silently dropped Clausen from the cone.
@@ -536,3 +543,6 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   Also an EMPTY `<scratch>/out/QOU` first on LEAN_PATH shadows every `QOU.*` module ("object file ... does not exist").
 - TRAP (repo): ACCURACY.md is GENERATED (scripts/generate-accuracy-scorecard.py, labels from
   computations/scorecard_epistemic_status.py); a hand edit there is reverted on regeneration.
+## 2026-11-29 — PhotonVertexSiteRule (branch claude/polytope-four-particle-2026-11-29)
+- PhotonVertexCubic had NO olean anywhere; built it into a scratch root (`lean -o`, ~2 min cold) and put that root FIRST on LEAN_PATH (only QOU/ dir there — no shadowing, since no other QOU oleans were on the path). Mathlib-only cone, so no shadow needed.
+- Authoring: after `interval_cases k`, `simp only [show (3=3 ∨ 3=6) by decide, iff_true]` left goal `False`; use `exact iff_of_true (by nlinarith) (by decide)` for the true branches.

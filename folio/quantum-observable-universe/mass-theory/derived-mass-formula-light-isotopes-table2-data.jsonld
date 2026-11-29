@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Predicted nuclear binding energies versus AME2020 values for light isotopes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-derived-mass-formula-light-isotopes"
+    "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes"
   ],
   "tags": [
     "extracted-table"

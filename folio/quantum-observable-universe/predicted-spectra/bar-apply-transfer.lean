@@ -76,12 +76,22 @@ theorem neg_transfer
 
 /-- **Bar-transfer principle** (Proposition):
 
-    Combines the lower-bound transfer and the negation transfer
-    into the headline statement. -/
+    Combines the lower-bound transfer (part 1) and the negation
+    transfer (part 3) into the headline statement. -/
 -- Ref: [leitner2026] §6/bar-apply-transfer
 theorem bar_apply_transfer
     {P : ℝ → Prop} (hP : BarInvariant P) {a : ℝ} (ha : 0 < a) :
-    (∀ q : ℝ, a < q → P q) ↔ (∀ q : ℝ, 0 < q → q < a⁻¹ → P q) :=
-  lower_bound_transfer hP ha
+    ((∀ q : ℝ, a < q → P q) ↔ (∀ q : ℝ, 0 < q → q < a⁻¹ → P q)) ∧
+    ((∃ q : ℝ, 0 < q ∧ q < a ∧ ¬ P q) ↔ (∃ q : ℝ, a⁻¹ < q ∧ ¬ P q)) := by
+  refine ⟨lower_bound_transfer hP ha, ⟨?_, ?_⟩⟩
+  · rintro ⟨q, hq, hqa, hn⟩
+    obtain ⟨h1, h2⟩ := neg_transfer hP ha hq hqa hn
+    exact ⟨q⁻¹, h2, h1⟩
+  · rintro ⟨q, hqa, hn⟩
+    have hai : 0 < a⁻¹ := inv_pos.mpr ha
+    have hq : 0 < q := lt_trans hai hqa
+    refine ⟨q⁻¹, inv_pos.mpr hq, ?_, fun h => hn ((hP q hq).mpr h)⟩
+    have := (inv_lt_inv₀ hq hai).mpr hqa
+    simpa using this
 
 end QOU.Archimedean.BarApplyTransfer

@@ -12,7 +12,7 @@
   ],
   "label": "prop:q-logarithm-exists",
   "kind": "proposition",
-  "title": "Existence of the $q$-logarithm primitive",
+  "title": "Existence and uniqueness of the $q$-logarithm as the inverse series of $\\exp_q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-logarithm",
     "papers/quantum-observable-universe/blocks/prop-q-exponential-exists"

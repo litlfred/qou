@@ -2,4 +2,4 @@ The energy density and pressure follow from the standard non-relativistic Fermi 
 
 The stiffness ratio follows immediately from $P \propto n^{5/3}/M$. At equal density, $P_D / P_B = (M_B / M_D) \cdot 3^{5/3}$ (the $3^{5/3}$ arises from $n_q = 3 n_B$ in the CFL quark gas).
 
-The conformal limit $c_s^2 \to 1/3$ follows from the ultra-relativistic limit of the Fermi gas. When $E_F \gg M$, $\varepsilon \approx 3P$ and $c_s^2 = dP/d\varepsilon = 1/3$. The CFL phase reaches this at moderate density because $M_D$ is small. The Borromean phase requires $E_F \sim 749$ Skein units, corresponding to unphysical compression. $\square$
+The conformal limit $c_s^2 \to 1/3$ follows from the ultra-relativistic limit of the Fermi gas. When $E_F \gg M$, $\varepsilon \approx 3P$ and $c_s^2 = dP/d\varepsilon = 1/3$. The CFL phase reaches this at moderate density because $M_D$ is small. The Borromean phase reaches it only when $E_F \gg M_B = V_B/\hbar_q^2$. $\square$

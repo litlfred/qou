@@ -11,18 +11,6 @@ The differences $T_{\mathrm{mix}} - T_{nn}$ and
 $T_{pp} - T_{\mathrm{mix}}$ both equal
 $[[h/2, 0], [0, h/2]] = \frac{h}{2} \mathbb{I}$.
 
-**Explicit entries at the :refterm[aether parameter]{#aether-parameter} $q$:**
-
-$$
-  \Delta_\beta(q_0) = 
-  \tfrac{1}{2}(q_0 - q_0^{-1}) \mathbb{I}
-   \approx 
-  \begin{pmatrix}
-    +0.1045 & 0 \\
-    0 & +0.1045
-  \end{pmatrix}
-$$
-
 ## The decay formula
 
 At generator $\sigma_i$ (affected by the converting nucleon
@@ -70,9 +58,8 @@ $$
 where the sum runs only over generators affected by the
 converting nucleon (generators $\sigma_i$ with $i > p$ cancel
 exactly), $z = q^3/(q^2 + 1) = q^2/[2]_q$ is the Markov--Jones
-parameter, and the $1/z$ factor is
-**not a calibration knob** — it is the normalization required to
-map the eigenfunction observable $\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}$
+parameter, and the factor $1/z$ is the normalisation that maps the
+eigenfunction observable $\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}$
 onto the energy scale $E_0$.
 
-Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis (whereas the historical $z = 1$ counit expression Form A is not an admissible specialization at $z = q^3/(q^2 + 1)$). $\square$
+Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis; the counit expression at $z = 1$ is not an admissible specialisation at $z = q^3/(q^2 + 1)$. $\square$

@@ -1,4 +1,4 @@
-The claim is that the image of the categorical differential $d_q$ under the fibre functor $\tau$ equals the archimedean $q$-exterior derivative. 
+**Proof.** 
 
 The functor $\tau$ dictates the following geometric correspondences:
 - The Frobenius form $\int_A$ maps to the contact integral $\int_M \alpha \wedge (d\varTheta)^n$.
@@ -12,10 +12,10 @@ $$
   = \varTheta \wedge (\mathcal{L}_\xi\alpha - d(\iota_\xi\alpha)).
 $$
 
-For horizontal forms ($\iota_\xi\alpha = 0$), this simplifies to $\varTheta \wedge \mathcal{L}_\xi\alpha$. For arbitrary forms, write $\alpha = \alpha_H + \varTheta \wedge \beta$. Because $\mathcal{L}_\xi\varTheta = 0$, the identity $\pi_V(d\alpha) = \varTheta \wedge \mathcal{L}_\xi\alpha$ holds in all cases. Hence
+For horizontal forms ($\iota_\xi\alpha = 0$), this simplifies to $\varTheta \wedge \mathcal{L}_\xi\alpha$. Hence, on $\Omega^k_H(M)$,
 
 $$
   \tau(d_q) = q^{-1} d + (1 - q^{-1})\varTheta \wedge \mathcal{L}_\xi,
 $$
 
-which matches the archimedean definition of $d_q$ ([archimedean $q$-exterior derivative](#ex:q-ext-deriv)).
+which matches the archimedean definition of $d_q$ ([archimedean $q$-exterior derivative](#ex:q-ext-deriv)). Off the horizontal forms the bottom arrow $\varTheta \wedge \mathcal{L}_\xi$ would be wrong: for $\alpha = \varTheta \wedge \beta$ with $\beta$ horizontal, $\iota_\xi\alpha = \beta$ and $\mathcal{L}_\xi\alpha = \varTheta \wedge \mathcal{L}_\xi\beta$ (because $\mathcal{L}_\xi\varTheta = 0$), so $\pi_V(d\alpha) = -\varTheta \wedge d\beta$ while $\varTheta \wedge \mathcal{L}_\xi\alpha = 0$. The displayed identity $\pi_V(d\alpha) = \varTheta \wedge \iota_\xi(d\alpha)$ holds for every $\alpha$, which is the square with bottom arrow $\varTheta \wedge \iota_\xi d$. $\square$

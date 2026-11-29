@@ -53,6 +53,7 @@
             "site:beans",
             "site:qa",
             "site:lean",
+            "site:realisations",
             "site:papers",
             "site:repo-files",
             "site:simulations"
@@ -71,7 +72,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "879118ab0be13d964716eb8019a6b1c1bcb5df27",
+          "ref": "6894ad2988eb8e91be064dfb212894413b09ade3",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -96,8 +97,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "879118ab0be13d964716eb8019a6b1c1bcb5df27",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 15: re-pin to current mains."
+              "ref": "6894ad2988eb8e91be064dfb212894413b09ade3",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
             }
           }
         }
@@ -108,7 +109,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "8a81ea3660813106c02352d62f0afffc56923b38",
+          "ref": "02d74a923e7d46a159ccb060572355078204ae71",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -130,8 +131,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "8a81ea3660813106c02352d62f0afffc56923b38",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 15: re-pin to current mains."
+              "ref": "02d74a923e7d46a159ccb060572355078204ae71",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
             }
           }
         }
@@ -142,7 +143,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "7156fc420691406b48191b52433dd402195af101",
+          "ref": "5756e295966d1492fd79d4d195b111aad618dc47",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -158,8 +159,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "7156fc420691406b48191b52433dd402195af101",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 15: re-pin to current mains."
+              "ref": "5756e295966d1492fd79d4d195b111aad618dc47",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
             }
           }
         }
@@ -170,7 +171,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "dc82dc32ab0677fe06854a508df01a4efb8dcdef",
+          "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -189,8 +190,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "dc82dc32ab0677fe06854a508df01a4efb8dcdef",
-              "evidence": "Owner choice 2026-11-29 on the shared-JSON-LD-context thread: \"A. Merge both, then do qou\" (folio-assistant-core#909 82392f7, cat-harness-tools#2570 dc82dc3), within standing \"repin as needed\"."
+              "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 19: re-pin to current mains (core#900 lazy translated pages, core#918; tools#2574 rail chapter numbers)."
             }
           }
         }

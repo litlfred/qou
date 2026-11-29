@@ -224,3 +224,28 @@ msgstr "ملاحظة المؤلفين"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول."
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Status: a work in progress"
+msgstr "الحالة: عمل قيد الإنجاز"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Verification and source"
+msgstr "التحقّق والمصدر"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Authoring method"
+msgstr "منهج التأليف"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Compute infrastructure"
+msgstr "البنية التحتية للحوسبة"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Contributions and authorship"
+msgstr "المساهمات والتأليف"

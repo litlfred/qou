@@ -27,9 +27,6 @@
     "BraidKnotOctonion/ContentVarianceLeadingConstant.lean": [
       "analysis"
     ],
-    "BraidKnotOctonion/CyclotomicCl3OrbitSum.lean": [
-      "transcendental-function"
-    ],
     "BraidKnotOctonion/CyclotomicLValueDecomposition.lean": [
       "transcendental-function"
     ],
@@ -45,16 +42,6 @@
     ],
     "BraidKnotOctonion/EulerMaclaurinFirst.lean": [
       "analysis"
-    ],
-    "BraidKnotOctonion/FigureEightDeformedMeridianWinding.lean": [
-      "transcendental-function"
-    ],
-    "BraidKnotOctonion/IcosahedralCharacterGoldenRatio.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "BraidKnotOctonion/JonquiereCyclotomicTateRationality.lean": [
-      "transcendental-function"
     ],
     "BraidKnotOctonion/KeystoneLRAmplitudeReal.lean": [
       "real-completion",
@@ -104,10 +91,6 @@
       "analysis",
       "transcendental-function"
     ],
-    "BraidKnotOctonion/lagrange_resolvent_transform.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
     "BraidKnotOctonion/nonabelian_stokes_surface_boundary_stokes.lean": [
       "transcendental-function"
     ],
@@ -124,28 +107,7 @@
     "HeckeTemperleyLieb/ChannelRangeGrowthClass.lean": [
       "transcendental-function"
     ],
-    "HeckeTemperleyLieb/CoxeterDihedralOrder.lean": [
-      "transcendental-function"
-    ],
-    "HeckeTemperleyLieb/CoxeterGeometricRepresentation.lean": [
-      "transcendental-function"
-    ],
-    "HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean": [
-      "transcendental-function"
-    ],
     "HeckeTemperleyLieb/ForcedLinkNormalisation.lean": [
-      "transcendental-function"
-    ],
-    "HeckeTemperleyLieb/HoefsmitV21CosSymmetrization.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "HeckeTemperleyLieb/SeminormalV21Trace.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "HeckeTemperleyLieb/SymmetrySignAmGm.lean": [
-      "real-completion",
       "transcendental-function"
     ],
     "HeckeTemperleyLieb/YoungChannelVertex.lean": [
@@ -205,14 +167,6 @@
     ],
     "MathlibExt/FibrationExactness.lean": [
       "analysis"
-    ],
-    "MathlibExt/FiveTwoAbelFiveTerm.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/FiveTwoRogersReflection.lean": [
-      "analysis",
-      "transcendental-function"
     ],
     "MathlibExt/FiveTwoSaddleSumRule.lean": [
       "transcendental-function"

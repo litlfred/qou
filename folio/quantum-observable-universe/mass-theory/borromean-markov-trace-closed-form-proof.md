@@ -89,11 +89,10 @@ Frobenius expansion $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$.
 >    $\beta_{\mathrm{Bor}}$ **differs** from the closed form above
 >    (e.g. $0.91926$ vs $0.93917$ at $q = 1.3$).
 >
-> Tabulating the bridge-convention budget $(5/128, -20/128, 15/128)$ without
-> labelling the convention would conflate the two: those numbers decompose the
+> The bridge-convention budget $(5/128, -20/128, 15/128)$ decomposes the
 > *bridge* trace, **not** the closed form above. Both budgets sum to zero (each
-> trace separately has $h^2 = 0$), so only the per-partition breakdown
-> distinguishes them.
+> trace separately has $h^2 = 0$), so the two conventions differ only in their
+> per-partition breakdown.
 
 In the **Jones-closure convention used here**, the per-partition
 decomposition is:
@@ -191,10 +190,4 @@ The argument needs three conditions on $\beta \in B_n$:
 Conditions 1 and 2 alone do not suffice, even at $H_3$. The pure,
 writhe-zero braid $\sigma_1^2 \sigma_2^{-2}$ has
 $\chi^{(2,1)} = 2 + 3h^2 + h^4$ and
-$\mathrm{tr}_M = 1 + \tfrac34 h^2 + O(h^4)$ at $z = q^{3}/(q^{2}+1)$.
-
-Cross-isotope verification: the deuteron ($H_6$), tritium ($H_9$),
-and ${}^3\mathrm{He}$ ($H_9$) atom braids have $h^2 \ne 0$
-($12.7$, $18.7$, $36.6$ respectively). The three conditions are
-sufficient for every $n$, so each of these braids violates at least one
-of them. $\square$
+$\mathrm{tr}_M = 1 + \tfrac34 h^2 + O(h^4)$ at $z = q^{3}/(q^{2}+1)$. $\square$

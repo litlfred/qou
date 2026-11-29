@@ -303,6 +303,7 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleUnit
 import QOU.BraidsAndKnots.HAdicDrinfeld.Pentagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
+import QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
 import QOU.BraidsAndKnots.HeckeAlgebra
 -- `WedderburnConstruction` builds the block-diagonal embedding that
 -- `QOU/HeckeAlgebra/Wedderburn.lean` had left `opaque`.  On the natural index
@@ -1063,8 +1064,8 @@ import QOU.Nuclear.FiveTwoCyclotomicBloch
 import MathlibExt.FiveTwoLevelSevenLadder
 import MathlibExt.FiveTwoRogersExtend
 import MathlibExt.FiveTwoFiveTermArguments
-import MathlibExt.FiveTwoRogersReflection
-import MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Nuclear.DilogTheory
 import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean
@@ -1179,6 +1180,7 @@ import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.TraceBlindSector
 import QOU.Nuclear.TermCompleteness
 import QOU.Nuclear.BondDecayRates
+import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Nuclear.MonodromyTraceInvariance
 import QOU.Nuclear.CosineParametrisationUnfalsifiable
@@ -2010,6 +2012,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
 import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
+import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
 import QOU.Transcendental.MassTheory.BridgeAColourSplit
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
@@ -2129,6 +2132,13 @@ import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
+import QOU.Confinement.BondRuleGeneralN
+import QOU.Confinement.ChainILPOptimum
+import QOU.Confinement.ThreeStrandLadderCharacter
+import QOU.Confinement.KIndependenceNearOne
+import QOU.Confinement.PhotonVertexCubic
+import QOU.Confinement.PhotonVertexSiteRule
+import QOU.Confinement.ElectronHalfTwistDressing
 import QOU.Confinement.GamowTellerSpin
 import QOU.Confinement.HyperchargeGradingNoGo
 import QOU.Confinement.IsospinRaisingRoundTrip

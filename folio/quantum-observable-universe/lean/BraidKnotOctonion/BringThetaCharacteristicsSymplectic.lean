@@ -823,4 +823,380 @@ theorem fiveCycle_fixed_points_bdh :
       ((allB8.filter fun b => bArf b && (bFive b == b)) == []) = true := by
   decide
 
+
+/-! ## §6 — From generator closure to `S₅`-orbits
+
+The `decide` certificates of §5 are about lists generated from a seed by the two generators
+`bFive`, `bSwap` and closed under them. This section turns them into statements about the
+orbits of the whole group `S₅` acting by `Φ`, which is what Braden–Disney-Hogg state:
+
+* `closure_fiveCycle_swap01` — the 5-cycle and the transposition `(0 1)` generate `S₅`;
+* `phi_mem_of_closed` — a set closed under `Φ(fiveCycle)` and `Φ(swap01)` is `S₅`-stable;
+* `phiOrbit_eq_image` — a generated, generator-closed list is exactly one `S₅`-orbit.
+
+The three cited results are then proved on the model `H = V₀ ⊕ V₀*`:
+`bdh_odd_theta_orbit_decomposition` (Cor. 5.7), `bdh_even_theta_orbit_decomposition`
+(Thm. 5.9) and `bdh_unique_invariant_theta_characteristic` (Cor. 5.10).
+
+**Scope.** Two identifications are taken from the source and are not formalized here, because
+Mathlib has no homology of algebraic curves: that `H₁(Bring; 𝔽₂)` with its intersection form and
+`Aut = S₅` action is the model `(H8, ω, Φ)` (BDH §2.2–2.3, §5.3), and that theta characteristics
+are the quadratic refinements of `ω`, with parity the Arf invariant (Johnson 1980; Atiyah 1971).
+Under those, a theta characteristic is `q_c = q₀ + ω(c, ·)` for a unique `c ∈ H8`
+(`existsUnique_char_of_isQuadRefinement`), `q_c ∘ Φ(g) = q_{Φ(g⁻¹)c}` (`qc_comp_Phi`), and `q_c`
+is even exactly when `q₀(c) = 0`, so the orbits of theta characteristics are the `Φ`-orbits of
+`c` split by `q₀(c)`. Nothing here uses a measured value. -/
+
+section OrbitBridge
+
+open Equiv
+
+/-- The 5-cycle `fiveCycle = finRotate 5` and the adjacent transposition `swap01` generate `S₅`. -/
+theorem closure_fiveCycle_swap01 :
+    Subgroup.closure ({fiveCycle, swap01} : Set (Perm (Fin 5))) = ⊤ := by
+  have h := Perm.closure_cycle_adjacent_swap (isCycle_finRotate (n := 3))
+    (support_finRotate (n := 3)) 0
+  have h0 : (finRotate 5) 0 = 1 := by decide
+  simpa [fiveCycle, swap01, h0] using h
+
+/-- A set closed under `Φ(fiveCycle)` and `Φ(swap01)` is closed under `Φ(g)` for every `g ∈ S₅`. -/
+theorem phi_mem_of_closed {S : Set H8}
+    (h5 : ∀ x ∈ S, Phi fiveCycle x ∈ S) (hs : ∀ x ∈ S, Phi swap01 x ∈ S)
+    (g : Perm (Fin 5)) : ∀ x ∈ S, Phi g x ∈ S := by
+  have hg : g ∈ Subgroup.closure ({fiveCycle, swap01} : Set (Perm (Fin 5))) := by
+    rw [closure_fiveCycle_swap01]; exact Subgroup.mem_top g
+  induction hg using Subgroup.closure_induction with
+  | mem g hg =>
+    rcases hg with rfl | rfl
+    · exact h5
+    · exact hs
+  | one => intro x hx; simpa using hx
+  | mul g h _ _ ihg ihh => intro x hx; rw [Phi_mul]; exact ihg _ (ihh x hx)
+  | inv g _ ih =>
+    have hpow : ∀ n : ℕ, ∀ x ∈ S, Phi (g ^ n) x ∈ S := by
+      intro n
+      induction n with
+      | zero => intro x hx; simpa using hx
+      | succ n ihn => intro x hx; rw [pow_succ, Phi_mul]; exact ihn _ (ih x hx)
+    have h1 : g ^ (orderOf g - 1) * g = 1 := by
+      rw [← pow_succ, Nat.sub_add_cancel (orderOf_pos g), pow_orderOf_eq_one]
+    rw [← eq_inv_of_mul_eq_one_left h1]
+    exact hpow _
+
+/-- One step of the duplicate-skipping fold used by `expandB8Step` only adds images. -/
+theorem mem_foldl_insert (f : B8 → B8) :
+    ∀ (xs init : List B8) (y : B8),
+      y ∈ xs.foldl (fun acc x => if acc.contains (f x) then acc else f x :: acc) init →
+        y ∈ init ∨ ∃ x ∈ xs, y = f x := by
+  intro xs
+  induction xs with
+  | nil => intro init y h; exact Or.inl h
+  | cons a xs ih =>
+    intro init y h
+    rcases ih _ y h with h' | ⟨x, hx, rfl⟩
+    · simp only at h'
+      split_ifs at h' with hc
+      · exact Or.inl h'
+      · rcases List.mem_cons.mp h' with rfl | h''
+        · exact Or.inr ⟨a, List.mem_cons_self .., rfl⟩
+        · exact Or.inl h''
+    · exact Or.inr ⟨x, List.mem_cons_of_mem _ hx, rfl⟩
+
+/-- The `S₅`-orbit of `x ∈ H8` under `Φ`. -/
+def phiOrbit (x : H8) : Set H8 := Set.range fun g : Perm (Fin 5) => Phi g x
+
+theorem mem_phiOrbit_self (x : H8) : x ∈ phiOrbit x := ⟨1, Phi_one x⟩
+
+/-- Two orbits that meet are the same orbit. -/
+theorem mem_phiOrbit_of_meet {a b x : H8} (ha : x ∈ phiOrbit a) (hb : x ∈ phiOrbit b) :
+    a ∈ phiOrbit b := by
+  obtain ⟨g, rfl⟩ := ha
+  obtain ⟨h, hh⟩ := hb
+  refine ⟨g⁻¹ * h, ?_⟩
+  simp only [Phi_mul, hh, Phi_inv_apply]
+
+/-- Every element of a list generated from `s` lies in the `S₅`-orbit of `s`. -/
+theorem reach_bOrbitFrom (s : H8) :
+    ∀ (k : ℕ) (xs : List B8), (∀ b ∈ xs, ofB8 b ∈ phiOrbit s) →
+      ∀ b ∈ bOrbitFrom k xs, ofB8 b ∈ phiOrbit s := by
+  intro k
+  induction k with
+  | zero => intro xs h; exact h
+  | succ k ih =>
+    intro xs h
+    apply ih
+    intro b hb
+    have step : ∀ (f : B8 → B8) (gf : Perm (Fin 5)),
+        (∀ y, ofB8 (f y) = Phi gf (ofB8 y)) → ∀ (init : List B8),
+          (∀ b ∈ init, ofB8 b ∈ phiOrbit s) →
+            ∀ b ∈ xs.foldl (fun acc x => if acc.contains (f x) then acc else f x :: acc) init,
+              ofB8 b ∈ phiOrbit s := by
+      intro f gf hf init hinit b hb
+      rcases mem_foldl_insert f xs init b hb with h' | ⟨x, hx, rfl⟩
+      · exact hinit b h'
+      · obtain ⟨g, hg⟩ := h x hx
+        refine ⟨gf * g, ?_⟩
+        simp only at hg ⊢
+        rw [Phi_mul, hg, hf]
+    exact step bSwap swap01 ofB8_bSwap _ (step bFive fiveCycle ofB8_bFive xs h) b hb
+
+theorem noDupsB8_nodup : ∀ L : List B8, noDupsB8 L = true → L.Nodup
+  | [], _ => List.nodup_nil
+  | x :: xs, h => by
+    refine List.nodup_cons.mpr ⟨fun hx => ?_, noDupsB8_nodup xs ?_⟩
+    · simp [noDupsB8] at h
+      exact h.1 hx
+    · simp only [noDupsB8, Bool.and_eq_true] at h
+      exact h.2
+
+
+/-- A list generated from `s`, containing `s` and closed under both generators, is exactly the
+`S₅`-orbit of `s`. -/
+theorem phiOrbit_eq_image {L : List B8} {s : B8} (hs : s ∈ L) (hcl : orbitClosedB8 L = true)
+    (hreach : ∀ b ∈ L, ofB8 b ∈ phiOrbit (ofB8 s)) :
+    phiOrbit (ofB8 s) = ofB8 '' {b | b ∈ L} := by
+  apply Set.Subset.antisymm
+  · rintro _ ⟨g, rfl⟩
+    have hcl' : ∀ x ∈ L, bFive x ∈ L ∧ bSwap x ∈ L := by
+      intro x hx
+      have := List.all_eq_true.mp hcl x hx
+      simpa [Bool.and_eq_true] using this
+    refine phi_mem_of_closed (S := ofB8 '' {b | b ∈ L}) ?_ ?_ g _ ⟨s, hs, rfl⟩
+    · rintro _ ⟨b, hb, rfl⟩; exact ⟨bFive b, (hcl' b hb).1, ofB8_bFive b⟩
+    · rintro _ ⟨b, hb, rfl⟩; exact ⟨bSwap b, (hcl' b hb).2, ofB8_bSwap b⟩
+  · rintro _ ⟨b, hb, rfl⟩; exact hreach b hb
+
+theorem phiOrbit_seed {s : B8} (hs : s ∈ bOrbitFrom 14 [s])
+    (hcl : orbitClosedB8 (bOrbitFrom 14 [s]) = true) :
+    phiOrbit (ofB8 s) = ofB8 '' {b | b ∈ bOrbitFrom 14 [s]} :=
+  phiOrbit_eq_image hs hcl (reach_bOrbitFrom _ 14 [s] (by simp [mem_phiOrbit_self]))
+
+theorem ncard_image_ofB8 {L : List B8} (h : L.Nodup) :
+    (ofB8 '' {b | b ∈ L}).ncard = L.length := by
+  classical
+  have hinj : Function.Injective ofB8 := fun a b hab => by
+    simpa [toB8_ofB8] using congrArg toB8 hab
+  rw [Set.ncard_image_of_injective _ hinj]
+  have : {b | b ∈ L} = (L.toFinset : Set B8) := by ext; simp
+  rw [this, Set.ncard_coe_finset, List.toFinset_card_of_nodup h]
+
+set_option maxRecDepth 8192 in
+theorem mem_allB8 : ∀ b : B8, allB8.contains b = true := by decide
+
+/-- The `i`-th even seed. -/
+def evenSeed (i : Fin 10) : B8 := evenSeeds[i.val]'(by simp [evenSeeds])
+
+/-- The `i`-th odd seed. -/
+def oddSeed (i : Fin 4) : B8 := oddSeeds[i.val]'(by simp [oddSeeds])
+
+/-- BDH Theorem 5.9: orbit sizes of even theta characteristics. -/
+def evenOrbitSizes : Fin 10 → ℕ := ![1, 5, 5, 5, 10, 10, 10, 30, 30, 30]
+
+/-- BDH Corollary 5.7: orbit sizes of odd theta characteristics. -/
+def oddOrbitSizes : Fin 4 → ℕ := ![20, 20, 20, 60]
+
+set_option maxRecDepth 8192 in
+theorem even_seed_facts : ∀ i : Fin 10,
+    evenSeed i ∈ bOrbitFrom 14 [evenSeed i] ∧ orbitClosedB8 (bOrbitFrom 14 [evenSeed i]) = true ∧
+      noDupsB8 (bOrbitFrom 14 [evenSeed i]) = true ∧
+      (bOrbitFrom 14 [evenSeed i]).length = evenOrbitSizes i ∧ bArf (evenSeed i) = false := by
+  decide
+
+set_option maxRecDepth 8192 in
+theorem even_seeds_separate : ∀ i j : Fin 10, i ≠ j →
+    (bOrbitFrom 14 [evenSeed i]).contains (evenSeed j) = false := by
+  decide
+
+
+set_option maxRecDepth 8192 in
+theorem odd_seed_facts : ∀ i : Fin 4,
+    oddSeed i ∈ bOrbitFrom 14 [oddSeed i] ∧ orbitClosedB8 (bOrbitFrom 14 [oddSeed i]) = true ∧
+      noDupsB8 (bOrbitFrom 14 [oddSeed i]) = true ∧
+      (bOrbitFrom 14 [oddSeed i]).length = oddOrbitSizes i ∧ bArf (oddSeed i) = true := by
+  decide
+
+set_option maxRecDepth 8192 in
+theorem odd_seeds_separate : ∀ i j : Fin 4, i ≠ j →
+    (bOrbitFrom 14 [oddSeed i]).contains (oddSeed j) = false := by
+  decide
+
+set_option maxRecDepth 8192 in
+theorem noDupsB8_allB8 : noDupsB8 allB8 = true := by decide
+
+theorem ofB8_injective : Function.Injective ofB8 := fun a b hab => by
+  simpa [toB8_ofB8] using congrArg toB8 hab
+
+/-- A duplicate-free list `F` inside a duplicate-free list `A` that is at least as long as `A`
+contains all of `A`. -/
+theorem mem_of_subset_of_length {F A : List B8} (hF : F.Nodup) (hA : A.Nodup)
+    (hsub : ∀ b ∈ F, b ∈ A) (hlen : A.length ≤ F.length) : ∀ b ∈ A, b ∈ F := by
+  classical
+  have h1 : F.toFinset ⊆ A.toFinset := fun b hb => by
+    simpa using hsub b (by simpa using hb)
+  have h2 : A.toFinset.card ≤ F.toFinset.card := by
+    rw [List.toFinset_card_of_nodup hF, List.toFinset_card_of_nodup hA]; exact hlen
+  have heq := Finset.eq_of_subset_of_card_le h1 h2
+  intro b hb
+  have hb' : b ∈ A.toFinset := by simpa using hb
+  rw [← heq] at hb'
+  simpa using hb'
+
+theorem bArf_toB8 (x : H8) : bArf (toB8 x) = true ↔ q0 x = 1 := by
+  rw [bArf_iff_q0, ofB8_toB8]
+
+theorem q0_eq_zero_or_one (x : H8) : q0 x = 0 ∨ q0 x = 1 := zmod2_zero_or_one _
+
+/-- **Braden–Disney-Hogg (2024), Theorem 5.9, on the model `H = V₀ ⊕ V₀*`.**
+The `S₅`-orbits of the even theta characteristics of Bring's curve have sizes
+`1, 5, 5, 5, 10, 10, 10, 30, 30, 30` (sum `136`).
+
+On the model, a theta characteristic is `q_c = q₀ + ω(c, ·)` (`existsUnique_char_of_isQuadRefinement`),
+it is even exactly when `q₀(c) = 0`, and `S₅` moves it by moving `c` under `Φ` (`qc_comp_Phi`).
+So the statement is: the ten orbits `S₅ · c_i` of the seeds have the listed sizes, are pairwise
+disjoint, and together are the `136` points with `q₀ = 0`. The identification of the model with
+`H₁(Bring; 𝔽₂)` is the source's (§2.2–2.3, §5.3); see the scope note of §6.
+Cited result: s40879-023-00706-0#theorem:5.9 -/
+theorem bdh_even_theta_orbit_decomposition :
+    (∀ i, (phiOrbit (ofB8 (evenSeed i))).ncard = evenOrbitSizes i) ∧
+      (∀ i j, i ≠ j →
+        Disjoint (phiOrbit (ofB8 (evenSeed i))) (phiOrbit (ofB8 (evenSeed j)))) ∧
+      (⋃ i, phiOrbit (ofB8 (evenSeed i))) = {x : H8 | q0 x = 0} := by
+  have horb : ∀ i, phiOrbit (ofB8 (evenSeed i)) =
+      ofB8 '' {b | b ∈ bOrbitFrom 14 [evenSeed i]} := fun i =>
+    phiOrbit_seed (even_seed_facts i).1 (even_seed_facts i).2.1
+  refine ⟨fun i => ?_, fun i j hij => ?_, ?_⟩
+  · rw [horb, ncard_image_ofB8 (noDupsB8_nodup _ (even_seed_facts i).2.2.1)]
+    exact (even_seed_facts i).2.2.2.1
+  · rw [Set.disjoint_left]
+    intro x hi hj
+    have hmem := mem_phiOrbit_of_meet hj hi
+    rw [horb] at hmem
+    obtain ⟨b, hb, hbe⟩ := hmem
+    have := ofB8_injective hbe
+    subst this
+    have hsep := even_seeds_separate i j hij
+    simp at hsep
+    exact hsep hb
+  · ext x
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨i, g, rfl⟩
+      rw [Phi_preserves_q0]
+      rcases q0_eq_zero_or_one (ofB8 (evenSeed i)) with h | h
+      · exact h
+      · have := (bArf_iff_q0 _).mpr h
+        rw [(even_seed_facts i).2.2.2.2] at this
+        exact absurd this (by decide)
+    · intro hx
+      obtain ⟨hlen, hall, hnd⟩ := even_orbit_partition_bdh
+      set Fl := evenOrbits.flatten
+      set A := allB8.filter fun b => !bArf b
+      have hFnd : Fl.Nodup := noDupsB8_nodup _ hnd
+      have hAnd : A.Nodup := (noDupsB8_nodup _ noDupsB8_allB8).filter _
+      have hsub : ∀ b ∈ Fl, b ∈ A := by
+        intro b hb
+        obtain ⟨orb, horb', hb'⟩ := List.mem_flatten.mp hb
+        have h1 := List.all_eq_true.mp hall orb horb'
+        simp only [Bool.and_eq_true, List.all_eq_true] at h1
+        refine List.mem_filter.mpr ⟨?_, h1.1 b hb'⟩
+        simpa [List.contains_iff_mem] using mem_allB8 b
+      have hlenF : Fl.length = 136 := by
+        simp only [Fl, List.length_flatten, hlen]; rfl
+      have hcov := mem_of_subset_of_length hFnd hAnd hsub
+        (by rw [hlenF, even_and_odd_counts_bdh.1])
+      have hb : toB8 x ∈ A := by
+        refine List.mem_filter.mpr ⟨by simpa [List.contains_iff_mem] using mem_allB8 _, ?_⟩
+        have : bArf (toB8 x) ≠ true := fun h => by
+          rw [bArf_toB8, hx] at h; exact absurd h (by decide)
+        simpa using this
+      obtain ⟨orb, horb', hb'⟩ := List.mem_flatten.mp (hcov _ hb)
+      obtain ⟨s, hs, rfl⟩ := List.mem_map.mp horb'
+      obtain ⟨n, hn, rfl⟩ := List.mem_iff_getElem.mp hs
+      refine ⟨⟨n, by simpa [evenSeeds] using hn⟩, ?_⟩
+      rw [horb, ← ofB8_toB8 x]
+      exact ⟨toB8 x, hb', rfl⟩
+
+/-- **Braden–Disney-Hogg (2024), Corollary 5.7, on the model `H = V₀ ⊕ V₀*`.**
+The `S₅`-orbits of the odd theta characteristics of Bring's curve have sizes
+`20, 20, 20, 60` (sum `120`).
+
+On the model, a theta characteristic is `q_c = q₀ + ω(c, ·)` (`existsUnique_char_of_isQuadRefinement`),
+it is odd exactly when `q₀(c) = 1`, and `S₅` moves it by moving `c` under `Φ` (`qc_comp_Phi`).
+So the statement is: the four orbits `S₅ · c_i` of the seeds have the listed sizes, are pairwise
+disjoint, and together are the `120` points with `q₀ = 1`. The identification of the model with
+`H₁(Bring; 𝔽₂)` is the source's (§2.2–2.3, §5.3); see the scope note of §6.
+Cited result: s40879-023-00706-0#corollary:5.7 -/
+theorem bdh_odd_theta_orbit_decomposition :
+    (∀ i, (phiOrbit (ofB8 (oddSeed i))).ncard = oddOrbitSizes i) ∧
+      (∀ i j, i ≠ j →
+        Disjoint (phiOrbit (ofB8 (oddSeed i))) (phiOrbit (ofB8 (oddSeed j)))) ∧
+      (⋃ i, phiOrbit (ofB8 (oddSeed i))) = {x : H8 | q0 x = 1} := by
+  have horb : ∀ i, phiOrbit (ofB8 (oddSeed i)) =
+      ofB8 '' {b | b ∈ bOrbitFrom 14 [oddSeed i]} := fun i =>
+    phiOrbit_seed (odd_seed_facts i).1 (odd_seed_facts i).2.1
+  refine ⟨fun i => ?_, fun i j hij => ?_, ?_⟩
+  · rw [horb, ncard_image_ofB8 (noDupsB8_nodup _ (odd_seed_facts i).2.2.1)]
+    exact (odd_seed_facts i).2.2.2.1
+  · rw [Set.disjoint_left]
+    intro x hi hj
+    have hmem := mem_phiOrbit_of_meet hj hi
+    rw [horb] at hmem
+    obtain ⟨b, hb, hbe⟩ := hmem
+    have := ofB8_injective hbe
+    subst this
+    have hsep := odd_seeds_separate i j hij
+    simp at hsep
+    exact hsep hb
+  · ext x
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨i, g, rfl⟩
+      rw [Phi_preserves_q0]
+      exact (bArf_iff_q0 _).mp (odd_seed_facts i).2.2.2.2
+    · intro hx
+      obtain ⟨hlen, hall, hnd⟩ := odd_orbit_partition_bdh
+      set Fl := oddOrbits.flatten
+      set A := allB8.filter fun b => bArf b
+      have hFnd : Fl.Nodup := noDupsB8_nodup _ hnd
+      have hAnd : A.Nodup := (noDupsB8_nodup _ noDupsB8_allB8).filter _
+      have hsub : ∀ b ∈ Fl, b ∈ A := by
+        intro b hb
+        obtain ⟨orb, horb', hb'⟩ := List.mem_flatten.mp hb
+        have h1 := List.all_eq_true.mp hall orb horb'
+        simp only [Bool.and_eq_true, List.all_eq_true] at h1
+        refine List.mem_filter.mpr ⟨?_, h1.1 b hb'⟩
+        simpa [List.contains_iff_mem] using mem_allB8 b
+      have hlenF : Fl.length = 120 := by
+        simp only [Fl, List.length_flatten, hlen]; rfl
+      have hcov := mem_of_subset_of_length hFnd hAnd hsub
+        (by rw [hlenF, even_and_odd_counts_bdh.2])
+      have hb : toB8 x ∈ A := by
+        refine List.mem_filter.mpr ⟨by simpa [List.contains_iff_mem] using mem_allB8 _, ?_⟩
+        exact (bArf_toB8 x).mpr hx
+      obtain ⟨orb, horb', hb'⟩ := List.mem_flatten.mp (hcov _ hb)
+      obtain ⟨s, hs, rfl⟩ := List.mem_map.mp horb'
+      obtain ⟨n, hn, rfl⟩ := List.mem_iff_getElem.mp hs
+      refine ⟨⟨n, by simpa [oddSeeds] using hn⟩, ?_⟩
+      rw [horb, ← ofB8_toB8 x]
+      exact ⟨toB8 x, hb', rfl⟩
+
+
+/-- **Braden–Disney-Hogg (2024), Corollary 5.10, on the model `H = V₀ ⊕ V₀*`.**
+Bring's curve has a unique theta characteristic invariant under its automorphism group `S₅`,
+and it is even: among all quadratic refinements `q` of `ω`, `q` is `S₅`-invariant exactly when
+`q = q₀`, and `q₀` has Arf parameter `q₀(0) = 0`. The source attributes existence to its refs
+[8], [11]; this proof is self-contained on the model (already under the 5-cycle alone,
+`unique_fiveCycle_invariant_quadRefinement`). The identification of the model with
+`H₁(Bring; 𝔽₂)` and of theta characteristics with quadratic refinements is the source's;
+see the scope note of §6.
+Cited result: s40879-023-00706-0#corollary:5.10 -/
+theorem bdh_unique_invariant_theta_characteristic :
+    (∃! q : H8 → ZMod 2, IsQuadRefinement q ∧
+        ∀ g : Equiv.Perm (Fin 5), ∀ x : H8, q (Phi g x) = q x) ∧ q0 0 = 0 := by
+  refine ⟨⟨q0, ⟨qc_zero ▸ qc_isQuadRefinement 0, fun g x => Phi_preserves_q0 g x⟩, ?_⟩, rfl⟩
+  rintro q ⟨hq, hinv⟩
+  exact (unique_S5_invariant_quadRefinement hq).mp hinv
+
+end OrbitBridge
+
 end QOU.BringsSurface.ThetaSymplectic

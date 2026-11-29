@@ -33,6 +33,11 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration qGameOfLife defines the update as a fold of local gates, and qGameOfLife_reversible_of_gate_inverses proves it bijective when every gate has a two-sided inverse; the $q$-Toffoli building block, superposition, unitarity and the other listed properties are not formalised.",
+    },
+    {
       kind: "refined-framing",
       body: "This block once named the regime q > 1 via the golden-ratio threshold q_⋆ = 1/φ²; both were artifacts of the excised convention C.",
     },

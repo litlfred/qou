@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "guo-keigher2000",
+  "type": "article-journal",
+  "title": "Baxter algebras and shuffle products",
+  "author": [
+    {
+      "family": "Guo",
+      "given": "Li"
+    },
+    {
+      "family": "Keigher",
+      "given": "William"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "150",
+  "page": "117-149",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0407155",
+  "note": "arXiv:math/0407155 (v1, 2004-07-09): title and authors checked on the arXiv abstract page. Journal (Adv. Math. 150 (2000) 117-149) from the bibliography of Guo's arXiv:math/0506418 (ref. [23], which spells the title 'Free Baxter algebras and shuffle products'); DOI not checked. Thm 4.1: the mixable shuffle product algebra on a C-algebra A is the free Baxter (Rota–Baxter) algebra of weight λ on A; mixable shuffles are Def. 3.2(3) / 3.4(2). Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}
