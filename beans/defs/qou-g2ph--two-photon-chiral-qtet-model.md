@@ -234,3 +234,9 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **#10462 FillInNoGo.lean.** `elim_mono`, `elim_pos`, `path_fillin`: a path of eliminated new vertices between the two apexes of two face-sharing tets gives positive apex–apex fill-in, so no Kron-exact refinement has one. Open: the geometric half (shape regularity forces such a path).
 - **Write-up:** https://claude.ai/artifact/U9Q3Ytw32F6SLJQYkCY3WU (proved vs [S]). Paper exposition needs owner OK per block (detangle plan first).
 - **Next:** divisor chain probe (m = 2 at the waist); G wrap-up (capped snub = GC(2,1)); Lean global symmetrizer G.
+
+## Progress 22:25Z: G closed (#10465), divisor chain probe (#10463), write-up fixes
+- **G closed (probe).** The capped snub dodecahedron is GC(2,1) (or GC(1,2) for the other hand): Coxeter's (2,1) walk lands on a degree-5 vertex from all 12 in every direction (capped_snub.py). Not Lean.
+- **Divisor chain (probe divisor_chain.py).** Hinge-anchored compensated narrowing saturates: m=1 0.2765, 0.3019, 0.3053, 0.3061; m=2 0.2421, 0.2803, 0.2862, then a negative weight at d=3 (shared radial edges compensated by both facets). So an m=2 chain can be refined Kron-exactly with w=1 only to depth 2.
+- **Write-up fixes (owner 22:17Z).** E_int = m − 1 + i for χ = 1 (in general m − χ + i). Linear cost attributed to trace linearity, not to additive resistance (patches between the same apexes share bulk).
+- **Open.** Lean global symmetrizer; geometric half of the no-go; paper bridge subsection (owner to choose structure).
