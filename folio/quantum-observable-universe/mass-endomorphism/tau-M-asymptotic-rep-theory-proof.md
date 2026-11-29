@@ -1,4 +1,4 @@
-*Proof.* The factorisation defines $F_\lambda$; the substance lies in the parity and the proved rungs.
+*Proof sketch.* The factorisation defines $F_\lambda$; the substance lies in the parity and the rungs. Two steps below are asserted rather than computed: that the $\tilde f_1$ matrix element of $\rho_{(2,1)}$ produces the eigenphase shift $-b\,\hbar_q^2/2$ and that this shift resums exactly into the factor $\cos(\alpha - b\hbar_q^2/2)$, and the form $(1 - b^2\hbar_q^4)$ of the $N=2$ factor; the baseline step also uses, without argument, that $\cos\alpha_\lambda = 1$ at $q = 1$.
 
 **Parity (even in $\hbar_q$).** The cosine envelope and every rung factor depend on $\hbar_q$ only through $\hbar_q^2$, since $u_\lambda = b_\lambda\hbar_q^2$. So $F_\lambda$, in the factorised form, is even in $\hbar_q$ by construction. The :refterm[bar involution]{#bar-involution} does not supply this: it sends $\hbar_q = (q-1)/q$ to $1 - q = -q\,\hbar_q$. $\square$
 

@@ -210,12 +210,40 @@ $z$, so the $n = 3$ system already pins the parameter for the whole
 tower, and the Ocneanu formula then returns
 $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$.
 
-*Scope.* The elimination above is division-free and holds over any
-commutative domain, as does the exclusion of the spurious branch. The
-closed form $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$ for general $n$
-is not proved here: for $n = 3$ it is the elimination above, for
-$n = 4$ it follows from the recursion $[m+2]_q + [m]_q = [2]_q [m+1]_q$,
-and no induction on $n$ is given.
+*The closed form for general $n$.* The elimination above is
+division-free and holds over any commutative domain, as does the
+exclusion of the spurious branch. For general $n$ the weights follow
+from the Ocneanu formula of Step 2, whose value is the weight of a
+minimal idempotent of the block $\lambda$ (at $n = 3$ it returns
+$y_{(2,1)} = 1/[2]_q^2$, in agreement with the elimination). At
+$z = q^{3}/(q^{2}+1)$ the numerator factor is
+
+$$
+  z\,q^{c} - z_{-}\,q^{-c}
+  \;=\; \frac{q^{c+3} - q^{-c-1}}{q^{2}+1}
+  \;=\; \frac{q}{q^{2}+1}\,\bigl(q^{c+2} - q^{-c-2}\bigr)
+  \;=\; \frac{(q - q^{-1})\,[c+2]_q}{[2]_q},
+$$
+
+and the denominator factor is $q^{h} - q^{-h} = (q - q^{-1})[h]_q$, so
+
+$$
+  y_\lambda \;=\; [2]_q^{-n} \prod_{x \in \lambda} \frac{[c(x)+2]_q}{[h(x)]_q}.
+$$
+
+For $\lambda = (n-k, k)$ the first-row contents are $0, \dots, n-k-1$
+and the second-row contents are $-1, \dots, k-2$, so
+$\prod_x [c(x)+2]_q = [n-k+1]_q!\,[k]_q!$. The hook lengths are
+$n-k+1, \dots, n-2k+2$ followed by $n-2k, \dots, 1$ in the first row,
+and $k, \dots, 1$ in the second, so
+$\prod_x [h(x)]_q = [n-k+1]_q!\,[k]_q!\,/\,[n-2k+1]_q$. Hence
+
+$$
+  y_{(n-k,k)} \;=\; \frac{[\,n-2k+1\,]_q}{[2]_q^{\,n}}
+$$
+
+for every $n$ and every $0 \leq k \leq n/2$, and $y_\lambda = 0$ for
+$\ell(\lambda) \geq 3$ by Step 2.
 
 **Step 4: block-wise identification and selection.**
 Since $\tau = \mathrm{tr}_M$ as functionals, the uniqueness of the

@@ -1,3 +1,5 @@
+**Proof sketch.** The argument below is a complete proof that the Hahn–Exton $q$-Bessel generating function satisfies the second-order $q$-difference equation $(\star\star)$. It does not prove the depth-$d$ recursion for the precision-ladder coefficients $c_k$ from a Habiro equation $F(q\xi) = R(q,\xi)F(\xi)$: that needs the identification of $F$ with this generating function, and the Habiro change of basis $(u;u)_m \to u^k$ that extracts the kernel coefficients $a_j$ from $R$, neither of which is established here.
+
 Throughout, $q$ and the order $\nu$ are formal parameters in a field; the argument is purely $q$-difference-algebraic. Write $(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)$ for the $q$-Pochhammer symbol, and let
 
 $$

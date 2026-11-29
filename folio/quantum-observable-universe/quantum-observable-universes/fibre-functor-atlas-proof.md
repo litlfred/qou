@@ -1,3 +1,5 @@
+**Proof sketch.** Two points are not established. Non-emptiness of the set of monoidal isomorphisms $\tau' \Rightarrow \tau''$ is quoted from Tannaka--Krein, which gives it over an algebraically closed field but not over a general ground ring $R$; and the group acting simply transitively is $\mathrm{Aut}^{\otimes}(\tau')$, whose identification with the gauge group $G$ is not shown (step (2) itself finds the torus $T$ for $q^2 \neq 1$, so the torsor is under $G$ only if $G$ is taken to be $\mathrm{Aut}^{\otimes}(\tau)$).
+
 (1) A fibre functor $\tau'$ assigns to each object $X$ in
 $\mathbf{C}$ an $R$-module $\tau'(X)$ and to each morphism
 $f$ a linear map $\tau'(f)$, preserving the tensor product.

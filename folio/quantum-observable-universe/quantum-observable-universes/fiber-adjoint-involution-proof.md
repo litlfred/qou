@@ -1,3 +1,5 @@
+**Proof sketch.** The argument does not derive $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ from non-degeneracy of the Frobenius pairing, as the statement asserts, but from $\mathrm{SU}(2)$ emergence and Schur's lemma; nor does it show that $\sigma$ is an involution, since the cited lemma supplies the involution $2\sigma(\rho)$ of $V$ rather than an involution built from $\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$.
+
 *(1) Self-duality.*
 The Frobenius isomorphism $A \cong A^{\vee}$ sends
 $a \mapsto \int_A \circ \mu(a \otimes -)$, which is non-degenerate by
@@ -24,7 +26,6 @@ from the trivial representation $\mathbf{1}$ to an irreducible
 non-trivial representation is the zero morphism.  Therefore
 $f = 0$, contradicting the assumption.
 
-Hence $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.  The
-non-degeneracy of $\int_A$ excludes any hidden global symmetry:
-there is no non-trivial invariant section of the adjoint bundle.
+Hence $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$: there is no
+non-trivial invariant section of the adjoint bundle.
 $\square$

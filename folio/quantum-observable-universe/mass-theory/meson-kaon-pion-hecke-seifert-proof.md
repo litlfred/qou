@@ -1,3 +1,5 @@
+**Proof sketch.** What is missing, mathematically, is the equality of the mass ratio $\mathfrak{m}_K/\mathfrak{m}_\pi$ with the product on the right: the argument proves the two factor identities, while the exponent $n_q = 2$ and the identification of the product with the mass ratio are not derived from the aether.
+
 The algebraic factor arises from the Hecke representation theory
 of $H_3(q)$.  On the standard $(2,1)$ irreducible representation,
 $\sigma_1$ acts diagonally in the Hoefsmit seminormal basis with
@@ -28,31 +30,4 @@ volume ratio to the geometric part of the mass formula.
 
 Combining: $\chi^{(2,1)}(\sigma_1^5) \times (9/5)^2 = h\,[5]_q \times \tfrac{81}{25} = \tfrac{81}{25}\,(q^5 - q^{-5})$.
 
-## What is proved vs. the remaining gap
-
-The argument separates the **two algebraic identities** (proved)
-from the **physical / empirical content** of the mass-ratio
-claim (not a theorem). This makes precise what remains "to be
-proved" downstream.
-
-| content | status |
-|---|---|
-| $\chi^{(2,1)}(\sigma_1^n)=q^n+(-q^{-1})^n=q^n-q^{-n}$ for odd $n$ | **proved** |
-| $V_S(T(2,5))/V_S(T(2,3))=9/5$ | **proved** (needs char $\neq 2,3,5$) |
-| the exponent record $n_q=2$ | **recorded** (true by definition) |
-| the assembled formula $\chi^{(2,1)}(\sigma_1^5)\cdot(9/5)^2$ | **definition** |
-
-**The gap (not proved, and intentionally so):**
-
-1. **The exponent $n_q=2$** has a *physical rationale* (two-quark
-   composite) and is **not derived** from the aether. Recording the
-   value $n_q = 2$ does not select it.
-2. **The identification with the measured ratio** is not an equality
-   proved here; only the two underlying identities are proved
-   ([comparison with measurement](#rem:meson-kaon-pion-hecke-seifert-comparison-exponent)).
-
-**Base-ring note.** The identities are stated over a generic field
-(no archimedean $\mathbb{R}$ dependence). The character identity is
-unconditional; the Seifert-ratio identity carries explicit $2,3,5\neq 0$
-hypotheses — the invertibility the rational identity genuinely needs,
-vacuous in any characteristic-0 specialisation. $\square$
+The character identity holds over any coefficient ring; the Seifert-ratio identity needs $2, 3, 5$ invertible. $\square$

@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** The upper bound is proved below from the closed form, but the strict lower bound is not: it treats the splitting as $M_N$ times the positive aether factor up to a correction of order $(\Delta m/M_N)^2$, and no bound on that correction is given showing it cannot cancel the leading term.
 
 Two ingredients:
 

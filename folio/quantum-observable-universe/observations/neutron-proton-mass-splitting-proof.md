@@ -1,3 +1,5 @@
+**Proof sketch.** Under $(\mathrm{H}_\alpha)$ the identity $\Delta m = \alpha\,\lvert\Delta\Phi\rvert$ is the definition; the approximate value in the statement rests on evaluating the traced volumes at $q_0$ and on the numerical value of $\alpha = m_e \times 8G$, both of which use measured inputs, so that part is a numerical evaluation rather than a consequence of the argument.
+
 The :refterm[proton]{#categorical-proton} possesses quark content $\mathfrak{u}\mathfrak{u}\mathfrak{d}$;
 the :refterm[neutron]{#categorical-neutron} possesses $\mathfrak{u}\mathfrak{d}\mathfrak{d}$. At the quark
 level, the crossing types evaluate as:

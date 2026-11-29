@@ -1,3 +1,5 @@
+**Proof sketch.** What is missing, mathematically, is a derivation of the rate formula for $\Gamma_\beta$ from the categorical action: below it is stated and its factors are computed, while the coefficient $c_{\mathrm{em}}$, the strand charges and the projection $E$ are inputs, and the factor $f(Q) \propto Q^5$ is the empirical Sargent phase-space law rather than a consequence of the axioms.
+
 ## Decay rate from $q$ and $\mu_0$
 
 The torus knot $T_{3,5}$ mediates beta decay ([beta decay as crossing change](#def:beta-decay-skein), [force identification](#rem:force-knot-identification)). The $T_{3,5}$ braid $(\sigma_1\sigma_2)^5$ inserts at the converting quark. Its $10$ crossings partition into the electron word $e^- = \sigma_0\sigma_1\sigma_0$ ($3$, an explicit braid factor of the vertex), the neutrino unknot ($0$), and the nuclear re-reduction residue ($7$). The fundamental weak coupling is the weak vertex form factor $\mathcal{W}_2(q)$, the two-term Lagrangian trace of the $T_{3,5}$ braid word on three strands.

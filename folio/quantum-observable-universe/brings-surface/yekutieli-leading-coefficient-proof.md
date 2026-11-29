@@ -1,3 +1,5 @@
+**Proof sketch.** Two points are not established. The identification of the obstruction class $\kappa(T_{2,p})$ with the Chebyshev coefficient $c_{(p-1)/2}$ is asserted, not derived; and the level $n = g + 1 = 5$ agrees with the genus $g(T_{2,p}) = (p-1)/2$ only for $p = 9$, so the argument as written covers that single case.
+
 The :refterm[brane]{#brane} tower $A_n \hookrightarrow A_{n+1}$
 ([quantum characteristic classes](#def:quantum-characteristic-classes))
 provides a central extension of gerbes at each level.  For a

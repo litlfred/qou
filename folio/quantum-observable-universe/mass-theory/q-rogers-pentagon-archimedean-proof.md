@@ -1,3 +1,5 @@
+**Proof sketch.** Only the $q = 1$ case is proved: it is the classical Rogers five-term identity. For $q \neq 1$ the stated error $O((q-1)^2)$ requires expanding both sides to first order in $q - 1$ and showing the linear terms agree, that is, that $\partial_q$ of the left side minus $\partial_q$ of the $\log_q$ product vanishes at $q = 1$ for all admissible $u, v$; this computation is not carried out.
+
 *(:refterm[Classical limit]{#classical-limit-functor} and $q$-deformation.)*
 
 **Classical limit ($q = 1$).** Set $q = 1$. The q-integers reduce

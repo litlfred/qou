@@ -1,3 +1,5 @@
+**Proof sketch.** Well-definedness is proved for every $\mathbf{V}$, but non-factorisation is shown only for a simple $\mathbf{V}$ with $c_{\mathbf{V},\mathbf{V}}^{\,2} \neq \mathrm{id}$; the statement claims it for every non-trivial simple $\mathbf{V}$, and that requires showing $c_{\mathbf{V},\mathbf{V}}^{\,2} \neq \mathrm{id}$ for each such $\mathbf{V}$, which can fail for a simple current whose self-braiding squares to the identity.
+
 Well-definedness of $\rho_n$ is the coherence theorem for braided
 monoidal categories: the assignment $\sigma_i \mapsto c_i$ satisfies
 the braid relations $\sigma_i \sigma_{i+1} \sigma_i =

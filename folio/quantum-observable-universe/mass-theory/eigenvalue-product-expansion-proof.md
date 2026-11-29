@@ -65,23 +65,11 @@ $$
   \ell_2 \cdot (A^2/4 - T^2)
 $$
 
-Expanding gives the four terms of the statement.
-
-**The $q$-integer identification.**
-The volume coefficient involves $[c{+}1]_q$ where $c$ is the
-confinement braid's crossing number.  This arises because the
-$c$-crossing eigenvalue product in the symmetric channel is
-$q^c$, and the Markov trace of $q^c$ in the $[2{,}1]$ representation
-evaluates to:
+Since $ZN = (A/2 + T)(A/2 - T) = A^2/4 - T^2$, expanding gives
 
 $$
-  \mathrm{tr}_M(q^c)
-  = W_{\mathrm{sym}} \cdot q^c +
-  W_{\mathrm{std}} \cdot \frac{\sum_{j=0}^{c} q^{c-2j}}{2} +
-  W_{\mathrm{alt}} \cdot q^{-c}
+  \ln|\Lambda_{\mathrm{sym}}|
+  = \ell_2 \cdot \frac{A^2}{4} + \ell \cdot T \cdot A - \ell \cdot T - \ell_2 \cdot T^2,
 $$
 
-The middle term is $[c{+}1]_q/2$, giving the $[c{+}1]$ factor in
-the volume coefficient.  For the Borromean braid ($c = 6$) this is
-$[7]_q$, and for the figure-eight ($c = 4$) it is $[5]_q$.
-$\square$
+the four terms of the statement. $\square$

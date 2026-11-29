@@ -75,3 +75,8 @@ By definition $\overline p := p(-X)$; for $p = X$ this gives $\overline X = -X$.
 
 **Proposition.** $c_5^{[6]}(1) = -333/256$.
 *Proof.* $-5/4 - 1/16 + 1/64 - 1/256 = -320/256 - 16/256 + 4/256 - 1/256 = -333/256$. Approximates exact $c_5(1) = -13/10 = -332.8/256$ with relative error $\approx 0.06\%$ (consistent with $O(X^8 / 4^4)$ Taylor truncation at $X = 1$). $\square$
+
+### The bar-symmetric subring
+
+**Proposition.** The bar-symmetric subring contains $R[X^2]$, and equals it when $2$ is not a zero divisor in $R$. Over $\mathbb{F}_2$ the inclusion is strict.
+*Proof.* Write $p = \sum_k a_k X^k$. By additivity and the power identity, $\overline p = \sum_k (-1)^k a_k X^k$, so $\overline p = p$ if and only if $2a_k = 0$ for every odd $k$. Every element of $R[X^2]$ has $a_k = 0$ for odd $k$, hence is bar-symmetric. If $2$ is not a zero divisor, $2a_k = 0$ forces $a_k = 0$ for odd $k$, so every bar-symmetric $p$ lies in $R[X^2]$. Over $\mathbb{F}_2$ one has $-1 = 1$, so $\overline X = X$ while $X \notin \mathbb{F}_2[X^2]$. $\square$

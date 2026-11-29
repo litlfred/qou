@@ -29,3 +29,13 @@ yields $F_A = F_A^+$, hence $F_A^- = 0$. Infinitesimally, the equivalence betwee
 structure group is $\mathrm{SU}_q(2)$---not a quotient of
 $\mathrm{GL}_q(2)$---so the instanton moduli space carries the
 gauge symmetry dictated by the categorical axioms.
+
+*Step 4: The instanton axiom gives quantum flatness.*
+Conversely, let $A$ satisfy the instanton axiom $F_A^- = 0$, so
+$F_A = F_A^+ \in \Gamma(\Lambda^+\!H^* \otimes \mathrm{Ad}(P))$. Setting
+$B := F_A$ defines a $2$-connection $(A, B)$ for $\mathrm{INN}(G_q)$ that
+satisfies the simplicity constraint and the vanishing fake-curvature
+condition $F_A = B$, i.e. quantum flatness; and by Step 3 this is the only
+simple $B$ with vanishing fake curvature for the given $A$. So quantum
+flatness is a consequence of the instanton axiom, and under simplicity the
+two conditions are equivalent. $\square$
