@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-11-29T14:18:23Z
+updated_at: 2026-11-29T14:30:48Z
 parent: qou-8lxd
 ---
 
@@ -40,3 +40,7 @@ Arm A (photon twice) is inadmissible: μ fails at its own J point. Arm B (one sh
 
 ## 2026-11-29 T1 (Front D) reported: no separation, so τ is two-way open
 T1 passes both K5 and K7 on G1 (charge class), G2 (prime non-split closure) and G3 (J). Under prereg-tiebreak, neither T1 nor T2 separates them, so τ stays two-way open between K5 and K7. Coupling table filled: /mnt/project-files/lepton-ratio-2026-11-29/tau-sm/report-D.md §3. Gauge numbers live off the word (module or slots), so they are generation-blind and cannot pick τ. Charge = writhe is excluded, scope (b): w = 2lk + s plus the MFW bound. Collision found: μ closes to T(2,4) = W carrier and τ to T(2,6) = Z carrier in electroweak-higgs-torus-link-triplet; the Higgs is assigned both 4₁ and T(2,8). No corpus statement found that the invariants number 8. Owner decision pending on options A/D/E.
+
+
+## 2026-11-29 Report E: K5 and K7 are one Markov class
+K5 and K7 are the same oriented link T(2,6) and the same Markov class (scope b). They differ only in the sign s of one stabilising letter. So under the ruled Markov-invariant mass (def:mass-identity), they are one particle, with mass (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸. They can only differ if particles are words rather than links (E(i), which reopens the 2026-11-28 ruling). Rule J is not transitive. The EW triplet carriers coincide with the μ and τ links, and every consumer reads only k. Report: /mnt/project-files/lepton-ratio-2026-11-29/tau-options/report-E.md. Owner card pending.
