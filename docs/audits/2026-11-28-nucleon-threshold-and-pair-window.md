@@ -164,7 +164,7 @@ The probe also generates `χ_m` from the recurrence on a 200-point grid of `(x_D
 
 Scope:
 - `m ≤ 8` is exact.
-- The recurrence is an exact identity at five steps per block. The matrix identity behind it, `(B − 1)(B² + (2+x)B + 1) = 0`, holds on every irreducible representation of `H₅` to 300 digits at `q = 1.25, 1.5, 2, 3.75`. That is a numerical check, not a symbolic proof in the Hecke algebra.
+- The recurrence is an exact identity at five steps per block. The matrix identity behind it, `(B − 1)(B² + (2+x)B + 1) = 0`, holds on every irreducible representation of `H₅` to 300 digits at `q = 1.25, 1.5, 2, 3.75`. That is a numerical check, not a symbolic proof in the Hecke algebra. Lean ([`QOU/MassTheory/BondRecurrence.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BondRecurrence.lean), sorry-free) takes the cubic as the named hypothesis `BondCubic`. From it, it proves the recurrence for any linear functional (`bond_trace_recurrence`) and the root facts `μν = 1`, `μ < −1 < ν < 0` for `x > 0` (`bond_roots`). It also proves that the root of the even-limit cubic lies in `(0.627, 0.628)`, below `(√19 − 3)/2` (`even_limit_root`, `even_limit_below_pair_edge`).
 - "`q_D` is the edge for all `m`" holds on the grid for `m ≤ 400`, with the large-`m` sign derived. A proof for every `m` would bound the `α + γν^m` terms. That is not done.
 
 **The closed-form ladder.** In the ruled direction, q falls, and the edges in `x = h²` are reached in this order: `1` (`φ`, odd powers become possible), `√3 − 1` (nucleons), `(√19 − 3)/2` (bonded pairs, `m = 2`), `√2 − 1` (`4₁` leaves), `√5 − 2` (single-bond pairs, `q = √φ`). The order is proved in `edges_ordered`.
