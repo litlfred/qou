@@ -1,13 +1,13 @@
 ---
 # qou-gr3t
 title: 'GAP: general-A bond factorisation for the canonical NON-monotone word — Lean for disjoint nucleon blocks with interior bond crossings (A1 measured it exact at n = 9; MarkovBondFactor general case needs the cross-level Markov axiom)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T10:15:50Z
-updated_at: 2026-11-29T10:25:27Z
+updated_at: 2026-11-29T15:26:26Z
 parent: qou-v2om
 ---
 
@@ -117,3 +117,7 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-11-29 — closed (gap drain)
+Already closed on main by e27cb9f36bf (2026-09-14): QOU.Hecke.ProductionOcneanuBondProduct.tr_productionChain_ocneanu (file BraidsAndKnots/ProductionOcneanuBondProduct.lean) gives tr(bondWord) = ∏(q³/(q²+1) + d_k)·tr(freeWord) for arbitrary (non-monotone) nucleon blocks at the production Ocneanu trace; InteriorMarkov discharged (interiorMarkov_ocneanu). Re-verified 2026-11-29 on origin/main: lean-direct exit 0, axioms propext/Classical.choice/Quot.sound only. Remaining items are other beans: bond letters / γγ word per nucleus (#7876), faithfulness of ofLim (qou-ejde), optional n=9 literal-word corollary. Report: /mnt/project-files/gap-drain-2026-11-29/qou-gr3t/report.md.
