@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T17:29:32Z
-updated_at: 2026-11-29T17:43:24Z
+updated_at: 2026-11-29T18:14:13Z
 parent: qou-ddmn
 ---
 
@@ -15,3 +15,7 @@ Owner decides on (a), and a Lean theorem derives the abelian Euler–Lagrange eq
 
 ## 2026-11-29 progress
 Part (b) proved for the abelian case on a finite cochain complex in PR #10398: QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange (d₁ᵀd₁A = J is the Euler–Lagrange equation of ‖d₁A‖² − 2⟨A,J⟩), ampere_kirchhoff, gaugeAction_gauge_invariant. Part (a) still needs the owner.
+
+## 2026-11-29 correction and new finding
+(a) is withdrawn: at q = 1 the graded commutator [F, ⋆F] = F∧⋆F − ⋆F∧F vanishes for any matrix-valued 2-form, because α∧⋆β = β∧⋆α, so the sentence 'it vanishes when q = 1' is correct.
+New point for the owner: with ⋆_q : Ω^k → Ω^{n−k} (def:q-hodge-star), ∇⋆_qF has degree n−1 while q[F,⋆_qF] has degree n, and J_ψ is defined as an endomorphism of A, not a form. Item (2) of prop:variational-equations is therefore not type-consistent as written. Not edited; needs an owner ruling on the intended grading.
