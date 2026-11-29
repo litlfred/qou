@@ -6,7 +6,12 @@ $$
   \mathrm{tr}\bigl(\tilde\sigma^{3}\bigr) = (h^{2}+1)\,z + h - 3 h z^{2} - 3 z + 2 z^{3}.
 $$
 
-Every Markov trace on the Hecke tower restricts to such a trace on $H_1(q)$. For the Markov parameter $z = q^{3}/(q^{2}+1)$, evaluating at $q = 2$ gives $\mathrm{tr}(\tilde\sigma^{3}) = -357/250 \neq 0$.
+Every Markov trace on the Hecke tower restricts to such a trace on $H_1(q)$. For the Markov parameter $z = q^{3}/(q^{2}+1)$, evaluating at $q = 2$ gives $\mathrm{tr}(\tilde\sigma^{3}) = -357/250 \neq 0$. For every real $q > 0$,
+
+$$
+  \mathrm{tr}\bigl(\tilde\sigma^{3}\bigr) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}} \neq 0.
+$$
+
 
 For $q > 0$ and this $z$, the centred variance is $hz + 1 - z^{2} = (q^{4}+q^{2}+1)/(q^{2}+1)^{2} > 0$.
 

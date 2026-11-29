@@ -23,6 +23,12 @@ $$
   \mathrm{tr}(\tilde\sigma^{3}) = \tfrac{13}{4}\cdot\tfrac{8}{5} + \tfrac{3}{2} - 3\cdot\tfrac{3}{2}\cdot\tfrac{64}{25} - \tfrac{24}{5} + 2\cdot\tfrac{512}{125} = -\tfrac{357}{250}.
 $$
 
+**The value at general $q$.** Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the third-moment formula and putting everything over the common denominator $q\,(q^{2}+1)^{3}$ gives
+$$
+  \mathrm{tr}(\tilde\sigma^{3}) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}},
+$$
+whose numerator and denominator are positive for real $q > 0$; at $q = 2$ it is $-(17 \cdot 21)/(2 \cdot 125) = -357/250$.
+
 **Positivity of the variance.** With $z = q^{3}/(q^{2}+1)$ and $h = q - q^{-1}$, $hz = q^{2}(q^{2}-1)/(q^{2}+1)$, so
 $$
   hz + 1 - z^{2} = \frac{q^{2}(q^{2}-1)(q^{2}+1) + (q^{2}+1)^{2} - q^{6}}{(q^{2}+1)^{2}} = \frac{q^{4}+q^{2}+1}{(q^{2}+1)^{2}},
