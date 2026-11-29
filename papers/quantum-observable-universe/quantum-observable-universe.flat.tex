@@ -322,13 +322,14 @@
 \author{Frederick Carl Leitner}
 \date{2026-11-29}
 
+\definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
   pdftitle  = {The Mechanics and Elements of Quantum Observable Universes},
   pdfauthor = {Frederick Carl Leitner},
   colorlinks = true,
-  linkcolor  = blue,
-  citecolor  = blue,
-  urlcolor   = blue,
+  linkcolor  = foliolink,
+  citecolor  = foliolink,
+  urlcolor   = foliolink,
 }
 
 \begin{document}
@@ -358,6 +359,8 @@ This monograph develops the mathematical framework of the Quantum Observable Uni
 This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License} (CC-BY 4.0): free to share and adapt with attribution and indication of changes.}
 \end{minipage}
 \end{titlepage}
+
+\tableofcontents
 
 \clearpage
 \chapter*{Introduction}
@@ -1112,10 +1115,7 @@ Readers mainly interested in particle and nuclear computations and their compari
 
 \textbf{Calibration.}
 The three calibration inputs and the standard against which every comparison is judged are stated in \hyperref[sec:introduction-mathematics-measurement]{Mathematics and measurement} above; every other mass ratio, binding energy, and coupling is computed rather than fitted.
- 
-\tableofcontents
-
-\clearpage
+ \clearpage
 \chapter{Authors' Note}
 \label{chap:authors-note}
 
@@ -5980,7 +5980,7 @@ $\varTheta = i\,t$ (the Bargmann–Hall–Wightman forward-tube reading). $\squa
 
 \phantomsection\label{rem:reeb-u1-five-roles}\begin{proposition}[{The categorical-coordinate ring $R[i, q^{\pm 1}]$ of chart-transition data on $\mathbb{P}_q(V)$}]
   \label{prop:categorical-coordinate-ring}
-  \blockannot[compiled]{prop:categorical-coordinate-ring}{QOU.QuantumObservableUniverse.CategoricalCoordinateRing}{quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring.md}
+  \blockannot[compiled]{prop:categorical-coordinate-ring}{QOU.QuantumObservableUniverse.categorical_coordinate_ring_universal}{quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring.md}
   \uses{rem:affine-chart-origin-of-i-and-q}
 Let $R$ be the categorical ground ring and $\mathbb{P}(V)$ the \refterm{projective-line-object}{projective line object}. The \textbf{categorical-coordinate ring} of the chart-transition data of the deformation family $(\mathbb{P}_q(V))_{q \in R^\times}$ is
 
@@ -6401,7 +6401,7 @@ For $q \neq 0$, clearing denominators gives $\mathfrak{E}_\times(q) =\allowbreak
   \uses{def:q-yang-mills-levi}
 Gravity in this model emerges as the back-reaction of the gauge fields on the CR manifold $M$. The geometry curves to accommodate the tension of the $\mathrm{SU}(2)$ instantons. The Levi form $L_\varTheta$ and its coupling to the gauge curvature $F_A$ replace the metric. The \emph{variational bicomplex} on the infinite jet bundle organises this coupling. This bicomplex is the double complex $(\Omega^{p,q}(J^\infty E), d_H, d_V)$. The horizontal differential $d_H$ acts along the base $M$, while the vertical differential $d_V$ acts along the fibre.
 
-Variation of the action $\mathfrak{S}_q$ with respect to the Levi form $L_\varTheta$ yields the field equations:
+The field equations are postulated in the form that a variation of the action $\mathfrak{S}_q$ with respect to the Levi form $L_\varTheta$ would take:
 
 \[
   \frac{\delta \mathfrak{S}_q}{\delta L_\varTheta}
@@ -6410,7 +6410,7 @@ Variation of the action $\mathfrak{S}_q$ with respect to the Levi form $L_\varTh
   \mathrm{Ric}_{g_\varTheta} =  T^{(q)}.
 \]
 
-Here $\mathrm{Ric}_{g_\varTheta}$ denotes the Tanaka–Webster Ricci curvature and $T^{(q)}$ denotes a $q$-weighted stress-energy $2$-tensor on $H$. Both are coordinate-free objects.
+Here $\mathrm{Ric}_{g_\varTheta}$ denotes the Tanaka–Webster Ricci curvature and $T^{(q)}$ denotes a $q$-weighted stress-energy $2$-tensor on $H$. Both are coordinate-free objects. The equation is a hypothesis, not a consequence of the functional: the \hyperref[def:q-yang-mills-levi]{$q$-weighted curvature–Levi functional} contains no term built from the curvature of $\varTheta$, so its variation in $L_\varTheta$ cannot place $\mathrm{Ric}_{g_\varTheta}$ on the left-hand side. The equation also carries no coupling constant (\hyperref[conj:gravitational-coupling-fefferman]{the gravitational-coupling conjecture}).
 
 \textbf{The weight $q(p)$.} The \hyperref[def:q-yang-mills-levi]{$q$-weighted curvature–Levi functional} couples the \refterm{categorical-instanton}{instanton} energy to the \refterm{aether} by weighting the horizontal self-dual curvature by the local Levi-form magnitude $q(p)$. Regions where $F_A^+$ overlaps the Levi form $L_\varTheta$ contribute more strongly.
 \end{remark}
@@ -10235,7 +10235,7 @@ The value $j(j+1)$ recovers the classical angular-momentum-squared spectrum. Thi
 
 \begin{proposition}[{Existence of the $q$-Casimir element}]
   \label{prop:q-casimir-exists}
-  \blockannot[compiled]{prop:q-casimir-exists}{QOU.QCasimir.not_exists_unconstrained}{quantum-observable-universe/braids-and-knots/q-casimir-exists.md}
+  \blockannot[compiled]{prop:q-casimir-exists}{QOU.UqSl2.Uq.casimir_central}{quantum-observable-universe/braids-and-knots/q-casimir-exists.md}
   \uses{def:q-casimir}
 For any ground ring $R$ in which $(q - q^{-1})$ is invertible, the $q$-Casimir element
 
@@ -10331,7 +10331,7 @@ satisfying the Yang--Baxter equation $\mathcal{R}_{12}\mathcal{R}_{13}\mathcal{R
 
 \phantomsection\label{rem:divided-power-and-q-exponential-tangent-dictionary}\begin{theorem}[{Pontryagin self-duality on abelianised Coxeter group $S_n^{\mathrm{ab}} \cong \mathbb{Z}/2$}]
   \label{thm:pontryagin-dual-coxeter-character}
-  \blockannot[compiled]{thm:pontryagin-dual-coxeter-character}{QOU.BraidsAndKnots.PontryaginDualCoxeterCharacter}{quantum-observable-universe/braids-and-knots/pontryagin-dual-coxeter-character.md}
+  \blockannot[compiled]{thm:pontryagin-dual-coxeter-character}{QOU.BraidsAndKnots.pontryagin_dual_coxeter_character_structural}{quantum-observable-universe/braids-and-knots/pontryagin-dual-coxeter-character.md}
   \uses{def:hecke-normal-form, def:bar-involution}
 For every $n \geq 2$, the abelianisation $S_n^{\mathrm{ab}} \cong\allowbreak{} \mathbb{Z}/2$ of the Coxeter group $S_n$ is canonically Pontryagin self-dual. The character group $\widehat{S_n^{\mathrm{ab}}} =\allowbreak{} \mathrm{Hom}(\mathbb{Z}/2, \mathbb{C}^\times)$ is canonically isomorphic to $\mathbb{Z}/2$ itself via the identification of the unique non-trivial character with the sign homomorphism.
 
@@ -10887,7 +10887,7 @@ These fibre-level statements place $H$ entirely in the charge-conjugation-symmet
 
 \begin{proposition}[{The figure-eight knot operator acts unitarily on $V_{(2,1)}$}]
   \label{prop:figure-eight-reeb-rotation}
-  \blockannot[compiled]{prop:figure-eight-reeb-rotation}{QOU.BraidsAndKnots.figure_eight_unitary_on_standard}{quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.md}
+  \blockannot[compiled]{prop:figure-eight-reeb-rotation}{QOU.BraidsAndKnots.figure_eight_unit_modulus_on_golden_window}{quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.md}
   \uses{prop:hoefsmit-binding-amplitude, def:categorical-q-reeb-flow}
 Let $\varphi = (1+\sqrt5)/2$. For every real $q$ with $\varphi^{-1} < q < \varphi$, the figure-eight knot operator $M_{4_1} = (\sigma_1\sigma_2^{-1})^2$, acting on $V_{(2,1)}$, has eigenvalues of unit modulus:
 
@@ -11005,7 +11005,7 @@ This proves the unit-modulus claim, with the rotation angle determined by the cl
 
 \phantomsection\label{rem:figure-eight-reeb-rotation-reeb-reading}\phantomsection\label{rem:figure-eight-reeb-theta-value}\phantomsection\label{rem:figure-eight-reeb-novelty-note}\phantomsection\label{rem:figure-eight-muon-anchor-reading}\begin{proposition}[{The pion braid and $\sigma_1\sigma_2^{-1}$ have identical eigenvalue phases on $V_{(2,1)}$}]
   \label{prop:pion-half-figure-eight}
-  \blockannot[compiled]{prop:pion-half-figure-eight}{QOU.BraidsAndKnots.pion_eq_half_figure_eight_phase}{quantum-observable-universe/braids-and-knots/pion-half-figure-eight.md}
+  \blockannot[compiled]{prop:pion-half-figure-eight}{QOU.BraidsAndKnots.pion_half_figure_eight_traces}{quantum-observable-universe/braids-and-knots/pion-half-figure-eight.md}
   \uses{prop:figure-eight-reeb-rotation}
 The pion braid $\mathfrak{M}_+\allowbreak{} = (\sigma_1\sigma_2)^2\sigma_2\sigma_1$ and the half-figure-eight braid $\sigma_1\sigma_2^{-1}$ have identical eigenvalue phases when acting on $V_{(2,1)}$:
 
@@ -11141,7 +11141,7 @@ Thus $\mathcal{X}_5$ is a \textbf{\defterm{hyperelliptic-quintic}{hyperelliptic}
 
 \begin{proposition}[{$\mathbb{Z}_5$ automorphism of the hyperelliptic quintic}]
   \label{prop:x5-z5-automorphism}
-  \blockannot[compiled]{prop:x5-z5-automorphism}{QOU.X5Z5.z5_automorphism}{quantum-observable-universe/brings-surface/x5-z5-automorphism.md}
+  \blockannot[compiled]{prop:x5-z5-automorphism}{QOU.X5Z5.z5_automorphism_order_five}{quantum-observable-universe/brings-surface/x5-z5-automorphism.md}
   \uses{def:hyperelliptic-quintic, rem:lagrange-resolvents}
 Let $\mathcal{X}_5 \colon y^2 = x^5 - 1$ be \hyperref[def:hyperelliptic-quintic]{the hyperelliptic quintic}. The map
 
@@ -12906,7 +12906,7 @@ independently of $q$. $\square$
 
 \phantomsection\label{rem:torus-evaluation-block-rank}\begin{lemma}[{Chebyshev degree equals Seifert genus for $T_{2,p}$}]
   \label{lem:chebyshev-degree-genus}
-  \blockannot[compiled]{lem:chebyshev-degree-genus}{QOU.MassTheory.chebyshev_degree_genus}{quantum-observable-universe/brings-surface/chebyshev-degree-genus.md}
+  \blockannot[compiled]{lem:chebyshev-degree-genus}{QOU.Archimedean.chebyshev_degree_genus_in_u}{quantum-observable-universe/brings-surface/chebyshev-degree-genus.md}
 Let $a_n \in \mathbb{Z}[s]$ be the Hecke recurrence $a_{n+1} = s\,a_n + a_{n-1}$ with $a_0 = 0$, $a_1 = 1$, and let $u = s^2$. For odd $n = p$, $\deg_u a_p = (p-1)/2 = g(T_{2,p})$, and the leading coefficient of $a_p$ in $u$ is $1$.
 \end{lemma}
 
@@ -16138,7 +16138,7 @@ For the chiral vertex $V = \sigma_0\sigma_1^{-1}$ acting on $V_{(2,1)}$, the rel
 
 \begin{proposition}[{The q-normal is a quarter turn in the metric the vertex preserves}]
   \label{prop:q-normal-perpendicular}
-  \blockannot[compiled]{prop:q-normal-perpendicular}{QOU.Confinement.PhotonPairPolygon.qNormal_orthogonal}{quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular.md}
+  \blockannot[compiled]{prop:q-normal-perpendicular}{QOU.Confinement.PhotonPairPolygon.q_normal_perpendicular}{quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular.md}
   \uses{def:q-normal, prop:photon-pair-cubic}
 \emph{Let $V = \sigma_0\sigma_1^{-1}$ act on $V_{(2,1)}$ and $h = q - q^{-1}$.}
 
@@ -26006,7 +26006,7 @@ This is the differential side of the Drinfeld–Kohno correspondence: the Lie al
 
 \begin{proposition}[{The enveloping algebra of the Drinfeld-Kohno Lie algebra has the universal property of its relations}]
   \label{prop:drinfeld-kohno-enveloping-algebra}
-  \blockannot[compiled]{prop:drinfeld-kohno-enveloping-algebra}{QOU.QFTMath.InfPureBraid.lift_unique}{quantum-observable-universe/mass-theory/drinfeld-kohno-enveloping-algebra.md}
+  \blockannot[compiled]{prop:drinfeld-kohno-enveloping-algebra}{QOU.QFTMath.InfPureBraid.enveloping_universal}{quantum-observable-universe/mass-theory/drinfeld-kohno-enveloping-algebra.md}
   \uses{prop:kz-flat-every-n}
 \emph{For a commutative ring $R$ and $n \ge 1$, let $U(\mathfrak{t}_n)$ be the free $R$-algebra on generators $t_{ij} = t_{ji}$, $i \ne j$, modulo the \hyperref[prop:kz-flat-every-n]{infinitesimal pure braid relations}. Every family $s_{ij}$ in an $R$-algebra $A$ that satisfies these relations extends to a unique algebra map $U(\mathfrak{t}_n) \to A$ with $t_{ij} \mapsto s_{ij}$. In particular the transpositions give a map $U(\mathfrak{t}_n) \to R[S_n]$, $t_{ij} \mapsto (i\,j)$.}
 
@@ -27252,7 +27252,7 @@ $(1^3)$ are one-dimensional and carry $q^{w}$ and $(-q)^{-w}$-type growth. $\squ
 
 \phantomsection\label{rem:unit-modulus-eigenvalue-borromean-sign}\begin{proposition}[{$z = q^{3}/(q^{2}+1)$ is the unique non-trivial Markov trace on $H_3(q)$ whose radical contains the three-strand antisymmetriser}]
   \label{prop:convention-d-kills-antisymmetriser}
-  \blockannot[compiled]{prop:convention-d-kills-antisymmetriser}{QOU.QBeta.TemperleyLiebTower.antisym_vanishes_only_at_two_roots}{quantum-observable-universe/mass-theory/convention-d-kills-antisymmetriser.md}
+  \blockannot[compiled]{prop:convention-d-kills-antisymmetriser}{QOU.QBeta.TemperleyLiebTower.antisym_vanishes_iff_two_roots}{quantum-observable-universe/mass-theory/convention-d-kills-antisymmetriser.md}
   \uses{prop:h3-markov-wenzl-weights, prop:corrected-markov-trace}
 \emph{Let}
 
@@ -29139,7 +29139,7 @@ valuation.} $\square$
 
 \phantomsection\label{rem:universal-braid-branching-comparison}\begin{proposition}[{Eigenvalue product expansion of the nuclear braid Markov trace}]
   \label{prop:eigenvalue-product-expansion}
-  \blockannot[compiled]{prop:eigenvalue-product-expansion}{QOU.BraidsAndKnots.eigenvalue_product_expansion}{quantum-observable-universe/mass-theory/eigenvalue-product-expansion.md}
+  \blockannot[compiled]{prop:eigenvalue-product-expansion}{QOU.BraidKnot.log_lambdaSym_expansion}{quantum-observable-universe/mass-theory/eigenvalue-product-expansion.md}
   \uses{prop:universal-braid-branching}
 \emph{For a \refterm{stable-nucleus}{nucleus} with $Z$ protons and $N$ neutrons ($A = Z + N$), the symmetric channel eigenvalue product of the nuclear braid in the $[2{,}1]$ representation of $H_3(R, q)$ is:}
 
@@ -36974,7 +36974,7 @@ The pentagon identity requirement $uv = qvu$ applies strictly to non-commutative
 
 \begin{proposition}[{All-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$}]
   \label{prop:markov-pair-z2}
-  \blockannot[compiled]{prop:markov-pair-z2}{QOU.Hecke.markov_pair_z2}{quantum-observable-universe/mass-theory/markov-pair-z2.md}
+  \blockannot[compiled]{prop:markov-pair-z2}{QOU.Hecke.markov_pair_z2_of_lt}{quantum-observable-universe/mass-theory/markov-pair-z2.md}
   \uses{rem:mass-endomorphism-jet-tower}
 Let $H_n(R, q)$ be the Iwahori--Hecke algebra with Markov trace
 $\mathrm{tr}_M$ normalised by $\mathrm{tr}_M(1_k) = 1$ for all $k$
@@ -39645,7 +39645,7 @@ Schur-Weyl duality isolates the physical origin of each correction into specific
 
 \phantomsection\label{rem:categorical-mass-positivity}\phantomsection\label{rem:mass-spectrum-generating-function}\begin{proposition}[{Graded Markov trace as the induced trace on $J^\ell / J^{\ell+1}$}]
   \label{prop:graded-markov-trace-from-gs-filtration}
-  \blockannot[compiled]{prop:graded-markov-trace-from-gs-filtration}{QOU.BraidsAndKnots.GradedMarkovTraceFromGSFiltration}{quantum-observable-universe/mass-theory/graded-markov-trace-from-gs-filtration.md}
+  \blockannot[compiled]{prop:graded-markov-trace-from-gs-filtration}{QOU.BraidKnot.GradedMarkovTraceFromGSFiltration.gradedTrace_exists_unique}{quantum-observable-universe/mass-theory/graded-markov-trace-from-gs-filtration.md}
   \uses{prop:gb-spectral-sequence, prop:confinement-level-exists}
 \emph{For each $\ell \in \mathbb{N}$ there is a uniquely determined $\mathbb{Q}(q)$-linear trace}
 
@@ -41066,7 +41066,7 @@ Prime $K$ & $(K - 3)/2$ & Conditional dimension \\
 
 \phantomsection\label{rem:cyclotomic-depth3-dimension-synthesis-sketch}\begin{proposition}[{General Jonquière Tate-rationality: wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ has closed form $-(2\pi i)^n / n! \cdot B_n(1/K)$ at every depth}]
   \label{prop:jonquiere-cyclotomic-tate-rationality}
-  \blockannot[compiled]{prop:jonquiere-cyclotomic-tate-rationality}{QOU.BraidKnot.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality}{quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.md}
+  \blockannot[drafted]{prop:jonquiere-cyclotomic-tate-rationality}{QOU.BraidKnot.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality}{quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.md}
   \uses{prop:cyclotomic-trilog-imaginary-closed-form}
 \emph{For every depth $n \geq 2$, the wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ obeys a uniform Bernoulli-polynomial closed form:}
 
@@ -41184,7 +41184,7 @@ $\square$
 
 \begin{proposition}[{General orbit-sum at every depth: $\sum_k \mathrm{Cl}_n(2\pi k/N) = (N^{1-n} - 1)\zeta(n)$ for $n$ odd, $0$ for $n$ even}]
   \label{prop:cyclotomic-orbit-sum-all-depths}
-  \blockannot[compiled]{prop:cyclotomic-orbit-sum-all-depths}{QOU.BraidKnot.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths}{quantum-observable-universe/mass-theory/cyclotomic-orbit-sum-all-depths.md}
+  \blockannot[drafted]{prop:cyclotomic-orbit-sum-all-depths}{QOU.BraidKnot.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths}{quantum-observable-universe/mass-theory/cyclotomic-orbit-sum-all-depths.md}
   \uses{prop:jonquiere-cyclotomic-tate-rationality, prop:cyclotomic-cl3-orbit-sum-general}
 \emph{For all depths $n \geq 2$, the orbit sum evaluates as:}
 
@@ -41386,7 +41386,7 @@ $\sum_{n=1}^{5}$ over $\{1, 2, 3, 4, 5\}$. ∎
 
 \begin{proposition}[{Level-2 SU(2) Verlinde witness at $q = \zeta_8$: $(\zeta_8;\zeta_8)_7 = 8$, $\mathrm{ord}(\sigma_i) = 8$, $[4]_q = 0$, and the Wenzl annihilator}]
   \label{prop:zeta8-witness-level2-su2}
-  \blockannot[compiled]{prop:zeta8-witness-level2-su2}{QOU.BraidKnot.Zeta8Witness.qInt_four_eq_zero}{quantum-observable-universe/mass-theory/zeta8-witness-level2-su2.md}
+  \blockannot[compiled]{prop:zeta8-witness-level2-su2}{QOU.BraidKnot.Zeta8Witness.zeta8_witness}{quantum-observable-universe/mass-theory/zeta8-witness-level2-su2.md}
   \uses{prop:cyclotomic-strand-doubling, prop:habiro-pochhammer-bridge}
 \emph{Let $\zeta$ be a primitive 8th root of unity in a field $R$,}
 
@@ -51951,9 +51951,9 @@ The next two chapters carry these algebraic invariants across the archimedean re
 \label{sec:gravity-spacetime-intro}
 \sectionannot{sec:gravity-spacetime-intro}
 \phantomsection\label{sec:gravity-spacetime-prose-intro}
-This chapter develops the emergence of gravity and spacetime from the QOU structural mechanism. The concrete phenomenon is the universal long-range attraction between masses. This pull is not imposed as a separate force law. The categorical \refterm{aether} produces the long-range gravitational interaction as a geometric consequence of the underlying \refterm{categorical-action}{categorical action}, acting through contact geometry on divisors and geodesic flow in the Madelung representation of the \refterm{brane} fluid.
+This chapter collects what the QOU framework says about gravity and spacetime, and states its scope. The proved content is kinematic. A strictly pseudoconvex contact CR three-manifold lifts canonically, through Fefferman's circle-bundle construction, to a four-manifold with Lorentzian signature $(3,1)$ (\hyperref[prose:cr-structure-lorentzian-lift]{the Lorentzian lift}). The dynamics are not derived. The \hyperref[prop:variational-equations]{categorical Einstein equation} is taken as a hypothesis, no field equation in the paper carries a gravitational coupling, and Newton's constant is not obtained from the \refterm{categorical-action}{categorical action}. The quantity $G_q$ of \hyperref[def:gravitational-constant]{the gravitational constant} is a defined element of $\mathbb{Q}(q)$ and is not identified with Newton's constant.
 
-This chapter closes Part II. Once the mass endomorphism is established and unpacked via Wedderburn and crystal-basis machinery, the long-range geometric content of the framework is gravity.
+The chapter first positions the framework against canonical quantum-gravity programmes. It then states the open problem as \hyperref[conj:gravitational-coupling-fefferman]{a conjecture on the gravitational coupling} and records which routes towards it are open and which look likely (\hyperref[rem:gravitational-coupling-routes]{routes to a gravitational coupling}).
 
 \section{Positioning against canonical quantum-gravity programmes}
 \label{sec:gravity-spacetime-lqg-comparison}
@@ -52045,8 +52045,29 @@ $\delta G_{ab} k^a k^b =\allowbreak{} (8\pi G/c^4)\,\delta T_{ab} k^a k^b$ for m
 perturbations of $(C(M^3), g_\theta)$ from the \refterm{categorical-action}{categorical action} is not
 established in this paper and remains conjectural.
 
-\phantomsection\label{prose:outro-gravity-spacetime}
-This closes Part II and the gravity-and-spacetime chapter. The QOU \refterm{aether} supplies the Reeb derivation and the aether-parametrised differential that relate contact-geometric gravity to canonical quantum-gravity programmes and pin the classical-limit obstruction structurally. Part III (\hyperref[chap:predicted-spectra]{\emph{Predicted Particle Spectra}}) evaluates the resulting mass, coupling, and decay invariants against experiment.
+\section{Routes to a gravitational coupling}
+\label{sec:gravitational-coupling-routes}
+\sectionannot{sec:gravitational-coupling-routes}
+\begin{conjecture}[{A gravitational coupling from the Fefferman metric}]
+  \label{conj:gravitational-coupling-fefferman}
+  \blockannot[drafted]{conj:gravitational-coupling-fefferman}{}{quantum-observable-universe/gravity-spacetime/gravitational-coupling-conjecture.md}
+  \uses{def:categorical-action, def:q-yang-mills-levi, prop:variational-equations, def:gravitational-constant, prose:cr-structure-lorentzian-lift, rem:gravitational-coupling-routes}
+\textbf{Conjecture.} Let $(M^3, H, J)$ be a compact strictly pseudoconvex CR three-manifold with contact form $\theta$, and let $g_\theta$ be the Fefferman metric on the circle bundle $C(M^3)$ (\hyperref[prose:cr-structure-lorentzian-lift]{CR structure and the Lorentzian lift}). There is a functional $\mathcal{E}[\theta]$, built from the categorical data of the \hyperref[def:categorical-action]{categorical action} and natural under CR automorphisms, and a coupling $\kappa \in \mathbb{Q}(q)^\times$, such that the Euler–Lagrange equation of
+
+\[
+  \mathfrak{S}_q[A, \theta] \;+\; \kappa^{-1}\,\mathcal{E}[\theta]
+\]
+under variation of $\theta$ is the Einstein equation $\mathrm{Ric}(g_\theta) -\allowbreak{} \tfrac12 R(g_\theta)\,g_\theta =\allowbreak{} \kappa\,T^{(q)}$ for $g_\theta$, with $T^{(q)}$ the stress-energy of the gauge and matter terms of $\mathfrak{S}_q$ (\hyperref[def:q-yang-mills-levi]{$q$-weighted curvature–Levi functional}).
+
+When the conjecture holds, the \textbf{gravitational coupling} of the model is $\kappa$, and Newton's constant in the units of the model is $\kappa/8\pi$.
+
+\textbf{What is known.} The \hyperref[def:q-yang-mills-levi]{$q$-weighted curvature–Levi functional} contains no term built from the curvature of $\theta$, so $\mathcal{E}$ is not part of the present action. The \hyperref[prop:variational-equations]{categorical Einstein equation} is taken as a hypothesis and carries no coupling. The quantity $G_q$ of \hyperref[def:gravitational-constant]{the gravitational constant} is a defined element of $\mathbb{Q}(q)$; whether it equals $\kappa/8\pi$ is part of the conjecture. The routes towards $\mathcal{E}$ and $\kappa$, and the part of the conjecture that is within reach, are set out in \hyperref[rem:gravitational-coupling-routes]{routes to a gravitational coupling}.
+
+\textbf{Scope.} The conjecture concerns an Euler–Lagrange equation and an element of $\mathbb{Q}(q)$. It makes no claim about the measured value of Newton's constant. Comparing $\kappa$ with the measured dimensionless ratio $G m_e^2/\hbar c$ is a separate, empirical question, and it is not part of this statement.
+\end{conjecture}
+
+\phantomsection\label{rem:gravitational-coupling-routes}\phantomsection\label{prose:outro-gravity-spacetime}
+This closes Part II and the gravity-and-spacetime chapter. The framework supplies Lorentzian kinematics through the Fefferman lift and a precise form of the open dynamical problem: a curvature functional and a coupling $\kappa(q)$ whose variation gives the Einstein equation (\hyperref[conj:gravitational-coupling-fefferman]{the gravitational-coupling conjecture}). Part III (\hyperref[chap:predicted-spectra]{\emph{Predicted Particle Spectra}}) evaluates the mass, coupling, and decay invariants against experiment; gravitational observables are not among them.
  \part{Physical Realization}
 \clearpage
 \chapter{Predicted Particle Spectra}
@@ -58032,7 +58053,7 @@ On the genus-$4$ Bring's surface, the Seifert surface of $T(2,8)$ has genus $3$,
 
 \begin{proposition}[{$S_5$-equivariant torus-knot embeddings: the $\mathbb{Z}_s$ and monodromy tests}]
   \label{prop:s5-equivariant-torus-knots}
-  \blockannot[compiled]{prop:s5-equivariant-torus-knots}{QOU.s5_equivariant_classification}{quantum-observable-universe/observations/s5-equivariant-torus-knots.md}
+  \blockannot[compiled]{prop:s5-equivariant-torus-knots}{QOU.s5_has_order_iff}{quantum-observable-universe/observations/s5-equivariant-torus-knots.md}
   \uses{def:brings-surface}
 \emph{Let $\Sigma$ be a Riemann surface with automorphism group $\mathrm{Aut}(\Sigma) = S_5$ (\hyperref[def:brings-surface]{Bring's surface}). A torus knot $T_{2, s}$ with $s \geq 3$ coprime to $2$ admits an equivariant embedding into $\Sigma$ if and only if}
 
@@ -59681,7 +59702,7 @@ At macroscopic and cosmological scales, the same graded-trace residue that gener
 
 \begin{enumerate}
   \item \textbf{\refterm{cmb-boundary-datum}{Cosmic microwave background} (CMB) torsion:} Non-uniformity of the $q$-torsion connection across the genus-$4$ base curve induces low-multipole angular power anomalies in the CMB temperature spectrum.
-  \item \textbf{Emergent gravitational coupling:} Newton's \refterm{gravitational-constant}{gravitational constant} $G$ emerges as the universal residue prefactor of the unified mass formula.
+  \item \textbf{Gravitational coupling (open):} the paper does not derive Newton's constant. The quantity $G_q$ of \hyperref[def:gravitational-constant]{the gravitational constant} is a defined element of $\mathbb{Q}(q)$, and the coupling that would carry Newton's constant is the subject of \hyperref[conj:gravitational-coupling-fefferman]{the gravitational-coupling conjecture}.
   \item \textbf{Topological defects and fluid intermittency:} Cosmic-string and hopfion defect signatures in galaxy-cluster surveys connect to the high-vorticity intermittency scaling of the three-dimensional Navier–Stokes equations.
 \end{enumerate}
 
@@ -66504,24 +66525,24 @@ The next chapter (\hyperref[chap:info-theory]{\emph{Information-Theoretic Perspe
 “Essentially all of the interesting patterns in physics and biology are gnarly. Gnarly processes hold out the lure of being partially understandable, but they resist falling into dull predictability. Anything involving fluids can be a rich source of gnarl—even a cup of tea. ... But we have no hope of control. On the plus side, the gnarly is a bit better behaved than the fully random. We can’t predict the waves, but we can hope to ride them.”\\— Rudy Rucker, “Gnarly SF”, \emph{Collected Essays} (2012) \cite{rucker2012}
 \end{quote}
 
-The categorical framework of the QOU determines the information-theoretic structure of the universe. This chapter derives the Planck scale, the \refterm{information-speed-of-light}{speed of light}, mass--energy equivalence, the \refterm{gravitational-constant}{gravitational constant}, and the \refterm{operational-entropy}{operational entropy} from the \refterm{aether-parameter}{aether parameter} $q$ and the Reeb derivation. One then develops the computational consequences: a categorical criterion for $P \neq NP$, a Turing-complete Skein machine, and a conformal cyclic cosmology where \refterm{aeon} boundaries are categorical horizons.
+The categorical framework of the QOU determines the information-theoretic structure of the universe. This chapter derives the Planck scale, the \refterm{information-speed-of-light}{speed of light}, mass--energy equivalence, and the \refterm{operational-entropy}{operational entropy}, and defines the \refterm{gravitational-constant}{gravitational constant} $G_q$, from the \refterm{aether-parameter}{aether parameter} $q$ and the Reeb derivation. One then develops the computational consequences: a categorical criterion for $P \neq NP$, a Turing-complete Skein machine, and a conformal cyclic cosmology where \refterm{aeon} boundaries are categorical horizons.
 
-Emergent gravity arises from the information geometry of the Frobenius--Hopf state space. The \refterm{planck-time}{Planck time} equals one Reeb operation. The speed of light $c_q = 1/(q-1)$ and the reduced Planck constant $\hbar_q = (q-1)/q$ follow strictly from the aether parameter.
+The \refterm{planck-time}{Planck time} equals one Reeb operation. The speed of light $c_q = 1/(q-1)$ and the reduced Planck constant $\hbar_q = (q-1)/q$ follow strictly from the aether parameter.
 
 The computational and cosmological implications include the $P$-bandwidth bound, statistical mechanics on the \refterm{brane} tower, and the \refterm{horizon-functor}{horizon functor} that implements Penrose's conformal cyclic cosmology within the QOU framework.
 
 \phantomsection\label{sec:emergent-gravity-info}
-One derives the \refterm{gravitational-constant}{gravitational constant} $G_q$ from the $q$-Yang--Mills--Levi action (\hyperref[def:q-yang-mills-levi]{$q$-YM-Levi}). The coupling is determined by the \textbf{in-progress braid content} of a Planck cell. These are sections of the jet tower $A_0 \hookrightarrow A_1 \hookrightarrow \cdots$ that remain partially evaluated and not yet resolved to observable knots.
+The \refterm{gravitational-constant}{gravitational constant} $G_q$ is defined from the in-progress braid content of a Planck cell. These are sections of the jet tower $A_0 \hookrightarrow A_1 \hookrightarrow \cdots$ that remain partially evaluated and not yet resolved to observable knots.
 
-The central formula is:
+The defining formula is:
 
 \[
   G_q = \frac{c_q^3 \hbar_q}{S_{\mathrm{cell}}}.
 \]
 
-Here $S_{\mathrm{cell}}$ measures the total information content per fibre, counting all in-progress braids. To maintain self-consistency with Planck units, the cell entropy must evaluate to $S_{\mathrm{cell}} =\allowbreak{} (q-\allowbreak{}1)^2/q^3 \approx\allowbreak{} 0.009$ $q$-bits. This represents $1.0\%$ of the single-operation entropy $\eta_q \approx 0.892$. The small ratio reflects the sparsity of partially-evaluated braids in the near-classical regime.
+Here $S_{\mathrm{cell}}$ measures the information content per fibre, counting all in-progress braids. Under the area-scaling ansatz of \hyperref[rem:gravitational-constant-properties]{the gravitational-constant properties}, the cell entropy sums to $S_{\mathrm{cell}} =\allowbreak{} (q-\allowbreak{}1)^2/q^3 \approx\allowbreak{} 0.009$ $q$-bits, about $1.0\%$ of the single-operation entropy $\eta_q \approx 0.892$, and this value is exactly the one for which $G_q(\hbar_q/c_q)^2 = 1$.
 
-Gravity is weak because most braiding at a typical fibre is already resolved. Fully resolved braids contribute to $T^{(q)}$ as matter. Only the unresolved, in-progress tails establish the gravitational coupling.
+The reading of $G_q$ as a gravitational coupling is not established. The \hyperref[def:q-yang-mills-levi]{$q$-weighted curvature–Levi functional} does not contain $G_q$, and no field equation of the paper does (\hyperref[conj:gravitational-coupling-fefferman]{the gravitational-coupling conjecture}).
 
 \phantomsection\label{sec:planck-info-unit}
 The local per-step Reeb share $\hbar_q(p) = 1 - q(p)^{-1}$ sets the minimal quantisable grain of an information unit at a point $p \in M$. An elementary information unit at $p$ scales with the \refterm{aether-parameter}{aether parameter} as $\hbar_q(p)$ --- the fraction of one Reeb circuit traversed per elementary connection step, distinct from the unit-normalised full circuit $\hbar_q \cdot t_P = 1$.
@@ -66776,7 +66797,7 @@ Step & Jet & New particles & Antiparticles & Chirality & New structure \\
 \phantomsection\label{sec:speed-of-light-intro}
 Having established the Reeb-flow \refterm{operational-entropy}{operational entropy} and the Planck step, one now extracts a velocity and a mass--energy law. The $q$-connection on the state bundle, operating at the \refterm{aether-parameter}{aether parameter} $q_0$, natively defines a Lieb--Robinson cone for information propagation. This causal cone forms the physical \refterm{information-speed-of-light}{speed of light}.
 
-The speed of light emerges as the Lieb--Robinson velocity $c_q = 1/(q-1)$. This bounds the maximum \refterm{information-bandwidth}{information bandwidth} per Planck step. A rigorous mass--energy equivalence ($E_{\mathfrak{H}} =\allowbreak{} \mathfrak{m}_{\mathfrak{H}} \cdot c_q^2$) follows immediately by evaluating the categorical trace of the \refterm{crossing-energy}{crossing energy} within the ribbon category. Mass $\mathfrak{m}$ assumes a Gröbner–Shirshov interpretation: it quantifies the topological cost of threading a \refterm{photon} through a knot. Subsequently, the \refterm{gravitational-constant}{gravitational constant} $G_q$ aligns with Jacobson's entropy--area derivation via information geometry, and takes the closed $q$-rational form $G_q = q^2/(q-1)^4$, which is $1$ in Planck units. The Hausdorff dimension $d_H(q) = (2q-1)^2/q^3$ directly governs the discrete recurrence, saturating the Margolus--Levitin bound. These parameters—$c_q$ and the bandwidth budget $\mathfrak{B}(q)$—will strictly bound every Toffoli step.
+The speed of light emerges as the Lieb--Robinson velocity $c_q = 1/(q-1)$. This bounds the maximum \refterm{information-bandwidth}{information bandwidth} per Planck step. A rigorous mass--energy equivalence ($E_{\mathfrak{H}} =\allowbreak{} \mathfrak{m}_{\mathfrak{H}} \cdot c_q^2$) follows immediately by evaluating the categorical trace of the \refterm{crossing-energy}{crossing energy} within the ribbon category. Mass $\mathfrak{m}$ assumes a Gröbner–Shirshov interpretation: it quantifies the topological cost of threading a \refterm{photon} through a knot. The \refterm{gravitational-constant}{gravitational constant} $G_q$ is then defined from the jet-tower cell entropy and takes the closed $q$-rational form $G_q = q^2/(q-1)^4$, with $G_q(\hbar_q/c_q)^2 = 1$; it is not identified with Newton's constant. The Hausdorff dimension $d_H(q) = (2q-1)^2/q^3$ directly governs the discrete recurrence, saturating the Margolus--Levitin bound. These parameters—$c_q$ and the bandwidth budget $\mathfrak{B}(q)$—will strictly bound every Toffoli step.
 
 \begin{definition}[{Speed of light as Lieb--Robinson velocity}]
   \label{def:information-speed-of-light}
@@ -66926,6 +66947,8 @@ The \textbf{\defterm{gravitational-constant}{gravitational constant}} at \refter
   = \frac{c_q^3 \cdot (2q - 1)}{q^2 \cdot \eta_q \cdot \hbar_q},
 \]
 where $c_q = 1/(q-1)$ is the \hyperref[def:information-speed-of-light]{speed of light}, $\hbar_q = (q-1)/q$, $\eta_q = (2q-1)/q^3$ is the \hyperref[def:operational-entropy]{operational entropy}, and $S_{\mathrm{cell}}(q) = (q-1)^2/q^3$ is the cumulative jet-tower entropy of a Planck cell.
+
+\textbf{Scope.} The identity $G_q\,(\hbar_q/c_q)^2 = 1$ holds exactly when $S_{\mathrm{cell}} = c_q\,\hbar_q^3$, so it records the value of $S_{\mathrm{cell}}$ rather than a further property of $G_q$. No field equation in this paper carries $G_q$ as a coupling, and $G_q$ is not identified with Newton's constant (\hyperref[conj:gravitational-coupling-fefferman]{the gravitational-coupling conjecture}).
 \end{definition}
 
 \phantomsection\label{rem:gravitational-constant-remark}\phantomsection\label{rem:gravitational-constant-properties}\phantomsection\label{rem:g-q-closed-form}\phantomsection\label{rem:operational-entropy-self-consistency}\phantomsection\label{rem:julia-hausdorff-dimension-prediction}\phantomsection\label{rem:hausdorff-dimension-recurrence}\begin{table}[htbp]
@@ -67757,7 +67780,7 @@ For every real $q > 1$, $[n]_q! =\allowbreak{} q^{\binom{n}{2}}\, [n]_{q^{-1}}!$
 
 \phantomsection\label{rem:q-exponential-taylor-comparison}\begin{proposition}[{Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)}]
   \label{prop:q-gaussian-solves-q-heat}
-  \blockannot[compiled]{prop:q-gaussian-solves-q-heat}{QOU.qGaussianSolvesQHeat}{quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.md}
+  \blockannot[drafted]{prop:q-gaussian-solves-q-heat}{QOU.qGaussianSolvesQHeat}{quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.md}
   \uses{prop:q-exponential-taylor}
 Over $\mathbb{R}^n$ with the archimedean realisation of the $q$-Laplacian, the Reeb-invariant $q$-Gaussian
 
@@ -71612,7 +71635,7 @@ At a magic configuration $m \in \{2, 8, 20, 28, 50, 82, 126\}$, the shell-closur
 
 \begin{proposition}[{Hecke-only Gröbner--Shirshov reduction of the nucleus element}]
   \label{prop:tm-gs-normal-form}
-  \blockannot[compiled]{prop:tm-gs-normal-form}{QOU.TransferMatrices.GSNormalForm.hecke_linear_mul}{quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.md}
+  \blockannot[compiled]{prop:tm-gs-normal-form}{QOU.GrobnerShirshov.Diamond.chainXi_normalForm}{quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.md}
   \uses{def:hecke-normal-form}
 \emph{Let $\mathcal{N}(Z, N)$ be a \refterm{stable-nucleus}{nucleus} with $A \geq 2$ nucleons, with each crossing between nucleons of types $\tau_i$ and $\tau_j$ at generator $\sigma_i$ the linear element $c\,\sigma_i + d \in H_A(q)$, and let}
 
@@ -76477,7 +76500,7 @@ $\varepsilon^4 < \delta^2$.  $\square$
 
 \begin{proposition}[{Surreal rate calculus for the classical-limit scaling laws}]
   \label{prop:surreal-rate-calculus}
-  \blockannot[compiled]{prop:surreal-rate-calculus}{QOU.BringsSurface.SurrealRateCalculus}{quantum-observable-universe/appendix-surreals/surreal-rate-calculus.md}
+  \blockannot[compiled]{prop:surreal-rate-calculus}{QOU.AlgebraicSubstrate.surreal_rate_calculus_conditional}{quantum-observable-universe/appendix-surreals/surreal-rate-calculus.md}
   \uses{lem:surreal-squeeze, rem:conway-normal-form, rem:calculus-up-to-epsilon, def:q-from-epsilon, thm:quantum-gap-collapse}
 \textbf{Conditional on
 \hyperref[conj:q-aubin-lions]{q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$},
