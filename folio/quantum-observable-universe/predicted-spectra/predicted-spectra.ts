@@ -34,6 +34,7 @@ export default chapter({
         // the lepton sector.
         "electron-knot",
         "electron-knot-example",
+        "electron-braid-closure-figure",
         "positron-knot",
         "neutrino-knot",
         "antineutrino-knot",

@@ -69,6 +69,7 @@ pub mod binomial;
 pub mod dyadic;
 pub mod free_alg;
 pub mod hecke;
+pub mod hecke_dense;
 pub mod order;
 pub mod peel;
 pub mod scalar;
@@ -82,6 +83,7 @@ pub use binomial::{
 pub use dyadic::{DyadicLaurent, DyadicScalar};
 pub use free_alg::{FreeAlg, Word};
 pub use hecke::BokutShiaoHecke;
+pub use hecke_dense::DensePermutahedron;
 pub use order::{DegLex, DegRevLex, DegRightLex, MonomialOrder, OrderKind, WeightedDegLex};
 pub use scalar::{rat, LaurentPoly, RingScalar, RingScalar as CoeffRing, TruncatedJet};
 pub use shirshov::{

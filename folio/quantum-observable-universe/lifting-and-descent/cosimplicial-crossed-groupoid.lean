@@ -78,8 +78,9 @@ the boundary map `∂ : 𝒪_M× → SU_{qₙ}(2)` sends units to
 central elements, and the action is conjugation. -/
 
 /-- A crossed module in the sense of Yekutieli [yekutieli2014-descent]:
-    a boundary homomorphism `∂ : N → G` and a `G`-action on `N`
-    satisfying the Peiffer identity.
+    a boundary homomorphism `∂ : N → G` and a `G`-action on `N` by
+    automorphisms, satisfying equivariance (Def 1.2(i)) and the Peiffer
+    identity (Def 1.2(ii)).
 
     Both carriers are groups (§7c): `N` models the band of units `𝒪_M×`
     and `G` the gauge group `SU_{qₙ}(2)`. No ring, field or division is
@@ -94,13 +95,14 @@ structure CrossedModule where
   [grpG : Group G]
   /-- The boundary map ∂ : 𝒪_M× → SU_{qₙ}(2), sending a unit to
       its central embedding. -/
-  boundary : N → G
+  boundary : N →* G
   /-- Conjugation action of 1-morphisms on 2-morphisms. -/
-  action : G → N → N
-  /-- Peiffer identity: `∂(g · n) = g · ∂(n) · g⁻¹`.
-      Automatic for central extensions. -/
-  peiffer : ∀ (g : G) (n : N),
+  action : G →* MulAut N
+  /-- Def 1.2(i), equivariance: `∂(g · n) = g · ∂(n) · g⁻¹`. -/
+  equivariant : ∀ (g : G) (n : N),
     boundary (action g n) = g * boundary n * g⁻¹
+  /-- Def 1.2(ii), the Peiffer identity: `∂(n) · m = n m n⁻¹`. -/
+  peiffer : ∀ (n m : N), action (boundary n) m = n * m * n⁻¹
 
 attribute [instance] CrossedModule.grpN CrossedModule.grpG
 
@@ -163,8 +165,8 @@ structure CosimplicialCrossedGroupoid (M : Type*) where
 /-- The assignment `[n] ↦ 𝔊ₙ` extends to a cosimplicial crossed groupoid.
 
     The construction is purely algebraic (§7c): the crossed module at each
-    level is the central one, `∂` landing in the centre, so the Peiffer
-    identity holds by conjugation-triviality and no archimedean
+    level is the trivial one on `PUnit`, so equivariance and the Peiffer
+    identity hold by `Subsingleton.elim` and no archimedean
     specialisation to `ℝ` is required anywhere. -/
 -- Ref: [yekutieli2014-descent] §1, text after Def 1.4 (cosimplicial crossed groupoid = object of Δ(CrGrpd)); existence on the brane tower is ours, not Yekutieli's
 -- Ref: [leitner2026] §3, Proposition: Cosimplicial crossed groupoid
@@ -181,19 +183,31 @@ theorem cosimplicial_crossed_groupoid_exists (M : Type*)
     crossedMod := fun _ =>
       { N := PUnit
         G := PUnit
-        boundary := id
-        action := fun _ n => n
+        boundary := 1
+        action := 1
+        equivariant := fun _ _ => Subsingleton.elim _ _
         peiffer := fun _ _ => Subsingleton.elim _ _ }
     coface_coface := fun _ _ => by simp
     codegen_codegen := fun _ _ => by simp
   }⟩
 
-/-- The Peiffer identity, read off a crossed module: the boundary intertwines
-    the action with conjugation. -/
--- Ref: [yekutieli2014-descent] Def 1.2(i) (D is G₁-equivariant: the Peiffer condition)
-theorem peiffer_central_automatic (cm : CrossedModule) (g : cm.G) (n : cm.N) :
+/-- Equivariance, read off a crossed module: the boundary intertwines
+    the action with conjugation.
+
+    Cited result: yekutieli2014-descent:def-1.2-i -/
+-- Ref: [yekutieli2014-descent] Def 1.2(i) (D is G₁-equivariant)
+theorem crossed_module_equivariant (cm : CrossedModule) (g : cm.G) (n : cm.N) :
     cm.boundary (cm.action g n) = g * cm.boundary n * g⁻¹ :=
-  cm.peiffer g n
+  cm.equivariant g n
+
+/-- The Peiffer identity, read off a crossed module: acting by a boundary
+    is conjugation in the band.
+
+    Cited result: yekutieli2014-descent:def-1.2-ii -/
+-- Ref: [yekutieli2014-descent] Def 1.2(ii) (Peiffer condition)
+theorem crossed_module_peiffer (cm : CrossedModule) (n m : cm.N) :
+    cm.action (cm.boundary n) m = n * m * n⁻¹ :=
+  cm.peiffer n m
 
 /-- Retraction at each level: codegeneracy ∘ coface = id. -/
 theorem cosimplicial_retraction_level {M : Type*}

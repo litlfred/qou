@@ -1064,8 +1064,8 @@ import QOU.Nuclear.FiveTwoCyclotomicBloch
 import MathlibExt.FiveTwoLevelSevenLadder
 import MathlibExt.FiveTwoRogersExtend
 import MathlibExt.FiveTwoFiveTermArguments
-import MathlibExt.FiveTwoRogersReflection
-import MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Nuclear.DilogTheory
 import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean
@@ -1180,6 +1180,7 @@ import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.TraceBlindSector
 import QOU.Nuclear.TermCompleteness
 import QOU.Nuclear.BondDecayRates
+import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Nuclear.MonodromyTraceInvariance
 import QOU.Nuclear.CosineParametrisationUnfalsifiable
@@ -2131,6 +2132,10 @@ import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
+import QOU.Confinement.BondRuleGeneralN
+import QOU.Confinement.ChainILPOptimum
+import QOU.Confinement.ThreeStrandLadderCharacter
+import QOU.Confinement.KIndependenceNearOne
 import QOU.Confinement.PhotonVertexCubic
 import QOU.Confinement.PhotonVertexSiteRule
 import QOU.Confinement.ElectronHalfTwistDressing

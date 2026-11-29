@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Knots, Particles, and Confinement"
+msgstr "العقد والجسيمات والحبس"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Interactions are pairwise"
+msgstr "التفاعلات زوجية"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Nucleon derivation from pair production"
+msgstr "اشتقاق النويات من إنتاج الأزواج"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Hadron Algebra and Knot Factorisation"
+msgstr "جبر الهادرونات والتحليل إلى عقد"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Skein Generation and Particle Correspondence"
+msgstr "توليد السكين وتقابل الجسيمات"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Borromean Baryons and Reidemeister Invariance"
+msgstr "الباريونات البوروميّة ولا تغيّر رايدمايستر"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Confinement level and the cemetery group"
+msgstr "مستوى الحبس وزمرة المقبرة"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Lepton–meson structural parallel"
+msgstr "التوازي البنيوي بين اللبتونات والميزونات"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
+msgstr "القطاع الكهروضعيف وقطاع هيغز بوصفهما ثلاثية وصلات طوقية ذات التواء زوجي"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Confined particles and shells"
+msgstr "الجسيمات المحبوسة والقشرات"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Atom and isotope knots"
+msgstr "عقد الذرات والنظائر"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Magic shells and the $\\\\kappa$ coupling"
+msgstr "القشرات السحرية والاقتران $\\\\kappa$"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Categorical neutron and meson"
+msgstr "النيوترون والميزون الفئويان"

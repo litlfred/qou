@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Notation Register, Categorical Glossary, and Index of Definitions"
+msgstr "Registro de notación, glosario categórico e índice de definiciones"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Symbol register and key collision avoidances"
+msgstr "Registro de símbolos y colisiones clave evitadas"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Glossary of monoidal, rigid, and enriched categorical notions"
+msgstr "Glosario de nociones categóricas monoidales, rígidas y enriquecidas"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Glossary of geometric, information-theoretic, and homological notions"
+msgstr "Glosario de nociones geométricas, de teoría de la información y homológicas"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Index of definitions, theorems, propositions, and conjectures"
+msgstr "Índice de definiciones, teoremas, proposiciones y conjeturas"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Definition and notation indices by volume"
+msgstr "Índices de definiciones y de notación por volumen"

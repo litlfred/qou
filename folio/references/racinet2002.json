@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "racinet2002",
+  "type": "article-journal",
+  "title": "Doubles mélanges des polylogarithmes multiples aux racines de l'unité",
+  "author": [
+    {
+      "family": "Racinet",
+      "given": "Georges"
+    }
+  ],
+  "container-title": "Publications Mathématiques de l'IHÉS",
+  "volume": "95",
+  "page": "185-231",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.1007/s102400200004",
+  "URL": "https://arxiv.org/abs/math/0202142",
+  "note": "arXiv:math/0202142 (v1, 2002-02-15): checked on the arXiv abstract page. Journal, volume, pages and DOI checked on the Numdam record PMIHES_2002__95__185_0. Shows the regularised double shuffle relations define a pro-unipotent group torsor (DMR), that associator/motivic relations imply them, and extends to multiple polylogarithms at N-th roots of unity. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}

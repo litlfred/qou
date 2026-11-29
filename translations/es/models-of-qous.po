@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Models of QOUs"
+msgstr "Modelos de QOU"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "The five-step arc"
+msgstr "El arco de cinco pasos"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Physical interpretation and the main result"
+msgstr "Interpretación física y el resultado principal"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Crossing-energy positivity and Levi back-reaction"
+msgstr "Positividad de la energía de cruce y retroacción de Levi"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "The symmetric point $q = 1$"
+msgstr "El punto simétrico $q = 1$"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Archimedean witnesses"
+msgstr "Testigos arquimedianos"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Categorical-differential bridge"
+msgstr "Puente categórico-diferencial"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Non-Archimedean models"
+msgstr "Modelos no arquimedianos"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Lifting via Formal Groups and Witt Vectors"
+msgstr "Levantamiento mediante grupos formales y vectores de Witt"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Finite fields and Jones polynomials"
+msgstr "Cuerpos finitos y polinomios de Jones"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Mostow confinement and the Archimedean wall"
+msgstr "Confinamiento de Mostow y la pared arquimediana"

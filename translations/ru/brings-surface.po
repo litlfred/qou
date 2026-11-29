@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's Surface"
+msgstr "Поверхность Бринга"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Why this universe"
+msgstr "Почему именно эта вселенная"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Physical regimes and limiting context"
+msgstr "Физические режимы и предельный контекст"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's surface algebraic substructure"
+msgstr "Алгебраическая подструктура поверхности Бринга"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's surface as a QOU"
+msgstr "Поверхность Бринга как QOU"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Color tube coordinates"
+msgstr "Координаты цветовой трубки"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Color fibration and elliptic curves"
+msgstr "Цветовое расслоение и эллиптические кривые"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bundle structures and smoothness"
+msgstr "Структуры расслоений и гладкость"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Spectral resolvents and gauge structures"
+msgstr "Спектральные резольвенты и калибровочные структуры"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The Descartes condition $\\\\chi = -6$"
+msgstr "Условие Декарта $\\\\chi = -6$"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Descartes condition: leptons and chirality"
+msgstr "Условие Декарта: лептоны и киральность"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Descartes condition: torus-knot generators and genus completeness"
+msgstr "Условие Декарта: образующие торических узлов и полнота по роду"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The genus-ideal filtration"
+msgstr "Фильтрация идеалами рода"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The unit particle as a cohomological defect"
+msgstr "Единичная частица как когомологический дефект"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The Descartes theorem"
+msgstr "Теорема Декарта"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Orbital Symmetry and Cohomological Embedding"
+msgstr "Орбитальная симметрия и когомологическое вложение"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
+msgstr "Слои Бринга, межнуклонный канал и зарядовое сопряжение"

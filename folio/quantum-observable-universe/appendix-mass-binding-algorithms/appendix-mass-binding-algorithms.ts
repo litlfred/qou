@@ -19,6 +19,7 @@ export default chapter({
       blocks: [
         "mba-intro",
         "hecke-gs-monotone-transfer",
+        "hecke-permutahedron-sweep",
         "twisted-star-gram-radical-quotient",
         "ecat-radical-shadow-price",
         "confinement-tower-chamber-gs",
@@ -117,6 +118,13 @@ export default chapter({
         "fivetwo-three-sevens",
         "fivetwo-envelope-transport",
         "fivetwo-discriminant-vanishes",
+      ],
+    }),
+    section({
+      title: "Collision-height semidefinite certificates",
+      label: "sec:collision-height-sdp",
+      blocks: [
+        "collision-height-sdp-certificate",
       ],
     }),
   ],
