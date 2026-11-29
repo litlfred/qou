@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sherali-adams1990",
+  "type": "article-journal",
+  "title": "A Hierarchy of Relaxations between the Continuous and Convex Hull Representations for Zero-One Programming Problems",
+  "author": [
+    {
+      "family": "Sherali",
+      "given": "Hanif D."
+    },
+    {
+      "family": "Adams",
+      "given": "Warren P."
+    }
+  ],
+  "container-title": "SIAM Journal on Discrete Mathematics",
+  "volume": 3,
+  "issue": 3,
+  "page": "411-430",
+  "issued": {
+    "date-parts": [
+      [
+        1990,
+        8
+      ]
+    ]
+  },
+  "DOI": "10.1137/0403036",
+  "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
+}

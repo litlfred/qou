@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zhao2004",
+  "type": "article-journal",
+  "title": "The reduced density matrix method for electronic structure calculations and the role of three-index representability conditions",
+  "author": [
+    {
+      "family": "Zhao",
+      "given": "Zhengji"
+    },
+    {
+      "family": "Braams",
+      "given": "Bastiaan J."
+    },
+    {
+      "family": "Fukuda",
+      "given": "Mituhiro"
+    },
+    {
+      "family": "Overton",
+      "given": "Michael L."
+    },
+    {
+      "family": "Percus",
+      "given": "Jerome K."
+    }
+  ],
+  "container-title": "The Journal of Chemical Physics",
+  "volume": 120,
+  "issue": 5,
+  "page": "2095-2104",
+  "issued": {
+    "date-parts": [
+      [
+        2004,
+        2,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1636721",
+  "URL": "https://cs.nyu.edu/overton/papers/pdffiles/rdm3index.pdf",
+  "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
+}
