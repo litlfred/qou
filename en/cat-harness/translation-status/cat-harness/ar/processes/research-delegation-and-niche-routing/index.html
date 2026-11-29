@@ -159,7 +159,7 @@
 
 <link rel="stylesheet" href="../../../../../../../assets/css/navbar.css"><script src="../../../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../../../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/translation-status/cat-harness/ar/processes/research-delegation-and-niche-routing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../">Quantum Observable Universe</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/translation-status/cat-harness/ar/processes/research-delegation-and-niche-routing/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#ts-languages","label":"Languages"},{"href":"#ts-stats","label":"Stats"},{"href":"#ts-strings","label":"Strings"},{"href":"#ts-files","label":"Files"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -261,17 +261,153 @@
   difference. A hand-edit here is a change nothing else in the tree knows about.
 -->
 
-<div class="ts-node">
-<h1>
+<style>
+.ts-node { --ts-dim: #c3c2b7; --ts-line: rgba(127,127,127,.4); --ts-ok: #3fb950; --ts-fuzzy: #f0b429; --ts-miss: #f85149; --ts-tint: rgba(127,127,127,.08); }
+@media (prefers-color-scheme: light) { .ts-node { --ts-dim: #52514e; --ts-line: rgba(127,127,127,.25); --ts-ok: #1a7f37; --ts-fuzzy: #8a6100; --ts-miss: #cf222e; --ts-tint: rgba(0,0,0,.035); } }
+:root[data-fa-scheme="dark"] .ts-node { --ts-dim: #c3c2b7; --ts-line: rgba(127,127,127,.4); --ts-ok: #3fb950; --ts-fuzzy: #f0b429; --ts-miss: #f85149; --ts-tint: rgba(127,127,127,.08); }
+:root[data-fa-scheme="light"] .ts-node { --ts-dim: #52514e; --ts-line: rgba(127,127,127,.25); --ts-ok: #1a7f37; --ts-fuzzy: #8a6100; --ts-miss: #cf222e; --ts-tint: rgba(0,0,0,.035); }
+.ts-node h1 { margin: 0 0 .25rem; }
+.ts-node h2 { font-size: 1.1rem; margin: 1.75rem 0 .5rem; }
+.ts-node .ts-sub { color: var(--ts-dim); margin: 0 0 1rem; font-size: .9rem; }
+.ts-node .ts-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: .5rem 0 1rem; }
+.ts-node table { border-collapse: collapse; width: 100%; }
+.ts-node th, .ts-node td { border: 0; border-bottom: 1px solid var(--ts-line); background: transparent; padding: .45rem .55rem; text-align: left; vertical-align: top; }
+.ts-node thead th { font-size: .8rem; color: var(--ts-dim); font-weight: 600; }
+.ts-node .ts-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ts-node .ts-dim { color: var(--ts-dim); font-size: .8rem; }
+.ts-node .ts-bar { display: flex; height: .5rem; border-radius: 3px; overflow: hidden; background: var(--ts-tint); min-width: 3rem; }
+.ts-node .ts-bar span { display: block; height: 100%; }
+.ts-node .ts-bar .ts-b-translated { background: var(--ts-ok); }
+.ts-node .ts-bar .ts-b-fuzzy { background: var(--ts-fuzzy); }
+.ts-node .ts-bar .ts-b-untranslated { background: var(--ts-miss); opacity: .55; }
+.ts-node .ts-langs { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; padding: 0; }
+.ts-node .ts-langs li { margin: 0; padding: 0; }
+.ts-node .ts-langs li::before { content: none; }
+.ts-node .ts-langs a, .ts-node .ts-langs span.ts-lang { display: block; min-width: 8.5rem; padding: .4rem .6rem; border: 1px solid var(--ts-line); border-radius: 6px; text-decoration: none; }
+.ts-node .ts-langs [aria-current] { border-width: 2px; border-color: currentColor; font-weight: 600; }
+.ts-node .ts-langs .ts-absent { opacity: .6; font-style: italic; }
+.ts-node .ts-langs .ts-bar { margin-top: .3rem; }
+.ts-node .ts-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+.ts-node .ts-stat { padding: .5rem .7rem; border: 1px solid var(--ts-line); border-radius: 6px; background: var(--ts-tint); }
+.ts-node .ts-stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.ts-node .ts-s-translated b { color: var(--ts-ok); }
+.ts-node .ts-s-fuzzy b { color: var(--ts-fuzzy); }
+.ts-node .ts-s-untranslated b { color: var(--ts-miss); }
+.ts-node .ts-state { display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; padding: .05rem .35rem; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap; }
+.ts-node .ts-st-translated .ts-state { color: var(--ts-ok); }
+.ts-node .ts-st-fuzzy .ts-state { color: var(--ts-fuzzy); }
+.ts-node .ts-st-untranslated .ts-state { color: var(--ts-miss); }
+.ts-node tr.ts-st-fuzzy > td:first-child { box-shadow: inset 3px 0 0 var(--ts-fuzzy); }
+.ts-node tr.ts-st-untranslated > td:first-child { box-shadow: inset 3px 0 0 var(--ts-miss); }
+.ts-node .ts-str { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ts-node .ts-empty { color: var(--ts-dim); font-style: italic; }
+.ts-node .ts-meta { display: block; color: var(--ts-dim); font-size: .78rem; margin-top: .25rem; overflow-wrap: anywhere; }
+.ts-node .ts-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; border: 0; padding: 0; }
+.ts-node .ts-filter legend { font-size: .85rem; color: var(--ts-dim); margin-right: .5rem; padding: 0; float: left; }
+.ts-node .ts-filter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ts-node .ts-filter label { padding: .25rem .6rem; border: 1px solid var(--ts-line); border-radius: 999px; cursor: pointer; font-size: .85rem; }
+.ts-node .ts-filter input:checked + label { border-color: currentColor; font-weight: 600; background: var(--ts-tint); }
+.ts-node .ts-filter input:focus-visible + label { outline: 2px solid currentColor; outline-offset: 2px; }
+.ts-node .ts-strings:has(#ts-f-translated:checked) tbody tr:not(.ts-st-translated),
+.ts-node .ts-strings:has(#ts-f-fuzzy:checked) tbody tr:not(.ts-st-fuzzy),
+.ts-node .ts-strings:has(#ts-f-untranslated:checked) tbody tr:not(.ts-st-untranslated) { display: none; }
+.ts-node .ts-strings td:nth-child(2), .ts-node .ts-strings td:nth-child(3) { width: 44%; }
+.ts-node .ts-matrix td, .ts-node .ts-matrix th { text-align: center; }
+.ts-node .ts-matrix th[scope="row"] { text-align: left; }
+.ts-node .ts-matrix td a { display: block; text-decoration: none; }
+.ts-node .ts-matrix .ts-bar { margin: .2rem auto 0; max-width: 5rem; }
+.ts-node a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
+<div class="ts-node" lang="en">
+<h1 id="ts-title">
   
   
-    ar/processes/research-delegation-and-niche-routing
+    <a href="#ts-title" class="anchor-heading" aria-labelledby="ts-title"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> processes/research-delegation-and-niche-routing <span class="ts-dim">· Arabic (ar)</span>
   
   
 </h1>
     
-<p>The gettext template of the strings processes/research-delegation-and-niche-routing holds, extracted for the ar locale: what can be translated. · <a href="../../../">every cat-harness catalogue</a></p>
-<div style="overflow-x:auto"><div class="table-wrapper"><table><thead><tr><th>file</th><th>path</th><th>strings</th><th>JSON-LD</th></tr></thead>
+<p class="ts-sub">The gettext template of the strings processes/research-delegation-and-niche-routing holds, extracted for the ar locale: what can be translated. · <a href="../../../">every cat-harness catalogue</a> · <a href="../../../../review.html#layer-cat-harness">review these translations</a></p>
+<h2 id="ts-languages">
+  
+  
+    <a href="#ts-languages" class="anchor-heading" aria-labelledby="ts-languages"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Languages
+  
+  
+</h2>
+    
+<nav aria-label="This string set in other languages"><ul class="ts-langs"><li><span class="ts-lang" aria-current="page">Arabic (ar)<span class="ts-meta">template only</span></span></li><li><a href="../../../es/processes/research-delegation-and-niche-routing/" hreflang="es">Spanish (es)<span class="ts-meta">template only</span></a></li><li><a href="../../../fr/processes/research-delegation-and-niche-routing/" hreflang="fr">French (fr)<span class="ts-meta">template only</span></a></li><li><a href="../../../ru/processes/research-delegation-and-niche-routing/" hreflang="ru">Russian (ru)<span class="ts-meta">template only</span></a></li><li><a href="../../../zh/processes/research-delegation-and-niche-routing/" hreflang="zh">Chinese (zh)<span class="ts-meta">template only</span></a></li></ul></nav>
+<h2 id="ts-stats">
+  
+  
+    <a href="#ts-stats" class="anchor-heading" aria-labelledby="ts-stats"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Stats
+  
+  
+</h2>
+    
+<p class="ts-sub">Only a template: no catalogue has been started for this locale.</p>
+<h2 id="ts-strings">
+  
+  
+    <a href="#ts-strings" class="anchor-heading" aria-labelledby="ts-strings"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Strings
+  
+  
+</h2>
+    
+<div class="ts-strings">
+<fieldset class="ts-filter"><legend>Show</legend><input type="radio" name="ts-f" id="ts-f-all" checked><label for="ts-f-all">all (39)</label><input type="radio" name="ts-f" id="ts-f-untranslated"><label for="ts-f-untranslated">untranslated (39)</label><input type="radio" name="ts-f" id="ts-f-fuzzy"><label for="ts-f-fuzzy">fuzzy (0)</label><input type="radio" name="ts-f" id="ts-f-translated"><label for="ts-f-translated">translated (0)</label></fieldset>
+<div class="ts-wrap"><div class="table-wrapper"><table><thead><tr><th scope="col" class="ts-num">#</th><th scope="col">source</th><th scope="col">translation</th><th scope="col">state</th></tr></thead>
+<tbody>
+<tr id="s1" class="ts-st-untranslated"><td class="ts-num"><a href="#s1">1</a></td><td><span class="ts-str">`No` when a single-step local lookup answers within ~15-20 s; `Yes` whenever multi-step search, proof checking, computation, or literature synthesis would block the foreground turn past ~15-20 s.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:51</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s2" class="ts-st-untranslated"><td class="ts-num"><a href="#s2">2</a></td><td><span class="ts-str">A user question, design option, or research sub-problem arrives in foreground discussion or research coordination.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:46</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s3" class="ts-st-untranslated"><td class="ts-num"><a href="#s3">3</a></td><td><span class="ts-str">Answer inline in foreground</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:58</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s4" class="ts-st-untranslated"><td class="ts-num"><a href="#s4">4</a></td><td><span class="ts-str">Answered inline</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:65</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s5" class="ts-st-untranslated"><td class="ts-num"><a href="#s5">5</a></td><td><span class="ts-str">At dispatch time (never waiting for post-merge, and never mutating a claimed child executor bean's .md file), write-ahead checkpoint the parent epic body and/or a branch-keyed `checkpoint: &lt;epic/wave&gt; &lt;UTC&gt;` note on cat/cat-harness/beans with newly opened child bean IDs, canonical 3-slot dispatch lines (`Do bean &lt;bean-id&gt; on branch &lt;branch-to-create&gt; of repo &lt;owner&gt;/&lt;repo&gt;.`), active research/compute hypotheses, negative/excluded routes, and the Worktree/Branch/Scratch Lease Table.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:125</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s6" class="ts-st-untranslated"><td class="ts-num"><a href="#s6">6</a></td><td><span class="ts-str">Brief single-step lookup answered directly without background delegation.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:66</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s7" class="ts-st-untranslated"><td class="ts-num"><a href="#s7">7</a></td><td><span class="ts-str">Claim a child work item and launch a fresh background specialist dedicated to the new niche with the mandatory skill launch briefing and progress contract.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:107</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s8" class="ts-st-untranslated"><td class="ts-num"><a href="#s8">8</a></td><td><span class="ts-str">cross-niche bridge</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:166</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s9" class="ts-st-untranslated"><td class="ts-num"><a href="#s9">9</a></td><td><span class="ts-str">Dispatch the interface question in parallel to multiple standing niche specialists so independent domain lenses test whether a concrete structural connection or theorem emerges.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:97</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s10" class="ts-st-untranslated"><td class="ts-num"><a href="#s10">10</a></td><td><span class="ts-str">Exceeds ~15-20 s lookup?</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:50</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s11" class="ts-st-untranslated"><td class="ts-num"><a href="#s11">11</a></td><td><span class="ts-str">Fan bridging query across niches</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:96</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s12" class="ts-st-untranslated"><td class="ts-num"><a href="#s12">12</a></td><td><span class="ts-str">Foreground coordinator</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:23</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s13" class="ts-st-untranslated"><td class="ts-num"><a href="#s13">13</a></td><td><span class="ts-str">Foreground non-blocking delegation and niche research routing</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:15</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s14" class="ts-st-untranslated"><td class="ts-num"><a href="#s14">14</a></td><td><span class="ts-str">Foreground updated with findings</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:155</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s15" class="ts-st-untranslated"><td class="ts-num"><a href="#s15">15</a></td><td><span class="ts-str">Investigate niche and ingest KG evidence</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:135</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s16" class="ts-st-untranslated"><td class="ts-num"><a href="#s16">16</a></td><td><span class="ts-str">Keep the foreground turn open for user input: report (a) what is being investigated in the background, (b) expected duration (ETA), (c) potential outcomes and their implications, and (d) any upfront structured clarification card (with full chat context written first).</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:71</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s17" class="ts-st-untranslated"><td class="ts-num"><a href="#s17">17</a></td><td><span class="ts-str">Keeps foreground discussion turns unblocked whenever answering or analysing exceeds a brief ~15-20 s lookup, immediately reporting scope, ETA, potential outcomes with implications, and any upfront clarification card while routing the background work either to an active deep-niche specialist, across multiple niche specialists for cross-fertilization on domain bridges, or to a newly spawned niche specialist, write-ahead checkpointing the parent epic bean and Worktree/Branch/Scratch Lease Table at dispatch time (and reconciling via Process_StalledAgentTriage whenever resuming after another agent advanced the repo), and executing Process_EvidenceGatheringAndProvenance.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:18</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s18" class="ts-st-untranslated"><td class="ts-num"><a href="#s18">18</a></td><td><span class="ts-str">Merge niche routing branches into write-ahead epic checkpointing before specialist execution.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:117</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s19" class="ts-st-untranslated"><td class="ts-num"><a href="#s19">19</a></td><td><span class="ts-str">new niche</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:167</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s20" class="ts-st-untranslated"><td class="ts-num"><a href="#s20">20</a></td><td><span class="ts-str">Niche research specialists</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:39</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s21" class="ts-st-untranslated"><td class="ts-num"><a href="#s21">21</a></td><td><span class="ts-str">Niche routing mode?</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:80</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s22" class="ts-st-untranslated"><td class="ts-num"><a href="#s22">22</a></td><td><span class="ts-str">No</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:161</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s23" class="ts-st-untranslated"><td class="ts-num"><a href="#s23">23</a></td><td><span class="ts-str">Perform the single-step lookup and reply directly in the foreground turn with exact file links and evidence.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:59</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s24" class="ts-st-untranslated"><td class="ts-num"><a href="#s24">24</a></td><td><span class="ts-str">Persistent domain-specialized background research agents that accumulate niche vocabulary, theorem inventory, ingested corpus locators, and negative-result memory while executing Process_EvidenceGatheringAndProvenance.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:40</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s25" class="ts-st-untranslated"><td class="ts-num"><a href="#s25">25</a></td><td><span class="ts-str">Post scope, ETA, outcomes and card</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:70</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s26" class="ts-st-untranslated"><td class="ts-num"><a href="#s26">26</a></td><td><span class="ts-str">Promptly on background completion, synthesize single-specialist results or cross-niche agreements and tensions, state concrete implications, and offer any follow-up research paths on a decision card.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:146</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s27" class="ts-st-untranslated"><td class="ts-num"><a href="#s27">27</a></td><td><span class="ts-str">Reconciles remote deltas on returning turns, answers sub-15-20 s single-step lookups inline; otherwise immediately delegates to the background without blocking the foreground turn, reports investigation scope, ETA, potential outcomes, and any upfront clarification card, routes follow-ups by deep niche continuity or cross-fertilization fan-out, write-ahead checkpoints the parent epic bean and Worktree/Branch/Scratch Lease Table at dispatch time, and synthesizes returned findings for the user.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:24</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s28" class="ts-st-untranslated"><td class="ts-num"><a href="#s28">28</a></td><td><span class="ts-str">Research delegation and niche routing</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:17</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s29" class="ts-st-untranslated"><td class="ts-num"><a href="#s29">29</a></td><td><span class="ts-str">Route to standing niche specialist</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:89</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s30" class="ts-st-untranslated"><td class="ts-num"><a href="#s30">30</a></td><td><span class="ts-str">same niche</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:165</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s31" class="ts-st-untranslated"><td class="ts-num"><a href="#s31">31</a></td><td><span class="ts-str">Selects `same niche` when a standing specialist already owns this domain, `cross-niche bridge` when the question spans an interface between two or more active niches, or `new niche` when no active specialist covers the topic.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:81</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s32" class="ts-st-untranslated"><td class="ts-num"><a href="#s32">32</a></td><td><span class="ts-str">Send the follow-up question to the active specialist for that niche so accumulated domain vocabulary, theorem inventory, and negative-result memory are preserved.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:90</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s33" class="ts-st-untranslated"><td class="ts-num"><a href="#s33">33</a></td><td><span class="ts-str">Spawn specialist for new niche</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:106</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s34" class="ts-st-untranslated"><td class="ts-num"><a href="#s34">34</a></td><td><span class="ts-str">Specialists investigate the question within their deep niche and execute Process_EvidenceGatheringAndProvenance (including online sequence, knot-census, number-theory, and &gt;= 80 dps constant-recognition lookups across OEIS, KnotInfo/LinkInfo/SnapPy/Regina, and LMFDB whenever sequences, series coefficients, constants, or topological/arithmetic invariants arise) to shortlist, retrieve across APIs, ingest into the Knowledge Graph, assess relevancy, and record provenance.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:136</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s35" class="ts-st-untranslated"><td class="ts-num"><a href="#s35">35</a></td><td><span class="ts-str">Synthesize agreements, tensions and report</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:145</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s36" class="ts-st-untranslated"><td class="ts-num"><a href="#s36">36</a></td><td><span class="ts-str">Topic arrives</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:45</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s37" class="ts-st-untranslated"><td class="ts-num"><a href="#s37">37</a></td><td><span class="ts-str">User receives synthesized findings, provenance links, and any follow-up path cards without foreground blocking.</span><span class="ts-meta">Diagram element documentation</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:156</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s38" class="ts-st-untranslated"><td class="ts-num"><a href="#s38">38</a></td><td><span class="ts-str">Write-ahead checkpoint epic &amp; lease table</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:124</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+<tr id="s39" class="ts-st-untranslated"><td class="ts-num"><a href="#s39">39</a></td><td><span class="ts-str">Yes</span><span class="ts-meta">Diagram label</span><span class="ts-meta"><code>sdlc/processes/research-delegation-and-niche-routing.bpmn:162</code></span></td><td><span class="ts-empty">(empty)</span></td><td><span class="ts-state">untranslated</span></td></tr>
+</tbody></table></div></div>
+</div>
+<h2 id="ts-files">
+  
+  
+    <a href="#ts-files" class="anchor-heading" aria-labelledby="ts-files"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Files
+  
+  
+</h2>
+    
+<div class="ts-wrap"><div class="table-wrapper"><table><thead><tr><th>file</th><th>path</th><th>strings</th><th>JSON-LD</th></tr></thead>
 <tbody><tr><td>template (<code>.pot</code>)</td><td><code>translations/ar/processes/research-delegation-and-niche-routing.pot</code></td><td></td><td><a href="https://litlfred.github.io/folio-assistant/cat-harness/translationSource/ar/processes/research-delegation-and-niche-routing.pot">IRI</a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/translationSource/ar/processes/research-delegation-and-niche-routing.pot.jsonld" type="application/ld+json">.jsonld</a></td></tr></tbody></table></div></div>
 </div>
 
