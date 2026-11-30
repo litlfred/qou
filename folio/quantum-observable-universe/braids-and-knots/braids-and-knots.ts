@@ -239,6 +239,7 @@ export default chapter({
         "r-matrix-braiding-structure",
         "r-matrix-braiding",
         "divided-power-and-q-exponential-tangent-dictionary",
+        "colour-tower-ladder",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],

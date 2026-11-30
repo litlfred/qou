@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.Core.CategoricalHamiltonianLegendre.BraidBoostInertialEquivalence",
     validation: "not_checked",
   },
-  uses: ["def:categorical-hamiltonian", "def:mass-identity", "def:information-speed-of-light", "def:categorical-dirac-operator", "def:contact-affine-chart"],
+  uses: ["def:categorical-hamiltonian", "def:mass-identity", "def:information-speed-of-light", "def:categorical-dirac-operator", "def:contact-affine-chart", "prop:q-heat-kernel-peter-weyl"],
   authorNotes: [
     {
       kind: "status",

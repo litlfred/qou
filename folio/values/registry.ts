@@ -730,7 +730,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
         "Bounded analog of the geometric series form. At the substrate " +
         "level (no atom), agrees with geometric to 0.012% — both " +
         "overshoot E_0^(cal) by ~1.74%. Per-atom Li_2^q evaluations " +
-        "(prop:mass-endomorphism-tower) require braid input.",
+        "(conj:mass-endomorphism-tower) require braid input.",
       symbol: "\\mathbf{E}_0^{\\text{full},\\mathrm{Li}_2^q}",
       witnessFile:
         "computations/q-beta-form-a-n1-extension.witness.json",

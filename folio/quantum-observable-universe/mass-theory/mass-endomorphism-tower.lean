@@ -41,7 +41,7 @@ the older Faddeev `Φ_q` truncation, which was **refuted 2026-06-18**
 pathologies).  `li2q` here is abstract — its bounded sign is carried as
 the `MassPositivityHyp` hypothesis, not by formalising the series.
 
-Content blocks: prop:mass-endomorphism-tower,
+Content blocks: conj:mass-endomorphism-tower,
      conj:mass-endomorphism-conjecture,
      thm:topological-mass (decomposition theorem),
      def:hecke-mass-element (categorical definition)
@@ -177,5 +177,38 @@ theorem mass_endomorphism_positive (frobeniusNorm li2q : R → R) (ρ : R)
   have hzD : (Pre.markovZD q) ^ 2 * Pre.pairSum frobeniusNorm li2q n V ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos hz hD
   linarith
+
+/-! ## §3.  The conjecture carrier (`conj:mass-endomorphism-tower`, §3b)
+
+The boxed formula is a **conjecture**, not a theorem (owner, 2026-11-30: "be honest in paper.
+if needs to be a conj. make it so"). Nothing in the corpus derives that the mass of a vortex
+equals `Pre.massPoly` of its per-generator volumes: the descended term `‖∏ V̂ᵢ‖`, applying
+`Li₂^q` to `‖V̂ᵢ‖`, and the flow integral that introduces `Li₂^q` are not derived from
+`def:mass-identity`. Parts are refuted: the pair weight `z²` is the disconnected moment of the
+grouped Markov trace, whose two-slot cumulant vanishes (`QOU.SchurWeyl.MTowerF2.
+markovWeights_two_slot_factor`), and the per-generator `V̂ᵢ` is neither conjugation- nor
+Markov-move invariant (fronts F3, F5, F11).
+
+`MassEndomorphismTowerConj` states the conjecture as an instance-free class: a mass function
+on vortices equals the formula evaluated at given per-generator data. No instance is provided.
+`mass_pos_of_conj` is the honest conditional consequence: positivity of the mass, *if* the
+conjecture holds, derived from the class field and the positivity theorem above. -/
+
+/-- **`conj:mass-endomorphism-tower`.** The mass `mass v` of each vortex `v` equals the boxed
+formula at its per-generator data `V v`. Instance-free: this is the open conjecture. -/
+class MassEndomorphismTowerConj {Vortex : Type*} (mass : Vortex → R) (gens : Vortex → ℕ)
+    (V : (v : Vortex) → Fin (gens v) → R) (frobeniusNorm li2q : R → R) (q : R) : Prop where
+  mass_eq : ∀ v, mass v = Pre.massPoly frobeniusNorm li2q q (gens v) (V v)
+
+/-- Conditional on the conjecture class: the mass of a vortex is positive under the positivity
+hypotheses of `mass_endomorphism_positive`. -/
+theorem mass_pos_of_conj {Vortex : Type*} (mass : Vortex → R) (gens : Vortex → ℕ)
+    (V : (v : Vortex) → Fin (gens v) → R) (frobeniusNorm li2q : R → R) (q ρ : R)
+    [hc : MassEndomorphismTowerConj mass gens V frobeniusNorm li2q q]
+    (h : MassPositivityHyp frobeniusNorm li2q ρ) (v : Vortex)
+    (hdom : ArgumentsBelow frobeniusNorm ρ (gens v) (V v))
+    (hprod : 0 < frobeniusNorm (∏ i, V v i)) : 0 < mass v := by
+  rw [hc.mass_eq v]
+  exact mass_endomorphism_positive frobeniusNorm li2q ρ h q (gens v) (V v) hdom hprod
 
 end QOU.MassEndomorphism

@@ -3409,6 +3409,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rucker2012" },
   { id: "hurwitz1892" },
   { id: "macbeath1961" },
+  // Electrical networks (chapter quantum-networks-and-entanglement, F7, 2026-11-30)
+  { id: "weyl1923" },
+  { id: "kennelly1899" },
+  { id: "curtis-ingerman-morrow1998" },
+  { id: "dorfler-bullo2013" },
+  { id: "lam-pylyavskyy2015" },
+  { id: "lyons-peres2016" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
