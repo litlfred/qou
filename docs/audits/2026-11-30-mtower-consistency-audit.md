@@ -397,4 +397,47 @@ colour measure; and the ruled inputs above.
 | Lam–Pylyavskyy Thm 4.1(3) vs the KKS electric tetrahedron map | The same rational map; cite which statement is used. | F7/F8 network write-up. |
 | Keller Thm 1.2 (quantum pentagon) | Cite faddeev_kashaev1994, not the survey. | Dilogarithm citations in F9. |
 | Cox–Little–Schenck | The uploaded copy is the Jan 2010 draft; theorem numbers may differ from GSM 124. | Not used by M_tower. |
-| `docs/external/2026-11-30-mtower-bibliography.md` | l.48: BMS is arXiv:0801.0129, not 0801.0149. l.57: Bloch–Kerr–Vanhove "sunset" is arXiv:1601.08181, not 1406.2664. l.56: `joyce1982` is the knot-quandle paper (**confirmed**: `folio/references/joyce1982.json` title "A classifying invariant of knots, the knot quandle"), not the fcc LGF. lam-pylyavskyy2015 and dorfler-bullo2013 exist as references (not on this checkout; F12 reports them on main/#10514). | Bibliography file owned by the lead: correct the three lines and the two "missing" flags. The arXiv ids are F12's reading; I did not verify them (no network lookup). |
+| `docs/external/2026-11-30-mtower-bibliography.md` | l.48: BMS is arXiv:0801.0129, not 0801.0149. l.57: Bloch–Kerr–Vanhove "sunset" is arXiv:1601.08181, not 1406.2664. l.56: `joyce1982` is the knot-quandle paper (**confirmed**: `folio/references/joyce1982.json` title "A classifying invariant of knots, the knot quandle"), not the fcc LGF. lam-pylyavskyy2015 and dorfler-bullo2013 exist as references (not on this checkout; F12 reports them on main/#10514). | **Fixed by the lead** in `docs/external/2026-11-30-mtower-bibliography.md` (2026-11-30): BMS → arXiv:0801.0129; Bloch–Kerr–Vanhove sunset → arXiv:1601.08181; `joyce1982` re-described as the knot-quandle paper; lam-pylyavskyy2015 and dorfler-bullo2013 un-flagged. **ids verified 2026-11-30 against export.arxiv.org:** 0801.0129 = Bazhanov–Mangazeev–Sergeev "Quantum geometry of 3-dimensional lattices" (0801.0149 is Banerjee–Sen, S-duality); 1601.08181 = Bloch–Kerr–Vanhove "Local mirror symmetry and the sunset Feynman integral" (1406.2664 is their "A Feynman integral via higher normal functions"). |
+
+---
+
+# F11c. Is the colour measure over k forced? (2026-11-30)
+
+Owner, verbatim (relayed by the lead): *"research and try to derive and figure out"*. Orientation (v)
+went to F10. Here the question is whether the weights w_k in M_w = Σ_k w_k·t(r̃_k) are forced, in the
+F11b link chart (J̃ per piece, g = f − f(1)). Probe `f11c_colour_measure_probe.py` with its `.out.txt`
+(K = 4, γγ cell P). Lean: `infinite_measure_diverges` and `finite_measure_converges` in
+`f11_consistency_audit.lean`, sorry-free, standard axioms.
+
+| check | result |
+|---|---|
+| **w-blind principles** | Invariance (each J̃_k is a link invariant), extensivity (the form is per piece for every w) and vacuum subtraction (J̃(unknot) = 1 ⇒ t = 0 for every w) all hold for **every** w ≥ 0. None of them can force the measure. |
+| **finiteness (derived)** | With r̃_k → ∞, the 1/r term g(1/r̃_k) → g(0) = −f(1) = −0.823. In the r orientation, g(r̃_k) ~ (h/4 ln q)·ln² r̃_k. Lean: if Σ w_k = ∞, the vacuum-subtracted mass diverges; if Σ w_k < ∞ and the terms are bounded, it converges. **So finite vacuum-subtracted nucleon masses force a finite measure** (with Σ w_k ln² r̃_k < ∞ for the r orientation). This holds conditional on r̃_k → ∞, which is observed (p: 3.72, n: 15.96 at k = 4) and follows from q-degree growth, but is not proved here. |
+| (1) [k+1] (Plancherel/Verlinde) | **excluded by finiteness**: Σ[k+1] = ∞ at real q > 1 (partial sum to 60 is 2.8e4). It is the Plancherel weight of SU(2)_q, normalisable only at roots of unity (the Verlinde finite sum). m(p) in 1/r: −0.37, −0.43, −1.27, −4.25 (diverging). |
+| **uniform (ruled, l.325)** | **excluded by finiteness** as a measure: m(p) in 1/r runs −0.18, −0.20, −0.41, −0.98 (diverging like −f(1)·K). It stays consistent only together with the ruled growth division (l.328), which is a regularisation, not a measure. |
+| (2) Verma / symmetric Jackson, w_k = h q^{−(2k−1)} | **allowed** (Σ = 1 exactly, `verma_weights_hasSum`; finite in both orientations). Not forced: the colour index k labels the finite V_k, while the Verma level m labels weight spaces of the infinite M(−1), and F3f R1 identified m with a framing level. There is an exact identity **q^{−(2k+1)} = q^{−1}·θ_{k−1}/θ_k** (dev 9e-72): the Verma weight equals the inverse colour-twist increment. That is a candidate mechanism, but it is not a derivation, since nothing yet produces this weight from the trace. |
+| (3) telescoping | **not forced**. In the ln chart Σ_{k≤K} ln r̃_k = ln J̃_K, so a uniform measure just returns the top colour. By Abel summation, any w corresponds to weights (w_k − w_{k+1}) on the ln J̃_k, and extensivity holds for all of them. Telescoping fixes the *ratios* r̃_k as the slot variables (the ruled colour tower), not their weights. |
+| (4) bar covariance (F10c: the trace and its coefficients are invariant under q ↦ q⁻¹) | Pointwise bar invariance of w_k keeps the uniform measure, [k+1] and 1/[k+1], and **excludes the Verma weights** (ratio −q^{2(2k−1)}). However, the symmetric Jackson integral is the inverse of D^{sym}_q, which is bar invariant, and it is the unique antiderivative (`symJackson_unique`). So **as a functional** the Verma/Jackson sum is bar invariant, even though its series weights are not. Read pointwise, bar covariance excludes (2); read on the functional, it allows (2). Which reading is meant is itself a choice. |
+| finiteness ∧ pointwise bar | Leaves a family, e.g. w_k = 1/[k+1]^s with s > 0 (bar invariant and summable; s = 1 shown as R). **Not unique.** |
+
+**Verdict: no candidate is forced.** The derived constraint is that **the measure must be finite**
+(Lean). This rules out the uniform measure (as a measure) and [k+1]. It leaves the Verma/Jackson
+measure, which F10's radial structure points to and which is bar invariant as a functional. It also
+leaves the pointwise-bar-invariant summable family 1/[k+1]^s. The two remaining open questions:
+
+- Does a colour variable x_k scale by q^{−2} per colour? That is what the Jackson reading needs.
+- Which reading of bar covariance applies?
+
+Numbers per measure (K = 4, cell P, diagnostic only) are in the `.out.txt`. ²H B in 1/r: U 0.420,
+D 1.163, V 0.069, R 0.165 MeV. They were not used to select anything.
+
+**F11c research note (default option 1: the Jackson reading), recorded, not adopted.** There are two
+exact coincidences for the Verma weight q^{−(2m+1)}:
+
+- It equals q^{−1}·θ_{m−1}/θ_m, the inverse colour-twist increment.
+- It equals q^{−λ}, where λ = 2m+1 is the highest weight of the *odd* colour V_{2m+1} (half-integer
+  spin m+½). So M(−1)'s weights are the inverse highest-weight characters of the odd colours.
+
+The second reading would turn the Verma measure into a colour measure, w on the odd colours k = 2m+1
+with weight h·q^{−k}. That would require the colour sum to run over half-integer spins only, which no
+ruling or derivation supports. Both are leads for a derivation, not derivations, and neither is used.
