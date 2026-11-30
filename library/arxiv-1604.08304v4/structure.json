@@ -1,0 +1,686 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1604.08304v4",
+ "source": {
+  "file": "arxiv-1604.08304v4.pdf",
+  "sha256": "cd1ce8a4348f752c04bfb70fa798452719dff5adcd76e635d7259c35e0eabc8a",
+  "bytes": 412048,
+  "pages": 21,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T13:48:29Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1604.08304",
+   "version": "4",
+   "primary_class": "math.QA",
+   "stamp_date": "21 Jun 2016"
+  },
+  "doi": null,
+  "title": "STOCHASTIC R MATRIX FOR Uq(A(1) n )",
+  "authors_raw": "A. KUNIBA, V. V. MANGAZEEV, S. MARUYAMA, ANDM. OKADO",
+  "title_lines": [
+   "STOCHASTIC R MATRIX FOR Uq(A(1)",
+   "n )"
+  ],
+  "abstract": "We show that the quantum R matrix for symmetric tensor representations of Uq(A(1) n ) satis\ufb01es the sum rule required for its stochastic interpretation under a suitable gau ge. Its matrix elements at a special point of the spectral parameter are found to factorize into the f orm that naturally extends Povolotsky\u2019s local transition rate in the q-Hahn process for n = 1. Based on these results we formulate new discrete and continuous time integrable Markov processes on a one-dimensio nal chain in terms of n species of particles obeying asymmetric stochastic dynamics. Bethe ansatz e igenvalues of the Markov matrices are also given.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20180920170630-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "STOCHASTIC R MATRIX FOR Uq(A(1) n )",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "STOCHASTIC R MATRIX FOR Uq(A(1) n )",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "Quantum R matrix for symmetric tensor representations of Uq(A(1)n)",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Quantum R matrix R(z)",
+   "page": 2,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Stochastic R matrix S(z)",
+   "page": 5,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Regarding =q-l,=q-m as parameters",
+   "page": 7,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Specialized S matrix S(,)",
+   "page": 7,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Stochastic models",
+   "page": 8,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Commuting transfer matrices",
+   "page": 9,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Discrete time Markov chain with particle number constraint",
+   "page": 9,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Discrete time Markov chain without particle number constraint",
+   "page": 10,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Continuous time Markov chains",
+   "page": 11,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "Bethe eigenvalues",
+   "page": 14,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Spectrum of T(l,z|m1,\u2026, mL w1,\u2026, wL)",
+   "page": 14,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Spectrum of T(l|m1,\u2026, mL)",
+   "page": 16,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Spectrum of T(|1,\u2026, L)",
+   "page": 16,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Spectrum of (|), H and",
+   "page": 16,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Steady state eigenvalue",
+   "page": 17,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "Summary",
+   "page": 18,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "Appendix A. Example of explicit forms of quantum R matrices",
+   "page": 19,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 20,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 20,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 777,
+   "n_words": 128,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 7550,
+   "n_words": 1300,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-2-quantum-r-matrix-for-symmetric-tensor-represen",
+   "number": "2",
+   "title": "Quantum R matrix for symmetric tensor representations of Uq(A(1)n)",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 3,
+   "n_words": 2,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-21-quantum-r-matrix-rz",
+   "number": "2.1",
+   "title": "Quantum R matrix R(z)",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 5,
+   "n_chars": 7495,
+   "n_words": 1452,
+   "label_start": "2",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-22-stochastic-r-matrix-sz",
+   "number": "2.2",
+   "title": "Stochastic R matrix S(z)",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 8,
+   "n_chars": 10276,
+   "n_words": 2130,
+   "label_start": "5",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-004-3-stochastic-models",
+   "number": "3",
+   "title": "Stochastic models",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 238,
+   "n_words": 42,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-005-31-commuting-transfer-matrices",
+   "number": "3.1",
+   "title": "Commuting transfer matrices",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 2339,
+   "n_words": 442,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-006-32-discrete-time-markov-chain-with-particle-numb",
+   "number": "3.2",
+   "title": "Discrete time Markov chain with particle number constraint",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 3903,
+   "n_words": 671,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-007-33-discrete-time-markov-chain-without-particle-n",
+   "number": "3.3",
+   "title": "Discrete time Markov chain without particle number constraint",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 1390,
+   "n_words": 254,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-008-34-continuous-time-markov-chains",
+   "number": "3.4",
+   "title": "Continuous time Markov chains",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 14,
+   "n_chars": 10981,
+   "n_words": 2269,
+   "label_start": "11",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-009-4-bethe-eigenvalues",
+   "number": "4",
+   "title": "Bethe eigenvalues",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-010-41-spectrum-of-tlzm1-ml-w1-wl",
+   "number": "4.1",
+   "title": "Spectrum of T(l,z|m1,\u2026, mL w1,\u2026, wL)",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 16,
+   "n_chars": 4574,
+   "n_words": 881,
+   "label_start": "14",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-011-42-spectrum-of-tlm1-ml",
+   "number": "4.2",
+   "title": "Spectrum of T(l|m1,\u2026, mL)",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 2549,
+   "n_words": 518,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-012-45-steady-state-eigenvalue",
+   "number": "4.5",
+   "title": "Steady state eigenvalue",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 5015,
+   "n_words": 1133,
+   "label_start": "17",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-013-5-summary",
+   "number": "5",
+   "title": "Summary",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 2525,
+   "n_words": 420,
+   "label_start": "18",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-014-appendix-a-example-of-explicit-forms-of-quantum",
+   "number": null,
+   "title": "Appendix A. Example of explicit forms of quantum R matrices",
+   "level": 1,
+   "page_start": 19,
+   "page_end": 20,
+   "n_chars": 3209,
+   "n_words": 665,
+   "label_start": "19",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-015-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 20,
+   "n_chars": 344,
+   "n_words": 53,
+   "label_start": "20",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-016-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 21,
+   "n_chars": 5227,
+   "n_words": 820,
+   "label_start": "20",
+   "label_end": "21"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 21,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 18,
+  "chars_total": 68395,
+  "furniture_lines_stripped": 4
+ }
+}
