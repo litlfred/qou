@@ -220,6 +220,17 @@ export default chapter({
       ],
     }),
 
+    // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
+    section({
+      title: "Closed braids in the solid torus",
+      label: "sec:closed-braid-geometry",
+      blocks: [
+        "braid-closure-geometry",
+        "braid-closure-geometry-proof",
+        "braid-closure-sim",
+      ],
+    }),
+
     section({
       title: "Universal enveloping algebras and quantum groups",
       label: "sec:enveloping-algebras",

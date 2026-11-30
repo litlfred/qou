@@ -1,0 +1,39 @@
+control: generic F at l = ln(1+t) gives x*y + x + y  (G_m = x + y + x*y: True)
+
+== (1)+(2) coefficients c_ij of F_f (symmetric: c_ij = c_ji), exact ==
+  c11 = q/(q**2 + 1)
+       bar-invariant: True   q->1: 1/2   -Li2(-x) group: 1/2
+  c21 = -q**4/((q**2 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1))
+       bar-invariant: True   q->1: -1/12   -Li2(-x) group: -1/12
+  c31 = 2*q**7/((q**2 + 1)**3*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1))
+       bar-invariant: True   q->1: 1/24   -Li2(-x) group: 1/24
+  c22 = -q**5*(q**2 - q - 1)*(q**2 + q - 1)/((q**2 + 1)**3*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1))
+       bar-invariant: True   q->1: 1/48   -Li2(-x) group: 1/48
+  c41 = -q**10*(4*q**8 + 9*q**6 + 12*q**4 + 9*q**2 + 4)/((q**2 + 1)**4*(q**4 + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))
+       bar-invariant: True   q->1: -19/720   -Li2(-x) group: -19/720
+  c32 = q**8*(4*q**12 - q**10 - 7*q**8 - 13*q**6 - 7*q**4 - q**2 + 4)/((q**2 + 1)**4*(q**4 + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))
+       bar-invariant: True   q->1: -7/480   -Li2(-x) group: -7/480
+  c51 = 2*q**13*(4*q**8 + 6*q**6 + 7*q**4 + 6*q**2 + 4)/((q**2 + 1)**5*(q**4 + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**2 + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))
+       bar-invariant: True   q->1: 3/160   -Li2(-x) group: 3/160
+  c42 = -q**11*(13*q**12 - 10*q**10 - 11*q**8 - 18*q**6 - 11*q**4 - 10*q**2 + 13)/((q**2 + 1)**5*(q**4 + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**2 + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))
+       bar-invariant: True   q->1: 17/1440   -Li2(-x) group: 17/1440
+  c33 = q**9*(2*q**16 - 21*q**14 + 14*q**12 + 11*q**10 + 23*q**8 + 11*q**6 + 14*q**4 - 21*q**2 + 2)/((q**2 + 1)**5*(q**4 + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**2 + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))
+       bar-invariant: True   q->1: 7/576   -Li2(-x) group: 7/576
+  all bar-invariant and all q->1 limits equal the -Li2(-x) group: True
+  c11 == (q - 1/q)/(q**2 - 1/q**2): True
+  c21 == -(q - 1/q)**3/((q**2 - 1/q**2)**2*(q**3 - 1/q**3)): True
+  c31 == 2*(q - 1/q)**4/((q**2 - 1/q**2)**2*(q**3 - 1/q**3)*(q**4 - 1/q**4)): True
+
+== (3) F_f is G_m in the pexp coordinate: E(F_f(x,y)) = E(x) E(y) at q0 ==
+  x=0.01 y=0.02: E(F_6(x,y))/(E(x)E(y)) - 1 = 5.6772e-14   (truncation O(|x|^7) ~ 1.28e-12)
+  x=0.001 y=0.003: E(F_6(x,y))/(E(x)E(y)) - 1 = 5.406e-20   (truncation O(|x|^7) ~ 2.19e-18)
+
+== (4) braided reading ==
+  E(U+V) = E(U)E(V) for VU = q^2 UV (F13 H3, exact to degree 8), and E(F_f(x,y)) = E(x)E(y)
+  for commuting x, y. In commuting variables F_f(x,y) != x + y (c11 = q/(q**2 + 1) != 0), so
+  F_f is not the braided sum; both are pullbacks of G_m along the same pexp E.
+
+VERDICT: H3' resolved. F_f = phi^*(G_m) with phi = E - 1 = e_{q^2}(x/h) - 1, i.e. f = h log_Gm(phi).
+  Coefficients are bar-invariant ratios of quantum integers; q -> 1 gives the -Li2(-x) group.
+  'Not G_m' (F13 H3') is only the coordinate: phi is not the identity. Lean: fgl_iff_pexp_mul,
+  pexp_mul_iff_gm, pexp_tendsto_pexpInf, towerSum_strictMonoOn (f13_pfg.lean).

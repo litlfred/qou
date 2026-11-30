@@ -1,0 +1,10 @@
+q0 = 1.109978582751380807591669  dps = 70
+== F1 == b^2 = (0.0 + 0.0332126828092j), |b| = 0.182243471239;  FV nome q = (0.900918283955741 + 0.0j) (= 1/q0: 0.0);  qt = (8.31802e-42 + 0.0j) (F3b dual nome e^(-pi^2/ln q0) = 8.31802e-42)
+  max |h ln phi + h ln(den) - f| = 8.48e-66;  max |h ln(den)| = 1.739e-42  (bound h qt/(1-qt^2) = 1.739e-42)
+== F2 == FV classical action = -2 Im f_cl(e^rho e^{i theta}) - theta rho
+  max |A - (-2 Im f_cl - theta rho)| = 0.0
+== F3 == (1/2pi) Int_0^theta z/sin z dz vs (1/pi) Ti_2(tan(theta/2))
+  theta = 0.3: lhs = 0.0479867296249087868  rhs = 0.0479867296249087868
+  theta = 1.0471976: lhs = 0.1776705986271996208  rhs = 0.1776705986271996208
+  theta = 2.0: lhs = 0.41768774815164423757  rhs = 0.41768774815164423757
+  max dev = 1.13e-72

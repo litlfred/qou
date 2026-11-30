@@ -1,0 +1,243 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-ph-0202018v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "4546c8d54c10b8aaf6c060a5c83530376ac96359da587e1af6c8e383aa62e359",
+  "file": "arxiv-math-ph-0202018v1.pdf"
+ },
+ "provenance": {
+  "title": "arXiv:math-ph/0202018v1 13 Feb 2002",
+  "authors": null,
+  "arxiv": {
+   "id": "math-ph/0202018",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "13 Feb 2002"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 12,
+  "by_kind": {
+   "theorem": 7,
+   "conjecture": 1,
+   "lemma": 1,
+   "proposition": 2,
+   "corollary": 1
+  },
+  "formalization_candidates": 11
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.1",
+   "name": null,
+   "statement": "Let GT be an isoradial embedding of a periodic planar graph and c the",
+   "section_file": "sections/sec-001-1-introduction.md",
+   "section_title": "Introduction",
+   "pages": "1-3",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": null,
+   "statement": "Let GD be an isoradial embedding of a periodic bipartite planar gra ph",
+   "section_file": "sections/sec-001-1-introduction.md",
+   "section_title": "Introduction",
+   "pages": "1-3",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": "1",
+   "name": null,
+   "statement": "A planar graph has an isoradial embedding if and only if no zig -zag",
+   "section_file": "sections/sec-004-22-isoradial-embeddings.md",
+   "section_title": "Isoradial embeddings",
+   "pages": "4-5",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.1",
+   "name": null,
+   "statement": "There is at most one \u00af\u2202\u22121 satisfying the above two properties.",
+   "section_file": "sections/sec-010-41-unicity.md",
+   "section_title": "Unicity",
+   "pages": "7-9",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof: We \ufb01rst show that for all w, b the argument of \u00af\u2202\u22121(w, b) is well de\ufb01ned up to additive multiples of \u03c0. To do this we conjugate \u00af\u2202 by a diagonal unitary matrix to make it real. This conjugation simply involves multiplying the edge we",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "6.1",
+   "name": null,
+   "statement": "Restricted to vertices of GT we have \u00afD\u2217 \u00afD = \u2206 GT . Restricted to faces of",
+   "section_file": "sections/sec-013-6-relating-the-laplacian-to.md",
+   "section_title": "Relating the Laplacian to \u00af\u2202",
+   "pages": "15-17",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof: Let b \u2208 G T have neighbors b1, . . . , bk and let \u03b8i be the half-angle of edge bbi. Then in GD, b has neighbors w1, . . . wk with these same half-angles, and \u00afD(b, wj ) = \u03b1j \u221a tan \u03b8j where |\u03b1j| = 1. We have \u00afD\u2217 \u00afD(b, b) = k\u2211 j=1 |\u03b1j ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "8.1",
+   "name": null,
+   "statement": "When parametrized by the rhombus angles the set of isoradial em-",
+   "section_file": "sections/sec-017-8-convexity.md",
+   "section_title": "Convexity",
+   "pages": "21-22",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[0]",
+     "locator": "\u03c0"
+    }
+   ],
+   "proof_excerpt": "Proof: Each rhombus has angle in [0 , \u03c0]. The set of allowed angles is the subset of [0, \u03c0]|E| de\ufb01ned by the linear constraints that the sum of the angles ar ound each vertex be 2 \u03c0. It is therefore convex. \u25a1",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "8.2",
+   "name": null,
+   "statement": "A periodic graph which has an isoradial embedding has a uniqu e critical",
+   "section_file": "sections/sec-017-8-convexity.md",
+   "section_title": "Convexity",
+   "pages": "21-22",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof: Given that the set of critical weight functions is convex, an d Z := det 1 \u00af\u2202 or det1 \u2206 is continuous as a function of the rhombus angles, we know th at Z attains its maximum. To show unicity, it su\ufb03ces to show that log Z is a strict",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "9.1",
+   "name": null,
+   "statement": "Let fb(z) be a special discrete analytic function and \u00b5 be any measure",
+   "section_file": "sections/sec-018-9-discretization.md",
+   "section_title": "Discretization",
+   "pages": "22-22",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof: The proof was already given, in the proof of Theorem 4.2; we re peat it here. Let w be a white vertex with neighbors b1, . . . , bk, so that R(wbj) has edges ei\u03b8j and ei\u03c6 j . We have \u2211 b\u2208B \u00af\u2202(w, b)F (b) = k\u2211 j=1 i(\u2212ei\u03b8j + ei\u03c6 j )F (b",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "9.2",
+   "name": null,
+   "statement": "On GT , let hv0 (z) be given and if hv(z) is de\ufb01ned and v\u2032 is adjacent to",
+   "section_file": "sections/sec-018-9-discretization.md",
+   "section_title": "Discretization",
+   "pages": "22-22",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "10.1",
+   "name": null,
+   "statement": "Let G1 be a simply connected subgraph of a graph G (where G has a",
+   "section_file": "sections/sec-021-102-dimers-on-\ufb01nite-graphs.md",
+   "section_title": "Dimers on \ufb01nite graphs",
+   "pages": "23-24",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[9]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "Proof: For the \ufb01rst statement it su\ufb03ces to show that \u00af\u2202 is Kasteleyn-\ufb02at [9]. That is, we must show that for each face of G1 (except the outer face) with vertices u1, v1, . . . , um, vm in cyclic order, we have arg( \u00af\u2202(u1, v1) . . . \u00af\u2202(um, ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "10.2",
+   "name": "Milnor [14]",
+   "statement": "The volume of a hyperbolic simplex in the upper",
+   "section_file": "sections/sec-022-103-volume-and-mean-curvature-of-p.md",
+   "section_title": "Volume and mean curvature of P (",
+   "pages": "24-24",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[14]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "10.3",
+   "name": null,
+   "statement": "The volume per site of P (G\u2217",
+   "section_file": "sections/sec-023-104-geometry-and-statistical-mechanics.md",
+   "section_title": "Geometry and Statistical mechanics",
+   "pages": "24-25",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof: In the dimer model the probability of occurrence of an edge e = wb is \u03bd(e)| \u00af\u2202\u22121(w, b)| = \u03b8 \u03c0 . Recall that the energy contribution for this edge is log 2 si n \u03b8. The average energy per vertex \u00afE is therefore 1 /|G1| times the sum ov",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  }
+ ]
+}

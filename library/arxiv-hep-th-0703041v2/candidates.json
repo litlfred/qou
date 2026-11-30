@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-hep-th-0703041v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "6afbc1890e524f7c2091a469b9a0485addb9542939e84ca620d3554c025d2444",
+  "file": "arxiv-hep-th-0703041v2.pdf"
+ },
+ "provenance": {
+  "title": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+  "authors": "Vladimir V. Bazhanov 1, Vladimir V. Mangazeev 2, Sergey M. Sergeev 3",
+  "arxiv": {
+   "id": "hep-th/0703041",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "30 Mar 2007"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}
