@@ -28,6 +28,7 @@ Rates: right hop 10 -> 01 at p = 1, left hop 01 -> 10 at r = q^{-2}.
   A5  Self-duality (Schuetz 1997 / Borodin-Corwin-Sasamoto 2014) on a reflecting
       chain, k = 1 and k = 2 dual particles; k = 1 is Gaertner's microscopic Cole-Hopf.
   A6  Multi-species ASEP (3 species) satisfies the same Hecke + braid relations.
+      A6b: with m local states the Markov property forces weights Q^k and z_m = q^m/[m]_q.
   A7  One open boundary (injection a, extraction g): type-B relation with sigma_1.
   A8  Symmetric gauge: two-site generator = XXZ with Delta = [2]_q/2.
   A9  The M_tower q-product prod(1 + x q^{-1-2m}) is the grand partition function of the
@@ -264,24 +265,53 @@ ok = duality_ok(5, 1, D_bcs) and duality_ok(5, 2, D_bcs) and duality_ok(4, 3, D_
 report("A5 Schuetz/BCS self-duality on reflecting chain (L=5, k=1,2; L=4, k=3); k=1 = Gaertner Cole-Hopf", ok)
 
 # ---------------------------------------------------------------- A6 multi-species
+
+
+def multi_sigma(m):
+    """m local states 0 < 1 < ... < m-1; each unordered pair {hi, lo} on two sites acts as
+    the one-particle block of SIG, with (hi, lo) ~ 10 and (lo, hi) ~ 01."""
+    S = sp.zeros(m * m, m * m)
+    for a in range(m):
+        for b in range(m):
+            col = a * m + b
+            if a == b:
+                S[col, col] = SIG[0, 0]
+            else:
+                hi, lo = max(a, b), min(a, b)
+                i10, i01 = hi * m + lo, lo * m + hi
+                src = 2 if col == i10 else 1
+                S[i01, col] = SIG[1, src]; S[i10, col] = SIG[2, src]
+    return S
+
+
 m = 3
-# build directly from the two-species block of SIG: on {ab, ba} with a > b act as on {10, 01}
-S3 = sp.zeros(m * m, m * m)
-for a in range(m):
-    for b in range(m):
-        col = a * m + b
-        if a == b:
-            S3[col, col] = SIG[0, 0]
-        else:
-            hi, lo = max(a, b), min(a, b)
-            i10, i01 = hi * m + lo, lo * m + hi  # "10" ~ (hi, lo), "01" ~ (lo, hi)
-            src = 2 if col == i10 else 1
-            S3[i01, col] = SIG[1, src]; S3[i10, col] = SIG[2, src]
+S3 = multi_sigma(m)
 I3 = sp.eye(m)
 A_ = kp(S3, I3); B_ = kp(I3, S3)
 ok = is_zero(S3 * S3 - (q - 1 / q) * S3 - sp.eye(m * m)) and is_zero(A_ * B_ * A_ - B_ * A_ * B_)
 ok &= all(sp.simplify(sum((S3 / q)[:, j]) - 1) == 0 for j in range(m * m))
 report("A6 3-species ASEP: Hecke + braid on (C^3)^{x3}; sigma/q stochastic", ok)
+
+# A6b Markov forcing for m local states: weights forced to diag(1, Q, ..., Q^{m-1}) and
+# z_m = q^m/[m]_q (HOMFLY sl_m point, tr(s^-1)/tr(s) = q^{-2m}); m = 2 is z_D.
+ok = True
+for m in (2, 3, 4):
+    S = multi_sigma(m)
+    ts = sp.symbols(f"t1:{m}", positive=True)
+    w = [sp.Integer(1), *ts]
+    P = sp.zeros(m, m)
+    for a in range(m):
+        for b in range(m):
+            P[a, b] = sp.simplify(sum(S[a * m + c, b * m + c] * w[c] for c in range(m)))
+    eqs = [P[i, j] for i in range(m) for j in range(m) if i != j]
+    eqs += [P[i, i] - P[i + 1, i + 1] for i in range(m - 1)]
+    sol = sp.solve(eqs, list(ts), dict=True)
+    ok &= len(sol) == 1 and all(sp.simplify(sol[0][ts[k]] - Q ** (k + 1)) == 0 for k in range(m - 1))
+    zm = sp.simplify(P[0, 0].subs(sol[0]) / sum(wi.subs(sol[0]) for wi in w))
+    qint = (q**m - q**-m) / (q - 1 / q)
+    ok &= sp.simplify(zm - q**m / qint) == 0
+    ok &= sp.simplify((zm - (q - 1 / q)) / zm - q ** (-2 * m)) == 0
+report("A6b m-state exclusion forces weights Q^k and z_m = q^m/[m]_q (sl_m point), m = 2,3,4; z_2 = z_D", ok)
 
 # ---------------------------------------------------------------- A7 open boundary (type B)
 al, ga = sp.symbols("alpha gamma", positive=True)
