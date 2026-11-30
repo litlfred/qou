@@ -134,6 +134,7 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - Established: the code's tower term −Li₂^q(−x) = h·ln∏_{m≥0}(1 + x q^{−1−2m}) (step q⁻², offset q⁻¹, prefactor h = q − q⁻¹). G2 chart mixing is present in mass_from_tower_safe (|∏V̂| + Σ log terms). The ~1e7/A blow-up (#10481) is in the historical Φ_q-clip column only; the paper's Li₂^q column is O(1).
 - In flight: 5 background probe agents (F1 q-base/Jensen/vacuum/p₋; F2 H₃ cumulant vs z²; F3 presentation invariance; F4 closures/volume; F5 stabilization audit), each on branch claude/mtower-f*.
 - Next: integrate the probe branches into #10489, then the gap table to the coordinator; the Track B owner-calls go out as cards.
+- 12:02Z M_tower lead: following the owner's ruling, the hidden background agents were replaced by interactive child sessions F1 session_01EucfRqDLJjMCwMihFjrrTo, F2 session_01EucfRnegiSH2V7QWZnkPTc, F4 session_01EucfRmX1LDumvLsf5Mw2j2, F5 session_01EucfRpZ3hPkK4Pyq7Dnf4b. F3 is done and merged into #10489 (head 04945a80b).
 
 ## nu_q research child (session_01EucfRm6SxmV46zcaaJMjVb), 2026-11-30
 - Bean qou-0nqs stays OPEN (owner). Memo docs/audits/2026-11-30-qns-nu-q-derivation-options.md; probe computations/qns_nu_q_options_probe.py (C1-C7 PASS, symbolic).
