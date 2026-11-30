@@ -430,3 +430,14 @@ leaves the pointwise-bar-invariant summable family 1/[k+1]^s. The two remaining 
 
 Numbers per measure (K = 4, cell P, diagnostic only) are in the `.out.txt`. ²H B in 1/r: U 0.420,
 D 1.163, V 0.069, R 0.165 MeV. They were not used to select anything.
+
+**F11c research note (default option 1: the Jackson reading), recorded, not adopted.** There are two
+exact coincidences for the Verma weight q^{−(2m+1)}:
+
+- It equals q^{−1}·θ_{m−1}/θ_m, the inverse colour-twist increment.
+- It equals q^{−λ}, where λ = 2m+1 is the highest weight of the *odd* colour V_{2m+1} (half-integer
+  spin m+½). So M(−1)'s weights are the inverse highest-weight characters of the odd colours.
+
+The second reading would turn the Verma measure into a colour measure, w on the odd colours k = 2m+1
+with weight h·q^{−k}. That would require the colour sum to run over half-integer spins only, which no
+ruling or derivation supports. Both are leads for a derivation, not derivations, and neither is used.
