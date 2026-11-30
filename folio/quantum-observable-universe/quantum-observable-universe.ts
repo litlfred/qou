@@ -17,9 +17,19 @@ export default paper({
   affiliations: [],
   date: paperIdentity.date,
   abstract:
-    "This is a **[work in progress](https://litlfred.github.io/qou/beans/)**, with its " +
+    // The notice is set in the draft banner's maroon (#b3261e) and in bold.
+    // This string is both LaTeX (the PDF title page, generate-main-tex.ts
+    // abstractToLatex, which converts only Markdown links) and Markdown with
+    // KaTeX (the site, build-document-site.ts frontMatter), so **…** would
+    // print literally in the PDF. Mathematics passes through both unchanged:
+    // KaTeX reads `b3261e` as a hex colour, and latex/macros.tex defines an
+    // xcolor of that name. Each bold span is short, since inline mathematics
+    // does not break across lines.
+    "This is a $\\textcolor{b3261e}{\\textbf{work in progress}}$ " +
+    "(see the [work plan](https://litlfred.github.io/qou/beans/)), with its " +
     "[source on GitHub](https://github.com/litlfred/qou).  " +
-    "**All definitions are provisional, and the material is in a state of flux:** " +
+    "$\\textbf{All definitions are provisional}$, and " +
+    "$\\textbf{the material is in a state of flux}$: " +
     "results, conventions and status labels may change between versions, and open " +
     "questions and known inconsistencies are flagged in the text.  " +
     "Meaningful contributions are welcome: " +
