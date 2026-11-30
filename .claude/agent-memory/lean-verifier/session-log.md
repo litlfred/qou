@@ -551,3 +551,8 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - BASELINE (2026-11-30): `scripts/lean-cache-restore.sh` from zero oleans: 4m55s wall, exit 0 -> 3697 mathlib + 3465 QOU oleans + gap addon 91643168ca5 + refresh addon bedc1a000a1 (3961 srcsha). Then `scripts/lean-direct-cone.sh QOU.Observations.ElectronRingMassReading -j3`: 6-module cone, 2 rebuilt / 4 up-to-date, 65 s. `scripts/lean-verify.sh <file>` 2.4 s.
 - STABLE: MEMORY.md is ~837 lines, not the 419 the agent prompt states; the compliance line should quote the measured count.
 - Sibling session committed onto the same branch while I worked (8ce829dc2, 0b18aaf01); `git status` changes under you.
+
+## 2026-11-30 — LadderContinuedFraction.lean (MathlibExt.Electrical), branch claude/mtower-f6_markov_invariant_rk
+- STABLE: `MathlibExt/Electrical/*` had NO oleans after restore; `scripts/lean-direct-cone.sh MathlibExt.Electrical.StarMesh` built Kirchhoff/Kron/StarMesh from source, 3 modules, 51 s. MathlibExt modules need no aggregate-import registration (lakefile `globs = ["MathlibExt.+"]`; no Electrical file is in `MathlibExt.lean`).
+- TRAP: v4.24 `field_simp` cannot discharge a denominator it has itself reordered (`p*R + p*s + R*s`) even with a hypothesis in that exact form, and leaves `(p*D⁻¹ + R*D⁻¹)⁻¹` unsimplified. Fix: `mul_inv`/`inv_inv` to flatten, then `linear_combination` with `x * x⁻¹ = 1` facts. Same for `q⁻¹ ^ k` recurrences: `linear_combination (q⁻¹^k - q^k) * (q - q⁻¹)⁻¹ * (q*q⁻¹ = 1)`, no field_simp.
+- TRAP: the caller COMMITTED the file mid-verification (11235d7b4, 13:25:19) and captured my intermediate RED edit. Edit in a scratch copy and write back once green; check `git log -1 -- <file>` before reporting.

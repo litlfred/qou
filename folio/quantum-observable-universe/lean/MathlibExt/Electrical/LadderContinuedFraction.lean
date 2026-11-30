@@ -48,21 +48,16 @@ theorem ladder_step_starMesh {V : Type*} (c : V → V → K) (u a b : V) (s p R 
     (starMesh c u (s⁻¹ + (p⁻¹ + R⁻¹))⁻¹ a b)⁻¹ = ladderStep s p R := by
   unfold starMesh ladderStep
   rw [hab, hau, hub, zero_add, mul_inv, mul_inv, inv_inv, inv_inv]
-  have hT : p⁻¹ + R⁻¹ ≠ 0 := by
-    intro h; apply hpR
-    have e : p + R = p * R * (p⁻¹ + R⁻¹) := by
-      rw [mul_add, mul_assoc, mul_inv_cancel₀ hR, mul_comm p R, mul_assoc, mul_inv_cancel₀ hp]
-      ring
-    rw [e, h, mul_zero]
+  have hp' : p * p⁻¹ = 1 := mul_inv_cancel₀ hp
+  have hR' : R * R⁻¹ = 1 := mul_inv_cancel₀ hR
   have hs' : s * s⁻¹ = 1 := mul_inv_cancel₀ hs
+  have e : p + R = p * R * (p⁻¹ + R⁻¹) := by linear_combination (-R) * hp' + (-p) * hR'
+  have hT : p⁻¹ + R⁻¹ ≠ 0 := by
+    intro h; apply hpR; rw [e, h, mul_zero]
   have hT' : (p⁻¹ + R⁻¹) * (p⁻¹ + R⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hT
   have e2 : (p⁻¹ + R⁻¹)⁻¹ = p * R / (p + R) := by
-    rw [eq_div_iff hpR]
-    calc (p⁻¹ + R⁻¹)⁻¹ * (p + R) = (p⁻¹ + R⁻¹)⁻¹ * (p * R * (p⁻¹ + R⁻¹)) := by
-          congr 1
-          rw [mul_add, mul_assoc, mul_inv_cancel₀ hR, mul_comm p R, mul_assoc, mul_inv_cancel₀ hp]
-          ring
-      _ = p * R := by linear_combination p * R * hT'
+    rw [eq_div_iff hpR, e]
+    linear_combination p * R * hT'
   linear_combination (p⁻¹ + R⁻¹)⁻¹ * hs' + s * hT' + e2
 
 /-- **Möbius form.** With `r = p + R`, one rung is `r ↦ (s + 2p) − p²/r`. -/
