@@ -344,3 +344,23 @@ of 1604.08304 eq. (39), with q > 0 and l ≤ min m_i.
 **Item (iv) overall:** none of the carriers tried gives a viscosity on u in physical space. These are the
 multi-species lift (§0–§7), the closed-surface and affine Hecke carriers (§9–§10), and the KMO TASEP, TAZRP and 3-D R (§11–§12).
 The punctured plane (S4) was done by the parent (#10499 §11).
+
+## 13. The 3-D L-operator: pre-registration (owner card tap "Test the 3-D L-operator"; written before any check)
+
+Source: 1509.09018 §3.1–§3.2, eqs. (3.2), (3.5). L(z) acts on V⊗V⊗F with
+L^{00}_{00} = L^{11}_{11} = 1, L^{01}_{10} = z a⁺, L^{10}_{01} = z⁻¹ a⁻, L^{01}_{01} = k, L^{10}_{10} = q k,
+where a⁺|m⟩ = |m+1⟩, a⁻|m⟩ = (1 − q^{2m})|m−1⟩ and k|m⟩ = (−q)^m|m⟩. M(z) is the same with k̃|m⟩ = q^m|m⟩ and
+M^{10}_{10} = −q k̃. My reading of (3.5): L conserves a + b and i + m, so the nontrivial blocks are 2×2
+(basis (1,0,s−1), (0,1,s), s ≥ 1). This reading is checked against the source formulas in the probe.
+
+- **T4a.** *Prediction:* the diagonal entries of each nontrivial block are q(−q)^{s−1} = −(−q)^s and (−q)^s. They are
+  opposite in sign for every real q ≠ 0, so L is stochastic in no diagonal gauge and no scalar normalisation (the
+  same invariant as T2c, now pre-registered). The same holds for M, with diagonal q^s and −q^s. Note that z is itself a diagonal
+  gauge (z^h).
+- **T4b.** *Prediction:* each block has trace 0 and determinant −1 for every q, so it is isospectral to the swap.
+  A non-diagonal similarity that mixes configuration states could carry it to the swap. That is a change of state
+  space, not a gauge, and the result is still deterministic, so there is no noise.
+- **T4c.** *Prediction:* at q = 0 each block is a monomial matrix (zero diagonal), which is a permutation after the z-gauge.
+- **T4d.** *Viscosity on u:* only if T4a fails.
+
+The m = 1 warning rule applies. No q, z or gauge is chosen.
