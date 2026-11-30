@@ -1,0 +1,6 @@
+{
+ "status": "stated",
+ "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "basis": "arXiv submission hep-th/0703041 (v1 5 Mar 2007, v2 30 Mar 2007), after arXiv's 2004 switch to the default non-exclusive distribution licence; the export.arxiv.org API record carries no licence field, so this is the arXiv default, not re-read from the abstract page. Published as Nucl. Phys. B784 (2007) 234-258. Fetched via export.arxiv.org only (owner route, skills PR #10518). PDF not committed (kept out of the public repo; derived KG only, owner ruling: derived KG is fair use).",
+ "written_by": "mtower F3c ingest child (session_01EucfRmdPJPaA1LWfsZ3Gyd)"
+}
