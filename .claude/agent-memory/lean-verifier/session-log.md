@@ -546,3 +546,8 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 ## 2026-11-29 — PhotonVertexSiteRule (branch claude/polytope-four-particle-2026-11-29)
 - PhotonVertexCubic had NO olean anywhere; built it into a scratch root (`lean -o`, ~2 min cold) and put that root FIRST on LEAN_PATH (only QOU/ dir there — no shadowing, since no other QOU oleans were on the path). Mathlib-only cone, so no shadow needed.
 - Authoring: after `interval_cases k`, `simp only [show (3=3 ∨ 3=6) by decide, iff_true]` left goal `False`; use `exact iff_of_true (by nlinarith) (by decide)` for the true branches.
+## 2026-11-30 — f6_markov_invariant_rk.lean (branch claude/mtower-f6_markov_invariant_rk), fresh container, repo /home/user/qou
+- TRAP: `/tmp/qou-lean-build-status.json` said `"unavailable" … toolchain present but unusable`; the toolchain was HEALTHY (`by decide` + `#eval` exit 0). Smoke-test, do not trust the status file.
+- BASELINE (2026-11-30): `scripts/lean-cache-restore.sh` from zero oleans: 4m55s wall, exit 0 -> 3697 mathlib + 3465 QOU oleans + gap addon 91643168ca5 + refresh addon bedc1a000a1 (3961 srcsha). Then `scripts/lean-direct-cone.sh QOU.Observations.ElectronRingMassReading -j3`: 6-module cone, 2 rebuilt / 4 up-to-date, 65 s. `scripts/lean-verify.sh <file>` 2.4 s.
+- STABLE: MEMORY.md is ~837 lines, not the 419 the agent prompt states; the compliance line should quote the measured count.
+- Sibling session committed onto the same branch while I worked (8ce829dc2, 0b18aaf01); `git status` changes under you.
