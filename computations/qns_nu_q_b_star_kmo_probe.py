@@ -21,6 +21,10 @@ and exact rationals only; no floats.
   T2c (post-registration, added after T2b) diagonal entries are gauge invariant up
       to a common scalar; block (1,1) has diagonal (q, -q), so R is stochastic in no
       gauge for any real q != 0.
+  T4  3-D L-operator and M-operator (1509.09018 (3.2), (3.5)): transcription checked
+      against the tetrahedron equation (3.12) on V^4 (x) F^2; each nontrivial block
+      has diagonal (d, -d), d = +-q^s (stochastic in no gauge for real q != 0),
+      trace 0 and det -1 (isospectral to the swap), and is monomial at q = 0.
 """
 import itertools
 import sys
@@ -182,6 +186,90 @@ report("T2b (pre-registered) 2-cycle sign = sign(1 - q^2): negative for q > 1; p
 # is the permutation (5.1).
 ok = sp.simplify(M11[0, 0] - q) == 0 and sp.simplify(M11[1, 1] + q) == 0
 report("T2c (post-registration) block (1,1) diagonal = (q, -q): no gauge/scaling makes R stochastic for real q != 0", ok)
+
+
+# ---------------------------------------------------------------- T4 (3-D L-operator)
+# 1509.09018 eqs. (3.2), (3.5): L(z), M(z) on V (x) V (x) F. Built directly from the
+# operator definitions; states are (i, j, m). Applied sparsely as dicts.
+zz = sp.Symbol("z", nonzero=True)
+
+
+MSIGN = [-1]  # M^{10}_{10} = -q k~ ; flipped to +1 only for the negative control
+
+
+def LM_apply(kind, i, j, m):
+    """Return {(a, b, m'): coeff} for L or M acting on v_i (x) v_j (x) |m>."""
+    kq = (-q) ** m if kind == "L" else q ** m          # k or k~ on |m>
+    if (i, j) == (0, 0):
+        return {(0, 0, m): sp.Integer(1)}
+    if (i, j) == (1, 1):
+        return {(1, 1, m): sp.Integer(1)}
+    if (i, j) == (1, 0):
+        # L^{01}_{10} = z a+ ; L^{10}_{10} = q k  (M: -q k~)
+        return {(0, 1, m + 1): zz, (1, 0, m): (q if kind == "L" else MSIGN[0] * q) * kq}
+    # (i, j) == (0, 1): L^{10}_{01} = z^-1 a- ; L^{01}_{01} = k (M: k~)
+    out = {(0, 1, m): kq}
+    if m >= 1:
+        out[(1, 0, m - 1)] = (1 - q ** (2 * m)) / zz
+    return out
+
+
+def apply_op(state_vec, kind, v1, v2, f, zval):
+    """Apply L/M acting on V-slots v1, v2 and Fock slot f of a sparse vector."""
+    out = defaultdict(lambda: sp.Integer(0))
+    for st, c in state_vec.items():
+        st = list(st)
+        for (a, b, m2), w in LM_apply(kind, st[v1], st[v2], st[f]).items():
+            new = st.copy(); new[v1], new[v2], new[f] = a, b, m2
+            out[tuple(new)] += c * w.subs(zz, zval)
+    return {k: sp.expand(v) for k, v in out.items() if sp.expand(v) != 0}
+
+
+# Tetrahedron equation (3.12) on V^4 (x) F^2, slots: 1,2,3,4 = V; 5,6 = F (0-indexed 0..5)
+z1, z2, z3, z4 = sp.symbols("z1:5", nonzero=True)
+
+
+def tetra_ok():
+    ok = True
+    for vs in itertools.product((0, 1), repeat=4):
+        for m5 in (0, 1):
+            for m6 in (0, 1):
+                v0 = {tuple(vs) + (m5, m6): sp.Integer(1)}
+                l = apply_op(v0, "L", 1, 3, 4, z2 / z4)
+                l = apply_op(l, "L", 0, 2, 4, z1 / z3)
+                l = apply_op(l, "M", 2, 3, 5, z3 / z4)
+                l = apply_op(l, "M", 0, 1, 5, z1 / z2)
+                r = apply_op(v0, "M", 0, 1, 5, z1 / z2)
+                r = apply_op(r, "M", 2, 3, 5, z3 / z4)
+                r = apply_op(r, "L", 0, 2, 4, z1 / z3)
+                r = apply_op(r, "L", 1, 3, 4, z2 / z4)
+                keys = set(l) | set(r)
+                ok &= all(sp.simplify(l.get(k, 0) - r.get(k, 0)) == 0 for k in keys)
+    return ok
+
+
+ok = tetra_ok()
+MSIGN[0] = 1
+ok &= not tetra_ok()  # negative control: flipping the sign in M breaks (3.12)
+MSIGN[0] = -1
+report("T4-tr transcription: L, M from (3.2)/(3.5) satisfy the tetrahedron equation (3.12) on V^4 (x) F^2 (Fock inputs <= 1); sign-flip control fails", ok)
+
+# Blocks of L: basis x = (1,0,s-1), y = (0,1,s); column = from-state
+ok_a = ok_b = ok_c = True
+for kind in ("L", "M"):
+    for sblk in range(1, 6):
+        x, y = (1, 0, sblk - 1), (0, 1, sblk)
+        cx, cy = LM_apply(kind, *x), LM_apply(kind, *y)
+        ok_a &= set(cx) <= {x, y} and set(cy) <= {x, y}   # block closure (reading of (3.5))
+        B = sp.Matrix([[cx.get(x, 0), cy.get(x, 0)], [cx.get(y, 0), cy.get(y, 0)]])
+        d0, d1 = sp.expand(B[0, 0]), sp.expand(B[1, 1])
+        ok_a &= sp.simplify(d0 + d1) == 0 and d1 != 0      # diagonal (d, -d), d != 0 for q != 0
+        ok_b &= sp.simplify(B.trace()) == 0 and sp.simplify(B.det() + 1) == 0
+        B0 = B.subs(q, 0)
+        ok_c &= B0[0, 0] == 0 and B0[1, 1] == 0 and B0[0, 1] != 0 and B0[1, 0] != 0
+report("T4a L and M blocks (s = 1..5) close on {(1,0,s-1),(0,1,s)} with diagonal entries (d, -d), d = +-q^s != 0: stochastic in no gauge for real q != 0", ok_a)
+report("T4b every block has trace 0, det -1 for all q (isospectral to the swap)", ok_b)
+report("T4c at q = 0 every block is monomial (zero diagonal): a permutation after the z-gauge", ok_c)
 
 print(f"\n{'ALL PASS' if fails == 0 else str(fails) + ' FAIL'}")
 sys.exit(1 if fails else 0)
