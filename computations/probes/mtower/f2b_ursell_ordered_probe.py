@@ -130,6 +130,37 @@ def main():
     print(f"  braid-relation rewrite s0s1s0 -> s1s0s1 in front: dSum U = {e(rb_['U'] - ra_['U'], 12)}"
           f"   dSum u = {e(rb_['u'] - ra_['u'], 12)}")
 
+    print("\n== 4. The R chart: bonds are single-slot second-moment ratios; no cross pair ==")
+    print("  Sum f(R_k) is piece-local (F3b ITEM 0; F1), so every cross-piece Ursell function of")
+    print("  order >= 2 vanishes identically. Check: the bond piece's R = tau(l^2)/tau(l)^2 of the")
+    print("  bond letter l = c s + d alone (= F6's universal R_{n+1}).")
+    worst = mp.mpf(0)
+    seen = {}
+    for nm, Z, N in B.NUC[2:]:
+        wd = W.word(Z, N, True)
+        R = B.R_factored(wd, 3 * (Z + N))
+        for p in X.pieces(wd):
+            if len(p) == 1:
+                c, d, gg = p[0]
+                r = W.tau_sq(c, d) / W.tau_lin(c, d) ** 2
+                worst = max(worst, abs(r - R[gg + 1]))
+                seen.setdefault(e(d / h, 8), r)
+    print(f"  all bonds, 11 nuclei: max|R_bond - tau(l^2)/tau(l)^2| = {e(worst, 3)}")
+    for k, v in seen.items():
+        print(f"    bond letter s + ({k}) h : R_bond = {e(v, 15)}")
+    print("\n  Two charts, binding per nucleon (free - atom)/A:")
+    print("  nuc  | V-hat chart: Sum U (coef 1)   F1 z^2 Sum u | R chart: Sum f(R_k)   -Sum_bonds g(R_b)/A")
+    for nm, Z, N in B.NUC[2:]:
+        A = Z + N; n = 3 * A
+        ra, rf, _ = rows[nm]
+        wa, wf = W.word(Z, N, True), W.word(Z, N, False)
+        dR = (B.SA(B.R_factored(wf, n)) - B.SA(B.R_factored(wa, n))) / A
+        bonds = mp.fsum(g(W.tau_sq(c, d) / W.tau_lin(c, d) ** 2)
+                        for p in X.pieces(wa) if len(p) == 1 for c, d, _ in p)
+        print(f"  {nm:>4} | {e((rf['U'] - ra['U']) / A, 12):>20} {e(z * z * (rf['u'] - ra['u']) / A, 12):>16} |"
+              f" {e(dR, 12):>18} {e(-bonds / A, 12):>18}")
+    print("  (the R-chart columns agree identically: its binding is a sum of single bond terms)")
+
 
 if __name__ == "__main__":
     main()
