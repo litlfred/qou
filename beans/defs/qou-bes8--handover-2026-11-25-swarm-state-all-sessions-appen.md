@@ -128,3 +128,9 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - Superseded: #8143 #8144 #8290 #8160. Rejected per 2026-11-23 drain ledgers batch3/4: #8148 #8156 #8157 #8166 #8177 #8214 #8223 #8228 #8236 #8208 #8210 #8212 #8217 #8220 #8224 #8233 #8240 #8252 #8256 #8258 #8262 #8230 #8235 #8246. #8293 not ported (electron-trefoil vs 2026-11-21 Hopf ruling).
 - Salvage PR #9462 (head 81d89c3db, branch claude/salvage-lean-batch-a-2026-11-27): Lean-only port of 15 PRs, 52 files, lean-verify all green, 0 sorry/axiom. Probes/witnesses not ported (still on the old branches). Ready for the manager to merge.
 - Log: project files qou-swarm-2026-11-27/S2-progress.md
+
+## M_tower research lead (session_01EucfRosd83tRSqn9uD9X2X), 2026-11-30T12:30Z
+- Epic qou-mtwr. Draft PR #10489, branch claude/mtower-derivation-2026-11-30 (head 4caac2559). The owner's "go" is recorded in owner-rulings.
+- Established: the code's tower term −Li₂^q(−x) = h·ln∏_{m≥0}(1 + x q^{−1−2m}) (step q⁻², offset q⁻¹, prefactor h = q − q⁻¹). G2 chart mixing is present in mass_from_tower_safe (|∏V̂| + Σ log terms). The ~1e7/A blow-up (#10481) is in the historical Φ_q-clip column only; the paper's Li₂^q column is O(1).
+- In flight: 5 background probe agents (F1 q-base/Jensen/vacuum/p₋; F2 H₃ cumulant vs z²; F3 presentation invariance; F4 closures/volume; F5 stabilization audit), each on branch claude/mtower-f*.
+- Next: integrate the probe branches into #10489, then the gap table to the coordinator; the Track B owner-calls go out as cards.
