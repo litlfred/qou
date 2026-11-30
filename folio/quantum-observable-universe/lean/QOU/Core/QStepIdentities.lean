@@ -20,8 +20,8 @@ evaluation layer (an ordered field). No `sorry`, no `Coev`.
 * **The bare energy ratio (P2).** `Δ₋ (Δ₊⁻¹)² = q⁻¹(q − 1)⁻¹` (`dMinus_div_dPlus_sq`), and its bar image
   is `−q³` times it (`bar_energy_ratio`). (The physical reading `E₀ = m_e/(q(q − 1))` is prose only.)
 * **Base-ring constraints (P4, P5).** `[2]` is a unit of every `QouUniversalInput R` (`two_isUnit`),
-  so `τ(P_k) = [k + 1]/[2]^k` is a base-ring element. `[3]` is not: at `(ℤ/13, q = 3)` all of
-  `q, q − 1, q² + 1` are units and `1 + q + q² = 0` (`zmod13_input`, `zmod13_three_zero`), so no
+  so `τ(P_k) = [k + 1]/[2]^k` is a base-ring element. `[3] = q² + 1 + q⁻²` is not: at `(ℤ/13, q = 4)` all of
+  `q, q − 1, q² + 1` are units and `[3] = 0` (`zmod13_input`, `zmod13_three_zero`), so no
   formula uniform in `R` can invert `[k + 1]`. Likewise `(ℤ/7, q = 4)` has `2q − 1 = 0`
   (`zmod7_input`, `zmod7_two_q_sub_one`), so `1/(1 − ℏ_q²) = q²/(2q − 1)` is not a base-ring element.
 * **TL–Bratteli walk (P17).** The balanced `q`-integers `B (n + 2) = [2] B (n + 1) − B n` give
@@ -121,14 +121,17 @@ end Input
 
 /-! ## Countermodels in characteristic `p` (P4, P5) -/
 
-/-- `(ℤ/13, q = 3)`: `q`, `q − 1`, `q² + 1` are units (inverses `9`, `7`, `4`). -/
+/-- `(ℤ/13, q = 4)`: `q`, `q − 1`, `q² + 1` are units (inverses `q⁻¹ = 10`, `9`, `10`). -/
 theorem zmod13_input :
-    (3 : ZMod 13) * 9 = 1 ∧ ((3 : ZMod 13) - 1) * 7 = 1 ∧ ((3 : ZMod 13) ^ 2 + 1) * 4 = 1 := by
+    (4 : ZMod 13) * 10 = 1 ∧ ((4 : ZMod 13) - 1) * 9 = 1 ∧ ((4 : ZMod 13) ^ 2 + 1) * 10 = 1 := by
   decide
 
-/-- At `(ℤ/13, q = 3)`, `1 + q + q² = 0`, so `[3]` has no inverse there. -/
+/-- At `(ℤ/13, q = 4)`, the paper's symmetric `[3] = q² + 1 + q⁻²` vanishes (`q⁻¹ = 10`), as does
+`q²[3] = q⁴ + q² + 1`; so `[3]` has no inverse there. (The non-symmetric `1 + q + q²` divides
+`q⁴ + q² + 1 = (q² + q + 1)(q² − q + 1)`; it vanishes at `q = 3` but not at `q = 4`.) -/
 theorem zmod13_three_zero :
-    (1 + 3 + 3 ^ 2 : ZMod 13) = 0 ∧ ¬ ∃ y : ZMod 13, y * (1 + 3 + 3 ^ 2) = 1 := by
+    (4 ^ 2 + 1 + 10 ^ 2 : ZMod 13) = 0 ∧ (4 ^ 4 + 4 ^ 2 + 1 : ZMod 13) = 0 ∧
+      ¬ ∃ y : ZMod 13, y * (4 ^ 2 + 1 + 10 ^ 2) = 1 := by
   decide
 
 /-- `(ℤ/7, q = 4)`: `q`, `q − 1`, `q² + 1` are units (inverses `2`, `5`, `5`). -/
