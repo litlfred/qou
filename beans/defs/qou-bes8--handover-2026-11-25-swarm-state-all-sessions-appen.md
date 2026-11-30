@@ -178,3 +178,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - 17:55Z qou-e81b: the KMO 3-D L-operator is also stochastic in no gauge (q != 0); PR #10501 head ded02a8ef.
 - 18:00Z qou-ff5v/qou-e81b: item (iv) closed as a negative by the owner; PR #10501 awaiting review.
 - 17:45Z M_tower lead: #10489 (head after 02d23fde0) requested for merge to main (owner). Live children: F2d, F7 (proof blocks), F8, F9, F10, F11, F12. Audit: docs/audits/2026-11-30-mtower-open-questions.md.
+- 17:50Z qou-ff5v, qou-e81b completed; #10501 merged; follow-up #10512 (L-operator results + closing ruling).

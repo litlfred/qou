@@ -2,11 +2,11 @@
 # qou-ff5v
 $schema: bean/1.0.0
 title: 'nu_q B* (iv): multi-species Hecke stochastic lift, 1-D density to vector velocity'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-30T13:30:00Z
-updated_at: 2026-11-30T18:00:00Z
+updated_at: 2026-11-30T17:50:00Z
 parent: qou-qrrb
 ---
 
@@ -25,3 +25,6 @@ Pre-registered S1-S4 (memo §9). Results (§10): affine = ring, q free, no new n
 KMO un-parked and done (child qou-e81b); S4 was done by the parent (#10499 §11). Item (iv): no carrier tried gives a viscosity on u in physical space. PR #10501 head acba33ca2.
 
 ## 18:00Z owner closed item (iv) as a recorded negative ("Close as negative (Recommended)"). Work complete on PR #10501; awaiting owner review and merge (never self-merged). The bean closes on merge.
+
+## 17:50Z completed
+Owner closed item (iv) as a recorded negative ("Close as negative (Rec.)"). PR #10501 merged (9ce2f7ad7, at head 4abb8c7ef). The L-operator results and the closing ruling are in follow-up draft PR #10512 (head 367f549e7). Not pursued: the affine a*1 + b*R / b*L loophole (scope (a)).
