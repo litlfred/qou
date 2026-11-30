@@ -320,7 +320,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/42452b18f2b2bc8bb34553430147e5b0419ec4f6}{\texttt{42452b18f}})}
+\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/b651a0467cbc192927c57ac186c73291fce9dcca}{\texttt{b651a0467}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -339,7 +339,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/42452b18f2b2bc8bb34553430147e5b0419ec4f6}{\texttt{42452b18f}})}
+{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/b651a0467cbc192927c57ac186c73291fce9dcca}{\texttt{b651a0467}})}
 \end{center}
 
 \vspace{0.8em}
@@ -35400,7 +35400,7 @@ At $h = 0$ the two classical counterparts agree by the Rogers–Abel five-term i
 \phantomsection\label{rem:q-rogers-pentagon-archimedean-comparison}\begin{conjecture}[{Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition}]
   \label{conj:pachner-pentagon-borromean}
   \blockannot[spec]{conj:pachner-pentagon-borromean}{BraidKnotOctonion.PachnerPentagonBorromean}{quantum-observable-universe/mass-theory/pachner-pentagon-borromean.md}
-  \uses{prop:pentagon-uv-commutation, prop:q-rogers-pentagon-archimedean, conj:quantum-dilogarithm-stratified, def:quantum-dilogarithm-disambiguation, def:borromean-baryon, prop:atom-knot-exists, prop:reeb-bundle-complement-equals-volume}
+  \uses{conj:pentagon-uv-commutation, prop:q-rogers-pentagon-archimedean, conj:quantum-dilogarithm-stratified, def:quantum-dilogarithm-disambiguation, def:borromean-baryon, prop:atom-knot-exists, prop:reeb-bundle-complement-equals-volume}
 \emph{The Pachner $2$–$3$ move on the ideal-tetrahedron decomposition of the Borromean complement realises the Pentagon identity for $\Phi_q$ at the state-sum level. The $-3/4$ coefficient of the Markov trace matches the difference between the 2-octahedron and 8-tetrahedron decompositions.}
 
 The Borromean complement is the union of two regular ideal octahedra \cite{adams1985hyperbolic}, and splitting each octahedron into four ideal tetrahedra around a diagonal gives an 8-tetrahedron decomposition. State sums are compared across triangulations through Pachner moves \cite{pachner1991}, and invariance under the 2–3 move requires $\Phi_q$ to satisfy the Pentagon identity. The conjecture identifies the $h^4 = -3/4$ coefficient categorically with the state-sum evaluation of this 8-tetrahedron network.
@@ -35471,7 +35471,7 @@ Let $\beta \in B_n$ be a braid. For each subset $S \subseteq \{0, \dots, n-2\}$,
   \blockannot[compiled]{prop:phi-q-tower-algebraic-stratification}{QOU.BraidKnot.phi_q_tower_algebraic_stratification_of_regrouping}{quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification.md}
   \uses{def:phi-q-piece, rem:mass-endomorphism-jet-tower, prop:gb-spectral-sequence}
 \textbf{Proposition (algebraic stratification of the dilogarithm tower).}
-\emph{Let $\beta \in B_n$ be a braid, and assume pentagon ascension in the following form (\hyperref[rem:mass-endomorphism-jet-tower]{jet-tower remark} §"Pentagon ascension"). The sum of the strata with $\vert S\vert  \geq 3$ equals a correction $\delta_S$ on the strata with $\vert S\vert  \leq 2$, plus a residual lying in the submodule $J_{n+1}$ of contributions at jet level $n+1$. Then, modulo $J_{n+1}$, the tower of the \hyperref[prop:mass-endomorphism-tower]{mass endomorphism tower}, resummed through the symmetric $q$-dilogarithm $\mathrm{Li}_2^q(x) =\allowbreak{} \sum_{m \geq 1} x^m/(m\,[m]_q)$, admits a purely algebraic stratification by $\vert S\vert $, with each summand below read as corrected by $\delta_S$:}
+\emph{Let $\beta \in B_n$ be a braid, and assume pentagon ascension in the following form (\hyperref[rem:mass-endomorphism-jet-tower]{jet-tower remark} §"Pentagon ascension"). The sum of the strata with $\vert S\vert  \geq 3$ equals a correction $\delta_S$ on the strata with $\vert S\vert  \leq 2$, plus a residual lying in the submodule $J_{n+1}$ of contributions at jet level $n+1$. Then, modulo $J_{n+1}$, the tower of the \hyperref[conj:mass-endomorphism-tower]{mass endomorphism tower}, resummed through the symmetric $q$-dilogarithm $\mathrm{Li}_2^q(x) =\allowbreak{} \sum_{m \geq 1} x^m/(m\,[m]_q)$, admits a purely algebraic stratification by $\vert S\vert $, with each summand below read as corrected by $\delta_S$:}
 
 \[
   \mathfrak{m}(\varrho)
@@ -35490,9 +35490,9 @@ If every stratum with $\vert S\vert  \geq 3$ is zero, one can take $\delta = 0$ 
 The algebraic stratification operates strictly pre-$\tau$. It decomposes the mass endomorphism using only discrete categorical data, isolating the structural descent without invoking any hyperbolic or continuous geometry.
 \end{proposition}
 
-\begin{proposition}[{Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\mathrm{Li}_2^q$): the mass formula is positive under a genuine norm and bounded dilogarithm}]
-  \label{prop:mass-endomorphism-tower}
-  \blockannot[compiled]{prop:mass-endomorphism-tower}{QOU.MassEndomorphism.mass_endomorphism_positive}{quantum-observable-universe/mass-theory/mass-endomorphism-tower.md}
+\begin{conjecture}[{Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\mathrm{Li}_2^q$): a conjectured mass formula, positive under a genuine norm and bounded dilogarithm}]
+  \label{conj:mass-endomorphism-tower}
+  \blockannot[spec]{conj:mass-endomorphism-tower}{QOU.MassEndomorphism.MassEndomorphismTowerConj}{quantum-observable-universe/mass-theory/mass-endomorphism-tower.md}
   \uses{rem:photon-channel-wedderburn-chain, def:quantum-bloch-group, rem:mass-endomorphism-jet-tower, cor:quantum-dilogarithm}
 \emph{The mass of a vortex $\varrho$ with braid representative $\beta \in B_n$ and $n - 1$ generators evaluates as:}
 
@@ -35511,100 +35511,14 @@ The algebraic stratification operates strictly pre-$\tau$. It decomposes the mas
 
 \emph{where $z = q^{3}/(q^{2}+1)$ is the Markov parameter and $\mathrm{Li}_2^q$ is the symmetric q-dilogarithm $\mathrm{Li}_2^q(z) =\allowbreak{} \sum_{n \geq 1} z^n / (n \cdot [n]_q)$.}
 
-The three sums isolate the three types of blow-up centers in the \refterm{brane} tower. The descended term is the base-level regular-representation trace. The single-generator blow-ups and the pair blow-ups apply the $\mathrm{Li}_2^q$ functional across the generator loci. The weight $z^2$ for pairs strictly follows from the Markov-trace factorization.
+The three sums isolate the three types of blow-up centers in the \refterm{brane} tower. The descended term is the base-level regular-representation trace. The single-generator blow-ups and the pair blow-ups apply the $\mathrm{Li}_2^q$ functional across the generator loci. In the grouped Markov trace the pair weight $z^2$ is the disconnected moment; the connected pair term enters with coefficient $1$.
+
+This formula is a model on the per-generator presentation. It is not derived from \hyperref[def:mass-identity]{the mass identity}, and it is not invariant under conjugation or the Markov moves. What the Markov tower does derive, and what remains open, is set out in a later section of this chapter.
 
 The comparison at $q_0$ behind the choice of $\mathrm{Li}_2^q$ over the Faddeev $\Phi_q$ form is recorded in \hyperref[rem:mass-endomorphism-tower-phi-q-history]{this remark}.
-\end{proposition}
+\end{conjecture}
 
-\phantomsection\label{rem:mass-endomorphism-tower-phi-q-history}\begin{proof}[{Proof of Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\mathrm{Li}_2^q$)}]
-  \label{prf:mass-endomorphism-tower}
-  \blockannot[drafted]{prf:mass-endomorphism-tower}{}{quantum-observable-universe/mass-theory/mass-endomorphism-tower-proof.md}
-  \uses{prop:mass-endomorphism-tower}
-\textbf{Proof sketch.} The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
-(\hyperref[def:hecke-mass-element]{Hecke mass element}) decomposes via the
-\refterm{descent} involution into descended and transient contributions.  The
-transient trace localises to blow-up centres $p$ in the \refterm{brane} tower
-(\hyperref[conj:topological-mass]{topological decomposition}); integrating the
-$q$-deformed expansion flow $\ln_q(1+t)/t$ along the radial
-coordinate of the Briggs--Klein chart
-(\hyperref[def:briggs-klein-chart]{Briggs--Klein chart}) over each resolved
-defect $E_i \cong \mathbb{P}^1(\mathbb{C})$ yields the symmetric
-q-dilogarithm:
-
-\[
-  \int_0^{V} \frac{\ln_q(1+t)}{t}\,dt
-  \;=\; -\mathrm{Li}_2^q(-V),
-  \qquad
-  \mathrm{Li}_2^q(z) := \sum_{n \geq 1} \frac{z^n}{n \cdot [n]_q},
-\]
-
-\emph{where $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ is the symmetric
-q-integer.}
-
-\emph{Subproof.}  The q-deformed natural log has Taylor series
-$\ln_q(1-\allowbreak{}z) =\allowbreak{} -\sum_{n\geq 1} z^n/[n]_q$ ([definition of q-log]).
-Termwise differentiation of $\mathrm{Li}_2^q$ gives*
-
-\[
-  \frac{d}{dz}\mathrm{Li}_2^q(z)
-  = \sum_{n \geq 1} \frac{z^{n-1}}{[n]_q}
-  = -\frac{\ln_q(1-z)}{z}.
-\]
-
-\emph{Integrating from $0$ to $z$ (with $\mathrm{Li}_2^q(0) = 0$):
-$\mathrm{Li}_2^q(z) =\allowbreak{} -\int_0^z (\ln_q(1-\allowbreak{}u)/u)\,du$.  Substituting
-$u = -t$, $z = -V$:}
-
-\[
-  \mathrm{Li}_2^q(-V)
-  = -\int_0^{-V}\!\frac{\ln_q(1-u)}{u}du
-  = -\int_0^{V}\!\frac{\ln_q(1+t)}{t}dt
-\]
-
-\emph{so $\int_0^V (\ln_q(1+\allowbreak{}t)/t)\,dt =\allowbreak{} -\mathrm{Li}_2^q(-V)$.  $\square_{\text{sub}}$}
-
-\emph{The integral is not the compact quantum dilogarithm
-$\Phi_q(V) =\allowbreak{} \prod_{k\geq 1}(1 -\allowbreak{} q^{-k}V)^{-1}$, whose logarithm uses
-asymmetric q-integers $(q^n - 1)$.  Both $\mathrm{Li}_2^q$ and
-$\log\Phi_q$ are q-deformations of the classical dilogarithm, but they
-use different q-integer conventions; the Hecke setting requires the
-symmetric form $[n]_q$, so $\mathrm{Li}_2^q$ is the correct
-identification.}
-
-The NF basis of $H_n(R, q)$ decomposes by generator content.  Each
-subset $S \subseteq \{0,\dots,n-2\}$ contributes a blow-up centre
-with spectral coordinate $\prod_{i\in S}\hat{V}_i$ and Markov
-weight $z^{\vert S\vert }$; triples and higher generator subsets are not
-independent at level $n$ (they ascend to jet level $n+1$ via the
-pentagon closure of $\Phi_q$, see
-\hyperref[def:quantum-bloch-group]{quantum Bloch group}).  The independent
-order-1 and order-2 subsets enumerate exactly the singleton and
-pair sums above.
-
-For the adjacent pair $\{i, i+1\}$ the NF elements
-$\sigma_i\sigma_{i+1}$ and $\sigma_{i+1}\sigma_i$ share the same
-spectral support $\hat{V}_i\hat{V}_{i+1}$ (the same blow-up centre,
-distinct elements of $H_n(R, q)$ modulo Yang--Baxter); their combined
-weight is $z^2$, not $2z^2$.  For a non-adjacent pair
-$\{i, j\}$ with $\lvert i-j\rvert\geq 2$ far-commutativity gives
-$\sigma_i\sigma_j = \sigma_j\sigma_i$ and
-$\mathrm{tr}_M(\sigma_i\sigma_j) =\allowbreak{} z \cdot z =\allowbreak{} z^2$ — a single NF
-element supporting a single blow-up centre.  In every case the
-combined pair weight is $z^2$.  Summing over all pairs $i<j$ gives
-the claimed quadratic term.
-
-The element $\sigma_0\sigma_1\sigma_0$ is not an independent blow-up
-centre: it decomposes as $\sigma_1\sigma_0\sigma_1$ via Yang--Baxter,
-the same transient support as the adjacent pair.  Higher-order
-subsets of size $\geq 3$ are similarly subsumed — not into level-$n$
-singletons and pairs, but into the level-$(n{+}1)$ jet contribution
-via the pentagon identity of the quantum dilogarithm (for the
-explicit ascension see \hyperref[rem:mass-endomorphism-jet-tower]{jet-tower reformulation}).
-
-Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs the localisation of the transient trace to blow-up centres, which is the content of the open \hyperref[conj:topological-mass]{topological decomposition}, and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on that conjecture.
-\end{proof}
-
-\phantomsection\label{rem:mass-tower-exact-chain-trace}\begin{proof}[{Proof of Convergence of the quantum dilogarithm $\Phi_q$ on $\lvert z\rvert < q$}]
+\phantomsection\label{rem:mass-endomorphism-tower-phi-q-history}\phantomsection\label{rem:mass-endomorphism-tower-sketch}\phantomsection\label{rem:mass-tower-exact-chain-trace}\begin{proof}[{Proof of Convergence of the quantum dilogarithm $\Phi_q$ on $\lvert z\rvert < q$}]
   \label{prf:quantum-dilog-convergence}
   \blockannot[drafted]{prf:quantum-dilog-convergence}{}{quantum-observable-universe/mass-theory/quantum-dilog-convergence-proof.md}
   \uses{prop:quantum-dilog-convergence}
@@ -35630,7 +35544,7 @@ target.}
 $\Phi_q(\lvert\hat V_i\rvert)$ uniformly as $\lvert\hat V_i\rvert \to 1$. At the
 physical brane-tower argument $z_i =\allowbreak{} \lvert\hat V_i^{\mathrm{full}}\rvert \in [0.85, 1)$ the product is convergent but enormous
 ($\Phi_q(0.989) \approx\allowbreak{} 6.7 \times 10^5$), which is why the canonical
-mass tower \hyperref[prop:mass-endomorphism-tower]{mass-endomorphism tower}
+mass tower \hyperref[conj:mass-endomorphism-tower]{mass-endomorphism tower}
 evaluates the bounded symmetric form $-\mathrm{Li}_2^q(-\lvert\hat
 V_i\rvert)$ rather than $\Phi_q$. The proposition closes the analytic
 existence question, not the regularization question.}
@@ -36191,7 +36105,194 @@ At $q=1$, $[A]_q = A$ and the correction vanishes, recovering the classical law.
 This correction eliminates the residual error for symmetric \refterm{isotope-knot}{isotopes}, improving accuracy by a factor of 100. It fails for asymmetric isotopes like ${}^{3}$H and ${}^{3}$He. The exchange-symmetric fluid cannot absorb the Coulomb asymmetry.
 \end{conjecture}
 
-\section{Mass–Volume Factorisation and the Crossing-Graded Expansion}
+\section{The Mass Tower from the Markov Tower: What Is Proved and What Is Open}
+\label{sec:mtower-derivation-status}
+\sectionannot{sec:mtower-derivation-status}
+\begin{definition}[{The Markov-tower slot ratios $R_k$ and the pairing fidelity $Z$}]
+  \label{def:mtower-slot-ratio}
+  \blockannot[compiled]{def:mtower-slot-ratio}{QOU.MTowerF3e.MarkovTower.ratio}{quantum-observable-universe/mass-theory/mtower-slot-ratio.md}
+  \uses{rem:markov-trace-inductive-limit, def:mass-identity}
+\emph{Let $A$ be a real $*$-algebra with a trace $\tau$, $\tau(1)=1$, and a tower of subalgebras $\mathbb{R} =\allowbreak{} S_0 \subseteq S_1 \subseteq \dots \subseteq S_n =\allowbreak{} A$ with trace-preserving, $*$-preserving conditional expectations $E_k \colon A \to S_k$ that are $S_k$-bimodule maps. Write $\langle x, y\rangle =\allowbreak{} \tau(x^\dagger y)$ and $N(x) = \langle x, x\rangle$. For $x \in A$ with $N(E_k x) \neq 0$, the} slot ratio \emph{is}
+
+\[
+  R_k(x) = \frac{N(E_{k+1}x)}{N(E_k x)}, \qquad 0 \le k < n,
+\]
+
+\emph{and the} pairing fidelity \emph{of $x$ is $Z(x) =\allowbreak{} \prod_{k=0}^{n-1} R_k(x)^{-1}$.}
+
+For a braid word $x \in H_n$ with the Jones conditional expectations of the Hecke–Markov tower (\hyperref[rem:markov-trace-inductive-limit]{this remark}), $E_k$ forgets the strands above $k$, so $R_k$ measures how much of $x$ is seen for the first time at level $k+1$. Since $S_0 = \mathbb{R}$, $E_0 x = \tau(x)\,1$.
+\end{definition}
+
+\begin{proposition}[{Telescoping, piece locality and the sign of the slot ratios}]
+  \label{prop:mtower-pairing-telescope}
+  \blockannot[compiled]{prop:mtower-pairing-telescope}{QOU.MTowerF3e.MarkovTower.Z_eq}{quantum-observable-universe/mass-theory/mtower-pairing-telescope.md}
+  \uses{def:mtower-slot-ratio}
+\emph{In the setting of \hyperref[def:mtower-slot-ratio]{the slot-ratio definition}:}
+
+\begin{enumerate}
+  \item \emph{(Telescoping.) If $N(E_k x) \ne 0$ for $k \le n$, then $\prod_{k<n} R_k(x) = N(x)/\tau(x)^2$, so}
+\end{enumerate}
+
+\[
+  Z(x) = \frac{\tau(x)^2}{\tau(x^\dagger x)} .
+\]
+
+\begin{enumerate}
+  \item \emph{(Angle.) If the trace form is nondegenerate on $S_k$, then $R_k(x)^{-1} = \cos^2\theta_k$, where $\cos\theta_k =\allowbreak{} \langle E_k x, E_{k+1}x\rangle / \sqrt{N(E_{k} x)\,N(E_{k+1}x)}$.}
+  \item \emph{(Piece locality.) If $a \in S_m$ and $b$ lies in a $*$-closed subalgebra $B$ on which $\tau$ factorises against $S_m$ and which the $E_k$ ($k \ge m$) map into itself, with $\tau(b) \ne 0 \ne N(a)$, then $R_k(ab) = R_k(a)\,R_k(b)$ for every $k$, and $Z(ab) = Z(a)\,Z(b)$.}
+  \item \emph{(Sign.) If the trace form is positive definite, $\langle\cdot,\cdot\rangle$ is an inner product and $E_k$ the orthogonal projection onto $S_k$; then $R_k(x) \ge 1$. Hence, for every monotone $g$, replacing a ratio $R \ge 1$ by $1$ can only lower $\sum_k g(R_k)$: a binding defined as $\sum g(R_k^{\mathrm{free}}) -\allowbreak{} \sum g(R_k^{\mathrm{bound}})$ under the upward reading is $\le 0$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of the telescoping, locality and sign properties}]
+  \label{prf:mtower-pairing-telescope}
+  \blockannot[drafted]{prf:mtower-pairing-telescope}{}{quantum-observable-universe/mass-theory/mtower-pairing-telescope-proof.md}
+  \uses{prop:mtower-pairing-telescope}
+(1) The product telescopes to $N(E_n x)/N(E_0 x)$; $E_n x = x$ and $E_0 x = \tau(x)1$, so $N(E_0 x) = \tau(x)^2$. (2) Because $E_k$ is the orthogonal projection for $\langle\cdot,\cdot\rangle$ onto $S_k$, $\langle E_k x, E_{k+1}x\rangle =\allowbreak{} N(E_k x)$, and the formula follows by dividing. (3) $E_k$ is $S_m$-linear on the left for $k \ge m$ and $B$-linear for $k < m$; the trace factorises across the cut, so $N$ of each truncation is a product and the ratios split. (4) For an inner product, $E_k = E_k E_{k+1}$ is an orthogonal projection of $E_{k+1}x$, hence $N(E_k x) \le N(E_{k+1} x)$.
+\end{proof}
+
+\begin{proposition}[{The $q$-base expansion of $\mathrm{Li}_2^q$, the radial weights and the convention-D Markov parameter}]
+  \label{prop:mtower-q-base}
+  \blockannot[compiled]{prop:mtower-q-base}{QOU.BraidKnot.QDilogCoeffHasSum.hasSum_coeff}{quantum-observable-universe/mass-theory/mtower-q-base.md}
+  \uses{cor:quantum-dilogarithm}
+\emph{Let $q > 1$, $h = q - q^{-1}$ and $[n]_q = (q^n - q^{-n})/(q - q^{-1})$.}
+
+\begin{enumerate}
+  \item \emph{For $n \ge 1$,}
+\end{enumerate}
+
+\[
+  \frac{1}{n\,[n]_q} = \frac{h}{n}\sum_{m \ge 0} q^{-(2m+1)n}.
+\]
+
+\begin{enumerate}
+  \item \emph{The radial weights $q^{-(2m+1)}$, $m \ge 0$, sum to $1/h$.}
+  \item \emph{The convention-D Markov parameter satisfies $z = q - 1/[2]_q = q^3/(q^2+1)$.}
+\end{enumerate}
+
+Summing (1) over $n$ first gives the product form
+
+\[
+  -\mathrm{Li}_2^q(-x) = h \sum_{m \ge 0} \ln\bigl(1 + x\,q^{-(2m+1)}\bigr),
+\]
+so $-\mathrm{Li}_2^q(-x)$ is $h$ times the logarithm of a $q$-exponential. By (2), $h$ is the reciprocal of the total radial weight. The value of $z$ in (3) is the point where the Markov weights are the $U_q(\mathfrak{sl}_2)$ quantum dimensions (quantum Schur–Weyl duality \cite{jimbo1986}).
+\end{proposition}
+
+\begin{proof}[{Proof of the $q$-base expansion}]
+  \label{prf:mtower-q-base}
+  \blockannot[drafted]{prf:mtower-q-base}{}{quantum-observable-universe/mass-theory/mtower-q-base-proof.md}
+  \uses{prop:mtower-q-base}
+(1) $1/[n]_q =\allowbreak{} (q -\allowbreak{} q^{-1})\,q^{-n}/(1 -\allowbreak{} q^{-2n})$, a geometric series in $q^{-2n} < 1$. (2) $\sum_m q^{-(2m+1)} =\allowbreak{} q^{-1}/(1 -\allowbreak{} q^{-2}) =\allowbreak{} 1/(q -\allowbreak{} q^{-1})$. (3) $q - q/(q^2+1) = q^3/(q^2+1)$.
+\end{proof}
+
+\begin{proposition}[{The tower term as a symmetric Jackson integral and a Verma-module trace-log}]
+  \label{prop:mtower-radial-trace-log}
+  \blockannot[compiled]{prop:mtower-radial-trace-log}{QOU.MTowerF10.towerSum_symm_qdiff}{quantum-observable-universe/mass-theory/mtower-radial-trace-log.md}
+  \uses{prop:mtower-q-base, def:mass-identity}
+\emph{Let $q > 1$, $h = q - q^{-1}$, $[n]_q$ the symmetric $q$-integer, and $F(x) =\allowbreak{} h\sum_{m \ge 0}\ln(1 +\allowbreak{} x\,q^{-(2m+1)}) =\allowbreak{} -\mathrm{Li}_2^q(-x)$ (\hyperref[prop:mtower-q-base]{the $q$-base proposition}).}
+
+\begin{enumerate}
+  \item \emph{(Symmetric Jackson integral.) For $x \ge 0$, $F(x) =\allowbreak{} h\sum_{m\ge 0}\ln(1 +\allowbreak{} x\,q^{-(2m+1)})$ solves the symmetric $q$-difference equation}
+\end{enumerate}
+
+\[
+  F(qx) - F(x/q) = h\,\ln(1+x), \qquad F(0) = 0,
+\]
+
+\emph{so $F$ is the symmetric Jackson integral of $\ln(1+t)/t$. A solution continuous at $0$ is unique, and its power-series coefficients are forced to be $(-1)^{n+1}/(n\,[n]_q)$.}
+2. \emph{(Nodes and weight.) The node $q^{-(2m+1)}$ is the geometric midpoint of the Jackson cell $[q^{-2m-2}, q^{-2m}]$, and (cell width)/(node) $= h$. The exponent $-1$ of the offset is the fixed point of the shifted Weyl action $\lambda \mapsto -\lambda - 2$ of $\mathfrak{sl}_2$, that is $-\rho$.}
+
+\begin{enumerate}
+  \item \emph{(Verma trace-log.) Let $K$ act on the weight spaces $m = 0, 1, 2, \dots$ of the Verma module $M(-\rho)$ of $U_q(\mathfrak{sl}_2)$ by $q^{-(2m+1)}$. Then}
+\end{enumerate}
+
+\[
+  F(x) = \frac{\mathrm{Tr}_{M(-\rho)}\ln(1 + xK)}{\mathrm{Tr}_{M(-\rho)}K}, \qquad h = \frac{1}{\mathrm{Tr}_{M(-\rho)}K}.
+\]
+
+\begin{enumerate}
+  \item \emph{(Selection by bar covariance.) On the Verma module $M(\lambda)$, with $K$-weights $q^{\lambda - 2m}$, the $K$-normalised log-determinant has coefficients $q^{(n-1)(\lambda+1)}/(n\,[n]_q)$. These are invariant under $q \mapsto q^{-1}$ if and only if $\lambda = -1 = -\rho$. A framing prefactor $(1+q^2)^n q^{an+bw}$ is invariant under both Markov stabilisations at $z = q^3/(q^2+1)$ if and only if $a = -1$, $b = -2$, which is the framing $q^{-n-2w}$ of \hyperref[def:mass-identity]{the mass identity}; its per-strand factor $(1+q^2)q^{a}$ is bar invariant if and only if $a = -1$.}
+\end{enumerate}
+
+Items (1)–(4) are identities. What they show about the mass tower is conditional on one premise.
+
+\textbf{Premise P (bar covariance).} The tower functional is covariant under the bar involution $q \mapsto q^{-1}$.
+
+The mass identity is bar covariant at the Markov parameter $z = q^3/(q^2+1)$: $\overline{z} = z - h$ is exactly the Markov step for $\sigma^{-1} = \sigma - h$, so $\tau(\bar x) = \overline{\tau(x)}$. This is checked on every basis element of $H_3$ and $H_4$. Granting P, item (4) selects $\lambda = -\rho$ and the symmetric $q$-integer. The framing that P forces is the same one Markov stabilisation forces, so the two are a single principle. Then items (1)–(3) identify the tower term with $F = -\mathrm{Li}_2^q(-\,\cdot\,)$. One further step is assumed, not derived: that the radial factor is a $K$-normalised log-determinant over a Verma module at all.
+
+The $q$-difference equation of item (1) is a known identity. With $s = q^{-1}$, $\prod_m(1 + x\,q^{-(2m+1)})$ is the inverse of Fock and Goncharov's quantum dilogarithm $\Psi_s(x)$, and (1) is their functional equation $\Psi_s(s^2x) = (1 + sx)\,\Psi_s(x)$. The proof here is independent of theirs. They normalise by $\ln q^2$ (the classical limit), whereas the tower uses $h = q - q^{-1}$.
+
+The identification is with the \emph{symmetric} Jackson integral. Two other readings are refuted. The Woronowicz Haar state of $SU_q(2)$ has coefficients $q^j/(j\,[j+1]_q) \ne 1/(j\,[j]_q)$, so it gives a different functional. The plain (non-symmetric) Jackson integral gives $q^{-1}F(qx)$. The quantum pentagon identity cannot be applied to adjacent Hecke letters either: the trivial character $\sigma_i \mapsto q$ forces any $q$-Weyl relation $X_1X_0 = r\,X_0X_1$ between them to have $r = 1$.
+\end{proposition}
+
+\begin{proof}[{Proof of the symmetric Jackson and Verma trace-log identities}]
+  \label{prf:mtower-radial-trace-log}
+  \blockannot[drafted]{prf:mtower-radial-trace-log}{}{quantum-observable-universe/mass-theory/mtower-radial-trace-log-proof.md}
+  \uses{prop:mtower-radial-trace-log}
+(1) Substituting $qx$ and $x/q$ shifts the index $m$ by one, and the sum telescopes to its first term $h\ln(1+x)$. If $G$ is the difference of two solutions, then $G(qx) = G(x/q)$, so $G(x) = G(x q^{-2n}) \to G(0) = 0$. Comparing coefficients gives $a_n(q^n - q^{-n}) = h\,c_n$. (2) $(q^{-2m} -\allowbreak{} q^{-2m-2})/q^{-2m-1} =\allowbreak{} q -\allowbreak{} q^{-1}$, and $-\lambda-2 = \lambda$ iff $\lambda = -1$. (3) $\mathrm{Tr}\,K =\allowbreak{} \sum_m q^{-(2m+1)} =\allowbreak{} 1/h$ (\hyperref[prop:mtower-q-base]{the $q$-base proposition}, item 2), and $\mathrm{Tr}\ln(1+xK)$ is the sum defining $F/h$.
+\end{proof}
+
+\begin{conjecture}[{Premise P: the tower functional is bar covariant and has Verma log-determinant form}]
+  \label{conj:mtower-verma-origin}
+  \blockannot[drafted]{conj:mtower-verma-origin}{}{quantum-observable-universe/mass-theory/mtower-verma-origin.md}
+  \uses{prop:mtower-radial-trace-log, def:mass-identity}
+\emph{The tower functional of \hyperref[def:mass-identity]{the mass identity} satisfies premise P of \hyperref[prop:mtower-radial-trace-log]{the radial trace-log proposition}: it is covariant under $q \mapsto q^{-1}$. Its radial factor is the $K$-normalised log-determinant over a Verma module of $U_q(\mathfrak{sl}_2)$, with $K$ acting on the one-strand framings $w = m$ by the framing factor $q^{-n-2w}$ at $n = 1$.}
+
+Granting this, the radial trace-log proposition shows that the module is $M(-\rho)$ and the tower term is $-\mathrm{Li}_2^q(-\,\cdot\,)$. The mass identity itself is bar covariant at the convention-D Markov parameter. What is open is that its tower functional inherits this covariance, and that the radial factor has log-determinant form. The radial levels cannot come from the strand tower: a linear functional of $\prod_i(1 + t_i e)$, with $e$ idempotent, is affine in $\prod_i(1 + t_i) - 1$, so no single Frobenius pairing of the tower produces the product (refuted).
+\end{conjecture}
+
+\begin{proposition}[{Markov moves on the slot ratios, the two-slot cumulant and the Ursell regrouping}]
+  \label{prop:mtower-markov-moves}
+  \blockannot[compiled]{prop:mtower-markov-moves}{QOU.SchurWeyl.MTowerF6.ratio_pos}{quantum-observable-universe/mass-theory/mtower-markov-moves.md}
+  \uses{def:mtower-slot-ratio}
+\emph{At convention D, $z = q^3/(q^2+1)$, $\bar z = 1/(q(q^2+1))$, $h = q - q^{-1}$:}
+
+\begin{enumerate}
+  \item \emph{(Markov moves.) Let the star fix the generators. The move $x \mapsto x\sigma_n^{\pm 1}$, $x \in H_n$, leaves the slot ratios of $x$ unchanged and appends the ratio}
+\end{enumerate}
+
+\[
+  R_+ = \frac{1 + hz}{z^2} = [4]_q\,q^{-3}, \qquad R_- = \frac{1 - h\bar z}{\bar z^2} = [4]_q\,q^{3},
+\]
+
+\emph{independent of $x$. $R_+$ equals the ring mass $[4]_q/q^3$ of the electron, $R_+R_- = [4]_q^2$, and $R_\pm/[4]_q$ are mutually inverse, so every $g$ with $g(t) = g(1/t)$ gives the two moves the same appended term.}
+2. \emph{(Two-slot cumulant.) On $H_3$ with the Markov weights, $\tau\bigl((a +\allowbreak{} b\,t_0)(c +\allowbreak{} d\,t_1)\bigr) =\allowbreak{} \tau(a +\allowbreak{} b\,t_0)\,\tau(c +\allowbreak{} d\,t_1)$: the grouped two-slot cumulant vanishes identically.}
+3. \emph{(Ursell regrouping.) For a list $V_1, \dots, V_N$ and any $g$, $\sum_{i<j} g(V_iV_j) =\allowbreak{} (N-\allowbreak{}1)\sum_i g(V_i) +\allowbreak{} \sum_{i<j} u_{ij}$ with $u_{ij} =\allowbreak{} g(V_iV_j) -\allowbreak{} g(V_i) -\allowbreak{} g(V_j)$. The connected tower functional is unchanged by a slot of value $1$, and the binding (difference of two towers of equal length) does not depend on a constant shift of $g$. In the Möbius (Ursell) expansion of any set function on a pair, the pair term enters with coefficient $1$.}
+
+\textbf{What fails.} The following were tested against these moves and conjugation and fail; each failure is a counterexample, recorded as refuted. The slot sum $\sum_k[D(R_k/[4]_q) - D(q^3)]$, $D(t) = f(t) + f(1/t)$, is invariant under both moves by (1) but not under conjugation: across the 11 cut points of the closed proton braid it spreads by $0.104$. Spectral class functions $\tau(F(x))$ are conjugation-invariant but fail the Markov moves, because $\tau((x\sigma)^2)/\tau(x^2)$ is not universal; in the cases tested, only the linear trace satisfies both. The per-generator grouping $\hat V_i$ used in \hyperref[conj:mass-endomorphism-tower]{the mass endomorphism tower} is not conjugation-invariant. By (2), the weight $z^2$ there is the disconnected moment of the grouped pair, not a connected term.
+\end{proposition}
+
+\begin{proof}[{Proof of the Markov-move, cumulant and Ursell statements}]
+  \label{prf:mtower-markov-moves}
+  \blockannot[drafted]{prf:mtower-markov-moves}{}{quantum-observable-universe/mass-theory/mtower-markov-moves-proof.md}
+  \uses{prop:mtower-markov-moves}
+(1) Premises: $x \in H_n$; the star fixes the generators, $\sigma_i^\dagger = \sigma_i$; the quadratic relation $\sigma^2 = 1 + h\sigma$; and the Markov property $E_n(a\,\sigma_n) = z\,a$ for $a \in H_n$. For the positive move, $E_n(x\sigma_n) = z\,x$, so $N(E_n(x\sigma_n)) = z^2 N(x)$. Also $N(x\sigma_n) =\allowbreak{} \tau(\sigma_n x^\dagger x \sigma_n) =\allowbreak{} \tau(x^\dagger x\,\sigma_n^2) =\allowbreak{} \tau(x^\dagger x) +\allowbreak{} h\,\tau(x^\dagger x\,\sigma_n) =\allowbreak{} (1 +\allowbreak{} hz)\,N(x)$, by traciality, the quadratic relation and the Markov property. So the appended ratio is $(1+hz)/z^2$. For $k < n$, $E_k(x\sigma_n) =\allowbreak{} E_k E_n(x\sigma_n) =\allowbreak{} z\,E_k x$, so the earlier ratios are unchanged (the factor $z^2$ cancels). For the negative move, $\sigma_n^{-1} = \sigma_n - h$ gives $E_n(a\,\sigma_n^{-1}) = \bar z\,a$ with $\bar z = z - h = 1/(q(q^2+1))$, and $\sigma_n^{-2} =\allowbreak{} 1 -\allowbreak{} h\,\sigma_n^{-1}$; the same steps give the ratio $(1 - h\bar z)/\bar z^2$. The closed forms $[4]_q q^{\mp 3}$ and the remaining identities are field identities in $\mathbb{Q}(q)$. (2) Bilinearity of $\tau$ and $\tau(t_1) = z$ at the Markov weights. (3) Expanding $u_{ij}$ and counting each $i$ in $N-1$ pairs.
+\end{proof}
+
+\begin{proposition}[{The framed colour tower: the ribbon bond lemma at colour one}]
+  \label{prop:mtower-framed-colour-tower}
+  \blockannot[compiled]{prop:mtower-framed-colour-tower}{QOU.SchurWeyl.MTowerF6b.ribbon_bond_colour_one}{quantum-observable-universe/mass-theory/mtower-framed-colour-tower.md}
+  \uses{def:mtower-slot-ratio, rem:colour-tower-ladder}
+\emph{Let $J^{\mathrm{fr}}_k(x) =\allowbreak{} [2]_q^{\,k\,n}\,W_k(x)$ be the blackboard-framed spin-$k/2$ quantum trace of the closure of $x \in B_n$ at convention D \cite{reshetikhin-turaev1990}, and let $\theta_k = q^{k(k+1)}$. At colour $k = 1$: if $X$ lies below a cut, the bond letter $l = a\,s + b\,s'$ (with $\tau(s) = z$, $\tau(s') = \bar z$) times the upper piece $Y$ lies above it, and the trace factorises across the cut, then}
+
+\[
+  J^{\mathrm{fr}}_1(X\,l\,Y) = J^{\mathrm{fr}}_1(X)\,J^{\mathrm{fr}}_1(Y)\,\frac{\beta_1}{[2]_q},
+  \qquad \beta_1 = a\,q^{2} + b\,q^{-2} = a\,\theta_1 + b\,\theta_1^{-1}.
+\]
+
+\emph{For $q^4 \neq 1$, the letters $\sigma$ ($a=1, b=0$) and $\sigma^{-1}$ ($a=0, b=1$) give different weights.}
+
+So the framed traces distinguish the single-crossing letters $\sigma$, $\sigma^{-1}$ and their average. These letters were superseded as nuclear bond words on 2026-11-21, so binding values computed on them are a bond-count diagnostic (superseded letters, 2026-11-21). The unframed link invariants cannot distinguish the letters at all: a single-crossing bond is a connected sum, and a flype turns $\sigma$ into $\sigma^{-1}$, so every link invariant gives $J_k(\text{nucleus}) =\allowbreak{} J_p^{\,Z}J_n^{\,N}/[k+\allowbreak{}1]_q^{\,A-1}$ and the same value for every single-crossing bond. At colour $1$ the connected-sum formula is proved under the cut-factorisation hypotheses: the framed value of a word cut into pieces is the product of the piece values divided by $[2]_q^{c}$, with $c$ cuts. The following are computed but not proved: the lemma at colour $2$ with $\beta_k =\allowbreak{} a\theta_k +\allowbreak{} b\theta_k^{-1}$; the invariance of the framed coloured traces under conjugation and framed Markov moves; the leading $q$-degrees $4k(k+1)$ (proton) and $6k(k+1)$ (neutron); and the convergence of $M = \sum_k f(1/r_k)$, $r_k =\allowbreak{} J^{\mathrm{fr}}_k/J^{\mathrm{fr}}_{k-1}$, already stable at $K = 6$, while the $r$ orientation diverges. The ratio $r_k$ obeys a three-term recurrence in $k$, so it is a continued fraction (\hyperref[rem:colour-tower-ladder]{the ladder remark}).
+\end{proposition}
+
+\begin{proof}[{Proof of the ribbon bond lemma at colour one}]
+  \label{prf:mtower-framed-colour-tower}
+  \blockannot[drafted]{prf:mtower-framed-colour-tower}{}{quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.md}
+  \uses{prop:mtower-framed-colour-tower}
+The cut hypotheses give $\tau(X\,l\,Y) =\allowbreak{} \tau(X)\,\tau(l\,Y) =\allowbreak{} \tau(X)\,\tau(l)\,\tau(Y)$, and $\tau(l) = a z + b\bar z$. The identity $[2]_q\,(a z +\allowbreak{} b \bar z) =\allowbreak{} a q^2 +\allowbreak{} b q^{-2}$ is a field identity, and the framing powers $[2]_q^{m+n}$ split as $[2]_q^m\,[2]_q^n$. If $q^2 = q^{-2}$ then $q^4 = 1$.
+\end{proof}
+
+\phantomsection\label{rem:mtower-network-reading}\phantomsection\label{rem:mtower-ladder-log-det}\phantomsection\label{rem:mtower-gamma-gamma-bond}\phantomsection\label{rem:mtower-derivation-gap}\section{Mass–Volume Factorisation and the Crossing-Graded Expansion}
 \label{sec:mass-geometric-face}
 \sectionannot{sec:mass-geometric-face}
 \phantomsection\label{sec:mass-geometric-face-intro}
@@ -37091,10 +37192,10 @@ What is proved is the algebra: \hyperref[thm:centre-cocentre-descent]{Centre–c
 \textbf{Comparison (empirical; not part of any proved statement).} Items 1 and 2 pair central-character data with the volume, pairing and Wigner terms of the liquid-drop model, and the rest with the surface, Coulomb, exchange-parity and magic-number shell terms. These are comparisons with the semi-empirical mass formula, whose Wigner term is itself a fitted empirical term, so the pairing cannot be used as a derivation of it. The further readings of the commutator part as localised on exceptional divisors of a \refterm{brane} blow-up, evaluated by quantum dilogarithm corrections, and as structuring the electromagnetic coupling, have no algebraic definition here and are not claimed.
 \end{conjecture}
 
-\phantomsection\label{rem:mass-categorical-descent-argument}\phantomsection\label{rem:wedderburn-trace-identity-context}\begin{proposition}[{Descended mass contribution lives at level 0 only}]
-  \label{prop:descended-level-zero}
-  \blockannot[compiled]{prop:descended-level-zero}{QOU.LiftingDescent.descended_level_zero}{quantum-observable-universe/mass-theory/descended-level-zero.md}
-  \uses{prf:topological-mass, prop:mass-endomorphism-tower, thm:markov-trace-factorization}
+\phantomsection\label{rem:mass-categorical-descent-argument}\phantomsection\label{rem:wedderburn-trace-identity-context}\begin{conjecture}[{Descended mass contribution lives at level 0 only}]
+  \label{conj:descended-level-zero}
+  \blockannot[spec]{conj:descended-level-zero}{QOU.LiftingDescent.descended_level_zero}{quantum-observable-universe/mass-theory/descended-level-zero.md}
+  \uses{prf:topological-mass, conj:mass-endomorphism-tower, thm:markov-trace-factorization}
 \emph{For every jet level $n \ge 0$, the descended component of the \refterm{mass-identity}{mass integrand} equals the invariant base-level holonomy:}
 
 \[
@@ -37106,18 +37207,18 @@ What is proved is the algebra: \hyperref[thm:centre-cocentre-descent]{Centre–c
 \emph{The descended term enters the tower sum exclusively at level 0. All higher levels contribute strictly transient divisor modes.}
 
 The \refterm{descent-involution}{descent involution} is idempotent and factors recursively through lower levels. Iterating the trace reduction consistently recovers the base-level cycle mass. Summing the descended component at each subsequent jet level would double-count the base-level holonomy.
-\end{proposition}
+\end{conjecture}
 
 \begin{proposition}[{Geometric-series tail bound for the $\hbar_q^2$ brane-tower sum}]
   \label{prop:jet-tower-convergence}
   \blockannot[compiled]{prop:jet-tower-convergence}{QOU.MassEndomorphism.jet_tower_tail_bound}{quantum-observable-universe/mass-theory/jet-tower-convergence.md}
-  \uses{prop:confinement-sdp, prop:mass-endomorphism-tower}
+  \uses{prop:confinement-sdp}
 Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} with
 \refterm{aether-parameter}{aether parameter} $q$ and Planck-$q$ constant
 $\hbar_q = (q-1)/q$.  For a vortex $\varrho$ with braid
 representative $\beta \in B_n$, the brane-tower refinement of the
 mass endomorphism
-(\hyperref[prop:mass-endomorphism-tower]{mass tower},
+(\hyperref[conj:mass-endomorphism-tower]{mass tower},
 \hyperref[rem:mass-endomorphism-jet-tower]{jet-brane reformulation})
 takes the form
 
@@ -37542,10 +37643,10 @@ jet levels), not of the scalar $\hat V_i$'s within a single jet
 level. $\square$
 \end{proof}
 
-\begin{proposition}[{Pentagon identity at adjacent jet levels: $\widehat U \widehat V = q\,\widehat V \widehat U$}]
-  \label{prop:pentagon-uv-commutation}
-  \blockannot[compiled]{prop:pentagon-uv-commutation}{QOU.StandardModel.pentagon_uv_commutation}{quantum-observable-universe/mass-theory/pentagon-uv-commutation.md}
-  \uses{def:quantum-bloch-group, lem:vhat-pair-commutation-trace, prop:jet-tower-convergence, prop:descended-level-zero}
+\begin{conjecture}[{Pentagon identity at adjacent jet levels: $\widehat U \widehat V = q\,\widehat V \widehat U$}]
+  \label{conj:pentagon-uv-commutation}
+  \blockannot[spec]{conj:pentagon-uv-commutation}{QOU.QuantumBloch.pentagon_uv_commutation_inter_level}{quantum-observable-universe/mass-theory/pentagon-uv-commutation.md}
+  \uses{def:quantum-bloch-group, lem:vhat-pair-commutation-trace, prop:jet-tower-convergence, conj:descended-level-zero}
 The pentagon identity of the quantum dilogarithm
 (\refterm{quantum-bloch-group}{quantum Bloch group})
 
@@ -37646,7 +37747,7 @@ residual that lives at level $n+1$. Iterating gives the jet
 ascension; the geometric tail bound from
 \hyperref[prop:jet-tower-convergence]{Geometric-series tail bound for the $\hbar_q^2$ brane-tower sum}
 controls $R_N$.
-\end{proposition}
+\end{conjecture}
 
 \begin{proposition}[{Uniform bound on the per-level jet residual $|\Delta^{(n)}|$}]
   \label{prop:delta-max-uniform-bound}
@@ -38088,7 +38189,7 @@ content through the Pieri rule
   \uses{prop:phi-q-tower-algebraic-stratification}
 Throughout, $\mathrm{Li}_2^q(x) =\allowbreak{} \sum_{m \geq 1} x^m/(m\,[m]_q)$ is the
 symmetric $q$-dilogarithm of the
-\hyperref[prop:mass-endomorphism-tower]{mass endomorphism tower}, read as a
+\hyperref[conj:mass-endomorphism-tower]{mass endomorphism tower}, read as a
 formal power series in $x$.
 
 \begin{enumerate}
@@ -38104,7 +38205,7 @@ $\rho(\beta_S)$ in $H_n(R, q)$ is the corresponding product of
 Hecke generators and their inverses, an explicit element of
 $H_n(R, q)$.
   \item \textbf{The mass formula sums over levels.} Per the
-\hyperref[prop:mass-endomorphism-tower]{mass endomorphism tower}
+\hyperref[conj:mass-endomorphism-tower]{mass endomorphism tower}
 formula, the categorical mass equals
 $\bigl\lvert\prod_i \hat V_i\bigr\rvert -\allowbreak{} \sum_i \mathrm{Li}_2^q(-\vert \hat V_i\vert ) -\allowbreak{} z^2 \sum_{(i,j)} \mathrm{Li}_2^q(-\vert \hat V_i \hat V_j\vert )$.
 The first term corresponds to $\beta_\emptyset$ (level 0); the
@@ -39110,10 +39211,10 @@ term & Markov-trace form \\
 \end{enumerate}
 \end{definition}
 
-\phantomsection\label{rem:markov-axiom-recursive-ascent-remark}\begin{proposition}[{Per-braid mass tower}]
-  \label{prop:per-braid-mass-tower}
-  \blockannot[compiled]{prop:per-braid-mass-tower}{QOU.BraidKnot.perBraidMassTower}{quantum-observable-universe/mass-theory/per-braid-mass-tower.md}
-  \uses{prop:pentagon-uv-commutation, rem:markov-moves-brane-tower, prop:pieri-photon-shift}
+\phantomsection\label{rem:markov-axiom-recursive-ascent-remark}\begin{conjecture}[{Per-braid mass tower}]
+  \label{conj:per-braid-mass-tower}
+  \blockannot[spec]{conj:per-braid-mass-tower}{QOU.BraidKnot.perBraidMassTower}{quantum-observable-universe/mass-theory/per-braid-mass-tower.md}
+  \uses{conj:pentagon-uv-commutation, rem:markov-moves-brane-tower, prop:pieri-photon-shift}
 \emph{Let $W \in H_{3A}(q)$ be the atomic Hecke word of a \refterm{stable-nucleus}{nucleus} $(Z, N)$. The mass functional decomposes as}
 
 \[
@@ -39132,7 +39233,7 @@ term & Markov-trace form \\
 \]
 
 \emph{The descended term enters exclusively at level 0. The sum integrates transient singlet and pair corrections over all higher jet levels.}
-\end{proposition}
+\end{conjecture}
 
 \subsection{The lepton mass tower}
 \label{sec:phi-q-lepton-mass-tower}
@@ -39140,7 +39241,7 @@ term & Markov-trace form \\
 \begin{conjecture}[{Canonical operator-level lepton-mass-tower formula: there exists a categorical formula $\mathfrak{m}(K_\ell) = m_e \cdot \mathcal{F}_\ell(q)$ for each lepton $\ell \in \{\mathfrak{e}, \mu, \tau\}$ expressed as a per-braid Markov-trace-weighted sum over $K_\ell$'s braid representative, without invoking the superseded scalar aether density $\rho_q = 1/\hbar_q^2$ as a dimensional factor.}]
   \label{conj:lepton-mass-tower-canonical}
   \blockannot[stubbed]{conj:lepton-mass-tower-canonical}{QOU.BraidKnot.LeptonMassTowerCanonical.lepton_mass_ratio}{quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.md}
-  \uses{prop:rho-k-graded-expansion, prop:per-braid-mass-tower, prop:categorical-mass-markov, def:typed-crossing-operator}
+  \uses{prop:rho-k-graded-expansion, conj:per-braid-mass-tower, prop:categorical-mass-markov, def:typed-crossing-operator}
 \emph{Let $\ell \in \{\mathfrak{e}, \mu, \tau\}$ be a charged lepton with canonical braid representative $K_\ell$. The lepton mass evaluates as:}
 
 \[
@@ -39173,10 +39274,10 @@ Substituting the Faddeev quantum dilogarithm $\Phi_q$ injects the required $1/\h
 The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by itself; generation scaling requires the $4_1$ Higgs period coupling (for $m_\mu$) and the conditional $Q = 2/3$ Koide singlet--doublet equipartition resolvent (for $m_\tau$).
 \end{conjecture}
 
-\begin{proposition}[{Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $hat{V}_ell$}]
-  \label{prop:lepton-bring-surface-h3-3channel}
-  \blockannot[compiled]{prop:lepton-bring-surface-h3-3channel}{QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel}{quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.md}
-  \uses{def:bar-involution, prop:per-braid-mass-tower}
+\begin{conjecture}[{Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $hat{V}_ell$}]
+  \label{conj:lepton-bring-surface-h3-3channel}
+  \blockannot[spec]{conj:lepton-bring-surface-h3-3channel}{QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel}{quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.md}
+  \uses{def:bar-involution, conj:per-braid-mass-tower}
 \emph{For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the two-strand lepton torus-knot tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:}
 
 \[
@@ -39194,7 +39295,7 @@ The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by its
 The framework embeds nucleons on the Bring surface via 3 quark color tubes. The lepton embedding utilizes the 3 $H_3$ Wedderburn channels. Both configurations project 3-fold \refterm{aether} representations into single observables. The $H_3$ evaluation satisfies the cohomological discipline linking 3 calibration inputs to 3 Wedderburn channels.
 
 Evaluating the \refterm{electron-knot}{electron} $\sigma_1^3$ recovers the calibration $\hat V_e^{\mathrm{full}} \approx\allowbreak{} 0.586$. The tau candidate $T(2,7)$ forces $\hat V > q_0$, breaching the $\mathrm{Li}_2^q$ convergence radius and diverging. The lepton mass evaluation requires the Higgs coupling resolution.
-\end{proposition}
+\end{conjecture}
 
 \begin{conjecture}[{Canonical lepton-mass-tower factor $\xi_m = [2m-1]_q \cdot [m]_q / [2m]_q$}]
   \label{conj:lepton-tower-h-n-plus-1-branching}
@@ -39239,7 +39340,6 @@ The two objectives of the operator-selection problem—maximising the Markov tra
 \begin{proposition}[{Lepton-tower structural identities: $(3+h^2)/(2+h^2) = [3]_q[2]_q/[4]_q$ and $[6]_q = [2]_q[3]_q(1+h^2)$}]
   \label{prop:three-halves-structural-factor}
   \blockannot[compiled]{prop:three-halves-structural-factor}{QOU.BraidKnot.ThreeHalvesStructuralFactor.three_halves_factor_eq_q_brackets}{quantum-observable-universe/mass-theory/three-halves-structural-factor.md}
-  \uses{prop:lepton-bring-surface-h3-3channel}
 \emph{Let
 $R$ be a commutative ring, $q \in R^{\times}$ a unit,
 $h = q - q^{-1}$, and
@@ -42525,7 +42625,7 @@ $\square$
 \phantomsection\label{rem:unstable-atom-decay-phase}\begin{proposition}[{Unified iterative LP-dual correction: per-step Wedderburn projection over all partitions $\lambda \vdash k$ for $k = 2, \ldots, K$, starting at $A = 1$ (no special cases)}]
   \label{prop:unified-iterative-correction}
   \blockannot[compiled]{prop:unified-iterative-correction}{QOU.Archimedean.ConfinedKnotBinding.Unified.unified_iterative_correction}{quantum-observable-universe/mass-theory/unified-iterative-correction.md}
-  \uses{prop:wigner-np-pairing, prop:mass-coefficient-shadow-price, def:q-resolvent, prop:mass-endomorphism-tower}
+  \uses{prop:wigner-np-pairing, prop:mass-coefficient-shadow-price, def:q-resolvent}
 \emph{The unified iterative correction accumulates binding energy sequentially over the Young seminormal trace. For a partition $\lambda \vdash k$ write}
 
 \[
@@ -47957,7 +48057,7 @@ The identity requires no external phenomenological fitting. The symmetric channe
 term & derivation source \\
 \midrule
 1 & descended Markov trace (\hyperref[prop:categorical-mass-markov]{categorical-mass-markov}) \\
-2 & Wedderburn-weighted \refterm{brane} tower (\hyperref[prop:mass-endomorphism-tower]{mass-endomorphism-tower}) \\
+2 & Wedderburn-weighted \refterm{brane} tower (\hyperref[conj:mass-endomorphism-tower]{mass-endomorphism-tower}) \\
 3 & same + Markov factorisation \\
 4 & Frobenius co-Casimir (\hyperref[thm:frobenius-codim-universal]{Frobenius universal}, proved) \\
 5 & per-crossing $(1 \pm h)$ via symmetric-channel duality (this proposition) \\
@@ -48011,7 +48111,7 @@ $V_{(1,1,1)}$ alternating & $1$ & $-q^{-1}$ & $-q$ \\
 term & weight & source \\
 \midrule
 $T_1 =\allowbreak{} \lvert\mathrm{tr}_M(T_w)\rvert$ & $E_{0,\beta} \approx 0.7823$ MeV & \hyperref[prop:categorical-mass-markov]{categorical mass, Markov}; free-neutron β-decay $Q$ \\
-$T_2 =\allowbreak{} \sum_i \Phi(\lvert\hat V_i\rvert)$ & $\alpha =\allowbreak{} m_e \cdot 8G \approx\allowbreak{} 3.7445$ MeV & \hyperref[conj:binding-scale-catalan]{binding scale Catalan}; $\Phi = -\mathrm{Li}_2^q(-\,\cdot)$ per \hyperref[prop:mass-endomorphism-tower]{Kashaev limit} \\
+$T_2 =\allowbreak{} \sum_i \Phi(\lvert\hat V_i\rvert)$ & $\alpha =\allowbreak{} m_e \cdot 8G \approx\allowbreak{} 3.7445$ MeV & \hyperref[conj:binding-scale-catalan]{binding scale Catalan}; $\Phi = -\mathrm{Li}_2^q(-\,\cdot)$ per \hyperref[conj:mass-endomorphism-tower]{Kashaev limit} \\
 $T_3 =\allowbreak{} z^2 \sum_{i<j} \Phi(\lvert\hat V_i \hat V_j\rvert)$ & $\alpha$ (same scale) & \hyperref[thm:markov-trace-factorization]{Markov trace factorisation} \\
 $T_4 = \tau(C_{\dim_q})$ & $m_e \approx 0.5110$ MeV & \hyperref[thm:frobenius-codim-universal]{Frobenius universal} \\
 $T_5 = (a_K - 1) \cdot T_1$ & $E_{0,\beta}$ (multiplicative on $T_1$) & \hyperref[prop:chirality-dual-space-derivation]{chirality dual-space} \\
@@ -80285,7 +80385,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:depth-2-identification-bloch-suslin]{prop} & Depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ — provable via Bloch--Suslin & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.Depth2IdentificationBlochSuslin/QOU.AppendixSurreals.Depth2IdentificationBlochSuslin.depth_2_identification}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}Depth2\allowbreak{}Identification\allowbreak{}Bloch\allowbreak{}Suslin.\allowbreak{}depth\_\allowbreak{}2\_\allowbreak{}identification}} \\
 \hyperref[prop:block-rigidity]{prop} & Derivations and automorphisms respect the blocks & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.BlockRigidity/QOU.Information.derivation_centralIdempotent_eq_zero}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}derivation\_\allowbreak{}central\allowbreak{}Idempotent\_\allowbreak{}eq\_\allowbreak{}zero}} \\
 \hyperref[def:derived-mass-formula-light-isotopes]{def} & Derived-only mass formula for the light isotopes & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.DerivedMassFormulaLightIsotopes/QOU.WedderburnMass.derivedLightIsotopeFormula}{\texttt{QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}derived\allowbreak{}Light\allowbreak{}Isotope\allowbreak{}Formula}} \\
-\hyperref[prop:descended-level-zero]{prop} & Descended mass contribution lives at level 0 only & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.descended_level_zero}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}descended\_\allowbreak{}level\_\allowbreak{}zero}} \\
+\hyperref[conj:descended-level-zero]{conj} & Descended mass contribution lives at level 0 only & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.descended_level_zero}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}descended\_\allowbreak{}level\_\allowbreak{}zero}} \\
 \hyperref[prop:descent-condition]{prop} & Descent condition --- twisted $2$-cocycle & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.DescentCondition/QOU.Torsion.descent_condition}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}descent\_\allowbreak{}condition}} \\
 \hyperref[prop:delta-pre-archimedean]{prop} & Difference observables are formed pre-archimedean: fold commutes with the delta, the archimedean realisation does not & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.delta_pre_archimedean/QOU.ParticleInteractions.fold_commutes_sub}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}fold\_\allowbreak{}commutes\_\allowbreak{}sub}} \\
 \hyperref[prop:moduli-symmetry-d4]{prop} & Dihedral $D_4$-action on the moduli line $\mathbb{C}^\times$ generated by $\sigma\colon q \mapsto iq$ and $\tau\colon q \mapsto q^{-1}$; golden octet as $D_4$-orbit & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.ModuliSymmetryD4/QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Moduli\allowbreak{}Symmetry\allowbreak{}D4.\allowbreak{}moduli\_\allowbreak{}symmetry\_\allowbreak{}d4}} \\
@@ -80420,7 +80520,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:ns-kummer-specialisation]{prop} & Kummer specialisation: the NS obstruction survives $q = 1$ for $\gcd(\chi(A), n) \neq n$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.ns_kummer_specialisation}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}ns\_\allowbreak{}kummer\_\allowbreak{}specialisation}} \\
 \hyperref[prop:q-beta-c-k-leading-bias-correction-identity]{prop} & Leading-bias correction identity for joint-fit extraction of the $c_k$ ladder — $\hat c_k -\allowbreak{} \hat c_{k+1} \cdot u_0 =\allowbreak{} c_k^{\mathrm{alg}}$ when the extraction bias is $\hat c_k =\allowbreak{} c_k^{\mathrm{alg}} +\allowbreak{} c_{k+1}^{\mathrm{alg}} \cdot u_0$ (one-line ring) & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QBetaCKLeadingBiasCorrectionIdentity/QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Ck\allowbreak{}Leading\allowbreak{}Bias\allowbreak{}Correction.\allowbreak{}bias\_\allowbreak{}correction\_\allowbreak{}recovers\_\allowbreak{}alg}} \\
 \hyperref[prop:gb-spectral-sequence]{prop} & Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$ & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.GBSpectralSequence/QOU.BraidKnot.gb_spectral_sequence}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}gb\_\allowbreak{}spectral\_\allowbreak{}sequence}} \\
-\hyperref[prop:lepton-bring-surface-h3-3channel]{prop} & Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $hat{V}_ell$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.LeptonBringSurfaceH33channel/QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Lepton\allowbreak{}Bring\allowbreak{}Surface\allowbreak{}H3.\allowbreak{}lepton\_\allowbreak{}V\_\allowbreak{}hat\_\allowbreak{}h3\_\allowbreak{}3channel}} \\
+\hyperref[conj:lepton-bring-surface-h3-3channel]{conj} & Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $hat{V}_ell$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.LeptonBringSurfaceH33channel/QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Lepton\allowbreak{}Bring\allowbreak{}Surface\allowbreak{}H3.\allowbreak{}lepton\_\allowbreak{}V\_\allowbreak{}hat\_\allowbreak{}h3\_\allowbreak{}3channel}} \\
 \hyperref[prop:tau-leptonic-universality]{prop} & Lepton universality from the $T_{3,5}$ weak vertex & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.tau_leptonic_universality}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}tau\_\allowbreak{}leptonic\_\allowbreak{}universality}} \\
 \hyperref[prop:three-halves-structural-factor]{prop} & Lepton-tower structural identities: $(3+h^2)/(2+h^2) = [3]_q[2]_q/[4]_q$ and $[6]_q = [2]_q[3]_q(1+h^2)$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ThreeHalvesStructuralFactor/QOU.BraidKnot.ThreeHalvesStructuralFactor.three_halves_factor_eq_q_brackets}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Three\allowbreak{}Halves\allowbreak{}Structural\allowbreak{}Factor.\allowbreak{}three\_\allowbreak{}halves\_\allowbreak{}factor\_\allowbreak{}eq\_\allowbreak{}q\_\allowbreak{}brackets}} \\
 \hyperref[prop:level-sufficiency]{prop} & Level sufficiency: Markov trace computable in the coarsest confinement algebra & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.LevelSufficiency}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Level\allowbreak{}Sufficiency}} \\
@@ -80501,10 +80601,10 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:pauli-factor-wedderburn]{prop} & Pauli factor $F_{\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.PauliFactorWedderburn/QOU.BraidKnot.pauli_factor_wedderburn}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}pauli\_\allowbreak{}factor\_\allowbreak{}wedderburn}} \\
 \hyperref[prop:ice-pauling-residual]{prop} & Pauling residual entropy of ice: $W_1 = 3/2$ & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.IcePaulingResidual/QOU.Molecular.pauling_multiplicity}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}pauling\_\allowbreak{}multiplicity}} \\
 \hyperref[prop:pawlowski-leitner-basis]{prop} & Pawlowski--Leitner basis for $\mathrm{Hom}(V_j, V_{1/2}^{\otimes n})$ & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.RepresentationTheory/QOU.PawLeiBasis}{\texttt{QOU.\allowbreak{}Paw\allowbreak{}Lei\allowbreak{}Basis}} \\
-\hyperref[prop:pentagon-uv-commutation]{prop} & Pentagon identity at adjacent jet levels: $\widehat U \widehat V =\allowbreak{} q\,\widehat V \widehat U$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.pentagon_uv_commutation}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}pentagon\_\allowbreak{}uv\_\allowbreak{}commutation}} \\
+\hyperref[conj:pentagon-uv-commutation]{conj} & Pentagon identity at adjacent jet levels: $\widehat U \widehat V =\allowbreak{} q\,\widehat V \widehat U$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.pentagon_uv_commutation}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}pentagon\_\allowbreak{}uv\_\allowbreak{}commutation}} \\
 \hyperref[prop:qns-shell-tail-collapse]{prop} & Per-amplitude tail collapse in the discrete $q$-shell hierarchy & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.physical_layer_leray/QOU.FluidDynamics.PhysicalLayerLeray.trajectory_tail_collapse}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Physical\allowbreak{}Layer\allowbreak{}Leray.\allowbreak{}trajectory\_\allowbreak{}tail\_\allowbreak{}collapse}} \\
 \hyperref[prop:qbeta-per-block-chi-closed-forms]{prop} & Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$, antipode pairing, and vanishing at $q = 1$ & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms/QOU.BraidKnot.chi_block_antipode_pairing}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}chi\_\allowbreak{}block\_\allowbreak{}antipode\_\allowbreak{}pairing}} \\
-\hyperref[prop:per-braid-mass-tower]{prop} & Per-braid mass tower & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.PerBraidMassTower/QOU.BraidKnot.perBraidMassTower}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}per\allowbreak{}Braid\allowbreak{}Mass\allowbreak{}Tower}} \\
+\hyperref[conj:per-braid-mass-tower]{conj} & Per-braid mass tower & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.PerBraidMassTower/QOU.BraidKnot.perBraidMassTower}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}per\allowbreak{}Braid\allowbreak{}Mass\allowbreak{}Tower}} \\
 \hyperref[prop:selection-rule-anchors-c1-c3]{prop} & Per-component selection rule $\frac{1}{c+1}\sum_{\lambda\vdash c+1} \dim_q V_\lambda$ at c=1, c=3 & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.SelectionRuleAnchorsC1C3/QOU.Mass.selection_rule_c3_anchor_derived}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}selection\_\allowbreak{}rule\_\allowbreak{}c3\_\allowbreak{}anchor\_\allowbreak{}derived}} \\
 \hyperref[prop:selection-rule-c2-prediction]{prop} & Per-component selection rule at c=2: $\mathrm{lw}(2) = (q+1)^2/(3q)$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.SelectionRuleC2Prediction/QOU.Mass.selection_rule_c2_prediction_derived}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}selection\_\allowbreak{}rule\_\allowbreak{}c2\_\allowbreak{}prediction\_\allowbreak{}derived}} \\
 \hyperref[prop:per-nucleon-shift-additive-linearity]{prop} & Per-new-nucleon additive linearity: $\mathrm{shift}(Z, N) =\allowbreak{} 18Z +\allowbreak{} 21N +\allowbreak{} 1$ on canonical pppnnn ordering & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}per\_\allowbreak{}nucleon\_\allowbreak{}shift\_\allowbreak{}additive\_\allowbreak{}linearity}} \\
@@ -80519,7 +80619,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:polynomial-bar-involution]{prop} & Polynomial bar-involution on $R[X]$ via $X \mapsto -X$ with bar-symmetric subring $R[X^2]$ & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/StochasticMechanics.PolynomialBarInvolution/QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Polynomial\allowbreak{}Bar\allowbreak{}Involution.\allowbreak{}bar\allowbreak{}Poly\_\allowbreak{}involutive}} \\
 \hyperref[prop:q-rogers-pentagon-archimedean]{prop} & Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.QRogersPentagonArchimedean/QOU.BraidKnot.QRogersAnalyticContinuation}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}QRogers\allowbreak{}Analytic\allowbreak{}Continuation}} \\
 \hyperref[prop:habiro-precision-ladder-equivalence]{prop} & Precision-ladder coefficients are Habiro integer evaluations & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.HabiroPrecisionLadderEquivalence/QOU.BraidKnot.habiro_integral}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}habiro\_\allowbreak{}integral}} \\
-\hyperref[prop:mass-endomorphism-tower]{prop} & Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\mathrm{Li}_2^q$): the mass formula is positive under a genuine norm and bounded dilogarithm & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.MassEndomorphismTower/QOU.MassEndomorphism.mass_endomorphism_positive}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Endomorphism.\allowbreak{}mass\_\allowbreak{}endomorphism\_\allowbreak{}positive}} \\
+\hyperref[conj:mass-endomorphism-tower]{conj} & Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\mathrm{Li}_2^q$): the mass formula is positive under a genuine norm and bounded dilogarithm & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.MassEndomorphismTower/QOU.MassEndomorphism.mass_endomorphism_positive}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Endomorphism.\allowbreak{}mass\_\allowbreak{}endomorphism\_\allowbreak{}positive}} \\
 \hyperref[prop:cl3-zeta5-pslq-independence]{prop} & PSLQ certifies Cl$_3$(2$\pi$/5) $-$ Cl$_3$(4$\pi$/5) is independent of standard depth-3 periods up to coefficient norm 10$^8$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.Cl3Zeta5PslqIndependence/QOU.BraidKnot.Cl3Zeta5PslqIndependence.cl3_diff_eq_sqrt5_L3_chi5}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Cl3\allowbreak{}Zeta5\allowbreak{}Pslq\allowbreak{}Independence.\allowbreak{}cl3\_\allowbreak{}diff\_\allowbreak{}eq\_\allowbreak{}sqrt5\_\allowbreak{}L3\_\allowbreak{}chi5}} \\
 \hyperref[prop:pairing-gauge-fluctuation-massless]{prop} & Pure-gauge fluctuations of a pairing are zero modes of the contraction action & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/TwistedFrobeniusHopf.PairingGaugeFluctuation/QOU.Variational.coevaluation_contractionAction_massless}{\texttt{QOU.\allowbreak{}Variational.\allowbreak{}coevaluation\_\allowbreak{}contraction\allowbreak{}Action\_\allowbreak{}massless}} \\
 \hyperref[prop:meson-qcg-fusion-identity]{prop} & q-Clebsch–Gordan fusion identity $[3]_q\cdot[4]_q =\allowbreak{} [2]_q +\allowbreak{} [4]_q +\allowbreak{} [6]_q$ & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.MesonQcgFusionIdentity/QOU.BraidKnot.meson_qCG_3x4}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}meson\_\allowbreak{}q\allowbreak{}CG\_\allowbreak{}3x4}} \\
@@ -83944,7 +84044,7 @@ R{\'{e}}amonn Ó~Buachalla.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (284 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (285 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -84218,6 +84318,7 @@ Every definition in the text, alphabetically (284 entries). Each term links to i
 \hangindent=1em\hyperref[def:grothendieck-group-of-a-qou]{The Grothendieck group of a quantum universe}\dotfill\ref{def:grothendieck-group-of-a-qou}, p.\,\pageref{def:grothendieck-group-of-a-qou}\,\folioleanhref{QOU.GrothendieckChern.K0}{$\forall$}\par
 \hangindent=1em\hyperref[def:van-der-waals-hopf-channel]{The Hopf symmetric block $e_+$ — retained cosh carrier (not van der Waals)}\dotfill\ref{def:van-der-waals-hopf-channel}, p.\,\pageref{def:van-der-waals-hopf-channel}\,\folioleanhref{QOU.VanDerWaals.vdwSymmetricBlock}{$\forall$}\par
 \hangindent=1em\hyperref[def:hyperelliptic-quintic]{The hyperelliptic quintic $\mathcal{X}_5 \colon y^2 = x^5 - 1$}\dotfill\ref{def:hyperelliptic-quintic}, p.\,\pageref{def:hyperelliptic-quintic}\,\folioleanhref{QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic}{$\forall$}\par
+\hangindent=1em\hyperref[def:mtower-slot-ratio]{The Markov-tower slot ratios $R_k$ and the pairing fidelity $Z$}\dotfill\ref{def:mtower-slot-ratio}, p.\,\pageref{def:mtower-slot-ratio}\,\folioleanhref{QOU.MTowerF3e.MarkovTower.ratio}{$\forall$}\par
 \hangindent=1em\hyperref[def:motivic-base-ring]{The motivic base ring $(K_0(\mathrm{Var}_k), \mathbb{L}, \{\rho_v\})$}\dotfill\ref{def:motivic-base-ring}, p.\,\pageref{def:motivic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.MotivicBaseRing}{$\forall$}\par
 \hangindent=1em\hyperref[def:octonion-algebra]{The octonion algebra $\mathbb{O}$}\dotfill\ref{def:octonion-algebra}, p.\,\pageref{def:octonion-algebra}\,\folioleanhref{QOU.MathlibExt.OctonionDerivations.octMul}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-casimir]{The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$}\dotfill\ref{def:q-casimir}, p.\,\pageref{def:q-casimir}\,\folioleanhref{QOU.QCasimir}{$\forall$}\par
