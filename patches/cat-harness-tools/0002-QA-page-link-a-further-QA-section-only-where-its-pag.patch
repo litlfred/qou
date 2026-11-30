@@ -1,7 +1,7 @@
 From 332fe68f5a6f9bde83e4a6f0e79745fd351c229a Mon Sep 17 00:00:00 2001
 From: claude <noreply@anthropic.com>
 Date: Mon, 30 Nov 2026 18:05:24 +0000
-Subject: [PATCH 2/2] QA page: link a further-QA section only where its page is
+Subject: [PATCH 2/3] QA page: link a further-QA section only where its page is
  drawn
 
 The integrated QA page linked every declared section for every layer,
