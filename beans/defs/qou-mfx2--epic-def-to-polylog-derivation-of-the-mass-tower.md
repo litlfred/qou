@@ -32,3 +32,4 @@ Production stays on S until the owner rules on a card.
 - F8 tower as electrical network (default candidates 4+1; owner asked 'conduicitivy ... on tower graph? candidates?'): session_01EucfRmpUoCbNt176pGuE5M
 - F9 paper write-up (proved/conjectured): session_01EucfRoSktpBNjJEdXaNnYH
 - F10 SU_q(2) Haar / pentagon / lattice modes (owner paste triage): session_01EucfRqdHx8qPSVGBwEEdwG; literature bean qou-mtlb
+- F11 consistency audit (owner: 'look for inconsitatencies... derive and resolve'): session_01EucfRqFCR9mhUjMgcLjcYa
