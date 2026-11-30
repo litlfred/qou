@@ -137,4 +137,27 @@ theorem nn_twist_ratio {q : ℝ} (hq : 0 < q) (k : ℕ) :
   rw [← pow_mul, this, pow_add]
   field_simp
 
+/-! ## F11b (v): orientation sign tension
+
+`t` is the slot function along the colour tower: `t = g` (orientation `r`, monotone) or
+`t = g ∘ (·)⁻¹` (orientation `1/r`, antitone), with `t 1 = 0` (vacuum subtraction). Suppose a bond
+raises every unknot-normalised ratio, `1 ≤ r k ≤ r' k`, where `r` belongs to the nucleon `Y` and `r'`
+to `bond.Y`. Then the nucleon mass `m = ∑ t (r k)` and the bond's binding `b = ∑ t (r k) - ∑ t (r' k)`
+can never both be positive. Monotone `t` gives `m ≥ 0` and `b ≤ 0`; antitone `t` gives `m ≤ 0` and
+`b ≥ 0`. -/
+
+theorem orientation_tension_mono {t : ℝ → ℝ} (ht : Monotone t) (h1 : t 1 = 0)
+    (s : Finset ℕ) (r r' : ℕ → ℝ) (hr : ∀ k ∈ s, 1 ≤ r k) (hrr : ∀ k ∈ s, r k ≤ r' k) :
+    0 ≤ ∑ k ∈ s, t (r k) ∧ ∑ k ∈ s, t (r k) - ∑ k ∈ s, t (r' k) ≤ 0 := by
+  refine ⟨Finset.sum_nonneg fun k hk => h1 ▸ ht (hr k hk), ?_⟩
+  have : ∑ k ∈ s, t (r k) ≤ ∑ k ∈ s, t (r' k) := Finset.sum_le_sum fun k hk => ht (hrr k hk)
+  linarith
+
+theorem orientation_tension_anti {t : ℝ → ℝ} (ht : Antitone t) (h1 : t 1 = 0)
+    (s : Finset ℕ) (r r' : ℕ → ℝ) (hr : ∀ k ∈ s, 1 ≤ r k) (hrr : ∀ k ∈ s, r k ≤ r' k) :
+    ∑ k ∈ s, t (r k) ≤ 0 ∧ 0 ≤ ∑ k ∈ s, t (r k) - ∑ k ∈ s, t (r' k) := by
+  refine ⟨Finset.sum_nonpos fun k hk => h1 ▸ ht (hr k hk), ?_⟩
+  have : ∑ k ∈ s, t (r' k) ≤ ∑ k ∈ s, t (r k) := Finset.sum_le_sum fun k hk => ht (hrr k hk)
+  linarith
+
 end QOU.MTower.F11
