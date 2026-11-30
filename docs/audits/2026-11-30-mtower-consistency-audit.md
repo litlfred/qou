@@ -20,7 +20,7 @@ use q₀ = 1.10997858275138…, h = q − q⁻¹, f = −Li₂^q(−·), g = f �
 | Item | Status | One line |
 |---|---|---|
 | I1 polylog readings | **resolved-Lean** (a = b), **resolved-derived** (c ≠ a) | Verma = symmetric Jackson exactly. Haar has coefficients q^j/(j[j+1]), not 1/(j[j]), and is 0.405 lower at x = 1. Plain Jackson = (1/q)·f(qx). |
-| I2 coexisting forms | **owner-ruled** (card 1: Q1 carried) | On the same nuclei, words and free convention, ²H runs from −0.20 to +1.17 MeV across the forms. The ribbon form does not see the bonds. |
+| I2 coexisting forms | **open** (card 1 revoked by the owner; derive in F11b) | On the same nuclei, words and free convention, ²H runs from −0.20 to +1.17 MeV across the forms. The ribbon form does not see the bonds. |
 | I3 cut normalisation | **resolved-derived (negative)** + **owner-ruled** (card 2: drop, revisit with F2d) | No convention is both side-free and convergent for single-crossing bonds. The side-free one diverges (unknot tower; nn twist q^{2k}). |
 | I4 bond words | **inconsistency confirmed** + **owner-ruled** (card 4: label as diagnostic) | Q1, F1, F3c, F6b and F8 all use the single-crossing letters, which the 2026-11-21 row calls superseded. Only F2c uses V(s)³. The production word is not a braid word. |
 | I5 principle compliance | **resolved-derived** (matrix) + **owner-ruled** (card 3: linear count) | No form passes every principle. The writhe-normalised column depends on how the averaged pn letter is counted. |
@@ -66,7 +66,7 @@ is therefore the Verma trace at a rescaled argument, not a third object. Any wri
 
 > **BOND-COUNT DIAGNOSTIC (owner card 4, 2026-11-30; ruling 2026-11-21).** Every column in this table
 > is computed on the single-crossing bond letters, so none is a ruled binding until F2d settles the
-> bond words. Q1 is the carried *form* (card 1).
+> bond words. Card 1 (Q1 carried) was revoked: no form is carried.
 
 Same nuclei, same production bond letters, same production chain order, free = separate towers,
 in MeV (probe `section_I2_I8`, out tail; the S, Ursell and Q1 columns come from the F1 outputs ×A×E₀
@@ -326,9 +326,11 @@ superseded or scoped once the owner confirms. Items 4, 7 and 8 need the cards be
 All four cards were answered with the recommended option. The owner-rulings rows are for the lead
 to record.
 
-1. **I2: which object is carried for binding?** Owner chose *"Q1 Σg(1/R_k) (Recommended)"*. Q1 is the
-   carried binding object. The ribbon, writhe-normalised, pieces, h ln Z and S forms are labelled
-   backup or reference columns.
+1. **I2: which object is carried for binding? REVOKED BY THE OWNER.** The owner first chose *"Q1
+   Σg(1/R_k) (Recommended)"*, then revoked it (relayed by the lead), verbatim: *"Q1 Σ g(1/R_k) ... It
+   fails the Markov moves and conjugation. --> NO I DO NOT WANT"*. Any carried form must pass the
+   (framed) Markov moves and conjugation. The carried form is open, and is now being derived from the
+   ruled principles, not chosen (front F11b; owner: *"i only want derived"*).
 2. **I3: piece-by-piece with single-crossing bonds?** Owner chose *"Drop; revisit w/ F2d
    (Recommended)"*. No piece-by-piece number is carried for single-crossing bonds. It is revisited
    with the F2d bond words.
@@ -339,5 +341,60 @@ to record.
    single-crossing binding result, Q1 included, is a bond-count diagnostic per 2026-11-21 until F2d
    settles the bond words. This is labelling only.
 
-Reading 1 and 4 together: Q1 is the carried *form*. Its numbers stay bond-count diagnostics until the
-bond words are settled.
+Cards 2–4 stand. Card 1 is revoked, so no form is carried until F11b's derivation reports.
+
+---
+
+# F11b. Deriving the carried form from the ruled principles (2026-11-30)
+
+Owner, verbatim (relayed by the lead): *"i thought we had average dual to color character or other
+avering..."*, *"i only want derived. i worried agent it fitting"*. Card 1 is revoked. No form is chosen
+by card or by binding. Probe `computations/probes/mtower/f11b_derived_form_probe.py`, output
+`f11b_derived_form_probe.out.txt` (K = 4). Lean: `orientation_tension_mono` and
+`orientation_tension_anti` in `f11_consistency_audit.lean`, sorry-free, standard axioms.
+
+| step | status | statement |
+|---|---|---|
+| (i) invariance | **derived** (standard theorem) | U_q(sl₂)–Hecke duality gives V_k^{⊗n} = ⊕_j V_j ⊗ M_j^{(k,n)}, with the braid acting on the multiplicity spaces M_j. So the coloured RT trace is **Tr_q ρ_k(x) = Σ_j [2j+1]·χ_{M_j}(x)**: the quantum-dimension (colour-character) average. At k = 1 the M_j are the two-row Hecke irreps, and this is the Markov trace with Ocneanu weights w_λ = qdim_λ/[2]^n (F8 out:3 lists them). The colour tower is the cabled version of the averaging the paper already does. Both the **link chart** (writhe-corrected J_k: invariant under every Markov move and conjugation) and the ribbon chart J^fr_k (framed Markov and conjugation) pass. **Correction to §I5:** the link chart passes too, and was missing from that matrix. |
+| (ii) extensivity | **derived for the link chart; refuted-(b) for the ribbon chart** | Link chart: J_k(A#B) = [k+1]·J̃_k(A)·J̃_k(B) with J̃ = J/[k+1] (2H: dev 2.9e-70, out (ii); F2c P1.1). J̃ is multiplicative, so f on the pieces' J̃ is canonical and **the cut convention disappears**. Ribbon chart: a framing is one integer per *component*. A component through the cut belongs to both pieces, so J̃^fr(A)·J̃^fr(B) = (J̃^fr(A)θ_k)(J̃^fr(B)/θ_k) and the split is not canonical. This is exactly I3's E-vs-L ambiguity: a single-crossing bond *is* a framing curl, J̃^fr = θ_k^{±1} (out (ii)). **Invariance plus extensivity therefore select the unframed link chart.** Caveat: the pieces are the braid-word pieces. Primeness of bond·Y (each Hecke branch) is assumed, and is checkable by SnapPy (hyperbolic ⇒ prime). |
+| consequence | **derived** | In the link chart a single-crossing bond is an unknot summand, J̃ ≡ 1, so g(1) = 0 and **B ≡ 0 exactly for every nucleus** with single-crossing words. Binding needs bonds that are not connected-sum trivial. The γγ bond V(s)³ is not: J(bond·Y)[k+1]/(J(Y)J(bond)) = 0.50, 0.34, 0.33 (F2c P1.2). |
+| (iii) vacuum | **derived** | The unknot has J̃ = 1, so g = f − f(1) removes it per piece. The global [k+1] is the vacuum and is dropped. Free and atom have A pieces each, so B is the same for f and g; masses need g. |
+| (iv) polylog | **derived** | f = Tr_{M(−ρ)} ln(1+xK)/qdim = symmetric Jackson (F10 Lean; F11 `symJackson_unique`). |
+| (v) orientation | **not forced; choice** | g(r) + g(1/r) = (h/4 ln q) ln² r exactly up to O(e^{−π²/ln q}) (dev 6e-42). The orientations differ by that quadratic term, and nothing in (i)–(iv) fixes it. The relation M = h ln Z (F3c P3) has its argument Z = ∏ cos²θ_k, a probability, but the colour ratios r̃_k are not probabilities, so it does not transfer. **Sign tension (Lean):** if a bond raises every ratio, 1 ≤ r̃_k(Y) ≤ r̃_k(bond·Y), then no orientation gives both m > 0 and B > 0. This holds for cell P at every K ≤ 4 (p: 1.34, 1.03, 1.40, 3.72 vs 2.70, 1.58, 2.02, 5.85; n likewise). Orientation r gives m > 0 and B < 0. Orientation 1/r gives m < 0 and B > 0. In orientation r, g(r̃_k) grows like ln² r̃_k ~ k², so B is finite only with the ruled growth division (row l.328). |
+| (vi) colour measure | **not forced** | The uniform telescoping Σ_k is *ruled* (colour-tower row l.325), not derived. Alternatives: [k+1]-weighted (diverges at real q > 1) and Verma/Jackson weights q^{−(2k+1)} (F3f R1 says the radial index is a framing level, not a colour, so there is no derivation for colours). Open. |
+| other inputs | **ruled, not derived** | The bond word (V(s)³, cheapest-passing; under F2d review), the bond site (2026-11-22: it enters the newer nucleon), the nucleon word (cell P production vs cell G = V³) and the nucleon order. |
+
+**Evaluation** (derived steps (i)–(iv); both orientations; uniform colour sum; γγ bonds;
+B = Σ_{i≥2} b(Y_i) with b(Y) = S(J̃(Y)) − S(J̃(bond·Y)); MeV; K = 1..4; AME diagnostic only):
+
+| nucleus | cell P, 1/r: B (MeV) K=1..4 | cell P, r | cell G, 1/r | cell G, r | AME |
+|---|---|---|---|---|---|
+| ²H | 0.203, 0.346, 0.406, 0.420 | −0.65, −0.99, −1.38, −2.19 | 0.089, 0.184, 0.201, −0.092 | −1.04, −1.43, −1.47, −1.37 | 2.22 |
+| ³H | 0.406, 0.692, 0.812, 0.840 | −1.30 … −4.38 | 0.179 … −0.184 | −2.08 … −2.75 | 8.48 |
+| ³He | 0.437, 0.775, 0.971, 1.054 | −1.24 … −3.96 | 0.179 … −0.184 | −2.08 … −2.75 | 7.72 |
+| ⁴He | 0.640, 1.121, 1.377, 1.474 | −1.88 … −6.15 | 0.268 … −0.276 | −3.13 … −4.12 | 28.30 |
+| ¹²C | 2.387, 4.219, 5.259, 5.690 | −6.83 … −21.99 | 0.982 … −1.013 | −11.46 … −15.10 | 92.16 |
+
+Nucleon masses (cell P, g): orientation 1/r gives S(p) = −0.98 and S(n) = −1.80; orientation r gives
+S(p) = +1.94 and S(n) = +6.50 (tower units, K = 4). Cell P in the 1/r orientation converges (²H
+increments 0.143, 0.060, 0.014 MeV). Cell P in the r orientation diverges, as (v) predicts. Cell G is
+not monotone: the Borromean J̃_4 < J̃_3 (r̃_4 = 0.53), so the sign-tension lemma's hypothesis fails at
+k = 4 for G, and its 1/r binding changes sign there. AME is reached nowhere: the best case, cell P 1/r,
+gives 0.19 (²H) and 0.06 (¹²C).
+
+**Choices left for the owner** (sent to the lead as options, with no recommendation chosen by the
+numbers): (v) orientation, and whether a mass-positivity principle exists that would force it; (vi) the
+colour measure; and the ruled inputs above.
+
+---
+
+## I12. Citation errata relayed by F12 (literature ingest, PR #10514), 2026-11-30
+
+| item | F12 finding | effect on M_tower |
+|---|---|---|
+| Fock–Goncharov, math/0311245v7 p. 34 | L₂(x;q) is printed without (−1)^{n+1}. The printed log Ψ_q = L₂(x;q) and the asymptotic (54) are false; the correct relation is **log Ψ_q(x) = −L₂(−x;q)** (F10 at 70 dps, F12 at 40 dps). | No M_tower probe or audit cites the printed form (grep). Our f = −Li₂^q(−x) already carries both minus signs (`tower_term_li2q` docstring). Any write-up citing FG must use the corrected relation. |
+| Guttmann 2010, arXiv:1004.1435v1 p. 4 | Four printed Watson-integral closed forms (fcc, bcc, diamond, Glasser–Zucker sc) are wrong; the decimals are right. | Not used by any M_tower probe. Relevant to the lattice/network fronts (F8, F10) if they cite closed forms. |
+| Lam–Pylyavskyy Thm 4.1(3) vs the KKS electric tetrahedron map | The same rational map; cite which statement is used. | F7/F8 network write-up. |
+| Keller Thm 1.2 (quantum pentagon) | Cite faddeev_kashaev1994, not the survey. | Dilogarithm citations in F9. |
+| Cox–Little–Schenck | The uploaded copy is the Jan 2010 draft; theorem numbers may differ from GSM 124. | Not used by M_tower. |
+| `docs/external/2026-11-30-mtower-bibliography.md` | l.48: BMS is arXiv:0801.0129, not 0801.0149. l.57: Bloch–Kerr–Vanhove "sunset" is arXiv:1601.08181, not 1406.2664. l.56: `joyce1982` is the knot-quandle paper (**confirmed**: `folio/references/joyce1982.json` title "A classifying invariant of knots, the knot quandle"), not the fcc LGF. lam-pylyavskyy2015 and dorfler-bullo2013 exist as references (not on this checkout; F12 reports them on main/#10514). | Bibliography file owned by the lead: correct the three lines and the two "missing" flags. The arXiv ids are F12's reading; I did not verify them (no network lookup). |
