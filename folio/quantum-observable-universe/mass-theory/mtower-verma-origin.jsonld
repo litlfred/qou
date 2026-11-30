@@ -12,7 +12,7 @@
   ],
   "label": "conj:mtower-verma-origin",
   "kind": "conjecture",
-  "title": "Why the mass identity picks $M(-\\rho)$ and the symmetric $q$-integer",
+  "title": "Premise P: the tower functional is bar covariant and has Verma log-determinant form",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
     "papers/quantum-observable-universe/blocks/def-mass-identity"

@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mtower-q-base"
+    "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "tags": [
     "mass-tower",

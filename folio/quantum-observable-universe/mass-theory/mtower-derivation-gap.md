@@ -1,4 +1,4 @@
-The functional $\mathrm{Li}_2^q$ in [the mass endomorphism tower](#conj:mass-endomorphism-tower) is not derived from [the mass identity](#def:mass-identity). The proof of that proposition introduces it through a chosen flow integral, not from the holonomy of the word. The results of this section narrow the gap without closing it. The tower ratios and their pairing fidelity are derived ([telescoping](#prop:mtower-pairing-telescope)). The tower term $-\mathrm{Li}_2^q(-x)$ is the symmetric Jackson integral of $\ln(1+t)/t$ and a trace-log on $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)). That the mass identity selects $M(-\rho)$ is conjectural ([Verma origin](#conj:mtower-verma-origin)).
+The functional $\mathrm{Li}_2^q$ in [the mass endomorphism tower](#conj:mass-endomorphism-tower) is not derived from [the mass identity](#def:mass-identity). The proof of that proposition introduces it through a chosen flow integral, not from the holonomy of the word. The results of this section narrow the gap without closing it. The tower ratios and their pairing fidelity are derived ([telescoping](#prop:mtower-pairing-telescope)). The tower term $-\mathrm{Li}_2^q(-x)$ is the symmetric Jackson integral of $\ln(1+t)/t$ and a trace-log on $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)). This is conditional on bar covariance of the tower functional, which is conjectural ([Verma origin](#conj:mtower-verma-origin)).
 
 No form of the slot sum is carried as the mass formula. The carried form is to be derived, not chosen or fitted, from four requirements:
 
@@ -11,7 +11,7 @@ The downward reading $\sum_k g(1/R_k)$ binds, but it fails the Markov moves and 
 
 Also open:
 
-1. Why the mass identity picks $M(-\rho)$ and the symmetric $q$-integer ([Verma origin](#conj:mtower-verma-origin)).
+1. Premise P, that the tower functional is bar covariant, and the log-determinant form of the radial factor ([Verma origin](#conj:mtower-verma-origin)). Granting them, $M(-\rho)$ and the symmetric $q$-integer are forced.
 2. The ribbon bond lemma at colour $k \ge 2$ in general.
 3. Whether the colour recurrences of the nucleon towers are of little $q$-Jacobi or $q$-Bessel type.
 4. The bond selection ([the $\gamma\gamma$ bond](#rem:mtower-gamma-gamma-bond)).
