@@ -11,7 +11,7 @@ The downward reading $\sum_k g(1/R_k)$ binds, but it fails the Markov moves and 
 
 Also open:
 
-1. Premise $P_f$, that the slot functional is bar covariant, and the log-determinant form of the radial factor ([Verma origin](#conj:mtower-verma-origin)). Granting them, $M(-\rho)$ and the symmetric $q$-integer are forced.
+1. Premise $P_f$, that the slot functional is bar covariant, and the log-determinant form of the radial factor ([Verma origin](#conj:mtower-verma-origin)). Granting them, $M(-\rho)$ and the symmetric $q$-integer are forced. The slot functional can itself be built from the mass identity and the ruled principles except at two choices: that the radial levels are the one-strand framings, and that the slot statistic is exclusion rather than its bosonic counterpart. Given these two choices, $P_f$ follows.
 2. The orientation: whether a colour-tower ratio $\tilde r_k$ or its inverse $1/\tilde r_k$ is the argument $x$ of the slot functional.
    - The argument $x$ is the fugacity of the half-line exclusion gas ([ladder remark](#rem:mtower-ladder-log-det)). Requiring it to lie in the disc of the defining series of $f$ (radius $q$, branch point $x = -q$) is a scoped convention, not a derivation.
    - Premise $P_f$ cannot decide the orientation: inversion commutes with every field automorphism, so if $f$ is bar covariant then so is $x \mapsto f(1/x)$. Choosing an orientation is choosing between the particle and the hole description of the slot. On a finite gas, $x \mapsto 1/x$ together with inverting the site energies is particle–hole duality, $\prod_y(1 + x a_y) = x^L\bigl(\prod_y a_y\bigr)\prod_y(1 + x^{-1}a_y^{-1})$. On the half-line this duality is anomalous, and the anomaly is the term $(h/(4\ln q))\ln^2 r$ of the inversion lemma.
