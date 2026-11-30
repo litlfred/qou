@@ -385,3 +385,16 @@ gives 0.19 (²H) and 0.06 (¹²C).
 **Choices left for the owner** (sent to the lead as options, with no recommendation chosen by the
 numbers): (v) orientation, and whether a mass-positivity principle exists that would force it; (vi) the
 colour measure; and the ruled inputs above.
+
+---
+
+## I12. Citation errata relayed by F12 (literature ingest, PR #10514), 2026-11-30
+
+| item | F12 finding | effect on M_tower |
+|---|---|---|
+| Fock–Goncharov, math/0311245v7 p. 34 | L₂(x;q) is printed without (−1)^{n+1}. The printed log Ψ_q = L₂(x;q) and the asymptotic (54) are false; the correct relation is **log Ψ_q(x) = −L₂(−x;q)** (F10 at 70 dps, F12 at 40 dps). | No M_tower probe or audit cites the printed form (grep). Our f = −Li₂^q(−x) already carries both minus signs (`tower_term_li2q` docstring). Any write-up citing FG must use the corrected relation. |
+| Guttmann 2010, arXiv:1004.1435v1 p. 4 | Four printed Watson-integral closed forms (fcc, bcc, diamond, Glasser–Zucker sc) are wrong; the decimals are right. | Not used by any M_tower probe. Relevant to the lattice/network fronts (F8, F10) if they cite closed forms. |
+| Lam–Pylyavskyy Thm 4.1(3) vs the KKS electric tetrahedron map | The same rational map; cite which statement is used. | F7/F8 network write-up. |
+| Keller Thm 1.2 (quantum pentagon) | Cite faddeev_kashaev1994, not the survey. | Dilogarithm citations in F9. |
+| Cox–Little–Schenck | The uploaded copy is the Jan 2010 draft; theorem numbers may differ from GSM 124. | Not used by M_tower. |
+| `docs/external/2026-11-30-mtower-bibliography.md` | l.48: BMS is arXiv:0801.0129, not 0801.0149. l.57: Bloch–Kerr–Vanhove "sunset" is arXiv:1601.08181, not 1406.2664. l.56: `joyce1982` is the knot-quandle paper (**confirmed**: `folio/references/joyce1982.json` title "A classifying invariant of knots, the knot quandle"), not the fcc LGF. lam-pylyavskyy2015 and dorfler-bullo2013 exist as references (not on this checkout; F12 reports them on main/#10514). | Bibliography file owned by the lead: correct the three lines and the two "missing" flags. The arXiv ids are F12's reading; I did not verify them (no network lookup). |
