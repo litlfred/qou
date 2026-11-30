@@ -609,7 +609,8 @@ def ewNvProtonCut : Cut ℚ :=
    `cH ∈ [392741669/5×10¹¹, 785483339/10¹²]`,
    `ewClearedVevCubic T H cH ewNvProtonLo < 0 < ewClearedVevCubic T H cH ewNvProtonHi` and every
    root `N ≥ 200` lies strictly inside `ewNvProtonCut` (`ewNvProtonCut.Contains N`);
-3. Under `[Coev E]`, any observable whose cut contains `x` and `y` pins `x = y` uniquely. -/
+3. Any two roots contained in `ewNvProtonCut` differ by at most `3 / 10¹⁰` (finite-resolution
+   comparison, no axiom; replaces a generic `[Coev E]` uniqueness clause, owner ruling 2026-11-30). -/
 theorem ewNvProton_cut_certified :
     ewNvProtonCut.WithinResolution (3 / 10000000000) ∧
     (∀ T H cH : ℚ,
@@ -619,15 +620,15 @@ theorem ewNvProton_cut_certified :
       ewClearedVevCubic T H cH ewNvProtonLo < 0 ∧
       0 < ewClearedVevCubic T H cH ewNvProtonHi ∧
       ∀ N : ℚ, 200 ≤ N → ewClearedVevCubic T H cH N = 0 → ewNvProtonCut.Contains N) ∧
-    (∀ {R : Type*} (E : CutEvaluation R ℚ) [Coev E] (r : R) (x y : ℚ),
-      (E.cut r).Contains x → (E.cut r).Contains y → x = y) := by
-  refine ⟨?_, ?_, fun E _ r x y hx hy => Coev.unique_value E r hx hy⟩
-  · have hres :=
-      Cut.ofInterval_withinResolution ewNvProtonLo ewNvProtonHi
-        (by unfold ewNvProtonLo ewNvProtonHi; norm_num)
-    have hwidth : ewNvProtonHi - ewNvProtonLo ≤ 3 / 10000000000 := by
-      unfold ewNvProtonLo ewNvProtonHi; norm_num
-    exact hres.mono hwidth
+    (∀ x y : ℚ, ewNvProtonCut.Contains x → ewNvProtonCut.Contains y →
+      |x - y| ≤ 3 / 10000000000) := by
+  have hres0 :=
+    Cut.ofInterval_withinResolution ewNvProtonLo ewNvProtonHi
+      (by unfold ewNvProtonLo ewNvProtonHi; norm_num)
+  have hwidth : ewNvProtonHi - ewNvProtonLo ≤ 3 / 10000000000 := by
+    unfold ewNvProtonLo ewNvProtonHi; norm_num
+  have hres : ewNvProtonCut.WithinResolution (3 / 10000000000) := hres0.mono hwidth
+  refine ⟨hres, ?_, fun x y hx hy => hres.abs_sub_le hx hy⟩
   · intro T H cH hTlo hThi hHlo hHhi hcHlo hcHhi
     have hlo_bound :
         ewClearedVevCubic (262418473706849 / 1000000000000) (80011044097 / 1000000000000)
