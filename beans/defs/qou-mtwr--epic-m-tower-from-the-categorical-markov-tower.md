@@ -26,3 +26,5 @@ Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li
 - F5 DONE, merged. Owner: "Markov moves only (Recommended)".
 - F6 Markov-invariant Σf(R_k): session_01EucfRnpdm1iB57ReL7upht (owner: "Research invariant form (Recommended)").
 - Precision fix: background agent, branch claude/mtower-precision-fix (owner: "fix precision").
+- LEMMAS (owner: "Record (a),(b) as lemmas"): (a) R_k = τ(y†y)/τ(e y† e y), y = E_k x, e = q − σ (TL quotient); (b) theta inversion f(x)+f(1/x) = 2f(1) + (h/4 ln q) ln²x + O(e^{−π²/ln q}). Lean follow-up: F3b child.
+- F2 DONE, merged (Lean markovWeights_two_slot_factor: grouped Markov cumulant ≡ 0; z² = disconnected moment). Owner: pair term from word order → F2b (same session).
