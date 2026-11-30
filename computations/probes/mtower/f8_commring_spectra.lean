@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
+import MathlibExt.HasseSchmidtAndQDividedPowerRMatrix
 
 /-!
 # F8 tower spectra at the right level: identities over `QouUniversalInput R`
@@ -26,9 +27,17 @@ This file restates every **identity** of `f8_lawvere_spectra.lean` at that level
   and the Cayley transform in cleared form `t(λ² − 1) = h_λ(λ² + 1)` (`cayley_cleared`).
 
 **What genuinely needed a field (or more inverses):**
-* `tan²θ = (4 − t²)/t²` and `i·tan θ = h_λ/t` divide by `t = −q⁻²(q⁴ − q² + 1)`; `q⁴ − q² + 1` is
-  not a unit of `ℤ[q, q⁻¹, (q−1)⁻¹, (q²+1)⁻¹]`, so the ratio lives in the localisation at it (or a
-  field). The cleared forms above need nothing.
+* `tan²θ = (4 − t²)/t²` and `i·tan θ = h_λ/t` divide by `t = −q⁻²Φ₁₂(q)`, where
+  `Φ₁₂(q) = q⁴ − q² + 1` is the 12th cyclotomic polynomial. It is not a unit of
+  `ℤ[q, q⁻¹, (q−1)⁻¹, (q²+1)⁻¹]`, so **`tan θ` costs exactly `Φ₁₂(q)⁻¹`**: a further localisation
+  (an owner choice, not taken here) or a field. The cleared forms above need nothing.
+
+**`λ`-divided powers, denominator-free.** The balanced `λ`-integers are the corpus polynomial
+`q`-integers at `q = λ²` (`lamInt_balanced`: `λⁿ [n+1]_λ = qInt (λ²) (n+1)`), so `λ`-divided powers
+are a `MathlibExt.HasseSchmidtAndQDividedPowerRMatrix.QDividedPowerFamily` over the `λ`-algebra at
+parameter `λ²` (no division by `[n]_λ!`). At `t = 2` (`λ = 1`) the `λ`-integers are the ordinary
+integers (`lamInt_two`), and `qBinom 1 = choose` (`qBinom_at_one`): the `λ = 1` fibre is the
+classical divided-power (Hurwitz) ring `MathlibExt.DividedPowerHurwitzRing.HurwitzSeries`.
 * `V(1)³ = 1` is evaluation at `q = 1`, which is **not** an `R`-point (there `q − 1` is a unit);
   it is a statement about the specialisation `ℤ[q^{±1}] → ℤ`, kept in `f8_lawvere_spectra.lean`.
 * All order statements (signs, `h² ≤ 1`, the golden window, located cuts) need an ordered field.
@@ -228,5 +237,54 @@ theorem cayley_cleared :
   linear_combination (-2 * lam t) * h
 
 end Lambda
+
+/-! ## `λ`-divided powers: the bridge to the corpus `q`-divided powers -/
+
+section LambdaDP
+
+open MathlibExt.HasseSchmidtAndQDividedPowerRMatrix (qInt qInt_succ)
+
+variable {R : Type*} [CommRing R] (t : R)
+
+/-- **Balanced `λ`-integers are corpus `q`-integers at `q = λ²`:** `λⁿ [n+1]_λ = qInt (λ²) (n+1)`. -/
+theorem lamInt_balanced (n : ℕ) :
+    lam t ^ n * algebraMap R (LamAlg t) (lamInt t (n + 1)) = qInt (lam t ^ 2) (n + 1) := by
+  have hlt : lam t * algebraMap R (LamAlg t) t = lam t ^ 2 + 1 := by
+    have h := lam_sq t; linear_combination -h
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => simp [lamInt, lamIntPoly, qInt]
+    | 1, _ =>
+      have h2 : lamInt t 2 = t := by simp [lamInt, lamIntPoly]
+      rw [show (1 : ℕ) + 1 = 2 from rfl, h2]
+      simp only [qInt, Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, pow_one, zero_add]
+      linear_combination hlt
+    | n + 2, ih =>
+      have ih1 := ih (n + 1) (by omega)
+      have ih0 := ih n (by omega)
+      have hrec : lamInt t (n + 3) = t * lamInt t (n + 2) - lamInt t (n + 1) := by
+        simp [lamInt, lamIntPoly]
+      rw [show n + 2 + 1 = n + 3 by ring, hrec, map_sub, map_mul]
+      rw [show n + 1 + 1 = n + 2 by ring] at ih1
+      rw [qInt_succ, qInt_succ] at ⊢
+      rw [qInt_succ] at ih1
+      linear_combination (lam t * algebraMap R (LamAlg t) t) * ih1 - lam t ^ 2 * ih0
+        + (qInt (lam t ^ 2) (n + 1) + (lam t ^ 2) ^ (n + 1)) * hlt
+
+/-- At `t = 2` (`λ = 1`) the `λ`-integers are the ordinary integers. -/
+theorem lamInt_two (n : ℕ) : lamInt (2 : R) n = n := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => simp [lamInt, lamIntPoly]
+    | 1, _ => simp [lamInt, lamIntPoly]
+    | n + 2, ih =>
+      have h1 := ih (n + 1) (by omega)
+      have h0 := ih n (by omega)
+      simp only [lamInt, lamIntPoly, map_sub, map_mul, aeval_X] at h1 h0 ⊢
+      rw [h1, h0]; push_cast; ring
+
+end LambdaDP
 
 end QOU.MTower.F8.CommRingSpectra
