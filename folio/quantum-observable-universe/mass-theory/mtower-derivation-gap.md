@@ -19,4 +19,4 @@ Also open:
 3. The ribbon bond lemma at colour $k \ge 2$ in general.
 4. Whether the colour recurrences of the nucleon towers are of little $q$-Jacobi or $q$-Bessel type.
 5. The bond selection ([the $\gamma\gamma$ bond](#rem:mtower-gamma-gamma-bond)).
-6. The scale. Every binding number computed on the single-crossing bond letters is a bond-count diagnostic (superseded letters, 2026-11-21). On those letters, the framed colour tower with the $1/r$ orientation gives the dimensionless $B/A$ as $0.48$ (²H), $0.56$ (⁴He) and $0.57$ (¹²C). At the $E_0$ scale, ⁴He and ¹²C come out 5 to 15 times too small.
+6. The scale. Every binding number computed on the single-crossing bond letters is a bond-count diagnostic (superseded letters, 2026-11-21). On those letters, the framed colour tower with the $1/r$ orientation gives the dimensionless $B/A$ as $0.48$ (²H), $0.56$ (⁴He) and $0.57$ (¹²C). At the scale $Q_\beta(n)$, ⁴He and ¹²C come out 5 to 15 times too small.
