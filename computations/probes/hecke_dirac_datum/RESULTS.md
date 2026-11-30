@@ -54,6 +54,28 @@ braid, F6) and O1b (no pair covariant at any tested braid) both hold. Every `X` 
 fails at `β = 1` by F6, whatever the trace, so this family is closed. A working `X` would have to carry
 data other than the braid itself.
 
+## R1 (owner card 2026-11-30): the datum on a module
+
+**M1 (Lean, `compact_form_covariant_trivial`).** With the compact real form `su(2)` (`ex:reeb-su2`)
+both parts are skew, `tr(ι²), tr(∇²) ≤ 0`, and covariance forces both to vanish. Scope (b).
+
+**M2 (`sl2r_module_datum_probe.py`, `sl2r-module-datum.witness.json`).** On `V_(2,1)` in the orthogonal
+seminormal form, even-length braids lie in `SL₂(ℝ)`. `X_β = log ρ(β)` splits as skew `k` (Reeb rate `ω`)
+plus symmetric `p` (horizontal `u`); `A = −2ω²`, `B = 0`, `C = 2u²`, and covariance means
+`u²/ω² = (q−1)²`. Pre-registered M2a–d all hold:
+
+| braid | `u²/ω²` (exact) | required |
+|---|---|---|
+| `σ₁σ₂⁻¹` (photon vertex) and its powers | `(q − q⁻¹)²` | `(q − 1)²` |
+| `σ₁σ₂` and `(σ₁σ₂)²` | `(q − q⁻¹)²/[3]_q`, `[3]_q = q² + 1 + q⁻²` | `(q − 1)²` |
+| `σ₁²` | `ω = 0` (pure horizontal, hyperbolic) | — |
+| trivial | `X = 0`, degenerate | — |
+
+So no tested braid is covariant: the photon vertex moves along a cone of speed `1/(q − q⁻¹)`, not
+`c_q = 1/(q − 1)`; the two differ by the factor `1 + q⁻¹`. This is an observation about the datum, not a
+proposal: taking `1/(q − q⁻¹)` as the cone speed would replace the corpus's `c_q` to fit, and is not done.
+The ratio is the same for a braid and its powers, because they share an axis in `sl₂(ℝ)`.
+
 ## Scope
 
 All three are scope (a) for the datum as defined: each excludes that construction as written, not
