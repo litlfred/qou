@@ -320,7 +320,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/e3ba0e41965d9d7c2fb780de6abbb9d4af73178f}{\texttt{e3ba0e419}})}
+\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/786dc2f703dcf8d6abbd1c243a44207788a8e765}{\texttt{786dc2f70}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -339,7 +339,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/e3ba0e41965d9d7c2fb780de6abbb9d4af73178f}{\texttt{e3ba0e419}})}
+{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/786dc2f703dcf8d6abbd1c243a44207788a8e765}{\texttt{786dc2f70}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5495,6 +5495,8 @@ so the dominant Wedderburn block — the one with the largest Frobenius weight �
   \sum_{\lambda} d_\lambda\, e^{-\beta E_\lambda} = \sum_{\lambda} d_\lambda\, y_\lambda,
 \]
 so the statistical-mechanics partition function written in energy variables and the Frobenius weighted sum are the same object in two bases.
+
+This $\beta$ is not $\beta_q = t_P = 1/\hbar_q$, the reciprocal of $T_q = \hbar_q$: here $E_\lambda$ is a $q$-exponent, and $\ln q \cdot t_P =\allowbreak{} 1 +\allowbreak{} \hbar_q/2 +\allowbreak{} O(\hbar_q^2) \neq\allowbreak{} 1$.
 \end{proposition}
 
 \section{$q$-Exponential and $q$-logarithm}
@@ -34530,7 +34532,7 @@ The Hecke algebra $H_n(R, q)$ and the Jones-Markov trace admit a direct probabil
 \emph{satisfy $e_+^{(i)} + e_-^{(i)} = 1$, $(e_\pm^{(i)})^2 = e_\pm^{(i)}$, and $e_+^{(i)} e_-^{(i)} = 0$. They reconstruct the generator as $\sigma_i =\allowbreak{} q \cdot e_+\allowbreak{}^{(i)} -\allowbreak{} q^{-1} \cdot e_-\allowbreak{}^{(i)}$.}
 
 \textbf{(ii)} \emph{Transition probabilities.}
-\emph{The symmetric and antisymmetric transition probabilities are $p_+ = q^2/(q^2 + 1)$ and $p_- = 1/(q^2 + 1)$. The stochastic transition operator at generator $i$ is $K_i =\allowbreak{} p_+\allowbreak{} \cdot \mathrm{id} +\allowbreak{} p_-\allowbreak{} \cdot s_i$, a row-stochastic matrix. The system stays in its configuration with probability $p_+$ or transposes with probability $p_-$.}
+\emph{The symmetric and antisymmetric transition probabilities are $p_+ = q^2/(q^2 + 1)$ and $p_- = 1/(q^2 + 1)$. The stochastic transition operator at generator $i$ is $K_i =\allowbreak{} p_+\allowbreak{} \cdot \mathrm{id} +\allowbreak{} p_-\allowbreak{} \cdot s_i$, a row-stochastic matrix. The system stays in its configuration with probability $p_+$ or transposes with probability $p_-$. The operators $K_i$ do not satisfy the braid relation: $K_1K_2K_1 -\allowbreak{} K_2K_1K_2 =\allowbreak{} p_+\allowbreak{}^2\,p_-\allowbreak{}\,(s_1 -\allowbreak{} s_2) \neq\allowbreak{} 0$, so $\sigma_i \mapsto K_i$ is not a representation of $B_n$.}
 
 \textbf{(iii)} \emph{Markov property as memorylessness.}
 \emph{For every $x \in H_{n-1}(R, q)$, $\mathrm{tr}_M(x\,\sigma_n) =\allowbreak{} z \cdot \mathrm{tr}_M(x)$: the contribution of the generator $\sigma_n$ is the scalar $z$, independent of the element $x$ of $H_{n-1}(R, q)$ preceding it.}
@@ -34564,12 +34566,21 @@ non-negative entries and rows summing to $1$, so it is row-stochastic.
 
 Since $s_i$ acts by a permutation matrix, $K_i$ is symmetric, so its
 columns also sum to $1$: $K_i$ is doubly stochastic, and its stationary
-law is the uniform measure on $S_n$, not the Mallows measure
-$\pi(\sigma) \propto q^{\mathrm{inv}(\sigma)}$. The Diaconis--Ram
+law is the uniform measure on $S_n$, not a Mallows measure
+$\pi(\sigma) \propto Q^{\mathrm{inv}(\sigma)}$ with $Q \neq 1$. (In the
+normalisation $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$ used here, the
+Hecke parameter of $(T - Q)(T + 1) = 0$ is $Q = q^2$, with $T = q\,\sigma_i$.) The Diaconis--Ram
 systematic-scan Metropolis chain \cite{diaconis-ram2000}, which does
 target the Mallows measure, accepts the transposition with a
 probability that depends on whether it creates an inversion; it is a
 different operator from $K_i$.
+
+The braid relation fails for $K_i$. Write $a = p_+$, $b = p_-$ and use
+$s_i^2 = 1$. Expanding,
+$K_1K_2K_1 =\allowbreak{} a^3 +\allowbreak{} a^2b\,(2s_1 +\allowbreak{} s_2) +\allowbreak{} ab^2\,(s_1s_2 +\allowbreak{} s_2s_1 +\allowbreak{} 1) +\allowbreak{} b^3\,s_1s_2s_1$,
+and $K_2K_1K_2$ is the same with $s_1 \leftrightarrow s_2$. Since
+$s_1s_2s_1 = s_2s_1s_2$, the difference is $a^2b\,(s_1 - s_2)$, which is
+non-zero because $a, b > 0$ and $s_1 \neq s_2$.
 
 \textbf{(iii)} This is the defining Markov property of the Jones--Markov
 trace with parameter $z$: $\mathrm{tr}_M(x \sigma_n) =\allowbreak{} z \cdot \mathrm{tr}_M(x)$ for $x \in H_{n-1}(R, q)$. Read probabilistically, the
@@ -34609,14 +34620,14 @@ $H = -p_+\ln p_+ - p_-\ln p_-$ tends to $\ln 2$ as $q \to 1$. $\square$
 Algebraic object & Markov chain reading \\
 \midrule
 Hecke generator $\sigma_i$ & One-step transition operator at crossing $i$ \\
-Eigenvalues $q$, $-q^{-1}$ & Boltzmann weights of symmetric / antisymmetric channels \\
+Eigenvalues $q$, $-q^{-1}$ & Channel probabilities $p_\pm\allowbreak{} = \lvert\lambda_\pm\allowbreak{}\rvert/(q +\allowbreak{} q^{-1})$ of the symmetric / antisymmetric channels \\
 Idempotents $e_+^{(i)}$, $e_-^{(i)}$ & Projectors onto the two outcomes \\
 Markov property $\mathrm{tr}(x\sigma_n) =\allowbreak{} z\mathrm{tr}(x)$ & Memorylessness: step $n$ independent of history $x$ \\
 Vertex volume $\hat{V}_i = z a_i + b_i$ & One-step conditional expectation \\
-Product $\prod_i \hat{V}_i$ & Product of independent random variables \\
+Product $\prod_i \hat{V}_i$ & Product of independent random variables (words using each generator at most once) \\
 Jones polynomial $J_L(q)$ & Partition function of the chain \\
 Log-partition function $\log J_L =\allowbreak{} \sum_i \log\lvert\hat{V}_i\rvert$ & Free energy of the path \\
-\refterm{transfer-matrix-operator}{Transfer matrix} eigenvalues $q$, $-q^{-1}$ & Boltzmann weights at each lattice site \\
+\refterm{transfer-matrix-operator}{Transfer matrix} eigenvalues $q$, $-q^{-1}$ & Channel probabilities $p_\pm\allowbreak{} = \lvert\lambda_\pm\allowbreak{}\rvert/(q +\allowbreak{} q^{-1})$ at each lattice site \\
 Markov trace weights $w_\lambda$ & Probability measure on irreducible representations \\
 \bottomrule
 \end{tabular}
@@ -78798,6 +78809,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
   \item \textbf{$p$} = \refterm{brane} point (never \refterm{categorical-proton}{proton} number; proton number is $Z$).
   \item \textbf{$E$} alone = not used for an \refterm{exceptional-divisor}{exceptional divisor}, energy, or elliptic curve. One uses $\mathcal{S}_p$, $\mathfrak{E}$, or $\mathcal{E}_q$ respectively. $E_{\mathfrak{H}}$ (with \refterm{hadron} subscript) is allowed for \refterm{crossing-energy}{crossing energy}.
   \item \textbf{$\mathfrak{E}$} bare = the energy $\mathfrak{m}\,c_q^2$ of a braid class (\hyperref[prop:mass-energy]{mass--energy equivalence}). Every other energy carries a subscript: $\mathfrak{E}_{\mathrm{cross}}$ (crossing energy, which is a different quantity), $\mathfrak{E}_0$, $\mathfrak{E}_{\mathrm{bind}}$, $\mathfrak{E}_{\gamma}$, $\mathfrak{E}_{\mathrm{pole}}$. The Euler–Lagrange operator is $\mathrm{EL}$.
+  \item \textbf{$\beta_q$ vs $\beta = \ln q$} — two inverse temperatures that measure energy in different units. $\beta_q = 1/T_q = t_P = q/(q-1)$ (\hyperref[def:quantum-temperature]{quantum temperature}) multiplies an action such as $\mathfrak{S}_q(K)$ in the partition function of the \hyperref[def:quantum-pressure]{quantum pressure}. $\beta = \ln q$ (\hyperref[prop:beta-eq-ln-q-dictionary]{dictionary}) multiplies a $q$-exponent $E_\lambda = -\log_q y_\lambda$, so $e^{-\beta E_\lambda} =\allowbreak{} q^{-E_\lambda}$. They are not interchangeable and not reciprocal: $\ln q \cdot t_P =\allowbreak{} -\ln(1-\allowbreak{}\hbar_q)/\hbar_q =\allowbreak{} \sum_{k \ge 0} \hbar_q^k/(k+\allowbreak{}1) =\allowbreak{} 1 +\allowbreak{} \hbar_q/2 +\allowbreak{} O(\hbar_q^2)$, which exceeds $1$ for every $q > 1$. Bare $\beta$ with no subscript means the dictionary's $\ln q$ only inside that block.
   \item \textbf{$\mathfrak{E}_0$ vs $Q_\beta(n)$} — two distinct hadronic-sector scalars that must not be conflated. They are not interchangeable:
 \begin{itemize}
   \item $\mathfrak{E}_0$ = hadronic energy scale. One derives this as $\mathfrak{E}_0^{(N=0)} =\allowbreak{} m_e/(q_0(q_0-\allowbreak{}1)) \approx\allowbreak{} 4.186$ MeV (from $m_e$ and $q_0$ only). The tower-summed form is $\mathfrak{E}_0^{\text{full}} =\allowbreak{} \mathfrak{E}_0^{(N=0)}/(1-\allowbreak{}\hbar_q^2) \approx\allowbreak{} 4.228$ MeV. It sets the MeV-per-dimensionless-trace-unit conversion for hadronic predictions.
