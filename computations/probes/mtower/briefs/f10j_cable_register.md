@@ -77,3 +77,31 @@ Qualitative ²H check (conjecture-level; the spin reading is an identification):
 
 Checks repeated, not assumed: TL factorisation, the [6,6] weight [2]^{−12}, dims 9/5/132. The |∏V̂_i|
 diagnostic is skipped.
+
+## F10j(c): nonlinear whole-word check (owner card "Run nonlinear check", ~23:05Z). Committed before computing; no numbers.
+
+Rationale (lead): −ln ρ is linear in the quadratic Casimir, hence pair-additive (the cap near 6). The provisional
+formula is nonlinear in the coupler, so it need not be.
+
+- **Formula (provisional, def:mass-tower-colour-fidelity):** M(W) = Σ_{k=0}^{K} w_k f(x_k(W)) with
+  w_k = τ(P_k) = [k+1]/[2]^k, x_k = 1/R̂_k, R̂_k = ω̂_k(W†W)/ω̂_k(W)², ω̂_k = J_k/[k+1]ⁿ, and f = −Li₂^q(−·)
+  UNSUBTRACTED. B = M(free) − M(bound), where M(free) = Σ_i M(x_i) over the separate nucleon words.
+- **(i) Whole-word evaluation:** M on the full coupled nucleus word in H_{3A} (all nucleon words side by side
+  plus the coupler), with T1 (complete cable full twist) and T2 (adjacent cable full twists), framing-corrected as in
+  F10j(b). R̂_k is framing-invariant, so the correction drops out of R̂_k; this is stated, not assumed, and checked.
+- **(ii) Piece-local control:** the same couplers evaluated as a sum of per-bond pieces. For two cables joined
+  by R33², B_bond = M(x_a) + M(x_b) − M((x_a ⊗ x_b)R33²); B_A is the sum over the coupler's cable pairs (T2: adjacent pairs;
+  T1: all pairs). This shows the difference from (i).
+- **K:** as large as affordable per strand count. Colour k = 0 contributes w₀ f(1) to both sides (R̂₀ = 1) and
+  cancels in B. Where K is truncated, the error is F8's tail bound (ColourTailBound, #10534) if it applies.
+  Otherwise the rigorous remainder |Σ_{k>K} w_k (f(x_k) − f(x'_k))| ≤ Σ_{k>K} w_k = [2]² − Σ_{k≤K} w_k (since
+  0 ≤ f(x) ≤ x ≤ 1 on x ∈ (0,1]) is used. That is stated per nucleus.
+- **Reporting:** B(²H), B(³H), B(³He), B(⁴He) separately in tower units, then the ratios ³H/²H, ³He/²H, ⁴He/²H
+  (AME 3.81, 3.47, 12.72). The pair-additivity diagnostic compares ⁴He/²H with 6 × (per-pair) for T1, i.e. with
+  6 if each pair binds like ²H. MeV: × Q_β(n) scored, × E₀ and × m_e unscored. AME diagnostic only.
+- **Coulomb:** the corpus's derived Coulomb structure is def:coulomb-charge (producer
+  computations/charge_coulomb_tn3he_derived.py, EXPLORATORY: Coulomb/strong = tanh(ln q₀) applied to a per-pair
+  pp strong bond B_pp, covering ~31% of the split). The whole-word evaluation defines no per-pair B_pp, so
+  transferring it would mean building a new term. It is cited and OMITTED, and nothing is fitted.
+- **Threshold:** factor 2 on ⁴He/²H. On FAIL, the negative is recorded in Q1 and binding stays paused. On PASS, a card
+  goes to the lead, and the scorecard is not changed.
