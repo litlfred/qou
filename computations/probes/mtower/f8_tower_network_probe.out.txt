@@ -107,3 +107,38 @@ q = 1.109978582751380807591669  h = 0.20906029879563931543  f(1) = 0.82305131458
 | K4 | 6 (1, 5) | 0.00089208 | 0.0243041 | 0.0928302 | 0.0726242 | 28.296 |
   (edge orientation 'into' = the later nucleon in the word order, as in F2c; for K4 the assignment of the pn
    edges' orientation is ambiguous, shown with every pn edge 'into n'. Either way B < 0.08 MeV: ~0 binding.)
+
+== K: Kron-only ratio R_k^Kron = 1/(1 - E_Kron/||y_k||^2) (E_off dropped); lead test (a)-(c) ==
+  PRE-REGISTERED: (a) Sum_k f(1/R_k^Kron) invariant under all 11 cyclic cuts of p and n (conjugation)?
+  (b) Markov-move shift universal? (only if (a) holds).  (c) piece locality and binding.
+| nucleon | cut | 1/R_2^Kron | 1/R_3^Kron | Sum_k f(1/R_k^Kron) | Sum_k f(1/R_k) (full) |
+|---|---|---|---|---|---|
+| p | 0 | 0.9277499896 | 0.5643110044 | 2.095684965 | 1.86155707573 |
+| p | 1 | 0.9277499896 | 0.5865099462 | 2.11323555013 | 1.84877619102 |
+| p | 2 | 0.2492268571 | 0.9857023225 | 1.87143562971 | 1.82137609255 |
+| p | 3 | 0.2492268571 | 0.9857517532 | 1.87147006906 | 1.81912709141 |
+| p | 4 | 0.9034453566 | 0.609986739 | 2.1143790494 | 1.83673679484 |
+| p | 5 | 0.9034453566 | 0.5874869325 | 2.09673045091 | 1.8507345313 |
+| p | 6 | 0.977058106 | 0.5004903175 | 2.07915144642 | 1.88410271668 |
+| p | 7 | 0.977058106 | 0.5209980208 | 2.09573233121 | 1.87425407087 |
+| p | 8 | 0.977058106 | 0.5209980208 | 2.09573233121 | 1.87425407087 |
+| p | 9 | 0.9277499896 | 0.5812792813 | 2.10911208791 | 1.85179448168 |
+| p | 10 | 0.9277499896 | 0.5624982341 | 2.09424589979 | 1.8625974586 |
+  p: spread over cuts, Kron-only 0.242943   full 0.0649756
+| n | 0 | 0.9501190668 | 0.5688371364 | 2.11506673693 | 1.79741782913 |
+| n | 1 | 0.9501190668 | 0.6084862054 | 2.14627326852 | 1.78097436082 |
+| n | 2 | 0.1661862983 | 0.9986416708 | 1.80493968976 | 1.72037207298 |
+| n | 3 | 0.1661862983 | 0.998650236 | 1.80494563588 | 1.71638759506 |
+| n | 4 | 0.9105996199 | 0.6422358156 | 2.14454234917 | 1.75836180633 |
+| n | 5 | 0.9105996199 | 0.6032567597 | 2.1142115852 | 1.77658093719 |
+| n | 6 | 0.9967571982 | 0.4942181089 | 2.08777643426 | 1.82259226602 |
+| n | 7 | 0.9967571982 | 0.4942181089 | 2.08777643426 | 1.82259226602 |
+| n | 8 | 0.9967571982 | 0.4942181089 | 2.08777643426 | 1.82259226602 |
+| n | 9 | 0.9501190668 | 0.5642670469 | 2.1114426845 | 1.799305015 |
+| n | 10 | 0.9501190668 | 0.5531154665 | 2.10257567592 | 1.80390298017 |
+  n: spread over cuts, Kron-only 0.341334   full 0.106205
+  (a) braid-relation rewrites leave the algebra element x unchanged, so every functional of x (hence of the
+      fixed-flag GT blocks) is invariant under them; the open question is conjugation, tested above.
+  (c) bonds are pure Kron (E_off = 0 for 2-strand pieces, Lean bond_defect), so R_bond^Kron = R_bond and the
+      bond binding is unchanged: Kron-only = current chain binding for 2H, 4He, 12C; piece locality is inherited
+      (R^Kron is computed piece by piece).

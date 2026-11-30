@@ -357,6 +357,34 @@ def c4_gg_section():
     print("   edges' orientation is ambiguous, shown with every pn edge 'into n'. Either way B < 0.08 MeV: ~0 binding.)")
 
 
+# ---------------------------------------------------------------- K (lead test: Kron-only ratio)
+def kron_only_section():
+    print("\n== K: Kron-only ratio R_k^Kron = 1/(1 - E_Kron/||y_k||^2) (E_off dropped); lead test (a)-(c) ==")
+    print("  PRE-REGISTERED: (a) Sum_k f(1/R_k^Kron) invariant under all 11 cyclic cuts of p and n (conjugation)?")
+    print("  (b) Markov-move shift universal? (only if (a) holds).  (c) piece locality and binding.")
+    print("| nucleon | cut | 1/R_2^Kron | 1/R_3^Kron | Sum_k f(1/R_k^Kron) | Sum_k f(1/R_k) (full) |")
+    print("|---|---|---|---|---|---|")
+    for nm, Z_, N_ in (("p", 1, 0), ("n", 0, 1)):
+        w = M.atom_braid_word_3A(Z_, N_, q=q)
+        s = [X.shift(p)[0] for p in X.pieces(w)][0]
+        SK, SF = [], []
+        for r in range(len(s)):
+            sr = s[r:] + s[:r]
+            N3, N2, N1, EK3, Eo3, EK2 = energies3(sr)
+            iK = [1 - EK2 / N2, 1 - EK3 / N3]
+            iF = [1 - EK2 / N2, 1 - (EK3 + Eo3) / N3]
+            sk = G.f(mp.mpf(1)) + mp.fsum(G.f(x) for x in iK)
+            sf = G.f(mp.mpf(1)) + mp.fsum(G.f(x) for x in iF)
+            SK.append(sk); SF.append(sf)
+            print(f"| {nm} | {r} | {mp.nstr(iK[0], 10)} | {mp.nstr(iK[1], 10)} | {mp.nstr(sk, 12)} | {mp.nstr(sf, 12)} |")
+        print(f"  {nm}: spread over cuts, Kron-only {mp.nstr(max(SK) - min(SK), 6)}   full {mp.nstr(max(SF) - min(SF), 6)}")
+    print("  (a) braid-relation rewrites leave the algebra element x unchanged, so every functional of x (hence of the")
+    print("      fixed-flag GT blocks) is invariant under them; the open question is conjugation, tested above.")
+    print("  (c) bonds are pure Kron (E_off = 0 for 2-strand pieces, Lean bond_defect), so R_bond^Kron = R_bond and the")
+    print("      bond binding is unchanged: Kron-only = current chain binding for 2H, 4He, 12C; piece locality is inherited")
+    print("      (R^Kron is computed piece by piece).")
+
+
 def main():
     print(f"q = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f1, 20)}  E0 = {mp.nstr(E0, 12)} MeV"
           f"  dps = {mp.mp.dps}\n")
@@ -366,6 +394,7 @@ def main():
     leak_section()
     s5_section()
     c4_gg_section()
+    kron_only_section()
 
 
 if __name__ == "__main__":
