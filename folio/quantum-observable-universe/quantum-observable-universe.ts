@@ -17,8 +17,11 @@ export default paper({
   affiliations: [],
   date: paperIdentity.date,
   abstract:
-    "This is a [work in progress](https://litlfred.github.io/qou/beans/), with its " +
+    "This is a **[work in progress](https://litlfred.github.io/qou/beans/)**, with its " +
     "[source on GitHub](https://github.com/litlfred/qou).  " +
+    "**All definitions are provisional, and the material is in a state of flux:** " +
+    "results, conventions and status labels may change between versions, and open " +
+    "questions and known inconsistencies are flagged in the text.  " +
     "Meaningful contributions are welcome: " +
     "see the Authors' Note for the contribution policy, the open problems, and " +
     "a summary of how the model's mass, charge, $\\beta$-decay and binding values " +
