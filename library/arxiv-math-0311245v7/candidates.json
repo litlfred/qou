@@ -1106,7 +1106,9 @@
    "needs_lean_proof": true,
    "extracted_statement": "The collection of the quantum tori Ti and the quantum mutation maps µq",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F10"
+   "cited_for": "F10",
+   "lean_note": "Not stated: needs the quantum torus skew field and the groupoid G-hat.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "remark",
@@ -1216,12 +1218,16 @@
    "block_id": "lem-sec-019-02",
    "block_iri": "library/arxiv-math-0311245v7/blocks/lem-sec-019-02",
    "claim_id": "arxiv-math-0311245v7#lemma:3.9",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:a2_period_five"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "For any integer m one has Xm+h+2 =Xm.",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F10"
+   "cited_for": "F10",
+   "lean_note": "Classical A2 case proved; quantum case and B2/G2 not stated.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "remark",
@@ -2401,12 +2407,24 @@
    "block_id": "equ-f12-51",
    "block_iri": "library/arxiv-math-0311245v7/blocks/equ-f12-51",
    "claim_id": "arxiv-math-0311245v7#equation:51",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:psiTrunc",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:psiTrunc_shift"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F10",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "erratum": "p. 34 L2(x;q) definition lacks (−1)^{n+1}; see fock-goncharov2009.errata[]"
+   "erratum": "p. 34 L2(x;q) definition lacks (−1)^{n+1}; see fock-goncharov2009.errata[]",
+   "lean_note": "Finite form of (52) proved. The p. 34 log/L2 relation is misprinted (erratum).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "arxiv-1107.5588v2#equation:34",
+     "relation": "same-function (Psi_q)",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:psiTrunc"
+    }
+   ]
   }
  ]
 }

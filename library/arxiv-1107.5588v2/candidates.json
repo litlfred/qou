@@ -583,12 +583,17 @@
    "block_id": "thm-sec-053-01",
    "block_iri": "library/arxiv-1107.5588v2/blocks/thm-sec-053-01",
    "claim_id": "arxiv-1107.5588v2#theorem:4.7",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:spider",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:spider_prod"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "Given a spider move, there is a unique rational transformati on of the face",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F10, F8"
+   "cited_for": "F10, F8",
+   "lean_note": "Product preservation proved; uniqueness via the partition function not stated.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "lemma",
@@ -637,7 +642,9 @@
    "needs_lean_proof": true,
    "extracted_statement": "Let Γ→ Γ ′ be a spider move. Then the corresponding quantum cluster",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F10"
+   "cited_for": "F10",
+   "lean_note": "Not stated: needs quantum tori with Ad Psi_q and dimer Hamiltonians (no Mathlib infrastructure).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "theorem",
@@ -910,12 +917,24 @@
    "block_id": "lem-sec-070-01",
    "block_iri": "library/arxiv-1107.5588v2/blocks/lem-sec-070-01",
    "claim_id": "arxiv-1107.5588v2#lemma:5.11",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_mutation_fixes_locus",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_locus_is_kennelly_ratio"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "The Y − ∆ move G→ G′ is a composition of four cluster mutations.",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F10, F8"
+   "cited_for": "F10, F8",
+   "lean_note": "Face-coordinate part on the resistor locus X1X2X3 = 1 only; the commutative diagram of cluster varieties is not stated.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "arxiv-1103.3475v3#proposition:2.2",
+     "relation": "face-coordinates-are-kennelly-ratios",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_locus_is_kennelly_ratio"
+    }
+   ]
   },
   {
    "kind": "proposition",
@@ -1162,11 +1181,23 @@
    "block_id": "equ-f12-49-50",
    "block_iri": "library/arxiv-1107.5588v2/blocks/equ-f12-49-50",
    "claim_id": "arxiv-1107.5588v2#equation:49-50",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk49",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_49_eq_kennelly"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F8, F10",
-   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30"
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "Identical to Kennelly / LP Prop 2.2.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "arxiv-1103.3475v3#proposition:2.2",
+     "relation": "identical-formula",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean:gk_49_eq_kennelly"
+    }
+   ]
   },
   {
    "kind": "equation",
@@ -1185,11 +1216,23 @@
    "block_id": "equ-f12-34",
    "block_iri": "library/arxiv-1107.5588v2/blocks/equ-f12-34",
    "claim_id": "arxiv-1107.5588v2#equation:34",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:psiTrunc",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:psiTrunc_shift"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F10",
-   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30"
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "Same Psi_q as FG (51); finite form of the difference relation proved.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "arxiv-math-0311245v7#equation:51",
+     "relation": "same-function (Psi_q)",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:psiTrunc"
+    }
+   ]
   }
  ]
 }

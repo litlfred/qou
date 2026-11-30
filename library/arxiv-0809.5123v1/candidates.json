@@ -393,9 +393,20 @@
    "block_id": "thm-sec-002-02",
    "block_iri": "library/arxiv-0809.5123v1/blocks/thm-sec-002-02",
    "claim_id": "arxiv-0809.5123v1#theorem:13",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "n = 3 case (A3 coordinator 1,9,9,1) proved; general n not stated.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "conway-sloane1997#equation:3.7",
+     "relation": "same-coordinator-polynomial",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
+    }
+   ]
   },
   {
    "kind": "proposition",

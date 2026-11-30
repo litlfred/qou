@@ -718,12 +718,17 @@
    "block_id": "thm-sec-022-02",
    "block_iri": "library/beck-robins2015/blocks/thm-sec-022-02",
    "claim_id": "beck-robins2015#theorem:3.8",
-   "lean_status": "unformalized",
-   "lean_decls": [],
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:EhrhartTheorem",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:CuboctahedronEhrhart"
+   ],
    "needs_lean_proof": true,
    "extracted_statement": "IfP is an integral convex d-polytope,",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F8"
+   "cited_for": "F8",
+   "lean_note": "Named hypothesis (general d) and its cuboctahedron instance.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "lemma",
@@ -1203,12 +1208,23 @@
    "block_id": "thm-sec-033-02",
    "block_iri": "library/beck-robins2015/blocks/thm-sec-033-02",
    "claim_id": "beck-robins2015#theorem:4.1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:EhrhartMacdonaldReciprocity"
+   ],
    "needs_lean_proof": true,
    "extracted_statement": "now follows like a breeze.",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F8"
+   "cited_for": "F8",
+   "lean_note": "Named hypothesis.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "conway-sloane1997#theorem:2.4",
+     "relation": "instance-of",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity"
+    }
+   ]
   },
   {
    "kind": "theorem",

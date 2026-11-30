@@ -2,6 +2,9 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Analysis.Convex.Hull
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Tactic
 
 /-!
@@ -20,6 +23,8 @@ proved.
 | `conway-sloane1997#theorem:2.4` | crystal-ball counts are Ehrhart polynomials with `g(−n) = (−1)ᵈ i(n)` | FCC instance proved (`fcc_reciprocity`); general form is BR 4.1 |
 | `conway-sloane1997#equation:3.7` | `A_d` coordinator polynomial `Σ C(d,k)² xᵏ` | `d = 3` proved (`a3_coordinator`) |
 | `arxiv-0809.5123v1#theorem:13` (Ardila et al.) | the same coordinator polynomial, from a unimodular triangulation | linkage: same statement as CS (3.7) |
+| `arxiv-1004.1435v1#display:p4-watson` (Guttmann; Watson) | FCC Watson integral `P(0;1) = 9Γ(1/3)⁶/(2^{14/3}π⁴)` (corrected; v1 misprints it) | named hypothesis `WatsonFCC` |
+| `arxiv-1004.1435v1#equation:22` | `P_fcc(z)` is a squared Heun function | not stated: Mathlib has no Heun functions |
 
 ## The cuboctahedron count for every `R`
 
@@ -181,5 +186,22 @@ theorem cub_count_all (hE : CuboctahedronEhrhart) (R : ℕ) :
   have h3 : ((3 * (cub R).length : ℕ) : ℚ) = (((2 * R + 1) * (5 * R ^ 2 + 5 * R + 3) : ℕ) : ℚ) := by
     push_cast; rw [h]; ring
   exact_mod_cast h3
+
+/-! ## The FCC lattice Green function at `z = 1` (Watson; Guttmann §1.1) -/
+
+/-- FCC structure function `λ(k) = (cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃)/3`. -/
+noncomputable def fccLambda (k : Fin 3 → ℝ) : ℝ :=
+  (Real.cos (k 0) * Real.cos (k 1) + Real.cos (k 1) * Real.cos (k 2)
+    + Real.cos (k 0) * Real.cos (k 2)) / 3
+
+/-- **Watson's FCC integral**, in the corrected form:
+`(2π)⁻³ ∫_{[−π,π]³} dk / (1 − λ(k)) = 9 Γ(1/3)⁶ / (2^{14/3} π⁴) ≈ 1.344661`.
+Guttmann (arXiv v1, p. 4) prints the prefactor `9/(4π³)`, which is wrong (it evaluates to 26.82);
+see `guttmann2010.errata[]`.
+Ref: [guttmann2010] §1.1, p. 4 (corrected). Cited result: arxiv-1004.1435v1#display:p4-watson -/
+def WatsonFCC : Prop :=
+  (2 * Real.pi)⁻¹ ^ 3 * ∫ k in Set.pi Set.univ (fun _ : Fin 3 => Set.Icc (-Real.pi) Real.pi),
+      1 / (1 - fccLambda k)
+    = 9 * Real.Gamma (1 / 3) ^ 6 / ((2 : ℝ) ^ ((14 : ℝ) / 3) * Real.pi ^ 4)
 
 end MathlibExt.CitedLattice

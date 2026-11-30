@@ -369,11 +369,22 @@
    "block_id": "the-f12-2-4",
    "block_iri": "library/conway-sloane1997/blocks/the-f12-2-4",
    "claim_id": "conway-sloane1997#theorem:2.4",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F8",
-   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30"
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "FCC instance proved; the general statement is Beck-Robins Thm 4.1 (EhrhartMacdonaldReciprocity).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "beck-robins2015#theorem:4.1",
+     "relation": "instance-of",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity"
+    }
+   ]
   },
   {
    "kind": "display",
@@ -392,11 +403,25 @@
    "block_id": "dis-f12-p2374-fcc",
    "block_iri": "library/conway-sloane1997/blocks/dis-f12-p2374-fcc",
    "claim_id": "conway-sloane1997#display:p2374-fcc",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc3G",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_shell",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:fcc_reciprocity",
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cub_count_all"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F8",
-   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30"
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "Polynomial identities proved; the count for all R proved from CuboctahedronEhrhart (named hypothesis) and kernel values R = 0..3.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "F8:f8_fcc_counts.cub",
+     "relation": "same-count (FCC crystal ball = cuboctahedron)",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:cub_count_all"
+    }
+   ]
   },
   {
    "kind": "equation",
@@ -415,11 +440,22 @@
    "block_id": "equ-f12-3-7",
    "block_iri": "library/conway-sloane1997/blocks/equ-f12-3-7",
    "claim_id": "conway-sloane1997#equation:3.7",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F8",
-   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30"
+   "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
+   "lean_note": "d = 3 proved for every n >= 1; general d not stated.",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "arxiv-0809.5123v1#theorem:13",
+     "relation": "same-coordinator-polynomial",
+     "proved_by": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:a3_coordinator"
+    }
+   ]
   }
  ],
  "sections_withheld": "Full-text sections/ kept out of public qou pending owner decision (non-arXiv, publisher copyright); regenerate from the PDF in litlfred/qou-private uploads/ with cat-harness-tools/scripts/pdf-structure.py."

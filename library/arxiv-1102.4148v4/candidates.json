@@ -88,12 +88,23 @@
    "block_id": "thm-sec-000-01",
    "block_iri": "library/arxiv-1102.4148v4/blocks/thm-sec-000-01",
    "claim_id": "arxiv-1102.4148v4#theorem:1.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean:pentagon_coeff"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "For two indeterminates y1 and y2 which q-commute in the sense that",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F10"
+   "cited_for": "F10",
+   "lean_note": "Proved in normal-ordered coefficient form for all (m,n); the operator identity in a completed q-Weyl algebra is not formalised (the reduction is in the module doc and was checked by brute force to order 5).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)",
+   "linked_claims": [
+    {
+     "claim": "F10:no_qWeyl_of_character",
+     "relation": "premise-fails-for-adjacent-Hecke-letters",
+     "proved_by": "computations/probes/mtower/f10_suq2_haar.lean (branch claude/mtower-f10-suq2-haar):no_qWeyl_of_character"
+    }
+   ]
   },
   {
    "kind": "proposition",

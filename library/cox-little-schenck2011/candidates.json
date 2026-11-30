@@ -6126,7 +6126,9 @@
    "needs_lean_proof": true,
    "extracted_statement": "If D is a TN-invariant Weil divisor on XΣ , then",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
-   "cited_for": "F8"
+   "cited_for": "F8",
+   "lean_note": "Not stated: Mathlib has no toric varieties; the lattice-point side is the Ehrhart count (beck-robins2015#theorem:3.8).",
+   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
   },
   {
    "kind": "example",
