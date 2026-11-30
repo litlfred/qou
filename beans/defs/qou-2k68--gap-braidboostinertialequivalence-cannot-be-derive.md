@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-11-30T18:17:28Z
+updated_at: 2026-11-30T18:48:10Z
 parent: qou-s028
 ---
 
@@ -74,3 +74,9 @@ Step (1) STILL OPEN. Rule 13a.
 
 ## 2026-11-30 (late) — M2 photon vertex proved; family scan (PR #10496)
 Lean photonVertex_velocity_sq: u² = (q−q⁻¹)² ω² for σ1σ2⁻¹ on V_(2,1). Scan of 166 words (len ≤ 6): none covariant at c_q (V2 holds); V1 FALSIFIED as stated — non-pure words are at rest at q=1 with O(h) velocity (98/98), pure braids not (34 horizontal, 32 divergent, 2 finite). Only the photon-vertex axis has g = 1, i.e. speed exactly q − q⁻¹. Step (1) OPEN.
+
+## 2026-11-30 (night) — merged #10496; photon cone speed + single-photon pressure (PR #10520)
+- #10496 merged (42452b18f2b, owner 'merge whats ready'). Ratchet follow-up bean qou-zspc.
+- Photon cone speed (owner D1+D3): PhotonConeSpeed.lean: 1/c_γ = 1/c_q + 1/t_P (photon vertex = forward step q−1 + backward step ħ_q). c_q is forced by the convex pair q⁻¹ + ħ_q = 1 (reeb-coefficient-is-hbar-q), q⁻¹ itself assumed. Hecke–Markov p± = q^{±1}/[2]_q is a two-sided normalisation (drift h/[2]).
+- Single-photon pressure (owner P1+P2): SingleKnotPressure.lean derives P_q V_q = ħ_q for one knot from def:quantum-pressure; independent of the single-fibre weight, so the photon's excess action tr_M(γ)−1 does not move it; empty world P=0. Probe single_photon_pressure_probe: S_ex(γ)= (φ0+φ1)z + φ01 q²/(q²+1)². P2 (radiation reading) waits on a definition of photon energy.
+- Owner 2026-11-30: 'make the ħ_q-type step choice once upstream and have the rest follow' — inventory of choice sites running; proposal to follow. OPEN.
