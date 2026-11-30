@@ -166,3 +166,39 @@ Particle Systems* (1985), Ch. VIII (ASEP invariant measures). Balázs–Seppäl�
 TASEP/ASEP and the tetrahedron equation (2015–2016 papers). Spohn, *J. Stat. Phys.* 154 (2014)
 (nonlinear fluctuating hydrodynamics, multi-component). None was read in full here. The
 lumpability (V3) is proved here directly and does not depend on any of them.
+
+## 8. The Kuniba–Maruyama–Okado route (owner card tap, 2026-11-30: "Kuniba–Maruyama–Okado models")
+
+**Source status: none of the KMO papers could be read.** arxiv.org is blocked, the
+paper-search tools returned nothing (OpenAlex and Semantic Scholar queries, and an arXiv read of
+1509.09018, all came back empty), and no KMO item is in `library/` or on project storage.
+Everything in this section that is attributed to KMO is from records and memory. It is flagged as
+**unverified**, and no conclusion below depends on it except where stated.
+
+Records (titles and venues from memory, unverified): Kuniba–Maruyama–Okado, *Multispecies
+TASEP and combinatorial R*, J. Phys. A 48 (2015); *Multispecies TASEP and the tetrahedron
+equation*, J. Phys. A 49 (2016); *Multispecies totally asymmetric zero range process I, II*
+(2016); Kuniba–Mangazeev–Maruyama–Okado, *Stochastic R matrix for U_q(A_n^(1))*, Nucl. Phys.
+B 913 (2016); Kuniba, *Quantum Groups in Three-Dimensional Integrability* (Springer, 2022).
+
+**Unverified reading.** In these works the particles live on a **1-D ring**. The 3-D R (a
+solution of the tetrahedron equation) enters through the *auxiliary* spaces of the
+matrix-product stationary measure, layer by layer. If so, the tetrahedron equation's third
+dimension is not a spatial direction of the particle system.
+
+**Exact, and independent of that reading (V10).** The lumpability Π_k T_N = T_2 Π_k holds as
+an identity in an arbitrary left-hop probability x, including x = 0. The n-species TASEP is the
+x = 0 point. So that model, whatever builds its stationary measure, is N − 1 exact copies of
+1-D TASEP, and it gives no spatial vector velocity. This rests on the TASEP's bond rule, which is
+standard. It does not rest on the unread papers.
+
+**Not covered (open, scope (a)).**
+1. The KMO multi-species **zero-range** processes (multiple occupancy; stochastic R for symmetric
+   tensor representations). Their rates are not reconstructed here, because doing that from memory
+   would be guessing. Whether a threshold lumpability holds for them is untested.
+2. Whether any **stochastic process on a genuinely 3-D lattice** can be built directly from the
+   3-D R. This would need a stochastic normalisation of the 3-D R itself. It is the real d = 3
+   question, and it is blocked on reading the sources.
+
+Next step: ingest the KMO TASEP-tetrahedron paper and the stochastic-R paper (or Kuniba's book,
+Ch. on stochastic models) under `skills/local/document-intake.md`, then test items 1 and 2 exactly.

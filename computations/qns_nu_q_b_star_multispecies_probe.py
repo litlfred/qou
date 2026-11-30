@@ -65,6 +65,11 @@ Checks
   V9  Nelson mass per component (owner "Let B* decide"): D = hbar_q/(2m) with
       the V6 diagonal entry reproduces the 1-D m_N of K15 for every component
       and every m: the lift adds no new mass constraint.
+  V10 V3 holds as an identity in an arbitrary left-hop probability x, including
+      x = 0, the n-species TASEP on a 1-D ring. Kuniba-Maruyama-Okado build that
+      model's stationary measures from the 3-D R (tetrahedron equation); this is
+      cited from records only, not read. So that model is also N - 1 exact copies
+      of 1-D TASEP.
 """
 import itertools
 import sys
@@ -267,6 +272,22 @@ for g in (pm, s):
     sol = sp.solve(sp.Eq(mN, hbar * dt**2 / dx**2), dt)
     ok &= len(sol) == 1 and sp.simplify(sol[0] - 1 / (2 * g)) == 0
 report("V9 per-component Nelson mass = 1-D K15 value (m = hbar_q/(4 g^2 dx^2) at consistency); lift adds no constraint", ok)
+
+# ---------------------------------------------------------------- V10
+# Lumpability for an ARBITRARY left-hop probability x in [0, 1] (x = q^-2 is R2;
+# x = 0 is the totally asymmetric point, the n-species TASEP whose stationary
+# measures Kuniba-Maruyama-Okado build from the 3-D R / tetrahedron equation).
+x = sp.Symbol("x", nonnegative=True)
+ok = True
+for m in range(2, 6):
+    Tx = T_R2(m).subs(q, 1 / sp.sqrt(x))
+    T2x = T_R2(2).subs(q, 1 / sp.sqrt(x))
+    ok &= all(sp.simplify(sum(Tx[:, j]) - 1) == 0 for j in range(m * m))
+    for k in range(1, m):
+        Pi = lump2(m, k)
+        ok &= is_zero_mat(Pi * Tx - T2x * Pi)
+        ok &= is_zero_mat((Pi * Tx - T2x * Pi).subs(x, 0))
+report("V10 lumpability for every left-hop prob x (incl. x = 0, multispecies TASEP), m = 2..5", ok)
 
 print(f"\n{'ALL PASS' if fails == 0 else str(fails) + ' FAIL'}")
 sys.exit(1 if fails else 0)
