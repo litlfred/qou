@@ -1,0 +1,41 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  dps = 70
+
+== S1: stabilisation constants (prediction | direct on p, n) ==
+  sigma^+1: eigenvalues 1.1099786, -0.90091828;  R = 3.0051383064;  C4 normalised shift g(1/R) = -0.51440363
+    p     C1: shift   0.8388436862215196  predicted   0.8388436862215196  diff -1.81e-71
+    p     C2: shift   0.8388436862215196  predicted   0.8388436862215196  diff 9.06e-71
+    p C3pair: shift   0.8685372569832787  predicted   0.8685372569832787  diff -1.81e-71
+    p  C3fid: shift -0.05938714152351835  predicted -0.05938714152351835  diff -5.09e-72
+    p     C4: shift    0.308647685012887  predicted    0.308647685012887  diff -1.36e-71
+    n     C1: shift   0.8388436862215196  predicted   0.8388436862215196  diff -1.81e-71
+    n     C2: shift   0.8388436862215196  predicted   0.8388436862215196  diff 9.06e-71
+    n C3pair: shift   0.8685372569832787  predicted   0.8685372569832787  diff -1.81e-71
+    n  C3fid: shift -0.05938714152351835  predicted -0.05938714152351835  diff -5.66e-73
+    n     C4: shift    0.308647685012887  predicted    0.308647685012887  diff 4.53e-72
+  sigma^-1: eigenvalues 0.90091828, -1.1099786;  R = 5.62020373073;  C4 normalised shift g(1/R) = -0.65243162
+    p     C1: shift   0.6939321765440471  predicted   0.6939321765440471  diff 0.0
+    p     C2: shift   0.6939321765440471  predicted   0.6939321765440471  diff 0.0
+    p C3pair: shift   0.7236277002782958  predicted   0.7236277002782958  diff 9.06e-72
+    p  C3fid: shift -0.05939104746849753  predicted -0.05939104746849753  diff -6.79e-72
+    p     C4: shift   0.1706196899441479  predicted   0.1706196899441479  diff -4.53e-72
+    n     C1: shift   0.6939321765440471  predicted   0.6939321765440471  diff 0.0
+    n     C2: shift   0.6939321765440471  predicted   0.6939321765440471  diff 0.0
+    n C3pair: shift   0.7236277002782958  predicted   0.7236277002782958  diff 9.06e-72
+    n  C3fid: shift -0.05939104746849753  predicted -0.05939104746849753  diff -6.79e-72
+    n     C4: shift   0.1706196899441479  predicted   0.1706196899441479  diff 1.36e-71
+  => every candidate has a universal stabilisation constant; the normalised form (subtract e+ c+ + e- c-) is Markov-invariant for each of C1-C4.
+
+== K: colour-by-colour slot transport (p, n slots; 2H interface slot) ==
+   slot      V=<l>_w      1/R_slot     A=h ln<E>    B=(h/2)ln<E^2>  F=h ln<E>^2/<E^2>  f(1/R_slot)    f(V)
+    p[0]   1.28242047  0.6017737854  1.312169224  1.341860072  -0.05938169564  0.5297747327  1.011810299
+    p[1]  0.8934352805  0.9128650985  0.8450146063  0.9294232282  -0.1688172437  0.761835767  0.7479762547
+    n[0]  1.133704651  0.5655072096   1.21054666  1.240237284  -0.05938124863  0.5011819801  0.9141623696
+    n[1]  0.8712530967  0.8467293074  0.9027525385  1.014457069  -0.2234090619  0.7143361624  0.7320571652
+   2H[2]  0.5082297894  0.255487253  0.7674888079  0.7971836944  -0.05938977294  0.2408599777  0.4552920588
+  => none of A, B, F equals f(1/R_slot): the colour-weighted transport gives h ln of a mean of E, f(1/R) is E of a ratio of means (Jensen, as T3a). Not reproduced.
+
+== T3 cross-references ==
+  ASEP Xi_L(0.7), L = 600: h ln Xi = 0.60550865510183441126   f(0.7) = 0.60550865510183441126
+    site weight ratio q^-2 = 1/(hop ratio q^2) (Lean asepSigma_hop_ratio, #10498); the half-integer offset q^-1 and h stay unexplained there too.
+  #10309: hbar_q^2 = 0.00981718645428  vs Jackson step q^-2 = 0.811653754366: 1/(1-hbar_q^2) = 1.00991451914, 1/(1-q^-2) = 5.30937049811  -> different ratios; no relation found.
+  colour index k vs radial m: the colour tower Sum_k f(J_k/J_{k-1}) applies f per colour, so the radial product over m still sits inside each f; m is not k in that form.

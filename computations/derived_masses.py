@@ -296,7 +296,7 @@ def li2q_symmetric(z, q, terms: int | None = None):
     """Symmetric q-dilogarithm Li_2^q(z) = Σ_{n≥1} z^n / (n · [n]_q).
 
     With symmetric q-integer [n]_q = (q^n − q^{-n})/(q − q^{-1}).
-    Per [`prop:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183 (the bounded Kashaev specialisation, distinct from
     the divergent compact q-dilog Φ_q). Series converges for |z| < 1.
 
@@ -391,7 +391,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
 
     E_0^{full,Li2q} := E_0^{(N=0)} · (1 + (−Li_2^q(−ℏ_q²)))
 
-    Per [`prop:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183, the **bounded** Kashaev specialisation of the
     brane-tower integral is $-\\mathrm{Li}_2^q(-V)$, not the
     divergent $\\Phi_q(V)$ — the 2026-05-03 audit verified the
@@ -413,7 +413,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
     calibrated 4.155 MeV by ≈ +1.74% (Li_2^q) vs +1.75% (geometric).
     The bounded substrate form **does not** close CAL-3 in the
     correct direction at this level. The per-atom Li_2^q evaluation
-    from `prop:mass-endomorphism-tower` (summing
+    from `conj:mass-endomorphism-tower` (summing
     $-\\mathrm{Li}_2^q(-|\\hat V_i|)$ over generators with proper
     $|\\hat V_i|$ values) requires atomic-braid input; see
     [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md)

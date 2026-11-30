@@ -469,7 +469,7 @@ def main() -> int:
         "rel_diff_p":      str(rel_diff_p),
         "rel_diff_p_ppm":  str(rel_diff_p * mp.mpf("1e6")),
     })
-    builder.set_content_block("prop:mass-endomorphism-tower")
+    builder.set_content_block("conj:mass-endomorphism-tower")
     builder.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
     builder.save()
     print(f"\n  Wrote {OUT_PATH.name}")
