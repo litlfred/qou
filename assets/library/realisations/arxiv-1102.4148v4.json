@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1102.4148v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1102.4148v4#theorem:1.2",
+   "kind": "theorem",
+   "number": "1.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MTowerF10.no_qWeyl_of_character",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/SuqHaar.lean",
+      "line": 252
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.MTower.SuqHaar",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.MTower.SuqHaar/QOU.MTowerF10.no_qWeyl_of_character",
+     "description": {
+      "layer": "L2",
+      "text": "Faddeev–Kashaev 1994): `y₁y₂ = q y₂y₁ ⇒ E(y₁)E(y₂) = E(y₂)E(q^{−1/2}y₁y₂)E(y₁)`. It is not used\nas a hypothesis here. This theorem shows the premise `y₁y₂ = r y₂y₁`, `r ≠ 1`, fails for adjacent\nHecke letters."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ]
+}

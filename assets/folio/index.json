@@ -4286,8 +4286,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md",
-          "bytes": 3039,
-          "size": "3.0 KB"
+          "bytes": 3191,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts",
@@ -36545,6 +36545,11 @@
           "size": "15.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronSchur.lean",
+          "bytes": 5347,
+          "size": "5.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronTrans.lean",
           "bytes": 4484,
           "size": "4.4 KB"
@@ -37785,9 +37790,29 @@
           "size": "5.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QCalculus/BraidKnot/MTowerPrefactor.lean",
+          "bytes": 1890,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QCalculus/BraidKnot/QDilogCoeffHasSum.lean",
+          "bytes": 3127,
+          "size": "3.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QCalculus/BraidKnot/QuantumDilogarithm.lean",
           "bytes": 10326,
           "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QCalculus/BraidKnot/TowerRatioSign.lean",
+          "bytes": 4011,
+          "size": "3.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QCalculus/BraidKnot/TowerUrsellConnected.lean",
+          "bytes": 8060,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QCalculus/ComplexDilogarithmBoundary.lean",
@@ -44725,6 +44750,11 @@
           "size": "11.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/ChainWordJonesClosures.lean",
+          "bytes": 11076,
+          "size": "10.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ChargeQuadraticSumRule.lean",
           "bytes": 12930,
           "size": "12.6 KB"
@@ -45808,6 +45838,56 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/LowerBoundCannotConstrainADifference.lean",
           "bytes": 6536,
           "size": "6.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/BratteliKron.lean",
+          "bytes": 6729,
+          "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CumulantH3.lean",
+          "bytes": 5061,
+          "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/InversionDual.lean",
+          "bytes": 3714,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/JonesGluing.lean",
+          "bytes": 6689,
+          "size": "6.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/Links12.lean",
+          "bytes": 18015,
+          "size": "17.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/MarkovRatio.lean",
+          "bytes": 2979,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/MassTowerExact.lean",
+          "bytes": 7015,
+          "size": "6.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/RibbonBond.lean",
+          "bytes": 3597,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/SlotTransport.lean",
+          "bytes": 6804,
+          "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/SuqHaar.lean",
+          "bytes": 22731,
+          "size": "22.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MagicNumbersFromQ.lean",
@@ -64396,8 +64476,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero.jsonld",
-          "bytes": 956,
-          "size": "956 B"
+          "bytes": 954,
+          "size": "954 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero.md",
@@ -64411,8 +64491,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero.ts",
-          "bytes": 1730,
-          "size": "1.7 KB"
+          "bytes": 2245,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/descent-rate-probe-sim.jsonld",
@@ -68631,8 +68711,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence.jsonld",
-          "bytes": 834,
-          "size": "834 B"
+          "bytes": 756,
+          "size": "756 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence.lean",
@@ -68651,8 +68731,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-convergence.ts",
-          "bytes": 399,
-          "size": "399 B"
+          "bytes": 860,
+          "size": "860 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-tower-uniform-delta-max.jsonld",
@@ -69536,7 +69616,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.jsonld",
-          "bytes": 1093,
+          "bytes": 1091,
           "size": "1.1 KB"
         },
         {
@@ -69556,8 +69636,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.ts",
-          "bytes": 3043,
-          "size": "3.0 KB"
+          "bytes": 3693,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.jsonld",
@@ -70500,39 +70580,39 @@
           "size": "807 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-proof.jsonld",
-          "bytes": 632,
-          "size": "632 B"
+          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-sketch.jsonld",
+          "bytes": 712,
+          "size": "712 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-proof.md",
-          "bytes": 3943,
+          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-sketch.md",
+          "bytes": 3948,
           "size": "3.9 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-proof.qa.json",
-          "bytes": 63028,
+          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-sketch.qa.json",
+          "bytes": 63035,
           "size": "61.6 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-proof.ts",
-          "bytes": 487,
-          "size": "487 B"
+          "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower-sketch.ts",
+          "bytes": 899,
+          "size": "899 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower.jsonld",
-          "bytes": 1056,
+          "bytes": 1061,
           "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower.lean",
-          "bytes": 9020,
-          "size": "8.8 KB"
+          "bytes": 11297,
+          "size": "11.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower.md",
-          "bytes": 1170,
-          "size": "1.1 KB"
+          "bytes": 1512,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower.qa.json",
@@ -70541,8 +70621,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-endomorphism-tower.ts",
-          "bytes": 8087,
-          "size": "7.9 KB"
+          "bytes": 9962,
+          "size": "9.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-formula-derivation-commutative-chirality-vanishes-intro.jsonld",
@@ -70816,8 +70896,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 51252,
-          "size": "50.1 KB"
+          "bytes": 51987,
+          "size": "50.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-comparison.jsonld",
@@ -71243,6 +71323,246 @@
           "path": "quantum-observable-universe/mass-theory/motivic-substrate-canonicity.ts",
           "bytes": 1059,
           "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-derivation-gap.jsonld",
+          "bytes": 936,
+          "size": "936 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-derivation-gap.md",
+          "bytes": 3510,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-derivation-gap.ts",
+          "bytes": 1825,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.jsonld",
+          "bytes": 599,
+          "size": "599 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.md",
+          "bytes": 301,
+          "size": "301 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.ts",
+          "bytes": 220,
+          "size": "220 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower.jsonld",
+          "bytes": 882,
+          "size": "882 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower.md",
+          "bytes": 2044,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower.ts",
+          "bytes": 1879,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-gamma-gamma-bond.jsonld",
+          "bytes": 851,
+          "size": "851 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-gamma-gamma-bond.md",
+          "bytes": 749,
+          "size": "749 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-gamma-gamma-bond.ts",
+          "bytes": 1240,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-ladder-log-det.jsonld",
+          "bytes": 926,
+          "size": "926 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-ladder-log-det.md",
+          "bytes": 1228,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-ladder-log-det.ts",
+          "bytes": 1147,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-markov-moves-proof.jsonld",
+          "bytes": 583,
+          "size": "583 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-markov-moves-proof.md",
+          "bytes": 1147,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-markov-moves-proof.ts",
+          "bytes": 218,
+          "size": "218 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-markov-moves.jsonld",
+          "bytes": 719,
+          "size": "719 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-markov-moves.md",
+          "bytes": 2021,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-markov-moves.ts",
+          "bytes": 1592,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-network-reading.jsonld",
+          "bytes": 878,
+          "size": "878 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-network-reading.md",
+          "bytes": 1364,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-network-reading.ts",
+          "bytes": 1262,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope-proof.jsonld",
+          "bytes": 601,
+          "size": "601 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope-proof.md",
+          "bytes": 589,
+          "size": "589 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope-proof.ts",
+          "bytes": 226,
+          "size": "226 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope.jsonld",
+          "bytes": 711,
+          "size": "711 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope.md",
+          "bytes": 1074,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope.ts",
+          "bytes": 995,
+          "size": "995 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-q-base-proof.jsonld",
+          "bytes": 534,
+          "size": "534 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-q-base-proof.md",
+          "bytes": 189,
+          "size": "189 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-q-base-proof.ts",
+          "bytes": 181,
+          "size": "181 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-q-base.jsonld",
+          "bytes": 737,
+          "size": "737 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-q-base.md",
+          "bytes": 741,
+          "size": "741 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-q-base.ts",
+          "bytes": 1092,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-radial-trace-log-proof.jsonld",
+          "bytes": 604,
+          "size": "604 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-radial-trace-log-proof.md",
+          "bytes": 539,
+          "size": "539 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-radial-trace-log-proof.ts",
+          "bytes": 231,
+          "size": "231 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-radial-trace-log.jsonld",
+          "bytes": 836,
+          "size": "836 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-radial-trace-log.md",
+          "bytes": 3484,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
+          "bytes": 2156,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-slot-ratio.jsonld",
+          "bytes": 769,
+          "size": "769 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-slot-ratio.md",
+          "bytes": 876,
+          "size": "876 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-slot-ratio.ts",
+          "bytes": 913,
+          "size": "913 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-verma-origin.jsonld",
+          "bytes": 761,
+          "size": "761 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-verma-origin.md",
+          "bytes": 970,
+          "size": "970 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-verma-origin.ts",
+          "bytes": 947,
+          "size": "947 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.jsonld",
@@ -71936,7 +72256,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/pentagon-uv-commutation.jsonld",
-          "bytes": 1180,
+          "bytes": 1189,
           "size": "1.2 KB"
         },
         {
@@ -71951,12 +72271,12 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/pentagon-uv-commutation.ts",
-          "bytes": 1279,
-          "size": "1.2 KB"
+          "bytes": 2366,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/per-braid-mass-tower.jsonld",
-          "bytes": 1060,
+          "bytes": 1058,
           "size": "1.0 KB"
         },
         {
@@ -71976,8 +72296,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/per-braid-mass-tower.ts",
-          "bytes": 2430,
-          "size": "2.4 KB"
+          "bytes": 3223,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity-proof.jsonld",
@@ -76321,8 +76641,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/three-halves-structural-factor.jsonld",
-          "bytes": 962,
-          "size": "962 B"
+          "bytes": 859,
+          "size": "859 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/three-halves-structural-factor.lean",
@@ -76341,8 +76661,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/three-halves-structural-factor.ts",
-          "bytes": 3687,
-          "size": "3.6 KB"
+          "bytes": 4087,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/three-parameters-wedderburn-context.jsonld",
@@ -77391,7 +77711,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/unified-iterative-correction.jsonld",
-          "bytes": 1361,
+          "bytes": 1283,
           "size": "1.3 KB"
         },
         {
@@ -77411,8 +77731,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/unified-iterative-correction.ts",
-          "bytes": 4761,
-          "size": "4.6 KB"
+          "bytes": 5169,
+          "size": "5.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/unit-modulus-eigenvalue-borromean-sign.jsonld",
@@ -101026,13 +101346,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.md",
-          "bytes": 2480,
-          "size": "2.4 KB"
+          "bytes": 2708,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.ts",
-          "bytes": 1006,
-          "size": "1006 B"
+          "bytes": 1058,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.jsonld",
@@ -101041,13 +101361,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.md",
-          "bytes": 2962,
+          "bytes": 3019,
           "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.ts",
-          "bytes": 1472,
-          "size": "1.4 KB"
+          "bytes": 1511,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-tower-resistance-proof.jsonld",
