@@ -199,3 +199,30 @@ def cut_average_tests():
 
 if __name__ == "__main__":
     cut_average_tests()
+
+
+def casimir_regular_trace_test():
+    """Owner 2026-11-30: "corpus may be inaccurate unless lean verified and QA checked". Recompute the
+    claim of mass-identity.md:20 (Casimir categorical trace = regular trace, not Markov) instead of citing it.
+    Regular trace Tr(L_x) on the T_w basis (= Sum_lambda d_lambda chi_lambda(x)), normalised by n!.
+    Markov test: Tr_reg(x s_n^{+-1}) / Tr_reg(x) must be one constant for all x in H_n."""
+    print("\n== Casimir / categorical trace = regular trace: Markov test (recomputed, not cited) ==")
+    xs = {"1": {tuple(range(3)): mp.mpf(1)},
+          "s0": X.word_elem([(1, 0, 0)], 3),
+          "s0 s1": X.word_elem([(1, 0, 0), (1, 0, 1)], 3),
+          "p": X.word_elem(M.atom_braid_word_3A(1, 0, q=q), 3),
+          "n": X.word_elem(M.atom_braid_word_3A(0, 1, q=q), 3)}
+    for nm, x in xs.items():
+        L3, _ = Lmat(x, 3)
+        t3 = mp.fsum(L3[i, i] for i in range(L3.rows)) / 6
+        out = []
+        for cl, dl in (S.SP, S.SM):
+            L4, _ = Lmat(X.mul_letter(B.lift(x, 4), cl, dl, 2), 4)
+            t4 = mp.fsum(L4[i, i] for i in range(L4.rows)) / 24
+            out.append(t4 / t3 if abs(t3) > mp.mpf(10) ** -50 else None)
+        print(f"  {nm:>6}: Tr_reg/n! = {e(t3, 14):>18}   S+ ratio {mp.nstr(out[0], 12) if out[0] is not None else 'n/a (0)':>16}"
+              f"   S- ratio {mp.nstr(out[1], 12) if out[1] is not None else 'n/a (0)':>16}   (Ocneanu: z = {e(z, 12)}, zbar = {e(zb, 12)})")
+
+
+if __name__ == "__main__":
+    casimir_regular_trace_test()
