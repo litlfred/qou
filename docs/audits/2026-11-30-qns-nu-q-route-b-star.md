@@ -314,3 +314,31 @@ Pre-registered tests (no parameter is chosen to give ℏ_q/2):
 - **F4.** Bulk transport: on the admissible set, the bulk g(q) is that of the crossings alone (§3),
   so punctures act as sources and sinks and do not change D. To be checked, not assumed.
 - **Mass and m = 1:** report as in §9.
+
+### 11.2 Results (probe K20–K22, all PASS; 22/22 overall)
+
+- **F1, one puncture: works, with q free.** The type-B relation σ₁τσ₁τ = τσ₁τσ₁ holds
+  for τ = 1 − λB on site 1 **iff λα = 1** (apart from the trivial λ = 0 or B = 0) (K20). So the
+  puncture is a reservoir that **injects with certainty** and ejects with a free probability
+  ε ∈ [0, 1]. Its eigenvalues are 1 and −ε, which mirrors the crossing (certain right hop,
+  reverse q⁻²). Writing ε = Q₀⁻² gives a second, **free** Hecke parameter. Neither q nor the
+  corpus fixes it. This is open ASEP with one-sided certain injection (literature record only:
+  de Gier–Pyatov boundary Hecke algebras, not read).
+- **F2, positivity:** stochastic for every ε ∈ [0, 1] and every q.
+- **F3, two or more punctures: forces q = 1 within this ansatz.** With both loops as site-1
+  reservoirs, the mixed relation τ₂(σ₁τ₁σ₁^{∓1}) = (σ₁τ₁σ₁^{∓1})τ₂ has the entry ±(1 − q²) in
+  both conjugation orders, so it holds only at q = 1 (K21). The ansatz is: single-site stochastic
+  puncture operators on site 1. Within it this is an exact exclusion. Scope (a) for the general
+  punctured plane: multi-site or internal-state puncture operators are not excluded.
+- **A lattice of punctures cannot sit in the bulk.** A puncture seen from strand 2, σ₁τσ₁⁻¹,
+  keeps column sums 1 but has entries q² > 1 and ε(1 − q²) < 0 (K22). It is **not stochastic for
+  q > 1**. So within the exclusion representation, a 2-D lattice of punctures cannot act as
+  local stochastic reservoirs in the interior.
+- **F4, bulk transport:** unchanged. The admissible puncture acts at the boundary site only,
+  so the bulk g(q) is that of §3. No new transport number, and no exact ℏ_q/2.
+- **Mass:** no new constraint (§9). **m = 1 not implied**, and no chart or mass of 1 was used.
+
+**S4 outcome:** the punctured plane does not give a 2-D lattice gas with q free. One puncture
+is a boundary reservoir with a free parameter. Two or more force q = 1, the same as the closed
+surfaces of carrier (3) S2, within the single-site ansatz. Interior punctures are not
+stochastic. It leaves ν_q exactly where §3 put it.

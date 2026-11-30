@@ -78,6 +78,9 @@ Checks
   K16-K19 carrier (2), memo §10: loop-value sign (corpus delta = +[2]_q, sigma <-> a = -1/q);
       only sigma is stochastic; Z^d diffusion is isotropic with the 1-D g; velocity labels
       carried by stirring give exactly nu = D (Schmidt number 1) on j = rho u.
+  K20-K22 punctured plane S4, memo §11: one puncture = certain-injection reservoir with
+      free ejection (q free); two site-1 punctures force q = 1; an interior puncture is
+      not stochastic for q > 1.
 """
 import sys
 
@@ -320,6 +323,36 @@ for eta in itertools.product(vals, repeat=Lr):
         rhs = pm * (eta[(x + 1) % Lr] + eta[(x - 1) % Lr] - 2 * eta[x])
         ok19 &= zero(Lf - rhs)
 report("K19 E4: stirring carries velocity labels: d/dt <j_x> = p_- Delta <j_x> exactly (nu = D, Schmidt number 1)", ok19)
+
+# ---------------------------------------------------------------- K20-K22: punctured plane S4, memo §11
+al_, ga_, lm_ = sp.symbols("alpha gamma lambda")
+eps1, eps2 = sp.symbols("epsilon1 epsilon2", nonnegative=True)
+Bres = sp.Matrix([[al_, -ga_], [-al_, ga_]])
+tauA = sp.kronecker_product(sp.eye(2) - lm_ * Bres, sp.eye(2))   # puncture loop on site 1
+Rb = sigma * tauA * sigma * tauA - tauA * sigma * tauA * sigma
+nz = [sp.simplify(x) for x in Rb if sp.simplify(x) != 0]
+# type-B relation holds iff lambda*alpha = 1 (or the trivial lambda = 0 / B = 0)
+ok20 = all(zero(x.subs(al_, 1 / lm_)) for x in nz)
+ok20 &= not all(zero(x.subs({al_: sp.Rational(1, 2), lm_: 1})) for x in nz)
+def tau_eps(ee):
+    return sp.kronecker_product(sp.Matrix([[0, ee], [1, 1 - ee]]), sp.eye(2))
+t1 = tau_eps(eps1)
+ok20 &= sp.simplify(sigma * t1 * sigma * t1 - t1 * sigma * t1 * sigma) == sp.zeros(4, 4)
+ok20 &= sp.simplify((t1 - sp.eye(4)) * (t1 + eps1 * sp.eye(4))) == sp.zeros(4, 4)
+report("K20 S4 one puncture: type-B relation iff lambda*alpha=1: certain injection, free ejection eps in [0,1]; q free; tau eigenvalues 1, -eps", ok20)
+# K21 two punctures as site-1 reservoirs: mixed relation forces q = 1 (both conjugation orders)
+t2 = tau_eps(eps2)
+sinv = sigma.inv()
+M1 = sp.simplify(t2 * (sigma * t1 * sinv) - (sigma * t1 * sinv) * t2)
+M2 = sp.simplify(t2 * (sinv * t1 * sigma) - (sinv * t1 * sigma) * t2)
+ok21 = zero(M1[3, 0] - (1 - q**2)) and zero(M2[3, 0] - (q**2 - 1))
+ok21 &= M1.subs(q, 1) == sp.zeros(4, 4) and M2.subs(q, 1) == sp.zeros(4, 4)
+report("K21 S4 two site-1 punctures: mixed relation has entry 1-q^2 (both orders), so it forces q=1 within this ansatz", ok21)
+# K22 a puncture seen from strand 2 (sigma tau sigma^-1) is not stochastic for q>1
+Cj = sp.simplify(sigma * t1 * sinv)
+ok22 = all(zero(sum(Cj[:, j]) - 1) for j in range(4))
+ok22 &= zero(Cj[3, 2] - q**2) and zero(Cj[0, 2] - eps1 * (1 - q**2))
+report("K22 S4 interior puncture sigma tau sigma^-1: column sums 1 but entries q^2>1 and eps(1-q^2)<0: not stochastic for q>1", ok22)
 
 print()
 print("transport numbers g(q), lone particle, D = (dx^2/dt) g:")
