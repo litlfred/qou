@@ -263,7 +263,7 @@ reach ℏ_q/2. The m = 1 warning rule applies.
 | **S1** annulus / affine Ã | q free; ring; no new number | **as predicted.** The ring exclusion representation satisfies every affine relation: τσ_iτ⁻¹ = σ_{i+1 mod L}, Hecke, braid including the wrap bond, far bonds commuting (L = 3, 4, 5). χ(σ) = q, χ(τ) = 1. The affine carrier is the 1-D ring of V4, so the transport numbers are the 1-D table. |
 | **S2** closed surface, n ≥ 2 | q = 1 | **as predicted.** χ(σ)^{2(n−1)} = 1 with q > 0 forces q = 1 (n = 2..6 in sympy; Lean `torus_forces_one` for any k ≠ 0). **Scope (b)** for Markov Hecke carriers on a closed surface. The invariant is the positive character χ given by 1ᵀ. The one cited input is the boundary-word relation of B_n(Σ) (Bellingeri 2004, record only), which enters Lean as the hypothesis `hrel`. |
 | **S3** DAHA-type central extension | required 𝔮 depends on n | **as predicted.** 𝔮(n) = q^{∓2(n−1)}, and 𝔮(n) = 𝔮(n′) for n ≠ n′ iff q = 1. A fixed-𝔮 Markov DAHA carrier exists for at most one particle number. |
-| **S4** punctured planar surfaces | q free; 2-D lattice gas untested | **not tested** (scope (a)). |
+| **S4** punctured planar surfaces | q free; 2-D lattice gas untested | **not tested** (scope (a)); handed to the d-dimensional carrier (2) by owner ruling ("Record and stop", 2026-11-30). |
 
 **Reading.**
 1. On a closed surface the only Markov Hecke tick is the **symmetric** one. So the surface carrier
