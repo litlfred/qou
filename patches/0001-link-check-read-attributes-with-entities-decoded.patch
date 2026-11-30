@@ -1,0 +1,89 @@
+From 108e257445c252aa21cd23f1fcbf9f2a69080c87 Mon Sep 17 00:00:00 2001
+From: claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 18:02:12 +0000
+Subject: [PATCH 1/2] link check: read attributes with entities decoded
+
+Bun's HTMLRewriter returns raw attribute text, so href="data/d/V_B&#39;.jsonld"
+was checked as a file named V_B&#39;.jsonld and reported unresolved although
+V_B'.jsonld is there. qou's 2026-11-30 build had 15 such links on its Lean
+declaration pages. pageUrls and relinkOutOfScope now decode entities first
+(decodeAttr), as the browser does.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EucfRoMQB5ovb298uxMRvb
+---
+ scripts/build-instance-site.ts               | 21 +++++++++++++++++---
+ scripts/tests/ui/build-instance-site.test.ts | 11 ++++++++++
+ 2 files changed, 29 insertions(+), 3 deletions(-)
+
+diff --git a/scripts/build-instance-site.ts b/scripts/build-instance-site.ts
+index eed82402..6bb2a00c 100644
+--- a/scripts/build-instance-site.ts
++++ b/scripts/build-instance-site.ts
+@@ -625,7 +625,22 @@ function htmlFiles(dir: string, ext = ".html"): string[] {
+   return out;
+ }
+ 
+-/** The href/src/action values of one page, read by an HTML parser. */
++/**
++ * An attribute value as the browser reads it. Bun's HTMLRewriter (lol-html)
++ * returns the raw source text, so `href="x&#39;.jsonld"` came back with the
++ * entity still in it and a declaration named `V_B'` (the Lean render's
++ * `data/d/<name>.jsonld`) was reported unresolved although the file is there
++ * (qou, 2026-11-30: 15 such links).
++ */
++export function decodeAttr(v: string): string {
++  if (!v.includes("&")) return v;
++  const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
++  return v.replace(/&(?:#(\d+)|#[xX]([0-9a-fA-F]+)|([a-zA-Z]+));/g, (m, d?: string, h?: string, n?: string) =>
++    d !== undefined ? String.fromCodePoint(Number(d)) : h !== undefined ? String.fromCodePoint(parseInt(h, 16)) : (named[n!] ?? m),
++  );
++}
++
++/** The href/src/action values of one page, read by an HTML parser, entities decoded. */
+ export async function pageUrls(html: string): Promise<string[]> {
+   const urls: string[] = [];
+   await new HTMLRewriter()
+@@ -633,7 +648,7 @@ export async function pageUrls(html: string): Promise<string[]> {
+       element(el) {
+         for (const a of ["href", "src", "action", "xlink:href"]) {
+           const v = el.getAttribute(a);
+-          if (v) urls.push(v);
++          if (v) urls.push(decodeAttr(v));
+         }
+       },
+     })
+@@ -708,7 +723,7 @@ export async function relinkOutOfScope(site: string, base: string, linkRoot: str
+           for (const a of ["href", "src"]) {
+             const v = el.getAttribute(a);
+             if (!v) continue;
+-            const t = targetOf(v, rel, base);
++            const t = targetOf(decodeAttr(v), rel, base);
+             if (typeof t !== "string" || t === "outside-base" || served(site, t) || !under.some((r) => t.startsWith(r))) continue;
+             const hash = v.indexOf("#");
+             el.setAttribute(a, `${root}/${t}${hash >= 0 ? v.slice(hash) : ""}`);
+diff --git a/scripts/tests/ui/build-instance-site.test.ts b/scripts/tests/ui/build-instance-site.test.ts
+index c628f6a1..2a9f86ef 100644
+--- a/scripts/tests/ui/build-instance-site.test.ts
++++ b/scripts/tests/ui/build-instance-site.test.ts
+@@ -172,6 +172,17 @@ describe("build-instance-site — a checkout that only mounts layers (an IG repo
+     expect(r.upstreamMisses).toEqual(["sub/b.html: ../StructureDefinition-x.html"]);
+   });
+ 
++  test("an attribute is read as the browser reads it: entities decoded (qou, 2026-11-30)", async () => {
++    // A Lean declaration named V_B' links data/d/V_B'.jsonld, written href="…V_B&#39;.jsonld".
++    const site = mkdtempSync(join(tmpdir(), "bis-entities-"));
++    mkdirSync(join(site, "data"));
++    writeFileSync(join(site, "data", "V_B'.jsonld"), "{}");
++    writeFileSync(join(site, "index.html"), '<a href="data/V_B&#39;.jsonld">a</a><a href="data/V_B&#x27;.jsonld">b</a><a href="data/W&#39;.jsonld">dead</a>');
++    expect(await pageUrls('<a href="x?a=1&amp;b=2">q</a>')).toEqual(["x?a=1&b=2"]);
++    const r = await checkLinks(site, "/repo/", new Set());
++    expect(r.misses).toEqual(["index.html: data/W'.jsonld"]);
++  });
++
+   test("an absolute link to the site's own address is checked too (fhir-harness#380)", async () => {
+     // smart-trust-demo's journey actors linked the root ActorDefinition-….html, which no build writes.
+     const site = mkdtempSync(join(tmpdir(), "self-links-"));
+-- 
+2.43.0
+

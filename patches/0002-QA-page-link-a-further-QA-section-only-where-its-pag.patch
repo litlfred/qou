@@ -1,0 +1,118 @@
+From 332fe68f5a6f9bde83e4a6f0e79745fd351c229a Mon Sep 17 00:00:00 2001
+From: claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 18:05:24 +0000
+Subject: [PATCH 2/2] QA page: link a further-QA section only where its page is
+ drawn
+
+The integrated QA page linked every declared section for every layer,
+../../<id>/<instance>/, but a per-instance visualiser draws a page only for
+the instances declaring a directory of its kinds. qou's 2026-11-30 build had
+health/folio-assistant-sci/, attestations/cat-harness-tools/ and
+translation-status/cat-harness-tools/ linked and unbuilt. qaPageInputsOf now
+takes the instances each section draws and drops the others.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EucfRoMQB5ovb298uxMRvb
+---
+ scripts/state-visualizer.ts            | 27 ++++++++++++++++++++++----
+ scripts/tests/qa-page-sections.test.ts | 26 +++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+), 4 deletions(-)
+ create mode 100644 scripts/tests/qa-page-sections.test.ts
+
+diff --git a/scripts/state-visualizer.ts b/scripts/state-visualizer.ts
+index 6327a5dc..574c52a9 100644
+--- a/scripts/state-visualizer.ts
++++ b/scripts/state-visualizer.ts
+@@ -2626,7 +2626,15 @@ export function projectInstanceSubject(s: InstanceSubject, kinds: readonly strin
+ export function qaPageInputsOf(
+   v: { sections?: readonly string[] },
+   s: Pick<InstanceSubject, "name" | "instanceRoot">,
+-  declared: readonly { id: string; title?: string; subgraphs?: string }[],
++  declared: readonly { id: string; title?: string; subgraphs?: string; coversKinds?: readonly string[] }[],
++  /**
++   * The instances a per-instance visualiser draws a page for. A section whose
++   * visualiser draws none for `s` is not linked: qou's QA pages linked
++   * `health/folio-assistant-sci/` and `attestations/cat-harness-tools/`, which
++   * no writer draws because those layers declare no such directory (qou site
++   * build, 2026-11-30). Absent, every section is linked, as before.
++   */
++  drawnFor?: (visualiser: { id: string; coversKinds?: readonly string[] }) => ReadonlySet<string>,
+ ): { decl?: QaDeclaration; sections: QaSectionLink[] } {
+   let decl: QaDeclaration | undefined;
+   try {
+@@ -2634,11 +2642,12 @@ export function qaPageInputsOf(
+   } catch {
+     decl = undefined;
+   }
+-  const sections = (v.sections ?? []).map((id) => {
++  const sections = (v.sections ?? []).flatMap((id) => {
+     const o = declared.find((x) => x.id === id);
++    if (o?.subgraphs === "instance" && drawnFor && !drawnFor(o).has(s.name)) return [];
+     // A visualiser drawn per instance has this instance's page; one that is not
+     // has its whole-graph page only, which is what the link then names.
+-    return { id, title: o?.title ?? id, href: o?.subgraphs === "instance" ? `../../${id}/${s.name}/` : `../../${id}/` };
++    return [{ id, title: o?.title ?? id, href: o?.subgraphs === "instance" ? `../../${id}/${s.name}/` : `../../${id}/` }];
+   });
+   return { ...(decl ? { decl } : {}), sections };
+ }
+@@ -3364,6 +3373,16 @@ const perInstance: { v: (typeof mine)[number]; harness: string; hosted: boolean
+   ...mine.filter((x) => x.subgraphs === "instance").map((v) => ({ v, harness: harnessOf(), hosted: false })),
+   ...hostedVisualisers(REPO_ROOT, ownName).map((v) => ({ v: v as (typeof mine)[number], harness: v.harness, hosted: true })),
+ ];
++/** The instances each per-instance visualiser draws: those declaring a directory of its kinds. */
++const sectionDrawn = new Map<string, ReadonlySet<string>>();
++const sectionDrawnFor = (o: { id: string; coversKinds?: readonly string[] }): ReadonlySet<string> => {
++  let got = sectionDrawn.get(o.id);
++  if (got === undefined) {
++    got = new Set(instanceSubjectsOf(checkoutDirectories(ROOT), o.coversKinds ?? []).map((x) => x.name));
++    sectionDrawn.set(o.id, got);
++  }
++  return got;
++};
+ for (const { v, harness: vh, hosted } of perInstance) {
+   combinedParts = [];
+   const pageDirFor = (vis: string) => (hosted ? visualiserPageDir(SITE, pageParts({ harness: vh, visualiser: vis })) : pageDirOf(vis));
+@@ -3391,7 +3410,7 @@ for (const { v, harness: vh, hosted } of perInstance) {
+         ? codeSubjectPage(v, s, subjects, codeDirectoriesOf(candidates, s.name, kinds), pinnedBlobBase(REPO_ROOT, s.name))
+         : memory
+           ? memorySubjectPage(v, s, subjects, pinnedBlobBase(REPO_ROOT, s.name))
+-          : instanceSubjectPage(v, s, subjects, undefined, qaLiveSourceOf(s, pinnedMount(REPO_ROOT, s.name)), qaPageInputsOf(v, s, declRead?.visualisers ?? []));
++          : instanceSubjectPage(v, s, subjects, undefined, qaLiveSourceOf(s, pinnedMount(REPO_ROOT, s.name)), qaPageInputsOf(v, s, declRead?.visualisers ?? [], sectionDrawnFor));
+     // ANOTHER layer's page depends on which layers the checkout mounts,
+     // so it is built at publish wherever this layer is mounted, listed or not:
+     // a downstream index adds layers no list here can name (Uganda #15).
+diff --git a/scripts/tests/qa-page-sections.test.ts b/scripts/tests/qa-page-sections.test.ts
+new file mode 100644
+index 00000000..1117bc8e
+--- /dev/null
++++ b/scripts/tests/qa-page-sections.test.ts
+@@ -0,0 +1,26 @@
++/**
++ * The QA page's "Further QA of this instance" links name only pages that are
++ * drawn (qou site build, 2026-11-30: `health/folio-assistant-sci/` and
++ * `attestations/cat-harness-tools/` were linked, and no writer draws them,
++ * because those layers declare no such directory).
++ */
++import { describe, expect, test } from "bun:test";
++import { qaPageInputsOf } from "../state-visualizer.ts";
++
++const declared = [
++  { id: "health", subgraphs: "instance", coversKinds: ["health"] },
++  { id: "attestations", subgraphs: "instance", coversKinds: ["attestations"] },
++  { id: "lsi", title: "Indexing evidence" },
++];
++const v = { sections: ["health", "attestations", "lsi"] };
++const s = { name: "sci", instanceRoot: "/nonexistent" };
++
++describe("qaPageInputsOf — section links", () => {
++  test("a per-instance section is linked only for an instance it draws", () => {
++    const drawn = (o: { id: string }) => new Set(o.id === "health" ? ["core"] : ["sci", "core"]);
++    expect(qaPageInputsOf(v, s, declared, drawn).sections.map((x) => x.href)).toEqual(["../../attestations/sci/", "../../lsi/"]);
++  });
++  test("without the predicate every section is linked, as before", () => {
++    expect(qaPageInputsOf(v, s, declared).sections.map((x) => x.href)).toEqual(["../../health/sci/", "../../attestations/sci/", "../../lsi/"]);
++  });
++});
+-- 
+2.43.0
+
