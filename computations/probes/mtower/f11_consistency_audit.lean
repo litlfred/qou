@@ -160,4 +160,34 @@ theorem orientation_tension_anti {t : ℝ → ℝ} (ht : Antitone t) (h1 : t 1 =
   have : ∑ k ∈ s, t (r' k) ≤ ∑ k ∈ s, t (r k) := Finset.sum_le_sum fun k hk => ht (hrr k hk)
   linarith
 
+/-! ## F11c: the colour measure must be finite
+
+`w k ≥ 0` is the colour measure and `a k = g (1 / r̃_k)` is the vacuum-subtracted slot term in the `1/r`
+orientation. As `r̃_k → ∞`, `a k → g 0 = -f 1 < 0`. An infinite measure (for example the uniform one, or
+`[k+1]`) then makes the mass `∑ w k * a k` diverge, while any finite measure keeps it finite.
+Invariance, extensivity and vacuum subtraction hold for every `w`, so finiteness is the only one of
+these constraints that touches `w`. -/
+
+theorem infinite_measure_diverges {w a : ℕ → ℝ} (hw : ∀ k, 0 ≤ w k) (hns : ¬ Summable w)
+    {L : ℝ} (hL : L < 0) (ha : Tendsto a atTop (𝓝 L)) : ¬ Summable (fun k => w k * a k) := by
+  intro hs
+  apply hns
+  have hev : ∀ᶠ k in atTop, a k ≤ L / 2 :=
+    ha.eventually (ge_mem_nhds (by linarith : L < L / 2))
+  have hs' : Summable (fun k => (2 / (-L)) * (-(w k * a k))) := (hs.neg).mul_left _
+  refine Summable.of_norm_bounded_eventually_nat hs' ?_
+  filter_upwards [hev] with k hk
+  rw [Real.norm_eq_abs, abs_of_nonneg (hw k)]
+  have hL' : 0 < -L := by linarith
+  have : w k * (-L / 2) ≤ w k * (-(a k)) := mul_le_mul_of_nonneg_left (by linarith) (hw k)
+  rw [show (2 / (-L)) * (-(w k * a k)) = (2 / (-L)) * (w k * (-(a k))) by ring]
+  calc w k = (2 / (-L)) * (w k * (-L / 2)) := by field_simp; rw [mul_div_assoc, div_self hL.ne, mul_one]
+    _ ≤ (2 / (-L)) * (w k * (-(a k))) := mul_le_mul_of_nonneg_left this (by positivity)
+
+theorem finite_measure_converges {w a : ℕ → ℝ} (hw : ∀ k, 0 ≤ w k) (hs : Summable w)
+    {C : ℝ} (ha : ∀ k, |a k| ≤ C) : Summable (fun k => w k * a k) := by
+  refine Summable.of_norm_bounded (hs.mul_right C) fun k => ?_
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hw k)]
+  exact mul_le_mul_of_nonneg_left (ha k) (hw k)
+
 end QOU.MTower.F11
