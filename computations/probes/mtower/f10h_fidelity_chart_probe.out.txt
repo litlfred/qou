@@ -1,4 +1,4 @@
-q0 = 1.109978582751380807591669  dps = 70  KMAX = 4  E0 = 0.78233340931 MeV  (Markov state J_k/[k+1]^n)
+q0 = 1.109978582751380807591669  dps = 70  KMAX = 4  Q_beta(n) = 0.78233340931 MeV [CAL-2 proxy; F11b names it E0]  (Markov state J_k/[k+1]^n)
 
 == R^_k per piece, and S(Y) = cumulative Sum_k g(1/R^_k) ==
         p: R^_k = 4.039081 8.5931456 14.216299 26.446543   S = -0.58924734 -1.2991319 -2.053035 -2.8386239
@@ -18,7 +18,7 @@ q0 = 1.109978582751380807591669  dps = 70  KMAX = 4  E0 = 0.78233340931 MeV  (Ma
   b(n) = -0.0004989459977 -0.004431755544 -0.006381951579 -0.004528312967
   b(G) = 0.002097273998 0.05112780883 0.2849996447 0.2965500628
 
-== nuclei: B = Sum_(i>=2) b(Y_i); MeV with E0; AME diagnostic only ==
+== nuclei: B = Sum_(i>=2) b(Y_i); MeV with Q_beta(n); AME diagnostic only ==
 | nucleus | cell | B (MeV) at K = 1..4 | B/A at K=4 | nucleon mass Sum S(Y_i) at K=4 | AME B |
 |---|---|---|---|---|---|
 | 2H | P | -0.00039034212 -0.0034671104 -0.0049928139 -0.0035426505 | -0.0017713253 | -4.6124538 | 2.224566 |

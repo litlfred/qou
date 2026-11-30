@@ -4,8 +4,16 @@ Pre-registered (sent to the lead before computing; no fitting; AME diagnostic on
   Markov state omega^_k = J_k/[k+1]^n (link chart). R^_k(y) = omega^_k(y^+ y)/omega^_k(y)^2 >= 1 (CS, F10e);
   only 1/R^_k in (0, 1] is forced. omega^ is multiplicative over connected-sum pieces, so g is applied per
   piece. S(Y) = Sum_(k<=K) g(1/R^_k(Y)), g = f - f(1), f = -Li_2^q(-.). b(Y) = S(Y) - S(bond.Y).
-  Nuclei as F11b (cells P and G, production nucleon order), B in MeV with E0. K = 1..4.
+  Nuclei as F11b (cells P and G, production nucleon order), B in MeV with the multiplier 0.78233340931 = Q_beta(n) (CAL-2 proxy; not E_0 = m_e/(q0(q0-1)) ~ 4.19 MeV). K = 1..4.
   Prediction: S <= 0 on every piece. Sign of b: no prediction.
+
+Base ring (lead cross-feed, 2026-11-30: "categorical R" = the commutative ground ring, QouUniversalInput R).
+At (Z/13, q = 4) the inputs q, q - 1, q^2 + 1 are units but [3]_q = 0, so [k+1]^-1 is NOT in the base ring.
+  - tau(P_k) = [k+1]/[2]^k: divides only by [2] = q^-1 (q^2+1), a unit: in R.
+  - J~_k = J_k/[k+1] (F11b), omega^_k = J_k/[k+1]^n and the ladder ratio r~_k = J_k [k]/(J_(k-1) [k+1]) need [k+1]^-1.
+  - the fidelity R^_k = [k+1]^n J_k(x^+ x)/J_k(x)^2 has [k+1] only in the NUMERATOR: it needs J_k(x)^-1 only
+    (any ratio does), not [k+1]^-1. So the CS-forced chart is also the one compatible with the base ring.
+  - f's coefficients 1/(n [n]_q) are outside R too; f enters only after the comparison map (def:mass-identity).
 
 Run from the repository root:
     python3 computations/probes/mtower/f10h_fidelity_chart_probe.py
@@ -39,7 +47,7 @@ def Rhat(w):
 
 
 def main():
-    print(f"q0 = {e(B.q, 25)}  dps = {mp.mp.dps}  KMAX = {KMAX}  E0 = {E0} MeV  (Markov state J_k/[k+1]^n)")
+    print(f"q0 = {e(B.q, 25)}  dps = {mp.mp.dps}  KMAX = {KMAX}  Q_beta(n) = {E0} MeV [CAL-2 proxy; F11b names it E0]  (Markov state J_k/[k+1]^n)")
     pieces = {"p": B.WP, "n": B.WN, "G": B.WG,
               "bond.p": B.bond(0) + B.shifted(B.WP, 1), "bond.n": B.bond(0) + B.shifted(B.WN, 1),
               "bond.G": B.bond(0) + B.shifted(B.WG, 1)}
@@ -63,7 +71,7 @@ def main():
     for Y in ("p", "n", "G"):
         print(f"  b({Y}) = " + " ".join(e(a - c, 10) for a, c in zip(S[Y], S["bond." + Y])))
 
-    print("\n== nuclei: B = Sum_(i>=2) b(Y_i); MeV with E0; AME diagnostic only ==")
+    print("\n== nuclei: B = Sum_(i>=2) b(Y_i); MeV with Q_beta(n); AME diagnostic only ==")
     print("| nucleus | cell | B (MeV) at K = 1..4 | B/A at K=4 | nucleon mass Sum S(Y_i) at K=4 | AME B |")
     print("|---|---|---|---|---|---|")
     for nm, Z, N in (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6)):
