@@ -50,3 +50,30 @@ Committed BEFORE any computation. Nothing is chosen by binding; AME is a diagnos
 If both couplers fail the ratio test, record (a) (F10j selectors) and (b) as derived negatives in
 `docs/audits/2026-11-30-mtower-open-questions.md` and stop; binding is then paused. Lean: the q-integer
 restriction identity, the content sums / full-twist eigenvalues used, and the TL dimensions.
+
+## Amendment (owner directive, 2026-11-30 ~22:49Z, relayed verbatim: "Start the multi-strand fusion work (qou-splp) and skip the |∏V̂_i| diagnostic"). Committed before computing; no numbers.
+
+Both couplers, reported side by side, in the R̂ chart only (no chart dividing by [k+1]):
+
+- **(1) Projector gluing.** W = W_p ⊗ W_n (²H), W_p ⊗ W_n ⊗ W_n (³H), W_p ⊗ W_p ⊗ W_n (³He), and
+  W_p ⊗ W_n ⊗ W_p ⊗ W_n (⁴He, the directive's order), projected onto a TL block λ by the central idempotent P_λ.
+  ²H: λ = [4,2] (dim 9) and [3,3] (dim 5). ⁴He: λ = [6,6] (dim 132). ³H/³He: the lowest-spin block [5,4] (S = 1/2),
+  registered by analogy. Since P_λ is a central self-adjoint idempotent and τ = Σ w_λ χ_λ,
+  R̂(P_λ W) = τ((P_λW)†(P_λW))/τ(P_λW)² = χ_λ(W†W)/(w_λ χ_λ(W)²).
+  **This is NOT the object F10j(a) (#10537) computed.** F10j(a) computed the channel probability
+  p_λ = τ(P_λW)/τ(W) in the h ln Z chart. Here the chart is the per-colour fidelity, so it is computed afresh.
+- **(2) 3-cable exchange,** R33 and R33² (T1, T2 as registered above), now also in the R̂ chart.
+
+Chart and binding: R̂ = τ(W†W)/τ(W)² is framing-invariant (W†W and W² have equal writhe). M = h ln Z with
+Z = 1/R̂ (the CS-forced orientation; ln 1 = 0 at the vacuum, so no vacuum-subtraction choice), and
+B = h ln[R̂(bound)/R̂(free)], with R̂(free) = Π R̂(x_i) (multiplicative). Chart-free ratios ⁴He/²H and ³He/²H come
+first. Colour level: K = 1 (the fundamental) is primary. Colour k ≥ 2 on 12 strands needs (k+1)^12-dimensional
+modules, which is infeasible here and reported as a cost. With a single K the τ(P_k) weight is one overall factor
+and cancels in every ratio. MeV only after the ratios: × Q_β(n) (scored, owner ruling), and × E₀ and × m_e shown
+unscored. AME diagnostic only.
+
+Qualitative ²H check (conjecture-level; the spin reading is an identification): is [4,2] bound (B > 0) and
+[3,3] unbound (B ≤ 0)?
+
+Checks repeated, not assumed: TL factorisation, the [6,6] weight [2]^{−12}, dims 9/5/132. The |∏V̂_i|
+diagnostic is skipped.
