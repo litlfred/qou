@@ -1,0 +1,19 @@
+---
+# qou-pa4q
+title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downstream impact recorded)'
+status: todo
+type: task
+created_at: 2026-11-30T18:57:54Z
+updated_at: 2026-11-30T18:57:54Z
+parent: qou-s028
+---
+
+Owner 2026-11-30: "U3 - leave as bean for investigation. what are downstream impacts?"
+
+QUESTION. Which q-step is canonical for the physics: forward Δ₊ = q − 1 (today's c_q = 1/Δ₊), backward Δ₋ = ħ_q = 1 − q⁻¹ (today's ħ_q, t_P = 1/Δ₋), two-sided h = q − q⁻¹ = Δ₊ + Δ₋ (photon vertex cone speed, QOU/Core/PhotonConeSpeed.lean), h/2, or ln q. Today c_q and t_P use DIFFERENT one-sided steps (forward vs backward).
+
+DOWNSTREAM IMPACT (measured 2026-11-30, proton q0 = 1.10997858275138...):
+1. ħ_q re-reading RE-PINS q0. The proton pin solves m_p/m_e = [2 (Vol(4₁)/ħ_q²) F_Bor(q) − 12]/w_e(q) (tools/qou-substrate/.../constants.py:115,142,411,444); CAL-2 m_μ/m_e = Vol(4₁)/ħ_q² likewise. Replacing ħ_q changes the Vol/ħ² factor by 0.812 (fwd), 0.225 (h), 0.898 (h/2), 0.902 (ln q) and so moves q0, hence every q0-dependent witness, ppb comparison and the accuracy scorecard. Owner ruling 2026-11-29 keeps ħ_q for CAL-2.
+2. c_q re-reading leaves q0 alone; it rescales E = 𝔪 c_q² (bean qou-91w7) and the unit charts of def:categorical-hamiltonian (E₀ = 𝔪_e c_q² ħ_q in MeV). c²/c_q² = 1.232 (bwd), 0.277 (h), 1.107 (h/2), 1.111 (ln q). Reach: 15 blocks use def:information-speed-of-light; 20 use def:quantum-planck-constant; 96 .py files reference HBAR_Q.
+3. Known mixed chains (inventory 2026-11-30): Kelvin dispersion (symmetric D_q, ħ_q units), q-heat kernel ((q−q⁻¹)⁻² operator, weight-1 via q⁻¹ + ħ_q = 1), c_q (fwd) vs t_P (bwd).
+Prerequisite: U1 (one upstream q-step definition, owner card 2026-11-30) so the dependence is a single edge. Anti-fit: choose by derivation, never by which step improves a compared number.
