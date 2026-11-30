@@ -20,10 +20,10 @@ use q₀ = 1.10997858275138…, h = q − q⁻¹, f = −Li₂^q(−·), g = f �
 | Item | Status | One line |
 |---|---|---|
 | I1 polylog readings | **resolved-Lean** (a = b), **resolved-derived** (c ≠ a) | Verma = symmetric Jackson exactly. Haar has coefficients q^j/(j[j+1]), not 1/(j[j]), and is 0.405 lower at x = 1. Plain Jackson = (1/q)·f(qx). |
-| I2 coexisting forms | **owner-call** (card 1) | On the same nuclei, words and free convention, ²H runs from −0.20 to +1.17 MeV across the forms. The ribbon form does not see the bonds. |
-| I3 cut normalisation | **resolved-derived (negative)** + **owner-call** (card 2) | No convention is both side-free and convergent for single-crossing bonds. The side-free one diverges (unknot tower; nn twist q^{2k}). |
-| I4 bond words | **inconsistency confirmed** + **owner-call** (card 4) | Q1, F1, F3c, F6b and F8 all use the single-crossing letters, which the 2026-11-21 row calls superseded. Only F2c uses V(s)³. The production word is not a braid word. |
-| I5 principle compliance | **resolved-derived** (matrix) + **owner-call** (card 3) | No form passes every principle. The writhe-normalised column depends on how the averaged pn letter is counted. |
+| I2 coexisting forms | **owner-ruled** (card 1: Q1 carried) | On the same nuclei, words and free convention, ²H runs from −0.20 to +1.17 MeV across the forms. The ribbon form does not see the bonds. |
+| I3 cut normalisation | **resolved-derived (negative)** + **owner-ruled** (card 2: drop, revisit with F2d) | No convention is both side-free and convergent for single-crossing bonds. The side-free one diverges (unknot tower; nn twist q^{2k}). |
+| I4 bond words | **inconsistency confirmed** + **owner-ruled** (card 4: label as diagnostic) | Q1, F1, F3c, F6b and F8 all use the single-crossing letters, which the 2026-11-21 row calls superseded. Only F2c uses V(s)³. The production word is not a braid word. |
+| I5 principle compliance | **resolved-derived** (matrix) + **owner-ruled** (card 3: linear count) | No form passes every principle. The writhe-normalised column depends on how the averaged pn letter is counted. |
 | I6 domain errors | **resolved-derived** | f is real on (−q, ∞) only. f(−1.161) is complex. Production silently uses \|x\|. The 1e7/A column is the clip, not a pole. |
 | I7 numerics | **resolved-Lean** (f ≤ x) + **open** (engine) | The tail after K = 6 is ≤ 5.4e-4 (p) and ≤ 1.3e-4 (n), on observed growth. 1 ppQ needs K ≈ 29, beyond the 2^K cabling engine. The float64 fix is on #10489, not main. |
 | I8 units | **resolved** (MeV table) | Normalised to MeV. The shortfall is not uniform: Q1/AME is 0.26 for ²H and 0.06–0.07 for ⁴He and ¹²C. |
@@ -304,15 +304,23 @@ r ↦ (s+2p) − p²/r, p = 1, s = [2] − 2 = (q−1)²/q, fixed point q. Nothi
 These are recording issues. The lead (who owns owner-rulings) can mark items 1, 2, 3, 5 and 6 as
 superseded or scoped once the owner confirms. Items 4, 7 and 8 need the cards below.
 
-## Owner cards
+## Owner cards — answered 2026-11-30
 
-See the chat for the full blocks. Defaults on silence keep the status quo, with no content change.
+All four cards were answered with the recommended option. The owner-rulings rows are for the lead
+to record.
 
-1. **I2: which object is carried for binding?** Options: Q1 Σg(1/R_k) (Recommended) / ribbon whole /
-   all as research columns / writhe-normalised.
-2. **I3: piece-by-piece with single-crossing bonds?** Options: drop it for single-crossing bonds and
-   revisit with the F2d words (Recommended) / adopt split E / R0 plus growth division of β.
-3. **I5: writhe count of the averaged pn letter.** Options: linear count e± = 1/2 ± δ/4 (Recommended) /
-   zero stabilisations / drop the column.
-4. **I4: single-crossing letters.** Options: label every single-crossing result a bond-count
-   diagnostic per 2026-11-21 (Recommended) / read 2026-11-21 as scoped to the ⁴He γγ compute only.
+1. **I2: which object is carried for binding?** Owner chose *"Q1 Σg(1/R_k) (Recommended)"*. Q1 is the
+   carried binding object. The ribbon, writhe-normalised, pieces, h ln Z and S forms are labelled
+   backup or reference columns.
+2. **I3: piece-by-piece with single-crossing bonds?** Owner chose *"Drop; revisit w/ F2d
+   (Recommended)"*. No piece-by-piece number is carried for single-crossing bonds. It is revisited
+   with the F2d bond words.
+3. **I5: writhe count of the averaged pn letter.** Owner chose *"Linear e± = ½±δ/4 (Recommended)"*.
+   The writhe-normalised column binds ≈ 0 (−0.0009 MeV per pn bond). The 2026-11-30 row "only the pn
+   letter binds" (l.324) is corrected accordingly.
+4. **I4: single-crossing letters.** Owner chose *"Label as diagnostic (Recommended)"*. Every
+   single-crossing binding result, Q1 included, is a bond-count diagnostic per 2026-11-21 until F2d
+   settles the bond words. This is labelling only.
+
+Reading 1 and 4 together: Q1 is the carried *form*. Its numbers stay bond-count diagnostics until the
+bond words are settled.
