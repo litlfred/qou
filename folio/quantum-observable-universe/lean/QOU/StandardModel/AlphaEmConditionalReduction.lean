@@ -80,7 +80,7 @@ set_option autoImplicit false
 namespace QOU.StandardModel
 namespace AlphaEmConditionalReduction
 
-open QOU.Core.LawvereCut (Cut Coev CutEvaluation)
+open QOU.Core.LawvereCut (Cut CutEvaluation)
 open QOU.QInteger (qIntBal)
 open QOU.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
 open QOU.Archimedean (bringTilingEuler bringTilingEuler_eq bringSurfaceArea

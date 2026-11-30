@@ -34,6 +34,8 @@ export default chapter({
         "kron-tower-resistance",
         "kron-tower-resistance-proof",
         "electrical-network-bridge",
+        "kenyon-angle-divided-powers",
+        "kenyon-angle-divided-powers-proof",
       ],
     }),
   ],

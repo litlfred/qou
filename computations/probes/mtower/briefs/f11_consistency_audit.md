@@ -8,7 +8,7 @@ I4 Bond words: do the Q1/F1/F8 numbers (R_pp = 3.005 = σ, R_nn = σ⁻¹, R_pn 
 I5 Principle compliance: is each form invariant under the ruled principles (Markov moves, framed Markov for the ribbon chart; conjugation, F6b no-go; extensivity, owner "piece by piece")? A compliance matrix.
 I6 Domain errors: f(λ) poles at λ = −q (the proton eigenvalue −1.161 < −q); the Jensen gap; the clip.
 I7 Numerics: K-truncation error of the colour tower (K = 5 vs 6 differ by about 1e-3, far from the ≤ 1 ppQ goal) — derive a tail bound or a closed-form limit (the ladder fixed point); the float64 path (fixed, mass_at_3A_proper); any remaining float64 in the mtower probes (precision gates).
-I8 Units: some reports give "tower units", others MeV (×E₀ = 0.78233 MeV), others B/A in dimensionless units. Normalise every table to MeV with E₀ stated, and check against AME (diagnostic). Is the order-of-magnitude shortfall (~0.5 vs ~7–8 MeV/A) uniform across forms?
+I8 Units: some reports give "tower units", others MeV (×Q_β(n) = 0.78233 MeV, the CAL-2 proxy; not E₀), others B/A in dimensionless units. Normalise every table to MeV with Q_β(n) stated, and check against AME (diagnostic). Is the order-of-magnitude shortfall (~0.5 vs ~7–8 MeV/A) uniform across forms?
 I9 Free-nucleus convention: disjoint closure vs separate towers (F2b correction). Which probes use which?
 I10 Paper vs code vs derivation: prop:mass-endomorphism-tower asserts a derivation that does not exist (gap recorded); production still has the z² pair term and |∏V̂| (G2). List each paper statement now known false or underived, for F9 (session_01EucfRoSktpBNjJEdXaNnYH).
 I11 Rulings consistency: scan the 2026-11-30 rows for contradictions or superseded rows not marked as such.
