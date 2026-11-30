@@ -320,7 +320,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/b651a0467cbc192927c57ac186c73291fce9dcca}{\texttt{b651a0467}})}
+\date{2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/2847cb532ab6838a630071b2f4f8368b092b232b}{\texttt{2847cb532}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -339,7 +339,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/b651a0467cbc192927c57ac186c73291fce9dcca}{\texttt{b651a0467}})}
+{\large 2026-11-30 (commit \href{https://github.com/litlfred/qou/commit/2847cb532ab6838a630071b2f4f8368b092b232b}{\texttt{2847cb532}})}
 \end{center}
 
 \vspace{0.8em}
@@ -11120,7 +11120,7 @@ Let $c$ be a connected network on $V$ (\hyperref[def:electrical-network]{the def
 \Delta_S\, g = (\Delta h_g)\big|_S \qquad (g \colon S \to K).
 \]
 
-When $S = V \setminus \{u\}$ it is the Schur complement of the Laplacian $L$ at the pivot $L_{uu}$, and by transitivity (item 4) the reduction onto any $S$ is reached by eliminating one vertex at a time.
+In matrix form, with $U = V \setminus S$, the Laplacian matrix of $c_S$ is the Schur complement $L_{SS} -\allowbreak{} L_{SU}\,L_{UU}^{-1}\,L_{US}$ of the Laplacian matrix $L$ of $c$; the identity holds with any left inverse of the block $L_{UU}$ in place of $L_{UU}^{-1}$.
 3. \emph{Resistance is kept.} The network $c_S$ is connected and has the same effective resistance as $c$: $R_{c_S}(a,b) = R_c(a,b)$ for $a, b \in S$. Reduction only adds conductance: $c_S(a,b) \ge c(a,b)$.
 4. \emph{Transitivity.} Reducing onto $S$ and then onto $S' \subseteq S$ gives the same network as reducing onto $S'$ directly.
 5. \emph{Star–mesh.} Eliminating one vertex $u$ with $d_u = \sum_{y \ne u} c(u,y) > 0$ gives
@@ -11141,7 +11141,7 @@ The one-vertex step is a polynomial in the conductances and $d_u^{-1}$. It makes
   \uses{prop:kron-reduction, def:electrical-network}
 \emph{Item 1.} The map $\varphi \mapsto\allowbreak{} (\varphi\vert _S, (\Delta\varphi)\vert _{V\setminus S})$ is linear from $K^V$ to a space of the same dimension. It is injective: if $\varphi = 0$ on $S$ and $\varphi$ is harmonic off $S$, then $\sum_x \varphi(x)(\Delta\varphi)(x) =\allowbreak{} 0$, which forces $\varphi$ to be constant along every edge, hence constant on the connected network, hence $0$. So it is bijective, which gives existence and uniqueness. The bounds follow from the minimum principle: at a minimum of $h_f$ off $S$, harmonicity makes every neighbour equal to the minimum, and connectedness carries this to $S$.
 
-\emph{Item 2.} Write $h_g =\allowbreak{} \sum_{b \in S} g(b)\,h_{\mathbf{1_b}}$. Then $(\Delta h_g)(a) =\allowbreak{} \sum_b c_S(a,b)\,(g(a) -\allowbreak{} g(b))$, because the $h_{\mathbf 1_b}$ sum to the constant $1$, whose Laplacian is zero. Symmetry of $c_S$ is Green's identity applied to $h_{\mathbf 1_a}$ and $h_{\mathbf 1_b}$. Nonnegativity follows from item 1: $h_{\mathbf 1_b} \ge 0$ vanishes at $a$, so it is minimal there and $(\Delta h_{\mathbf 1_b})(a) \le 0$.
+\emph{Item 2.} Write $h_g =\allowbreak{} \sum_{b \in S} g(b)\,h_{\mathbf{1_b}}$. Then $(\Delta h_g)(a) =\allowbreak{} \sum_b c_S(a,b)\,(g(a) -\allowbreak{} g(b))$, because the $h_{\mathbf 1_b}$ sum to the constant $1$, whose Laplacian is zero. Symmetry of $c_S$ is Green's identity applied to $h_{\mathbf 1_a}$ and $h_{\mathbf 1_b}$. Nonnegativity follows from item 1: $h_{\mathbf 1_b} \ge 0$ vanishes at $a$, so it is minimal there and $(\Delta h_{\mathbf 1_b})(a) \le 0$. For the matrix form, write $h = h_{\mathbf 1_b}$. Harmonicity off $S$ reads $L_{Ub} + L_{UU}h_U = 0$, so $h_U = -M L_{Ub}$ for any left inverse $M$ of $L_{UU}$, and $(\Delta h)(a) =\allowbreak{} L_{ab} +\allowbreak{} L_{aU}h_U =\allowbreak{} L_{ab} -\allowbreak{} L_{aU}ML_{Ub}$.
 
 \emph{Item 3.} If $\Delta\varphi =\allowbreak{} \mathbf{1_a} -\allowbreak{} \mathbf{1_b}$ with $a, b \in S$, then $\varphi$ is harmonic off $S$. So $\varphi = h_{\varphi\vert _S}$, and by item 2 $\Delta_S(\varphi\vert _S) =\allowbreak{} \mathbf{1_a} -\allowbreak{} \mathbf{1_b}$ on $S$; the same potential difference gives both resistances. The inequality $c_S \ge c$ comes from $h_{\mathbf 1_b} \ge 0$ off $S$.
 
@@ -71003,7 +71003,7 @@ are those of \textbf{Nagayoshi Iwahori} \cite{iwahori1964}. In his realisation o
 \textbf{Verification.}
 
 \begin{itemize}
-  \item \emph{Identical output.} For $n = 6,\dots,9$ and random positive words of length $4n$, $8n$ and $12n$, the hybrid output equals the sparse output exactly, word for word. The sweep is $1.0$ to $35$ times faster and never slower; it is largest when the support fills $S_n$ (witness \texttt{dense-\allowbreak{}permutahedron-\allowbreak{}sweep.\allowbreak{}witness.\allowbreak{}json}).
+  \item \emph{Identical output.} For $n = 6,\dots,9$ and random positive words of length $4n$, $8n$ and $12n$, the hybrid output equals the sparse output exactly, word for word. In one wall-clock run the hybrid sweep is $0.73$ to $58$ times as fast as the sparse product. It is slower only at small support (the $n = 9$, length-$36$ words, whose support is $59/5670$ of $S_9$), and the gain is largest when the support fills $S_n$ (witness \texttt{dense-\allowbreak{}permutahedron-\allowbreak{}sweep.\allowbreak{}witness.\allowbreak{}json}).
   \item \emph{Agreement with Iwahori's flag action.} On the flag graphs of $(q,n) = (2,3), (3,3), (5,3), (2,4)$ (21, 52, 186 and 315 flags), the panel operators satisfy the quadratic, braid and far-commutation relations. For 30 random words each, the product $A_{i_1}\cdots A_{i_L}$ equals $\sum_p c_p\,T_p$, where $T_p$ is the relation "relative position $p$" and the $c_p$ come from the completed rewriting system. The check uses exact integers (witness \texttt{flag-\allowbreak{}graph-\allowbreak{}gs.\allowbreak{}witness.\allowbreak{}json}).
   \item \emph{Formal pieces.} \texttt{panel\_\allowbreak{}quadratic} proves $A^2 = (q-1)A + q$ for the adjacency matrix of a clique on $q+1$ vertices. \texttt{twist\allowbreak{}Edge\_\allowbreak{}sq} proves the balanced quadratic relation for the $2\times 2$ edge block in the convention $\sigma \mapsto q\cdot 1 - e$.
 \end{itemize}
