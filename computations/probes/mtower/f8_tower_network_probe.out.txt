@@ -1,0 +1,43 @@
+q = 1.109978582751380807591669  h = 0.20906029879563931543  f(1) = 0.8230513145803342989  E0 = 0.78233340931 MeV  dps = 70
+
+== C1: Bratteli conductances; 1 - 1/R_k = (E_Kron + E_off)/||y||^2 ==
+  weights (per minimal idempotent): w3 0.505404226503931  w21 0.247297886748035  w2 0.752702113251965  w11 0.247297886748035
+  Kirchhoff (trace compatibility) at each vertex: w2 - (w3 + w21) = -4.53e-72, w11 - w21 = 2.26e-72, 1 - (w2 + w11) = 2.26e-72
+  edge conductances c(mu,lam) = d_mu w_lam: (1)-(2) 0.752702113252, (1)-(1,1) 0.247297886748, (2)-(3) 0.505404226504, (2)-(2,1) 0.247297886748, (1,1)-(2,1) 0.247297886748
+  mesh (Kron) conductances: level 1 [(2)~(1,1)] w2 w11 = 0.186141641957991;  level 2 [(3)~(2,1) via (2)] w3 w21/w2 = 0.166048952125246
+  max rel. dev. of ||y||^2-||Ey||^2 = E_Kron+E_off, and of R_k(network) vs R_k(algebra), over p, n, 11 nuclei, atom+free: 3.62e-70
+  T2: max |R_bond - 1 - w2 w11 (l+ - l-)^2/<l>^2| over all bond pieces: 2.17e-70
+  nucleon slots (the only k with leakage is k = 3):
+| nucleon | 1/R_2 (pure Kron) | 1/R_3 | E_Kron/(E_Kron+E_off) at k=3 | 1/R_3 if E_off dropped |
+|---|---|---|---|---|
+| p | 0.927749989556 | 0.283985748139 | 0.608492071856 | 0.564311004406 |
+| n | 0.950119066829 | 0.194884274451 | 0.535529054854 | 0.568837136449 |
+
+== C4: nucleus bond graph, r_e = R_bond (derived), conductance cos^2 theta_e ==
+  R_pp = 3.0051383063982790699   c_pp = 1/R = 0.332763386587195   -g(1/R) = 0.514403629567447
+  R_pn = 3.9140895999309330985   c_pn = 1/R = 0.25548725303009   -g(1/R) = 0.582191336889769
+  R_nn = 5.6202037307342178868   c_nn = 1/R = 0.177929492934834   -g(1/R) = 0.652431624636186
+| nucleus | graph | #edges | Foster dev | Kf = Sum R_eff | min R_eff | lambda_2(L) | B_edge (E0 units) | B_pair (E0 units) | B_edge MeV | B_pair MeV | B_AME MeV |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2H | edge | 1 | 0.0 | 3.91408959993 | 3.9140896 | 0.5109745061 | 0.58219133689 | 0.58219133689 | 0.45546773 | 0.45546773 | 2.224 |
+| 3H | path p-n-n (current) | 2 | -1.81e-71 | 19.0685866613 | 3.9140896 | 0.2065380922 | 1.23462296153 | 1.95540556926 | 0.96588679 | 1.5297791 | 8.481 |
+| 3H | triangle | 3 | 0.0 | 8.82129244034 | 2.77491194 | 0.6113462389 | 1.51929654111 | 1.51929654111 | 1.1885964 | 1.1885964 | 8.481 |
+| 3He | path p-p-n (current) | 2 | 0.0 | 13.8384558127 | 3.005138306 | 0.2866077972 | 1.09659496646 | 1.78000878232 | 0.85790288 | 1.3925603 | 7.719 |
+| 3He | triangle | 3 | 0.0 | 7.17136898401 | 2.171519589 | 0.7664617591 | 1.32083557491 | 1.32083557491 | 1.0333338 | 1.0333338 | 7.719 |
+| 4He | chain p-p-n-n (current) | 3 | 0.0 | 41.5323845111 | 3.005138306 | 0.139388487 | 1.74902659109 | 3.898054034 | 1.3683219 | 3.0495779 | 28.296 |
+| 4He | ring p-p-n-n-p | 4 | 0.0 | 20.1416166349 | 2.456267575 | 0.4674373149 | 2.04471361009 | 3.21994085621 | 1.5996478 | 2.5190673 | 28.296 |
+| 4He | K4 tetrahedron | 6 | 3.62e-71 | 11.9284972731 | 1.699955653 | 0.8668334919 | 2.21461744204 | 2.21461744204 | 1.7325692 | 1.7325692 | 28.296 |
+  note: -g(1/R) > 0 (binds) iff R > 1; an edge with R_eff < 1 anti-binds in the g(1/R) chart.
+
+== T1: ladder transfer matrix eigenvalue = Kron (DtN) conductance ==
+  unknot T = [[[2], -1], [1, 0]]: eigenvalues 0.90091828395574149216, 1.1099785827513808076  (1/q = 0.90091828395574149216, q = 1.1099785827513808076)
+  [k+1]/[k] at k = 200: 1.1099785827513808077  -> q
+  grounded ladder (series 1, shunt [2]-2 = (q-1)^2/q = 0.0108968667071223):
+    Moebius fixed point G = 0.099081716044258507839;  iterated rungs 0.099081716044258507839;  1 - lambda_min = 1 - 1/q = 0.099081716044258507839;  dev -2.94e-71
+  dictionary: J_{k+1} = A J_k - J_{k-1}  <=>  (J_{k+1}-J_k) + (J_{k-1}-J_k) = (A-2) J_k (Kirchhoff at node k with shunt A-2);
+    decaying solution lambda_min^k gives DtN conductance 1 - lambda_min; growth lambda_max = 1/lambda_min (det T = B = 1).
+
+== T3: chain transfer matrix for the current (tree) nucleus words ==
+  ln Z(nucleus) - [Z ln Z_p + N ln Z_n - Sum_bonds ln R_b], max over 11 nuclei: 5.8e-70
+  => along the chain the transfer 'matrix' is the scalar Z_nucleon/R_bond (rank one): per-nucleon free energy
+     = ln of that scalar exactly, at every A; no eigenvalue problem until the graph has a cycle.
