@@ -246,12 +246,106 @@ def t1_t3():
           " free energy\n     = ln of that scalar exactly, at every A; no eigenvalue problem until the graph has a cycle.")
 
 
+# ---------------------------------------------------------------- L (owner card: probe the k=3 leakage)
+def leak_section():
+    print("\n== L: the k = 3 leakage E_off (owner card 'Chain + C1 Lean') ==")
+    print("  L1: E_off = w21 ||[rho_(2,1)(y), P_(2)]||^2 = w21 ||[rho_(2,1)(y), s0]||^2 / [2]^2  (P_(2) is the H_2 central idempotent)")
+    print("  L2: dependence on the presentation: all cyclic rotations of the 11-letter nucleon word (conjugation by a prefix)")
+    print("| nucleon | rotation | 1/R_3 | E_Kron/N3 | E_off/N3 | L1 dev |")
+    print("|---|---|---|---|---|---|")
+    A2 = q + 1 / q
+    for nm, Z_, N_ in (("p", 1, 0), ("n", 0, 1)):
+        w = M.atom_braid_word_3A(Z_, N_, q=q)
+        s = [X.shift(p)[0] for p in X.pieces(w)][0]
+        vals = []
+        for r in range(len(s)):
+            sr = s[r:] + s[:r]
+            N3, N2, N1, EK3, Eo3, EK2 = energies3(sr)
+            B = mp.eye(2)
+            for c, d, gi in sr:
+                B = B * (c * (S0 if gi == 0 else S1) + d * mp.eye(2))
+            l1 = abs(Eo3 - w21 * C.hs2(B * S0 - S0 * B) / A2 ** 2)
+            vals.append((1 - (EK3 + Eo3) / N3, EK3 / N3, Eo3 / N3))
+            if r in (0, 1, 2) or r == len(s) - 1:
+                print(f"| {nm} | {r} | {mp.nstr(vals[-1][0], 12)} | {mp.nstr(vals[-1][1], 12)} | "
+                      f"{mp.nstr(vals[-1][2], 12)} | {mp.nstr(l1, 3)} |")
+        for j, lab in ((0, "1/R_3"), (1, "E_Kron/N3"), (2, "E_off/N3")):
+            print(f"  {nm}: {lab} over the {len(s)} rotations: min {mp.nstr(min(v[j] for v in vals), 12)}"
+                  f"  max {mp.nstr(max(v[j] for v in vals), 12)}")
+    print("  reading: E_off measures how far the nucleon fails to commute with the H_2 centre (s0) inside the"
+          " (2,1) block;\n  it is invariant under conjugation by H_2 but not by s1, so it is presentation"
+          " (GT-flag) dependent, like R_3 itself.")
+
+
+# ---------------------------------------------------------------- S5 (claim register row S5)
+from itertools import product as _prod  # noqa: E402
+from math import comb as _comb  # noqa: E402
+_NN = [v for v in _prod((-1, 0, 1), repeat=3) if sorted(map(abs, v)) == [0, 1, 1]]
+
+
+def fcc_tet(R):
+    return sorted({(a + b, a + c, b + c) for a in range(R + 1) for b in range(R + 1) for c in range(R + 1)
+                   if a + b + c <= R})
+
+
+def fcc_cub(R):
+    return sorted(p for p in _prod(range(-R, R + 1), repeat=3) if sum(p) % 2 == 0 and sum(map(abs, p)) <= 2 * R)
+
+
+def fcc_edges(S):
+    idx = {p: i for i, p in enumerate(S)}
+    return [(idx[p], idx[t]) for p in S for v in _NN
+            for t in [tuple(a + b for a, b in zip(p, v))] if t in idx and idx[p] < idx[t]]
+
+
+def s5_section():
+    print("\n== S5: FCC (A3 root lattice) sites/bonds in the P^3 simplex and the cuboctahedron ==")
+    print("| R | A_tet | C(R+3,3) | E_tet | R(R+1)(R+2) | 12A-2E tet | 6(R+1)(R+2) | A_cub | (10R^3+15R^2+11R+3)/3 |"
+          " E_cub | 20R^3+12R^2+4R | 12A-2E cub | 12(3R^2+3R+1) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    ok = True
+    for R in range(7):
+        T, Cb = fcc_tet(R), fcc_cub(R)
+        Et, Ec = len(fcc_edges(T)), len(fcc_edges(Cb))
+        row = (R, len(T), _comb(R + 3, 3), Et, R * (R + 1) * (R + 2), 12 * len(T) - 2 * Et, 6 * (R + 1) * (R + 2),
+               len(Cb), (10 * R ** 3 + 15 * R ** 2 + 11 * R + 3) // 3, Ec, 20 * R ** 3 + 12 * R ** 2 + 4 * R,
+               12 * len(Cb) - 2 * Ec, 12 * (3 * R * R + 3 * R + 1))
+        ok &= row[1] == row[2] and row[3] == row[4] and row[5] == row[6] and row[7] == row[8] \
+            and row[9] == row[10] and row[11] == row[12]
+        print("| " + " | ".join(map(str, row)) + " |")
+    print(f"  all closed forms match enumeration for R = 0..6: {ok}")
+
+    print("\n  Derived bond resistance on FCC edges. Occupancy/flavour assignment is an OWNER CALL; shown here with a")
+    print("  UNIFORM r = R_bond (one flavour per row, placeholder, not adopted). Foster: Sum_e R_eff(e) = r (A-1) exactly,")
+    print("  so the mean edge R_eff is r (A-1)/E -> r/6; the g(1/R) edge chart binds only where R_eff(e) > 1.")
+    Rb = bond_R()
+    print("| polytope | R | A | E | r | mean R_eff(e) = r(A-1)/E | min R_eff(e) | #edges R_eff<1 | B_edge (E0) |"
+          " B_edge chain same A (E0) | Kf/A^2 | Kf/A^2 chain |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for pname, fn, Rs in (("simplex", fcc_tet, (1, 2, 3)), ("cuboct", fcc_cub, (1, 2))):
+        for R in Rs:
+            S = fn(R); el = fcc_edges(S); A_ = len(S)
+            for lab in ("pp", "pn", "nn"):
+                r = Rb[lab]
+                Rf, _ = reff_all(A_, [(i, j, r) for i, j in el])
+                re = [Rf(i, j) for i, j in el]
+                Be = mp.fsum(-g(1 / x) for x in re)
+                Kf = mp.fsum(Rf(i, j) for i in range(A_) for j in range(i + 1, A_))
+                Bc = (A_ - 1) * (-g(1 / r))
+                Kc = r * mp.mpf(A_ - 1) * A_ * (A_ + 1) / 6
+                print(f"| {pname} | {R} | {A_} | {len(el)} | {lab} {mp.nstr(r, 6)} | {mp.nstr(r * (A_ - 1) / len(el), 8)} | "
+                      f"{mp.nstr(min(re), 8)} | {sum(1 for x in re if x < 1)} | {mp.nstr(Be, 10)} | {mp.nstr(Bc, 10)} | "
+                      f"{mp.nstr(Kf / A_ ** 2, 8)} | {mp.nstr(Kc / A_ ** 2, 8)} |")
+
+
 def main():
     print(f"q = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f1, 20)}  E0 = {mp.nstr(E0, 12)} MeV"
           f"  dps = {mp.mp.dps}\n")
     c1_check()
     c4_graphs()
     t1_t3()
+    leak_section()
+    s5_section()
 
 
 if __name__ == "__main__":
