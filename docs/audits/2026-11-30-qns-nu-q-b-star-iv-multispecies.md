@@ -200,6 +200,8 @@ standard. It does not rest on the unread papers.
    3-D R. This would need a stochastic normalisation of the 3-D R itself. It is the real d = 3
    question, and it is blocked on reading the sources.
 
+**Source route found after parking** (relayed by the ν_q lead, 2026-11-30 ~13:41Z): `export.arxiv.org` serves the PDFs (`https://export.arxiv.org/pdf/<id>`; search `https://export.arxiv.org/api/query?search_query=au:Kuniba+AND+au:Okado+AND+au:Maruyama`). Papers: 1506.04490, 1509.09018, 1511.09168, 1602.04574, 1602.00764, 1604.08304. Ingest with `cat-harness-tools/scripts/pdf-structure.py <pdf> --outdir library`; write `licence.json` by hand from the abs page; keep PDFs out of the repo. (A fetch from this child session was refused by the session's permission layer.)
+
 **Parked** (owner card tap "Park it", 2026-11-30); ingestion bean `qou-e81b`. When resumed: ingest the KMO TASEP-tetrahedron paper and the stochastic-R paper (or Kuniba's book,
 Ch. on stochastic models) under `skills/local/document-intake.md`, then test items 1 and 2 exactly.
 
@@ -249,3 +251,30 @@ Pre-registered checks and predictions:
 
 Success criterion: an exact statement with no free number. No N, chart, clock, m or 𝔮 is picked to
 reach ℏ_q/2. The m = 1 warning rule applies.
+
+## 10. Carrier (3): results (probe S1–S3, all PASS; Lean `SurfaceBraidMarkovCharacter.lean`)
+
+- Exact probe: [`computations/qns_nu_q_b_star_surface_braid_probe.py`](../../computations/qns_nu_q_b_star_surface_braid_probe.py) (about 1 s).
+- Lean: [`QOU/FluidDynamics/SurfaceBraidMarkovCharacter.lean`](../../folio/quantum-observable-universe/lean/QOU/FluidDynamics/SurfaceBraidMarkovCharacter.lean)
+  (`lake env lean`, 0 `sorry`, no axioms): `chi_conj`, `chi_commutator`, `chi_braid_eq`, `torus_forces_one`.
+
+| | prediction (§9) | result |
+|---|---|---|
+| **S1** annulus / affine Ã | q free; ring; no new number | **as predicted.** The ring exclusion representation satisfies every affine relation: τσ_iτ⁻¹ = σ_{i+1 mod L}, Hecke, braid including the wrap bond, far bonds commuting (L = 3, 4, 5). χ(σ) = q, χ(τ) = 1. The affine carrier is the 1-D ring of V4, so the transport numbers are the 1-D table. |
+| **S2** closed surface, n ≥ 2 | q = 1 | **as predicted.** χ(σ)^{2(n−1)} = 1 with q > 0 forces q = 1 (n = 2..6 in sympy; Lean `torus_forces_one` for any k ≠ 0). **Scope (b)** for Markov Hecke carriers on a closed surface. The invariant is the positive character χ given by 1ᵀ. The one cited input is the boundary-word relation of B_n(Σ) (Bellingeri 2004, record only), which enters Lean as the hypothesis `hrel`. |
+| **S3** DAHA-type central extension | required 𝔮 depends on n | **as predicted.** 𝔮(n) = q^{∓2(n−1)}, and 𝔮(n) = 𝔮(n′) for n ≠ n′ iff q = 1. A fixed-𝔮 Markov DAHA carrier exists for at most one particle number. |
+| **S4** punctured planar surfaces | q free; 2-D lattice gas untested | **not tested** (scope (a)). |
+
+**Reading.**
+1. On a closed surface the only Markov Hecke tick is the **symmetric** one. So the surface carrier
+   reproduces exactly the fair coin p₋ = ½ and no q-dependence at all. At q = 1 the
+   electrical form of the crossing (ElectricalTL, 1 + d·a + a² = 0 with d = −[2]_q) has the double root
+   a = 1, d = −2: unit conductance. This was observed, not chosen.
+2. The surfaces that leave q free (the annulus, and planar surfaces with holes) either reduce to the 1-D ring (S1)
+   or are untested (S4).
+3. **Mass:** no new constraint. At q = 1, ℏ_q = 0, so ν = ℏ_q/2 = 0 while g = ½. The closed-surface carrier
+   **cannot** host ℏ_q/2 at all, because its only allowed point is q = 1. **m = 1 is not implied**: no chart or
+   normalisation enters S1–S3 beyond χ(σ) = q, which is the R2 normalisation of the B* memo.
+
+**Anti-fit:** n (the particle number) and L (the ring length) were scanned, not chosen. No 𝔮 was picked; S3 reports
+the 𝔮 that a carrier would need, and that it depends on n.
