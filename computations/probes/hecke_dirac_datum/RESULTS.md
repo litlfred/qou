@@ -15,7 +15,7 @@ The question: is there a Dirac datum attached to each braid class whose traced s
 | F1 | `c_q = q⁻¹/ℏ_q` is the ratio of the Dirac weights, so `𝒟` is null. Covariance forces `τ(𝒟²) = 0` and makes the clock form `k q⁻² (ω² − 1)` | `tracedSq_dirac_weights_eq_zero`, `tracedSq_clock_eq` |
 | F2 | `C = 0` (e.g. `∇ = 0`) plus covariance forces `A = 0` | `reeb_eq_zero_of_horizontal_eq_zero`, `not_covariant_of_nabla_eq_zero` |
 | F3 | all `q`-dependence in one coupling `s` entering as `s²` ⇒ covariant at no more than one `q` unless `A₀ = C₀ = 0` | `homogeneous_covariant_two_speeds_trivial` |
-| F5 | any Leibniz map kills `1`, so under the evaluation trace `τ f = φ(f 1)` (the holonomy-mass trace) every horizontal part has `C = 0`; with the Stokes square `ι² = L_{ρ(β)}` covariance forces `tr_M(β) = 0` | `leibniz_map_one`, `reeb_eval_eq_zero_of_leibniz`, `stokes_eval_trace_eq_zero_of_covariant` |
+| F5 | any Leibniz map kills `1`, so under the evaluation trace `τ f = φ(f 1)` (the holonomy-mass trace) every horizontal part has `C = 0`; with the Stokes square `ι² = L_{ρ(β)}` covariance forces `tr_M(β) = 0`. Moreover `k = −C = 0`: under the evaluation trace every covariant form vanishes identically, for every Reeb part | `covariant_eval_leibniz_degenerate`, `leibniz_map_one`, `reeb_eval_eq_zero_of_leibniz`, `stokes_eval_trace_eq_zero_of_covariant` |
 | F4 | einbein elimination gives `−(m t) r`, `k = t²`: only `m √k` is fixed | `einbein_value_of_scaled_cone`, `einbein_value_rescale` |
 
 ## Routes (pre-registered predictions in the producer docstring)
@@ -31,6 +31,11 @@ real `c`. A complex `c` could solve the `w = ½` equation only as a `q`-dependen
 selecting the operator to fit and is not done.
 
 ## Route 3 after F5
+
+F5 is not specific to route 3: under the evaluation trace with any Leibniz `∇`, the only covariant
+traced square is `0` (`k = 0`). So step (1) can only hold under a trace that does not factor through
+evaluation at `1`, such as the regular (Casimir) trace that the Stokes bridge itself uses.
+
 
 Under the evaluation (Markov) trace, route 3 is excluded for **every** Leibniz horizontal part and every
 braid with `tr_M(β) ≠ 0` (scope b; invariant: `∇(1) = 0`). Under the regular (Casimir) trace F5 does not

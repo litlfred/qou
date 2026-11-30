@@ -32,6 +32,9 @@ hold whatever datum is chosen. None of them constructs a datum.
   `C = 0`, and covariance forces `A = 0` (`reeb_eval_eq_zero_of_leibniz`). For the Stokes square
   `ι² = L_b` this is `φ b = 0` (`stokes_eval_trace_eq_zero_of_covariant`): with `b = ρ(β)`, every
   braid with `tr_M(β) ≠ 0` is excluded, for every horizontal part.
+  More: the cone coefficient is `k = -C = 0`, so the covariant form vanishes identically for every
+  Reeb part (`covariant_eval_leibniz_degenerate`). A non-degenerate covariant datum needs a trace
+  that is not an evaluation trace.
 * **F4, einbein elimination fixes only `m √k`.** If the traced square is `k` times the cone form,
   einbein elimination (`ReebWorldlineSignature.einbein_stationary_value`) gives the worldline
   Lagrangian `-(m t) r` with `k = t²` and cone form `r²`, so the einbein mass `m` and the form's
@@ -157,6 +160,21 @@ theorem stokes_eval_trace_eq_zero_of_covariant {R A : Type*} [Field R] [Ring A] 
     φ b = 0 := by
   have := reeb_eval_eq_zero_of_leibniz φ D ι hD c hcov
   rwa [hι, mul_one] at this
+
+/-- **F5, degeneracy.** Under the evaluation trace with a Leibniz horizontal part, the only
+covariant form is zero: `C = 0` forces the cone coefficient `k = -C = 0`, so `A = B = C = 0` and
+the traced square vanishes identically, for every Reeb part. A non-degenerate covariant datum
+therefore needs a trace that is not an evaluation trace. -/
+theorem covariant_eval_leibniz_degenerate {R A : Type*} [Field R] [Ring A] [Algebra R A]
+    (φ : A →ₗ[R] R) (D ι : A →ₗ[R] A) (hD : ∀ a b : A, D (a * b) = D a * b + a * D b) (c k : R)
+    (hk : ∀ ΩR ΩH : R, tracedSq (φ (ι (ι 1))) (φ (D (ι 1)) + φ (ι (D 1))) (φ (D (D 1))) ΩR ΩH =
+      k * (c ^ 2 * ΩR ^ 2 - ΩH ^ 2)) :
+    k = 0 ∧ ∀ ΩR ΩH : R,
+      tracedSq (φ (ι (ι 1))) (φ (D (ι 1)) + φ (ι (D 1))) (φ (D (D 1))) ΩR ΩH = 0 := by
+  obtain ⟨-, hC, -⟩ := (covariant_iff _ _ _ k c).mp hk
+  simp only [leibniz_map_one D hD, map_zero] at hC
+  have hk0 : k = 0 := by linear_combination hC
+  exact ⟨hk0, fun ΩR ΩH => by rw [hk, hk0, zero_mul]⟩
 
 end Field
 
