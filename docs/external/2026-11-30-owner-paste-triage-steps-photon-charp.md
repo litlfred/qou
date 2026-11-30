@@ -46,3 +46,25 @@ This was a second paste with no instruction of the owner's own, so it is registe
 | P20 | LQG: the Immirzi parameter is fixed by the Jones index [2]²; area law from the horizon portal; Jacobson ⇒ Einstein equations; local volume μ₄(x) ∝ 1/h(x)⁴ | **bean** (qou-sbpl) | Heuristic. The area-law argument assumes factorisation across piercings, which is not proved. |
 | P21 | Hierarchy: the dual nome e^{−π²/ln q₀} = 8.318e-42 "sits between" α_G,e = 1.75e-45 and α_G,pe = 3.2e-42; ratio 1.33–1.77 | **numerology flag** | The number is right (it is F10f's dual nome, checked 8.318016e-42). The paste's own comparison misses by a factor of ~1.3–1.8, and there is no derived map from the dual nome to G_N. Under the no-fitting rule this is an observation only. No assignment, no paper text. |
 | P22 | Nordström trap: a scalar q(x) with conformally flat cones gives no light bending; spin-2 needs anisotropic shear of the A₃ conductances | **note** | A standard and valid physics caution for any future gravity block. Recorded in qou-sbpl. |
+
+## Addendum (~22:15Z): "no fundamental graviton" paste (owner: "Do a critical review")
+
+Numbers checked here (CODATA 2018 constants; q₀ = 1.10997858281):
+- p̃ = e^{−π²/ln q₀} = 8.318e-42;
+- α_G(e,e) = 1.7518e-45 = 2.106e-4·p̃;
+- α_G(p,e) = 0.3867·p̃;
+- α_G(p,p) = 710.0·p̃;
+- 4α_EM²·p̃ / α_G(e,e) = 1.0113 (a 1.1% miss).
+
+| # | Paste claim | Verdict | Reason |
+|---|---|---|---|
+| G1 | TL₃(q) has no spin 2; spin 2 first appears at n = 4 ([4], [5]_q) | **correct** | 3 × ½ gives at most 3/2. Standard. |
+| G2 | Weinberg–Witten makes the graviton composite / emergent | **misstated** | Weinberg–Witten forbids massless spin-2 particles, composite ones included, in any theory with a Lorentz-covariant conserved stress tensor. Emergent gravitons evade it only where the underlying theory lacks such a tensor (e.g. holographic or extra-dimensional). The paste reads it backwards. If QOU's ambient network is not Poincaré covariant at the substrate level, the theorem does not apply. That has to be argued, not cited. |
+| G3 | The sub-Planck tunnel sees only the trace / energy of W, so the equivalence principle is derived | **refuted-(b), internal contradiction** | The portal generator σ₀ does NOT commute with σ₁. Per the paste's own photon Cartan split (P6), σ₁ is exactly the charge/isospin flag readout. So whatever couples through σ₀ sees σ₁-structure. "Blind to charge and isospin" holds only for m ≤ −2 vs k ≥ 1 (far commutation), which is the opposite of a coupling. No conditional-expectation computation was shown. |
+| G4 | Gravity = refractive q(x) plus a traceless A₃ shear (spin 2) | **unsupported** | A scalar q(x) alone is Nordström (P22, the paste's own earlier caution). The shear mode is asserted, not derived from any QOU dynamics. |
+| G5 | α_G ≈ 4α_EM²·e^{−π²/ln q₀} (1.1%), "predicting M_Pl to 0.57%" | **numerology, rejected under the no-fitting rule** | (i) The mass in α_G was chosen: e,e / p,e / p,p span 2e-4 to 710 × p̃. (ii) The prefactor was found by scanning candidates (Δ₂², h⁴, α²·4), a textbook look-elsewhere search. (iii) 1.1% is far outside any precision goal. (iv) There is no derivation of α_G from the modular double. Record the number; make no claim. |
+| G6 | "If the sub-Planck dual tower did not exist, G would vanish" | **non sequitur** | p̃ is a correction term in the q-series / modular transform at real q. It is present whenever Θ is. No link to G is derived. |
+| G7 | [q₀⁻², 1] in α_EM Form C = the gap between 0 and 1 sub-Planck reversals | **refuted-(a)** | It rests on P18 (finite reversal count), refuted earlier: p_down → 1/(1+q₀²) ≈ 0.448, so reversals recur. The paste's own P7 check also found that Form C is the continuum integral, not a Jackson step. |
+| G8 | Inertia = driving-point impedance of the infinite sub-Planck Cauer ladder | **refuted-(b) as stated** | F3c's ladder is RC (positive-real Z = Σ w_j/(1 + sλ_j), Lean rc_sum_re_pos). An RC impedance has no inductive (∝ s) term. It is dissipative, so it gives drag, not inertia. Inertia needs an L (or LC) ladder. No such ladder is derived. |
+| G9 | Tsirelson 2√2 proves the 2-copy (bra/ket) sub-Planck path space | **non-specific** | Any non-commutative (quantum) model reaches Tsirelson. Bra/ket doubling is the density-matrix formalism, not evidence for the sub-Planck tunnel. It does not discriminate QOU from standard QM. |
+| G10 | No fundamental graviton word in H₃ should be postulated | **reasonable as a design stance** | Consistent with gravity as ambient geometry. It is a modelling choice (owner call), not a theorem. |
