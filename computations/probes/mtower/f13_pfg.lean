@@ -166,6 +166,68 @@ theorem towerSum_tendsto_log_pexp {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) :
   have : 0 ≤ x * q⁻¹ ^ (2 * m + 1) := by positivity
   linarith
 
+
+/-! ## H3′ resolved: the formal group of `f` is `Ĝ_m` transported along the pexp
+
+`F_f(x, y) = f⁻¹(f x + f y)`. Since `f = h log E`, `f z = f x + f y` iff `E z = E x · E y`, iff
+`φ z = φ x + φ y + φ x φ y` with `φ = E − 1`. So `F_f` is the multiplicative formal group read in
+the coordinate `φ = E − 1 = x/h + …`; `F_f ≠ Ĝ_m` only because `φ` is not the identity coordinate. -/
+
+/-- The full pexp `E∞(x) = exp (f x / h)`, the limit of `pexp q x N`. -/
+noncomputable def pexpInf (q x : ℝ) : ℝ := Real.exp (towerSum q x / (q - q⁻¹))
+
+theorem h_pos {q : ℝ} (hq : 1 < q) : 0 < q - q⁻¹ := by
+  have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  linarith
+
+theorem pexp_tendsto_pexpInf {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) :
+    Tendsto (fun N => pexp q x N) atTop (𝓝 (pexpInf q x)) := by
+  have hq0 : 0 < q := by linarith
+  have hh := h_pos hq
+  have hL : Tendsto (fun N => Real.log (pexp q x N)) atTop (𝓝 (towerSum q x / (q - q⁻¹))) := by
+    have := (towerSum_tendsto_log_pexp hq hx).div_const (q - q⁻¹)
+    refine this.congr fun N => ?_
+    rw [mul_div_assoc, mul_div_cancel₀ _ hh.ne']
+  refine ((Real.continuous_exp.tendsto _).comp hL).congr fun N => ?_
+  have hpos : 0 < pexp q x N := by
+    unfold pexp
+    refine prod_pos fun m _ => ?_
+    have : 0 ≤ x * q⁻¹ ^ (2 * m + 1) := by positivity
+    linarith
+  simp [Function.comp, Real.exp_log hpos]
+
+/-- The group law of `f` is multiplication of pexps. -/
+theorem fgl_iff_pexp_mul {q : ℝ} (hq : 1 < q) (x y z : ℝ) :
+    towerSum q z = towerSum q x + towerSum q y ↔ pexpInf q z = pexpInf q x * pexpInf q y := by
+  have hh := (h_pos hq).ne'
+  unfold pexpInf
+  rw [← Real.exp_add, Real.exp_eq_exp, ← add_div]
+  constructor
+  · intro h; rw [h]
+  · intro h; exact (div_left_inj' hh).mp h
+
+/-- ... which is the `Ĝ_m` law in the coordinate `φ = E∞ − 1`. -/
+theorem pexp_mul_iff_gm (a b c : ℝ) :
+    c = a * b ↔ c - 1 = (a - 1) + (b - 1) + (a - 1) * (b - 1) := by
+  constructor <;> intro h <;> linarith
+
+/-- `f` is strictly increasing on `[0, ∞)`, so `F_f(x, y)` is unique when it exists. -/
+theorem towerSum_strictMonoOn {q : ℝ} (hq : 1 < q) : StrictMonoOn (towerSum q) (Set.Ici 0) := by
+  intro a ha b hb hab
+  have ha0 : (0 : ℝ) ≤ a := ha
+  have hb0 : (0 : ℝ) ≤ b := hb
+  have hq0 : 0 < q := by linarith
+  unfold towerSum
+  refine mul_lt_mul_of_pos_left ?_ (h_pos hq)
+  refine (summable_log_geom hq ha0).tsum_lt_tsum (i := 0) (fun m => ?_) ?_
+    (summable_log_geom hq hb0)
+  · have hu : 0 < q⁻¹ ^ (2 * m + 1) := by positivity
+    have h1 : 0 < 1 + a * q⁻¹ ^ (2 * m + 1) := by nlinarith
+    exact Real.log_le_log h1 (by nlinarith)
+  · have hu : 0 < q⁻¹ ^ (2 * 0 + 1) := by positivity
+    have h1 : 0 < 1 + a * q⁻¹ ^ (2 * 0 + 1) := by nlinarith
+    exact Real.log_lt_log h1 (by nlinarith)
+
 /-! ## H3: the pexp is the corpus divided-power exponential (finite Rothe) -/
 
 section Rothe
