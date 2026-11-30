@@ -86,10 +86,16 @@ def nucleus_word(order, cell="P"):
     return w
 
 
+_JC = {}
+
+
 def Jw(word, k, n=None):
     s, _ = X.shift(word)
     n = X.strands(s) if n is None else n
-    return T.J(C.lift(s), n, k)
+    key = (tuple((mp.nstr(c, 40), mp.nstr(d, 40), g) for c, d, g in s), n, k)
+    if key not in _JC:
+        _JC[key] = T.J(C.lift(s), n, k)
+    return _JC[key]
 
 
 def J_pieces(word, k):
@@ -158,7 +164,8 @@ def main():
               + f"   (single-crossing bond: beta = 1 exactly, F6b)")
 
     print("\n== P2b: colour-tower binding (free - atom)/A, F6b conventions, gg bonds V(s)^3 ==")
-    print("  free = split union (Prod J_k), atom = gg-bonded word; S_K = Sum_{k<=K} f(J_k/J_{k-1})")
+    print("  atom = gg-bonded word; S_K = Sum_{k<=K} f(J_k/J_{k-1}); free = split union (Prod J_k) for"
+          " 'gg' and '1x', free = separate nucleon towers for 'gg,sep'")
     rows = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
     for nm, Z, N in rows:
         A = Z + N
@@ -177,6 +184,13 @@ def main():
                     Sa += f(abs(Jat[k] / Jat[k - 1])); Sf += f(abs(Jf[k] / Jf[k - 1]))
                     row.append((Sf - Sa) / A)
                 out.append((lab, row))
+            # free = separate nucleon towers (adopted by F6b after F2b's check)
+            Ssep = [mp.fsum(mp.fsum(f(abs(Jw(base(fl), kk) / (Jw(base(fl), kk - 1) if kk > 1 else ONE)))
+                                    for kk in range(1, K + 1)) for fl in order) for K in range(1, KMAX + 1)]
+            Sa = mp.mpf(0); row = []
+            for k in range(1, KMAX + 1):
+                Sa += f(abs(Ja[k] / Ja[k - 1])); row.append((Ssep[k - 1] - Sa) / A)
+            out.append(("gg,sep", row))
             print(f"  {nm:>4} [{''.join(order)}] cell {cell}: "
                   + " | ".join(f"{lab}: " + " ".join(e(v, 10) for v in row) for lab, row in out))
     print("  (columns K = 1.." + str(KMAX) + "; '1x' = F6b single-crossing connected sum, for comparison;"

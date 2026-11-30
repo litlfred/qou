@@ -1,0 +1,42 @@
+q0 = 1.109978582751380807591669  dps = 70  KMAX = 3
+
+== P1.3: the bond V(s)^3 as a braid on its 3 strands ==
+  permutation after V^3: [0, 1, 2] (pure: True); crossing-sign sums per strand pair: {(0, 1): 0, (0, 2): 0, (1, 2): 0} -> pairwise linking numbers {(0, 1): 0.0, (0, 2): 0.0, (1, 2): 0.0}
+
+== P1.1: cut structure; J_k(full) vs Prod J_k(pieces)/[k+1]^cuts ==
+  cell P 2H: pieces (lowest gen, #letters, strands): [(0, 11, 3), (2, 17, 4)]
+    colour 1: J(full, H_6 direct) = 8.643264539897575809559  pieces = 8.643264539897575809559  dev 2.9e-70
+  cell G 2H: pieces (lowest gen, #letters, strands): [(0, 6, 3), (2, 12, 4)]
+    colour 1: J(full, H_6 direct) = 65.83181538202452730344  pieces = 65.83181538202452730344  dev 1.16e-69
+
+== P1.2: does (bond . b) factor as b # (bond closure)?  J(bond.b)[k+1] vs J(b) J(bond) ==
+  k = 1: J(bond closure = Borromean rings) = 8.1197844141611463228
+  k = 2: J(bond closure = Borromean rings) = 27.387752663072753179
+  k = 3: J(bond closure = Borromean rings) = 55.714925140799999665
+  Y = p, k = 1: J(Y) =      2.701556497398425  J(bond.Y) =      5.437805814596301  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.4984882653506198
+  Y = p, k = 2: J(Y) =      4.211819847268354  J(bond.Y) =      13.02267917593589  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.3436187769986193
+  Y = p, k = 3: J(Y) =      7.937617728861282  J(bond.Y) =      35.56728120960751  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.3305195853928049
+  Y = n, k = 1: J(Y) =      3.198230085951543  J(bond.Y) =      6.433592485716397  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.4981832745819026
+  Y = n, k = 2: J(Y) =       7.21655884138495  J(bond.Y) =      22.05418321264735  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.33963086724578
+  Y = n, k = 3: J(Y) =       30.7850095418123  J(bond.Y) =      129.5336078247059  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.3103701025118036
+  Y = G, k = 1: J(Y) =      8.119784414161146  J(bond.Y) =      16.30351060189215  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.4972581735804775
+  Y = G, k = 2: J(Y) =      27.38775266307275  J(bond.Y) =      80.64007560606717  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.3272207699477172
+  Y = G, k = 3: J(Y) =          55.7149251408  J(bond.Y) =      171.1085094167956  J(bond.Y)[k+1] / (J(Y) J(bond)) = 0.2265357596620078
+
+== P2a: bond factors beta_XY(k) = J_k(bond . Y) / J_k(Y), every ordered pair X-Y ==
+  pp: k=1: 2.012841789476867  k=2: 3.091936418976221  k=3: 4.480850857844213   (single-crossing bond: beta = 1 exactly, F6b)
+  pn: k=1: 2.011610269685229  k=2: 3.056052572615742  k=3: 4.207684511150564   (single-crossing bond: beta = 1 exactly, F6b)
+  np: k=1: 2.012841789476867  k=2: 3.091936418976221  k=3: 4.480850857844213   (single-crossing bond: beta = 1 exactly, F6b)
+  nn: k=1: 2.011610269685229  k=2: 3.056052572615742  k=3: 4.207684511150564   (single-crossing bond: beta = 1 exactly, F6b)
+
+== P2b: colour-tower binding (free - atom)/A, F6b conventions, gg bonds V(s)^3 ==
+  atom = gg-bonded word; S_K = Sum_{k<=K} f(J_k/J_{k-1}); free = split union (Prod J_k) for 'gg' and '1x', free = separate nucleon towers for 'gg,sep'
+    2H [pn] cell P: gg: -0.0004025990473 -0.003194661165 -0.02480297312 | 1x: 0.6863243632 0.9669338808 1.278194031 | gg,sep: -0.01579722694 0.2752868043 0.3289412415
+    2H [pn] cell G: gg: 0.003166250077 0.04284655943 0.2412222815 | 1x: 1.351051803 1.834294132 2.06260882 | gg,sep: -1.482838655 -1.594577418 -1.153292762
+    3H [pnn] cell P: gg: -0.0007947638373 -0.0062053349 -0.05290924883 | 1x: 1.257762762 1.765824839 2.42237265 | gg,sep: -0.4222007105 -0.2068651859 -0.7690159061
+    3H [pnn] cell G: gg: 0.006311338599 0.08335524868 0.4309739185 | 1x: 2.607349578 3.513295895 3.910474426 | gg,sep: -3.409311302 -3.984146152 -3.447645054
+   3He [ppn] cell P: gg: -0.001408891546 -0.01297224631 -0.09810463085 | 1x: 1.185168011 1.610293197 2.112489209 | gg,sep: -0.3156027225 0.01348533438 -0.09024568697
+   3He [ppn] cell G: gg: 0.006311338599 0.08335524868 0.4309739185 | 1x: 2.607349578 3.513295895 3.910474426 | gg,sep: -3.409311302 -3.984146152 -3.447645054
+   4He [ppnn] cell P: gg: -0.001816435052 -0.01625430595 -0.1327843505 | 1x: 1.736934017 2.37266339 3.217140146 | gg,sep: -0.8232846419 -0.6419498423 -1.416325685
+   4He [ppnn] cell G: gg: 0.009464173729 0.1242553189 0.6164054038 | 1x: 3.847485541 5.173143134 5.732733419 | gg,sep: -5.466583351 -6.613616044 -6.072115619
+  (columns K = 1..3; '1x' = F6b single-crossing connected sum, for comparison; cell G has p = n)
