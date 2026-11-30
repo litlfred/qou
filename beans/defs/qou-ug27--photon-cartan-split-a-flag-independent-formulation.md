@@ -1,0 +1,11 @@
+---
+# qou-ug27
+title: 'Photon Cartan split: a flag-independent formulation (the k+p split depends on the GT flag)'
+status: todo
+type: task
+created_at: 2026-11-30T23:13:05Z
+updated_at: 2026-11-30T23:13:05Z
+parent: qou-mfx2
+---
+
+Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:photon-cartan-split (PR #10535). The split is the eigenspace decomposition of Ad diag(1,-1), the Gelfand-Tsetlin flag; only traces, determinants and the pair invariant of (sigma_0, V) are flag-independent (offdiag_product_traces). Task: state the split invariantly (e.g. via the H_2 subalgebra and its commutant) or show which content is flag-free.
