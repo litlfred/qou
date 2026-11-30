@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:pentagon-uv-commutation",
+    "conj:pentagon-uv-commutation",
     "prop:q-rogers-pentagon-archimedean",
     "conj:quantum-dilogarithm-stratified",
     "def:quantum-dilogarithm-disambiguation",

@@ -461,7 +461,7 @@ def markov_trace_schur_weyl_eval(Z, N, include_inter, q_val, precision=50):
     intrinsically per-generator and don't have an immediate
     Schur-Weyl per-partition reformulation; they remain in
     `tower_mass_symbolic_eval` flagged for re-derivation. The
-    per-braid tower (`prop:per-braid-mass-tower`) replaces them.
+    per-braid tower (`conj:per-braid-mass-tower`) replaces them.
 
     Caveat: the underlying `mn_character` is the q=1 limit of the
     Hecke character (Murnaghan-Nakayama). The full q-deformed

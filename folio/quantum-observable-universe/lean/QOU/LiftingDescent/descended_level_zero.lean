@@ -4,7 +4,7 @@ import Mathlib.Data.Real.Basic
 # QOU.Descent.descended_level_zero
 
 Canonical Lean declaration for content block
-[`prop:descended-level-zero`](../../../quantum-observable-universe/braids-and-knots/descended-level-zero.md): *QOU.Descent.descended_level_zero*.
+[`conj:descended-level-zero`](../../../quantum-observable-universe/braids-and-knots/descended-level-zero.md): *QOU.Descent.descended_level_zero*.
 
 The jet-tower decomposition asserts that the descended (holonomy)
 contribution to the mass appears **once only**, at jet level `0`; levels
