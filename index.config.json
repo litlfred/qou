@@ -107,7 +107,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "29dd5b166a9d4943e970c4128157a8bf7a9ba9f4",
+          "ref": "947d352569c5e7d9c1a5c6b22d59c5ea2501a968",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -129,8 +129,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-30",
-              "ref": "29dd5b166a9d4943e970c4128157a8bf7a9ba9f4",
-              "evidence": "litlfred 2026-11-30 ~11:55Z, card answer \"Re-pin now (Recommended)\" to: re-pin qou's platform (sci, core, cat-harness-tools) from PR-head versions to their merged main, then rebuild the site (restores /beans/ and /qa/)."
+              "ref": "947d352569c5e7d9c1a5c6b22d59c5ea2501a968",
+              "evidence": "litlfred 2026-11-30 ~13:15Z, \"merge+repin + 8hrs\" (an 8-hour grant to merge and re-pin), after selecting \"core#926 INDEX.md preamble\" on the merge card: re-pin core to the merged core#926 so qou's landing renders a root INDEX.md as its preamble."
             }
           }
         }
