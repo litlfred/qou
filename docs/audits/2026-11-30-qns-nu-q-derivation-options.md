@@ -128,6 +128,12 @@ that the q-antisymmetriser trace vanishes at z = q³/(q²+1), as the corpus stat
 - **Normalisation conflict (flag, owner-gated).** `hydrogen-partition-function` says an unknot gas has *zero*
   correction, i.e. 𝔖(unknot) = 0 (`rem:q-energy-terms-and-limits`: 𝔖 = tr(ℒ_q), ℒ₁ = 0). But
   tr_M(1) = 1 under the Jones–Markov normalisation. The corpus uses two zero points for 𝔖_q.
+- **After the owner's ruling "Excess over vacuum"**, the correction uses ⟨𝔖^ex_q⟩ = ⟨tr_M⟩ − 1
+  (drafted on this PR in 4 blocks, for block-by-block sign-off). The E2 and E3 values shift by −1
+  (E2 → 2^{1−n} − 1, E3 → −¼, −½, −11/16 at q = 1).
+  - **Target A is still excluded:** tr > 0 gives ⟨𝔖^ex⟩ > −1 > −coth(ln q) for every q > 1.
+  - **Target B would need ⟨tr⟩ = (q²+3)/2 → 2.** Positive permutation braids give tr ≤ 1 near q = 1, so it is not attained (scope (a)).
+  - A constant shift does not change Boltzmann averages, so Z_q and the ensemble weights are unchanged.
 - **What stays open:** the corpus never says what Conf(U) is for the brane fluid. E2 is the literal
   reading of Σ_{K∈Conf(U)}. E1 is the reading the hydrogen block uses.
 
