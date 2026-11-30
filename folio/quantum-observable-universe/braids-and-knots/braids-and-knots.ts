@@ -130,6 +130,7 @@ export default chapter({
             "braid-closure-physical-reading",
             "substrate-massive-regime",
             "tl-is-the-xxz-chain",
+            "exclusion-forces-convention-d",
             "chi-sym-alt-closed-form",
           ],
         }),
