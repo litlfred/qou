@@ -27,6 +27,11 @@ hold whatever datum is chosen. None of them constructs a datum.
   coupling `s` (the KZ form `β Σ w_ab (s_ab - c)` of Bridge A with a `q`-independent trace and
   fixed shift `c`), covariance at two cone speeds with `c₁² ≠ c₂²` forces `A₀ = C₀ = 0`
   (`homogeneous_covariant_two_speeds_trivial`).
+* **F5, the evaluation trace has no horizontal part.** Any Leibniz map kills `1`, so under the
+  evaluation trace `τ f = φ (f 1)` (the trace of the holonomy mass) every horizontal part has
+  `C = 0`, and covariance forces `A = 0` (`reeb_eval_eq_zero_of_leibniz`). For the Stokes square
+  `ι² = L_b` this is `φ b = 0` (`stokes_eval_trace_eq_zero_of_covariant`): with `b = ρ(β)`, every
+  braid with `tr_M(β) ≠ 0` is excluded, for every horizontal part.
 * **F4, einbein elimination fixes only `m √k`.** If the traced square is `k` times the cone form,
   einbein elimination (`ReebWorldlineSignature.einbein_stationary_value`) gives the worldline
   Lagrangian `-(m t) r` with `k = t²` and cone form `r²`, so the einbein mass `m` and the form's
@@ -121,6 +126,37 @@ product of the einbein mass and `√k` is fixed by the Lagrangian. -/
 theorem einbein_value_rescale (m t r l : K) (hl : l ≠ 0) :
     -(m * t) * r = -((m * l) * (t / l)) * r := by
   field_simp
+
+/-- **F5, Leibniz kills the horizontal evaluation trace.** A Leibniz map `D` on an algebra `A`
+(`D (a b) = D a · b + a · D b`, `A` not assumed commutative, so this covers `H_n(q)`) kills `1`:
+`D 1 = D (1 · 1) = 2 D 1`. -/
+theorem leibniz_map_one {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (D : A →ₗ[R] A)
+    (hD : ∀ a b : A, D (a * b) = D a * b + a * D b) : D 1 = 0 := by
+  have h := hD 1 1
+  simp only [mul_one, one_mul] at h
+  have h2 : D 1 + D 1 = D 1 + 0 := by rw [add_zero]; exact h.symm
+  exact add_left_cancel h2
+
+/-- **F5.** Under an evaluation trace `τ f = φ (f 1)` (the trace of `def:mass-identity`, the
+`evalTraceLin` of `ChenMultiplicativeIntegralBridge`), every Leibniz horizontal part has
+`C = φ (D (D 1)) = 0`. So a covariant datum has `A = φ (ι (ι 1)) = 0`. -/
+theorem reeb_eval_eq_zero_of_leibniz {R A : Type*} [Field R] [Ring A] [Algebra R A]
+    (φ : A →ₗ[R] R) (D ι : A →ₗ[R] A) (hD : ∀ a b : A, D (a * b) = D a * b + a * D b) (c : R)
+    (hcov : IsCovariant (φ (ι (ι 1))) (φ (D (ι 1)) + φ (ι (D 1))) (φ (D (D 1))) c) :
+    φ (ι (ι 1)) = 0 := by
+  simp only [leibniz_map_one D hD, map_zero] at hcov
+  exact reeb_eq_zero_of_horizontal_eq_zero hcov
+
+/-- **F5, Stokes form.** If the Reeb square is left multiplication by `b` (the Stokes-descent
+square of route 3, `b = ρ(β)`), covariance under the evaluation trace forces `φ b = 0`, i.e.
+`tr_M(β) = 0`, whatever Leibniz horizontal part is used. -/
+theorem stokes_eval_trace_eq_zero_of_covariant {R A : Type*} [Field R] [Ring A] [Algebra R A]
+    (φ : A →ₗ[R] R) (D ι : A →ₗ[R] A) (hD : ∀ a b : A, D (a * b) = D a * b + a * D b)
+    (b : A) (hι : ∀ a : A, ι (ι a) = b * a) (c : R)
+    (hcov : IsCovariant (φ (ι (ι 1))) (φ (D (ι 1)) + φ (ι (D 1))) (φ (D (D 1))) c) :
+    φ b = 0 := by
+  have := reeb_eval_eq_zero_of_leibniz φ D ι hD c hcov
+  rwa [hι, mul_one] at this
 
 end Field
 

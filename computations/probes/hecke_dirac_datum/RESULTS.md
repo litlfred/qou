@@ -15,6 +15,7 @@ The question: is there a Dirac datum attached to each braid class whose traced s
 | F1 | `c_q = q⁻¹/ℏ_q` is the ratio of the Dirac weights, so `𝒟` is null. Covariance forces `τ(𝒟²) = 0` and makes the clock form `k q⁻² (ω² − 1)` | `tracedSq_dirac_weights_eq_zero`, `tracedSq_clock_eq` |
 | F2 | `C = 0` (e.g. `∇ = 0`) plus covariance forces `A = 0` | `reeb_eq_zero_of_horizontal_eq_zero`, `not_covariant_of_nabla_eq_zero` |
 | F3 | all `q`-dependence in one coupling `s` entering as `s²` ⇒ covariant at no more than one `q` unless `A₀ = C₀ = 0` | `homogeneous_covariant_two_speeds_trivial` |
+| F5 | any Leibniz map kills `1`, so under the evaluation trace `τ f = φ(f 1)` (the holonomy-mass trace) every horizontal part has `C = 0`; with the Stokes square `ι² = L_{ρ(β)}` covariance forces `tr_M(β) = 0` | `leibniz_map_one`, `reeb_eval_eq_zero_of_leibniz`, `stokes_eval_trace_eq_zero_of_covariant` |
 | F4 | einbein elimination gives `−(m t) r`, `k = t²`: only `m √k` is fixed | `einbein_value_of_scaled_cone`, `einbein_value_rescale` |
 
 ## Routes (pre-registered predictions in the producer docstring)
@@ -28,6 +29,15 @@ The question: is there a Dirac datum attached to each braid class whose traced s
 The corpus shift is `c = ½` (`def:kz-connection-sl2`, residues `s_ij − ½`); the exclusion holds for every
 real `c`. A complex `c` could solve the `w = ½` equation only as a `q`-dependent `c(q)`, which would be
 selecting the operator to fit and is not done.
+
+## Route 3 after F5
+
+Under the evaluation (Markov) trace, route 3 is excluded for **every** Leibniz horizontal part and every
+braid with `tr_M(β) ≠ 0` (scope b; invariant: `∇(1) = 0`). Under the regular (Casimir) trace F5 does not
+apply. For generic `q`, `H_n(q)` is semisimple, so every derivation is inner (`∇ = ad_X`; Hochschild
+`H¹` of a separable algebra vanishes). Covariance then asks for an element `X(β, q)` with
+`Tr(ad_X²) = −(q−1)² tr_reg(β)` and `B = 0`. Solving for `X` would select the operator to fit, so it is
+not done. The one braid-attached choice in the corpus, `X = ρ(β)`, fails (table above).
 
 ## Scope
 
