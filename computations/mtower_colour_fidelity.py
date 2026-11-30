@@ -253,6 +253,21 @@ def main() -> int:
                            "chart-free test fails by construction, not by truncation: a sum of pairwise bond terms "
                            "cannot reproduce light-nuclear binding (Lean QOU.MassTheory.AmeBindingNotPairwise).",
               "lean": "QOU.MassTheory.AmeBindingNotPairwise (ame_b3_ne_zero, ame_not_isPairwise)"})
+          .add_data("rulings_2026_11_30", {
+              "presentation_dependence": "The fidelity chart R^_k is presentation-dependent, not a braid-class "
+                                         "invariant: it is not conjugation-invariant at real q (F10l, PR #10551). "
+                                         "Every number here is for the fixed presentations listed in "
+                                         "fixed_presentations.",
+              "stabilisation": "No Markov stabilisation (w sigma_n^(+-1)) occurs in the production pieces; the bond "
+                               "pieces add one strand through the V(0)^3 word, which is not a stabilisation move, so "
+                               "the universal stabilisation factor c(+-) of F10l does not apply.",
+              "vacuum": "The unsubtracted vacuum form F (f, not g = f - f(1)) is UNDER REVIEW: it conflicts with the "
+                        "owner's piece-locality ruling (F10k, PR #10550); S vs D goes to the owner."})
+          .add_data("fixed_presentations", {
+              nm: {"strands": X.strands(X.shift(w)[0]),
+                   "letters": [[mp.nstr(c, 30), mp.nstr(d, 30), g] for c, d, g in X.shift(w)[0]],
+                   "letter_meaning": "(c, d, g) = c s_g + d in H_n(q); s_g - h = sigma_g^-1"}
+              for nm, w in pieces.items()})
           .add_data("unit_roles", {"Q_beta(n)": "scored (calibration choice, owner 2026-11-30)",
                                    "E0_tower": "unscored alternative (posited; the ruled trace row's unit)",
                                    "m_e": "unscored alternative (calibration input m_e)"})
