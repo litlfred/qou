@@ -78,11 +78,8 @@ theorem kron_schur (M : V → V → K)
     have := (N.kron hL hS hN).lap_eq_sum_lapM (indS b) a
     rw [N.kron_lap hL hS hN] at this
     rw [hh, this]
-    simp only [indS, mul_ite, mul_one, mul_zero]
-    rw [sum_ite_eq']
-    · simp
-    · simp only [Subtype.coe_injective.eq_iff]
-      rw [Finset.sum_ite_eq']; simp
+    simp only [indS, mul_ite, mul_one, mul_zero, Subtype.coe_inj, sum_ite_eq', mem_univ,
+      if_true]
   -- Interior values: `h u = − Σ_v M u v L v b`.
   have hint : ∀ u ∈ U, h u = - ∑ v ∈ U, M u v * N.lapM v b := by
     intro u hu
