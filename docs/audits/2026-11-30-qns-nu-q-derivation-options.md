@@ -132,6 +132,50 @@ can give a **different** value, and each one says so.
 - **Default:** none. **Blast radius:** new blocks in information-theory and fluid-dynamics.
 - **Judgement:** the most *explanatory* route, and the one the owner pointed at. Pursue after M.
 
+### Option B*: intrinsic kinetic route, the crossing as the collision (owner: "need something more intrinsic")
+
+Owner, verbatim, 2026-11-30: *"q-PV = NT kinetic route -- lets figure that out. need something more inntrisic"*.
+
+Option B picks a BGK relaxation time τ. B* replaces that choice with the corpus Hecke
+generator. Exact facts (probe C8):
+
+1. **The Hecke algebra is the algebra of the asymmetric simple exclusion process.** The two-site ASEP generator U (right rate p, left
+   rate r) satisfies U² = (p+r)U, and σ′ = Q − (Q+1)U/(p+r) satisfies the braid relation
+   iff **Q = p/r**. This is the Alcaraz–Rittenberg realisation (*Phys. Lett. B* 314, 1993, "Reaction-diffusion
+   processes as physical realizations of Hecke algebras"; record only, not read).
+2. **Corpus convention.** σ² = (q − q⁻¹)σ + 1 has eigenvalues q and −q⁻¹, so σ = σ′/q with
+   **Q = q²**. The hop asymmetry is q², not q.
+3. **The stochastic normalisation is forced.** Every column of σ sums to q, so T = σ/q is the
+   only probability-conserving scaling. It is entrywise ≥ 0 exactly at p/r = q². T is:
+   right hop with probability 1, left hop with probability q⁻², stay with probability 1 − q⁻². No
+   parameter is chosen.
+4. **The ½ is intrinsic.** The exact lattice current is
+   `j = s(η_x − η_{x+1}) + a(η_x + η_{x+1} − 2η_xη_{x+1})`, with s = (p+r)/2 and a = (p−r)/2.
+   The symmetric half s is exactly linear and gives the Laplacian. The antisymmetric half gives the Burgers flux.
+   So in lattice units (δx = 1, time = one crossing rate):
+
+   **ν = (1 + q⁻²)/2 = [2]_q/(2q),  drift c = 1 − q⁻² = h/q,  ν/c = [2]_q/(2h).**
+
+   This is a **different value** from ℏ_q/2. In the (q, −1) Hecke convention the same
+   computation gives ν = 1 − ℏ_q/2. That is reported as a fact, not a fit.
+5. **Hydrodynamic limit.** For weak asymmetry (q → 1, the corpus classical limit) the
+   rescaled ASEP converges to viscous Burgers with this ν: Gärtner (*Stoch. Proc. Appl.*
+   27, 1988) and De Masi–Presutti–Scacciatelli (*Ann. IHP* 25, 1989); records only, not read.
+   At fixed q in 1-D the true transport is KPZ-superdiffusive, so ν is the *bare* viscosity there.
+
+**What B* commits to:** the crossing σ_i acts as a stochastic two-site update (the
+exclusion representation of H_n), alongside the Markov-trace representation the
+corpus uses for masses.
+
+**Open, and the job of `qou-jvlg`:**
+- (i) Convert lattice units to the paper's chart (`def:qns-unit-layers`: what is δx, and what is one crossing per tick).
+- (ii) Work out the discrete-time update scheme: a discrete tick adds a −(drift)²/2-type correction, the analogue of the lattice-Boltzmann −½.
+- (iii) Connect to q-PV = NT through local detailed balance, p/r = q² = e^{E/T}: what fixes E/T = 2 ln q, and is it T_q = ℏ_q?
+- (iv) Go from the 1-D density/Burgers field to a vector velocity (multi-species exclusion, or higher n).
+
+**Judgement:** this is the most intrinsic route found. It fixes the ½ and the
+normalisation without a choice. The cost is items (i)–(iv).
+
 ### Option B′: random walk on the grain (Einstein–Smoluchowski)
 - **Means:** step ℏ_q at speed c_q ⇒ D = ℏ_q c_q/(2d) (C5).
 - **Gives:** d = 1: `1/(2q)` = `nuPhys` exactly. d = 3: one third of that, a **different

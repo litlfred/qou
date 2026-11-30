@@ -116,4 +116,34 @@ ok7 &= m_jet == hb and m_mad == 1
 ok7 &= sp.simplify(hb / (2 * m_jet) - sp.Rational(1, 2)) == 0 and sp.simplify(hb / (2 * m_mad) - hb / 2) == 0
 report("C7 Madelung normalisation: jet-coaction a=hbar_q -> m=hbar_q, D=1/2; Madelung block a=hbar_q^2 -> m=1, D=hbar_q/2", ok7)
 
+# C8 Intrinsic stochastic route (owner 2026-11-30: "q-PV = NT kinetic route ... need
+# something more intrinsic"). Two-site exclusion generator U (rates p right, r left) obeys
+# U^2 = (p+r)U and the Hecke/braid relation for sigma' = Q - (Q+1)U/(p+r) iff Q = p/r.
+# The corpus convention sigma^2 = (q - q^{-1})sigma + 1 (eigenvalues q, -q^{-1}) is
+# sigma = sigma'/q with Q = q^2. Column sums of sigma are q, so T = sigma/q is the unique
+# probability-conserving normalisation, and it is entrywise >= 0 exactly when p/r = q^2:
+# right hop with prob 1, left hop with prob q^{-2}, stay with prob 1 - q^{-2}.
+# Lattice current j = s(eta_x - eta_{x+1}) + a(eta_x + eta_{x+1} - 2 eta_x eta_{x+1}),
+# s = (p+r)/2, a = (p-r)/2, exactly: so the bare Burgers viscosity is s and drift 2a.
+from sympy import kronecker_product as kp
+qq = sp.Symbol("q", positive=True)
+pr, rr = sp.Integer(1), qq**-2
+U2 = sp.zeros(4, 4)  # basis 00, 01, 10, 11; column-stochastic generator is -U2
+U2[1, 2] = -pr; U2[2, 2] = pr; U2[2, 1] = -rr; U2[1, 1] = rr
+Qh = qq**2
+sig_p = Qh * sp.eye(4) - (Qh + 1) / (pr + rr) * U2
+sig = sig_p / qq
+ok8 = sp.simplify(sig * sig - (qq - 1 / qq) * sig - sp.eye(4)) == sp.zeros(4, 4)
+T = sp.simplify(sig / qq)
+ok8 &= all(sp.simplify(sum(T[:, j]) - 1) == 0 for j in range(4))
+ok8 &= sp.simplify(T[1, 2] - 1) == 0 and sp.simplify(T[2, 1] - qq**-2) == 0 and sp.simplify(T[1, 1] - (1 - qq**-2)) == 0
+S1 = kp(sig, sp.eye(2)); S2 = kp(sp.eye(2), sig)
+ok8 &= sp.simplify(S1 * S2 * S1 - S2 * S1 * S2) == sp.zeros(8, 8)
+e0, e1 = sp.symbols("eta0 eta1")
+ss, aa = (pr + rr) / 2, (pr - rr) / 2
+j_exact = pr * e0 * (1 - e1) - rr * e1 * (1 - e0)
+ok8 &= sp.expand(j_exact - (ss * (e0 - e1) + aa * (e0 + e1 - 2 * e0 * e1))) == 0
+ok8 &= sp.simplify(ss - (1 + qq**-2) / 2) == 0 and sp.simplify(2 * aa - (1 - qq**-2)) == 0
+report("C8 Hecke (corpus conv.) = ASEP p/r=q^2; sigma/q stochastic; bare nu=(1+q^-2)/2, drift 1-q^-2", ok8)
+
 sys.exit(1 if fails else 0)
