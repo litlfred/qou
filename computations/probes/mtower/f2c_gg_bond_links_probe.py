@@ -242,10 +242,13 @@ def ribbon_section():
     for nm, d in (("pp s", mp.mpf(0)), ("nn s^-1", -h), ("pn avg", dpn)):
         a_, b_ = 1 + d / h, -d / h
         print(f"    single-crossing {nm:<8}: " + "  ".join(f"k={k}: {e(a_ * theta(k) + b_ / theta(k), 14)}" for k in range(1, KMAX + 1)))
-    for orient in ("1/r f", "1/r g"):
-        print(f"\n  orientation {orient} ({'ruled form' if orient == '1/r f' else 'g = f - f(1), reference'}):"
-              f" B/A per K = 1..{KMAX}")
-        tf = (lambda r: f(1 / r)) if orient == "1/r f" else (lambda r: f(1 / r) - f(ONE))
+    TF = {"1/r f": lambda r: f(1 / r), "1/r g": lambda r: f(1 / r) - f(ONE),
+          "r f": lambda r: f(r), "r g": lambda r: f(r) - f(ONE)}
+    LAB = {"1/r f": "ruled form", "1/r g": "g = f - f(1)",
+           "r f": "direct reading (owner: revisit orientation)", "r g": "direct, g = f - f(1)"}
+    for orient in ("1/r f", "1/r g", "r f", "r g"):
+        print(f"\n  orientation {orient} ({LAB[orient]}): B/A per K = 1..{KMAX}")
+        tf = TF[orient]
 
         def S_of(Js):
             tot = ZERO_; out = []
