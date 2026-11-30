@@ -21,3 +21,10 @@ Also:
 - Conjugation invariance (full Markov): F6b session_01EucfRnpdm1iB57ReL7upht. The interim alternative is (c), F_c = Σ[D(R_k/[4]) − D(q³)].
 - Pair term: owner "Record, wait F6". F2b session_01EucfRnegiSH2V7QWZnkPTc holds.
 Production stays on S until the owner rules on a card.
+
+## Working state, 2026-11-30 12:48Z
+- WORKING ASSUMPTION (owner: "probably polylog.. make that working assumnotion"): the slot functional is Σ g(1/R_k), g = f − f(1), f = −Li₂^q(−·), with 1/R_k = cos²θ_k (pairing-orthogonal E_k; F3c). h·ln Z, Z = ∏1/R_k = |τx|²/τ(x†x), is a reference column.
+- Bonds bind with no hand flip: per-bond 0.514 / 0.582 / 0.652 (pp/pn/nn), capped at E₀f(1) = 0.644 MeV. Diagnostic B: ²H 1.34, ⁴He 5.44, ⁷Li 16.2 (AME 2.22, 28.3, 39.2).
+- Markov moves: F6 (c) F_c invariant (Lean core). Conjugation: open → F6b, character/spectral route.
+- F3d: derive the radial pexp under the polylog assumption, or refute it.
+- Production stays on S.
