@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: low
 created_at: 2026-11-30T14:20:00Z
-updated_at: 2026-11-30T17:55:00Z
+updated_at: 2026-11-30T18:00:00Z
 parent: qou-ff5v
 ---
 
@@ -27,3 +27,5 @@ Sources read from library/ (#10507). Memo §11 pre-registration, §12 results. T
 
 ## 17:55Z 3-D L-operator (owner "Test the 3-D L-operator")
 Pre-registered memo §13 (4abb8c7ef); results §14. Transcription checked against the tetrahedron equation (3.12) with a negative control. L and M blocks have diagonal (d, -d), so they are stochastic in no gauge for any real q != 0 (Lean lblock_no_stochastic_gauge); trace 0, det -1; permutation at q = 0. No viscosity on u. PR #10501 head ded02a8ef.
+
+## 18:00Z owner closed item (iv) as a recorded negative ("Close as negative (Recommended)"). Work complete on PR #10501; awaiting owner review and merge (never self-merged). The bean closes on merge.

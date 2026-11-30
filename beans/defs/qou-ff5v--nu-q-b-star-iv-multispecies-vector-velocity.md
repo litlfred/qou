@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-30T13:30:00Z
-updated_at: 2026-11-30T14:20:00Z
+updated_at: 2026-11-30T18:00:00Z
 parent: qou-qrrb
 ---
 
@@ -23,3 +23,5 @@ Pre-registered S1-S4 (memo §9). Results (§10): affine = ring, q free, no new n
 
 ## 17:45Z
 KMO un-parked and done (child qou-e81b); S4 was done by the parent (#10499 §11). Item (iv): no carrier tried gives a viscosity on u in physical space. PR #10501 head acba33ca2.
+
+## 18:00Z owner closed item (iv) as a recorded negative ("Close as negative (Recommended)"). Work complete on PR #10501; awaiting owner review and merge (never self-merged). The bean closes on merge.
