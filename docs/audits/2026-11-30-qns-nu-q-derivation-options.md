@@ -118,6 +118,14 @@ can give a **different** value, and each one says so.
 - **Judgement:** worth one bean. A positive result is a modelling statement
   (numerical viscosity), not dissipation physics.
 
+**Result (route A session, PR #10497, Lean `JacksonTruncation.lean`, sorry-free):**
+- Backward Jackson differencing plus a forward-Euler time step gives ν_A = ½ℏ_q·w·(1 − C), where w = v/x is the log-chart speed and C = wδt/ℏ_q.
+- `def:categorical-q-connection` is not a difference quotient: it has zero truncation and induces no viscosity.
+- The corpus Jackson derivative is the forward one. It gives −½(q−1)w, which is anti-diffusive.
+- The spectral ladder and C = 1 both give ν = 0.
+- No corpus chart sets w(1−C) = 1 (scope a).
+- **Net:** route A explains the ½·ℏ_q *shape* (Taylor ½ × relative q-step) but not the value ℏ_q/2. Closed for now.
+
 ### Option B: thermal / q-ideal-gas route (owner's q-PV = NT)
 - **Means:** apply Chapman–Enskog to a BGK kinetic model on the q-tick lattice:
   `ν = (T_q/m)(τ − ½δt)`. T_q = ℏ_q comes from `def:quantum-temperature` and
