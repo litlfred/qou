@@ -378,4 +378,69 @@ theorem kenyonCut_located [Archimedean K] {q : K} (hq : 0 < q)
 
 end SqrtCut
 
+/-! ## F. The formal side: everything in the Hecke parameter `h = q − q⁻¹`
+
+Owner, 2026-11-30: *"can we work in categorical R? or R[[sometihng formtal]]?"*. In the Hecke
+parameter `h = q − q⁻¹` (the corpus's `σ² = hσ + 1`), the letter's trace is a **polynomial**:
+`tr V = −(1 + h²)` and `tr² − 4 = (h² − 1)(h² + 3)` (`trace_h`, `disc_h`), so unit modulus is
+`h² ≤ 1` (`window_iff_h`). In any ordered field where `|h| < 1`, in particular in `ℚ((h))` with
+`h > 0` infinitesimal (the leading-coefficient order; that this is an ordered field is standard but
+**not** in Mathlib and not formalised here), the eigenvalues are strictly unimodular
+(`unit_strict_of_h`). The wraps' signs need only `h > 0` (`one_lt_of_h_pos`). At `q = 1`, `V` is
+the 3-cycle `[[0,1],[−1,−1]]` with `V³ = 1` (`V_one`, `V_one_cube`); `tan²θ = (1 − h²)(3 + h²)/(1 + h²)²`
+(`tan_sq_h`). Series coefficients (Hensel lift of the eigenvalues in `ℚ(ω)[[h]]`, `tan θ` in
+`ℚ(√3)[[h]]`) are computed exactly in `f8_formal_spectra_probe.py`, not here. -/
+
+section Formal
+
+variable {K : Type*} [Field K]
+
+theorem trace_h {q : K} (hq : q ≠ 0) : (V q).trace = -(1 + (q - q⁻¹) ^ 2) := by
+  rw [V_trace hq]; field_simp; ring
+
+theorem disc_h {q : K} (hq : q ≠ 0) :
+    (V q).trace ^ 2 - 4 = ((q - q⁻¹) ^ 2 - 1) * ((q - q⁻¹) ^ 2 + 3) := by
+  rw [trace_h hq]; ring
+
+theorem tan_sq_h {q : K} (hq : q ≠ 0) :
+    (4 - (V q).trace ^ 2) / (V q).trace ^ 2 =
+      (1 - (q - q⁻¹) ^ 2) * (3 + (q - q⁻¹) ^ 2) / (1 + (q - q⁻¹) ^ 2) ^ 2 := by
+  rw [trace_h hq]; congr 1 <;> ring
+
+theorem V_one : V (1 : K) = !![0, 1; -1, -1] := by
+  rw [V_eq one_ne_zero]; ext i j; fin_cases i <;> fin_cases j <;> simp <;> norm_num
+
+theorem V_one_cube : V (1 : K) * V 1 * V 1 = 1 := by
+  rw [V_one]; ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
+
+end Formal
+
+section FormalOrder
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem window_iff_h {q : K} (hq : q ≠ 0) : (V q).trace ^ 2 ≤ 4 ↔ (q - q⁻¹) ^ 2 ≤ 1 := by
+  have hd := disc_h hq
+  have h3 : 0 < (q - q⁻¹) ^ 2 + 3 := by positivity
+  constructor
+  · intro h; by_contra hc; push_neg at hc; nlinarith [mul_pos (by linarith : (0:K) < (q - q⁻¹) ^ 2 - 1) h3]
+  · intro h; nlinarith [mul_nonpos_of_nonpos_of_nonneg (by linarith : (q - q⁻¹) ^ 2 - 1 ≤ 0) h3.le]
+
+/-- Strict unit modulus whenever `|h| < 1`, e.g. for `h` a positive infinitesimal. -/
+theorem unit_strict_of_h {q : K} (hq : q ≠ 0) (h1 : q - q⁻¹ < 1) (h2 : -1 < q - q⁻¹) :
+    (V q).trace ^ 2 < 4 := by
+  have hd := disc_h hq
+  have hsq : (q - q⁻¹) ^ 2 < 1 := by nlinarith
+  have h3 : 0 < (q - q⁻¹) ^ 2 + 3 := by positivity
+  nlinarith [mul_pos (by linarith : (0:K) < 1 - (q - q⁻¹) ^ 2) h3]
+
+/-- `h = q − q⁻¹ > 0` with `q > 0` gives `q > 1`, so `wrap_signs` applies. -/
+theorem one_lt_of_h_pos {q : K} (hq : 0 < q) (hh : 0 < q - q⁻¹) : 1 < q := by
+  by_contra hc; push_neg at hc
+  have : 1 ≤ q⁻¹ := one_le_inv₀ hq |>.mpr hc
+  linarith
+
+end FormalOrder
+
 end QOU.MTower.F8.LawvereSpectra
