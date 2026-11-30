@@ -34,6 +34,7 @@ import f6b_colored_trace_probe as C  # noqa: E402
 mp, X, M = T.mp, T.X, T.M
 q, h = T.q, T.h
 ONE = mp.mpf(1)
+ZERO_ = mp.mpf(0)
 f = M.tower_term_li2q
 KMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 
@@ -197,5 +198,89 @@ def main():
           " cell G has p = n)")
 
 
+# ------------------------------------------------------------ P3: ribbon raw chart (owner ruling)
+
+def Jfr_w(word, k, n=None):
+    """Ribbon value, blackboard framing: J^fr_k = [2]^(kn) W_k (F6b f6b_framed_mass_probe.Jfr)."""
+    s, _ = X.shift(word)
+    n = X.strands(s) if n is None else n
+    key = ("fr", tuple((mp.nstr(c, 40), mp.nstr(d, 40), g) for c, d, g in s), n, k)
+    if key not in _JC:
+        _JC[key] = (q + 1 / q) ** (k * n) * T.Wk(C.lift(s), n, k)
+    return _JC[key]
+
+
+def Jfr_pieces(word, k):
+    ps = X.pieces(word)
+    tot = ONE
+    for p in ps:
+        tot *= Jfr_w(p, k)
+    return tot / br(k + 1) ** (len(ps) - 1)
+
+
+def theta(k):
+    return q ** (k * (k + 1))
+
+
+def ribbon_section():
+    print("\n== P3: RIBBON RAW chart (owner ruling 'Ribbon, raw'): M = Sum_k f(1/r_k), r_k = J^fr_k/J^fr_(k-1) ==")
+    print("  J^fr_k = [2]^(kn) W_k (blackboard framing). Free = separate nucleon towers:"
+          " B/A = (Z S_p + N S_n - S_atom)/A (F6b tower_variants convention).")
+    for k in range(1, KMAX + 1):
+        print(f"  k = {k}: J^fr(p) = {e(Jfr_w(WP, k), 18)}  J^fr(n) = {e(Jfr_w(WN, k), 18)}"
+              f"  J^fr(gg nucleon V^3) = {e(Jfr_w(WG, k), 18)}")
+    print("  (F6b out: J^fr(p) = 5.1173688896462558, 31.7044222499692229, 518.572803659039887)")
+    w2 = nucleus_word(["p", "n"], "P")
+    d1 = Jfr_w(w2, 1, 6); p1 = Jfr_pieces(w2, 1)
+    print(f"  2H cell P colour 1: J^fr(full, H_6 direct) = {e(d1, 20)}  pieces = {e(p1, 20)}  dev {e(abs(d1 - p1), 3)}")
+    print("\n  ribbon bond factors beta^fr_XY(k) = J^fr(bond.Y)/J^fr(Y)  vs single-crossing a theta_k + b/theta_k:")
+    for Y, base in (("p", WP), ("n", WN), ("G", WG)):
+        bw = bond(0) + shifted(base, 1)
+        print(f"    Y = {Y}: " + "  ".join(f"k={k}: {e(Jfr_w(bw, k) / Jfr_w(base, k), 14)}" for k in range(1, KMAX + 1)))
+    pn = M.atom_braid_word_3A(1, 1, q=q, include_inter=True)
+    dpn = [L for L in pn if L[2] == 2][0][1]
+    for nm, d in (("pp s", mp.mpf(0)), ("nn s^-1", -h), ("pn avg", dpn)):
+        a_, b_ = 1 + d / h, -d / h
+        print(f"    single-crossing {nm:<8}: " + "  ".join(f"k={k}: {e(a_ * theta(k) + b_ / theta(k), 14)}" for k in range(1, KMAX + 1)))
+    for orient in ("1/r f", "1/r g"):
+        print(f"\n  orientation {orient} ({'ruled form' if orient == '1/r f' else 'g = f - f(1), reference'}):"
+              f" B/A per K = 1..{KMAX}")
+        tf = (lambda r: f(1 / r)) if orient == "1/r f" else (lambda r: f(1 / r) - f(ONE))
+
+        def S_of(Js):
+            tot = ZERO_; out = []
+            for k in range(1, KMAX + 1):
+                tot += tf(abs(Js[k] / Js[k - 1])); out.append(tot)
+            return out
+        for nm, Z, N in (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6)):
+            A = Z + N
+            order = flavours(Z, N)
+            for cell in ("P", "G"):
+                base = (lambda fl: WG) if cell == "G" else (lambda fl: WP if fl == "p" else WN)
+                Sp = S_of([ONE] + [Jfr_w(base("p"), k) for k in range(1, KMAX + 1)])
+                Sn = S_of([ONE] + [Jfr_w(base("n"), k) for k in range(1, KMAX + 1)])
+                wa = nucleus_word(order, cell)
+                Sgg = S_of([ONE] + [Jfr_pieces(wa, k) for k in range(1, KMAX + 1)])
+                # F6b single-crossing reference (production bonds of atom_braid_word_3A)
+                wpr = M.atom_braid_word_3A(Z, N, q=q, include_inter=True)
+                bnds = [(c, d) for c, d, g in wpr if g % 3 == 2]
+                J1 = [ONE]
+                for k in range(1, KMAX + 1):
+                    v = mp.fprod(Jfr_w(base(fl), k) for fl in order) / br(k + 1) ** (A - 1)
+                    for c, d in bnds:
+                        v *= (1 + d / h) * theta(k) + (-d / h) / theta(k)
+                    J1.append(v)
+                S1 = S_of(J1)
+                Bgg = [(Z * a + N * b - c) / A for a, b, c in zip(Sp, Sn, Sgg)]
+                B1 = [(Z * a + N * b - c) / A for a, b, c in zip(Sp, Sn, S1)]
+                print(f"    {nm:>4} [{''.join(order)}] cell {cell}: gg " + " ".join(e(v, 10) for v in Bgg)
+                      + " | single-crossing " + " ".join(e(v, 10) for v in B1))
+                print(f"         split: nucleon share (Z S_p + N S_n)/A = "
+                      + " ".join(e((Z * a + N * b) / A, 10) for a, b in zip(Sp, Sn))
+                      + "   S_atom/A gg = " + " ".join(e(c / A, 10) for c in Sgg)
+                      + "   single = " + " ".join(e(c / A, 10) for c in S1))
+
+
 if __name__ == "__main__":
     main()
+    ribbon_section()
