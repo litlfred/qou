@@ -16,6 +16,7 @@ S3  F11b pieces (p, n, G, bond.p, bond.n, bond.G) and the gg-bonded nuclei of F2
 Run from the repository root (uses the F11b/F2c/F6b probes on main):
     python3 computations/probes/mtower/f3c_splay_probe.py
 """
+import os
 import sys
 from pathlib import Path
 
@@ -52,7 +53,7 @@ def main():
         pieces = [order[0]] + ["bond." + fl for fl in order[1:]]
         # atom x = product over pieces (F11b (ii), J(atom) = [k+1] Prod J~); check directly for 2H
         xa = [mp.fprod(x[p][k] for p in pieces) for k in range(K)]
-        if nm == "2H":
+        if nm == "2H" and os.environ.get("SPLAY_DIRECT") == "1":  # slow (> 30 min at K = 4)
             w = B.F2C.nucleus_word(order, "P")
             Ja = [ONE] + [B.Jt(w, k) for k in range(1, K + 1)]
             dev = max(abs(Ja[k - 1] / Ja[k] - xa[k - 1]) for k in range(1, K + 1))
