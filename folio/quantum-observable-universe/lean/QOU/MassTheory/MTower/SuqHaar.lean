@@ -459,3 +459,22 @@ theorem E_first_zero {q : ℝ} (hq : q ≠ 0) : 1 + (-q) * q⁻¹ = 0 := by
   ring
 
 end QOU.MTowerF10
+
+namespace QOU.MTowerF10
+
+/-! ## F10f: the particle–hole anomaly is the theta quasi-periodicity factor
+
+With `L = ln q` and `u = ln x`, the Gaussian `G(u) = u²/(4L)` solves the log form of the theta
+quasi-periodicity `θ(q²x) = q x θ(x)` (`θ(x) = Σₙ q^{−n²}xⁿ = E(x)E(1/x)(q⁻²;q⁻²)_∞`, Jacobi triple product,
+checked to 1e-66 in `f10f_theta_connection_probe`): `G(u + 2L) − G(u) = u + L = ln(qx)`. It is even in
+`u`, so the vacuum `x = 1` (the fixed point of `x ↦ 1/x`) selects no sector. -/
+
+theorem gaussian_quasi_period {L u : ℝ} (hL : L ≠ 0) :
+    (u + 2 * L) ^ 2 / (4 * L) - u ^ 2 / (4 * L) = u + L := by
+  field_simp
+  ring
+
+theorem gaussian_even (L u : ℝ) : (-u) ^ 2 / (4 * L) = u ^ 2 / (4 * L) := by
+  ring
+
+end QOU.MTowerF10
