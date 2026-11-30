@@ -21311,17 +21311,17 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/braid-boost-inertial-equivalence.jsonld",
-          "bytes": 1105,
-          "size": "1.1 KB"
+          "bytes": 1184,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/braid-boost-inertial-equivalence.md",
-          "bytes": 4577,
-          "size": "4.5 KB"
+          "bytes": 6449,
+          "size": "6.3 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/braid-boost-inertial-equivalence.ts",
-          "bytes": 1749,
+          "bytes": 1782,
           "size": "1.7 KB"
         },
         {
@@ -41828,6 +41828,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/GroundRingAnnotations.lean",
           "bytes": 6804,
           "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/HeckeDiracCovarianceObstructions.lean",
+          "bytes": 16798,
+          "size": "16.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/HeckeGoldmanIwahori.lean",
