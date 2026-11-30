@@ -1,0 +1,59 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0911.3693v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "fab7763f29ec4a9f83fcc74be0fdc125c7ee030b60cfb28b52852293eed466dd",
+  "file": "arxiv-0911.3693v1.pdf"
+ },
+ "provenance": {
+  "title": "QUANTUM GEOMETRY OF 3-DIMENSIONAL LATTICES",
+  "authors": "AND TETRAHEDRON EQUATION †",
+  "arxiv": {
+   "id": "0911.3693",
+   "version": "1",
+   "primary_class": "math-ph",
+   "stamp_date": "19 Nov 2009"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "remark": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "s. The equations (23) have been previously obtained in [29], s ee Eq.(7.20) therein.",
+   "section_file": "sections/sec-005-poisson-structure-of-circular-lattices.md",
+   "section_title": "Poisson structure of circular lattices",
+   "pages": "8-10",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[29]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null,
+   "claim_domain": "math",
+   "block_id": "rem-sec-005-01",
+   "block_iri": "library/arxiv-0911.3693v1/blocks/rem-sec-005-01",
+   "lean_status": "unformalized",
+   "lean_decls": [],
+   "needs_lean_proof": false
+  }
+ ]
+}
