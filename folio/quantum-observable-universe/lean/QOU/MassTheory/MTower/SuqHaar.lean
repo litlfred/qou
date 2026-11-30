@@ -427,3 +427,35 @@ theorem per_strand_qdim {q : ℝ} (hq : q ≠ 0) : (1 + q ^ 2) * q⁻¹ = q + q�
   ring
 
 end QOU.MTowerF10
+
+
+namespace QOU.MTowerF10
+
+/-! ## F10d: orientation of the colour tower (`r̃` vs `1/r̃`)
+
+`inversion_commutes_bar`: any field automorphism `β` (the bar involution among them) commutes with
+inversion, so if `f ∘ β = β ∘ f` then also `(f ∘ inv) ∘ β = β ∘ (f ∘ inv)`. Premise P (bar covariance)
+therefore cannot select the orientation. `gas_particle_hole`: on `L` sites, inverting the fugacity is
+particle–hole duality together with inverting the site energies:
+`∏ (1 + x aᵧ) = x^L (∏ aᵧ) ∏ (1 + x⁻¹ aᵧ⁻¹)`. `E_first_zero`: the factor `m = 0` of `E` vanishes at
+`x = −q`, the branch point of `f` and the radius of its defining series. -/
+
+theorem inversion_commutes_bar {K : Type*} [Field K] (β : K ≃+* K) (f : K → K)
+    (hf : ∀ x, f (β x) = β (f x)) : ∀ x, f (β x)⁻¹ = β (f x⁻¹) := by
+  intro x
+  rw [← map_inv₀, hf]
+
+theorem gas_particle_hole {ι : Type*} (s : Finset ι) (a : ι → ℝ) {x : ℝ} (hx : x ≠ 0)
+    (ha : ∀ y ∈ s, a y ≠ 0) :
+    ∏ y ∈ s, (1 + x * a y) = x ^ s.card * (∏ y ∈ s, a y) * ∏ y ∈ s, (1 + x⁻¹ * (a y)⁻¹) := by
+  rw [mul_assoc, ← Finset.prod_const, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl (fun y hy => ?_)
+  have := ha y hy
+  field_simp
+  ring
+
+theorem E_first_zero {q : ℝ} (hq : q ≠ 0) : 1 + (-q) * q⁻¹ = 0 := by
+  field_simp
+  ring
+
+end QOU.MTowerF10

@@ -62,7 +62,7 @@ the `Kˣ` hypothesis is exactly the earlier `(q : K) (hq : q ≠ 0)` one;
 Ref: [leitner2026] docs/audits/2026-05-25-lepton-bring-surface-h3-3channel-convention.md
 Ref: [leitner2026] computations/t6_three_halves_factor_probes.py
 Ref: [leitner2026] computations/probes/tau_amphichiral_sdp_probe.py
-Ref: [leitner2026] prop:lepton-bring-surface-h3-3channel
+Ref: [leitner2026] conj:lepton-bring-surface-h3-3channel
 Ref: [leitner2026] conj:lepton-tower-h-n-plus-1-branching
 -/
 
