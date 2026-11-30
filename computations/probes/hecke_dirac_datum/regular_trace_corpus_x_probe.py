@@ -6,7 +6,7 @@ F5 excludes every evaluation trace, so this is the remaining room. For generic q
 semisimple and every derivation is inner, so nabla = ad_X. X is NOT solved for: only elements the
 corpus already attaches to a braid word are tested,
     X in { rho(beta), rho(beta)^-1, rho(beta)^2, rho(beta) - rho(beta)^-1, rho(beta) + rho(beta)^-1 }
-(rho(beta) - rho(beta)^-1 is the skein / bar-odd combination, def:hecke-skein convention).
+(rho(beta) - rho(beta)^-1 is the skein / bar-odd combination of the Hecke-skein convention, AGENTS.md section 7a).
 Reeb part, two corpus candidates:
     Stokes : A = tr_reg(beta)                      (iota^2 = L_rho(beta))
     JM     : A = sum_l d_l^2 mu_l                  (iota^2 = L_{Delta_xi}, prop:q-heat-kernel-peter-weyl)
