@@ -18,3 +18,6 @@ Then test exactly (memo docs/audits/2026-11-30-qns-nu-q-b-star-iv-multispecies.m
 (1) threshold lumpability for the KMO multi-species zero-range processes;
 (2) whether a stochastic process on a genuinely 3-D lattice can be built from the 3-D R.
 No fitting; scope (a)/(b) per corpus-grep-checklist.
+
+## Source route (relayed by nu_q lead, 2026-11-30 ~13:41Z)
+export.arxiv.org serves PDFs: https://export.arxiv.org/pdf/<id>. Ids: 1506.04490, 1509.09018, 1511.09168, 1602.04574, 1602.00764, 1604.08304. Ingest: cat-harness-tools/scripts/pdf-structure.py <pdf> --outdir library; licence.json by hand from the abs page; PDFs stay out of the repo. Still parked (owner "Park it"); do not start without an owner un-park.

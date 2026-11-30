@@ -17,3 +17,6 @@ Branch claude/nu-q-b-star-iv-multispecies-2026-11-30. Session session_01EucfRn1k
 
 ## 14:20Z
 Owner card tap "Park it" on the KMO sources card. Memo, probe V1-V10 and Lean are on PR #10501 (head 3fbc0c3b5). Ingestion is under child bean qou-e81b. Awaiting review; never self-merged.
+
+## 14:00Z carrier (3) surface-braid / affine-Hecke (owner "2 3", relayed)
+Pre-registered S1-S4 (memo §9). Results (§10): affine = ring, q free, no new number; closed surface forces q = 1 (scope (b), Lean SurfaceBraidMarkovCharacter.lean); DAHA needs an n-dependent frakq; S4 (punctured planar) untested. PR #10501 head 77f8bd673.
