@@ -41,3 +41,25 @@ q = 1.109978582751380807591669  h = 0.20906029879563931543  f(1) = 0.82305131458
   ln Z(nucleus) - [Z ln Z_p + N ln Z_n - Sum_bonds ln R_b], max over 11 nuclei: 5.8e-70
   => along the chain the transfer 'matrix' is the scalar Z_nucleon/R_bond (rank one): per-nucleon free energy
      = ln of that scalar exactly, at every A; no eigenvalue problem until the graph has a cycle.
+
+== L: the k = 3 leakage E_off (owner card 'Chain + C1 Lean') ==
+  L1: E_off = w21 ||[rho_(2,1)(y), P_(2)]||^2 = w21 ||[rho_(2,1)(y), s0]||^2 / [2]^2  (P_(2) is the H_2 central idempotent)
+  L2: dependence on the presentation: all cyclic rotations of the 11-letter nucleon word (conjugation by a prefix)
+| nucleon | rotation | 1/R_3 | E_Kron/N3 | E_off/N3 | L1 dev |
+|---|---|---|---|---|---|
+| p | 0 | 0.283985748139 | 0.435688995594 | 0.280325256267 | 9.06e-72 |
+| p | 1 | 0.26951629137 | 0.413490053822 | 0.316993654808 | 1.81e-71 |
+| p | 2 | 0.914572700913 | 0.0142976775211 | 0.0711296215664 | 0.0 |
+| p | 10 | 0.285167327065 | 0.437501765913 | 0.277330907021 | 0.0 |
+  p: 1/R_3 over the 11 rotations: min 0.259152242544  max 0.914572700913
+  p: E_Kron/N3 over the 11 rotations: min 0.0142482468319  max 0.499509682521
+  p: E_off/N3 over the 11 rotations: min 0.0711296215664  max 0.334554008674
+| n | 0 | 0.194884274451 | 0.431162863551 | 0.373952861998 | 4.53e-72 |
+| n | 1 | 0.176963018489 | 0.391513794581 | 0.43152318693 | 0.0 |
+| n | 2 | 0.87887805234 | 0.00135832922765 | 0.119763618432 | 2.26e-72 |
+| n | 10 | 0.201990420402 | 0.446884533478 | 0.351125046121 | 4.53e-72 |
+  n: 1/R_3 over the 11 rotations: min 0.176963018489  max 0.87887805234
+  n: E_Kron/N3 over the 11 rotations: min 0.00134976395381  max 0.505781891122
+  n: E_off/N3 over the 11 rotations: min 0.119763618432  max 0.459449539608
+  reading: E_off measures how far the nucleon fails to commute with the H_2 centre (s0) inside the (2,1) block;
+  it is invariant under conjugation by H_2 but not by s1, so it is presentation (GT-flag) dependent, like R_3 itself.
