@@ -1,5 +1,8 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic.Zify
 
 /-!
 # F8 / S5: FCC (A₃ root lattice) site and bond counts in a simplex and a cuboctahedron
@@ -20,41 +23,46 @@ small `R` and the deficit algebra is proved for all `R`.
 
 namespace QOU.MTower.F8.FCC
 
-/-- Is `v` one of the 12 FCC nearest-neighbour vectors? -/
-def isNN (v : ℤ × ℤ × ℤ) : Bool :=
-  let a := v.1.natAbs; let b := v.2.1.natAbs; let c := v.2.2.natAbs
+/-- Sites are encoded in `ℕ³` (cuboctahedron: coordinates shifted by `R`, so `xᵢ = aᵢ − R`), which
+keeps every check kernel-reducible. `ad a b = |a − b|`. -/
+def ad (a b : ℕ) : ℕ := (a - b) + (b - a)
+
+/-- Is `p − r` one of the 12 FCC nearest-neighbour vectors (a permutation of `(±1, ±1, 0)`)? -/
+def isNN (p r : ℕ × ℕ × ℕ) : Bool :=
+  let a := ad p.1 r.1; let b := ad p.2.1 r.2.1; let c := ad p.2.2 r.2.2
   a ≤ 1 && b ≤ 1 && c ≤ 1 && a + b + c == 2
 
-def sub (p r : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ := (p.1 - r.1, p.2.1 - r.2.1, p.2.2 - r.2.2)
-
-def rng (R : ℕ) : List ℤ := (List.range (2 * R + 1)).map fun i => (i : ℤ) - R
-
-/-- Cuboctahedron sites. -/
-def cub (R : ℕ) : List (ℤ × ℤ × ℤ) :=
-  ((rng R).flatMap fun x => (rng R).flatMap fun y => (rng R).map fun z => (x, y, z)).filter
-    fun p => (p.1 + p.2.1 + p.2.2) % 2 == 0 &&
-      p.1.natAbs + p.2.1.natAbs + p.2.2.natAbs ≤ 2 * R
+/-- Cuboctahedron sites `{x ∈ ℤ³ : Σxᵢ even, |xᵢ| ≤ R, Σ|xᵢ| ≤ 2R}`, as `aᵢ = xᵢ + R ∈ [0, 2R]`
+(`Σxᵢ` even iff `Σaᵢ + R` even). -/
+def cub (R : ℕ) : List (ℕ × ℕ × ℕ) :=
+  ((List.range (2 * R + 1)).flatMap fun a => (List.range (2 * R + 1)).flatMap fun b =>
+    (List.range (2 * R + 1)).map fun c => (a, b, c)).filter
+    fun p => (p.1 + p.2.1 + p.2.2 + R) % 2 == 0 && ad p.1 R + ad p.2.1 R + ad p.2.2 R ≤ 2 * R
 
 /-- Simplex sites `a(1,1,0) + b(1,0,1) + c(0,1,1)`, `a + b + c ≤ R`. -/
-def tet (R : ℕ) : List (ℤ × ℤ × ℤ) :=
+def tet (R : ℕ) : List (ℕ × ℕ × ℕ) :=
   (List.range (R + 1)).flatMap fun a => (List.range (R + 1 - a)).flatMap fun b =>
-    (List.range (R + 1 - a - b)).map fun c => ((a + b : ℕ), (a + c : ℕ), (b + c : ℕ))
+    (List.range (R + 1 - a - b)).map fun c => (a + b, a + c, b + c)
 
 /-- Ordered nearest-neighbour pairs (twice the bond count). -/
-def ordBonds (S : List (ℤ × ℤ × ℤ)) : ℕ :=
-  S.foldl (fun acc p => acc + S.countP fun r => isNN (sub p r)) 0
+def ordBonds (S : List (ℕ × ℕ × ℕ)) : ℕ :=
+  S.foldl (fun acc p => acc + S.countP fun r => isNN p r) 0
 
+set_option maxRecDepth 8000 in
 theorem cub_sites_small :
-    (cub 0).length = 1 ∧ (cub 1).length = 13 ∧ (cub 2).length = 55 := by decide
+    (cub 0).length = 1 ∧ (cub 1).length = 13 ∧ (cub 2).length = 55 ∧ (cub 3).length = 147 := by
+  decide
 
-theorem cub_bonds_small : ordBonds (cub 0) = 0 ∧ ordBonds (cub 1) = 2 * 36 := by decide
+theorem cub_bonds_small : ordBonds (cub 0) = 0 ∧ ordBonds (cub 1) = 2 * 36 ∧ ordBonds (cub 2) = 2 * 216 := by
+  decide
 
 theorem tet_sites_small :
     (tet 0).length = 1 ∧ (tet 1).length = 4 ∧ (tet 2).length = 10 ∧ (tet 3).length = 20 := by
   decide
 
 theorem tet_bonds_small :
-    ordBonds (tet 1) = 2 * 6 ∧ ordBonds (tet 2) = 2 * 24 ∧ ordBonds (tet 3) = 2 * 60 := by decide
+    ordBonds (tet 1) = 2 * 6 ∧ ordBonds (tet 2) = 2 * 24 ∧ ordBonds (tet 3) = 2 * 60 ∧
+      ordBonds (tet 4) = 2 * 120 := by decide
 
 /-- Closed forms at the enumerated radii agree with the formulas. -/
 theorem closed_forms_small :
@@ -76,11 +84,12 @@ theorem tet_deficit (R : ℤ) :
 
 /-- `12 · C(R+3,3) = 2(R+1)(R+2)(R+3)` (so the simplex deficit above is `12A − 2E`). -/
 theorem twelve_choose (R : ℕ) : 12 * Nat.choose (R + 3) 3 = 2 * ((R + 1) * (R + 2) * (R + 3)) := by
-  have h := Nat.choose_mul_factorial_mul_factorial (show 3 ≤ R + 3 by omega)
-  simp only [Nat.add_sub_cancel, Nat.factorial] at h
-  rw [show R + 3 = (R + 2) + 1 by ring, Nat.factorial_succ, Nat.factorial_succ,
-    Nat.factorial_succ] at h
-  have hR : 0 < R.factorial := Nat.factorial_pos R
-  nlinarith [h, hR]
+  have h1 := Nat.succ_mul_choose_eq (R + 2) 2
+  have h2 := Nat.succ_mul_choose_eq (R + 1) 1
+  rw [Nat.choose_one_right] at h2
+  simp only [Nat.succ_eq_add_one, show (2 : ℕ) + 1 = 3 from rfl, show (1 : ℕ) + 1 = 2 from rfl,
+    show R + 1 + 1 = R + 2 from rfl, show R + 2 + 1 = R + 3 from rfl] at h1 h2
+  zify at h1 h2 ⊢
+  linear_combination (-4 : ℤ) * h1 - 2 * ((R : ℤ) + 3) * h2
 
 end QOU.MTower.F8.FCC

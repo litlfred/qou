@@ -279,7 +279,7 @@ def leak_section():
 
 # ---------------------------------------------------------------- S5 (claim register row S5)
 from itertools import product as _prod  # noqa: E402
-from math import comb as _comb  # noqa: E402
+from math import comb as _comb  # noqa: E402  # float64-ok: integer binomial only
 _NN = [v for v in _prod((-1, 0, 1), repeat=3) if sorted(map(abs, v)) == [0, 1, 1]]
 
 
@@ -338,6 +338,53 @@ def s5_section():
                       f"{mp.nstr(Kf / A_ ** 2, 8)} | {mp.nstr(Kc / A_ ** 2, 8)} |")
 
 
+# ---------------------------------------------------------------- C4-gg (lead relay: F2c P4 piece values as the record)
+def c4_gg_section():
+    print("\n== C4-gg: gamma-gamma bond-piece values (F2c P4, 'Piece by piece', 1/r f reading) on the nucleus graph ==")
+    print("  Source: claude/mtower-f2c_gg_bond_links @ eea23ed80, f2c_gg_bond_links_probe.out.txt lines 152-153 (quoted,")
+    print("  not recomputed here). Piece-by-piece makes the mass additive over bond pieces, so the binding on a graph is")
+    print("  Sum_edges b_e: topology enters only through the edge count (no R_eff; b is a mass, not a resistance).")
+    b = {"p": ["0.000188688684304", "0.00286480223396", "0.00789913597748"],
+         "n": ["0.000140678334148", "0.00428786698976", "0.016986218616"]}
+    print("| 4He graph | #edges (into p, into n) | B (E0 units) K=1 | K=2 | K=3 | B MeV K=3 | B_AME MeV |")
+    print("|---|---|---|---|---|---|---|")
+    # chain p-p-n-n: newer nucleon of each bond = p, n, n; K4 on ppnn: 1 pp (into p), 4 pn + 1 nn (into n)
+    for gname, npn in (("chain p-p-n-n", (1, 2)), ("K4", (1, 5))):
+        Bk = [npn[0] * mp.mpf(b["p"][k]) + npn[1] * mp.mpf(b["n"][k]) for k in range(3)]
+        print(f"| {gname} | {npn[0] + npn[1]} ({npn[0]}, {npn[1]}) | " + " | ".join(mp.nstr(x, 6) for x in Bk)
+              + f" | {mp.nstr(E0 * Bk[2], 6)} | 28.296 |")
+    print("  (edge orientation 'into' = the later nucleon in the word order, as in F2c; for K4 the assignment of the pn")
+    print("   edges' orientation is ambiguous, shown with every pn edge 'into n'. Either way B < 0.08 MeV: ~0 binding.)")
+
+
+# ---------------------------------------------------------------- K (lead test: Kron-only ratio)
+def kron_only_section():
+    print("\n== K: Kron-only ratio R_k^Kron = 1/(1 - E_Kron/||y_k||^2) (E_off dropped); lead test (a)-(c) ==")
+    print("  PRE-REGISTERED: (a) Sum_k f(1/R_k^Kron) invariant under all 11 cyclic cuts of p and n (conjugation)?")
+    print("  (b) Markov-move shift universal? (only if (a) holds).  (c) piece locality and binding.")
+    print("| nucleon | cut | 1/R_2^Kron | 1/R_3^Kron | Sum_k f(1/R_k^Kron) | Sum_k f(1/R_k) (full) |")
+    print("|---|---|---|---|---|---|")
+    for nm, Z_, N_ in (("p", 1, 0), ("n", 0, 1)):
+        w = M.atom_braid_word_3A(Z_, N_, q=q)
+        s = [X.shift(p)[0] for p in X.pieces(w)][0]
+        SK, SF = [], []
+        for r in range(len(s)):
+            sr = s[r:] + s[:r]
+            N3, N2, N1, EK3, Eo3, EK2 = energies3(sr)
+            iK = [1 - EK2 / N2, 1 - EK3 / N3]
+            iF = [1 - EK2 / N2, 1 - (EK3 + Eo3) / N3]
+            sk = G.f(mp.mpf(1)) + mp.fsum(G.f(x) for x in iK)
+            sf = G.f(mp.mpf(1)) + mp.fsum(G.f(x) for x in iF)
+            SK.append(sk); SF.append(sf)
+            print(f"| {nm} | {r} | {mp.nstr(iK[0], 10)} | {mp.nstr(iK[1], 10)} | {mp.nstr(sk, 12)} | {mp.nstr(sf, 12)} |")
+        print(f"  {nm}: spread over cuts, Kron-only {mp.nstr(max(SK) - min(SK), 6)}   full {mp.nstr(max(SF) - min(SF), 6)}")
+    print("  (a) braid-relation rewrites leave the algebra element x unchanged, so every functional of x (hence of the")
+    print("      fixed-flag GT blocks) is invariant under them; the open question is conjugation, tested above.")
+    print("  (c) bonds are pure Kron (E_off = 0 for 2-strand pieces, Lean bond_defect), so R_bond^Kron = R_bond and the")
+    print("      bond binding is unchanged: Kron-only = current chain binding for 2H, 4He, 12C; piece locality is inherited")
+    print("      (R^Kron is computed piece by piece).")
+
+
 def main():
     print(f"q = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f1, 20)}  E0 = {mp.nstr(E0, 12)} MeV"
           f"  dps = {mp.mp.dps}\n")
@@ -346,6 +393,8 @@ def main():
     t1_t3()
     leak_section()
     s5_section()
+    c4_gg_section()
+    kron_only_section()
 
 
 if __name__ == "__main__":
