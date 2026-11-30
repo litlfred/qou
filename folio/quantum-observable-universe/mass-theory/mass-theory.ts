@@ -641,6 +641,8 @@ export default chapter({
         "mtower-network-reading",
         "mtower-ladder-log-det",
         "mtower-gamma-gamma-bond",
+        "mass-tower-colour-fidelity",
+        "mass-tower-colour-fidelity-vs-endomorphism",
         "mtower-derivation-gap",
       ],
     }),
