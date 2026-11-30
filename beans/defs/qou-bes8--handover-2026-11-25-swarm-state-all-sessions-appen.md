@@ -147,3 +147,15 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - Branch claude/nu-q-route-a-jackson-2026-11-30 (head 71650056b). Result: nu_A = 1/2 hbar_q w (1 - C), state-dependent; corpus connection has no truncation; corpus Jackson is forward (nu = -1/2(q-1)w). Route A does not give hbar_q/2 without w(1-C)=1, which no corpus block fixes (scope a).
 - Next: parent integrates; no paper content changed.
 - 12:45Z M_tower lead: the owner asked for milestone qou-mfx1 'Fix the mass formula'; epic qou-mfx2 holds the def → polylog work (F3c, F3d session_01EucfRoxhD4Ty2guET2pSZW, F3e session_01EucfRqeUQamJsRUYEnW6HJ, F6b); qou-mtwr moves under it. #10489 head c3ab3b971.
+
+## ASEP research child (session_01EucfRqDJ54PGNzSPcZY6uU), 2026-11-30T13:30Z
+- Epic qou-asep (children qou-asp1..8). Draft PR #10498, branch claude/asep-hecke-explore-2026-11-30. Audit docs/audits/2026-11-30-asep-hecke-exploration.md; probe computations/asep_hecke_probe.py (A1-A10 PASS); Lean QOU/BraidsAndKnots/HeckeASEP.lean (sorry-free).
+- Results:
+  - The Markov property on the exclusion space forces the weight (1,q^2) and z_D. Sufficiency was already in the corpus (TensorMarkovModel); the converse is new.
+  - m states give z_m = q^m/[m]_q.
+  - tr_D = Bernoulli(z_D/q) average.
+  - Tower q-product = log grand partition function of the blocking measure (identity exact, reading a conjecture; handed to qou-mtwr).
+  - Gap = hbar_q^2.
+  - Gaertner duality; the k=1 case is the lattice Cole-Hopf (handed to nu_q).
+  - Type-B boundary relation.
+- Next: owner card qou-asp1 (option A, content change); BCS q-moment compute (qou-asp5); literature intake (qou-asp4).
