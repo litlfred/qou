@@ -40398,11 +40398,6 @@
           "size": "3.2 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChainTraceProduct.lean",
-          "bytes": 4426,
-          "size": "4.3 KB"
-        },
-        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChartStep.lean",
           "bytes": 6094,
           "size": "6.0 KB"

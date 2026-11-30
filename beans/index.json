@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1755,
+      "count": 1756,
       "unit": "open beans"
     }
   },
@@ -61082,14 +61082,14 @@
     {
       "id": "qou-n93b",
       "title": "Local Hamiltonian: is tr_M a sum of local projector terms that reproduces the per-generator volumes?",
-      "status": "completed",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T22:54:38Z",
-      "updatedAt": "2026-11-29T23:49:48Z",
+      "updatedAt": "2026-11-29T22:54:38Z",
       "preview": "Owner card 2026-11-29 22:50Z (\"b+c lite, then d\"). Follow-on from qou-g2ph. The physics reading is speculative [S] and stays out of proofs.\n\n**Question.** The selection LP and the mass formula use the linear cost tr_M(x). Is there a local Hamiltonian H = Σ_e h_e (a sum of local projectors, one per crossing slot or hinge, e.g. TL idempotents e_i or the Wedderburn projectors of H_2 at each slot) suc",
       "file": "beans/defs/qou-n93b--local-hamiltonian-is-tr-m-a-sum-of-local-projector.md",
       "page": "qou-n93b/"
@@ -98135,13 +98135,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 518,
-        "closed": 166,
-        "open": 344,
-        "inProgress": 8,
+        "closed": 165,
+        "open": 345,
+        "inProgress": 9,
         "todo": 335,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3254901960784314,
+        "share": 0.3235294117647059,
         "page": "b9cj/"
       },
       {
@@ -98178,8 +98178,8 @@
       }
     ],
     "orphanOpen": 7,
-    "openTotal": 1755,
-    "coveredOpen": 1739,
+    "openTotal": 1756,
+    "coveredOpen": 1740,
     "duplicateIds": 0
   }
 }
