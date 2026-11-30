@@ -242,10 +242,13 @@ def ribbon_section():
     for nm, d in (("pp s", mp.mpf(0)), ("nn s^-1", -h), ("pn avg", dpn)):
         a_, b_ = 1 + d / h, -d / h
         print(f"    single-crossing {nm:<8}: " + "  ".join(f"k={k}: {e(a_ * theta(k) + b_ / theta(k), 14)}" for k in range(1, KMAX + 1)))
-    for orient in ("1/r f", "1/r g"):
-        print(f"\n  orientation {orient} ({'ruled form' if orient == '1/r f' else 'g = f - f(1), reference'}):"
-              f" B/A per K = 1..{KMAX}")
-        tf = (lambda r: f(1 / r)) if orient == "1/r f" else (lambda r: f(1 / r) - f(ONE))
+    TF = {"1/r f": lambda r: f(1 / r), "1/r g": lambda r: f(1 / r) - f(ONE),
+          "r f": lambda r: f(r), "r g": lambda r: f(r) - f(ONE)}
+    LAB = {"1/r f": "ruled form", "1/r g": "g = f - f(1)",
+           "r f": "direct reading (owner: revisit orientation)", "r g": "direct, g = f - f(1)"}
+    for orient in ("1/r f", "1/r g", "r f", "r g"):
+        print(f"\n  orientation {orient} ({LAB[orient]}): B/A per K = 1..{KMAX}")
+        tf = TF[orient]
 
         def S_of(Js):
             tot = ZERO_; out = []
@@ -281,6 +284,67 @@ def ribbon_section():
                       + "   single = " + " ".join(e(c / A, 10) for c in S1))
 
 
+def piece_local_section():
+    print("\n== P4: PIECE-BY-PIECE ribbon mass (owner 'Piece by piece'): M = Sum_pieces Sum_k f(t(Jhat_k/Jhat_(k-1))) ==")
+    print("  Jhat(piece) = J^fr(piece)/[k+1]^c, c = cut strands shared with an earlier piece (Prod Jhat = J^fr(atom));"
+          " free = separate nucleon towers; B/A = (Sum_free - Sum_atom)/A.")
+    TF = {"1/r f": lambda r: f(1 / r), "1/r g": lambda r: f(1 / r) - f(ONE),
+          "r f": lambda r: f(r), "r g": lambda r: f(r) - f(ONE)}
+
+    def tower(Js, tf):
+        tot = ZERO_; out = []
+        for k in range(1, KMAX + 1):
+            tot += tf(abs(Js[k] / Js[k - 1])); out.append(tot)
+        return out
+
+    def piece_masses(word, tf):
+        ps = X.pieces(word)
+        tot = [ZERO_] * KMAX
+        seen = set()
+        for p in ps:
+            gens = sorted({t[2] for t in p})
+            lo = gens[0]
+            c = 1 if lo in seen or (lo > 0 and any(g + 1 == lo for g in seen)) else 0
+            seen.update(gens)
+            Js = [ONE] + [Jfr_w(p, k) / br(k + 1) ** c for k in range(1, KMAX + 1)]
+            tot = [a + b for a, b in zip(tot, tower(Js, tf))]
+        return tot, len(ps)
+
+    for orient, tf in TF.items():
+        print(f"\n  reading {orient}: per-bond b(Y) and B/A, K = 1..{KMAX}")
+        Sn = {fl: tower([ONE] + [Jfr_w(WP if fl == 'p' else WN, k) for k in range(1, KMAX + 1)], tf) for fl in "pn"}
+        SG = tower([ONE] + [Jfr_w(WG, k) for k in range(1, KMAX + 1)], tf)
+        for Y, base in (("p", WP), ("n", WN), ("G", WG)):
+            bw = bond(0) + shifted(base, 1)
+            Sbb = tower([ONE] + [Jfr_w(bw, k) / br(k + 1) for k in range(1, KMAX + 1)], tf)
+            Sy = SG if Y == "G" else Sn[Y]
+            print(f"    gg bond into {Y}: b = S(Y) - S(Jhat(bond.Y)) = " + " ".join(e(a - b, 12) for a, b in zip(Sy, Sbb)))
+        pn = M.atom_braid_word_3A(1, 1, q=q, include_inter=True)
+        dpn = [L for L in pn if L[2] == 2][0][1]
+        for nm, d in (("pp s", mp.mpf(0)), ("nn s^-1", -h), ("pn avg", dpn)):
+            a_, b_ = 1 + d / h, -d / h
+            Sl = tower([ONE] + [a_ * theta(k) + b_ / theta(k) for k in range(1, KMAX + 1)], tf)
+            print(f"    single-crossing {nm:<8}: b = -S(beta_k) = " + " ".join(e(-v, 12) for v in Sl))
+        for nm, Z, N in (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6)):
+            A = Z + N
+            order = flavours(Z, N)
+            for cell in ("P", "G"):
+                free = [ZERO_] * KMAX
+                for fl in order:
+                    free = [a + b for a, b in zip(free, SG if cell == "G" else Sn[fl])]
+                atom, npc = piece_masses(nucleus_word(order, cell), tf)
+                B = [(a - b) / A for a, b in zip(free, atom)]
+                line = f"    {nm:>4} [{''.join(order)}] cell {cell} (pieces {npc}): gg B/A " + " ".join(e(v, 10) for v in B)
+                if cell == "P":
+                    wpr = M.atom_braid_word_3A(Z, N, q=q, include_inter=True)
+                    atom1, _ = piece_masses(wpr, tf)
+                    # single-crossing: the bond letter is its own 2-strand piece
+                    B1 = [(a - b) / A for a, b in zip(free, atom1)]
+                    line += " | single-crossing " + " ".join(e(v, 10) for v in B1)
+                print(line)
+
+
 if __name__ == "__main__":
     main()
     ribbon_section()
+    piece_local_section()
