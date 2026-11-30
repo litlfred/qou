@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: low
 created_at: 2026-11-30T14:20:00Z
-updated_at: 2026-11-30T17:45:00Z
+updated_at: 2026-11-30T17:55:00Z
 parent: qou-ff5v
 ---
 
@@ -24,3 +24,6 @@ export.arxiv.org serves PDFs: https://export.arxiv.org/pdf/<id>. Ids: 1506.04490
 
 ## 17:45Z un-parked (owner "Un-park (Rec.)", relayed) and done on PR #10501 (head acba33ca2)
 Sources read from library/ (#10507). Memo §11 pre-registration, §12 results. T1 n-TAZRP: top classes lump onto 1-species TAZRP, bottom classes do not; T1b 1-TAZRP uniform stationary, J = rho + rho^2 (1-D). T2a 3-D R (3.7) transcription verified (R^2 = 1, q = 0 bijection). T2b pre-registered 2-cycle prediction PARTLY FAILED (negative only for q > 1). T2c (post-registration): block (1,1) diagonal (q, -q), so the 3-D R is stochastic in no gauge for any real q != 0 (Lean KMOThreeDRGauge.lean). T3: no viscosity on u in physical space. Open (scope a): affine combinations a + bR; the 3-D L-operator. Awaiting review.
+
+## 17:55Z 3-D L-operator (owner "Test the 3-D L-operator")
+Pre-registered memo §13 (4abb8c7ef); results §14. Transcription checked against the tetrahedron equation (3.12) with a negative control. L and M blocks have diagonal (d, -d), so they are stochastic in no gauge for any real q != 0 (Lean lblock_no_stochastic_gauge); trace 0, det -1; permutation at q = 0. No viscosity on u. PR #10501 head ded02a8ef.

@@ -175,3 +175,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - 14:20Z: KMO route parked by the owner; ingestion bean qou-e81b; PR #10501 head 3fbc0c3b5.
 - 14:00Z qou-ff5v: carrier (3) done (S1-S3); closed-surface Markov Hecke carrier forced to q=1; PR #10501 head 77f8bd673.
 - 17:45Z qou-ff5v/qou-e81b: KMO done; the 3-D R is stochastic in no gauge for q != 0; PR #10501 head acba33ca2.
+- 17:55Z qou-e81b: the KMO 3-D L-operator is also stochastic in no gauge (q != 0); PR #10501 head ded02a8ef.
