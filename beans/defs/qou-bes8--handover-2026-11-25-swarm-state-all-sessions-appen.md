@@ -172,3 +172,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - Next: parent integrates; no paper content changed.
 
 - 14:05Z owner card tap "Kuniba-Maruyama-Okado models" (pursue a genuinely d-dim velocity via KMO 3-D R); recorded in owner-rulings on PR #10501. KMO sources unreachable from this session (arxiv + search blocked); V10 shows the KMO n-species TASEP (x=0 point) is also N-1 exact copies of 1-D TASEP.
+- 14:20Z: KMO route parked by the owner; ingestion bean qou-e81b; PR #10501 head 3fbc0c3b5.

@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-30T13:30:00Z
-updated_at: 2026-11-30T14:10:00Z
+updated_at: 2026-11-30T14:20:00Z
 parent: qou-qrrb
 ---
 
@@ -14,3 +14,6 @@ Child of route B* (qou-jvlg), owner "do all" 2026-11-30. Exact sympy hydrodynami
 multi-species (U_q(gl_N) stochastic R-matrix) ASEP / stirring lifts of R1 and R2: vector
 current, diffusion (viscosity) tensor, isotropy, N vs d, fair-coin 1/2, Nelson mass.
 Branch claude/nu-q-b-star-iv-multispecies-2026-11-30. Session session_01EucfRn1kiBwRDhYd5QQjgD (interactive child; parent session_01EucfRpUXqZL9SqEvsftZap).
+
+## 14:20Z
+Owner card tap "Park it" on the KMO sources card. Memo, probe V1-V10 and Lean are on PR #10501 (head 3fbc0c3b5). Ingestion is under child bean qou-e81b. Awaiting review; never self-merged.
