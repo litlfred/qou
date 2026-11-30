@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "conway-sloane1997",
+  "library": {
+    "docId": "conway-sloane1997",
+    "dir": "library/conway-sloane1997",
+    "pdf": "library/conway-sloane1997/conway-sloane1997.pdf",
+    "stage": "candidates",
+    "pages": 21
+  },
+  "type": "article-journal",
+  "title": "Low-dimensional lattices. VII. Coordination sequences",
+  "author": [
+    {
+      "family": "Conway",
+      "given": "John H."
+    },
+    {
+      "family": "Sloane",
+      "given": "N. J. A."
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A",
+  "volume": "453",
+  "page": "2369-2389",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "note": "Metadata from the PDF (JSTOR download). Uses: Theorem 2.4, the FCC example (S(n) = 10n²+2), eq. (3.7) (A_d coordinator polynomial). Not in the M_tower bibliography (new; section F). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/Me220.pdf); PDF stays in qou-private."
+}

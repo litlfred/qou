@@ -1,0 +1,927 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2305.16769v3",
+ "source": {
+  "file": "arxiv-2305.16769v3.pdf",
+  "sha256": "e835e1f04cdca4f7fbe62c04276c477b8afa324e8a8d8ef6beeef6c3266a51c0",
+  "bytes": 722992,
+  "pages": 43,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2305.16769",
+   "version": "3",
+   "primary_class": "math.PR",
+   "stamp_date": "27 Feb 2026"
+  },
+  "doi": null,
+  "title": "Second Class Particle Behaviour in Blocking ASEP",
+  "authors_raw": "DANIEL ADAMS, M\u00c1RTON BAL\u00c1ZS, AND JESSICA JAY",
+  "title_lines": [
+   "SECOND CLASS PARTICLE BEHAVIOUR IN BLOCKING ASEP"
+  ],
+  "abstract": "We consider any fixedd\u2208Z >0 number of second class particles in the asymmetric simple exclusion process (ASEP), constructed via a basic coupling of two ASEPs. We give the joint distribution of the positions of the second class particles and also the probability of there being a second class particle at a given site, under the natural blocking measure for ASEP. In order to find these distributions we use results about the number of particles in half-infinite and finite site ranges of ASEP. Our investigations also lead to probabilistic proofs of well-known combinatorial identities; the Durfee rectangles identity, Euler\u2019s identity, and theq-Binomial Theorem. 1.Introduction The Asymmetric Simple Exclusion Process (ASEP) is a classic nearest-neighbour interacting particle system onZ, introduced in 1970 by Spitzer [28]. In 1976, Liggett [26] showed that ASEP has reversible stationary measures known as blocking measures. Blocking measures concentrate on a countable set of states where informally speaking an ASEP state can be split into blocks, an infinite block of empty sites to the left, an infinite block of full sites to the right and some block in the middle of empty and full sites. The infinite block of full sites to the right means that any given particle can only drift so far to the right, i.e. it\u2019s motion is blocked, hence the name blocking measure. The simplest form of blocking measures are of product structure, however these are not ergodic as they possess a conserved quantity. Conditioning on this quantity gives rise to ergodic blocking measures. These measures were further investigated for a family of interacting particle systems by Bal\u00b4 azs and Bowen in [7]; here we return to ASEP only and extend the work of [7] by considering the distribution of second class particles. Whilst second class particles have been well studied under non-reversible scenarios, the blocking case has been investigated much less. Second class particles are natural coupling objects that a",
+  "docinfo": {
+   "Author": "Daniel Adams; M\u00e1rton Bal\u00e1zs; Jessica Jay",
+   "Creator": "arXiv GenPDF (tex2pdf:57610bf)",
+   "Producer": "pikepdf 8.15.1",
+   "Title": "Second Class Particle Behaviour in Blocking ASEP"
+  },
+  "title_raw": "SECOND CLASS PARTICLE BEHAVIOUR IN BLOCKING ASEP",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "Second Class Particle Behaviour in Blocking ASEP",
+   "outline": "Introduction",
+   "text": "SECOND CLASS PARTICLE BEHAVIOUR IN BLOCKING ASEP",
+   "corroborated_by": [
+    "text",
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "Notation",
+   "page": 2,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Results",
+   "page": 2,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgements",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "The asymmetric simple exclusion process (ASEP)",
+   "page": 5,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Symmetry of ASEP",
+   "page": 7,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Distributional Results",
+   "page": 8,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Combinatorial Identities coming from ASEP",
+   "page": 16,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 1,
+   "title": "The asymmetric simple exclusion process with second class particles",
+   "page": 18,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "Constructing a Basic Coupling of Two ASEPs",
+   "page": 18,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "Distributional results for the basic coupling",
+   "page": 21,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Stationary Distribution for the Label Process",
+   "page": 22,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "Second Class Particles Positions Distribution under c",
+   "page": 25,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 2,
+   "title": "Second Class Particles Positions Distribution under n",
+   "page": 28,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "28"
+  },
+  {
+   "level": 1,
+   "title": "Combinatorial identities and their meaning",
+   "page": 35,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "35"
+  },
+  {
+   "level": 1,
+   "title": "Future directions and open questions",
+   "page": 39,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 40,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "40"
+  },
+  {
+   "level": 1,
+   "title": "Appendix A. Simple q-Pochhammer manipulations",
+   "page": 41,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 1,
+   "title": "Appendix B. Combinatorial Arguments",
+   "page": 42,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "An example of the pair (\u03be(t), x(t)) when d = 5. The red arrows correspond to a possible second class particle label jump",
+   "page": 19,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "An example of constructing \u03b7(t) from the pair (\u03be(t), x(t)) (when d = 5)",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "An example of the Durfee square for an integer partition, \u03bb, of 30",
+   "page": 36,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "36"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "An example of the Durfee rectangle for an integer partition, \u03bb, of 30 when n = 2 and n = \u22123",
+   "page": 36,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "36"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 772,
+   "n_words": 120,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 4815,
+   "n_words": 764,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-11-notation",
+   "number": "1.1",
+   "title": "Notation",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 412,
+   "n_words": 73,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-12-results",
+   "number": "1.2",
+   "title": "Results",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 5,
+   "n_chars": 9411,
+   "n_words": 1538,
+   "label_start": "2",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-acknowledgements",
+   "number": null,
+   "title": "Acknowledgements",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 721,
+   "n_words": 112,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-004-2-the-asymmetric-simple-exclusion-process-asep",
+   "number": "2",
+   "title": "The asymmetric simple exclusion process (ASEP)",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 7,
+   "n_chars": 2874,
+   "n_words": 553,
+   "label_start": "5",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-005-21-symmetry-of-asep",
+   "number": "2.1",
+   "title": "Symmetry of ASEP",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 2226,
+   "n_words": 463,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-006-22-distributional-results",
+   "number": "2.2",
+   "title": "Distributional Results",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 16,
+   "n_chars": 15415,
+   "n_words": 3242,
+   "label_start": "8",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-007-23-combinatorial-identities-coming-from-asep",
+   "number": "2.3",
+   "title": "Combinatorial Identities coming from ASEP",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 18,
+   "n_chars": 3977,
+   "n_words": 644,
+   "label_start": "16",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-008-3-the-asymmetric-simple-exclusion-process-with-s",
+   "number": "3",
+   "title": "The asymmetric simple exclusion process with second class particles",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 1079,
+   "n_words": 184,
+   "label_start": "18",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-009-31-constructing-a-basic-coupling-of-two-aseps",
+   "number": "3.1",
+   "title": "Constructing a Basic Coupling of Two ASEPs",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 21,
+   "n_chars": 8057,
+   "n_words": 1436,
+   "label_start": "18",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-010-32-distributional-results-for-the-basic-coupling",
+   "number": "3.2",
+   "title": "Distributional results for the basic coupling",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 22,
+   "n_chars": 1280,
+   "n_words": 265,
+   "label_start": "21",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-011-33-stationary-distribution-for-the-label-process",
+   "number": "3.3",
+   "title": "Stationary Distribution for the Label Process",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 6875,
+   "n_words": 1350,
+   "label_start": "22",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-012-34-second-class-particles-positions-distribution",
+   "number": "3.4",
+   "title": "Second Class Particles Positions Distribution under c",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 28,
+   "n_chars": 6710,
+   "n_words": 1263,
+   "label_start": "25",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-013-35-second-class-particles-positions-distribution",
+   "number": "3.5",
+   "title": "Second Class Particles Positions Distribution under n",
+   "level": 2,
+   "page_start": 28,
+   "page_end": 35,
+   "n_chars": 17684,
+   "n_words": 3165,
+   "label_start": "28",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-014-4-combinatorial-identities-and-their-meaning",
+   "number": "4",
+   "title": "Combinatorial identities and their meaning",
+   "level": 1,
+   "page_start": 35,
+   "page_end": 39,
+   "n_chars": 10699,
+   "n_words": 1780,
+   "label_start": "35",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-015-5-future-directions-and-open-questions",
+   "number": "5",
+   "title": "Future directions and open questions",
+   "level": 1,
+   "page_start": 39,
+   "page_end": 40,
+   "n_chars": 1531,
+   "n_words": 243,
+   "label_start": "39",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-016-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 40,
+   "page_end": 41,
+   "n_chars": 3998,
+   "n_words": 559,
+   "label_start": "40",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-017-appendix-a-simple-q-pochhammer-manipulations",
+   "number": null,
+   "title": "Appendix A. Simple q-Pochhammer manipulations",
+   "level": 1,
+   "page_start": 41,
+   "page_end": 43,
+   "n_chars": 5158,
+   "n_words": 894,
+   "label_start": "41",
+   "label_end": "43"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 19,
+  "toc_inferred_entries": 0,
+  "figure_entries": 4,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 19,
+  "chars_total": 103694,
+  "furniture_lines_stripped": 0
+ }
+}

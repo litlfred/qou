@@ -1,0 +1,19 @@
+q0 = 1.109978582751380807591669  dps = 70
+        V = s1 s2^-1: |l| = 1.0, arg/pi = -0.674759090836824  |l| = 1.0, arg/pi = 0.674759090836824
+   V^3 (= G nucleon): |l| = 1.0, arg/pi = -0.0242772725104728  |l| = 1.0, arg/pi = 0.0242772725104728
+                   p: |l| = 1.16091200502, arg/pi = 1.0  |l| = 0.880318654117, arg/pi = 0.0
+                   n: |l| = 1.21386938749, arg/pi = 1.0  |l| = 0.841913062753, arg/pi = 0.0
+                  s1: |l| = 1.10997858275, arg/pi = 0.0  |l| = 0.900918283956, arg/pi = 1.0
+               s1^-1: |l| = 0.900918283956, arg/pi = 0.0  |l| = 1.10997858275, arg/pi = 1.0
+     ladder transfer: |l| = 1.10997858275, arg/pi = 0.0  |l| = 0.900918283956, arg/pi = 0.0
+  check cos theta_V = -0.5218531042662609947; from eigenvalues: -0.5218531042662609947
+  unit-modulus phases found: [('V = s1 s2^-1', '0.674759090837'), ('V = s1 s2^-1', '0.674759090837'), ('V^3 (= G nucleon)', '0.0242772725105'), ('V^3 (= G nucleon)', '0.0242772725105')]
+  closest (relative distance, candidate, conductance):
+    0.001349  V = s1 s2^-1: cot t = 0.611760220475  vs  K3 rung k=6 m=1 = 0.612586847934
+    0.001349  V = s1 s2^-1: cot t = 0.611760220475  vs  K3 rung k=6 m=1 = 0.612586847934
+    0.02374  V = s1 s2^-1: cot t = 0.611760220475  vs  K3 rung k=5 m=1 = 0.597575279189
+    0.02374  V = s1 s2^-1: cot t = 0.611760220475  vs  K3 rung k=5 m=1 = 0.597575279189
+    0.02627  V = s1 s2^-1: cot t/2 = 0.560524116772  vs  K3 rung k=4 m=1 = 0.575648330842
+  equality (to 1e-30) found: False  (F11b inputs carry 10 digits: any distance > 1e-8 is a genuine mismatch)
+== L2(i): f = -h ln Psi_{1/q}; shift relation ==
+  max |f + h ln Psi_(1/q)| = 8.48e-66;  max rel |E(x) - (1 + x/q) E(x/q^2)| = 2.28e-65
