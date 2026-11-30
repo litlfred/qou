@@ -10,6 +10,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.LawvereCut
 import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.RingTheory.AdjoinRoot
 
 /-!
 # Tower spectra without ℝ: conditional wraps, unit-modulus braid letters, isoradial angles
@@ -377,5 +378,164 @@ theorem kenyonCut_located [Archimedean K] {q : K} (hq : 0 < q)
   sqrtCut_located (tan_sq_nonneg hq hw).2
 
 end SqrtCut
+
+/-! ## F. The formal side: everything in the Hecke parameter `h = q − q⁻¹`
+
+Owner, 2026-11-30: *"can we work in categorical R? or R[[sometihng formtal]]?"*. In the Hecke
+parameter `h = q − q⁻¹` (the corpus's `σ² = hσ + 1`), the letter's trace is a **polynomial**:
+`tr V = −(1 + h²)` and `tr² − 4 = (h² − 1)(h² + 3)` (`trace_h`, `disc_h`), so unit modulus is
+`h² ≤ 1` (`window_iff_h`). In any ordered field where `|h| < 1`, in particular in `ℚ((h))` with
+`h > 0` infinitesimal (the leading-coefficient order; that this is an ordered field is standard but
+**not** in Mathlib and not formalised here), the eigenvalues are strictly unimodular
+(`unit_strict_of_h`). The wraps' signs need only `h > 0` (`one_lt_of_h_pos`). At `q = 1`, `V` is
+the 3-cycle `[[0,1],[−1,−1]]` with `V³ = 1` (`V_one`, `V_one_cube`); `tan²θ = (1 − h²)(3 + h²)/(1 + h²)²`
+(`tan_sq_h`). Series coefficients (Hensel lift of the eigenvalues in `ℚ(ω)[[h]]`, `tan θ` in
+`ℚ(√3)[[h]]`) are computed exactly in `f8_formal_spectra_probe.py`, not here. -/
+
+section Formal
+
+variable {K : Type*} [Field K]
+
+theorem trace_h {q : K} (hq : q ≠ 0) : (V q).trace = -(1 + (q - q⁻¹) ^ 2) := by
+  rw [V_trace hq]; field_simp; ring
+
+theorem disc_h {q : K} (hq : q ≠ 0) :
+    (V q).trace ^ 2 - 4 = ((q - q⁻¹) ^ 2 - 1) * ((q - q⁻¹) ^ 2 + 3) := by
+  rw [trace_h hq]; ring
+
+theorem tan_sq_h {q : K} (hq : q ≠ 0) :
+    (4 - (V q).trace ^ 2) / (V q).trace ^ 2 =
+      (1 - (q - q⁻¹) ^ 2) * (3 + (q - q⁻¹) ^ 2) / (1 + (q - q⁻¹) ^ 2) ^ 2 := by
+  rw [trace_h hq]; congr 1 <;> ring
+
+theorem V_one : V (1 : K) = !![0, 1; -1, -1] := by
+  rw [V_eq one_ne_zero]; ext i j; fin_cases i <;> fin_cases j <;> simp <;> norm_num
+
+theorem V_one_cube : V (1 : K) * V 1 * V 1 = 1 := by
+  rw [V_one]; ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
+
+end Formal
+
+section FormalOrder
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem window_iff_h {q : K} (hq : q ≠ 0) : (V q).trace ^ 2 ≤ 4 ↔ (q - q⁻¹) ^ 2 ≤ 1 := by
+  have hd := disc_h hq
+  have h3 : 0 < (q - q⁻¹) ^ 2 + 3 := by positivity
+  constructor
+  · intro h; by_contra hc; push_neg at hc; nlinarith [mul_pos (by linarith : (0:K) < (q - q⁻¹) ^ 2 - 1) h3]
+  · intro h; nlinarith [mul_nonpos_of_nonpos_of_nonneg (by linarith : (q - q⁻¹) ^ 2 - 1 ≤ 0) h3.le]
+
+/-- Strict unit modulus whenever `|h| < 1`, e.g. for `h` a positive infinitesimal. -/
+theorem unit_strict_of_h {q : K} (hq : q ≠ 0) (h1 : q - q⁻¹ < 1) (h2 : -1 < q - q⁻¹) :
+    (V q).trace ^ 2 < 4 := by
+  have hd := disc_h hq
+  have hsq : (q - q⁻¹) ^ 2 < 1 := by nlinarith
+  have h3 : 0 < (q - q⁻¹) ^ 2 + 3 := by positivity
+  nlinarith [mul_pos (by linarith : (0:K) < 1 - (q - q⁻¹) ^ 2) h3]
+
+/-- `h = q − q⁻¹ > 0` with `q > 0` gives `q > 1`, so `wrap_signs` applies. -/
+theorem one_lt_of_h_pos {q : K} (hq : 0 < q) (hh : 0 < q - q⁻¹) : 1 < q := by
+  by_contra hc; push_neg at hc
+  have : 1 ≤ q⁻¹ := one_le_inv₀ hq |>.mpr hc
+  linarith
+
+end FormalOrder
+
+/-! ## D. The eigenvalue `λ` as a generator (owner: "restate like w/ q-divided powers")
+
+As `q` is a generator with `h = q − q⁻¹` and no square root, take the eigenvalue `λ` of the letter
+as a generator: `L = AdjoinRoot (X² − tX + 1)` over `K`, `t = tr V = −(1 + h²)`. With `μ = t − λ`
+(`= λ⁻¹`, `lam_mul_mu`), `h_λ := λ − μ` has `h_λ² = t² − 4 ∈ K` (`hlam_sq`), the exact analogue of `h`.
+The `λ`-integers `[n]_λ = U_{n−1}(t/2)` come from integer polynomials in `t` by the Chebyshev
+recursion (`lamInt`, `lamInt_spec`: `h_λ·[n]_λ = λⁿ − μⁿ`), so `λ`-divided powers `xⁿ/[n]_λ!` have
+coefficients in `K`. Kenyon's weight is the Cayley transform `i·tan θ = (λ² − 1)/(λ² + 1) = h_λ/t`
+(`cayley`), an element of `L`; its square is `(t² − 4)/t² = −tan²θ ∈ K`. At `h = 0`, `t = −1` and
+`h_λ² = −3` (`λ = ω`). Only the sign of `tan θ` needs an order: `tan²θ ≥ 0` (`tan_sq_nonneg`) and
+`t < 0` (`V_trace_neg`). No root, no `Coev`. -/
+
+section Lambda
+
+open Polynomial
+
+variable {K : Type*} [Field K] (t : K)
+
+/-- The quadratic algebra `K[λ]/(λ² − tλ + 1)`. -/
+abbrev LamAlg := AdjoinRoot (X ^ 2 - C t * X + 1 : K[X])
+
+/-- The generator `λ`. -/
+noncomputable def lam : LamAlg t := AdjoinRoot.root _
+/-- `μ = t − λ`, the other root. -/
+noncomputable def mu : LamAlg t := algebraMap K (LamAlg t) t - lam t
+
+theorem lam_sq : lam t ^ 2 = algebraMap K (LamAlg t) t * lam t - 1 := by
+  have h := AdjoinRoot.eval₂_root (X ^ 2 - C t * X + 1 : K[X])
+  simp only [eval₂_add, eval₂_sub, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C, eval₂_one] at h
+  rw [lam, AdjoinRoot.algebraMap_eq]
+  linear_combination h
+
+theorem lam_mul_mu : lam t * mu t = 1 := by
+  have h := lam_sq t
+  simp only [mu]
+  linear_combination -h
+
+/-- `h_λ = λ − λ⁻¹` squares into `K`: `h_λ² = t² − 4`. -/
+theorem hlam_sq : (lam t - mu t) ^ 2 = algebraMap K (LamAlg t) (t ^ 2 - 4) := by
+  have h := lam_sq t
+  simp only [mu, map_sub, map_pow, map_ofNat]
+  linear_combination 4 * h
+
+/-- The `λ`-integers as integer polynomials in `t`: `[0] = 0`, `[1] = 1`, `[n+2] = t[n+1] − [n]`. -/
+noncomputable def lamIntPoly : ℕ → ℤ[X]
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => X * lamIntPoly (n + 1) - lamIntPoly n
+
+/-- `[n]_λ` evaluated at `t`. -/
+noncomputable def lamInt (n : ℕ) : K := aeval t (lamIntPoly n)
+
+theorem lamInt_spec (n : ℕ) :
+    (lam t - mu t) * algebraMap K (LamAlg t) (lamInt t n) = lam t ^ n - mu t ^ n := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ => simp [lamInt, lamIntPoly]
+    | 1, _ => simp [lamInt, lamIntPoly]
+    | n + 2, ih =>
+      have h1 := ih (n + 1) (by omega)
+      have h0 := ih n (by omega)
+      have hs : lam t + mu t = algebraMap K (LamAlg t) t := by rw [mu]; ring
+      have hp : lam t * mu t = 1 := lam_mul_mu t
+      simp only [lamInt, lamIntPoly, map_sub, map_mul, aeval_X] at h1 h0 ⊢
+      rw [mul_sub, ← mul_assoc, mul_comm (lam t - mu t), mul_assoc, h1, h0, ← hs]
+      linear_combination (lam t ^ n - mu t ^ n) * hp
+
+/-- Kenyon's weight as the Cayley transform of `λ²`: `(λ² − 1) = (h_λ / t)(λ² + 1)`, i.e.
+`i·tan θ = (λ² − 1)/(λ² + 1) = h_λ / t` in `L`. -/
+theorem cayley (ht : t ≠ 0) :
+    lam t ^ 2 - 1 = ((lam t - mu t) * algebraMap K (LamAlg t) t⁻¹) * (lam t ^ 2 + 1) := by
+  have hl := lam_sq t
+  have hp := lam_mul_mu t
+  have hinv : algebraMap K (LamAlg t) t * algebraMap K (LamAlg t) t⁻¹ = 1 := by
+    rw [← map_mul, mul_inv_cancel₀ ht, map_one]
+  simp only [mu]
+  set a := algebraMap K (LamAlg t) t
+  set u := algebraMap K (LamAlg t) t⁻¹
+  linear_combination (-(1 + (2 * lam t - a) * u)) * hl + (-((2 * lam t - a) * lam t)) * hinv
+
+end Lambda
+
+section GoldenH
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- The clean form: for `q > 0`, `h² ≤ 1 ↔ φ⁻¹ ≤ q ≤ φ` (`q² ≤ q + 1 ∧ 1 ≤ q² + q`). -/
+theorem h_sq_le_one_iff_golden {q : K} (hq : 0 < q) :
+    (q - q⁻¹) ^ 2 ≤ 1 ↔ (q ^ 2 ≤ q + 1 ∧ 1 ≤ q ^ 2 + q) := by
+  rw [← window_iff_h hq.ne', unit_window hq]
+
+end GoldenH
 
 end QOU.MTower.F8.LawvereSpectra
