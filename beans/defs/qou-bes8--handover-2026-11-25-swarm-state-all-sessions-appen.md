@@ -164,3 +164,4 @@ Bean qou-rf43 (in-progress). Draft PR #9436, branch claude/binding-error-budget-
 - Draft PR #10499 (head ffaecd86a): memo docs/audits/2026-11-30-qns-nu-q-route-b-star.md, probe K1-K15 PASS, Lean HeckeStochasticTick.lean 0 sorry.
 - 1/2 = fair coin at q=1; hbar_q/2 not exact (scope a). B* mass -> hbar_q at leading order (m=1 branch inconsistent). (q-1)^2 hunt: no hit.
 - Children: (iv) vector velocity session_01EucfRn1kiBwRDhYd5QQjgD; O1-O3 owner-gated drafts session_01EucfRq47BhuccMgVB6T4G3.
+- 13:35Z M_tower lead: F6b merged (ribbon raw colour tower adopted for probes; K=6 converged); bean qou-mtrc (q-difference recurrence) filed; #10489 head after 59270ed2f.

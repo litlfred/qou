@@ -1,0 +1,14 @@
+---
+# qou-mtrc
+title: 'Guess the q-difference recurrence in colour k of the nucleon colour towers; test q-Askey type'
+status: todo
+type: task
+priority: normal
+parent: qou-mtwr
+created_at: 2026-11-30T13:35:00Z
+updated_at: 2026-11-30T13:35:00Z
+---
+
+Owner, 2026-11-30, verbatim: "bean for later - (computations/probes/mtower/f6b_link_id_probe.out.txt), not a torus or twist link. Answering the question means guessing the q-difference recurrence from symbolic J_k(q). That is the next research step if you want it." Earlier: "I wonder if we will see recurrence relations in the continued fractions that are similar to to Q Jacobi or Q Bessel".
+
+Task: compute symbolic J_k(q) for the nucleon closures (2-component, ~11-crossing Borromean-core 3-braid closures; not torus or twist links), guess the q-difference recurrence in k (q-holonomic system, Garoufalidis–Lê 2005), and test q-Askey type (little q-Jacobi / q-Bessel). The ladder reading of rem:colour-tower-ladder (currently order 2 only) follows from the derived recurrence. Evidence: f6b_link_id_probe.out.txt, f6b_growth_probe.out.txt (#10489).
