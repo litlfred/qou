@@ -1,0 +1,42 @@
+# F9 claim table: M_tower derivation status (epic qou-mfx2, PR #10489), 2026-11-30
+
+Lean status re-verified 2026-11-30 on this branch: all 13 cited files compile (lean-direct exit 0), no
+`sorry`, axioms ⊆ {propext, Classical.choice, Quot.sound}. "in-tree" = library module (lakefile glob);
+"probe" = `computations/probes/mtower/*.lean`, not a library module, so it cannot be a `lean.ref` yet.
+Production code stays on S (owner rulings 2026-11-30); nothing here changes the γγ bond rule (2026-11-15)
+or the cheapest-passing selection (2026-11-25).
+
+| # | Claim | Status | Evidence | Lean-able? (EXACT-NUMERIC rows) |
+|---|---|---|---|---|
+| A1 | Telescoping: Π_k R_k = N(x)/τ(x)², Z = Π 1/R_k = \|τx\|²/τ(x†x); 1/R_k = cos²θ_k | PROVED (in an abstract Markov tower whose axioms are structure fields) | probe `f3e_lean_links12.lean` (`telescope_prod`, `Z_eq`, `inv_ratio_cos_sq`) | — |
+| A2 | Piece locality: ratios multiply across a cut; Z multiplicative; gluing pairing | PROVED (same structure) | `f3e_lean_links12.lean` (`ratio_mul`, `Z_mul`, `ratio_gluing`) | — |
+| A3 | R_k ≥ 1, and for monotone g, R ≥ 1 ⇒ B_der ≤ 0 under the upward reading | PROVED | in-tree `TowerRatioSign.lean` (`one_le_ratio`, `binding_nonpos`) | — |
+| A4 | R_k = τ(y†y)/τ(e y† e y), y = E_k(x), e = q − σ (TL quotient) | PROVED for TL₃, TL₄ sandwiches; general n EXACT-NUMERIC | `f3b_jones_gluing.lean` (`glue_sq`, `jones_TL3_*`, `jones_TL4_*`) | general n: needs a TL_n conditional expectation in Lean (medium) |
+| A5 | Inversion: f(x)+f(1/x) = h ln Σ q^{−n²}xⁿ − h ln(q⁻²;q⁻²)_∞ | CONDITIONAL on the Jacobi triple product (hypothesis `hJTP`) | `f3b_inversion_dual.lean` | discharge JTP: needs Mathlib JTP (infrastructure) |
+| B1 | q-base coefficients: 1/(n[n]_q) = ((q−q⁻¹)/n) Σ_m q^{−(1+2m)n} | PROVED | in-tree `QDilogCoeffHasSum.lean` (`hasSum_coeff`) | — |
+| B2 | −Li₂^q(−x) = h Σ_m ln(1+xq^{−(2m+1)}) (sum interchange) | EXACT-NUMERIC | `computations/_li_2_q_util.py` | yes: Tonelli-type HasSum interchange for \|x\| small, then analytic continuation is NOT cheap (medium) |
+| B3 | Σ_m q^{−(2m+1)} = 1/(q−q⁻¹) = 1/h | PROVED (new) | in-tree `MTowerPrefactor.lean` (`radial_weights_hasSum`) | — |
+| B4 | z_D = q − 1/[2] = q³/(q²+1) (Markov weight = SU_q(2) quantum-dimension point) | PROVED (new); identification with quantum Schur–Weyl is cited, not proved | `MTowerPrefactor.lean` (`markov_param_convD`); `f3e`(`markov_norm_convD`) | — |
+| C1 | Markov move x ↦ xσ_n^{±1} keeps R_1..R_n and appends universal R_± = [4]q^{∓3}; R_+ = m_e | PROVED (the two ratio values); "keeps R_1..R_n" EXACT-NUMERIC | `f6_markov_invariant_rk.lean` | the keep-part: yes, via A2 `ratio_below` once σ_n is in the tower (cheap-medium) |
+| C2 | Grouped Markov two-slot trace factorises (cumulant ≡ 0) | PROVED (H₃) | `f2_cumulant_h3_factor.lean` (`markovWeights_two_slot_factor`) | — |
+| C3 | Ursell regrouping; vacuum-blind binding; free-strand stability of T_conn | PROVED | in-tree `TowerUrsellConnected.lean` | — |
+| C4 | F6(c) Σ[D(R_k/[4])−D(q³)] invariant under S±, not under conjugation (spread 0.104) | S± part PROVED (`symm_invariant`); conjugation failure REFUTED-(a) by numeric counterexample | `f6_markov_invariant_rk*.{lean,out.txt}` | counterexample: transcendental (f), no |
+| C5 | No-go: among spectral class functions τ(F(x)) on H_n, only linear τ is Markov- and conjugation-invariant | REFUTED-(a) for the tested F (counterexample τ((xσ)²)/τ(x²) not universal); general statement OPEN | `f6b_spectral_slot_probe.out.txt` | the counterexample: yes, finite rational in Q(q) on H₃ (cheap-medium) |
+| C6 | Production per-generator V̂ is not conjugation-invariant | REFUTED-(a) numeric | `f3_presentation_invariance_probe.out.txt` | finite rational on H₃: yes (cheap-medium) |
+| D1 | Framed coloured traces Ĵ_k invariant under conjugation and S±; convention D = SU(2)_q point (colour (1,1) trivial) | EXACT-NUMERIC (+ standard RT theory, cited) | `f6b_colored_trace_probe`, `f6b_colour_tower_probe` | no: needs coloured RT invariants in Lean (infrastructure) |
+| D2 | Connected-sum lemma J_k(nucleus) = J_p^Z J_n^N/[k+1]^{A−1}; no link invariant sees a single-crossing bond sign | REFUTED-(b) (connected sum + flype: standard knot theory) | `f6b_colour_tower_probe.out.txt` | no: infrastructure |
+| D3 | Ribbon bond lemma J^fr(X l Y) = J^fr(X)J^fr(Y) β_k/[k+1], β_k = aθ_k + b/θ_k | PROVED at k = 1 (hypotheses explicit); k ≤ 2 EXACT-NUMERIC (1e-69); k ≥ 3 OPEN | `f6b_ribbon_bond.lean` (`ribbon_bond_colour_one`, `bond_twist_weight`) | k = 2: needs cabled trace (medium-hard) |
+| D4 | Growth δ_p = 4k(k+1), δ_n = 6k(k+1) | EXACT-NUMERIC (k ≤ K) | `f6b_growth_probe.out.txt` | no (per k only, infrastructure) |
+| D5 | Orientation: r diverges, 1/r converges, stable at K = 6 | NUMERIC | `f6b_tower_variants_probe_K6.out.txt` | no (transcendental) |
+| D6 | Three-term colour recurrence ⇒ continued fraction = one star-mesh (Kron) rung; JW fixed point q | PROVED (order two) | in-tree `LadderContinuedFraction.lean`; block `rem:colour-tower-ladder` | — |
+| E1 | C1: 1 − 1/R_k = (E_Kron + E_off)/‖y‖², Ocneanu-weight conductances | EXACT-NUMERIC; Lean ruled (owner "C1 Lean"), not yet done | `f8_tower_network_probe.out.txt` | yes: Pythagoras in A1's structure (`pythagoras`) + Schur complement (medium) |
+| E2 | Unknot ladder DtN conductance 1 − 1/q; chain transfer rank one | EXACT (q_fixed_point PROVED); rank-one EXACT-NUMERIC | `LadderContinuedFraction.lean`; f8 out | rank one: yes, 2×2 determinant (cheap) |
+| E3 | Graph topology is not the ⁴He lever (chain 1.37 / ring 1.60 / K₄ 1.73 MeV) | REFUTED-(a) numeric (diagnostic vs AME) | f8 out | no |
+| F1 | Ruled γγ bond V(s)³ links the nucleons (Borromean-type, pairwise lk 0) yet carries ~0 binding in every chart (β ≈ [k+1]) | NUMERIC, recorded under the CURRENT rule; revisit OPEN (no rule change) | `f2c_gg_bond_links_probe.out.txt` | lk 0: yes (finite, cheap) |
+| G1 | Radial weights q^{−(2m+1)} = def:mass-identity framing factor q^{−n−2w} at n=1, writhe m (R1) | EXACT (identity of exponents) | `f3f_radial_tensor_probe.out.txt` | trivial |
+| G2 | E = det(1+xK) on Verma M(−1) (R2); h = 1/qdim M(−1); offset q⁻¹ = −ρ | PENDING F10 | F10 session | after F10 |
+| G3 | The strand tower cannot supply the radial weights (R3); no single Frobenius pairing yields E(1/R_k) | REFUTED-(b) | `f3d_slot_transport.lean` (`functional_affine`) | — |
+| G4 | f = h·Tr ln(1+xK) over framed one-strand levels; ASEP blocking measure = the tensor power | NAMED CONJECTURE (step q⁻² PROVED as `h_normalisation`; offset, h PENDING F10) | f3f, f3d | — |
+| H1 | prop:mass-endomorphism-tower's Li₂^q is NOT derived from def:mass-identity; sign of Σf(R_k) undetermined | OPEN (owner: "Record the gap as open") | rulings 2026-11-30 | — |
+| H2 | q-Askey type (little q-Jacobi / q-Bessel) of nucleon colour recurrences | OPEN (bean qou-mtrc) | — | — |
+| H3 | Scale gap: B/A 0.48/0.56/0.57 (²H/⁴He/¹²C, dimensionless) 5–15× short for ⁴He, ¹²C | OPEN (diagnostic only) | F6 audit | — |
