@@ -160,7 +160,10 @@ def main() -> int:
     f1 = f(mp.mpf(1))
     qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
     e0 = qbeta_e0.tower_summed(q=q)
-    units = {"Q_beta(n)": qbeta, "E0_tower": e0}
+    m_e = mp.mpf(str(CODATA.M_E_MEV))
+    # Owner 2026-11-30: Q_beta(n) is the scored unit (a calibration choice); E0_tower (posited, the ruled
+    # row's unit) and m_e are shown as labelled, unscored alternatives. The scored unit is MEV_UNIT above.
+    units = {"Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
 
     cs = ("P", "G")
     rows, Bdim = [], {}
@@ -227,6 +230,15 @@ def main() -> int:
                                     "R_hat_by_k": [fmt(v, 20) for v in R[nm]]} for nm, w in pieces.items()})
           .add_data("rows", rows)
           .add_data("chart_free_ratios", ratios)
+          .add_data("piece_locality", {
+              "statement": "B is piece-local: B = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]. In cell G every bond is the same "
+                           "piece, so B = (A-1) b(G) and B_3/B_2 = 2, B_4/B_2 = 3 by construction, at every K. The "
+                           "chart-free test fails by construction, not by truncation: a sum of pairwise bond terms "
+                           "cannot reproduce light-nuclear binding (Lean QOU.MassTheory.AmeBindingNotPairwise).",
+              "lean": "QOU.MassTheory.AmeBindingNotPairwise (ame_b3_ne_zero, ame_not_isPairwise)"})
+          .add_data("unit_roles", {"Q_beta(n)": "scored (calibration choice, owner 2026-11-30)",
+                                   "E0_tower": "unscored alternative (posited; the ruled trace row's unit)",
+                                   "m_e": "unscored alternative (calibration input m_e)"})
           .add_data("ame_ratios", ame_ratios)
           .add_data("cell_used_by_ruled_trace_row", "G (bare V^3 nucleon cell, p = n; ACCURACY.md Table 3.2a)")
           .add_data("cross_checks", {"fusion_vs_f6b_max_rel_dev_k_le_3": fmt(xmax, 5),

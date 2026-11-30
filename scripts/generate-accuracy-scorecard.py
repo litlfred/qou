@@ -729,6 +729,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cf_b2_p = _m(cf_rows[("2H", "P")][f"B_MeV_{cf_unit}"])
     cf_K = int(cf["truncation"]["K"])
     cf_T = _m(cf["truncation"]["T_lean_K"])
+    cf_alt = {u: (_m(cf_rows[("2H", "G")][f"B_MeV_{u}"]), _m(cf_rows[("4He", "G")][f"B_MeV_{u}"]))
+              for u in ("E0_tower", "m_e") if u != cf_unit}
+    cf_alt_tex = "; ".join(
+        f"{ {'E0_tower': 'tower $E_0$ (posited; the ruled row unit)', 'm_e': '$m_e$'}[u]}: "
+        f"${{}}^2\\mathrm{{H}}$ `{_fmt_fixed(v2, 4)}`, ${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(v4, 4)}` MeV"
+        for u, (v2, v4) in cf_alt.items())
     cf_unit_tex = {"Q_beta(n)": "$Q_\\beta(n) = m_n - m_p - m_e$", "E0_tower": "tower $E_0$"}[cf_unit]
 
     fewbody_rows = [
@@ -1247,11 +1253,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\, f(1/\\hat R_k(W))$ with $\\tau(P_k) = [k+1]/[2]^k$, "
             f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$ unsubtracted, and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
             f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
+            f"The unit is a calibration choice (owner 2026-11-30); the same $B$ in two unscored alternative units: {cf_alt_tex}. "
             f"Nothing is fitted. The sum is cut at $K = {cf_K}$; the Lean bound "
             f"`QOU.MassTheory.MTower.ColourTailBound` gives a truncation error of at most "
             f"`{_fmt_sci(cf_T * mpf(1), 2)}` per bond, i.e. `{_fmt_sci(cf_err2, 2)}` MeV on ${{}}^2\\mathrm{{H}}$ and "
-            f"`{_fmt_sci(cf_err4, 2)}` MeV on ${{}}^4\\mathrm{{He}}$. The binding is a sum of per-bond terms, so in this cell "
-            f"$B_3/B_2 = 2$ and $B_4/B_2 = 3$ exactly at every $K$; the typed $p/n$ cell gives ${{}}^2\\mathrm{{H}}$ "
+            f"`{_fmt_sci(cf_err4, 2)}` MeV on ${{}}^4\\mathrm{{He}}$. The binding is piece-local, a sum of per-bond terms, so in this cell "
+            f"$B_3/B_2 = 2$ and $B_4/B_2 = 3$ exactly at every $K$, so the chart-free test fails by construction "
+            f"(`QOU.MassTheory.AmeBindingNotPairwise`: no sum of pairwise terms reproduces light-nuclear binding); "
+            f"the typed $p/n$ cell gives ${{}}^2\\mathrm{{H}}$ "
             f"`{_fmt_fixed(cf_b2_p, 4)}` MeV with ratios `{_fmt_fixed(cf_r3_p, 3)}` and `{_fmt_fixed(cf_r4_p, 3)}`. "
             f"Witness `computations/mtower-colour-fidelity.witness.json`; derivation note "
             f"`docs/audits/2026-11-30-mtower-colour-fidelity-production.md`."
